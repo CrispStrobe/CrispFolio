@@ -318,13 +318,13 @@ const _correctedNote =
 const _correctedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
-/// The same for later ones: Migne read column by column, and Cusanus with abbreviations written out.
-const _latinPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
+const _lettersNote =
+    'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
-/// The legible columns of the volumes of the Patrologia Graeca that `clement315` does not have.
-const _graecaPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/43678d3e2b16089668aef92bcb26f4020948960c/packs';
+/// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
+/// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
+const _scannedPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f221e8c988932f618e8820e6ca4b84c5d6f8bfaf/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -768,10 +768,12 @@ final List<Collection> collections = [
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
     packs: (
-      at: _latinPacks,
+      at: _scannedPacks,
       notes: const [
         _correctedNote,
-        'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823” can be found; a few are missing.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823 B” can be found; a few are missing.',
+        _lettersNote,
+        'Volumes 22, 32 to 46 and the indices 218 to 221 have no letters in print, and parts of volumes 12, 18 and 192 have none either.',
         'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same Migne volumes. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550.',
       ],
     ),
@@ -794,11 +796,13 @@ final List<Collection> collections = [
       'The same Greek texts are in patrologia-graeca-works, one by one and with the columns.',
     ],
     packs: (
-      at: _graecaPacks,
+      at: _scannedPacks,
       notes: const [
         'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
         'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
-        'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346” can be found; the number of a column that is left out leads to the one beside it.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346 C” can be found; the number of a column that is left out leads to the one beside it.',
+        _lettersNote,
+        'In volumes 15 and 16, the Hexapla, there are hardly any letters.',
       ],
     ),
     build: _migneVolume,
@@ -1051,12 +1055,12 @@ final List<Collection> collections = [
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
     packs: (
-      at: _latinPacks,
+      at: _scannedPacks,
       notes: const [
         _correctedNote,
         'The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De '
             'coniecturis, De visione Dei and De concordantia catholica. The scan lacks volume 2 (sermons, mathematics). Abbreviations that are clear are '
-            'written out in the edition text; the others stay as printed, and many of those are misread.',
+            'written out in the edition text; the others stay as printed, and many of those are misread. The leaves are marks: “vol. 1, fol. 23v”.',
       ],
     ),
     build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')

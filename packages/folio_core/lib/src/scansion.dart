@@ -577,6 +577,8 @@ final _quantityHints = <String, String>{
     ŏpŭlĕntĭa nōdīs prĭŏr fīnis rŭĭt ĭgnī sēcum
     cŭpīdō vĭcēs hērōs lăcrĭmās ĕquōs ĕquō
     ĕt ăd ĭn ŭt ĕum ĕundem ĭit
+    cŭm ăt nĕc sĕd nōmĭnĕ nōmĕn nōmĭnă ŏmnēs ĭpsĕ ĭpsa ĭpsŭm ĭllī ĭllīs
+    ĕōrum māter vīnum sōl ŏcŭlī dŏmĭnŭs ănĭma mĕa dīxĭt dīcĭt hăbĕnt
     trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
     rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
     pătĕrās prĕcĭbŭs grăvĭdī lăcĕssīta cedrō itălus

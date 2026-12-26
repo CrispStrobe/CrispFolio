@@ -14,9 +14,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Check the
-  [remaining 17 prose matches with *eum*](HEXAMETER.md#ligatures-and-short-function-words)
-  against independent verse before tightening the filter. Keep both
+  and alternate scans on a tablet with enlarged text. Review the
+  [12 remaining prose matches with *eum*](HEXAMETER.md#reading-the-latin-benchmarks)
+  and compare any changes on a separate Latin verse author. Keep both
   readings of *Troia* available for review at Aeneid 1.249. Seek more
   independently marked Greek pauses beyond the seven printed examples.
 
@@ -32,10 +32,8 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
-  limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
-- **FD-29**: open rules and model once for a whole text, not for each 10,000 letters, and ask both
-  at the same time where that does not need more workers in a browser.
+- **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
+  76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 

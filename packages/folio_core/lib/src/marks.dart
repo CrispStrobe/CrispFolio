@@ -391,7 +391,9 @@ class Marker {
   /// [newByRules] if not, and the readings of the texts share the rest. If it is
   /// [Reading.agreed], the word gets at least the share that this has proved to have.
   /// One of a model that stands among them and has [overTexts] or more as
-  /// [Reading.weakest] is taken even if the texts are sure.
+  /// [Reading.weakest] is taken even if the texts are sure. With [overrules] that
+  /// is so for a [model] without rules, too; such a word keeps a share of
+  /// [agreedAgainstTexts], so that it still counts as doubtful.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
@@ -400,6 +402,7 @@ class Marker {
     double sure = 0.9,
     bool surer = false,
     bool rules = false,
+    bool overrules = false,
   }) {
     final printed = <int, (Quoted, List<_Letter>)>{
       for (final q in quoted)
@@ -459,7 +462,7 @@ class Marker {
       var chosen =
           open &&
               model.isNotEmpty &&
-              (word.share < sure || rules && (model[i].weakest ?? 0) >= overTexts)
+              (word.share < sure || (rules || overrules) && (model[i].weakest ?? 0) >= overTexts)
           ? model[i]
           : null;
       if (chosen != null && _family == 'greek') {
@@ -506,7 +509,18 @@ class Marker {
           others = [for (final r in others) Reading(r.text, r.share * (1 - chosen.share))];
         }
       }
-      if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
+      if (!rules && chosen != null && word.share >= sure) {
+        // It overrules texts that are sure, so the word stays doubtful.
+        if (plain(chosen.text) == plain(word.text)) {
+          chosen = null;
+        } else {
+          chosen = Reading(chosen.text, agreedAgainstTexts);
+          others = [for (final r in others) Reading(r.text, r.share * (1 - agreedAgainstTexts))];
+        }
+      }
+      if (chosen != null &&
+          chosen.text != m[0] &&
+          (!surer || chosen.share > word.share || word.share >= sure)) {
         final seen = {plain(chosen.text)};
         out.add(
           MarkedWord(m[0]!, chosen.text, Marking.modelled, [

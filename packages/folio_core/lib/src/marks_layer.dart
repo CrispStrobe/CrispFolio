@@ -276,8 +276,8 @@ bool _lacksMarks(Pack pack) {
 /// [marker] has learnt. [onQuoted] hears of each edition that gave some.
 ///
 /// Words that are still doubtful get what a [model] reads in each passage, with
-/// [surer] only where it is surer. [rules] do not say how sure they are. See
-/// [Marker.restore].
+/// [surer] only where it is surer. [rules] do not say how sure they are. One that
+/// [overrules] may read words that are not doubtful. See [Marker.restore].
 ({List<String> marked, List<String> marks}) markWords(
   Pack pack,
   Marker marker,
@@ -286,6 +286,7 @@ bool _lacksMarks(Pack pack) {
   List<List<Reading>>? model,
   bool surer = false,
   bool rules = false,
+  bool overrules = false,
 }) {
   final marked = List.filled(pack.tokenCount, ''), marks = List.filled(pack.tokenCount, '');
   final words = pack.layer('text')!, after = pack.layer('after')!;
@@ -319,6 +320,7 @@ bool _lacksMarks(Pack pack) {
       sure: sure,
       surer: surer,
       rules: rules,
+      overrules: overrules,
     );
     for (final word in restored) {
       final letters = _letters(word.original);
