@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05A–C**. Checked [competing readings](HEXAMETER.md#competing-readings-and-quotation-checks)
+  on 4,361 more verses. Added an opt-in tie-break and stopped passage
+  context at poem boundaries within a source file.
+
+- **DID-05A–C**. Added a [six-author passage benchmark](HEXAMETER.md#passage-experiment)
+  and an offline Dart model comparing scansion against abstention.
+  Isolated quotations exposed a recall loss. Reader defaults stay unchanged.
+
 - **The Latin Fathers after Migne stand with their other editions.** Of the 59 works that came from Wikisource, 34 stood
   beside the same work under another title: *Historia Francorum* and *Historiae Ecclesiasticae Francorum Libri Decem*,
   *De idolorum vanitate* and *Quod Idola Dii non sint*, eight of Cyprian. Each pair was compared word by word. The

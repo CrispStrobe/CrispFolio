@@ -8,6 +8,11 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 ### Next verification
 
+- **DID-05A–C**. Review the [nine lost Latin ties](HEXAMETER.md#competing-readings-and-quotation-checks)
+  for independent quantity evidence. Test real quotations with source
+  boundaries before considering any passage filter in the reader.
+  Keep both experimental rankings off by default.
+
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
   separately. Keep the profile opt-in for other rabbinic works.
