@@ -1,0 +1,24 @@
+name: Check al-Tusi Arabic report extraction
+on:
+  push:
+    branches: [screen/ar-tusi-reports-41]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: tool
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_screen_tusi
+      - run: python3 tool/acquire_tusi_41.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tusi-reports-41
+          path: review-tusi/
+          retention-days: 5
+          if-no-files-found: error
