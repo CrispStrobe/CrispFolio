@@ -238,12 +238,9 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   final isNew = work.startsWith('tlg0031.');
   if (isNew || work.startsWith('tlg0527.')) {
     // Whole Bibles are of more use than single books.
-    final id = language == 'la'
-        ? 'vulgata'
-        : isNew
-        ? 'sblgnt'
-        : 'lxx-swete';
-    return [?await findEntry(id)];
+    if (language == 'la') return [?await findEntry('vulgata')];
+    if (isNew) return [?await findEntry('sblgnt')];
+    return [?await findEntry('lxx-brenton'), ?await findEntry('lxx-swete')];
   }
   final ids = work.startsWith('phi')
       ? const ['perseus-latin']

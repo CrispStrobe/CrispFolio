@@ -142,7 +142,7 @@ class Layer {
 
   /// Terms that look the same as [value] but are encoded differently, for
   /// example with Hebrew points in another order.
-  List<int> equivalents(String value) => _composed[compose(value)] ?? const [];
+  List<int> equivalents(String value) => _composed[value] ?? _composed[compose(value)] ?? const [];
 
   late final Map<String, List<int>> _composed = () {
     final out = <String, List<int>>{};

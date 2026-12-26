@@ -65,7 +65,7 @@ ImportResult importOcr(String source, PackInfo info) {
     if (text.isEmpty || _ocrNoise.any((re) => re.hasMatch(text))) continue;
     blocks.add(text);
   }
-  if (info.id == 'medieval-ocr.ia-bub-gb-cgsyeo2ovmac-headings') {
+  if (info.id == dionysiusOutlineId || info.id == sentencesOutlineId) {
     return albertVolume(blocks, info);
   }
   return importPlain(blocks.join('\n\n'), info);

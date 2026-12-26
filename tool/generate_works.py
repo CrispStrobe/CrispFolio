@@ -804,6 +804,13 @@ def medieval_ocr():
                       description=w['notes'], source_url=w['source_url'])
 
             yield raw
+            if w['identifier'] == 'bub_gb_r8nJpc49KY8C':
+                reviewed = raw.copy()
+                reviewed[0] += '-headings'
+                reviewed[5] += ' · distinction outline and ten heading corrections'
+                reviewed[13] = ('46 openings checked against the scan. Distinctions XX and XL '
+                                'resume after gaps. Only ten heading blocks corrected. Body remains OCR.')
+                yield reviewed
             if w['identifier'] == 'bub_gb_Cgsyeo2oVmAC':
                 reviewed = raw.copy()
                 reviewed[0] += '-headings'

@@ -509,8 +509,8 @@ final _quantityHints = <String, String>{
       in '''
     mē tē sē dē ē quī quōs quā sī sīc ō nōbīs sēsē
     ăit ĕgŏ nĕquĕ dĕdĭt tū nē hīs quō dĕŭs dĕās dĕī
-    crūdēlĭs ămŏr crūdēlī pĭĕtātĕ sŏlĭō
-    ŏpŭlĕntĭa nŏdīs prĭŏr fīnĭs rŭĭt ĭgnī sēcum
+    crūdēlis ămŏr crūdēlī pĭĕtātĕ sŏlĭō
+    ŏpŭlĕntĭa nōdīs prĭŏr fīnis rŭĭt ĭgnī sēcum
     cŭpīdō vĭcēs hērōs lăcrĭmās ĕquōs ĕquō
     trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
     rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
@@ -633,10 +633,17 @@ HexameterLineScan scanLatinHexameter(
       );
       best ??= reading.scan;
       if (!reading.scan.resolved) continue;
-      if (fewest == null || reading.conflicts < fewest) {
+      // Prefer a supported central break when syllabifications tie.
+      if (fewest == null ||
+          reading.conflicts < fewest ||
+          (reading.conflicts == fewest &&
+              best.caesuraCandidates.isEmpty &&
+              reading.scan.caesuraCandidates.isNotEmpty)) {
         best = reading.scan;
         fewest = reading.conflicts;
-        if (fewest == 0) return best;
+        if (fewest == 0 && (!(ambiguousAir || ambiguousU) || best.caesuraCandidates.isNotEmpty)) {
+          return best;
+        }
       }
     }
   }
@@ -659,6 +666,7 @@ HexameterLineScan scanLatinHexameter(
   // This keeps glides and diphthongs in sync with positional length.
   final stream = StringBuffer();
   final offsets = <int>[];
+  final wordEnds = <int>[];
   final wordSyllableRanges = <({int start, int end})>[];
   for (var wIdx = 0; wIdx < words.length; wIdx++) {
     final w = words[wIdx];
@@ -724,6 +732,7 @@ HexameterLineScan scanLatinHexameter(
       offsets.add(stream.length);
       i = end - 1;
     }
+    wordEnds.add(stream.length);
     wordSyllableRanges.add((start: startIdx, end: raw.length));
   }
 
@@ -763,7 +772,7 @@ HexameterLineScan scanLatinHexameter(
   }
 
   // Compute length by position across the flattened letter stream of non-elided nuclei.
-  _applyLengthByPosition(stream.toString(), offsets, raw);
+  _applyLengthByPosition(stream.toString(), offsets, raw, wordEnds);
 
   final active = [
     for (var i = 0; i < raw.length; i++)
@@ -886,7 +895,14 @@ HexameterLineScan scanLatinHexameter(
         .take(active.length - 1)
         .where((i) => raw[i].fixedLong || raw[i].hint == 1)
         .length;
-    if (spondaic ||
+    // A detached monosyllable after four spondees provides particularly
+    // weak evidence for verse. A preceding elision can join the ending.
+    final detached =
+        single &&
+        finalFeet.take(4).every((f) => f.kind == FootKind.spondee) &&
+        !elisions.any((e) => e.toWord == tail);
+    if (detached ||
+        spondaic ||
         conflicts > 0 ||
         unusual > 1 ||
         (unusual == 1 && (doubtful > 1 || supported < 4)) ||
@@ -905,7 +921,12 @@ HexameterLineScan scanLatinHexameter(
   return (scan: scan, conflicts: conflicts);
 }
 
-void _applyLengthByPosition(String flat, List<int> nucleusEndOffsets, List<_RawSyllable> raw) {
+void _applyLengthByPosition(
+  String flat,
+  List<int> nucleusEndOffsets,
+  List<_RawSyllable> raw,
+  List<int> wordEnds,
+) {
   for (var s = 0; s < raw.length; s++) {
     if (raw[s].elided) continue;
     final start = nucleusEndOffsets[s];
@@ -916,9 +937,13 @@ void _applyLengthByPosition(String flat, List<int> nucleusEndOffsets, List<_RawS
       raw[s].fixedLong = true;
       raw[s].byPosition = true;
     } else if (between.length >= 2) {
-      // Muta cum liquida (e.g. 'tr', 'pl', 'cr') stays flexible unless already long by nature.
+      // A stop and liquid can form one onset, but not when the stop
+      // ends the previous word (e.g. dedit rursus).
       final isMutaLiquida =
-          between.length == 2 && _mutes.contains(between[0]) && _liquids.contains(between[1]);
+          between.length == 2 &&
+          wordEnds[raw[s].wordIndex] != start + 1 &&
+          _mutes.contains(between[0]) &&
+          _liquids.contains(between[1]);
       if (!isMutaLiquida) {
         raw[s].fixedLong = true;
         raw[s].byPosition = true;
