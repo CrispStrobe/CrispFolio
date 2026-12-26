@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'marks.dart';
@@ -338,7 +339,8 @@ bool _lacksMarks(Pack pack) {
 /// The tokens of the word that [token] belongs to. The word can have several:
 /// some texts have "and" as one of its own.
 (int, int) _wholeWord(Pack pack, int token) {
-  final after = pack.layer('after')!, origins = pack.layer(marksLayer)!;
+  final after = pack.layer('after')!, origins = pack.layer(marksLayer);
+  if (origins == null) return (token, token + 1);
   final value = origins.value(token), passage = pack.passageOf(token);
   bool joined(int t) => after.value(t).isEmpty && origins.value(t) == origins.value(t + 1);
   var from = token, to = token + 1;
@@ -456,6 +458,7 @@ int teachChosen(Marker marker, Pack pack) {
 Uint8List withReading(Pack pack, List<int> tokens, String reading) {
   final endings = hasCaseEndings(pack.info.language);
   String named(int token) {
+    if (_canChooseArabicReading(pack, token, reading)) return reading;
     final others = [...?AddedMarks.of(pack, token)?.others.map((o) => o.$1)];
     return others.where((o) => o == reading).firstOrNull ??
         others.where((o) => endings && withoutArabicCaseEndings(o) == reading).firstOrNull ??
@@ -473,8 +476,18 @@ typedef ChosenReading = ({String ref, String word, int nth, String reading});
 /// which one with these letters each is.
 Iterable<(int token, String word, int nth)> _numbered(Pack pack, int passage) sync* {
   final words = pack.layer('text')!, seen = <String, int>{};
-  for (final t in wordStarts(pack, passage)) {
+  // In an analyzed edition any occurrence can be chosen, including one
+  // with no earlier marks. Count all occurrences consistently on restore.
+  final candidates = pack.layer('camelCandidates');
+  final starts = candidates == null
+      ? wordStarts(pack, passage)
+      : Iterable<int>.generate(
+          pack.end(passage) - pack.start(passage),
+          (i) => pack.start(passage) + i,
+        );
+  for (final t in starts) {
     final (from, to) = _wholeWord(pack, t);
+    if (from != t) continue;
     final word = [for (var i = from; i < to; i++) words.value(i)].join();
     yield (t, word, seen.update(word, (n) => n + 1, ifAbsent: () => 0));
   }
@@ -497,7 +510,7 @@ List<ChosenReading> chosenReadings(Pack pack) {
 /// [pack], to which marks were added anew, with what a reader chose before.
 /// Null if that is there already, or none of these words.
 Uint8List? withChosenReadings(Pack pack, List<ChosenReading> chosen) {
-  if (pack.layer(marksLayer) == null) return null;
+  if (pack.layer(marksLayer) == null && pack.layer('camelCandidates') == null) return null;
   final byRef = <String, List<ChosenReading>>{};
   for (final c in chosen) {
     (byRef[c.ref] ??= []).add(c);
@@ -508,18 +521,19 @@ Uint8List? withChosenReadings(Pack pack, List<ChosenReading> chosen) {
         if (pack.refs[p] == ref)
           for (final (t, word, nth) in _numbered(pack, p))
             for (final c in list)
-              if (c.word == word && c.nth == nth && !AddedMarks.of(pack, t)!.chosen) (t, c.reading),
+              if (c.word == word && c.nth == nth && !(AddedMarks.of(pack, t)?.chosen ?? false))
+                (t, c.reading),
   ];
   return changes.isEmpty ? null : _withReadings(pack, changes);
 }
 
 Uint8List _withReadings(Pack pack, List<(int, String)> changes) {
-  final words = pack.layer('text')!, origins = pack.layer(marksLayer)!;
-  final shown = pack.layer(markedLayer)!;
-  final marked = [for (var t = 0; t < pack.tokenCount; t++) shown.value(t)];
-  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins.value(t)];
+  final words = pack.layer('text')!, origins = pack.layer(marksLayer);
+  final shown = pack.layer(markedLayer);
+  final marked = [for (var t = 0; t < pack.tokenCount; t++) shown?.value(t) ?? ''];
+  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins?.value(t) ?? ''];
   for (final (token, reading) in changes) {
-    final before = AddedMarks.of(pack, token)!, letters = _letters(reading);
+    final before = AddedMarks.of(pack, token) ?? const AddedMarks._(), letters = _letters(reading);
     final (from, to) = _wholeWord(pack, token);
     final own = [for (var t = from; t < to; t++) ..._letters(words.value(t))];
     String bare(List<String> letters) =>
@@ -556,4 +570,28 @@ List<String> _letters(String text) {
     isMark(rune) && out.isNotEmpty ? out.last += c : out.add(c);
   }
   return out;
+}
+
+/// A proposed vocalization may only change marks on this exact source token.
+bool _canChooseArabicReading(Pack pack, int token, String reading) {
+  final raw = pack.layer('camelCandidates')?.value(token);
+  if (raw == null || raw.isEmpty || reading.isEmpty || reading.contains(RegExp(r'[\s:]')))
+    return false;
+  final source = pack.layer('text')!.value(token);
+  if (!sameArabicLetters(source, reading) || _wholeWord(pack, token) != (token, token + 1))
+    return false;
+  try {
+    final values = jsonDecode(raw);
+    return values is List && values.any((v) => v is Map && v['diac'] == reading);
+  } on FormatException {
+    return false;
+  }
+}
+
+/// Whether a vocalization keeps every source letter, including hamza.
+bool sameArabicLetters(String source, String reading) {
+  String letters(String word) => String.fromCharCodes(word.runes.where((r) => !isMark(r)));
+  return reading.isNotEmpty &&
+      !reading.contains(RegExp(r'[\s:]')) &&
+      letters(source) == letters(reading);
 }

@@ -272,7 +272,8 @@ them. Neither changes the text. To search Arabic texts, type Arabic in Latin let
 
 ## Arabic morphology and dictionaries
 
-Arabic readers can install **Arabic ChainBank**, **Arabic WordNet**, and **Arabic
+Arabic readers can install **Lane’s Arabic–English Lexicon**, **Lisān al-ʿArab**,
+**Arabic ChainBank**, **Arabic WordNet**, and **Arabic
 Verb Tables** under **More dictionaries**. ChainBank shows derivational families,
 WordNet groups synonyms by sense, and Verb Tables lists attested patterns and
 transitivity under a root.
@@ -287,8 +288,13 @@ workspace:
 ```sh
 dart run packages/folio_tools/tool/arabic_camel.dart \
   /path/to/crispembed-ar-morph /path/to/database/manifest.json \
-  /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio
+  /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio --classical
 ```
+
+Use CrispEmbed with classical ranking support (commit `488a42a4` or later).
+Omit `--classical` for standard modern context ranking. With classical ranking
+enabled, the word pane can switch between both orders. Choosing a vocalization
+saves the reading at that occurrence and includes it in the reader’s backup.
 
 Open the output as a library pack. **CAMeL Morph readings** in the word pane
 shows the first six candidates and expands to the full list under **More readings**.
@@ -296,6 +302,13 @@ The tool preserves existing editorial fields. The browser reads the candidates
 from the imported pack without loading a model. The database and ranker were
 built for modern Arabic, so check ranked readings against the edition and a
 lexicon when reading classical prose.
+
+The optional al-Munqidh download includes an English machine translation with
+phrase links for 1.h through 1.3. Readers who already have the Arabic text
+can use **Download CAMeL Morph readings** in the word pane. Their saved
+translations take precedence. To prepare that specific edition, run
+`dart run packages/folio_tools/tool/munqidh_readings.dart munqidh-with-candidates.folio build/arabic/munqidh.folio`.
+The tool checks the original catalogue revision and alignment coverage.
 
 ## Comparing parallel passages
 

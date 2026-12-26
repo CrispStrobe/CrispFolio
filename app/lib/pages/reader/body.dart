@@ -39,6 +39,14 @@ class _ReaderState extends State<_Reader> {
     super.didUpdateWidget(old);
     _controller?.updatePack(widget.pack);
     if (identical(old.pack, widget.pack)) return;
+    if (widget.compared.isNotEmpty &&
+        _controller?.beside == null &&
+        old.pack.layer('camelCandidates') == null &&
+        widget.pack.layer('camelCandidates') != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openCompared(widget.compared));
+      });
+    }
     _folios = folioPagesOf(widget.pack);
     _citationsCache.clear();
     _citationsPending.clear();

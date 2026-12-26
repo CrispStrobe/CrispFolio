@@ -17,12 +17,14 @@ const _credit =
     'Candidates were generated automatically and have not been checked in this edition.';
 
 Future<void> main(List<String> args) async {
-  final includeResearchFields = args.length == 6 && args.last == '--all-candidates';
-  if (args.length != 5 && !includeResearchFields) {
+  final flags = args.skip(5).toSet();
+  final includeResearchFields = flags.contains('--all-candidates');
+  final classical = flags.contains('--classical');
+  if (args.length < 5 || flags.difference({'--all-candidates', '--classical'}).isNotEmpty) {
     stderr.writeln(
       'Usage: dart run tool/arabic_camel.dart '
       '<crispembed-ar-morph> <database manifest> <model manifest> <input.folio> <output.folio> '
-      '[--all-candidates]',
+      '[--all-candidates] [--classical]',
     );
     exitCode = 64;
     return;
@@ -71,6 +73,7 @@ Future<void> main(List<String> args) async {
       model,
       '--model-sha256',
       digest(model),
+      if (classical) ...['--ranking', 'classical'],
       '--sentences',
       inputSentences.path,
       '--out',
@@ -93,12 +96,16 @@ Future<void> main(List<String> args) async {
         final analyses = (row['analyses'] as List<Object?>).cast<List<Object?>>();
         final ranks = (row['rank'] as List<Object?>).cast<int>();
         final scores = (row['score'] as List<Object?>).cast<num>();
-        if (analyses.length != ranks.length || analyses.length != scores.length) {
+        final preferred = classical ? (row['classicalRank'] as List<Object?>?)?.cast<int>() : ranks;
+        if (analyses.length != ranks.length ||
+            analyses.length != scores.length ||
+            preferred == null ||
+            preferred.length != analyses.length) {
           throw const FormatException('Incomplete morphology ranking');
         }
         final order = List.generate(analyses.length, (index) => index)
           ..sort((a, b) {
-            final rank = ranks[a].compareTo(ranks[b]);
+            final rank = preferred[a].compareTo(preferred[b]);
             return rank == 0 ? a.compareTo(b) : rank;
           });
         final candidates = <String, Map<String, Object?>>{};
@@ -119,8 +126,9 @@ Future<void> main(List<String> args) async {
             jsonEncode(reading),
             () => {
               ...reading,
+              if (classical) 'modernOrder': a,
+              if (classical || includeResearchFields) 'nativeRank': ranks[a],
               if (includeResearchFields) ...{
-                'nativeRank': ranks[a],
                 'contextScore': scores[a],
                 for (final key in _clitics)
                   if (features.containsKey(key)) key: features[key],
@@ -131,7 +139,11 @@ Future<void> main(List<String> args) async {
         if (candidates.isNotEmpty) layer[token] = jsonEncode(candidates.values.toList());
       }
     }
-    final notes = {...pack.info.notes, _credit};
+    final notes = {
+      ...pack.info.notes,
+      _credit,
+      if (classical) 'Classical Arabic reading order uses spelling and case cues from CrispEmbed.',
+    };
     final annotated = PackBuilder.from(pack, info: pack.info.withNotes(notes.toList()))
       ..layer('camelCandidates', layer);
     await File(output).writeAsBytes(annotated.build());

@@ -53,6 +53,37 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('CAMeL lists round trip and a saved choice restores on the same word only', () {
+    const raw =
+        '[{"lex":"نُبُوَّة","diac":"النُّبُوَّةِ","root":"ن.ب.و","pos":"noun","cas":"g"},'
+        '{"lex":"نُبُوَّة","diac":"النُّبُوَّةُ","root":"ن.ب.و","pos":"noun","cas":"n"}]';
+    final source = PackBuilder(info('arabic', 'ar', 'plain'))
+      ..passage('1.1')
+      ..token('صاحب', after: ' ')
+      ..token('النبوة', after: '.', layers: {'camelCandidates': raw});
+    final pack = Pack.open(source.build());
+    expect(pack.layer('camelCandidates')!.value(0), '');
+    expect(pack.layer('camelCandidates')!.value(1), raw);
+    expect(pack.searchLayers, isNot(contains('camelCandidates')));
+    final corrected = Pack.open(withReading(pack, [1], 'النُّبُوَّةِ'));
+    expect(corrected.layer('text')!.value(1), 'النبوة');
+    expect(shownWholeWord(corrected, 1), 'النُّبُوَّةِ');
+    expect(corrected.layer('camelCandidates')!.value(1), raw);
+    final restored = Pack.open(withChosenReadings(pack, chosenReadings(corrected))!);
+    expect(shownWholeWord(restored, 1), 'النُّبُوَّةِ');
+    expect(() => withReading(pack, [0], 'النُّبُوَّةِ'), throwsArgumentError);
+    final sourceText = [pack.passageText(0)];
+    expect(const Guide().request(pack, 0, sourceText, target: 'en'), contains('prophethood'));
+    expect(
+      const Guide().request(pack, 0, sourceText, target: 'fr'),
+      isNot(contains('prophethood')),
+    );
+    const guide = Guide(glossary: {'نبوة': 'prophetic office'});
+    final prompt = guide.request(pack, 0, sourceText, target: 'en');
+    expect(prompt, contains('prophetic office'));
+    expect(prompt, isNot(contains('prophethood')));
+  });
+
   test('a dictionary names the places that it cites', () async {
     final dictionary = PackBuilder(info('lex', 'grc', 'lexicon'))
       ..passage('μῆνις')

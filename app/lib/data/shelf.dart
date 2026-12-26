@@ -1108,7 +1108,23 @@ class Shelf extends ChangeNotifier
         if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
       }, cancel: token);
       token.throwIfCancelled();
-      await add(built.bytes);
+      if (id == 'munqidh' && has(id)) {
+        await _inTurn(id, token, () async {
+          if (!has(id)) return;
+          await _change(
+            id,
+            token,
+            (text) => _addTo((
+              add: build.Addition.arabicReadings,
+              text: text,
+              sources: [built.bytes],
+              read: null,
+            ), cancel: token),
+          );
+        });
+      } else {
+        await add(built.bytes);
+      }
       return built.warnings;
     } finally {
       _downloadCancels.remove(id);

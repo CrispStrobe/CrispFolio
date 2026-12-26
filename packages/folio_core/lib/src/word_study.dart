@@ -69,12 +69,14 @@ bool hasStrongNumber(String value, String number) {
 /// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
 /// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
 /// or [query] looks like a Strong's number (`G3056`, `H7225`).
+/// [distinctPassages] samples one occurrence per passage while counting all.
 WordStudy studyWord(
   Pack pack,
   String query, {
   bool? byStrong,
   bool byForm = false,
   int maxSamples = 10,
+  bool distinctPassages = false,
 }) {
   final trimmed = query.trim();
   final useStrong = !byForm && (byStrong ?? isStrongNumber(trimmed));
@@ -144,7 +146,8 @@ WordStudy studyWord(
 
       if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
 
-      if (samples.length < maxSamples) {
+      if (samples.length < maxSamples &&
+          (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
         samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
       }
     }

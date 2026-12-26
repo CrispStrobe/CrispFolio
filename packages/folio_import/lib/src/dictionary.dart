@@ -21,12 +21,12 @@ class _Articles {
 
   final ImportResult result;
 
-  void add(String word, Iterable<String> lines) {
+  void add(String word, Iterable<String> lines, {Map<String, String> layers = const {}}) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
     final pack = result.pack..passage(head.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
-    pack.token(head, after: '\n', layers: {'lemma': head});
+    pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
     for (final text in body) {
       pack.token(text, after: '\n');
     }
@@ -34,6 +34,83 @@ class _Articles {
 }
 
 String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+/// Imports the Arabic headwords and root headings in Alpheios's Lane TEI.
+Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
+  final out = _Articles(info);
+  await for (final document in documents) {
+    final xml = XmlDocument.parse(document);
+    for (final group in xml.findAllElements('div2')) {
+      if (group.getAttribute('type') != 'root') continue;
+      final root = group.getElement('head')?.findAllElements('foreign').firstOrNull?.innerText;
+      for (final entry in group.findAllElements('entryFree')) {
+        final form = entry.getElement('form');
+        final word = form?.findElements('orth').firstOrNull?.innerText;
+        if (word == null || !isArabicWord(word)) continue;
+        final body = <String>[];
+        var sense = StringBuffer();
+        for (final child in entry.children) {
+          if (identical(child, form)) continue;
+          if (child is XmlElement && child.name.local == 'milestone') {
+            if (_line(sense.toString()).isNotEmpty) body.add(sense.toString());
+            sense = StringBuffer();
+          } else if (child is XmlText) {
+            sense.write(child.value);
+          } else if (child is XmlElement) {
+            sense.write(child.innerText);
+          }
+        }
+        if (_line(sense.toString()).isNotEmpty) body.add(sense.toString());
+        if (body.isEmpty) continue;
+        out.add(word, body, layers: {if (root != null) 'root': _line(root)});
+      }
+    }
+  }
+  if (out.result.pack.tokenCount == 0) throw const FormatException('No Lane headwords');
+  return out.result;
+}
+
+/// Imports the explicitly marked root articles in the OpenITI Lisān al-ʿArab.
+ImportResult importLisanOpenIti(Iterable<String> lines, PackInfo info) {
+  final out = _Articles(info);
+  final article = RegExp(r'^###\s+\$\s+([^:：]+)[:：]\s*(.*)$');
+  final pagination = RegExp(r'\b(?:PageV\d+P\d+|ms\d+)\b');
+  String? root;
+  final paragraphs = <String>[];
+  var current = StringBuffer();
+
+  void finishParagraph() {
+    if (current.isNotEmpty) paragraphs.add(current.toString());
+    current = StringBuffer();
+  }
+
+  void finishArticle() {
+    finishParagraph();
+    if (root case final word?) {
+      out.add(word, paragraphs, layers: {'root': word});
+    }
+    paragraphs.clear();
+    root = null;
+  }
+
+  for (final line in lines) {
+    final entry = article.firstMatch(line);
+    if (line.startsWith('###')) {
+      finishArticle();
+      if (entry == null || !isArabicWord(entry[1]!)) continue;
+      root = _line(entry[1]!);
+      current.write(entry[2]!.replaceAll(pagination, ''));
+    } else if (root != null) {
+      final continuation = line.startsWith('~~');
+      if (line.startsWith('# ')) finishParagraph();
+      final text = continuation || line.startsWith('# ') ? line.substring(2) : line;
+      current.write(' ${text.replaceAll(pagination, '')}');
+    }
+  }
+  finishArticle();
+  if (out.result.pack.tokenCount == 0) throw const FormatException('No OpenITI root articles');
+  return out.result;
+}
 
 /// Converts ChainBank's derivational edges into articles keyed by headword.
 ImportResult importArabicChainBank(String source, PackInfo info) {
@@ -72,8 +149,30 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
       byWord.putIfAbsent((parent, root, parentPos), () => {}).add('Derivative: $word');
     }
   }
-  for (final MapEntry(key: (word, _, _), value: article) in byWord.entries) {
-    if (article.isNotEmpty) out.add(word, article);
+  for (final MapEntry(key: (word, root, pos), value: article) in byWord.entries) {
+    if (article.isEmpty) continue;
+    final related = [
+      for (final line in article)
+        if (line.startsWith('Derived from: ') || line.startsWith('Derivative: '))
+          line.substring(line.indexOf(': ') + 2),
+    ];
+    final gloss = article.firstWhere(
+      (line) =>
+          !line.startsWith('Root: ') &&
+          !line.startsWith('Derived from: ') &&
+          !line.startsWith('Derivative: '),
+      orElse: () => '',
+    );
+    out.add(
+      word,
+      article,
+      layers: {
+        if (roots[root] case final letters?) 'root': letters.replaceAll(' ', ''),
+        if (pos.isNotEmpty) 'pos': pos,
+        if (gloss.isNotEmpty) 'gloss': gloss,
+        if (related.isNotEmpty) 'related': related.join('|'),
+      },
+    );
   }
   return out.result;
 }
@@ -92,10 +191,15 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
   if (senses.isEmpty) throw const FormatException('No Arabic WordNet lemmas');
   for (final MapEntry(key: sense, value: words) in senses.entries) {
     for (final word in words) {
-      out.add(word, [
-        if (words.length > 1) 'Synonyms: ${words.where((w) => w != word).join('، ')}',
-        'Princeton WordNet 3.0 synset: $sense',
-      ]);
+      final synonyms = words.where((w) => w != word).toList();
+      out.add(
+        word,
+        [
+          if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join('، ')}',
+          'Princeton WordNet 3.0 synset: $sense',
+        ],
+        layers: {if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|')},
+      );
     }
   }
   return out.result;

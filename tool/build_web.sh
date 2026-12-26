@@ -19,7 +19,11 @@ if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
 fi
 (cd app && flutter build web "$@")
 site=app/build/web
-# The worker for long work beside the page.
+# The worker starts on the first job. Match the renderer's runtime, retaining
+# the JS worker for older browsers and failed Wasm initialization.
+(cd app && dart compile wasm -O2 --no-source-maps \
+  -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
+  lib/worker.dart -o build/web/worker.wasm)
 (cd app && dart compile js -O2 --no-source-maps \
   -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
   lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)

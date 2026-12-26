@@ -63,38 +63,75 @@ class _WordDetailsState extends State<_WordDetails> {
   ];
 
   Future<List<Json>> _lookUp() async {
-    final dictionaryCount = _dictionaryCount;
-    if (dictionaryCount == 0) return [];
+    if (!_served) return [];
     final found = <Json>[];
     for (final (i, part) in _parts.indexed) {
       final strong = part['strong'], lemma = part['lemma'], surface = part['text']!;
       final morph = _morphs[i];
       final language = _pack.info.language;
       final seen = <String>{};
-      final asked = <Object?>{};
       final candidates = [
-        if (strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)) strong,
-        if (_lexemes[i] case final entry?) entry.headword,
-        if (lemma != null && (!_arabic || !_guessed(part))) lemma,
-        surface,
+        if (strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)) (strong, false),
+        if (_lexemes[i] case final entry?) (entry.headword, false),
+        if (_lexemes[i] case final entry?) (entry.laneHeadword, false),
+        if (lemma != null && (!_arabic || !_guessed(part))) (lemma, false),
+        (surface, false),
         if (morph != null && morph.proclitics.isNotEmpty)
-          morph.normalized.substring(
-            morph.proclitics.join().length.clamp(0, morph.normalized.length),
+          (
+            morph.normalized.substring(
+              morph.proclitics.join().length.clamp(0, morph.normalized.length),
+            ),
+            true,
           ),
-        if (morph != null) morph.stem,
+        if (morph != null) (morph.stem, true),
       ];
-      for (final candidate in candidates) {
-        if (candidate.isEmpty || !seen.add(fold(candidate, language))) continue;
+      final ordered = {
+        for (final (candidate, possibleMatch) in candidates)
+          if (candidate.trim().isNotEmpty && seen.add(fold(candidate.trim(), language)))
+            candidate.trim(): possibleMatch,
+      };
+      final first = ordered.keys.firstOrNull;
+      if (first != null) {
         final result = await runCommand(_shelf, 'define', {
-          'word': candidate,
+          'word': first,
+          'fallbacks': ordered.keys.skip(1).join('\n'),
           'language': language,
           'places': 'yes',
         });
         if (!mounted) return found;
-        final entries = (result['entries'] as List).cast<Json>();
-        found.addAll(entries.where((e) => !asked.contains(e['dictionary'])));
-        asked.addAll(entries.map((e) => e['dictionary']));
-        if (asked.length == dictionaryCount) break;
+        found.addAll([
+          for (final entry in (result['entries'] as List).cast<Json>())
+            {
+              ...entry,
+              'tokenPart': i,
+              if (ordered[entry['matched']] == true) 'possibleMatch': true,
+            },
+        ]);
+      }
+      if (_arabic &&
+          _shelf.has('lisan-ar') &&
+          !found.any(
+            (e) =>
+                e['tokenPart'] == i && e['dictionary'] == 'lisan-ar' && e['possibleMatch'] != true,
+          )) {
+        final roots = {
+          ?_lexemes[i]?.root,
+          for (final entry in found)
+            if (entry['tokenPart'] == i && entry['possibleMatch'] != true)
+              if (entry['root'] case final String root) root,
+        };
+        for (final root in roots) {
+          final result = await runCommand(_shelf, 'define', {
+            'word': root,
+            'dictionary': 'lisan-ar',
+            'language': language,
+          });
+          if (!mounted) return found;
+          found.addAll([
+            for (final entry in (result['entries'] as List).cast<Json>())
+              if (entry['headword'] == root) {...entry, 'tokenPart': i, 'rootArticle': true},
+          ]);
+        }
       }
     }
     return found;
@@ -178,6 +215,14 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         ?_points(context, word.$2),
+        if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
+          OutlinedButton.icon(
+            icon: const Icon(Icons.download),
+            label: Text(tr('Download CAMeL Morph readings')),
+            onPressed: _shelf.downloads.containsKey(info.id)
+                ? null
+                : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
+          ),
         if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
           _Counterparts(
             _pack,
@@ -390,7 +435,9 @@ class _WordDetailsState extends State<_WordDetails> {
     ];
   }
 
-  Widget? _camelCandidates(BuildContext context, String? raw) {
+  bool _classical = true;
+
+  Widget? _camelCandidates(BuildContext context, int token, String? raw) {
     if (raw == null) return null;
     final Object? decoded;
     try {
@@ -402,10 +449,39 @@ class _WordDetailsState extends State<_WordDetails> {
     final candidates = decoded.whereType<Map<String, dynamic>>().toList();
     if (candidates.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21);
+    final canRank = candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
+    if (canRank && !_classical) {
+      candidates.sort((a, b) {
+        final rank = (a['nativeRank'] as int).compareTo(b['nativeRank'] as int);
+        return rank == 0 ? (a['modernOrder'] as int).compareTo(b['modernOrder'] as int) : rank;
+      });
+    }
+    final chosen = AddedMarks.of(_pack, token)?.chosen == true
+        ? shownWholeWord(_pack, token)
+        : null;
+    final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
+    if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
+    final source = _pack.layer('text')!.value(token);
     const previewCount = 6;
     Widget reading(Map<String, dynamic> candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
+      trailing: switch (candidate['diac']) {
+        final String form when form == chosen => Tooltip(
+          message: tr('You chose this reading'),
+          child: const Icon(Icons.check),
+        ),
+        final String form
+            when widget.detail.word!.$3 - widget.detail.word!.$2 == 1 &&
+                form != source &&
+                sameArabicLetters(source, form) =>
+          IconButton(
+            tooltip: tr('Choose this reading'),
+            icon: const Icon(Icons.check_circle_outline),
+            onPressed: _choosing ? null : () => _choose([token], form),
+          ),
+        _ => null,
+      },
       title: Align(
         alignment: AlignmentDirectional.centerStart,
         child: Text(
@@ -435,8 +511,21 @@ class _WordDetailsState extends State<_WordDetails> {
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text(tr('CAMeL Morph readings')),
-      subtitle: Text(tr('Ranked in context by a model trained on modern Arabic')),
+      subtitle: Text(
+        tr(
+          canRank && _classical
+              ? 'Classical spelling and case cues with modern context scores'
+              : 'Ranked in context by a model trained on modern Arabic',
+        ),
+      ),
       children: [
+        if (canRank)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('Classical Arabic')),
+            value: _classical,
+            onChanged: (value) => setState(() => _classical = value),
+          ),
         for (final candidate in candidates.take(previewCount)) reading(candidate),
         if (candidates.length > previewCount)
           ExpansionTile(
@@ -515,6 +604,26 @@ class _WordDetailsState extends State<_WordDetails> {
                 Uri.https('www.laneslexicon.com', '/word/${entry.laneHeadword}'),
               ),
             ],
+            FutureBuilder<List<Json>>(
+              future: _entries,
+              builder: (context, snapshot) {
+                final roots = {
+                  for (final evidence in snapshot.data ?? const <Json>[])
+                    if (evidence['tokenPart'] == index &&
+                        evidence['rootArticle'] != true &&
+                        evidence['possibleMatch'] != true)
+                      if (evidence['root'] case final String root when root != entry?.root)
+                        (evidence['dictionary'] as String, root),
+                };
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (source, root) in roots)
+                      _studyRoot(context, root, tr('Root · {0}', [_dictionaryTitle(source)])),
+                  ],
+                );
+              },
+            ),
           ],
           if (part[misreadLayer] case final read?)
             Text(
@@ -594,7 +703,7 @@ class _WordDetailsState extends State<_WordDetails> {
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
-          ?_camelCandidates(context, part['camelCandidates']),
+          ?_camelCandidates(context, token, part['camelCandidates']),
           _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
@@ -638,8 +747,13 @@ class _WordDetailsState extends State<_WordDetails> {
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     icon: const Icon(Icons.analytics_outlined, size: 20),
                     label: Text(tr('Word study')),
-                    onPressed: () =>
-                        _showWordStudy(context, studyTarget, byForm: byForm, entry: entry, lemma: part['lemma']),
+                    onPressed: () => _showWordStudy(
+                      context,
+                      studyTarget,
+                      byForm: byForm,
+                      index: index,
+                      lemma: part['lemma'],
+                    ),
                   ),
               ],
             ),
@@ -652,19 +766,25 @@ class _WordDetailsState extends State<_WordDetails> {
     BuildContext context,
     String target, {
     required bool byForm,
-    required ArabicLexeme? entry,
+    required int index,
     String? lemma,
   }) async {
-    final study = studyWord(_pack, target, byForm: byForm);
+    final study = studyWord(_pack, target, byForm: byForm, distinctPassages: _arabic);
     final tables = byForm ? const <ParadigmTable>[] : paradigmOf(_pack, target);
     final arranged = tables.fold(0, (n, t) => n + t.count) == study.total;
     final language = _pack.info.language;
+    final entry = _lexemes[index];
+    final other = _arabic ? widget.beside?.call(_pack) : null;
 
     final theme = Theme.of(context).textTheme;
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(byForm ? tr('Word study') : "${tr('Word study')}: ${study.byStrong && lemma != null ? '$lemma · ${study.target}' : study.target}"),
+        title: Text(
+          byForm
+              ? tr('Word study')
+              : "${tr('Word study')}: ${study.byStrong && lemma != null ? '$lemma · ${study.target}' : study.target}",
+        ),
 
         content: SizedBox(
           width: 520,
@@ -679,6 +799,14 @@ class _WordDetailsState extends State<_WordDetails> {
                   style: readingStyle(context, language, 24),
                 ),
                 if (entry != null) Text(tr(entry.gloss)),
+                if (_arabic) ...[
+                  if (entry != null)
+                    _studyRoot(context, entry.root, tr('Root in Lane'), vocalized: entry.rootWord),
+                  Later<List<Json>>(_entries, explain: explain, (entries) {
+                    final words = entries.where((e) => e['tokenPart'] == index).toList();
+                    return _studyLexicon(context, words);
+                  }),
+                ],
                 if (byForm) Text(tr('This token form'), style: theme.titleSmall),
                 Text(tr('{0} occurrences in this text', [grouped(study.total)])),
                 if (study.forms.isNotEmpty && !arranged) ...[
@@ -715,19 +843,40 @@ class _WordDetailsState extends State<_WordDetails> {
                 ],
                 if (study.samples.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  Text(tr('Example passages'), style: theme.titleSmall),
+                  Text(tr(_arabic ? 'Concordance' : 'Example passages'), style: theme.titleSmall),
+                  if (other != null)
+                    Text(
+                      tr('Parallel text · {0}', [other.info.shownTitle]),
+                      style: theme.bodySmall,
+                    ),
                   for (final sample in study.samples)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(shownRef(sample.ref, _pack.info.references)),
-                      subtitle: Text(
-                        _studyContext(sample.token),
-                        textDirection: _pack.info.rightToLeft
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
-                        style: readingStyle(context, language, 17),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            _studyContext(sample.token),
+                            textDirection: _pack.info.rightToLeft
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                            style: readingStyle(context, language, 17),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (other != null)
+                            if (_studyParallel(sample.token, other) case final parallel?)
+                              Text(
+                                parallel,
+                                textDirection: other.info.rightToLeft
+                                    ? TextDirection.rtl
+                                    : TextDirection.ltr,
+                                style: readingStyle(context, other.info.language, 15),
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                        ],
                       ),
                       onTap: () {
                         Navigator.pop(context);
@@ -770,6 +919,96 @@ class _WordDetailsState extends State<_WordDetails> {
         actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
       ),
     );
+  }
+
+  Widget _studyRoot(BuildContext context, String root, String source, {String? vocalized}) => Wrap(
+    spacing: 8,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      Text(source),
+      for (final text in [root.characters.join(' '), ?vocalized])
+        Text(
+          text,
+          textDirection: TextDirection.rtl,
+          style: readingStyle(context, _pack.info.language, 22),
+        ),
+    ],
+  );
+
+  Widget _studyLexicon(BuildContext context, List<Json> entries) {
+    if (entries.isEmpty) return const SizedBox.shrink();
+    final roots = <(String, String)>{};
+    final glosses = <(String, String)>{};
+    final groups = <(String source, String field, String ref), Set<String>>{};
+    for (final entry in entries) {
+      if (entry['possibleMatch'] == true) continue;
+      final id = entry['dictionary'] as String;
+      final source = _dictionaryTitle(id);
+      if (entry['root'] case final String root when entry['rootArticle'] != true) {
+        roots.add((source, root));
+      }
+      if (entry['gloss'] case final String gloss) glosses.add((source, gloss));
+      for (final field in ['related', 'synonyms']) {
+        if (entry[field] case final List<Object?> words) {
+          groups
+              .putIfAbsent((source, field, entry['ref'] as String), () => {})
+              .addAll(words.cast<String>());
+        }
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (source, root) in roots) _studyRoot(context, root, tr('Root · {0}', [source])),
+        for (final (source, gloss) in glosses.take(6)) ...[
+          Text(source, style: Theme.of(context).textTheme.bodySmall),
+          Text(gloss),
+        ],
+        for (final MapEntry(key: (source, field, _), value: words) in groups.entries) ...[
+          const SizedBox(height: 8),
+          Text(
+            tr(field == 'related' ? 'Derivational relatives · {0}' : 'Synonyms · {0}', [source]),
+          ),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final word in words.take(16))
+                ActionChip(
+                  label: Text(
+                    word,
+                    textDirection: TextDirection.rtl,
+                    style: readingStyle(context, _pack.info.language, 17),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    widget.onSearch('"$word"');
+                  },
+                ),
+            ],
+          ),
+        ],
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr('Dictionary articles')),
+          children: [Entries(entries)],
+        ),
+      ],
+    );
+  }
+
+  String _dictionaryTitle(String id) =>
+      _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id;
+
+  String? _studyParallel(int token, Pack other) {
+    for (final line in alignedLines(_pack, _pack.passageOf(token), other)) {
+      final source = line.source;
+      if (source == null || token < source.from || token >= source.to || line.other.isEmpty) {
+        continue;
+      }
+      return line.other.map((s) => other.text(s.from, s.to).trim()).join(' ');
+    }
+    return null;
   }
 
   String _studyContext(int token) {

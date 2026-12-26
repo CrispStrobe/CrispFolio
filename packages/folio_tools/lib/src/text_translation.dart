@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
@@ -37,7 +38,26 @@ enum Doubt {
 class TextTranslation {
   TextTranslation(this.pack, this.target, {Pack? earlier, this.guide = const Guide()})
     : _earlier = earlier {
-    if (earlier == null) return;
+    if (earlier == null) {
+      for (final annotation in pack.annotations) {
+        if (annotation.type != 'machineTranslation' ||
+            annotation.data['language'] != target ||
+            annotation.start < 0 ||
+            annotation.start >= pack.tokenCount)
+          continue;
+        final p = pack.passageOf(annotation.start);
+        final text = annotation.data['text'];
+        if (text == null ||
+            text.trim().isEmpty ||
+            pack.start(p) != annotation.start ||
+            pack.end(p) != annotation.end)
+          continue;
+        final links = _translationLinks(annotation, text);
+        done[p] = (passage: p, text: text, links: links);
+      }
+      if (done.isNotEmpty) _credits.add('Machine translation supplied with the source pack');
+      return;
+    }
     for (final p in machinePassages(pack, earlier)) {
       done[p.passage] = p;
     }
@@ -395,3 +415,25 @@ class TextTranslation {
 
 /// The id of the text that holds what machines have translated of [source].
 String machineId(String source, String target) => '$source-$target-machine';
+
+List<String> _translationLinks(Annotation annotation, String text) {
+  final count = annotation.end - annotation.start;
+  try {
+    final raw = jsonDecode(annotation.data['links'] ?? '[]');
+    if (raw is List &&
+        raw.length == wordPattern.allMatches(text).length &&
+        raw.every(
+          (v) =>
+              v is String &&
+              v.split(' ').every((part) {
+                final index = int.tryParse(part);
+                return index != null && index >= 1 && index <= count;
+              }),
+        )) {
+      return raw.cast<String>();
+    }
+  } on FormatException {
+    // Translation text still works without the optional word alignment.
+  }
+  return const [];
+}
