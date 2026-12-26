@@ -34,9 +34,8 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
   76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
-- **FD-31**: let the app offer the pointed commentaries to learn from (`moreMarksFor`). They help with
-  [other works, too](DESIGN.md): 84.8 instead of 81.9 % of the words. Choose which are worth their size (Rashi and Or HaChaim
-  first), and check whether the model is still needed beside them.
+- **FD-32**: choose better between known forms of a Hebrew word. That is what 55 % of the wrong words need
+  ([measured](DESIGN.md)). Let the model give each known form a score, and weigh it with the share in the texts.
 - **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
   Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.

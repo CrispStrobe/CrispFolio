@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **FD-31**. For later Hebrew, the app offers the pointed commentary Or HaChaim as a second text to learn points from. On seven
+  samples, 83.7 instead of 83.2 % of the words come out right with both models, and 79.9 instead of 76.3 % without them.
+  [What each text brings, and why more will hardly help](DESIGN.md).
 - **Targums and Hebrew commentaries on the Bible.** The collections `targums` (4 works, pointed), `bible-commentaries` (33,
   from Rashi to Malbim, 11 million words) and `sefaria-pointed` (10, such as Ein Yaakov and the Kuzari).
   [Which, and what was left out](SOURCES.md#targums-commentaries-on-the-bible-and-further-pointed-works-from-sefaria).

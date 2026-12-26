@@ -645,8 +645,8 @@ is right if all its marks are:
   the best of six pointed editions of Sefaria on every sixth passage of Rashi on Genesis. On half of Leviticus
   (10,787 words) it gains 81.6 → 84.7 % with the rules, and 83.4 → 85.4 % with rules and model. The
   Jerusalem Talmud gains nothing (79.4 and 79.3 %). Nobody says who pointed it, so nothing is measured against it.
-- The app and `folio aids` say what each of these gains beside what is installed (`marksGain`). For
-  `he` on half of Rashi on Leviticus (10,785 words), after `wlc` and `mishnah`; for `arc` on parts of
+- The app and `folio aids` say what each of these gains beside what is installed (`marksGain`), for `he` by a
+  wider test below. For `he` on half of Rashi on Leviticus (10,785 words), after `wlc` and `mishnah`; for `arc` on parts of
   Berakhot and Peah of the Jerusalem Talmud (16,168 words), after Shabbat as well. Words right:
 
 | | Texts | and rules | and model | and both |
@@ -659,6 +659,9 @@ is right if all its marks are:
   The first had 82.4, 85.0 and 81.8 %, and 83.4, 85.4 and 80.8 % with the rules. The rules gain nothing for Aramaic
   beside it, so it reads that without them (`markModelsFor`). On a quarter of Rashi on Genesis
   they still gain 83.5 → 84.6 %, and lose 85.0 → 84.7 % with Sefer HaChinukh, so Hebrew keeps them.
+
+  The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
+  `vandyck`, and the Anabasis.
 
   *Sefer HaAggadah* (`ben-yehuda-pointed`, public domain, its editors are known) is about as good to learn from. On
   an eighth of Rashi on Leviticus and of Berakhot (6,874 words), words right:
@@ -689,9 +692,28 @@ is right if all its marks are:
   | and the six commentaries | 83.9 % | 84.8 % | 84.3 % | 84.3 % |
 
   With them, the rules alone are as good as the model here.
+- Most of that comes from their number. Means of seven samples (12,145 words: Rashi on Leviticus, Berakhot of the Jerusalem
+  Talmud, Kuzari, Orchot Tzadikim, Kav HaYashar, Ein Yaakov on Shabbat, and tales of Nachman of Breslov), after `wlc` and
+  `mishnah`:
 
-  The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
-  `vandyck`, and the Anabasis.
+  | Learnt from as well | texts | rules | model | both |
+  | --- | --- | --- | --- | --- |
+  | nothing | 69.0 % | 80.4 % | 79.5 % | 82.4 % |
+  | Sefer HaChinukh | 76.3 % | 81.8 % | 81.8 % | 83.2 % |
+  | Or HaChaim | 78.2 % | 82.0 % | 82.5 % | 83.2 % |
+  | Sefer HaChinukh and Or HaChaim | 79.9 % | 82.6 % | 83.2 % | 83.7 % |
+  | and Ramban | 81.2 % | 83.4 % | 83.7 % | 84.1 % |
+  | Sefer HaChinukh and all six | 83.3 % | 84.0 % | 84.6 % | 84.6 % |
+  | and six parts of Sefer HaAggadah | 83.2 % | 84.2 % | 84.7 % | 84.7 % |
+
+  So Or HaChaim is the second further text that the app offers (`moreMarksFor`), except in browsers, which may not download it.
+  It was the best of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim. `marksGain` has the figures of this table for `he`.
+  To learn from all six took 8 seconds and 370 MB in all; those left to the guide gain less than a point beside the models.
+- More texts will hardly help. Of 1,877 words that are wrong with Sefer HaChinukh and all six (rules and model), the texts know
+  the right form of 1,032, such as `לְךָ` for `לָךְ`; of 450 they know only other forms, and 395 are not in them. A better choice
+  between known forms could thus bring up to 8.5 points. In 177 words only the dagesh of the first letter is wrong, as some
+  editions leave it out after a vowel. To set it always, or by that rule, gave 84.1 and 81.4 instead of 84.6 %, so it
+  stays as learnt.
 - Sifrei Devarim is pointed, too (Sefaria, CC0), but only its punctuation is ascribed to someone, Dan
   Be'eri. As with the other "Vocalized Editions", nobody says who or what pointed it, so no model is
   trained on it.
