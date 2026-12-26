@@ -7,6 +7,9 @@ on:
     # requests are always checked: without a run, their required checks would never be there.
     paths-ignore: ['docs/**', '*.md']
   pull_request:
+    # `closed` starts a run that needs no runner. It takes the place of the one that still waits or
+    # works, which checks a pull request that nobody waits for any more.
+    types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
@@ -14,7 +17,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # The number, because the ref of a closed pull request can be that of its base.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   # Only the newest revision of each PR or main needs this verification.
   # Publication workflows have separate concurrency groups.
   cancel-in-progress: true
@@ -29,6 +33,7 @@ env:
 jobs:
   packages:
     name: Packages
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

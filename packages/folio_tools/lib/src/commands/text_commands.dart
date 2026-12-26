@@ -42,6 +42,24 @@ final List<Command> _textCommands = [
           ].join('\n'),
   ),
   Command(
+    'corpus',
+    'browse_corpus',
+    'Leads from an author to the works, and from a work to every edition and translation of it, '
+        'whatever collection has them: "plato" shows the works with their languages, '
+        '"plato republic" the texts of one. Authors and works are found by any of their names. '
+        'The user downloads a text with: folio get <id>.',
+    const [
+      Param(
+        'query',
+        'An author, a work, or both, such as "plato republic"; without it, all authors',
+      ),
+      Param('language', 'Only texts in this language, such as grc, la or en'),
+      Param('limit', 'Most authors or works to show', type: 'integer', fallback: 60),
+    ],
+    _corpus,
+    showCorpus,
+  ),
+  Command(
     'read',
     'read_passage',
     'Shows a passage, or a whole chapter, with notes, variant readings and page numbers. With '

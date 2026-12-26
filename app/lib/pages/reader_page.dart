@@ -36,6 +36,7 @@ import 'citations_page.dart';
 import 'collation_page.dart';
 import 'contribute_page.dart';
 import 'export_page.dart';
+import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'screen_page.dart';

@@ -1,0 +1,69 @@
+@TestOn('vm')
+library;
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+void main() {
+  late final Uri root;
+  setUpAll(() async {
+    final here = await Isolate.resolvePackageUri(
+      Uri.parse('package:folio_import/folio_import.dart'),
+    );
+    root = here!.resolve('../../../');
+  });
+
+  test('every title of the list leads texts to their work', () async {
+    final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
+    final corpus = Corpus.of([
+      for (final t in await corpusTexts(collections)) t.facts,
+      // Facsimiles have works, too.
+      for (final w in (jsonDecode(scans.readAsStringSync()) as Map)['witnesses']! as List)
+        for (final r in (w as Map)['readings'] as List? ?? const [])
+          (
+            id: 'facsimile.${w['id']}.${(r as Map)['title']}',
+            author: (r['author'] ?? w['author']) as String?,
+            title: r['title']! as String,
+            language: r['language']! as String,
+            references: 'plain',
+            book: null,
+          ),
+    ], (facts) => facts);
+    final authors = {for (final a in corpus.authors) a.author: a};
+    final problems = <String>[];
+    for (final MapEntry(key: author, value: titles) in workTitles.entries) {
+      final group = authors[author];
+      if (group == null) {
+        problems.add('No author $author');
+        continue;
+      }
+      for (final MapEntry(key: title, value: others) in titles.entries) {
+        final work = group.works
+            .where((w) => w.variants.any((t) => plainName(_bare(t.title)) == plainName(title)))
+            .toList();
+        for (final other in others) {
+          final found = [
+            for (final w in group.works)
+              for (final t in w.variants)
+                if (plainName(_bare(t.title)) == plainName(other)) (w, t),
+          ];
+          if (found.isEmpty) problems.add('$author: nobody has "$other"');
+          for (final (w, t) in found) {
+            if (w.variants.length < 2) problems.add('$author: "$other" (${t.id}) stays alone');
+          }
+        }
+        if (work.isEmpty && title != 'De Imitatione Christi') {
+          problems.add('$author: no work is called "$title"');
+        }
+      }
+    }
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+}
+
+String _bare(String title) => title.replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '');

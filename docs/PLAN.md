@@ -24,12 +24,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Works under several titles.** Texts without a number join a work by its title only, so a
-  translation called "Republic" stays apart from "De re publica" of the same author. Find the works
-  of one author that have just one language each, and join those that are the same after a look.
-- **The corpus in the command line and for assistants**: `folio works`, which leads from an author to
-  the works, their languages and what can be downloaded, as the pages of the app do.
-- **Facsimiles beside the text**: the page of a work names them; the reader's menu does not yet.
+- **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
+  volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
+  title needs a look into both texts, so `work_titles.dart` has only the certain ones.
+- **Books of one work as separate texts**: 142 Periochae of Livy, the Church History of Eusebius in
+  Syriac and in Migne, Pliny's Natural History. They should stand below their work.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 

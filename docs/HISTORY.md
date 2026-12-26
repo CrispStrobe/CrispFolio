@@ -40,6 +40,11 @@ Completed plan items and lanes, newest first.
     people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
+  - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
+    "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
+    them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
+  - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
     A link that wants more texts beside it offers to fetch them.
 - **Reader**: one bar with title, (i), view, translation and display where there is room, the language
