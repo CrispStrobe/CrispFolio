@@ -1,6 +1,8 @@
 """Reproduce the two Belgian Sentences fragments without refreshing other corpora."""
 import argparse
 import json
+import re
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -55,6 +57,32 @@ def checked_images(witness, rows, raw, institution):
         yield row, url
 
 
+class GhentCache(HTTPRedirectHandler):
+    """The Ghent Image API returns a signed redirect for cached originals."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if (code != 303 or req.origin_req_host != 'eu-img02.ext.exlibrisgroup.com'
+                or urlsplit(req.full_url).hostname != req.origin_req_host
+                or target.scheme != 'https' or target.netloc != 's3.eu-central-1.amazonaws.com'
+                or not re.fullmatch(r'/eu-st01[.]ext[.]exlibrisgroup[.]com/iiif-cache/'
+                                    r'(?:[a-f0-9]{2}/){16}default[.]jpg', target.path)):
+            raise ValueError('unexpected Ghent cache redirect')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def image_bytes(row, url):
+    if urlsplit(url).hostname == 'lib.is':
+        data = mirror.fetch(url, 'lib.is')
+    else:
+        if not url.startswith('https://eu-img02.ext.exlibrisgroup.com/iiif/2/'):
+            raise ValueError('unexpected image server')
+        request = Request(url, headers={'User-Agent': 'CrispFolio historical text mirror/1.0'})
+        with build_opener(GhentCache()).open(request, timeout=90) as response:
+            data = response.read(row['bytes'] + 1)
+    mirror.verify_bytes(row, data)
+    return data
+
+
 def acquire(output, publish=False):
     catalog = json.loads(iiif.REGISTRY.read_bytes())
     iiif.validate_registry(catalog)
@@ -68,8 +96,8 @@ def acquire(output, publish=False):
         source = json.loads(mirror.fetch(url, host))
         rows = [r for r in batch['images'] if r['institution_manifest'] == url]
         for row, image in checked_images(w, rows, raw, source):
-            data = mirror.fetch(image, urlsplit(image).hostname)
-            mirror.verify_bytes(row, data)
+            print(row["path"], flush=True)
+            data = image_bytes(row, image)
             path = output / row['path']
             path.parent.mkdir(parents=True, exist_ok=True)
             iiif.write_atomic(path, data)
