@@ -1,6 +1,19 @@
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
+  'Alpheios TEI edition, articles by headword':
+      'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
+  'Lisān al-ʿArab': 'Lisān al-ʿArab',
+  'Dār Ṣādir via OpenITI, marked root articles': 'Dār Ṣādir über OpenITI, markierte Wurzelartikel',
+  'Arabic ChainBank': 'Arabische ChainBank',
+  'Version 1.3, derivational word families': 'Version 1.3, Wortfamilien nach Ableitung',
+  'Arabic WordNet': 'Arabisches WordNet',
+  'Arabic synonym groups from Open Multilingual WordNet':
+      'Arabische Synonymgruppen aus Open Multilingual WordNet',
+  'Arabic Verb Tables': 'Arabische Verbtabellen',
+  'Attested verb patterns and transitivity by root':
+      'Belegte Verbstämme und Transitivität nach Wurzeln',
   // Dictionaries
   'Latin dictionary': 'Lateinisches Wörterbuch',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, lateinisch-englisch',

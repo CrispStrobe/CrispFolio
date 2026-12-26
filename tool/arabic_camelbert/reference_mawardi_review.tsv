@@ -1,0 +1,15 @@
+ref	token	verdict	reading	note
+ch_05_arabic_tts_dataset_106	1	corrected	إِلَيْهِ	Fill the explicit initial kasra of the preposition
+ch_06_arabic_tts_dataset_461	5	unresolved		The spelling and subject or object analysis need the adjoining context
+ch_08_arabic_tts_dataset_442	2	unresolved		Lexical stem vowel needs an independent edition or dictionary
+ch_08_arabic_tts_dataset_502	5	corrected	السَّقَمِ	Genitive as second term of construct in connected reading
+ch_11_arabic_tts_dataset_124	2	unresolved		The nominative is expected locally but the fragment may continue a prior construction
+ch_12_arabic_tts_dataset_183	5	corrected	إِلَى	Fill the explicit initial kasra of the preposition
+ch_12_arabic_tts_dataset_257	6	corrected	فَهِيَ	Fill the conjunction’s fatḥa
+ch_12_arabic_tts_dataset_63	4	unresolved		The imperative of ʿadda needs a different stem spelling
+ch_14_arabic_tts_dataset_446	5	corrected	مَوَاضِعَ	Indefinite diptote governed by fī
+ch_15_arabic_tts_dataset_625	3	unresolved		Lexical reading requires a second edition or more context
+ch_16_arabic_tts_dataset_321	6	corrected	إِذَا	Fill the explicit initial kasra
+ch_17_arabic_tts_dataset_592	4	unresolved		The fragment has a plausible verse pause with omitted tanwīn
+ch_18_arabic_tts_dataset_251	1	unresolved		The speaker transition is unclear in the segment
+ch_19_arabic_tts_dataset_214	1	corrected	إِنْ	Fill the explicit initial kasra of the conditional particle

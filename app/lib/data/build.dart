@@ -88,7 +88,17 @@ Future<Download> buildFromCatalogue(
 }
 
 /// What can be added to the words of a text.
-enum Addition { lemmas, meanings, analysis, points, reading, choices, links, corrections }
+enum Addition {
+  arabicReadings,
+  lemmas,
+  meanings,
+  analysis,
+  points,
+  reading,
+  choices,
+  links,
+  corrections,
+}
 
 /// A text, and the files to take the addition from. Points can also come from a
 /// model that has read the text. For a reading and for choices, the only file
@@ -96,6 +106,7 @@ enum Addition { lemmas, meanings, analysis, points, reading, choices, links, cor
 typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources, ModelReadings? read});
 
 Uint8List addNow(TextJob job) => switch (job.add) {
+  Addition.arabicReadings => _withArabicReadings(job.text, job.sources.single),
   Addition.lemmas => withLemmas(job.text, job.sources),
   Addition.meanings => withMeanings(job.text, job.sources.single),
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
@@ -162,3 +173,27 @@ TranslationLinks startLinking(LinkJob job) => TranslationLinks.ofFiles(
 );
 
 SentencePieces? piecesNow(LinkJob job) => piecesOf(startLinking(job).matcher);
+
+/// Upgrade an installed edition without replacing annotations, spelling or
+/// choices. Token position is only meaningful for an identical source.
+Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
+  final pack = Pack.open(original), analyzed = Pack.open(download);
+  final layer = analyzed.layer('camelCandidates');
+  if (layer == null) throw UserError('The Arabic readings could not be downloaded');
+  if (pack.layer('camelCandidates') != null) return original;
+  if (pack.info.id != analyzed.info.id ||
+      pack.tokenCount != analyzed.tokenCount ||
+      pack.passageCount != analyzed.passageCount ||
+      Iterable<int>.generate(pack.passageCount)
+          .any((p) => pack.refs[p] != analyzed.refs[p] || pack.start(p) != analyzed.start(p)) ||
+      Iterable<int>.generate(pack.tokenCount)
+          .any((t) => pack.layer('text')!.value(t) != analyzed.layer('text')!.value(t))) {
+    throw UserError('The readings belong to a different edition');
+  }
+  final info = pack.info.withNotes({...pack.info.notes, ...analyzed.info.notes}.toList());
+  final builder = PackBuilder.from(pack, info: info)..copyArabicReadings(analyzed);
+  if (!pack.annotations.any((a) => a.type == 'machineTranslation')) {
+    builder.annotations.addAll(analyzed.annotations.where((a) => a.type == 'machineTranslation'));
+  }
+  return builder.build();
+}

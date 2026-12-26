@@ -30,6 +30,10 @@ class PackBuilder {
     }
     for (final name in pack.layerNames) {
       if (name == 'form' || name == 'word' || name.endsWith('~')) continue;
+      if (name == 'camelCandidates') {
+        copyArabicReadings(pack);
+        continue;
+      }
       final layer = pack.layer(name)!;
       _columns[name] = [for (var t = 0; t < pack.tokenCount; t++) layer.value(t)];
     }
@@ -42,6 +46,7 @@ class PackBuilder {
   final _starts = <int>[];
   final _seen = <String, int>{};
   final _columns = <String, List<String>>{'text': [], 'after': []};
+  Pack? _encodedReadings;
   final annotations = <Annotation>[];
   final _shared = SharedStrings();
 
@@ -80,6 +85,11 @@ class PackBuilder {
 
   void token(String text, {String after = ' ', Map<String, String> layers = const {}}) {
     if (_refs.isEmpty) throw StateError('token before the first passage');
+    // An appended token changes the candidate column's length.
+    if (_encodedReadings case final source?) {
+      final column = source.layer('camelCandidates')!;
+      layer('camelCandidates', List.generate(tokenCount, column.value));
+    }
     final at = tokenCount;
     _columns['text']!.add(_shared[text]);
     _columns['after']!.add(_shared[after]);
@@ -105,7 +115,24 @@ class PackBuilder {
   /// Sets a whole layer: one value for each token.
   void layer(String name, List<String> values) {
     if (values.length != tokenCount) throw ArgumentError('one value for each token');
+    if (name == 'camelCandidates') _encodedReadings = null;
     _columns[name] = values;
+  }
+
+  /// Copies the readings of an edition with the same tokens in the same order.
+  /// A choice changes the marks, leaving the compressed candidate table intact.
+  void copyArabicReadings(Pack source) {
+    final column = source.layer('camelCandidates');
+    if (column == null || tokenCount != source.tokenCount) {
+      throw ArgumentError('Expected Arabic readings for each token');
+    }
+    if (column.terms is _CandidateStrings) {
+      _columns.remove('camelCandidates');
+      _encodedReadings = source;
+    } else {
+      // Convert older JSON layers to compact storage on the next save.
+      layer('camelCandidates', List.generate(tokenCount, column.value));
+    }
   }
 
   static void _pad(List<String> column, int length) {
@@ -132,6 +159,7 @@ class PackBuilder {
     String folded(String s) => folds[s] ??= lines && s.contains(' ') ? '' : fold(s, info.language);
     final layers = {
       ..._columns,
+      if (_encodedReadings != null) 'camelCandidates': const <String>[],
       'form': [for (final t in _columns['text']!) folded(t)],
       if (_columns['lemma'] case final lemmas?)
         'lemma~': [for (final l in lemmas) lemmaFolds[l] ??= fold(l, info.language)],
@@ -142,7 +170,15 @@ class PackBuilder {
     final words = _words(layers['form']!);
     if (words != null) layers['word'] = words;
     for (final e in layers.entries) {
-      _layer(sections, e.key, e.value, indexed: _isIndexed(e.key));
+      final source = _encodedReadings;
+      if (source != null && e.key == 'camelCandidates') {
+        for (final suffix in ['fragments.o', 'fragments.s', 'o', 's', 'c']) {
+          final name = 'camelCandidates.$suffix';
+          sections[name] = source._require(name);
+        }
+      } else {
+        _layer(sections, e.key, e.value, indexed: _isIndexed(e.key));
+      }
     }
     sections['annotations'] = utf8.encode(jsonEncode(annotations));
 

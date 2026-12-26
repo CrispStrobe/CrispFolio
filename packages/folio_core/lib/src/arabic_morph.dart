@@ -148,13 +148,67 @@ const _irregularRoots = <String, (String root, String pos)>{
   'شيء': ('شيء', 'NOUN'),
 };
 
+/// A vocalized entry used where spelling alone cannot recover the root.
+typedef ArabicLexeme = ({
+  String headword,
+  String root,
+  String rootWord,
+  String pos,
+  String gloss,
+  String rootGloss,
+  String laneHeadword,
+});
+
+const _prophecy = (
+  headword: 'نُبُوَّة',
+  root: 'نبأ',
+  rootWord: 'نَبَأ',
+  pos: 'NOUN',
+  gloss: 'Prophecy or prophethood, the office or gift of a prophet.',
+  rootGloss: 'News or tidings. The derived verbs نَبَّأَ and أَنْبَأَ mean “to inform”.',
+  laneHeadword: 'نبوءة',
+);
+
+const _prophet = (
+  headword: 'نَبِيّ',
+  root: 'نبأ',
+  rootWord: 'نَبَأ',
+  pos: 'NOUN',
+  gloss: 'A prophet.',
+  rootGloss: 'News or tidings. The derived verbs نَبَّأَ and أَنْبَأَ mean “to inform”.',
+  laneHeadword: 'نبي',
+);
+
+// Lane, Arabic–English Lexicon, s.v. نبأ, records the hamzated and
+// assimilated forms. The alternative derivation of نَبِيّ is from نبو
+// (“elevation”). Keep that distinction when interpreting this root.
+const _lexemes = <String, ArabicLexeme>{
+  'نبوة': _prophecy,
+  'نبوءة': _prophecy,
+  'نبي': _prophet,
+  'نبيء': _prophet,
+  'انبياء': _prophet,
+  'نبيون': _prophet,
+  'نبيين': _prophet,
+};
+
+final _arabicNonLetters = RegExp(r'[^\u0621-\u064A]');
+final _nounPrefix = RegExp(r'^[وف]?(?:[بك]?ال|لل)');
+
+ArabicLexeme? _lexeme(String normalized) =>
+    _lexemes[normalized] ?? _lexemes[normalized.replaceFirst(_nounPrefix, '')];
+
+/// Looks up forms of entries whose vocalized headwords and roots are attested.
+ArabicLexeme? arabicLexeme(String word) =>
+    _lexeme(normalizeArabic(word).replaceAll(_arabicNonLetters, ''));
+
 /// Analyses a single Classical or Quranic Arabic [word] into proclitics, stem,
 /// enclitics, inferred coarse POS/features, and estimated consonantal root.
 ///
 /// Returns null if [word] contains no Arabic letters.
 ArabicMorph? analyzeArabicWord(String word) {
   if (!isArabicWord(word)) return null;
-  final norm = normalizeArabic(word).replaceAll(RegExp(r'[^\u0621-\u064A]'), '');
+  final norm = normalizeArabic(word).replaceAll(_arabicNonLetters, '');
   if (norm.isEmpty) return null;
 
   if (_closedClass[norm] case final closed?) {
@@ -268,6 +322,24 @@ ArabicMorph? analyzeArabicWord(String word) {
       root: irr.$1,
       pos: pos ?? irr.$2,
       features: features,
+    );
+  }
+
+  // These entries preserve weak radicals that template stripping would lose.
+  if (_lexemes[stem] case final entry?) {
+    return ArabicMorph(
+      surface: word,
+      normalized: norm,
+      proclitics: proclitics,
+      stem: stem,
+      enclitics: const [],
+      root: entry.root,
+      pos: entry.pos,
+      features: [
+        ...features,
+        stem == 'نبوة' || stem == 'نبوءة' ? 'Gender=Fem' : 'Gender=Masc',
+        const {'انبياء', 'نبيون', 'نبيين'}.contains(stem) ? 'Number=Plur' : 'Number=Sing',
+      ],
     );
   }
 

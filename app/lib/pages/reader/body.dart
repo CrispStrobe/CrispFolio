@@ -39,6 +39,14 @@ class _ReaderState extends State<_Reader> {
     super.didUpdateWidget(old);
     _controller?.updatePack(widget.pack);
     if (identical(old.pack, widget.pack)) return;
+    if (widget.compared.isNotEmpty &&
+        _controller?.beside == null &&
+        old.pack.layer('camelCandidates') == null &&
+        widget.pack.layer('camelCandidates') != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openCompared(widget.compared));
+      });
+    }
     _folios = folioPagesOf(widget.pack);
     _citationsCache.clear();
     _citationsPending.clear();
@@ -758,13 +766,13 @@ class _ReaderState extends State<_Reader> {
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
     final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
-    Widget viewBar(double? linkingProgress) => _ViewBar(
+    Widget viewBar(bool compact) => _ViewBar(
       pack: _pack,
       view: view,
       compared: compared,
       others: _others,
       suggestedBibles: controller.suggestedBibles,
-      progress: linkingProgress,
+      compact: compact,
       onView: _showAs,
       onBeside: _showBeside,
       onToggleBible: _toggleBibleColumn,
@@ -773,7 +781,6 @@ class _ReaderState extends State<_Reader> {
       onMore: _chooseBeside,
       onLink: _linkWords,
       onChooseAligner: _chooseAligner,
-      onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
       onAids: _showAids,
       onScreen: openScreen,
       onStatistics: openStatistics,
@@ -789,13 +796,24 @@ class _ReaderState extends State<_Reader> {
     );
     final page = Column(
       children: [
-        beside == null || view == ReadingView.text
-            ? viewBar(null)
-            : ValueListenableBuilder<double?>(
-                valueListenable: shelf.progress.linking(_info.id, beside.info.id),
-                builder: (_, linkingProgress, _) =>
-                    viewBar(linkingProgress ?? shelf.linking[(_info.id, beside.info.id)]),
-              ),
+        if (beside != null && view != ReadingView.text)
+          ValueListenableBuilder<double?>(
+            valueListenable: shelf.progress.linking(_info.id, beside.info.id),
+            builder: (_, progress, _) {
+              final active = progress ?? shelf.linking[(_info.id, beside.info.id)];
+              if (active == null) return const SizedBox.shrink();
+              return Row(
+                children: [
+                  Expanded(child: LinearProgressIndicator(value: active)),
+                  IconButton(
+                    tooltip: tr('Cancel'),
+                    icon: const Icon(Icons.close),
+                    onPressed: () => shelf.cancelLinking(_info.id, beside.info.id),
+                  ),
+                ],
+              );
+            },
+          ),
         if (view == ReadingView.columns && compared.isNotEmpty)
           _BibleColumnsHeader(
             base: _info,
@@ -851,7 +869,18 @@ class _ReaderState extends State<_Reader> {
           skipTraversal: true,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
+              title: LayoutBuilder(
+                builder: (context, room) {
+                  final compact =
+                      room.maxWidth < 710 * MediaQuery.textScalerOf(context).scale(14) / 14;
+                  return Row(
+                    children: [
+                      Expanded(child: Text(_info.shownTitle, overflow: TextOverflow.ellipsis)),
+                      viewBar(compact),
+                    ],
+                  );
+                },
+              ),
               titleSpacing: 0,
               actions: [
                 if (_folios.isNotEmpty)
@@ -860,23 +889,38 @@ class _ReaderState extends State<_Reader> {
                     icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
                     onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
                   ),
-                if (!Shelf.isMachine(_info.id))
+                if (MediaQuery.sizeOf(context).width < 560)
+                  PopupMenuButton<VoidCallback>(
+                    itemBuilder: (_) => [
+                      if (!Shelf.isMachine(_info.id))
+                        PopupMenuItem(value: _translate, child: Text(tr('Machine translation'))),
+                      PopupMenuItem(value: _search, child: Text(tr('Search'))),
+                      PopupMenuItem(
+                        value: () => showAbout(context, _info, pack: _pack),
+                        child: Text(tr('Technical metadata')),
+                      ),
+                    ],
+                    onSelected: (action) => action(),
+                  )
+                else ...[
+                  if (!Shelf.isMachine(_info.id))
+                    IconButton(
+                      tooltip: tr('Machine translation'),
+                      icon: const Icon(Icons.translate),
+                      onPressed: _translate,
+                    ),
                   IconButton(
-                    tooltip: tr('Machine translation'),
-                    icon: const Icon(Icons.translate),
-                    onPressed: _translate,
+                    tooltip: tr('Technical metadata'),
+                    icon: const Icon(Icons.info_outline),
+                    onPressed: () => showAbout(context, _info, pack: _pack),
                   ),
-                IconButton(
-                  tooltip: tr('Technical metadata'),
-                  icon: const Icon(Icons.info_outline),
-                  onPressed: () => showAbout(context, _info, pack: _pack),
-                ),
-                IconButton(
-                  tooltip: tr('Search in {0}', [_info.shownTitle]),
-                  icon: const Icon(Icons.search),
-                  onPressed: _search,
-                ),
-                const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: tr('Search in {0}', [_info.shownTitle]),
+                    icon: const Icon(Icons.search),
+                    onPressed: _search,
+                  ),
+                  const SizedBox(width: 8),
+                ],
               ],
             ),
             bottomNavigationBar: ReaderBar(

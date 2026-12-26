@@ -1,5 +1,58 @@
 part of '../catalogue.dart';
 
+/// Read from raw GitHub because its archive domain limits cross-origin requests.
+Stream<String> _laneTei(Loader fetch) async* {
+  const files = <String>[
+    r'$0',
+    '_0',
+    '_A0',
+    '_D0',
+    '_E0',
+    '_H0',
+    '_S0',
+    '_T0',
+    '_Y0',
+    '_Y1',
+    '_Z0',
+    'a0',
+    'b0',
+    'd0',
+    'f0',
+    'g0',
+    'h0',
+    'h1',
+    'j0',
+    'k0',
+    'k1',
+    'l0',
+    'l1',
+    'm0',
+    'm1',
+    'n0',
+    'n1',
+    'q0',
+    'q1',
+    'q2',
+    'r0',
+    's0',
+    't0',
+    'v0',
+    'w0',
+    'w1',
+    'x0',
+    'z0',
+  ];
+  const base = 'alpheios-project/lan/7dd04e1182c13a4b0883978867d2a3b04616542a/db/lexica/ara/lan';
+  const groupSize = 4;
+  for (var start = 0; start < files.length; start += groupSize) {
+    for (final part in await fetch.all([
+      for (final name in files.skip(start).take(groupSize)) raw('$base/u$name.xml'),
+    ])) {
+      yield part;
+    }
+  }
+}
+
 String _two(int n) => '$n'.padLeft(2, '0');
 
 const _step =
@@ -121,6 +174,143 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  CatalogueEntry(
+    58,
+    () => PackInfo(
+      id: 'lane-ar',
+      title: 'Lane’s Arabic–English Lexicon',
+      edition: 'Alpheios TEI edition, articles by headword',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-SA-3.0-US'),
+      attribution:
+          'Edward William Lane, An Arabic-English Lexicon (Williams and Norgate, 1863). '
+          'Digitized by the Perseus Digital Library at Tufts University and corrected by '
+          'the Alpheios Project. CC BY-SA 3.0 US '
+          '(https://creativecommons.org/licenses/by-sa/3.0/us/). '
+          'CrispFolio extracts headwords, root headings and plain-text senses from the TEI.',
+      source: 'https://github.com/alpheios-project/lan',
+      references: 'lexicon',
+    ),
+    (info, fetch) => importLane(_laneTei(fetch), info),
+    madeAt: CatalogueEntry.arabicPacks,
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    31,
+    () => PackInfo(
+      id: 'lisan-ar',
+      title: 'Lisān al-ʿArab',
+      edition: 'Dār Ṣādir via OpenITI, marked root articles',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-NC-SA-4.0'),
+      attribution:
+          'Ibn Manẓūr, Lisān al-ʿArab, Dār Ṣādir. OpenITI Shamela0001687-ara1, '
+          'annotated by SP Loynes and reviewed by HRH. CC BY-NC-SA 4.0 '
+          '(https://creativecommons.org/licenses/by-nc-sa/4.0/). '
+          'CrispFolio extracts marked root articles and removes OpenITI editorial markup.',
+      source:
+          'https://github.com/OpenITI/0725AH/tree/1c14df8ff4ca37622d678a3a7e76f915848f3f88/'
+          'data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importLisanOpenIti(
+      await fetch.lines(
+        raw(
+          'OpenITI/0725AH/1c14df8ff4ca37622d678a3a7e76f915848f3f88/'
+          'data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/'
+          '0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1.mARkdown',
+        ),
+      ),
+      info,
+    ),
+    madeAt: CatalogueEntry.arabicPacks,
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    5.1,
+    () => PackInfo(
+      id: 'arabic-chainbank',
+      title: 'Arabic ChainBank',
+      edition: 'Version 1.3, derivational word families',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Reham Marzouk, Sondos Krouna and Nizar Habash, Arabic ChainBank, CC BY 4.0. '
+          'Grouped by headword and formatted as dictionary articles by CrispFolio.',
+      source: 'https://github.com/CAMeL-Lab/ArabicChainBank',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicChainBank(
+      await fetch(
+        raw(
+          'CAMeL-Lab/ArabicChainBank/d41ab8a7bbb7b9573c3000c7aee7ecc177c6a5a5/'
+          'chainbank/chainbank_v1.3.csv',
+        ),
+      ),
+      info,
+    ),
+    madeAt: CatalogueEntry.arabicPacks,
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'arabic-wordnet',
+      title: 'Arabic WordNet',
+      edition: 'Arabic synonym groups from Open Multilingual WordNet',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-SA-3.0'),
+      attribution:
+          'Abouenour Lahsen, Karim Bouzoubaa and Paolo Rosso © 2015. '
+          'Musa Alkhalifa and Sabri Elkateb © 2007. CC BY-SA 3.0. '
+          'Open Multilingual WordNet data grouped into articles by CrispFolio.',
+      source: 'https://omwn.org/omw1.html',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicWordNet(
+      await fetch(
+        raw(
+          'omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/'
+          'wns/arb/wn-data-arb.tab',
+        ),
+      ),
+      info,
+    ),
+    madeAt: CatalogueEntry.arabicPacks,
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    4,
+    () => PackInfo(
+      id: 'arabic-verb-tables',
+      title: 'Arabic Verb Tables',
+      edition: 'Attested verb patterns and transitivity by root',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Marwan Bawwab and Yahya Mir Alam, tables prepared for publication by Michel '
+          'Bakni and Wael Tellat, CC BY 4.0. Grouped by root with English labels by CrispFolio.',
+      source: 'https://github.com/M-Bakni/arabic-morphology',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicVerbTables(
+      await fetch.all([
+        for (final form in const [
+          'الثلاثية المجردة',
+          'الثلاثية المزيدة',
+          'الرباعية المجردة',
+          'الرباعية المزيدة',
+        ])
+          raw(
+            'M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/'
+            'data/json/جدول الأفعال $form.json',
+          ),
+      ]),
+      info,
+    ),
+    madeAt: CatalogueEntry.arabicPacks,
+    alsoMade: true,
+  ),
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
