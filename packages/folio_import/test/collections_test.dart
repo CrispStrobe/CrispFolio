@@ -36,8 +36,8 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(61));
-    expect(works.map((w) => w.place).toSet(), hasLength(59));
+    expect(works, hasLength(62));
+    expect(works.map((w) => w.place).toSet(), hasLength(60));
     for (final witness in ['cgsyeo2ovmac', 'r8njpc49ky8c']) {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
       PackInfo infoOf(Work w) => collection.entry(w).info();

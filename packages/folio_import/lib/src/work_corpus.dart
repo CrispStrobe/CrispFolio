@@ -5,16 +5,19 @@ import 'collections.dart';
 
 /// A text to download: one line of a [collection], or an entry of the catalogue.
 class CorpusText {
-  CorpusText.of(Collection this.collection, Work this.work) : _single = null;
-  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null;
+  CorpusText.of(Collection this.collection, Work this.work) : _single = null, _metadata = null;
+  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null, _metadata = null;
+  CorpusText.metadata(PackInfo this._metadata) : collection = null, work = null, _single = null;
 
   /// Null for the single texts of the catalogue.
   final Collection? collection;
   final Work? work;
   final CatalogueEntry? _single;
+  final PackInfo? _metadata;
 
-  late final CatalogueEntry entry = _single ?? collection!.entry(work!);
-  late final PackInfo info = entry.info();
+  late final CatalogueEntry entry =
+      _single ?? collection?.entry(work!) ?? (throw StateError('No downloadable text for ${info.id}'));
+  late final PackInfo info = _metadata ?? entry.info();
 
   String get id => work?.id ?? info.id;
   String get language => work?.language ?? info.language;

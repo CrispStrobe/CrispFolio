@@ -33,6 +33,17 @@ class MedievalAcquisition(unittest.TestCase):
         self.assertEqual('restricted', sources['pal156']['status'])
         self.assertEqual('unknown', sources['bsb00140532']['editorial_status'])
 
+    def test_pdf_is_cleared_separately_and_pinned(self):
+        doc = json.loads(REGISTRY.read_bytes())
+        pdf, = [e for e in doc['witnesses'] if e['id'] == 'wroclaw-if724']
+        self.assertEqual(pdf['status'], 'cleared')
+        with self.assertRaisesRegex(ValueError, 'non-IIIF'):
+            acquire(pdf, Path('.'))
+        for key in ['pdf_url', 'source', 'rights_evidence', 'image_rights', 'pdf_sha256',
+                    'pdf_pages', 'shelfmark', 'manifest']:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_registry(dict(doc, witnesses=[dict(pdf, **{key: 'changed'})]))
+
     def test_v2_and_v3(self):
         self.assertEqual('1r', page_records(ENTRY, MANIFEST)[0]['label'])
         v3 = {'id': ENTRY['manifest'], 'rights': PD, 'items': [{

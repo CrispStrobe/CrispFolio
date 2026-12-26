@@ -117,6 +117,21 @@ def unpack_search_text(row, data):
         return stream.read(row["bytes"] + 1)
 
 
+def storage_copy(md, identifier, filename):
+    directory = md.get("dir", "")
+    if not re.fullmatch(r"/[0-9]+/items/" + re.escape(identifier), directory):
+        raise ValueError("unexpected IA item directory")
+    for server in (md.get("d1"), md.get("d2")):
+        if not server or not re.fullmatch(r"ia[0-9]+[.]us[.]archive[.]org", server):
+            continue
+        try:
+            url = f"https://{server}{directory}/" + urllib.parse.quote(filename, safe="")
+            return fetch_once(url, "archive.org")
+        except (urllib.error.URLError, TimeoutError):
+            continue
+    raise ValueError("no available IA storage copy")
+
+
 def acquire(row, output):
     validate_path(row)
     if row["path"] == PDF_PATH:
@@ -143,7 +158,17 @@ def acquire(row, output):
         host = "fragmentarium.ms"
     path = output / row["path"]
     cached = path.exists()
-    data = path.read_bytes() if cached else fetch(row["download_url"], host)
+    if cached:
+        data = path.read_bytes()
+    else:
+        try:
+            data = fetch(row["download_url"], host)
+        except urllib.error.HTTPError as error:
+            # Some public IA derivatives return 500 through /download. Consult
+            # only the item's own storage hosts after the rights and file checks.
+            if not row.get("identifier") or error.code not in (500, 502, 503, 504):
+                raise
+            data = storage_copy(md, id, fs[0]["name"])
     if not cached and row.get("ia_format") == "OCR Search Text":
         data = unpack_search_text(row, data)
     verify_bytes(row, data)

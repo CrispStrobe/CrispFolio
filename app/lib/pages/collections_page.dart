@@ -11,6 +11,7 @@ import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
 import 'authors_page.dart';
+import 'medieval_sources_page.dart';
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
 Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workCount}) =>
@@ -107,6 +108,8 @@ typedef _Offer = (CatalogueEntry, String?, String?, String?);
 typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
+  List<MedievalReading> _scans = const [];
+  final _withFacsimiles = Expando<Corpus<CorpusText>>();
   late final Future<_Listed> _all = _load();
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
@@ -121,6 +124,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load() async {
+    if (widget.collection == null) _scans = await medievalReadings();
     final loaded = await Future.wait([
       for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
@@ -325,6 +329,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
         langCounts[code] = (langCounts[code] ?? 0) + 1;
       }
     }
+    if (_byAuthor && _collectionId == null) {
+      for (final scan in _scans) {
+        final code = scan.info.language;
+        langCounts[code] = (langCounts[code] ?? 0) + 1;
+      }
+    }
     final languages = langCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 
     final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
@@ -455,7 +465,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// Whether a text passes the filters for source, language and licence.
   bool _passes(CorpusText t) =>
-      (_collectionId == null || _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
+      (_collectionId == null ||
+          (t is! MedievalReading && _collectionId == (t.collection?.id ?? _catalogueFilterId))) &&
       (_language == null || t.language.split('-').first == _language) &&
       _matchesLicence(t.licence, _licence);
 
@@ -482,6 +493,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : {
             for (final e in catEntries)
               if (matches(e.info())) e.info().id,
+            for (final scan in _scans)
+              if (matches(scan.info) || scan.witness.matches(_query)) scan.id,
             for (final (_, works) in all)
               for (final w in worksWith(works, _query)) w.id,
           };
@@ -551,7 +564,16 @@ class _CollectionsPageState extends State<CollectionsPage> {
     if (widget.collection == null && _byAuthor) {
       return Later<Corpus<CorpusText>>(
         corpusFor(ShelfScope.of(context)),
-        (corpus) => _authors(context, corpus, all, catEntries),
+        (corpus) {
+          final combined = _scans.isEmpty
+              ? corpus
+              : (_withFacsimiles[corpus] ??= corpusOf([
+                  for (final author in corpus.authors)
+                    for (final work in author.works) ...work.variants,
+                  ..._scans,
+                ]));
+          return _authors(context, combined, all, catEntries);
+        },
         explain: explain,
       );
     }

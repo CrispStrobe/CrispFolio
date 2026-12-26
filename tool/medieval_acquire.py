@@ -68,6 +68,21 @@ def validate_registry(doc):
             raise ValueError(f'{ident}: source must be HTTPS')
         if entry['status'] != 'cleared':
             continue
+        if entry['provider'] == 'wroclaw':
+            # PDFs are checked by the document importer, never as IIIF canvases.
+            import mirror_medieval_texts as mirror
+            pdf, = json.loads(mirror.REGISTRY.read_bytes())['documents']
+            mirror.validate_path(pdf)
+            if (ident != 'wroclaw-if724' or entry['shelfmark'] != 'Wrocław I F 724'
+                    or entry.get('manifest') or not entry.get('credit') or not entry.get('checked')
+                    or entry.get('source') != mirror.PDF_RECORD
+                    or entry.get('rights_evidence') != mirror.PDF_RECORD
+                    or entry.get('image_rights') != pdf['rights_uri']
+                    or entry.get('pdf_url') != mirror.PDF_URL + '#page=166'
+                    or entry.get('pdf_sha256') != pdf['sha256']
+                    or entry.get('pdf_pages') != pdf['pages']):
+                raise ValueError('unreviewed Wrocław document')
+            continue
         if entry['provider'] not in HOSTS or not url_ok(entry['manifest'], HOSTS[entry['provider']]):
             raise ValueError(f'{ident}: unsupported manifest provider')
         if canonical(entry['image_rights']) not in LICENSES:
@@ -181,6 +196,8 @@ def write_atomic(path, data):
 def acquire(entry, out, number=0, start=1, pause=1.0):
     if entry['status'] != 'cleared':
         raise ValueError('not cleared: ' + entry['id'])
+    if entry['provider'] not in HOSTS:
+        raise ValueError('non-IIIF document: use mirror_medieval_texts.py')
     hosts = HOSTS[entry['provider']]
     raw = fetch(entry['manifest'], hosts, 16_000_000, 'application/json')
     manifest = json.loads(raw)
@@ -242,7 +259,7 @@ def main():
     known = {e['id'] for e in entries}
     if set(args.id) - known:
         parser.error('unknown witness id: ' + ', '.join(set(args.id) - known))
-    selected = [e for e in entries if e['id'] in args.id or not args.id and e['status'] == 'cleared']
+    selected = [e for e in entries if e['id'] in args.id or not args.id and e['status'] == 'cleared' and e['provider'] in HOSTS]
     failures = 0
     for entry in selected:
         try:

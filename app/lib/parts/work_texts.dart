@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../pages/medieval_sources_page.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'offers.dart';
@@ -57,14 +58,17 @@ class WorkTexts extends StatelessWidget {
                 child: Text(source, style: theme.labelMedium),
               ),
               for (final t in some)
-                OfferTile(
-                  t.entry,
-                  key: ValueKey(t.id),
-                  // Bibles have names, though.
-                  inWork: work.title == work.author ? null : work.shownTitle,
-                  onRead: onRead == null ? null : () => onRead!(t.id),
-                  onGet: onGet == null ? null : () => onGet!(t.id),
-                ),
+                if (t is MedievalReading)
+                  t.tile()
+                else
+                  OfferTile(
+                    t.entry,
+                    key: ValueKey(t.id),
+                    // Bibles have names, though.
+                    inWork: work.title == work.author ? null : work.shownTitle,
+                    onRead: onRead == null ? null : () => onRead!(t.id),
+                    onGet: onGet == null ? null : () => onGet!(t.id),
+                  ),
             ],
           ],
       ],
@@ -81,7 +85,8 @@ class WorkTexts extends StatelessWidget {
       for (final t in texts)
         if (t.collection?.id != same) t,
     ]) {
-      (sources[t.shownSource] ??= []).add(t);
+      final source = t is MedievalReading ? t.witness.shelfmark : t.shownSource;
+      (sources[source] ??= []).add(t);
     }
     return sources;
   }

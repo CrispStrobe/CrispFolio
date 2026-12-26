@@ -11,6 +11,24 @@ Finder heading(String title) =>
     find.descendant(of: find.byType(AppBar), matching: find.text(title));
 
 void main() {
+  testWidgets('an author search can reach a facsimile without a downloadable text', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Wrocław 724');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(WorkTile, 'Opus sermonum de tempore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Latin'), findsOneWidget);
+    expect(find.text('Wrocław I F 724'), findsOneWidget);
+    await tester.tap(find.text('Open facsimile'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('163ra'), findsWidgets);
+    expect(find.byType(OfferTile), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('author search drills into a work, language, source and variant', (tester) async {
     await show(tester, await shelfWith([]), desktop);
     await tester.tap(find.text('Browse by author and work'));
