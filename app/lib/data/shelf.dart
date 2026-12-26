@@ -239,7 +239,7 @@ class Shelf extends ChangeNotifier
     final byKey = <(String, String), Mark>{for (final m in marks) (m.text, m.ref): m};
     var added = 0, updated = 0;
     final touchedTexts = <String>{};
-    for (final incoming in backup.marks) {
+    for (final incoming in await _marksHere(backup.marks)) {
       final key = (incoming.text, incoming.ref);
       final existing = byKey[key];
       if (existing == null) {
@@ -297,6 +297,18 @@ class Shelf extends ChangeNotifier
       places: restoredPlaces,
       readings: await _importChoices(backup.choices),
     );
+  }
+
+  /// [marks] of several texts, at the places that their passages have in the texts here.
+  Future<List<Mark>> _marksHere(List<Mark> marks) async {
+    final byText = <String, List<Mark>>{};
+    for (final m in marks) {
+      (byText[m.text] ??= []).add(m);
+    }
+    return [
+      for (final MapEntry(key: id, value: list) in byText.entries)
+        ...has(id) ? marksIn(await open(id), list) : list,
+    ];
   }
 
   /// Adds the readings of [incoming] for words where none was chosen here, also
@@ -1593,6 +1605,7 @@ class Shelf extends ChangeNotifier
     final pack = Pack.open(bytes);
     final id = pack.info.id;
     if (await _outdates(pack)) await _dropPrepared(id);
+    final reading = await _readingPlace(id);
     // Whoever reads the text while it is written cannot know which one it gets.
     void count() => _versions[id] = (_versions[id] ?? 0) + 1;
     count();
@@ -1600,11 +1613,47 @@ class Shelf extends ChangeNotifier
     count();
     _forget(id);
     _keep(id, pack, bytes.length);
+    await _keepPlaces(pack, reading);
     final item = ShelfItem.of(pack);
     items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
     library.notify();
     notifyListeners();
+  }
+
+  /// The passage of [id] that was read last, as a mark, if it is still known.
+  Future<Mark?> _readingPlace(String id) async {
+    final ref = places[id];
+    if (ref == null || !has(id)) return null;
+    try {
+      final before = await openTransient(id);
+      return switch (before.find(ref)) {
+        [final passage, ...] when before.refs[passage] == ref => Mark.at(before, passage),
+        _ => null,
+      };
+    } catch (_) {
+      // A file that cannot be read is about to be replaced by one that can.
+      return null;
+    }
+  }
+
+  /// Lets marks and the place read last ([reading]) follow their passages into [pack], which may
+  /// number them in another way than the edition that was here.
+  Future<void> _keepPlaces(Pack pack, Mark? reading) async {
+    final id = pack.info.id;
+    if (reading != null) {
+      final now = marksIn(pack, [reading]).single.ref;
+      if (now != reading.ref && places[id] == reading.ref) {
+        places[id] = now;
+        await saveSettings(quiet: true);
+      }
+    }
+    final before = marks.where((m) => m.text == id).toList();
+    if (before.isEmpty) return;
+    final now = marksIn(pack, before);
+    if (identical(now, before)) return;
+    marks = [...marks.where((m) => m.text != id), ...now];
+    await _saveMarks();
   }
 
   Future<void> remove(String id) async {

@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/mark.dart';
+import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
@@ -116,5 +117,54 @@ void main() {
     expect(() => marksFromJson('{"marks":[{"text":"a"}]}'), throwsFormatException);
     expect(() => marksFromJson('{"places":{"a":123}}'), throwsFormatException);
     expect(() => marksFromJson('{"choices":{"a":[["1","b"]]}}'), throwsFormatException);
+  });
+
+  test('marks and the reading place follow passages that get another number', () async {
+    ImportResult edition(Map<String, String> verses) => importMacula([
+      head,
+      for (final MapEntry(:key, :value) in verses.entries)
+        'JHN $key!1\t$value\t.\t$value\t\tN-NSM\tword',
+    ], info('gnt', 'grc', 'bible'));
+
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([
+      edition({'1:1': 'ἀρχή', '1:2': 'λόγος', '1:3': 'φῶς', '1:4': 'ζωή', '1:5': 'ζωή'}),
+    ], storage: storage);
+    final before = await shelf.open('gnt');
+    for (var i = 0; i < 4; i++) {
+      await shelf.setMark(Mark.at(before, i, 'Note $i'));
+    }
+    shelf.places['gnt'] = 'JHN.1.3';
+
+    // A chapter begins before the third verse, and a passage is no longer to be told apart.
+    await shelf.add(
+      edition({
+        '1:1': 'ἀρχή',
+        '1:2': 'σκοτία',
+        '1:3': 'λόγος',
+        '2:1': 'φῶς',
+        '2:2': 'ζωή',
+        '2:3': 'ζωή',
+      }).pack.build(),
+    );
+    List<String> marks(Shelf s) => [for (final m in s.marks) '${m.ref} ${m.note}'];
+    const now = ['JHN.1.1 Note 0', 'JHN.1.3 Note 1', 'JHN.2.1 Note 2', 'JHN.1.4 Note 3'];
+    expect(marks(shelf), now);
+    expect(shelf.places['gnt'], 'JHN.2.1');
+
+    // It is kept, and the same text again changes nothing.
+    final again = await shelfWith([], storage: storage);
+    expect(marks(again), now);
+    expect(again.places['gnt'], 'JHN.2.1');
+    await again.add(await again.open('gnt').then((_) => storage.read('gnt.folio')).then((b) => b!));
+    expect(marks(again), now);
+
+    // A backup of before finds its places, too.
+    await again.importMarksBackup((
+      marks: [Mark.at(before, 1, 'Earlier'), Mark.at(before, 2, 'Note 2')],
+      places: const {},
+      choices: const {},
+    ));
+    expect(marks(again), ['JHN.1.1 Note 0', 'JHN.1.3 Note 1\n\nEarlier', ...now.skip(2)]);
   });
 }
