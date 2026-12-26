@@ -2,6 +2,18 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Aktualisieren Sie marks-older-hebrew-rules, um die Mischna-Lesarten nach Kaufmann zu verwenden.',
+  'Install marks-older-hebrew-rules for Kaufmann readings.':
+      'Installieren Sie marks-older-hebrew-rules für die Lesarten nach Kaufmann.',
+  'No Lane headwords': 'Keine Stichwörter bei Lane gefunden',
+  'No OpenITI root articles': 'Keine Wurzelartikel in OpenITI gefunden',
+  'Empty Arabic ChainBank': 'Die arabische ChainBank ist leer',
+  'Unknown Arabic ChainBank columns': 'Unbekannte Spalten in der arabischen ChainBank',
+  'No Arabic WordNet lemmas': 'Keine Lemmata im arabischen WordNet',
+  'No Arabic verb patterns': 'Keine arabischen Verbstämme gefunden',
+  'The Arabic readings could not be downloaded':
+      'Die arabischen Lesarten konnten nicht heruntergeladen werden',
+  'The readings belong to a different edition': 'Die Lesarten gehören zu einer anderen Ausgabe',
   'Unexpected OCR layout for Albert (1651)': 'Unerwartete OCR-Struktur bei Albert (1651)',
   'Medieval historical prints': 'Historische Drucke mittelalterlicher Werke',
   'OCR of early editions, sermons and Sentences commentaries':
