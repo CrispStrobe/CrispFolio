@@ -573,6 +573,9 @@ class _AidTile extends StatelessWidget {
       ),
       _ => (name, null, null),
     };
+    final gain = aid.kind == AidKind.points && !here
+        ? marksGain(pack.info, aid.id, (id) => shelf.has(id) || shelf.installedModels.contains(id))
+        : null;
     // Models and further texts for the points add nothing by themselves.
     final helps = aid.kind == AidKind.points && (model != null || aid.more);
     final done = action == null && (here || act == null && _isAddition && !helps);
@@ -618,6 +621,14 @@ class _AidTile extends StatelessWidget {
                             tr('Kaufmann Mishnah readings'),
                           ),
                     child: Text(tr('Kaufmann Mishnah readings')),
+                  ),
+                if (gain != null)
+                  Text(
+                    tr('In a test, {0} of 100 words were right with it, {1} without', [
+                      '${gain.withIt}',
+                      '${gain.without}',
+                    ]),
+                    style: theme.bodySmall,
                   ),
                 if (!done && !marked)
                   Text(

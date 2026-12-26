@@ -181,6 +181,8 @@ const german = {
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
   'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Learn the points from this text, too: {0}': 'Die Vokalzeichen auch aus diesem Text lernen: {0}',
+  'In a test, {0} of 100 words were right with it, {1} without':
+      'In einem Test waren damit {0} von 100 Wörtern richtig, ohne {1}',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':

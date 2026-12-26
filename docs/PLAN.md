@@ -32,9 +32,10 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-26**: the model for rabbinic Hebrew trained on Sifrei Devarim as well, whose points
-  Sefaria ascribes to Dan Be'eri and gives under CC0. Compare on Rashi and the Jerusalem Talmud.
-- **FD-27**: say in the app how much a further text or model gains, instead of its size alone.
+- **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
+  limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
+- **FD-29**: open rules and model once for a whole text, not for each 10,000 letters, and ask both
+  at the same time where that does not need more workers in a browser.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
