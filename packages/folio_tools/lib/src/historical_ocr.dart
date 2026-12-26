@@ -199,22 +199,58 @@ class HistoricalOcrResult {
   }
 }
 
+final _wordSplit = RegExp(r'\p{L}[⸗=¬-]$', unicode: true);
+final _letterStart = RegExp(r'^\p{L}', unicode: true);
+final _upperStart = RegExp(r'^\p{Lu}', unicode: true);
+final _elision = RegExp(r'^(?:und|oder|bzw|bis)(?![\p{L}\p{N}_])', unicode: true);
+final _spacing = RegExp(r'\s+');
+
+bool _joinSplit(String left, String right) =>
+    _wordSplit.hasMatch(left) && _letterStart.hasMatch(right) && !_elision.hasMatch(right);
+
 String _readingLines(List<String> lines) {
-  var joined = '';
+  final parts = <String>[];
   for (final raw in lines) {
-    final line = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final line = raw.replaceAll(_spacing, ' ').trim();
     if (line.isEmpty) continue;
-    if (joined.isEmpty) {
-      joined = line;
-      continue;
+    if (parts.isNotEmpty && _joinSplit(parts.last, line)) {
+      final left = parts.removeLast();
+      parts.add(left.substring(0, left.length - 1));
+      if (_upperStart.hasMatch(line)) parts.add('-');
+    } else if (parts.isNotEmpty) {
+      parts.add(' ');
     }
-    if (RegExp(r'[⸗=¬-]\s*$').hasMatch(joined)) {
-      joined = '${joined.replaceFirst(RegExp(r'[⸗=¬-]\s*$'), '')}$line';
-    } else {
-      joined = '$joined $line';
-    }
+    parts.add(line);
   }
-  return joined.replaceAll('ſ', 's').trim();
+  return parts.join().replaceAll('ſ', 's');
+}
+
+/// Bridge only explicit paragraph splits on consecutive printed pages.
+String historicalReading(Iterable<HistoricalOcrPage> pages) {
+  final groups = <List<String>>[];
+  int? previous;
+  String? lastType;
+  for (final page in pages) {
+    final number = int.tryParse(page.printedPage ?? '');
+    for (final (i, block) in page.blocks.indexed) {
+      final lines = block.fullLines;
+      if (i == 0 &&
+          previous != null &&
+          number == previous + 1 &&
+          lastType == 'paragraph' &&
+          block.type == 'paragraph' &&
+          groups.last.isNotEmpty &&
+          lines.isNotEmpty &&
+          _joinSplit(groups.last.last, lines.first)) {
+        groups.last.addAll(lines);
+      } else {
+        groups.add([...lines]);
+      }
+      lastType = block.type;
+    }
+    previous = page.blocks.isEmpty ? null : number;
+  }
+  return groups.map(_readingLines).join('\n\n');
 }
 
 Map<String, Object?>? _asMap(Object? value) {
