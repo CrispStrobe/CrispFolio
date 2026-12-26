@@ -38,6 +38,7 @@ import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
+import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
@@ -124,6 +125,9 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria-classics':
       await sefaria_classics.loadLibrary();
       return sefaria_classics.rows;
+    case 'sefaria-vocalized':
+      await sefaria_vocalized.loadLibrary();
+      return sefaria_vocalized.rows;
     case 'midrash':
       await midrash.loadLibrary();
       return midrash.rows;

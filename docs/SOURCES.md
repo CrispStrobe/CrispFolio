@@ -8,7 +8,7 @@ Checked in December 2026 against the publishers' own statements.
 |---|---|---|---|
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
-| `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | Public domain | Pointed throughout, 63 tractates. The letters that count the sentences are left out, the references to the Bible in brackets are kept |
+| `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | The catalogue lists public domain. The current exports label 61 tractates that way. | The 63-tractate download also requests Ta’anit and Pirkei Avot. Their Sefaria versions report `unknown` as of 26 December 2026. Keep these out of new mirrors pending clarification. |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
@@ -80,6 +80,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
+| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b3ffc6b231f8e45ffa76aad355eb4eca93e728fe) | 13 works | Seven CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
 | `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
 | `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 | `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
@@ -263,6 +264,33 @@ creator death-year table; Sefaria works use its per-version registry and each JS
 `license` field (17 registry hashes differed because Sefaria regenerated JSON; licences checked).
 Tests of the crisp-diacritics fonts on these corpora and the problems found are recorded in
 `CrispStrobe/crisp-diacritics/PLAN.md`.
+
+### Pointed Hebrew from Sefaria
+
+The **sefaria-vocalized** collection keeps the vowel points of the supplied editions. Bahya ibn
+Paquda’s *Duties of the Heart* is Judah ibn Tibbon’s Hebrew translation. The translator of
+Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon. The collection also includes *Sefer HaChinukh*, *Sha’arei Teshuvah*, *Mesillat Yesharim*, *Pirkei DeRabbi
+Eliezer* and *Sifrei Devarim*. Sefaria credits Louis Finkelstein’s edition and Dan Beeri’s 2026
+punctuation for *Sifrei Devarim*. The pointing may contain errors.
+
+Solomon ibn Gabirol’s *Azharot* and *Keter Malkhut*, Saadia Gaon’s *Sefer Hamitzvot*,
+*Bnei Machshava Tova*, *Mei HaShiloach*, the Warsaw 1885 Hebrew *Wisdom of Solomon*
+and the *Pesach Haggadah* extend the selection to poetry, Hasidic writing, the Apocrypha
+and liturgy. Some Haggadah passages are in Aramaic and some rubrics lack points.
+
+The [Sefaria export index](https://github.com/Sefaria/Sefaria-Export/blob/b271cadec2cb978599a7742a7626eefc37a41cfa/books.json)
+identifies each version by name and URL. We checked the licence in each Hebrew JSON against
+the corresponding versions API on 26 December 2026. The current *Sha’arei Teshuvah* file and
+API both give CC0, resolving a discrepancy in the older registry. *Pirkei DeRabbi Eliezer* is
+labelled public domain. The download checks each file against its SHA-256 digest before
+importing. A new mirror revision can be pinned independently of the unpointed collections.
+
+To stage the original JSONs before running the full catalog builder, run
+`python3 tool/mirror_sefaria_vocalized.py --download --check-versions`. To verify a local
+snapshot without network access, run the command without flags. The files are staged
+under `build/hf-crispfolio-sources`. This step does not publish them. Changes to source
+bytes or rights require a new review. Regenerate the app index with
+`python3 -I tool/generate_works.py . sefaria-vocalized` after updating the snapshot.
 
 ### Hadith (unvocalized Arabic)
 
