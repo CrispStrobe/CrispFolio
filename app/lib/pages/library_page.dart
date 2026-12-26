@@ -379,6 +379,23 @@ class _TextMenu extends StatelessWidget {
     }
   }
 
+  Future<void> _writeOut(BuildContext context) async {
+    final shelf = ShelfScope.of(context), notices = shelf.notices;
+    try {
+      final words = await notices.during(
+        tr('Writing out the abbreviations in {0}', [info.shownTitle]),
+        shelf.writeOut(info.id),
+      );
+      notices.say(
+        tr('{0} words written out. “Edition text” in the reader shows them or the print.', [
+          grouped(words),
+        ]),
+      );
+    } catch (e) {
+      notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
     tooltip: tr('More about {0}', [info.shownTitle]),
@@ -397,6 +414,8 @@ class _TextMenu extends StatelessWidget {
         PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
       if (item != null && ShelfScope.of(context).canCorrect(item!))
         PopupMenuItem(value: () => _correct(context), child: Text(tr('Correct misread words'))),
+      if (item != null && ShelfScope.of(context).canWriteOut(item!))
+        PopupMenuItem(value: () => _writeOut(context), child: Text(tr('Write out abbreviations'))),
       if (item != null)
         PopupMenuItem(
           value: () =>

@@ -129,22 +129,55 @@ class MedievalWitness {
   String? archivedScan(int index) {
     const root =
         'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-        '66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/digitizations';
+        '30aedc87a1a93151c916f4cce892c5ab1ce2ef5f/digitizations';
     if (clearedPdf && index == 0) return '$root/wroclaw/if724/document.pdf#page=166';
-    const totals = {'bsb00140532': 400, 'bsb00106067': 433, 'bsb00083909': 217};
+    // Bind scan numbers to the exact reviewed manifest, even when a
+    // replacement has the same number of canvases.
+    const snapshots = {
+      'bsb00106067': (433, '4600207f4333245dc77836e0aa46b9cb310094f23ce0ce1a545d34d8d96844e1'),
+      'bsb00083909': (217, '6f83f08178a6967928c858d08b1d9df472c586a70dcbc38070b8e3825210b4cd'),
+      'bsb00140532': (400, 'c59f176b4da58bae894a7d465f15e501a73e80b706aaf0d3ab457ddfcd5b8fd2'),
+      'ald-fragment': (3, 'b081bdca9cb7b82380455fa35b021a19e4b6287f0270140d8098fa43d8cf44f3'),
+      'f-u0ji': (2, 'cb012f659579d4b0da528a9c45e39c81caa07a15ba2168a31cf500179ab6d14e'),
+      'f-jdwh': (4, '43d654faee926ced2f06a43f22bdbf32b73ed2a2ae0b1cca147521cbf409ad0f'),
+      'f-boxn': (5, '9595a2cffa0f3787dd1bd1d4941e0d48629752412a48b0b7e0b2ee9f985ab313'),
+      'f-ylvg': (2, '22031802570bd6964b0b0ccb7ce4b3f3fbc634259d56429562b303e92a06885e'),
+      'f-4gqc': (2, '0191684176ed8d6dd82f7c3033e4046299f8fd254aca6fcfd7c74ffdc02b219d'),
+      'f-fdre': (2, '75cd0c2e60d86d7e7459c676bef29fefecc3cf8ed5e4f3f88e7aa85c71ca82b2'),
+      'f-7odh': (4, '7ae57a8cfa4d22e727ef679bbfdf1a3259383b420a26cd3eb3ca79d231c8e9d3'),
+      'f-r4bb': (2, '2783188c86ace7d99d2b750169d59e84a92dbf08f36cc049b9537c82d92325b5'),
+      'bsb00126898': (294, '11df8a699492c796626426015e7241d8c5c5c99652cac5d53ef3a650bc6e46de'),
+    };
     final id = value('id');
-    if (!clearedIiif ||
-        value('provider') != 'mdz' ||
-        rights != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
-        totals[id] != count ||
+    final snapshot = snapshots[id];
+    if (snapshot == null ||
+        !clearedIiif ||
         index < 0 ||
         index >= count ||
-        value('manifest') !=
-            'https://api.digitale-sammlungen.de/iiif/presentation/v2/$id/manifest') {
+        snapshot != (count, value('manifest_sha256'))) {
       return null;
     }
+    const pd = 'https://creativecommons.org/publicdomain/mark/1.0/';
+    const by = 'https://creativecommons.org/licenses/by/4.0/';
+    if (rights != (id == 'f-boxn' ? by : pd)) return null;
     final scan = (index + 1).toString().padLeft(5, '0');
-    return '$root/mdz/$id/$scan.jpg';
+    if (id.startsWith('bsb')) {
+      if (value('provider') != 'mdz' ||
+          value('manifest') !=
+              'https://api.digitale-sammlungen.de/iiif/presentation/v2/$id/manifest') {
+        return null;
+      }
+      return '$root/mdz/$id/$scan.jpg';
+    }
+    final folder = id == 'ald-fragment' ? 'f-7nce' : id;
+    final fragment = 'F${folder.substring(1)}';
+    if (value('provider') != 'fragmentarium' ||
+        value('manifest') != 'https://fragmentarium.ms/metadata/iiif/$fragment/manifest.json' ||
+        source != 'https://fragmentarium.ms/overview/$fragment' ||
+        (id == 'f-boxn' && credit != 'Fragmentarium; Toruń Ob.6.II.4682')) {
+      return null;
+    }
+    return '$root/fragmentarium/$folder/$scan.jpg';
   }
 
   bool matches(String query) {

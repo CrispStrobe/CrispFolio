@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
+  cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
+  proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
+  if there are Latin texts to learn from. The packs offered for download were made before the joining.
 - **DID-05**. Preserve the exact position of a manual Greek or Latin
   pause through JSON and pack updates. The reader now distinguishes
   the two possible breaks within a dactyl in its quantity display.
@@ -12,12 +16,12 @@ Completed plan items and lanes, newest first.
   `cōtractū` as `contractum` by what other Latin texts have between the same words, beside what is
   printed. Of the words with a sign in the Cusanus of 1514 that can be compared with the proofread text, 92 to
   95 % are written out, and 95 to 96 % of these are right ([DESIGN.md](DESIGN.md)). A search now also finds the words
-  of an edition layer, whatever is printed. The pack offered for download is still the earlier one.
+  of an edition layer, whatever is printed. The Cusanus is offered as a new pack made so.
 - **Patrologia Latina column by column** (LAT-1, the program): the scans are read by the place of each word, so
   the two columns no longer run into each other and heads of pages are gone from the text. Misread
   column numbers are put right by their sequence, and “PL 199, 823” leads to its column, in a typed edition if
   one is installed that has it. Measured on five volumes in [DESIGN.md](DESIGN.md). Correcting misread words
-  now keeps notes and marks. The packs offered for download are still the earlier ones.
+  now keeps notes and marks. All 221 volumes are offered as new packs made so.
 - **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
   can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
   Kaufmann Mishnah readings beside the installed Hebrew rules or use
@@ -357,6 +361,12 @@ Completed plan items and lanes, newest first.
   trained on the Bible, the Mishnah, Rashi and the Jerusalem Talmud. Beside the rules it reads the words
   that it is sure of. Two tractates of the Jerusalem Talmud (60,504 words) gain 75.8 → 79.3 % of the words,
   Rashi 82.9 → 84.0 %, six tractates of the Mishnah 86.4 → 86.9 %. A text that was marked by the rules alone can be marked again.
+- **FD-25, texts of another tradition**: a model that is sure enough overrules texts that are sure only
+  because they spell like the Mishnah of Kaufmann. The two tractates gain 79.3 → 80.3 %, Rashi on Leviticus 82.9 → 83.8 %.
+- **FD-23, prose to learn from**: the app offers Sefer HaChinukh beside the Mishnah for later Hebrew, and
+  points a text again that was pointed before it came. Rashi on Leviticus gains 83.4 → 85.4 %.
+- **Models for points can be downloaded again** from the list of what helps with reading. It showed those that
+  were missing as installed.
 - **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
   In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a

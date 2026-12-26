@@ -122,6 +122,10 @@ const german = {
   '{0} words corrected. The corrected text stands beside the old one.':
       '{0} Wörter berichtigt. Der berichtigte Text steht neben dem alten.',
   'Correct misread words': 'Falsch gelesene Wörter berichtigen',
+  'Writing out the abbreviations in {0}': 'Abkürzungen in {0} werden aufgelöst',
+  '{0} words written out. “Edition text” in the reader shows them or the print.':
+      '{0} Wörter ausgeschrieben. „Editionstext“ im Leser zeigt sie oder den Druck.',
+  'Write out abbreviations': 'Abkürzungen auflösen',
   'Finding the dictionary forms of {0}': 'Grundformen werden gesucht: {0}',
   '{0} can now be searched by dictionary form': '{0} lässt sich jetzt nach Grundformen durchsuchen',
   'More about {0}': 'Mehr zu {0}',
@@ -181,6 +185,7 @@ const german = {
   'Points and accents were added to this text by a program':
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
   'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
+  'Learn the points from this text, too: {0}': 'Die Vokalzeichen auch aus diesem Text lernen: {0}',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':

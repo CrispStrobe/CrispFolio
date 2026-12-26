@@ -94,6 +94,29 @@ void main() {
     expect(shelf.canCorrect(shelf.items.last), isFalse);
     expect((await shelf.open('scan')).passageText(0), contains('spracli'));
   });
+  testWidgets('abbreviations of an old print are written out', (tester) async {
+    PackInfo of(String id) => info(id, 'la', 'plain');
+    const said = 'nam universum est contractum maximum et non reperitur alibi ';
+    final shelf = await shelfWith([
+      importPlain(said * 12000, of('clean')),
+      importPlain('vniuersũ est cõtractũ et non reperitur alibi quia est in deo. ' * 30, of('old')),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.byTooltip('More about Title of clean'));
+    await tester.pumpAndSettle();
+    expect(find.text('Write out abbreviations'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More about Title of old'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Write out abbreviations'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('60 words written out'), findsWidgets);
+    final made = await shelf.open('old');
+    expect(made.passageText(0), startsWith('vniuersũ est cõtractũ'));
+    expect(made.layer(editionLayer)!.value(2), 'contractum');
+    expect(shelf.items.any(shelf.canWriteOut), isFalse);
+  });
   testWidgets('words are counted', (tester) async {
     final text = [
       for (var i = 0; i < 30; i++) 'pax et lux',

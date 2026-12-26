@@ -843,7 +843,7 @@
       "provider": "mdz",
       "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest",
       "credit": "Bayerische Staatsbibliothek",
-      "note": "14th century. The BSB short record gives no author. Edition status requires an incipit comparison.",
+      "note": "Anonymous Dominican, Regensburg, mid-to-late 14th century. Scan 92 opens a question on creation and annihilation. Scan 93 cites Berthold of Moosburg. Edition coverage unknown.",
       "editorial_status": "unknown",
       "status": "cleared",
       "checked": "2026-12-26",
@@ -856,14 +856,22 @@
           "title": "Quaestiones in IV libros sententiarum",
           "language": "la",
           "scan": 4,
-          "scope": "Clm 26897 · s. XIV"
+          "scope": "Regensburg · s. XIV · 42va cites Berthold of Moosburg"
         }
       ],
       "opening_scan": 4,
       "landmarks": {
-        "4": "Quaestio · de visione divinae essentiae"
+        "4": "Quaestio · de visione divinae essentiae",
+        "92": "42rb · De creatione et annihilatione",
+        "93": "42va · Berthold of Moosburg · Expositio 8D",
+        "289": "Christologia · col. b"
       },
-      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest"
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest",
+      "relation": {
+        "target": "Nicholas of Cusa",
+        "note": "Shared reference to Berthold’s Expositio. Compare Apologia doctae ignorantiae. No evidence that Cusa read this manuscript.",
+        "evidence": "https://brill.com/display/book/9789004465480/BP000011.pdf#page=3"
+      }
     }
   ]
 }
