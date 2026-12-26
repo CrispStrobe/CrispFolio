@@ -94,7 +94,7 @@ ImportResult importMigne(
     for (final l in levels)
       if (l.startsWith('!heads '))
         RegExp(
-          '^(?=(?:${l.substring(7)})(?![\\p{L}])[^\\p{Ll}\\n]*\$)',
+          '^:*(?=(?:${l.substring(7)})(?![\\p{L}])[^\\p{Ll}\\n]*\$)',
           multiLine: true,
           unicode: true,
         ),
@@ -879,11 +879,19 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
   final title = _title.firstMatch(text)?[1]!.trim() ?? '';
   for (var before = ''; before != text;) {
     before = text;
-    text = text.replaceAll(RegExp(r'\{\{[^{}]*\}\}'), '');
+    text = text.replaceAll(RegExp(r'\{\{(?:[^{}]|\{(?!\{)|\}(?!\}))*\}\}'), '');
   }
   if (!titled && title.isNotEmpty) {
     text = text.replaceFirst(RegExp('^${RegExp.escape(title)}\\s*\\n', multiLine: true), '');
   }
+  // The note on the file may stand in one line with the first heading.
+  text = text.replaceAll(
+    RegExp(
+      r'^[^\n]*Corpus Corporum project[^\n]* orthography latin +(?=[A-Z]{5})',
+      multiLine: true,
+    ),
+    '',
+  );
   // The title once more, before and after a line that names the edition.
   text = text.replaceFirstMapped(
     RegExp(
@@ -903,7 +911,10 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
   return text
       .replaceAll(RegExp(r'\[\[Categoria:[^\]]*\]\]', caseSensitive: false), '')
       .replaceAll(_added, '')
-      .replaceAll('(no apparatus)', '')
+      // At the end of a page often cut off: `(no app`.
+      .replaceAll(RegExp(r'\(no ap(?:paratus\)|[a-z]*\s*$)'), '')
+      // A column of Migne named with its volume: `(PL 74 0015A)`.
+      .replaceAllMapped(RegExp(r'\(PL \d{1,3} (\d{4}[A-D]?)\)'), (m) => '(${m[1]})')
       .replaceAll(RegExp(r'\[https?:[^\]\n]*\]'), '')
       .replaceAllMapped(RegExp(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]'), (m) => m[1]!)
       .replaceAll(RegExp(r'</?[A-Za-z][^<>]*>'), '')

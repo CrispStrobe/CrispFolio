@@ -248,4 +248,59 @@ migne-carolingian.hericus-vita-germani	la	165	Hericus Antissiodorensis	Vita S. G
 migne-carolingian.ruotgerus-vita-brunonis	la	95	Ruotgerus Coloniensis	Vita S. Brunonis	Migne, Patrologia Latina 134	¶;230861
 migne-carolingian.joannes-hymmonides-vita-gregorii	la	512	Johannes Hymmonides	Vita S. Gregorii Magni	Migne, Patrologia Latina 75	LIBER,#,¶,!skip ARGUMENTUM>1.;223985
 migne-carolingian.joannes-italus-vita-odonis	la	139	Joannes Italus	Vita S. Odonis	Migne, Patrologia Latina 133	LIBER,¶;230878
+migne-carolingian.monachus-sangallensis-gesta-karoli	la	133	Notkerus Balbulus	De gestis B. Caroli Magni (Monachus Sangallensis)	Migne, Patrologia Latina 98	LIBER,CAPUT,¶,!skip CANISIUS LECTORI>SANGALLENSIS MONACHI;256450
+migne-carolingian.libri-carolini	la	722	Theodulfus Aurelianensis	Libri Carolini (De imaginibus)	Migne, Patrologia Latina 98	LIBER,CAPUT,¶;228063
+migne-carolingian.carolus-magnus-epistolae	la	104	Carolus Magnus	Epistolae	Migne, Patrologia Latina 98	EPISTOLA,¶;256260
+migne-carolingian.astronomus-vita-ludovici	la	151	Astronomus	Vita Ludovici Pii	Migne, Patrologia Latina 104	¶;181857
+migne-carolingian.annales-laurissenses-et-einhardi	la	234	Einhardus	Annales Laurissenses et Einhardi	Migne, Patrologia Latina 104	=,¶,!heads DCC[A-Z]*;228970
+migne-carolingian.poeta-saxo-annales	la	126	Poeta Saxo	Annales de gestis Caroli Magni	Migne, Patrologia Latina 99	=,/,!skip ''Unicum>Vita Caroli;258330
+migne-carolingian.paulinus-aquileiensis-contra-felicem	la	266	Paulinus Aquileiensis	Contra Felicem Urgellitanum	Migne, Patrologia Latina 99	LIBER,CAPUT,¶;228093
+migne-carolingian.paulinus-aquileiensis-exhortatio	la	114	Paulinus Aquileiensis	Liber exhortationis	Migne, Patrologia Latina 99	CAPUT|CAP,¶;228079
+migne-carolingian.alcuinus-carmina	la	264	Alcuinus	Carmina	Migne, Patrologia Latina 101	=,/;264646
+migne-carolingian.alcuinus-grammatica	la	145	Alcuinus	Grammatica	Migne, Patrologia Latina 101	¶,!skip 265 MONITUM>DISCIPULI. MAGISTER;228163
+migne-carolingian.alcuinus-orthographia	la	49	Alcuinus	De orthographia	Migne, Patrologia Latina 101	¶,!skip 301 MONITUM>LITTERA A;267491
+migne-carolingian.alcuinus-de-divinis-officiis	la	319	Pseudo-Alcuinus	De divinis officiis	Migne, Patrologia Latina 101	CAPUT,¶,!skip 461 MONITUM>CAPUT PRIMUM,+CAPUT XVI:In hac sacra festivitate diversa gesta sunt;228175
+migne-carolingian.alcuinus-confessio-fidei	la	204	Pseudo-Alcuinus	Confessio fidei	Migne, Patrologia Latina 101	PARS,%,¶;228171
+migne-carolingian.ardo-vita-benedicti-anianensis	la	82	Ardo	Vita S. Benedicti Anianensis	Migne, Patrologia Latina 103	#;228208
+migne-carolingian.claudius-in-galatas	la	203	Claudius Taurinensis	Enarratio in Epistolam ad Galatas	Migne, Patrologia Latina 104	CAPUT,¶,+CAPUT IV:Dico autem quanto tempore haeres parvulus est nihil,+CAPUT V:State et nolite iterum jugo servitutis contineri Quando;178189
+migne-carolingian.claudius-in-libros-regum	la	487	Claudius Taurinensis	Quaestiones XXX super libros Regum	Migne, Patrologia Latina 104	LIBER,¶,+LIBER I:Compellit et constringit me frater;188504
+migne-carolingian.candidus-de-passione	la	132	Candidus Fuldensis	Opusculum de passione Domini	Migne, Patrologia Latina 106	=,¶;252246
+migne-carolingian.eigil-vita-sturmii	la	49	Eigil Fuldensis	Vita S. Sturmii	Migne, Patrologia Latina 105	#;196403
+migne-carolingian.dhuoda-liber-manualis	la	23	Dhuoda	Liber manualis	Migne, Patrologia Latina 106	=,%,¶;267490
+migne-carolingian.rudolfus-vita-rabani	la	68	Rudolfus Fuldensis	Vita Rabani Mauri	Migne, Patrologia Latina 107	#,!skip OBSERVATIONES PRAEVIAE>PRAEFATIO AUCTORIS;256412
+migne-carolingian.rabanus-carmina	la	100	Rabanus Maurus	Carmina de diversis	Migne, Patrologia Latina 112	=,/;256977
+migne-carolingian.eulogius-memoriale-sanctorum	la	226	Eulogius Cordubensis	Memorialis sanctorum	Migne, Patrologia Latina 115	LIBER,CAPUT,#,¶;205534
+migne-carolingian.eulogius-documentum-martyriale	la	42	Eulogius Cordubensis	Documentum martyriale	Migne, Patrologia Latina 115	#,¶;210319
+migne-carolingian.eulogius-apologeticus	la	49	Eulogius Cordubensis	Liber apologeticus martyrum	Migne, Patrologia Latina 115	#,¶;205719
+migne-carolingian.alvarus-vita-eulogii	la	39	Paulus Alvarus Cordubensis	Vita S. Eulogii	Migne, Patrologia Latina 115	CAPUT,¶;256441
+migne-carolingian.alvarus-epistolae	la	271	Paulus Alvarus Cordubensis	Epistolae	Migne, Patrologia Latina 121	%,#,¶;256311
+migne-carolingian.alvarus-indiculus-luminosus	la	112	Paulus Alvarus Cordubensis	Indiculus luminosus	Migne, Patrologia Latina 121	#,¶;206250
+migne-carolingian.alvarus-confessio	la	38	Paulus Alvarus Cordubensis	Confessio	Migne, Patrologia Latina 121	¶;206251
+migne-carolingian.aeneas-adversus-graecos	la	213	Aeneas Parisiensis	Liber adversus Graecos	Migne, Patrologia Latina 121	CAPUT|CAP,¶,+CAP L:Item S Augustinus in libro Expositionis fidei ad Petrum Sicut ergo nec Filius posterior,+CAP C:Innocentius papa in Decretalibus De incontinentia sacerdotum vel levitarum cap 21 ad Exuperium,!skip IN OPUS SUBSEQUENS>PRAEFATIO AUCTORIS;206299
+migne-carolingian.gotteschalcus-confessio-prolixior	la	46	Gotteschalcus Orbacensis	Confessio prolixior	Migne, Patrologia Latina 121	¶;206202
+migne-carolingian.milo-vita-amandi	la	98	Milo S. Amandi	Vita S. Amandi	Migne, Patrologia Latina 121	LIBER,=#,/;260155
+migne-carolingian.ado-chronicon	la	331	Ado Viennensis	Chronicon	Migne, Patrologia Latina 123	AETAS,¶;229003
+migne-carolingian.usuardus-martyrologium	la	202	Usuardus Sangermanensis	Martyrologium	Migne, Patrologia Latina 123	=,¶,!heads MENSIS|PROLOGUS,!skip PROLOGUS AD CAROLUM>Martyrologium 1 (Usu;226056|226057
+migne-carolingian.adrevaldus-miracula-benedicti	la	97	Adrevaldus Floriacensis	Miracula S. Benedicti	Migne, Patrologia Latina 124	CAPUT|CAP,¶;261064
+migne-carolingian.hericus-miracula-germani	la	163	Hericus Antissiodorensis	Miracula S. Germani	Migne, Patrologia Latina 124	LIBER,CAPUT,¶;261063
+migne-carolingian.auxilius-de-ordinationibus	la	55	Auxilius Francus	De ordinationibus a Formoso papa factis	Migne, Patrologia Latina 129	CAPUT|CAP,¶,!skip PRAEFATIO JOANNIS MORINI>AUXILIUS DE ORDINATIONIBUS;228450
+migne-carolingian.auxilius-infensor	la	79	Auxilius Francus	Infensor et defensor	Migne, Patrologia Latina 129	CAPUT|CAP,¶;228448
+migne-carolingian.chronicon-albeldense	la	53	Dulcidius Salmanticensis	Chronicon Albeldense	Migne, Patrologia Latina 129	%,¶,!skip MONITUM>PRAELUDIA CHRONICI;228987
+migne-carolingian.hucbaldus-scholia-enchiriadis	la	88	Hucbaldus S. Amandi	Scholia enchiriadis	Migne, Patrologia Latina 132	¶,!speakers;228681
+migne-carolingian.gerardus-vita-udalrici	la	170	Gerardus Augustanus	Vita S. Udalrici	Migne, Patrologia Latina 135	%,¶;230885
+migne-carolingian.gezo-de-corpore	la	104	Gezo Dertonensis	De corpore et sanguine Christi	Migne, Patrologia Latina 137	CAPUT|CAP,¶,!skip IN SEQUENTEM LIBRUM>GEZONIS LIBER;228841
+migne-carolingian.folcuinus-gesta-abbatum	la	86	Folcuinus Laubiensis	De gestis abbatum Laubiensium	Migne, Patrologia Latina 137	#,¶,!skip MONITUM>GESTA ABBATUM LAUBIENSIUM;228846
+migne-carolingian.syrus-vita-maioli	la	93	Syrus Cluniacensis	Vita S. Maioli	Migne, Patrologia Latina 137	LIBER,%,¶;230877
+migne-carolingian.canaparius-vita-adalberti	la	80	Iohannes Canaparius	Vita S. Adalberti	Migne, Patrologia Latina 137	#,¶,!skip MONITUM>INCIPIT PASSIO;256439
+migne-carolingian.joannes-translatio-glodesindis	la	60	Iohannes Sancti Arnulfi	Historia translationis S. Glodesindis	Migne, Patrologia Latina 137	#,¶,!from * MONITUM. Tres leguntur;256440
+migne-carolingian.hrotsvitha-gesta-gangolfi	la	27	Hrotsvitha Gandeshemensis	Passio S. Gangolfi	Migne, Patrologia Latina 137	=,/;257662
+migne-carolingian.hrotsvitha-theophilus	la	21	Hrotsvitha Gandeshemensis	Lapsus et conversio Theophili vicedomini	Migne, Patrologia Latina 137	=,/;257661
+migne-carolingian.hrotsvitha-maria	la	38	Hrotsvitha Gandeshemensis	Historia intactae Dei Genitricis	Migne, Patrologia Latina 137	/;257664
+migne-carolingian.hrotsvitha-primordia	la	27	Hrotsvitha Gandeshemensis	Carmen de primordiis coenobii Gandersheimensis	Migne, Patrologia Latina 137	/;257013
+migne-carolingian.abbo-floriacensis-quaestiones-grammaticales	la	33	Abbo Floriacensis	Quaestiones grammaticales	Migne, Patrologia Latina 139	#;229289
+migne-carolingian.abbo-floriacensis-apologeticus	la	30	Abbo Floriacensis	Apologeticus ad Hugonem et Rodbertum reges	Migne, Patrologia Latina 139	¶;229292
+migne-carolingian.aimoinus-vita-abbonis	la	74	Aimoinus Floriacensis	Vita S. Abbonis	Migne, Patrologia Latina 139	CAPUT|CAP,¶;256413
+migne-carolingian.aimoinus-miracula-benedicti	la	129	Aimoinus Floriacensis	De miraculis S. Benedicti	Migne, Patrologia Latina 139	LIBER,CAPUT,¶;249790
+migne-carolingian.joannes-chronicon-venetum	la	196	Iohannes Venetus	Chronicon Venetum et Gradense	Migne, Patrologia Latina 139	¶;229279
+migne-carolingian.heregerius-gesta-episcoporum	la	224	Heregerius Lobiensis	Gesta episcoporum Tungrensium, Traiectensium et Leodiensium	Migne, Patrologia Latina 139	LIBER,#,¶,!skip INCIPIUNT CAPITULA LIBRI PRIMI>GESTA PONTIFICUM,!skip CAPITULA LIBRI SECUNDI>INCIPIT LIBER SECUNDUS,!from Hujus episcopi Vitam;229278
 ''';
