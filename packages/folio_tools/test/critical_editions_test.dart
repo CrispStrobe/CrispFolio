@@ -105,6 +105,14 @@ void main() {
       Future<Json> query(Json a) => command(lib, {'text': id, ...a});
       final hit = await query({'strong': 'G2064', 'witness': 'TR', 'kind': 'meaning'});
       expect(hit['total'], 1);
+      final reading = (hit['readings'] as List).single as Json;
+      final base = reading['base'] as Json;
+      expect(base['position'], (reading['data'] as Json)['position']);
+      expect(base['text'], 'ἐλθόντα');
+      expect(base['wit'], 'NA28');
+      expect(base['morph'], 'V-2AAP-NPN');
+      expect((hit['source'] as Json)['revision'], entry(id).info().revision);
+      expect(command.show(hit), contains('ἐλθόντα'));
       expect(command.show(hit), contains('V-2AAI-3S'));
       expect(command.show(hit), isNot(contains('V-2AAI-3P')));
       expect((await query({'morph': 'V-2AAI-3P', 'witness': 'Treg'}))['total'], 1);
@@ -112,7 +120,11 @@ void main() {
       final page = await query({'within': 'MAT.13.4', 'offset': 1, 'limit': 1});
       expect(page['total'], 5);
       expect(page['readings'], hasLength(1));
-      expect((await query({'strong': 'G0032'}))['total'], id == 'tagnt' ? 0 : 1);
+      final extra = await query({'strong': 'G0032'});
+      expect(extra['total'], id == 'tagnt' ? 0 : 1);
+      if (id == 'tagnt-notes') {
+        expect((extra['readings'] as List).single as Json, isNot(contains('base')));
+      }
     }
   });
 
