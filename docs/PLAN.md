@@ -30,6 +30,12 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **Search in a whole work**: where the books are texts of their own, the search takes each by its id.
   It should take the work.
 
+Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
+
+- **FD-26**: the model for rabbinic Hebrew trained on Sifrei Devarim as well, whose points
+  Sefaria ascribes to Dan Be'eri and gives under CC0. Compare on Rashi and the Jerusalem Talmud.
+- **FD-27**: say in the app how much a further text or model gains, instead of its size alone.
+
 Branch `claude/inspiring-keller-2jkkp9`:
 
 - Item 11: further Latin authors from Wikisource after Migne: Gregory of Tours and others, and the
@@ -179,14 +185,6 @@ Branch `claude/inspiring-keller-2jkkp9`:
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-23, medieval prose to learn from** (next): the pointed editions of Sefaria are in the
-      collections now. With six of them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Offer
-      one of them for rabbinic prose, as Shabbat is offered for the Talmud. Nobody says who pointed
-      them, so they are no test.
-    - **FD-25, sure texts against rules and model**: before Shabbat is installed, 4 % of the words of the
-      Jerusalem Talmud are called sure by the texts where the model is sure of another reading, and nearly
-      all of those are wrong. In the Mishnah the texts are right there. Find a sign that tells
-      which of the two a text is, such as the share of such words.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       one model for library, catalogue, collections and facsimiles, `Corpus.of`), same-work

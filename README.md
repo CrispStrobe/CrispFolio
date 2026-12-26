@@ -261,8 +261,9 @@ faster (see [below](#faster-with-native-libraries)):
 ```
 
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
-for these reads the words that it is sure of in their place: install both. For a modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
-helps with all rabbinic Hebrew.
+for these reads the words that it is sure of in their place: install both. For a modern text, add
+`--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
+`./folio get mishnah sefaria-vocalized.sefer-hachinukh`.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
