@@ -2,22 +2,25 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
-### Reader integration
+### Desktop study verification
 
-- Reconcile main, PR heads, active source branches and the new reader.
-  Check duplicate commits and retired publishing jobs before accepting changes.
-- Connect local language predictions and semantic search to scripture study.
-  Check model availability, model attribution and changes of passage.
-- Verify reader and catalogue changes with unit tests and local full texts.
-  Keep native predictions distinct from edition annotations.
+- Check the signed desktop package with a missing helper, a missing model,
+  a successful offline prediction and removal. Repeat with the optional
+  Greek and Hebrew models and verify the displayed model ID.
+- Evaluate word classes on vocalized Arabic against reviewed annotations.
+  Count unclassified words separately and preserve original byte spans.
+
 ### Historical OCR and release checks
 
-**DREY-01 — Compare UB Tübingen’s Drey scan with the Internet Archive scan (blocked from this host)**
+**DREY-01 — Compare the two Drey scans**
 
-- UB Tübingen OpenDigi has Drey 1819, shelfmark **Gd 37**: `https://opendigi.ub.uni-tuebingen.de/opendigi/drey1819` (DigiTheo/OpenDigi; METS, IIIF manifest, JPEG/PDF links on the page; images/PD, no delivered OCR found in the earlier audit; verify per-item terms).
-- The OpenDigi host **timed out** from this environment on direct HTML, PDF, JPEG and IIIF requests; retry from a normal network/another runner before concluding.
-- Download the same sample pages from UB (at least printed pp. 111, 121, 131, ideally also 100, 125, 149). Compare pixel dimensions/DPI, crop/skew/contrast, gutter/blemish noise, and page mapping against IA `kurzeeinleitung00dreygoog` files on the SSD. Run the existing two-pass pipeline on the UB JPEGs (same Qwen/DeepSeek settings) and compare diplomatic text/s-folded CER/`ſ` counts/footnote structure against the IA 50-page run and the three old references.
-- Acceptance: a short `docs/` or SSD report records both image properties and OCR comparison; recommend one source; if UB is clearly better, migrate the Drey map/images and document rights/provenance. Preserve the IA 50-page outputs as reference.
+- Retry [UB Tübingen Gd 37](https://opendigi.ub.uni-tuebingen.de/opendigi/drey1819)
+  from a network that can reach the OpenDigi service.
+- Compare printed pages 111, 121 and 131 with the Internet Archive scans at
+  full resolution. Include 100, 125 and 149 where available. Record dimensions,
+  crop, skew, contrast and errors from the same OCR pipeline.
+- Document the comparison and migrate the scan manifest if the alternative
+  improves the transcription.
 
 **DREY-02 — Complete and publish the Drey transcription (1819, PD)**
 
@@ -27,30 +30,27 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - Run all remaining pages, inspect statistical outliers (chars/lines/`ſ` density/review confidence/diff size), manually sample pages across quires, and regenerate TEI/ALTO/`.folio` + manifest. The existing 50-page run costs about minutes with 6 Python workers; budget/runtime for 265 pages should be measured before starting.
 - After quality review, package Drey as a PD CrispFolio corpus pack/collection entry (with source, licence and provenance metadata) and add it to the catalogue/publication workflow only if the rights audit permits. Keep the LLM output documented as machine transcription with no human review; do not claim perfection.
 
-**OCR-LLM-02 — Harden CLI and GUI integration**
+**OCR-LLM-02 — Verify the transcription pipeline**
 
-- Run a live GUI smoke test on desktop (and web if configured) with an OpenRouter key: attach a scan in Proofread → run **OCR: Qwen + DeepSeek** → verify inserted diplomatic body text, error notices, progress, persistence of model fields, and store/full build behaviour. Core/unit tests cover the HTTP shape and proofread menu (`6` proofread tests), but no live GUI OCR run was performed.
-- Improve the Dart prompt/validation parity with the improved Python tool: `tool/historical_ocr.py` now has the stronger long-s instruction, compact change list, brace-safe JSON extraction, and review-missing validation; mirror any remaining differences in `historical_ocr.dart` and add a test for truncated/nested JSON and missing review (Dart already has review validation and a repair pass; verify with a real 50-page sample).
-- Measure throughput and failure recovery for a 265-page batch: current CLI `transcribe` processes folios serially; Python batch uses `--workers`; decide whether to add worker concurrency to the Dart CLI or keep Python as the batch tool. Ensure retries/re-runs are cheap because model variance can change long-s handling (p104 needed one retry).
+- Check both passes on desktop and web with an authorized service key.
+  Verify the diplomatic text, errors, progress, saved model selection and
+  distribution restrictions in Proofread.
+- Exercise truncated and nested JSON, missing review and long-s handling in
+  the Dart and Python tools. Compare their outputs over the same 50 pages.
+- Measure resumability and throughput over 265 pages before enabling
+  parallel requests. Compare Lector Q4_K with Q8 on a machine with headroom.
+  Evaluate Medusa separately on handwritten lines.
 
-**CI-QUEUE-02 — Keep the shared runner queue clear and deployment current**
+**Release checks**
 
-- Check `med-priority-20261226` publication run (`52001800637`) and `med-priority-20261226` branch state; complete/cancel if stale.
-- After `main` settles, rebuild/deploy `gh-pages` from the latest `main` and verify `version.json` (`version`, `gitHash`, `commit`) and About page. Current live deployment is behind (`9ff70506` vs main `28497c26`).
+- After the next release, compare the deployed version, Git hash and commit
+  in `version.json` with the About page and the intended release revision.
 
-**Older open work still relevant to OCR (not blocking Drey 50-page result)**
+### Classical Arabic vocalized sources
 
-- Lector-4B-v2 full-page inference had no completed quality verdict on the 16 GB M1 (Q8 timed out; try Q4_K or another host/less load); SHA-256 readback of local 4B Q8 was not completed (size matched `cstr`).
-- Medusa-0.4B was not evaluated (no weights downloaded; designed for handwritten lines, not printed pages).
-- Earlier broader pending plan items remain in the sections below: Cusanus/Baumgarten/Drey open transcriptions (item 15), Lector aliases packaged verification (item 27), further German Aristotle translations, paragraph-level Bekker projections, Schleiermacher Republic OCR, Morpheus/greCy/Persian/Syriac/Coptic analyzers, ghazali/rights-blocked sources, and BKV permission-limited sources.
-
-### AR-VOC — Classical Arabic vocalized sources
-
-Follow the [eight acquisition tasks and rights checks](ARABIC_VOCALIZED.md).
-Publish the pinned ClArTTS text and seven Arabic Hadith API witnesses in one
-leased HF commit on one runner. Register verified immutable paths in the app
-and consumers. Use independently cleared editions and transcriptions for
-historical prose. Exclude machine-generated vowel labels.
+- Follow the [remaining acquisition and rights checks](ARABIC_VOCALIZED.md).
+  Verify source editions and transcriptions for historical prose. Exclude
+  machine-generated vowel labels and flag overlap with evaluation data.
 
 ### Scripture study on a physical tablet
 
@@ -105,17 +105,14 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   readings of *Troia* available for review at Aeneid 1.249. Seek more
   independently marked Greek pauses beyond the seven printed examples.
 
-### Taken on next
-
-26 December 2026. Others please choose something else.
-
-Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
+### Corpus identity and attribution
 
 - Identify the remaining anonymous quotations in Athenaeus and extend
   speaker attribution to Gellius, Macrobius, Plato and GLAUx.
 - Match new Arabic, Hebrew and early modern works to existing editions.
   Check the four charter volumes for remnants of inline note markers.
-Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
+
+### Hebrew and Arabic pointing
 
 - **FD-30**. Decide whether to retain both Hebrew models for the Bible using
   the five-book comparison in [history](HISTORY.md).
@@ -130,12 +127,12 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
   them to one text for each author, after checking the rights of the editions.
 
-Branch `claude/inspiring-keller-2jkkp9`:
+### Latin sources
 
-- Item 11: further Latin from Wikisource after Migne. The popes from the 7th century to Innocent III are here (`migne-popes`), and the *Glossa ordinaria* there turned
-  out to be the notes that our Vulgate has already ([SOURCES.md](SOURCES.md#popes-and-later-writers-latin-wikisource)). Next: the councils of Spain and the *Missale mixtum*.
-  Up to volume 80 or so, Open Greek and Latin (`opp-lat1`) has Migne already. Most writers of the 11th and 12th centuries
-  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) are not on Wikisource and need another source, whose terms must be looked at first.
+- Check the Spanish councils and later Latin writers against the existing
+  Migne volumes before importing additional Wikisource texts. Seek editions
+  with usable licences for Peter Damian, Rupert of Deutz, Honorius, Hildegard,
+  John of Salisbury and William of Saint-Thierry.
 
 ### Backlog
 

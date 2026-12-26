@@ -4,15 +4,46 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
-- Landed on `main`:
-  - Two-pass LLM OCR: Qwen3-VL-235B-A22B-Instruct page OCR, then DeepSeek V4.1 Flash 1214 page-grounded review with `reasoning_effort=none`, structured JSON, validation, and an automatic repair pass when validation fails. Core: `packages/folio_tools/lib/src/historical_ocr.dart`; transport: `TranslationService.completeVisionPrompt` in `packages/folio_tools/lib/src/services.dart`.
-  - CLI: `folio transcribe … --id=<id> --engine=llm --service=<name> [--ocr-model=…] [--review-model=…]`; writes resumable diplomatic `.folio` packs/passages, including footnote note annotations. Help and cache stamping are in `packages/folio_tools/lib/src/cli.dart` and `transcribe.dart`.
-  - GUI: **Settings → Two-pass LLM OCR** (`shelf.dart`, `service_settings.dart`, `settings_page.dart`) and **Proofread → What reads the scan → OCR: Qwen + DeepSeek** (`proofread_page.dart`); auto-selects the two-pass path when the configured service host is OpenRouter. New UI strings are translated in EN/DE/FR.
-  - Batch tool: `tool/historical_ocr.py` (structured page JSON, raw responses, TEI, ALTO, optional `.folio` pack, concurrent workers; an automatic long-s density guard is not yet wired—see tasks below). Tests: `tool/test_historical_ocr.py`, `packages/folio_tools/test/ocr_service_test.dart`, `packages/folio_tools/test/transcribe_test.dart`, `app/test/proofread_contribute_test.dart`.
-  - 50-page Drey run completed on the SSD: printed pp. **100–149** (IA leaves `n109–n158`; sampled relation leaf `n = printed + 9`). 47 pages downloaded full-resolution; the existing full-resolution p111/p121/p131 images were reused. Final run: **50/50 valid**, 50 high-confidence, 2 passes each, 231 blocks / 1,541 lines / 81,416 chars / 3,053 `ſ`, all pages ≥41 `ſ` (median 62), `.folio` pack **1,278 passages / 9,716 words**. Inputs: `/Volumes/PortableSSD/CrispFolio/sources/drey-50/` (`pages.json` + 50 JPEGs); outputs: `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-50-2026-12-26/` (`pages/`, `raw/`, `tei/drey-50.tei.xml`, `alto/drey-50.alto.xml`, `packs/drey-50.folio`, `drey-50.manifest.json`). The original 3-page output remains untouched at `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-transcription-2026-12-26/`.
-  - The first 50-page pass exposed two real issues: 15 pages had long-s normalized to `s`/`f`, and 2 pages had truncated/missing DeepSeek review JSON. The Python parser was fixed to require a complete outer JSON object, prompts were tightened (explicit Fraktur long-s rule + compact review change cap), review validation added, and 17 affected pages rerun; p104 needed one additional retry from model variance. Final 50 pages have no low-long-s pages. Old 3-page vs new 50-page text differs only slightly: p111 identical (0.00% s-folded CER), p121 0.25%, p131 0.66%.
-  - CI/queue hygiene done during the session: open PRs #74–#77 folded into main (`6215a1b1`) and stale runs `52000098984`, `51999632525`, `51999122378`, `51998937002` canceled. Later runs belong to newer work: PR #78 CI in progress, main `28497c26` CI queued, `med-priority-20261226` publish queued.
-
+- Integrated the reader with the catalogue, import, OCR and language tools.
+  Publication and screening jobs added in this integration run manually.
+- **Study across editions.** Words offers matching editions with supplied
+  lemmas or a supported local model. The selected edition keeps its own
+  references and credits. Bible dictionaries open directly to a scoped lookup.
+  The source browser includes the Talmud commentaries and Mishneh Torah.
+- **Local study tools.** The desktop reader identifies the prediction model and
+  explains unclassified words. Fixed the macOS CLI pipe at end of input.
+  An optional desktop build stages the helper next to the executable.
+  On macOS an ad hoc signed sandboxed test host launched the signed helper
+  and received Latin tags through a pipe.
+  Tested Arabic, Ancient Greek, Hebrew, Latin and Persian with real weights,
+  including the optional Greek and Hebrew variants. On a vocalized Arabic
+  sample all four words received X. Supplied morphology remains separate.
+- **Range search.** Shared-word and semantic searches use the selected span.
+  A native CrispEmbed check on macOS indexed five passages and retrieved a
+  related third passage from a two-passage query. The [live tests](crispnlp.md#verification)
+  run explicitly outside routine CI.
+- **Biblical sources.** Added row-level Greek variant evidence, checked the
+  source counts and coverage, and exercised archive installation safeguards.
+  The [coverage audit](BIBLICAL_COVERAGE.md) records the six historical
+  dictionaries and their source restrictions.
+- **Historical works.** The [OpenITI readings](OPENITI_READINGS.md) and
+  [transmission records](TRANSMISSION.md) extend the historical inventory.
+  The latter includes seven editions, work links and 726 candidate chapter
+  links. The offline research tools provide script display, OCR anchors and
+  proposed evaluation holdouts. The inventory test covers 147 original records.
+- The [Arabic and Latin Corpus](ALCORPUS.md) includes 53 Arabic and 156
+  Latin editions, reviewed work groupings, an offline audit and a pilot
+  count of supplied marks in 21 Arabic editions. The first [vocalized
+  Arabic release](ARABIC_VOCALIZED.md) includes the Hadith API and ClArTTS.
+- The [medieval TEI revision](MEDIEVAL_ETEXTS.md#med-2427-publication-and-reader)
+  includes Hus, 16 Latin Text Archive editions and 33 critical and diplomatic
+  Gracilis texts. The reader retains the distribution tier of each source.
+- **Historical OCR.** Added two-pass OCR and review to Proofread, the
+  `transcribe` command and the batch tool, with resumable results, TEI and
+  ALTO export. Drey 1819 printed pages 100–149 correspond to scan leaves
+  109–158. The initial run identified 15 pages with normalized long s and
+  two incomplete reviews. After parser and prompt fixes, all 50 pages passed
+  validation, with 1,541 lines, 3,053 occurrences of ſ and 9,716 words.
 
 - **Word search.** Readers build a query from the selected word’s available
   layers. Conditions can apply to one token or anywhere in the passage.

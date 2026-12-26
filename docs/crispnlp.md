@@ -42,3 +42,21 @@ python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio 
 ## Verification
 
 The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
+
+### Local checks with installed models
+
+Run these tests explicitly from the repository root. Set `FOLIO_HOME` to
+the CLI library containing the five language models and `meaning`. Set
+`CRISPNLP_EXECUTABLE` to the absolute path of `crisp-ar` and
+`CRISPEMBED_LIBRARY` to the native shared library. Make sure its runtime
+dependencies are available to the loader.
+
+```sh
+dart test -j 1 packages/folio_tools/test/crisp_nlp_live.dart
+dart test -j 1 packages/folio_tools/test/crisp_embed_live.dart
+```
+
+The first test validates UTF-8 spans and exercises a CLI pipe. Run it again
+with `CRISPNLP_REFINED=1` after installing the two optional weights.
+The second checks native encoder selection, a temporary index and retrieval
+from a two-verse range. These checks do not download data or change books.

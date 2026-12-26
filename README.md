@@ -87,6 +87,10 @@ The reader remembers the last study task for each edition.
 - **Words** opens the analysis in the current edition. Select a word for
   its lexical entry and use **Back to passage** to resume study. Within a
   range, the arrows move one verse at a time and preserve your place.
+  **Inspect words in another edition** opens an available analysis at the
+  corresponding reference. **Bible dictionaries** opens the catalogue.
+  Choose an installed dictionary to look up a headword in that work or
+  switch to **All dictionaries** to compare entries.
 - **Compare** shows matching passages in other editions. **Inspect words**
   uses the parallel edition’s own verse numbers. **Side by side** opens a
   parallel reader. **Find editions** lets you add a translation and return.
@@ -99,6 +103,11 @@ The reader remembers the last study task for each edition.
   reader’s verse numbers for the filter. Links retain the source numbers.
 - **Readings** appears where the edition has textual evidence. Some Greek
   manuscript readings require an explicit online request.
+
+- **Related passages** searches the selected verse or range. Choose
+  **Find similar passages** to compare shared words or **Search by meaning**
+  to search prepared texts. The latter excludes every selected verse from
+  results in the same edition.
 
 Lemmas, glosses, Strong’s numbers and parsing depend on the edition.
 A passage correspondence does not by itself establish a word alignment.
@@ -493,7 +502,20 @@ for one passage on demand. This is an experimental second reading. The edition,
 including existing morphology and lemmas, stays unchanged. See the
 [accuracy table, reading guidance and source priorities](docs/crispnlp.md).
 
-Build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-compact/tools/nlp).
+To bundle the helper, run one command from this repository before building
+the desktop app. Substitute `linux` or `windows` for `macos` on those hosts.
+
+```sh
+JOBS=1 nice -n 19 sh native/build.sh nlp macos
+```
+
+This stages the helper under the desktop platform’s ignored `engines`
+directory. The app build copies it beside the executable. On macOS it
+inherits the app sandbox. For a universal Mac release append
+`'-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0`.
+Set `CRISPNLP_SOURCE` to reuse an existing checkout with ggml initialized.
+
+For a standalone helper, build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-compact/tools/nlp).
 The standalone build requires ggml. These commands start in that checkout.
 
 ```sh
@@ -509,7 +531,9 @@ action. It fetches the [compact Q8_0 model](https://huggingface.co/cstr/CrispNLP
 only after you ask, and checks its SHA-256. Subsequent predictions work offline. The
 number after the arrow identifies the predicted head word in this passage. The button
 to remove the model appears alongside the results. Web and mobile builds hide this
-desktop-only action.
+desktop-only action. Results identify the model variant. An `X` indicates
+that the model supplied no specific word class. This can affect an entire
+vocalized Arabic passage. Consult the supplied morphology where available.
 
 The command line can also use its own local model folder under `FOLIO_HOME`.
 
