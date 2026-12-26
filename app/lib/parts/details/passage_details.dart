@@ -600,6 +600,7 @@ class VerseMetre extends StatefulWidget {
 }
 
 class _VerseMetreState extends State<VerseMetre> {
+  bool _mixedText = false;
   bool _show = false;
 
   HexameterLineScan? _read() {
@@ -612,8 +613,15 @@ class _VerseMetreState extends State<VerseMetre> {
         return stored;
       }
       if (line.length > 300 || line.contains('\n')) return null;
-      if (_epic(pack.info.language)) return scanGreekHexameter(line, ref: pack.refs[p]);
-      return scanLatinHexameter(line, ref: pack.refs[p], language: pack.info.language);
+      if (_epic(pack.info.language)) {
+        return scanGreekHexameter(line, ref: pack.refs[p], mixedText: _mixedText);
+      }
+      return scanLatinHexameter(
+        line,
+        ref: pack.refs[p],
+        language: pack.info.language,
+        mixedText: _mixedText,
+      );
     } on FormatException {
       return null;
     } on TypeError {
@@ -635,6 +643,13 @@ class _VerseMetreState extends State<VerseMetre> {
           onPressed: () => setState(() => _show = !_show),
           child: Text(_show ? tr('Hide scansion') : label),
         ),
+        if (_show &&
+            !widget.pack.annotationsOf(widget.passage).any((a) => a.type == scansionAnnotationType))
+          FilterChip(
+            label: Text(tr('Stricter prose filter')),
+            selected: _mixedText,
+            onSelected: (value) => setState(() => _mixedText = value),
+          ),
         if (_show)
           if (scan == null || !scan.resolved)
             Text(tr('No reliable scansion for this line'))

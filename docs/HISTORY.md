@@ -23,6 +23,27 @@ Completed plan items and lanes, newest first.
   are exchanged, which put one dialogue beside another; the corpus corrects them. Verses of the Bible
   no longer offer a Latin hexameter.
 
+- **DID-05**. Added an optional prose filter to the reader for both
+  languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
+  on four more Homeric books and three more narrative books.
+
+- **DID-05**. Added a chapter-based prose benchmark. Measured 19,103
+  windows in Greek and Latin Acts without changing scanner thresholds.
+
+- **DID-01**. Added tentative Latin ending matches to short automatic
+  searches and twelve Vulgate checks. Translated the Greek Brenton
+  edition label into German and French.
+
+- **DID-01 / DID-02**. Added the public-domain Greek Brenton Septuagint,
+  tested 21 more passage searches and extended enlarged-text layout tests.
+  Short tagged selections now also find quotations with reordered words.
+
+- **DID-01 / DID-02**. Added [passage benchmarks and usage profiles](READING_BENCHMARKS.md),
+  a phrase retry for empty automatic queries and reuse of normalized words
+  during a usage lookup.
+- **DID-05**. Fixed nine mixed-mode regressions and checked three further
+  Latin books. See [boundary checks](HEXAMETER.md).
+
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
@@ -136,6 +157,10 @@ Completed plan items and lanes, newest first.
   stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
   never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
   `folio_tools/tool/corrected.dart` makes such packs.
+- **Patrologia Latina with misread words corrected**: all 221 volumes of `patrologia-latina-migne` are now
+  finished packs (1.49 GB in `cstr/crispfolio-sources`) and take the place of the raw scans. A program corrected
+  11,473,086 of 126,245,420 words (9.1 %; from 1.8 % in volume 86 to 29.5 % in volume 43), and keeps what was
+  read. No person has proofread them. Known to be wrong at times: `Noe` read as `nos`, `numine` as `nomine`.
 - **Correction of misread words, measured and improved**: `correction_benchmark.dart` compares corrected scans
   with proofread texts of the same works. In seven volumes 79 to 90 % of the words were right before and
   93 to 97 % are now; of the corrections 96 to 98 % are right. The comparison showed which

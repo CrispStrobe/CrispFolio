@@ -88,8 +88,10 @@ int _cost(List<_Vowel> vowels, String pattern) {
 
 /// Experimental epic hexameter. Written elisions are already truncated.
 /// Output links each NFC nucleus to its word, preserving the original line.
-HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
-  var best = 15;
+/// In mixed text, abstain when the best reading costs as much as an
+/// exceptional lengthening. Never replace the best layout with another.
+HexameterLineScan scanGreekHexameter(String line, {String ref = '', bool mixedText = false}) {
+  var best = mixedText ? 6 : 15;
   var layout = '';
   var chosen = <_Vowel>[];
   if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {

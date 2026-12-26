@@ -72,9 +72,9 @@ void main() {
   // Each passage starts afresh at each width. Different widths overlap.
   for (final (width, count, ordinary, mixed) in [
     (6, 52, 3, 0),
-    (7, 45, 8, 2),
+    (7, 45, 8, 0),
     (8, 39, 2, 0),
-    (9, 35, 2, 1),
+    (9, 35, 2, 0),
   ]) {
     test('mixed Latin prose screening at $width words', () {
       const path = 'test/data/latin_prose_passages.txt';

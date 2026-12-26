@@ -35,6 +35,21 @@ void main() {
     expect(scansionOf(pack, 0), isNull);
   });
 
+  testWidgets('a reader can screen Greek prose and return to the ordinary scan', (tester) async {
+    final pack = _line('ἄνθρωπος τῷ ἀνθρώπῳ πρὸς αὐτοὺς εἶπεν', language: 'grc');
+    await tester.pumpWidget(_reader(pack));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pump();
+    expect(find.text('Suggested scansion'), findsOneWidget);
+    await tester.tap(find.text('Stricter prose filter'));
+    await tester.pumpAndSettle();
+    expect(find.text('No reliable scansion for this line'), findsOneWidget);
+    await tester.tap(find.text('Stricter prose filter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Suggested scansion'), findsOneWidget);
+    expect(scansionOf(pack, 0), isNull);
+  });
+
   testWidgets('a stored reading takes precedence and can be hidden', (tester) async {
     final pack = _line('Arma virumque canō, Trōiae quī prīmus ab ōrīs');
     final manual = parseManualHexameter(
@@ -48,6 +63,7 @@ void main() {
     await tester.tap(find.text('Latin hexameter'));
     await tester.pump();
     expect(find.text('Manual scansion'), findsOneWidget);
+    expect(find.text('Stricter prose filter'), findsNothing);
     expect(find.text('Caesura in foot 3'), findsOneWidget);
     await tester.tap(find.text('Hide scansion'));
     await tester.pump();
