@@ -62,6 +62,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   OcrBackendChoice _ocrBackend = OcrBackendChoice.auto;
   bool _saving = false;
   bool _runningOcr = false;
+  int _ocrRevision = 0;
   bool _dirty = false;
 
   @override
@@ -80,6 +81,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
 
   void _loadPassage(int index) {
     if (_pack.passageCount == 0) return;
+    _ocrRevision++;
     _passage = index.clamp(0, _pack.passageCount - 1);
     final state = proofreadStateOf(_pack, _passage);
     _editor.text = _pack.passageText(_passage).trim();
@@ -92,9 +94,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Future<void> _selectPassage(int index) async {
+    if (_saving) return;
     if (_dirty) {
       await _saveCurrent();
-      if (!mounted) return;
+      if (!mounted || _dirty) return;
     }
     setState(() => _loadPassage(index));
   }
@@ -103,6 +106,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
     if (_pack.passageCount == 0 || _saving) return;
     final shelf = ShelfScope.of(context);
     final targetStatus = overrideStatus ?? _status;
+    _ocrRevision++;
+    final draft = (_editor.text, _reviewer.text, _note.text, _status);
     setState(() => _saving = true);
     try {
       final result = editPassage(
@@ -119,6 +124,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
       setState(() {
         _pack = updated;
         _folios = folioPagesOf(updated);
+        // A save can finish after the reader has continued typing.
+        if (draft != (_editor.text, _reviewer.text, _note.text, _status)) return;
         _status = targetStatus;
         _dirty = false;
         if (advance && _passage + 1 < _pack.passageCount) {
@@ -154,9 +161,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final bytes = await file.readAsBytes();
     if (!mounted) return;
     setState(() {
+      _ocrRevision++;
       _localImages[folio] = bytes;
-      _attachedScan = bytes;
-      _attachedScanName = file.name;
     });
   }
 
@@ -170,6 +176,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final bytes = await file.readAsBytes();
     if (!mounted) return;
     setState(() {
+      _ocrRevision++;
       _attachedScan = bytes;
       _attachedScanName = file.name;
     });
@@ -177,10 +184,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
 
   Future<Uint8List?> _currentScanBytes(http.Client client, Shelf shelf) async {
     if (_folios.isNotEmpty) {
-      final page = _folios.firstWhere(
-        (p) => _passage >= p.firstPassage && _passage <= p.lastPassage,
-        orElse: () => _folios.first,
-      );
+      final page = _folios
+          .where((p) => _passage >= p.firstPassage && _passage <= p.lastPassage)
+          .firstOrNull;
+      if (page == null) return null;
       if (_localImages[page.folio] case final bytes?) return bytes;
       if (page.imageUrl case final uri?) {
         final proxy = shelf.iiifProxyEndpoint.trim();
@@ -241,7 +248,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Future<void> _runOcr() async {
-    if (_runningOcr) return;
+    if (_runningOcr || _saving || _pack.passageCount == 0) return;
     final shelf = ShelfScope.of(context);
     final chosen = _resolveOcrBackend(shelf);
     if (chosen == null) {
@@ -253,10 +260,16 @@ class _ProofreadPageState extends State<ProofreadPage> {
       );
       return;
     }
+    final revision = _ocrRevision;
+    final original = _editor.text;
+    final pack = _pack;
+    bool current() =>
+        mounted && revision == _ocrRevision && identical(pack, _pack) && original == _editor.text;
     setState(() => _runningOcr = true);
     final client = widget.httpClient ?? http.Client();
     try {
       final bytes = await _currentScanBytes(client, shelf);
+      if (!current()) return;
       if (bytes == null) {
         if (mounted) {
           shelf.notices.say(tr('Attach a folio scan image first.'), kind: NoticeKind.warning);
@@ -296,7 +309,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
         case OcrBackendChoice.auto:
           extracted = '';
       }
-      if (!mounted) return;
+      if (!current()) return;
       if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
       } else {
@@ -315,9 +328,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Future<void> _openBulkReplace() async {
+    if (_saving) return;
     if (_dirty) {
       await _saveCurrent();
-      if (!mounted) return;
+      if (!mounted || _dirty) return;
     }
     final shelf = ShelfScope.of(context);
     // The fields are still there while the dialog closes, so they keep their own text.
@@ -719,12 +733,12 @@ class _ProofreadPageState extends State<ProofreadPage> {
               if (box.maxWidth < 480)
                 IconButton(
                   tooltip: tr('Run OCR'),
-                  onPressed: _runningOcr ? null : _runOcr,
+                  onPressed: _runningOcr || _saving ? null : _runOcr,
                   icon: ocrIcon,
                 )
               else
                 OutlinedButton.icon(
-                  onPressed: _runningOcr ? null : _runOcr,
+                  onPressed: _runningOcr || _saving ? null : _runOcr,
                   icon: ocrIcon,
                   label: Text(tr('Run OCR')),
                 ),
