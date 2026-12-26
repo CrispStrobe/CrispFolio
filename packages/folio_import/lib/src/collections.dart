@@ -355,7 +355,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
-const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   var document = 0;

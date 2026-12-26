@@ -6510,30 +6510,125 @@
           "sha256": "ebd893c92a03d93fd175e2a819efc83d188464b9461ba3a8baa46aadfa4021ab"
         }
       ]
-    }
-  ],
-  "blocked": [
-    {
-      "provider": "salamanca",
-      "id": "W0004",
-      "reason": "missing or non-CC-BY edition licence"
     },
     {
       "provider": "openmgh",
       "id": "bsb00066349",
-      "reason": "not TEI P5"
+      "title": "Die Urkunden Friedrichs II. Teil 2: Die Urkunden Friedrichs II. 1212-1217",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F II. 2",
+      "year": "",
+      "source_url": "https://data.mgh.de/openmgh/bsb00066349.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1460467,
+      "original_sha256": "9d83c14e11e5bb3241c9137cd470e5d0718d73081b1c003261be32f46aef0d3d",
+      "author_id": "various-authors",
+      "identity_evidence": "https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00066349/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1460467,
+          "sha256": "9d83c14e11e5bb3241c9137cd470e5d0718d73081b1c003261be32f46aef0d3d"
+        }
+      ]
     },
     {
       "provider": "openmgh",
       "id": "bsb00002026",
-      "reason": "not TEI P5"
+      "title": "Die Urkunden Friedrichs II. Teil 3: Die Urkunden Friedrichs II. 1218-1220",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F II. 3",
+      "year": "",
+      "source_url": "https://data.mgh.de/openmgh/bsb00002026.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1347261,
+      "original_sha256": "ebbebc75607f5fc343db440b2c2e20466f991e7bae85e3375462d639e09f7685",
+      "author_id": "various-authors",
+      "identity_evidence": "https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00002026/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1347261,
+          "sha256": "ebbebc75607f5fc343db440b2c2e20466f991e7bae85e3375462d639e09f7685"
+        }
+      ]
     },
     {
       "provider": "openmgh",
       "id": "bsb00002027",
-      "reason": "not TEI P5"
+      "title": "Die Urkunden Friedrichs II. Teil 4: Die Urkunden Friedrichs II. 1220-1222: Texte",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F II. 4,1",
+      "year": "",
+      "source_url": "https://data.mgh.de/openmgh/bsb00002027.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2096024,
+      "original_sha256": "20cf734902557ac60670546332fbc298457b4654fad23c8dbe501a348f22b617",
+      "author_id": "various-authors",
+      "identity_evidence": "https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00002027/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 2096024,
+          "sha256": "20cf734902557ac60670546332fbc298457b4654fad23c8dbe501a348f22b617"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0004",
+      "title": "Tratado de Cuentas",
+      "author": "Diego del Castillo",
+      "language": "es",
+      "edition": "Complete digitized edition, 2018-07-10.",
+      "year": "1522",
+      "source_url": "https://id.salamanca.school/texts/W0004",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 737172,
+      "original_sha256": "13ed6db2ddce802dd80f96d2bc225214d760b0f9de06432b1ae9f1c7e67583a9",
+      "author_id": "diego-del-castillo",
+      "licence_evidence": "https://www.salamanca.school/project.html",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/diego-del-castillo/works/salamanca-w0004/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 737172,
+          "sha256": "13ed6db2ddce802dd80f96d2bc225214d760b0f9de06432b1ae9f1c7e67583a9"
+        }
+      ]
     }
   ],
+  "blocked": [],
   "openmgh_inventory": [
     {
       "id": "bsb00000785",

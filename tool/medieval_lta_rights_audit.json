@@ -1,0 +1,215 @@
+{
+  "checked": "2026-12-26",
+  "source": "https://lta.bbaw.de/",
+  "note": "Individual TEI licence overrides site footer; no text payloads redistributed.",
+  "editions": [
+    {
+      "id": "50521_ma_politi_a",
+      "title": "Politicorum Libri VIII",
+      "author": "Albertus MagnusAlbertus MagnusAlbert der GroßeAlbertus Magnus",
+      "edition": "Borgnet (1891)",
+      "source_url": "https://lta.bbaw.de/text/xml/50521_ma_politi_a",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "ab5474eb99825aa06a9a9e984160dcef6242495d2ba66090437f3b1ea2f3ee59",
+      "bytes": 5529110,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "53939_ma_politi_b",
+      "title": "Politicorum Libri VIII",
+      "author": "Albertus MagnusAlbertus MagnusAlbert der GroßeAlbertus Magnus",
+      "edition": "Borgnet (1891)",
+      "source_url": "https://lta.bbaw.de/text/xml/53939_ma_politi_b",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "980a09af5e916784972379c9a8ac1004d55cfc3459d0e750e48f486ad70c2192",
+      "bytes": 5726476,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "5900_ma_politi_c",
+      "title": "Politicorum Libri VIII",
+      "author": "Albertus MagnusAlbertus MagnusAlbert der GroßeAlbertus Magnus",
+      "edition": "Borgnet (1891)",
+      "source_url": "https://lta.bbaw.de/text/xml/5900_ma_politi_c",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "2fd8897917979d8c97655d3935c359f87e00d40f51159cc3e541d9abce6679f9",
+      "bytes": 21463095,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70158_178_4027",
+      "title": "Apologia",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70158_178_4027",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "a479b1548ba490f73a72db6dee78fa7517cdfd307a3af57613c4a272fe3e6abd",
+      "bytes": 110218,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70166_178_4035",
+      "title": "Ethica",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70166_178_4035",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "d9f6c79db6006a3c4e80b2b4e281ffc46d0cf2a6fe42b01ad325e65927fa6ebd",
+      "bytes": 1618431,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70168_178_4037",
+      "title": "Expositio in Hexaemeron",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70168_178_4037",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "6524c52822de9811a657c10c13bc78f4f6bbde0c3a606a0acf4fbbcc7b96481f",
+      "bytes": 2002243,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70169_178_4038",
+      "title": "Expositio in Epistolam Pauli ad Romanos",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70169_178_4038",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "906824f7906aba1f7c40d5197e39e369b35f18bb7647bda3ca41eb456fffb7b7",
+      "bytes": 7648056,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70171_178_4040",
+      "title": "Theologica Christiana",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70171_178_4040",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "5c9d08706f0b9909efe547e3971859243aafde12e4266d7167aa0c182ef5d898",
+      "bytes": 8288770,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70172_178_4041",
+      "title": "Sic et non",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70172_178_4041",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "9b0f30332fc63edc81770d88731cfe7333aba06b939a4f425651927b88b14734",
+      "bytes": 10589707,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70173_178_4042",
+      "title": "Dialogus inter philosophum, Judaeum et Christianum",
+      "author": "Petrus AbaelardusPetrus AbaelardusPeter AbaelardPetrus Abaelardus",
+      "edition": "Patrologia Latina vol. 178",
+      "source_url": "https://lta.bbaw.de/text/xml/70173_178_4042",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "f4dbff83abfcfd99d8cc55a6d8e5c7f42b994f40c087c5f41731f914031e6241",
+      "bytes": 2853445,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70316_182_4222",
+      "title": "Apologia ad Guillelmum",
+      "author": "Bernardus ClaraevallensisBernardus ClaraevallensisBernard de ClairvauxBernhard von ClairvauxBernardus Claraevallensis",
+      "edition": "Patrologia Latina vol. 182",
+      "source_url": "https://lta.bbaw.de/text/xml/70316_182_4222",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "46e0d79597f66e8844323e904a8f9c13c66c8924ff2f9e5b5598261afe977e43",
+      "bytes": 931696,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70692_191_4640",
+      "title": "Commentaria in Psalmos",
+      "author": "Petrus LombardusPetrus LombardusPetrus LombardusPetrus Lombardus",
+      "edition": "Patrologia Latina vol. 191",
+      "source_url": "https://lta.bbaw.de/text/xml/70692_191_4640",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "a7e56564bbd70a435cbc73e2a3af8e68721357bc6f58935f964810c74a167f1a",
+      "bytes": 50665411,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70693_191_4641",
+      "title": "Collectanea in epistolas Pauli",
+      "author": "Petrus LombardusPetrus LombardusPetrus LombardusPetrus Lombardus",
+      "edition": "Patrologia Latina vol. 191",
+      "source_url": "https://lta.bbaw.de/text/xml/70693_191_4641",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "105791cccf6755d42712b8f3519fa5ae579bed95c5cdc2b3c57becf37ed3410c",
+      "bytes": 15990809,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70694_192_4642",
+      "title": "Collectanea in epistolas Pauli",
+      "author": "Petrus LombardusPetrus LombardusPetrus LombardusPetrus Lombardus",
+      "edition": "Patrologia Latina vol. 192",
+      "source_url": "https://lta.bbaw.de/text/xml/70694_192_4642",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "ba10fd264456fc4a8a109e29389280ea4d3ad3d8d0017b88b655e14e374011c1",
+      "bytes": 20334256,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "70695_192_4643",
+      "title": "Sententiae",
+      "author": "Petrus LombardusPetrus LombardusPetrus LombardusPetrus Lombardus",
+      "edition": "Patrologia Latina vol. 192",
+      "source_url": "https://lta.bbaw.de/text/xml/70695_192_4643",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "7a6dbde99eee74914761afc082a047c3f2c799304ebdb33acb81ab920f968c50",
+      "bytes": 23777595,
+      "decision": "exclude-from-permissive-collection"
+    },
+    {
+      "id": "50505_nicolaus_cusanus_de_concordantia_catholica",
+      "title": "De concordantia catholica",
+      "author": "Nicolaus CusanusNikolaus von KuesNicolaus Cusanus",
+      "edition": "Nicolai de Cusa opera omnia, 14,1 ed. Kallen (1963/64)",
+      "source_url": "https://lta.bbaw.de/text/xml/50505_nicolaus_cusanus_de_concordantia_catholica",
+      "licences": [
+        "https://creativecommons.org/licenses/by-nc/4.0/"
+      ],
+      "sha256": "257271a30d0caff1e65d6516ab4d72dccfd6c7ca1234005d703272ebecba2c8f",
+      "bytes": 7419655,
+      "decision": "exclude-from-permissive-collection"
+    }
+  ]
+}
