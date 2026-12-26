@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import '../words/words.dart';
 import 'shelf.dart';
 
@@ -16,6 +17,10 @@ final List<Collection> collectionsHere = [
 typedef CorpusWork = WorkGroup<CorpusText>;
 
 final _made = <bool, Corpus<CorpusText>>{};
+
+/// Facsimiles that open at a work, by the id that they have in the corpus.
+final _scans = <String, MedievalReading>{};
+
 final _making = <bool, Future<Corpus<CorpusText>>>{};
 
 /// Every text that can be downloaded here, by author, work and language. It is
@@ -25,9 +30,10 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {
-      final texts = await corpusTexts(collectionsHere);
+      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
-        for (final t in texts)
+        for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
           if (!forStore || t.licence.storeSafe) t,
       ]);
     }());
@@ -47,7 +53,9 @@ Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
   final work = (await corpusFor(shelf))
       .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
-  return work == null ? null : (work, work.variants.where((t) => t.id == id).firstOrNull);
+  return work == null
+      ? null
+      : (work, work.variants.where((t) => t.id == id && !t.isScan).firstOrNull);
 }
 
 extension ShownWork on CorpusWork {
@@ -89,9 +97,13 @@ String shownAuthor(String author) => switch (author) {
 };
 
 extension ShownText on CorpusText {
+  /// The facsimile, for a text that [isScan].
+  MedievalReading? get facsimile => _scans[id];
+
   /// Where it comes from.
   String get shownSource => switch (collection) {
     final c? => trMessage(c.title),
+    null when isScan => tr('Facsimiles'),
     null => tr('Catalogue'),
   };
 

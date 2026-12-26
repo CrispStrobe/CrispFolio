@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Facsimiles': 'Faksimiles',
   'Anonymous': 'Anonym',
   'Various authors': 'Verschiedene Verfasser',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',

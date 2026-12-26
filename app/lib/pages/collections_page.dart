@@ -450,7 +450,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// Whether a text passes the filters for source, language and licence.
   bool _passes(CorpusText t) =>
-      (_collectionId == null || _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
+      (_collectionId == null ||
+          !t.isScan && _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
       (_language == null || t.language.split('-').first == _language) &&
       _matchesLicence(t.licence, _licence);
 
@@ -502,7 +503,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (itself
             ? names(w.shownTitle)
             : names('${a.author} $name ${w.title} ${w.shownTitle}') ||
-                  w.variants.any((t) => ids.contains(t.id))) {
+                  w.variants.any(
+                    (t) => ids.contains(t.id) || t.isScan && _matchesQueryInfo(t.info, _query),
+                  )) {
           works.add(w);
         }
       }

@@ -107,8 +107,45 @@ Page 166 shows folio 163r on the right. Column a has the red initial of
 compares this sermon with Cusa’s *Spiritu ambulate* of 7 September 1455,
 Vat. lat. 1245, f. 116va. This supports textual dependence. The exemplar
 Cusa consulted remains unidentified. Keep the *Scala fidei* fragment separate.
-The PDF is staged at digitizations/wroclaw/if724/document.pdf and the app
-links directly to the library while its IIIF integration remains pending.
+The HF copy at `digitizations/wroclaw/if724/document.pdf` is 294,110,255 bytes.
+The app opens the library PDF on page 166. Its clearance applies only to the
+reviewed document and does not authorize an IIIF endpoint.
+
+## Work-level facsimiles and incremental publication
+
+The author browser indexes 19 readings from 15 witnesses. The medieval sources
+page still counts each physical record once. Search for Wrocław 724, Aldobrandinus,
+or the incipit in the author browser. Clm 13501 Book III remains under disputed
+authorship. The first folio of Scotus’s Quodlibet in Clm 8717 and the
+[1530 print](https://archive.org/details/bub_gb_wfZC3BRo0agC) share the work
+Quaestiones quodlibetales, with separate sources. This makes no claim of textual
+identity. The printed OCR has substantial recognition errors.
+
+The [IA record](https://archive.org/metadata/bub_gb_wfZC3BRo0agC) identifies a
+public-domain copy from the National Central Library of Rome. The public download
+returned HTTP 500. A storage host listed by IA served the same 843,697-byte
+DjVuTXT derivative with the advertised SHA-1. The registry also pins SHA-256.
+Storage fallback is limited to the public file after item-level rights checks.
+
+### Read-back on 26 December
+
+At [the pinned dataset revision](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579)
+all 60 historical OCR paths resolve in the file inventory. The 1530 Scotus
+download matches SHA-256 `a79f95bf0159d506d29f60ada3b0086d4007e44d49ba0b136e04d8110dd8018a`.
+The two additional Albert readings reuse OCR files. All three Latin Dionysian
+TEI files also match their registered hashes.
+
+The reader links to individual archived JPEGs for Clm 13501 (400),
+Ansbach Ms. lat. 62 (433) and Clm 8717 (217, 194,760,306 bytes).
+All 1,050 paths were present. These counts describe scans, not folios or
+edited texts. Wrocław I F 724 has a separate 294 MB PDF link at page 166.
+Archive links require an explicit tap and do not prefetch the documents.
+
+Use `python tool/mirror_scholastic.py --missing-only --output /tmp/med --publish`
+with the repository token in the publication job. It compares catalogue records
+and file presence, then verifies all new payloads by read-back. The full audit
+remains available by manual dispatch. The older 833-image mirror now runs only
+on explicit dispatch of the medieval source corpus workflow.
 
 ## Exclusions / source-network gaps
 
@@ -117,8 +154,6 @@ links directly to the library while its IIIF integration remains pending.
   of terms of use, not the Cusanus works. They are excluded even though the
   item-level IA record was marked PDM. Locate actual pages and individual image
   rights at HAB before HTR; do not ingest the modern notice.
-- Scotus 1530 `bub_gb_wfZC3BRo0agC` returned HTTP 500. Retry separately. Gregory of Rimini
-  `bub_gb_YKKRbthoHrAC` subsequently downloaded and verified.
 - Eckhart Pfeiffer 1857 title page confirms volume II; historical attributions
   including possibly spurious pieces must be reviewed against modern scholarship.
   Do not import a copyrighted modern critical edition.
@@ -200,7 +235,7 @@ cover the original samples (Munich scans 23–46 and Ansbach 7–14).
 The [Munich commentary checksums](../tool/medieval_clm13501.json) cover
 all 131 locally decoded originals in the working range. Each scan number is
 one-based and corresponds to its five-digit JPEG filename on HF.
-The main workflow requests all 400 and 433
+The manually dispatched workflow requests all 400 and 433
 canvases in sequence, checks the pinned manifests, verifies existing sample
 hashes and records newly observed SHA-256 values for the rest. Reproduce with
 `python tool/mirror_medieval_codices.py bsb00140532 --output /tmp/med` and

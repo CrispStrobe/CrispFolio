@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Facsimiles': 'Fac-similés',
   'Anonymous': 'Anonyme',
   'Various authors': 'Auteurs divers',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',

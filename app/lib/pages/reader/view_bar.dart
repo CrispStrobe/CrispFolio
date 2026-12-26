@@ -602,7 +602,8 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
       final shelf = ShelfScope.of(context), theme = Theme.of(context);
       final here = widget.info.language.split('-').first;
       final source = work.variants.where((t) => t.id == widget.info.id).firstOrNull?.collection?.id;
-      bool wanted(CorpusText t) => t.id != widget.info.id && !widget.listed.contains(t.id);
+      bool wanted(CorpusText t) =>
+          !t.isScan && t.id != widget.info.id && !widget.listed.contains(t.id);
       var room = _OtherLanguages._most;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
