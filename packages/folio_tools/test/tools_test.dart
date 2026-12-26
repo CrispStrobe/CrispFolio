@@ -428,7 +428,9 @@ void main() {
     final library = _RulesAndModel(), rules = markModelsFor('he').first;
     final helper = helperOf(library, rules, 'he')!;
     expect(helper.id, 'marks-rabbinic-hebrew');
-    expect(helperOf(library, rules, 'arc'), helper);
+    // It reads Aramaic without the rules.
+    expect(markModelFor(library, 'arc'), helper);
+    expect(helperOf(library, helper, 'arc'), isNull);
     // The rules contain the Bible.
     expect(helperOf(library, rules, 'hbo'), isNull);
     expect(helperOf(library, helper, 'he'), isNull);
@@ -444,6 +446,12 @@ void main() {
       ['r'],
     ]);
     expect(texts(await readMarks(library, rules, given, helper: helper)), [
+      ['m', 'r'],
+      ['m'],
+    ]);
+    // Neither waits for the other.
+    final together = _Together();
+    expect(texts(await readMarks(together, rules, given, helper: helper)), [
       ['m', 'r'],
       ['m'],
     ]);
@@ -2580,6 +2588,19 @@ class _RulesAndModel extends MemoryLibrary implements MarkingLibrary {
           model.rules ? Reading('r', 1) : Reading('m', 0.5, weakest: i == 0 ? 0.8 : 0.79),
       ],
   ];
+}
+
+/// Answers only once it has been asked by both.
+class _Together extends _RulesAndModel {
+  var _asked = 0;
+  final _both = Completer<void>();
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async {
+    if (++_asked == 2) _both.complete();
+    await _both.future;
+    return super.mark(model, texts);
+  }
 }
 
 class _SlowMarks extends _LibraryWithMarks {

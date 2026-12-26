@@ -270,7 +270,7 @@
    "scan": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
    "from": "authors/nicholas-of-cusa/works/opera/badius-1514/la-ocr.txt",
    "abbreviations": true,
-   "bytes": 6693033,
+   "bytes": 6045307,
    "leaves": {
     "from": "https://archive.org/download/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741/rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3_djvu.xml",
     "runs": [
@@ -292,7 +292,7 @@
   "migne-latina.1": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_1",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_1/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_1_djvu.xml",
-   "bytes": 6590867,
+   "bytes": 6605117,
    "columns": [
     "1"
    ]
@@ -300,7 +300,7 @@
   "migne-latina.2": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_2",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_2/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_2_djvu.xml",
-   "bytes": 6067588,
+   "bytes": 6090628,
    "columns": [
     "2"
    ]
@@ -308,7 +308,7 @@
   "migne-latina.3": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_3",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_3/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_3_djvu.xml",
-   "bytes": 7503384,
+   "bytes": 7530386,
    "columns": [
     "3"
    ]
@@ -316,7 +316,7 @@
   "migne-latina.4": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_4",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_4/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_4_djvu.xml",
-   "bytes": 5665603,
+   "bytes": 5684781,
    "columns": [
     "4"
    ]
@@ -324,7 +324,7 @@
   "migne-latina.5": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_5",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_5/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_5_djvu.xml",
-   "bytes": 6632083,
+   "bytes": 6651058,
    "columns": [
     "5"
    ]
@@ -332,7 +332,7 @@
   "migne-latina.6": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_6",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_6/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_6_djvu.xml",
-   "bytes": 5341820,
+   "bytes": 5361123,
    "columns": [
     "6"
    ]
@@ -340,7 +340,7 @@
   "migne-latina.7": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_7",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_7/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_7_djvu.xml",
-   "bytes": 5702056,
+   "bytes": 5720756,
    "columns": [
     "7"
    ]
@@ -348,7 +348,7 @@
   "migne-latina.8": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_8",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_8/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_8_djvu.xml",
-   "bytes": 6863325,
+   "bytes": 6883577,
    "columns": [
     "8"
    ]
@@ -356,7 +356,7 @@
   "migne-latina.9": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_9",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_9/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_9_djvu.xml",
-   "bytes": 4977660,
+   "bytes": 4988902,
    "columns": [
     "9"
    ]
@@ -364,7 +364,7 @@
   "migne-latina.10": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_10",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_10/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_10_djvu.xml",
-   "bytes": 4924890,
+   "bytes": 4937103,
    "columns": [
     "10"
    ]
@@ -372,7 +372,7 @@
   "migne-latina.11": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_11",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_11/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_11_djvu.xml",
-   "bytes": 7214609,
+   "bytes": 7219650,
    "columns": [
     "11"
    ]
@@ -380,7 +380,7 @@
   "migne-latina.12": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_12",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_12/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_12_djvu.xml",
-   "bytes": 5421421,
+   "bytes": 5430624,
    "columns": [
     "12"
    ]
@@ -388,7 +388,7 @@
   "migne-latina.13": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_13",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_13/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_13_djvu.xml",
-   "bytes": 5913805,
+   "bytes": 5929137,
    "columns": [
     "13"
    ]
@@ -396,7 +396,7 @@
   "migne-latina.14": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_14",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_14/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_14_djvu.xml",
-   "bytes": 5437418,
+   "bytes": 5446243,
    "columns": [
     "14"
    ]
@@ -404,7 +404,7 @@
   "migne-latina.15": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_15",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_15/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_15_djvu.xml",
-   "bytes": 5028463,
+   "bytes": 5045766,
    "columns": [
     "15"
    ]
@@ -412,7 +412,7 @@
   "migne-latina.16": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_16",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_16/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_16_djvu.xml",
-   "bytes": 7679484,
+   "bytes": 7690723,
    "columns": [
     "16"
    ]
@@ -420,7 +420,7 @@
   "migne-latina.17": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_17",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_17/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_17_djvu.xml",
-   "bytes": 5818440,
+   "bytes": 5827687,
    "columns": [
     "17"
    ]
@@ -428,7 +428,7 @@
   "migne-latina.18": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1848_18",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1848_18/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1848_18_djvu.xml",
-   "bytes": 8134647,
+   "bytes": 8114781,
    "columns": [
     "18"
    ]
@@ -436,7 +436,7 @@
   "migne-latina.19": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_19",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_19/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_19_djvu.xml",
-   "bytes": 5199799,
+   "bytes": 5215982,
    "columns": [
     "19"
    ]
@@ -444,7 +444,7 @@
   "migne-latina.20": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_20",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_20/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_20_djvu.xml",
-   "bytes": 5775073,
+   "bytes": 5786802,
    "columns": [
     "20"
    ]
@@ -452,7 +452,7 @@
   "migne-latina.21": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_21",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_21/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_21_djvu.xml",
-   "bytes": 6054316,
+   "bytes": 6061757,
    "columns": [
     "21"
    ]
@@ -460,7 +460,7 @@
   "migne-latina.22": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_22",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_22/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_22_djvu.xml",
-   "bytes": 6689429,
+   "bytes": 6688875,
    "columns": [
     "22"
    ]
@@ -468,7 +468,7 @@
   "migne-latina.23": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_23",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_23/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_23_djvu.xml",
-   "bytes": 7789982,
+   "bytes": 7798345,
    "columns": [
     "23"
    ]
@@ -476,7 +476,7 @@
   "migne-latina.24": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_24",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_24/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_24_djvu.xml",
-   "bytes": 4245074,
+   "bytes": 4258928,
    "columns": [
     "24"
    ]
@@ -484,7 +484,7 @@
   "migne-latina.25": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_25",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_25/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_25_djvu.xml",
-   "bytes": 7156927,
+   "bytes": 7175763,
    "columns": [
     "25"
    ]
@@ -492,7 +492,7 @@
   "migne-latina.26": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_26",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_26/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_26_djvu.xml",
-   "bytes": 6127950,
+   "bytes": 6134016,
    "columns": [
     "26"
    ]
@@ -500,7 +500,7 @@
   "migne-latina.27": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_27",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_27/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_27_djvu.xml",
-   "bytes": 5698238,
+   "bytes": 5701569,
    "columns": [
     "27"
    ]
@@ -508,7 +508,7 @@
   "migne-latina.28": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_28",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_28/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_28_djvu.xml",
-   "bytes": 6056917,
+   "bytes": 6077451,
    "columns": [
     "28"
    ]
@@ -516,7 +516,7 @@
   "migne-latina.29": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_29",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_29/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_29_djvu.xml",
-   "bytes": 4040520,
+   "bytes": 4060262,
    "columns": [
     "29"
    ]
@@ -524,7 +524,7 @@
   "migne-latina.30": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_30",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_30/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_30_djvu.xml",
-   "bytes": 5086141,
+   "bytes": 5102912,
    "columns": [
     "30"
    ]
@@ -532,7 +532,7 @@
   "migne-latina.31": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_31",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_31/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_31_djvu.xml",
-   "bytes": 6424178,
+   "bytes": 6443350,
    "columns": [
     "31"
    ]
@@ -540,7 +540,7 @@
   "migne-latina.32": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_32",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_32/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_32_djvu.xml",
-   "bytes": 6888499,
+   "bytes": 6881220,
    "columns": [
     "32"
    ]
@@ -548,7 +548,7 @@
   "migne-latina.33": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_33",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_33/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_33_djvu.xml",
-   "bytes": 5655039,
+   "bytes": 5651090,
    "columns": [
     "33"
    ]
@@ -556,7 +556,7 @@
   "migne-latina.34": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_34",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_34/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_34_djvu.xml",
-   "bytes": 5992438,
+   "bytes": 5988058,
    "columns": [
     "34"
    ]
@@ -564,7 +564,7 @@
   "migne-latina.35": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_35",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_35/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_35_djvu.xml",
-   "bytes": 5918593,
+   "bytes": 5909582,
    "columns": [
     "35"
    ]
@@ -572,7 +572,7 @@
   "migne-latina.36": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_36",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_36/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_36_djvu.xml",
-   "bytes": 4580682,
+   "bytes": 4572955,
    "columns": [
     "36"
    ]
@@ -580,7 +580,7 @@
   "migne-latina.37": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_37",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_37/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_37_djvu.xml",
-   "bytes": 3845426,
+   "bytes": 3844594,
    "columns": [
     "37"
    ]
@@ -588,7 +588,7 @@
   "migne-latina.38": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_38",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_38/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_38_djvu.xml",
-   "bytes": 6059844,
+   "bytes": 6052939,
    "columns": [
     "38"
    ]
@@ -596,7 +596,7 @@
   "migne-latina.39": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_39",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_39/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_39_djvu.xml",
-   "bytes": 3725998,
+   "bytes": 3727591,
    "columns": [
     "39"
    ]
@@ -604,7 +604,7 @@
   "migne-latina.40": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_40",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_40/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_40_djvu.xml",
-   "bytes": 7290541,
+   "bytes": 7250557,
    "columns": [
     "40"
    ]
@@ -612,7 +612,7 @@
   "migne-latina.41": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_41",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_41/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_41_djvu.xml",
-   "bytes": 3728985,
+   "bytes": 3725132,
    "columns": [
     "41"
    ]
@@ -620,7 +620,7 @@
   "migne-latina.42": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_42",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_42/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_42_djvu.xml",
-   "bytes": 8811181,
+   "bytes": 8783004,
    "columns": [
     "42",
     "43"
@@ -629,7 +629,7 @@
   "migne-latina.43": {
    "scan": "patrologiaecursu43mign",
    "from": "https://archive.org/download/patrologiaecursu43mign/patrologiaecursu43mign_djvu.xml",
-   "bytes": 6033029,
+   "bytes": 6038716,
    "columns": [
     "43"
    ]
@@ -637,7 +637,7 @@
   "migne-latina.44": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_44",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_44/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_44_djvu.xml",
-   "bytes": 4013083,
+   "bytes": 4011792,
    "columns": [
     "44"
    ]
@@ -645,7 +645,7 @@
   "migne-latina.45": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_45",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_45/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_45_djvu.xml",
-   "bytes": 3733288,
+   "bytes": 3731625,
    "columns": [
     "45"
    ]
@@ -653,7 +653,7 @@
   "migne-latina.46": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_46",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_46/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1845_46_djvu.xml",
-   "bytes": 4732548,
+   "bytes": 4733696,
    "columns": [
     "46"
    ]
@@ -661,7 +661,7 @@
   "migne-latina.47": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_47",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_47/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1849_47_djvu.xml",
-   "bytes": 5791702,
+   "bytes": 5808401,
    "columns": [
     "47"
    ]
@@ -669,7 +669,7 @@
   "migne-latina.48": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_48",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_48/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_48_djvu.xml",
-   "bytes": 5207091,
+   "bytes": 5224169,
    "columns": [
     "48"
    ]
@@ -677,7 +677,7 @@
   "migne-latina.49": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_49",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_49/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1846_49_djvu.xml",
-   "bytes": 6640722,
+   "bytes": 6653098,
    "columns": [
     "49"
    ]
@@ -685,7 +685,7 @@
   "migne-latina.50": {
    "scan": "bim_early-english-books-1641-1700_1846_50",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1846_50/bim_early-english-books-1641-1700_1846_50_djvu.xml",
-   "bytes": 7213502,
+   "bytes": 7230906,
    "columns": [
     "50"
    ]
@@ -693,7 +693,7 @@
   "migne-latina.51": {
    "scan": "bim_early-english-books-1641-1700_1846_51",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1846_51/bim_early-english-books-1641-1700_1846_51_djvu.xml",
-   "bytes": 5090102,
+   "bytes": 5102533,
    "columns": [
     "51"
    ]
@@ -701,7 +701,7 @@
   "migne-latina.52": {
    "scan": "bim_early-english-books-1641-1700_1845_52",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1845_52/bim_early-english-books-1641-1700_1845_52_djvu.xml",
-   "bytes": 6777600,
+   "bytes": 6794342,
    "columns": [
     "52"
    ]
@@ -709,7 +709,7 @@
   "migne-latina.53": {
    "scan": "bim_early-english-books-1641-1700_1847_53",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_53/bim_early-english-books-1641-1700_1847_53_djvu.xml",
-   "bytes": 4320022,
+   "bytes": 4333546,
    "columns": [
     "53"
    ]
@@ -717,7 +717,7 @@
   "migne-latina.54": {
    "scan": "bim_early-english-books-1641-1700_1846_54",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1846_54/bim_early-english-books-1641-1700_1846_54_djvu.xml",
-   "bytes": 8200497,
+   "bytes": 8211718,
    "columns": [
     "54"
    ]
@@ -725,7 +725,7 @@
   "migne-latina.55": {
    "scan": "bim_early-english-books-1641-1700_1846_55",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1846_55/bim_early-english-books-1641-1700_1846_55_djvu.xml",
-   "bytes": 6617288,
+   "bytes": 6639370,
    "columns": [
     "55"
    ]
@@ -733,7 +733,7 @@
   "migne-latina.56": {
    "scan": "bim_early-english-books-1641-1700_1846_56",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1846_56/bim_early-english-books-1641-1700_1846_56_djvu.xml",
-   "bytes": 5250213,
+   "bytes": 5267469,
    "columns": [
     "56"
    ]
@@ -741,7 +741,7 @@
   "migne-latina.57": {
    "scan": "bim_early-english-books-1641-1700_1847_57",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_57/bim_early-english-books-1641-1700_1847_57_djvu.xml",
-   "bytes": 3939201,
+   "bytes": 3951389,
    "columns": [
     "57"
    ]
@@ -749,7 +749,7 @@
   "migne-latina.58": {
    "scan": "bim_early-english-books-1641-1700_1847_58",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_58/bim_early-english-books-1641-1700_1847_58_djvu.xml",
-   "bytes": 5778844,
+   "bytes": 5795378,
    "columns": [
     "58"
    ]
@@ -757,7 +757,7 @@
   "migne-latina.59": {
    "scan": "bim_early-english-books-1641-1700_1847_59",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_59/bim_early-english-books-1641-1700_1847_59_djvu.xml",
-   "bytes": 4955511,
+   "bytes": 4974586,
    "columns": [
     "59"
    ]
@@ -765,7 +765,7 @@
   "migne-latina.60": {
    "scan": "bim_early-english-books-1641-1700_1847_60",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_60/bim_early-english-books-1641-1700_1847_60_djvu.xml",
-   "bytes": 5825960,
+   "bytes": 5840175,
    "columns": [
     "60"
    ]
@@ -773,7 +773,7 @@
   "migne-latina.61": {
    "scan": "bim_early-english-books-1641-1700_1847_61",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_61/bim_early-english-books-1641-1700_1847_61_djvu.xml",
-   "bytes": 5891533,
+   "bytes": 5909854,
    "columns": [
     "61"
    ]
@@ -781,7 +781,7 @@
   "migne-latina.62": {
    "scan": "bim_early-english-books-1641-1700_1848_62",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1848_62/bim_early-english-books-1641-1700_1848_62_djvu.xml",
-   "bytes": 5534402,
+   "bytes": 5552866,
    "columns": [
     "62"
    ]
@@ -789,7 +789,7 @@
   "migne-latina.63": {
    "scan": "bim_early-english-books-1641-1700_1847_63",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_63/bim_early-english-books-1641-1700_1847_63_djvu.xml",
-   "bytes": 6710742,
+   "bytes": 6732255,
    "columns": [
     "63"
    ]
@@ -797,7 +797,7 @@
   "migne-latina.64": {
    "scan": "bim_early-english-books-1641-1700_1847_64",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_64/bim_early-english-books-1641-1700_1847_64_djvu.xml",
-   "bytes": 6999265,
+   "bytes": 7026238,
    "columns": [
     "64"
    ]
@@ -805,7 +805,7 @@
   "migne-latina.65": {
    "scan": "bim_early-english-books-1641-1700_1847_65",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_65/bim_early-english-books-1641-1700_1847_65_djvu.xml",
-   "bytes": 4763932,
+   "bytes": 4778606,
    "columns": [
     "65"
    ]
@@ -813,7 +813,7 @@
   "migne-latina.66": {
    "scan": "bim_early-english-books-1641-1700_1847_66",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_66/bim_early-english-books-1641-1700_1847_66_djvu.xml",
-   "bytes": 6181452,
+   "bytes": 6199049,
    "columns": [
     "66"
    ]
@@ -821,7 +821,7 @@
   "migne-latina.67": {
    "scan": "bim_early-english-books-1641-1700_1848_67",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1848_67/bim_early-english-books-1641-1700_1848_67_djvu.xml",
-   "bytes": 6011799,
+   "bytes": 6034868,
    "columns": [
     "67"
    ]
@@ -829,7 +829,7 @@
   "migne-latina.68": {
    "scan": "bim_early-english-books-1641-1700_1847_68",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_68/bim_early-english-books-1641-1700_1847_68_djvu.xml",
-   "bytes": 4963139,
+   "bytes": 4982492,
    "columns": [
     "68"
    ]
@@ -837,7 +837,7 @@
   "migne-latina.69": {
    "scan": "bim_early-english-books-1641-1700_1847_69",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_69/bim_early-english-books-1641-1700_1847_69_djvu.xml",
-   "bytes": 6733843,
+   "bytes": 6754203,
    "columns": [
     "69"
    ]
@@ -845,7 +845,7 @@
   "migne-latina.70": {
    "scan": "bim_early-english-books-1641-1700_1847_70",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1847_70/bim_early-english-books-1641-1700_1847_70_djvu.xml",
-   "bytes": 6318852,
+   "bytes": 6338117,
    "columns": [
     "70"
    ]
@@ -853,7 +853,7 @@
   "migne-latina.71": {
    "scan": "bim_early-english-books-1641-1700_1849_71",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_71/bim_early-english-books-1641-1700_1849_71_djvu.xml",
-   "bytes": 6720837,
+   "bytes": 6740029,
    "columns": [
     "71"
    ]
@@ -861,7 +861,7 @@
   "migne-latina.72": {
    "scan": "bim_early-english-books-1641-1700_1849_72",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_72/bim_early-english-books-1641-1700_1849_72_djvu.xml",
-   "bytes": 5099614,
+   "bytes": 5113357,
    "columns": [
     "72"
    ]
@@ -869,7 +869,7 @@
   "migne-latina.73": {
    "scan": "bim_early-english-books-1641-1700_1849_73",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_73/bim_early-english-books-1641-1700_1849_73_djvu.xml",
-   "bytes": 6269907,
+   "bytes": 6282709,
    "columns": [
     "73"
    ]
@@ -877,7 +877,7 @@
   "migne-latina.74": {
    "scan": "bim_early-english-books-1641-1700_1850_74",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_74/bim_early-english-books-1641-1700_1850_74_djvu.xml",
-   "bytes": 7408960,
+   "bytes": 7411117,
    "columns": [
     "74"
    ]
@@ -885,7 +885,7 @@
   "migne-latina.75": {
    "scan": "bim_early-english-books-1641-1700_1849_75",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_75/bim_early-english-books-1641-1700_1849_75_djvu.xml",
-   "bytes": 11997296,
+   "bytes": 12028922,
    "columns": [
     "75",
     "76"
@@ -894,7 +894,7 @@
   "migne-latina.76": {
    "scan": "patrologiaecursu76mign",
    "from": "https://archive.org/download/patrologiaecursu76mign/patrologiaecursu76mign_djvu.xml",
-   "bytes": 7841667,
+   "bytes": 7857772,
    "columns": [
     "76"
    ]
@@ -902,7 +902,7 @@
   "migne-latina.77": {
    "scan": "bim_early-english-books-1641-1700_1849_77",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_77/bim_early-english-books-1641-1700_1849_77_djvu.xml",
-   "bytes": 8874496,
+   "bytes": 8891207,
    "columns": [
     "77"
    ]
@@ -910,7 +910,7 @@
   "migne-latina.78": {
    "scan": "bim_early-english-books-1641-1700_1849_78",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_78/bim_early-english-books-1641-1700_1849_78_djvu.xml",
-   "bytes": 7134309,
+   "bytes": 7157266,
    "columns": [
     "78"
    ]
@@ -918,7 +918,7 @@
   "migne-latina.79": {
    "scan": "bim_early-english-books-1641-1700_1849_79",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1849_79/bim_early-english-books-1641-1700_1849_79_djvu.xml",
-   "bytes": 7609545,
+   "bytes": 7624085,
    "columns": [
     "79"
    ]
@@ -926,7 +926,7 @@
   "migne-latina.80": {
    "scan": "bim_early-english-books-1641-1700_1850_80",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_80/bim_early-english-books-1641-1700_1850_80_djvu.xml",
-   "bytes": 5039985,
+   "bytes": 5056203,
    "columns": [
     "80"
    ]
@@ -934,7 +934,7 @@
   "migne-latina.81": {
    "scan": "bim_early-english-books-1641-1700_1850_81",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_81/bim_early-english-books-1641-1700_1850_81_djvu.xml",
-   "bytes": 4394619,
+   "bytes": 4409990,
    "columns": [
     "81"
    ]
@@ -942,7 +942,7 @@
   "migne-latina.82": {
    "scan": "bim_early-english-books-1641-1700_1850_82",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_82/bim_early-english-books-1641-1700_1850_82_djvu.xml",
-   "bytes": 5047944,
+   "bytes": 5063581,
    "columns": [
     "82"
    ]
@@ -950,7 +950,7 @@
   "migne-latina.83": {
    "scan": "bim_early-english-books-1641-1700_1850_83",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_83/bim_early-english-books-1641-1700_1850_83_djvu.xml",
-   "bytes": 6527073,
+   "bytes": 6551496,
    "columns": [
     "83"
    ]
@@ -958,7 +958,7 @@
   "migne-latina.84": {
    "scan": "bim_early-english-books-1641-1700_1850_84",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_84/bim_early-english-books-1641-1700_1850_84_djvu.xml",
-   "bytes": 4651388,
+   "bytes": 4663702,
    "columns": [
     "84"
    ]
@@ -966,7 +966,7 @@
   "migne-latina.85": {
    "scan": "bim_early-english-books-1641-1700_1850_85",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_85/bim_early-english-books-1641-1700_1850_85_djvu.xml",
-   "bytes": 4728881,
+   "bytes": 4751114,
    "columns": [
     "85"
    ]
@@ -974,7 +974,7 @@
   "migne-latina.86": {
    "scan": "patrologiaecursu86mign",
    "from": "https://archive.org/download/patrologiaecursu86mign/patrologiaecursu86mign_djvu.xml",
-   "bytes": 4596807,
+   "bytes": 4616325,
    "columns": [
     "86"
    ]
@@ -982,7 +982,7 @@
   "migne-latina.87": {
    "scan": "bim_early-english-books-1641-1700_1851_87",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_87/bim_early-english-books-1641-1700_1851_87_djvu.xml",
-   "bytes": 7055962,
+   "bytes": 7064383,
    "columns": [
     "87"
    ]
@@ -990,7 +990,7 @@
   "migne-latina.88": {
    "scan": "bim_early-english-books-1641-1700_1850_88",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_88/bim_early-english-books-1641-1700_1850_88_djvu.xml",
-   "bytes": 5877660,
+   "bytes": 5893889,
    "columns": [
     "88"
    ]
@@ -998,7 +998,7 @@
   "migne-latina.89": {
    "scan": "bim_early-english-books-1641-1700_1850_89",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_89/bim_early-english-books-1641-1700_1850_89_djvu.xml",
-   "bytes": 6041560,
+   "bytes": 6062336,
    "columns": [
     "89"
    ]
@@ -1006,7 +1006,7 @@
   "migne-latina.90": {
    "scan": "bim_early-english-books-1641-1700_1850_90",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_90/bim_early-english-books-1641-1700_1850_90_djvu.xml",
-   "bytes": 5467672,
+   "bytes": 5484373,
    "columns": [
     "90"
    ]
@@ -1014,7 +1014,7 @@
   "migne-latina.91": {
    "scan": "bim_early-english-books-1641-1700_1850_91",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_91/bim_early-english-books-1641-1700_1850_91_djvu.xml",
-   "bytes": 5505446,
+   "bytes": 5402777,
    "columns": [
     "91"
    ]
@@ -1022,7 +1022,7 @@
   "migne-latina.92": {
    "scan": "bim_early-english-books-1641-1700_1850_92",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_92/bim_early-english-books-1641-1700_1850_92_djvu.xml",
-   "bytes": 4350661,
+   "bytes": 4362713,
    "columns": [
     "92"
    ]
@@ -1030,7 +1030,7 @@
   "migne-latina.93": {
    "scan": "bim_early-english-books-1641-1700_1850_93",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_93/bim_early-english-books-1641-1700_1850_93_djvu.xml",
-   "bytes": 6440499,
+   "bytes": 6461713,
    "columns": [
     "93"
    ]
@@ -1038,7 +1038,7 @@
   "migne-latina.94": {
    "scan": "bim_early-english-books-1641-1700_1850_94",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1850_94/bim_early-english-books-1641-1700_1850_94_djvu.xml",
-   "bytes": 5751391,
+   "bytes": 5765094,
    "columns": [
     "94"
    ]
@@ -1046,7 +1046,7 @@
   "migne-latina.95": {
    "scan": "bim_early-english-books-1641-1700_1851_95",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_95/bim_early-english-books-1641-1700_1851_95_djvu.xml",
-   "bytes": 9116936,
+   "bytes": 9143389,
    "columns": [
     "95"
    ]
@@ -1054,7 +1054,7 @@
   "migne-latina.96": {
    "scan": "bim_early-english-books-1641-1700_1851_96",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_96/bim_early-english-books-1641-1700_1851_96_djvu.xml",
-   "bytes": 6877735,
+   "bytes": 6881775,
    "columns": [
     "96"
    ]
@@ -1062,7 +1062,7 @@
   "migne-latina.97": {
    "scan": "bim_early-english-books-1641-1700_1851_97",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_97/bim_early-english-books-1641-1700_1851_97_djvu.xml",
-   "bytes": 4512087,
+   "bytes": 4521526,
    "columns": [
     "97"
    ]
@@ -1070,7 +1070,7 @@
   "migne-latina.98": {
    "scan": "bim_early-english-books-1641-1700_1851_98",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_98/bim_early-english-books-1641-1700_1851_98_djvu.xml",
-   "bytes": 6746297,
+   "bytes": 6765156,
    "columns": [
     "98"
    ]
@@ -1078,7 +1078,7 @@
   "migne-latina.99": {
    "scan": "bim_early-english-books-1641-1700_1851_99",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_99/bim_early-english-books-1641-1700_1851_99_djvu.xml",
-   "bytes": 6287059,
+   "bytes": 6275842,
    "columns": [
     "99"
    ]
@@ -1086,7 +1086,7 @@
   "migne-latina.100": {
    "scan": "bim_early-english-books-1641-1700_1851_100",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1851_100/bim_early-english-books-1641-1700_1851_100_djvu.xml",
-   "bytes": 5467492,
+   "bytes": 5482754,
    "columns": [
     "100"
    ]
@@ -1094,7 +1094,7 @@
   "migne-latina.101": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_101",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_101/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_101_djvu.xml",
-   "bytes": 7061541,
+   "bytes": 7072327,
    "columns": [
     "101"
    ]
@@ -1102,7 +1102,7 @@
   "migne-latina.102": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_102",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_102/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_102_djvu.xml",
-   "bytes": 5055605,
+   "bytes": 5058221,
    "columns": [
     "102"
    ]
@@ -1110,7 +1110,7 @@
   "migne-latina.103": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_103",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_103/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_103_djvu.xml",
-   "bytes": 6949112,
+   "bytes": 6944319,
    "columns": [
     "103"
    ]
@@ -1118,7 +1118,7 @@
   "migne-latina.104": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_104",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_104/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_104_djvu.xml",
-   "bytes": 6035783,
+   "bytes": 6025962,
    "columns": [
     "104"
    ]
@@ -1126,7 +1126,7 @@
   "migne-latina.105": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_105",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_105/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_105_djvu.xml",
-   "bytes": 5458540,
+   "bytes": 5476181,
    "columns": [
     "105"
    ]
@@ -1134,7 +1134,7 @@
   "migne-latina.106": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_106",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_106/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_106_djvu.xml",
-   "bytes": 6474926,
+   "bytes": 6496878,
    "columns": [
     "106"
    ]
@@ -1142,7 +1142,7 @@
   "migne-latina.107": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_107",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_107/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_107_djvu.xml",
-   "bytes": 4645193,
+   "bytes": 4656516,
    "columns": [
     "107"
    ]
@@ -1150,7 +1150,7 @@
   "migne-latina.108": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_108",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_108/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1851_108_djvu.xml",
-   "bytes": 5225246,
+   "bytes": 5223979,
    "columns": [
     "108"
    ]
@@ -1158,7 +1158,7 @@
   "migne-latina.109": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_109",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_109/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_109_djvu.xml",
-   "bytes": 5661240,
+   "bytes": 5680828,
    "columns": [
     "109"
    ]
@@ -1166,7 +1166,7 @@
   "migne-latina.110": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_110",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_110/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_110_djvu.xml",
-   "bytes": 5298818,
+   "bytes": 5315545,
    "columns": [
     "110"
    ]
@@ -1174,7 +1174,7 @@
   "migne-latina.111": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_111",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_111/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_111_djvu.xml",
-   "bytes": 7252097,
+   "bytes": 7271813,
    "columns": [
     "111"
    ]
@@ -1182,7 +1182,7 @@
   "migne-latina.112": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_112",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_112/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_112_djvu.xml",
-   "bytes": 8118165,
+   "bytes": 8138217,
    "columns": [
     "112"
    ]
@@ -1190,7 +1190,7 @@
   "migne-latina.113": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_113",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_113/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_113_djvu.xml",
-   "bytes": 5112049,
+   "bytes": 5119802,
    "columns": [
     "113"
    ]
@@ -1198,7 +1198,7 @@
   "migne-latina.114": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_114",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_114/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_114_djvu.xml",
-   "bytes": 4447236,
+   "bytes": 4464427,
    "columns": [
     "114"
    ]
@@ -1206,7 +1206,7 @@
   "migne-latina.115": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_115",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_115/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_115_djvu.xml",
-   "bytes": 6483158,
+   "bytes": 6471708,
    "columns": [
     "115"
    ]
@@ -1214,7 +1214,7 @@
   "migne-latina.116": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_116",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_116/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_116_djvu.xml",
-   "bytes": 4274085,
+   "bytes": 4283190,
    "columns": [
     "116"
    ]
@@ -1222,7 +1222,7 @@
   "migne-latina.117": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_117",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_117/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_117_djvu.xml",
-   "bytes": 4951747,
+   "bytes": 4943997,
    "columns": [
     "117"
    ]
@@ -1230,7 +1230,7 @@
   "migne-latina.118": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_118",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_118/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_118_djvu.xml",
-   "bytes": 4206474,
+   "bytes": 4211936,
    "columns": [
     "118"
    ]
@@ -1238,7 +1238,7 @@
   "migne-latina.119": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_119",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_119/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_119_djvu.xml",
-   "bytes": 5180673,
+   "bytes": 5079858,
    "columns": [
     "119"
    ]
@@ -1246,7 +1246,7 @@
   "migne-latina.120": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_120",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_120/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_120_djvu.xml",
-   "bytes": 6884426,
+   "bytes": 6889581,
    "columns": [
     "120"
    ]
@@ -1254,7 +1254,7 @@
   "migne-latina.121": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_121",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_121/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_121_djvu.xml",
-   "bytes": 4587669,
+   "bytes": 4599292,
    "columns": [
     "121"
    ]
@@ -1262,7 +1262,7 @@
   "migne-latina.122": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_122",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_122/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_122_djvu.xml",
-   "bytes": 5166867,
+   "bytes": 5184154,
    "columns": [
     "122"
    ]
@@ -1270,7 +1270,7 @@
   "migne-latina.123": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_123",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_123/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_123_djvu.xml",
-   "bytes": 4546480,
+   "bytes": 4550653,
    "columns": [
     "123"
    ]
@@ -1278,7 +1278,7 @@
   "migne-latina.124": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_124",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_124/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_124_djvu.xml",
-   "bytes": 6438528,
+   "bytes": 6458936,
    "columns": [
     "124"
    ]
@@ -1286,7 +1286,7 @@
   "migne-latina.125": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_125",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_125/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_125_djvu.xml",
-   "bytes": 5836202,
+   "bytes": 5848424,
    "columns": [
     "125"
    ]
@@ -1294,7 +1294,7 @@
   "migne-latina.126": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_126",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_126/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_126_djvu.xml",
-   "bytes": 4848132,
+   "bytes": 4861086,
    "columns": [
     "126"
    ]
@@ -1302,7 +1302,7 @@
   "migne-latina.127": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_127",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_127/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_127_djvu.xml",
-   "bytes": 6079415,
+   "bytes": 6098304,
    "columns": [
     "127"
    ]
@@ -1310,7 +1310,7 @@
   "migne-latina.128": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_128",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_128/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1852_128_djvu.xml",
-   "bytes": 7373980,
+   "bytes": 7388420,
    "columns": [
     "128"
    ]
@@ -1318,7 +1318,7 @@
   "migne-latina.129": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_129",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_129/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_129_djvu.xml",
-   "bytes": 5797675,
+   "bytes": 5815799,
    "columns": [
     "129"
    ]
@@ -1326,7 +1326,7 @@
   "migne-latina.130": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_130",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_130/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_130_djvu.xml",
-   "bytes": 5256049,
+   "bytes": 5276527,
    "columns": [
     "130"
    ]
@@ -1334,7 +1334,7 @@
   "migne-latina.131": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_131",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_131/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_131_djvu.xml",
-   "bytes": 4787140,
+   "bytes": 4774638,
    "columns": [
     "131"
    ]
@@ -1342,7 +1342,7 @@
   "migne-latina.132": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_132",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_132/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_132_djvu.xml",
-   "bytes": 5073804,
+   "bytes": 5054694,
    "columns": [
     "132"
    ]
@@ -1350,7 +1350,7 @@
   "migne-latina.133": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_133",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_133/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_133_djvu.xml",
-   "bytes": 4847891,
+   "bytes": 4825763,
    "columns": [
     "133"
    ]
@@ -1358,7 +1358,7 @@
   "migne-latina.134": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_134",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_134/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_134_djvu.xml",
-   "bytes": 4550223,
+   "bytes": 4467900,
    "columns": [
     "134"
    ]
@@ -1366,7 +1366,7 @@
   "migne-latina.135": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_135",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_135/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_135_djvu.xml",
-   "bytes": 5044813,
+   "bytes": 5055508,
    "columns": [
     "135"
    ]
@@ -1374,7 +1374,7 @@
   "migne-latina.136": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_136",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_136/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_136_djvu.xml",
-   "bytes": 5360419,
+   "bytes": 5344276,
    "columns": [
     "136"
    ]
@@ -1382,7 +1382,7 @@
   "migne-latina.137": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_137",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_137/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_137_djvu.xml",
-   "bytes": 5114339,
+   "bytes": 5114333,
    "columns": [
     "137"
    ]
@@ -1390,7 +1390,7 @@
   "migne-latina.138": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_138",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_138/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_138_djvu.xml",
-   "bytes": 5612322,
+   "bytes": 5616917,
    "columns": [
     "138"
    ]
@@ -1398,7 +1398,7 @@
   "migne-latina.139": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_139",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_139/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_139_djvu.xml",
-   "bytes": 7704457,
+   "bytes": 7672122,
    "columns": [
     "139"
    ]
@@ -1406,7 +1406,7 @@
   "migne-latina.140": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_140",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_140/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_140_djvu.xml",
-   "bytes": 4875621,
+   "bytes": 4874792,
    "columns": [
     "140"
    ]
@@ -1414,7 +1414,7 @@
   "migne-latina.141": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_141",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_141/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_141_djvu.xml",
-   "bytes": 6337970,
+   "bytes": 6354031,
    "columns": [
     "141"
    ]
@@ -1422,7 +1422,7 @@
   "migne-latina.142": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_142",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_142/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_142_djvu.xml",
-   "bytes": 5963491,
+   "bytes": 5956045,
    "columns": [
     "142"
    ]
@@ -1430,7 +1430,7 @@
   "migne-latina.143": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_143",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_143/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_143_djvu.xml",
-   "bytes": 7491595,
+   "bytes": 7469078,
    "columns": [
     "143"
    ]
@@ -1438,7 +1438,7 @@
   "migne-latina.144": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_144",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_144/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1853_144_djvu.xml",
-   "bytes": 5124316,
+   "bytes": 5102337,
    "columns": [
     "144"
    ]
@@ -1446,7 +1446,7 @@
   "migne-latina.145": {
    "scan": "bim_early-english-books-1641-1700_1853_145",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_145/bim_early-english-books-1641-1700_1853_145_djvu.xml",
-   "bytes": 5163759,
+   "bytes": 5179230,
    "columns": [
     "145"
    ]
@@ -1454,7 +1454,7 @@
   "migne-latina.146": {
    "scan": "bim_early-english-books-1641-1700_1853_146",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_146/bim_early-english-books-1641-1700_1853_146_djvu.xml",
-   "bytes": 6504670,
+   "bytes": 6525232,
    "columns": [
     "146"
    ]
@@ -1462,7 +1462,7 @@
   "migne-latina.147": {
    "scan": "bim_early-english-books-1641-1700_1853_147",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_147/bim_early-english-books-1641-1700_1853_147_djvu.xml",
-   "bytes": 5863203,
+   "bytes": 5883923,
    "columns": [
     "147"
    ]
@@ -1470,7 +1470,7 @@
   "migne-latina.148": {
    "scan": "bim_early-english-books-1641-1700_1853_148",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_148/bim_early-english-books-1641-1700_1853_148_djvu.xml",
-   "bytes": 5767117,
+   "bytes": 5792273,
    "columns": [
     "148"
    ]
@@ -1478,7 +1478,7 @@
   "migne-latina.149": {
    "scan": "bim_early-english-books-1641-1700_1853_149",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_149/bim_early-english-books-1641-1700_1853_149_djvu.xml",
-   "bytes": 6627778,
+   "bytes": 6642620,
    "columns": [
     "149"
    ]
@@ -1486,7 +1486,7 @@
   "migne-latina.150": {
    "scan": "bim_early-english-books-1641-1700_1854_150",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_150/bim_early-english-books-1641-1700_1854_150_djvu.xml",
-   "bytes": 7018890,
+   "bytes": 7003967,
    "columns": [
     "150"
    ]
@@ -1494,7 +1494,7 @@
   "migne-latina.151": {
    "scan": "bim_early-english-books-1641-1700_1853_151",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_151/bim_early-english-books-1641-1700_1853_151_djvu.xml",
-   "bytes": 6131940,
+   "bytes": 6148491,
    "columns": [
     "151"
    ]
@@ -1502,7 +1502,7 @@
   "migne-latina.152": {
    "scan": "bim_early-english-books-1641-1700_1853_152",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_152/bim_early-english-books-1641-1700_1853_152_djvu.xml",
-   "bytes": 6301123,
+   "bytes": 6319453,
    "columns": [
     "152"
    ]
@@ -1510,7 +1510,7 @@
   "migne-latina.153": {
    "scan": "bim_early-english-books-1641-1700_1854_153",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_153/bim_early-english-books-1641-1700_1854_153_djvu.xml",
-   "bytes": 4746214,
+   "bytes": 4752211,
    "columns": [
     "153"
    ]
@@ -1518,7 +1518,7 @@
   "migne-latina.154": {
    "scan": "bim_early-english-books-1641-1700_1853_154",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_154/bim_early-english-books-1641-1700_1853_154_djvu.xml",
-   "bytes": 6064057,
+   "bytes": 6079463,
    "columns": [
     "154"
    ]
@@ -1526,7 +1526,7 @@
   "migne-latina.155": {
    "scan": "bim_early-english-books-1641-1700_1854_155",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_155/bim_early-english-books-1641-1700_1854_155_djvu.xml",
-   "bytes": 8667245,
+   "bytes": 8691022,
    "columns": [
     "155"
    ]
@@ -1534,7 +1534,7 @@
   "migne-latina.156": {
    "scan": "bim_early-english-books-1641-1700_1853_156",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_156/bim_early-english-books-1641-1700_1853_156_djvu.xml",
-   "bytes": 5604415,
+   "bytes": 5618214,
    "columns": [
     "156"
    ]
@@ -1542,7 +1542,7 @@
   "migne-latina.157": {
    "scan": "bim_early-english-books-1641-1700_1854_157",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_157/bim_early-english-books-1641-1700_1854_157_djvu.xml",
-   "bytes": 5975826,
+   "bytes": 5993052,
    "columns": [
     "157"
    ]
@@ -1550,7 +1550,7 @@
   "migne-latina.158": {
    "scan": "bim_early-english-books-1641-1700_1853_158",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1853_158/bim_early-english-books-1641-1700_1853_158_djvu.xml",
-   "bytes": 4992626,
+   "bytes": 5003580,
    "columns": [
     "158"
    ]
@@ -1558,7 +1558,7 @@
   "migne-latina.159": {
    "scan": "bim_early-english-books-1641-1700_1854_159",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_159/bim_early-english-books-1641-1700_1854_159_djvu.xml",
-   "bytes": 5259522,
+   "bytes": 5267323,
    "columns": [
     "159"
    ]
@@ -1566,7 +1566,7 @@
   "migne-latina.160": {
    "scan": "bim_early-english-books-1641-1700_1854_160",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_160/bim_early-english-books-1641-1700_1854_160_djvu.xml",
-   "bytes": 5368284,
+   "bytes": 5385327,
    "columns": [
     "160"
    ]
@@ -1574,7 +1574,7 @@
   "migne-latina.161": {
    "scan": "bim_early-english-books-1641-1700_1855_161",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_161/bim_early-english-books-1641-1700_1855_161_djvu.xml",
-   "bytes": 5899559,
+   "bytes": 5914173,
    "columns": [
     "161"
    ]
@@ -1582,7 +1582,7 @@
   "migne-latina.162": {
    "scan": "bim_early-english-books-1641-1700_1854_162",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_162/bim_early-english-books-1641-1700_1854_162_djvu.xml",
-   "bytes": 6790434,
+   "bytes": 6805224,
    "columns": [
     "162"
    ]
@@ -1590,7 +1590,7 @@
   "migne-latina.163": {
    "scan": "bim_early-english-books-1641-1700_1854_163",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_163/bim_early-english-books-1641-1700_1854_163_djvu.xml",
-   "bytes": 5701767,
+   "bytes": 5721688,
    "columns": [
     "163"
    ]
@@ -1598,7 +1598,7 @@
   "migne-latina.164": {
    "scan": "bim_early-english-books-1641-1700_1854_164",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_164/bim_early-english-books-1641-1700_1854_164_djvu.xml",
-   "bytes": 5054706,
+   "bytes": 5070406,
    "columns": [
     "164"
    ]
@@ -1606,7 +1606,7 @@
   "migne-latina.165": {
    "scan": "bim_early-english-books-1641-1700_1854_165",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_165/bim_early-english-books-1641-1700_1854_165_djvu.xml",
-   "bytes": 5637888,
+   "bytes": 5657677,
    "columns": [
     "165"
    ]
@@ -1614,7 +1614,7 @@
   "migne-latina.166": {
    "scan": "bim_early-english-books-1641-1700_1854_166",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_166/bim_early-english-books-1641-1700_1854_166_djvu.xml",
-   "bytes": 6776110,
+   "bytes": 6785530,
    "columns": [
     "166"
    ]
@@ -1622,7 +1622,7 @@
   "migne-latina.167": {
    "scan": "bim_early-english-books-1641-1700_1854_167",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_167/bim_early-english-books-1641-1700_1854_167_djvu.xml",
-   "bytes": 7975224,
+   "bytes": 7962492,
    "columns": [
     "167"
    ]
@@ -1630,7 +1630,7 @@
   "migne-latina.168": {
    "scan": "bim_early-english-books-1641-1700_1854_168",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_168/bim_early-english-books-1641-1700_1854_168_djvu.xml",
-   "bytes": 6715116,
+   "bytes": 6704316,
    "columns": [
     "168"
    ]
@@ -1638,7 +1638,7 @@
   "migne-latina.169": {
    "scan": "bim_early-english-books-1641-1700_1854_169",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_169/bim_early-english-books-1641-1700_1854_169_djvu.xml",
-   "bytes": 6261778,
+   "bytes": 6263574,
    "columns": [
     "169"
    ]
@@ -1646,7 +1646,7 @@
   "migne-latina.170": {
    "scan": "bim_early-english-books-1641-1700_1854_170",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_170/bim_early-english-books-1641-1700_1854_170_djvu.xml",
-   "bytes": 6332758,
+   "bytes": 6325269,
    "columns": [
     "170"
    ]
@@ -1654,7 +1654,7 @@
   "migne-latina.171": {
    "scan": "bim_early-english-books-1641-1700_1854_171",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_171/bim_early-english-books-1641-1700_1854_171_djvu.xml",
-   "bytes": 7948672,
+   "bytes": 7920491,
    "columns": [
     "171"
    ]
@@ -1662,7 +1662,7 @@
   "migne-latina.172": {
    "scan": "bim_early-english-books-1641-1700_1854_172",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_172/bim_early-english-books-1641-1700_1854_172_djvu.xml",
-   "bytes": 5796085,
+   "bytes": 5768096,
    "columns": [
     "172"
    ]
@@ -1670,7 +1670,7 @@
   "migne-latina.173": {
    "scan": "bim_early-english-books-1641-1700_1854_173",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_173/bim_early-english-books-1641-1700_1854_173_djvu.xml",
-   "bytes": 6195022,
+   "bytes": 6204390,
    "columns": [
     "173"
    ]
@@ -1678,7 +1678,7 @@
   "migne-latina.174": {
    "scan": "bim_early-english-books-1641-1700_1854_174",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_174/bim_early-english-books-1641-1700_1854_174_djvu.xml",
-   "bytes": 6614590,
+   "bytes": 6626695,
    "columns": [
     "174"
    ]
@@ -1686,7 +1686,7 @@
   "migne-latina.175": {
    "scan": "bim_early-english-books-1641-1700_1854_175",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_175/bim_early-english-books-1641-1700_1854_175_djvu.xml",
-   "bytes": 5089638,
+   "bytes": 5096600,
    "columns": [
     "175"
    ]
@@ -1694,7 +1694,7 @@
   "migne-latina.176": {
    "scan": "bim_early-english-books-1641-1700_1854_176",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_176/bim_early-english-books-1641-1700_1854_176_djvu.xml",
-   "bytes": 4762043,
+   "bytes": 4760766,
    "columns": [
     "176"
    ]
@@ -1702,7 +1702,7 @@
   "migne-latina.177": {
    "scan": "bim_early-english-books-1641-1700_1854_177",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_177/bim_early-english-books-1641-1700_1854_177_djvu.xml",
-   "bytes": 5363893,
+   "bytes": 5360586,
    "columns": [
     "177"
    ]
@@ -1710,7 +1710,7 @@
   "migne-latina.178": {
    "scan": "bim_early-english-books-1641-1700_1855_178",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_178/bim_early-english-books-1641-1700_1855_178_djvu.xml",
-   "bytes": 8032772,
+   "bytes": 8025925,
    "columns": [
     "178"
    ]
@@ -1718,7 +1718,7 @@
   "migne-latina.179": {
    "scan": "bim_early-english-books-1641-1700_1855_179",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_179/bim_early-english-books-1641-1700_1855_179_djvu.xml",
-   "bytes": 7577607,
+   "bytes": 7576404,
    "columns": [
     "179"
    ]
@@ -1726,7 +1726,7 @@
   "migne-latina.180": {
    "scan": "bim_early-english-books-1641-1700_1855_180",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_180/bim_early-english-books-1641-1700_1855_180_djvu.xml",
-   "bytes": 7072988,
+   "bytes": 7076094,
    "columns": [
     "180"
    ]
@@ -1734,7 +1734,7 @@
   "migne-latina.181": {
    "scan": "bim_early-english-books-1641-1700_1854_181",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_181/bim_early-english-books-1641-1700_1854_181_djvu.xml",
-   "bytes": 7238429,
+   "bytes": 7232987,
    "columns": [
     "181"
    ]
@@ -1742,7 +1742,7 @@
   "migne-latina.182": {
    "scan": "bim_early-english-books-1641-1700_1854_182",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_182/bim_early-english-books-1641-1700_1854_182_djvu.xml",
-   "bytes": 5474238,
+   "bytes": 5464492,
    "columns": [
     "182"
    ]
@@ -1750,7 +1750,7 @@
   "migne-latina.183": {
    "scan": "bim_early-english-books-1641-1700_1854_183",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_183/bim_early-english-books-1641-1700_1854_183_djvu.xml",
-   "bytes": 6472901,
+   "bytes": 6455813,
    "columns": [
     "183"
    ]
@@ -1758,7 +1758,7 @@
   "migne-latina.184": {
    "scan": "bim_early-english-books-1641-1700_1854_184",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_184/bim_early-english-books-1641-1700_1854_184_djvu.xml",
-   "bytes": 5827064,
+   "bytes": 5836846,
    "columns": [
     "184"
    ]
@@ -1766,7 +1766,7 @@
   "migne-latina.185": {
    "scan": "bim_early-english-books-1641-1700_1855_185",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_185/bim_early-english-books-1641-1700_1855_185_djvu.xml",
-   "bytes": 9477794,
+   "bytes": 9390667,
    "columns": [
     "185"
    ]
@@ -1774,7 +1774,7 @@
   "migne-latina.186": {
    "scan": "bim_early-english-books-1641-1700_1854_186",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_186/bim_early-english-books-1641-1700_1854_186_djvu.xml",
-   "bytes": 6381024,
+   "bytes": 6402058,
    "columns": [
     "186"
    ]
@@ -1782,7 +1782,7 @@
   "migne-latina.187": {
    "scan": "bim_early-english-books-1641-1700_1855_187",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_187/bim_early-english-books-1641-1700_1855_187_djvu.xml",
-   "bytes": 7817588,
+   "bytes": 7851124,
    "columns": [
     "187"
    ]
@@ -1790,7 +1790,7 @@
   "migne-latina.188": {
    "scan": "bim_early-english-books-1641-1700_1855_188",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_188/bim_early-english-books-1641-1700_1855_188_djvu.xml",
-   "bytes": 6739232,
+   "bytes": 6761420,
    "columns": [
     "188"
    ]
@@ -1798,7 +1798,7 @@
   "migne-latina.189": {
    "scan": "bim_early-english-books-1641-1700_1854_189",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_189/bim_early-english-books-1641-1700_1854_189_djvu.xml",
-   "bytes": 7773106,
+   "bytes": 7801584,
    "columns": [
     "189"
    ]
@@ -1806,7 +1806,7 @@
   "migne-latina.190": {
    "scan": "bim_early-english-books-1641-1700_1854_190",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_190/bim_early-english-books-1641-1700_1854_190_djvu.xml",
-   "bytes": 6303062,
+   "bytes": 6325296,
    "columns": [
     "190"
    ]
@@ -1814,7 +1814,7 @@
   "migne-latina.191": {
    "scan": "bim_early-english-books-1641-1700_1854_191",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_191/bim_early-english-books-1641-1700_1854_191_djvu.xml",
-   "bytes": 6402552,
+   "bytes": 6423388,
    "columns": [
     "191"
    ]
@@ -1822,7 +1822,7 @@
   "migne-latina.192": {
    "scan": "bim_early-english-books-1641-1700_1855_192",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_192/bim_early-english-books-1641-1700_1855_192_djvu.xml",
-   "bytes": 5733676,
+   "bytes": 5740227,
    "columns": [
     "192"
    ]
@@ -1830,7 +1830,7 @@
   "migne-latina.193": {
    "scan": "bim_early-english-books-1641-1700_1854_193",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1854_193/bim_early-english-books-1641-1700_1854_193_djvu.xml",
-   "bytes": 7221490,
+   "bytes": 7250336,
    "columns": [
     "193"
    ]
@@ -1838,7 +1838,7 @@
   "migne-latina.194": {
    "scan": "bim_early-english-books-1641-1700_1855_194",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_194/bim_early-english-books-1641-1700_1855_194_djvu.xml",
-   "bytes": 7613769,
+   "bytes": 7634884,
    "columns": [
     "194"
    ]
@@ -1846,7 +1846,7 @@
   "migne-latina.195": {
    "scan": "bim_early-english-books-1641-1700_1855_195",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_195/bim_early-english-books-1641-1700_1855_195_djvu.xml",
-   "bytes": 5537922,
+   "bytes": 5553957,
    "columns": [
     "195"
    ]
@@ -1854,7 +1854,7 @@
   "migne-latina.196": {
    "scan": "bim_early-english-books-1641-1700_1855_196",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_196/bim_early-english-books-1641-1700_1855_196_djvu.xml",
-   "bytes": 6889725,
+   "bytes": 6908894,
    "columns": [
     "196"
    ]
@@ -1862,7 +1862,7 @@
   "migne-latina.197": {
    "scan": "bim_early-english-books-1641-1700_1855_197",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_197/bim_early-english-books-1641-1700_1855_197_djvu.xml",
-   "bytes": 5801494,
+   "bytes": 5805957,
    "columns": [
     "197"
    ]
@@ -1870,7 +1870,7 @@
   "migne-latina.198": {
    "scan": "bim_early-english-books-1641-1700_1855_198",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_198/bim_early-english-books-1641-1700_1855_198_djvu.xml",
-   "bytes": 8525291,
+   "bytes": 8536789,
    "columns": [
     "198"
    ]
@@ -1878,7 +1878,7 @@
   "migne-latina.199": {
    "scan": "bim_early-english-books-1641-1700_1855_199",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_199/bim_early-english-books-1641-1700_1855_199_djvu.xml",
-   "bytes": 5592173,
+   "bytes": 5589423,
    "columns": [
     "199"
    ]
@@ -1886,7 +1886,7 @@
   "migne-latina.200": {
    "scan": "bim_early-english-books-1641-1700_1855_200",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_200/bim_early-english-books-1641-1700_1855_200_djvu.xml",
-   "bytes": 5813538,
+   "bytes": 5794878,
    "columns": [
     "200"
    ]
@@ -1894,7 +1894,7 @@
   "migne-latina.201": {
    "scan": "bim_early-english-books-1641-1700_1855_201",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_1855_201/bim_early-english-books-1641-1700_1855_201_djvu.xml",
-   "bytes": 6107162,
+   "bytes": 6094529,
    "columns": [
     "201"
    ]
@@ -1902,7 +1902,7 @@
   "migne-latina.202": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_202",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_202/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_202_djvu.xml",
-   "bytes": 6221169,
+   "bytes": 6203426,
    "columns": [
     "202"
    ]
@@ -1910,7 +1910,7 @@
   "migne-latina.203": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_203",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_203/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_203_djvu.xml",
-   "bytes": 6445031,
+   "bytes": 6407763,
    "columns": [
     "203"
    ]
@@ -1918,7 +1918,7 @@
   "migne-latina.204": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_204",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_204/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_204_djvu.xml",
-   "bytes": 6394426,
+   "bytes": 6348708,
    "columns": [
     "204"
    ]
@@ -1926,7 +1926,7 @@
   "migne-latina.205": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_205",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_205/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_205_djvu.xml",
-   "bytes": 4747033,
+   "bytes": 4758975,
    "columns": [
     "205"
    ]
@@ -1934,7 +1934,7 @@
   "migne-latina.206": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_206",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_206/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_206_djvu.xml",
-   "bytes": 5164883,
+   "bytes": 5161354,
    "columns": [
     "206"
    ]
@@ -1942,7 +1942,7 @@
   "migne-latina.207": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_207",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_207/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_207_djvu.xml",
-   "bytes": 5749294,
+   "bytes": 5753856,
    "columns": [
     "207"
    ]
@@ -1950,7 +1950,7 @@
   "migne-latina.208": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_208",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_208/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_208_djvu.xml",
-   "bytes": 5683554,
+   "bytes": 5658318,
    "columns": [
     "208"
    ]
@@ -1958,7 +1958,7 @@
   "migne-latina.209": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_209",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_209/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_209_djvu.xml",
-   "bytes": 4778652,
+   "bytes": 4769934,
    "columns": [
     "209"
    ]
@@ -1966,7 +1966,7 @@
   "migne-latina.210": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_210",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_210/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_210_djvu.xml",
-   "bytes": 4271915,
+   "bytes": 4265186,
    "columns": [
     "210"
    ]
@@ -1974,7 +1974,7 @@
   "migne-latina.211": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_211",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_211/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_211_djvu.xml",
-   "bytes": 6082918,
+   "bytes": 6070729,
    "columns": [
     "211"
    ]
@@ -1982,7 +1982,7 @@
   "migne-latina.212": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_212",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_212/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_212_djvu.xml",
-   "bytes": 4653668,
+   "bytes": 4646454,
    "columns": [
     "212"
    ]
@@ -1990,7 +1990,7 @@
   "migne-latina.213": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_213",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_213/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_213_djvu.xml",
-   "bytes": 4375707,
+   "bytes": 4341461,
    "columns": [
     "213"
    ]
@@ -1998,7 +1998,7 @@
   "migne-latina.214": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_214",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_214/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_214_djvu.xml",
-   "bytes": 5552111,
+   "bytes": 5549394,
    "columns": [
     "214"
    ]
@@ -2006,7 +2006,7 @@
   "migne-latina.215": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_215",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_215/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_215_djvu.xml",
-   "bytes": 6576966,
+   "bytes": 6576569,
    "columns": [
     "215"
    ]
@@ -2014,7 +2014,7 @@
   "migne-latina.216": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_216",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_216/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_216_djvu.xml",
-   "bytes": 5356944,
+   "bytes": 5307735,
    "columns": [
     "216"
    ]
@@ -2022,7 +2022,7 @@
   "migne-latina.217": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_217",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_217/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_217_djvu.xml",
-   "bytes": 4438284,
+   "bytes": 4437125,
    "columns": [
     "217"
    ]
@@ -2030,7 +2030,7 @@
   "migne-latina.218": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_218",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_218/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_218_djvu.xml",
-   "bytes": 8370348,
+   "bytes": 8355317,
    "columns": [
     "218"
    ]
@@ -2038,7 +2038,7 @@
   "migne-latina.219": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1862_219",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1862_219/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1862_219_djvu.xml",
-   "bytes": 8754661,
+   "bytes": 8739657,
    "columns": [
     "219"
    ]
@@ -2046,7 +2046,7 @@
   "migne-latina.220": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1863_220",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1863_220/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1863_220_djvu.xml",
-   "bytes": 7608476,
+   "bytes": 7606970,
    "columns": [
     "220"
    ]
@@ -2054,7 +2054,7 @@
   "migne-latina.221": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_221",
    "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_221/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_221_djvu.xml",
-   "bytes": 6915126,
+   "bytes": 6920288,
    "columns": [
     "221"
    ]
@@ -2065,7 +2065,7 @@
    "columns": [
     "10"
    ],
-   "bytes": 5294497,
+   "bytes": 5300712,
    "legible": "la"
   },
   "migne-graeca.15": {
@@ -2074,7 +2074,7 @@
    "columns": [
     "15"
    ],
-   "bytes": 2172509,
+   "bytes": 2165628,
    "legible": "la"
   },
   "migne-graeca.16": {
@@ -2083,7 +2083,7 @@
    "columns": [
     "16"
    ],
-   "bytes": 1597843,
+   "bytes": 1605153,
    "legible": "la"
   },
   "migne-graeca.18": {
@@ -2092,7 +2092,7 @@
    "columns": [
     "18"
    ],
-   "bytes": 3635075,
+   "bytes": 3551382,
    "legible": "la"
   },
   "migne-graeca.19": {
@@ -2101,7 +2101,7 @@
    "columns": [
     "19"
    ],
-   "bytes": 3321880,
+   "bytes": 3328397,
    "legible": "la"
   },
   "migne-graeca.23": {
@@ -2110,7 +2110,7 @@
    "columns": [
     "23"
    ],
-   "bytes": 2705704,
+   "bytes": 2726516,
    "legible": "la"
   },
   "migne-graeca.24": {
@@ -2119,7 +2119,7 @@
    "columns": [
     "24"
    ],
-   "bytes": 2912845,
+   "bytes": 2919728,
    "legible": "la"
   },
   "migne-graeca.34": {
@@ -2128,7 +2128,7 @@
    "columns": [
     "34"
    ],
-   "bytes": 3335933,
+   "bytes": 3328809,
    "legible": "la"
   },
   "migne-graeca.39": {
@@ -2137,7 +2137,7 @@
    "columns": [
     "39"
    ],
-   "bytes": 5180143,
+   "bytes": 5185695,
    "legible": "la"
   },
   "migne-graeca.40": {
@@ -2146,7 +2146,7 @@
    "columns": [
     "40"
    ],
-   "bytes": 3666436,
+   "bytes": 3685731,
    "legible": "la"
   },
   "migne-graeca.65": {
@@ -2155,7 +2155,7 @@
    "columns": [
     "65"
    ],
-   "bytes": 3140629,
+   "bytes": 3135500,
    "legible": "la"
   },
   "migne-graeca.66": {
@@ -2164,7 +2164,7 @@
    "columns": [
     "66"
    ],
-   "bytes": 4535239,
+   "bytes": 4550375,
    "legible": "la"
   },
   "migne-graeca.105": {
@@ -2173,7 +2173,7 @@
    "columns": [
     "105"
    ],
-   "bytes": 3416745,
+   "bytes": 3424263,
    "legible": "la"
   },
   "migne-graeca.106": {
@@ -2182,7 +2182,7 @@
    "columns": [
     "106"
    ],
-   "bytes": 3058375,
+   "bytes": 3069758,
    "legible": "la"
   },
   "migne-graeca.107": {
@@ -2191,7 +2191,7 @@
    "columns": [
     "107"
    ],
-   "bytes": 2726393,
+   "bytes": 2721730,
    "legible": "la"
   },
   "migne-graeca.108": {
@@ -2200,7 +2200,7 @@
    "columns": [
     "108"
    ],
-   "bytes": 4265750,
+   "bytes": 4275765,
    "legible": "la"
   },
   "migne-graeca.109": {
@@ -2209,7 +2209,7 @@
    "columns": [
     "109"
    ],
-   "bytes": 2491654,
+   "bytes": 2492080,
    "legible": "la"
   },
   "migne-graeca.110": {
@@ -2218,7 +2218,7 @@
    "columns": [
     "110"
    ],
-   "bytes": 2281654,
+   "bytes": 2268732,
    "legible": "la"
   },
   "migne-graeca.121": {
@@ -2227,7 +2227,7 @@
    "columns": [
     "121"
    ],
-   "bytes": 2912985,
+   "bytes": 2923923,
    "legible": "la"
   },
   "migne-graeca.122": {
@@ -2236,7 +2236,7 @@
    "columns": [
     "122"
    ],
-   "bytes": 3453658,
+   "bytes": 3452695,
    "legible": "la"
   },
   "migne-graeca.123": {
@@ -2245,7 +2245,7 @@
    "columns": [
     "123"
    ],
-   "bytes": 2887281,
+   "bytes": 2902991,
    "legible": "la"
   },
   "migne-graeca.124": {
@@ -2254,7 +2254,7 @@
    "columns": [
     "124"
    ],
-   "bytes": 2606302,
+   "bytes": 2623500,
    "legible": "la"
   },
   "migne-graeca.125": {
@@ -2263,7 +2263,7 @@
    "columns": [
     "125"
    ],
-   "bytes": 2564863,
+   "bytes": 2567858,
    "legible": "la"
   },
   "migne-graeca.126": {
@@ -2272,7 +2272,7 @@
    "columns": [
     "126"
    ],
-   "bytes": 2945407,
+   "bytes": 2931996,
    "legible": "la"
   },
   "migne-graeca.127": {
@@ -2281,7 +2281,7 @@
    "columns": [
     "127"
    ],
-   "bytes": 4932929,
+   "bytes": 4914912,
    "legible": "la"
   },
   "migne-graeca.128": {
@@ -2290,7 +2290,7 @@
    "columns": [
     "128"
    ],
-   "bytes": 2852419,
+   "bytes": 2871430,
    "legible": "la"
   },
   "migne-graeca.129": {
@@ -2299,7 +2299,7 @@
    "columns": [
     "129"
    ],
-   "bytes": 3130489,
+   "bytes": 3146791,
    "legible": "la"
   },
   "migne-graeca.130": {
@@ -2308,7 +2308,7 @@
    "columns": [
     "130"
    ],
-   "bytes": 2650578,
+   "bytes": 2672415,
    "legible": "la"
   },
   "migne-graeca.131": {
@@ -2317,7 +2317,7 @@
    "columns": [
     "131"
    ],
-   "bytes": 4437146,
+   "bytes": 4377742,
    "legible": "la"
   },
   "migne-graeca.132": {
@@ -2326,7 +2326,7 @@
    "columns": [
     "132"
    ],
-   "bytes": 4398254,
+   "bytes": 4408896,
    "legible": "la"
   },
   "migne-graeca.133": {
@@ -2335,7 +2335,7 @@
    "columns": [
     "133"
    ],
-   "bytes": 3912851,
+   "bytes": 3929839,
    "legible": "la"
   },
   "migne-graeca.134": {
@@ -2344,7 +2344,7 @@
    "columns": [
     "134"
    ],
-   "bytes": 2912331,
+   "bytes": 2931967,
    "legible": "la"
   },
   "migne-graeca.135": {
@@ -2353,7 +2353,7 @@
    "columns": [
     "135"
    ],
-   "bytes": 2454451,
+   "bytes": 2457777,
    "legible": "la"
   },
   "migne-graeca.136": {
@@ -2362,7 +2362,7 @@
    "columns": [
     "136"
    ],
-   "bytes": 2589262,
+   "bytes": 2609596,
    "legible": "la"
   },
   "migne-graeca.137": {
@@ -2371,7 +2371,7 @@
    "columns": [
     "137"
    ],
-   "bytes": 2878921,
+   "bytes": 2894374,
    "legible": "la"
   },
   "migne-graeca.138": {
@@ -2380,7 +2380,7 @@
    "columns": [
     "138"
    ],
-   "bytes": 3201942,
+   "bytes": 3217147,
    "legible": "la"
   },
   "migne-graeca.139": {
@@ -2389,7 +2389,7 @@
    "columns": [
     "139"
    ],
-   "bytes": 3850774,
+   "bytes": 3835493,
    "legible": "la"
   },
   "migne-graeca.140": {
@@ -2398,7 +2398,7 @@
    "columns": [
     "140"
    ],
-   "bytes": 4159571,
+   "bytes": 4145722,
    "legible": "la"
   },
   "migne-graeca.141": {
@@ -2407,7 +2407,7 @@
    "columns": [
     "141"
    ],
-   "bytes": 2658951,
+   "bytes": 2673840,
    "legible": "la"
   },
   "migne-graeca.142": {
@@ -2416,7 +2416,7 @@
    "columns": [
     "142"
    ],
-   "bytes": 3291364,
+   "bytes": 3187212,
    "legible": "la"
   },
   "migne-graeca.143": {
@@ -2425,7 +2425,7 @@
    "columns": [
     "143"
    ],
-   "bytes": 3939094,
+   "bytes": 3957578,
    "legible": "la"
   },
   "migne-graeca.144": {
@@ -2434,7 +2434,7 @@
    "columns": [
     "144"
    ],
-   "bytes": 4142198,
+   "bytes": 4155392,
    "legible": "la"
   },
   "migne-graeca.145": {
@@ -2443,7 +2443,7 @@
    "columns": [
     "145"
    ],
-   "bytes": 2899525,
+   "bytes": 2917396,
    "legible": "la"
   },
   "migne-graeca.146": {
@@ -2452,7 +2452,7 @@
    "columns": [
     "146"
    ],
-   "bytes": 2749797,
+   "bytes": 2761303,
    "legible": "la"
   },
   "migne-graeca.147": {
@@ -2461,7 +2461,7 @@
    "columns": [
     "147"
    ],
-   "bytes": 3245475,
+   "bytes": 3247876,
    "legible": "la"
   },
   "migne-graeca.148": {
@@ -2470,7 +2470,7 @@
    "columns": [
     "148"
    ],
-   "bytes": 4167773,
+   "bytes": 4144987,
    "legible": "la"
   },
   "migne-graeca.149": {
@@ -2479,7 +2479,7 @@
    "columns": [
     "149"
    ],
-   "bytes": 2218590,
+   "bytes": 2217373,
    "legible": "la"
   },
   "migne-graeca.150": {
@@ -2488,7 +2488,7 @@
    "columns": [
     "150"
    ],
-   "bytes": 3026996,
+   "bytes": 3027612,
    "legible": "la"
   },
   "migne-graeca.151": {
@@ -2497,7 +2497,7 @@
    "columns": [
     "151"
    ],
-   "bytes": 1738055,
+   "bytes": 1746043,
    "legible": "la"
   },
   "migne-graeca.152": {
@@ -2506,7 +2506,7 @@
    "columns": [
     "152"
    ],
-   "bytes": 3507100,
+   "bytes": 3503177,
    "legible": "la"
   },
   "migne-graeca.153": {
@@ -2515,7 +2515,7 @@
    "columns": [
     "153"
    ],
-   "bytes": 3317778,
+   "bytes": 3331145,
    "legible": "la"
   },
   "migne-graeca.154": {
@@ -2524,7 +2524,7 @@
    "columns": [
     "154"
    ],
-   "bytes": 2962840,
+   "bytes": 2957425,
    "legible": "la"
   },
   "migne-graeca.155": {
@@ -2533,7 +2533,7 @@
    "columns": [
     "155"
    ],
-   "bytes": 2033094,
+   "bytes": 2039662,
    "legible": "la"
   },
   "migne-graeca.156": {
@@ -2542,7 +2542,7 @@
    "columns": [
     "156"
    ],
-   "bytes": 2482044,
+   "bytes": 2487296,
    "legible": "la"
   },
   "migne-graeca.157": {
@@ -2551,7 +2551,7 @@
    "columns": [
     "157"
    ],
-   "bytes": 3982939,
+   "bytes": 3989978,
    "legible": "la"
   },
   "migne-graeca.158": {
@@ -2560,7 +2560,7 @@
    "columns": [
     "158"
    ],
-   "bytes": 2705392,
+   "bytes": 2707387,
    "legible": "la"
   },
   "migne-graeca.159": {
@@ -2569,7 +2569,7 @@
    "columns": [
     "159"
    ],
-   "bytes": 4176972,
+   "bytes": 4159059,
    "legible": "la"
   },
   "migne-graeca.160": {
@@ -2578,7 +2578,7 @@
    "columns": [
     "160"
    ],
-   "bytes": 2392369,
+   "bytes": 2378335,
    "legible": "la"
   },
   "migne-graeca.161": {
@@ -2587,13 +2587,13 @@
    "columns": [
     "161"
    ],
-   "bytes": 3327979,
+   "bytes": 3324363,
    "legible": "la"
   },
   "migne-graeca.41": {
    "scan": "patrologiae_cursus_completus_gr_vol_041",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_041/patrologiae_cursus_completus_gr_vol_041_djvu.xml",
-   "bytes": 3652526,
+   "bytes": 3649007,
    "columns": [
     "41"
    ],
@@ -2602,7 +2602,7 @@
   "migne-graeca.42": {
    "scan": "patrologiae_cursus_completus_gr_vol_042",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_042/patrologiae_cursus_completus_gr_vol_042_djvu.xml",
-   "bytes": 2879470,
+   "bytes": 2883349,
    "columns": [
     "42"
    ],
@@ -2611,7 +2611,7 @@
   "migne-graeca.43": {
    "scan": "patrologiae_cursus_completus_gr_vol_043",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_043/patrologiae_cursus_completus_gr_vol_043_djvu.xml",
-   "bytes": 3915405,
+   "bytes": 3916308,
    "columns": [
     "43"
    ],

@@ -501,7 +501,8 @@ int _middle(List<int> values) => (values..sort())[values.length ~/ 2];
 
 /// The rows of a page, column by column.
 class _Page {
-  _Page(this.index, this.width, this.height, List<List<_Word>> lines) {
+  _Page(this.index, this.width, this.height, List<List<_Word>> all) {
+    final lines = _withoutNeighbours(all);
     final words = [
       for (final l in lines)
         for (final w in l)
@@ -513,7 +514,7 @@ class _Page {
     ];
     if (long.isEmpty) return;
     letter = _middle([for (final w in long) w.bottom - w.top]);
-    final gutter = _gutter(long);
+    final gutter = _gutter(long) ?? _gutterOfPart(long);
     final cut = _head(words, gutter);
     final body = <List<_Word>>[];
     for (final l in lines) {
@@ -714,6 +715,70 @@ class _Page {
   /// What is read one after another. The [side] is 0 for the left column and what
   /// runs across both, 1 for the right. The [notes] stand below the text.
   List<({int side, List<ScannedRow> rows, bool notes, bool across})> parts = const [];
+
+  /// The [lines] without the ends of lines of the page beside this one, which stand at the edge of
+  /// the picture, with an empty margin before the text of this page.
+  List<List<_Word>> _withoutNeighbours(List<List<_Word>> lines) {
+    final words = [for (final l in lines) ...l.where((w) => w.right > w.left)];
+    if (words.length < 100) return lines;
+    final high = _middle([for (final w in words) w.bottom - w.top]);
+    // From the edge inwards: how far the first words reach, and the margin after them.
+    int? edge(int Function(_Word) near, int Function(_Word) far) {
+      final from = [...words]..sort((a, b) => near(a) - near(b));
+      var reach = 0;
+      for (final (i, w) in from.indexed) {
+        if (near(w) > width * .16) return null;
+        if (i > 0 && near(w) > reach + high * .4) {
+          final behind = from.skip(i).where((o) => near(o) < near(w) + high * 2).length;
+          // Text begins there, all at the same place, and what stands before it is little and cut.
+          final cut = from.take(i).where((o) => near(o) < width * .05).length;
+          if (behind > 12 && i < words.length * .15 && cut > i * .6) return (reach + near(w)) ~/ 2;
+          if (behind > 12) return null;
+        }
+        reach = max(reach, far(w));
+      }
+      return null;
+    }
+
+    final left = edge((w) => w.left, (w) => w.right);
+    final right = edge((w) => width - w.right, (w) => width - w.left);
+    if (left == null && right == null) return lines;
+    return [
+      for (final l in lines)
+        [
+          for (final w in l)
+            if (w.right > (left ?? -1) && w.left < width - (right ?? -1)) w,
+        ],
+    ];
+  }
+
+  /// The strip between two columns that stand above or below text which runs across the page, and hides
+  /// the strip if all is looked at together. Null if no stretch of the page has one that is quite empty.
+  _Gutter? _gutterOfPart(List<_Word> words) {
+    final sorted = [...words]..sort((a, b) => a.top - b.top);
+    for (final share in const [.67, .5, .33]) {
+      final count = (sorted.length * share).round();
+      if (count < 60) break;
+      for (var from = 0; ; from += count ~/ 4) {
+        final start = min(from, sorted.length - count);
+        final some = sorted.sublist(start, start + count);
+        final gutter = some.last.top - some.first.top < letter * 9 ? null : _gutter(some);
+        if (gutter != null) {
+          // Chance does not leave a strip of some width between the words of eight lines and more.
+          final strip = letter * .3;
+          final over = some.where((w) {
+            final x = gutter.at((w.top + w.bottom) / 2);
+            return w.left < x + strip && w.right > x - strip && !gutter.between(w);
+          }).length;
+          final x = gutter.at(some[count ~/ 2].top);
+          final left = some.where((w) => w.right < x).length;
+          if (over <= count ~/ 100 && left > count * .3 && left < count * .7) return gutter;
+        }
+        if (start < from || start == sorted.length - count) break;
+      }
+    }
+    return null;
+  }
 
   /// The empty strip between two columns, which may lean. Null if there is none.
   _Gutter? _gutter(List<_Word> words) {

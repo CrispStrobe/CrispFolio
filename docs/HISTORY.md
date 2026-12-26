@@ -66,7 +66,13 @@ Completed plan items and lanes, newest first.
   Wikisource: the letters, where the pages have them (about half of the texts). Scans of Migne: the letters between the
   columns, and where one was not recognised, the regular distance of the others. Cusanus 1514: the leaves of volumes 1 and 3,
   592 sides. (The scan lacks volume 2; that it had all three was wrong.) Other TEI and First1KGreek texts: every page or
-  milestone with a side (`112r`). The program can do all this; the packs offered for download were made before.
+  milestone with a side (`112r`). The finished packs of Migne’s 283
+  scanned volumes and of the Cusanus have them: letters in 307,218 of 356,579 columns. In volume 122, 96 to 99 % of them are
+  within a line of the place in a text typed by people.
+- **Scans of Migne: columns below text that runs across the page.** The reader found the strip between two columns only
+  if most of the page has them. Where a wide text stands above or below, as in the commentaries of Lanfranc (117 of the 843
+  pages of volume 150), it mixed the lines of both; it looks at stretches of the page now. Ends of lines of the page
+  beside, which the picture shows at its edge, no longer get between the words.
 - **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
   Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
   Latin ones for Greek ones. `importColumns(…, legible: 'la')` tells such lines from the others and leaves them out, so
@@ -75,12 +81,13 @@ Completed plan items and lanes, newest first.
 - **Misread Greek words are corrected.** `correctMisreadings` knows which Greek letters, breathings and accents are taken
   for one another (`χαὶ`, `ἔλαδεν`). Of the Panarion of Epiphanius as First1KGreek has it, 66 % of the words stand in the
   right order in the corrected volume 41, 54 % before; the text recognition of the Archive had 53 % with more than twice as
-  many words around them. The finished packs of the 62 volumes (17.7 million words, 1.4 million of them
+  many words around them. The finished packs of the 62 volumes (17.6 million words, 1.4 million of them
   corrected) come from `cstr/crispfolio-sources`.
 - **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
   cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
   proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
-  if there are Latin texts to learn from. The packs offered for download were made before the joining.
+  if there are Latin texts to learn from. The finished packs of Migne’s scans have the joining; those
+  of Bonaventure were made before it.
 - **DID-05**. Preserve the exact position of a manual Greek or Latin
   pause through JSON and pack updates. The reader now distinguishes
   the two possible breaks within a dactyl in its quantity display.
@@ -484,6 +491,14 @@ Completed plan items and lanes, newest first.
   were missing as installed.
 - **FD-27, what a model or text gains**: beside each model and text that helps with points, the app and
   `folio aids` say how many of 100 words were right in a test with it and without, given what is installed.
+- **Second version of `marks-rabbinic-hebrew`**, which has also learnt from pointed legends of Project
+  Ben-Yehuda. Without the rules, Rashi on Leviticus gains 82.4 → 83.7 %, with them 83.4 → 83.8 %. It reads the
+  Aramaic of the Talmuds without the rules now, which only cost there: 80.8 → 82.0 %. Whoever has the first
+  version keeps it until `folio get marks-rabbinic-hebrew` replaces it.
+- **FD-28, the rabbinic model without the rules** now overrules texts that are sure, too, as it did
+  beside them. Berakhot of the Jerusalem Talmud gains 76.4 → 82.1 % on a sample, Rashi on Leviticus 81.5 → 82.0 %.
+- **FD-29, rules and model at the same time**: outside of browsers they read a text at once, not one after the
+  other. Rules alone get 60,000 letters at a time, since opening them takes longer than reading.
 - **Adding points is faster**: quotations are found in about a tenth of the time, and the native library
   is asked by several isolates at once, which took 10 instead of 28 seconds for 13,000 words. The results
   are the same.
