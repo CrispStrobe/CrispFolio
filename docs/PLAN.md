@@ -252,7 +252,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
         and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
     - **Still open (Phase 2b)**. Qualify the [six Lector aliases](LECTOR.md) on packaged targets
-      using the [merged CrispEmbed pin](https://github.com/CrispStrobe/CrispEmbed/commit/0ac316335929f725c157295c627f57f5aa3d4175).
+      with fresh caches and offline reuse using the [CrispEmbed downloader fix](https://github.com/CrispStrobe/CrispEmbed/commit/3ab2ee0e7564c458fb1b38dcf171792e8b579608).
       Keep the gates and check native builds for each target. Deploy `server/` to `crispstro.be` with
       OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
       `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line
