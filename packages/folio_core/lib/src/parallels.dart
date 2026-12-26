@@ -78,6 +78,25 @@ bool _tagged(Pack a, Pack b, ParallelMode mode) =>
     a.layerNames.contains('lemma~') &&
     b.layerNames.contains('lemma~');
 
+// Keep each ending pair separate. These are possible correspondences,
+// not dictionary forms. A short stem alone is never a search anchor.
+String? _latinPartner(String w) {
+  if (w.length < 4) return null;
+  if (w.endsWith('a')) return '${w}m';
+  if (w.endsWith('i')) return '${w}s';
+  if (w.length < 5) return null;
+  final stem = w.substring(0, w.length - 2);
+  return switch (w.substring(w.length - 2)) {
+    'am' => '${stem}a',
+    'is' => '${stem}i',
+    'um' => '${stem}us',
+    'us' => '${stem}um',
+    'et' => '${stem}it',
+    'it' => '${stem}et',
+    _ => null,
+  };
+}
+
 /// Pair repeated keys in reading order. Both lists in [p] are sorted
 /// independently, so zipping them would lose changes in word order.
 List<ParallelMatch> parallelMatches(
@@ -93,14 +112,33 @@ List<ParallelMatch> parallelMatches(
     (positions[there.at(t)] ??= []).add(t);
   }
   final matches = <ParallelMatch>[];
+  final unmatched = <int>[];
   for (final t in p.shared) {
     final k = here.at(t);
     final tokens = positions[k];
     if (tokens == null || tokens.isEmpty) {
-      throw ArgumentError('Use the same packs and matching mode as the parallel search');
+      unmatched.add(t);
+      continue;
     }
     final u = tokens.removeLast();
     matches.add((token: t, otherToken: u, basis: k.$1, key: k.$2));
+  }
+  if (unmatched.isNotEmpty) {
+    final rest = positions.values.expand((tokens) => tokens);
+    if (mode != ParallelMode.auto ||
+        tagged ||
+        familyOf(pack.info.language) != 'latin' ||
+        unmatched.length != 1 ||
+        rest.length != 1) {
+      throw ArgumentError('Use the same packs and matching mode as the parallel search');
+    }
+    final t = unmatched.single, u = rest.single;
+    final a = here.at(t).$2, b = there.at(u).$2;
+    if (_latinPartner(a) != b) {
+      throw ArgumentError('Incompatible Latin endings');
+    }
+    matches.add((token: t, otherToken: u, basis: 'ending', key: '$a / $b'));
+    matches.sort((a, b) => a.token.compareTo(b.token));
   }
   return matches;
 }
@@ -221,7 +259,8 @@ class ParallelFinder {
     final width = to - from;
     final shortTagged = tagged && width <= 32;
     final hasHit = out.any((hit) => hit.score >= _leastScore);
-    if ((hasHit && !shortTagged) ||
+    final latin = !tagged && width <= 64 && familyOf(pack.info.language) == 'latin';
+    if ((hasHit && !shortTagged && !latin) ||
         mode != ParallelMode.auto ||
         width < 5 ||
         width > 512 ||
@@ -230,6 +269,19 @@ class ParallelFinder {
       out.sort((a, b) => b.score.compareTo(a.score));
       found = _distinct(out);
       return;
+    }
+    // Index only the possible partners of words in this query.
+    final variants = <int, int>{};
+    if (latin) {
+      final keys = _Keys(pack, mode, false);
+      for (var t = from; t < to; t++) {
+        final w = here[t];
+        if (w < 0 || counts[w] > common) continue;
+        final partner = _latinPartner(keys.at(t).$2);
+        if (partner == null) continue;
+        final k = numbers[('form', partner)];
+        if (k != null && counts[k] <= common) variants[w] = k;
+      }
     }
     // Relax word order only if the two-anchor search failed.
     final reorder = tagged && width >= 6 && width <= 16 && !hasHit;
@@ -266,6 +318,32 @@ class ParallelFinder {
             close(nearby);
           }
         }
+        // Require an unchanged uncommon word and one inflected neighbour
+        // in the same order. Score the latter by the more frequent spelling.
+        if (variants.isNotEmpty) {
+          for (final direction in [-1, 1]) {
+            for (var d = 1; d <= 5; d++) {
+              final j = i + direction * d;
+              if (j < from || j >= to) break;
+              final key = here[j], partner = variants[key];
+              if (partner == null || key == word || partner == word) continue;
+              for (var e = 1; e <= 5; e++) {
+                final q = p + direction * e;
+                if (q < left || q >= right) break;
+                if (there[q] != partner || (_same && (q - j).abs() <= 20)) continue;
+                final c = _Cluster(i, p, 0)..add(j, q);
+                final hit = _finish(
+                  c,
+                  here,
+                  there,
+                  (k) => k == key ? math.min(weight(k), weight(partner)) : weight(k),
+                );
+                if (hit != null) out.add(hit);
+              }
+            }
+          }
+        }
+        if (hasHit && !shortTagged) continue;
         bool agrees(int t) => here[t] >= 0 && here[t] == there[p + t - i];
         var lo = i, hi = i + 1;
         while (lo > from && p + lo - i > left && agrees(lo - 1)) {

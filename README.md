@@ -283,6 +283,9 @@ selections also get this check when another passage has already matched.
 If the initial search found nothing, a quotation of 6–16 tagged tokens
 can match in a different order when at least 80% of its tokens and five
 distinct keys agree.
+When Latin editions lack a shared lemma layer, automatic passage search
+can also match one changed ending near an uncommon word. Tap the word
+to see both spellings and the **Possible Latin inflection** label.
 Use `exact` for printed tokens including case and accents, `spelling` for normalised
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
@@ -324,7 +327,7 @@ The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
 in Greek and Latin. Greek Brenton has no lemma tags. Automatic search uses
 spelling for this pair. The separate `tool/parallel_transfer.tsv` adds 16
 cases across the Septuagint, Synoptics and Vulgate. Nearby controls may
-share vocabulary. The optional
+share vocabulary. `tool/parallel_latin.tsv` adds twelve Vulgate checks. The optional
 `tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
 8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
 No edition is downloaded by the benchmark.

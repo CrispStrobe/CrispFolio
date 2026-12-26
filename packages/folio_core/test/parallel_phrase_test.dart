@@ -23,12 +23,13 @@ Pack _book(
     b.token(word, layers: {if (tagged) 'lemma': word == 'cognatione' ? 'cognatio' : word});
   }
   b.passage('3');
-  for (final word in words.toSet()..removeAll(['cognatione', 'arma', 'virum', 'cano'])) {
+  const common = {'et', 'de', 'tua', 'ad', 'te', 'nunc'};
+  for (final word in words.toSet().intersection(common)) {
     for (var i = 0; i < 30; i++) {
       b.token(word, layers: {if (tagged) 'lemma': word});
     }
   }
-  for (var i = 0; i < 3000; i++) {
+  for (var i = 0; i < 7000; i++) {
     b.token('aliud', layers: {if (tagged) 'lemma': 'alius'});
   }
   return Pack.open(b.build());
@@ -87,6 +88,30 @@ void main() {
       final hits = _find(a, b, end: words.length);
       expect(hits.map((hit) => hit.otherStart), unorderedEquals([0, if (tagged) 13]));
     }
+  });
+
+  test('Latin ending candidates preserve the paired words in either direction', () {
+    Pack text(String id, String word, {bool tagged = false, int split = -1}) =>
+        _book(id, words: ['et', 'de', word, 'cano', 'tua'], tagged: tagged, split: split);
+    for (final (a, b) in [
+      ('speluncam', 'spelunca'),
+      ('vivit', 'vivet'),
+      ('bovi', 'bovis'),
+      ('iustus', 'iustum'),
+    ]) {
+      final left = text('a', a), right = text('b', b);
+      for (final (source, target) in [(left, right), (right, left)]) {
+        final hit = _find(source, target).single;
+        final pairs = parallelMatches(source, target, hit);
+        expect(pairs.map((m) => m.basis), ['ending', 'form']);
+        expect(pairs.first.otherToken, 2);
+        expect(_find(source, target, mode: ParallelMode.spelling), isEmpty);
+        expect(_find(source, target, mode: ParallelMode.exact), isEmpty);
+      }
+      expect(_find(left, text('b', b, split: 3)), isEmpty);
+      expect(_find(text('a', a, tagged: true), text('b', b, tagged: true)), isEmpty);
+    }
+    expect(_find(text('a', 'terra'), text('b', 'terris')), isEmpty);
   });
 
   test('a phrase does not bridge either passage boundary', () {

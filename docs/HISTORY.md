@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Added a chapter-based prose benchmark. Measured 19,103
+  windows in Greek and Latin Acts without changing scanner thresholds.
+
+- **DID-01**. Added tentative Latin ending matches to short automatic
+  searches and twelve Vulgate checks. Translated the Greek Brenton
+  edition label into German and French.
+
 - **DID-01 / DID-02**. Added the public-domain Greek Brenton Septuagint,
   tested 21 more passage searches and extended enlarged-text layout tests.
   Short tagged selections now also find quotations with reordered words.

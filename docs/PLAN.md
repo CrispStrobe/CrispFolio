@@ -147,17 +147,20 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     licences independently before importing anything.
     - **DID-01 · Tesserae / Diogenes**. The [pinned comparisons](READING_BENCHMARKS.md)
       cover the Greek Brenton Septuagint, Synoptics, Clementina and Augustine.
-      Mark 2.28 now surfaces for Matthew 12.8. Investigate Latin inflection
-      and short quotations (Habakkuk 2.4, Psalm 36.11 and Jeremiah 7.11).
-      Check new examples before relaxing the frequency threshold.
+      Latin ending matches recovered Habakkuk 2.4 and Jeremiah 7.11.
+      Recall on twelve more Vulgate queries stayed at 79.2%. Review
+      paraphrases in Psalm 36.11 and Zechariah 12.10 and the competing
+      formulae in 1 Corinthians 9.9 before changing the ranking.
     - **DID-02 · Logeion / Alpheios**. Greek and Hebrew [desktop profiles](READING_BENCHMARKS.md)
       now include first and warm calls and peak memory. Flutter tests cover enlarged
       text up to 200% and widths through 1366 logical pixels. Repeat the
       timing and layout checks on physical tablets.
     - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
-      previous mixed-mode regressions and three known prose matches. Validate
-      on new running prose and seek explicit pauses from a second annotator
-      before changing the default ranking.
+      previous mixed-mode regressions and three known prose matches.
+      [Running prose in Acts](HEXAMETER.md#running-prose-in-acts) exposed a
+      16.2% acceptance rate on six-word Greek windows. Evaluate a stricter
+      Greek screening option on independent prose and verse. Seek explicit
+      pauses from a second annotator before changing the default ranking.
       Flutter tests cover Greek suggestions, stored readings and prose.
 
 

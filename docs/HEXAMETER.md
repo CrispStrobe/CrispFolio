@@ -4,6 +4,42 @@ The reader suggests a scan on request for a single Ancient Greek (`grc`) or
 Latin line. It preserves any stored reading. Automatic results are never saved
 by opening the panel. A metrical fit alone cannot identify verse.
 
+## Running prose in Acts
+
+Using the [pinned reading packs](READING_BENCHMARKS.md), we screened all
+28 chapters of Acts in Greek and Latin. Each window uses the surface
+tokens containing letters, without the following spaces or punctuation.
+Windows continue across verse boundaries and restart at each chapter.
+For each width the incomplete final window is dropped. The scanner sees
+only the joined words. No reference or language-specific answer key is
+passed to it.
+
+| Words | Greek accepted / tested | Latin accepted / tested | Latin mixed accepted / tested |
+| ---: | ---: | ---: | ---: |
+| 6 | 496 / 3,057 | 363 / 2,785 | 99 / 2,785 |
+| 7 | 288 / 2,619 | 261 / 2,384 | 73 / 2,384 |
+| 8 | 80 / 2,289 | 139 / 2,083 | 42 / 2,083 |
+| 9 | 14 / 2,032 | 47 / 1,854 | 13 / 1,854 |
+| All | 878 / 9,997 (8.78%) | 810 / 9,106 (8.90%) | 227 / 9,106 (2.49%) |
+
+Mixed screening reduces Latin acceptances by 72% on this text. The
+six-word Greek rate of 16.2% makes short selections a priority for
+review. Windows overlap across widths and the book includes quotations.
+These counts measure how often a suggestion appears on narrative material.
+They cannot establish a false-positive rate on independently annotated
+prose or compare recall between the languages. No scanner thresholds
+were adjusted on Acts.
+
+After building the packs, run from `packages/folio_tools` with
+`FOLIO_HOME` pointing to the benchmark folder. Only counts and edition
+identifiers are emitted.
+
+```sh
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" sblgnt ACT
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" vulgata ACT
+dart test test/evaluate_prose_test.dart
+```
+
 ## What was measured
 
 The predictor gets only unsegmented text. Each key records dactyls (D) and

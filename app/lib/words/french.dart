@@ -541,6 +541,7 @@ const french = {
   'Automatic matching': 'Automatique',
   'Exact tokens': 'Formes exactes',
   'Normalised spelling': 'Orthographe normalisée',
+  'Possible Latin inflection': 'Flexion latine possible',
   'Match lemmas': 'Lemmes seuls',
   'Tap a highlighted word to see its match': 'Touchez un mot surligné pour voir sa correspondance',
   'Tap the words that belong to it': 'Touchez les mots qui lui correspondent',

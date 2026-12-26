@@ -90,6 +90,40 @@ the phrase retry to nonempty Latin results lowered reciprocal rank
 from .694 to .617 on the six additional cases without improving recall.
 The restricted retry leaves those rankings unchanged.
 
+### Latin endings in automatic search
+
+Against `b7545a3536b8fd536e84f6a1be9c4223c253f1a2`, the next comparison
+uses the same pinned editions and adds twelve Vulgate quotations selected
+before implementation. These are small, hand-selected samples. Values
+are macro averages at ten. A query with two known targets contributes
+half recall when one is found.
+
+| Latin queries | Known precision before → after | Recall before → after | Reciprocal rank before → after |
+| --- | --- | --- | --- |
+| Additional, 6 | .117 → .133 | .833 → 1 | .694 → .750 |
+| Transfer, 5 | .080 → .100 | .700 → .800 | .467 → .467 |
+| New, 12 | .083 → .083 | .792 → .792 | .519 → .519 |
+
+The retry operates on one passage of 5–64 tokens when the two Latin
+packs lack a shared lemma layer. It allows one changed ending within
+five positions of an unchanged uncommon word, in the same order on both
+sides. Both spellings of the variant must also pass the frequency cut.
+The more frequent spelling sets the weight. The four pairs are *-a/-am*,
+*-i/-is*, *-us/-um* and *-it/-et*. The reader labels these as tentative.
+No dictionary entries or morphological tags are created.
+
+Habakkuk 2.4 now ranks third for Romans 1.17 (*vivit / vivet*).
+Jeremiah 7.11 ranks fourth for Matthew 21.13 (*speluncam / spelunca*),
+alongside Isaiah 56.7. No labelled control appeared in automatic mode.
+Psalm 36.11 still needs a way to connect synonyms such as *mites* and
+*mansueti*. In the new set, John 19.37 and 1 Corinthians 9.9 miss their
+targets and Romans 12.20 finds only Proverbs 25.21 of the two verses.
+The gains on the development queries did not carry over to this set.
+All 27 Greek comparisons and all explicit modes retained their results.
+Five additional unjudged references appeared in Latin automatic results,
+including three other passages with similar introductory wording for
+Matthew 3.3. Review these separately before interpreting precision.
+
 ## Word usage
 
 Linux x64, Intel Xeon Platinum 8573C, Dart 3.14.5 AOT. Three alternating
@@ -117,7 +151,7 @@ navigation, Greek metre suggestions and the priority of stored readings.
 Run from `app/` with dependencies installed.
 
 ```sh
-flutter test -j 1 test/dictionary_columns_test.dart test/parallel_words_test.dart test/latin_metre_test.dart test/reader_test.dart
+flutter test -j 1 test/dictionary_columns_test.dart test/parallel_words_test.dart test/latin_metre_test.dart test/reader_test.dart test/words_test.dart
 ```
 
 These simulated layouts do not measure physical device performance.
@@ -149,7 +183,7 @@ grep '^vulgata' tool/parallel_cases.tsv > "$work/latin.tsv"
 for lang in sblgnt vulgata; do
   grep "^$lang" tool/parallel_check.tsv > "$work/$lang.tsv"
 done
-for cases in tool/parallel_{synoptic,augustine}.tsv "$work"/*.tsv; do
+for cases in tool/parallel_{synoptic,augustine,latin}.tsv "$work"/*.tsv; do
   out="$work/$(basename "$cases" .tsv)"
   "$work/bench" "$cases" > "$out.jsonl"
   python3 ../../tool/review_parallels.py < "$out.jsonl" > "$out.json"

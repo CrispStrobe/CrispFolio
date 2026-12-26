@@ -541,6 +541,7 @@ const german = {
   'Automatic matching': 'Automatisch',
   'Exact tokens': 'Exakter Wortlaut',
   'Normalised spelling': 'Normalisierte Schreibung',
+  'Possible Latin inflection': 'Mögliche lateinische Flexionsform',
   'Match lemmas': 'Nur Grundformen',
   'Tap a highlighted word to see its match': 'Markiertes Wort für die Entsprechung antippen',
   'Tap the words that belong to it': 'Tippen Sie auf die Wörter, die dazugehören',
