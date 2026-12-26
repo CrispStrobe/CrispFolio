@@ -283,7 +283,10 @@ const germanMessages = {
       'Die Vokalisierung variiert je nach Ausgabe. Einige Bücher enthalten moderne Einleitungen.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Zohar Chadash und Tikkunei Zohar sind überwiegend auf Aramäisch verfasst und enthalten hebräische Passagen.',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon': '37 punktierte hebräische Ausgaben, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, Bibelkommentare, Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  'Historical Arabic and Judaica OCR': 'Historische arabische Drucke und Judaica (OCR)',
+  '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
+      '35 von Programmen gelesene arabische Drucke und historische Judaica-Kataloge',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
   'Missing or invalid edition revision': 'Fehlende oder ungültige Versionsangabe der Ausgabe',
@@ -303,8 +306,8 @@ const germanMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
   'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Jaakow, der Kusari in der Übersetzung von Juda ibn Tibbon, Orchot Zadikim, Kaw HaJaschar, Erzählungen von Nachman von Brazlaw, Gebete und Klagelieder, mit Vokalzeichen',
-  'Sefaria edition differs from the verified copy of {0}':
-      'Die Sefaria-Ausgabe von „{0}“ weicht von der überprüften Fassung ab.',
+  'Edition differs from the verified copy of {0}':
+      'Die Ausgabe von „{0}“ weicht von der überprüften Fassung ab.',
   'The points belong to the supplied edition. Their accuracy may vary.':
       'Die Vokalzeichen stammen aus der jeweiligen Ausgabe. Sie können Fehler enthalten.',
   'Sefaria identifies each edition as CC0 or public domain. See the individual credits.': 'Sefaria weist jede Ausgabe als CC0 oder gemeinfrei aus. Einzelheiten stehen in den jeweiligen Quellenangaben.',
