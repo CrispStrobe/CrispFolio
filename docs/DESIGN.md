@@ -932,6 +932,7 @@ Most volumes of the Patrologia Graeca were read with Latin letters only. The wor
 the Greek lines stand (`illegibleLines`, written by `folio_tools/tool/greek_lines.dart`). `tool/read_greek.py` cuts them out
 of the pictures of the pages, reads them and puts the words in the place of the illegible ones. `importColumns`
 then reads the file with `legible: 'grc'` like any other, with columns and letters.
+[GREEK_OCR.md](GREEK_OCR.md) tells how to run it on Kaggle, Colab or a Mac.
 
 - The model is the *CLLG Polytonic Greek Model* (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice; CC BY 4.0,
   [Zenodo 23999544](https://doi.org/10.5281/zenodo.23999544)). It is no part of the app; what is made with it has to name it.

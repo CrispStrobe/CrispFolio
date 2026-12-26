@@ -18,7 +18,8 @@ import 'package:http/http.dart' as http;
 /// `columns` are the volumes that the scan has, whose column numbers become marks. In one
 /// with `abbreviations` they are written out, too. One with `legible` is a volume of the
 /// Patrologia Graeca of which only the columns in that language can be read; the others are
-/// left out. One with `leaves` gets marks for the leaves of its print, which are found in the XML of
+/// left out. With `read` as well, `tool/read_greek.py --packs` has to make its source first, or its Greek would be illegible.
+/// One with `leaves` gets marks for the leaves of its print, which are found in the XML of
 /// the scan: of each `run`, the first and the last image, the volume and the first leaf.
 /// One with `analysed` is a volume of the Patrologia Graeca as Calfa and GREgORI read and analysed it: that file of
 /// their archive, `$SOURCES/PG.zip` (https://doi.org/10.5281/zenodo.19915273), gets the `columns` of Migne from
@@ -58,6 +59,9 @@ Future<void> main(List<String> arguments) async {
           final columns = (work['columns'] as List?)?.cast<String>();
           final language = (await findEntry(id))!.info().language;
           final by = reference[language]!.cast<String>();
+          if (work['read'] != null && !_kept(id).existsSync()) {
+            throw StateError('${_kept(id).path} is made by ${work['read']}');
+          }
           // What an earlier run has made stays.
           final made = File('${folder.path}/$id.folio.gz');
           work['bytes'] = made.existsSync()
@@ -81,8 +85,10 @@ Future<void> main(List<String> arguments) async {
   file.writeAsStringSync(const JsonEncoder.withIndent(' ').convert(all));
 }
 
+File _kept(String id) => File('${Platform.environment['SOURCES']}/$id.txt.gz');
+
 Future<List<int>> _source(String id, String from) async {
-  final kept = File('${Platform.environment['SOURCES']}/$id.txt.gz');
+  final kept = _kept(id);
   if (kept.existsSync()) return gzip.decode(kept.readAsBytesSync());
   final address = Uri.parse(from.startsWith('https:') ? from : '$_copies$from');
   final response = await http.get(address);
