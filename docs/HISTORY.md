@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. [Exact pause positions](HEXAMETER.md#exact-pause-positions)
+  now distinguish the foot, offset, active syllable count and word boundary.
+  Checked 4,167 additional verses, rescored 593 earlier Latin marks and
+  expanded the printed primary pause tests from seven to eleven.
+  [Latin hiatus](HEXAMETER.md#latin-hiatus-and-initial-i) recovered 32
+  prior scans and three more on 2,280 additional Lucretius lines in each
+  mode. Mixed prose acceptance fell by 63 windows overall.
+
 - **Places as they are cited: recto and verso, columns a and b, the letters A to D of Migne.** `PL 199, 823 B`,
   `fol. 12 recto b`, `f. XIIv` and `vol. II, fol. 3v` find their place, alone and as a range (`PL 199, 823 B–D`). The
   reader shows where each column or leaf begins within the text (`823 B`, `12rb`; “Columns and leaves” in the options
