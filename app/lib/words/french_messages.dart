@@ -334,6 +334,13 @@ const frenchMessages = {
       'Prose classique arabe, droit, hadiths, sermons et lettres avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
+  'Commentaries on the Babylonian Talmud': 'Commentaires du Talmud de Babylone',
+  'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Rachi, Rachbam, les Tossafot et d’autres, tels qu’imprimés autour du Talmud de Vilna, ligne par ligne, à lire à côté du traité',
+  'Mishneh Torah': 'Michné Torah',
+  'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
+      'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',
+  'Passages have the numbers of the lines of the Talmud that they explain.':
+      'Les passages portent les numéros des lignes du Talmud qu’ils expliquent.',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',

@@ -121,10 +121,10 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 - **FD-32**. Train on the pointed works of Project Ben-Yehuda (DIA-06 in
   CrispEmbed). Hold out the seven sample texts and compare first-choice accuracy
   against the 81% rules baseline. Focus on choosing between known forms.
-- Check individual licences for Rashi and the Tosafists on the Talmud, Mishneh
-  Torah and Midrash Rabbah. Review the eight single-book commentaries in
-  `sefaria-vocalized` for duplication with `bible-commentaries`.
-
+- **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
+  Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
+  comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+  `bible-commentaries` as a whole; its owner may want to drop them.
 - **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
   them to one text for each author, after checking the rights of the editions.

@@ -305,6 +305,15 @@ void main() {
     final p = Pack.open(daf.pack.build());
     expect(refsOf(p), ['2a.1', '2b.1']);
     expect([p.passageText(0), p.passageText(1)], ['מאימתי קורין', 'תנא']);
+    final rashi = importSefaria(
+      '{"sectionNames":["Daf","Line","Comment"],"text":[[],[],[["<b>מאימתי</b> קורין:","עד"],[]],'
+      '[[],["תנא <img src=\\"data:x\\"> היכא"," ","***"]]]}',
+      info(),
+    );
+    final comments = Pack.open(rashi.pack.build());
+    expect(refsOf(comments), ['2a.1', '2b.2']);
+    expect([comments.passageText(0), comments.passageText(1)], ['מאימתי קורין:\nעד', 'תנא היכא']);
+    expect(rashi.warnings, {'picture left out': 1, 'part without words left out': 1});
     final mishnah = importSefaria(
       '{"sectionNames":["Chapter","Mishnah"],"text":[["אור"],["כל","שעה"]]}',
       info(),
@@ -366,6 +375,47 @@ void main() {
     );
     expect(refsOf(book), ['ISA.0.1', 'ISA.0.2', 'ISA.1.1']);
   });
+
+  test(
+    'commentaries on the Talmud belong to a tractate, books of the code have treatises',
+    () async {
+      final talmud = [
+        for (final w in await worksOf(named('sefaria')))
+          if (w.id.startsWith('sefaria.bavli.')) named('sefaria').entry(w).info(),
+      ];
+      final works = await worksOf(named('talmud-commentaries'));
+      expect(works, hasLength(77));
+      for (final work in works) {
+        final info = named('talmud-commentaries').entry(work).info();
+        expect(talmud.where((t) => explains(info, t)), hasLength(1), reason: work.id);
+        expect(work.place, matches(r'^=Talmud/Bavli/.*/Hebrew/.*\.json$'));
+      }
+      PackInfo tractate(String name) => talmud.firstWhere((t) => t.id == 'sefaria.bavli.$name');
+      expect(commentariesOn(tractate('bava-batra')).map((e) => e.info().title), [
+        'Rashi on Bava Batra',
+        'Rashbam on Bava Batra',
+        'Tosafot on Bava Batra',
+      ]);
+      expect(commentariesOn(tractate('tamid')).map((e) => e.info().title), ['Mefaresh on Tamid']);
+      expect(commentariesOn(named('sefaria').entry(at('', language: 'he')).info()), isEmpty);
+
+      final books = await worksOf(named('mishneh-torah'));
+      expect(books, hasLength(15));
+      expect({for (final b in books) ...b.place.split('|')}, hasLength(88));
+      final knowledge = await named('mishneh-torah')
+          .entry(books.singleWhere((b) => b.id == 'mishneh-torah.madda'))
+          .build((uri, {range}) async => utf8.encode('{"text":[["יסוד"],["דרך"]]}'));
+      expect(refsOf(Pack.open(knowledge.pack.build())), [
+        for (final treatise in [
+          'Foundations-of-the-Torah',
+          'Human-Dispositions',
+          'Torah-Study',
+          'Foreign-Worship-and-Customs-of-the-Nations',
+          'Repentance',
+        ]) ...['$treatise.1.1', '$treatise.2.1'],
+      ]);
+    },
+  );
 
   test('Targums and commentaries name a file for each book', () async {
     for (final (id, count, references) in [

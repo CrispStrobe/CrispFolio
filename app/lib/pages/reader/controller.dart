@@ -332,6 +332,11 @@ class ReaderController extends ChangeNotifier {
     return [...all.where(made), ...all.where((p) => !made(p))];
   }
 
+  /// Whether [other] can stand beside this text as it is. A commentary has nothing on many lines,
+  /// and much on others.
+  bool _fitsBeside(Pack other) =>
+      explains(other.info, info) || explains(info, other.info) || dividedAlike(_pack, other);
+
   /// The original texts and the great versions of the Bible that are not
   /// installed yet, for the menu of texts to compare with. Only those that have
   /// what is read: the Hebrew Bible has no Gospels.
@@ -396,7 +401,7 @@ class ReaderController extends ChangeNotifier {
     }
     // Whoever chooses a text wants to see it.
     if (save && viewFor(roomy: roomy) == ReadingView.text) shelf.views.remove(info.id);
-    if (!dividedAlike(_pack, other)) {
+    if (!_fitsBeside(other)) {
       shelf.beside.remove(info.id);
       if (info.references != 'bible') return BesideNeedsMatching(other.info);
       return BesideIncompatible(other.info);
@@ -443,7 +448,7 @@ class ReaderController extends ChangeNotifier {
       if ((other.info.references == 'commentary' && info.references == 'bible') ||
           (other.info.references == 'tafsir' && isQuran(_pack))) {
         commentaries.add(other.info);
-      } else if (dividedAlike(_pack, other)) {
+      } else if (_fitsBeside(other)) {
         others.add(other);
       } else {
         incompatible.add(other.info);
@@ -512,7 +517,7 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
-    if (!dividedAlike(_pack, other)) {
+    if (!_fitsBeside(other)) {
       return info.references != 'bible'
           ? BesideNeedsMatching(other.info)
           : BesideIncompatible(other.info);

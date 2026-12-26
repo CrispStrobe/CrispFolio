@@ -357,12 +357,18 @@ final List<Command> _studyCommands = [
   Command(
     'notes',
     'read_commentary',
-    'Shows the study notes that cover a biblical verse.',
-    const [_ref, _counted, Param('sources', 'Comma-separated commentary IDs to open')],
+    'Shows the study notes that cover a biblical verse, or what the commentaries say on a line of '
+        'the Talmud.',
+    const [
+      _ref,
+      Param('text', 'Id of the text, if it is not the Bible, such as sefaria.bavli.berakhot'),
+      _counted,
+      Param('sources', 'Comma-separated commentary IDs to open'),
+    ],
     _notes,
     (r) => [
       for (final n in _list(r, 'notes'))
-        '${n['ref']}\n${n['text']}\n[${n['licence']}] ${n['attribution']}\n',
+        '${n['ref']}  ${n['title']}\n${n['text']}\n[${n['licence']}] ${n['attribution']}\n',
       if (_list(r, 'notes').isEmpty) 'No notes',
     ].join('\n').trimRight(),
   ),

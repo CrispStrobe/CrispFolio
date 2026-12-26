@@ -8,14 +8,16 @@ import 'tokenise.dart';
 /// Imports a text of the Sefaria library from its JSON file. The Mishnah has
 /// chapters and paragraphs, `1.4`; the Babylonian Talmud has pages with two
 /// sides and lines, `2a.3`; the Jerusalem Talmud has chapters, halakhot and
-/// parts, `1.1.3`.
+/// parts, `1.1.3`. The comments on a line of the Babylonian Talmud are the lines
+/// of one passage with its number.
 ImportResult importSefaria(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   _import(source, result, const []);
   return result;
 }
 
-/// The Mishnah in one text, `Berakhot.1.4`, from a JSON file for each tractate.
+/// The Mishnah in one text, `Berakhot.1.4`, from a JSON file for each tractate, or
+/// another work with a file for each part.
 ImportResult importMishnah(Map<String, String> tractates, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   tractates.forEach((name, source) => _import(source, result, [name.replaceAll(' ', '-')]));
@@ -103,8 +105,23 @@ Iterable<String> _strings(Object? node) sync* {
 void _import(String source, ImportResult result, List<String> above) {
   final json = jsonDecode(source) as Map<String, Object?>;
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
+
+  /// The words of a part, or nothing if it has none.
+  String? wordsOf(String text) {
+    if (text.contains('<img')) result.warn('picture left out');
+    final plain = _plain(text);
+    if (wordPattern.hasMatch(plain)) return plain;
+    if (plain.isNotEmpty) result.warn('part without words left out');
+    return null;
+  }
+
   void walk(Object? node, List<String> place) {
     switch (node) {
+      case final List<Object?> comments when leaves && place.length == 2:
+        final lines = [for (final comment in _strings(comments)) ?wordsOf(comment)];
+        if (lines.isNotEmpty) {
+          addPassage(result.pack, [...above, ...place].join('.'), lines.join('\n'));
+        }
       case final Map<Object?, Object?> sections:
         for (final entry in sections.entries) {
           final name = '${entry.key ?? ''}'.trim();
@@ -119,12 +136,9 @@ void _import(String source, ImportResult result, List<String> above) {
           walk(part, [...place, name]);
         }
       case final String text:
-        final plain = _plain(text);
-        if (!wordPattern.hasMatch(plain)) {
-          if (plain.isNotEmpty) result.warn('part without words left out');
-          return;
+        if (wordsOf(text) case final words?) {
+          addPassage(result.pack, [...above, ...place].join('.'), words);
         }
-        addPassage(result.pack, [...above, ...place].join('.'), plain);
       case null || false:
         break;
       default:

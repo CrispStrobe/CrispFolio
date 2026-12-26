@@ -167,6 +167,9 @@ List<Aid> aidsFor(
                 i.id != basePackId(text.id) &&
                 (i.language == 'ar' || readers.contains(_main(i.language))))
           Aid._(AidKind.translation, entry: e),
+    for (final entry in commentariesOn(text))
+      if (entry.info().licence.availableInCorpus(forStore: storeBuild))
+        Aid._(AidKind.commentary, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

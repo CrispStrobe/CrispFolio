@@ -29,8 +29,16 @@ Future<List<Json>> _studyNotes(
     }
     return rows;
   }
-  if (pack.info.references != 'bible' ||
-      verseCode(from) == null ||
+  if (pack.info.references != 'bible') {
+    if (!shelf.packs.any((p) => explains(p, pack.info))) return const [];
+    final result = await runCommand(shelf, 'notes', {
+      'ref': start == end ? from : '$from-$to',
+      'text': pack.info.id,
+      if (only != null && only.isNotEmpty) 'sources': only.join(','),
+    });
+    return (result['notes'] as List).cast<Json>();
+  }
+  if (verseCode(from) == null ||
       verseCode(to) == null ||
       !shelf.packs.any((p) => p.references == 'commentary')) {
     return const [];

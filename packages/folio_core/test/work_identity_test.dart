@@ -288,6 +288,24 @@ void main() {
     expect(isSameWork(text, _info('aligned-as-ethics', 'Ethik')), isTrue);
   });
 
+  test('a commentary on the Talmud goes with its tractate', () {
+    final text = _info('sefaria.bavli.bava-batra', 'Babylonian Talmud, Bava Batra');
+    final rashi = _info(
+      'talmud-commentaries.rashi.bava-batra',
+      'Rashi on Bava Batra',
+      author: 'Rashi',
+    );
+    final other = _info('talmud-commentaries.rashi.berakhot', 'Rashi on Berakhot', author: 'Rashi');
+    expect(
+      [explains(rashi, text), explains(text, rashi), explains(other, text)],
+      [true, false, false],
+    );
+    expect(isParallelCandidate(text, rashi), isTrue);
+    expect(isParallelCandidate(rashi, text), isTrue);
+    expect(isParallelCandidate(text, other), isFalse);
+    expect(isSameWork(text, rashi), isFalse);
+  });
+
   test('anonymous works and ambiguous unnumbered titles stay distinct', () {
     final a = _info('a', 'Sermones', author: 'Anonymous');
     final b = _info('b', 'Sermones', author: 'Anonymous');

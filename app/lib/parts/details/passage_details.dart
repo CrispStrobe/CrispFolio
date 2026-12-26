@@ -376,7 +376,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                       subtitle: Text(
                         [trLanguage(source.language), ?source.shownEdition].join(' · '),
                       ),
-                      initiallyExpanded: widget.detail.commentaryIds != null || _isRange,
+                      initiallyExpanded: !scripture || widget.detail.commentaryIds != null || _isRange,
                       children: [
                         for (final n in notes.where((n) => n['id'] == id)) ...[
                           if (_isRange || notes.length > 1 || n['ref'] != _ref)

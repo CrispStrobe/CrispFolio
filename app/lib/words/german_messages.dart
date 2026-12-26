@@ -334,6 +334,12 @@ const germanMessages = {
   'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks': 'Klassische arabische Prosa, Rechtstexte, Hadithe, Predigten und Briefe mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
+  'Commentaries on the Babylonian Talmud': 'Kommentare zum Babylonischen Talmud',
+  'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Raschi, Raschbam, die Tosafot und andere, wie sie der Wilnaer Talmud am Rand druckt, Zeile für Zeile, zum Lesen neben dem Traktat',
+  'Mishneh Torah': 'Mischne Tora',
+  'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew': 'Das Gesetzbuch des Maimonides in seinen vierzehn Büchern, mit der Einleitung, unpunktiertes Hebräisch',
+  'Passages have the numbers of the lines of the Talmud that they explain.':
+      'Die Abschnitte tragen die Nummern der Zeilen des Talmuds, die sie erklären.',
   'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
   'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',

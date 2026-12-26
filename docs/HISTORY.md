@@ -90,6 +90,12 @@ Completed plan items and lanes, newest first.
   One person has one spelling (`PSEVDOLVS`, `Psevdolvs`), and `Clyt.` is Clytemestra if no other name begins so. Where Seneca's scenes
   begin with all who are in them, nobody is named for the first speech; and if only one speaks, as in the *Republic*, there is
   no layer. Text, references and notes of 587 files are the same as before. Texts that are here already have it once they are fetched again.
+- **Rashi, the Tosafists and Rashbam beside the Talmud, and the Mishneh Torah.** Two collections from Sefaria:
+  `talmud-commentaries` has 77 texts with 4.9 million words, `mishneh-torah` fifteen with 770,000 ([which files](SOURCES.md)).
+  What a commentary says on a line has the number of the line. So the app shows it under the line, puts it beside
+  the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
+  `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
+  [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds
