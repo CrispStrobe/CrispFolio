@@ -20,10 +20,7 @@ import 'secrets.dart';
 import 'shelf_notifiers.dart';
 import 'storage.dart';
 
-typedef AddTo = Future<Uint8List> Function(
-  build.TextJob job, {
-  CancellationToken? cancel,
-});
+typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
 typedef Linker = Future<Uint8List> Function(
   build.LinkJob job,
   void Function(double) onProgress, {
@@ -85,9 +82,7 @@ class ShelfItem {
     if (!const {'bible', 'plain'}.contains(pack.info.references)) return '';
     for (var p = 0; p < pack.passageCount; p++) {
       final start = pack.start(p), end = pack.end(p);
-      final heading = pack
-          .annotationsOf(p)
-          .any((a) => a.type == 'head' && a.end == end);
+      final heading = pack.annotationsOf(p).any((a) => a.type == 'head' && a.end == end);
       if (heading || end - start < 2) continue;
       var to = start, words = 0;
       final after = pack.layer('after')!;
@@ -116,12 +111,7 @@ Map<String, String> get readerLanguages => {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier
-    implements
-        WritableLibrary,
-        TransientLibrary,
-        ModelLibrary,
-        MeaningLibrary,
-        MarkingLibrary {
+    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
   Shelf(
     this._storage, {
     this._secrets,
@@ -226,9 +216,7 @@ class Shelf extends ChangeNotifier
 
   /// Adds [mark], or puts it in place of the one there.
   Future<void> setMark(Mark mark) async {
-    final others = marks
-        .where((m) => m.text != mark.text || m.ref != mark.ref)
-        .toList();
+    final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
     final pack = has(mark.text) ? await open(mark.text) : null;
     final count = pack?.passageCount ?? 0;
     final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
@@ -245,11 +233,10 @@ class Shelf extends ChangeNotifier
 
   /// Merges [backup] into the current bookmarks, notes, reading places, and
   /// chosen readings without discarding existing ones.
-  Future<({int added, int updated, int places, int readings})>
-  importMarksBackup(MarksBackup backup) async {
-    final byKey = <(String, String), Mark>{
-      for (final m in marks) (m.text, m.ref): m,
-    };
+  Future<({int added, int updated, int places, int readings})> importMarksBackup(
+    MarksBackup backup,
+  ) async {
+    final byKey = <(String, String), Mark>{for (final m in marks) (m.text, m.ref): m};
     var added = 0, updated = 0;
     final touchedTexts = <String>{};
     for (final incoming in await _marksHere(backup.marks)) {
@@ -293,13 +280,9 @@ class Shelf extends ChangeNotifier
       for (final textId in touchedTexts) {
         if (!has(textId)) continue;
         final pack = await open(textId);
-        final at = {
-          for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i,
-        };
+        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
         byText[textId]!.sort(
-          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(
-            at[b.ref] ?? pack.passageCount,
-          ),
+          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
         );
       }
       marks = [for (final list in byText.values) ...list];
@@ -333,8 +316,7 @@ class Shelf extends ChangeNotifier
   Future<int> _importChoices(Choices incoming) async {
     var added = 0;
     for (final MapEntry(key: id, value: list) in incoming.entries) {
-      String word(Object? choice) =>
-          jsonEncode((choice! as List).take(3).toList());
+      String word(Object? choice) => jsonEncode((choice! as List).take(3).toList());
       final own = choices[id] ?? const [], known = own.map(word).toSet();
       final more = [
         for (final c in list)
@@ -345,22 +327,14 @@ class Shelf extends ChangeNotifier
       choices[id] = [...own, ...more];
       if (!has(id) || !hasAddedMarks((await open(id)).info)) continue;
       final cancel = CancellationToken();
-      await _inTurn(
-        id,
-        cancel,
-        () => _change(id, cancel, (text) => _putBack(id, text, cancel)),
-      );
+      await _inTurn(id, cancel, () => _change(id, cancel, (text) => _putBack(id, text, cancel)));
     }
     if (added > 0) await _save('choices.json', choices);
     return added;
   }
 
   /// [text] with the readings that were chosen in it before.
-  Future<Uint8List> _putBack(
-    String id,
-    Uint8List text,
-    CancellationToken cancel,
-  ) => _addTo((
+  Future<Uint8List> _putBack(String id, Uint8List text, CancellationToken cancel) => _addTo((
     add: build.Addition.choices,
     text: text,
     sources: [utf8.encode(jsonEncode(choices[id]))],
@@ -379,9 +353,7 @@ class Shelf extends ChangeNotifier
   String? language;
 
   /// Languages the user reads, the best first, for translations and dictionaries.
-  List<String> readers = readersOf(
-    WidgetsBinding.instance.platformDispatcher.locales,
-  );
+  List<String> readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
 
   static List<String> readersOf(Iterable<Locale> locales) => {
     for (final l in locales)
@@ -474,9 +446,7 @@ class Shelf extends ChangeNotifier
   /// - [greekBreathingsOnly] (`ss02`): breathings & iota subscript only
   /// - [greekAcuteOnly] (`ss06`): acute in place of every grave
   /// - [greekBareOnly] (`ss08`): words with accents stay as they are
-  bool greekBreathingsOnly = false,
-      greekAcuteOnly = false,
-      greekBareOnly = false;
+  bool greekBreathingsOnly = false, greekAcuteOnly = false, greekBareOnly = false;
 
   /// Chooses the font for Ancient Greek texts and loads it on demand (cached
   /// locally).
@@ -518,8 +488,8 @@ class Shelf extends ChangeNotifier
   Future<LatinToArabic>? _arabicReader;
 
   /// Reads Arabic typed in Latin letters. Loaded when it is first needed.
-  Future<LatinToArabic> get arabicReader => _arabicReader ??=
-      _loadArabicReader().catchError((Object error, StackTrace stack) {
+  Future<LatinToArabic> get arabicReader =>
+      _arabicReader ??= _loadArabicReader().catchError((Object error, StackTrace stack) {
         _arabicReader = null;
         Error.throwWithStackTrace(error, stack);
       });
@@ -562,10 +532,7 @@ class Shelf extends ChangeNotifier
   bool get supportsLocalOcr => _models.supportsLocalOcr;
 
   /// Runs on-device CrispEmbed OCR on [imageBytes] using the configured GGUF models.
-  Future<HtrPageResult> ocrImage(
-    Uint8List imageBytes, {
-    List<HtrLine>? lines,
-  }) => _models.ocrImage(
+  Future<HtrPageResult> ocrImage(Uint8List imageBytes, {List<HtrLine>? lines}) => _models.ocrImage(
     imageBytes,
     recognizerPath: htrRecognizerPath,
     segmenterPath: htrSegmenterPath,
@@ -589,14 +556,7 @@ class Shelf extends ChangeNotifier
   bool has(String id) => items.any((i) => i.info.id == id);
 
   Future<void> load() async {
-    final (
-      index,
-      meaning,
-      storedService,
-      storedMarks,
-      storedChoices,
-      s,
-    ) = await (
+    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
       _json('index.json'),
       _json('meaning.json'),
       _loadService(),
@@ -604,15 +564,11 @@ class Shelf extends ChangeNotifier
       _json('choices.json'),
       _json('settings.json'),
     ).wait;
-    items = [
-      for (final i in (index?['items'] as List? ?? const []))
-        ShelfItem.fromJson(i as Json),
-    ];
+    items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
     service = storedService;
     marks = [
-      for (final m in (storedMarks?['marks'] as List? ?? const []))
-        Mark.fromJson(m as Json),
+      for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
     choices = {...?storedChoices?.cast()};
     if (s != null) {
@@ -635,16 +591,13 @@ class Shelf extends ChangeNotifier
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
-      arabicLetters =
-          ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
-      hebrewLetters =
-          HebrewLetters.values.asNameMap()[s['hebrewLetters']] ?? hebrewLetters;
+      arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
+      hebrewLetters = HebrewLetters.values.asNameMap()[s['hebrewLetters']] ?? hebrewLetters;
       hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
       hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
       hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
       hebrewMishnah = s['hebrewMishnah'] as bool? ?? false;
-      greekLetters =
-          GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
+      greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
       greekBareOnly = s['greekBareOnly'] as bool? ?? false;
@@ -659,9 +612,7 @@ class Shelf extends ChangeNotifier
       iiifProxyEndpoint = s['iiifProxyEndpoint'] as String? ?? '';
       htrSegmenterPath = s['htrSegmenterPath'] as String? ?? '';
       htrRecognizerPath = s['htrRecognizerPath'] as String? ?? '';
-      htrKind =
-          HtrRecognizerKind.values.asNameMap()[s['htrKind']] ??
-          HtrRecognizerKind.auto;
+      htrKind = HtrRecognizerKind.values.asNameMap()[s['htrKind']] ?? HtrRecognizerKind.auto;
       llmOcrModel = s['llmOcrModel'] as String? ?? defaultLlmOcrModel;
       llmReviewModel = s['llmReviewModel'] as String? ?? defaultLlmReviewModel;
       language = s['language'] as String?;
@@ -731,19 +682,16 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
-  Future<void> _loadPrepared() async =>
-      _setPrepared(await _json('meaning.json'));
+  Future<void> _loadPrepared() async => _setPrepared(await _json('meaning.json'));
 
   void _setPrepared(Json? list) {
     prepared = {
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
-        if (has(key.split(' ').first))
-          key: (done: (value as List)[0] as int, of: value[1] as int),
+        if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
     };
   }
 
-  bool canHold(LocalModel model) =>
-      (!forStore || model.storeSafe) && _models.canHold(model);
+  bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
@@ -760,8 +708,7 @@ class Shelf extends ChangeNotifier
   void cancelLinking(String source, String translation) =>
       _linkCancels[(source, translation)]?.cancel();
 
-  void cancelAdding(String id, AidKind kind) =>
-      _addCancels[(id, kind)]?.cancel();
+  void cancelAdding(String id, AidKind kind) => _addCancels[(id, kind)]?.cancel();
 
   final _modelsComing = <String, Future<void>>{};
 
@@ -785,15 +732,10 @@ class Shelf extends ChangeNotifier
   }
 
   /// What [work] brings, or a [CancelledException] as soon as [cancel] says so.
-  static Future<T> _orCancelled<T>(
-    Future<T> work,
-    CancellationToken? cancel,
-  ) async {
+  static Future<T> _orCancelled<T>(Future<T> work, CancellationToken? cancel) async {
     if (cancel == null) return work;
     final stopped = Completer<T>();
-    final remove = cancel.onCancel(
-      () => stopped.completeError(const CancelledException()),
-    );
+    final remove = cancel.onCancel(() => stopped.completeError(const CancelledException()));
     try {
       return await Future.any([stopped.future, work]);
     } finally {
@@ -862,8 +804,7 @@ class Shelf extends ChangeNotifier
   Map<String, Prepared> prepared = {};
 
   /// The key in [prepared] of a text, for a certain [model] if one is given.
-  static String preparation(String text, [String? model]) =>
-      model == null ? text : '$text $model';
+  static String preparation(String text, [String? model]) => model == null ? text : '$text $model';
 
   /// The key of what is being prepared.
   String? preparing;
@@ -920,16 +861,14 @@ class Shelf extends ChangeNotifier
   /// the words are no longer the same.
   Future<bool> _outdates(Pack pack) async {
     final id = pack.info.id;
-    if (!has(id) || !prepared.keys.any((key) => key.split(' ').first == id))
-      return false;
+    if (!has(id) || !prepared.keys.any((key) => key.split(' ').first == id)) return false;
     final Pack before;
     try {
       before = await open(id);
     } on Exception {
       return true; // A damaged file is to be replaced.
     }
-    if (before.tokenCount != pack.tokenCount ||
-        before.passageCount != pack.passageCount) {
+    if (before.tokenCount != pack.tokenCount || before.passageCount != pack.passageCount) {
       return true;
     }
     for (var p = 0; p < pack.passageCount; p++) {
@@ -945,8 +884,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> _savePrepared() => _save('meaning.json', {
-    for (final MapEntry(:key, :value) in prepared.entries)
-      key: [value.done, value.of],
+    for (final MapEntry(:key, :value) in prepared.entries) key: [value.done, value.of],
   });
 
   /// The service that may translate, if the user has chosen one.
@@ -1009,8 +947,7 @@ class Shelf extends ChangeNotifier
   /// What can translate [text] now, models on this device first.
   List<Machine> machinesFor(PackInfo text, String target) => [
     for (final m in models)
-      if (installedModels.contains(m.id) && m.fits(text, target))
-        LocalMachine(this, m),
+      if (installedModels.contains(m.id) && m.fits(text, target)) LocalMachine(this, m),
     if (service case final s? when s.missing == null) s,
   ];
 
@@ -1023,10 +960,7 @@ class Shelf extends ChangeNotifier
       await open(source),
       target,
       earlier: has(id) ? await open(id) : null,
-      guide: Guide(
-        glossary: Guide.parseGlossary(glossary),
-        wishes: wishes.trim(),
-      ),
+      guide: Guide(glossary: Guide.parseGlossary(glossary), wishes: wishes.trim()),
     );
   }
 
@@ -1063,8 +997,7 @@ class Shelf extends ChangeNotifier
         if (_stopped.contains(source)) work.stop();
       }
       if (work.broken == null && !_stopped.contains(source)) {
-        final notes = work.missingNotes(notesIn),
-            all = passages.length + notes.length;
+        final notes = work.missingNotes(notesIn), all = passages.length + notes.length;
         await for (final _ in work.runNotes([machine], notes)) {
           final tick = (++count, all);
           translating[source] = tick;
@@ -1078,8 +1011,7 @@ class Shelf extends ChangeNotifier
         if (notes.isNotEmpty) await save();
       }
       if (done > 0) await save();
-      if (done == 0 && work.failed.isNotEmpty)
-        throw UserError(work.failed.values.last);
+      if (done == 0 && work.failed.isNotEmpty) throw UserError(work.failed.values.last);
       return work;
     } finally {
       translating.remove(source);
@@ -1106,9 +1038,7 @@ class Shelf extends ChangeNotifier
       'textSize': textSize,
       'places': places,
       'beside': beside,
-      'views': {
-        for (final MapEntry(:key, :value) in views.entries) key: value.name,
-      },
+      'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
@@ -1146,8 +1076,7 @@ class Shelf extends ChangeNotifier
 
   Future<Pack> _readPack(String id) async {
     final bytes = has(id) ? await _storage.read('$id.folio') : null;
-    if (bytes == null)
-      throw UserError(tr('The text "{0}" is not installed', [id]));
+    if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
     return Pack.open(bytes);
   }
 
@@ -1211,22 +1140,12 @@ class Shelf extends ChangeNotifier
 
   /// Downloads a text of the catalogue or a collection. If that is under way,
   /// waits for it.
-  Future<Map<String, int>> install(
-    CatalogueEntry entry, {
-    CancellationToken? cancel,
-  }) async {
+  Future<Map<String, int>> install(CatalogueEntry entry, {CancellationToken? cancel}) async {
     final info = entry.info();
     if (!_allowed(entry)) {
-      throw UserError(
-        'This version of the app cannot offer texts under ${info.licence.name}',
-      );
+      throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
     }
-    return _once(
-      _coming,
-      info.id,
-      () => _install(entry, info.id, cancel),
-      cancel,
-    );
+    return _once(_coming, info.id, () => _install(entry, info.id, cancel), cancel);
   }
 
   Future<Map<String, int>> _install(
@@ -1242,8 +1161,7 @@ class Shelf extends ChangeNotifier
       final built = await _download(entry.ticket, (bytes) {
         final before = downloads[id] ?? 0;
         downloads[id] = bytes;
-        if (bytes ~/ 500000 != before ~/ 500000)
-          progress.setDownload(id, bytes);
+        if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
       }, cancel: token);
       token.throwIfCancelled();
       if (id == 'munqidh' && has(id)) {
@@ -1276,11 +1194,7 @@ class Shelf extends ChangeNotifier
   /// the id of the linked text: a new one if the two were divided differently.
   /// An installed [model] does it better but more slowly. If the texts are divided
   /// differently, an installed model for meaning helps to match the sentences.
-  Future<String> linkWords(
-    String source,
-    String translation, {
-    WordLinkModel? model,
-  }) async {
+  Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
     final token = _linkCancels[key] = CancellationToken();
@@ -1292,22 +1206,14 @@ class Shelf extends ChangeNotifier
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation];
-      final reader = alignmentModel(
-        installedModels,
-        texts.$1,
-        texts.$2,
-        fast: linksFast,
-      );
+      final reader = alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast);
       var job = (
         directions: null as SentenceDirections?,
         source: await _bytes(source),
         translation: await _bytes(translation),
         helpers: [
           for (final h in helpers)
-            (
-              await _bytes(h.source.info.id),
-              await _bytes(h.translation.info.id),
-            ),
+            (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
         ],
       );
       token.throwIfCancelled();
@@ -1373,9 +1279,7 @@ class Shelf extends ChangeNotifier
         i.info.id != text.id &&
         i.info.language.split('-').first == text.language.split('-').first &&
         (Lemmatizer.isFormList(i.info) ||
-            i.lemmas &&
-                const {'bible', 'plain'}.contains(i.info.references) &&
-                !isGuessed(i.info)),
+            i.lemmas && const {'bible', 'plain'}.contains(i.info.references) && !isGuessed(i.info)),
   );
 
   /// Finds the dictionary forms of a text. Downloads a list of word forms for
@@ -1411,11 +1315,7 @@ class Shelf extends ChangeNotifier
 
   /// Does [work] on the text [id] once all earlier work on it is done. Each reads
   /// the whole text and stores it again, so two at a time would undo each other.
-  Future<void> _inTurn(
-    String id,
-    CancellationToken cancel,
-    Future<void> Function() work,
-  ) async {
+  Future<void> _inTurn(String id, CancellationToken cancel, Future<void> Function() work) async {
     final before = _turns[id] ?? Future<void>.value(), done = Completer<void>();
     // Who comes next also waits for what this one waits for, if it gives up.
     late final Future<void> own;
@@ -1453,11 +1353,9 @@ class Shelf extends ChangeNotifier
 
   Future<void> _findLemmas(String id, CancellationToken cancel) async {
     final info = packs.firstWhere((p) => p.id == id);
-    if ((await lemmaSources(this, info)).isEmpty)
-      await install(formsFor(info)!, cancel: cancel);
+    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
     cancel.throwIfCancelled();
-    if (inflectionFor(info) case final tables?
-        when _allowed(tables) && !has(tables.info().id)) {
+    if (inflectionFor(info) case final tables? when _allowed(tables) && !has(tables.info().id)) {
       try {
         await install(tables, cancel: cancel);
       } on CancelledException {
@@ -1472,9 +1370,7 @@ class Shelf extends ChangeNotifier
       (text) async => _addTo((
         add: build.Addition.lemmas,
         text: text,
-        sources: [
-          for (final s in await lemmaSources(this, info)) await _bytes(s),
-        ],
+        sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
         read: null,
       ), cancel: cancel),
     );
@@ -1506,8 +1402,7 @@ class Shelf extends ChangeNotifier
       _correctors(item).fold(0, (n, i) => n + i.words) >= correctionWords;
 
   /// Whether [item] has abbreviations, and there are texts that tell what they stand for.
-  bool canWriteOut(ShelfItem item) =>
-      item.abbreviations && _hasCorrectors(item);
+  bool canWriteOut(ShelfItem item) => item.abbreviations && _hasCorrectors(item);
 
   /// Writes out the abbreviations of the text [id] beside what is printed, and tells how
   /// many words that are.
@@ -1554,19 +1449,12 @@ class Shelf extends ChangeNotifier
   Future<void> addPoints(String id, {bool mishnah = false}) =>
       _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel, mishnah));
 
-  Future<void> _addPoints(
-    String id,
-    CancellationToken cancel,
-    bool mishnah,
-  ) async {
+  Future<void> _addPoints(String id, CancellationToken cancel, bool mishnah) async {
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
-    if (markSources(this, info.language, but: id).isEmpty)
-      await install(entry, cancel: cancel);
+    if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
     final normal = markModelFor(this, info.language);
     if (mishnah && normal?.id != mishnahRules.id) {
-      throw StateError(
-        'Install marks-older-hebrew-rules for Kaufmann readings.',
-      );
+      throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
     }
     final model = mishnah ? mishnahRules : normal;
     // Who chooses the readings of Kaufmann wants those, not what the model makes of them.
@@ -1590,10 +1478,7 @@ class Shelf extends ChangeNotifier
         return _addTo((
           add: build.Addition.points,
           text: text,
-          sources: [
-            for (final s in markSources(this, info.language, but: id))
-              await _bytes(s),
-          ],
+          sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
           read: read,
         ), cancel: cancel);
       }
@@ -1615,13 +1500,8 @@ class Shelf extends ChangeNotifier
 
   /// Shows [reading] for the words [tokens] from now on, one of those that were
   /// named beside the marks of a program.
-  Future<Pack> chooseReading(
-    String id,
-    List<int> tokens,
-    String reading,
-  ) async {
-    final cancel = CancellationToken(),
-        choice = utf8.encode(jsonEncode([tokens, reading]));
+  Future<Pack> chooseReading(String id, List<int> tokens, String reading) async {
+    final cancel = CancellationToken(), choice = utf8.encode(jsonEncode([tokens, reading]));
     await _inTurn(id, cancel, () async {
       if (!has(id)) return;
       await _change(
@@ -1671,8 +1551,7 @@ class Shelf extends ChangeNotifier
 
   Future<void> _addMeanings(String id, CancellationToken cancel) async {
     final text = packs.firstWhere((p) => p.id == id);
-    final entry = meaningsFor(text, readers: readers)!,
-        dictionary = entry.info().id;
+    final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry, cancel: cancel);
     await _change(
       id,
@@ -1709,8 +1588,7 @@ class Shelf extends ChangeNotifier
   Future<void> addAnalysis(String id, AnalysisModel model) {
     final kind = model.names ? AidKind.names : AidKind.analysis;
     return _adding(id, kind, (cancel) async {
-      if (!installedModels.contains(model.id))
-        await getModel(model, cancel: cancel);
+      if (!installedModels.contains(model.id)) await getModel(model, cancel: cancel);
       await _change(id, cancel, (text) {
         var told = 0.0;
         return _models.analyse(text, model, (done) {
@@ -1751,9 +1629,7 @@ class Shelf extends ChangeNotifier
     _keep(id, pack, bytes.length);
     await _keepPlaces(pack, reading);
     final item = ShelfItem.of(pack);
-    items = has(id)
-        ? [for (final i in items) i.info.id == id ? item : i]
-        : [...items, item];
+    items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
     library.notify();
     notifyListeners();
@@ -1766,10 +1642,7 @@ class Shelf extends ChangeNotifier
     try {
       final before = await openTransient(id);
       return switch (before.find(ref)) {
-        [final passage, ...] when before.refs[passage] == ref => Mark.at(
-          before,
-          passage,
-        ),
+        [final passage, ...] when before.refs[passage] == ref => Mark.at(before, passage),
         _ => null,
       };
     } catch (_) {

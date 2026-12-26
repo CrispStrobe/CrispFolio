@@ -110,6 +110,8 @@ const french = {
   'Catalogue': 'Catalogue',
   'All sources': 'Toutes les sources',
   'All languages': 'Toutes les langues',
+  'Tier A · permissive': 'Niveau A · licences permissives',
+  'Tier B · extended open': 'Niveau B · autres licences ouvertes',
   'All licences': 'Toutes les licences',
   'Clear': 'Effacer',
   'Reset': 'Réinitialiser',

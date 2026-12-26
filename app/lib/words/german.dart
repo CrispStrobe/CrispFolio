@@ -110,6 +110,8 @@ const german = {
   'Catalogue': 'Katalog',
   'All sources': 'Alle Quellen',
   'All languages': 'Alle Sprachen',
+  'Tier A · permissive': 'Stufe A · freizügige Lizenzen',
+  'Tier B · extended open': 'Stufe B · weitere offene Lizenzen',
   'All licences': 'Alle Lizenzen',
   'Clear': 'Leeren',
   'Reset': 'Zurücksetzen',

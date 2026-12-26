@@ -13,52 +13,44 @@ import '../words/words.dart';
 import 'authors_page.dart';
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
-Future<void> showCollectionAbout(
-  BuildContext context,
-  Collection c, {
-  int? workCount,
-}) => showDialog<void>(
-  context: context,
-  builder: (context) {
-    final theme = Theme.of(context).textTheme;
-    Widget line(String label, String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: theme.bodySmall),
-          SelectableText(value, style: theme.bodyMedium),
-        ],
-      ),
-    );
-    return AlertDialog(
-      title: Text(trMessage(c.title)),
-      content: SizedBox(
-        width: 560,
-        child: SingleChildScrollView(
+Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workCount}) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final theme = Theme.of(context).textTheme;
+        Widget line(String label, String value) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
             children: [
-              line(tr('Identifier'), c.id),
-              if (workCount != null) line(tr('Size'), grouped(workCount)),
-              line(tr('Licence'), c.licence),
-              line(tr('Credit'), c.credit),
-              line(tr('Source'), c.source),
-              for (final n in c.notes) line(tr('Please note'), n),
+              Text(label, style: theme.bodySmall),
+              SelectableText(value, style: theme.bodyMedium),
             ],
           ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(tr('Close')),
-        ),
-      ],
+        );
+        return AlertDialog(
+          title: Text(trMessage(c.title)),
+          content: SizedBox(
+            width: 560,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  line(tr('Identifier'), c.id),
+                  if (workCount != null) line(tr('Size'), grouped(workCount)),
+                  line(tr('Licence'), c.licence),
+                  line(tr('Credit'), c.credit),
+                  line(tr('Source'), c.source),
+                  for (final n in c.notes) line(tr('Please note'), n),
+                ],
+              ),
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        );
+      },
     );
-  },
-);
 
 /// Leads from the library to the collections.
 class CollectionsTile extends StatelessWidget {
@@ -81,22 +73,14 @@ class CollectionsTile extends StatelessWidget {
         ].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
     );
   }
 }
 
-enum _LicenceFilter {
-  all,
-  tierA,
-  tierB,
-  permissive,
-  ccBy,
-  shareAlike,
-  nonCommercial,
-}
+enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
 const _catalogueFilterId = ':catalogue';
 
@@ -104,12 +88,7 @@ const _catalogueFilterId = ':catalogue';
 /// supporting both the canonical `Author → Work → Language → Source / Variant`
 /// hierarchy, with a page for each level, and technical corpus/collection browsing, with 1-row dropdown filters.
 class CollectionsPage extends StatefulWidget {
-  const CollectionsPage({
-    super.key,
-    this.collection,
-    this.initialQuery,
-    this.byAuthor = false,
-  });
+  const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = false});
 
   /// Null for all sources (catalogue + collections).
   final Collection? collection;
@@ -155,19 +134,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load(bool restricted) async {
     final loaded = await Future.wait([
-      for (final c
-          in widget.collection == null ? collectionsHere : [widget.collection!])
+      for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
           (works) => (
             c,
             [
               for (final w in works)
-                if (c
-                    .entry(w)
-                    .info()
-                    .licence
-                    .availableInCorpus(forStore: restricted))
-                  w,
+                if (c.entry(w).info().licence.availableInCorpus(forStore: restricted)) w,
             ],
           ),
         ),
@@ -200,24 +173,21 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _letter != null ||
       _licence != _LicenceFilter.all;
 
-  static bool _matchesLicence(Licence lic, _LicenceFilter filter) =>
-      switch (filter) {
-        _LicenceFilter.all => lic.openCorpus,
-        _LicenceFilter.tierA => lic.corpusTier == CorpusTier.a,
-        _LicenceFilter.tierB => lic.corpusTier == CorpusTier.b,
-        _LicenceFilter.permissive =>
-          lic.distribution == Distribution.bundle ||
-              lic.id == 'LicenseRef-Public-Domain',
-        _LicenceFilter.ccBy =>
-          !lic.shareAlike && !lic.nonCommercial && lic.id.startsWith('CC-BY'),
-        _LicenceFilter.shareAlike => lic.shareAlike && !lic.nonCommercial,
-        _LicenceFilter.nonCommercial => lic.nonCommercial,
-      };
+  static bool _matchesLicence(Licence lic, _LicenceFilter filter) => switch (filter) {
+    _LicenceFilter.all => lic.openCorpus,
+    _LicenceFilter.tierA => lic.corpusTier == CorpusTier.a,
+    _LicenceFilter.tierB => lic.corpusTier == CorpusTier.b,
+    _LicenceFilter.permissive =>
+      lic.distribution == Distribution.bundle || lic.id == 'LicenseRef-Public-Domain',
+    _LicenceFilter.ccBy => !lic.shareAlike && !lic.nonCommercial && lic.id.startsWith('CC-BY'),
+    _LicenceFilter.shareAlike => lic.shareAlike && !lic.nonCommercial,
+    _LicenceFilter.nonCommercial => lic.nonCommercial,
+  };
 
   static String _licenceLabel(_LicenceFilter f) => switch (f) {
     _LicenceFilter.all => tr('All licences'),
-    _LicenceFilter.tierA => 'Tier A · permissive',
-    _LicenceFilter.tierB => 'Tier B · extended open',
+    _LicenceFilter.tierA => tr('Tier A · permissive'),
+    _LicenceFilter.tierB => tr('Tier B · extended open'),
     _LicenceFilter.permissive => 'PD / CC0',
     _LicenceFilter.ccBy => 'CC BY',
     _LicenceFilter.shareAlike => 'CC BY-SA',
@@ -233,17 +203,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
       for (final w in plain(q).split(' '))
         if (w.isNotEmpty) ' $w',
     ];
-    final hay = plain(
-      '${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id}',
-    );
+    final hay = plain('${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id}');
     return words.every(hay.contains);
   }
 
-  Widget _filterChip(
-    BuildContext context, {
-    required String label,
-    bool active = false,
-  }) {
+  Widget _filterChip(BuildContext context, {required String label, bool active = false}) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Container(
@@ -251,9 +215,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: active ? colors.secondaryContainer : colors.surface,
-        border: Border.all(
-          color: active ? colors.secondaryContainer : colors.outlineVariant,
-        ),
+        border: Border.all(color: active ? colors.secondaryContainer : colors.outlineVariant),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -273,9 +235,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
           Icon(
             Icons.arrow_drop_down,
             size: 16,
-            color: active
-                ? colors.onSecondaryContainer
-                : colors.onSurfaceVariant,
+            color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
           ),
         ],
       ),
@@ -360,10 +320,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (e.info().licence.availableInCorpus(
-                forStore: _restricted != false,
-              ))
-                e,
+              if (e.info().licence.availableInCorpus(forStore: _restricted != false)) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
@@ -378,11 +335,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
         langCounts[code] = (langCounts[code] ?? 0) + 1;
       }
     }
-    final languages = langCounts.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final languages = langCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 
-    final selectedCol =
-        _collectionId == null || _collectionId == _catalogueFilterId
+    final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
         ? null
         : all.where((e) => e.$1.id == _collectionId).firstOrNull?.$1;
     final colLabel = _collectionId == _catalogueFilterId
@@ -421,14 +376,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
             if (_byAuthor)
               PopupMenuButton<String>(
                 tooltip: tr('First letter'),
-                onSelected: (v) =>
-                    setState(() => _letter = v.isEmpty ? null : v),
+                onSelected: (v) => setState(() => _letter = v.isEmpty ? null : v),
                 itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: '',
-                    height: 36,
-                    child: Text(tr('All authors')),
-                  ),
+                  PopupMenuItem(value: '', height: 36, child: Text(tr('All authors'))),
                   for (var c = 0x41; c <= 0x5A; c++)
                     PopupMenuItem(
                       value: String.fromCharCode(c),
@@ -436,39 +386,26 @@ class _CollectionsPageState extends State<CollectionsPage> {
                       child: Text(String.fromCharCode(c)),
                     ),
                 ],
-                child: _filterChip(
-                  context,
-                  label: _letter ?? 'A–Z',
-                  active: _letter != null,
-                ),
+                child: _filterChip(context, label: _letter ?? 'A–Z', active: _letter != null),
               ),
             PopupMenuButton<String>(
               tooltip: tr('Source'),
-              onSelected: (v) =>
-                  setState(() => _collectionId = v.isEmpty ? null : v),
+              onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
               itemBuilder: (_) => [
                 PopupMenuItem(value: '', child: Text(tr('All sources'))),
                 if (catEntries.isNotEmpty)
                   PopupMenuItem(
                     value: _catalogueFilterId,
-                    child: Text(
-                      '${tr('Catalogue')} (${grouped(catEntries.length)})',
-                    ),
+                    child: Text('${tr('Catalogue')} (${grouped(catEntries.length)})'),
                   ),
                 const PopupMenuDivider(),
                 for (final (c, works) in all)
                   PopupMenuItem(
                     value: c.id,
-                    child: Text(
-                      '${trMessage(c.title)} (${grouped(works.length)})',
-                    ),
+                    child: Text('${trMessage(c.title)} (${grouped(works.length)})'),
                   ),
               ],
-              child: _filterChip(
-                context,
-                label: colLabel,
-                active: _collectionId != null,
-              ),
+              child: _filterChip(context, label: colLabel, active: _collectionId != null),
             ),
           ],
           PopupMenuButton<String>(
@@ -480,16 +417,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
               for (final e in languages)
                 PopupMenuItem(
                   value: e.key,
-                  child: Text(
-                    '${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}',
-                  ),
+                  child: Text('${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
                 ),
             ],
-            child: _filterChip(
-              context,
-              label: langLabel,
-              active: _language != null,
-            ),
+            child: _filterChip(context, label: langLabel, active: _language != null),
           ),
           PopupMenuButton<_LicenceFilter>(
             tooltip: tr('Licence'),
@@ -535,8 +466,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   /// Whether a text passes the filters for source, language and licence.
   bool _passes(CorpusText t) =>
       (_collectionId == null ||
-          !t.isScan &&
-              _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
+          !t.isScan && _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
       (_language == null || t.language.split('-').first == _language) &&
       _matchesLicence(t.licence, _licence);
 
@@ -565,18 +495,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
             for (final (_, works) in all)
               for (final w in worksWith(works, _query)) w.id,
           };
-    final filtered =
-        _collectionId != null ||
-        _language != null ||
-        _licence != _LicenceFilter.all;
+    final filtered = _collectionId != null || _language != null || _licence != _LicenceFilter.all;
     final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
     // Books and volumes that somebody looks for by their number: `Patrologia Latina, vol. 199`.
     final parts = <CorpusText>[];
     for (final a in corpus.authors) {
       final name = shownAuthor(a.author);
-      if (_letter != null &&
-          !plainName(a.author).toUpperCase().startsWith(_letter!))
-        continue;
+      if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
       // The work itself stays whole: its other languages are what readers want next.
       final fitting = filtered
           ? AuthorGroup(
@@ -598,9 +523,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
             ? names(w.shownTitle)
             : names('$known ${w.title} ${w.shownTitle}') ||
                   w.variants.any(
-                    (t) =>
-                        ids.contains(t.id) ||
-                        t.isScan && _matchesQueryInfo(t.info, _query),
+                    (t) => ids.contains(t.id) || t.isScan && _matchesQueryInfo(t.info, _query),
                   )) {
           works.add(w);
           if (!names('$known ${w.title} ${w.shownTitle}')) {
@@ -634,10 +557,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(
               [
-                if (authors.isNotEmpty)
-                  words.plural(authors.length, '1 author', '{0} authors'),
-                if (works.isNotEmpty)
-                  words.plural(works.length, '1 work', '{0} works'),
+                if (authors.isNotEmpty) words.plural(authors.length, '1 author', '{0} authors'),
+                if (works.isNotEmpty) words.plural(works.length, '1 work', '{0} works'),
               ].join(' · '),
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -655,11 +576,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  Widget _list(
-    BuildContext context,
-    _Listed all,
-    List<CatalogueEntry> catEntries,
-  ) {
+  Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
     if (widget.collection == null && _byAuthor) {
       return Later<Corpus<CorpusText>>(
@@ -676,43 +593,29 @@ class _CollectionsPageState extends State<CollectionsPage> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(trMessage(c.title)),
-              subtitle: Text(
-                tr('{0}. {1} works', [
-                  trMessage(c.about),
-                  grouped(works.length),
-                ]),
-              ),
+              subtitle: Text(tr('{0}. {1} works', [trMessage(c.about), grouped(works.length)])),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
                     tooltip: tr('Technical metadata'),
                     icon: const Icon(Icons.info_outline, size: 20),
-                    onPressed: () => showCollectionAbout(
-                      context,
-                      c,
-                      workCount: works.length,
-                    ),
+                    onPressed: () => showCollectionAbout(context, c, workCount: works.length),
                   ),
                   const Icon(Icons.chevron_right),
                 ],
               ),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => CollectionsPage(collection: c),
-                ),
-              ),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
             ),
         ],
       );
     }
-    final found =
-        <(CatalogueEntry entry, String? from, String? note, String? group)>[];
+    final found = <(CatalogueEntry entry, String? from, String? note, String? group)>[];
     if (_collectionId == null || _collectionId == _catalogueFilterId) {
       for (final e in catEntries) {
         final info = e.info();
-        if (_language != null && info.language.split('-').first != _language)
-          continue;
+        if (_language != null && info.language.split('-').first != _language) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
         found.add((e, tr('Catalogue'), null, null));
@@ -722,8 +625,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       for (final (c, works) in all) {
         if (_collectionId != null && c.id != _collectionId) continue;
         for (final w in worksWith(works, _query)) {
-          if (_language != null && w.language.split('-').first != _language)
-            continue;
+          if (_language != null && w.language.split('-').first != _language) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
           found.add((
@@ -736,9 +638,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       }
     }
 
-    if (widget.collection != null &&
-        !_hasFilters &&
-        found.any((item) => item.$4 != null)) {
+    if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
       for (final (entry, _, note, group) in found) {
         groups.putIfAbsent(group ?? '', () => []).add((entry, note));
@@ -767,12 +667,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 child: Text(group, style: theme.titleMedium),
               ),
             for (final (entry, note) in items)
-              OfferTile(
-                entry,
-                key: ValueKey(entry.info().id),
-                language: true,
-                note: note,
-              ),
+              OfferTile(entry, key: ValueKey(entry.info().id), language: true, note: note),
           ],
         ],
       );
@@ -792,18 +687,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
             from: from,
           );
         }
-        if (found.isEmpty)
-          return Message(tr('Nothing found'), icon: Icons.search_off);
+        if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
         final words = FolioWords.of(context);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(
             [
               words.plural(found.length, '1 work', '{0} works'),
-              if (widget.collection case final c?) ...[
-                words.message(c.about),
-                c.credit,
-              ],
+              if (widget.collection case final c?) ...[words.message(c.about), c.credit],
             ].join(' · '),
             style: Theme.of(context).textTheme.bodySmall,
           ),
