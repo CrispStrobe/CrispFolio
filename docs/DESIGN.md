@@ -680,6 +680,15 @@ is right if all its marks are:
 - The Babylonian Talmud has no free pointed edition, but Ein Yaakov (`sefaria-pointed`) has its narrative parts. On an
   eighth of those from Berakhot and a twelfth of those from Sanhedrin (6,142 words), after `wlc` and `mishnah`, 70.9 % come out
   right from the texts, 80.5 % with the rules, 79.9 % with the model and 81.6 % with both. Nobody says who pointed it.
+- The six commentaries also help with other works. On samples of the Kuzari, Kav HaYashar and Ein Yaakov on Berakhot (6,288
+  words, `sefaria-pointed`):
+
+  | Learnt from | texts | rules | model | both |
+  | --- | --- | --- | --- | --- |
+  | `wlc`, `mishnah` | 67.0 % | 81.1 % | 77.9 % | 81.9 % |
+  | and the six commentaries | 83.9 % | 84.8 % | 84.3 % | 84.3 % |
+
+  With them, the rules alone are as good as the model here.
 
   The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
   `vandyck`, and the Anabasis.
