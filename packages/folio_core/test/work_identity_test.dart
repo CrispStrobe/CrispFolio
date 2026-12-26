@@ -56,6 +56,21 @@ void main() {
     expect(authorGroupOf(_info('g1', 'al-Munqidh', author: 'al-Ghazali')), 'Al-Ghazali');
   });
 
+  test('Latin writers have one name in the lists, whatever a collection calls them', () {
+    for (final (one, other) in [
+      ('Rufinus Aquileiensis', 'Rufinus, of Aquileia'),
+      ('Remigius Antissiodorensis', 'Remigius, of Auxerre'),
+      ('Hilarius Pictaviensis', 'Hilary, Saint, Bishop of Poitiers'),
+      ('Fulgentius Ruspensis Episcopus', 'Fulgentius of Ruspe'),
+    ]) {
+      expect(knownAuthor(one), knownAuthor(other));
+    }
+    // Three other people.
+    expect(knownAuthor('Remigius Lugdunensis'), 'Remigius Lugdunensis');
+    expect(knownAuthor('Hilarius Arelatensis Episcopus'), 'Hilarius Arelatensis Episcopus');
+    expect(knownAuthor('Fulgentius'), 'Fulgentius');
+  });
+
   test(
     'isSameWork and isParallelCandidate match same-work editions and reject unrelated works',
     () {

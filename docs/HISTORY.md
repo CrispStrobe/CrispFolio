@@ -95,6 +95,8 @@ Completed plan items and lanes, newest first.
   at the beginning of a line are cited by chapter and verse of the Bible (`^@` in the division).
 - **Fixed**: where Migne prints the number of a chapter twice and then goes on with the right one,
   the second is the next chapter. Rabanus' *De universo* has a chapter 8.3 now.
+- Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
+  in the list of authors, whatever a collection calls them.
 
 ## 2026-12-25
 

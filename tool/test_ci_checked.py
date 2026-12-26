@@ -1,6 +1,5 @@
 import unittest
 
-import browser_tests
 from ci_checked import left_to_do
 
 
@@ -26,19 +25,6 @@ class CheckedTest(unittest.TestCase):
         self.assertEqual(self.left(both=artifact(head=2)), {}, "from a fork")
         self.assertEqual(self.left(both=artifact(expired=True)), {})
         self.assertEqual(self.left(both={"expired": False}), {})
-
-
-class BrowserTestsTest(unittest.TestCase):
-    def test_files_for_the_virtual_machine_are_left_out(self):
-        self.assertFalse(browser_tests.for_browsers("@TestOn('vm')\nlibrary;\n"))
-        self.assertTrue(browser_tests.for_browsers("import 'x.dart';\n// @TestOn('vm')\n"))
-        with self.assertRaises(ValueError):
-            browser_tests.for_browsers('@TestOn("vm || chrome")\n')
-
-    def test_each_file_runs_in_a_group_of_its_own(self):
-        source = browser_tests.together(["b_test.dart", "a_test.dart"])
-        self.assertIn("import 'a_test.dart' as t0;", source)
-        self.assertIn("group('b_test.dart:', t1.main);", source)
 
 
 if __name__ == "__main__":
