@@ -94,8 +94,33 @@ All eight additional JPEGs carry the Public Domain Mark in their IIIF manifests.
 [John of Mirecourt](https://fragmentarium.ms/overview/F-fdre) contributes two images,
 [Peter of Tarentaise](https://fragmentarium.ms/overview/F-7odh) four, and
 [Thomas Aquinas](https://fragmentarium.ms/overview/F-r4bb) two.
-The reader links to 26 archived JPEGs from nine Fragmentarium records (110,439,747 bytes).
+The initial nine fragment records provide 26 JPEGs (110,439,747 bytes).
 Reconstructions may overlap physical witnesses.
+
+### Belgian Sentences fragments · 26 December
+
+[Eight full-size JPEGs](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a226bbe0dd6cb4215cdf35989ea9992793315c08/digitizations/fragmentarium)
+add 23,596,391 bytes. The eleven archived fragment records now cover 34 JPEGs
+(134,036,138 bytes). Together with the four codices this makes 1,378 JPEGs.
+These new acquisitions are facsimiles. Their edition status remains unknown.
+
+| Witness | Identification | Image evidence |
+|---|---|---|
+| [KU Leuven Libraries Special Collections, Ms. 1656](https://fragmentarium.ms/overview/F-lv10) | Fragmentarium identifies the end of question 53 and start of 54 in Francis of Marchia’s *Scriptum in I Sententiarum* using Friedman and Schabel’s numbering. The library describes an unidentified religious text. | [Leuven manifest](https://lib.is/IE2237427/manifest) lists the object as open data. Both paintings correspond to the same image URLs in Fragmentarium. The [open images policy](https://bib.kuleuven.be/bibliotheekdiensten/digitalisering-en-verrijking/gebruiksvoorwaarden) permits reuse and asks for credit. |
+| [Ghent University Library, HS.2583/219](https://fragmentarium.ms/overview/F-wpad) | Fragmentarium attributes three trimmed leaves to Bonaventure. The library calls the item an unidentified gloss. Do not assign a book or a distinction on this evidence. | The [Ghent manifest](https://adore.ugent.be/IIIF/manifests/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46) marks the work public domain and explicitly permits commercial reuse. The six dimensions match the Fragmentarium canvases in order. |
+
+Both Fragmentarium manifests mark the images PDM 1.0. The Leuven description
+reports zero image dimensions, so use the holding library's dimensions.
+The first Ghent legacy painting URL returned 404. Use the current institution's
+IIIF Image API services for acquisition. The app checks live rights and canvas
+order against the reviewed mapping before displaying the archived JPEGs.
+
+Run `python tool/mirror_belgian_fragments.py --output /tmp/med` for these eight
+images alone. The [receipt](../tool/medieval_belgian_fragments.json) records each
+canvas, image URL, credit, rights evidence, dimensions, size and digest.
+Run `python tool/verify_medieval_archive.py` to compare HF against the receipts.
+Keep Leipzig F-ukx6 separate. Its manifest remains available but the library's
+painting and Image API endpoints again returned 503 on 26 December.
 
 ### Aldobrandinus and Cusa — passage evidence
 
@@ -113,7 +138,7 @@ reviewed document and does not authorize an IIIF endpoint.
 
 ## Work-level facsimiles and incremental publication
 
-The author browser indexes 20 readings from 16 witnesses. The medieval sources
+The author browser indexes 22 readings from 18 witnesses. The medieval sources
 page still counts each physical record once. Search for Wrocław 724, Aldobrandinus,
 or the incipit in the author browser. Clm 13501 Book III remains under disputed
 authorship. The first folio of Scotus’s Quodlibet in Clm 8717 and the

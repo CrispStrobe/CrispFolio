@@ -347,18 +347,41 @@
       "group": "Sentences commentaries",
       "kind": "fragment",
       "source": "https://fragmentarium.ms/overview/F-wpad",
-      "provider": "fragmentarium",
+      "provider": "fragmentarium-ghent",
       "manifest": "https://fragmentarium.ms/metadata/iiif/F-wpad/manifest.json",
-      "credit": "Fragmentarium; Gent HS.2583/219",
-      "note": "Fragment. Manifest requires review: canvas 1: unsupported or untrusted image.",
+      "credit": "Ghent University Library, HS.2583/219 · Fragmentarium",
+      "note": "Three trimmed leaves. Fragmentarium attributes them to Bonaventure. The holding institution describes an unidentified gloss. Book and distinctions unresolved.",
       "editorial_status": "unknown",
-      "status": "pending",
-      "checked": "2026-12-25",
-      "rights_evidence": "https://fragmentarium.ms/overview/F-wpad",
+      "status": "cleared",
+      "checked": "2026-12-26",
+      "rights_evidence": "https://adore.ugent.be/IIIF/manifests/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46",
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 6,
       "manifest_sha256": "0923c87a9ca8b27d63b141233fa7d1341c178f1c8b24ec1e16e8f11c4a248451",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-wpad/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-wpad/manifest.json",
+      "readings": [
+        {
+          "title": "Commentarius in quattuor libros Sententiarum",
+          "language": "la",
+          "scope": "Fragmentarium attribution · 3 leaves"
+        }
+      ],
+      "landmarks": {
+        "1": "fol. [1]r",
+        "2": "fol. [1]v",
+        "3": "fol. [2]r",
+        "4": "fol. [2]v",
+        "5": "fol. [3]r",
+        "6": "fol. [3]v"
+      },
+      "archive_canvases": [
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.2/full/full/0/native.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.5/full/full/0/native.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.7/full/full/0/native.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.9/full/full/0/native.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.11/full/full/0/native.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-wpad/canvas/https://adore.ugent.be/IIIF/images/archive.ugent.be:A0A284B8-774F-11EE-889F-0901F6BF3E46:DS.13/full/full/0/native.jpg.json"
+      ]
     },
     {
       "id": "f-boxn",
@@ -491,18 +514,33 @@
       "group": "Sentences commentaries",
       "kind": "fragment",
       "source": "https://fragmentarium.ms/overview/F-lv10",
-      "provider": "fragmentarium",
+      "provider": "fragmentarium-leuven",
       "manifest": "https://fragmentarium.ms/metadata/iiif/F-lv10/manifest.json",
-      "credit": "Fragmentarium; Leuven Ms. 1656",
-      "note": "Fragment. Manifest requires review: canvas 1: unsupported or untrusted image.",
+      "credit": "KU Leuven. KU Leuven Libraries Special Collections, Ms. 1656 · Fragmentarium",
+      "note": "One trimmed leaf, Scriptum in I Sententiarum, end of q. 53 and start of q. 54 (Friedman–Schabel numbering). Identification by Fragmentarium. KU Leuven catalogues an unidentified religious text.",
       "editorial_status": "unknown",
-      "status": "pending",
-      "checked": "2026-12-25",
-      "rights_evidence": "https://fragmentarium.ms/overview/F-lv10",
+      "status": "cleared",
+      "checked": "2026-12-26",
+      "rights_evidence": "https://lib.is/IE2237427/manifest",
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "f109d970ff5545b5191b87ad0c539632d8ea658ebe867e61b63f5a47641a9f22",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-lv10/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-lv10/manifest.json",
+      "readings": [
+        {
+          "title": "Scriptum in I Sententiarum",
+          "language": "la",
+          "scope": "qq. 53–54 · fragment"
+        }
+      ],
+      "landmarks": {
+        "1": "fol. [1]r",
+        "2": "fol. [1]v"
+      },
+      "archive_canvases": [
+        "https://fragmentarium.ms/metadata/iiif/F-lv10/canvas/https://lib.is/IE2237427/iiif/2/FL2237432/full/full/0/default.jpg.json",
+        "https://fragmentarium.ms/metadata/iiif/F-lv10/canvas/https://lib.is/IE2237427/iiif/2/FL2237433/full/full/0/default.jpg.json"
+      ]
     },
     {
       "id": "f-4gqc",

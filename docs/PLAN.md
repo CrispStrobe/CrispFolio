@@ -247,10 +247,13 @@ Branch `claude/inspiring-keller-2jkkp9`:
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
         [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
-        landmarks and gaps in identification. All four codices (1,344 scans) and 26 fragment
+        landmarks and gaps in identification. All four codices (1,344 scans) and 34 fragment
         JPEGs have a [pinned inventory](../tool/medieval_hf_inventory.json). Clm 26897
         has verified anchors for the question and Berthold citation on scans 92–93.
-        Next, compare Berthold 8D with the Regensburg discussion and the evidence
+        The Leuven leaf covers Francis of Marchia I, qq. 53–54. Next, collate the
+        transition against the published question list and identify the Ghent leaves
+        against Bonaventure before attaching them to a particular book.
+        Compare Berthold 8D with the Regensburg discussion and the evidence
         for Cusa’s knowledge of the work. Keep the two transmission paths distinct.
         The reader opens Clm 13501 at scan 28 and Ansbach
         Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the

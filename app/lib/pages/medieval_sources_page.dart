@@ -23,6 +23,8 @@ const _permissive = {
 const _hosts = {
   'mdz': {'api.digitale-sammlungen.de'},
   'fragmentarium': {'fragmentarium.ms'},
+  'fragmentarium-leuven': {'fragmentarium.ms', 'lib.is'},
+  'fragmentarium-ghent': {'fragmentarium.ms', 'adore.ugent.be'},
   'fragmentarium-leipzig': {'fragmentarium.ms', 'iiif.ub.uni-leipzig.de'},
 };
 
@@ -129,11 +131,13 @@ class MedievalWitness {
   String? archivedScan(int index) {
     const root =
         'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-        '30aedc87a1a93151c916f4cce892c5ab1ce2ef5f/digitizations';
+        'a226bbe0dd6cb4215cdf35989ea9992793315c08/digitizations';
     if (clearedPdf && index == 0) return '$root/wroclaw/if724/document.pdf#page=166';
     // Bind scan numbers to the exact reviewed manifest, even when a
     // replacement has the same number of canvases.
     const snapshots = {
+      'f-lv10': (2, 'f109d970ff5545b5191b87ad0c539632d8ea658ebe867e61b63f5a47641a9f22'),
+      'f-wpad': (6, '0923c87a9ca8b27d63b141233fa7d1341c178f1c8b24ec1e16e8f11c4a248451'),
       'bsb00106067': (433, '4600207f4333245dc77836e0aa46b9cb310094f23ce0ce1a545d34d8d96844e1'),
       'bsb00083909': (217, '6f83f08178a6967928c858d08b1d9df472c586a70dcbc38070b8e3825210b4cd'),
       'bsb00140532': (400, 'c59f176b4da58bae894a7d465f15e501a73e80b706aaf0d3ab457ddfcd5b8fd2'),
@@ -171,13 +175,35 @@ class MedievalWitness {
     }
     final folder = id == 'ald-fragment' ? 'f-7nce' : id;
     final fragment = 'F${folder.substring(1)}';
-    if (value('provider') != 'fragmentarium' ||
+    final provider = switch (id) {
+      'f-lv10' => 'fragmentarium-leuven',
+      'f-wpad' => 'fragmentarium-ghent',
+      _ => 'fragmentarium',
+    };
+    if (value('provider') != provider ||
         value('manifest') != 'https://fragmentarium.ms/metadata/iiif/$fragment/manifest.json' ||
         source != 'https://fragmentarium.ms/overview/$fragment' ||
         (id == 'f-boxn' && credit != 'Fragmentarium; Toruń Ob.6.II.4682')) {
       return null;
     }
     return '$root/fragmentarium/$folder/$scan.jpg';
+  }
+
+  // The legacy Ghent painting URLs return 404. Leuven reports zero
+  // dimensions. Use verified originals only at the reviewed canvas positions.
+  bool get usesArchive => const {'f-lv10', 'f-wpad'}.contains(value('id'));
+
+  String? archiveForCanvas(int index, String canvasId) {
+    final ids = data['archive_canvases'];
+    if (!usesArchive ||
+        ids is! List<Object?> ||
+        ids.length != count ||
+        index < 0 ||
+        index >= count ||
+        ids[index] != canvasId) {
+      return null;
+    }
+    return archivedScan(index);
   }
 
   bool matches(String query) {
@@ -210,10 +236,18 @@ IiifManifest checkedMedievalManifest(MedievalWitness witness, String json) {
       )) {
     throw const FormatException('Manifest canvases or image origins changed');
   }
+  if (witness.usesArchive) {
+    for (final (index, canvas) in manifest.canvases.indexed) {
+      if (witness.archiveForCanvas(index, canvas.id) == null) {
+        throw const FormatException('Archive canvas identity or order changed');
+      }
+    }
+  }
   return manifest;
 }
 
-String _imageAddress(MedievalWitness witness, IiifCanvas canvas) {
+String _imageAddress(MedievalWitness witness, IiifCanvas canvas, int index) {
+  if (witness.usesArchive) return witness.archiveForCanvas(index, canvas.id)!;
   final scaled = canvas.imageUriForHeight(2200).toString();
   return _trusted(scaled, witness.hosts) ? scaled : canvas.image!.url;
 }
@@ -537,7 +571,7 @@ class _FacsimilePageState extends State<_FacsimilePage> {
         Later(_manifest, (manifest) {
           final canvas = manifest.canvases[_index];
           final image = Image.network(
-            _imageAddress(widget.entry, canvas),
+            _imageAddress(widget.entry, canvas, _index),
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) => Message('$error'),
           );
