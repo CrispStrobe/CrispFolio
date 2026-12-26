@@ -2,6 +2,21 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-26
+
+- Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
+  The command line now accepts full pages without BLLA, requires explicit permission
+  to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
+  and 16 focused tests passed. The [initial Linux package](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
+  passed six clean-cache CLI tests and six offline replays of a synthetic Latin page.
+  After [CrispEmbed #356](https://github.com/CrispStrobe/CrispEmbed/commit/0ac316335929f725c157295c627f57f5aa3d4175),
+  the [first packaged test](https://github.com/CrispStrobe/CrispFolio/actions/runs/51882567835)
+  stopped before verifying Q8_0. The [resume test](https://github.com/CrispStrobe/CrispFolio/actions/runs/51888629865)
+  passed all 12 readings, with one retry for the complete 2B Q4_K transfer.
+  Pinned [CrispEmbed #360](https://github.com/CrispStrobe/CrispEmbed/commit/3ab2ee0e7564c458fb1b38dcf171792e8b579608)
+  so Dart collecting a transfer's exit status still permits SHA-256 verification.
+  Accuracy on medieval manuscripts remains unmeasured.
+
 ## 2026-12-25
 
 - **DID-05**. Revised Latin syllabification and mixed-text screening.
