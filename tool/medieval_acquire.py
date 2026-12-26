@@ -26,6 +26,8 @@ LICENSES = {
 HOSTS = {
     'mdz': {'api.digitale-sammlungen.de'},
     'fragmentarium': {'fragmentarium.ms'},
+    'fragmentarium-leuven': {'fragmentarium.ms', 'lib.is'},
+    'fragmentarium-ghent': {'fragmentarium.ms', 'adore.ugent.be'},
     'fragmentarium-leipzig': {'fragmentarium.ms', 'iiif.ub.uni-leipzig.de'},
 }
 RIGHTS = ('rights', 'license')
