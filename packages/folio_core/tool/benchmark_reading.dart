@@ -1,4 +1,4 @@
-/// Time a single reading edit on an analyzed al-Munqidh pack.
+// Time a single reading edit on an analyzed al-Munqidh pack.
 import 'dart:io';
 import 'package:folio_core/folio_core.dart';
 
