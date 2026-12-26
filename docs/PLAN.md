@@ -13,10 +13,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
   on a physical tablet.
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
-- **DID-05**. Reuse readings while the same passage is open. Verify
-  ordinary and stricter readings independently, including unresolved lines.
-  On tablets, check repeated filter changes and switching editions at
-  enlarged text sizes alongside the DID-02 layout checks.
+- **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
+  and alternate scans on a tablet with enlarged text. Next, evaluate
+  primary pauses on additional independently marked lines, keeping
+  intra-foot offsets separate from simple foot-number agreement.
 
 ### Taken on next
 
@@ -27,19 +27,14 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
   volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
   title needs a look into both texts, so `work_titles.dart` has only the certain ones.
-- **Books of one work as separate texts**: 142 Periochae of Livy, the Church History of Eusebius in
-  Syriac and in Migne, Pliny's Natural History. They should stand below their work.
-
-Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
-
-- **FD-25**: let the model for rabbinic Hebrew overrule texts that are sure only because they
-  follow the spelling of another tradition, as the Mishnah of Kaufmann does.
-- **FD-23**: offer a pointed text of rabbinic prose to learn from.
+- **Search in a whole work**: where the books are texts of their own, the search takes each by its id.
+  It should take the work.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: Haymo and Smaragdus. (Rufinus, Remigius
-  of Auxerre and of Lyon and Odo of Cluny are done.)
+- Item 11: further Latin authors from Wikisource after Migne: Gregory of Tours and others, and the
+  homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
+  Smaragdus there are only two prefaces.)
 - Item 7: finished directions for the search by meaning in more Bibles.
 - Searches that find nothing without saying why: look up references, headings and values of the
   analysis in texts of every collection, as was done for 33 texts.
@@ -82,7 +77,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
      cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete

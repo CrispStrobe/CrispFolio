@@ -325,7 +325,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(157));
+    expect(works, hasLength(167));
     expect(
       {for (final w in works) w.author},
       {
@@ -343,6 +343,7 @@ void main() {
         'Remigius Antissiodorensis',
         'Remigius Lugdunensis',
         'Odo Cluniacensis',
+        'Haymo Halberstatensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));

@@ -695,6 +695,8 @@ final List<Collection> collections = [
     // The server does not let web pages read its answers.
     closedToBrowsers: true,
     alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -719,17 +721,17 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4ac0b376e530b9648a8dfdfb8b3ecf0015ca432c/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of fourteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
+        'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
         'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
         'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
-        'of Ferrières, Remigius of Auxerre and of Lyon, Odo of Cluny, Gerbert',
+        'of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -744,7 +746,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4ac0b376e530b9648a8dfdfb8b3ecf0015ca432c/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs',
     build: _migneLatin,
   ),
   Collection(

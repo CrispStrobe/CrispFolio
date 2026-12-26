@@ -71,6 +71,37 @@ void main() {
     });
   }
 
+  testWidgets('the end of a book leads to the next one', (tester) async {
+    ImportResult book(String id, String title) => ImportResult(
+      PackBuilder(
+          PackInfo.fromJson({
+            ...info(id, 'la', 'plain').toJson(),
+            'author': 'Varro',
+            'title': title,
+          }),
+        )
+        ..passage('1')
+        ..token('Verba'),
+    );
+    await show(
+      tester,
+      await shelfWith([
+        book('latin-library.varro-ll9', 'Lingua Latina VIIII'),
+        book('latin-library.varro-ll10', 'Lingua Latina X'),
+      ]),
+      desktop,
+    );
+    await tester.tap(find.text('Lingua Latina VIIII').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next: Lingua Latina X'));
+    await tester.pumpAndSettle();
+    // It is the last one.
+    expect(find.text('Lingua Latina X'), findsWidgets);
+    expect(find.text('Lingua Latina VIIII'), findsNothing);
+    expect(find.textContaining('Next: '), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the menu opens manuscripts of the work', (tester) async {
     ImportResult text(String id, String author, String title) => ImportResult(
       PackBuilder(

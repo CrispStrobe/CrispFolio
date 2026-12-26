@@ -55,4 +55,5 @@ export 'src/word_study.dart';
 export 'src/word_usage.dart';
 export 'src/words.dart';
 export 'src/work_identity.dart';
+export 'src/work_parts.dart';
 export 'src/work_titles.dart';

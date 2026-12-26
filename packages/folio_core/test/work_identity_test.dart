@@ -60,6 +60,61 @@ void main() {
     expect(isSameWork(items[1], items[2]), isFalse);
   });
 
+  test('titles that name a part', () {
+    for (final (title, whole, part) in [
+      ('Contra Eunomium, liber II', 'Contra Eunomium', [2]),
+      ('Natural History, Book IV', 'Natural History', [4]),
+      ('Nisibis 73', 'Nisibis', [73]),
+      ('Historia ecclesiastica VIIII', 'Historia ecclesiastica', [9]),
+      ('Homiliae in Epistolam I ad Corinthios IX', 'Homiliae in Epistolam I ad Corinthios', [9]),
+      ('Patrologia Graeca, vol. 86, pars 2', 'Patrologia Graeca', [86, 2]),
+      ('Mitologiarum Liber III', 'Mitologiarum', [3]),
+      ('Homiliae in illud: Vidi Dominum I', 'Homiliae in illud: Vidi Dominum', [1]),
+    ]) {
+      final found = workPartOf(title)!;
+      expect((found.whole, found.part.join('.')), (whole, part.join('.')), reason: title);
+    }
+    for (final title in [
+      'Ad Monimum libri III',
+      'Musen-Almanach für das Jahr 1796',
+      'IV',
+      'De VIX',
+    ]) {
+      expect(workPartOf(title), isNull, reason: title);
+    }
+  });
+
+  test('books that are texts of their own stand below their work', () {
+    final items = [
+      _info('tlg2018.tlg002.1st1k-grc1', 'Historia Ecclesiastica', author: 'Eusebius of Caesarea'),
+      for (final n in ['X', 'II', 'I'])
+        _info('pg.$n', 'Historia ecclesiastica $n', author: 'Eusebius of Caesarea'),
+      for (final n in [1, 2])
+        _info(
+          'syc.$n',
+          'Ecclesiastical History, Book $n',
+          author: 'Eusebius of Caesarea',
+          language: 'syc',
+        ),
+      // One alone may be called so.
+      _info('xii', 'Ad Marinum XII', author: 'Eusebius of Caesarea'),
+    ];
+    final corpus = Corpus.of(items, factsOf);
+    final [other, history] = corpus.authors.single.works;
+    expect(other.title, 'Ad Marinum XII');
+    expect(history.title, 'Historia Ecclesiastica');
+    expect(history.languages.map((l) => l.variants.map((t) => t.id).join(' ')), [
+      'tlg2018.tlg002.1st1k-grc1 pg.I pg.II pg.X',
+      'syc.1 syc.2',
+    ]);
+    expect(history.partOf('pg.X'), [10]);
+    expect(history.areApart('pg.I', 'syc.2'), isTrue);
+    expect(history.areApart('pg.II', 'syc.2'), isFalse);
+    expect(history.areApart('pg.II', 'tlg2018.tlg002.1st1k-grc1'), isFalse);
+    // Two books are not two editions.
+    expect(isSameWork(items[1], items[2]), isFalse);
+  });
+
   test('books of the Bible belong to it, whoever is named as their author', () {
     final corpus = Corpus.of([
       _info('gnt', 'Greek New Testament', references: 'bible'),

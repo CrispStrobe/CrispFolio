@@ -43,6 +43,8 @@ void main() {
         expect(restored.formattedPattern, scan.formattedPattern);
         expect(restored.sourceText, scan.sourceText);
         expect(restored.caesuraFoot, scan.caesuraFoot);
+        expect(restored.caesuraOffset, scan.caesuraOffset);
+        expect(restored.patternWithCaesura, scan.patternWithCaesura);
         expect(() => scanLatinHexameter(scan.sourceText), throwsFormatException);
       });
     }
@@ -50,6 +52,9 @@ void main() {
     test('extreme rhythms and internal word breaks', () {
       expect(bench.manualGreek('Il.1.1').caesuraFoot, 3);
       expect(bench.manualGreek('Od.1.1').caesuraFoot, 3);
+      expect(bench.manualGreek('Il.1.1').caesuraOffset, 1);
+      expect(bench.manualGreek('Od.1.1').caesuraOffset, 2);
+      expect(bench.manualGreek('Od.1.1').patternWithCaesura, contains('—◡ ‖ ◡'));
       expect(bench.manualGreek('Il.23.221').syllables, hasLength(12));
       expect(bench.manualGreek('Od.1.1').syllables, hasLength(17));
     });
