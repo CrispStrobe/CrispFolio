@@ -101,6 +101,36 @@ void main() {
     expect(hebrew.sureAgainstRules([]), 0.9);
   });
 
+  test('a model that is sure overrules texts of another tradition', () {
+    final hebrew = Marker('he')..learn('רְבִּי ' * 50);
+    MarkedWord read(double? weakest, {bool rules = true}) => hebrew
+        .restore(
+          'רבי',
+          model: [Reading('רִבִּי', 0.8, weakest: weakest)],
+          rules: rules,
+        )
+        .single;
+    final texts = hebrew.restore('רבי').single;
+    expect(texts.share, greaterThan(0.95));
+    final word = read(0.9);
+    expect((word.text, word.marking), (compose('רִבִּי'), Marking.modelled));
+    expect(word.share, Marker.newByRules, reason: 'it stays doubtful');
+    expect(compose(word.readings[1].text), compose(texts.text));
+    // Not one that is less sure, nor rules, which do not say, nor a model alone.
+    for (final other in [read(0.89), read(null), read(0.99, rules: false)]) {
+      expect((other.text, other.marking), (texts.text, Marking.added));
+    }
+    // Nor where the text itself is quoted.
+    final quoted = Marker('he')..learn('רְבִּי');
+    expect(
+      quoted
+          .restore('רְבִּי', model: [Reading('רִבִּי', 1, weakest: 1)], rules: true)
+          .single
+          .marking,
+      Marking.kept,
+    );
+  });
+
   test('what rules and a model read alike is surer', () {
     final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
     MarkedWord read(String text, double weakest, bool agreed) => hebrew
