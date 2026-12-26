@@ -219,6 +219,11 @@ Completed plan items and lanes, newest first.
   longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
   now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
   or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
+- **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a
+  passage for each verse, which the app shows beside the Bible. It is pointed, so others learn from it.
+  On its Genesis and Leviticus (57,873 words) the other three books give 82.2 → 84.7 % of the words
+  right, after `wlc`, `mishnah` and Shabbat of the Jerusalem Talmud. Study notes in Hebrew now run from
+  right to left.
 - **Hebrew abbreviations** such as ב"ד and גמ׳ stay without points, as editions leave them.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among

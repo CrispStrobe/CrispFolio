@@ -203,6 +203,52 @@ final CatalogueEntry _mishnah = CatalogueEntry(
   closedToBrowsers: true,
 );
 
+final CatalogueEntry _rashi = CatalogueEntry(
+  2.8,
+  () => PackInfo(
+    id: 'rashi',
+    title: 'Rashi on the Pentateuch',
+    edition: 'with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934',
+    language: 'he',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        "Pentateuch with Rashi's commentary by M. Rosenbaum and A. M. Silbermann, 1929-1934, "
+        'digitized by Sefaria',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    references: 'commentary',
+    notes: const ['The words that Rashi explains are printed without points.'],
+  ),
+  (info, fetch) async {
+    const books = {
+      'GEN': 'Genesis',
+      'EXO': 'Exodus',
+      'LEV': 'Leviticus',
+      'NUM': 'Numbers',
+      'DEU': 'Deuteronomy',
+    };
+    final files = await fetch.all([
+      for (final book in books.values)
+        Uri(
+          scheme: 'https',
+          host: 'storage.googleapis.com',
+          pathSegments: [
+            'sefaria-export', 'json', 'Tanakh', 'Rishonim on Tanakh', 'Rashi', 'Torah', //
+            'Rashi on $book',
+            'Hebrew',
+            "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann"
+                "${book == 'Numbers' ? ' -- corrected vocalization' : ', 1929-1934'}.json",
+          ],
+          // All have the same name.
+          fragment: 'rashi-${book.toLowerCase()}.json',
+        ),
+    ]);
+    return importVerseCommentary({
+      for (final (i, code) in books.keys.indexed) code: files[i],
+    }, info);
+  },
+  closedToBrowsers: true,
+);
+
 final CatalogueEntry _lxxSwete = CatalogueEntry(
   9.5,
   () => PackInfo(

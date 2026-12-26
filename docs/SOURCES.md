@@ -9,6 +9,7 @@ Checked in December 2026 against the publishers' own statements.
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
 | `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | Public domain | Pointed throughout, 63 tractates. The letters that count the sentences are left out, the references to the Bible in brackets are kept |
+| `rashi` | Rashi on the Pentateuch, ed. Rosenbaum and Silbermann, London 1929-1934, from Sefaria-Export | Public domain | A commentary, shown with each verse. Pointed, but for the words of the Bible that it explains |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |

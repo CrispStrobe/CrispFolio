@@ -304,6 +304,7 @@ Future<Json> _notes(Library library, Json a) async {
       notes.add({
         'id': info.id,
         'title': info.title,
+        'language': info.language,
         'ref': pack.refs[i],
         'text': pack.passageText(i),
         'licence': info.licence.id,

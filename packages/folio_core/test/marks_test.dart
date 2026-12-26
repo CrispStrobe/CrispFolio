@@ -68,6 +68,13 @@ void main() {
     expect(read('דבר', 'דבר').text, 'דָּבָר');
   });
 
+  test('a mark that an edition has twice by mistake is learnt once', () {
+    const twice = 'ל\u05B9\u05B9א';
+    final hebrew = Marker('he')..learn('$twice טוֹב');
+    expect(hebrew.restore('לא').single.text, 'לֹא');
+    expect(hebrew.restore(twice).single.text, twice);
+  });
+
   test('Hebrew abbreviations stay without points', () {
     final hebrew = Marker('he')..learn('בַּב דָּ מֵט הַגָּדוֹל שָׁלוֹם רַבִּי גַּם');
     String marked(String text) => hebrew.restore(text).map((w) => w.text).join();
