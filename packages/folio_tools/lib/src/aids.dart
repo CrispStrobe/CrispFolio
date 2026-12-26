@@ -17,6 +17,7 @@ enum AidKind {
   names('Persons, places and peoples'),
   meanings('Meanings at each place'),
   crossReferences('Cross-references'),
+  commentary('Commentaries and apparatus'),
   translation('Printed translations'),
   machine('Machine translation'),
   search('Search by meaning');
@@ -147,6 +148,15 @@ List<Aid> aidsFor(
     if (text.references == 'bible' && !_quran(text))
       for (final e in catalogue)
         if (e.info().references == crossReferences) Aid._(AidKind.crossReferences, entry: e),
+    if (text.references == 'bible' && !_quran(text))
+      for (final entry in catalogue)
+        if (entry.info() case final i
+            when i.references == 'commentary' &&
+                i.licence.availableInCorpus(forStore: storeBuild) &&
+                (readers.contains(_main(i.language)) ||
+                    i.language == language ||
+                    i.id == 'tagnt-notes'))
+          Aid._(AidKind.commentary, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

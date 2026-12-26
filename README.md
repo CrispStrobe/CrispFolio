@@ -100,6 +100,50 @@ examples and the JSON field `matching`.
 commentary and source credits. For a single verse it includes cross-reference
 previews. Private bookmarks and personal notes stay out of this export.
 
+### Historical editions and textual criticism
+
+In Reading aids, choose **Commentaries and apparatus**. For a comparison at
+John 1,18 with the Greek evidence and two period commentaries, try
+
+```sh
+./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
+./folio compare JHN.1.18
+./folio notes JHN.1.18
+./folio study tagnt G3056 --section=JHN
+```
+
+[STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c)
+supplies Greek forms, lemmas, morphology, glosses and edition sigla.
+Only N/n rows count towards word frequencies. The original STEP word IDs
+retain alternate numbering. The apparatus includes readings at 40 references
+absent from that base text. Sigla identify printed editions, not individual
+manuscripts. Consult the Münster view for manuscript evidence.
+
+| Historical commentary | Pack IDs | Imported entries |
+| --- | --- | ---: |
+| Matthew Henry, complete | `mhc-*` | 5,360 |
+| Matthew Henry, concise | `mhcc` | 4,059 |
+| John Gill | `gill-*` | 31,102 |
+| John Calvin | `calvin-*` | 11,063 |
+| Geneva Bible notes | `geneva-notes` | 14,847 |
+| Jamieson–Fausset–Brown | `jfb` | 16,945 |
+| Scofield | `scofield` | 3,214 |
+| Lightfoot | `lightfoot` | 847 |
+
+Replace `*` with `gen` (Gen–Deut), `jos` (Josh–Esth), `job` (Job–Song),
+`isa` (Isa–Jer), `lam` (Lam–Mal), `mat` (Matt–Acts) or `rom` (Rom–Rev).
+Each volume indexes its portion of the source archive independently. An entry
+can cover several verses. Coverage varies by author and source module.
+
+The [catalogue](packages/folio_import/lib/src/catalogue/critical.dart) records
+the publisher, licence, credit and revision checks for each download.
+Tier A includes the public-domain CrossWire and SermonIndex modules,
+36 public-domain eBible editions, and CC BY 4.0 downloads for TCENT and
+STEPBible. Tier B adds `fbv` and `ulb` under CC BY-SA 4.0 outside store builds.
+The public-domain web mirror excludes licensed downloads. Use the native app
+or CLI if a publisher blocks direct browser requests. Turkish YTC (ND)
+and the Burmese archive with conflicting territorial terms are excluded.
+
 ## Search and compare
 
 ```sh

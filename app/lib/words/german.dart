@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Notes and readings ({0})': 'Anmerkungen und Lesarten ({0})',
   'Inspect words in {0}': 'Wörter in {0} untersuchen',
   'Sources and licences': 'Quellen und Lizenzen',
   'Export passage study (Markdown)': 'Stellenvergleich exportieren (Markdown)',
