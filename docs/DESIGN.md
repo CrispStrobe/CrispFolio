@@ -601,6 +601,23 @@ is right if all its marks are:
 | the same, all of it, with its quotations of the Mishnah (60,504 words) | 75.8 % | | 79.3 % |
 | six tractates of the Mishnah, not learnt from (14,085 words) | 86.4 % | 82.3 % | 86.9 % |
 
+- With 0.9 or more (`Marker.overTexts`) for its least certain letter, such a model overrules texts, too, that
+  are sure. These may follow another tradition: the Mishnah of the Kaufmann manuscript has רְבִּי and אֵינוּ where
+  other editions have רִבִּי or רַבִּי and אֵינוֹ. The limit was chosen on the texts for tuning. The words stay doubtful:
+
+| Learnt from | Tested on | Before | With it |
+|---|---|---|---|
+| `wlc`, `mishnah` | Jerusalem Talmud, Berakhot and Peah (6,007 words) | 74.8 % | 79.7 % |
+| `wlc`, `mishnah` | Rashi on Genesis and Leviticus (6,033 words) | 83.7 % | 84.3 % |
+| and Shabbat | the two tractates, all of them (60,504 words) | 79.3 % | 80.3 % |
+| and Shabbat | Rashi on Leviticus, all of it (21,730 words) | 82.9 % | 83.8 % |
+| `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
+
+  The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- For `he`, Sefer HaChinukh (`moreMarksFor`, CC0, 4 MB) is offered to learn from beside the Mishnah. It was
+  the best of six pointed editions of Sefaria on every sixth passage of Rashi on Genesis. On half of Leviticus
+  (10,787 words) it gains 81.6 → 84.7 % with the rules, and 83.4 → 85.4 % with rules and model. The
+  Jerusalem Talmud gains nothing (79.4 and 79.3 %). Nobody says who pointed it, so nothing is measured against it.
 - What the texts found likeliest without being sure, and rules and model both read, is right for 91.5 %
   of the words, and for 95.7 % if the model gives its least certain letter 0.95 or more (90.8 and 95.7 % on
   the texts on which this was chosen). Such words now have the shares 0.91 and 0.95

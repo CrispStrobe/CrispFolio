@@ -390,6 +390,8 @@ class Marker {
   /// theirs gets [listedByRules] if the texts know it for this word, too, and
   /// [newByRules] if not, and the readings of the texts share the rest. If it is
   /// [Reading.agreed], the word gets at least the share that this has proved to have.
+  /// One of a model that stands among them and has [overTexts] or more as
+  /// [Reading.weakest] is taken even if the texts are sure.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
@@ -454,7 +456,12 @@ class Marker {
         noPause: noPause,
       );
       final open = word.marking == Marking.unknown || word.marking == Marking.added;
-      var chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
+      var chosen =
+          open &&
+              model.isNotEmpty &&
+              (word.share < sure || rules && (model[i].weakest ?? 0) >= overTexts)
+          ? model[i]
+          : null;
       if (chosen != null && _family == 'greek') {
         // Models write each acute as such, also where it turns grave.
         final grave = _turnsGrave(ids[i], next == null ? _none : ids[i + 1], noPause: noPause);
@@ -529,6 +536,11 @@ class Marker {
   /// one was that they did not. Measured on the same texts.
   static double agreedShare(double weakest) => weakest >= 0.95 ? 0.95 : 0.91;
   static const agreedAgainstTexts = 0.86;
+
+  /// From which [Reading.weakest] on a model is right more often than texts that are
+  /// sure. They may follow another tradition of writing than the text to be marked, as
+  /// the Mishnah of the Kaufmann manuscript does.
+  static const overTexts = 0.9;
 
   /// The share from which on a reading of what was learnt is right more often
   /// than rules that contradict it, for [texts] to be marked. The more of their
