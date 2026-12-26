@@ -6597,15 +6597,38 @@
           "sha256": "20cf734902557ac60670546332fbc298457b4654fad23c8dbe501a348f22b617"
         }
       ]
-    }
-  ],
-  "blocked": [
+    },
     {
       "provider": "salamanca",
       "id": "W0004",
-      "reason": "missing or non-CC-BY edition licence"
+      "title": "Tratado de Cuentas",
+      "author": "Diego del Castillo",
+      "language": "es",
+      "edition": "Complete digitized edition, 2018-07-10.",
+      "year": "1522",
+      "source_url": "https://id.salamanca.school/texts/W0004",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 737172,
+      "original_sha256": "13ed6db2ddce802dd80f96d2bc225214d760b0f9de06432b1ae9f1c7e67583a9",
+      "author_id": "diego-del-castillo",
+      "licence_evidence": "https://www.salamanca.school/project.html",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/diego-del-castillo/works/salamanca-w0004/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 737172,
+          "sha256": "13ed6db2ddce802dd80f96d2bc225214d760b0f9de06432b1ae9f1c7e67583a9"
+        }
+      ]
     }
   ],
+  "blocked": [],
   "openmgh_inventory": [
     {
       "id": "bsb00000785",

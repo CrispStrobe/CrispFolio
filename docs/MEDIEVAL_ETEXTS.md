@@ -3,8 +3,10 @@
 2026-12-26. Prefer edited electronic texts to raw OCR. The new
 `tool/medieval_etexts.json` is an edition-level, hash-pinned admission
 registry, (first 275 payloads verified at HF revision `e5fb8b807f6e71cbb75c7d49a0fa269c519cb131`).
-Each edition's original TEI has a CC BY 4.0 notice in its header; the
-publisher's export and that exact edition are the evidence. No scans,
+The original TEI has an explicit CC BY 4.0 grant, except W0004,
+which refers to the Salamanca project website and has no separate licence
+notice; the project explicitly applies CC BY 4.0 in the absence of exceptions.
+The publisher's export and exact edition are the evidence. No scans,
 modern restricted apparatus or third-party PDF files are copied.
 
 ## First acquisition batch
@@ -29,8 +31,10 @@ modern restricted apparatus or third-party PDF files are copied.
 * **School of Salamanca**: [works and authoritative TEI archive](https://www.salamanca.school/works.html).
   64 TEI documents in the actual download; 63 passed explicit CC BY 4.0,
   complete digital edition declaration and approved/revised status checks.
-  W0004 (Diego del Castillo, *Tratado de Cuentas*) has no explicit CC BY
-  target in its edition header; excluded pending clarification. Root and
+  W0004 (Diego del Castillo, *Tratado de Cuentas*) is now cleared under the
+  [project-wide CC BY 4.0 default](https://www.salamanca.school/project.html):
+  its complete revised TEI expressly points to the publisher website,
+  identifies the exact edition URL and specifies no different terms. Root and
   main-language header disagreements are labelled mixed, not Latin by default.
   Original multivolume TEI preserved; separate reader volumes retain the
   complete original header, texts, notes, choices and page tags, but not
@@ -81,7 +85,7 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 | Task | Next action |
 |---|---|
 | MED-17 | Finish and verify openMGH publication; verify incremental three-volume publication and pin reader to its revision; refine individual work and language metadata. |
-| MED-18 | Complete Salamanca publication, validate app reading of real large volumes and resolve W0004. |
+| MED-18 | Complete Salamanca publication, validate app reading of real large volumes and verify incremental W0004 publication and pin reader to its revision. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |
 | MED-21 | Corpus Corporum: import only individually cleared original-source variants; compare SCTA (existing separate NC-SA collection), ALIM (ND examples excluded), DARE, Richard Rufus, Textor, PaLaFra, ITTB, Vetera Novis and Logic Museum. |

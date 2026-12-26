@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 REGISTRY = ROOT / 'medieval_etexts.json'
 SAL_URL = 'https://www.salamanca.school/data/sal-tei-corpus.zip'
 MGH_URL = 'https://data.mgh.de/openmgh/'
+SAL_PROJECT_RIGHTS = 'https://www.salamanca.school/project.html'
 BY = 'https://creativecommons.org/licenses/by/4.0'
 NS = 'http://www.tei-c.org/ns/1.0'
 XML = '{http://www.w3.org/XML/1998/namespace}'
@@ -54,7 +55,18 @@ def parse(raw, provider):
         # Some official MGH corpus headers state the exact grant in prose.
         return provider == 'openmgh' and clean(e).startswith(
             'Distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.')
-    if not licenses or any(not permitted(e) for e in root.findall('.//{*}teiHeader//{*}licence')):
+    # W0004 explicitly refers readers to the project website for digital
+    # edition information. The project's CC BY 4.0 default applies if not
+    # stated otherwise. Require the exact ID and no edition-specific notice.
+    project_default = (
+        provider == 'salamanca' and root.get(XML+'id') == 'W0004'
+        and not root.findall('.//{*}availability')
+        and not root.findall('.//{*}licence')
+        and header.find('.//{*}publicationStmt/{*}publisher/{*}ref[@target="https://www.salamanca.school"]') is not None
+        and any(clean(e) == 'https://id.salamanca.school/texts/W0004'
+                for e in header.findall('.//{*}publicationStmt//{*}idno'))
+    )
+    if (not licenses and not project_default) or any(not permitted(e) for e in root.findall('.//{*}teiHeader//{*}licence')):
         raise ValueError('missing or non-CC-BY edition licence')
     return root, header
 
@@ -194,6 +206,8 @@ def append_catalog(tables, manifest, meta):
             publisher=meta['credit'].split(';')[0],licence=meta['licence'],credit=meta['credit'],
             url=meta['source_url'],collection=s,quality=meta['quality'],
             rights=dict(uri=meta['rights_uri'],evidence=meta['source_url']))
+    if meta['id'] == 'W0004' and meta['provider'] == 'salamanca':
+        sr['rights']['evidence'] = SAL_PROJECT_RIGHTS
     if meta['id'] in MGH_CATALOGUE and meta['provider'] == 'openmgh':
         sr['identity_evidence'] = MGH_CATALOGUE_URL
     for t,r in [('authors',ar),('works',wr),('sources',sr)]:

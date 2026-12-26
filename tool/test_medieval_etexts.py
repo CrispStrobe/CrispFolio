@@ -56,6 +56,22 @@ class MirrorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             edition('openmgh','bsb00000002',raw)
 
+    def test_salamanca_project_default_is_narrow(self):
+        raw = sample().replace(b'W0001', b'W0004').replace(
+            b'<availability><licence target="https://creativecommons.org/licenses/by/4.0"/></availability>',
+            b'<publisher><ref target="https://www.salamanca.school">Project</ref></publisher>'
+            b'<idno>https://id.salamanca.school/texts/W0004</idno>')
+        meta,_,_=edition('salamanca','W0004',raw)
+        self.assertEqual(meta['licence'], 'CC-BY-4.0')
+        for invalid in (
+            raw.replace(b'W0004', b'W0005'),
+            raw.replace(b'https://www.salamanca.school', b'https://example.org'),
+            raw.replace(b'</publicationStmt>', b'<availability><licence target="https://creativecommons.org/licenses/by-nc/4.0"/></availability></publicationStmt>'),
+            raw.replace(b'</publicationStmt>', b'<availability>All rights reserved</availability></publicationStmt>'),
+        ):
+            with self.assertRaises(ValueError):
+                edition('salamanca','W0004',invalid)
+
     def test_mgh_catalogue_fallback_is_narrow(self):
         raw = b'''<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">
           <teiHeader><fileDesc><publicationStmt>

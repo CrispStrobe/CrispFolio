@@ -32,7 +32,7 @@ jobs:
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
         run: |
           if [ "$GITHUB_REF" = refs/heads/med-etexts-completion-20261226 ]; then
-            python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish --only bsb00066349 bsb00002026 bsb00002027
+            python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish --only bsb00066349 bsb00002026 bsb00002027 W0004
           else
             python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish
           fi
