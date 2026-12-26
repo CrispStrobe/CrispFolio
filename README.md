@@ -357,6 +357,14 @@ reading order. A match suggests a passage to check and does not establish borrow
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
 
+## Finding editions
+
+In the library, **All authors** searches downloadable texts across collections.
+Choose an initial or type a name, then open a work to compare languages and
+editions. **Browse by author and work** lets you drill down to a specific
+source and variant. In the reader, **Translations and other editions** lists
+related texts with your preferred languages first.
+
 ## Checking parallel search
 
 The [reading benchmarks](docs/READING_BENCHMARKS.md) include a reproducible

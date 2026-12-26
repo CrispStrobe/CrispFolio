@@ -604,6 +604,20 @@ class _VerseMetreState extends State<VerseMetre> {
   bool _mixedText = false;
   bool _show = false;
 
+  // A passage can have at most two readings. Cache misses as well, so
+  // rebuilding the panel or toggling back never repeats an unsuccessful scan.
+  final _readings = <bool, HexameterLineScan?>{};
+
+  @override
+  void didUpdateWidget(VerseMetre oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(widget.pack, oldWidget.pack) || widget.passage != oldWidget.passage) {
+      _readings.clear();
+      _mixedText = false;
+      _show = false;
+    }
+  }
+
   HexameterLineScan? _read() {
     final pack = widget.pack, p = widget.passage;
     final line = pack.passageText(p).trim();
@@ -636,7 +650,7 @@ class _VerseMetreState extends State<VerseMetre> {
     final label = _epic(widget.pack.info.language)
         ? tr('Experimental Greek hexameter')
         : tr('Latin hexameter');
-    final scan = _show ? _read() : null;
+    final scan = _show ? _readings.putIfAbsent(_mixedText, _read) : null;
     final cuts = scan?.caesuraCandidates ?? const <CaesuraPosition>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -101,9 +101,7 @@ class _ReaderPageState extends State<ReaderPage> {
   @override
   void didUpdateWidget(ReaderPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.id != oldWidget.id) {
-      _pack = ShelfScope.of(context).open(widget.id);
-    }
+    if (widget.id != oldWidget.id) _pack = ShelfScope.of(context).open(widget.id);
   }
 
   @override
@@ -115,6 +113,7 @@ class _ReaderPageState extends State<ReaderPage> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<Pack>(
+    key: ValueKey(widget.id),
     future: _pack,
     builder: (context, s) => s.hasData
         ? _Reader(

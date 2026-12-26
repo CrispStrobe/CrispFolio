@@ -79,8 +79,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: >-
           tool/side_by_side.sh
-          'Browser tests, folio_core' 'cd packages/folio_core && dart test -p chrome'
-          'Browser tests, folio_translate' 'cd packages/folio_translate && dart test -p chrome'
+          'Browser tests' 'python3 tool/browser_tests.py'
           'App tests' 'cd app && flutter test --no-pub'
       # Keep both release variants on main and on store-sensitive pull requests.
       # Each needs a folder of its own to build in.

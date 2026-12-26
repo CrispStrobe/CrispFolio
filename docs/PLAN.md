@@ -2,6 +2,23 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### Next verification
+
+- **Corpus browser**. Compare the author index with source browsing for
+  ambiguous titles, manuscript-only witnesses and anonymous works.
+  Verify that changing the active edition retains the citation and
+  that restricted editions stay outside the store catalogue.
+
+- **CI**. Keep the required checks on one runner. Measure the effect of
+  sharing browser compilation across the two packages. Preserve full
+  release checks on main and for unknown inputs.
+- **DID-05**. Reuse readings while the same passage is open. Verify
+  ordinary and stricter readings independently, including unresolved lines.
+  On tablets, check repeated filter changes and switching editions at
+  enlarged text sizes alongside the DID-02 layout checks.
+
+### Backlog
+
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
