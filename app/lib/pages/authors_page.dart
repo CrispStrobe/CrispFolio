@@ -75,7 +75,8 @@ class WorkTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (work.variants case [final only]) {
+    // A volume opens where the work begins in it, which its page knows.
+    if (work.variants case [final only] when !work.holdsMore(only.id)) {
       return only.isScan
           ? only.facsimile?.tile(alone: true) ?? const SizedBox.shrink()
           : OfferTile(only.entry, language: true, from: only.shownSource);

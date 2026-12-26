@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
@@ -119,7 +121,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(WorkPage), findsOneWidget);
       expect(find.text(trLanguage('grc')), findsOneWidget);
-      for (final language in ['German', 'English']) {
+      // Schleiermacher's volume with nine other dialogues comes after the German Euthyphro.
+      for (final language in ['German', 'Holds other works, too', 'English']) {
         await tester.scrollUntilVisible(
           find.text(language),
           200,
@@ -137,6 +140,7 @@ void main() {
       expect(find.text('Euthyphro'), findsWidgets);
       expect(find.text('Download and read'), findsOneWidget);
       expect(find.textContaining('opens at 2a'), findsOneWidget);
+      expect(find.text('Translations and other editions'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('English'),
         200,
@@ -145,6 +149,85 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('other volumes of a series are no other editions of one', (tester) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, desktop, route: '/read/ogl.comicorumatticorum-2/vol._ii.5.p6');
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(find.text('Translations and other editions'), findsNothing);
+  });
+
+  testWidgets('a volume opens where the work begins, or was left', (tester) async {
+    const id = 'philosophy-translations.schleiermacher-1-2';
+    final volume = PackBuilder(info(id, 'de', 'plain'));
+    for (var i = 1; i < 600; i++) {
+      volume
+        ..passage('$i')
+        ..token('Absatz', after: ' ')
+        ..token('$i', after: '.');
+    }
+    final shelf = await shelfWith([ImportResult(volume)]);
+    final corpus = await tester.runAsync(() => corpusFor(shelf));
+    final work = corpus!.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.key == 'cts:$_euthyphro');
+    final begin = work.placeIn(id)!;
+    await show(tester, shelf, desktop);
+    unawaited(
+      Navigator.of(tester.element(find.byType(Scaffold).first))
+          .push(MaterialPageRoute<void>(builder: (_) => WorkPage(work))),
+    );
+    await tester.pumpAndSettle();
+    Future<String?> read() async {
+      final button = find.descendant(
+        of: find.byKey(const ValueKey(id)),
+        matching: find.byIcon(Icons.menu_book_outlined),
+      );
+      await tester.scrollUntilVisible(button, 200, scrollable: find.byType(Scrollable).last);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final ref = tester.widget<ReaderPage>(find.byType(ReaderPage)).ref;
+      Navigator.of(tester.element(find.byType(ReaderPage))).pop();
+      await tester.pumpAndSettle();
+      return ref;
+    }
+
+    expect(await read(), begin);
+    final further = '${int.parse(begin) + 40}';
+    shelf.places[id] = further;
+    expect(await read(), further);
+    // In the Charmides, which comes before it.
+    shelf.places[id] = '30';
+    expect(await read(), begin);
+  });
+
+  testWidgets('a work that only a volume has still says so, among several of the author', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    final corpus = await tester.runAsync(() => corpusFor(shelf));
+    final fragments = corpus!.authors
+        .singleWhere((a) => a.author == 'Aristophanes')
+        .works
+        .singleWhere((w) => w.title == 'Fragmenta');
+    final only = fragments.variants.single.id;
+    expect(only, 'ogl.comicorumatticorum-1');
+    await show(tester, shelf, desktop);
+    unawaited(
+      Navigator.of(tester.element(find.byType(Scaffold).first)).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Scaffold(body: ListView(children: [WorkTile(fragments)])),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fragmenta'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkPage), findsOneWidget);
+    expect(find.byKey(ValueKey(only)), findsOneWidget);
+  });
 
   testWidgets('the menu of translations offers what is not here, and shows it at once', (
     tester,

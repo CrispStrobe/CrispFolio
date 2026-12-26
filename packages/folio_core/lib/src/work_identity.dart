@@ -4,10 +4,12 @@
 library;
 
 import 'authors.dart';
+import 'authors_within.dart';
 import 'cited_places.dart';
 import 'pack.dart';
 import 'refs.dart';
 import 'work_parts.dart';
+import 'work_titles.dart';
 
 /// What tells the place of a text in the corpus. [book] is the book of the Bible
 /// that it holds, such as `MAT`, if its publisher says so.
@@ -40,7 +42,40 @@ class WorkGroup<T> {
     required this.title,
     required this.languages,
     this._parts = const {},
+    this._volumes = const {},
   });
+
+  /// The texts that hold other works besides this one, by their ids: where this one
+  /// begins there, if that is known.
+  final Map<String, String?> _volumes;
+
+  /// Whether the text with this [id] holds other works, too, as a volume of an
+  /// author's collected writings does.
+  bool holdsMore(String id) => _volumes.containsKey(basePackId(id));
+
+  /// The place where the work begins in the text with this [id], if that is a volume and
+  /// the place is known.
+  String? placeIn(String id) => _volumes[basePackId(id)];
+
+  /// Where to go on reading the work in a [volume]: at the [last] place if that is in this
+  /// work, else where it begins. Null if nothing is known of the volume.
+  String? readingPlaceIn(Pack volume, {String? last}) {
+    final id = basePackId(volume.info.id);
+    int? passageAt(String? ref) => ref == null ? null : volume.find(ref).firstOrNull;
+    var place = placeIn(id);
+    // A volume from before its long parts were divided has only these.
+    while (place != null && passageAt(place) == null) {
+      final above = place.lastIndexOf('.');
+      place = above < 0 ? null : place.substring(0, above);
+    }
+    final begin = passageAt(place), at = passageAt(last);
+    if (begin == null) return null;
+    if (at == null || at < begin) return place;
+    for (final other in [...?placesWithin[id]?.values, ...?authorsWithin[id]?.values]) {
+      if (passageAt(other) case final next? when next > begin && next <= at) return place;
+    }
+    return last;
+  }
 
   /// By the ids of the texts that hold only a part: which one.
   final Map<String, List<int>> _parts;
@@ -49,8 +84,10 @@ class WorkGroup<T> {
   /// its second book, or null for all of it.
   List<int>? partOf(String id) => _parts[id] ?? _parts[basePackId(id)];
 
-  /// Whether two of its texts hold nothing in common, as two books do.
+  /// Whether two of its texts cannot stand side by side: they hold nothing in
+  /// common, as two books do, or one is a volume, which counts its own pages.
   bool areApart(String a, String b) {
+    if (a != b && (holdsMore(a) || holdsMore(b))) return true;
     final (one, other) = (partOf(a), partOf(b));
     if (one == null || other == null) return false;
     for (var i = 0; i < one.length && i < other.length; i++) {
@@ -102,8 +139,8 @@ class AuthorGroup<T> {
   final String author;
   final List<WorkGroup<T>> works;
 
-  int get variantCount =>
-      works.fold(0, (n, w) => n + w.languages.fold(0, (n, l) => n + l.variants.length));
+  /// A text that stands under several works counts once.
+  int get variantCount => {for (final w in works) ...w.variants}.length;
 }
 
 /// Texts of any origin in the order author, work, language, variant.
@@ -114,7 +151,9 @@ class AuthorGroup<T> {
 class Corpus<T> {
   Corpus._(this.authors, this._byId, this._works, this._names, this._titles);
 
-  factory Corpus.of(Iterable<T> items, WorkFacts Function(T item) factsOf) {
+  /// With [once], a text that holds several works stands only where its own title and
+  /// author put it, as in a list of what is on a device.
+  factory Corpus.of(Iterable<T> items, WorkFacts Function(T item) factsOf, {bool once = false}) {
     final all = [for (final item in items) (item: item, facts: factsOf(item))];
     final names = _Names.learnt([for (final a in all) a.facts]);
 
@@ -138,19 +177,34 @@ class Corpus<T> {
       ((found[author] ??= {})[_keyOf(a.facts, author, titles)] ??= []).add(a);
     }
 
+    // Before a volume comes to the works that it holds, since it is no name for them.
+    final titled = {
+      for (final MapEntry(key: author, value: ofAuthor) in found.entries)
+        author: _shownTitles(author, titles, {
+          for (final MapEntry(:key, value: texts) in ofAuthor.entries)
+            key: [for (final t in texts) t.facts],
+        }),
+    };
+    final (:volumes, :own) = _placeVolumes(found, once: once);
+    if (!once) {
+      String known(String name) {
+        final author = names.of((
+          id: '',
+          author: name,
+          title: '',
+          language: '',
+          references: '',
+          book: null,
+        ));
+        return spelt[plainName(author)] ??= author;
+      }
+
+      _placeAuthors(all, found, titled, volumes, known);
+    }
+
     final byId = <String, WorkGroup<T>>{}, works = <String, WorkGroup<T>>{};
     final authors = [
-      for (final (author, ofAuthor, shown) in [
-        for (final MapEntry(key: author, value: ofAuthor) in found.entries)
-          (
-            author,
-            ofAuthor,
-            _shownTitles(author, titles, {
-              for (final MapEntry(:key, value: texts) in ofAuthor.entries)
-                key: [for (final t in texts) t.facts],
-            }),
-          ),
-      ])
+      for (final MapEntry(key: author, value: ofAuthor) in found.entries)
         AuthorGroup<T>(
           author: author,
           spellings: Set.unmodifiable({
@@ -163,15 +217,31 @@ class Corpus<T> {
                 final group = WorkGroup<T>(
                   key: key,
                   author: author,
-                  title: shown[key]!,
-                  languages: _languages(texts, (f) => titles.partOf(author, f)?.part ?? const []),
+                  title: titled[author]![key]!,
+                  languages: _languages(
+                    [
+                      for (final t in texts)
+                        if (!volumes.containsKey((key, basePackId(t.facts.id)))) t,
+                    ],
+                    (f) => titles.partOf(author, f)?.part ?? const [],
+                    volumes: [
+                      for (final t in texts)
+                        if (volumes.containsKey((key, basePackId(t.facts.id)))) t,
+                    ],
+                  ),
                   parts: {
                     for (final t in texts)
                       if (titles.partOf(author, t.facts) case final p?) t.facts.id: p.part,
                   },
+                  volumes: {
+                    for (final t in texts)
+                      if (volumes.containsKey((key, basePackId(t.facts.id))))
+                        basePackId(t.facts.id): volumes[(key, basePackId(t.facts.id))],
+                  },
                 );
                 for (final t in texts) {
-                  byId[t.facts.id] = group;
+                  // Its own work comes before those that it holds.
+                  if (own[t.facts.id] == key) byId[t.facts.id] = group;
                 }
                 return works[key] = group;
               }(),
@@ -196,17 +266,93 @@ class Corpus<T> {
     return _works[_keyOf(facts, _names.of(facts), _titles)];
   }
 
+  /// Puts the texts that hold several works under each of these, and those of other
+  /// authors under both. Tells which are [volumes] there, by the keys of the works and
+  /// their ids, with the place where the work begins, and which work of each text is its [own].
+  static ({Map<(String, String), String?> volumes, Map<String, String> own}) _placeVolumes<T>(
+    Map<String, Map<String, List<({T item, WorkFacts facts})>>> found, {
+    required bool once,
+  }) {
+    final own = <String, String>{}, authorOf = <String, String>{};
+    final moved = <(String author, String key, {T item, WorkFacts facts})>[];
+    found.forEach((author, ofAuthor) {
+      ofAuthor.forEach((key, texts) {
+        authorOf[key] = author;
+        for (final t in texts) {
+          own[t.facts.id] = key;
+          final id = basePackId(t.facts.id);
+          if (!once && (worksWithin.containsKey(id) || alsoWorks.containsKey(id))) {
+            moved.add((author, key, item: t.item, facts: t.facts));
+          }
+        }
+      });
+    });
+    final before = {...own}, volumes = <(String, String), String?>{};
+    for (final (author, key, :item, :facts) in moved) {
+      final id = basePackId(facts.id);
+      final targets = <String>{};
+      for (final work in worksWithin[id] ?? alsoWorks[id]!) {
+        final target = authorOf.containsKey('cts:$work') ? 'cts:$work' : before[work];
+        if (target == null) continue;
+        targets.add(target);
+        if (worksWithin.containsKey(id)) volumes[(target, id)] = placesWithin[id]?[work];
+      }
+      // It may be called after one of them.
+      targets.remove(key);
+      if (targets.isEmpty) continue;
+      for (final target in targets) {
+        found[authorOf[target]]![target]!.add((item: item, facts: facts));
+      }
+      if (!underWorksAlone.contains(id)) continue;
+      own[facts.id] = targets.first;
+      final works = found[author]!;
+      works[key]!.removeWhere((t) => t.facts.id == facts.id);
+      if (works[key]!.isEmpty) works.remove(key);
+      if (works.isEmpty) found.remove(author);
+    }
+    return (volumes: volumes, own: own);
+  }
+
+  /// Puts the collections of fragments under each author in them who has no work of a number
+  /// there: under the fragments that others have of the same author, if there are any.
+  static void _placeAuthors<T>(
+    List<({T item, WorkFacts facts})> all,
+    Map<String, Map<String, List<({T item, WorkFacts facts})>>> found,
+    Map<String, Map<String, String>> titled,
+    Map<(String, String), String?> volumes,
+    String Function(String) known,
+  ) {
+    for (final text in all) {
+      final id = basePackId(text.facts.id);
+      for (final MapEntry(key: name, value: place) in (authorsWithin[id] ?? const {}).entries) {
+        final author = known(name), titles = titled[author] ??= {};
+        final key =
+            titles.entries.where((t) => _fragments.hasMatch(t.value)).firstOrNull?.key ??
+            _titled(author, 'Fragmenta');
+        titles[key] ??= 'Fragmenta';
+        final texts = (found[author] ??= {})[key] ??= [];
+        if (texts.any((t) => t.facts.id == text.facts.id)) continue;
+        texts.add(text);
+        volumes[(key, id)] = place;
+      }
+    }
+  }
+
+  static final _fragments = RegExp('^(?:Testimonia et )?Fragment');
+
+  /// The texts by language, and after them the [volumes] that hold more than the work.
   static List<LanguageGroup<T>> _languages<T>(
     List<({T item, WorkFacts facts})> texts,
-    List<int> Function(WorkFacts) part,
-  ) {
+    List<int> Function(WorkFacts) part, {
+    required List<({T item, WorkFacts facts})> volumes,
+  }) {
     final byLanguage = <String, List<({T item, WorkFacts facts})>>{};
-    for (final t in texts) {
+    for (final t in _ordered(texts, part).followedBy(_ordered(volumes, part))) {
       (byLanguage[t.facts.language.split('-').first] ??= []).add(t);
     }
     return [
       for (final MapEntry(:key, :value) in byLanguage.entries)
-        (language: key, variants: [for (final t in _ordered(value, part)) t.item]),
+        (language: key, variants: [for (final t in value) t.item]),
     ]..sort((a, b) {
       final rank = variantLanguageRank(a.language) - variantLanguageRank(b.language);
       return rank != 0 ? rank : a.language.compareTo(b.language);
@@ -344,7 +490,26 @@ const _misnumbered = {
   'tlg011': 'tlg010', // Philebus
 };
 
-final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})\b');
+/// Texts without numbers in their ids whose works share a title with others, and one that has
+/// another number than the same work elsewhere.
+const _numberOf = {
+  'pg36.oratio-29': ('tlg2022', 'tlg009'), // the first speech on the Son
+  'pg36.oratio-30': ('tlg2022', 'tlg010'), // the second
+  'stoa0249a.stoa001.opp-lat1': ('stoa0249a', 'stoa004'), // Salvian, Ad ecclesiam
+};
+
+final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})([a-z])?\b');
+
+/// Where GLAUx and Diorisis add a letter: with some of these the halves of a work have
+/// numbers of their own, and with the others they have one together.
+const _halves = {
+  '0007-051': false, // Agis and Cleomenes
+  '0007-052': false, // Tiberius and Caius Gracchus
+  '0007-082': true, // Instituta Laconica, Lacaenarum Apophthegmata
+  '0007-084': true, // Quaestiones Romanae, Quaestiones Graecae
+  '0541-042': false, // Menandri Sententiae
+  '0627-024': true, // De genitura, De natura pueri
+};
 final _machineSuffix = RegExp(r'-[a-z]{2,3}-machine$');
 final _matchedSuffix = RegExp(r'-as-(.+)$');
 final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
@@ -353,6 +518,7 @@ final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
 /// Thesaurus Linguae Graecae in their own way.
 (String author, String work)? _numbersIn(String id) {
   final base = basePackId(id);
+  if (_numberOf[base] case final known?) return known;
   if (_number.firstMatch(base.toLowerCase()) case final m?) {
     final (author, work) = (m[1]!, m[2]!);
     if (author == 'tlg0059' && _platoReader.hasMatch(base)) {
@@ -360,16 +526,29 @@ final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
     }
     return (author, work);
   }
-  if (_greekNumber.firstMatch(base) case final m?) return ('tlg${m[1]}', 'tlg${m[2]}');
+  if (_greekNumber.firstMatch(base) case final m?) {
+    final letter = m[3], own = letter == null ? false : _halves['${m[1]}-${m[2]}'];
+    if (own != null) return ('tlg${m[1]}', 'tlg${m[2]}${own ? letter : ''}');
+  }
   return null;
 }
 
 String? _authorNumber(String id) => _numbersIn(id)?.$1;
 
 String? _numberedKey(String id) => switch (_numbersIn(id)) {
-  (final author, final work) => 'cts:$author.$work',
-  null => null,
+  (final author, final work) when !textTitles.containsKey(basePackId(id)) => 'cts:$author.$work',
+  _ => null,
 };
+
+/// The title of [f], or what it is if that is wrong. That a text is the Latin translation,
+/// as in `Fragmenta in Latin`, does not belong to the title of the work.
+String _titleOf(WorkFacts f) =>
+    textTitles[basePackId(f.id)] ??
+    (f.language == 'la' && f.title.endsWith(_inLatin)
+        ? f.title.substring(0, f.title.length - _inLatin.length)
+        : f.title);
+
+const _inLatin = ' in Latin';
 
 /// Strips derived suffixes (`-de-machine`, `-as-<base>`) to recover the base
 /// work identifier when a text was derived from another pack.
@@ -433,6 +612,7 @@ class _WorkTitles {
 
   factory _WorkTitles.of(Iterable<(String author, WorkFacts facts)> texts) {
     final numbers = <String, Map<String, bool>>{};
+    final otherwise = <String, Set<String>>{};
     final parts = <String, Set<int>>{};
     for (final (author, facts) in texts) {
       if (_numberedKey(facts.id) case final key?) {
@@ -442,6 +622,7 @@ class _WorkTitles {
           (before) => before && whole,
           ifAbsent: () => whole,
         );
+        (otherwise[_otherwiseTitled(author, facts.title)] ??= {}).add(key);
       } else if (_named(author)) {
         if (_part(facts) case final p?) {
           (parts[_otherwiseTitled(author, p.whole)] ??= {}).add(p.part.first);
@@ -450,6 +631,9 @@ class _WorkTitles {
     }
     return _WorkTitles(
       {
+        // The list may have a better title for a work than its numbered texts.
+        for (final MapEntry(key: title, value: works) in otherwise.entries)
+          title: works.length == 1 ? works.single : null,
         for (final MapEntry(key: title, value: works) in numbers.entries)
           title: switch (works.length) {
             1 => works.keys.single,
@@ -477,11 +661,13 @@ class _WorkTitles {
   final Set<String> divided;
 
   static ({String whole, List<int> part})? _part(WorkFacts f) =>
-      workPartOf(f.title.replaceFirst(_parenthetical, ''));
+      workPartOf(_titleOf(f).replaceFirst(_parenthetical, ''));
 
   /// The part of a work that [f] is, if there are others.
   ({String whole, List<int> part})? partOf(String author, WorkFacts f) {
     if (divided.isEmpty || _numberedKey(f.id) != null) return null;
+    // `Alcibiades 2` is no second book: there is a work with a number that is called so.
+    if (numbers[_otherwiseTitled(author, _titleOf(f))] != null) return null;
     final part = _part(f);
     return part != null && divided.contains(_otherwiseTitled(author, part.whole)) ? part : null;
   }
@@ -499,7 +685,7 @@ String _keyOf(WorkFacts f, String author, _WorkTitles titles) {
   if (_numberedKey(f.id) case final key?) return key;
   // A generic attribution or an ambiguous title cannot identify an edition.
   if (!_named(author)) return 'id:${basePackId(f.id)}';
-  final title = _otherwiseTitled(author, titles.partOf(author, f)?.whole ?? f.title);
+  final title = _otherwiseTitled(author, titles.partOf(author, f)?.whole ?? _titleOf(f));
   final numbers = titles.numbers;
   if (title.endsWith('::') || (numbers.containsKey(title) && numbers[title] == null)) {
     return 'id:${basePackId(f.id)}';
@@ -519,8 +705,14 @@ Map<String, String> _shownTitles(
       key: _title(key, texts, author, known),
   };
   final count = <String, int>{};
-  for (final title in titles.values) {
-    count.update(plainName(title), (n) => n + 1, ifAbsent: () => 1);
+  void add(String title) => count.update(plainName(title), (n) => n + 1, ifAbsent: () => 1);
+  titles.values.forEach(add);
+  // The better titles of the list, unless another work is called so.
+  for (final MapEntry(:key, value: title) in titles.entries.toList()) {
+    final better = knownTitle(author, title);
+    if (count.containsKey(plainName(better)) || count[plainName(title)] != 1) continue;
+    titles[key] = better;
+    add(better);
   }
   return {
     for (final MapEntry(:key, value: title) in titles.entries)
@@ -541,11 +733,13 @@ String _title(String key, Iterable<WorkFacts> texts, String author, _WorkTitles 
   ];
   final titles = <String, int>{};
   for (final f in numbered.isEmpty ? texts : numbered) {
-    final title = known.partOf(author, f)?.whole ?? f.title.replaceFirst(_parenthetical, '').trim();
+    final title =
+        known.partOf(author, f)?.whole ?? _titleOf(f).replaceFirst(_parenthetical, '').trim();
     titles.update(title, (n) => n + 1, ifAbsent: () => 1);
   }
   final title = _most(titles, orElse: titles.keys.first);
-  return numbered.isEmpty ? knownTitle(author, title) : title;
+  if (numbered.isEmpty) return knownTitle(author, title);
+  return title;
 }
 
 final _bookOrder = bookCodes.toList();
@@ -583,10 +777,7 @@ bool isSameWork(PackInfo a, PackInfo b) {
   return _named(author) &&
       plainName(a.title.replaceFirst(_parenthetical, '')).isNotEmpty &&
       author == authorGroupOf(b) &&
-      switch (_numberedKey(a.id) == null) {
-        true => _otherwiseTitled(author, a.title) == _titled(author, b.title),
-        false => _titled(author, a.title) == _otherwiseTitled(author, b.title),
-      };
+      _otherwiseTitled(author, a.title) == _otherwiseTitled(author, b.title);
 }
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the

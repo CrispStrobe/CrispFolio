@@ -159,6 +159,7 @@ const french = {
   'Preparing for reading and search': 'Préparation pour la lecture et la recherche',
   '{0} of {1}': '{0} sur {1}',
   'Read {0}': 'Lire {0}',
+  'Holds other works, too': 'Contient aussi d’autres œuvres',
   'Download all {0} books ({1})': 'Télécharger les {0} livres ({1})',
   'Download {0}': 'Télécharger {0}',
   '{0} more': 'Encore {0}',
