@@ -70,6 +70,7 @@ Transcribe the attached page image completely and exactly, in its original langu
 
 Rules:
 - Preserve the original orthography, capitalisation, punctuation, umlauts/ß, ligatures, and historical long s (ſ) exactly as printed. Never modernise or normalise.
+- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.
 - Preserve printed line breaks. Each item in a block's "lines" array must be one printed line; do not wrap or merge lines.
 - Preserve printed line-end hyphens / break marks exactly as printed (⸗, =, or -) at the end of the line. Never drop a line-end hyphen and never carry letters across the line break.
 - Read Fraktur/antiqua letterforms carefully, especially r vs e, f vs ſ, s vs ſ, c vs e, and ligatures. Do not split or merge printed words across lines.
@@ -98,7 +99,12 @@ Check especially:
 - printed page number, running header, headings, paragraph boundaries, footnote markers and footnote text; never copy a placeholder page number from the prompt;
 - line breaks and block order/classification; Fraktur/antiqua letters r vs e, f vs ſ (f has a crossbar, ſ does not), s vs ſ, capital Z vs J, and capital letters at line starts.
 
-Preserve the original historical spelling exactly. Never modernise or silently regularise. For example, keep printed forms such as "beyde", "Aeuſſere" / "Aeußere", "Conſtruction", "Litteratur", and "Schiefem" if that is what the image shows. Do not turn long s into s or expand abbreviations. Keep each printed line in its own "lines" item. Keep footnote markers in "marker" and do not repeat them at the start of the first line. Return the complete corrected page, not a diff.
+Preserve the original historical spelling exactly. Never modernise or silently regularise. For example, keep printed forms such as "beyde", "Aeuſſere" / "Aeußere", "Conſtruction", "Litteratur", and "Schiefem" if that is what the image shows. Do not turn long s into s or f, and do not expand abbreviations. If the draft has no long ſ on a Fraktur page, restore every printed medial long s (ſ) throughout the page. Keep each printed line in its own "lines" item. Keep footnote markers in "marker" and do not repeat them at the start of the first line. Return the complete corrected page, not a diff.
+
+Keep the response compact and valid JSON:
+- Put the complete corrected page first.
+- List at most 20 substantive changes in "review.changes" (group repeated fixes); never include no-op entries where before equals after.
+- Do not repeat identical reason text or pad the list.
 
 Return ONLY one valid JSON object matching this schema (no markdown, no code fences, no commentary):
 {{
@@ -343,7 +349,7 @@ def chat_completion(
 
 
 def extract_json_object(text: str) -> dict[str, Any]:
-    """Extract the first JSON object from a model response (fences tolerated)."""
+    """Extract the first complete JSON object from a model response (fences tolerated)."""
     if not text or not text.strip():
         raise ValueError("empty model response")
     text = text.replace("\ufeff", "").strip()
@@ -357,17 +363,38 @@ def extract_json_object(text: str) -> dict[str, Any]:
     for match in re.finditer(r"```(?:json)?\s*(.*?)```", text, re.S | re.I):
         candidates.append(match.group(1).strip())
     candidates.append(text)
-    decoder = json.JSONDecoder()
     for candidate in candidates:
+        depth = 0
+        in_string = False
+        escaped = False
+        start: int | None = None
         for index, char in enumerate(candidate):
-            if char != "{":
+            if in_string:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    in_string = False
                 continue
-            try:
-                value, _ = decoder.raw_decode(candidate[index:])
-            except json.JSONDecodeError:
-                continue
-            if isinstance(value, dict):
-                return value
+            if char == '"':
+                in_string = True
+            elif char == "{":
+                if depth == 0:
+                    start = index
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0 and start is not None:
+                    try:
+                        value = json.loads(candidate[start : index + 1])
+                    except json.JSONDecodeError:
+                        value = None
+                    if isinstance(value, dict):
+                        return value
+                    start = None
+                if depth < 0:
+                    break
     raise ValueError("no valid JSON object found in model response")
 
 
@@ -476,6 +503,13 @@ def normalise_review(raw: Any) -> dict[str, Any]:
         "changes": normalised_changes,
         "notes": [str(note) for note in notes if str(note).strip()],
     }
+
+
+def validate_review(review: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if review.get("confidence") not in {"high", "medium", "low"}:
+        errors.append("review object missing or confidence invalid")
+    return errors
 
 
 def validate_page(
@@ -785,6 +819,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     errors, warnings = validate_page(
         final_page, page_id=source.id, expected_printed=source.expected_printed
     )
+    errors.extend(validate_review(review_info))
     passes_used = 2
 
     if errors:
@@ -815,6 +850,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         errors, warnings = validate_page(
             final_page, page_id=source.id, expected_printed=source.expected_printed
         )
+        errors.extend(validate_review(review_info))
         passes_used = 3
         review_meta = third_meta
 

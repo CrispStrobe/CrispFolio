@@ -317,6 +317,14 @@ HistoricalOcrReview _normaliseReview(Object? raw) {
   return HistoricalOcrReview(confidence: confidence, changes: changes, notes: notes);
 }
 
+List<String> _validateReview(HistoricalOcrReview review) => const {
+  'high',
+  'medium',
+  'low',
+}.contains(review.confidence)
+    ? const []
+    : const ['review object missing or confidence invalid'];
+
 List<String> _validatePage(HistoricalOcrPage page) {
   final errors = <String>[];
   if (page.printedPage == 'NNN') {
@@ -427,6 +435,7 @@ Page context: $context
 
 Rules:
 - Preserve the original orthography, capitalisation, punctuation, umlauts/ß, ligatures, and historical long s (ſ) exactly as printed. Never modernise or normalise.
+- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.
 - Preserve printed line breaks. Each item in a block's "lines" array must be one printed line; do not wrap or merge lines.
 - Preserve printed line-end hyphens / break marks exactly as printed (⸗, =, or -) at the end of the line. Never drop a line-end hyphen and never carry letters across the line break.
 - Read Fraktur/antiqua letterforms carefully, especially r vs e, f vs ſ, s vs ſ, c vs e, and ligatures. Do not split or merge printed words across lines.
@@ -469,7 +478,12 @@ Check especially:
 - printed page number, running header, headings, paragraph boundaries, footnote markers and footnote text; never copy a placeholder page number from the prompt;
 - line breaks and block order/classification; Fraktur/antiqua letters r vs e, s vs ſ, capital Z vs J, and capital letters at line starts.
 
-Preserve the original historical spelling exactly. Never modernise or silently regularise. For example, keep printed forms such as "beyde", "Aeuſſere" / "Aeußere", "Conſtruction", "Litteratur", and "Schiefem" if that is what the image shows. Do not turn long s into s or expand abbreviations. Keep each printed line in its own "lines" item. Keep footnote markers in "marker" and do not repeat them at the start of the first line. Return the complete corrected page, not a diff.
+Preserve the original historical spelling exactly. Never modernise or silently regularise. For example, keep printed forms such as "beyde", "Aeuſſere" / "Aeußere", "Conſtruction", "Litteratur", and "Schiefem" if that is what the image shows. Do not turn long s into s or f, and do not expand abbreviations. If the draft has no long ſ on a Fraktur page, restore every printed medial long s (ſ) throughout the page. Keep each printed line in its own "lines" item. Keep footnote markers in "marker" and do not repeat them at the start of the first line. Return the complete corrected page, not a diff.
+
+Keep the response compact and valid JSON:
+- Put the complete corrected page first.
+- List at most 20 substantive changes in "review.changes" (group repeated fixes); never include no-op entries where before equals after.
+- Do not repeat identical reason text or pad the list.
 
 Return ONLY one valid JSON object matching this schema (no markdown, no code fences, no commentary):
 {
@@ -519,7 +533,7 @@ Future<(Map<String, Object?>, String)> _callJsonModel(
   required String mediaType,
   String? reasoningEffort,
   http.Client? client,
-  int maxTokens = 8192,
+  int maxTokens = 12288,
 }) async {
   Object? lastError;
   var attemptPrompt = prompt;
@@ -563,7 +577,7 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
   String ocrModel = defaultLlmOcrModel,
   String reviewModel = defaultLlmReviewModel,
   http.Client? client,
-  int maxTokens = 8192,
+  int maxTokens = 12288,
   void Function(int pass, String stage)? onProgress,
 }) async {
   if (!service.supportsLlmOcr) {
@@ -597,7 +611,7 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
   );
   var finalPage = _normalisePage(reviewedRaw);
   var review = _normaliseReview(reviewedRaw);
-  var errors = _validatePage(finalPage);
+  var errors = [..._validatePage(finalPage), ..._validateReview(review)];
   var passes = 2;
 
   if (errors.isNotEmpty) {
@@ -614,7 +628,7 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
     );
     finalPage = _normalisePage(repairedRaw);
     review = _normaliseReview(repairedRaw);
-    errors = _validatePage(finalPage);
+    errors = [..._validatePage(finalPage), ..._validateReview(review)];
     passes = 3;
   }
   if (errors.isNotEmpty) {
