@@ -3,8 +3,11 @@
 (async () => {
   const version = self.location.search;
   try {
-    const dart = await import('./worker.mjs' + version);
-    const module = await dart.compileStreaming(fetch('./worker.wasm' + version));
+    const [dart, response] = await Promise.all([
+      import('./worker.mjs' + version),
+      fetch('./worker.wasm' + version),
+    ]);
+    const module = await dart.compileStreaming(response);
     const app = await module.instantiate({});
     app.invokeMain();
   } catch (error) {
