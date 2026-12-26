@@ -24,7 +24,7 @@ import 'web_texts.dart' show TextPage;
 /// letters at the beginning of a line. Where Migne has nothing
 /// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
 /// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`,
-/// and `=#` those below them whose heading is only a number, `====3.====`. `EPISTOLA|%` are letters among
+/// and `=#` those below them whose heading is only a number, `====3.====` or `===XI.===`. `EPISTOLA|%` are letters among
 /// which some have only the number before their title, `XVIII. EDICTUM`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
@@ -32,7 +32,10 @@ import 'web_texts.dart' show TextPage;
 /// later editor has added, or the whole text once more. `!again WORDS` ends each page before the
 /// first such line that is not its beginning, where the pages go back to what others have too.
 /// `!without WORDS` leaves out the part of the wiki whose heading begins like this: a letter to the
-/// author, say.
+/// author, say. `!skip WORDS>WORDS` leaves out what stands between a line that begins with the
+/// first words and the next one with the others: a list of chapters, or a preface of the editor.
+/// `!heads A|B` makes headings for `=` of the lines in capitals that begin like this, such as the
+/// years of a chronicle. `!speakers` puts the name of a speaker before the words, not above them.
 ///
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
@@ -81,8 +84,32 @@ ImportResult importMigne(
       if (l.startsWith('!without '))
         RegExp('^=*${RegExp.escape(l.substring(9))}[^]*?(?=^==|(?![^]))', multiLine: true),
   ];
+  final skipped = [
+    for (final l in levels)
+      if (l.startsWith('!skip '))
+        if (l.substring(6).split('>') case [final first, final last])
+          RegExp('^=*${RegExp.escape(first)}[^]*?(?=^=*${RegExp.escape(last)})', multiLine: true),
+  ];
+  final heads = [
+    for (final l in levels)
+      if (l.startsWith('!heads '))
+        RegExp(
+          '^(?=(?:${l.substring(7)})(?![\\p{L}])[^\\p{Ll}\\n]*\$)',
+          multiLine: true,
+          unicode: true,
+        ),
+  ];
   for (final page in pages) {
     var text = page.text;
+    for (final part in skipped) {
+      text = text.replaceAll(part, '');
+    }
+    for (final head in heads) {
+      text = text.replaceAll(head, '==');
+    }
+    if (levels.contains('!speakers')) {
+      text = text.replaceAllMapped(_speaker, (m) => '${m[1]} ');
+    }
     for (final part in without) {
       text = text.replaceFirst(part, '');
     }
@@ -190,9 +217,9 @@ class _Migne {
         else if (w == '#')
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
-          '(?:^[ :*]*|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s))'
+          '(?:^[ :*]*|(?<=[.?!»)]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s|--))'
         else
-          '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
+          '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
     unicode: true,
@@ -282,7 +309,7 @@ class _Migne {
     final level = words.indexOf('%');
     final ones = level < 0
         ? const <int>[]
-        : [for (final m in RegExp(r'^I\.\s', multiLine: true).allMatches(text)) m.start];
+        : [for (final m in RegExp(r'^:?I\.(?:\s|--)', multiLine: true).allMatches(text)) m.start];
     if (ones.isEmpty) return (text, 0);
     if (level == 0) return (text, ones.last);
     text = _withoutLists(text, RegExp('^=*(?:${words[level - 1]})\\s', multiLine: true));
@@ -322,7 +349,10 @@ class _Migne {
     return '$kept';
   }
 
-  static final _items = RegExp(r'^([IVXLC]+)\.\s', multiLine: true);
+  static final _items = RegExp(
+    r'^(?:\(\d{4}[A-D]?\)[ \t]*)?(?:\d{1,3} )?([IVXLC]+)\.\s',
+    multiLine: true,
+  );
 
   bool _isNumber(int level) => level >= 0 && (words[level] == '#' || words[level] == '%');
 
@@ -827,6 +857,13 @@ final _volumeOf = RegExp(r'Patrologia Latina/(\d+)');
 
 final _greek = RegExp(r'\p{Script=Greek}', unicode: true);
 
+/// A line with only the name of who speaks.
+final _speaker = RegExp(
+  r'^(\p{Lu}[\p{Lu} ,]{2,40}\.)[ \t]*\n\s*(?=[^=\s])',
+  multiLine: true,
+  unicode: true,
+);
+
 /// The paragraphs that are not in Greek.
 String _latinOf(String text) => text
     .split('\n')
@@ -855,6 +892,8 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
     ),
     (_) => '',
   );
+  // A Greek iota as a Roman number: `Liber Ι`.
+  text = text.replaceAllMapped(RegExp(r'^(=+ *Liber )Ι(?=\.)', multiLine: true), (m) => '${m[1]}I');
   // So many asterisks refer to notes that the page does not have. A few may be those of Origen.
   final stars = RegExp(r'(?<=[\p{L},]) \*(?= \p{L})', unicode: true);
   if (stars.allMatches(text).length > 100) text = text.replaceAll(stars, '');
@@ -899,9 +938,10 @@ int? _roman(String s) {
   const values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100};
   var sum = 0;
   for (var i = 0; i < s.length; i++) {
-    final v = values[s[i]], next = i + 1 < s.length ? values[s[i + 1]] : 0;
-    if (v == null || next == null) return null;
-    sum += v < next ? -v : v;
+    final v = values[s[i]];
+    if (v == null) return null;
+    // `XXC` is 80.
+    sum += s.substring(i + 1).split('').any((l) => (values[l] ?? 0) > v) ? -v : v;
   }
   return sum == 0 ? null : sum;
 }

@@ -360,7 +360,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(238));
+    expect(works, hasLength(305));
     expect(
       {for (final w in works) w.author},
       {
@@ -396,6 +396,43 @@ void main() {
         'Caesarius Arelatensis',
         'Paulus Orosius',
         'Venantius Fortunatus',
+        'Adamnanus Hiiensis',
+        'Aldhelmus Schireburnensis',
+        'Ambrosiaster',
+        'Arnobius Iunior',
+        'Bonifacius Moguntinus',
+        'Braulio Caesaraugustanus',
+        'Chromatius Aquileiensis',
+        'Columbanus',
+        'Defensor Locociagensis',
+        'Dracontius',
+        'Ennodius Ticinensis',
+        'Eugippius',
+        'Facundus Hermianensis',
+        'Faustus Rhegiensis',
+        'Gaudentius Brixiensis',
+        'Hildefonsus Toletanus',
+        'Jonas Bobiensis',
+        'Julianus Toletanus',
+        'Justus Urgellensis',
+        'Vettius Aquilinus Juvencus',
+        'Liberatus Carthaginensis',
+        'Mamertus Claudianus',
+        'Optatus Milevitanus',
+        'Pacianus Barcilonensis',
+        'Paulus Vinfridus',
+        'Philastrius Brixiensis',
+        'Phoebadius Aginnensis',
+        'Iulianus Pomerius',
+        'Possidius Calamensis',
+        'Primasius Adrumetanus',
+        'Ruricius',
+        'Salonius Viennensis',
+        'Coelius Sedulius',
+        'Taio Caesaraugustanus',
+        'Tichonius',
+        'Valerianus Cemeliensis',
+        'Vigilius Tapsensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -410,7 +447,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(168));
+    expect(works, hasLength(247));
     expect(
       {for (final w in works) w.author},
       {
@@ -429,6 +466,39 @@ void main() {
         'Remigius Lugdunensis',
         'Odo Cluniacensis',
         'Haymo Halberstatensis',
+        'Smaragdus',
+        'Atto Vercellensis',
+        'Flodoardus Remensis',
+        'Angelomus Luxovensis',
+        'Amalarius Metensis',
+        'Walafridus Strabo',
+        'Sedulius Scotus',
+        'Ratherius Veronensis',
+        'Regino Prumiensis',
+        'Freculphus Lexoviensis',
+        'Christianus Stabulensis',
+        'Einhardus',
+        'Theodulfus Aurelianensis',
+        'Benedictus Anianensis',
+        'Notkerus Balbulus',
+        'Liutprandus Cremonensis',
+        'Thietmarus Merseburgensis',
+        'Widukindus Corbeiensis',
+        'Nithardus',
+        'Hucbaldus S. Amandi',
+        'Amulo Lugdunensis',
+        'Heterius Uxamensis',
+        'Dungalus Reclusus',
+        'Hrotsvitha Gandeshemensis',
+        'Abbo Sangermanensis',
+        'Abbo Floriacensis',
+        'Aimoinus Floriacensis',
+        'Grimlaicus',
+        'Rembertus Hamburgensis',
+        'Hericus Antissiodorensis',
+        'Ruotgerus Coloniensis',
+        'Johannes Hymmonides',
+        'Joannes Italus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
