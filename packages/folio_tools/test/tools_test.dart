@@ -410,6 +410,7 @@ void main() {
     expect(helperOf(library, rules, 'hbo'), isNull);
     expect(helperOf(library, helper, 'he'), isNull);
     expect(helperOf(library, null, 'he'), isNull);
+    expect(helperOf(library, mishnahRules, 'he'), isNull, reason: 'they are asked for as they are');
     expect(helperOf(MemoryLibrary(const []), rules, 'he'), isNull);
     List<List<String>> texts(List<List<Reading>> read) => [
       for (final words in read) [for (final r in words) r.text],
@@ -529,6 +530,50 @@ void main() {
     expect((await library.open('scan')).passageText(0), contains('dafs er spracli weifs'));
     // What was corrected by a program teaches nothing, unless it is asked for.
     expect((await correct({'id': 'again'}))['learnt_from'], ['known', 'few']);
+  });
+
+  test('expand writes out abbreviations by other Latin texts', () async {
+    Pack text(String id, String line, int times, [String language = 'la']) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'none',
+          references: 'plain',
+        ),
+      );
+      for (var i = 0; i < times; i++) {
+        builder.passage('${i + 1}');
+        line.split(' ').forEach(builder.token);
+      }
+      return Pack.open(builder.build());
+    }
+
+    final library = MemoryLibrary([
+      text('known', 'nam universum est contractum maximum et non reperitur alibi', 12000),
+      text('few', 'universum est contractum', 10),
+      text('old', 'vniuersũ est cõtractũ', 2),
+      text('other', 'das ist', 2, 'de'),
+    ]);
+    Future<Json> expand(Json a) => commands.firstWhere((c) => c.name == 'expand').call(library, a);
+    final done = await expand({'text': 'old', 'from': 'all', 'limit': 3});
+    expect([done['changed'], done['more']], [4, 1]);
+    expect(done['learnt_from'], ['known', 'few']);
+    expect((done['changes'] as List).first, containsPair('after', 'vniuersum'));
+    final made = await library.open('old');
+    expect(made.passageText(0).trim(), 'vniuersũ est cõtractũ');
+    expect(made.token(2)[editionLayer], 'contractum');
+    Matcher refuses(String why) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(why)));
+    await expectLater(expand({'text': 'old', 'from': 'few'}), refuses('there are 30'));
+    await expectLater(expand({'text': 'other', 'from': 'all'}), refuses('for Latin'));
+    await expectLater(
+      expand({'text': 'old', 'from': 'all', 'spelling': 'form\tedition\n'}),
+      refuses('either'),
+    );
   });
 
   test('a model reads the doubtful words of a whole text', () async {
@@ -959,10 +1004,44 @@ void main() {
     expect(() => run('works', {'collection': 'no'}), throwsA(isA<UserError>()));
   });
 
+  test('the corpus leads from an author to works, languages and texts', () async {
+    final all = await run('corpus', {'limit': 2});
+    expect([for (final a in all['authors'] as List) (a as Json)['author']], ['Bible', "Qur'an"]);
+    expect(all['more'], greaterThan(1000));
+
+    // Plato, though there is a Plato Comicus.
+    final plato = await run('corpus', {'query': 'platon'});
+    final republic = (plato['works'] as List).cast<Json>().singleWhere(
+      (w) => w['title'] == 'Republic',
+    );
+    expect((republic['languages'] as Json).keys, containsAll(['grc', 'de', 'en']));
+
+    // By the title of a translation, and in one language.
+    final odes = await run('corpus', {'query': 'horace odes', 'language': 'la'});
+    expect(odes['title'], 'Carmina');
+    final latin = (odes['languages'] as List).cast<Json>().single;
+    expect(latin['language'], 'la');
+    expect([
+      for (final t in latin['texts'] as List) (t as Json)['id'],
+    ], containsAll(['phi0893.phi001.perseus-lat2', 'latin-library.horace-carm']));
+    final none = await run('corpus', {'query': 'horace odes', 'language': 'cop'});
+    expect(none['works'], isEmpty);
+    expect(none['only_in'], containsAll(['la', 'en']));
+
+    // Without an author, and what the user has.
+    final mark = await run('corpus', {'query': 'gospel of mark'});
+    expect((mark['author'], mark['title']), ('Bible', 'Mark'));
+    expect(await run('corpus', {'query': 'xyzzy'}), {'works': <Object?>[]});
+    // The language is said beside every one, for the terminal.
+    expect(showCorpus(odes), contains('\nla\n'));
+    expect(showCorpus(none), contains('only in: '));
+  });
+
   test('every result can be shown and sent as JSON', () async {
     const arguments = {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
+      'corpus': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},

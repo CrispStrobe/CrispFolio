@@ -24,12 +24,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Works under several titles.** Texts without a number join a work by its title only, so a
-  translation called "Republic" stays apart from "De re publica" of the same author. Find the works
-  of one author that have just one language each, and join those that are the same after a look.
-- **The corpus in the command line and for assistants**: `folio works`, which leads from an author to
-  the works, their languages and what can be downloaded, as the pages of the app do.
-- **Facsimiles beside the text**: the page of a work names them; the reader's menu does not yet.
+- **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
+  volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
+  title needs a look into both texts, so `work_titles.dart` has only the certain ones.
+- **Books of one work as separate texts**: 142 Periochae of Livy, the Church History of Eusebius in
+  Syriac and in Migne, Pliny's Natural History. They should stand below their work.
+
+Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
+
+- **FD-25**: let the model for rabbinic Hebrew overrule texts that are sure only because they
+  follow the spelling of another tradition, as the Mishnah of Kaufmann does.
+- **FD-23**: offer a pointed text of rabbinic prose to learn from.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
@@ -71,8 +76,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
      finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
      read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
      collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
-   - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
-     what is printed, and measure it against the proofread Latin that we have.
+   - **LAT-2 · New pack of Cusanus 1514** with the abbreviations written out (`writeOutAbbreviations`): once the
+     owner agrees, change its note on abbreviations (`tool/hf_clearance.json`), make it with
+     `corrected.dart`, upload it and write its size into the catalogue. Then join words that a line
+     cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound

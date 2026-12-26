@@ -27,6 +27,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio get                        # what can be downloaded, with licences
 ./folio get sblgnt lsj wlc bdb     # texts and dictionaries
 ./folio works galen usu            # one of 14,000 works in the collections
+./folio corpus plato republic      # every edition and translation of a work
 ./folio get tlg0059.tlg027.perseus-grc2
 ./folio read sblgnt Joh 1,1-5
 ./folio help                       # all commands
@@ -244,6 +245,7 @@ the installed texts that have them:
 ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
 ./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
 ./folio correct <scan> --from=<text>,<text>              # words that a program misread, as in a new text
+./folio expand <old Latin print> --from=all               # cōtractū is contractum, by your other Latin texts
 ```
 
 A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it

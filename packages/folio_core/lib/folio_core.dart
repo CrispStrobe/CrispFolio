@@ -1,6 +1,7 @@
 /// Texts, references, folding, packs and search. Pure Dart, no `dart:io`.
 library;
 
+export 'src/abbreviations.dart' show abbreviationNote, writeOutAbbreviations;
 export 'src/align.dart';
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
@@ -54,3 +55,4 @@ export 'src/word_study.dart';
 export 'src/word_usage.dart';
 export 'src/words.dart';
 export 'src/work_identity.dart';
+export 'src/work_titles.dart';

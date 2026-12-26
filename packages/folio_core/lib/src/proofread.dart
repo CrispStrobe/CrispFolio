@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'edition.dart';
 import 'pack.dart';
 
 /// Four-state scholarly proofreading workflow (matching Wikisource's ProofreadPage

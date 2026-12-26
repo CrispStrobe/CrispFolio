@@ -86,6 +86,7 @@ Future<Json> _screen(Library library, Json a) async {
 Future<Json> _expand(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String);
+  if (a['from'] case final String from) return _writeOut(library, pack, from, a);
   final List<AbbreviationRule> abbreviations;
   final List<SpellingRule> spelling;
   try {
@@ -125,6 +126,54 @@ Future<Json> _expand(Library library, Json a) async {
         {'ref': c.ref, 'before': c.before, 'after': c.after, 'reason': c.reason},
     ],
     if (result.changes.length > limit) 'more': result.changes.length - limit,
+  };
+}
+
+/// Writes out abbreviations by what other Latin texts have, without a table.
+Future<Json> _writeOut(WritableLibrary library, Pack pack, String from, Json a) async {
+  final info = pack.info, limit = a['limit'] as int;
+  if (a['abbreviations'] != null || a['spelling'] != null) {
+    throw UserError('Use either --from or tables of abbreviations and spellings');
+  }
+  if (info.language.split('-').first != 'la') {
+    throw UserError('--from is for Latin texts, and ${info.id} is in "${info.language}"');
+  }
+  final ids = from.trim() == 'all'
+      ? [for (final p in correctionSources(library, info)) p.id]
+      : [for (final id in from.split(',')) id.trim()];
+  final others = [for (final id in ids) await library.open(id)];
+  final known = others.fold(0, (n, p) => n + p.tokenCount);
+  if (known < correctionWords) {
+    throw UserError(
+      'To write out the abbreviations of ${info.id}, Latin texts with 100,000 words or more are '
+      'needed; there are $known. Try: folio works --language=la',
+    );
+  }
+  final bytes = writeOutAbbreviations(pack, others), made = Pack.open(bytes);
+  currentCancellationToken()?.throwIfCancelled();
+  await library.store(bytes);
+  final text = made.layer('text')!, edition = made.layer(editionLayer)!;
+  final changes = <Json>[];
+  var changed = 0;
+  for (var t = 0; t < made.tokenCount; t++) {
+    if (text.value(t) == edition.value(t)) continue;
+    if (++changed > limit) continue;
+    changes.add({
+      'ref': made.refs[made.passageOf(t)],
+      'before': text.value(t),
+      'after': edition.value(t),
+      'reason': 'other Latin texts',
+    });
+  }
+  return {
+    'source': _source(made.info),
+    'text': info.id,
+    'layer': editionLayer,
+    'words': made.tokenCount,
+    'changed': changed,
+    'learnt_from': ids,
+    'changes': changes,
+    if (changed > limit) 'more': changed - limit,
   };
 }
 
