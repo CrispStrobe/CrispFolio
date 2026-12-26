@@ -90,14 +90,10 @@ class Corpus<T> {
     final all = [for (final item in items) (item: item, facts: factsOf(item))];
     final names = _Names.learnt([for (final a in all) a.facts]);
 
-    // Titles of numbered works. A title that two works of an author have tells nothing.
-    final numbered = <String, String?>{};
-    for (final (item: _, :facts) in all) {
-      final key = _numberedKey(facts.id);
-      if (key == null || _scripture(facts) != null) continue;
-      final title = _titled(names.of(facts), facts.title);
-      numbered.update(title, (other) => other == key ? key : null, ifAbsent: () => key);
-    }
+    final numbered = _numberedTitles([
+      for (final a in all)
+        if (_scripture(a.facts) == null) (names.of(a.facts), a.facts),
+    ]);
 
     final found = <String, Map<String, List<({T item, WorkFacts facts})>>>{};
     // `Constantinus Imperator` and `Constantinus imperator` are one.
@@ -116,7 +112,17 @@ class Corpus<T> {
 
     final byId = <String, WorkGroup<T>>{}, works = <String, WorkGroup<T>>{};
     final authors = [
-      for (final MapEntry(key: author, value: ofAuthor) in found.entries)
+      for (final (author, ofAuthor, titles) in [
+        for (final MapEntry(key: author, value: ofAuthor) in found.entries)
+          (
+            author,
+            ofAuthor,
+            _titles(author, {
+              for (final MapEntry(:key, value: texts) in ofAuthor.entries)
+                key: [for (final t in texts) t.facts],
+            }),
+          ),
+      ])
         AuthorGroup<T>(
           author: author,
           spellings: Set.unmodifiable({
@@ -129,7 +135,7 @@ class Corpus<T> {
                 final group = WorkGroup<T>(
                   key: key,
                   author: author,
-                  title: knownTitle(author, _title(key, texts.map((t) => t.facts))),
+                  title: titles[key]!,
                   languages: _languages(texts),
                 );
                 for (final t in texts) {
@@ -333,8 +339,17 @@ String? _scripture(WorkFacts f) {
   if (const {'tlg0031', 'tlg0527'}.contains(_authorNumber(f.id))) return bibleAuthor;
   final id = basePackId(f.id).toLowerCase();
   if (id == 'quran' || id.startsWith('quran-')) return quranAuthor;
-  return _quranTitle.hasMatch(plainName(f.title)) ? quranAuthor : null;
+  if (_quranTitle.hasMatch(plainName(f.title))) return quranAuthor;
+  // Some publishers name those who wrote the books, `Matthew the Evangelist`, or nobody.
+  final written =
+      _apostle.hasMatch(plainName(f.author ?? '')) || f.title.contains('(Peshitta Version)');
+  if (written && _bookOf(f) != null || _testament.hasMatch(f.title)) return bibleAuthor;
+  return null;
 }
+
+// plainName writes `u` for `v`.
+final _apostle = RegExp(r' the (?:euangelist|apostle)$');
+final _testament = RegExp(r'^(?:Old|New) Testament(?:,|$)');
 
 final _quranTitle = RegExp(r'(?<!\S)(?:qur ?an|koran|alcoran(?:us)?|القران)(?!\S)');
 
@@ -344,8 +359,11 @@ String? _bookOf(WorkFacts f) {
   if (_numbersIn(f.id) case (final author, final work)?) {
     if (bibleBookOf('$author.$work') case final book?) return book;
   }
-  // `Mark (Westcott–Hort Greek New Testament)`, `Mark, Bohairic`
-  return bookCode(f.title.replaceFirst(_parenthetical, '').split(',').first.trim());
+  // `Mark (Westcott–Hort Greek New Testament)`, `Mark, Bohairic`, `Gospel of Mark`
+  final title = f.title.replaceFirst(_parenthetical, '').split(',').first.trim();
+  return bookCode(
+    title == 'Acts of the Apostles' ? 'Acts' : title.replaceFirst(RegExp('^Gospel of '), ''),
+  );
 }
 
 bool _named(String author) {
@@ -353,9 +371,40 @@ bool _named(String author) {
   return name.isNotEmpty && !_Names._nobody.contains(name);
 }
 
+/// The work that the title of a numbered text names.
 String _titled(String author, String title) =>
-    'work:${plainName(author)}::'
-    '${plainName(knownTitle(author, title.replaceFirst(_parenthetical, '')))}';
+    'work:${plainName(author)}::${plainName(title.replaceFirst(_parenthetical, ''))}';
+
+/// The same for a text without a number, which may have another title for it.
+String _otherwiseTitled(String author, String title) =>
+    _titled(author, knownTitle(author, title.replaceFirst(_parenthetical, '')));
+
+/// Which number has the work with this title, for texts that have none. A title
+/// that two works of an author have tells nothing (null), unless it is the whole
+/// title of only one: `Data`, and not `Data (demonstrationes alterae)`.
+Map<String, String?> _numberedTitles(Iterable<(String author, WorkFacts facts)> texts) {
+  final found = <String, Map<String, bool>>{};
+  for (final (author, facts) in texts) {
+    if (_numberedKey(facts.id) case final key?) {
+      final whole = !_parenthetical.hasMatch(facts.title);
+      (found[_titled(author, facts.title)] ??= {}).update(
+        key,
+        (before) => before && whole,
+        ifAbsent: () => whole,
+      );
+    }
+  }
+  return {
+    for (final MapEntry(key: title, value: works) in found.entries)
+      title: switch (works.length) {
+        1 => works.keys.single,
+        _ => switch (works.keys.where((key) => works[key]!).toList()) {
+          [final only] => only,
+          _ => null,
+        },
+      },
+  };
+}
 
 String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
   switch (author) {
@@ -369,22 +418,46 @@ String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
   if (_numberedKey(f.id) case final key?) return key;
   // A generic attribution or an ambiguous title cannot identify an edition.
   if (!_named(author)) return 'id:${basePackId(f.id)}';
-  final title = _titled(author, f.title);
+  final title = _otherwiseTitled(author, f.title);
   if (title.endsWith('::') || (numbered.containsKey(title) && numbered[title] == null)) {
     return 'id:${basePackId(f.id)}';
   }
   return numbered[title] ?? title;
 }
 
-String _title(String key, Iterable<WorkFacts> texts) {
+/// The titles of an [author]'s [works] by their keys. Where two would look the
+/// same, they keep what their texts say in parentheses: `Benedictio Cerei (II)`.
+Map<String, String> _titles(String author, Map<String, List<WorkFacts>> works) {
+  final titles = {
+    for (final MapEntry(:key, value: texts) in works.entries) key: _title(key, texts, author),
+  };
+  final count = <String, int>{};
+  for (final title in titles.values) {
+    count.update(plainName(title), (n) => n + 1, ifAbsent: () => 1);
+  }
+  return {
+    for (final MapEntry(:key, value: title) in titles.entries)
+      key: count[plainName(title)] == 1
+          ? title
+          : '$title${works[key]!.map((f) => _parenthetical.stringMatch(f.title)).nonNulls.firstOrNull ?? ''}',
+  };
+}
+
+String _title(String key, Iterable<WorkFacts> texts, String author) {
   if (key == _bible) return bibleAuthor;
   if (key == 'quran') return quranAuthor;
   if (key.startsWith(_bookKey)) return bookName(key.substring(_bookKey.length));
+  // That of the numbered texts, if there are any: others only join them.
+  final numbered = [
+    for (final f in texts)
+      if (_numberedKey(f.id) != null) f,
+  ];
   final titles = <String, int>{};
-  for (final f in texts) {
+  for (final f in numbered.isEmpty ? texts : numbered) {
     titles.update(f.title.replaceFirst(_parenthetical, '').trim(), (n) => n + 1, ifAbsent: () => 1);
   }
-  return _most(titles, orElse: titles.keys.first);
+  final title = _most(titles, orElse: titles.keys.first);
+  return numbered.isEmpty ? knownTitle(author, title) : title;
 }
 
 final _bookOrder = bookCodes.toList();
@@ -422,7 +495,10 @@ bool isSameWork(PackInfo a, PackInfo b) {
   return _named(author) &&
       plainName(a.title.replaceFirst(_parenthetical, '')).isNotEmpty &&
       author == authorGroupOf(b) &&
-      _titled(author, a.title) == _titled(author, b.title);
+      switch (_numberedKey(a.id) == null) {
+        true => _otherwiseTitled(author, a.title) == _titled(author, b.title),
+        false => _titled(author, a.title) == _otherwiseTitled(author, b.title),
+      };
 }
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the

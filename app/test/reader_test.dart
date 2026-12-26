@@ -71,6 +71,47 @@ void main() {
     });
   }
 
+  testWidgets('the menu opens manuscripts of the work', (tester) async {
+    ImportResult text(String id, String author, String title) => ImportResult(
+      PackBuilder(
+          PackInfo.fromJson({
+            ...info(id, 'la', 'plain').toJson(),
+            'author': author,
+            'title': title,
+          }),
+        )
+        ..passage('1')
+        ..token('Utrum'),
+    );
+    await show(
+      tester,
+      await shelfWith([
+        // It has another title there, and other works of his have no facsimile.
+        text('bonaventure.sent', 'Bonaventura', 'Commentaria in quatuor libros Sententiarum'),
+        text('bonaventure.other', 'Bonaventura', 'Breviloquium'),
+      ]),
+      desktop,
+    );
+    await tester.tap(find.text('Breviloquium').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Open facsimile'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Commentaria in quatuor libros Sententiarum').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Open facsimile'), findsNWidgets(3));
+    await tester.tap(find.textContaining('Open facsimile').first);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Menu'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Arabic details use an attested headword over a stored guess', (tester) async {
     final pack = PackBuilder(info('prophecy', 'ar', 'plain'))
       ..passage('1.1')

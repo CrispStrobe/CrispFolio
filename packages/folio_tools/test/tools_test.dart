@@ -960,10 +960,44 @@ void main() {
     expect(() => run('works', {'collection': 'no'}), throwsA(isA<UserError>()));
   });
 
+  test('the corpus leads from an author to works, languages and texts', () async {
+    final all = await run('corpus', {'limit': 2});
+    expect([for (final a in all['authors'] as List) (a as Json)['author']], ['Bible', "Qur'an"]);
+    expect(all['more'], greaterThan(1000));
+
+    // Plato, though there is a Plato Comicus.
+    final plato = await run('corpus', {'query': 'platon'});
+    final republic = (plato['works'] as List).cast<Json>().singleWhere(
+      (w) => w['title'] == 'Republic',
+    );
+    expect((republic['languages'] as Json).keys, containsAll(['grc', 'de', 'en']));
+
+    // By the title of a translation, and in one language.
+    final odes = await run('corpus', {'query': 'horace odes', 'language': 'la'});
+    expect(odes['title'], 'Carmina');
+    final latin = (odes['languages'] as List).cast<Json>().single;
+    expect(latin['language'], 'la');
+    expect([
+      for (final t in latin['texts'] as List) (t as Json)['id'],
+    ], containsAll(['phi0893.phi001.perseus-lat2', 'latin-library.horace-carm']));
+    final none = await run('corpus', {'query': 'horace odes', 'language': 'cop'});
+    expect(none['works'], isEmpty);
+    expect(none['only_in'], containsAll(['la', 'en']));
+
+    // Without an author, and what the user has.
+    final mark = await run('corpus', {'query': 'gospel of mark'});
+    expect((mark['author'], mark['title']), ('Bible', 'Mark'));
+    expect(await run('corpus', {'query': 'xyzzy'}), {'works': <Object?>[]});
+    // The language is said beside every one, for the terminal.
+    expect(showCorpus(odes), contains('\nla\n'));
+    expect(showCorpus(none), contains('only in: '));
+  });
+
   test('every result can be shown and sent as JSON', () async {
     const arguments = {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
+      'corpus': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
