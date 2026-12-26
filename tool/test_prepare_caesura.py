@@ -1,6 +1,13 @@
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
-from prepare_caesura import BOOKS, GREEK, LATIN, reference
+from prepare_caesura import BOOKS, GREEK, LATIN, prepare, reference
 
 
 class CaesuraTest(unittest.TestCase):
@@ -28,6 +35,27 @@ class CaesuraTest(unittest.TestCase):
         self.assertEqual(data["punctuated"], data["cuts"])
         self.assertNotIn(",", data["text"])
         self.assertEqual(len(data["text"].replace(" ", "")), 18)
+
+    def test_poem_boundary_survives_excluded_first_line(self):
+        def line(letter):
+            syllable = f'<span class="syll long">{letter}</span>'
+            return '<div class="line"><span class="word">' + syllable * 12 + '</span></div>'
+
+        data = '\n'.join([line("a"), '<div class="poem hexameter">',
+                          line("a"), line("e"), line("o")]).encode()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "sample.html").write_bytes(data)
+            for name in ("dev.tsv", "test.tsv"):
+                (root / name).touch()
+            output = io.StringIO()
+            sample = {"sample": hashlib.sha256(data).hexdigest()}
+            with patch.dict(BOOKS, {"la": sample}), contextlib.redirect_stdout(output):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    prepare(root, "la")
+        rows = [json.loads(row) for row in output.getvalue().splitlines()]
+        self.assertEqual([r["ref"] for r in rows], ["sample.1", "sample.3", "sample.4"])
+        self.assertEqual([r.get("newPoem", False) for r in rows], [False, True, False])
 
     def test_incomplete_or_corrupt_input(self):
         self.assertIsNone(reference("<div/>", "grc"))

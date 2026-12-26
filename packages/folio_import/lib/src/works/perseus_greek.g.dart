@@ -1608,9 +1608,9 @@ tlg4029.tlg002.perseus-grc2	grc	555	Procopius	Historia Arcana	Procopii Caesarien
 tlg4036.tlg023.cypria-grc1	grc	24	Proclus	Chrestomathy	Unpublished edition of the Omega 1.12 manuscript for the Homer Multitext project. Brian Clark, ed.
 tlg4081.tlg001.perseus-grc2	grc	80	Colluthus of Lycopolis	The Rape of Helen	Colluthus. The Rape of Helen. Mair, A. W., editor. London, William Heinemann, Ltd.; New York: G.P. Putnam's…
 tlg4091.tlg001.perseus-grc2	grc	57	Callistratus	Descriptiones	Flavii Philostrati Opera, Vol 2. Kayser, Carl Ludwig, editor. Lepizig: Teubner, 1871.
-tlg7000.tlg001.perseus-grc10	grc	497	Greek Anthology	Greek Anthology	Vol. 5. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1918.
-tlg7000.tlg001.perseus-grc6	grc	707	Greek Anthology	Greek Anthology	Vol. 1. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
-tlg7000.tlg001.perseus-grc7	grc	746	Greek Anthology	Greek Anthology	Vol. 2. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
-tlg7000.tlg001.perseus-grc8	grc	630	Greek Anthology	Greek Anthology	Vol. 3. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
-tlg7000.tlg001.perseus-grc9	grc	583	Greek Anthology	Greek Anthology	Vol. 4. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1918.
+tlg7000.tlg001.perseus-grc10	grc	497	Greek Anthology	Greek Anthology	Books 13–16. Vol. 5. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1918.
+tlg7000.tlg001.perseus-grc6	grc	707	Greek Anthology	Greek Anthology	Books 1–6. Vol. 1. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
+tlg7000.tlg001.perseus-grc7	grc	746	Greek Anthology	Greek Anthology	Books 7–8. Vol. 2. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
+tlg7000.tlg001.perseus-grc8	grc	630	Greek Anthology	Greek Anthology	Book 9. Vol. 3. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1917.
+tlg7000.tlg001.perseus-grc9	grc	583	Greek Anthology	Greek Anthology	Books 10–12. Vol. 4. Paton, William Roger, editor. London: William Heinemann Ltd.; New York, NY: G. P. Putnam's Sons, 1918.
 ''';

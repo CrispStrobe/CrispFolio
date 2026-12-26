@@ -51,7 +51,7 @@ class _Entities extends XmlDefaultEntityMapping {
 /// With [cited], the smallest numbered parts of the text are the passages, as in
 /// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
 /// it has, unless it is a whole book of more than 5,000 words. Then each of its
-/// paragraphs is one: `1.2.p1`.
+/// paragraphs is one: `1.2.p1`. With [everyParagraph], that is so in every part.
 ///
 /// With [paragraphs], each paragraph is a passage, counted in its numbered
 /// part: `1.2.3`. Marks of a unit in [starts] that have a number divide the text
@@ -62,6 +62,7 @@ ImportResult importTei(
   PackInfo info, {
   Map<String, String> entities = const {},
   bool cited = false,
+  bool everyParagraph = false,
   bool lines = false,
   bool paragraphs = false,
   Set<String> starts = const {},
@@ -89,6 +90,7 @@ ImportResult importTei(
       result,
       outer.length > 1 ? text.getAttribute('n') : null,
       cited: cited,
+      everyParagraph: everyParagraph,
       lines: lines,
       paragraphs: paragraphs,
       starts: starts,
@@ -356,6 +358,7 @@ class _TeiWalker {
     this._result,
     String? root, {
     this.cited = false,
+    this.everyParagraph = false,
     this.lines = false,
     this.paragraphs = false,
     this.starts = const {},
@@ -368,6 +371,9 @@ class _TeiWalker {
 
   /// Whether the smallest numbered parts are the passages.
   final bool cited;
+
+  /// Whether these are divided into their paragraphs, if there are several, however short they are.
+  final bool everyParagraph;
 
   /// Whether each paragraph is a passage, named by its place in its part.
   final bool paragraphs;
@@ -611,7 +617,7 @@ class _TeiWalker {
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }
-    final part = cited && !paragraphs && named && _part == null && !_hasParts(e) && !_isTooLong(e);
+    final part = cited && !paragraphs && named && _part == null && !_hasParts(e) && !_isDivided(e);
     final divided = _divided;
     if (paragraphs) {
       _part = null;
@@ -634,7 +640,7 @@ class _TeiWalker {
 
   /// Whether [e] is too much for one passage and is divided into paragraphs. Some editions
   /// number nothing below a book of 200,000 words, such as all fragments of a poet.
-  static bool _isTooLong(XmlElement e) {
+  bool _isDivided(XmlElement e) {
     var words = 0, units = 0;
     void read(XmlNode node) {
       if (node is XmlText || node is XmlCDATA) {
@@ -646,6 +652,8 @@ class _TeiWalker {
     }
 
     read(e);
+    // A heading would be one passage with the only paragraph below it.
+    if (everyParagraph) return units > 1 || e.childElements.any((c) => c.localName == 'head');
     return units > 1 && words > 5000;
   }
 

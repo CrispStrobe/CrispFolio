@@ -424,7 +424,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(305));
+    expect(works, hasLength(344));
     expect(
       {for (final w in works) w.author},
       {
@@ -497,6 +497,34 @@ void main() {
         'Tichonius',
         'Valerianus Cemeliensis',
         'Vigilius Tapsensis',
+        'Athanasius Alexandrinus',
+        'Pelagius Diaconus',
+        'Iohannes Subdiaconus',
+        'Paschasius Dumiensis',
+        'Auctor incertus',
+        'Palladius Helenopolitanus',
+        'Theodoretus Cyrensis',
+        'Iohannes Moschus',
+        'Martinus Bracarensis',
+        'Iohannes Damascenus',
+        'Leontius Neapolitanus',
+        'Dionysius Exiguus',
+        'Amphilochius Iconiensis',
+        'Antonius Simeonis Discipulus',
+        'Ephraem Syrus',
+        'Sophronius Hierosolymitanus',
+        'Iacobus Diaconus',
+        'Paphnutius',
+        'Theophilus',
+        'Basilius Caesariensis',
+        'Audoenus Rothomagensis',
+        'Eligius Noviomensis',
+        'Donatus Vesontionensis',
+        'Marculfus Parisiensis',
+        'Valerius Bergidensis',
+        'Willibaldus',
+        'Pirminius',
+        'Cogitosus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -511,7 +539,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(247));
+    expect(works, hasLength(302));
     expect(
       {for (final w in works) w.author},
       {
@@ -563,6 +591,35 @@ void main() {
         'Ruotgerus Coloniensis',
         'Johannes Hymmonides',
         'Joannes Italus',
+        'Carolus Magnus',
+        'Astronomus',
+        'Poeta Saxo',
+        'Paulinus Aquileiensis',
+        'Pseudo-Alcuinus',
+        'Ardo',
+        'Claudius Taurinensis',
+        'Candidus Fuldensis',
+        'Eigil Fuldensis',
+        'Dhuoda',
+        'Rudolfus Fuldensis',
+        'Eulogius Cordubensis',
+        'Paulus Alvarus Cordubensis',
+        'Aeneas Parisiensis',
+        'Gotteschalcus Orbacensis',
+        'Milo S. Amandi',
+        'Ado Viennensis',
+        'Usuardus Sangermanensis',
+        'Adrevaldus Floriacensis',
+        'Auxilius Francus',
+        'Dulcidius Salmanticensis',
+        'Gerardus Augustanus',
+        'Gezo Dertonensis',
+        'Folcuinus Laubiensis',
+        'Syrus Cluniacensis',
+        'Iohannes Canaparius',
+        'Iohannes Sancti Arnulfi',
+        'Iohannes Venetus',
+        'Heregerius Lobiensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -659,6 +716,31 @@ void main() {
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
   });
+  test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
+    for (final id in ['openmgh', 'salamanca']) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      expect(works, isNotEmpty);
+      expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+      final w = works.first;
+      final entry = collection.entry(w);
+      expect(entry.info().licence.storeSafe, isTrue);
+      Uri? fetched;
+      final built = await entry.build((uri, {range}) async {
+        fetched = uri;
+        return utf8.encode(
+          '<TEI><text><body><div n="1">'
+          '<ab><pb n="4"/>De fide et spe.</ab>'
+          '</div></body></text></TEI>',
+        );
+      });
+      expect(fetched?.host, 'huggingface.co');
+      expect(fetched?.pathSegments[4], 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131');
+      expect(fetched?.path, endsWith(w.place));
+      expect(Pack.open(built.pack.build()).passageText(0), 'De fide et spe.');
+    }
+  });
+
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
     expect(safe, hasLength(241));

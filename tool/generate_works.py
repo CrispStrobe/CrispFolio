@@ -96,6 +96,15 @@ LANGUAGES = {'grc': 'grc', 'gre': 'grc', 'lat': 'la', 'eng': 'en', 'fre': 'fr', 
              'spa': 'es', 'mul': 'la', 'far': 'fa', 'heb': 'he', 'ara': 'ar', 'cop': 'cop', 'por': 'pt'}
 
 
+# The books in each volume of the Greek Anthology, which have one title.
+ANTHOLOGY = {
+    'tlg7000.tlg001.perseus-grc6': 'Books 1–6',
+    'tlg7000.tlg001.perseus-grc7': 'Books 7–8',
+    'tlg7000.tlg001.perseus-grc8': 'Book 9',
+    'tlg7000.tlg001.perseus-grc9': 'Books 10–12',
+    'tlg7000.tlg001.perseus-grc10': 'Books 13–16',
+}
+
 # Authors with a number of their own and the name of another one: this is the commentator on
 # the Psalms from the fifth century, not Arnobius of Sicca.
 NAMESAKES = {'stoa0034a': 'Arnobius the Younger'}
@@ -140,7 +149,8 @@ def cts(repo, taken=''):
         path = os.path.relpath(f, base)
         prefix = 'pl.' if taken and os.path.exists(f'{SRC}{taken}/{path}') else ''
         place = '' if path == derived and not prefix else f'{repo}/{path}'
-        yield row(prefix + name, language, os.path.getsize(f), author, short(title, 150), short(about), place)
+        about = '. '.join(filter(None, (ANTHOLOGY.get(name), short(about))))
+        yield row(prefix + name, language, os.path.getsize(f), author, short(title, 150), about, place)
 
 
 FURTHER = {
@@ -854,6 +864,24 @@ def vetera_novis(collection):
                   *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
+def medieval_etexts(provider):
+    data = json.loads(read(HERE + '/tool/medieval_etexts.json'))
+    for w in data['editions']:
+        if w['provider'] != provider:
+            continue
+        for v in w['variants']:
+            if not v['readable']:
+                continue
+            volume = v.get('volume')
+            suffix = ('-v' + v['variant'].rsplit('-v', 1)[1]) if volume else ''
+            title = w['title'] + (f' (vol. {volume})' if volume else '')
+            label = w['edition'] + ((' · ' + w['year']) if w['year'] else '')
+            yield row(provider + '.' + w['id'].lower() + suffix, v['language'], v['bytes'],
+                      w['author'], title, label, v['path'], w['licence'], w['credit'],
+                      group=w['title'] if volume else '', description=w['quality'],
+                      source_url=w['source_url'])
+
+
 def vetera_novis_safe():
     yield from vetera_novis('vetera-novis')
     for w in json.loads(read(HERE + '/tool/medieval_latin.json')):
@@ -1123,6 +1151,8 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'openmgh': lambda: medieval_etexts('openmgh'),
+    'salamanca': lambda: medieval_etexts('salamanca'),
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,

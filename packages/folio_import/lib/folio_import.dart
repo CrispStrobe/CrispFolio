@@ -2,12 +2,14 @@
 library;
 
 export 'src/acai.dart';
+export 'src/anthology.dart';
 export 'src/aristotle.dart';
 export 'src/alto.dart';
 export 'src/biblical.dart';
 export 'src/ben_yehuda.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';
+export 'src/catena.dart';
 export 'src/describe.dart';
 export 'src/dictionary.dart';
 export 'src/documents.dart'

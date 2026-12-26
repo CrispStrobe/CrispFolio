@@ -404,6 +404,9 @@ const french = {
 
   // Names
   'Names': 'Noms propres',
+  'Words of {0}, as the edition says': 'Paroles de {0}, d’après l’édition',
+  'Whose words': 'Les paroles de qui',
+  'Words of anybody': 'Paroles de tous',
   'Persons, places and peoples in this text.': 'Personnes, lieux et peuples dans ce texte.',
   'A program found these names. Some are missing or of the wrong kind.':
       'Un programme a repéré ces noms. Certains manquent ou sont mal classés.',

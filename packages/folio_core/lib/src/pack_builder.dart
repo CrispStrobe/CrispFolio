@@ -56,6 +56,9 @@ class PackBuilder {
   /// The words so far.
   List<String> get words => List.unmodifiable(_columns['text']!);
 
+  /// What stands after [token]: a space, a stop.
+  String after(int token) => _columns['after']![token];
+
   /// Where the words of each passage so far begin and end.
   Map<String, (int, int)> get places => {
     for (final (i, ref) in _refs.indexed)

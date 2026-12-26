@@ -165,6 +165,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
         if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
+        if (!_isRange)
+          for (final name in speakersOf(_pack, passage))
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                icon: const Icon(Icons.format_quote, size: 18),
+                label: Text(tr('Words of {0}, as the edition says', [name])),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SearchPage(pack: _pack, query: withSpeaker('', name)),
+                  ),
+                ),
+              ),
+            ),
         if (mark != null && mark.note.isNotEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),

@@ -400,6 +400,9 @@ const german = {
 
   // Names
   'Names': 'Namen',
+  'Words of {0}, as the edition says': 'Worte von {0}, wie die Ausgabe angibt',
+  'Whose words': 'Wessen Worte',
+  'Words of anybody': 'Worte von allen',
   'Persons, places and peoples in this text.': 'Personen, Orte und Völker in diesem Text.',
   'A program found these names. Some are missing or of the wrong kind.':
       'Ein Programm hat diese Namen gefunden. Einige fehlen oder sind falsch eingeordnet.',

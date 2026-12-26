@@ -45,6 +45,9 @@ class _SearchPageState extends State<SearchPage> {
     if (widget.query != null) _run();
   }
 
+  /// Whose words the text has, if it says so.
+  late final _speakers = speakersIn(widget.pack);
+
   /// The other books of the work, if there are any here.
   ({String title, List<String> ids})? _books;
 
@@ -163,6 +166,27 @@ class _SearchPageState extends State<SearchPage> {
                           builder: (_) => SearchAllPage(initialQuery: _field.text, books: books),
                         ),
                       ),
+                    ),
+                  ),
+                ),
+              if (_speakers.isNotEmpty)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: ChoiceMenu<String?>(
+                      label: tr('Whose words'),
+                      icon: Icons.format_quote,
+                      value: speakerIn(_field.text),
+                      onChanged: (name) {
+                        _field.text = withSpeaker(_field.text, name);
+                        _run();
+                      },
+                      options: [
+                        (null, tr('Words of anybody')),
+                        for (final MapEntry(key: name, value: n) in _speakers.entries)
+                          (name, '$name ($n)'),
+                      ],
                     ),
                   ),
                 ),

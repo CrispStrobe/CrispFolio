@@ -113,7 +113,14 @@ bool _mixedGreek(List<_Vowel> vowels, String layout, int cost, bool cut) {
 /// Experimental epic hexameter. Written elisions are already truncated.
 /// Output links each NFC nucleus to its word, preserving the original line.
 /// Set [mixedText] to screen the winning layout for prose-like readings.
-HexameterLineScan scanGreekHexameter(String line, {String ref = '', bool mixedText = false}) {
+/// [schemePrior] optionally breaks exact cost ties using five-foot D/S counts.
+HexameterLineScan scanGreekHexameter(
+  String line, {
+  String ref = '',
+  bool mixedText = false,
+  Map<String, int>? schemePrior,
+}) {
+  var bestPrior = 0;
   var best = 15;
   var centralBreak = false;
   var layout = '';
@@ -141,7 +148,10 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = '', bool mixedTe
         if (!cut) cost += 2;
         if (contract) cost++;
         if (feet[4] == '--') cost += 3;
-        if (cost < best) {
+        if (cost > best || cost >= 15) continue;
+        final prior = schemePrior?[feet.take(5).map((f) => f == '--' ? 'S' : 'D').join()] ?? 0;
+        if (cost < best || prior > bestPrior) {
+          bestPrior = prior;
           best = cost;
           centralBreak = cut;
           layout = feet.join('|');

@@ -117,6 +117,30 @@ void main() {
     expect(made.layer(editionLayer)!.value(2), 'contractum');
     expect(shelf.items.any(shelf.canWriteOut), isFalse);
   });
+  testWidgets('a catena says whose words it has, and is searched for one Father', (tester) async {
+    final catena = importCatena(
+      '<TEI><text><body><div n="1" subtype="chapter" type="textpart">'
+      '<p>Ὠριγένους. Θεὸς φῶς.</p><p>Τοῦ Χρυσοστόμου. Θεὸς ἀγάπη.</p>'
+      '<p>Τοῦ αὐτοῦ. Ἀγάπη πάλιν.</p><p>Θεὸς ἀνώνυμος.</p></div></body></text></TEI>',
+      info('catena', 'grc', 'plain'),
+    );
+    await show(tester, await shelfWith([catena]), desktop, route: '/read/catena/1.p1');
+    await tester.tap(find.text('p1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Words of Origen, as the edition says'), findsOneWidget);
+    await tester.tap(find.text('Words of Origen, as the edition says'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Found in 1 passage'), findsOneWidget);
+    // Whoever is chosen instead comes into the same query.
+    await tester.enterText(find.byType(TextField), 'θεος speaker:Origen');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    await choose(tester, 'Whose words', 'John Chrysostom (2)');
+    expect(find.text('θεος speaker:"John Chrysostom"'), findsOneWidget);
+    expect(find.textContaining('Found in 1 passage'), findsOneWidget);
+    await choose(tester, 'Whose words', 'Words of anybody');
+    expect(find.textContaining('Found in 3 passages'), findsOneWidget);
+  });
   testWidgets('words are counted', (tester) async {
     final text = [
       for (var i = 0; i < 30; i++) 'pax et lux',

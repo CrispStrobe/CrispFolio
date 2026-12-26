@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
+import 'catena.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
 import 'epidoc.dart';
@@ -285,7 +287,11 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       final path = work.place.isNotEmpty
           ? work.place
           : '$repository/data/${parts[0]}/${parts[1]}/$file.xml';
-      return importTei(await fetch(raw(path)), info, cited: true);
+      final source = await fetch(raw(path));
+      // The Catenae Graecorum Patrum in Novum Testamentum.
+      if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
+      if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      return importTei(source, info, cited: true);
     };
 
 /// The numbers in `7 20-23`, which may also be `1234a`.
@@ -346,6 +352,30 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
       ),
       info,
     );
+
+// Edition payloads are hash-verified at publication. The source dataset
+// preserves the original TEI and each readable volume separately.
+const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+
+Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  var document = 0;
+  return importTei(
+    await fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+      ),
+    ),
+    info,
+    paragraphs: true,
+    // Charter corpora may omit numbering on sibling TEI texts. Use unique
+    // document-order references without altering the mirrored source.
+    prepare: (text) {
+      document++;
+      if (text.getAttribute('n') == null) text.setAttribute('n', '$document');
+    },
+  );
+}
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
@@ -759,12 +789,13 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 69 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
         'Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, '
-        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies',
+        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the '
+        'Lives and Sayings of the desert fathers (Vitae patrum)',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -779,19 +810,20 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 48 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
-        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert',
+        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
+        'the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -806,7 +838,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b900f067eed83a75f88a39de7e8e45bc810b6615/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1133,6 +1165,33 @@ final List<Collection> collections = [
       ),
       info,
     ),
+  ),
+  Collection(
+    id: 'openmgh',
+    title: 'openMGH: medieval edition texts',
+    about: 'Medieval theological, political and historical texts in scholarly TEI editions',
+    licence: 'CC-BY-4.0',
+    credit: 'Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB)',
+    source: 'https://www.mgh.de/en/digital-mgh/openmgh',
+    notes: const [
+      'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
+      'The original TEI retains the editorial structure, page markers and annotations.',
+    ],
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'salamanca',
+    title: 'School of Salamanca',
+    about: 'Approved or revised early modern scholastic editions in Latin and other languages',
+    licence: 'CC-BY-4.0',
+    credit: 'The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz',
+    source: 'https://www.salamanca.school/works.html',
+    notes: const [
+      'Only explicitly CC BY 4.0 editions with approved or revised transcription status.',
+      'Multivolume works are divided into individual printed volumes for reading. '
+          'Original TEI remains in the source dataset.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'vetera-novis',

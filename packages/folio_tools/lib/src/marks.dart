@@ -307,6 +307,25 @@ const _proseTicket =
     'CC0-1.0\t'
     'Anonymous (Sefer HaChinukh), Sefer HaChinukh, Sefaria Vocalized Edition, via Sefaria, CC0, https://www.sefaria.org';
 
+/// What helps most after that: the pointed commentary with the most different words.
+/// Nobody says who pointed this either.
+const _commentaryTicket =
+    'bible-commentaries\t'
+    'bible-commentaries.or-hachaim\t'
+    'he\t'
+    '7425\t'
+    'Hayyim ibn Attar\t'
+    'Or HaChaim on the Torah\t'
+    'Sefaria: Sefaria Vocalized Edition\t'
+    'GEN=Tanakh/Acharonim%20on%20Tanakh/Or%20HaChaim/Torah/Or%20HaChaim%20on%20Genesis/Hebrew/Sefaria%20Vocalized%20Edition.json|'
+    'EXO=Tanakh/Acharonim%20on%20Tanakh/Or%20HaChaim/Torah/Or%20HaChaim%20on%20Exodus/Hebrew/Sefaria%20Vocalized%20Edition.json|'
+    'LEV=Tanakh/Acharonim%20on%20Tanakh/Or%20HaChaim/Torah/Or%20HaChaim%20on%20Leviticus/Hebrew/Sefaria%20Vocalized%20Edition.json|'
+    'NUM=Tanakh/Acharonim%20on%20Tanakh/Or%20HaChaim/Torah/Or%20HaChaim%20on%20Numbers/Hebrew/Sefaria%20Vocalized%20Edition.json|'
+    'DEU=Tanakh/Acharonim%20on%20Tanakh/Or%20HaChaim/Torah/Or%20HaChaim%20on%20Deuteronomy/Hebrew/Sefaria%20Vocalized%20Edition.json\t'
+    'CC0-1.0\t'
+    'Sefaria, https://www.sefaria.org\t'
+    'commentary';
+
 /// What to download for each language if nothing with marks is installed. The
 /// Mishnah spells and marks more like later Hebrew than the Bible does.
 const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'arc': _aramaic, 'ar': 'vandyck', 'grc': 'sblgnt'};
@@ -426,27 +445,38 @@ CatalogueEntry? marksFor(PackInfo text) {
   return id == null ? null : catalogue.where((e) => e.info().id == id).firstOrNull;
 }
 
-/// A further text for [text], from which more words are learnt than from that of
-/// [marksFor] alone.
-CatalogueEntry? moreMarksFor(PackInfo text) {
-  final wanted = text.language.split('-').first == 'he' && hasOptionalMarks(text.language);
-  final entry = wanted ? entryOf(_proseTicket) : null;
-  return entry?.info().id == text.id ? null : entry;
-}
+/// Further texts for [text], from which more words are learnt than from that of
+/// [marksFor] alone, the most helpful first. Browsers may not download each.
+List<CatalogueEntry> moreMarksFor(PackInfo text) => [
+  if (text.language.split('-').first == 'he' && hasOptionalMarks(text.language))
+    for (final ticket in const [_proseTicket, _commentaryTicket])
+      if (entryOf(ticket) case final entry
+          when entry.info().id != text.id &&
+              (!const bool.fromEnvironment('dart.library.js_interop') || !entry.closedToBrowsers))
+        entry,
+];
 
 /// How many of 100 words came out right in a test, by what was there besides the
 /// texts of [marksFor]: nothing, or models and further texts by their ids, in the
 /// order of [marksGain]. See docs/DESIGN.md for the texts.
 const _measured = {
   'he': {
-    '': 77,
-    _rulesId: 82,
-    _rabbinicId: 84,
-    '$_rulesId $_rabbinicId': 84,
-    _proseId: 83,
-    '$_rulesId $_proseId': 85,
-    '$_rabbinicId $_proseId': 86,
-    '$_rulesId $_rabbinicId $_proseId': 86,
+    '': 69,
+    _rulesId: 80,
+    _rabbinicId: 80,
+    '$_rulesId $_rabbinicId': 82,
+    _proseId: 76,
+    '$_rulesId $_proseId': 82,
+    '$_rabbinicId $_proseId': 82,
+    '$_rulesId $_rabbinicId $_proseId': 83,
+    _commentaryId: 78,
+    '$_rulesId $_commentaryId': 82,
+    '$_rabbinicId $_commentaryId': 83,
+    '$_rulesId $_rabbinicId $_commentaryId': 83,
+    '$_proseId $_commentaryId': 80,
+    '$_rulesId $_proseId $_commentaryId': 83,
+    '$_rabbinicId $_proseId $_commentaryId': 83,
+    '$_rulesId $_rabbinicId $_proseId $_commentaryId': 84,
   },
   'arc': {'': 75, _rulesId: 76, _rabbinicId: 82, '$_rulesId $_rabbinicId': 82},
   'hbo': {'': 72, 'marks-older-hebrew': 76},
@@ -455,6 +485,7 @@ const _measured = {
 };
 const _rulesId = 'marks-older-hebrew-rules', _rabbinicId = 'marks-rabbinic-hebrew';
 const _proseId = 'sefaria-vocalized.sefer-hachinukh';
+const _commentaryId = 'bible-commentaries.or-hachaim';
 
 /// How many of 100 words came out right in a test without the model or text [id],
 /// and how many with it, beside what else is here by [has]. Null where this was
@@ -471,6 +502,7 @@ const _proseId = 'sefaria-vocalized.sefer-hachinukh';
     _rulesId,
     _rabbinicId,
     _proseId,
+    _commentaryId,
     'marks-older-hebrew',
     'marks-arabic',
     'marks-greek',
