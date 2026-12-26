@@ -317,11 +317,8 @@ HistoricalOcrReview _normaliseReview(Object? raw) {
   return HistoricalOcrReview(confidence: confidence, changes: changes, notes: notes);
 }
 
-List<String> _validateReview(HistoricalOcrReview review) => const {
-  'high',
-  'medium',
-  'low',
-}.contains(review.confidence)
+List<String> _validateReview(HistoricalOcrReview review) =>
+    const {'high', 'medium', 'low'}.contains(review.confidence)
     ? const []
     : const ['review object missing or confidence invalid'];
 
