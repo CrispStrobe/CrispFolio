@@ -1,0 +1,708 @@
+{
+  "catalog/authors.jsonl": [
+    {
+      "id": "abba-mari-ben-moses",
+      "name": "Abba Mari ben Moses of Lunel",
+      "works_path": "authors/abba-mari-ben-moses/works"
+    },
+    {
+      "id": "abraham-ibn-ezra",
+      "name": "Abraham ibn Ezra",
+      "works_path": "authors/abraham-ibn-ezra/works"
+    },
+    {
+      "id": "israel-ben-moshe-halevi-of-zamosc",
+      "name": "Israel ben Moshe HaLevi of Zamosc",
+      "works_path": "authors/israel-ben-moshe-halevi-of-zamosc/works"
+    },
+    {
+      "id": "judah-halevi",
+      "name": "Judah Halevi",
+      "works_path": "authors/judah-halevi/works"
+    }
+  ],
+  "catalog/works.jsonl": [
+    {
+      "id": "abba-mari-ben-moses/minchat-kenaot",
+      "author": "abba-mari-ben-moses",
+      "work": "minchat-kenaot",
+      "title": "Minchat Kenaot",
+      "directory": "authors/abba-mari-ben-moses/works/minchat-kenaot"
+    },
+    {
+      "id": "abraham-ibn-ezra/yesod-mora",
+      "author": "abraham-ibn-ezra",
+      "work": "yesod-mora",
+      "title": "Yesod Mora VeSod HaTorah",
+      "directory": "authors/abraham-ibn-ezra/works/yesod-mora"
+    },
+    {
+      "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon",
+      "author": "israel-ben-moshe-halevi-of-zamosc",
+      "work": "tov-halevanon",
+      "title": "Tov haLevanon",
+      "directory": "authors/israel-ben-moshe-halevi-of-zamosc/works/tov-halevanon"
+    },
+    {
+      "id": "judah-halevi/kuzari",
+      "author": "judah-halevi",
+      "work": "kuzari",
+      "title": "Kuzari",
+      "directory": "authors/judah-halevi/works/kuzari"
+    },
+    {
+      "id": "moses-maimonides/treatise-on-logic",
+      "author": "moses-maimonides",
+      "work": "treatise-on-logic",
+      "title": "Treatise on Logic",
+      "directory": "authors/moses-maimonides/works/treatise-on-logic"
+    },
+    {
+      "id": "saadia-gaon/tafsir-rasag",
+      "author": "saadia-gaon",
+      "work": "tafsir-rasag",
+      "title": "Tafsir Rasag",
+      "directory": "authors/saadia-gaon/works/tafsir-rasag"
+    }
+  ],
+  "catalog/sources.jsonl": [
+    {
+      "id": "abba-mari-ben-moses/minchat-kenaot/sefaria-archive-a6cec641ae4e",
+      "author": "abba-mari-ben-moses",
+      "work": "minchat-kenaot",
+      "source": "sefaria-archive-a6cec641ae4e",
+      "title": "Minchat Kenaot",
+      "original_title": "מנחת קנאות",
+      "edition": "Minhat Kenaot, Pressburg, 1838.",
+      "publisher": "Sefaria",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Abba Mari ben Moses of Lunel, Minchat Kenaot, Minhat Kenaot, Pressburg, 1838.. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "Public Domain",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+      }
+    },
+    {
+      "id": "abraham-ibn-ezra/yesod-mora/sefaria-archive-ff0028abe734",
+      "author": "abraham-ibn-ezra",
+      "work": "yesod-mora",
+      "source": "sefaria-archive-ff0028abe734",
+      "title": "Yesod Mora VeSod HaTorah",
+      "original_title": "יסוד מורא וסוד תורה",
+      "edition": "Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931",
+      "publisher": "Sefaria",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Abraham ibn Ezra, Yesod Mora VeSod HaTorah, Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "Public Domain",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+      }
+    },
+    {
+      "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon/sefaria-archive-8487f3f62f61",
+      "author": "israel-ben-moshe-halevi-of-zamosc",
+      "work": "tov-halevanon",
+      "source": "sefaria-archive-8487f3f62f61",
+      "title": "Tov haLevanon",
+      "original_title": "טוב הלבנון",
+      "edition": "Chovat Halevavot, Warsaw 1875",
+      "publisher": "Sefaria",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Israel ben Moshe HaLevi of Zamosc, Tov haLevanon, Chovat Halevavot, Warsaw 1875. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "Public Domain",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+      }
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-3d4b78e0c4b2",
+      "author": "judah-halevi",
+      "work": "kuzari",
+      "source": "sefaria-archive-3d4b78e0c4b2",
+      "title": "Kuzari",
+      "original_title": "הכוזרי",
+      "edition": "Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]",
+      "publisher": "Sefaria",
+      "licence": "CC-BY-3.0",
+      "credit": "Judah Halevi, Kuzari, Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]. Sefaria and edition contributors. CC-BY-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language ar. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "CC-BY",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+        "uri": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-c3dda830cce8",
+      "author": "judah-halevi",
+      "work": "kuzari",
+      "source": "sefaria-archive-c3dda830cce8",
+      "title": "Kuzari",
+      "original_title": "הכוזרי",
+      "edition": "Kitab al Khazari [jrb]",
+      "publisher": "Sefaria",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Judah Halevi, Kuzari, Kitab al Khazari [jrb]. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "Public Domain",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+      }
+    },
+    {
+      "id": "moses-maimonides/treatise-on-logic/sefaria-archive-dd3d05fccd3b",
+      "author": "moses-maimonides",
+      "work": "treatise-on-logic",
+      "source": "sefaria-archive-dd3d05fccd3b",
+      "title": "Treatise on Logic",
+      "original_title": "מילות הגיון",
+      "edition": "Milot Higayon, Warsaw, 1928",
+      "publisher": "Sefaria",
+      "licence": "CC-BY-SA-3.0",
+      "credit": "Moses Maimonides (attributed), Treatise on Logic, Milot Higayon, Warsaw, 1928. Sefaria and edition contributors. CC-BY-SA-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading. Attribution to Maimonides is disputed.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "CC-BY-SA",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+        "uri": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "id": "saadia-gaon/tafsir-rasag/sefaria-archive-48ab65e7d8f3",
+      "author": "saadia-gaon",
+      "work": "tafsir-rasag",
+      "source": "sefaria-archive-48ab65e7d8f3",
+      "title": "Tafsir Rasag",
+      "original_title": "תפסיר רס\"ג",
+      "edition": "Tafsir al-Torah bi-al-Arabiya, Paris, 1893",
+      "publisher": "Sefaria",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Saadia Gaon, Tafsir Rasag, Tafsir al-Torah bi-al-Arabiya, Paris, 1893. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+      "quality": "transcription",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+      "collection": "sefaria-transmission",
+      "rights": {
+        "pass": true,
+        "basis": "Exact archive JSON label and Sefaria licence map",
+        "label": "Public Domain",
+        "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+      }
+    }
+  ],
+  "catalog/variants.jsonl": [
+    {
+      "id": "abba-mari-ben-moses/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json",
+      "variant": "he-json",
+      "language": "he",
+      "format": "json",
+      "path": "authors/abba-mari-ben-moses/works/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json.json",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Abba Mari ben Moses of Lunel, Minchat Kenaot, Minhat Kenaot, Pressburg, 1838.. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 834965,
+      "sha256": "a6cec641ae4e93d9c81752a1ebeda2db788fee3a47cbf2a0e27ef13bcbe2f422",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+      "author": "abba-mari-ben-moses",
+      "work": "minchat-kenaot",
+      "source": "sefaria-archive-a6cec641ae4e"
+    },
+    {
+      "id": "abraham-ibn-ezra/yesod-mora/sefaria-archive-ff0028abe734/he-json",
+      "variant": "he-json",
+      "language": "he",
+      "format": "json",
+      "path": "authors/abraham-ibn-ezra/works/yesod-mora/sefaria-archive-ff0028abe734/he-json.json",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Abraham ibn Ezra, Yesod Mora VeSod HaTorah, Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 104596,
+      "sha256": "ff0028abe734d2a49044e5313d597dda2c8023ebf5e09b157ede8aa2abc62580",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+      "author": "abraham-ibn-ezra",
+      "work": "yesod-mora",
+      "source": "sefaria-archive-ff0028abe734"
+    },
+    {
+      "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon/sefaria-archive-8487f3f62f61/he-json",
+      "variant": "he-json",
+      "language": "he",
+      "format": "json",
+      "path": "authors/israel-ben-moshe-halevi-of-zamosc/works/tov-halevanon/sefaria-archive-8487f3f62f61/he-json.json",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Israel ben Moshe HaLevi of Zamosc, Tov haLevanon, Chovat Halevavot, Warsaw 1875. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 803780,
+      "sha256": "8487f3f62f61c3f0e18fe431ddf7010d6956a27bd5778b48f420b2960e5f38e4",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+      "author": "israel-ben-moshe-halevi-of-zamosc",
+      "work": "tov-halevanon",
+      "source": "sefaria-archive-8487f3f62f61"
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-3d4b78e0c4b2/ar-json",
+      "variant": "ar-json",
+      "language": "ar",
+      "format": "json",
+      "path": "authors/judah-halevi/works/kuzari/sefaria-archive-3d4b78e0c4b2/ar-json.json",
+      "licence": "CC-BY-3.0",
+      "credit": "Judah Halevi, Kuzari, Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]. Sefaria and edition contributors. CC-BY-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language ar. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 1228380,
+      "sha256": "3d4b78e0c4b2266299dfb7808373b01ec85631bec0cd253c9009d1cd5ccb3df5",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+      "author": "judah-halevi",
+      "work": "kuzari",
+      "source": "sefaria-archive-3d4b78e0c4b2"
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-c3dda830cce8/jrb-json",
+      "variant": "jrb-json",
+      "language": "jrb",
+      "format": "json",
+      "path": "authors/judah-halevi/works/kuzari/sefaria-archive-c3dda830cce8/jrb-json.json",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Judah Halevi, Kuzari, Kitab al Khazari [jrb]. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 487169,
+      "sha256": "c3dda830cce8cb66c098dd19e6ec89c27196e0ca79992eb60fffba85d3ba2527",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+      "author": "judah-halevi",
+      "work": "kuzari",
+      "source": "sefaria-archive-c3dda830cce8"
+    },
+    {
+      "id": "moses-maimonides/treatise-on-logic/sefaria-archive-dd3d05fccd3b/he-json",
+      "variant": "he-json",
+      "language": "he",
+      "format": "json",
+      "path": "authors/moses-maimonides/works/treatise-on-logic/sefaria-archive-dd3d05fccd3b/he-json.json",
+      "licence": "CC-BY-SA-3.0",
+      "credit": "Moses Maimonides (attributed), Treatise on Logic, Milot Higayon, Warsaw, 1928. Sefaria and edition contributors. CC-BY-SA-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading. Attribution to Maimonides is disputed.",
+      "quality": "transcription",
+      "bytes": 81965,
+      "sha256": "dd3d05fccd3b3415bebd9c3979af19985d4bd84c73dbb16ed949b25098c5abd5",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+      "author": "moses-maimonides",
+      "work": "treatise-on-logic",
+      "source": "sefaria-archive-dd3d05fccd3b"
+    },
+    {
+      "id": "saadia-gaon/tafsir-rasag/sefaria-archive-48ab65e7d8f3/jrb-json",
+      "variant": "jrb-json",
+      "language": "jrb",
+      "format": "json",
+      "path": "authors/saadia-gaon/works/tafsir-rasag/sefaria-archive-48ab65e7d8f3/jrb-json.json",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Saadia Gaon, Tafsir Rasag, Tafsir al-Torah bi-al-Arabiya, Paris, 1893. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+      "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+      "quality": "transcription",
+      "bytes": 921651,
+      "sha256": "48ab65e7d8f3bff599f2f020eb46fca437c1cd82afcbbb136f25e6b0efa508bd",
+      "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+      "author": "saadia-gaon",
+      "work": "tafsir-rasag",
+      "source": "sefaria-archive-48ab65e7d8f3"
+    }
+  ],
+  "manifest.jsonl": [
+    {
+      "id": "abba-mari-ben-moses/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json",
+      "author": {
+        "id": "abba-mari-ben-moses",
+        "name": "Abba Mari ben Moses of Lunel",
+        "works_path": "authors/abba-mari-ben-moses/works"
+      },
+      "work": {
+        "id": "abba-mari-ben-moses/minchat-kenaot",
+        "author": "abba-mari-ben-moses",
+        "work": "minchat-kenaot",
+        "title": "Minchat Kenaot",
+        "directory": "authors/abba-mari-ben-moses/works/minchat-kenaot"
+      },
+      "source": {
+        "id": "abba-mari-ben-moses/minchat-kenaot/sefaria-archive-a6cec641ae4e",
+        "author": "abba-mari-ben-moses",
+        "work": "minchat-kenaot",
+        "source": "sefaria-archive-a6cec641ae4e",
+        "title": "Minchat Kenaot",
+        "original_title": "מנחת קנאות",
+        "edition": "Minhat Kenaot, Pressburg, 1838.",
+        "publisher": "Sefaria",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Abba Mari ben Moses of Lunel, Minchat Kenaot, Minhat Kenaot, Pressburg, 1838.. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "Public Domain",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+        }
+      },
+      "variant": {
+        "id": "abba-mari-ben-moses/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json",
+        "variant": "he-json",
+        "language": "he",
+        "format": "json",
+        "path": "authors/abba-mari-ben-moses/works/minchat-kenaot/sefaria-archive-a6cec641ae4e/he-json.json",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Abba Mari ben Moses of Lunel, Minchat Kenaot, Minhat Kenaot, Pressburg, 1838.. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 834965,
+        "sha256": "a6cec641ae4e93d9c81752a1ebeda2db788fee3a47cbf2a0e27ef13bcbe2f422",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Minchat%20Kenaot/Hebrew/Minhat%20Kenaot%2C%20Pressburg%2C%201838..json"
+      }
+    },
+    {
+      "id": "abraham-ibn-ezra/yesod-mora/sefaria-archive-ff0028abe734/he-json",
+      "author": {
+        "id": "abraham-ibn-ezra",
+        "name": "Abraham ibn Ezra",
+        "works_path": "authors/abraham-ibn-ezra/works"
+      },
+      "work": {
+        "id": "abraham-ibn-ezra/yesod-mora",
+        "author": "abraham-ibn-ezra",
+        "work": "yesod-mora",
+        "title": "Yesod Mora VeSod HaTorah",
+        "directory": "authors/abraham-ibn-ezra/works/yesod-mora"
+      },
+      "source": {
+        "id": "abraham-ibn-ezra/yesod-mora/sefaria-archive-ff0028abe734",
+        "author": "abraham-ibn-ezra",
+        "work": "yesod-mora",
+        "source": "sefaria-archive-ff0028abe734",
+        "title": "Yesod Mora VeSod HaTorah",
+        "original_title": "יסוד מורא וסוד תורה",
+        "edition": "Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931",
+        "publisher": "Sefaria",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Abraham ibn Ezra, Yesod Mora VeSod HaTorah, Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "Public Domain",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+        }
+      },
+      "variant": {
+        "id": "abraham-ibn-ezra/yesod-mora/sefaria-archive-ff0028abe734/he-json",
+        "variant": "he-json",
+        "language": "he",
+        "format": "json",
+        "path": "authors/abraham-ibn-ezra/works/yesod-mora/sefaria-archive-ff0028abe734/he-json.json",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Abraham ibn Ezra, Yesod Mora VeSod HaTorah, Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 104596,
+        "sha256": "ff0028abe734d2a49044e5313d597dda2c8023ebf5e09b157ede8aa2abc62580",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Yesod%20Mora%20VeSod%20HaTorah/Hebrew/Yesod%20Mora%3B%20Hokhmat%20Yisra'el%2C%20Jerusalem%201931.json"
+      }
+    },
+    {
+      "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon/sefaria-archive-8487f3f62f61/he-json",
+      "author": {
+        "id": "israel-ben-moshe-halevi-of-zamosc",
+        "name": "Israel ben Moshe HaLevi of Zamosc",
+        "works_path": "authors/israel-ben-moshe-halevi-of-zamosc/works"
+      },
+      "work": {
+        "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon",
+        "author": "israel-ben-moshe-halevi-of-zamosc",
+        "work": "tov-halevanon",
+        "title": "Tov haLevanon",
+        "directory": "authors/israel-ben-moshe-halevi-of-zamosc/works/tov-halevanon"
+      },
+      "source": {
+        "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon/sefaria-archive-8487f3f62f61",
+        "author": "israel-ben-moshe-halevi-of-zamosc",
+        "work": "tov-halevanon",
+        "source": "sefaria-archive-8487f3f62f61",
+        "title": "Tov haLevanon",
+        "original_title": "טוב הלבנון",
+        "edition": "Chovat Halevavot, Warsaw 1875",
+        "publisher": "Sefaria",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Israel ben Moshe HaLevi of Zamosc, Tov haLevanon, Chovat Halevavot, Warsaw 1875. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "Public Domain",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+        }
+      },
+      "variant": {
+        "id": "israel-ben-moshe-halevi-of-zamosc/tov-halevanon/sefaria-archive-8487f3f62f61/he-json",
+        "variant": "he-json",
+        "language": "he",
+        "format": "json",
+        "path": "authors/israel-ben-moshe-halevi-of-zamosc/works/tov-halevanon/sefaria-archive-8487f3f62f61/he-json.json",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Israel ben Moshe HaLevi of Zamosc, Tov haLevanon, Chovat Halevavot, Warsaw 1875. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 803780,
+        "sha256": "8487f3f62f61c3f0e18fe431ddf7010d6956a27bd5778b48f420b2960e5f38e4",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Duties%20of%20the%20Heart/Commentary/Tov%20haLevanon/Hebrew/Chovat%20Halevavot%2C%20Warsaw%201875.json"
+      }
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-3d4b78e0c4b2/ar-json",
+      "author": {
+        "id": "judah-halevi",
+        "name": "Judah Halevi",
+        "works_path": "authors/judah-halevi/works"
+      },
+      "work": {
+        "id": "judah-halevi/kuzari",
+        "author": "judah-halevi",
+        "work": "kuzari",
+        "title": "Kuzari",
+        "directory": "authors/judah-halevi/works/kuzari"
+      },
+      "source": {
+        "id": "judah-halevi/kuzari/sefaria-archive-3d4b78e0c4b2",
+        "author": "judah-halevi",
+        "work": "kuzari",
+        "source": "sefaria-archive-3d4b78e0c4b2",
+        "title": "Kuzari",
+        "original_title": "הכוזרי",
+        "edition": "Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]",
+        "publisher": "Sefaria",
+        "licence": "CC-BY-3.0",
+        "credit": "Judah Halevi, Kuzari, Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]. Sefaria and edition contributors. CC-BY-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language ar. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "CC-BY",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+          "uri": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      "variant": {
+        "id": "judah-halevi/kuzari/sefaria-archive-3d4b78e0c4b2/ar-json",
+        "variant": "ar-json",
+        "language": "ar",
+        "format": "json",
+        "path": "authors/judah-halevi/works/kuzari/sefaria-archive-3d4b78e0c4b2/ar-json.json",
+        "licence": "CC-BY-3.0",
+        "credit": "Judah Halevi, Kuzari, Kuzari in Arabic, trans. Nabih Bashir, Al-Kamel Verlag, 2012 [ar]. Sefaria and edition contributors. CC-BY-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language ar. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 1228380,
+        "sha256": "3d4b78e0c4b2266299dfb7808373b01ec85631bec0cd253c9009d1cd5ccb3df5",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kuzari%20in%20Arabic%2C%20trans.%20Nabih%20Bashir%2C%20Al-Kamel%20Verlag%2C%202012%20%5Bar%5D.json"
+      }
+    },
+    {
+      "id": "judah-halevi/kuzari/sefaria-archive-c3dda830cce8/jrb-json",
+      "author": {
+        "id": "judah-halevi",
+        "name": "Judah Halevi",
+        "works_path": "authors/judah-halevi/works"
+      },
+      "work": {
+        "id": "judah-halevi/kuzari",
+        "author": "judah-halevi",
+        "work": "kuzari",
+        "title": "Kuzari",
+        "directory": "authors/judah-halevi/works/kuzari"
+      },
+      "source": {
+        "id": "judah-halevi/kuzari/sefaria-archive-c3dda830cce8",
+        "author": "judah-halevi",
+        "work": "kuzari",
+        "source": "sefaria-archive-c3dda830cce8",
+        "title": "Kuzari",
+        "original_title": "הכוזרי",
+        "edition": "Kitab al Khazari [jrb]",
+        "publisher": "Sefaria",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Judah Halevi, Kuzari, Kitab al Khazari [jrb]. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "Public Domain",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+        }
+      },
+      "variant": {
+        "id": "judah-halevi/kuzari/sefaria-archive-c3dda830cce8/jrb-json",
+        "variant": "jrb-json",
+        "language": "jrb",
+        "format": "json",
+        "path": "authors/judah-halevi/works/kuzari/sefaria-archive-c3dda830cce8/jrb-json.json",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Judah Halevi, Kuzari, Kitab al Khazari [jrb]. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 487169,
+        "sha256": "c3dda830cce8cb66c098dd19e6ec89c27196e0ca79992eb60fffba85d3ba2527",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Kuzari/Hebrew/Kitab%20al%20Khazari%20%5Bjrb%5D.json"
+      }
+    },
+    {
+      "id": "moses-maimonides/treatise-on-logic/sefaria-archive-dd3d05fccd3b/he-json",
+      "author": {
+        "id": "moses-maimonides",
+        "name": "Moses Maimonides",
+        "works_path": "authors/moses-maimonides/works"
+      },
+      "work": {
+        "id": "moses-maimonides/treatise-on-logic",
+        "author": "moses-maimonides",
+        "work": "treatise-on-logic",
+        "title": "Treatise on Logic",
+        "directory": "authors/moses-maimonides/works/treatise-on-logic"
+      },
+      "source": {
+        "id": "moses-maimonides/treatise-on-logic/sefaria-archive-dd3d05fccd3b",
+        "author": "moses-maimonides",
+        "work": "treatise-on-logic",
+        "source": "sefaria-archive-dd3d05fccd3b",
+        "title": "Treatise on Logic",
+        "original_title": "מילות הגיון",
+        "edition": "Milot Higayon, Warsaw, 1928",
+        "publisher": "Sefaria",
+        "licence": "CC-BY-SA-3.0",
+        "credit": "Moses Maimonides (attributed), Treatise on Logic, Milot Higayon, Warsaw, 1928. Sefaria and edition contributors. CC-BY-SA-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading. Attribution to Maimonides is disputed.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "CC-BY-SA",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+          "uri": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      "variant": {
+        "id": "moses-maimonides/treatise-on-logic/sefaria-archive-dd3d05fccd3b/he-json",
+        "variant": "he-json",
+        "language": "he",
+        "format": "json",
+        "path": "authors/moses-maimonides/works/treatise-on-logic/sefaria-archive-dd3d05fccd3b/he-json.json",
+        "licence": "CC-BY-SA-3.0",
+        "credit": "Moses Maimonides (attributed), Treatise on Logic, Milot Higayon, Warsaw, 1928. Sefaria and edition contributors. CC-BY-SA-3.0. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language he. No independent proofreading. Attribution to Maimonides is disputed.",
+        "quality": "transcription",
+        "bytes": 81965,
+        "sha256": "dd3d05fccd3b3415bebd9c3979af19985d4bd84c73dbb16ed949b25098c5abd5",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Jewish%20Thought/Rishonim/Treatise%20on%20Logic/Hebrew/Milot%20Higayon%2C%20Warsaw%2C%201928.json"
+      }
+    },
+    {
+      "id": "saadia-gaon/tafsir-rasag/sefaria-archive-48ab65e7d8f3/jrb-json",
+      "author": {
+        "id": "saadia-gaon",
+        "name": "Saadia Gaon",
+        "works_path": "authors/saadia-gaon/works"
+      },
+      "work": {
+        "id": "saadia-gaon/tafsir-rasag",
+        "author": "saadia-gaon",
+        "work": "tafsir-rasag",
+        "title": "Tafsir Rasag",
+        "directory": "authors/saadia-gaon/works/tafsir-rasag"
+      },
+      "source": {
+        "id": "saadia-gaon/tafsir-rasag/sefaria-archive-48ab65e7d8f3",
+        "author": "saadia-gaon",
+        "work": "tafsir-rasag",
+        "source": "sefaria-archive-48ab65e7d8f3",
+        "title": "Tafsir Rasag",
+        "original_title": "תפסיר רס\"ג",
+        "edition": "Tafsir al-Torah bi-al-Arabiya, Paris, 1893",
+        "publisher": "Sefaria",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Saadia Gaon, Tafsir Rasag, Tafsir al-Torah bi-al-Arabiya, Paris, 1893. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+        "quality": "transcription",
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+        "collection": "sefaria-transmission",
+        "rights": {
+          "pass": true,
+          "basis": "Exact archive JSON label and Sefaria licence map",
+          "label": "Public Domain",
+          "evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338"
+        }
+      },
+      "variant": {
+        "id": "saadia-gaon/tafsir-rasag/sefaria-archive-48ab65e7d8f3/jrb-json",
+        "variant": "jrb-json",
+        "language": "jrb",
+        "format": "json",
+        "path": "authors/saadia-gaon/works/tafsir-rasag/sefaria-archive-48ab65e7d8f3/jrb-json.json",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Saadia Gaon, Tafsir Rasag, Tafsir al-Torah bi-al-Arabiya, Paris, 1893. Sefaria and edition contributors. LicenseRef-Public-Domain. https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json",
+        "notes": "Original Sefaria archive JSON, unchanged. Export folder he. Reader language jrb. No independent proofreading.",
+        "quality": "transcription",
+        "bytes": 921651,
+        "sha256": "48ab65e7d8f3bff599f2f020eb46fca437c1cd82afcbbb136f25e6b0efa508bd",
+        "source_url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/0494cd32f48bfe1fa6aa33083a83f7e426299fd6/json/Tanakh/Targum/Tafsir%20Rasag/Tafsir%20Rasag/Hebrew/Tafsir%20al-Torah%20bi-al-Arabiya%2C%20Paris%2C%201893.json"
+      }
+    }
+  ]
+}
