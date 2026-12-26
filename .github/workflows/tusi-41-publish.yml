@@ -1,0 +1,29 @@
+name: Publish reviewed Arabic reports from volume 41
+on:
+  push:
+    branches: [corpus/ar-tusi-41-publish]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: crispfolio-hf-arabic-vocalized-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tusi-reports-41
+          path: review-tusi
+          run-id: 52020171233
+          github-token: ${{ github.token }}
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: python3 tool/publish_tusi_41.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
