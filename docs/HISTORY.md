@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-01 / DID-02**. Added [passage benchmarks and usage profiles](READING_BENCHMARKS.md),
+  a phrase retry for empty automatic queries and reuse of normalized words
+  during a usage lookup.
+- **DID-05**. Fixed nine mixed-mode regressions and checked three further
+  Latin books. See [boundary checks](HEXAMETER.md).
+
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis

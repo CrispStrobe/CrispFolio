@@ -11,6 +11,37 @@ spondees (S) in feet 1–5. The sixth foot is long plus anceps. Exact agreement
 requires all five feet. Abstentions count as misses. This metric does not test
 syllable alignment, word links, caesura choice or elision placement.
 
+## Latin boundary checks after PR 29
+
+All nine previously lost mixed-mode scans now match their five annotated
+feet. The scanner distinguishes a word-final stop followed by a liquid
+(*dedit rursus*) from a cluster that can begin a syllable. It corrects
+the stem quantity of *nodis*, keeps ambiguous *-is* endings flexible
+and prefers a central break between otherwise tied readings of *aere*.
+The regression lines are Ovid, Metamorphoses 13.700 and 14.696,
+Lucan 6.796 and 7.481, and Vergil, Aeneid 1.176, 1.296, 1.355, 5.82
+and 5.279, numbered by Hypotactic source row.
+
+Mixed mode now declines a detached final monosyllable after four opening
+spondees unless elision connects the ending. That removes all three
+known false positives on the 171 overlapping windows below. These are
+now development controls. They cannot establish a zero error rate.
+On the earlier 10,597 Latin rows, ordinary exact schemes rose from
+10,080 to 10,116 and mixed exact schemes from 9,933 to 10,006.
+
+After fixing the rules we evaluated Lucan 10 and Lucretius 3–4 in
+`latin_boundary`, excluding seven invalid rows and 21 duplicates.
+These are additional David Chamberlain [Hypotactic](https://hypotactic.com/latin/about.html)
+HTML annotations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+converted as described below. No explicit caesura marks were present.
+
+| Measure | PR 29 | Revised |
+| --- | ---: | ---: |
+| Exact foot schemes | 2,721/2,895 | 2,731/2,895 |
+| Exact foot schemes in mixed mode | 2,648/2,895 | 2,669/2,895 |
+| Unique central boundary | 1,212/1,262 | 1,213/1,262 |
+| Ambiguous boundary with one punctuation cue | 211/317 | 211/317 |
+
 ## Latin recall and independent Greek check after PR 26
 
 The Latin scanner distinguishes consonantal *i* in *coniunx* from vocalic
@@ -316,7 +347,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 lucan10 lucretius3 lucretius4; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -327,7 +358,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall latin_mixed latin_final latin_check latin_recall latin_marks latin_followup; do
+for split in la grc confirm latin_next greek_next greek_recall latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -337,7 +368,7 @@ dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_recall.jsonl"
-for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup; do
+for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
   dart run tool/evaluate_caesura.dart la "$work/$split.jsonl"
   dart run tool/evaluate_caesura.dart la-mixed "$work/$split.jsonl"
 done

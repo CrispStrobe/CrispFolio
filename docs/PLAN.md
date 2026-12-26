@@ -145,21 +145,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Run the [parallel benchmark](../README.md#checking-parallel-search)
-      on pinned Greek and Latin editions, including the separate Augustine cases. Review
-      the exported unjudged passages and control hits before changing the ranking.
-      Record edition IDs, annotation coverage and metrics by mode.
-    - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
-      with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
-      on large Greek and Hebrew collections, recording device, peak memory and latency.
-    - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
-      alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
-      compares conventional and contextual breaks and scores Latin elisions.
-      Mixed mode now loses a net 58 exact patterns on 3,495 held-out Latin
-      verses, down from 123. Inspect the nine mixed regressions on the two
-      earlier sets and the three false positives on variable-length prose.
-      Keep the last Greek books for regression checks. Seek more explicit
-      pauses from an independent annotator before changing the ranking.
+    - **DID-01 · Tesserae / Diogenes**. The [pinned comparisons](READING_BENCHMARKS.md)
+      cover the Synoptics, the Clementina and Augustine. Find an independently
+      permissive Greek Old Testament for the remaining cross-edition cases.
+      Review the missed Hosea 11.1 and Mark 2.28 before broadening search.
+    - **DID-02 · Logeion / Alpheios**. Greek and Hebrew [desktop profiles](READING_BENCHMARKS.md)
+      now include first and warm calls and peak memory. Repeat on physical
+      tablets and check two-column word study with enlarged system text.
+    - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
+      previous mixed-mode regressions and three known prose matches. Validate
+      on new running prose and seek explicit pauses from a second annotator
+      before changing the default ranking.
       Run the reader widget tests in Flutter.
 
 

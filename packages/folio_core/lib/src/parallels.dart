@@ -218,6 +218,44 @@ class ParallelFinder {
     open.values.forEach(close);
     out.sort((a, b) => b.score.compareTo(a.score));
     found = _distinct(out);
+    // A quotation can have just one uncommon word. Retry only an empty
+    // automatic passage query, using the same keys and frequency index.
+    if (found.isNotEmpty ||
+        mode != ParallelMode.auto ||
+        to - from < 5 ||
+        to - from > 512 ||
+        (from == 0 && to == pack.tokenCount) ||
+        pack.passageOf(from) != pack.passageOf(to - 1)) {
+      return;
+    }
+    out.clear();
+    for (var i = from; i < to; i++) {
+      final word = here[i];
+      if (word < 0 || counts[word] > common) continue;
+      for (final p in places[word]) {
+        if (_same && (p - i).abs() <= 20) continue;
+        final passage = other.passageOf(p);
+        final left = other.start(passage), right = other.end(passage);
+        bool agrees(int t) => here[t] >= 0 && here[t] == there[p + t - i];
+        var lo = i, hi = i + 1;
+        while (lo > from && p + lo - i > left && agrees(lo - 1)) {
+          lo--;
+        }
+        // Only the first uncommon word in this run seeds a candidate.
+        if (lo < i && here.getRange(lo, i).any((key) => counts[key] <= common)) continue;
+        while (hi < to && p + hi - i < right && agrees(hi)) {
+          hi++;
+        }
+        if (hi - lo < 5 || here.getRange(lo, hi).toSet().length < 3) continue;
+        final phrase = _Cluster(lo, p + lo - i, 0);
+        for (var t = lo + 1; t < hi; t++) {
+          phrase.add(t, p + t - i);
+        }
+        close(phrase);
+      }
+    }
+    out.sort((a, b) => b.score.compareTo(a.score));
+    found = _distinct(out);
   }
 
   /// Weighs a cluster and adds the common words that agree as well.

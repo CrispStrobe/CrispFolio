@@ -15,6 +15,11 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_boundary": {
+        "lucan10": "b99bba953e8608f1af2c2d5c70c486c12a49477dba1cd280d95ef255481b40fa",
+        "lucretius3": "ffcde60a16e87f41686080fad92b0e6483c3b9a69bc390503ed20d7baf5d526e",
+        "lucretius4": "9bce06ddc34d7244f38d24a0dfb3a9f7d5785a5436b23a92efd0c55138274ac4",
+    },
     "latin_followup": {
         "met4": "7d34466ecf4d59631676f9a5fa56d6831faba73fae8ebf128765ba06e7b2c19c",
         "met6": "82fa121a359970047c3be9ebcfe657fecf34a262ddb72a97bda16a6c076273cc",
@@ -146,7 +151,7 @@ def reference(line, language):
 
 GREEK = ("grc", "greek_next", "greek_recall")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
-         "latin_check", "latin_recall", "latin_marks", "latin_followup")
+         "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary")
 
 
 def prepare(folder, split):

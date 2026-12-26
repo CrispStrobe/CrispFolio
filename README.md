@@ -277,6 +277,8 @@ excerpt to see its partner and the key used to match them. Tap a heading to open
 
 The same choices are available through `folio parallels --mode=…` and the `mode` argument
 of `find_parallel_passages`. The default `auto` uses dictionary forms when available.
+If a single-passage search returns nothing, it also checks for continuous
+phrases of five or more tokens with one uncommon word.
 Use `exact` for printed tokens including case and accents, `spelling` for normalised
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
@@ -298,6 +300,11 @@ reading order. A match suggests a passage to check and does not establish borrow
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
 
 ## Checking parallel search
+
+The [reading benchmarks](docs/READING_BENCHMARKS.md) include a reproducible
+alternative using permissively licensed Greek and Hebrew annotations,
+public-domain Latin texts and a separate Augustine check. They report
+results by search mode and timings for frequent Greek and Hebrew forms.
 
 With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
 
@@ -375,11 +382,10 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-On fresh books the scanners matched 3,316 of 3,495 Latin foot patterns
-and 2,228 of 2,286 Greek patterns. For uncertain genres, Dart callers can
-use `scanLatinHexameter(line, mixedText: true)`. It retained 3,258 exact
-Latin scans and accepted 3 of 171 prose windows, compared with 15 in
-ordinary mode. The [evaluation guide](docs/HEXAMETER.md) separates
+On 2,895 additional Latin verses the scanner matched 2,731 exact foot
+patterns, or 2,669 with `scanLatinHexameter(line, mixedText: true)`.
+The latest Greek check matched 2,228 of 2,286 patterns. Mixed mode
+rejects more prose and can also reject unusual verse. The [evaluation guide](docs/HEXAMETER.md) separates
 explicit caesura marks from possible breaks and gives the sample sources,
 limitations and commands to repeat the checks.
 
