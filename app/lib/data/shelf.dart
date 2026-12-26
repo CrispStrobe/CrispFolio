@@ -1195,6 +1195,7 @@ class Shelf extends ChangeNotifier
     if (!_allowed(entry)) {
       throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
     }
+    if (archive != null && has(info.id)) return const <String, int>{};
     return _once(_coming, info.id, () => _install(entry, info.id, cancel, archive), cancel);
   }
 
@@ -1217,7 +1218,12 @@ class Shelf extends ChangeNotifier
               if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
             }, cancel: token);
       token.throwIfCancelled();
-      if (id == 'munqidh' && has(id)) {
+      if (archive != null) {
+        // A picker can return after another reader has added a personal copy.
+        await _inTurn(id, token, () async {
+          if (!has(id)) await add(built.bytes);
+        });
+      } else if (id == 'munqidh' && has(id)) {
         await _inTurn(id, token, () async {
           if (!has(id)) return;
           await _change(

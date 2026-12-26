@@ -1,4 +1,4 @@
-import 'package:file_selector/file_selector.dart' show openFile;
+import 'package:file_selector/file_selector.dart' show XFile, openFile;
 import 'package:url_launcher/url_launcher.dart' show launchUrl;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -103,6 +103,7 @@ class OfferTile extends StatelessWidget {
     this.inWork,
     this.onRead,
     this.onGet,
+    this.pickArchive,
   });
 
   final CatalogueEntry entry;
@@ -125,6 +126,9 @@ class OfferTile extends StatelessWidget {
 
   /// Downloads it, if more is to be done than that.
   final VoidCallback? onGet;
+
+  /// A host can supply a file picker instead of the platform default.
+  final Future<XFile?> Function()? pickArchive;
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +171,7 @@ class OfferTile extends StatelessWidget {
                 TextButton(
                   onPressed: () async {
                     try {
-                      final file = await openFile();
+                      final file = await (pickArchive?.call() ?? openFile());
                       if (file == null || !context.mounted) return;
                       if (await file.length() > 64 * 1024 * 1024) {
                         throw FormatException(
