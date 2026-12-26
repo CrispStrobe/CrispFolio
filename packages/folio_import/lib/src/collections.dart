@@ -394,7 +394,7 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
     importSefaria(await fetch(_catalog(work.place)), info);
 
 // Pin these editions separately from the older catalogue.
-const _sefariaVocalizedCommit = '2e6d641fd030eb4ae9c2b1310571420bce3fb36f';
+const _sefariaVocalizedCommit = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
 
 Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
   final [path, digest, _] = work.place.split('|');
