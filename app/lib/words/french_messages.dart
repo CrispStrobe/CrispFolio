@@ -277,6 +277,10 @@ const frenchMessages = {
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
+  'Missing or invalid edition revision': 'Révision de l’édition absente ou incorrecte',
+  'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
+  'Edition language does not match the file format':
+      'La langue de l’édition ne correspond pas au format du fichier',
   'Edited Arabic texts': 'Textes arabes édités',
   'Arabic books from Hindawi and a scholarly edition of Galen':
       'Livres arabes de Hindawi et édition scientifique de Galien',

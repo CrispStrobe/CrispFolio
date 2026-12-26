@@ -116,6 +116,14 @@ class Catalog:
         return os.path.getsize(path), sha256_file(path)
 
     def write(self) -> None:
+        # Other publishers append independently. Check before opening any output
+        # for writing so a partial staging directory cannot erase their entries.
+        previous = os.path.join(self.out, "manifest.jsonl")
+        if os.path.isfile(previous):
+            with open(previous, encoding="utf-8") as existing:
+                missing = {json.loads(line)["id"] for line in existing if line.strip()} - self.variants.keys()
+            if missing:
+                raise ValueError(f"Rebuild would drop {len(missing)} published variants including {min(missing)}")
         os.makedirs(os.path.join(self.out, "catalog"), exist_ok=True)
         for name, rows in (
             ("authors", self.authors),
@@ -174,6 +182,40 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "notes": w.get("notes", ""),
             "source_url": w["source_url"],
         })
+
+def add_edited_texts(c: Catalog) -> int:
+    """Rebuild staged editions from checked-in pins using the publishers' metadata."""
+    from pathlib import Path
+    import mirror_hq_etext as arabic
+    import mirror_hq_hebrew as hebrew
+
+    tables = {name: getattr(c, name) for name in arabic.TABLES}
+    staged = Path(c.out)
+    manifest = {}
+
+    def ready(rows):
+        if not any((staged / r["path"]).is_file() for r in rows):
+            return False
+        for row in rows:
+            if c.file_info(row["path"]) != (row["bytes"], row["sha256"]):
+                raise ValueError(f"Edition checksum mismatch: {row['path']}")
+        return True
+
+    registry = json.loads(arabic.REGISTRY.read_bytes())
+    rows = registry["books"] + registry["tei"]
+    if ready(rows):
+        arabic.merge_catalog(tables, manifest, rows)
+    rows = json.loads(hebrew.REGISTRY.read_bytes())["works"]
+    if ready(rows):
+        hebrew.merge(tables, manifest, rows)
+    if Path(__file__).with_name("medieval_etexts.json").is_file():
+        import mirror_medieval_etexts as medieval
+        editions = json.loads(medieval.REGISTRY.read_bytes())["editions"]
+        if ready([row for edition in editions for row in edition["variants"]]):
+            for edition in editions:
+                medieval.append_catalog(tables, manifest, edition)
+    return len(manifest)
+
 
 def add_arabic_vocalized(c: Catalog) -> int:
     """Retain previously staged AR-VOC releases when rebuilding the catalog."""
@@ -610,6 +652,7 @@ def main() -> int:
         c.add_source(a, b, d, {k: v for k, v in r["sources"].items() if k not in ("id", "author", "work", "source")})
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
+    edited_count = add_edited_texts(c)
     ar_voc_count = add_arabic_vocalized(c)
     c.write()
 
@@ -767,6 +810,7 @@ tables under `catalog/` are the same data split by level.
   not proofread or critical editions. Corresponding audit records also identify
   nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
 
+- **Edited texts:** {edited_count} staged edition files, including source variants.
 - **Vocalized classical Arabic:** {ar_voc_count} source-vocalized CSV variants
   from reviewed AR-VOC releases (where staged); see `audit/arabic-vocalized*.json`.
 

@@ -279,6 +279,10 @@ const germanMessages = {
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
+  'Missing or invalid edition revision': 'Fehlende oder ungültige Versionsangabe der Ausgabe',
+  'Invalid edition path or checksum': 'Ungültiger Dateipfad oder ungültige Prüfsumme der Ausgabe',
+  'Edition language does not match the file format':
+      'Die Sprache der Ausgabe passt nicht zum Dateiformat',
   'Edited Arabic texts': 'Arabische Texteditionen',
   'Arabic books from Hindawi and a scholarly edition of Galen':
       'Arabische Bücher von Hindawi und eine wissenschaftliche Galen-Ausgabe',
