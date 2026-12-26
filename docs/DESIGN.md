@@ -201,7 +201,8 @@ for passages like one in such a text, no model is needed then; for words of one'
   for the end of the paragraph. The numbers of the columns, a third of them misread, go up by two from page to
   page; the way through the book on which the most of them fit gives them all. They become marks like those
   of the typed editions, so that “PL 122, 441” opens there. Words of the typed edition that are found in the
-  scan in the right order, before (read across the page) and after:
+  scan in the right order, before (read across the page) and after, both before misread words are corrected
+  (Migne 25 has 73.9 % after that, where it had 58.8 %):
 
   | scan | compared with | in order before | in order after | anywhere |
   | --- | --- | --- | --- | --- |
