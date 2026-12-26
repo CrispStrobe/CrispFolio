@@ -109,6 +109,8 @@ void main() {
     expect(find.textContaining('Prophecy or prophethood'), findsOneWidget);
     expect(find.text('from النب', findRichText: true), findsNothing);
 
+    expect(find.text('النُّبُوَّةُ'), findsOneWidget);
+    expect(find.text('an-nubuwwatu'), findsOneWidget);
     final candidates = find.text('CAMeL Morph readings');
     await tester.ensureVisible(candidates);
     await tester.tap(candidates);

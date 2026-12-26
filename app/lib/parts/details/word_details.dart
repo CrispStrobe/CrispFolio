@@ -437,16 +437,23 @@ class _WordDetailsState extends State<_WordDetails> {
 
   bool _classical = true;
 
+  // The pane rebuilds when definitions arrive or a display setting changes.
+  // Cache only this selection and keep the original classical ordering intact.
+  final _decoded = <String, List<Map<String, dynamic>>>{};
+
+  List<Map<String, dynamic>> _decodeReadings(String raw) {
+    try {
+      final value = jsonDecode(raw);
+      if (value is List) return value.whereType<Map<String, dynamic>>().toList();
+    } on FormatException {
+      return const [];
+    }
+    return const [];
+  }
+
   Widget? _camelCandidates(BuildContext context, int token, String? raw) {
     if (raw == null) return null;
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return null;
-    }
-    if (decoded is! List) return null;
-    final candidates = decoded.whereType<Map<String, dynamic>>().toList();
+    final candidates = _decoded.putIfAbsent(raw, () => _decodeReadings(raw)).toList();
     if (candidates.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21);
     final canRank = candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
@@ -462,6 +469,10 @@ class _WordDetailsState extends State<_WordDetails> {
     final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
     if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
     final source = _pack.layer('text')!.value(token);
+    final first = candidates.first['diac'];
+    final preview = first is String && first != source && sameArabicLetters(source, first)
+        ? first
+        : null;
     const previewCount = 6;
     Widget reading(Map<String, dynamic> candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
@@ -511,12 +522,28 @@ class _WordDetailsState extends State<_WordDetails> {
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text(tr('CAMeL Morph readings')),
-      subtitle: Text(
-        tr(
-          canRank && _classical
-              ? 'Classical spelling and case cues with modern context scores'
-              : 'Ranked in context by a model trained on modern Arabic',
-        ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (preview != null)
+            Wrap(
+              spacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(preview, textDirection: TextDirection.rtl, style: style),
+                if (_shelf.showTransliteration)
+                  if (transliterate(preview, _pack.info.language) case final latin?)
+                    Text(latin, textDirection: TextDirection.ltr),
+              ],
+            ),
+          Text(
+            tr(
+              canRank && _classical
+                  ? 'Classical spelling and case cues with modern context scores'
+                  : 'Ranked in context by a model trained on modern Arabic',
+            ),
+          ),
+        ],
       ),
       children: [
         if (canRank)
@@ -526,12 +553,16 @@ class _WordDetailsState extends State<_WordDetails> {
             value: _classical,
             onChanged: (value) => setState(() => _classical = value),
           ),
-        for (final candidate in candidates.take(previewCount)) reading(candidate),
+        for (final candidate in candidates.take(previewCount))
+          Builder(builder: (_) => reading(candidate)),
         if (candidates.length > previewCount)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: Text(tr('More readings')),
-            children: [for (final candidate in candidates.skip(previewCount)) reading(candidate)],
+            children: [
+              for (final candidate in candidates.skip(previewCount))
+                Builder(builder: (_) => reading(candidate)),
+            ],
           ),
       ],
     );
