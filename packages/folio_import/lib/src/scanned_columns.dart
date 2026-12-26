@@ -36,8 +36,14 @@ ImportResult importColumns(
     for (final page in pages) {
       page.parts = [
         for (final p in page.parts)
-          (side: p.side, rows: legibleRows(p.rows, legible), notes: p.notes),
+          (side: p.side, rows: legibleRows(p.rows, legible), notes: p.notes, across: p.across),
       ];
+    }
+  }
+  final distances = [for (final p in pages) ...p.distances]..sort();
+  if (distances.length > 20) {
+    for (final p in pages) {
+      p.findLetters(distances[distances.length ~/ 2]);
     }
   }
   final places = _places([for (final p in pages) p.numbers], volumes.length);
@@ -58,6 +64,7 @@ ImportResult importColumns(
 
   for (final (i, page) in pages.indexed) {
     int? marked;
+    var letter = 0, isAlone = false;
     for (final (p, part) in page.parts.indexed) {
       if (part.notes) {
         final notes = <StringBuffer>[];
@@ -82,10 +89,24 @@ ImportResult importColumns(
               legible != null &&
               page.isDouble &&
               page.parts.every((o) => o.side == part.side || o.rows.isEmpty);
-          for (final side in only && marked == null ? [0, 1] : [part.side]) {
-            marks.add((at: text.length, n: '${volume[i]}.${numbers[i]! + side}'));
+          isAlone = only;
+          final column = numbers[i]! + part.side;
+          if (only && marked == null) {
+            marks.add((at: text.length, n: '|${volume[i]}.${numbers[i]! + 1 - part.side}'));
           }
+          marks.add((at: text.length, n: '${volume[i]}.$column'));
           marked = part.side;
+          letter = 0;
+        }
+        final now = part.across ? letter : page.partAt(row.y);
+        if (now > letter && volume[i] != null && page.isDouble) {
+          letter = now;
+          for (final (sign, side) in [if (isAlone) ('|', 1 - part.side), ('', part.side)]) {
+            marks.add((
+              at: text.length,
+              n: '$sign${volume[i]}.${numbers[i]! + side}${'ABCD'[letter]}',
+            ));
+          }
         }
         isNew = false;
         text.write(row.text);
@@ -116,7 +137,14 @@ ImportResult importColumns(
     for (final (i, m) in marks.indexed) {
       final token = max(at[i], first);
       pack.annotations.add(
-        Annotation('milestone', token, token, {'unit': legible == null ? 'PL' : 'PG', 'n': m.n}),
+        Annotation('milestone', token, token, {
+          'unit': legible == null
+              ? 'PL'
+              : m.n.startsWith('|')
+              ? besideUnit
+              : 'PG',
+          'n': m.n.replaceFirst('|', ''),
+        }),
       );
     }
   }
@@ -418,7 +446,7 @@ final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}'
 typedef _Word = ({String text, int left, int top, int right, int bottom});
 
 /// A line of a column, and whether it begins a paragraph.
-typedef ScannedRow = ({String text, bool starts});
+typedef ScannedRow = ({String text, bool starts, double y});
 
 final _object = RegExp(r'<OBJECT [^>]*?width="(\d+)" height="(\d+)"');
 final _piece = RegExp(
@@ -449,6 +477,15 @@ Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) 
     yield (width: int.parse(m[1]!), height: int.parse(m[2]!), lines: lines);
   }
 }
+
+/// The words of each page of a scan, as an import of its text has them.
+List<List<String>> pageWords(String xml) => [
+  for (final p in _pages(xml))
+    [
+      for (final l in p.lines)
+        for (final m in wordPattern.allMatches(l.map((w) => w.text).join(' '))) m[0]!,
+    ],
+];
 
 String _plain(String text) => !text.contains('&')
     ? text
@@ -487,16 +524,22 @@ class _Page {
       if (below.isNotEmpty) body.add(below);
     }
     if (gutter == null) {
-      parts = [(side: 0, rows: _rows(body), notes: false)];
+      parts = [(side: 0, rows: _rows(body), notes: false, across: true)];
       return;
     }
     isDouble = true;
+    _signs = [
+      for (final l in body)
+        for (final w in l)
+          if (gutter.near(w)) w,
+    ];
+    _first = body.map(_centre).reduce(min);
     bool isLeft(_Word w) => (w.left + w.right) / 2 < gutter.at(w.top);
     final zones = _zones(body, gutter);
     parts = [
       for (final (i, z) in zones.indexed)
         if (z.across)
-          (side: 0, rows: _rows(z.lines), notes: i > 0 && i == zones.length - 1)
+          (side: 0, rows: _rows(z.lines), notes: i > 0 && i == zones.length - 1, across: true)
         else
           for (final side in [0, 1])
             (
@@ -509,9 +552,85 @@ class _Page {
                   ],
               ]),
               notes: false,
+              across: false,
             ),
     ];
   }
+
+  /// What stands between the columns, and the height of the first line.
+  List<_Word> _signs = const [];
+  double _first = 0;
+
+  /// Where the parts B, C and D of the columns begin. Migne has the letters A to D between the columns, at
+  /// the same distance on all pages, except where a heading comes between them.
+  List<double> letters = const [];
+
+  /// The distances between letters that were surely read, as part of the width of the page.
+  Iterable<double> get distances sync* {
+    final read = <int, double>{};
+    for (final w in _signs) {
+      if (_letters[w.text] case final k?) read.putIfAbsent(k, () => (w.top + w.bottom) / 2);
+    }
+    for (var k = 0; k < 3; k++) {
+      if ((read[k], read[k + 1]) case (final a?, final b?) when b > a) yield (b - a) / width;
+    }
+  }
+
+  /// Finds the [letters], which have [distance] between them. The program that read the scan has missed
+  /// some of them or taken them for others; their places follow from the rest.
+  void findLetters(double distance) {
+    final step = distance * width;
+    final read = [
+      for (final w in _signs)
+        if (_letters[w.text] ?? _likeLetters[w.text] case final k?)
+          (letter: k, y: (w.top + w.bottom) / 2, sure: _letters.containsKey(w.text)),
+    ];
+    if (!read.any((r) => r.sure)) return;
+    // How well [to] fits, if the letter stands [steps] below [from].
+    double fit(double from, double to, int steps) {
+      final r = (to - from) / (steps * step) - 1;
+      return r < -.3 || r > .8 ? double.negativeInfinity : (r < 0 ? 8 * r : -4 * r);
+    }
+
+    // The A stands beside the first line, or below a heading.
+    var best = (score: 0.0, at: <int, double>{});
+    void choose(int k, double score, Map<int, double> at) {
+      if (k > 3) {
+        if (score > best.score) best = (score: score, at: at);
+        return;
+      }
+      choose(k + 1, score, at);
+      final last = at.keys.lastOrNull;
+      for (final r in read) {
+        if (r.letter != k) continue;
+        final fits = last == null
+            ? k == 0
+                  ? r.y < _first + step * .5
+                        ? 0.0
+                        : double.negativeInfinity
+                  : fit(_first, r.y, k)
+            : fit(at[last]!, r.y, k - last);
+        if (!r.sure && fits < -.6) continue;
+        if (fits.isFinite) choose(k + 1, score + fits + (r.sure ? 3 : 1), {...at, k: r.y});
+      }
+    }
+
+    choose(0, 0, const {});
+    if (best.at.isEmpty) return;
+    final at = {0: best.at[0] ?? _first, ...best.at};
+    for (var k = 1; k < 4; k++) {
+      if (at[k] != null) continue;
+      final next = [
+        for (var n = k + 1; n < 4; n++)
+          if (at[n] != null) n,
+      ].firstOrNull;
+      at[k] = at[k - 1]! + (next == null ? step : (at[next]! - at[k - 1]!) / (next - k + 1));
+    }
+    letters = [for (var k = 1; k < 4; k++) at[k]!];
+  }
+
+  /// The part of the column at the height [y]: 0 for A.
+  int partAt(double y) => letters.where((l) => l < y + letter * .55).length;
 
   /// Divides [lines] from top to bottom where a heading or notes run across both
   /// columns: what stands above in either column comes before what stands below.
@@ -594,7 +713,7 @@ class _Page {
 
   /// What is read one after another. The [side] is 0 for the left column and what
   /// runs across both, 1 for the right. The [notes] stand below the text.
-  List<({int side, List<ScannedRow> rows, bool notes})> parts = const [];
+  List<({int side, List<ScannedRow> rows, bool notes, bool across})> parts = const [];
 
   /// The empty strip between two columns, which may lean. Null if there is none.
   _Gutter? _gutter(List<_Word> words) {
@@ -716,7 +835,7 @@ class _Page {
       for (final r in rows)
         if (r.length > 3) r,
     ];
-    if (full.isEmpty) return [for (final r in rows) (text: _text(r), starts: true)];
+    if (full.isEmpty) return [for (final r in rows) (text: _text(r), starts: true, y: _centre(r))];
     final left = _middle([for (final r in full) r.first.left]);
     final right = _middle([for (final r in full) r.last.right]);
     final slack = letter * 1.2;
@@ -732,7 +851,11 @@ class _Page {
         left,
       ]);
       final indent = r.first.left - near;
-      out.add((text: _text(r), starts: ended && i > 0 || indent > letter * .55 && i >= 0));
+      out.add((
+        text: _text(r),
+        starts: ended && i > 0 || indent > letter * .55 && i >= 0,
+        y: _centre(r),
+      ));
       ended = r.last.right < right - (right - left) * .12;
     }
     return out;
@@ -744,6 +867,16 @@ class _Page {
   static String _text(List<_Word> row) => row.map((w) => w.text).join(' ');
 }
 
+/// The letters between the columns, also as a program that knew only Greek has read them.
+const _letters = {'A': 0, 'B': 1, 'C': 2, 'D': 3, 'Α': 0, 'Β': 1};
+
+/// What a letter was taken for.
+const _likeLetters = {
+  '8': 1, 'E': 1, 'R': 1, 'b': 1, 'Ε': 1, 'P': 1, 'Ρ': 1, //
+  'c': 2, '(': 2, 'G': 2, '©': 2, '6': 2, 'e': 2, '€': 2, 'ς': 2, 'σ': 2, 'σ,': 2, '(,': 2, '0': 2,
+  'O': 3, 'o': 3, 'Ο': 3, 'Ὁ': 3, 'Ὀ': 3, 'Ὦ': 3, 'n': 3, 'p': 3, 'd': 3, 'D.': 3, 'ὁ': 3,
+};
+
 class _Gutter {
   _Gutter(this._x, this._lean, this._letter);
 
@@ -751,6 +884,12 @@ class _Gutter {
   final int _letter;
 
   double at(num y) => _x + _lean * y;
+
+  /// Whether [w] may be one of the letters beside the columns.
+  bool near(_Word w) =>
+      w.text.length < 3 &&
+      w.right - w.left < _letter * 1.8 &&
+      ((w.left + w.right) / 2 - at(w.top)).abs() < _letter * 1.8;
 
   /// Whether [w] is a letter or a stain between the columns.
   bool between(_Word w) =>

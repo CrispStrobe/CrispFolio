@@ -35,6 +35,7 @@ export 'src/query.dart';
 export 'src/paradigm.dart';
 export 'src/parallels.dart';
 export 'src/phrases.dart';
+export 'src/places.dart';
 export 'src/proofread.dart';
 export 'src/quote.dart';
 export 'src/quran.dart';

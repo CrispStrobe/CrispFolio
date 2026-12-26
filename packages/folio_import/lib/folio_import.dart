@@ -25,6 +25,7 @@ export 'src/fragments.dart';
 export 'src/iiif.dart';
 export 'src/inscriptions.dart';
 export 'src/islamicate.dart';
+export 'src/leaves.dart';
 export 'src/lector.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;

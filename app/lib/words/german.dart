@@ -621,6 +621,7 @@ const german = {
   'Show in this text': 'In diesem Text zeigen',
   'No citations found between this text and the other texts in your library.': 'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Verweise gefunden.',
   'Edition text': 'Editionstext',
+  'Columns and leaves': 'Spalten und Blätter',
   'Diplomatic text: {0}': 'Diplomatischer Text: {0}',
   'Edition text: {0}': 'Editionstext: {0}',
   'Diplomatic → Edition': 'Diplomatisch → Edition',
