@@ -1345,6 +1345,7 @@ class Shelf extends ChangeNotifier
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
     if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
     final model = markModelFor(this, info.language);
+    final helper = helperOf(this, model, info.language);
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null
@@ -1352,6 +1353,7 @@ class Shelf extends ChangeNotifier
               this,
               model,
               Pack.open(text),
+              helper: helper,
               onProgress: (done) {
                 cancel.throwIfCancelled();
                 adding[(id, AidKind.points)] = done;

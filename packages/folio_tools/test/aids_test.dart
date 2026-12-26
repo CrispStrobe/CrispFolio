@@ -70,8 +70,10 @@ void main() {
     // The model for modern Hebrew makes the Bible worse.
     const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];
     expect(ids(_info('hbo'), AidKind.points), ['wlc', ...older]);
-    expect(ids(_info('he'), AidKind.points), ['mishnah', ...older, 'marks-hebrew']);
-    expect(ids(_info('arc'), AidKind.points), ['sefaria.yerushalmi.shabbat', ...older]);
+    // The Bible is not what the model for rabbinic Hebrew is for.
+    final rabbinic = [...older]..insert(1, 'marks-rabbinic-hebrew');
+    expect(ids(_info('he'), AidKind.points), ['mishnah', ...rabbinic, 'marks-hebrew']);
+    expect(ids(_info('arc'), AidKind.points), ['sefaria.yerushalmi.shabbat', ...rabbinic]);
     expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);

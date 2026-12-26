@@ -251,12 +251,13 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
 ./folio get marks-older-hebrew-rules   # Crisp Diacritics, for older Hebrew: rules, no model
+./folio get marks-rabbinic-hebrew      # our own, for the Talmud and rabbinic Hebrew
 ./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 
-If several for Hebrew are installed, the rules come first, then the model for older Hebrew. For a
-modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
+If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
+for these reads the words that it is sure of in their place: install both. For a modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
 helps with all rabbinic Hebrew.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of

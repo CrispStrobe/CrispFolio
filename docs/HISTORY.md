@@ -262,6 +262,12 @@ Completed plan items and lanes, newest first.
   longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
   now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
   or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
+- **FD-22, model and rules together**: `folio get marks-rabbinic-hebrew` (12 MB, CC BY 4.0), our own,
+  trained on the Bible, the Mishnah, Rashi and the Jerusalem Talmud. Beside the rules it reads the words
+  that it is sure of. Two tractates of the Jerusalem Talmud (60,504 words) gain 75.8 → 79.3 % of the words,
+  Rashi 82.9 → 84.0 %, six tractates of the Mishnah 86.4 → 86.9 %. A text that was marked by the rules alone can be marked again.
+- **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
+  In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a
   passage for each verse, which the app shows beside the Bible. It is pointed, so others learn from it.
   On its Genesis and Leviticus (57,873 words) the other three books give 82.2 → 84.7 % of the words
