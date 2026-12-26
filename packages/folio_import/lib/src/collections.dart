@@ -13,6 +13,7 @@ import 'fragments.dart';
 import 'greek_edition.dart';
 import 'gutenberg.dart';
 import 'hadith.dart';
+import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
@@ -424,6 +425,11 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   }
   return importBenYehuda(utf8.decode(bytes), info);
 }
+
+const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+
+Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
+    importHqEtext(info, work.place, fetch, _hqRevision);
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -1362,6 +1368,28 @@ final List<Collection> collections = [
       'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'hq-arabic',
+    title: 'Edited Arabic e-texts',
+    about:
+        'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
+    source: 'https://doi.org/10.5878/7rbh-gy93',
+    notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'hq-hebrew',
+    title: 'Medieval Hebrew and Aramaic e-texts',
+    about: 'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.'],
+    build: _hqEdition,
   ),
   Collection(
     id: 'hadith',
