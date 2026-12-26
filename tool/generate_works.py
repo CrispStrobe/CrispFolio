@@ -147,6 +147,34 @@ FURTHER = {
 }
 
 
+# The collections of fragments: some have the name of the editor in two forms, no number of the
+# volume, or `GRACORUM`.
+FRAGMENTS = {
+    'comicorumatticorum-1': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 1', 'Antiquae Comoediae Fragmenta, 1880'),
+    'comicorumatticorum-2': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 2', 'Novae Comoediae Fragmenta, 1884'),
+    'comicorumatticorum-3': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 3', '1888'),
+    'fragmentevorsokratiker-1': ('Hermann Diels', 'Die Fragmente der Vorsokratiker, vol. 1', '1912'),
+    'fragmentevorsokratiker-2': ('Hermann Diels', 'Die Fragmente der Vorsokratiker, vol. 2', '1912'),
+    'kinkel-epicorum': ('Gottfried Kinkel', 'Epicorum Graecorum Fragmenta', '1877'),
+    'meineke-fcg1': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 1', '1839'),
+    'meineke-fcg2': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 2', '1839'),
+    'meineke-fcg3': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 3', '1840'),
+    'meineke-fcg4': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 4', '1841'),
+    'nauck-tragicorvm-graecorvm-fragmenta': ('August Nauck', 'Tragicorum Graecorum Fragmenta', '1889'),
+    'poetae-lyrici-graeci-1-pindari-carmina': ('Pindar', 'Carmina', 'Poetae Lyrici Graeci 1, ed. Otto Schroeder, 1923'),
+    'poetae-lyrici-graeci-3': ('Theodor Bergk', 'Poetae Lyrici Graeci, vol. 3', '1882'),
+    'poetaelyrici-2': ('Theodor Bergk', 'Poetae Lyrici Graeci, vol. 2', '1882'),
+    'romanorumreliquiae-1': ('Hermann Peter', 'Historicorum Romanorum Reliquiae, vol. 1', '1914'),
+    'romanorumreliquiae-2': ('Hermann Peter', 'Historicorum Romanorum Reliquiae, vol. 2', '1906'),
+    'stoicorumveterum-1': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 1', '1964'),
+    'stoicorumveterum-2': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 2', '1964'),
+    'stoicorumveterum-3': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 3', '1964'),
+    'the-fragments-of-sophocles-1': ('Sophocles', 'Fragments, vol. 1', 'ed. A. C. Pearson, 1917'),
+    'the-fragments-of-sophocles-2': ('Sophocles', 'Fragments, vol. 2', 'ed. A. C. Pearson, 1917'),
+    'the-fragments-of-sophocles-3': ('Sophocles', 'Fragments, vol. 3', 'ed. A. C. Pearson, 1917'),
+}
+
+
 def editions():
     yield from cts('OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21')
     for repo, (commit, language) in FURTHER.items():
@@ -165,8 +193,9 @@ def editions():
             date = find(r'<sourceDesc\b.*?<date\b[^>]*>(.*?)</date>', head)
             name = os.path.basename(f)[:-4]
             lang = 'la' if 'romanorum' in name else language
-            yield row(f'ogl.{slug(name)}', lang, os.path.getsize(f), author, short('; '.join(own) or series, 150),
-                      ', '.join(p for p in (series if own else '', date) if p),
+            author, title, edition = FRAGMENTS.get(slug(name), (
+                author, short('; '.join(own) or series, 150), ', '.join(p for p in (series if own else '', date) if p)))
+            yield row(f'ogl.{slug(name)}', lang, os.path.getsize(f), author, title, edition,
                       f'OpenGreekAndLatin/{repo}/{commit}/{os.path.relpath(f, SRC + repo)}')
     yield row('marmor-parium', 'grc', os.path.getsize(SRC + 'DigitalMarmorParium/EpiDoc_versions/dmp_ig_12_5_444.xml'),
               '', 'Marmor Parium', 'IG XII 5, 444, after F. Hiller von Gaertringen',

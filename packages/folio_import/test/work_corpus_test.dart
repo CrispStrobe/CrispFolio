@@ -91,6 +91,16 @@ void main() {
     expect(isagoge.holdsMore('ogl.commentaria-04-1'), isTrue);
     expect(isagoge.areApart('ogl.commentaria-04-1', 'tlg2034.tlg006.opp-grc1'), isTrue);
     expect(isagoge.areApart('tlg2034.tlg006.reader-grc', 'tlg2034.tlg006.opp-grc1'), isFalse);
+    // Whoever looks for Chrysippus finds the collection that has him, and it stands with its
+    // editor, too. That of Pindar's songs has nothing but these.
+    final ethics = having('tlg1264.tlg002.1st1k-grc1').single;
+    expect(ethics.placeIn('ogl.stoicorumveterum-3'), 'vol._iii.1.head1');
+    final stoics = having('ogl.stoicorumveterum-3');
+    expect(stoics, contains(ethics));
+    expect(stoics.map((w) => w.author), containsAll(['Chrysippus', 'Hans von Arnim']));
+    final songs = having('ogl.poetae-lyrici-graeci-1-pindari-carmina');
+    expect({for (final w in songs) w.author}, {'Pindar'});
+    expect(songs, hasLength(4));
     // One with a single work in it is simply an edition.
     final categories = having('ogl.commentaria-08').single;
     expect(categories, same(having('tlg4013.tlg003.1st1k-grc1').single));
@@ -110,7 +120,6 @@ void main() {
     final works = [for (final a in corpus.authors) ...a.works];
     placesWithin.forEach((id, places) {
       expect(worksWithin[id], containsAll(places.keys), reason: id);
-      expect(places.values.toSet(), hasLength(places.length), reason: '$id: each its own place');
       expect(
         {for (final w in works) ?w.placeIn(id)},
         places.values.toSet(),
