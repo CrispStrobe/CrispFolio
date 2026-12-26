@@ -26,6 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select web builds
+        id: web
+        if: github.event_name == 'pull_request'
+        run: python3 tool/ci_web.py >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -84,11 +90,11 @@ jobs:
         working-directory: app
         run: flutter test
       - name: App, web build (as for Apple's App Store)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
         working-directory: app
         run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
       - name: App, web build
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.web.outputs.builds != 'none' }}
         working-directory: app
         run: ../tool/build_web.sh
 
