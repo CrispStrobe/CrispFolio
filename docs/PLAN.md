@@ -40,7 +40,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    and `public-domain` collections use the audited files in
    `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
    Full Migne coverage is now in the catalogue: `patrologia-latina-migne`
-   (all 221 volumes, public-domain Internet Archive OCR) and
+   (all 221 volumes, public-domain Internet Archive OCR with misread words corrected) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
    where available and public-domain OCR for the rest). Vetera Novis adds
    `vetera-novis` (238 complete PD/CC0/CC-BY works, mirrored to HF) and
@@ -205,8 +205,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         Dionysius TEI variants share the Greek works. Run `python tool/mirror_medieval_latin.py
         --output <dataset>` before rebuilding the HF catalogue. The publication workflow
         verifies provenance and hashes and adds the Latin files after merge.
-      - **MED-15/16**: retain the raw OCR, record reversible corrections and verify internal
-        divisions of Albert's volumes against the scans before promoting sections to works.
+      - **MED-15/16** in progress. [Albert XIII](MED_ALBERT.md) has a separate reading with
+        nine outline entries and seven reversible heading corrections. Verify the other
+        volumes against scans and resolve attribution before promoting sections to works.
       - **Still open:**
         - **MED-05/06**: expand bulk rights-cleared witness acquisition outside Git from the
           [acquisition inventory](MEDIEVAL_ACQUISITION.md), recording licence and stable address for

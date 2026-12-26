@@ -74,18 +74,12 @@ class _LibraryPageState extends State<LibraryPage> {
       for (final e in catalogue)
         if (!shelf.has(e.info().id) &&
             (!storeBuild || e.info().licence.storeSafe) &&
-            {
-              shelf.activeLanguage,
-              'de',
-              'en',
-              ...shelf.readers,
-            }.contains(explainsIn(e.info())) &&
+            {shelf.activeLanguage, 'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())) &&
             _matches(e.info(), q))
           e,
     ];
     void openFiles() =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
     return PageFrame(
       title: 'CrispFolio',
       actions: [
@@ -187,8 +181,7 @@ class _LibraryPageState extends State<LibraryPage> {
         for (final group in groupByAuthorAndWork(texts, (i) => i.info)) ...[
           if (group.author.isNotEmpty) SectionTitle(group.author),
           for (final work in group.works) ...[
-            if (work.variants.length > 1)
-              SectionTitle('${work.title} (${work.variants.length})'),
+            if (work.variants.length > 1) SectionTitle('${work.title} (${work.variants.length})'),
             for (final language in work.languages((item) => item.info))
               for (final source in language.sources) ...[
                 if (work.variants.length > 1)
@@ -212,11 +205,7 @@ class _LibraryPageState extends State<LibraryPage> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.person_search_outlined),
             title: Text(tr('Browse by author and work')),
-            subtitle: Text(
-              tr(
-                'Editions and translations grouped by author, work, and language',
-              ),
-            ),
+            subtitle: Text(tr('Editions and translations grouped by author, work, and language')),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               final route = MaterialPageRoute<void>(
@@ -272,9 +261,7 @@ class _TextTile extends StatelessWidget {
                       item.incipit,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      textDirection: info.rightToLeft
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
+                      textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                       style: readingStyle(context, info.language, 25),
                     ),
                     Text(info.shownTitle, style: theme.textTheme.titleMedium),
@@ -282,9 +269,7 @@ class _TextTile extends StatelessWidget {
                       Text(describe(info), style: theme.textTheme.bodySmall),
                     if (place != null)
                       Text(
-                        tr('Continue at {0}', [
-                          shownRef(place, info.references),
-                        ]),
+                        tr('Continue at {0}', [shownRef(place, info.references)]),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.primary,
                         ),
@@ -345,9 +330,7 @@ class _TextMenu extends StatelessWidget {
         tr('Finding the dictionary forms of {0}', [info.shownTitle]),
         shelf.findLemmas(info.id),
       );
-      notices.say(
-        tr('{0} can now be searched by dictionary form', [info.shownTitle]),
-      );
+      notices.say(tr('{0} can now be searched by dictionary form', [info.shownTitle]));
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -361,10 +344,7 @@ class _TextMenu extends StatelessWidget {
         shelf.correct(info.id),
       );
       notices.say(
-        tr(
-          '{0} words corrected. The corrected text stands beside the old one.',
-          [grouped(words)],
-        ),
+        tr('{0} words corrected. The corrected text stands beside the old one.', [grouped(words)]),
       );
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
@@ -381,19 +361,13 @@ class _TextMenu extends StatelessWidget {
         child: Text(tr('Source and licence')),
       ),
       if (item != null && ShelfScope.of(context).canFindLemmas(item!))
-        PopupMenuItem(
-          value: () => _findLemmas(context),
-          child: Text(tr('Find dictionary forms')),
-        ),
+        PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
       if (item != null && ShelfScope.of(context).canCorrect(item!))
-        PopupMenuItem(
-          value: () => _correct(context),
-          child: Text(tr('Correct misread words')),
-        ),
+        PopupMenuItem(value: () => _correct(context), child: Text(tr('Correct misread words'))),
       if (item != null)
         PopupMenuItem(
-          value: () => Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
+          value: () =>
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
           child: Text(tr('Save as a file…')),
         ),
       PopupMenuItem(value: () => _remove(context), child: Text(tr('Remove'))),
@@ -411,19 +385,11 @@ class _TextMenu extends StatelessWidget {
         content: Text(
           offered
               ? tr('You can download it again at any time.')
-              : tr(
-                  'It was made from your own file. To get it back you need that file.',
-                ),
+              : tr('It was made from your own file. To get it back you need that file.'),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(tr('Keep')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(tr('Remove')),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Keep'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
         ],
       ),
     );

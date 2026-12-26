@@ -119,8 +119,7 @@ class Collection {
 
   /// Whether a web page can download its texts, from their server or as packs.
   bool get inBrowsers => !closedToBrowsers || alsoMade;
-  final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch)
-  _build;
+  final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch) _build;
 
   CatalogueEntry entry(Work work) => work.place.startsWith('pack:')
       ? CatalogueEntry.made(
@@ -135,11 +134,7 @@ class Collection {
         )
       : _entry(work);
 
-  PackInfo _info(
-    Work work, {
-    required String source,
-    required List<String> notes,
-  }) => PackInfo(
+  PackInfo _info(Work work, {required String source, required List<String> notes}) => PackInfo(
     id: work.id,
     title: work.title,
     author: work.author,
@@ -174,9 +169,7 @@ class Collection {
 
 /// The texts of a collection.
 Future<List<Work>> worksOf(Collection collection) async => [
-  for (final row in const LineSplitter().convert(
-    await index.rowsOf(collection.id),
-  ))
+  for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
 
@@ -237,8 +230,7 @@ Future<Map<String, Collection>> collectionsOf(Iterable<PackInfo> infos) async {
 }
 
 /// The named [Collection] that [info] belongs to, or null for standalone texts.
-Future<Collection?> collectionOf(PackInfo info) async =>
-    (await collectionsOf([info]))[info.id];
+Future<Collection?> collectionOf(PackInfo info) async => (await collectionsOf([info]))[info.id];
 
 /// What there is to download of a [work] that a dictionary for words of [language]
 /// cites, `tlg0012.tlg001`: editions in this language first, then translations.
@@ -279,9 +271,7 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
       if (w.isNotEmpty) ' $w',
   ];
   return works.where((w) {
-    final all = plain(
-      '${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}',
-    );
+    final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
     return words.every(all.contains);
   });
 }
@@ -290,8 +280,7 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
 /// `tlg0059.tlg030.perseus-grc2` at `data/tlg0059/tlg030/`.
 Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
     (info, work, fetch) async {
-      final file = work.id.replaceAll('1st1k', '1st1K'),
-          parts = file.split('.');
+      final file = work.id.replaceAll('1st1k', '1st1K'), parts = file.split('.');
       final path = work.place.isNotEmpty
           ? work.place
           : '$repository/data/${parts[0]}/${parts[1]}/$file.xml';
@@ -317,8 +306,7 @@ int _number(String s) => int.parse(RegExp(r'^\d+').stringMatch(s)!);
 const _perseus =
     'Perseus Digital Library, Tufts University, with funding from the National Endowment for the '
     'Humanities and others, CC BY-SA 4.0';
-const _opened =
-    'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
+const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
 /// A file of our own mirror, at a fixed commit: its folders have been rearranged since, and texts that
@@ -330,28 +318,25 @@ const _correctedNote =
 
 /// Finished packs of scans whose misread words `folio_tools/tool/corrected.dart` corrected.
 const _correctedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de6724fb9730d24dc134b2718cf179d67b0671bd/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
 );
 
-Future<ImportResult> _veteraNovis(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async => importVeteraNovis(
-  await fetch(
-    work.id.endsWith('.la')
-        ? Uri.https(
-            'huggingface.co',
-            '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-          )
-        : _mirrored(work.place),
-  ),
-  info,
-);
+Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
+    importVeteraNovis(
+      await fetch(
+        work.id.endsWith('.la')
+            ? Uri.https(
+                'huggingface.co',
+                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+              )
+            : _mirrored(work.place),
+      ),
+      info,
+    );
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
@@ -360,23 +345,14 @@ Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
 
-Future<ImportResult> _idealismEdition(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async => importPaged(await fetch(_catalog(work.place)), info);
+Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async =>
+    importPaged(await fetch(_catalog(work.place)), info);
 
-Future<ImportResult> _greekEdition(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async => importGreekEdition(await fetch(_catalog(work.place)), info);
+Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
+    importGreekEdition(await fetch(_catalog(work.place)), info);
 
-Future<ImportResult> _sefariaWork(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async => importSefaria(await fetch(_catalog(work.place)), info);
+Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
     importByzantine(await fetch(_catalog(work.place)), info);
@@ -393,11 +369,8 @@ Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async =>
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
     importPlato(await fetch(_catalog(work.place)), info);
 
-Future<ImportResult> _philosophy(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async => work.place.contains('/project-gutenberg/')
+Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =>
+    work.place.contains('/project-gutenberg/')
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
@@ -408,16 +381,10 @@ Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
   final pages = [for (final v in versions.split('|')) v.split('=')];
   final texts = await fetch.all([
     for (final p in pages)
-      Uri.https('la.wikisource.org', '/w/index.php', {
-        'oldid': p.first,
-        'action': 'raw',
-      }),
+      Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
   ]);
   return importMigne(
-    [
-      for (final (i, p) in pages.indexed)
-        (part: p.elementAtOrNull(1), text: texts[i]),
-    ],
+    [for (final (i, p) in pages.indexed) (part: p.elementAtOrNull(1), text: texts[i])],
     info,
     division: division,
     // The edition may be in two volumes: `Migne, Patrologia Latina 36–37`.
@@ -425,11 +392,7 @@ Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
   );
 }
 
-Future<ImportResult> _migneVolume(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async {
+Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
   final place = work.place;
   if (place.startsWith('gh:')) {
     final parts = place.split(':');
@@ -446,31 +409,19 @@ Future<ImportResult> _migneVolume(
   }
   final identifier = place.startsWith('ia:') ? place.substring(3) : place;
   return importOcr(
-    await fetch(
-      Uri.parse(
-        'https://archive.org/download/$identifier/${identifier}_djvu.txt',
-      ),
-    ),
+    await fetch(Uri.parse('https://archive.org/download/$identifier/${identifier}_djvu.txt')),
     info,
   );
 }
 
-Future<ImportResult> _papyrusVolume(
-  PackInfo info,
-  Work work,
-  Loader fetch,
-) async {
+Future<ImportResult> _papyrusVolume(PackInfo info, Work work, Loader fetch) async {
   final [corpus, volumes, files] = work.place.split('/');
   final listed = _numbers(files).toList();
   final sources = await fetch.all([
     for (final n in listed)
-      raw(
-        '$_papyri/$corpus/${_number(n) ~/ 1000}/${n.replaceAll('!', '')}.xml',
-      ),
+      raw('$_papyri/$corpus/${_number(n) ~/ 1000}/${n.replaceAll('!', '')}.xml'),
   ]);
-  final numbers = [
-    for (final s in sources) papyrusNumber(s, volumes: volumes == 'volumes'),
-  ];
+  final numbers = [for (final s in sources) papyrusNumber(s, volumes: volumes == 'volumes')];
   // The index of Heidelberg knows what the documents are, except those with `!`.
   final described = {
     for (final (i, n) in numbers.indexed)
@@ -500,12 +451,9 @@ Future<ImportResult> _papyrusVolume(
 Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
   final files = [
     for (final f in work.place.split('|'))
-      if (f.split('=') case [final name, ...final part])
-        (name: name, part: part.firstOrNull),
+      if (f.split('=') case [final name, ...final part]) (name: name, part: part.firstOrNull),
   ];
-  final texts = await fetch.all([
-    for (final f in files) raw('$base/${f.name}'),
-  ]);
+  final texts = await fetch.all([for (final f in files) raw('$base/${f.name}')]);
   return [for (final (i, f) in files.indexed) (part: f.part, text: texts[i])];
 }
 
@@ -612,9 +560,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-greekLit',
-    build: _cts(
-      'PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9',
-    ),
+    build: _cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
   ),
   Collection(
     id: 'perseus-latin',
@@ -623,23 +569,18 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-latinLit',
-    build: _cts(
-      'PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9',
-    ),
+    build: _cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
   ),
   Collection(
     id: 'first1k',
     title: 'First Thousand Years of Greek',
-    about: 'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers',
+    about:
+        'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers',
     licence: 'CC-BY-SA-4.0',
     credit: 'First Thousand Years of Greek, $_opened',
     source: 'https://github.com/OpenGreekAndLatin/First1KGreek',
-    notes: const [
-      'The text was recognised by a program and corrected, and still has errors.',
-    ],
-    build: _cts(
-      'OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173',
-    ),
+    notes: const ['The text was recognised by a program and corrected, and still has errors.'],
+    build: _cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
   ),
   Collection(
     id: 'glaux',
@@ -648,9 +589,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: 'GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0',
     source: 'https://github.com/alekkeersmaekers/glaux',
-    notes: const [
-      'The analysis was made by a program, unless the edition names a treebank.',
-    ],
+    notes: const ['The analysis was made by a program, unless the edition names a treebank.'],
     build: (info, work, fetch) async => importGlaux(
       await fetch(
         raw(
@@ -694,9 +633,7 @@ final List<Collection> collections = [
     build: (info, work, fetch) async => importCalfa(
       const LineSplitter().convert(
         await fetch.unzipped(
-          Uri.parse(
-            'https://zenodo.org/api/records/19915273/files/PG.zip/content',
-          ),
+          Uri.parse('https://zenodo.org/api/records/19915273/files/PG.zip/content'),
           _range(work.place),
         ),
       ),
@@ -710,12 +647,8 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _opened,
     source: 'https://github.com/OpenGreekAndLatin/csel-dev',
-    notes: const [
-      'The text was recognised by a program and corrected in part.',
-    ],
-    build: _cts(
-      'OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4',
-    ),
+    notes: const ['The text was recognised by a program and corrected in part.'],
+    build: _cts('OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4'),
   ),
   Collection(
     id: 'patrologia-latina',
@@ -725,9 +658,7 @@ final List<Collection> collections = [
     credit: _opened,
     source: 'https://github.com/OpenGreekAndLatin/patrologia_latina-dev',
     notes: const ['The text was recognised by a program and has many errors.'],
-    build: _cts(
-      'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350',
-    ),
+    build: _cts('OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350'),
   ),
   Collection(
     id: 'migne-latin',
@@ -770,7 +701,8 @@ final List<Collection> collections = [
     ],
     closedToBrowsers: true,
     alsoMade: true,
-    madeAt: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -794,7 +726,8 @@ final List<Collection> collections = [
     ],
     closedToBrowsers: true,
     alsoMade: true,
-    madeAt: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -808,11 +741,15 @@ final List<Collection> collections = [
         'J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); '
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
-    notes: const [
-      'Raw OCR of microfilm and library scans: not proofread; page headers and OCR errors remain.',
-      'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
-          'Migne volumes.',
-    ],
+    packs: (
+      at: _correctedPacks,
+      notes: const [
+        _correctedNote,
+        'Page headers stand in the text, and the columns of a page may run into each other.',
+        'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
+            'Migne volumes.',
+      ],
+    ),
     build: _migneVolume,
   ),
   Collection(
@@ -864,22 +801,20 @@ final List<Collection> collections = [
   Collection(
     id: 'editions',
     title: 'Further editions',
-    about: 'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae',
+    about:
+        'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae',
     licence: 'CC-BY-SA-4.0',
     credit: _opened,
     source: 'https://github.com/OpenGreekAndLatin',
     notes: const ['Most were recognised by a program and corrected in part.'],
-    build: _cts(
-      'OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21',
-    ),
+    build: _cts('OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21'),
   ),
   Collection(
     id: 'dfhg',
     title: 'Fragments of the Greek historians',
     about: 'Karl Müller’s collection of lost historians, with his Latin translation',
     licence: 'CC-BY-SA-4.0',
-    credit:
-        'Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0',
+    credit: 'Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0',
     source: 'https://www.dfhg-project.org',
     build: (info, work, fetch) async {
       final [volume, commit, author, ...latin] = work.place.split('/');
@@ -895,8 +830,7 @@ final List<Collection> collections = [
     title: 'LacusCurtius',
     about: 'Greek and Latin texts from Bill Thayer’s site, corrected with care',
     licence: 'LicenseRef-Public-Domain',
-    credit:
-        'LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit',
+    credit: 'LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit',
     source: 'https://penelope.uchicago.edu/Thayer/E/Roman/home.html',
     build: (info, work, fetch) async => importLacusCurtius(
       await _pages(
@@ -916,9 +850,7 @@ final List<Collection> collections = [
     licence: 'LicenseRef-Public-Domain',
     credit: 'The Latin Library, by way of the Classical Language Toolkit',
     source: 'https://www.thelatinlibrary.com',
-    notes: const [
-      'For reading, not for citing: the site does not name its editions.',
-    ],
+    notes: const ['For reading, not for citing: the site does not name its editions.'],
     build: (info, work, fetch) async => importLatinLibrary(
       await _pages(
         'cltk/lat_text_latin_library/76229acaf02efd1964ac32009408a90b6f279758',
@@ -945,13 +877,11 @@ final List<Collection> collections = [
     title: 'I.Sicily',
     about: 'The inscriptions of ancient Sicily in all languages, by place',
     licence: 'CC-BY-4.0',
-    credit:
-        'I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0',
+    credit: 'I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0',
     source: 'https://isicily.org',
     notes: const ['`supplied:yes` finds what the editor restored.'],
     build: (info, work, fetch) async {
-      const base =
-          'ISicily/ISicily/baab6679196e9281716de86af73a26c43d681041/inscriptions';
+      const base = 'ISicily/ISicily/baab6679196e9281716de86af73a26c43d681041/inscriptions';
       final numbers = _numbers(work.place).toList();
       final sources = await fetch.all([
         for (final n in numbers) raw('$base/ISic${n.padLeft(6, '0')}.xml'),
@@ -965,8 +895,7 @@ final List<Collection> collections = [
   Collection(
     id: 'edcs',
     title: 'Latin inscriptions',
-    about:
-        'Half a million inscriptions of the Clauss/Slaby database, by province',
+    about: 'Half a million inscriptions of the Clauss/Slaby database, by province',
     licence: 'CC-BY-4.0',
     credit:
         'Epigraphik-Datenbank Clauss/Slaby, M. Clauss, A. Kolb, W. A. Slaby and B. Woitas; '
@@ -1009,11 +938,9 @@ final List<Collection> collections = [
   Collection(
     id: 'coptic',
     title: 'Coptic Scriptorium',
-    about:
-        'Sahidic and Bohairic texts with lemma, class and syntax of every word',
+    about: 'Sahidic and Bohairic texts with lemma, class and syntax of every word',
     licence: 'CC-BY-4.0',
-    credit:
-        'Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0',
+    credit: 'Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0',
     source: 'https://copticscriptorium.org',
     notes: const [
       'Annotated by hand for some texts and by a program for others.',
@@ -1044,11 +971,7 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: (info, work, fetch) async => importSefaria(
-      await fetch(
-        Uri.parse(
-          'https://storage.googleapis.com/sefaria-export/json/${work.place}',
-        ),
-      ),
+      await fetch(Uri.parse('https://storage.googleapis.com/sefaria-export/json/${work.place}')),
       info,
     ),
   ),
@@ -1073,11 +996,7 @@ final List<Collection> collections = [
       if (work.place == 'scta:bonaventurecommentary') {
         return importScta(
           await fetch(
-            Uri.https(
-              'scta.info',
-              '/api/corpus/v1/texts/bonaventurecommentary',
-              {'format': 'xml'},
-            ),
+            Uri.https('scta.info', '/api/corpus/v1/texts/bonaventurecommentary', {'format': 'xml'}),
           ),
           info,
         );
@@ -1111,17 +1030,14 @@ final List<Collection> collections = [
             'printed; many of them are misread.',
       ],
     ),
-    build: (info, work, fetch) async =>
-        (work.id.startsWith('public-domain.bkv-') ? importBkv : importOcr)(
-          await fetch(_mirrored(work.place)),
-          info,
-        ),
+    build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')
+        ? importBkv
+        : importOcr)(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
     id: 'medieval-ocr',
     title: 'Medieval historical prints',
-    about:
-        'Uncorrected OCR of early editions, sermons and Sentences commentaries',
+    about: 'OCR of early editions, sermons and Sentences commentaries',
     licence: 'LicenseRef-Public-Domain',
     credit: 'Internet Archive and contributing libraries',
     source: 'https://archive.org',
@@ -1195,7 +1111,8 @@ final List<Collection> collections = [
   Collection(
     id: 'byzantine-nt',
     title: 'Byzantine Greek New Testament (unaccented)',
-    about: 'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books',
+    about:
+        'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books',
     licence: 'CC0-1.0',
     credit:
         'Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: '
@@ -1274,7 +1191,8 @@ final List<Collection> collections = [
   Collection(
     id: 'midrash',
     title: 'Midrash (Sefaria)',
-    about: 'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria',
+    about:
+        'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits '
@@ -1289,7 +1207,8 @@ final List<Collection> collections = [
   Collection(
     id: 'minor-tractates',
     title: 'Talmud: Minor Tractates',
-    about: 'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria',
+    about:
+        'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria',
     licence: 'LicenseRef-Public-Domain',
     credit: 'Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org',
     source: 'https://www.sefaria.org',
@@ -1334,11 +1253,7 @@ final List<Collection> collections = [
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async => importScta(
-      await fetch(
-        Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {
-          'format': 'xml',
-        }),
-      ),
+      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
       info,
     ),
   ),

@@ -36,7 +36,17 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(59));
+    expect(works, hasLength(60));
+    expect(works.map((w) => w.place).toSet(), hasLength(59));
+    final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-cgsyeo2ovmac'));
+    PackInfo infoOf(Work w) => collection.entry(w).info();
+    final volume = groupByAuthorAndWork(albert, infoOf).single.works.single;
+    expect(volume.languages(infoOf).single.sources.single.variants, hasLength(2));
+    final revised = collection.entry(albert.singleWhere((w) => w.id.endsWith('-headings')));
+    await expectLater(
+      revised.build((uri, {range}) async => utf8.encode('Different scan')),
+      throwsFormatException,
+    );
     final durand = works.where((w) => w.author == 'Durand of Saint-Pourçain');
     final group = groupByAuthorAndWork(
       durand,
@@ -350,11 +360,11 @@ void main() {
   );
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
-      for (final name in ['bonaventure', 'public-domain'])
+      for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
         for (final w in await worksOf(named(name)))
           if (w.place.startsWith('pack:')) w.id: named(name).entry(w),
     };
-    expect(corrected, hasLength(14));
+    expect(corrected, hasLength(14 + 221));
     for (final MapEntry(key: id, value: entry) in corrected.entries) {
       expect(entry.canBuild, isFalse);
       expect('${entry.made}', matches(RegExp('/resolve/[0-9a-f]{40}/packs/$id.folio.gz\$')));

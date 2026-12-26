@@ -798,10 +798,20 @@ def medieval_ocr():
         for w in json.loads(read(HERE + '/tool/medieval_' + batch + '.json'))['texts']:
             if w['rights_uri'].replace('http:', 'https:').rstrip('/') != 'https://creativecommons.org/publicdomain/mark/1.0':
                 raise ValueError('Uncleared OCR record ' + w['identifier'])
-            yield row('medieval-ocr.' + w['source'], w['language'], w['bytes'], w['author_name'],
+            raw = row('medieval-ocr.' + w['source'], w['language'], w['bytes'], w['author_name'],
                       w['work_title'], str(w['year']) + ' · ' + w['identifier'] + ' · OCR',
                       w['path'], 'LicenseRef-Public-Domain', w['credit'] + ' · ' + w['source_url'],
                       description=w['notes'], source_url=w['source_url'])
+
+            yield raw
+            if w['identifier'] == 'bub_gb_Cgsyeo2oVmAC':
+                reviewed = raw.copy()
+                reviewed[0] += '-headings'
+                reviewed[5] += ' · outline and seven heading corrections'
+                reviewed[13] = ('Only seven heading blocks corrected against the scan. Body remains OCR. '
+                                'Repeated leaves retained. '
+                                'Printed collection attribution only. Individual texts may have other authors.')
+                yield reviewed
 
 
 def vetera_novis_sa():
