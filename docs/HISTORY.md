@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **What is shown can be typed again.** A check of 33 texts of all kinds took references, outline
+  entries and values from each and looked for them. Not found, and now fixed: `Levitikus 1,2` (the
+  name the German app itself shows), `Letter of Jeremiah`, `Bel and the Dragon`, `Psalms of Solomon`
+  and the Theodotion versions in all three languages; headings such as `1, heading`; and values of
+  several words, which are now written `gloss:"to kill"` or `gloss:to_kill`. The search no longer
+  offers layers that it cannot look into (`subject`, `refers`, `frame`, `head`): it found nothing
+  there and did not say why.
 - **Fixed: the search for Strong's numbers below 1000.** `strong:H559` and `strong:G25` (ἀγαπάω)
   found nothing, because the texts write `H0559` and `G0025`. Now the number counts, not how it is
   written: with or without zeros and letter (`strong:3056`), and also as one of several, as in

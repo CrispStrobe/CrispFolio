@@ -79,7 +79,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
     final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
     for (final info in shelf.packs.where(isText)) {
       final pack = await shelf.open(info.id);
-      if (query.layers.any((l) => !pack.searchLayers.contains(l))) {
+      if (query.layers.any((l) => !pack.queryLayers.contains(l))) {
         skipped.add(info.shownTitle);
         continue;
       }

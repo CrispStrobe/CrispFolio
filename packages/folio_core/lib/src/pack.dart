@@ -305,6 +305,13 @@ class Pack {
         n,
   ];
 
+  /// Those of [searchLayers] that a query can look into. Others only say something
+  /// about a word at its place, such as the number of its subject.
+  List<String> get queryLayers => [
+    for (final n in searchLayers)
+      if (layer(n)!.indexed || layer('$n~')?.indexed == true) n,
+  ];
+
   int start(int passage) => _starts[passage];
   int end(int passage) => _starts[passage + 1];
 
@@ -344,6 +351,14 @@ class Pack {
   List<int> resolve(String ref) {
     final found = _resolve(ref);
     if (found.isNotEmpty || info.references == 'bible') return found;
+    if (headingOf(ref) case final part?) {
+      final above = normaliseRef(part, info.references);
+      final heading = RegExp('^${above.isEmpty ? '' : '${RegExp.escape(above)}\\.'}head\\d*\$');
+      return [
+        for (var i = 0; i < refs.length; i++)
+          if (heading.hasMatch(refs[i])) i,
+      ];
+    }
     final numbers = ref.replaceAll(_quarter, '');
     final near = numbers == ref ? found : _resolve(numbers);
     return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;

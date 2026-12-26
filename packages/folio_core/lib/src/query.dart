@@ -21,6 +21,7 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
 /// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
 ///   dictionary said it
+/// * `gloss:"to kill"`, or `gloss:to_kill`: a value of several words
 /// * `text=λόγος`: exact spelling with `=`
 /// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
 ///   `iustitia~1`: and with one wrong letter, as after text recognition
@@ -45,9 +46,9 @@ class Query {
   /// this, such a query would find nothing and look like a real answer.
   void checkLayers(Pack pack) {
     for (final layer in layers) {
-      if (!pack.searchLayers.contains(layer)) {
+      if (!pack.queryLayers.contains(layer)) {
         throw FormatException(
-          '${pack.info.id} has no "$layer". It has: ${pack.searchLayers.join(', ')}',
+          '${pack.info.id} has no "$layer". It has: ${pack.queryLayers.join(', ')}',
         );
       }
     }
@@ -283,10 +284,14 @@ class _Test {
     if (target == null || !target.indexed) return _BoundTest(pack, const []);
     final english = const {'gloss', 'sense', 'domain'}.contains(layer);
     final language = english ? 'en' : pack.info.language;
+    // A blank ends a word of the query, so `_` stands for one.
+    final spaced = {
+      for (final v in values) ...[v, v.replaceAll('_', ' ')],
+    }.toList();
     return _BoundTest(pack, [
       _Matches(
         target,
-        companion == null ? values : [for (final v in values) _fold(_spaced(v), language)],
+        companion == null ? spaced : [for (final v in spaced) _fold(v, language)],
         language,
         exact: companion == null,
         numbers: layer == 'strong' && !exact,
@@ -296,10 +301,6 @@ class _Test {
       ),
     ]);
   }
-
-  /// A blank ends a word of the query, so `_` stands for one.
-  String _spaced(String value) =>
-      layer == 'domain' || layer == 'sense' ? value.replaceAll('_', ' ') : value;
 
   /// Folds around the wildcards, which folding must not touch.
   static String _fold(String value, String language) =>
@@ -467,7 +468,13 @@ class _Parser {
 
   Never _fail(String why) => throw FormatException('$why in query', source);
 
+  static final _quotedValue = RegExp(r'(?<=(?:^|[\s\-&])[a-z]+[:=])"([^"]*)"');
+
   List<_Unit> parse() {
+    final source = this.source.replaceAllMapped(
+      _quotedValue,
+      (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_'),
+    );
     final units = <_Unit>[];
     int? near;
     for (final m in RegExp(r'(-?)(?:"([^"]*)"|(\S+))').allMatches(source)) {

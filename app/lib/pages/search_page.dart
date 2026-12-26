@@ -236,7 +236,7 @@ class _Help extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final layers = pack.searchLayers;
+    final layers = pack.queryLayers;
     final (a, b) = _words();
     final lemma = layers.contains('lemma')
         ? pack.layer('lemma')!.value(pack.start(0)).split(' ').first
