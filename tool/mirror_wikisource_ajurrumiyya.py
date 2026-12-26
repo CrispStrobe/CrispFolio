@@ -29,6 +29,10 @@ def extract(raw, *, last=False, witness=None):
         raise ValueError("unexpected page quality")
     text = NOINCLUDE.sub("", raw)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = text.replace("{{nop}}", "\n")
+    if witness == (2, 604420):
+        text = text.removeprefix("{{بسملة}}")
+    text = re.sub(r"\{\{ع3\|([^{}|]+)\}\}", r"\n\1\n", text)
     # A piped internal link carries its display text; plain link its title.
     text = re.sub(r"\[\[([^][|]+)\|([^][|]+)\]\]", r"\2", text)
     text = re.sub(r"\[\[([^][|:]+)\]\]", r"\1", text)
@@ -41,12 +45,25 @@ def extract(raw, *, last=False, witness=None):
     if last:
         # Colophon in the scan is a distinct, unvocalized printer's note.
         index = text.find(COLOPHON)
+        if index < 0 and witness == (21, 600833) and text.rstrip().endswith("حَدِيدٍ."):
+            # This revision puts the colophon outside the transcluded body.
+            index = len(text)
         if index < 0:
             raise ValueError("expected colophon missing or marked differently")
         text = text[:index].rstrip().rstrip("﴿(").rstrip()
     if any(x in text for x in ("{{", "}}", "[[", "]]", "<", ">", "\0")):
         raise ValueError("unreviewed markup left in text")
     return text, int(quality[0])
+
+
+def check_page(p, page_rows, quality):
+    text = " ".join(t for _, t in page_rows)
+    tokens = WORD.findall(unicodedata.normalize("NFC", text))
+    coverage = stats(page_rows)
+    if (quality != p["quality"] or len(tokens) != p["rendered_words"]
+            or coverage["marked_words"] != p["rendered_marked_words"]
+            or sha(" ".join(tokens).encode()) != p["rendered_tokens_sha256"]):
+        raise ValueError(f"page {p['page']}: review markup against pinned rendered transcription")
 
 
 def acquire(registry, pages):
@@ -67,13 +84,13 @@ def acquire(registry, pages):
         if title != registry["source_page_prefix"] + str(n):
             raise ValueError(f"source title mismatch at page {n}")
         raw = revision["slots"]["main"]["content"]
+        if sha(raw.encode()) != p["sha256"]:
+            raise ValueError(f"wikitext changed at page {n}")
         cleaned, quality = extract(raw, witness=(n, rid), last=n == registry["pages"][-1]["page"])
         page_rows = [(f"{n}.{ref}", text) for ref, text in lines(cleaned.encode())]
         if not page_rows:
             raise ValueError(f"empty page {n}")
-        tokens = WORD.findall(unicodedata.normalize("NFC", " ".join(t for _, t in page_rows)))
-        if quality != p["quality"] or sha(" ".join(tokens).encode()) != p["rendered_tokens_sha256"]:
-            raise ValueError(f"page {n}: review markup against pinned rendered transcription")
+        check_page(p, page_rows, quality)
         rows.extend(page_rows)
         oldid = "https://ar.wikisource.org/w/index.php?oldid=" + str(rid)
         history = "https://ar.wikisource.org/w/index.php?title=" + quote(title) + "&action=history"
@@ -82,15 +99,19 @@ def acquire(registry, pages):
         attribution.append(dict(page=n, title=title, revision_url=oldid, contributors=history,
                                 sha256=sha(raw.encode()), proofread_level=quality,
                                 passages=len(page_rows), coverage=stats(page_rows)))
+    # Transclusion stops 25 words before the printed ending on scan page 21.
+    full = WORD.findall(unicodedata.normalize("NFC", " ".join(t for _, t in rows)))
+    if len(full) != 1751 or sha(" ".join(full).encode()) != "e2c7586a44a440830803303073887f961125a87744151e6a26004b384f3b49f4":
+        raise ValueError("grammar incomplete or out of sequence")
     credit = ("Ibn Āǧurrūm; Arabic Wikisource contributors, CC BY-SA 4.0 "
               "(https://creativecommons.org/licenses/by-sa/4.0/). "
               "Attribution per page/revision and contributor history: wiki-source-pages.json. "
-              "Layout and printer's colophon removed; whitespace segmented; "
+              "Layout, basmala template and printer's colophon removed; whitespace segmented; "
               "no inferred diacritics. CC BY-SA 4.0 applies to the adaptation.")
     note = (registry["scope"] + " Edition dated " + registry["edition_date"] +
             "; 2 pages validated, 17 proofread, 1 awaiting correction. "
             "Tier B, separately downloadable; unassigned split.")
-    data, record = edition(registry["work"], "arabic-wikisource-1324ah", "ar-vocalized", rows,
+    data, record = edition(registry["work"], "arabic-wikisource", "ar-vocalized", rows,
                            "https://ar.wikisource.org/wiki/" + quote(registry["source_title"]),
                            credit, registry["licence"], note, dict(
                                vocalization_origin="source-supplied-unverified", split="unassigned",

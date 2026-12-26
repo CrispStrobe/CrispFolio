@@ -4,4 +4,6 @@ A short fourteenth-century grammar, distinct from the separate unvocalized Wikis
 
 CC BY-SA 4.0 (Wikimedia contributor attribution); Tier B only. Exact raw wikitext, revision URLs, original SHA-256, page quality and per-page counts will be retained. No inferred vocalization, no claim of independent collation. The parser is deliberately strict; unexpected markup stops the import and requires inspection of the saved API snapshot.
 
-Next: run `PYTHONPATH=tool python -m unittest discover -s tool -p test_wikisource_ajurrumiyya.py` and `python tool/mirror_wikisource_ajurrumiyya.py --output /tmp/ajurrumiyya`; inspect completeness, markup and observed coverage; consolidate publication with al-Ṭūsī after its scope and licence audit. Do not register a reader before SHA-256 readback.
+The original wikitext SHA-256 values come from the MediaWiki API acquisition in run 52018533829. Only the reviewed heading, layout and basmala templates are handled. The raw page retains all markup.
+
+The combined Wikisource rendering (oldid 490040) matches the first 1,726 NFC word tokens of the page sequence. The last 25 tokens of the 1,751-word transcription are present in [page 21](https://ar.wikisource.org/w/index.php?oldid=600833) and its scan before the colophon. Use the individual page revisions to retain this ending.
