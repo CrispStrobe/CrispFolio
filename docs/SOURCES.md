@@ -9,6 +9,7 @@ Checked in December 2026 against the publishers' own statements.
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
 | `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | The catalogue lists public domain. The current exports label 61 tractates that way. | The 63-tractate download also requests Ta’anit and Pirkei Avot. Their Sefaria versions report `unknown` as of 26 December 2026. Keep these out of new mirrors pending clarification. |
+| `iahlt-knesset` | [IAHLT Hebrew Knesset treebank](https://github.com/IAHLT/UD_Hebrew-IAHLTKnesset/tree/604cb05eacc95e2fc83a5b7b888815f22953b829) | [CC BY 4.0](https://github.com/IAHLT/UD_Hebrew-IAHLTKnesset/blob/604cb05eacc95e2fc83a5b7b888815f22953b829/COPYING) | Modern Hebrew parliamentary text with lemmas, morphology, dependencies and named entities. Passage references preserve the split and sentence ID. |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
@@ -46,6 +47,15 @@ Checked in December 2026 against the publishers' own statements.
 | `whitaker-la` | Whitaker's WORDS, `DICTLINE.GEN` | Its own permissive notice | The source has stems. The dictionary forms are made from its codes for class and inflection; the inflection engine itself is not ported |
 | `nestle1904` | Nestle 1904, biblicalhumanities/Nestle1904 | CC0 | Every word with lemma, form and Strong's number |
 | `edh` | Epigraphic Database Heidelberg, dataset of the SDAM project, Zenodo 7303886 | CC BY 4.0 | 81,883 records; 260 MB to download, read in pieces |
+
+For training on `iahlt-knesset`, use the pinned IAHLT repository above and keep the train, dev
+and test splits of 996, 268 and 131 sentences. The `he_iahltknesset-ne-ud-*.conllu` files
+carry the syntactic annotations.
+The paired `.biose` files label syntactic tokens, with `|` between overlapping labels. The
+`.jsonl` files supply character spans for the original Hebrew text. The CrispFolio pack keeps
+the BIOSE values in its `ner` layer where they can be represented exactly. If several syntactic
+tokens must be displayed as one differently spelled word and an entity boundary could change,
+the sentence's `ner` values are empty. The pinned original files preserve the full annotations.
 
 ## Collections
 

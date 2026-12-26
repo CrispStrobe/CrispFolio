@@ -4,6 +4,7 @@ import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
 import 'forms.dart';
@@ -105,6 +106,7 @@ final List<CatalogueEntry> catalogue = [
   _nestle1904,
   _wlc,
   _mishnah,
+  _iahltKnesset,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,
