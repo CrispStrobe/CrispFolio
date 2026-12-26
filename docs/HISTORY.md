@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Müller's Latin beside his Greek.** The *Fragmenta historicorum Graecorum* had two works for each historian, "Fragmenta"
+  and "Fragmenta in Latin". 441 of these pairs are one work in two languages now, to read side by side: 7,794 works,
+  2,586 of them with several texts.
 - **A volume opens at the work.** Whoever chose "De Clementia" in Stewart's volume of Seneca, or the Euthyphro in one of
   Schleiermacher's, got its first page. Now it opens where the work begins, or where the reader left it, if that is within
   this work. `folio corpus` says the place: `with other works; from 13.1`. `placesWithin` has 245 places in 67 volumes, all

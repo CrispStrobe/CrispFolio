@@ -417,6 +417,21 @@ void main() {
     expect(corpus([texts.last]).authors.single.author, 'Adolfus Busse');
   });
 
+  test('a Latin translation that says so in its title stands beside the original', () {
+    final greek = _info('dfhg.abydenus', 'Fragmenta', author: 'Abydenus');
+    final latin = _info(
+      'dfhg.abydenus.la',
+      'Fragmenta in Latin',
+      author: 'Abydenus',
+      language: 'la',
+    );
+    final work = corpus([latin, greek]).authors.single.works.single;
+    expect(work.title, 'Fragmenta');
+    expect({for (final l in work.languages) l.language}, {'grc', 'la'});
+    expect(isSameWork(greek, latin), isTrue);
+    expect(work.areApart(greek.id, latin.id), isFalse);
+  });
+
   test('a volume opens where the work begins in it, or was left', () {
     const id = 'tlg0358.tlg001.1st1k-grc1';
     final all = corpus([

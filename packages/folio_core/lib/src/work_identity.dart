@@ -488,8 +488,15 @@ String? _numberedKey(String id) => switch (_numbersIn(id)) {
   _ => null,
 };
 
-/// The title of [f], or what it is if that is wrong.
-String _titleOf(WorkFacts f) => textTitles[basePackId(f.id)] ?? f.title;
+/// The title of [f], or what it is if that is wrong. That a text is the Latin translation,
+/// as in `Fragmenta in Latin`, does not belong to the title of the work.
+String _titleOf(WorkFacts f) =>
+    textTitles[basePackId(f.id)] ??
+    (f.language == 'la' && f.title.endsWith(_inLatin)
+        ? f.title.substring(0, f.title.length - _inLatin.length)
+        : f.title);
+
+const _inLatin = ' in Latin';
 
 /// Strips derived suffixes (`-de-machine`, `-as-<base>`) to recover the base
 /// work identifier when a text was derived from another pack.
