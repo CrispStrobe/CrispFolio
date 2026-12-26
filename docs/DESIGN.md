@@ -714,6 +714,11 @@ is right if all its marks are:
   between known forms could thus bring up to 8.5 points. In 177 words only the dagesh of the first letter is wrong, as some
   editions leave it out after a vowel. To set it always, or by that rule, gave 84.1 and 81.4 instead of 84.6 %, so it
   stays as learnt.
+- To weigh texts, rules and model by a formula (log-linear, over the known forms and what the two read) does not help. Its
+  weights were fitted on other passages of the seven works (10,736 words). On the samples it gains 83.2 → 83.6 % with
+  Sefer HaChinukh and 83.7 → 84.5 % with Or HaChaim as well. But if each work is judged with weights fitted on the other six,
+  it has 83.0 and 83.8 %: it learns how these editions point, not how to choose. The score of the model for each known form
+  added nothing to that. Its certainty is also too high: of words with 0.98 or more, 95.9 % are right.
 - Sifrei Devarim is pointed, too (Sefaria, CC0), but only its punctuation is ascribed to someone, Dan
   Be'eri. As with the other "Vocalized Editions", nobody says who or what pointed it, so no model is
   trained on it.
