@@ -45,12 +45,14 @@ ImportResult lexicon() => importStepLexicon(
 
 Future<Shelf> shelfWith(
   List<ImportResult> texts, {
+  bool forStore = storeBuild,
   Storage? storage,
   SecretStore? secrets,
   Future<LatinToArabic> Function()? arabicReader,
 }) async {
   final shelf = Shelf(
     storage ?? MemoryStorage(),
+    forStore: forStore,
     secrets: secrets ?? MemorySecretStore(),
     arabicReader: arabicReader,
     // The clock of a widget test does not reach into an isolate.

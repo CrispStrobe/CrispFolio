@@ -3,32 +3,31 @@ import 'dart:async';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import '../pages/collections_page.dart' show collectionsHere;
 import '../words/words.dart';
 import 'shelf.dart';
 
-import '../pages/collections_page.dart' show collectionsHere;
-
 typedef CorpusWork = CorpusWorkGroup<CorpusText>;
 
-final _made = <bool, Corpus<CorpusText>>{};
-final _making = <bool, Future<Corpus<CorpusText>>>{};
+// Keep the same future across rebuilds. Only a failed load is evicted.
+// Each edition of the app has its own catalogue, including during tests.
+final _catalogues = <bool, Future<Corpus<CorpusText>>>{};
 
-/// Every text that can be downloaded here, by author, work and language. It is
-/// made once, when somebody first asks: the lists of the collections are long.
-Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
-  final forStore = shelf.forStore;
-  if (_made[forStore] case final corpus?) return corpus;
+Future<Corpus<CorpusText>> corpusFor(Shelf shelf) {
+  final restricted = storeBuild || shelf.forStore;
+  return _catalogues.putIfAbsent(restricted, () => _loadCorpus(restricted));
+}
+
+Future<Corpus<CorpusText>> _loadCorpus(bool restricted) async {
   try {
-    return await (_making[forStore] ??= () async {
-      final texts = await corpusTexts(collectionsHere);
-      return _made[forStore] = corpusOf([
-        for (final t in texts)
-          if (!forStore || t.licence.storeSafe) t,
-      ]);
-    }());
-  } finally {
-    // After a failure, such as a lost connection, the next one tries again.
-    unawaited(_making.remove(forStore));
+    final texts = await corpusTexts(collectionsHere);
+    return corpusOf([
+      for (final t in texts)
+        if (!restricted || t.licence.storeSafe) t,
+    ]);
+  } catch (_) {
+    unawaited(_catalogues.remove(restricted));
+    rethrow;
   }
 }
 

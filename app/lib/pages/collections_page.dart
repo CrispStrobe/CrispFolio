@@ -115,7 +115,19 @@ typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
   List<MedievalReading> _scans = const [];
-  late final Future<_Listed> _all = _load();
+  late Future<_Listed> _all;
+  bool? _restricted;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final restricted = storeBuild || ShelfScope.of(context).forStore;
+    if (_restricted != restricted) {
+      _restricted = restricted;
+      _all = _load(restricted);
+    }
+  }
+
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
   late String _query = widget.initialQuery ?? '';
@@ -125,14 +137,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
   _LicenceFilter _licence = _LicenceFilter.all;
 
   /// Each index is a file of its own on the web, so they come side by side.
-  Future<_Listed> _load() async {
+  Future<_Listed> _load(bool restricted) async {
     if (widget.collection == null) _scans = await medievalReadings();
     final loaded = await Future.wait([
       for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
           (works) => (
             c,
-            storeBuild
+            restricted
                 ? [
                     for (final w in works)
                       if (c.entry(w).info().licence.storeSafe) w,
@@ -289,6 +301,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
               ),
               Expanded(
                 child: FutureBuilder(
+                  key: ValueKey(_restricted),
                   future: _all,
                   builder: (context, s) => switch (s) {
                     AsyncSnapshot(:final error?) => Message(
@@ -313,7 +326,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (!storeBuild || e.info().licence.storeSafe) e,
+              if (_restricted == false || e.info().licence.storeSafe) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
