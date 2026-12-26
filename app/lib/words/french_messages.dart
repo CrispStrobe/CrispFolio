@@ -283,6 +283,9 @@ const frenchMessages = {
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Le Zohar Chadash et les Tikkunei Zohar sont principalement en araméen et comportent des passages en hébreu.',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
+  'Historical Arabic and Judaica OCR': 'OCR historique arabe et juif',
+  '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
+      '35 témoignages OCR d’imprimés arabes et de catalogues historiques juifs',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
   'Missing or invalid edition revision': 'Révision de l’édition absente ou incorrecte',
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
@@ -301,8 +304,8 @@ const frenchMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Yaakov, le Kouzari dans la traduction de Juda ibn Tibbon, Orhot Tsadikim, Kav HaYachar, contes de Nahman de Bratslav, prières et élégies, avec points-voyelles',
-  'Sefaria edition differs from the verified copy of {0}':
-      'L’édition de Sefaria de « {0} » diffère de la version vérifiée.',
+  'Edition differs from the verified copy of {0}':
+      'L’édition « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':
       'La vocalisation provient de l’édition fournie. Elle peut comporter des erreurs.',
   'Sefaria identifies each edition as CC0 or public domain. See the individual credits.': 'Sefaria précise pour chaque édition si elle est sous CC0 ou dans le domaine public. Voir les crédits de chaque œuvre.',
