@@ -119,7 +119,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       texts are in doubt. Alone they are as good as the model (92.4 and 92.2 % on Euripides and
       Xenophon, CrispEmbed), but the model says how sure it is.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
-    - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
+    - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
       parallel candidate filtering in `ReaderController`), multi-column comparison & `/read/a,b,c/REF`
       deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 31 Schleiermacher
@@ -199,6 +199,14 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         Ms. lat. 62 at scan 7. Collate the Munich incipit and explicit, identify the
         questions and check modern edition coverage before claiming an unedited work.
         Compare Cod. Cus. 96 f. 105rb against Albert's Dionysian tradition.
+      - **MED-13/14**: Author browsing and library search keep languages above sources.
+        The source shortcut remains available. The historical prints collection uses 59 OCR
+        files at HF revision `4c501792dc9a6e490cbaadece3b3f7f933774e95`. Three reviewed Latin
+        Dionysius TEI variants share the Greek works. Run `python tool/mirror_medieval_latin.py
+        --output <dataset>` before rebuilding the HF catalogue. The publication workflow
+        verifies provenance and hashes and adds the Latin files after merge.
+      - **MED-15/16**: retain the raw OCR, record reversible corrections and verify internal
+        divisions of Albert's volumes against the scans before promoting sections to works.
       - **Still open:**
         - **MED-05/06**: expand bulk rights-cleared witness acquisition outside Git from the
           [acquisition inventory](MEDIEVAL_ACQUISITION.md), recording licence and stable address for

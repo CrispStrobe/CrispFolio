@@ -33,6 +33,27 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('historical OCR keeps each edition and resolves its own Archive record', () async {
+    final collection = named('medieval-ocr');
+    final works = await worksOf(collection);
+    expect(works, hasLength(59));
+    final durand = works.where((w) => w.author == 'Durand of Saint-Pourçain');
+    final group = groupByAuthorAndWork(
+      durand,
+      (w) => collection.entry(w).info(),
+    ).single.works.single;
+    expect(group.languages((w) => collection.entry(w).info()).single.sources, hasLength(3));
+    final entry = collection.entry(durand.first);
+    expect(entryOf(entry.ticket).info().source, startsWith('https://archive.org/details/'));
+    expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
+    final built = await entry.build((uri, {range}) async {
+      expect(uri.host, 'huggingface.co');
+      expect(uri.path, endsWith(durand.first.place));
+      return utf8.encode('Quaestio prima. Utrum sit.\n\nRespondeo dicendum.');
+    });
+    expect(Pack.open(built.pack.build()).passageCount, greaterThan(0));
+  });
+
   test('web pages offer closed collections that have packs', () {
     for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian']) {
       expect(named(id).closedToBrowsers, isTrue);
@@ -390,7 +411,7 @@ void main() {
   });
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
-    expect(safe, hasLength(238));
+    expect(safe, hasLength(241));
     // There in English only, so that the Latin has headings and no text.
     expect(safe.any((w) => w.id == 'vetera-novis.confessions'), isFalse);
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);

@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
+  'Uncorrected OCR of early editions, sermons and Sentences commentaries':
+      'OCR non corrigée d’éditions anciennes, de sermons et de commentaires des Sentences',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',

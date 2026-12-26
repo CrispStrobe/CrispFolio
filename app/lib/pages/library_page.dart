@@ -47,7 +47,7 @@ class _LibraryPageState extends State<LibraryPage> {
         if (w.isNotEmpty) ' $w',
     ];
     final hay = plain(
-      '${info.author ?? ''} ${info.title} ${info.shownTitle} '
+      '${info.author ?? ''} ${info.title} ${info.shownTitle} ${authorGroupOf(info)} ${workTitleOf(info)} '
       '${info.edition ?? ''} ${info.shownEdition ?? ''} '
       '${info.id} ${info.language} ${trLanguage(info.language)}',
     );
@@ -180,8 +180,21 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
         for (final group in groupByAuthorAndWork(texts, (i) => i.info)) ...[
           if (group.author.isNotEmpty) SectionTitle(group.author),
-          for (final work in group.works)
-            for (final item in work.variants) _TextTile(item),
+          for (final work in group.works) ...[
+            if (work.variants.length > 1) SectionTitle(work.title),
+            for (final language in work.languages((item) => item.info))
+              for (final source in language.sources) ...[
+                if (work.variants.length > 1)
+                  Text(
+                    [
+                      trLanguage(language.language),
+                      if (source.source.isNotEmpty) source.source,
+                    ].join(' · '),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                for (final item in source.variants) _TextTile(item),
+              ],
+          ],
         ],
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
         if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),

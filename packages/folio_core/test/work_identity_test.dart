@@ -19,6 +19,31 @@ PackInfo _info(
 );
 
 void main() {
+  test('language precedes source and variants survive canonical author matching', () {
+    PackInfo entry(String id, String author, String title, String lang, String source) =>
+        PackInfo.fromJson({
+          ..._info(id, title, author: author, language: lang).toJson(),
+          'source': source,
+        });
+    final items = [
+      entry('gr-b', 'Dionysius Areopagita', 'De divinis nominibus', 'grc', 'PG'),
+      entry('latin', 'Dionysius the Areopagite', 'On the Divine Names', 'la', 'VN'),
+      entry('gr-a', 'Dionysius Areopagita', 'De divinis nominibus', 'grc', 'PG'),
+      entry('gr-c', 'Dionysius the Areopagite', 'On the Divine Names', 'grc', 'VN'),
+      entry('other', 'Denis the Carthusian', 'On the Divine Names', 'la', 'VN'),
+    ];
+    final authors = groupByAuthorAndWork(items, (i) => i);
+    expect(authors, hasLength(2));
+    final work = authors.singleWhere((a) => a.author == 'Pseudo-Dionysius').works.single;
+    final languages = work.languages((i) => i);
+    expect(languages.map((l) => l.language), ['grc', 'la']);
+    expect(languages.first.sources.map((s) => s.source), ['PG', 'VN']);
+    expect(languages.first.sources.first.variants.map((v) => v.id), ['gr-a', 'gr-b']);
+    expect(languages.last.sources.single.variants.single.id, 'latin');
+    expect(isParallelCandidate(items[0], items[1]), isTrue);
+    expect(isParallelCandidate(items[1], items.last), isFalse);
+  });
+
   test('authorGroupOf normalises classical authors, Bible, and Quran', () {
     expect(
       authorGroupOf(_info('luther', 'Lutherbibel', language: 'de', references: 'bible')),

@@ -1,4 +1,4 @@
-/// Canonical scholarly hierarchy (`Author → Work → Language → Source / Variant`)
+/// Canonical scholarly hierarchy (`Author → Work → Language → Source → Variant`)
 /// and work-identity matching so editions and translations of the same work
 /// group together naturally and unrelated works are never offered as parallel
 /// alignment candidates.
@@ -69,6 +69,18 @@ String authorGroupOf(PackInfo info) {
   // from different collections merge under one author heading.
   final folded = fold(raw, 'la').replaceAll(RegExp(r'\s+'), ' ').trim();
   return switch (folded) {
+    'albertus magnus' ||
+    'albert the great' ||
+    'albert der große' ||
+    'albert der grosse' => 'Albert the Great',
+    'dionysius areopagita' ||
+    'dionysius the areopagite' ||
+    'pseudo-dionysius' ||
+    'pseudo-dionysius areopagita' => 'Pseudo-Dionysius',
+    'nicholas of cusa (nicolaus cusanus)' ||
+    'nicolaus cusanus' ||
+    'nicholas of cusa' ||
+    'nikolaus uon kues' => 'Nicholas of Cusa',
     'plato' || 'platon' => 'Plato',
     'aristotle' || 'aristoteles' => 'Aristotle',
     'augustine' || 'augustinus' || 'aurelius augustinus' || 'augustine of hippo' => 'Augustine',
@@ -84,6 +96,24 @@ String authorGroupOf(PackInfo info) {
   };
 }
 
+/// Shared titles for independently catalogued editions. Keep anthologies and
+/// commentaries distinct from the works they contain or discuss.
+String workTitleOf(PackInfo info) {
+  if (info.references == 'bible') return 'Bible';
+  final author = authorGroupOf(info);
+  if (author == "Qur'an") return author;
+  final title = info.title.replaceFirst(_parenthetical, '').trim();
+  if (author != 'Pseudo-Dionysius') return title;
+  return switch (title.toLowerCase()) {
+    'the mystical theology' ||
+    'mystical theology' ||
+    'de mystica theologia' => 'De mystica theologia',
+    'on the divine names' || 'de divinis nominibus' => 'De divinis nominibus',
+    'the celestial hierarchy' || 'de caelesti hierarchia' => 'De caelesti hierarchia',
+    _ => title,
+  };
+}
+
 /// Canonical work key shared across editions, languages, and translations of
 /// the same work.
 String workKeyOf(PackInfo info) {
@@ -93,7 +123,7 @@ String workKeyOf(PackInfo info) {
   if (cts != null) return 'cts:${cts.group(1)!.toLowerCase()}';
   final author = authorGroupOf(info);
   if (author == "Qur'an") return 'quran';
-  final cleanTitle = info.title.replaceFirst(_parenthetical, '').trim();
+  final cleanTitle = workTitleOf(info);
   final titleKey = fold(
     cleanTitle,
     'la',
@@ -169,17 +199,14 @@ List<AuthorGroup<T>> groupByAuthorAndWork<T>(
     final author = rawAuthor.isEmpty ? unattributedAuthor : rawAuthor;
     final key = workKeyOf(info);
     final works = byAuthor.putIfAbsent(author, () => {});
-    final cleanTitle = info.references == 'bible'
-        ? 'Bible'
-        : author == "Qur'an"
-        ? "Qur'an"
-        : info.title.replaceFirst(_parenthetical, '').trim();
+    final cleanTitle = workTitleOf(info);
     works.putIfAbsent(key, () => (title: cleanTitle, variants: [])).variants.add(item);
   }
 
   final authors = <AuthorGroup<T>>[];
   final sortedAuthors = byAuthor.keys.toList()
     ..sort((a, b) {
+      if (a == b) return 0;
       if (a == unattributedAuthor && b != unattributedAuthor) return 1;
       if (b == unattributedAuthor && a != unattributedAuthor) return -1;
       if (a == 'Bible') return -1;
@@ -200,9 +227,8 @@ List<AuthorGroup<T>> groupByAuthorAndWork<T>(
           variants: List<T>.of(value.variants)
             ..sort((a, b) {
               final ia = infoOf(a), ib = infoOf(b);
-              final byRank = variantLanguageRank(
-                ia.language,
-              ).compareTo(variantLanguageRank(ib.language));
+              final byRank = variantLanguageRank(ia.language)
+                  .compareTo(variantLanguageRank(ib.language));
               if (byRank != 0) return byRank;
               return ia.title.compareTo(ib.title);
             }),
@@ -211,4 +237,54 @@ List<AuthorGroup<T>> groupByAuthorAndWork<T>(
     authors.add(AuthorGroup<T>(author: author, works: works));
   }
   return authors;
+}
+
+/// A source is scoped to one work and language. Distinct editions retained
+/// under it remain selectable by pack id even when their labels coincide.
+class SourceGroup<T> {
+  const SourceGroup(this.source, this.variants);
+  final String source;
+  final List<T> variants;
+}
+
+class LanguageGroup<T> {
+  const LanguageGroup(this.language, this.sources);
+  final String language;
+  final List<SourceGroup<T>> sources;
+}
+
+extension WorkLanguages<T> on WorkGroup<T> {
+  List<LanguageGroup<T>> languages(PackInfo Function(T) infoOf) {
+    final groups = <String, Map<String, List<T>>>{};
+    for (final item in variants) {
+      final info = infoOf(item);
+      final language = info.language.toLowerCase();
+      final source = info.source.trim();
+      groups.putIfAbsent(language, () => {}).putIfAbsent(source, () => []).add(item);
+    }
+    final codes = groups.keys.toList()
+      ..sort((a, b) {
+        final rank = variantLanguageRank(a).compareTo(variantLanguageRank(b));
+        return rank != 0 ? rank : a.compareTo(b);
+      });
+    final result = <LanguageGroup<T>>[];
+    for (final code in codes) {
+      final sources = groups[code]!;
+      final names = sources.keys.toList()..sort();
+      result.add(
+        LanguageGroup(code, [
+          for (final name in names)
+            SourceGroup(
+              name,
+              sources[name]!..sort((a, b) {
+                final x = infoOf(a), y = infoOf(b);
+                final order = (x.edition ?? '').compareTo(y.edition ?? '');
+                return order != 0 ? order : x.id.compareTo(y.id);
+              }),
+            ),
+        ]),
+      );
+    }
+    return result;
+  }
 }
