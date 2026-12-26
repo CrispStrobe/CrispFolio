@@ -51,9 +51,13 @@ class WordUsage {
     final guess = pack.layer('guess');
     final previous = _Counts<String>(), next = _Counts<String>();
     final positions = _positions(text, text.value(token), pack.tokenCount);
+    // Frequent particles can have tens of thousands of occurrences. Reuse
+    // canonical spellings within this query, without retaining an edition.
+    final normalized = <String, String>{};
+    String canonical(String raw) => normalized[raw] ??= compose(raw);
     for (final t in positions) {
       final reading = (
-        lemma: compose(lemma?.value(t) ?? ''),
+        lemma: canonical(lemma?.value(t) ?? ''),
         pos: pos?.value(t) ?? '',
         morph: morph?.value(t) ?? '',
       );
@@ -62,8 +66,8 @@ class WordUsage {
         (predicted ? guesses : analyses).add(reading, t);
       }
       final passage = pack.passageOf(t);
-      if (t > pack.start(passage)) previous.add(compose(text.value(t - 1)), t);
-      if (t + 1 < pack.end(passage)) next.add(compose(text.value(t + 1)), t);
+      if (t > pack.start(passage)) previous.add(canonical(text.value(t - 1)), t);
+      if (t + 1 < pack.end(passage)) next.add(canonical(text.value(t + 1)), t);
     }
     final before = previous.ranked();
     final after = next.ranked();

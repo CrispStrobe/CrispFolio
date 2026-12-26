@@ -16,6 +16,27 @@ Completed plan items and lanes, newest first.
   written: with or without zeros and letter (`strong:3056`), and also as one of several, as in
   `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
   `strong=` still means exactly as written.
+- **DID-05**. Added an optional prose filter to the reader for both
+  languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
+  on four more Homeric books and three more narrative books.
+
+- **DID-05**. Added a chapter-based prose benchmark. Measured 19,103
+  windows in Greek and Latin Acts without changing scanner thresholds.
+
+- **DID-01**. Added tentative Latin ending matches to short automatic
+  searches and twelve Vulgate checks. Translated the Greek Brenton
+  edition label into German and French.
+
+- **DID-01 / DID-02**. Added the public-domain Greek Brenton Septuagint,
+  tested 21 more passage searches and extended enlarged-text layout tests.
+  Short tagged selections now also find quotations with reordered words.
+
+- **DID-01 / DID-02**. Added [passage benchmarks and usage profiles](READING_BENCHMARKS.md),
+  a phrase retry for empty automatic queries and reuse of normalized words
+  during a usage lookup.
+- **DID-05**. Fixed nine mixed-mode regressions and checked three further
+  Latin books. See [boundary checks](HEXAMETER.md).
+
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
