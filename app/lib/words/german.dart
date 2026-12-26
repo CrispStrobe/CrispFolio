@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Variant reading': 'Lesart',
+  'Spelling variant': 'Schreibvariante',
+  'Additional word': 'Zusätzliches Wort',
+  'Publisher ZIP': 'ZIP des Herausgebers',
+  'Verify and install ZIP': 'ZIP prüfen und installieren',
   'Notes and readings ({0})': 'Anmerkungen und Lesarten ({0})',
   'Inspect words in {0}': 'Wörter in {0} untersuchen',
   'Sources and licences': 'Quellen und Lizenzen',

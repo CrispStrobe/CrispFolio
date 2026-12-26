@@ -267,6 +267,28 @@ final List<Command> _studyCommands = [
     ].join('\n').trimRight(),
   ),
   Command(
+    'variants',
+    'find_variant_readings',
+    'Lists readings in a critical apparatus, including alternative words outside the base concordance. TAGNT sigla denote editions. Counts are of readings, not manuscripts.',
+    const [
+      _text,
+      Param('within', 'Passage or range in this edition'),
+      Param('witness', 'Exact support siglum, e.g. TR or Treg'),
+      Param('kind', 'base, additional, meaning, spelling or alternative'),
+      Param('strong', 'Strong number supplied for the reading, e.g. G5207'),
+      Param('morph', 'Exact morphological code supplied for the reading'),
+      Param('offset', 'Skip this many matches', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum readings to return', type: 'integer', fallback: 50),
+    ],
+    _variants,
+    (r) => [
+      for (final hit in _list(r, 'readings'))
+        '${hit['ref']}  ${hit['kind']}  ${_remark(hit['data'] as Json)}',
+      'Readings: ${r['total']}',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'compare',
     'compare_editions',
     'Puts the same biblical passage from all installed editions side by side. Editions that '
@@ -330,7 +352,7 @@ final List<Command> _studyCommands = [
     'notes',
     'read_commentary',
     'Shows the study notes that cover a biblical verse.',
-    const [_ref, _counted],
+    const [_ref, _counted, Param('sources', 'Comma-separated commentary IDs to open')],
     _notes,
     (r) => [
       for (final n in _list(r, 'notes'))

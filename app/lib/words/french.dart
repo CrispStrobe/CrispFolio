@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Variant reading': 'Variante textuelle',
+  'Spelling variant': 'Variante orthographique',
+  'Additional word': 'Mot supplémentaire',
+  'Publisher ZIP': 'ZIP de l’éditeur',
+  'Verify and install ZIP': 'Vérifier et installer le ZIP',
   'Notes and readings ({0})': 'Notes et variantes ({0})',
   'Inspect words in {0}': 'Examiner les mots dans {0}',
   'Sources and licences': 'Sources et licences',
