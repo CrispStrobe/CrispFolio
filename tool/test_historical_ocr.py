@@ -62,6 +62,12 @@ class HistoricalOcrTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "unsafe page id"):
                 ho.collect_sources([], manifest)
 
+    def test_nested_review(self):
+        raw = {"page": {"review": {"confidence": "high", "changes": [], "notes": []}}}
+        self.assertEqual("high", ho.normalise_review(raw)["confidence"])
+        for bad in (None, {}, {"confidence": "maybe"}):
+            self.assertTrue(ho.validate_review(ho.normalise_review({**raw, "review": bad})))
+
     def test_validate_review_requires_known_confidence(self):
         self.assertEqual(["review object missing or confidence invalid"], ho.validate_review({"confidence": "unknown"}))
         self.assertEqual([], ho.validate_review({"confidence": "high"}))
@@ -223,7 +229,13 @@ class HistoricalOcrTests(unittest.TestCase):
             opts.force = False
             source = ho.PageSource("drey_p121", image, leaf="n130")
             self.assertEqual("n130", ho.process_page(source, opts)["source"]["leaf"])
+            cache = opts.out / "pages/drey_p121.json"
+            saved = json.loads(cache.read_text())
+            saved["reading"] = {"blocks": []}
+            cache.write_text(json.dumps(saved))
             opts.offline = True
+            self.assertEqual(ho.reading_blocks(saved), ho.process_page(source, opts)["reading"]["blocks"])
+            self.assertEqual([], json.loads(cache.read_text())["reading"]["blocks"])
             with self.assertRaisesRegex(ValueError, "no cached page"):
                 ho.process_page(ho.PageSource("missing", image), opts)
             with self.assertRaisesRegex(ValueError, "checksum"):

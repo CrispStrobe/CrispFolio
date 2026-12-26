@@ -52,6 +52,50 @@ def score(pairs):
                 WER=t["word_edits"] / t["words"], folded_CER=t["folded_edits"] / t["chars"])
 
 
+def sequence_flags(rows):
+    """Check a page map before inference, or saved records after inference."""
+    seen = {}
+    last = None
+    for row in rows:
+        source = row.get("source") or row
+        label = str(row.get("page", source).get("printed_page"))
+        here = dict(id=row["id"], printed_page=label)
+        n = int(label) if label.isdecimal() else None
+        if n is not None and last is not None and n != last + 1:
+            yield dict(here, reason="pagination discontinuity", previous=last)
+        last = n
+        for field, value in (("image", source.get("image_sha256") or source.get("sha256")),
+                             ("leaf", source.get("leaf")), ("printed page", label)):
+            if not value or value == "None":
+                continue
+            key = (field, str(value))
+            if key in seen:
+                yield dict(here, reason="repeated " + field, first_id=seen[key])
+            else:
+                seen[key] = row["id"]
+        draft = row.get("provenance", {}).get("draft_validation") or {}
+        for error in draft.get("errors", []):
+            if "printed_page" in error:
+                yield dict(here, reason="draft pagination disagreement", detail=error)
+
+
+def compare_drafts(records, references, raw):
+    """Compare the same pages by record ID even if the draft misread its number."""
+    pairs = {}
+    for record in records:
+        n = str(record["page"].get("printed_page"))
+        if n not in references:
+            continue
+        key = record["id"]
+        if not key or Path(key).name != key or "\\" in key:
+            raise ValueError("Invalid page ID")
+        draft = json.loads((raw / f"{key}.pass1.json").read_bytes())
+        pairs[n] = (references[n][0], diplomatic_page_text(draft))
+    if pairs.keys() != references.keys():
+        raise ValueError("Draft and reviewed samples differ")
+    return score(pairs)
+
+
 def flags(records):
     """Candidates for visual review. Never silently emend a printed anomaly."""
     last = None
@@ -80,7 +124,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="pages directory or GUI JSON export")
     parser.add_argument("--refs", type=Path, help="directory of <printed number>.txt files")
+    parser.add_argument("--map", action="store_true", help="preflight a JSON page map without OCR")
+    parser.add_argument("--drafts", type=Path, help="Python raw directory for paired draft scores")
     args = parser.parse_args()
+    if args.map:
+        if args.refs or args.drafts:
+            parser.error("--map only checks the page inventory")
+        rows = json.loads(args.input.read_bytes())
+        if isinstance(rows, dict):
+            rows = rows["pages"]
+        if not rows:
+            parser.error("Empty page inventory")
+        print(json.dumps(dict(count=len(rows), flags=list(sequence_flags(rows))), indent=2))
+        return
+    if args.drafts and not args.refs:
+        parser.error("--drafts requires --refs")
     if args.input.is_dir():
         records = [json.loads(p.read_bytes()) for p in args.input.glob("*.json")]
         records.sort(key=lambda r: [int(s) if s.isdigit() else s
@@ -89,7 +147,7 @@ def main():
         records = json.loads(args.input.read_bytes())["records"]
     if not records:
         parser.error("No page records")
-    result = dict(count=len(records), flags=list(flags(records)))
+    result = dict(count=len(records), flags=[*sequence_flags(records), *flags(records)])
     if args.refs:
         pages = {}
         for record in records:
@@ -103,6 +161,13 @@ def main():
                 parser.error(f"Missing printed page {f.stem}")
             pairs[f.stem] = (f.read_text(encoding="utf-8"), pages[f.stem])
         result["benchmark"] = score(pairs)
+        if args.drafts:
+            draft = compare_drafts(records, pairs, args.drafts)
+            result["draft"] = draft
+            result["regressions"] = [
+                n for n, p in draft["pages"].items()
+                if any(result["benchmark"]["pages"][n][k] > p[k] for k in ("edits", "word_edits"))
+            ]
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

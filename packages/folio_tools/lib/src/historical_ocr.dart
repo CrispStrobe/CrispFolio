@@ -324,7 +324,11 @@ HistoricalOcrPage _normalisePage(Object? raw) {
 
 HistoricalOcrReview _normaliseReview(Object? raw) {
   final wrapper = _asMap(raw);
-  final review = wrapper == null ? null : _asMap(wrapper['review']);
+  // Keep the canonical field authoritative even if it is malformed.
+  final container = wrapper != null && wrapper.containsKey('review')
+      ? wrapper
+      : _asMap(wrapper?['page']);
+  final review = _asMap(container?['review']);
   if (review == null) {
     return const HistoricalOcrReview(
       confidence: 'unknown',

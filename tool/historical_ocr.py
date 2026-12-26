@@ -478,6 +478,10 @@ def normalise_page(raw: Any) -> dict[str, Any]:
 
 def normalise_review(raw: Any) -> dict[str, Any]:
     review = raw.get("review") if isinstance(raw, dict) else None
+    # Some image models put the review beside blocks inside the page.
+    # An explicit top-level review always wins, even when malformed.
+    if isinstance(raw, dict) and "review" not in raw and isinstance(raw.get("page"), dict):
+        review = raw["page"].get("review")
     if not isinstance(review, dict):
         return {"confidence": "unknown", "changes": [], "notes": ["review object missing"]}
     confidence = str(review.get("confidence", "unknown")).strip().lower() or "unknown"
@@ -814,6 +818,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         errors.extend(validate_review(cached["review"]))
         cached["validation"] = {"ok": not errors, "errors": errors, "warnings": warnings}
         cached["metrics"] = page_metrics(cached)
+        cached["reading"] = {"blocks": reading_blocks(cached)}
         if log:
             log(f"CACHED {source.id}")
         return cached
