@@ -318,6 +318,9 @@ const _correctedNote =
 const _correctedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
+const _lettersNote =
+    'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
+
 /// The same for later ones: Migne read column by column, and Cusanus with abbreviations written out.
 const _latinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
@@ -769,7 +772,8 @@ final List<Collection> collections = [
       at: _latinPacks,
       notes: const [
         _correctedNote,
-        'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823” can be found; a few are missing.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823 B” can be found; a few are missing.',
+        _lettersNote,
         'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same Migne volumes. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550.',
       ],
     ),
@@ -796,7 +800,8 @@ final List<Collection> collections = [
       notes: const [
         'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
         'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
-        'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346” can be found; the number of a column that is left out leads to the one beside it.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346 C” can be found; the number of a column that is left out leads to the one beside it.',
+        _lettersNote,
       ],
     ),
     build: _migneVolume,
@@ -1054,7 +1059,7 @@ final List<Collection> collections = [
         _correctedNote,
         'The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De '
             'coniecturis, De visione Dei and De concordantia catholica. The scan lacks volume 2 (sermons, mathematics). Abbreviations that are clear are '
-            'written out in the edition text; the others stay as printed, and many of those are misread.',
+            'written out in the edition text; the others stay as printed, and many of those are misread. The leaves are marks: “vol. 1, fol. 23v”.',
       ],
     ),
     build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')
