@@ -2,6 +2,13 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-26
+
+- Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
+  The command line now accepts full pages without BLLA, requires explicit permission
+  to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
+  and 16 focused tests passed. Accuracy on medieval manuscripts remains unmeasured.
+
 ## 2026-12-25
 
 - **DID-05**. Revised Latin syllabification and mixed-text screening.

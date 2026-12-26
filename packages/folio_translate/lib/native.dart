@@ -686,6 +686,35 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     this.idle = _idle,
   });
 
+  /// Only the registered aliases may request a download. This resolver never
+  /// prompts on a terminal and respects the native offline switch.
+  static Future<String> resolveLector(String library, String alias, {required bool download}) {
+    if (!knownOcrModels.any((model) => model.variants.any((v) => v.alias == alias))) {
+      throw ArgumentError.value(alias, 'alias');
+    }
+    return Isolate.run(() {
+      final code = DynamicLibrary.open(library);
+      if (!code.providesSymbol('qwen35_ocr_lector_size') ||
+          !code.providesSymbol('qwen35_ocr_last_stop') ||
+          !code.providesSymbol('crispembed_resolve_model_accepting')) {
+        return '';
+      }
+      final resolve = code
+          .lookupFunction<
+            Pointer<Utf8> Function(Pointer<Utf8>, Int, Pointer<Utf8>),
+            Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>)
+          >('crispembed_resolve_model_accepting');
+      return using((arena) {
+        final path = resolve(
+          alias.toNativeUtf8(allocator: arena),
+          download ? 1 : 0,
+          'apache-2.0'.toNativeUtf8(allocator: arena),
+        );
+        return path == nullptr ? '' : path.toDartString();
+      });
+    });
+  }
+
   /// Whether [library] can read manuscripts (Kraken BLLA + PP-OCRv6). Older ones cannot.
   static bool isIn(String library) => supports(library);
 
@@ -717,8 +746,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   /// Path to `libfolio_crispembed` / `libcrispembed`.
   final String library;
 
-  /// Path to the Kraken BLLA GGUF (`arch="kraken_blla"`). May be empty when
-  /// only calling [recognizeLines].
+  /// Optional Kraken BLLA GGUF. Full-page models and [recognizeLines] can omit it.
   final String segmenterModel;
 
   /// Path to the recognizer GGUF (`ppocrv6`, `trocr`, or `qwen35_ocr`).

@@ -251,9 +251,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         `native/crispembed.cmake`, added full-page VLM support (zero segmenter required) + verbatim
         Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
         and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
-    - **Still open (Phase 2b)**: add the pinned `lector-4b-v2` (identical 723-tensor LightOnOCR-3-4B
-      geometry) and `lector-2b-v1` (24-layer Qwen3.5-2B) profiles in `CrispStrobe/CrispEmbed` and
-      publish Q4_K_M/Q6_K GGUFs to `cstr/crispfolio-assets`, deploy `server/` to `crispstro.be` with
+    - **Still open (Phase 2b)**. Verify the [native Lector consumer](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
+      against [CrispEmbed #356](https://github.com/CrispStrobe/CrispEmbed/pull/356) before promotion.
+      Keep the gates and check native builds for each target. Deploy `server/` to `crispstro.be` with
       OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
       `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line
       loupe strip in `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`,

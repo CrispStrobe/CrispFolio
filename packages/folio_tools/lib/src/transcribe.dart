@@ -556,6 +556,56 @@ Future<TranscriptionSummary> transcribeManuscript(
   );
 }
 
+/// Accept explicit local paths as before. Verify named variants even when
+/// the native resolver returns an existing cache entry.
+Future<String> resolveRecognizerFile(
+  String name, {
+  String? libraryPath,
+  bool download = false,
+  HtrRecognizerKind kind = HtrRecognizerKind.auto,
+  String prompt = '',
+}) async {
+  for (final model in knownOcrModels) {
+    for (final variant in model.variants) {
+      if (variant.alias != name) continue;
+      if (kind != HtrRecognizerKind.auto && kind != model.kind) {
+        throw UserError('Wrong engine for $name. Use --engine=auto.');
+      }
+      if (prompt.isNotEmpty) throw UserError('Lector requires its built-in prompt.');
+      final gates = [
+        'CRISPEMBED_QWEN35_OCR',
+        'CRISPEMBED_LECTOR_OCR',
+        if (!name.endsWith('-f16')) 'CRISPEMBED_QWEN35_QUANT',
+      ];
+      for (final gate in gates) {
+        if (Platform.environment[gate] != '1') throw UserError('Set $gate=1 to use $name.');
+      }
+      final lib = libraryPath ?? nativeLibrary('crispembed');
+      if (lib == null || lib.isEmpty) throw UserError('Missing native CrispEmbed library.');
+      final String path;
+      try {
+        path = await NativeHtrEngine.resolveLector(lib, name, download: download);
+      } on ArgumentError {
+        throw UserError('Cannot open the native CrispEmbed library at $lib.');
+      }
+      if (path.isEmpty) {
+        throw UserError(
+          'Cannot resolve $name. Check the CrispEmbed build and cache'
+          '${download ? ' or connection' : ' or request --download-recognizer'}.',
+        );
+      }
+      final file = File(path);
+      if (await file.length() != variant.bytes ||
+          (await sha256.bind(file.openRead()).first).toString() != variant.sha256) {
+        throw UserError('Size or SHA-256 mismatch for $name. Check $path.');
+      }
+      return path;
+    }
+  }
+  if (download) throw UserError('--download-recognizer requires a registered Lector alias.');
+  return name;
+}
+
 /// Opens a [NativeHtrEngine] using explicit model paths or environment defaults
 /// (`$CRISPEMBED_LIBRARY`, `$FOLIO_HTR_SEGMENTER`, `$FOLIO_HTR_RECOGNIZER`).
 NativeHtrEngine openNativeHtrEngine({
