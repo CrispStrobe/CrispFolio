@@ -179,11 +179,12 @@ void main() {
         );
       });
     });
-    final cratinus = authors['Cratinus']!.works.single;
-    expect(cratinus.title, 'Fragmenta');
+    final cratinus = authors['Cratinus']!.works.singleWhere((w) => w.title == 'Fragmenta');
+    expect(authors['Cratinus']!.works.map((w) => w.title), ['Apud Athenaeum', 'Fragmenta']);
     expect(cratinus.variants.map((t) => t.id), ['ogl.comicorumatticorum-1', 'ogl.meineke-fcg2']);
     // As historian, poet and philosopher.
-    expect(authors['Ion Chius']!.works.single.variants, hasLength(5));
+    final ion = authors['Ion Chius']!.works.singleWhere((w) => w.title == 'Fragmenta');
+    expect(ion.variants, hasLength(5));
   });
 
   test('a Father stands with his extracts, and a poet with his epigrams', () async {
@@ -193,10 +194,23 @@ void main() {
       places.forEach((name, place) {
         final works = authors[knownAuthor(name)]?.works.where((w) => w.placeIn(id) == place);
         expect(works, hasLength(1), reason: '$name in $id');
-        final title = id.startsWith('tlg7000.') ? 'Epigram' : 'Fragmenta in catenis';
+        final title = switch (id.split('.').first) {
+          'tlg7000' => 'Epigram',
+          'tlg0008' => 'Apud Athenaeum',
+          _ => 'Fragmenta in catenis',
+        };
         expect(works!.single.title, startsWith(title), reason: name);
       });
     });
+    // His poem is known from Athenaeus alone.
+    expect(authors['Archestratus']!.works.single.variants.map((t) => t.id), [
+      'tlg0008.tlg001.perseus-grc3',
+      'tlg0008.tlg001.perseus-grc4',
+    ]);
+    expect(
+      authors['Athenaeus of Naucratis']!.works.map((w) => w.title),
+      contains('Deipnosophistae'),
+    );
     // He has no other text here. The catenae stay with the rest of their own, too.
     expect(authors['Severian of Gabala']!.works.single.variants, hasLength(greaterThan(15)));
     expect(authors['Catenae (Novum Testamentum)']!.works, hasLength(greaterThan(25)));
@@ -205,7 +219,10 @@ void main() {
       for (var n = 6; n <= 10; n++) 'tlg7000.tlg001.perseus-grc$n',
     ]);
     // With the epigrams that are here on their own.
-    final theodoridas = authors['Theodoridas']!.works.single.variants.map((t) => t.id);
+    final theodoridas = authors['Theodoridas']!.works
+        .singleWhere((w) => w.title.startsWith('Epigram'))
+        .variants
+        .map((t) => t.id);
     expect(theodoridas, contains('glaux.1715-001'));
     expect(theodoridas.length, greaterThan(1));
     // Two poets have this name, and a historian.

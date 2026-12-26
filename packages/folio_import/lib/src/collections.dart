@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
+import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
@@ -291,6 +292,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
       return importTei(source, info, cited: true);
     };
 

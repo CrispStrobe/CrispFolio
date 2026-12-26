@@ -56,7 +56,8 @@ class _Entities extends XmlDefaultEntityMapping {
 /// With [paragraphs], each paragraph is a passage, counted in its numbered
 /// part: `1.2.3`. Marks of a unit in [starts] that have a number divide the text
 /// instead, wherever there are any: `17a`. [prepare] can change the text first,
-/// for sources that number their parts in a way of their own.
+/// for sources that number their parts in a way of their own. If there are [writers], they alone
+/// say whose words an element has, and not the speakers in it.
 ImportResult importTei(
   String source,
   PackInfo info, {
@@ -67,6 +68,7 @@ ImportResult importTei(
   bool paragraphs = false,
   Set<String> starts = const {},
   void Function(XmlElement text)? prepare,
+  Map<XmlElement, String>? writers,
 }) {
   final result = ImportResult(PackBuilder(info));
   final XmlDocument document;
@@ -98,6 +100,7 @@ ImportResult importTei(
       surfaces: surfaces,
       zones: zones,
       spoken: spoken,
+      writers: writers,
     ).run(text);
   }
   _attachEditionLayer(result.pack);
@@ -455,10 +458,14 @@ class _TeiWalker {
     this.surfaces = const {},
     this.zones = const {},
     this.spoken,
+    this.writers,
   }) : _path = [?root];
 
   /// The turns of the speakers in plays and dialogues, if somebody wants to know them.
   final List<_Turn>? spoken;
+
+  /// Who wrote what is in an element, if that is known from elsewhere.
+  final Map<XmlElement, String>? writers;
 
   /// Who speaks now, and from where in the text of the passage somebody else does.
   String _speaker = '';
@@ -539,6 +546,7 @@ class _TeiWalker {
     if (_skipped.contains(name)) return;
     if (spoken != null) {
       final speaker = switch (name) {
+        _ when writers != null => writers![e] ?? _speaker,
         'sp' || 'said' => _speakerOf(e),
         // What says who speaks, and how, is nobody's words.
         'speaker' || 'stage' => '',

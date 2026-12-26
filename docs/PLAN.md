@@ -35,8 +35,9 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae, the Anthology, plays and dialogues.
-  Athenaeus names the authors whom he quotes. The Plato Reader's and GLAUx's dialogues have the speakers as text or not at all.
+- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae, the Anthology, plays, dialogues
+  and Athenaeus. Of his quotations, 15 of 100 have no author yet, nor have those in prose within his sentences. Gellius and
+  Macrobius quote as he does. The Plato Reader's and GLAUx's dialogues have the speakers as text or not at all.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
