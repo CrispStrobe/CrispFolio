@@ -378,6 +378,17 @@ void main() {
     // Only for the language it was made for, and only if it is wanted.
     await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
     await expectLater(marks({'words': 'λογος'}), throwsA(isA<UserError>()));
+    await expectLater(
+      marks({'words': 'רבי', 'model': 'mishnah'}),
+      throwsA(
+        isA<UserError>().having(
+          (e) => '$e',
+          'text',
+          contains('folio get marks-older-hebrew-rules'),
+        ),
+      ),
+    );
+    await expectLater(marks({'words': 'كتب', 'model': 'mishnah'}), throwsA(isA<UserError>()));
     // Rabbinic texts have the code of modern Hebrew.
     expect(showMarks(await marks({'words': 'ברא'})), contains('By Older Hebrew points'));
     await expectLater(

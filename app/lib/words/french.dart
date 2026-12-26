@@ -102,6 +102,7 @@ const french = {
   'This text is not on this device yet.': 'Ce texte n’est pas encore sur cet appareil.',
   'Once it is downloaded, it opens at {0}.': 'Une fois téléchargé, il s’ouvre à {0}.',
   'Download and read': 'Télécharger et lire',
+  'Retry': 'Réessayer',
   'First letter': 'Première lettre',
   'All authors': 'Tous les auteurs',
   '1 author': '1 auteur',
@@ -178,6 +179,7 @@ const french = {
   'The names in this text are marked': 'Les noms de ce texte sont signalés',
   'Points and accents were added to this text by a program':
       'Des signes vocaliques ou des accents ont été ajoutés à ce texte par un programme',
+  'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
   'Add the vowel points that this text leaves out':
       'Ajouter les points-voyelles omis dans ce texte',
   'Add the vowel signs that this text leaves out':

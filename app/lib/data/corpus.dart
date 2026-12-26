@@ -16,6 +16,8 @@ final List<Collection> collectionsHere = [
 
 typedef CorpusWork = WorkGroup<CorpusText>;
 
+/// By whether only texts for the store are in it. What is loaded is kept, not its future: one from
+/// an earlier widget test never completes in the next.
 final _made = <bool, Corpus<CorpusText>>{};
 
 /// Facsimiles that open at a work, by the id that they have in the corpus.
@@ -26,7 +28,7 @@ final _making = <bool, Future<Corpus<CorpusText>>>{};
 /// Every text that can be downloaded here, by author, work and language. It is
 /// made once, when somebody first asks: the lists of the collections are long.
 Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
-  final forStore = shelf.forStore;
+  final forStore = storeBuild || shelf.forStore;
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {

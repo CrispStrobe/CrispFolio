@@ -187,3 +187,7 @@ final _knownTitles = {
 
 /// The title under which a work of [author] stands in lists, for one that has many.
 String knownTitle(String author, String title) => _knownTitles[author]?[plainName(title)] ?? title;
+
+/// Alternate names for lookup only. Matching a spelling does not establish
+/// that two works have the same author.
+Iterable<String> authorAliases(String author) => _names[knownAuthor(author)] ?? const [];

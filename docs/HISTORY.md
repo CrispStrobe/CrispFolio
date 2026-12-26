@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
+  can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
+  Kaufmann Mishnah readings beside the installed Hebrew rules or use
+  `--model=mishnah`. Both readings use the same verified file. Installations
+  predating this update need to replace their old rules once. Ordinary
+  Hebrew stays on the default reading. Source passages and manual choices
+  keep their existing priority. [Evaluation on 18 reserved tractates](https://crispstrobe.github.io/crisp-diacritics/#hebrew?works=kaufmann)
+  measures the font alone, before combining it with a personal library.
+- **Author index and editions**. Search alternate spellings at word
+  boundaries. Keep anonymous works and ambiguous unnumbered titles apart.
+  A shared ID prefix alone no longer links two editions. Retain the
+  catalogue future across rebuilds and isolate store-safe results. Missing
+  editions now offer a retry when catalogue loading fails.
+  A local check resolved all 16,172 catalogue entries and the 7,356
+  store-safe entries back to work groups containing their IDs. This
+  checks lookup consistency, not the attribution of individual works.
+
 - **Searches in the collections reach a text at once**: where an author or a work has only one text, it
   stands in the list itself, not behind pages for work, language and source. A search for “Patrologia
   Latina, vol. 199” took five taps to its download and now takes none. The same for facsimiles.

@@ -4,6 +4,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 ### Next verification
 
+- **Hebrew readings**. Compare Kaufmann and default rules on a separate
+  pointed edition, reporting disagreement on quotations and abbreviations
+  separately. Keep the profile opt-in for other rabbinic works.
+
+- **Corpus browser**. Review authors with shared short names against their catalogue
+  identifiers before adding further aliases. Verify offline retry and switching editions
+  on a physical tablet.
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Reuse readings while the same passage is open. Verify

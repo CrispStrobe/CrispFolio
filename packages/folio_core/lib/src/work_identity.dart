@@ -56,7 +56,20 @@ class WorkGroup<T> {
 /// All works under one canonical author or scriptural collection (e.g. `Bible`,
 /// `Qur'an`, `Plato`, `Augustine`, `Al-Ghazali`).
 class AuthorGroup<T> {
-  const AuthorGroup({required this.author, required this.works});
+  const AuthorGroup({required this.author, required this.works, this.spellings = const {}});
+
+  /// Normalized spellings drawn from this corpus and the curated name list.
+  final Set<String> spellings;
+
+  /// A prefix can start at any word. Platon should not match Neoplatonicus.
+  bool matchesName(String query, {String? localized}) {
+    final needle = plainName(query);
+    if (needle.isEmpty) return true;
+    bool matches(String name) => name.startsWith(needle) || name.contains(' $needle');
+    return matches(plainName(author)) ||
+        (localized != null && matches(plainName(localized))) ||
+        spellings.any(matches);
+  }
 
   final String author;
   final List<WorkGroup<T>> works;
@@ -89,8 +102,15 @@ class Corpus<T> {
     final found = <String, Map<String, List<({T item, WorkFacts facts})>>>{};
     // `Constantinus Imperator` and `Constantinus imperator` are one.
     final spelt = <String, String>{};
+    final spellings = <String, Set<String>>{};
     for (final a in all) {
       final name = names.of(a.facts), author = spelt[plainName(name)] ??= name;
+      if (author != bibleAuthor && author != quranAuthor) {
+        final raw = plainName(a.facts.author ?? '');
+        if (raw.isNotEmpty && !_Names._nobody.contains(raw)) {
+          (spellings[author] ??= {}).add(raw);
+        }
+      }
       ((found[author] ??= {})[_keyOf(a.facts, author, numbered)] ??= []).add(a);
     }
 
@@ -99,6 +119,10 @@ class Corpus<T> {
       for (final MapEntry(key: author, value: ofAuthor) in found.entries)
         AuthorGroup<T>(
           author: author,
+          spellings: Set.unmodifiable({
+            ...?spellings[author],
+            ...authorAliases(author).map(plainName),
+          }),
           works: [
             for (final MapEntry(:key, value: texts) in ofAuthor.entries)
               () {
@@ -324,6 +348,11 @@ String? _bookOf(WorkFacts f) {
   return bookCode(f.title.replaceFirst(_parenthetical, '').split(',').first.trim());
 }
 
+bool _named(String author) {
+  final name = plainName(author);
+  return name.isNotEmpty && !_Names._nobody.contains(name);
+}
+
 String _titled(String author, String title) =>
     'work:${plainName(author)}::'
     '${plainName(knownTitle(author, title.replaceFirst(_parenthetical, '')))}';
@@ -338,8 +367,12 @@ String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
       return 'quran';
   }
   if (_numberedKey(f.id) case final key?) return key;
-  if (author.isEmpty) return 'id:${basePackId(f.id)}';
+  // A generic attribution or an ambiguous title cannot identify an edition.
+  if (!_named(author)) return 'id:${basePackId(f.id)}';
   final title = _titled(author, f.title);
+  if (title.endsWith('::') || (numbered.containsKey(title) && numbered[title] == null)) {
+    return 'id:${basePackId(f.id)}';
+  }
   return numbered[title] ?? title;
 }
 
@@ -380,14 +413,14 @@ bool isSameWork(PackInfo a, PackInfo b) {
   // A Bible holds each of its books.
   if (a.references == 'bible' && b.references == 'bible') return true;
   if (a.references != b.references) return false;
-  if (b.id.startsWith('${a.id}-') || a.id.startsWith('${b.id}-')) return true;
   if (b.id.endsWith('-as-${a.id}') || a.id.endsWith('-as-${b.id}')) return true;
   if (basePackId(a.id) == basePackId(b.id)) return true;
   if (workKeyOf(a) == workKeyOf(b)) return true;
   // Only one of them has a number: then the title decides.
   if ((_numberedKey(a.id) == null) == (_numberedKey(b.id) == null)) return false;
   final author = authorGroupOf(a);
-  return author.isNotEmpty &&
+  return _named(author) &&
+      plainName(a.title.replaceFirst(_parenthetical, '')).isNotEmpty &&
       author == authorGroupOf(b) &&
       _titled(author, a.title) == _titled(author, b.title);
 }

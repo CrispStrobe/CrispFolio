@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/corpus.dart';
+import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
@@ -32,6 +33,50 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  test('the catalogue is loaded once for each distribution', () async {
+    final full = await shelfWith([], forStore: false);
+    final store = await shelfWith([], forStore: true);
+    final [first, again] = await Future.wait([corpusFor(full), corpusFor(full)]);
+    expect(identical(first, again), isTrue);
+    final safe = await corpusFor(store);
+    expect(identical(first, safe), storeBuild);
+    expect(identical(safe, await corpusFor(store)), isTrue);
+    final variants = safe.authors.expand((a) => a.works).expand((w) => w.variants);
+    expect(variants, isNotEmpty);
+    expect(variants.every((v) => v.licence.storeSafe), isTrue);
+    if (!storeBuild) {
+      final all = first.authors.expand((a) => a.works).expand((w) => w.variants);
+      final blocked = all.firstWhere((v) => !v.licence.storeSafe);
+      expect((await knownText(store, blocked.id))?.$2, isNull);
+      expect((await knownText(full, blocked.id))?.$2?.id, blocked.id);
+    }
+  });
+
+  testWidgets('a replaced missing edition retains only the new citation', (tester) async {
+    final shelf = await shelfWith([]);
+    Future<void> open(String variant, String ref) async {
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: ReaderPage(id: '$_euthyphro.$variant', ref: ref),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await open('plato-grc', '2a');
+    expect(find.textContaining('opens at 2a'), findsOneWidget);
+    await open('schleiermacher-deu', '4b');
+    expect(find.textContaining('opens at 2a'), findsNothing);
+    expect(find.textContaining('opens at 4b'), findsOneWidget);
+    expect(
+      tester.widgetList<OfferTile>(find.byType(OfferTile)).first.entry.info().id,
+      '$_euthyphro.schleiermacher-deu',
+    );
+  });
+
   test('a work has the languages of all collections', () async {
     final work = await workWith(await shelfWith([]), _plato('plato-grc', 'grc', 'τί').pack.info);
     expect(work!.languages.map((l) => l.language), containsAll(['grc', 'de', 'en']));
@@ -56,7 +101,7 @@ void main() {
       expect(find.byType(AuthorTile), findsWidgets);
       expect(find.widgetWithText(AuthorTile, 'Bible'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField), 'plato');
+      await tester.enterText(find.byType(TextField), 'Platon');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(AuthorTile, 'Plato').first);

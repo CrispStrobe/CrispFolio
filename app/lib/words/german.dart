@@ -102,6 +102,7 @@ const german = {
   'This text is not on this device yet.': 'Dieser Text ist noch nicht auf diesem Gerät.',
   'Once it is downloaded, it opens at {0}.': 'Nach dem Herunterladen öffnet er sich bei {0}.',
   'Download and read': 'Herunterladen und lesen',
+  'Retry': 'Erneut versuchen',
   'First letter': 'Anfangsbuchstabe',
   'All authors': 'Alle Autoren',
   '1 author': '1 Autor',
@@ -178,6 +179,7 @@ const german = {
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
   'Points and accents were added to this text by a program':
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':

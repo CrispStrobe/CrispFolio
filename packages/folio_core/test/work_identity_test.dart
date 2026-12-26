@@ -139,6 +139,52 @@ void main() {
 
   Corpus<PackInfo> corpus(List<PackInfo> texts) => Corpus.of(texts, factsOf);
 
+  test('an id prefix is not an edition or an attribution', () {
+    final text = _info('ethics', 'Ethics', author: 'Aristotle');
+    final notes = _info('ethics-notes', 'Commentary', author: 'Anonymous');
+    expect(isParallelCandidate(text, notes), isFalse);
+    expect(isSameWork(notes, text), isFalse);
+    expect(isSameWork(text, _info('ethics-de-machine', 'Ethik')), isTrue);
+    expect(isSameWork(text, _info('aligned-as-ethics', 'Ethik')), isTrue);
+  });
+
+  test('anonymous works and ambiguous unnumbered titles stay distinct', () {
+    final a = _info('a', 'Sermones', author: 'Anonymous');
+    final b = _info('b', 'Sermones', author: 'Anonymous');
+    expect(isSameWork(a, b), isFalse);
+    expect(corpus([a, b]).authors.single.works, hasLength(2));
+    final texts = [
+      for (final id in ['tlg0059.tlg001.grc', 'tlg0059.tlg002.grc', 'one', 'two'])
+        _info(id, 'Dialogue', author: 'Plato'),
+    ];
+    final index = corpus(texts);
+    expect(index.authors.single.works, hasLength(4));
+    expect(index.workOf(factsOf(_info('third', 'Dialogue', author: 'Plato'))), isNull);
+  });
+
+  test('author lookup includes aliases and attested alternate spellings', () {
+    final index = corpus([
+      _info('a', 'De docta ignorantia', author: 'Nicholas of Cusa'),
+      _info('tlg0062.tlg001.grc', 'Phalaris', author: 'Lucian of Samosata'),
+      _info('tlg0062.tlg002.grc', 'Hippias', author: 'Lucianus Samosatenus'),
+    ]);
+    expect(
+      index.authors.where((a) => a.matchesName('NICOLAUS CUSANUS')).single.author,
+      'Nicholas of Cusa',
+    );
+    expect(
+      index.authors.where((a) => a.matchesName('samosatenus')).single.author,
+      'Lucian of Samosata',
+    );
+    expect(index.authors.where((a) => a.matchesName('Eckhart')), isEmpty);
+    final names = corpus([
+      _info('plato', 'Ion', author: 'Plato'),
+      _info('elias', 'Commentary', author: 'Elias Neoplatonicus'),
+    ]).authors;
+    expect(names.where((a) => a.matchesName('Platon')).single.author, 'Plato');
+    expect(names.where((a) => a.matchesName('neoplat')).single.author, 'Elias Neoplatonicus');
+  });
+
   test('a corpus has authors, works, languages and texts', () {
     final authors = corpus([
       _info('tlg0059.tlg001.plato-eng', 'Euthyphro', author: 'Plato', language: 'en'),
