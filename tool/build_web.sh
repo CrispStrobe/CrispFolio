@@ -19,6 +19,7 @@ if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
 fi
 (cd app && flutter build web "$@")
 site=app/build/web
+python3 tool/web_startup.py
 # The worker starts on the first job. Match the renderer's runtime, retaining
 # the JS worker for older browsers and failed Wasm initialization.
 (cd app && dart compile wasm -O2 --no-source-maps \

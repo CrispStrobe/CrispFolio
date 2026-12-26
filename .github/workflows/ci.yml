@@ -27,6 +27,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select web builds
+        id: web
+        if: github.event_name == 'pull_request'
+        run: python3 tool/ci_web.py >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -80,11 +86,13 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: app
         run: flutter test --no-pub
-      # Build both variants only after the faster checks have passed.
+      # Keep both release variants on main and on store-sensitive pull requests.
       - name: App, web build (as for Apple's App Store)
+        if: ${{ success() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
         working-directory: app
         run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
       - name: App, web build
+        if: ${{ success() && steps.web.outputs.builds != 'none' }}
         working-directory: app
         run: ../tool/build_web.sh
 
