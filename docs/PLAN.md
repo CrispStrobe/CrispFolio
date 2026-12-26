@@ -68,18 +68,20 @@ Branch `claude/inspiring-keller-2jkkp9`:
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
-   Taken by `claude/sweet-newton-v8q165`: places as they are cited, `PL 199, 823 B` and `fol. 12rb`: the letters
-   A to D beside the columns of Migne, the sides of the leaves in the Cusanus of 1514 and in the
-   scholastic texts of SCTA. Then the Greek of 59 volumes of the Patrologia Graeca, which needs a program that reads
-   Greek and the pictures of the pages.
+   Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
+   that reads Greek and the pictures of the pages.
+   Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
+   that about half of these texts have in Wikisource.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): Cassiodorus and others. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
-   in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
-   McGill copy, misread words corrected and clear abbreviations written out by a program); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   in `public-domain` and `cstr/crispfolio-sources` (OCR of the
+   McGill copy, volumes 1 and 3, misread words corrected and clear abbreviations written out by a program). Volume 2 is missing: of its second part (letters, mathematics)
+   there is a scan in Seville (Archive.org `ARes38417`) whose text recognition is too poor, so its pictures have to be read anew;
+   for the *Excitationes* we need a scan. Further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`

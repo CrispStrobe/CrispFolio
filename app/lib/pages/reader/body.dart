@@ -1253,7 +1253,11 @@ class _ReaderState extends State<_Reader> {
     final controller = _controller!;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final label = _formatRange(range.start, range.end);
+    final pack = controller.pack;
+    final label = [
+      _formatRange(range.start, range.end),
+      ?citedPlace(pack, pack.start(range.start), pack.end(range.end)),
+    ].join(' · ');
     final commentaries = [for (final c in controller.requestedCommentaries) c.id];
     return Container(
       width: double.infinity,

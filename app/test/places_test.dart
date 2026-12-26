@@ -75,6 +75,24 @@ void main() {
     expect(tapped, isNull);
   });
 
+  testWidgets('a link to a part of a column opens it', (tester) async {
+    final shelf = await shelfWith([
+      _text('metalogicon', [
+        (0, 'PL', '199.823', null),
+        (6, 'PL', '199.823B', null),
+        (18, 'PL', '199.823C', null),
+      ]),
+    ]);
+    tester.view
+      ..physicalSize = const Size(1280, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final place = Uri.encodeComponent('PL 199, 823 B');
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/metalogicon/$place'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cited range: 2–3 · PL 199, 823 B'), findsOneWidget);
+  });
+
   testWidgets('the marks can be hidden', (tester) async {
     final shelf = await shelfWith([
       _text('ordinatio', [

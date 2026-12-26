@@ -839,6 +839,8 @@ before it if there are several, and the siglum of the book as `witness`).
   turn and foretold from the others: 83 to 98 % of them are right within one line, 96 to 100 % within
   six, by volume. Double pages without any letter that was read (3 to 20 %) have the numbers of the
   columns only.
+- Volume 122 (Eriugena) against the letters that three texts of Wikisource have: 2,720 of 2,752 marks could be compared, and
+  within eight words, about one line, stand 99 % of A, B and 98 % of C, 96 % of D.
 - The Patrologia Graeca has the letters between Greek and Latin. The numbers of a column that is left out are of the
   unit `PG beside`: they lead to the translation, but nothing is cited by them.
 - `markLeaves` finds the pages of a scan by their first words in a text that was made without pages.
