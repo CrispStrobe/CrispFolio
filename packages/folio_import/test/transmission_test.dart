@@ -33,15 +33,7 @@ void main() {
           expect(uri.host, 'huggingface.co');
           expect(uri.pathSegments[4], 'ebd9a01eb458f4c85a2d7e336a5fe8a0f51c0026');
           expect(uri.pathSegments.last, '${info.language}-json.json');
-          expect(uri.pathSegments[9], matches(RegExp(r'^sefaria-archive-[a-f0-9]{12}
-          return Uint8List((entry.megabytes * 1000000).round());
-        }),
-        throwsA(isA<FormatException>().having((e) => e.message, 'error', contains(info.title))),
-      );
-    }
-  });
-}
-)));
+          expect(uri.pathSegments[9], matches(RegExp(r'^sefaria-archive-[a-f0-9]{12}$')));
           return Uint8List((entry.megabytes * 1000000).round());
         }),
         throwsA(isA<FormatException>().having((e) => e.message, 'error', contains(info.title))),

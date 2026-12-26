@@ -20,11 +20,9 @@ CatalogueEntry _transmissionText({
   const archive = 'Sefaria/Sefaria-Export-Archive/$_exportRevision';
   final uri = raw('$archive/json/$directory/Hebrew/$edition.json');
   final sourceId = 'sefaria-archive-${digest.substring(0, 12)}';
-  final mirror = Uri.https(
-    'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_transmissionRevision/'
-    'authors/$work/$sourceId/$language-json.json',
-  );
+  const hub = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve';
+  final root = '$hub/$_transmissionRevision/authors/$work';
+  final mirror = Uri.parse('$root/$sourceId/$language-json.json');
   return CatalogueEntry(
     size / 1000000,
     () => PackInfo(
