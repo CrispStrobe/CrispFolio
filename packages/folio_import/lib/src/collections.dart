@@ -346,7 +346,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
         work.id.endsWith('.la')
             ? Uri.https(
                 'huggingface.co',
-                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+                '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/${work.place}',
               )
             : _mirrored(work.place),
       ),

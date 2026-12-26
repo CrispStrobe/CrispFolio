@@ -760,10 +760,25 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     page_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     final_path = page_dir / f"{source.id}.json"
+    image_sha = hashlib.sha256(source.image.read_bytes()).hexdigest()
     if final_path.exists() and not opts.force:
+        cached = json.loads(final_path.read_text(encoding="utf-8"))
+        original = cached["source"]
+        provenance = cached["provenance"]
+        if (original.get("image_sha256", image_sha) != image_sha
+                or original.get("image_name") != source.image.name
+                or (source.expected_printed and source.expected_printed != original.get("printed_page"))
+                or (source.leaf and original.get("leaf") not in (None, source.leaf))
+                or provenance.get("ocr_model") != opts.ocr_model
+                or provenance.get("review_model") != opts.review_model):
+            raise ValueError(f"{source.id}: cached scan or models differ. Use a new output directory or --force.")
+        if not original.get("image_sha256") and log:
+            log(f"WARNING {source.id}: legacy cached scan has no image hash")
+        if source.leaf and not original.get("leaf"):
+            original["leaf"] = source.leaf
         if log:
             log(f"CACHED {source.id}")
-        return json.loads(final_path.read_text(encoding="utf-8"))
+        return cached
 
     image_url = image_data_url(source.image)
     started = time.time()
@@ -860,6 +875,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         "source": {
             "image": str(source.image),
             "image_name": source.image.name,
+            "image_sha256": image_sha,
             "leaf": source.leaf,
             "printed_page": final_page["page"].get("printed_page"),
         },
@@ -1099,6 +1115,7 @@ def build_manifest(records: list[dict[str, Any]], opts: Options) -> dict[str, An
                 "id": record["id"],
                 "image": record["source"].get("image_name", ""),
                 "leaf": record["source"].get("leaf"),
+                "image_sha256": record["source"].get("image_sha256"),
                 "printed_page": record["page"].get("printed_page"),
                 "validation_ok": record["validation"]["ok"],
                 "validation_errors": record["validation"]["errors"],
@@ -1106,7 +1123,10 @@ def build_manifest(records: list[dict[str, Any]], opts: Options) -> dict[str, An
                 "metrics": record["metrics"],
                 "diff": record["diff"],
                 "review_confidence": record["review"].get("confidence"),
-                "review_change_count": len(record["review"].get("changes", [])),
+                "review_change_count": sum(
+                    change.get("before") != change.get("after")
+                    for change in record["review"].get("changes", [])
+                ),
                 "review_notes": record["review"].get("notes", []),
                 "passes_used": record["provenance"].get("passes_used"),
                 "content_sha256": hashlib.sha256(

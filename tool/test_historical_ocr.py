@@ -193,6 +193,12 @@ class HistoricalOcrTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / "out/pages/drey_p121.json").exists())
             self.assertTrue((Path(tmp) / "out/pages/drey_p121.reading.txt").exists())
             self.assertEqual("121", record["page"]["printed_page"])
+            opts.force = False
+            source = ho.PageSource("drey_p121", image, leaf="n130")
+            self.assertEqual("n130", ho.process_page(source, opts)["source"]["leaf"])
+            image.write_bytes(b"replacement")
+            with self.assertRaisesRegex(ValueError, "cached scan"):
+                ho.process_page(source, opts)
 
 
 if __name__ == "__main__":
