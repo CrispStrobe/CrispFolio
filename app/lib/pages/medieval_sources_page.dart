@@ -219,7 +219,10 @@ Future<List<MedievalReading>> medievalReadings() async => [
 ];
 
 Future<List<MedievalWitness>> _readRegistry() async {
-  final decoded = jsonDecode(await rootBundle.loadString(_asset)) as Map<String, Object?>;
+  // Not `loadString`, which keeps its future: one from an earlier widget test never completes in
+  // the next.
+  final bytes = await rootBundle.load(_asset);
+  final decoded = jsonDecode(utf8.decode(Uint8List.sublistView(bytes))) as Map<String, Object?>;
   if (decoded['version'] != 1) throw const FormatException('Unknown registry version');
   return [
     for (final row in decoded['witnesses'] as List<Object?>)

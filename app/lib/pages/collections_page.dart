@@ -126,7 +126,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load() async {
-    if (widget.collection == null) _scans = await medievalReadings();
+    final scans = widget.collection == null ? medievalReadings() : null;
     final loaded = await Future.wait([
       for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
@@ -141,6 +141,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
           ),
         ),
     ]);
+    if (scans != null) _scans = await scans;
     return [
       for (final item in loaded)
         if (item.$2.isNotEmpty) item,
