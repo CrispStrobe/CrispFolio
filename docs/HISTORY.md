@@ -16,6 +16,10 @@ Completed plan items and lanes, newest first.
   written: with or without zeros and letter (`strong:3056`), and also as one of several, as in
   `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
   `strong=` still means exactly as written.
+- **DID-05**. Revised the Greek mixed-text filter and added duplicate
+  detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
+  cover 4,020 Homeric lines and 84,015 narrative windows.
+
 - **DID-05**. Added an optional prose filter to the reader for both
   languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
   on four more Homeric books and three more narrative books.
