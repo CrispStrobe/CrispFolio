@@ -8,6 +8,12 @@ on:
     paths-ignore: ['docs/**', '*.md']
   pull_request:
 
+permissions:
+  contents: read
+  # For tool/ci_tested.py
+  checks: read
+  pull-requests: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   # Only the newest revision of each PR or main needs this verification.
@@ -27,25 +33,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # A merged pull request usually gives main the files that it was tested with.
+      - id: tested
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "same=$(python3 tool/ci_tested.py --check Packages)" >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@v2
+        if: steps.tested.outputs.same != 'true'
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - name: Resolve
+        if: steps.tested.outputs.same != 'true'
         run: dart pub get
       - name: Format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: dart format --output=none --set-exit-if-changed packages tool/licence_check.dart
       - name: Analyse
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: dart analyze packages tool/licence_check.dart
       - name: Test
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         # Share the VM test runner and compilation across the workspace.
         run: dart test packages/*/test
       - name: Browser tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: |
           for package in packages/folio_core packages/folio_translate; do
             echo "::group::$package (chrome)"
@@ -53,31 +67,31 @@ jobs:
             echo "::endgroup::"
           done
       - name: Licences
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: dart run tool/licence_check.dart
       - name: Tool unit tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: PYTHONPATH=tool python3 -B -m unittest discover -s tool -p 'test_*.py' -v
       - name: Companion server security tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: PYTHONPATH=server python3 -B -m unittest discover -s server -p 'test_*.py' -v
       - name: App, resolve
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         working-directory: app
         run: flutter pub get
       - name: App, licences
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: dart tool/licence_check.dart --app
       - name: App, format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         working-directory: app
         run: dart format --output=none --set-exit-if-changed lib test
       - name: App, analyse
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         working-directory: app
         run: flutter analyze --no-pub
       - name: App, test
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         working-directory: app
         run: flutter test --no-pub
       # Build both variants only after the faster checks have passed.
