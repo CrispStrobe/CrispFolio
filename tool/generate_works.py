@@ -295,7 +295,7 @@ LACUS = {
     'Ammian': 'Res gestae', 'Censorinus': 'De die natali', 'Macrobius': 'Saturnalia', 'Columella': 'De re rustica',
     'Frontinus': '', 'Florus': 'Epitome', 'Cato': 'De agri cultura', 'Obsequens': 'De prodigiis',
     'Ampelius': 'Liber memorialis', 'Dicuil': 'De mensura orbis terrae', 'Statius': 'Silvae',
-    'Historia_Augusta': 'Historia Augusta', 'Suetonius/12Caesars': 'De vita Caesarum', 'Varro': 'De lingua Latina',
+    'Historia_Augusta': 'Historia Augusta', 'Suetonius/12Caesars': 'De vita Caesarum', 'Varro': 'Res rusticae, Liber III',
     'Aelian': 'De natura animalium', 'Polemius_Silvius': 'Laterculus', 'Cassius_Dio': 'Historia Romana',
 }
 
@@ -403,6 +403,8 @@ def latin_library():
                 name = os.path.basename(stem.rstrip('/'))
                 own = {'justin': 'Epitome of Pompeius Trogus', 'juvenal': 'Satires'}.get(
                     name, spaced(name.split('.')[-1] or name).title())
+            # Its file has the heading of the one before.
+            own = {'livy/liv.per17.txt': 'Periocha XVII'}.get(some[0], own)
             id = 'latin-library.' + slug(re.sub(r'\.txt$', '', some[0]) if len(groups) > 1 or len(some) == 1 else stem)
             parts = [re.search(r'(\d+(?:[.-]\d+)*)\.txt$', p) for p in some]
             place = '|'.join(p + (f'={m[1].replace(".", "_") if m else 0}' if len(some) > 1 else '')

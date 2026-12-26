@@ -93,7 +93,7 @@ lacus-curtius.suetonius-de-poetis-terence	la	35	Suetonius	de Poetis Terence	Lacu
 lacus-curtius.suetonius-de-poetis-vergil	la	38	Suetonius	de Poetis Vergil	LacusCurtius	Suetonius/de_Poetis/Vergil*.html
 lacus-curtius.suetonius-de-rhetoribus	la	42	Suetonius	de Rhetoribus	LacusCurtius	Suetonius/de_Rhetoribus*.html
 lacus-curtius.valerius-maximus	la	831	Valerius Maximus	Facta et dicta memorabilia	LacusCurtius	Valerius_Maximus/1*.html=1|Valerius_Maximus/2*.html=2|Valerius_Maximus/3*.html=3|Valerius_Maximus/4*.html=4|Valerius_Maximus/5*.html=5|Valerius_Maximus/6*.html=6|Valerius_Maximus/7*.html=7|Valerius_Maximus/8*.html=8|Valerius_Maximus/9*.html=9
-lacus-curtius.varro	la	115	Varro	De lingua Latina	LacusCurtius	Varro/3*.html
+lacus-curtius.varro	la	115	Varro	Res rusticae, Liber III	LacusCurtius	Varro/3*.html
 lacus-curtius.varro-de-re-rustica	la	382	Varro	de Re Rustica	LacusCurtius	Varro/de_Re_Rustica/1*.html=1|Varro/de_Re_Rustica/2*.html=2|Varro/de_Re_Rustica/3*.html=3
 lacus-curtius.velleius-paterculus	la	620	Velleius Paterculus	Historia Romana	LacusCurtius	Velleius_Paterculus/1*.html=1|Velleius_Paterculus/2A*.html=2|Velleius_Paterculus/2B*.html=2|Velleius_Paterculus/2C*.html=2|Velleius_Paterculus/2D*.html=2
 lacus-curtius.vitruvius	la	787	Vitruvius	De architectura	LacusCurtius	Vitruvius/1*.html=1|Vitruvius/2*.html=2|Vitruvius/3*.html=3|Vitruvius/4*.html=4|Vitruvius/5*.html=5|Vitruvius/6*.html=6|Vitruvius/7*.html=7|Vitruvius/8*.html=8|Vitruvius/9*.html=9|Vitruvius/10*.html=10

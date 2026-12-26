@@ -33,6 +33,31 @@ void main() {
     expect(books('pg57.hom-in-matthaeum-01'), hasLength(90));
   });
 
+  test('texts with a wrong number or title stand with their work', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+    for (final MapEntry(key: id, value: title) in textTitles.entries) {
+      expect(plainName(work(id).title), isNot(''), reason: title);
+    }
+    expect(work('stoa0040.stoa041.opp-lat2'), same(work('scta.augustineenchiridion')));
+    expect(
+      work('stoa0040.stoa041.opp-lat2'),
+      isNot(same(work('migne-latin.augustinus-de-fide-et-operibus'))),
+    );
+    // Prosper wrote one of the two letters, Hilary the other.
+    expect(work('tmp754.tmp754.opp-lat1'), same(work('stoa0237.stoa001.opp-lat1')));
+    expect(work('tmp755.tmp755.opp-lat1'), isNot(same(work('stoa0237.stoa001.opp-lat1'))));
+    // The third book on farming is not that on the Latin language.
+    expect(work('lacus-curtius.varro'), same(work('lacus-curtius.varro-de-re-rustica')));
+    expect(work('latin-library.sen-sen-hercules').title, 'Hercules Oetaeus');
+    // GLAUx has letters where the Thesaurus has one number, or two.
+    expect(work('glaux.0007-084a'), same(work('tlg0007.tlg084a.perseus-grc3')));
+    expect(work('glaux.0007-084b'), same(work('tlg0007.tlg084b.perseus-grc3')));
+    expect(work('glaux.0007-052b'), same(work('tlg0007.tlg052.perseus-grc1')));
+  });
+
   test('every title of the list leads texts to their work', () async {
     final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
     final corpus = Corpus.of([
@@ -75,7 +100,8 @@ void main() {
             if (w.variants.length < 2) problems.add('$author: "$other" (${t.id}) stays alone');
           }
         }
-        if (work.isEmpty && !const {'De Imitatione Christi', 'Periochae'}.contains(title)) {
+        if (work.isEmpty &&
+            !const {'De Imitatione Christi', 'De lingua Latina', 'Periochae'}.contains(title)) {
           problems.add('$author: no work is called "$title"');
         }
       }

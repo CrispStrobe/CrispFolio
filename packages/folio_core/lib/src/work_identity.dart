@@ -8,6 +8,7 @@ import 'cited_places.dart';
 import 'pack.dart';
 import 'refs.dart';
 import 'work_parts.dart';
+import 'work_titles.dart';
 
 /// What tells the place of a text in the corpus. [book] is the book of the Bible
 /// that it holds, such as `MAT`, if its publisher says so.
@@ -344,7 +345,18 @@ const _misnumbered = {
   'tlg011': 'tlg010', // Philebus
 };
 
-final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})\b');
+final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})([a-z])?\b');
+
+/// Where GLAUx and Diorisis add a letter: with some of these the halves of a work have
+/// numbers of their own, and with the others they have one together.
+const _halves = {
+  '0007-051': false, // Agis and Cleomenes
+  '0007-052': false, // Tiberius and Caius Gracchus
+  '0007-082': true, // Instituta Laconica, Lacaenarum Apophthegmata
+  '0007-084': true, // Quaestiones Romanae, Quaestiones Graecae
+  '0541-042': false, // Menandri Sententiae
+  '0627-024': true, // De genitura, De natura pueri
+};
 final _machineSuffix = RegExp(r'-[a-z]{2,3}-machine$');
 final _matchedSuffix = RegExp(r'-as-(.+)$');
 final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
@@ -360,16 +372,22 @@ final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
     }
     return (author, work);
   }
-  if (_greekNumber.firstMatch(base) case final m?) return ('tlg${m[1]}', 'tlg${m[2]}');
+  if (_greekNumber.firstMatch(base) case final m?) {
+    final letter = m[3], own = letter == null ? false : _halves['${m[1]}-${m[2]}'];
+    if (own != null) return ('tlg${m[1]}', 'tlg${m[2]}${own ? letter : ''}');
+  }
   return null;
 }
 
 String? _authorNumber(String id) => _numbersIn(id)?.$1;
 
 String? _numberedKey(String id) => switch (_numbersIn(id)) {
-  (final author, final work) => 'cts:$author.$work',
-  null => null,
+  (final author, final work) when !textTitles.containsKey(basePackId(id)) => 'cts:$author.$work',
+  _ => null,
 };
+
+/// The title of [f], or what it is if that is wrong.
+String _titleOf(WorkFacts f) => textTitles[basePackId(f.id)] ?? f.title;
 
 /// Strips derived suffixes (`-de-machine`, `-as-<base>`) to recover the base
 /// work identifier when a text was derived from another pack.
@@ -477,7 +495,7 @@ class _WorkTitles {
   final Set<String> divided;
 
   static ({String whole, List<int> part})? _part(WorkFacts f) =>
-      workPartOf(f.title.replaceFirst(_parenthetical, ''));
+      workPartOf(_titleOf(f).replaceFirst(_parenthetical, ''));
 
   /// The part of a work that [f] is, if there are others.
   ({String whole, List<int> part})? partOf(String author, WorkFacts f) {
@@ -499,7 +517,7 @@ String _keyOf(WorkFacts f, String author, _WorkTitles titles) {
   if (_numberedKey(f.id) case final key?) return key;
   // A generic attribution or an ambiguous title cannot identify an edition.
   if (!_named(author)) return 'id:${basePackId(f.id)}';
-  final title = _otherwiseTitled(author, titles.partOf(author, f)?.whole ?? f.title);
+  final title = _otherwiseTitled(author, titles.partOf(author, f)?.whole ?? _titleOf(f));
   final numbers = titles.numbers;
   if (title.endsWith('::') || (numbers.containsKey(title) && numbers[title] == null)) {
     return 'id:${basePackId(f.id)}';
@@ -541,7 +559,8 @@ String _title(String key, Iterable<WorkFacts> texts, String author, _WorkTitles 
   ];
   final titles = <String, int>{};
   for (final f in numbered.isEmpty ? texts : numbered) {
-    final title = known.partOf(author, f)?.whole ?? f.title.replaceFirst(_parenthetical, '').trim();
+    final title =
+        known.partOf(author, f)?.whole ?? _titleOf(f).replaceFirst(_parenthetical, '').trim();
     titles.update(title, (n) => n + 1, ifAbsent: () => 1);
   }
   final title = _most(titles, orElse: titles.keys.first);

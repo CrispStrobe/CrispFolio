@@ -53,9 +53,14 @@ Completed plan items and lanes, newest first.
     people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
-  - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
+  - Some 460 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - The Greek and Latin texts of 163 authors were compared by their words (`tool/compare_works.dart` of
+    `folio_tools`). Some 290 works were listed twice, mostly Migne's text and the critical edition of Augustine,
+    Jerome, Ambrose, Fulgentius and Isidore, and the lives of the Historia Augusta; they are one now. Texts that were
+    wrong where they stood: Augustine's Enchiridion under De fide et operibus, a book of Varro on
+    farming under De lingua Latina, Hercules Oetaeus under Hercules Furens.
   - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
     Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
     Another book is not offered as a translation, and the end of one leads to the next.

@@ -430,7 +430,7 @@ latin-library.livy-liv-per13	la	1	Livy	Periocha XIII	The Latin Library	livy/liv.
 latin-library.livy-liv-per14	la	1	Livy	Periocha XIV	The Latin Library	livy/liv.per14.txt
 latin-library.livy-liv-per15	la	1	Livy	Periocha XV	The Latin Library	livy/liv.per15.txt
 latin-library.livy-liv-per16	la	1	Livy	Periocha XVI	The Latin Library	livy/liv.per16.txt
-latin-library.livy-liv-per17	la	1	Livy	Periocha XVI	The Latin Library	livy/liv.per17.txt
+latin-library.livy-liv-per17	la	1	Livy	Periocha XVII	The Latin Library	livy/liv.per17.txt
 latin-library.livy-liv-per18	la	1	Livy	Periocha XVIII	The Latin Library	livy/liv.per18.txt
 latin-library.livy-liv-per19	la	2	Livy	Periocha XIX	The Latin Library	livy/liv.per19.txt
 latin-library.livy-liv-per20	la	1	Livy	Periocha XX	The Latin Library	livy/liv.per20.txt

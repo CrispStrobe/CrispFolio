@@ -24,15 +24,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
-  volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
-  title needs a look into both texts, so `work_titles.dart` has only the certain ones.
-
-Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
-
-- **FD-26**: the model for rabbinic Hebrew trained on Sifrei Devarim as well, whose points
-  Sefaria ascribes to Dan Be'eri and gives under CC0. Compare on Rashi and the Jerusalem Talmud.
-- **FD-27**: say in the app how much a further text or model gains, instead of its size alone.
+- **Editions that are parts of others**: Migne has the homilies of Origen on Jeremiah as one text and
+  the critical edition has two, Aldus and Migne print works together that have numbers of their own.
+  `packages/folio_tools/tool/compare_works.dart` lists them. Such a text should stand below each of its works.
+- The same comparison for translations, which share no words with each other: by numbers and names.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
