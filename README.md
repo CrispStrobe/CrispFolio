@@ -370,7 +370,8 @@ The MCP tools are `inspect_words`, `scan_metre` and `analyse_word`.
 
 The desktop reader can predict Universal POS tags, grammatical splits and dependencies
 for one passage on demand. This is an experimental second reading. The edition,
-including existing morphology and lemmas, stays unchanged.
+including existing morphology and lemmas, stays unchanged. See the
+[accuracy table, reading guidance and source priorities](docs/crispnlp.md).
 
 Build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-compact/tools/nlp).
 The standalone build requires ggml. These commands start in that checkout.

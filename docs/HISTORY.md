@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Local language analysis.** The desktop reader and `folio nlp` can analyze Arabic, Ancient Greek, Hebrew, Persian and Latin. Pasted text also works without a book. The reader keeps predictions separate from edited readings. The CLI exposes the reader's word inspection, verse scanning and CAMeL ranking through `inspect`, `metre` and `word --readings`. See [model setup and limitations](crispnlp.md).
+
 - **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
   Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
   word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.
