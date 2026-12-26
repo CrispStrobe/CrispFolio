@@ -63,7 +63,23 @@
         "arabic": "علم اللِسَان",
         "latin": "scientia lingue",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "ʿilm al-lisān",
+        "body": {
+          "note": "Both openings divide the subject into two kinds.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 57,
+            "line": 3,
+            "excerpt": "علم اللسان فى الجملة ضربان"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 6,
+            "line": 3,
+            "excerpt": "Scientia lingue in summa, duorum est modorum"
+          }
+        }
       }
     },
     {
@@ -99,7 +115,23 @@
         "arabic": "علم المنطق",
         "latin": "scientia dialetice",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "ʿilm al-manṭiq",
+        "body": {
+          "note": "The body shifts from science to art in both languages.",
+          "arabic": {
+            "paragraph": 2,
+            "page": 67,
+            "line": 5,
+            "excerpt": "فصناعة المنطق تعطى بالجملة القوانين"
+          },
+          "latin": {
+            "paragraph": 2,
+            "page": 22,
+            "line": 7,
+            "excerpt": "Ars igitur dialetice in summa dat canones"
+          }
+        }
       }
     },
     {
@@ -135,7 +167,23 @@
         "arabic": "علم التعَاليِم",
         "latin": "scientia doctrinarum",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "ʿilm al-taʿālīm",
+        "body": {
+          "note": "The closing summary drops the word for science.",
+          "arabic": {
+            "paragraph": 73,
+            "page": 110,
+            "line": 9,
+            "excerpt": "فهذه هى التعاليم وأصنافها"
+          },
+          "latin": {
+            "paragraph": 14,
+            "page": 88,
+            "line": 24,
+            "excerpt": "Iste ergo sunt doctrine et earum species"
+          }
+        }
       }
     },
     {
@@ -171,7 +219,23 @@
         "arabic": "العِلم الطبيعي",
         "latin": "scientia naturali",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "al-ʿilm al-ṭabīʿī",
+        "body": {
+          "note": "Arabic repeats the subject after a separate introductory label.",
+          "arabic": {
+            "paragraph": 2,
+            "page": 111,
+            "line": 4,
+            "excerpt": "فالعلم الطبيعى ينظر فى الأجسام الطبيعية"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 90,
+            "line": 4,
+            "excerpt": "Scientia itaque naturalis contemplatur de corporibus naturalibus"
+          }
+        }
       }
     },
     {
@@ -207,7 +271,23 @@
         "arabic": "علِم الفقه",
         "latin": "scientia legis",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "ʿilm al-fiqh",
+        "body": {
+          "note": "The definition uses art. The earlier part of the chapter concerns political science.",
+          "arabic": {
+            "paragraph": 15,
+            "page": 130,
+            "line": 12,
+            "excerpt": "وصناعة الفقه هى التى بها يقتدر الإنسان"
+          },
+          "latin": {
+            "paragraph": 5,
+            "page": 122,
+            "line": 21,
+            "excerpt": "Et ars legis est illa qua potest homo"
+          }
+        }
       }
     },
     {
@@ -243,7 +323,23 @@
         "arabic": "الفلسفة الأولى",
         "latin": "primae philosophiae",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "al-falsafa al-ūlā",
+        "body": {
+          "note": "Latin reverses the heading’s word order. Arabic omits the articles here.",
+          "arabic": {
+            "paragraph": 9,
+            "page": 3,
+            "line": 5,
+            "excerpt": "وفلسفة أولى، وأنها تفيد تصحيح مبادئ سائر العلوم"
+          },
+          "latin": {
+            "paragraph": 5,
+            "page": 3,
+            "line": 44,
+            "excerpt": "philosophia prima, et quod ipsa facit acquirere verificationem principiorum ceterarum scientiarum"
+          }
+        }
       }
     },
     {
@@ -279,7 +375,23 @@
         "arabic": "موضوع هذا العلم",
         "latin": "subiectum huius scientiae",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "mawḍūʿ hāḏā al-ʿilm",
+        "body": {
+          "note": "Arabic expands the noun phrase with a relative clause.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 7,
+            "line": 4,
+            "excerpt": "أن ندل على الموضوع الذى لهذا العلم"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 9,
+            "line": 57,
+            "excerpt": "ut monstremus quid sit subiectum huius scientiae"
+          }
+        }
       }
     },
     {
@@ -315,7 +427,23 @@
         "arabic": "منفعة هذا العلم",
         "latin": "utilitate huius scientiae",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "manfaʿat hāḏā al-ʿilm",
+        "body": {
+          "note": "Both texts distinguish two senses of utility.",
+          "arabic": {
+            "paragraph": 2,
+            "page": 13,
+            "line": 16,
+            "excerpt": "وإذا كانت المنفعة بهذا المعنى"
+          },
+          "latin": {
+            "paragraph": 2,
+            "page": 19,
+            "line": 47,
+            "excerpt": "Utilitas igitur secundum hanc intentionem"
+          }
+        }
       }
     },
     {
@@ -381,7 +509,23 @@
         "arabic": "الموجود",
         "latin": "entis",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "al-mawǧūd",
+        "body": {
+          "note": "The first two items change order. Read ens with الموجود and res with الشىء.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 22,
+            "line": 11,
+            "excerpt": "إن الموجود، والشىء، والضرورى"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 31,
+            "line": 2,
+            "excerpt": "res et ens et necesse"
+          }
+        }
       }
     },
     {
@@ -417,7 +561,23 @@
         "arabic": "الممكن الوجود",
         "latin": "possibile esse",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "al-mumkin al-wuǧūd",
+        "body": {
+          "note": "The contrast with necessary existence provides a second cue.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 29,
+            "line": 16,
+            "excerpt": "الواجب الوجود، والممكن الوجود، خواص"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 43,
+            "line": 7,
+            "excerpt": "necesse esse et possibile esse unumquodque habet proprietates"
+          }
+        }
       }
     },
     {
@@ -453,7 +613,23 @@
         "arabic": "واجب الوجود واحد",
         "latin": "necesse esse unum est",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "wāǧib al-wuǧūd wāḥid",
+        "body": {
+          "note": "The body recasts unity as one essence.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 34,
+            "line": 10,
+            "excerpt": "واجب الوجود يجب أن يكون ذاتا واحدة"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 49,
+            "line": 40,
+            "excerpt": "necesse esse debet esse una essentia"
+          }
+        }
       }
     },
     {
@@ -489,7 +665,23 @@
         "arabic": "الحق",
         "latin": "veritas",
         "location": "chapter heading",
-        "status": "candidate"
+        "status": "candidate",
+        "transliteration": "al-ḥaqq",
+        "body": {
+          "note": "This is the first of several senses introduced in the opening.",
+          "arabic": {
+            "paragraph": 1,
+            "page": 38,
+            "line": 15,
+            "excerpt": "أما الحق فيفهم منه الوجود فى العيان"
+          },
+          "latin": {
+            "paragraph": 1,
+            "page": 55,
+            "line": 58,
+            "excerpt": "Veritas autem intelligitur et esse absolute in singularibus"
+          }
+        }
       }
     }
   ],
