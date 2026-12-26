@@ -155,11 +155,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
       alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
       compares conventional and contextual breaks and scores Latin elisions.
-      The optional mixed-text filter accepted 2/90 new prose windows at a
-      cost of 145 correct scans on 4,004 verses. Check other lengths and
-      authors before offering automatic genre detection. Review the four
-      extra elisions on the last set. Seek independently adjudicated pauses
-      before changing the default ranking.
+      Mixed mode now loses a net 58 exact patterns on 3,495 held-out Latin
+      verses, down from 123. Inspect the nine mixed regressions on the two
+      earlier sets and the three false positives on variable-length prose.
+      Keep the last Greek books for regression checks. Seek more explicit
+      pauses from an independent annotator before changing the ranking.
       Run the reader widget tests in Flutter.
 
 
@@ -192,12 +192,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         model/rights provenance (`folio_core/src/ocr_quality.dart`), and reproducible permissive
         source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
         commit bumped to `c82798a5`.
-      - **MED-05/06 acquisition batch 2026-12-25:** [MEDIEVAL_TEXTS.md](MEDIEVAL_TEXTS.md):
-        28 historical OCR files (88,931,583 bytes), including 5 incunable editions,
-        26 images (110,439,747 bytes) across nine Fragmentarium records, and the 203-page
-        Wrocław I F 724 PDF (294,110,255 bytes) downloaded
-        and checksum-verified locally; source registry, rights, catalog integration and reproducible
-        HF publisher in Git. HF publication remains unverified until the dataset write job succeeds.
+      - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
+        Verified 61 HF paths (34 OCR files, 26 fragment images and Wrocław I F 724).
+        A separate registry covers 25 further historical OCR files. Verify their HF
+        revision independently. The reader opens Clm 13501 at scan 28 and Ansbach
+        Ms. lat. 62 at scan 7. Collate the Munich incipit and explicit, identify the
+        questions and check modern edition coverage before claiming an unedited work.
+        Compare Cod. Cus. 96 f. 105rb against Albert's Dionysian tradition.
       - **Still open:**
         - **MED-05/06**: expand bulk rights-cleared witness acquisition outside Git from the
           [acquisition inventory](MEDIEVAL_ACQUISITION.md), recording licence and stable address for
@@ -250,9 +251,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         `native/crispembed.cmake`, added full-page VLM support (zero segmenter required) + verbatim
         Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
         and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
-    - **Still open (Phase 2b)**: add the pinned `lector-4b-v2` (identical 723-tensor LightOnOCR-3-4B
-      geometry) and `lector-2b-v1` (24-layer Qwen3.5-2B) profiles in `CrispStrobe/CrispEmbed` and
-      publish Q4_K_M/Q6_K GGUFs to `cstr/crispfolio-assets`, deploy `server/` to `crispstro.be` with
+    - **Still open (Phase 2b)**. Qualify the [six Lector aliases](LECTOR.md) on packaged targets
+      with fresh caches and offline reuse using the [CrispEmbed downloader fix](https://github.com/CrispStrobe/CrispEmbed/commit/3ab2ee0e7564c458fb1b38dcf171792e8b579608).
+      Keep the gates and check native builds for each target. Deploy `server/` to `crispstro.be` with
       OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
       `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line
       loupe strip in `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`,

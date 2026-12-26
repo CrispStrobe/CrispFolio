@@ -27,6 +27,52 @@ void main() {
       expect(scanLatinHexameter(prose, mixedText: true).resolved, isFalse);
     });
 
+    test('Latin glides, hiatus and contracted ui stay distinct', () {
+      for (final (word, count) in [
+        ('coniunx', 2),
+        ('coniunctus', 3),
+        ('Troes', 2),
+        ('Troezena', 3),
+        ('Priameia', 5),
+        ('euntis', 3),
+        ('cuique', 2),
+        ('cuiquam', 2),
+        ('cuivis', 2),
+        ('Iulus', 3),
+        ('Iuppiter', 3),
+        ('Proteus', 2),
+        ('deus', 2),
+      ]) {
+        expect(scanLatinHexameter(word).syllables, hasLength(count), reason: word);
+      }
+      expect(scanLatinHexameter('alta Iulus').elisions, hasLength(1));
+      expect(scanLatinHexameter('alta Iuppiter').elisions, isEmpty);
+    });
+
+    test('Ovid preserves hiatus in Priameia and the diphthong in Troezena', () {
+      // Metamorphoses 13 and 15, after the first recall evaluation.
+      for (final (text, scheme) in [
+        ('Troia simul Priamusque cadunt Priameia coniunx', 'DDDD'),
+        ('clara parens haec est dicet Priameia coniunx', 'DSSD'),
+        ('est prope Pittheam tumulus Troezena sine ullis', 'DSDS'),
+        ('Pittheam profugo curru Troezena petebam', 'SDSS'),
+      ]) {
+        final scan = scanLatinHexameter(text);
+        expect(scan.firstFourScheme, scheme, reason: text);
+        expect(scan.feet[4].kind, FootKind.dactyl, reason: text);
+      }
+    });
+
+    test('a supported monosyllabic ending survives mixed screening', () {
+      final scan = scanLatinHexameter(
+        'quod si tantus amor menti si tanta cupido est',
+        mixedText: true,
+      );
+      expect(scan.resolved, isTrue);
+      expect(scan.firstFourScheme, 'SDSS');
+      expect(scan.suggestedCaesura, (foot: 3, offset: 1, after: 6, wordIndex: 3));
+    });
+
     test('a weak double spondee does not establish a verse', () {
       expect(scanLatinHexameter('Eodem die naves in portum venerunt').resolved, isFalse);
       final marked = scanLatinHexameter(List.filled(12, 'mā').join(' '));

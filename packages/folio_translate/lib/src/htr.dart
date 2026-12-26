@@ -218,6 +218,13 @@ enum HtrRecognizerKind {
       this == HtrRecognizerKind.lector2b;
 }
 
+/// A registered native file, separate from the training checkpoint.
+class OcrGguf {
+  const OcrGguf(this.alias, this.revision, this.bytes, this.sha256);
+  final String alias, revision, sha256;
+  final int bytes;
+}
+
 /// Curated specification of a permissive / store-safe OCR or HTR model that
 /// runs natively via CrispEmbed or BYOK Vision APIs.
 class OcrModelSpec {
@@ -230,6 +237,7 @@ class OcrModelSpec {
     required this.scripts,
     required this.kind,
     required this.maxSide,
+    this.variants = const [],
     this.storeSafe = true,
     this.notes = '',
   });
@@ -242,6 +250,7 @@ class OcrModelSpec {
   final List<String> scripts;
   final HtrRecognizerKind kind;
   final int maxSide;
+  final List<OcrGguf> variants;
   final bool storeSafe;
   final String notes;
 }
@@ -250,6 +259,26 @@ class OcrModelSpec {
 const List<OcrModelSpec> knownOcrModels = [
   OcrModelSpec(
     id: 'lector-4b-v2',
+    variants: [
+      OcrGguf(
+        'lector-4b-v2-f16',
+        '581c2ec364a32b1a98cd2e459a415a77734e10cf',
+        9091117408,
+        'f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19',
+      ),
+      OcrGguf(
+        'lector-4b-v2-q8_0',
+        '581c2ec364a32b1a98cd2e459a415a77734e10cf',
+        4863799680,
+        '5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f',
+      ),
+      OcrGguf(
+        'lector-4b-v2-q4_k',
+        '581c2ec364a32b1a98cd2e459a415a77734e10cf',
+        2761404800,
+        'a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69',
+      ),
+    ],
     name: 'Lector 4B v2 (Historical Latin Print)',
     repository: 'julioalonzom/lector-4b-v2',
     revision: 'bb88fba590026c62d2c3e1f601b7028f633361bc',
@@ -261,6 +290,26 @@ const List<OcrModelSpec> knownOcrModels = [
   ),
   OcrModelSpec(
     id: 'lector-2b-v1',
+    variants: [
+      OcrGguf(
+        'lector-2b-v1-f16',
+        '56f7ad470f46edc6b16382bdd7317a7f28df2129',
+        4438235072,
+        '5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b',
+      ),
+      OcrGguf(
+        'lector-2b-v1-q8_0',
+        '56f7ad470f46edc6b16382bdd7317a7f28df2129',
+        2389211104,
+        'd59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7',
+      ),
+      OcrGguf(
+        'lector-2b-v1-q4_k',
+        '56f7ad470f46edc6b16382bdd7317a7f28df2129',
+        1448572896,
+        'cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6',
+      ),
+    ],
     name: 'Lector 2B v1 (Compact Latin Print)',
     repository: 'julioalonzom/lector-2b-v1',
     revision: 'b9cae26117e5c0571820f8d9251735d1ad6cd35e',
@@ -461,3 +510,12 @@ abstract interface class HtrLineRecognizer {
     HtrCropMode cropMode = HtrCropMode.band,
   });
 }
+
+/// Native size zero includes LightOnOCR, which shares the 4B page route.
+/// Lector always requires the trained prompt, including after an idle reload.
+bool acceptsLectorProfile(HtrRecognizerKind kind, int size, String prompt) => switch (size) {
+  0 => kind != HtrRecognizerKind.lector2b,
+  2 => kind == HtrRecognizerKind.lector2b && prompt.isEmpty,
+  4 => kind == HtrRecognizerKind.lighton4b && prompt.isEmpty,
+  _ => false,
+};

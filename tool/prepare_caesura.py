@@ -15,6 +15,31 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_followup": {
+        "met4": "7d34466ecf4d59631676f9a5fa56d6831faba73fae8ebf128765ba06e7b2c19c",
+        "met6": "82fa121a359970047c3be9ebcfe657fecf34a262ddb72a97bda16a6c076273cc",
+        "lucan8": "359215f7c534af049d24eadae1523678c9423e3b12a7a24c2453bf68cd3502e9",
+        "lucan9": "38a5f25f6b1a8eff19d5aed6c882ef6697b2ad823a86711de52bfcf4fce3ad74",
+    },
+    "latin_marks": {
+        "aen1": "1017dd54a90c9c202a60199b3d3d51f3aba3e7e156c8ac64968c004790226a0e",
+        "aen5": "6a86f6ed7e724a2c02d185411c3573a5ae37420e76b86a985250f437783e1f36",
+    },
+    "greek_recall": {
+        "iliad10": "372e3489e92ced51109e8eb82dcda271065ca1417491726f0456afa0f0042253",
+        "iliad15": "7dcf6276b4549ab6e7a4f5cbb51bbcb8c666f60c4d09a52a2a11f37a2bf9111d",
+        "odyssey11": "13b14b4efa0ff1a71560e86bd2a0d7fdf38447010ad5dcd63e0863cd29775fb3",
+        "odyssey16": "839c182496e6d45f92088d89428d754493425737a69fbe270e471c3af9ef3f7c",
+    },
+    "latin_recall": {
+        "geo3": "9d15fdc918315ca6aa178c27432f321ab34ab2e7be58b7ea99a921636737714a",
+        "geo4": "b608846882be2f441c0668a0704a55c53c9eaa3fa65b5c1e2fc06f1d9f7c7b85",
+        "met13": "e069ff4ceaa860a1d95c3e06343ada17278f138cb3f9df0c990ecc32623ff6cb",
+        "met14": "d7df80b73495258b9c2b4740467f7164869a9cee0e72196438253ae9fd73debe",
+        "met15": "452fe5f3e5671b1b62ef9ebbb7c325b9bf4c392ca1d362c90af5eb92f2cd6e7c",
+        "lucan6": "6630721de2041c52f618ed77c26378206e2c3220ab6085fa7e73e480fea2a8db",
+        "lucan7": "a4a75716d849cea64f3a24a472aa328f5629876a29a57f298b9275450dd09133",
+    },
     "latin_check": {
         "aen12": "f6d3efb0d1c7d15a24e8f9f24d04226d4da31e24450dfbcb82e0efffd0166b3c",
         "met11": "267d1baa0790e5e93a11048f22c5b30f8233a2c029fc61939d34636865ef698a",
@@ -119,8 +144,13 @@ def reference(line, language):
     return result
 
 
+GREEK = ("grc", "greek_next", "greek_recall")
+LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
+         "latin_check", "latin_recall", "latin_marks", "latin_followup")
+
+
 def prepare(folder, split):
-    language = "grc" if split in ("grc", "greek_next") else "la"
+    language = "grc" if split in GREEK else "la"
     previous = ("dev.tsv", "test.tsv") if language == "la" else ("greek.tsv",)
     seen = existing()
     fixtures = Path(__file__).resolve().parents[1] / "packages/folio_tools/tool/benchmark_metre.dart"
@@ -128,11 +158,10 @@ def prepare(folder, split):
     for name in previous:
         for line in (folder / name).read_text(encoding="utf-8").splitlines():
             seen.add(key(line.split("\t")[2]))
-    prior = {"latin_check": ("la", "confirm", "latin_next", "latin_mixed", "latin_final"),
-             "latin_final": ("la", "confirm", "latin_next", "latin_mixed"),
-             "latin_mixed": ("la", "confirm", "latin_next"),
-             "confirm": ("la",), "latin_next": ("la", "confirm"), "greek_next": ("grc",)}
-    for earlier in prior.get(split, ()):
+    # Maintain a single chronological order so new splits cannot accidentally
+    # skip one of the earlier overlap checks.
+    order = GREEK if language == "grc" else LATIN
+    for earlier in order[:order.index(split)]:
         for line in (folder / (earlier + ".jsonl")).read_text(encoding="utf-8").splitlines():
             seen.add(key(json.loads(line)["text"]))
     for book, digest in BOOKS[split].items():

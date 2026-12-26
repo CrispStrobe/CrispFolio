@@ -5,8 +5,12 @@ were downloaded and checked against provider SHA-1 (OCR) and SHA-256 (all payloa
 GitHub holds the registry, code, tests and scope only. The destination for all
 payload bytes is [cstr/crispfolio-sources](https://huggingface.co/datasets/cstr/crispfolio-sources).
 
-**Publication status:** local acquisition verified; HF write access has not been
-verified. Do not equate this GitHub registry with published HF holdings.
+**Verified on Hugging Face** — 61 paths and matching sizes, 513,356,571 bytes.
+The [first upload](https://github.com/CrispStrobe/CrispFolio/actions/runs/51842547720)
+contains 28 OCR files, 26 JPEGs and one PDF. The
+[follow-up publish job](https://github.com/CrispStrobe/CrispFolio/actions/runs/51851770091)
+adds six Dionysian files. These counts exclude both MDZ codices and the 25-file
+scholastic supplement below.
 
 ## Historical printed witnesses
 
@@ -179,15 +183,24 @@ against scans and the medieval Latin translation in question.
 ### Complete codex targets
 
 - [Munich Clm 13501](https://www.digitale-sammlungen.de/de/details/bsb00140532)
-  contains an anonymous candidate beginning at catalogue f. 13. Verify foliation,
-  incipit, explicit and attribution before inferring edition status. The 400
-  scans include other texts. Some leaves are extremely faint.
+  opens at [f. 13r, scan 28](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=28).
+  The annotated rectos on scans 26–32 read 12–15 at two-scan intervals.
+  At the other end, scans 154, 156, 158 and 160 read 75–78.
+  [Fol. 77r](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=158)
+  ends with unused space in column b, the verso is blank and the Psalms text
+  starts on 78r. Prioritize scans 28–158 inclusive for HTR. Check internal
+  boundaries, hands and possible missing leaves before treating this working
+  range as a continuous text. Authorship and edition status remain open.
 - [Ansbach Ms. lat. 62](https://www.digitale-sammlungen.de/de/details/bsb00106067)
   contains Marsilius of Inghen, books II–III. Compare individual questions with
   the printed tradition. Witness-specific material remains to be assessed.
 
 Both IIIF manifests mark the images PDM 1.0. The [scan checksums](../tool/medieval_scan_pins.json)
-cover locally verified samples only (Munich scans 23–46 and Ansbach 7–14). The main workflow requests all 400 and 433
+cover the original samples (Munich scans 23–46 and Ansbach 7–14).
+The [Munich commentary checksums](../tool/medieval_clm13501.json) cover
+all 131 locally decoded originals in the working range. Each scan number is
+one-based and corresponds to its five-digit JPEG filename on HF.
+The main workflow requests all 400 and 433
 canvases in sequence, checks the pinned manifests, verifies existing sample
 hashes and records newly observed SHA-256 values for the rest. Reproduce with
 `python tool/mirror_medieval_codices.py bsb00140532 --output /tmp/med` and
@@ -195,3 +208,65 @@ repeat with `bsb00106067`. Add `--publish` only with dataset write access.
 Each group of up to 50 receives a content-addressed audit under `audit/`.
 Original JPEGs go to `digitizations/mdz/<id>/<scan>.jpg`. Confirm the HF
 revision and page counts before marking either codex complete.
+
+## Scholastic print supplement
+
+[Item registry](../tool/medieval_scholastic.json) · 25 verified local files ·
+101,696,928 bytes · 11 Sentences records · five incunabula. Each item has
+a Public Domain Mark in the Archive metadata. The provider file sizes and
+SHA-1 values match the downloaded derivatives. SHA-256 identifies the local
+text. Record counts include separate editions and parts of the same work.
+
+### Cusa and Eckhart
+
+Start with the [1651 Dionysian volume](https://archive.org/details/bub_gb_Cgsyeo2oVmAC).
+Its title page identifies volume XIII. The historical comparison target is
+[Cod. Cus. 96](https://shs.cairn.info/revue-archives-d-histoire-doctrinale-et-litteraire-du-moyen-age-2017-1-page-91?lang=en),
+especially the marginal note on Albert's commentary on the Divine Names at
+[f. 105rb](https://www.cambridge.org/core/books/christian-platonism/northern-renaissance-platonism-from-nicholas-of-cusa-to-jacob-bohme/0FDC185E980B3A762F33447093B6D6E6).
+The printed collection provides a search lead. Confirm the relevant section
+and recension before matching a passage. The manuscript itself remains a
+digitization target. For Eckhart, compare Albert's Gospel exegesis by biblical
+lemma first. Shared lemmata alone cannot demonstrate dependence.
+
+### Limits and reproduction
+
+The Wodeham print represents an abridgement. The Summa Halensis files derive
+from independent fifteenth-century scans. No modern SCTA transcription was
+used. Treat the short 1671 Boethius OCR as partial. Excluded
+[gyQedbGLUVMC](https://archive.org/details/bub_gb_gyQedbGLUVMC) because the
+OCR substituted Greek characters throughout much of the Latin. Use the other
+1651 print scan below. All rows retain uncorrected OCR.
+
+Run `python tool/mirror_scholastic.py --output /path/to/dataset` before
+rebuilding the catalogue. The separate main-branch workflow adds `--publish`,
+rechecks source rights and hashes and verifies the committed files. No images
+or texts belong in the GitHub repository.
+
+| Author grouping | Work or collection | Print | OCR bytes |
+|---|---|---:|---:|
+| Albert the Great | [Commentarii in Dionysium and Compendium theologiae veritatis](https://archive.org/details/bub_gb_Cgsyeo2oVmAC) | 1651 | 3,488,685 |
+| Albert the Great | [Commentarii in I Sententiarum](https://archive.org/details/bub_gb_r8nJpc49KY8C) | 1651 | 3,824,409 |
+| Albert the Great | [Summa de creaturis](https://archive.org/details/bub_gb_o3U2o3Xt2EwC) | 1651 | 4,155,963 |
+| Albert the Great | [Summa de creaturis](https://archive.org/details/bub_gb_65tNeEl0zdUC) | 1519 | 2,860,838 |
+| Albert the Great | [Summa theologiae II](https://archive.org/details/bub_gb_VigA9ITXJfYC) | 1651 | 4,201,866 |
+| Albert the Great | [Commentarii in Ioannem et in Apocalypsim](https://archive.org/details/bub_gb_EPR2HzoDLugC) | 1651 | 5,254,220 |
+| Albert the Great | [Commentarii in Lucam](https://archive.org/details/bub_gb_z2jLk_Pp61UC) | 1504 | 2,251,833 |
+| Albert the Great | [Commentarii in Lucam](https://archive.org/details/bub_gb_ISNCdTwwOwgC) | 1651 | 5,171,932 |
+| Albert the Great | [Commentarii in Matthaeum et Marcum](https://archive.org/details/bub_gb_851RntOmRQ0C) | 1651 | 4,598,203 |
+| Adam Wodeham | [Super quattuor libros Sententiarum (Oyta abridgement)](https://archive.org/details/bub_gb_78Pf7B8ON9gC) | 1512 | 2,119,421 |
+| John of Bassolis | [Opera on the Sentences](https://archive.org/details/bub_gb_MSgqd2SPqiYC) | 1516 | 1,303,767 |
+| John of Bassolis | [Opera on the Sentences](https://archive.org/details/bub_gb_A487CUvBq7cC) | 1517 | 2,201,725 |
+| Peter Auriol | [Commentarii in I Sententiarum](https://archive.org/details/bub_gb_RgOZwrXbr_MC) | 1596 | 7,714,691 |
+| Peter of Palude | [Scriptum in III Sententiarum](https://archive.org/details/bub_gb_8T5BJVmgi8UC) | 1517 | 3,744,021 |
+| Giles of Rome | [In secundum librum Sententiarum quaestiones](https://archive.org/details/bub_gb_fF5NKxt_Zr0C) | 1581 | 4,340,329 |
+| Durand of Saint-Pourçain | [In Sententias Petri Lombardi](https://archive.org/details/bub_gb_pFmqwQK7ckQC) | 1560 | 7,756,976 |
+| Durand of Saint-Pourçain | [In Sententias Petri Lombardi](https://archive.org/details/ARes10206) | 1569 | 6,304,022 |
+| Durand of Saint-Pourçain | [In Sententias Petri Lombardi](https://archive.org/details/ARes19106) | 1563 | 7,242,392 |
+| Alexander of Hales | [Summa universae theologiae](https://archive.org/details/A336115) | 1482 | 5,633,928 |
+| Alexander of Hales | [Summa universae theologiae](https://archive.org/details/A336008) | 1489 | 7,700,538 |
+| Alexander of Hales | [Summa universae theologiae](https://archive.org/details/A336090) | 1475 | 3,780,486 |
+| Richard of Middleton | [Commentum super IV Sententiarum](https://archive.org/details/ENS01_SPhisc6_F) | 1489 | 2,694,904 |
+| Anselm of Canterbury | [Opuscula](https://archive.org/details/bub_gb_E296wPN8B0AC) | 1549 | 1,696,397 |
+| Boethius | [Consolatio philosophiae and Opuscula sacra](https://archive.org/details/bub_gb_35vgA2N2lOkC) | 1671 | 119,884 |
+| Boethius | [Consolatio philosophiae with Pseudo-Boethius, De disciplina scholarium](https://archive.org/details/deconsolationeph00boet_0) | 1486 | 1,535,498 |

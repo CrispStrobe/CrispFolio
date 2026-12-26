@@ -375,14 +375,13 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-On 4,004 held-out Latin lines the scanner matched 3,745 foot patterns and
-70 of 72 explicitly marked caesurae. Greek matched 518 of 523 patterns in
-the earlier evaluation. For uncertain genres, Dart callers can use
-`scanLatinHexameter(line, mixedText: true)`. It accepted 2 of 90 new prose
-windows instead of 9, at the cost of 145 correct verse scans. The reader keeps the conventional
-caesura choice. The [evaluation guide](docs/HEXAMETER.md) compares it with
-an experimental alternative, reports prose false positives and gives the
-source credits and commands to repeat the checks.
+On fresh books the scanners matched 3,316 of 3,495 Latin foot patterns
+and 2,228 of 2,286 Greek patterns. For uncertain genres, Dart callers can
+use `scanLatinHexameter(line, mixedText: true)`. It retained 3,258 exact
+Latin scans and accepted 3 of 171 prose windows, compared with 15 in
+ordinary mode. The [evaluation guide](docs/HEXAMETER.md) separates
+explicit caesura marks from possible breaks and gives the sample sources,
+limitations and commands to repeat the checks.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

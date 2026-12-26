@@ -69,6 +69,35 @@ void main() {
     );
   });
 
+  // Each passage starts afresh at each width. Different widths overlap.
+  for (final (width, count, ordinary, mixed) in [
+    (6, 52, 3, 0),
+    (7, 45, 8, 2),
+    (8, 39, 2, 0),
+    (9, 35, 2, 1),
+  ]) {
+    test('mixed Latin prose screening at $width words', () {
+      const path = 'test/data/latin_prose_passages.txt';
+      final file = File(path).existsSync() ? File(path) : File('packages/folio_tools/$path');
+      final windows = <String>[];
+      for (final line in file.readAsLinesSync()) {
+        final words = line.split(' ');
+        for (var i = 0; i + width <= words.length; i += width) {
+          windows.add(words.sublist(i, i + width).join(' '));
+        }
+      }
+      expect(windows, hasLength(count));
+      expect(
+        windows.where((s) => scanLatinHexameter(s).resolved).length,
+        lessThanOrEqualTo(ordinary),
+      );
+      expect(
+        windows.where((s) => scanLatinHexameter(s, mixedText: true).resolved).length,
+        lessThanOrEqualTo(mixed),
+      );
+    });
+  }
+
   for (final (name, count, ceiling, mixedCeiling) in [
     ('latin_prose', 30, 0, 0),
     ('latin_prose_blind', 24, 1, 0),

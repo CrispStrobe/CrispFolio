@@ -9,6 +9,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_translate/folio_translate.dart'
     show Closeable, HtrCropMode, HtrEngine, HtrRecognizerKind;
+import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
@@ -153,15 +154,18 @@ final _own = {
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR',
-    'folio transcribe <image, folder or iiif-manifest>… --id=<id> --segmenter=<blla.gguf> --recognizer=<model.gguf>\n\n'
+    'folio transcribe <image, folder or iiif-manifest>… --id=<id> [--segmenter=<blla.gguf>] --recognizer=<GGUF or alias>\n\n'
         'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
         'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
         'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, medieval TrOCR, or\n'
         'Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
         '  --id         pack id for the transcribed manuscript (required)\n'
         '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
-        '  --recognizer recognizer GGUF path: PP-OCRv6, medieval TrOCR, or Medusa0.2Line (or \$FOLIO_HTR_RECOGNIZER)\n'
-        '  --engine     auto (default), ppocrv6, trocr, or qwen35\n'
+        '  --recognizer GGUF path or cached Lector alias (or \$FOLIO_HTR_RECOGNIZER)\n'
+        '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
+        '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
+        '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
+        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, lector2b or lector4b\n'
         '  --prompt     custom prompt for qwen35 VLM recognizers\n'
         '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
         '  --folios     folio range to select, e.g. 1r-10v,12r; a number is a position\n'
@@ -710,6 +714,7 @@ Future<int> _transcribe(
 }) async {
   final parser = ArgParser()
     ..addFlag('again', negatable: false)
+    ..addFlag('download-recognizer', negatable: false)
     ..addFlag('json', negatable: false);
   for (final o in [
     'id',
@@ -810,17 +815,25 @@ Future<int> _transcribe(
   } else {
     final seg = parsed.option('segmenter') ?? Platform.environment['FOLIO_HTR_SEGMENTER'] ?? '';
     final rec = parsed.option('recognizer') ?? Platform.environment['FOLIO_HTR_RECOGNIZER'] ?? '';
-    if (seg.isEmpty && redoMode != HtrRedoMode.doubtful) {
-      throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
-    }
     if (rec.isEmpty) {
       throw UserError('Give --recognizer=<model.gguf> or set FOLIO_HTR_RECOGNIZER');
+    }
+    final path = await resolveRecognizerFile(
+      rec,
+      libraryPath: parsed.option('library'),
+      download: parsed.flag('download-recognizer'),
+      kind: recognizerKind,
+      prompt: recognizerPrompt,
+    );
+    final kind = NativeHtrEngine.resolveKind(recognizerKind, path);
+    if (seg.isEmpty && !kind.isFullPageVlm && redoMode != HtrRedoMode.doubtful) {
+      throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
     }
     engine = openNativeHtrEngine(
       libraryPath: parsed.option('library'),
       segmenterModel: seg,
-      recognizerModel: rec,
-      recognizerKind: recognizerKind,
+      recognizerModel: path,
+      recognizerKind: kind,
       recognizerPrompt: recognizerPrompt,
       threads: threads,
     );
