@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,11 +75,44 @@ class WorkTexts extends StatelessWidget {
                     onRead: onRead == null ? null : () => onRead!(t.id),
                     onGet: onGet == null ? null : () => onGet!(t.id),
                   ),
+              if (_missingBooks(shelf, some) case final books when books.length > 1)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.download),
+                    label: Text(
+                      tr('Download all {0} books ({1})', [
+                        books.length,
+                        decimal(CatalogueEntry.sizeOf(_megabytes(books))),
+                      ]),
+                    ),
+                    onPressed: () => unawaited(
+                      getBooks(shelf, work.shownTitle, [for (final t in books) t.entry]),
+                    ),
+                  ),
+                ),
             ],
           ],
       ],
     );
   }
+
+  /// The books among [texts], all from one source, that are not here yet. Not the volumes of a
+  /// series such as the Patrologia: together they are larger than most devices have room for.
+  List<CorpusText> _missingBooks(Shelf shelf, List<CorpusText> texts) {
+    final missing = [
+      for (final t in texts)
+        if (!t.isScan &&
+            work.partOf(t.id) != null &&
+            !shelf.has(t.id) &&
+            !shelf.downloads.containsKey(t.id))
+          t,
+    ];
+    return _megabytes(missing) > 300 ? const [] : missing;
+  }
+
+  static num _megabytes(List<CorpusText> texts) =>
+      texts.fold<num>(0, (sum, t) => sum + t.entry.megabytes);
 
   Map<String, List<CorpusText>> _bySource(List<CorpusText> texts) {
     final sources = <String, List<CorpusText>>{};

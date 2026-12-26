@@ -197,8 +197,10 @@ Future<Json> _search(Library library, Json a) async {
   final all = wanted.contains('all');
   final ids = all
       ? _readable(library)
-      : {for (final w in wanted) ...await _installedTexts(library, w)}.toList();
-  if (!all && ids.length == 1) return _searchOne(await library.open(ids.single), query, a, 20);
+      : [for (final w in wanted) ...await _installedTexts(library, w)];
+  if (!all && wanted.length == 1 && ids.length == 1) {
+    return _searchOne(await library.open(ids.single), query, a, 20);
+  }
   final found = <Json>[], nothing = <String>[], skipped = <String, String>{};
   for (final id in ids) {
     final pack = await openOnce(library, id);
