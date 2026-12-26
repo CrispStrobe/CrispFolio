@@ -85,6 +85,32 @@ void main() {
     expect(prompt, isNot(contains('prophethood')));
   });
 
+  test('compact candidate copies survive append, replacement and repeated builds', () {
+    const name = 'camelCandidates';
+    const raw = '[{"lex":"نُبُوَّة"}]';
+    final source = PackBuilder(info('book', 'ar', 'plain'))
+      ..passage('1')
+      ..token('النبوة', layers: {name: raw});
+    final pack = Pack.open(source.build());
+    final copy = PackBuilder.from(pack);
+    List<String> readings() {
+      final result = Pack.open(copy.build());
+      return List.generate(result.tokenCount, result.layer(name)!.value);
+    }
+
+    expect(readings(), [raw]);
+    expect(readings(), [raw]);
+    copy.token('حق');
+    expect(readings(), [raw, '']);
+    copy.layer(name, ['', raw]);
+    expect(readings(), ['', raw]);
+    expect(() => copy.copyArabicReadings(pack), throwsArgumentError);
+    final replacement = PackBuilder.from(pack)..layer(name, ['[]']);
+    expect(Pack.open(replacement.build()).layer(name)!.value(0), '[]');
+    final extension = PackBuilder.from(pack)..token('آخر', layers: {name: '[]'});
+    expect(Pack.open(extension.build()).layer(name)!.value(1), '[]');
+  });
+
   test('a dictionary names the places that it cites', () async {
     final dictionary = PackBuilder(info('lex', 'grc', 'lexicon'))
       ..passage('μῆνις')
