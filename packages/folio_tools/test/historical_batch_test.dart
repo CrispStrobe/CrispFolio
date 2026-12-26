@@ -33,6 +33,17 @@ Map<String, Object?> capture({String number = '100', String line = 'Die ſchöne
 };
 
 void main() {
+  test('review beside page blocks is accepted only without a top-level review', () {
+    final raw = capture();
+    final page = raw['page']! as Map<String, Object?>;
+    page['review'] = raw.remove('review');
+    expect(HistoricalOcrRecord.fromJson(raw).result.review.confidence, 'high');
+    raw['review'] = null;
+    expect(() => HistoricalOcrRecord.fromJson(raw), throwsA(isA<UserError>()));
+    raw['review'] = {'confidence': 'maybe'};
+    expect(() => HistoricalOcrRecord.fromJson(raw), throwsA(isA<UserError>()));
+  });
+
   test('continuous reading respects gaps, notes, elisions and punctuation', () {
     HistoricalOcrPage page(String n, List<String> lines, [String type = 'paragraph']) =>
         HistoricalOcrPage(
