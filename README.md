@@ -301,7 +301,9 @@ reading order. A match suggests a passage to check and does not establish borrow
 - Open a single verse and choose **Latin hexameter** or **Experimental Greek
   hexameter** (Ancient Greek, `grc`). A stored scan takes
   precedence. Otherwise the reader tries a local suggestion without saving it.
-  The panel shows quantities, any recorded caesura and elisions. A possible pattern
+  For mixed passages, turn on **Stricter prose filter** to suppress weaker
+  suggestions. Leave it off for known verse. The panel shows quantities,
+  any recorded caesura and elisions. A possible pattern
   cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
@@ -394,7 +396,8 @@ accuracy.
 
 On 2,895 additional Latin verses the scanner matched 2,731 exact foot
 patterns, or 2,669 with `scanLatinHexameter(line, mixedText: true)`.
-The latest Greek check matched 2,228 of 2,286 patterns. Mixed mode
+On 2,084 new Greek verses it matched 2,036 patterns, or 1,973 with
+`scanGreekHexameter(line, mixedText: true)`. Mixed mode
 rejects more prose and can also reject unusual verse. The [evaluation guide](docs/HEXAMETER.md) separates
 explicit caesura marks from possible breaks and gives the sample sources,
 limitations and commands to repeat the checks.

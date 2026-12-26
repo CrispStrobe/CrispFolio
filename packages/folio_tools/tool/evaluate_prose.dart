@@ -36,6 +36,7 @@ Iterable<Map<String, Object>> screen(Pack pack, String book) sync* {
       total++;
       if (language == 'grc') {
         if (scanGreekHexameter(line).resolved) ordinary++;
+        if (scanGreekHexameter(line, mixedText: true).resolved) mixed++;
       } else {
         if (scanLatinHexameter(line).resolved) ordinary++;
         if (scanLatinHexameter(line, mixedText: true).resolved) mixed++;
@@ -49,7 +50,7 @@ Iterable<Map<String, Object>> screen(Pack pack, String book) sync* {
       'width': width,
       'windows': total,
       'ordinary': ordinary,
-      if (language == 'la') 'mixed': mixed,
+      'mixed': mixed,
     };
   }
 }

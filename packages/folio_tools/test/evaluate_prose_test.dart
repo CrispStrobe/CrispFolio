@@ -37,7 +37,7 @@ void main() {
       final rows = screen(pack, 'ACT').toList();
       expect(rows.map((r) => r['windows']), [1, 1, 1, 0]);
       expect(rows.first['chapters'], 2);
-      expect(rows.first.containsKey('mixed'), lang == 'la');
+      expect(rows.first['mixed'], 0);
       expect(() => screen(pack, 'MAT').toList(), throwsArgumentError);
     }
   });

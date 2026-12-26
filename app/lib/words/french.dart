@@ -531,6 +531,7 @@ const french = {
   'Most distinctive after': 'Mots suivants les plus caractéristiques',
   'Suggested analyses for this form': 'Analyses proposées pour cette forme',
   'Hide scansion': 'Masquer la scansion',
+  'Stricter prose filter': 'Filtre de prose plus strict',
   'Experimental Greek hexameter': 'Hexamètre grec (expérimental)',
   'Latin hexameter': 'Hexamètre latin',
   'No reliable scansion for this line': 'Aucune scansion fiable pour ce vers',

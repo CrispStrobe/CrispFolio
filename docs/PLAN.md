@@ -157,10 +157,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       timing and layout checks on physical tablets.
     - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
       previous mixed-mode regressions and three known prose matches.
-      [Running prose in Acts](HEXAMETER.md#running-prose-in-acts) exposed a
-      16.2% acceptance rate on six-word Greek windows. Evaluate a stricter
-      Greek screening option on independent prose and verse. Seek explicit
-      pauses from a second annotator before changing the default ranking.
+      [Greek mixed mode](HEXAMETER.md#greek-mixed-text-screening) reduced
+      acceptances on three new narrative books by 71.6% but lost 63 exact
+      schemes on 2,084 new epic lines. Review those abstentions on a
+      separate development split. Seek explicit pauses from a second
+      annotator before changing the default ranking.
       Flutter tests cover Greek suggestions, stored readings and prose.
 
 

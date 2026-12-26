@@ -4,6 +4,50 @@ The reader suggests a scan on request for a single Ancient Greek (`grc`) or
 Latin line. It preserves any stored reading. Automatic results are never saved
 by opening the panel. A metrical fit alone cannot identify verse.
 
+## Greek mixed-text screening
+
+In the reader, **Stricter prose filter** is an opt-in setting for an
+automatic Greek or Latin suggestion. A stored annotation always wins.
+For Greek, `scanGreekHexameter(line, mixedText: true)` accepts a cost
+below six instead of below fifteen. Six is the existing cost of one
+exceptional lengthening. The filter can abstain but cannot promote a
+different layout. The default scanner and the pause ranking are unchanged.
+
+The four new books are David Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+annotations (CC BY 4.0). The offline converter checks file hashes, removes
+markup, extracts the five-foot scheme and candidate breaks, and screens
+against fixtures and previous Greek splits. Of 2,206 rows from *Iliad*
+17 and 21 and *Odyssey* 13 and 20, two were invalid and 120 duplicated
+earlier or within-split text. The 2,084 remaining lines have no explicit
+primary caesura labels. A unique candidate means a single eligible word
+boundary in the annotation, not a human judgement about the main pause.
+
+| Greek verse | Resolved | Exact schemes | Correct unique breaks |
+| --- | ---: | ---: | ---: |
+| Previous 2,286, ordinary | 2,247 | 2,228 | 1,034 / 1,052 |
+| Previous 2,286, mixed | 2,181 | 2,165 | 1,014 / 1,052 |
+| New 2,084, ordinary | 2,054 | 2,036 | 921 / 940 |
+| New 2,084, mixed | 1,987 | 1,973 | 894 / 940 |
+
+On the new books the filter loses 63 correct schemes (97.7% to 94.7%
+of all lines). Leave it off for known verse. The following prose checks
+use the same chapter windows as Acts. Luke, Genesis and Exodus were held
+back from the earlier Acts evaluation.
+
+| Greek book | Windows | Ordinary accepted | Mixed accepted |
+| --- | ---: | ---: | ---: |
+| Acts | 9,997 | 878 | 216 |
+| Luke | 10,569 | 1,068 | 273 |
+| Genesis | 17,806 | 2,315 | 607 |
+| Exodus | 13,470 | 1,715 | 568 |
+| Three new books | 41,845 | 5,098 (12.18%) | 1,448 (3.46%) |
+
+The 71.6% relative reduction applies to suggestions on these narrative
+windows. Overlap between widths and embedded quotations limit what the
+figures say about false positives. At six words in Acts, the count fell
+from 496 to 114 of 3,057. The source packs and the verse data stay outside
+the app.
+
 ## Running prose in Acts
 
 Using the [pinned reading packs](READING_BENCHMARKS.md), we screened all
@@ -36,6 +80,9 @@ identifiers are emitted.
 
 ```sh
 dart run tool/evaluate_prose.dart "$FOLIO_HOME" sblgnt ACT
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" sblgnt LUK
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" lxx-brenton GEN
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" lxx-brenton EXO
 dart run tool/evaluate_prose.dart "$FOLIO_HOME" vulgata ACT
 dart test test/evaluate_prose_test.dart
 ```
@@ -383,7 +430,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 lucan10 lucretius3 lucretius4; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 lucan10 lucretius3 lucretius4; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -394,7 +441,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -403,7 +450,10 @@ dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
-dart run tool/evaluate_caesura.dart grc "$work/greek_recall.jsonl"
+for split in greek_recall greek_mixed; do
+  dart run tool/evaluate_caesura.dart grc "$work/$split.jsonl"
+  dart run tool/evaluate_caesura.dart grc-mixed "$work/$split.jsonl"
+done
 for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
   dart run tool/evaluate_caesura.dart la "$work/$split.jsonl"
   dart run tool/evaluate_caesura.dart la-mixed "$work/$split.jsonl"

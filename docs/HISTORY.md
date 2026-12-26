@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Added an optional prose filter to the reader for both
+  languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
+  on four more Homeric books and three more narrative books.
+
 - **DID-05**. Added a chapter-based prose benchmark. Measured 19,103
   windows in Greek and Latin Acts without changing scanner thresholds.
 
