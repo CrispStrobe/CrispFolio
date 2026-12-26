@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
+  Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
+  word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.
+  One person has one spelling (`PSEVDOLVS`, `Psevdolvs`), and `Clyt.` is Clytemestra if no other name begins so. Where Seneca's scenes
+  begin with all who are in them, nobody is named for the first speech; and if only one speaks, as in the *Republic*, there is
+  no layer. Text, references and notes of 587 files are the same as before. Texts that are here already have it once they are fetched again.
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds

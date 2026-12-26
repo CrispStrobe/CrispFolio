@@ -30,7 +30,8 @@ where tokens are parts of words, as in Hebrew), and from the source `lemma`,
 `morph`, `pos`, `strong`, `gloss`. `lemma~` and `gloss~` are folded. `sense` and `domain`
 are in English and indexed only folded. `refers`, `subject`, `frame` and `head` hold the
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
-`speaker` names the author of an extract, at the words that name them in the text.
+`speaker` names the author of an extract, at the words that name them in the text, and in plays and
+dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
