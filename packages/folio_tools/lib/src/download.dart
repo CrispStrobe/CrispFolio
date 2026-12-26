@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart' show storeBuild;
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
@@ -95,6 +96,41 @@ Future<Download> download(
   final all = [for (final a in digests.keys.toList()..sort()) '$a ${digests[a]}'].join('\n');
   result.pack.info.revision = 'sha256:${sha256.convert(utf8.encode(all))}';
   return (bytes: result.pack.build(), warnings: result.warnings);
+}
+
+/// Uses the same edition builder, checksums and credits as a network download.
+/// No other URL, partial response or unreviewed archive can enter this path.
+Future<Download> verifiedLocalArchive(
+  CatalogueEntry entry,
+  Uint8List bytes, {
+  CancellationToken? cancel,
+}) async {
+  final info = entry.info();
+  if (!info.licence.availableInCorpus(forStore: storeBuild) ||
+      entry.verifiedArchive == null ||
+      bytes.length > 64 * 1024 * 1024) {
+    throw FormatException('The text differs from the verified copy of ${info.title}');
+  }
+  final client = _ArchiveClient(entry.verifiedArchive!, bytes);
+  try {
+    return await download(entry, client, fresh: true, cancel: cancel);
+  } finally {
+    client.close();
+  }
+}
+
+class _ArchiveClient extends http.BaseClient {
+  _ArchiveClient(this.url, this.bytes);
+  final Uri url;
+  final Uint8List bytes;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (request.url != url || request.headers.containsKey('Range')) {
+      throw UserError('Checksum mismatch for ${request.url}');
+    }
+    return http.StreamedResponse(Stream.value(bytes), 200, contentLength: bytes.length);
+  }
 }
 
 /// The file at [address], or null if it is not to be had.

@@ -1,3 +1,5 @@
+import 'package:file_selector/file_selector.dart' show openFile;
+import 'package:url_launcher/url_launcher.dart' show launchUrl;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -151,6 +153,43 @@ class OfferTile extends StatelessWidget {
               decimal(entry.size),
             ].join(' · '),
           ),
+          if (entry.verifiedArchive case final url? when received == null && !shelf.has(info.id))
+            Wrap(
+              children: [
+                TextButton(
+                  onPressed: () async {
+                    if (!await launchUrl(url).catchError((_) => false)) {
+                      shelf.notices.say(url.toString());
+                    }
+                  },
+                  child: Text(tr('Publisher ZIP')),
+                ),
+                TextButton(
+                  onPressed: () async {
+                    try {
+                      final file = await openFile();
+                      if (file == null || !context.mounted) return;
+                      if (await file.length() > 64 * 1024 * 1024) {
+                        throw FormatException(
+                          'The text differs from the verified copy of ${info.title}',
+                        );
+                      }
+                      final bytes = await file.readAsBytes();
+                      if (!context.mounted || shelf.has(info.id)) return;
+                      await _tell(
+                        shelf,
+                        tr('Preparing for reading and search'),
+                        shelf.install(entry, archive: bytes),
+                        done: tr('{0} is ready', [info.shownTitle]),
+                      );
+                    } catch (e) {
+                      shelf.notices.say(explain(e), kind: NoticeKind.error);
+                    }
+                  },
+                  child: Text(tr('Verify and install ZIP')),
+                ),
+              ],
+            ),
           if (received != null)
             ValueListenableBuilder<int?>(
               valueListenable: shelf.progress.download(info.id),
