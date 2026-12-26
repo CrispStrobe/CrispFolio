@@ -279,11 +279,6 @@ const frenchMessages = {
       '33 traités de la Tosefta en hébreu non ponctué, édition Lieberman, via Sefaria',
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria : Halakha et pensée juive',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Dix classiques hébraïques non ponctués du domaine public : Choulkhan Aroukh, Guide des égarés, Huit chapitres, Akeidat Yitzhak, Les Guerres du Seigneur, HaEmunot veHaDeot et Ohr Hashem',
-  'Edited Arabic e-texts': 'Éditions numériques de textes arabes',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose des éditions Hindawi, avec le commentaire de Galien sur Hippocrate en traduction arabe',
-  'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux en hébreu et en araméen',
-  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
-      'Commentaires du Guide des égarés et du Sefer Yetsira, textes de droit et de mystique juifs',
   'Vowel marks vary by edition. Some books include modern introductions.': 'La vocalisation varie selon les éditions. Certains livres comportent une introduction moderne.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Le Zohar Chadash et les Tikkunei Zohar sont principalement en araméen et comportent des passages en hébreu.',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
@@ -293,6 +288,11 @@ const frenchMessages = {
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
   'Edition language does not match the file format':
       'La langue de l’édition ne correspond pas au format du fichier',
+  'Edited Arabic e-texts': 'Textes arabes édités',
+  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
+  'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
+  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
+      'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
   'Vocalized Arabic texts': 'Textes arabes vocalisés',
   'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sept recueils de hadiths et deux parties d’une transcription de livre audio avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
