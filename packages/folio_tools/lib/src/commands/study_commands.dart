@@ -274,7 +274,11 @@ final List<Command> _studyCommands = [
     const [_ref, _counted],
     _compare,
     (r) => [
-      for (final e in _list(r, 'editions')) '${e['id']}  ${e['text']}',
+      for (final e in _list(r, 'editions')) ...[
+        '${e['id']}  ${e['text']}',
+        for (final row in _list(e, 'apparatus'))
+          '  ${row['ref']}  ${row['kind']}  ${(row['data'] as Json).entries.map((d) => '${d.key}=${d.value}').join(' · ')}',
+      ],
       if (r['note'] != null) 'Note: ${r['note']}',
     ].join('\n'),
   ),

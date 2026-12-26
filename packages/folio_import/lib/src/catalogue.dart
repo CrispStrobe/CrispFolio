@@ -14,6 +14,7 @@ import 'lexicon.dart';
 import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
+import 'sword.dart';
 import 'tatoeba.dart';
 import 'translations.dart';
 import 'ubs.dart';
@@ -21,6 +22,7 @@ import 'usfm.dart';
 import 'words_lexicon.dart';
 
 part 'catalogue/biblical.dart';
+part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
@@ -128,6 +130,8 @@ final List<CatalogueEntry> catalogue = [
   _edh,
   _bsb,
   ..._bibles,
+  for (final entry in _critical)
+    if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
   _quranEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
