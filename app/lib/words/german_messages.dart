@@ -283,16 +283,6 @@ const germanMessages = {
   'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Lyrik und Prosa aus dem Hindawi-Verlag sowie Galens Hippokrates-Kommentar in arabischer Übersetzung',
   'Medieval Hebrew and Aramaic e-texts': 'Hebräische und aramäische Texte des Mittelalters',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism': 'Kommentare zum Führer der Unschlüssigen und zum Sefer Jezira sowie Texte zu jüdischem Recht und Mystik',
-  'HQ edition lacks an immutable revision/pin':
-      'Für diese Ausgabe fehlt die feste Versionsangabe oder die Prüfsumme.',
-  'Invalid HQ edition path or digest':
-      'Der Dateipfad oder die Prüfsumme dieser Ausgabe ist ungültig.',
-  'HQ edition differs from the verified copy of {0}':
-      'Die Ausgabe von „{0}“ weicht von der geprüften Fassung ab.',
-  'Unexpected JSON edition language':
-      'Die Sprache der JSON-Ausgabe entspricht nicht der erwarteten Sprache.',
-  'Unexpected plain edition language':
-      'Die Sprache der Textdatei entspricht nicht der erwarteten Sprache.',
   'Vowel marks vary by edition. Some books include modern introductions.':
       'Die Vokalisierung variiert je nach Ausgabe. Einige Bücher enthalten moderne Einleitungen.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Zohar Chadash und Tikkunei Zohar sind überwiegend auf Aramäisch verfasst und enthalten hebräische Passagen.',
@@ -304,11 +294,6 @@ const germanMessages = {
   'Invalid edition path or checksum': 'Ungültiger Dateipfad oder ungültige Prüfsumme der Ausgabe',
   'Edition language does not match the file format':
       'Die Sprache der Ausgabe passt nicht zum Dateiformat',
-  'Edited Arabic e-texts': 'Arabische Texteditionen',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Dichtung und Prosa von Hindawi sowie Galens arabischer Kommentar zu Hippokrates',
-  'Medieval Hebrew and Aramaic e-texts': 'Mittelalterliche hebräische und aramäische Texte',
-  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
-      'Kommentare zum Führer der Unschlüssigen, Sefer Jezira, jüdisches Recht und Mystik',
   'Vocalized Arabic texts': 'Vokalisierte arabische Texte',
   'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sieben Hadith-Sammlungen und zwei Teile einer Hörbuchtranskription mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
