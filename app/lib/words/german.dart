@@ -884,6 +884,7 @@ const german = {
   'Polytonic accents by the font': 'Polytonische Akzente durch die Schrift',
   'Breathings and iota only': 'Nur Spiritus und Iota subscriptum',
   'Acute instead of grave': 'Akut statt Gravis',
+  'Leave accented words as they are': 'Akzentuierte Wörter unverändert lassen',
   'Reading aids & models…': 'Lesehilfen & Modelle…',
   'Check text & expand edition': 'Text prüfen & Ausgabe erweitern',
   'Word & phrase statistics': 'Wort- & Phrasenstatistik',

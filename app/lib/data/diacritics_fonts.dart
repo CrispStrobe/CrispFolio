@@ -14,7 +14,7 @@ import 'storage.dart';
 /// already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
     'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-    '89b31db661418afc11e549541a3b04347a45399a/dist';
+    'b4cc88d415f1d72e908d6d3e60274edb8eedd7a8/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -50,7 +50,7 @@ enum GreekLetters {
   /// breathings, accents, iota subscript, and enclitic rules live in the font.
   polytonic(
     'Polytonic Gentium',
-    '6.103',
+    '6.104',
     'PolytonicGentium.ttf',
     '$crispDiacriticsBaseUrl/PolytonicGentium.ttf',
   );
@@ -89,15 +89,18 @@ List<FontFeature> hebrewFontFeatures({
 ///
 /// - `ss02`: breathings & iota subscript only (hides pitch accents)
 /// - `ss06`: acute in place of every grave
+/// - `ss08`: leave words that have accents already as the edition has them
 List<FontFeature> greekFontFeatures({
   required GreekLetters letters,
   bool breathingsOnly = false,
   bool acuteOnly = false,
+  bool bareOnly = false,
 }) {
   if (letters != GreekLetters.polytonic) return const [];
   return [
     if (breathingsOnly) FontFeature.stylisticSet(2),
     if (acuteOnly) FontFeature.stylisticSet(6),
+    if (bareOnly) FontFeature.stylisticSet(8),
   ];
 }
 

@@ -273,22 +273,42 @@ class _Test {
   _BoundTest bind(Pack pack) {
     if (layer == null) {
       final folded = [for (final v in values) _fold(v, pack.info.language)];
-      return _BoundTest(pack, [
-        _Matches(pack.layer('form')!, folded, pack.info.language),
-        if (pack.layer('word') case final w?) _Matches(w, folded, pack.info.language),
-        if (pack.layer('$editionLayer~') case final e?) _Matches(e, folded, pack.info.language),
-      ]);
+      return _BoundTest(
+        pack,
+        [
+          _Matches(pack.layer('form')!, folded, pack.info.language),
+          if (pack.layer('$editionLayer~') case final e?) _Matches(e, folded, pack.info.language),
+        ],
+        word: switch (pack.layer('word')) {
+          final w? => _Matches(w, folded, pack.info.language),
+          null => null,
+        },
+      );
     }
     // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.
     final companion = exact && pack.layer(layer!)?.indexed != false ? null : pack.layer('$layer~');
     final target = companion ?? pack.layer(layer!);
     if (target == null || !target.indexed) return _BoundTest(pack, const []);
-    final english = const {'gloss', 'sense', 'domain'}.contains(layer);
-    final language = english ? 'en' : pack.info.language;
     // A blank ends a word of the query, so `_` stands for one.
     final spaced = {
       for (final v in values) ...[v, v.replaceAll('_', ' ')],
     }.toList();
+    if (layer == editionLayer && companion != null) {
+      // It holds only the words that the edition writes in another way than the text.
+      final folded = [for (final v in spaced) _fold(v, pack.info.language)];
+      final edition = pack.layer(editionLayer)!;
+      return _BoundTest(pack, [
+        _Matches(companion, folded, pack.info.language),
+        _Matches(
+          pack.layer('form')!,
+          folded,
+          pack.info.language,
+          where: (t) => companion.value(t).isEmpty && edition.value(t).isNotEmpty,
+        ),
+      ]);
+    }
+    final english = const {'gloss', 'sense', 'domain'}.contains(layer);
+    final language = english ? 'en' : pack.info.language;
     return _BoundTest(pack, [
       _Matches(
         target,
@@ -309,10 +329,15 @@ class _Test {
 }
 
 class _BoundTest {
-  _BoundTest(this._pack, this._layers);
+  _BoundTest(this._pack, List<_Matches> layers, {_Matches? word})
+    : _layers = [...layers, ?word],
+      _word = word;
 
   final Pack _pack;
   final List<_Matches> _layers;
+
+  /// Matches of whole written words, at their first part.
+  final _Matches? _word;
 
   late final int cost = _layers.fold(0, (sum, m) => sum + m.cost);
 
@@ -325,12 +350,12 @@ class _BoundTest {
       all.setAll(at, p);
       at += p.length;
     }
-    return _sortedUnique(all);
+    return _sortedUnique(Uint32List.sublistView(all, 0, at));
   }
 
   int end(int token) {
     // The whole written word wins over its first part.
-    if (_layers.length == 2 && _layers[1].contains(token)) {
+    if (_word?.contains(token) ?? false) {
       final after = _pack.layer('after')!;
       final limit = _pack.end(_pack.passageOf(token));
       var end = token;
@@ -339,7 +364,7 @@ class _BoundTest {
       }
       return end + 1;
     }
-    return _layers.isNotEmpty && _layers.first.contains(token) ? token + 1 : -1;
+    return _layers.any((m) => m.contains(token)) ? token + 1 : -1;
   }
 }
 
@@ -364,6 +389,7 @@ class _Matches {
     bool exact = false,
     bool parts = false,
     bool numbers = false,
+    this._where,
   }) {
     final terms = _layer.terms;
     if (parts) {
@@ -441,11 +467,15 @@ class _Matches {
   static final _keys = Expando<List<String>>();
 
   final Layer _layer;
+
+  /// Only words of the text for which this is true.
+  final bool Function(int token)? _where;
   final _ids = <int>{};
 
+  /// At most so many places.
   late final int cost = _ids.fold(0, (sum, id) => sum + _layer.count(id));
 
-  bool contains(int token) => _ids.contains(_layer.id(token));
+  bool contains(int token) => _ids.contains(_layer.id(token)) && (_where?.call(token) ?? true);
 
   Uint32List positions() {
     final out = Uint32List(cost);
@@ -454,6 +484,7 @@ class _Matches {
       at = _layer.positions(id, out, at);
     }
     if (_ids.length > 1) out.sort();
+    if (_where case final where?) return Uint32List.fromList([...out.where(where)]);
     return out;
   }
 }

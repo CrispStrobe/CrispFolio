@@ -163,6 +163,20 @@ Completed plan items and lanes, newest first.
   arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
+- **Greek editions that have accents in part**: the reader can leave accented words as they are and
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
+- **Notes follow their passage**: where a newer edition of a text numbers its passages in another way,
+  bookmarks, notes and the place read last go to the passage with the same opening words, also from
+  a backup. If these words are there more than once or not at all, a note stays at its number.
+- **The search looked into 129 texts, three of each collection**: references, outline entries and values
+  were taken from each and looked for. Not found, and now fixed:
+  - every place in a text whose parts have names, such as `Part 1.5` in the *Guide for the Perplexed*
+    and `Positive Commandments 3` in Ibn Gabirol, also written `part 1, 5`;
+  - `edition:λόγος` in papyri, inscriptions and Jacobi: the search looked only at the words that the
+    edition changes. `edition:"καὶ ἂν"` finds what stands as κἄν in the papyrus;
+  - words that go on in the next line of an inscription or a papyrus. `Γλυκέρ α` and `συμ πλήρωσιν` were
+    two words, now they are Γλυκέρα and συμπλήρωσιν. Texts that are on a device already have to be
+    downloaded again for that. Over a gap nothing is joined.
 
 ## 2026-12-25
 
