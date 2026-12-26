@@ -303,7 +303,9 @@ reading order. A match suggests a passage to check and does not establish borrow
   precedence. Otherwise the reader tries a local suggestion without saving it.
   For mixed passages, turn on **Stricter prose filter** to suppress weaker
   suggestions. Leave it off for known verse. The panel shows quantities,
-  any recorded caesura and elisions. A possible pattern
+  any recorded caesura and elisions. Automatic scans mark a suggested
+  break with ‖. Expand **Other possible breaks** to compare alternatives
+  without changing the saved reading. A possible pattern
   cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
@@ -329,7 +331,10 @@ The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
 in Greek and Latin. Greek Brenton has no lemma tags. Automatic search uses
 spelling for this pair. The separate `tool/parallel_transfer.tsv` adds 16
 cases across the Septuagint, Synoptics and Vulgate. Nearby controls may
-share vocabulary. `tool/parallel_latin.tsv` adds twelve Vulgate checks. The optional
+share vocabulary. Short Latin queries in automatic mode give less weight
+to repeated matches on the same words, so an introduction is less likely
+to hide the quotation. `tool/parallel_latin.tsv` and `tool/parallel_letters.tsv`
+each add twelve Vulgate checks. The optional
 `tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
 8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
 No edition is downloaded by the benchmark.

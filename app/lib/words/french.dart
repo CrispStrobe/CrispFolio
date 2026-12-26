@@ -537,6 +537,7 @@ const french = {
   'No reliable scansion for this line': 'Aucune scansion fiable pour ce vers',
   'Manual scansion': 'Scansion manuelle',
   'Suggested scansion': 'Scansion proposée',
+  'Other possible breaks': 'Autres césures possibles',
   'Caesura in foot {0}': 'Césure au pied {0}',
   'Dictionary form': 'Forme de dictionnaire',
   'Automatic matching': 'Automatique',

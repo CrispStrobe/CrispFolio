@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-01 and DID-02**. [Rebalanced Latin quotation results](READING_BENCHMARKS.md#repeated-latin-introductions)
+  and deferred word usage computations until the panel opens. Added
+  close and reopen checks and enlarged Hebrew tablet layouts.
+- **DID-05**. Show the suggested pause in the verse and let readers
+  inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
+
 - **DID-05**. Revised the Greek mixed-text filter and added duplicate
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
   cover 4,020 Homeric lines and 84,015 narrative windows.
