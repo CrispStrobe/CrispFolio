@@ -683,9 +683,625 @@
           }
         }
       }
+    },
+    {
+      "topic": "Substance and its divisions",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 2,
+        "chapter": 1,
+        "pages": [
+          45,
+          48
+        ],
+        "paragraphs": [
+          1,
+          10
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 2,
+        "chapter": 1,
+        "pages": [
+          65,
+          69
+        ],
+        "paragraphs": [
+          1,
+          7
+        ]
+      },
+      "evidence": "Book II chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Corporeal substance and its composition",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 2,
+        "chapter": 2,
+        "pages": [
+          48,
+          57
+        ],
+        "paragraphs": [
+          1,
+          30
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 2,
+        "chapter": 2,
+        "pages": [
+          69,
+          82
+        ],
+        "paragraphs": [
+          1,
+          15
+        ]
+      },
+      "evidence": "Book II chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Corporeal matter and form",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 2,
+        "chapter": 3,
+        "pages": [
+          57,
+          63
+        ],
+        "paragraphs": [
+          1,
+          16
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 2,
+        "chapter": 3,
+        "pages": [
+          82,
+          92
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Book II chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Priority of form over matter in existence",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 2,
+        "chapter": 4,
+        "pages": [
+          63,
+          70
+        ],
+        "paragraphs": [
+          1,
+          23
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 2,
+        "chapter": 4,
+        "pages": [
+          92,
+          103
+        ],
+        "paragraphs": [
+          1,
+          10
+        ]
+      },
+      "evidence": "Book II chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "The nine categories as accidents",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 1,
+        "pages": [
+          71,
+          73
+        ],
+        "paragraphs": [
+          1,
+          10
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 1,
+        "pages": [
+          104,
+          107
+        ],
+        "paragraphs": [
+          1,
+          6
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "The one",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 2,
+        "pages": [
+          74,
+          79
+        ],
+        "paragraphs": [
+          1,
+          20
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 2,
+        "pages": [
+          107,
+          114
+        ],
+        "paragraphs": [
+          1,
+          10
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Unity, multiplicity and number as an accident",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 3,
+        "pages": [
+          79,
+          84
+        ],
+        "paragraphs": [
+          1,
+          17
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 3,
+        "pages": [
+          114,
+          122
+        ],
+        "paragraphs": [
+          1,
+          5
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Magnitudes as accidents",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 4,
+        "pages": [
+          84,
+          90
+        ],
+        "paragraphs": [
+          1,
+          21
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 4,
+        "pages": [
+          122,
+          132
+        ],
+        "paragraphs": [
+          1,
+          8
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "The nature and kinds of number",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 5,
+        "pages": [
+          91,
+          95
+        ],
+        "paragraphs": [
+          1,
+          15
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 5,
+        "pages": [
+          132,
+          139
+        ],
+        "paragraphs": [
+          1,
+          8
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Opposition of one and many",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 6,
+        "pages": [
+          96,
+          102
+        ],
+        "paragraphs": [
+          1,
+          21
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 6,
+        "pages": [
+          139,
+          149
+        ],
+        "paragraphs": [
+          1,
+          8
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Qualities as accidents",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 7,
+        "pages": [
+          102,
+          107
+        ],
+        "paragraphs": [
+          1,
+          13
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 7,
+        "pages": [
+          149,
+          157
+        ],
+        "paragraphs": [
+          1,
+          7
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Knowledge as an accident",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 8,
+        "pages": [
+          107,
+          110
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 8,
+        "pages": [
+          157,
+          163
+        ],
+        "paragraphs": [
+          1,
+          4
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Qualities in quantities",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 9,
+        "pages": [
+          111,
+          116
+        ],
+        "paragraphs": [
+          1,
+          21
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 9,
+        "pages": [
+          163,
+          172
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
+    },
+    {
+      "topic": "Relation",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 3,
+        "chapter": 10,
+        "pages": [
+          116,
+          123
+        ],
+        "paragraphs": [
+          1,
+          23
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 3,
+        "chapter": 10,
+        "pages": [
+          173,
+          183
+        ],
+        "paragraphs": [
+          1,
+          10
+        ]
+      },
+      "evidence": "Book III chapter order and bilingual heading topics"
     }
   ],
   "editionScope": "The first top-level book or tractatus in each TEI body. Printed pages follow unqualified pb markers on text, excluding secondary edRef pagination and trailing page changes with no text.",
   "evidenceScope": "Checked bilingual headings and TEI chapter boundaries. The 12 terminology candidates are forms in context, with case-insensitive Latin matching. No inferred word-level alignment.",
-  "attribution": "Arabic and Latin Corpus v0.4.0, University of Würzburg. Per-edition credits below. Chapter ranges and terminology selections by CrispFolio."
+  "attribution": "Arabic and Latin Corpus v0.4.0, University of Würzburg. Per-edition credits below. Chapter ranges and terminology selections by CrispFolio.",
+  "screen": {
+    "baseline": "4cc3b2a95b8616abd7de4a4786bf727325616ec5",
+    "method": "First Arabic body occurrence per candidate per chapter in Ibn Sīnā II–III. See alcorpus-evaluation.md for selection and scoring.",
+    "checks": [
+      {
+        "division": 2,
+        "chapter": 1,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 2,
+          "page": 45,
+          "line": 9
+        },
+        "latin": {
+          "paragraph": 2,
+          "page": 65,
+          "line": 9,
+          "context": "esse duobus modis"
+        },
+        "result": "different",
+        "note": "The division into two modes uses the infinitive."
+      },
+      {
+        "division": 2,
+        "chapter": 4,
+        "candidate": "الحق",
+        "prediction": "veritas",
+        "arabic": {
+          "paragraph": 3,
+          "page": 65,
+          "line": 3
+        },
+        "latin": {
+          "paragraph": 3,
+          "page": 95,
+          "line": 81,
+          "context": "veritas sit in una"
+        },
+        "result": "exact",
+        "note": "The truth lies in one of two remaining alternatives."
+      },
+      {
+        "division": 3,
+        "chapter": 1,
+        "candidate": "موضوع هذا العلم",
+        "prediction": "subiectum huius scientiae",
+        "arabic": {
+          "paragraph": 10,
+          "page": 73,
+          "line": 13
+        },
+        "latin": {
+          "paragraph": 6,
+          "page": 107,
+          "line": 68,
+          "context": "subiectum istius scientiae"
+        },
+        "result": "different",
+        "note": "The demonstrative changes from huius to istius."
+      },
+      {
+        "division": 3,
+        "chapter": 2,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 20,
+          "page": 79,
+          "line": 3
+        },
+        "latin": {
+          "paragraph": 10,
+          "page": 114,
+          "line": 17,
+          "context": "parificatur ad esse"
+        },
+        "result": "different",
+        "note": "The first comparison uses esse. The later sicut ens corresponds to كالموجود."
+      },
+      {
+        "division": 3,
+        "chapter": 3,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 16,
+          "page": 84,
+          "line": 4
+        },
+        "latin": {
+          "paragraph": 4,
+          "page": 121,
+          "line": 57,
+          "context": "cuius esse acquisitum"
+        },
+        "result": "uncertain",
+        "note": "The Latin clause renders several Arabic modifiers together. An isolated word match is uncertain."
+      },
+      {
+        "division": 3,
+        "chapter": 4,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 4,
+          "page": 86,
+          "line": 1
+        },
+        "latin": {
+          "paragraph": 2,
+          "page": 124,
+          "line": 17,
+          "context": "condicio eius quod est"
+        },
+        "result": "different",
+        "note": "The Latin uses a relative construction for what exists in something."
+      },
+      {
+        "division": 3,
+        "chapter": 6,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 14,
+          "page": 100,
+          "line": 9
+        },
+        "latin": {
+          "paragraph": 6,
+          "page": 146,
+          "line": 40,
+          "context": "propinqua ad esse"
+        },
+        "result": "uncertain",
+        "note": "The passage on daily revolutions has editorial alternatives. The role of esse is unclear."
+      },
+      {
+        "division": 3,
+        "chapter": 6,
+        "candidate": "الحق",
+        "prediction": "veritas",
+        "arabic": {
+          "paragraph": 7,
+          "page": 97,
+          "line": 17
+        },
+        "latin": {
+          "paragraph": 3,
+          "page": 142,
+          "line": 61,
+          "context": "Verum est autem impossibile"
+        },
+        "result": "different",
+        "note": "The Latin introduces an assertion with verum."
+      },
+      {
+        "division": 3,
+        "chapter": 8,
+        "candidate": "الموجود",
+        "prediction": "entis",
+        "arabic": {
+          "paragraph": 2,
+          "page": 107,
+          "line": 15
+        },
+        "latin": {
+          "paragraph": 1,
+          "page": 158,
+          "line": 52,
+          "context": "in signatis est"
+        },
+        "result": "different",
+        "note": "The predication uses a finite verb."
+      },
+      {
+        "division": 3,
+        "chapter": 9,
+        "candidate": "الحق",
+        "prediction": "veritas",
+        "arabic": {
+          "paragraph": 13,
+          "page": 114,
+          "line": 1
+        },
+        "latin": {
+          "paragraph": 8,
+          "page": 168,
+          "line": 33,
+          "context": "verae sententiae"
+        },
+        "result": "different",
+        "note": "The Arabic adjective qualifies a doctrine. Latin uses an adjective too."
+      }
+    ]
+  }
 }
