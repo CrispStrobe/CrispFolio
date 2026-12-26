@@ -352,5 +352,37 @@
     "licence": "GPL-2.0-only",
     "passages": 39,
     "revision": "7413552d3bfec3a2a940a20c8076929b42942eaf"
+  },
+  {
+    "id": "al-hariri/maqamat/arabic-wikisource/ar-vocalized",
+    "author": "Abū Muḥammad al-Ḥarīrī",
+    "title": "Maqāmāt al-Ḥarīrī",
+    "source": "arabic-wikisource",
+    "variant": "ar-vocalized",
+    "path": "authors/al-hariri/works/maqamat/arabic-wikisource/ar-vocalized.csv",
+    "sha256": "21744df6e7cce47c148911f3d8a2234c0ae742f3785d5278af2800d0986996d9",
+    "bytes": 603236,
+    "credit": "Abū Muḥammad al-Ḥarīrī; Arabic Wikisource contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Attribution per page/revision and contributor history: wiki-source-pages.json. Navigation removed, verse/salutation templates expanded, whitespace segmented; no inferred diacritics. CC BY-SA 4.0 applies to the adaptation.",
+    "source_url": "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%B1%D9%8A",
+    "notes": "49 of 50 maqāmāt (chapter 45 absent; chapter 31 al-Ramliyya present). Original classical prose with verse; partial source marking, editorial witness unidentified; no independent proof of human vocalization or completeness within individual chapters. Tier B, separately downloadable; unassigned split.",
+    "licence": "CC-BY-SA-4.0",
+    "passages": 1498,
+    "revision": "621cdddc983baab0b75d00c70bf60680f51898ac"
+  },
+  {
+    "id": "badi-al-zaman-al-hamadhani/maqamat/arabic-wikisource/ar-vocalized",
+    "author": "Badīʿ al-Zamān al-Hamaḏānī",
+    "title": "Maqāmāt Badīʿ al-Zamān al-Hamaḏānī",
+    "source": "arabic-wikisource",
+    "variant": "ar-vocalized",
+    "path": "authors/badi-al-zaman-al-hamadhani/works/maqamat/arabic-wikisource/ar-vocalized.csv",
+    "sha256": "b03aca7bc19e247af34bd2a2a55369b8c43edae53cd44827685d7001efc9f28a",
+    "bytes": 341060,
+    "credit": "Badīʿ al-Zamān al-Hamaḏānī; Arabic Wikisource contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Attribution per page/revision and contributor history: wiki-source-pages.json. Navigation removed, verse/salutation templates expanded, whitespace segmented; no inferred diacritics. CC BY-SA 4.0 applies to the adaptation.",
+    "source_url": "https://ar.wikisource.org/wiki/%D8%A8%D8%AF%D9%8A%D8%B9%20%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D9%87%D9%85%D8%B0%D8%A7%D9%86%D9%8A",
+    "notes": "All 51 maqāmāt listed in the pinned Wikisource table of contents (not a critical edition). Original classical prose with verse; partial source marking, editorial witness unidentified; no independent proof of human vocalization or completeness within individual chapters. Tier B, separately downloadable; unassigned split.",
+    "licence": "CC-BY-SA-4.0",
+    "passages": 622,
+    "revision": "621cdddc983baab0b75d00c70bf60680f51898ac"
   }
 ]
