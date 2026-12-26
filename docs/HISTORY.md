@@ -122,6 +122,10 @@ Completed plan items and lanes, newest first.
   stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
   never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
   `folio_tools/tool/corrected.dart` makes such packs.
+- **Patrologia Latina with misread words corrected**: all 221 volumes of `patrologia-latina-migne` are now
+  finished packs (1.49 GB in `cstr/crispfolio-sources`) and take the place of the raw scans. A program corrected
+  11,473,086 of 126,245,420 words (9.1 %; from 1.8 % in volume 86 to 29.5 % in volume 43), and keeps what was
+  read. No person has proofread them. Known to be wrong at times: `Noe` read as `nos`, `numine` as `nomine`.
 - **Correction of misread words, measured and improved**: `correction_benchmark.dart` compares corrected scans
   with proofread texts of the same works. In seven volumes 79 to 90 % of the words were right before and
   93 to 97 % are now; of the corrections 96 to 98 % are right. The comparison showed which
