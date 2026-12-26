@@ -47,3 +47,13 @@ for Tier B but were sparsely marked in the prior screening; do not describe
 them as fully vocalized. Revisit Arabic Wikisource edition-specific edits,
 OpenITI CC BY-NC-SA, Sunnah corpus CC BY-SA, and the 69 auto-labelled Tashkeela
 files separately; never use those files as gold vocalization by default.
+
+### HF publication verification (2026-12-26)
+
+Immutable HF revision `7413552d3bfec3a2a940a20c8076929b42942eaf`:
+nine reading CSVs, nine original source files, four GPL notice/provenance
+files, audit `arabic-vocalized-794877189babd5a5.json`, tier snapshot
+`licence-tiers-d4e16efcc703404b.jsonl`, manifest and both source/variant
+catalogs were independently downloaded and checked (27 files). The nine
+variants are explicitly Tier B and not store eligible. Reader entries pin
+both the immutable revision and CSV SHA-256.

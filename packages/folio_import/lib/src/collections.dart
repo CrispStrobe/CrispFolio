@@ -461,7 +461,7 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   return importBenYehuda(utf8.decode(bytes), info);
 }
 
-const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
 Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
   final fields = work.place.split('|');
@@ -1371,8 +1371,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',
@@ -1452,12 +1452,13 @@ final List<Collection> collections = [
   Collection(
     id: 'arabic-vocalized',
     title: 'Vocalized Arabic texts',
-    about: 'Classical Arabic prose, hadith, sermons and letters with supplied vowel marks',
+    about: 'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks',
     licence: 'CC-BY-4.0',
-    credit: 'Hadith API, ClArTTS, Thaqalayn and individual edition contributors',
+    credit: 'Hadith API, ClArTTS, Stichting Thaqalayn, Tashkeela and individual contributors',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
-      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+      'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
+      'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
     build: _hqEdition,
   ),

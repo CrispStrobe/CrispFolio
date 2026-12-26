@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 12)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 21)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -44,11 +44,15 @@ void main() {
         final path = fields[0], digest = fields[1];
         final revision = fields.length == 3
             ? fields[2]
-            : 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+            : '76acb123673ed714576ae4ca84b9eb70591af9f9';
         expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (work.group == 'tashkeela') {
+          expect(entry.info().licence.corpusTier, CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isFalse);
+        }
         var requested = false;
         await expectLater(
           entry.build((uri, {range}) async {
@@ -69,14 +73,16 @@ void main() {
 
   test('vocalized CSV keeps segment references, marks and quoted commas', () async {
     final collection = named('arabic-vocalized');
-    final bytes = utf8.encode('"42","قَالَ, نَعَمْ"\n"43","الْعِلْمُ"\n');
+    final bytes = utf8.encode(
+      '"42","قَالَ, نَعَمْ"\n"https://thaqalayn.com/hadith/32/1/1/1","الْعِلْمُ"\n',
+    );
     final work = at(
       'authors/a/works/w/clartts/ar-test.csv|${sha256.convert(bytes)}',
       language: 'ar',
     );
     final result = await collection.entry(work).build((uri, {range}) async => bytes);
     final pack = Pack.open(result.pack.build());
-    expect(refsOf(pack), ['42', '43']);
+    expect(refsOf(pack), ['42', 'https://thaqalayn.com/hadith/32/1/1/1']);
     expect(pack.passageText(0), 'قَالَ, نَعَمْ');
     expect(pack.passageText(1), 'الْعِلْمُ');
   });

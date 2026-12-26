@@ -992,9 +992,18 @@ def sefaria_hebrew(collection):
 def arabic_vocalized():
     for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
         source = item['source']
-        edition = {'hadith-api': 'Hadith API', 'clartts': 'ClArTTS / ' + item['variant'],
-                   'thaqalayn': 'Thaqalayn / ' + item['variant'],
-                   'tashkeela': 'Tashkeela 0.3 · Tier B'}.get(source, source)
+        if source == 'hadith-api':
+            edition = 'Hadith API'
+        elif source == 'clartts':
+            edition = 'ClArTTS / ' + item['variant']
+        elif source == 'thaqalayn':
+            edition = 'Thaqalayn / volume 8' if item['variant'] == 'ar-vol-8-vocalized' else 'Thaqalayn'
+        elif source == 'tashkeela':
+            edition = 'Tashkeela 0.3 · Tier B'
+        elif source == 'arabic-wikisource':
+            edition = 'Arabic Wikisource · Tier B'
+        else:
+            raise ValueError(f'Unknown vocalized Arabic source: {source}')
         yield row('arabic-vocalized.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
                   item['author'], item['title'], edition, item['path'] + '|' + item['sha256'] + ('|' + item['revision'] if item.get('revision') else ''),
                   item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
