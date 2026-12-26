@@ -828,6 +828,7 @@ const german = {
   'Vowels only (hide dagesh)': 'Nur Vokale (ohne Dagesch)',
   'Known lexicon words only': 'Nur bekannte Lexikonwörter',
   'Leave YHWH bare': 'Tetragramm (JHWH) unpunktiert',
+  'Mishnah as in the Kaufmann manuscript': 'Mischna wie in der Handschrift Kaufmann',
   'Polytonic accents by the font': 'Polytonische Akzente durch die Schrift',
   'Breathings and iota only': 'Nur Spiritus und Iota subscriptum',
   'Acute instead of grave': 'Akut statt Gravis',

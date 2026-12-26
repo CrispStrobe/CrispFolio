@@ -827,6 +827,7 @@ const french = {
   'Vowels only (hide dagesh)': 'Voyelles seulement (sans daguesh)',
   'Known lexicon words only': 'Mots du lexique connus uniquement',
   'Leave YHWH bare': 'Laisser le Tétragramme sans points',
+  'Mishnah as in the Kaufmann manuscript': 'Michna selon le manuscrit Kaufmann',
   'Polytonic accents by the font': 'Accents polytoniques par la police',
   'Breathings and iota only': 'Esprits et iota souscrit seulement',
   'Acute instead of grave': 'Accent aigu à la place du grave',
