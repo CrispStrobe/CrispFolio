@@ -192,7 +192,8 @@ regular numbers. The collections `csel` and `patrologia-latina` have most of the
 ### Latin church fathers (Latin Wikisource)
 
 The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 20 of Boethius, 16 of
-Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 of Hilary of Poitiers, 6 of Gregory the
+Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 each of Hilary of Poitiers and Rufinus of
+Aquileia, 6 of Gregory the
 Great and 3 of Leo the Great, only from
 pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
 divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`. **After a change of `importMigne`** make them again with
@@ -224,14 +225,20 @@ Migne prints Pope Zacharias's Greek translation beside the *Dialogi*: `!grc` in 
 Hilary's Psalms have the number of the page, as some headings are misprinted. A second version of a letter of Leo, or its
 translation into Greek, has `/2` after its number.
 
+Of Rufinus: the two books that continue Eusebius, the *Historia monachorum*, *De benedictionibus patriarcharum* and the
+*Libellus de fide*, and, marked as of an uncertain author, the commentaries on Hosea, Joel and Amos (cited by chapter
+and verse), a *Liber de fide* and the *Verba seniorum*. Left out: the *Confessio fidei*, which has the same text as the
+*Libellus*, and two prefaces of a few lines.
+
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
 Reims, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
-II), 5 each of Ratramnus, Prudentius of Troyes and Lupus of Ferrières, in `tool/migne_carolingian.json`. Eriugena's
+II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
+Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
-paragraph (`LIBER,#,¶`), and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
+paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
 (1777), Sirmond's Paschasius (1618) and Hincmar (1645) and Baluze's Lupus (1664) are marks. The packs for browsers are in our mirror too, and are made
 again like those of the church fathers after a change of the importer.
 
@@ -239,7 +246,8 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there.
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
+and the abridged life of Gerald which Mabillon added after Odo's.
 
 ### Catalog and unvocalized texts
 

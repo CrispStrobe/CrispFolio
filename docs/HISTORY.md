@@ -111,10 +111,16 @@ Completed plan items and lanes, newest first.
   `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
   `strong=` still means exactly as written.
 - **Shorter checks**. Runners are shared by all repositories and waited for. The tests for browsers
-  are now compiled as one program (`tool/browser_tests.py`: 20 instead of 71 seconds here), tests use
-  all processors, and the two workers of the web app compile side by side. When a pull request is
+  are now compiled in groups (`tool/browser_tests.py`), tests use all processors, and the two workers of the web app compile side by side. When a pull request is
   merged and `main` has not moved since its check, `main` has exactly the files that were checked, so
   only a web build that is still missing is made (`tool/ci_checked.py`).
+- **24 more Latin works after Migne**, 870,000 words: nine of Rufinus of Aquileia, six each of
+  Remigius of Auxerre and Odo of Cluny, three of Remigius of Lyon. Commentaries that print `Vers. 3.`
+  at the beginning of a line are cited by chapter and verse of the Bible (`^@` in the division).
+- **Fixed**: where Migne prints the number of a chapter twice and then goes on with the right one,
+  the second is the next chapter. Rabanus' *De universo* has a chapter 8.3 now.
+- Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
+  in the list of authors, whatever a collection calls them.
 
 ## 2026-12-25
 
