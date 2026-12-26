@@ -178,15 +178,14 @@ Branch `claude/inspiring-keller-2jkkp9`:
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-23, medieval prose to learn from** (next, once the six pointed editions of Sefaria are in the
-      collections): with them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Nobody says who
-      pointed them, so they are no test.
-    - **FD-22, model and rules together** (next). The model is trained on Rashi and the Jerusalem Talmud
-      and measured; it is not published yet. Where its least certain letter has 0.8 or more it reads the
-      word, else the rules do. With `wlc` and `mishnah` that gives 74.8 instead of 68.5 % on the Jerusalem
-      Talmud, 83.7 instead of 82.6 % on Rashi and 87.3 instead of 86.6 % on the Mishnah
-      ([measured](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md#measurements)).
-      To do: publish the model, pin it, and offer both as one choice.
+    - **FD-23, medieval prose to learn from** (next): the pointed editions of Sefaria are in the
+      collections now. With six of them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Offer
+      one of them for rabbinic prose, as Shabbat is offered for the Talmud. Nobody says who pointed
+      them, so they are no test.
+    - **FD-25, sure texts against rules and model**: before Shabbat is installed, 4 % of the words of the
+      Jerusalem Talmud are called sure by the texts where the model is sure of another reading, and nearly
+      all of those are wrong. In the Mishnah the texts are right there. Find a sign that tells
+      which of the two a text is, such as the share of such words.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       one model for library, catalogue, collections and facsimiles, `Corpus.of`), same-work

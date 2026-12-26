@@ -74,6 +74,23 @@ const markModels = [
     rules: true,
   ),
   MarkModel(
+    id: 'marks-rabbinic-hebrew',
+    title: 'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)',
+    megabytes: 12,
+    language: 'he',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the '
+        'Mishnah after the Kaufmann manuscript, Rashi and the Jerusalem Talmud edited by Heinrich W. '
+        'Guggenheimer (CC BY)',
+    address:
+        'https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/'
+        '90a94c30265d2670880199f05a31ba7ac412e69e/rabbinic-hebrew-points-q8_0.gguf',
+    sha256: 'db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837',
+    surer: true,
+    overRules: 0.8,
+  ),
+  MarkModel(
     id: 'marks-older-hebrew',
     title: 'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)',
     megabytes: 12,
@@ -132,32 +149,70 @@ abstract interface class MarkingLibrary implements Library {
 }
 
 /// For each text what [model] reads for each of its words, and how likely each
-/// reading is right.
+/// reading is right. A [helper] reads the words that it is sure of, see [helperOf].
 Future<List<List<Reading>>> readMarks(
   MarkingLibrary library,
   MarkModel model,
-  List<String> texts,
-) async => [
-  for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
-];
+  List<String> texts, {
+  MarkModel? helper,
+}) async {
+  final read = [
+    for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
+  ];
+  if (helper == null) return read;
+  takeSure(read, await library.mark(helper, texts), helper.overRules!);
+  return read;
+}
+
+/// Puts into [read] those readings of [others] whose least certain letter has at
+/// least the share [sure].
+void takeSure(List<List<Reading>> read, List<List<Reading>> others, double sure) {
+  for (final (i, words) in others.indexed) {
+    for (final (k, r) in words.indexed) {
+      if ((r.weakest ?? r.share) < sure) continue;
+      read[i][k] = Reading(
+        r.text,
+        r.share,
+        weakest: r.weakest,
+        others: r.others,
+        agreed: compose(r.text) == compose(read[i][k].text),
+      );
+    }
+  }
+}
+
+/// The installed model that knows some words of [language] better than [model],
+/// if that has rules. Both together are right more often than either.
+MarkModel? helperOf(Library library, MarkModel? model, String language) =>
+    model == null || !model.rules || library is! MarkingLibrary
+    ? null
+    : markModelsFor(
+        language,
+      ).where((m) => m.overRules != null && library.installedModels.contains(m.id)).firstOrNull;
 
 /// The models for [language], the likeliest first. For older Hebrew, rules are
 /// right more often than the model, see docs/DESIGN.md. That for modern Hebrew is not
 /// used for the Bible, where it makes more mistakes than the texts alone. The
 /// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
-/// first for them. Aramaic has none of its own.
+/// first for them, and for the Aramaic of the Talmuds.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
     'heb' => 'he',
     final other => other,
   };
+  final rabbinic = wanted == 'he' || wanted == 'arc';
   return [
-    if (wanted == 'he' || wanted == 'arc')
+    if (rabbinic) ...[
       for (final m in markModels)
-        if (m.language == 'hbo') m,
+        if (m.language == 'hbo' && m.rules) m,
+      for (final m in markModels)
+        if (m.overRules != null) m,
+      for (final m in markModels)
+        if (m.language == 'hbo' && !m.rules) m,
+    ],
     for (final m in markModels)
-      if (m.language == wanted) m,
+      if (m.language == wanted && m.overRules == null) m,
   ];
 }
 
@@ -175,6 +230,7 @@ Future<ModelReadings> readByModel(
   MarkingLibrary library,
   MarkModel model,
   Pack pack, {
+  MarkModel? helper,
   void Function(double done)? onProgress,
 }) async {
   final passages = <List<Reading>>[];
@@ -184,13 +240,18 @@ Future<ModelReadings> readByModel(
     part.add(pack.text(pack.start(p), pack.end(p)));
     letters += part.last.length;
     if (letters < 10000 && p + 1 < pack.passageCount) continue;
-    passages.addAll(await readMarks(library, model, part));
+    passages.addAll(await readMarks(library, model, part, helper: helper));
     currentCancellationToken()?.throwIfCancelled();
     onProgress?.call(passages.length / pack.passageCount);
     part.clear();
     letters = 0;
   }
-  return (readBy: _readBy(model), surer: model.surer, rules: model.rules, passages: passages);
+  return (
+    readBy: _readBy(model, helper),
+    surer: model.surer,
+    rules: model.rules,
+    passages: passages,
+  );
 }
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
@@ -314,11 +375,11 @@ Iterable<String> marksNotes(PackInfo text) => text.notes.where((n) => n.startsWi
 
 /// Whether a program added the marks of [text] without the help of [model], or
 /// before it was measured how often what this says is right.
-bool isMarkedWithout(PackInfo text, MarkModel model) =>
-    hasAddedMarks(text) && !marksNotes(text).any((n) => n.contains(_readBy(model)));
+bool isMarkedWithout(PackInfo text, MarkModel model, {MarkModel? helper}) =>
+    hasAddedMarks(text) && !marksNotes(text).any((n) => n.contains(_readBy(model, helper)));
 
-String _readBy(MarkModel model) =>
-    'read by ${model.credit}${model.measured.isEmpty ? '' : ', with measured certainty'}.';
+String _readBy(MarkModel model, MarkModel? helper) =>
+    'read by ${model.credit}${helper == null ? '' : ', and ${helper.credit}'}${model.measured.isEmpty ? '' : ', with measured certainty'}.';
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {

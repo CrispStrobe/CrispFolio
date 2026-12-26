@@ -401,6 +401,66 @@ void main() {
     );
   });
 
+  test('a model reads the words that it is sure of in place of the rules', () async {
+    final library = _RulesAndModel(), rules = markModelsFor('he').first;
+    final helper = helperOf(library, rules, 'he')!;
+    expect(helper.id, 'marks-rabbinic-hebrew');
+    expect(helperOf(library, rules, 'arc'), helper);
+    // The rules contain the Bible.
+    expect(helperOf(library, rules, 'hbo'), isNull);
+    expect(helperOf(library, helper, 'he'), isNull);
+    expect(helperOf(library, null, 'he'), isNull);
+    expect(helperOf(MemoryLibrary(const []), rules, 'he'), isNull);
+    List<List<String>> texts(List<List<Reading>> read) => [
+      for (final words in read) [for (final r in words) r.text],
+    ];
+    const given = ['אב גד', 'אב'];
+    expect(texts(await readMarks(library, rules, given)), [
+      ['r', 'r'],
+      ['r'],
+    ]);
+    expect(texts(await readMarks(library, rules, given, helper: helper)), [
+      ['m', 'r'],
+      ['m'],
+    ]);
+    final alike = [
+      [Reading('r', 1), Reading('r', 1)],
+    ];
+    takeSure(alike, [
+      [Reading('r', 0.5, weakest: 0.9), Reading('m', 0.5, weakest: 0.9)],
+    ], 0.8);
+    expect([for (final r in alike.single) (r.text, r.agreed)], [('r', true), ('m', false)]);
+    // Texts marked by the rules alone can be marked again, and the credits name both.
+    final marks = commands.singleWhere((c) => c.name == 'marks');
+    Future<String> credit(String model) async =>
+        showMarks(await marks.call(library, {'words': 'אב', 'language': 'he', 'model': model}));
+    expect(await credit('yes'), allOf(contains('Crisp Diacritics'), contains('Guggenheimer')));
+    expect(await credit(rules.id), isNot(contains('Guggenheimer')));
+    final sampleHebrew = PackInfo(
+      id: 'he',
+      title: 'he',
+      language: 'he',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'a',
+      source: 's',
+    );
+    PackInfo marked(ModelReadings read) => PackInfo.fromJson({
+      ...sampleHebrew.toJson(),
+      'notes': ['A program added the vowel points or accents: ${read.readBy}'],
+    });
+    final pack = Pack.open(
+      (PackBuilder(sampleHebrew)
+            ..passage('1')
+            ..token('אב'))
+          .build(),
+    );
+    final alone = marked(await readByModel(library, rules, pack));
+    final both = marked(await readByModel(library, rules, pack, helper: helper));
+    expect(isMarkedWithout(alone, rules), isFalse);
+    expect(isMarkedWithout(alone, rules, helper: helper), isTrue);
+    expect(isMarkedWithout(both, rules, helper: helper), isFalse);
+  });
+
   test('what a model says of its letters becomes how often it is right', () {
     for (final m in markModels) {
       double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
@@ -2358,6 +2418,23 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
             weakest: 0.8,
             others: ['${m[0]![0]}\u064F${m[0]!.substring(1)}'],
           ),
+      ],
+  ];
+}
+
+/// Has rules that read `r`, and a model that reads `m` and is sure of the first word.
+class _RulesAndModel extends MemoryLibrary implements MarkingLibrary {
+  _RulesAndModel() : super(const []);
+
+  @override
+  Set<String> get installedModels => {'marks-older-hebrew-rules', 'marks-rabbinic-hebrew'};
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [
+    for (final t in texts)
+      [
+        for (final (i, _) in wordPattern.allMatches(t).indexed)
+          model.rules ? Reading('r', 1) : Reading('m', 0.5, weakest: i == 0 ? 0.8 : 0.79),
       ],
   ];
 }

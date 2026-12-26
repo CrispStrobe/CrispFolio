@@ -1381,6 +1381,8 @@ class Shelf extends ChangeNotifier
       throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
     }
     final model = mishnah ? mishnahRules : normal;
+    // Who chooses the readings of Kaufmann wants those, not what the model makes of them.
+    final helper = mishnah ? null : helperOf(this, model, info.language);
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null
@@ -1388,6 +1390,7 @@ class Shelf extends ChangeNotifier
               this,
               model,
               Pack.open(text),
+              helper: helper,
               onProgress: (done) {
                 cancel.throwIfCancelled();
                 adding[(id, AidKind.points)] = done;

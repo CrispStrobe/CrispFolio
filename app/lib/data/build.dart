@@ -128,7 +128,7 @@ String? readingsToJson(ModelReadings? read) => read == null
         'passages': [
           for (final p in read.passages)
             [
-              for (final r in p) [r.text, r.share, r.others],
+              for (final r in p) [r.text, r.share, r.others, r.weakest, r.agreed],
             ],
         ],
       });
@@ -143,8 +143,14 @@ ModelReadings? readingsFromJson(String? json) {
     passages: [
       for (final p in read['passages']! as List)
         [
-          for (final [text, share, others] in (p as List).cast<List<dynamic>>())
-            Reading(text as String, (share as num).toDouble(), others: (others as List).cast()),
+          for (final [text, share, others, weakest, agreed] in (p as List).cast<List<dynamic>>())
+            Reading(
+              text as String,
+              (share as num).toDouble(),
+              others: (others as List).cast(),
+              weakest: (weakest as num?)?.toDouble(),
+              agreed: agreed as bool,
+            ),
         ],
     ],
   );
