@@ -12,6 +12,47 @@ Completed plan items and lanes, newest first.
   and an offline Dart model comparing scansion against abstention.
   Isolated quotations exposed a recall loss. Reader defaults stay unchanged.
 
+- **The Latin Fathers after Migne stand with their other editions.** Of the 59 works that came from Wikisource, 34 stood
+  beside the same work under another title: *Historia Francorum* and *Historiae Ecclesiasticae Francorum Libri Decem*,
+  *De idolorum vanitate* and *Quod Idola Dii non sint*, eight of Cyprian. Each pair was compared word by word. The
+  other way round, the doubtful letters of Sulpicius Severus are not his three on Martin any more, and Arnobius the
+  Younger is not Arnobius of Sicca. A title in `workTitles` can now be better than that of a text with a number, too: *De mortalitate*
+  and not "De Mortalite", Gorgias' *Encomium of Helen* and not "Testimonium". 8,211 works, 2,797 of them with several texts.
+- **Poets, philosophers and historians who are only in collections.** Nobody found Cratinus, Eupolis, Alcman or Leucippus by
+  name, since Kock, Meineke, Bergk, Nauck, Kinkel, Diels, Peter and von Arnim stood under their own names alone. `authorsWithin` has
+  455 authors in 16 volumes and where each begins; they were taken from the headings, and
+  each place was looked at. 386 of them are new in the list, which has 2,352 now, each with "Fragmenta" and the volumes, which open at the author. The
+  fragments in Müller stand with them: Ion of Chios as historian, poet and philosopher. Namesakes stay apart: `Crates Comicus`.
+  Not in it: whom these editions only name and quote nothing of, and Kock's comic poets after Callias, whom the file of
+  his first volume does not have.
+- **Parts of up to 230,000 words are divided.** 135 editions number nothing below a book, a poet or a whole treatise, and
+  that was one passage, called after its heading: all of Simplicius on the *Categories*, 489,000 letters from Antiphanes to
+  Epicrates in Kock. The reader showed it as one block, and nobody could cite or find a place in it. A numbered part of
+  more than 5,000 words now has its paragraphs and lines as passages. Of 613 such passages 18 are left, which are one
+  paragraph in the source. All 126,829 references from before lead to the same word, and no letter is missing. Texts
+  that are here already stay as they are until they are fetched again.
+- **The collections of fragments under their authors.** The volumes of von Arnim, Diels, Bergk, Nauck, Kinkel, Meineke (the
+  last), Pearson and Schroeder stood under their editors alone. Now they stand under 63 works that are in them, too,
+  and open there: von Arnim's third under three works of Chrysippus, Diels's first at "12. HERAKLEITOS" for Heraclitus. The
+  words of the texts told which these are. Schroeder's volume is Pindar's four books, and Pearson's three are the fragments of Sophocles. Kock,
+  Peter and the first three of Meineke share nothing with other texts and stay with their editors. All have
+  the number of the volume and one form of the name: it said "Avgvstvs Navck" and `GRACORUM`.
+- **Müller's Latin beside his Greek.** The *Fragmenta historicorum Graecorum* had two works for each historian, "Fragmenta"
+  and "Fragmenta in Latin". 441 of these pairs are one work in two languages now, to read side by side: 7,794 works,
+  2,586 of them with several texts.
+- **A volume opens at the work.** Whoever chose "De Clementia" in Stewart's volume of Seneca, or the Euthyphro in one of
+  Schleiermacher's, got its first page. Now it opens where the work begins, or where the reader left it, if that is within
+  this work. `folio corpus` says the place: `with other works; from 13.1`. `placesWithin` had 245 places in 67 volumes, all
+  but one (Themistius on the *Metaphysics*). `packages/folio_tools/tool/places_in_volumes.dart` finds them by the words of
+  another edition; 78, most in translations and scans, were looked up by hand. It also says which are no longer
+  there when a volume was made anew.
+- **Texts whose title was only a name.** 262 texts of The Latin Library and LacusCurtius had their author as the title and
+  no author ("Hrabanus Maurus", "Phaedrus"), a file name ("Arsloquendi", "Prud") or the author of another text (Holberg's
+  epigrams stood under Augustin Tünger, a poem of Paulinus under "O Comes"). Each was looked at;
+  `tool/latin_library_titles.txt` has their authors and titles, and `generate_works.py` reads it. So they stand with their
+  other editions: the five books of Manilius, four of Propertius, Persius, Tibullus, Vitruvius, the *Regula* of Benedict,
+  the *Getica* of Iordanes beside his other work. The *Appendix Vergiliana* stands under each poem, the *Passio
+  Perpetuae* and Adso's book on the Antichrist beside their editions under other names, and the wars after Caesar's with Caesar.
 - **Targums and Hebrew commentaries on the Bible.** The collections `targums` (4 works, pointed), `bible-commentaries` (33,
   from Rashi to Malbim, 11 million words) and `sefaria-pointed` (10, such as Ein Yaakov and the Kuzari).
   [Which, and what was left out](SOURCES.md#targums-commentaries-on-the-bible-and-further-pointed-works-from-sefaria).
@@ -113,9 +154,22 @@ Completed plan items and lanes, newest first.
     people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
-  - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
+  - Some 480 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - The Greek and Latin texts of 163 authors were compared by their words (`tool/compare_works.dart` of
+    `folio_tools`). Some 290 works were listed twice, mostly Migne's text and the critical edition of Augustine,
+    Jerome, Ambrose, Fulgentius and Isidore, and the lives of the Historia Augusta; they are one now. Texts that were
+    wrong where they stood: Augustine's Enchiridion under De fide et operibus, a book of Varro on
+    farming under De lingua Latina, Hercules Oetaeus under Hercules Furens.
+  - A volume with several works stands under each of them: the Berlin edition of the commentaries on Aristotle under Porphyry,
+    Ammonius or Philoponus, not under the editors, Schleiermacher's Plato under the dialogues, Cohn's Philo, the
+    Cyril of Migne, Suetonius. The list (`worksWithin`) comes from the texts: 90 to 100 % of the words of a work were
+    found in its volume. Such a volume says "Holds other works, too" and is not offered to stand beside another
+    edition, since it counts its own pages. Nine texts that two authors claim, such as De fide ad Petrum of
+    Fulgentius among the works of Augustine, stand with both.
+  - Plato's two dialogues called Alcibiades were taken for two books of one work. The English Summa of Thomas
+    stands with the Latin one, and both commentaries of Boethius on Porphyry are works of their own.
   - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
     Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
     Another book is not offered as a translation, and the end of one leads to the next.
