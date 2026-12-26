@@ -321,13 +321,10 @@ const _correctedPacks =
 const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
-/// The same for later ones: Migne read column by column, and Cusanus with abbreviations written out.
-const _latinPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
-
-/// The legible columns of the volumes of the Patrologia Graeca that `clement315` does not have.
-const _graecaPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/43678d3e2b16089668aef92bcb26f4020948960c/packs';
+/// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
+/// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
+const _scannedPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f221e8c988932f618e8820e6ca4b84c5d6f8bfaf/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -771,7 +768,7 @@ final List<Collection> collections = [
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
     packs: (
-      at: _latinPacks,
+      at: _scannedPacks,
       notes: const [
         _correctedNote,
         'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823 B” can be found; a few are missing.',
@@ -799,7 +796,7 @@ final List<Collection> collections = [
       'The same Greek texts are in patrologia-graeca-works, one by one and with the columns.',
     ],
     packs: (
-      at: _graecaPacks,
+      at: _scannedPacks,
       notes: const [
         'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
         'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
@@ -1058,7 +1055,7 @@ final List<Collection> collections = [
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
     packs: (
-      at: _latinPacks,
+      at: _scannedPacks,
       notes: const [
         _correctedNote,
         'The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De '
