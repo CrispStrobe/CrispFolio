@@ -1039,15 +1039,24 @@ def build_alto(records: list[dict[str, Any]], opts: Options) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">',
         "  <Description>",
-        f"    <sourceInfo>{_xml_text(opts.source)}</sourceInfo>",
+        "    <MeasurementUnit>pixel</MeasurementUnit>",
+        '    <Processing ID="ocr">',
+        f"      <processingStepDescription>{_xml_text(opts.source)}</processingStepDescription>",
+        "      <processingSoftware>",
         "    <softwareName>CrispFolio historical_ocr</softwareName>",
         "    <softwareVersion>1</softwareVersion>",
+        "      </processingSoftware>",
+        "    </Processing>",
         "  </Description>",
         "  <Styles/>",
         "  <Tags>",
         '    <OtherTag ID="tag_main" LABEL="MainZone"/>',
         '    <OtherTag ID="tag_heading" LABEL="Heading"/>',
         '    <OtherTag ID="tag_footnote" LABEL="Footnote"/>',
+        *[
+            f'    <OtherTag ID="scan_{i}" TYPE="CrispFolioImage" LABEL={_xml_attr(r["source"]["image_name"])}/>'
+            for i, r in enumerate(records, 1) if r["source"].get("image_name")
+        ],
         "  </Tags>",
         "  <Layout>",
     ]
@@ -1058,15 +1067,17 @@ def build_alto(records: list[dict[str, Any]], opts: Options) -> str:
         image_name = record["source"].get("image_name", "")
         out.append(
             f'    <Page ID="page-{page_id}" PHYSICAL_IMG_NR="{index}" '
-            f'PRINTED_IMG_NR={_xml_attr(printed)} WIDTH="0" HEIGHT="0">'
+            f'PRINTED_IMG_NR={_xml_attr(printed)}>'
         )
-        out.append('      <PrintSpace HPOS="0" VPOS="0" WIDTH="0" HEIGHT="0">')
+        out.append('      <PrintSpace>')
         for block_index, block in enumerate(payload.get("blocks", []), 1):
             kind = block.get("type", "paragraph")
             tag_ref = {"heading": "tag_heading", "footnote": "tag_footnote"}.get(kind, "tag_main")
+            if image_name:
+                tag_ref += f" scan_{index}"
             out.append(
                 f'        <TextBlock ID="{page_id}-b{block_index}" '
-                f'TAGREFS="{tag_ref}" HPOS="0" VPOS="0" WIDTH="0" HEIGHT="0">'
+                f'TAGREFS="{tag_ref}">'
             )
             for line_index, line in enumerate(block_full_lines(block), 1):
                 out.append(
@@ -1077,13 +1088,7 @@ def build_alto(records: list[dict[str, Any]], opts: Options) -> str:
         out.append("      </PrintSpace>")
         out.append("    </Page>")
     out += ["  </Layout>", "</alto>", ""]
-    # Include the page image filename in the ALTO fileName element, which the
-    # Dart importer uses for the image reference.
-    text = "\n".join(out)
-    if records:
-        image_name = records[0]["source"].get("image_name", "")
-        text = text.replace("  <Layout>", f"  <Layout>\n    <fileName>{_xml_text(image_name)}</fileName>", 1)
-    return text
+    return "\n".join(out)
 
 
 def build_manifest(records: list[dict[str, Any]], opts: Options) -> dict[str, Any]:

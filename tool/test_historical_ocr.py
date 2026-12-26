@@ -113,7 +113,10 @@ class HistoricalOcrTests(unittest.TestCase):
         alto = ho.build_alto([record], opts)
         alto_root = ET.fromstring(alto)
         self.assertTrue(alto_root.tag.endswith("alto"))
-        self.assertIn('TAGREFS="tag_footnote"', alto)
+        self.assertIn('TAGREFS="tag_footnote scan_1"', alto)
+        self.assertIn('TYPE="CrispFolioImage"', alto)
+        self.assertIn('<MeasurementUnit>pixel</MeasurementUnit>', alto)
+        self.assertNotIn('<fileName>', alto)
         self.assertIn('PRINTED_IMG_NR="121"', alto)
 
     def test_review_call_sends_reasoning_effort_none_and_image(self):
