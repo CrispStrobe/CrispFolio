@@ -197,6 +197,21 @@ def add_hq_editions(c: Catalog) -> None:
             stream.write(data)
 
 
+def add_medieval_editions(c: Catalog) -> int:
+    """Retain the complete TEI and each readable volume in a staged rebuild."""
+    from mirror_medieval_etexts import REGISTRY, TABLES, append_catalog
+
+    editions = json.loads(REGISTRY.read_bytes())["editions"]
+    tables = {name: getattr(c, name) for name in TABLES}
+    manifest = {}
+    for edition in editions:
+        for record in edition["variants"]:
+            if c.file_info(record["path"]) != (record["bytes"], record["sha256"]):
+                raise ValueError("Medieval edition checksum mismatch: " + record["path"])
+        append_catalog(tables, manifest, edition)
+    return len(manifest)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", default=os.path.join(ROOT, "build", "hf-crispfolio-sources"))
@@ -605,6 +620,7 @@ def main() -> int:
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
     add_hq_editions(c)
+    tei_count = add_medieval_editions(c)
     c.write()
 
     # Snapshot copies for auditability.
@@ -760,6 +776,9 @@ tables under `catalog/` are the same data split by level.
 - **Edited Arabic, Hebrew and Aramaic texts** include 122 Hindawi books and
   Galen in TEI and reading text (CC BY 4.0), plus 14 public-domain Sefaria
   editions. The two Zohar editions use the Aramaic language code.
+
+- **Medieval and early modern TEI editions:** {tei_count} files from openMGH and
+  the School of Salamanca, including source editions and individual volumes.
 
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
