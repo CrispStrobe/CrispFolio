@@ -290,6 +290,44 @@ void main() {
       }
     });
 
+    test('Latin ligatures preserve glyphs, elisions and displayed breaks', () {
+      for (final word in ['cælum', 'Ætas', 'pœna', 'Œta']) {
+        final syllables = scanLatinHexameter(word).syllables;
+        expect(syllables, hasLength(2), reason: word);
+        expect(syllables.first.quantity, SyllableQuantity.long);
+      }
+      final cut = scanLatinHexameter('quæ ætate').elisions.single;
+      expect(cut.elidedText, 'quæ');
+      expect(cut.followingText, 'ætate');
+      const text = 'Arma virumque cano, Troiæ qui primus ab oris';
+      for (final mixed in [false, true]) {
+        final scan = scanLatinHexameter(text, mixedText: mixed);
+        expect(scan.sourceText, text);
+        expect(
+          scan.formattedPattern,
+          scanLatinHexameter(text.replaceAll('æ', 'ae')).formattedPattern,
+        );
+        expect(
+          scan.showCaesura(scan.suggestedCaesura!),
+          'Arma virumque cano, ‖ Troiæ qui primus ab oris',
+        );
+      }
+    });
+
+    test('short particles still lengthen by position in verse', () {
+      final line = scanLatinHexameter('et late diffusus in omnis undique partis', mixedText: true);
+      expect(line.firstFourScheme, 'SSDS');
+      expect(line.syllables.first.byPosition, isTrue);
+      expect(line.syllables.first.quantity, SyllableQuantity.long);
+      expect(
+        scanLatinHexameter(
+          'Tunc accesserunt ad eum ab Jerosolymis scribæ',
+          mixedText: true,
+        ).resolved,
+        isFalse,
+      );
+    });
+
     test('eu distinguishes ordinary hiatus from particles and interjections', () {
       for (final word in ['deum', 'meus', 'deus']) {
         expect(scanLatinHexameter(word).syllables, hasLength(2), reason: word);
