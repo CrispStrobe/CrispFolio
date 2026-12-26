@@ -2,11 +2,15 @@ part of '../commands.dart';
 
 Future<Json> _word(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
+  final order = a['readings'] as String?;
+  if (order != null && !const {'classical', 'modern'}.contains(order)) {
+    throw UserError('Use --readings=classical or --readings=modern');
+  }
   final only = a['word'] == null ? null : fold(a['word'] as String, pack.info.language);
   final words = [
     for (final p in _find(pack, a['ref'] as String).take(20))
       for (var t = pack.start(p); t < pack.end(p); t++)
-        if (only == null || pack.layer('form')!.value(t) == only) _analysis(pack, t),
+        if (only == null || pack.layer('form')!.value(t) == only) _analysis(pack, t, order),
   ];
   return {'source': _source(pack.info), 'words': words};
 }
@@ -382,12 +386,56 @@ List<Json>? _others(List<Reading> readings) {
   return out.isEmpty ? null : out;
 }
 
-Json _analysis(Pack pack, int token) {
+/// Stored CAMeL readings in the edition's original order.
+List<Json> decodeArabicCandidates(String raw) {
+  try {
+    final value = jsonDecode(raw);
+    if (value is List<Object?>) return value.whereType<Json>().toList();
+  } on FormatException {
+    return const [];
+  }
+  return const [];
+}
+
+/// The selected reading stays first in both views. Old packs may lack scores.
+({bool canRank, List<Json> candidates, String? chosen}) arabicCandidates(
+  Pack pack,
+  int token,
+  List<Json> stored, {
+  required bool modern,
+}) {
+  final candidates = stored.toList();
+  final canRank =
+      candidates.isNotEmpty &&
+      candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
+  if (canRank && modern) {
+    candidates.sort((a, b) {
+      final rank = (a['nativeRank']! as int).compareTo(b['nativeRank']! as int);
+      return rank == 0 ? (a['modernOrder']! as int).compareTo(b['modernOrder']! as int) : rank;
+    });
+  }
+  final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
+  final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
+  if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
+  return (canRank: canRank, candidates: candidates, chosen: chosen);
+}
+
+Json _analysis(Pack pack, int token, String? order) {
   final values = pack.token(token);
   final morph = values['morph'];
+  final raw = values['camelCandidates'];
+  final ranked = raw == null || order == null
+      ? null
+      : arabicCandidates(pack, token, decodeArabicCandidates(raw), modern: order == 'modern');
   return {
+    if (ranked != null) ...{
+      'readingOrder': ranked.canRank ? order : 'stored',
+      'chosenReading': ?ranked.chosen,
+      'camelCandidates': ranked.candidates,
+    },
     for (final e in values.entries)
-      if (!wordLayers.contains(e.key)) e.key: e.value,
+      if (!wordLayers.contains(e.key) && (e.key != 'camelCandidates' || ranked == null))
+        e.key: e.value,
     'meaning': ?(morph == null
         ? null
         : explainMorphology(morph, values['lang'] ?? pack.info.language)),

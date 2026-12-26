@@ -28,4 +28,31 @@ void main() {
     expect(shelf.installedModels, isEmpty);
     expect(find.textContaining('NOUN'), findsNothing);
   });
+
+  testWidgets('pasted Arabic needs no book or model and editing clears old results', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: InspectText())),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Analyse text without a book'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'وَالْكِتَابُ');
+    await tester.tap(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Possible root · كتب'), findsOneWidget);
+    expect(find.text('Analysis as JSON'), findsOneWidget);
+    expect(find.textContaining('Download CrispNLP v3'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+    await tester.enterText(find.byType(TextField), 'نور');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Possible root'), findsNothing);
+    expect(find.textContaining('Download CrispNLP v3'), findsNothing);
+  });
 }

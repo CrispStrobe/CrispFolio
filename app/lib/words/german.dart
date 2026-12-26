@@ -1,5 +1,9 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Analyse text without a book': 'Text ohne Buch untersuchen',
+  'Analysis as JSON': 'Analyse als JSON',
+  'Word and search form': 'Wort und Suchform',
+  'Enter one or more words.': 'Ein oder mehrere Wörter eingeben.',
   'Hide word classes': 'Wortarten ausblenden',
   'Predict word classes with CrispNLP': 'Wortarten mit CrispNLP bestimmen',
   'Download {0} ({1} MB) and predict word classes': '{0} ({1} MB) laden und Wortarten bestimmen',

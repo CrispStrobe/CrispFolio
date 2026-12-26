@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Analyse text without a book': 'Analyser un texte sans livre',
+  'Analysis as JSON': 'Analyse au format JSON',
+  'Word and search form': 'Mot et forme de recherche',
+  'Enter one or more words.': 'Saisissez un ou plusieurs mots.',
   'Hide word classes': 'Masquer les classes de mots',
   'Predict word classes with CrispNLP': 'Prédire les classes de mots avec CrispNLP',
   'Download {0} ({1} MB) and predict word classes': 'Télécharger {0} ({1} Mo) et prédire les classes de mots',
