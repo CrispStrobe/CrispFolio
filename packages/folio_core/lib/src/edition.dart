@@ -5,10 +5,6 @@ import 'pack.dart';
 import 'similar.dart';
 import 'unicode.dart';
 
-/// Token layer holding a deterministically expanded/normalised reading while
-/// `text` stays strictly diplomatic.
-const editionLayer = 'edition';
-
 /// How an [AbbreviationRule] matches a token.
 enum AbbreviationKind { literal, token, regex }
 

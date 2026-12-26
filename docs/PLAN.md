@@ -77,8 +77,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
      finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
      read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
      collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
-   - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
-     what is printed, and measure it against the proofread Latin that we have.
+   - **LAT-2 · New pack of Cusanus 1514** with the abbreviations written out (`writeOutAbbreviations`): once the
+     owner agrees, change its note on abbreviations (`tool/hf_clearance.json`), make it with
+     `corrected.dart`, upload it and write its size into the catalogue. Then join words that a line
+     cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound

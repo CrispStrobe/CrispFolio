@@ -163,6 +163,12 @@ class PackBuilder {
       'form': [for (final t in _columns['text']!) folded(t)],
       if (_columns['lemma'] case final lemmas?)
         'lemma~': [for (final l in lemmas) lemmaFolds[l] ??= fold(l, info.language)],
+      // Only where the edition has another word, so that a search finds both.
+      if (_columns[editionLayer] case final edition?)
+        '$editionLayer~': [
+          for (final (t, word) in edition.indexed)
+            if (folded(word) case final f when f != folded(_columns['text']![t])) f else '',
+        ],
       for (final name in _english)
         if (_columns[name] case final values?)
           '$name~': [for (final v in values) englishFolds[v] ??= fold(v, 'en')],
