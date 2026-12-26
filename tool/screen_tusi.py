@@ -45,8 +45,10 @@ class Page(HTMLParser):
             return
         if not self.in_link and self.current not in self.finished:
             if re.search('[a-zA-Z]', data):
-                self.finished.add(self.current)
-            elif data.strip() or self.originals[self.current]:
+                # Reports may have an English "Cited in" header before Arabic.
+                if self.originals[self.current] or self.current.startswith('/commentary/'):
+                    self.finished.add(self.current)
+            elif WORD.search(data) or self.originals[self.current]:
                 self.originals[self.current].append(data)
         words = WORD.findall(data)
         if words:
