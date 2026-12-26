@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Patrologia Latina column by column** (LAT-1, the program): the scans are read by the place of each word, so
+  the two columns no longer run into each other and heads of pages are gone from the text. Misread
+  column numbers are put right by their sequence, and “PL 199, 823” leads to its column, in a typed edition if
+  one is installed that has it. Measured on five volumes in [DESIGN.md](DESIGN.md). Correcting misread words
+  now keeps notes and marks. The packs offered for download are still the earlier ones.
 - **Searches in the collections reach a text at once**: where an author or a work has only one text, it
   stands in the list itself, not behind pages for work, language and source. A search for “Patrologia
   Latina, vol. 199” took five taps to its download and now takes one. The same for facsimiles.

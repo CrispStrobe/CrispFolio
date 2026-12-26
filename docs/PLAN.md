@@ -42,13 +42,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
-   volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
-   `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
+   of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
    Taken next, in this order:
-   - **LAT-1 · Columns of the Patrologia Latina**: read the column numbers in the heads of the 221
-     volumes, correct misread ones by their sequence, take the heads out of the text, and open
-     “PL 199, 823” at its column. To be measured on volumes whose columns are known from
-     Wikisource. New packs for the readers need the owner's consent first.
+   - **LAT-1 · New packs of the Patrologia Latina**: `importColumns` reads the scans column by column and
+     finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
+     read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
+     collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
    - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
      what is printed, and measure it against the proofread Latin that we have.
    - **LAT-3 · Further Latin authors**, as below.
