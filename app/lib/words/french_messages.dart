@@ -246,7 +246,7 @@ const frenchMessages = {
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
-  'Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies': 'Œuvres de onze auteurs en latin : Ambroise, Jérôme, Rufin, Hilaire, Marius Victorinus, Fulgence, Léon, Grégoire le Grand et Bède sur la Bible, sur la doctrine et dans leurs sermons et lettres, Boèce sur la logique, la musique et l’arithmétique avec ses traductions d’Aristote, Isidore de Séville avec ses Étymologies',
+  'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies': 'Œuvres de 32 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
   'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert': 'Œuvres de quinze savants des IXe et Xe siècles en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Paschase Radbert, Ratramne, Agobard, Loup de Ferrières, Remi d’Auxerre et Remi de Lyon, Haymon, Odon de Cluny, Gerbert',
   'Vetera Novis: scholastic texts': 'Vetera Novis : textes scolastiques',
@@ -273,7 +273,7 @@ const frenchMessages = {
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria : Halakha et pensée juive',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Dix classiques hébraïques non ponctués du domaine public : Choulkhan Aroukh, Guide des égarés, Huit chapitres, Akeidat Yitzhak, Les Guerres du Seigneur, HaEmunot veHaDeot et Ohr Hashem',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
+  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'Sefaria edition differs from the verified copy of {0}':
       'L’édition de Sefaria de « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':
@@ -438,6 +438,7 @@ const frenchMessages = {
   'Multiple sequences require review': 'Plusieurs séquences nécessitent une vérification',
   'Manifest canvases or image origins changed':
       'Les pages ou les origines d’images du manifeste ont changé',
+  'Archive canvas identity or order changed': 'Les pages archivées ou leur ordre ont changé',
   'Unknown registry version': 'Version inconnue du registre',
   'HTTP {0}': 'Erreur HTTP {0}',
   'Manifest too large': 'Le manifeste est trop volumineux',

@@ -181,4 +181,62 @@ migne-fathers.rufinus-in-amos	la	155	Rufinus Aquileiensis	Commentarius in Amos (
 migne-fathers.rufinus-liber-de-fide	la	89	Rufinus Aquileiensis	Liber de fide (auctor incertus)	Migne, Patrologia Latina 21	%;226532
 migne-fathers.rufinus-libellus-de-fide	la	4	Rufinus Aquileiensis	Libellus de fide	Migne, Patrologia Latina 21	%;226531
 migne-fathers.rufinus-verba-seniorum	la	202	Rufinus Aquileiensis	Verba seniorum (auctor incertus)	Migne, Patrologia Latina 73	#,~Vall.;264146
+migne-fathers.cassiodorus-de-anima	la	80	Cassiodorus Vivariensis	De anima	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227320
+migne-fathers.cassiodorus-chronicon	la	72	Cassiodorus Vivariensis	Chronicon	Migne, Patrologia Latina 69	¶,~Gar.;229001
+migne-fathers.cassiodorus-complexiones	la	240	Cassiodorus Vivariensis	Complexiones in Epistulas, Actus apostolorum et Apocalypsin	Migne, Patrologia Latina 70	=,=#;227319
+migne-fathers.cassiodorus-de-institutione-divinarum-litterarum	la	121	Cassiodorus Vivariensis	De institutione divinarum litterarum	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227324
+migne-fathers.cassiodorus-de-orthographia	la	84	Cassiodorus Vivariensis	De orthographia	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;261550
+migne-fathers.cassiodorus-praefatio-in-psalterium	la	45	Cassiodorus Vivariensis	Praefatio expositionis in Psalterium	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227460
+migne-fathers.cassiodorus-variae	la	950	Cassiodorus Vivariensis	Variae	Migne, Patrologia Latina 69	LIBER,EPISTOLA|%,¶,~Gar.;227298
+migne-fathers.cyprianus-ad-demetrianum	la	34	Cyprianus Carthaginensis	Ad Demetrianum	Migne, Patrologia Latina 4	%;229336
+migne-fathers.cyprianus-de-bono-patientiae	la	32	Cyprianus Carthaginensis	De bono patientiae	Migne, Patrologia Latina 4	%;229340
+migne-fathers.cyprianus-de-habitu-virginum	la	31	Cyprianus Carthaginensis	De habitu virginum	Migne, Patrologia Latina 4	%;229332
+migne-fathers.cyprianus-de-idolorum-vanitate	la	15	Cyprianus Carthaginensis	De idolorum vanitate	Migne, Patrologia Latina 4	%;229337
+migne-fathers.cyprianus-de-lapsis	la	45	Cyprianus Carthaginensis	De lapsis	Migne, Patrologia Latina 4	%;229333
+migne-fathers.cyprianus-de-mortalitate	la	30	Cyprianus Carthaginensis	De mortalitate	Migne, Patrologia Latina 4	%,+I:Etsi apud plurimos;229338
+migne-fathers.cyprianus-de-opere-et-eleemosynis	la	35	Cyprianus Carthaginensis	De opere et eleemosynis	Migne, Patrologia Latina 4	%;229339
+migne-fathers.cyprianus-de-oratione-dominica	la	45	Cyprianus Carthaginensis	De oratione dominica	Migne, Patrologia Latina 4	%;229335
+migne-fathers.cyprianus-de-unitate-ecclesiae	la	39	Cyprianus Carthaginensis	De unitate ecclesiae	Migne, Patrologia Latina 4	%;229334
+migne-fathers.cyprianus-de-zelo-et-livore	la	23	Cyprianus Carthaginensis	De zelo et livore	Migne, Patrologia Latina 4	%;229341
+migne-fathers.cyprianus-ad-fortunatum	la	46	Cyprianus Carthaginensis	De exhortatione martyrii ad Fortunatum	Migne, Patrologia Latina 4	CAPUT|CAP,¶;229342
+migne-fathers.cyprianus-epistolae	la	342	Cyprianus Carthaginensis	Epistolae	Migne, Patrologia Latina 4	EPISTOLA,?%,¶,!from EPISTOLA CORNELII PAPAE;256336
+migne-fathers.cyprianus-testimonia	la	198	Cyprianus Carthaginensis	Testimonia adversus Iudaeos	Migne, Patrologia Latina 4	LIBER,CAPUT|CAP;229343
+migne-fathers.pontius-vita-cypriani	la	32	Pontius diaconus	De vita et passione Cypriani	Migne, Patrologia Latina 3	CAPUT;229322
+migne-fathers.novatianus-de-trinitate	la	146	Novatianus	De Trinitate	Migne, Patrologia Latina 3	CAPUT,¶;170824
+migne-fathers.novatianus-de-cibis-iudaicis	la	22	Novatianus	De cibis Iudaicis	Migne, Patrologia Latina 3	CAPUT,¶;229314
+migne-fathers.minucius-felix-octavius	la	109	Minucius Felix	Octavius	Migne, Patrologia Latina 3	CAPUT,¶;229306
+migne-fathers.arnobius-adversus-gentes	la	511	Arnobius	Disputationes adversus gentes	Migne, Patrologia Latina 5	LIBER,%,¶;229382=1|229377=2|229378=3|229379=4|229380=5|229381=6|165108=7
+migne-fathers.lactantius-divinae-institutiones	la	866	Lactantius	Divinae institutiones	Migne, Patrologia Latina 6	LIBER,CAPUT,¶;227425=1|227426=2|227427=3|227428=4|227429=5|227430=6|210989=7
+migne-fathers.lactantius-epitome	la	132	Lactantius	Epitome Divinarum institutionum	Migne, Patrologia Latina 6	CAPUT,¶;229383
+migne-fathers.lactantius-de-opificio-dei	la	78	Lactantius	De opificio Dei	Migne, Patrologia Latina 7	=,¶;263404
+migne-fathers.sulpicius-chronica	la	182	Sulpicius Severus	Chronica	Migne, Patrologia Latina 20	LIBER,%;229004
+migne-fathers.sulpicius-vita-martini	la	49	Sulpicius Severus	De vita beati Martini	Migne, Patrologia Latina 20	%;226461
+migne-fathers.sulpicius-dialogi	la	113	Sulpicius Severus	Dialogi	Migne, Patrologia Latina 20	=,=#;226462
+migne-fathers.sulpicius-epistolae	la	61	Sulpicius Severus	Epistolae	Migne, Patrologia Latina 20	EPISTOLA,¶;256338
+migne-fathers.cassianus-de-institutis	la	358	Joannes Cassianus	De coenobiorum institutis	Migne, Patrologia Latina 49	LIBER,CAPUT,¶;230110
+migne-fathers.cassianus-de-incarnatione	la	275	Joannes Cassianus	De incarnatione Christi	Migne, Patrologia Latina 50	LIBER,CAPUT,¶;226890
+migne-fathers.cassianus-collationes	la	1107	Joannes Cassianus	Collationes	Migne, Patrologia Latina 49	LIBER,CAPUT,¶;167577=1|167578=1|167579=2|167580=3|167583=4|167584=5|167585=6|167586=7|167587=8|167588=9|167593=10|167596=11|167598=11|167600=12|167601=13|167602=14|167603=15|167604=16|167605=17|167609=18|167610=18|167611=19|167612=20|167613=21|167614=22|225219=23|167616=24
+migne-fathers.prosper-contra-collatorem	la	112	Prosper Tiro Aquitanus	Contra collatorem	Migne, Patrologia Latina 45	CAPUT,#;211168
+migne-fathers.prosper-de-vocatione-gentium	la	175	Prosper Tiro Aquitanus	De vocatione omnium gentium	Migne, Patrologia Latina 51	LIBER,CAPUT,¶;229988
+migne-fathers.prosper-expositio-psalmorum	la	382	Prosper Tiro Aquitanus	Expositio Psalmorum a C usque ad CL	Migne, Patrologia Latina 51	PSALMUS,@;264032
+migne-fathers.prosper-sententiae	la	130	Prosper Tiro Aquitanus	Sententiae ex operibus S. Augustini	Migne, Patrologia Latina 51	%;227155
+migne-fathers.eucherius-formulae	la	133	Eucherius Lugdunensis	Formulae spiritalis intelligentiae	Migne, Patrologia Latina 50	CAPUT,¶;230099
+migne-fathers.eucherius-instructiones	la	135	Eucherius Lugdunensis	Instructiones	Migne, Patrologia Latina 50	LIBER,CAPUT,¶;230100
+migne-fathers.eucherius-epistola-paraenetica	la	42	Eucherius Lugdunensis	Epistola paraenetica	Migne, Patrologia Latina 50	¶;230098
+migne-fathers.vincentius-commonitoria	la	93	Vincentius Lirinensis	Commonitoria	Migne, Patrologia Latina 50	%,¶;230095
+migne-fathers.chrysologus-sermones	la	1053	Petrus Chrysologus	Sermones	Migne, Patrologia Latina 52	SERMO,¶;230010|230011|230012|230013|230014|230015|230016|230017|230018|230019|230020|230021|230022|230023|230024|230025|230026|230027
+migne-fathers.maximus-sermones	la	578	Maximus Taurinensis	Sermones	Migne, Patrologia Latina 57	SERMO,¶;229973|229974|229976
+migne-fathers.maximus-homiliae	la	739	Maximus Taurinensis	Homiliae	Migne, Patrologia Latina 57	HOMILIA,¶;229968|229969|229970|229971
+migne-fathers.salvianus-epistolae	la	38	Salvianus Massiliensis	Epistolae	Migne, Patrologia Latina 53	EPISTOLA,¶;256325
+migne-fathers.paulinus-nolanus-epistolae	la	643	Paulinus Nolanus	Epistolae	Migne, Patrologia Latina 61	EPISTOLA|EPISTOLAE,#,!without EPISTOLA XXVII (Al,!without EPISTOLA XXXI (Al,!without EPISTOLA XCV (,!without EPISTOLA CXLIX. (;229907
+migne-fathers.sidonius-epistolae	la	367	Sidonius Apollinaris	Epistolae	Migne, Patrologia Latina 58	LIBER,EPISTOLA,¶,+EPISTOLA V:Sidonius Heronio suo salutem Litteras tuas Romae positus,+EPISTOLA V:Sidonius Petronio suo salutem Joannes familiaris meus inextricabilem,+EPISTOLA V:Sidonius Hypatio suo salutem Si vir spectabilis morumque,+EPISTOLA V:Iterat portitorem salutationis iteratio,+EPISTOLA V:Sidonius Syagrio suo salutem Cum sis consulis pronepos,+EPISTOLA V:Sidonius domino papae Theoplasto salutem Causam meam nesciens,+EPISTOLA V:Sidonius domino papae Agraecio salutem Bituricas decreto civium,+EPISTOLA V:Sidonius Fortunali suo salutem Ibis et tu in,+EPISTOLA V:Sidonius domino papae Juliano salutem Etsi plusculum forte;256326
+migne-fathers.sidonius-carmina	la	171	Sidonius Apollinaris	Carmina	Migne, Patrologia Latina 58	CARMEN,/;230858
+migne-fathers.gregorius-turonensis-historia-francorum	la	897	Gregorius Turonensis	Historia Francorum	Migne, Patrologia Latina 71	LIBER,%,¶;257685
+migne-fathers.gregorius-turonensis-de-miraculis-martini	la	215	Gregorius Turonensis	De miraculis S. Martini	Migne, Patrologia Latina 71	LIBER,CAPUT,¶;249786
+migne-fathers.gregorius-turonensis-de-gloria-confessorum	la	162	Gregorius Turonensis	De gloria beatorum confessorum	Migne, Patrologia Latina 71	CAPUT,¶;171852
+migne-fathers.gregorius-turonensis-vitae-patrum	la	211	Gregorius Turonensis	De vita patrum	Migne, Patrologia Latina 71	CAPUT,¶;171979
+migne-fathers.caesarius-sermones	la	138	Caesarius Arelatensis	Sermones	Migne, Patrologia Latina 67	HOMILIA,¶;227239
+migne-fathers.orosius-de-arbitrii-libertate	la	102	Paulus Orosius	De arbitrii libertate	Migne, Patrologia Latina 31	#;264991
+migne-fathers.venantius-vita-martini	la	110	Venantius Fortunatus	Vita S. Martini	Migne, Patrologia Latina 88	LIBER,/;227596
+migne-fathers.venantius-miscellanea	la	440	Venantius Fortunatus	Miscellanea	Migne, Patrologia Latina 88	LIBER,%,/;261062
 ''';

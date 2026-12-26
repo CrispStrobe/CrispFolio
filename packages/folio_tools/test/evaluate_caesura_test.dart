@@ -30,6 +30,47 @@ void main() {
     );
   });
 
+  test('source marks separate foot, offset, word and cumulative count', () {
+    String row(
+      String feet,
+      String mark, {
+      String text = 'Arma virumque cano Troiae qui primus ab oris',
+    }) => jsonEncode({
+      'ref': '$feet-$mark-$text',
+      'text': text,
+      'scheme': feet,
+      'cuts': <String>[],
+      'punctuated': <String>[],
+      'marked': [mark],
+    });
+    final misses = <String>[];
+    final result = scoreCuts(
+      [
+        row('DDSSD', '7.2'), // Full match at 3.1.
+        row('SSSSD', '7.2'), // Same count and word, but 4.1.
+        row('DSDDD', '7.2'), // Same foot, but 3.2.
+        row('DDSSD', '7.3'), // Wrong word.
+        row('DDSSD', '6.1'), // End of second foot.
+        row('DDSSD', '7.0', text: 'alta hora'), // Abstention.
+      ],
+      scanLatinHexameter,
+      onBoundaryMiss: misses.add,
+    );
+    final miss = jsonDecode(misses.single) as Map<String, dynamic>;
+    expect(miss['predicted'], '3.1.7.2');
+    expect(miss['gold'], '3.1.7.3');
+    expect(result['sourceMarked'], 6);
+    expect(result['sourceMarkedInternal'], 5);
+    expect(result['sourceMarkedExact'], 3);
+    expect(result['sourceMarkedFoot'], 3);
+    expect(result['sourceMarkedPosition'], 2);
+    expect(result['sourceMarkedFull'], 1);
+    expect(result['candidateMarkedFull'], 1);
+    for (final mark in ['0.1', '7.8', '16.2', '7-2']) {
+      expect(() => scoreCuts([row('DDSSD', mark)], scanLatinHexameter), throwsFormatException);
+    }
+  });
+
   test('Greek trochaic candidate and hidden punctuation stay distinct', () {
     const line = 'ἄνδρα μοι ἔννεπε μοῦσα πολύτροπον ὃς μάλα πολλά';
     final cut = scanGreekHexameter(line).suggestedCaesura;
