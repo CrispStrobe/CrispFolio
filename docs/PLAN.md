@@ -36,12 +36,11 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: Gregory of Tours and others, and the
+- Item 11: further Latin authors from Wikisource after Migne: Cassiodorus (1.5 MB with the *Variae*) and others, and the
   homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
   Smaragdus there are only two prefaces.)
-- Item 7: finished directions for the search by meaning in more Bibles.
-- Searches that find nothing without saying why: look up references, headings and values of the
-  analysis in texts of every collection, as was done for 33 texts.
+- Item 7: finished directions for the search by meaning in nine more Bibles (Nestle 1904, Elberfelder,
+  Textbibel, Young, Douay, both of Brenton, BSB, Persian); they are being computed.
 
 ### Backlog
 
@@ -67,13 +66,13 @@ Branch `claude/inspiring-keller-2jkkp9`:
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
-   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
-   volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
-   of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
+   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
+   Taken by `claude/sweet-newton-v8q165`: offer the packs of the 62 volumes that `clement315` does not
+   have. Then the Greek of the other 59, which needs a program that reads Greek and the pictures of the pages.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): Cassiodorus and others. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
