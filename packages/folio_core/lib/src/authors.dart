@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'work_titles.dart';
 
 /// Letters and digits of [name] without accents, capitals and signs, with `i`
 /// for `j` and `u` for `v`: `Joannes` and `Ioannes`, `al-Ghazālī` and `Al Ghazali`
@@ -52,6 +53,7 @@ const _names = <String, List<String>>{
   'Benedict of Nursia': ['Benedictus Nursinus'],
   'Benedictus de Spinoza': ['Spinoza'],
   'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
+  'Bonaventure': ['Bonaventura', 'Bonaventura de Balneoregio'],
   'Caesar': ['Julius Caesar', 'Gaius Julius Caesar'],
   'Cassiodorus': ['Cassiodorus Vivariensis Abbas'],
   'Cicero': [
@@ -173,17 +175,8 @@ final _known = {
 /// The name under which [author] stands in lists, for one that has many.
 String knownAuthor(String author) => _known[plainName(author)] ?? author.trim();
 
-/// Titles under which our sources have the same work of an author.
-const _titles = <String, Map<String, List<String>>>{
-  'Pseudo-Dionysius': {
-    'De mystica theologia': ['The Mystical Theology', 'Mystical Theology'],
-    'De divinis nominibus': ['On the Divine Names', 'The Divine Names'],
-    'De caelesti hierarchia': ['The Celestial Hierarchy', 'De coelesti hierarchia'],
-  },
-};
-
 final _knownTitles = {
-  for (final MapEntry(key: author, value: works) in _titles.entries)
+  for (final MapEntry(key: author, value: works) in workTitles.entries)
     author: {
       for (final MapEntry(key: title, value: others) in works.entries)
         for (final other in [title, ...others]) plainName(other): title,

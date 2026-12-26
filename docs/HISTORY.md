@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Patrologia Latina column by column** (LAT-1, the program): the scans are read by the place of each word, so
+  the two columns no longer run into each other and heads of pages are gone from the text. Misread
+  column numbers are put right by their sequence, and “PL 199, 823” leads to its column, in a typed edition if
+  one is installed that has it. Measured on five volumes in [DESIGN.md](DESIGN.md). Correcting misread words
+  now keeps notes and marks. The packs offered for download are still the earlier ones.
 - **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
   can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
   Kaufmann Mishnah readings beside the installed Hebrew rules or use
@@ -35,6 +40,11 @@ Completed plan items and lanes, newest first.
     people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
+  - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
+    "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
+    them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
+  - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
     A link that wants more texts beside it offers to fetch them.
 - **Reader**: one bar with title, (i), view, translation and display where there is room, the language

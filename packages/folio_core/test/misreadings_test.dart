@@ -228,6 +228,29 @@ void main() {
     expect(pack.passageText(0), '${printed}veritaté');
   });
 
+  test('marks move with their words', () {
+    const said = 'Quod divisione naturae legitur verum est.';
+    final by = text('latin', [for (var i = 0; i < 40; i++) said], 'la');
+    final builder = PackBuilder(text('scan', ['Quod'], 'la').info);
+    final words = ['Quod', 'divi', 'sione', 'naturae', 'legitur', 'verum', 'est'];
+    builder.passage('1');
+    for (final (i, w) in words.indexed) {
+      builder.token(w, after: i == 1 ? '- ' : ' ');
+    }
+    builder.annotations.addAll([
+      Annotation('note', 1, 3, const {'text': 'broken'}),
+      Annotation('milestone', 2, 2, const {'n': '122.2'}),
+      Annotation('milestone', 4, 4, const {'n': '122.3'}),
+      Annotation('page', 7, 7, const {'n': 'end'}),
+    ]);
+    final pack = Pack.open(correctMisreadings(Pack.open(builder.build()), [by]));
+    expect(pack.passageText(0).trim(), 'Quod divisione naturae legitur verum est');
+    expect(
+      [for (final a in pack.annotations) (a.data.values.single, a.start, a.end)],
+      [('broken', 1, 2), ('122.2', 2, 2), ('122.3', 3, 3), ('end', 6, 6)],
+    );
+  });
+
   test('what was read is kept', () {
     final pack = Pack.open(correctMisreadings(scan('Er spracli'), [known], id: 'better'));
     expect(pack.info.id, 'better');

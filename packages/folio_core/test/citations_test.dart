@@ -442,5 +442,34 @@ void main() {
       'migne-latin.conf 1.1.1',
     ]);
     expect(plRes.unresolved.map((u) => u.$2.display), ['PL 32, 900']);
+
+    // The scan of the volume has every column, but what people have read comes first.
+    final volume = PackBuilder(
+      PackInfo(
+        id: 'migne-latina.32',
+        title: 'Patrologia Latina, vol. 32',
+        edition: 'Migne, Patrologia Latina 32',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+        notes: const [misreadNote],
+      ),
+    );
+    volume
+      ..passage('1')
+      ..token('magnus')
+      ..passage('2')
+      ..token('retractationum');
+    volume.annotations.addAll([
+      Annotation('milestone', 0, 0, {'unit': 'PL', 'n': '32.661'}),
+      Annotation('milestone', 1, 1, {'unit': 'PL', 'n': '32.900'}),
+    ]);
+    final both = resolveCitations(plSource, [Pack.open(volume.build()), plPack]);
+    expect(both.unresolved, isEmpty);
+    expect(both.resolved.map((r) => '${r.targetPackId} ${r.targetRef}'), [
+      'migne-latin.conf 1.1.1',
+      'migne-latina.32 2',
+    ]);
   });
 }

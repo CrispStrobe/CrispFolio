@@ -31,6 +31,7 @@ export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
 export 'src/medieval_providers.dart';
 export 'src/migne.dart' show importMigne;
+export 'src/scanned_columns.dart' show columnNumbers, importColumns;
 export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
 export 'src/perseus_lexicon.dart' show PerseusLexicon;

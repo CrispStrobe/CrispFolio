@@ -661,11 +661,14 @@ def scta():
 
 def patrologia_latina_migne():
     data = json.loads(read(HERE + '/tool/migne_latina_volumes.json'))
+    scans = json.loads(read(HERE + '/tool/corrected_works.json'))['works']
     for w in data['volumes']:
         n = w['volume']
+        # A scan may have two volumes. By the edition a citation finds its volume.
+        volumes = scans[f'migne-latina.{n}']['columns']
         yield row(f'migne-latina.{n}', 'la', w['bytes'], 'Patres Ecclesiae Latinae',
                   f'Patrologia Latina, vol. {n}',
-                  'J.-P. Migne, Patrologiae cursus completus, Series Latina (1844–1864)',
+                  f"Migne, Patrologia Latina {'–'.join(volumes)}",
                   f"ia:{w['identifier']}", 'LicenseRef-Public-Domain', '')
 
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
@@ -237,10 +238,13 @@ class MedievalReading {
           if (alone) tr('Open facsimile'),
         ].join('\n'),
       ),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: witness))),
+      onTap: () => open(context),
     ),
+  );
+
+  void open(BuildContext context) => unawaited(
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: witness))),
   );
 }
 

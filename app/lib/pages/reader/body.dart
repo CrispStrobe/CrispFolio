@@ -81,10 +81,28 @@ class _ReaderState extends State<_Reader> {
     _scroll.addListener(_trackSoon);
   }
 
+  /// Manuscripts of this work, to be looked at.
+  List<MedievalReading> _facsimiles = const [];
+
+  Future<void> _findFacsimiles() async {
+    final shelf = ShelfScope.of(context);
+    final readings = await medievalReadings();
+    // Closing a reader disposes its widget while the registry may still be loading.
+    if (!mounted) return;
+    final found = [
+      for (final r in readings)
+        if (isSameWork(widget.pack.info, r.info) &&
+            (!(storeBuild || shelf.forStore) || r.info.licence.storeSafe))
+          r,
+    ];
+    if (found.isNotEmpty) setState(() => _facsimiles = found);
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller != null) return;
+    unawaited(_findFacsimiles());
     final shelf = _shelf = ShelfScope.of(context);
     final controller = _controller = ReaderController(
       pack: widget.pack,
@@ -871,6 +889,12 @@ class _ReaderState extends State<_Reader> {
           tr('Translations and other editions'),
           () => unawaited(openWork(context, _info)),
         ),
+        for (final f in _facsimiles)
+          (
+            Icons.photo_library_outlined,
+            '${tr('Open facsimile')}: ${f.info.edition}',
+            () => f.open(context),
+          ),
       ],
       [
         (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
