@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Facsimiles': 'Fac-similés',
+  'Anonymous': 'Anonyme',
+  'Various authors': 'Auteurs divers',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeL Morph readings': 'Lectures de CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
@@ -21,7 +24,6 @@ const french = {
   'Synonyms · {0}': 'Synonymes · {0}',
   'Dictionary articles': 'Articles de dictionnaire',
   'Possible match · {0}': 'Correspondance possible · {0}',
-  'Other': 'Sans auteur',
   // Languages
   'German': 'Allemand',
   'English': 'Anglais',
@@ -100,6 +102,7 @@ const french = {
   'This text is not on this device yet.': 'Ce texte n’est pas encore sur cet appareil.',
   'Once it is downloaded, it opens at {0}.': 'Une fois téléchargé, il s’ouvre à {0}.',
   'Download and read': 'Télécharger et lire',
+  'Retry': 'Réessayer',
   'First letter': 'Première lettre',
   'All authors': 'Tous les auteurs',
   '1 author': '1 auteur',
@@ -176,6 +179,7 @@ const french = {
   'The names in this text are marked': 'Les noms de ce texte sont signalés',
   'Points and accents were added to this text by a program':
       'Des signes vocaliques ou des accents ont été ajoutés à ce texte par un programme',
+  'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
   'Add the vowel points that this text leaves out':
       'Ajouter les points-voyelles omis dans ce texte',
   'Add the vowel signs that this text leaves out':
@@ -867,6 +871,7 @@ const french = {
   'Vowels only (hide dagesh)': 'Voyelles seulement (sans daguesh)',
   'Known lexicon words only': 'Mots du lexique connus uniquement',
   'Leave YHWH bare': 'Laisser le Tétragramme sans points',
+  'Mishnah as in the Kaufmann manuscript': 'Michna selon le manuscrit Kaufmann',
   'Polytonic accents by the font': 'Accents polytoniques par la police',
   'Breathings and iota only': 'Esprits et iota souscrit seulement',
   'Acute instead of grave': 'Accent aigu à la place du grave',

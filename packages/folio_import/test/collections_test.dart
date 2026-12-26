@@ -40,9 +40,10 @@ void main() {
     expect(works.map((w) => w.place).toSet(), hasLength(60));
     for (final witness in ['cgsyeo2ovmac', 'r8njpc49ky8c']) {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
-      PackInfo infoOf(Work w) => collection.entry(w).info();
-      final volume = groupByAuthorAndWork(albert, infoOf).single.works.single;
-      expect(volume.languages(infoOf).single.sources.single.variants, hasLength(2));
+      final volume = corpusOf([
+        for (final w in albert) CorpusText.of(collection, w),
+      ]).authors.single.works.single;
+      expect(volume.languages.single.variants, hasLength(2));
       final revised = collection.entry(albert.singleWhere((w) => w.id.endsWith('-headings')));
       await expectLater(
         revised.build((uri, {range}) async => utf8.encode('Different scan')),
@@ -50,11 +51,10 @@ void main() {
       );
     }
     final durand = works.where((w) => w.author == 'Durand of Saint-Pourçain');
-    final group = groupByAuthorAndWork(
-      durand,
-      (w) => collection.entry(w).info(),
-    ).single.works.single;
-    expect(group.languages((w) => collection.entry(w).info()).single.sources, hasLength(3));
+    final group = corpusOf([
+      for (final w in durand) CorpusText.of(collection, w),
+    ]).authors.single.works.single;
+    expect({for (final t in group.variants) t.info.source}, hasLength(3));
     final entry = collection.entry(durand.first);
     expect(entryOf(entry.ticket).info().source, startsWith('https://archive.org/details/'));
     expect(entry.info().licence.id, 'LicenseRef-Public-Domain');

@@ -227,6 +227,8 @@ class MarkModel extends LocalModel {
     required super.address,
     this.surer = false,
     this.rules = false,
+    this.mishnah = false,
+    this.overRules,
     this.measured = const [],
     super.sha256,
   });
@@ -260,6 +262,13 @@ class MarkModel extends LocalModel {
   /// Whether the file has rules that do not say how sure they are, see
   /// [RuleMarker]. [Marker.restore] then goes by what the texts say.
   final bool rules;
+
+  /// Use the optional Kaufmann Mishnah lookup in the Hebrew rules.
+  final bool mishnah;
+
+  /// If rules for the same language are used, too: the share that the least
+  /// certain letter of a word must have for this model to read it in their place.
+  final double? overRules;
 }
 
 /// Models for the search by meaning, the best first.

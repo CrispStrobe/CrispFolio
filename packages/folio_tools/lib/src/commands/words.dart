@@ -16,14 +16,16 @@ MarkModel? _markModel(Library library, String language, String id) {
   if (id == 'no') return null;
   if (id == 'yes') return markModelFor(library, language);
   final models = markModelsFor(language);
-  final model = models.where((m) => m.id == id).firstOrNull;
+  final model = id == 'mishnah' && models.any((m) => m.id == mishnahRules.id)
+      ? mishnahRules
+      : models.where((m) => m.id == id).firstOrNull;
   if (model == null) {
     throw UserError(
       'Unknown value "$id" for model: use ${['yes', 'no', for (final m in models) m.id].join(', ')}',
     );
   }
-  if (library is! MarkingLibrary || !library.installedModels.contains(id)) {
-    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  if (library is! MarkingLibrary || !library.installedModels.contains(model.id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get ${model.id}');
   }
   return model;
 }
@@ -51,9 +53,11 @@ Future<Json> _marks(Library library, Json a) async {
   final stripCase = !caseEndings && hasCaseEndings(language);
   String formatWord(String text) => stripCase ? withoutArabicCaseEndings(text) : text;
   final model = _markModel(library, language, a['model'] as String);
+  // Who names one wants that alone.
+  final helper = a['model'] == 'yes' ? helperOf(library, model, language) : null;
   final read = model == null
       ? const <List<Reading>>[]
-      : await readMarks(library as MarkingLibrary, model, parts);
+      : await readMarks(library as MarkingLibrary, model, parts, helper: helper);
   final wanted = markSources(
     library,
     language,
@@ -134,6 +138,8 @@ Future<Json> _marks(Library library, Json a) async {
     if (left > 0) 'texts_not_used': left,
     if (model != null)
       'model': {'title': model.title, 'credit': model.credit, 'licence': model.licence},
+    if (helper != null)
+      'second_model': {'title': helper.title, 'credit': helper.credit, 'licence': helper.licence},
     'note': 'Where no edition is named, a program chose the marks.',
   };
 }
@@ -191,9 +197,11 @@ Future<Json> _addMarks(Library library, Json a) async {
     but: info.id,
   );
   final model = _markModel(library, info.language, a['model'] as String);
-  final bytes = addMarks(pack, [
-    for (final s in sources) await library.open(s),
-  ], model: model == null ? null : await readByModel(library as MarkingLibrary, model, pack));
+  final helper = a['model'] == 'yes' ? helperOf(library, model, info.language) : null;
+  final read = model == null
+      ? null
+      : await readByModel(library as MarkingLibrary, model, pack, helper: helper);
+  final bytes = addMarks(pack, [for (final s in sources) await library.open(s)], model: read);
   currentCancellationToken()?.throwIfCancelled();
   await library.store(bytes);
   final marked = Pack.open(bytes);
@@ -346,7 +354,10 @@ String showMarks(Json r) {
         if (w['marks'] == Marking.modelled.name) w['text'],
   };
   if (byModel.isNotEmpty) {
-    out.add('By ${(r['model']! as Json)['credit']}: ${byModel.join(', ')}');
+    final by = [
+      for (final m in ['model', 'second_model']) ?(r[m] as Json?)?['credit'],
+    ];
+    out.add('By ${by.join(', and ')}: ${byModel.join(', ')}');
   }
   if (r['source'] != null) out.add(_credit(r));
   out.addAll({

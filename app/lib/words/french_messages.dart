@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
+  'Install marks-older-hebrew-rules for Kaufmann readings.':
+      'Installez marks-older-hebrew-rules pour utiliser les leçons d’après Kaufmann.',
   'No Lane headwords': 'Aucune entrée trouvée dans Lane',
   'No OpenITI root articles': 'Aucun article de racine trouvé dans OpenITI',
   'Empty Arabic ChainBank': 'La base Arabic ChainBank est vide',
@@ -62,6 +65,8 @@ const frenchMessages = {
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (voyelles arabes, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (niqqud hébreu moderne, F16)',
   'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (règles pour l’hébreu ancien)',
+  'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)':
+      'rabbinic-hebrew-points (niqqud talmudique/rabbinique, Q8_0)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':

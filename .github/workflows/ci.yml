@@ -40,7 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tool/ci_checked.py | tee -a "$GITHUB_OUTPUT"
-      - name: Select web builds
+      - name: Select what a pull request needs
         id: web
         if: github.event_name == 'pull_request'
         run: python3 tool/ci_web.py >> "$GITHUB_OUTPUT"
@@ -90,7 +90,7 @@ jobs:
       # Browsers mostly wait for a compiler, so the app's tests have room beside them. The browser
       # suites run in groups to reduce repeated dart2js work.
       - name: Browser tests and app tests
-        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' && steps.web.outputs.docs != 'only' }}
         run: >-
           tool/side_by_side.sh
           'Browser tests' 'python3 tool/browser_tests.py'
@@ -106,15 +106,14 @@ jobs:
             "Web build as for Apple's App Store" 'cd "$RUNNER_TEMP/store" && FOLIO_STORE_BUILD=true tool/build_web.sh' \
             'Web build' tool/build_web.sh
       - name: App, web build
-        if: ${{ success() && steps.earlier.outputs.builds == '' && steps.web.outputs.builds == 'standard' }}
+        if: ${{ success() && steps.web.outputs.builds == 'standard' }}
         run: tool/build_web.sh
-      # The pull request has made the other one.
-      - name: App, web build (as for Apple's App Store)
+      - name: App, web build as for Apple's App Store (the other was built before)
         if: ${{ success() && steps.earlier.outputs.builds == 'store' }}
         run: FOLIO_STORE_BUILD=true tool/build_web.sh
       # The name says it all, see tool/ci_checked.py; the file only has to be there.
       - name: Remember what was checked
-        if: ${{ success() && github.event_name == 'pull_request' }}
+        if: ${{ success() && github.event_name == 'pull_request' && steps.web.outputs.docs != 'only' }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:

@@ -4,7 +4,6 @@
 library;
 
 import 'authors.dart';
-import 'fold.dart';
 import 'cited_places.dart';
 import 'pack.dart';
 import 'refs.dart';
@@ -30,11 +29,11 @@ WorkFacts factsOf(PackInfo info) => (
 );
 
 /// The texts of a work in one language.
-typedef CorpusLanguageGroup<T> = ({String language, List<T> variants});
+typedef LanguageGroup<T> = ({String language, List<T> variants});
 
 /// A group of editions/translations belonging to the same canonical work.
-class CorpusWorkGroup<T> {
-  const CorpusWorkGroup({
+class WorkGroup<T> {
+  const WorkGroup({
     required this.key,
     required this.author,
     required this.title,
@@ -46,7 +45,7 @@ class CorpusWorkGroup<T> {
   final String title;
 
   /// Its languages, with that of the original first.
-  final List<CorpusLanguageGroup<T>> languages;
+  final List<LanguageGroup<T>> languages;
 
   List<T> get variants => [for (final l in languages) ...l.variants];
 
@@ -56,11 +55,24 @@ class CorpusWorkGroup<T> {
 
 /// All works under one canonical author or scriptural collection (e.g. `Bible`,
 /// `Qur'an`, `Plato`, `Augustine`, `Al-Ghazali`).
-class CorpusAuthorGroup<T> {
-  const CorpusAuthorGroup({required this.author, required this.works});
+class AuthorGroup<T> {
+  const AuthorGroup({required this.author, required this.works, this.spellings = const {}});
+
+  /// Normalized spellings drawn from this corpus and the curated name list.
+  final Set<String> spellings;
+
+  /// A prefix can start at any word. Platon should not match Neoplatonicus.
+  bool matchesName(String query, {String? localized}) {
+    final needle = plainName(query);
+    if (needle.isEmpty) return true;
+    bool matches(String name) => name.startsWith(needle) || name.contains(' $needle');
+    return matches(plainName(author)) ||
+        (localized != null && matches(plainName(localized))) ||
+        spellings.any(matches);
+  }
 
   final String author;
-  final List<CorpusWorkGroup<T>> works;
+  final List<WorkGroup<T>> works;
 
   int get variantCount =>
       works.fold(0, (n, w) => n + w.languages.fold(0, (n, l) => n + l.variants.length));
@@ -90,23 +102,34 @@ class Corpus<T> {
     final found = <String, Map<String, List<({T item, WorkFacts facts})>>>{};
     // `Constantinus Imperator` and `Constantinus imperator` are one.
     final spelt = <String, String>{};
+    final spellings = <String, Set<String>>{};
     for (final a in all) {
       final name = names.of(a.facts), author = spelt[plainName(name)] ??= name;
+      if (author != bibleAuthor && author != quranAuthor) {
+        final raw = plainName(a.facts.author ?? '');
+        if (raw.isNotEmpty && !_Names._nobody.contains(raw)) {
+          (spellings[author] ??= {}).add(raw);
+        }
+      }
       ((found[author] ??= {})[_keyOf(a.facts, author, numbered)] ??= []).add(a);
     }
 
-    final byId = <String, CorpusWorkGroup<T>>{}, works = <String, CorpusWorkGroup<T>>{};
+    final byId = <String, WorkGroup<T>>{}, works = <String, WorkGroup<T>>{};
     final authors = [
       for (final MapEntry(key: author, value: ofAuthor) in found.entries)
-        CorpusAuthorGroup<T>(
+        AuthorGroup<T>(
           author: author,
+          spellings: Set.unmodifiable({
+            ...?spellings[author],
+            ...authorAliases(author).map(plainName),
+          }),
           works: [
             for (final MapEntry(:key, value: texts) in ofAuthor.entries)
               () {
-                final group = CorpusWorkGroup<T>(
+                final group = WorkGroup<T>(
                   key: key,
                   author: author,
-                  title: _title(key, texts.map((t) => t.facts)),
+                  title: knownTitle(author, _title(key, texts.map((t) => t.facts))),
                   languages: _languages(texts),
                 );
                 for (final t in texts) {
@@ -122,41 +145,41 @@ class Corpus<T> {
 
   /// The Bible and the Qur'an first, then by name, and texts without an author,
   /// whose name is empty, last.
-  final List<CorpusAuthorGroup<T>> authors;
+  final List<AuthorGroup<T>> authors;
 
-  final Map<String, CorpusWorkGroup<T>> _byId, _works;
+  final Map<String, WorkGroup<T>> _byId, _works;
   final _Names _names;
   final Map<String, String?> _numbered;
 
   /// The work of which a text with these [facts] is an edition or translation,
   /// whether the corpus has this text itself or not. Null if there is none.
-  CorpusWorkGroup<T>? workOf(WorkFacts facts) {
+  WorkGroup<T>? workOf(WorkFacts facts) {
     if (_byId[facts.id] ?? _byId[basePackId(facts.id)] case final found?) return found;
     return _works[_keyOf(facts, _names.of(facts), _numbered)];
   }
 
-  static List<CorpusLanguageGroup<T>> _languages<T>(List<({T item, WorkFacts facts})> texts) {
+  static List<LanguageGroup<T>> _languages<T>(List<({T item, WorkFacts facts})> texts) {
     final byLanguage = <String, List<({T item, WorkFacts facts})>>{};
     for (final t in texts) {
       (byLanguage[t.facts.language.split('-').first] ??= []).add(t);
     }
     return [
       for (final MapEntry(:key, :value) in byLanguage.entries)
-        (
-          language: key,
-          variants: [
-            for (final t in value..sort((a, b) => a.facts.title.compareTo(b.facts.title))) t.item,
-          ],
-        ),
+        (language: key, variants: [for (final t in value..sort(_byTitleAndId)) t.item]),
     ]..sort((a, b) {
       final rank = variantLanguageRank(a.language) - variantLanguageRank(b.language);
       return rank != 0 ? rank : a.language.compareTo(b.language);
     });
   }
 
-  static int _byTitle<T>(CorpusWorkGroup<T> a, CorpusWorkGroup<T> b) {
+  static int _byTitleAndId<T>(({T item, WorkFacts facts}) a, ({T item, WorkFacts facts}) b) {
+    final order = a.facts.title.compareTo(b.facts.title);
+    return order != 0 ? order : a.facts.id.compareTo(b.facts.id);
+  }
+
+  static int _byTitle<T>(WorkGroup<T> a, WorkGroup<T> b) {
     // The books of the Bible keep their order, after the whole Bibles.
-    int place(CorpusWorkGroup<T> w) => switch (w.book) {
+    int place(WorkGroup<T> w) => switch (w.book) {
       final book? => 1 + _bookOrder.indexOf(book),
       null => w.key == _bible ? 0 : _bookOrder.length + 1,
     };
@@ -219,7 +242,7 @@ class _Names {
     };
     return _Names._(shown, {
       for (final MapEntry(key: name, value: numbers) in byName.entries)
-        if (!_nobody.contains(name))
+        if (!_nobody.contains(plainName(knownAuthor(name))))
           if ({for (final n in numbers.keys) shown[n]!} case final one when one.length == 1)
             name: one.single,
     });
@@ -236,7 +259,7 @@ class _Names {
     return _byName[plainName(name)] ?? _byName[plainName(raw)] ?? name;
   }
 
-  static const _nobody = {'anonymous', 'anonymus', 'anomynus', 'auctor incertus'};
+  static const _nobody = {'anonymous', 'anomynus', 'uarious authors'};
 
   static String? _shortName(String name) {
     final short =
@@ -325,8 +348,14 @@ String? _bookOf(WorkFacts f) {
   return bookCode(f.title.replaceFirst(_parenthetical, '').split(',').first.trim());
 }
 
+bool _named(String author) {
+  final name = plainName(author);
+  return name.isNotEmpty && !_Names._nobody.contains(name);
+}
+
 String _titled(String author, String title) =>
-    'work:${plainName(author)}::${plainName(_canonicalTitle(author, title))}';
+    'work:${plainName(author)}::'
+    '${plainName(knownTitle(author, title.replaceFirst(_parenthetical, '')))}';
 
 String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
   switch (author) {
@@ -338,8 +367,12 @@ String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
       return 'quran';
   }
   if (_numberedKey(f.id) case final key?) return key;
-  if (author.isEmpty) return 'id:${basePackId(f.id)}';
+  // A generic attribution or an ambiguous title cannot identify an edition.
+  if (!_named(author)) return 'id:${basePackId(f.id)}';
   final title = _titled(author, f.title);
+  if (title.endsWith('::') || (numbered.containsKey(title) && numbered[title] == null)) {
+    return 'id:${basePackId(f.id)}';
+  }
   return numbered[title] ?? title;
 }
 
@@ -366,28 +399,6 @@ String authorGroupOf(PackInfo info) {
   return _scripture(facts) ?? knownAuthor(facts.author ?? '');
 }
 
-/// Shared titles for independently catalogued editions. Keep anthologies and
-/// commentaries distinct from the works they contain or discuss.
-String workTitleOf(PackInfo info) {
-  if (info.references == 'bible') return 'Bible';
-  final author = authorGroupOf(info);
-  if (author == "Qur'an") return author;
-  return _canonicalTitle(author, info.title);
-}
-
-String _canonicalTitle(String author, String raw) {
-  final title = raw.replaceFirst(_parenthetical, '').trim();
-  if (author != 'Pseudo-Dionysius') return title;
-  return switch (title.toLowerCase()) {
-    'the mystical theology' ||
-    'mystical theology' ||
-    'de mystica theologia' => 'De mystica theologia',
-    'on the divine names' || 'de divinis nominibus' => 'De divinis nominibus',
-    'the celestial hierarchy' || 'de caelesti hierarchia' => 'De caelesti hierarchia',
-    _ => title,
-  };
-}
-
 /// Canonical work key shared across editions, languages, and translations of
 /// the same work, as far as the text itself tells. A [Corpus] knows more.
 String workKeyOf(PackInfo info) => _keyOf(factsOf(info), authorGroupOf(info), const {});
@@ -402,14 +413,14 @@ bool isSameWork(PackInfo a, PackInfo b) {
   // A Bible holds each of its books.
   if (a.references == 'bible' && b.references == 'bible') return true;
   if (a.references != b.references) return false;
-  if (b.id.startsWith('${a.id}-') || a.id.startsWith('${b.id}-')) return true;
   if (b.id.endsWith('-as-${a.id}') || a.id.endsWith('-as-${b.id}')) return true;
   if (basePackId(a.id) == basePackId(b.id)) return true;
   if (workKeyOf(a) == workKeyOf(b)) return true;
   // Only one of them has a number: then the title decides.
   if ((_numberedKey(a.id) == null) == (_numberedKey(b.id) == null)) return false;
   final author = authorGroupOf(a);
-  return author.isNotEmpty &&
+  return _named(author) &&
+      plainName(a.title.replaceFirst(_parenthetical, '')).isNotEmpty &&
       author == authorGroupOf(b) &&
       _titled(author, a.title) == _titled(author, b.title);
 }
@@ -444,135 +455,4 @@ int variantLanguageRank(String language) {
     'ar' || 'syc' || 'syr' || 'cop' || 'sa' => 3,
     _ => 4,
   };
-}
-
-/// A group of editions/translations belonging to the same canonical work.
-class WorkGroup<T> {
-  const WorkGroup({
-    required this.key,
-    required this.author,
-    required this.title,
-    required this.variants,
-  });
-
-  final String key;
-  final String author;
-  final String title;
-  final List<T> variants;
-}
-
-/// All works under one canonical author or scriptural collection (e.g. `Bible`,
-/// `Qur'an`, `Plato`, `Augustine`, `Al-Ghazali`).
-class AuthorGroup<T> {
-  const AuthorGroup({required this.author, required this.works});
-
-  final String author;
-  final List<WorkGroup<T>> works;
-
-  int get variantCount => works.fold(0, (n, w) => n + w.variants.length);
-}
-
-/// Groups [items] into the canonical scholarly hierarchy:
-/// `Author → Work → Language / Edition / Variant`.
-List<AuthorGroup<T>> groupByAuthorAndWork<T>(
-  Iterable<T> items,
-  PackInfo Function(T item) infoOf, {
-  String unattributedAuthor = '',
-}) {
-  final byAuthor = <String, Map<String, ({String title, List<T> variants})>>{};
-  for (final item in items) {
-    final info = infoOf(item);
-    final rawAuthor = authorGroupOf(info);
-    final author = rawAuthor.isEmpty ? unattributedAuthor : rawAuthor;
-    final key = workKeyOf(info);
-    final works = byAuthor.putIfAbsent(author, () => {});
-    final cleanTitle = workTitleOf(info);
-    works.putIfAbsent(key, () => (title: cleanTitle, variants: [])).variants.add(item);
-  }
-
-  final authors = <AuthorGroup<T>>[];
-  final sortedAuthors = byAuthor.keys.toList()
-    ..sort((a, b) {
-      if (a == b) return 0;
-      if (a == unattributedAuthor && b != unattributedAuthor) return 1;
-      if (b == unattributedAuthor && a != unattributedAuthor) return -1;
-      if (a == 'Bible') return -1;
-      if (b == 'Bible') return 1;
-      if (a == "Qur'an") return -1;
-      if (b == "Qur'an") return 1;
-      return fold(a, 'la').compareTo(fold(b, 'la'));
-    });
-
-  for (final author in sortedAuthors) {
-    final worksMap = byAuthor[author]!;
-    final works = <WorkGroup<T>>[
-      for (final MapEntry(:key, :value) in worksMap.entries)
-        WorkGroup<T>(
-          key: key,
-          author: author,
-          title: value.title,
-          variants: List<T>.of(value.variants)
-            ..sort((a, b) {
-              final ia = infoOf(a), ib = infoOf(b);
-              final byRank = variantLanguageRank(
-                ia.language,
-              ).compareTo(variantLanguageRank(ib.language));
-              if (byRank != 0) return byRank;
-              return ia.title.compareTo(ib.title);
-            }),
-        ),
-    ]..sort((a, b) => fold(a.title, 'la').compareTo(fold(b.title, 'la')));
-    authors.add(AuthorGroup<T>(author: author, works: works));
-  }
-  return authors;
-}
-
-/// A source is scoped to one work and language. Distinct editions retained
-/// under it remain selectable by pack id even when their labels coincide.
-class SourceGroup<T> {
-  const SourceGroup(this.source, this.variants);
-  final String source;
-  final List<T> variants;
-}
-
-class LanguageGroup<T> {
-  const LanguageGroup(this.language, this.sources);
-  final String language;
-  final List<SourceGroup<T>> sources;
-}
-
-extension WorkLanguages<T> on WorkGroup<T> {
-  List<LanguageGroup<T>> languages(PackInfo Function(T) infoOf) {
-    final groups = <String, Map<String, List<T>>>{};
-    for (final item in variants) {
-      final info = infoOf(item);
-      final language = info.language.toLowerCase();
-      final source = info.source.trim();
-      groups.putIfAbsent(language, () => {}).putIfAbsent(source, () => []).add(item);
-    }
-    final codes = groups.keys.toList()
-      ..sort((a, b) {
-        final rank = variantLanguageRank(a).compareTo(variantLanguageRank(b));
-        return rank != 0 ? rank : a.compareTo(b);
-      });
-    final result = <LanguageGroup<T>>[];
-    for (final code in codes) {
-      final sources = groups[code]!;
-      final names = sources.keys.toList()..sort();
-      result.add(
-        LanguageGroup(code, [
-          for (final name in names)
-            SourceGroup(
-              name,
-              sources[name]!..sort((a, b) {
-                final x = infoOf(a), y = infoOf(b);
-                final order = (x.edition ?? '').compareTo(y.edition ?? '');
-                return order != 0 ? order : x.id.compareTo(y.id);
-              }),
-            ),
-        ]),
-      );
-    }
-    return result;
-  }
 }

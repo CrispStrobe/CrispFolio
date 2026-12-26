@@ -569,6 +569,24 @@ is right if all its marks are:
   50 % if they know all of its words, 90 % if a tenth of them is missing (`Marker.sureAgainstRules`,
   from 5,000 words of the text). Fitted on 40 pairs of what was learnt and what was tested: 0.25
   points below the best limit for each on average, where a fixed one of 90 % is 0.97 below.
+- Where `marks-rabbinic-hebrew` is installed beside the rules, it reads in `he` and `arc` the words whose
+  least certain letter has 0.8 or more (`MarkModel.overRules`, `helperOf`), and the rules the others. It is
+  not asked for the Bible, which the rules contain. Naming one in `--model=` uses that alone. The
+  limit was chosen on other texts than these. After `wlc`, `mishnah` and Shabbat of the Jerusalem Talmud:
+
+| Tested on | Rules | Model alone | Both |
+|---|---|---|---|
+| Rashi on Genesis and Leviticus (6,033 words) | 82.9 % | 78.2 % | 84.0 % |
+| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 75.6 % | 78.1 % | 79.1 % |
+| the same, all of it, with its quotations of the Mishnah (60,504 words) | 75.8 % | | 79.3 % |
+| six tractates of the Mishnah, not learnt from (14,085 words) | 86.4 % | 82.3 % | 86.9 % |
+
+- What the texts found likeliest without being sure, and rules and model both read, is right for 91.5 %
+  of the words, and for 95.7 % if the model gives its least certain letter 0.95 or more (90.8 and 95.7 % on
+  the texts on which this was chosen). Such words now have the shares 0.91 and 0.95
+  (`Marker.agreedShare`) and are no longer doubtful. Of the words, 57.6 instead of 41.7 % are then sure in
+  Rashi on Leviticus (21,730 words) and 54.4 instead of 42.5 % in the two tractates, and as many of
+  them right as before: 95.5 and 90.8 %. Where both contradict the texts, 86 % are right. These stay doubtful.
 - Hebrew and the Aramaic of the Talmuds (`arc`) learn from each other. Of the Talmuds only that of
   Jerusalem is pointed (Guggenheimer, CC BY 4.0, 37 tractates). Words right with the rules, tested
   on texts that were not learnt from:

@@ -232,6 +232,8 @@ the installed texts that have them:
 
 ```sh
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
+./folio get marks-older-hebrew-rules
+./folio marks --model=mishnah 'רבי אינו הלל'              # optional Kaufmann Mishnah readings
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio add-marks <text>                                  # the whole text, stored beside it
@@ -251,12 +253,13 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
 ./folio get marks-older-hebrew-rules   # Crisp Diacritics, for older Hebrew: rules, no model
+./folio get marks-rabbinic-hebrew      # our own, for the Talmud and rabbinic Hebrew
 ./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 
-If several for Hebrew are installed, the rules come first, then the model for older Hebrew. For a
-modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
+If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
+for these reads the words that it is sure of in their place: install both. For a modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
 helps with all rabbinic Hebrew.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
@@ -359,11 +362,13 @@ reading order. A match suggests a passage to check and does not establish borrow
 
 ## Finding editions
 
-In the library, **All authors** searches downloadable texts across collections.
-Choose an initial or type a name, then open a work to compare languages and
-editions. **Browse by author and work** lets you drill down to a specific
-source and variant. In the reader, **Translations and other editions** lists
-related texts with your preferred languages first.
+In the library, **Browse by author and work** lists all texts and facsimiles across
+collections. Choose an initial or type a name, then open a work to compare its
+languages, sources and editions. The search recognizes alternate names such as
+*Nicolaus Cusanus* and *Nicholas of Cusa*. A name can start at any word, so
+*Platon* finds Plato and skips *Neoplatonicus*. **By source** lists the collections one by one.
+In the reader, **Translations and other editions** in the menu lists related
+texts with your preferred languages first.
 
 ## Checking parallel search
 

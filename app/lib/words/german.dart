@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Facsimiles': 'Faksimiles',
+  'Anonymous': 'Anonym',
+  'Various authors': 'Verschiedene Verfasser',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
   'CAMeL Morph readings': 'Lesarten von CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
@@ -21,7 +24,6 @@ const german = {
   'Synonyms · {0}': 'Synonyme · {0}',
   'Dictionary articles': 'Wörterbuchartikel',
   'Possible match · {0}': 'Möglicher Treffer · {0}',
-  'Other': 'Ohne Verfasser',
   // Languages
   'German': 'Deutsch',
   'English': 'Englisch',
@@ -100,6 +102,7 @@ const german = {
   'This text is not on this device yet.': 'Dieser Text ist noch nicht auf diesem Gerät.',
   'Once it is downloaded, it opens at {0}.': 'Nach dem Herunterladen öffnet er sich bei {0}.',
   'Download and read': 'Herunterladen und lesen',
+  'Retry': 'Erneut versuchen',
   'First letter': 'Anfangsbuchstabe',
   'All authors': 'Alle Autoren',
   '1 author': '1 Autor',
@@ -176,6 +179,7 @@ const german = {
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
   'Points and accents were added to this text by a program':
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':
@@ -868,6 +872,7 @@ const german = {
   'Vowels only (hide dagesh)': 'Nur Vokale (ohne Dagesch)',
   'Known lexicon words only': 'Nur bekannte Lexikonwörter',
   'Leave YHWH bare': 'Tetragramm (JHWH) unpunktiert',
+  'Mishnah as in the Kaufmann manuscript': 'Mischna wie in der Handschrift Kaufmann',
   'Polytonic accents by the font': 'Polytonische Akzente durch die Schrift',
   'Breathings and iota only': 'Nur Spiritus und Iota subscriptum',
   'Acute instead of grave': 'Akut statt Gravis',

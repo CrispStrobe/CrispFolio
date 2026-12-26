@@ -1,4 +1,10 @@
-"""Select release compiles for a PR's merge diff. Main always builds both."""
+"""Select release compiles for a PR's merge diff, and what tests documentation needs.
+
+`main` builds what the pull request did not, see ci_checked.py. Prints for the workflow:
+
+    builds=…     `both`, `standard` or `none`
+    docs=only    if nothing but documentation changed, which no browser or app test reads
+"""
 
 import re
 import subprocess
@@ -31,18 +37,27 @@ def web_builds(files, changes):
     return "standard" if source else "none"
 
 
+def docs_only(files):
+    return bool(files) and all(
+        name.endswith(".md") and ("/" not in name or name.startswith("docs/")) for name in files
+    )
+
+
 def select():
     diff = ["git", "diff", "--no-renames", "--no-ext-diff", "--no-textconv"]
     try:
         raw = subprocess.check_output([*diff, "--name-only", "-z", "HEAD^1", "HEAD"])
         files = [p.decode() for p in raw.split(b"\0") if p]
         if not files:
-            return "both"
+            return "both", False
         changes = subprocess.check_output([*diff, "-U0", "HEAD^1", "HEAD", "--", "*.dart"])
-        return web_builds(files, changes)
+        return web_builds(files, changes), docs_only(files)
     except (subprocess.CalledProcessError, UnicodeError):
-        return "both"
+        return "both", False
 
 
 if __name__ == "__main__":
-    print(f"builds={select()}")
+    builds, docs = select()
+    print(f"builds={builds}")
+    if docs:
+        print("docs=only")

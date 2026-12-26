@@ -218,7 +218,7 @@ class _BrowserModels implements ModelStore {
     try {
       final answers = await Future.wait([
         for (final (i, desk) in desks.indexed)
-          desk.run('mark', [
+          desk.run(model.mishnah ? 'markMishnah' : 'mark', [
             model.id.toJS,
             for (var t = i; t < texts.length; t += desks.length) texts[t].toJS,
           ]),

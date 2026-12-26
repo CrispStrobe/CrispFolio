@@ -4,29 +4,35 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
+  can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
+  Kaufmann Mishnah readings beside the installed Hebrew rules or use
+  `--model=mishnah`. Both readings use the same verified file. Installations
+  predating this update need to replace their old rules once. Ordinary
+  Hebrew stays on the default reading. Source passages and manual choices
+  keep their existing priority. [Evaluation on 18 reserved tractates](https://crispstrobe.github.io/crisp-diacritics/#hebrew?works=kaufmann)
+  measures the font alone, before combining it with a personal library.
+- **Author index and editions**. Search alternate spellings at word
+  boundaries. Keep anonymous works and ambiguous unnumbered titles apart.
+  A shared ID prefix alone no longer links two editions. Retain the
+  catalogue future across rebuilds and isolate store-safe results. Missing
+  editions now offer a retry when catalogue loading fails.
+  A local check resolved all 16,172 catalogue entries and the 7,356
+  store-safe entries back to work groups containing their IDs. This
+  checks lookup consistency, not the attribution of individual works.
+
 - **Searches in the collections reach a text at once**: where an author or a work has only one text, it
   stands in the list itself, not behind pages for work, language and source. A search for “Patrologia
-  Latina, vol. 199” took five taps to its download and now takes one. The same for facsimiles.
-- **CI without waiting in line**: browser tests and app tests run at the same time, and so do the two web
-  builds, each in a folder of its own (`tool/side_by_side.sh`). On four cores the tests took 159
-  instead of some 260 seconds. No check was left out.
-- **DID-01 and DID-02**. [Rebalanced Latin quotation results](READING_BENCHMARKS.md#repeated-latin-introductions)
-  and deferred word usage computations until the panel opens. Added
-  close and reopen checks and enlarged Hebrew tablet layouts.
-- **DID-05**. Show the suggested pause in the verse and let readers
-  inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
-
-- **DID-05**. Revised the Greek mixed-text filter and added duplicate
-  detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
-  cover 4,020 Homeric lines and 84,015 narrative windows.
-
+  Latina, vol. 199” took five taps to its download and now takes none. The same for facsimiles.
 - **One corpus: author, work, language, source, edition** (`work_identity.dart`, `authors.dart`,
   `work_corpus.dart`). All 16,000 texts of the catalogue and the collections stand in one order,
   whatever collection they come from. The numbers in their ids teach which spellings are one author,
   and titles join texts without numbers to numbered works, so Plato's Euthyphro has its Greek, German
   and English texts from five collections together. Books of the Bible are works of their own.
-  - **All authors** searches downloadable texts across collections by name or initial.
-    **Browse by author and work** retains the separate source and variant steps.
+  - "Browse by author and work" has a page for each level. Search leads to authors and works.
+    Facsimiles stand among the texts of their work.
+  - Some 70 authors who were listed twice under different names are one now. Each pair was looked at:
+    people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
@@ -40,6 +46,24 @@ Completed plan items and lanes, newest first.
   are exchanged, which put one dialogue beside another; the corpus corrects them. Verses of the Bible
   no longer offer a Latin hexameter.
 
+- **DID-01 and DID-02**. [Rebalanced Latin quotation results](READING_BENCHMARKS.md#repeated-latin-introductions)
+  and deferred word usage computations until the panel opens. Added
+  close and reopen checks and enlarged Hebrew tablet layouts.
+- **DID-05**. Show the suggested pause in the verse and let readers
+  inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
+
+- **Fonts for points and accents are renewed.** They were downloaded once and kept for ever, so
+  corrections never arrived. A font has a version now; the one on the device is shown until the new
+  one is loaded, which the next session uses (`diacritics_fonts.dart`).
+- **Mishnah as in the Kaufmann manuscript**: a new option of Niqqud Noto 2.006 in the reader.
+- **CI** needs fewer and shorter turns on the shared runners. `main` does not repeat what a pull
+  request was checked with on the same files (`tool/ci_checked.py`), browser tests compile in
+  batches (152 to 31 s here), app tests run beside them, both web builds side by side, and changes of
+  documentation alone skip browser and app tests.
+
+- **DID-05**. Revised the Greek mixed-text filter and added duplicate
+  detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
+  cover 4,020 Homeric lines and 84,015 narrative windows.
 
 - **DID-05**. Added an optional prose filter to the reader for both
   languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
@@ -305,6 +329,12 @@ Completed plan items and lanes, newest first.
   longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
   now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
   or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
+- **FD-22, model and rules together**: `folio get marks-rabbinic-hebrew` (12 MB, CC BY 4.0), our own,
+  trained on the Bible, the Mishnah, Rashi and the Jerusalem Talmud. Beside the rules it reads the words
+  that it is sure of. Two tractates of the Jerusalem Talmud (60,504 words) gain 75.8 → 79.3 % of the words,
+  Rashi 82.9 → 84.0 %, six tractates of the Mishnah 86.4 → 86.9 %. A text that was marked by the rules alone can be marked again.
+- **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
+  In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a
   passage for each verse, which the app shows beside the Bible. It is pointed, so others learn from it.
   On its Genesis and Leviticus (57,873 words) the other three books give 82.2 → 84.7 % of the words

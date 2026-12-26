@@ -422,7 +422,8 @@ class _AidTile extends StatelessWidget {
   /// Whether a model came after the points were added.
   bool _modelCouldHelp(Shelf shelf) {
     final model = markModelFor(shelf, pack.info.language);
-    return model != null && isMarkedWithout(pack.info, model);
+    return model != null &&
+        isMarkedWithout(pack.info, model, helper: helperOf(shelf, model, pack.info.language));
   }
 
   @override
@@ -598,6 +599,17 @@ class _AidTile extends StatelessWidget {
               children: [
                 Text(title, style: theme.bodyMedium),
                 ?choice,
+                if (aid.kind == AidKind.points && here && model?.id == mishnahRules.id)
+                  TextButton(
+                    onPressed: adding || loading
+                        ? null
+                        : () => add(
+                            shelf.addPoints(id, mishnah: true),
+                            tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+                            tr('Kaufmann Mishnah readings'),
+                          ),
+                    child: Text(tr('Kaufmann Mishnah readings')),
+                  ),
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),
