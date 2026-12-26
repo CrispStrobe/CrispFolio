@@ -22,6 +22,26 @@ ImportResult importMishnah(Map<String, String> tractates, PackInfo info) {
   return result;
 }
 
+/// A commentary on the Bible with one passage for each verse, `GEN.1.1`, from a
+/// JSON file for each [books], whose keys are codes. Each comment begins a line.
+ImportResult importVerseCommentary(Map<String, String> books, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  books.forEach((code, source) {
+    final json = jsonDecode(source) as Map<String, Object?>;
+    for (final (c, chapter as List) in (json['text']! as List).indexed) {
+      for (final (v, verse as List) in chapter.indexed) {
+        final comments = [
+          for (final comment in verse.cast<String>())
+            if (_plain(comment) case final plain when wordPattern.hasMatch(plain)) plain,
+        ];
+        if (comments.isEmpty) continue;
+        addPassage(result.pack, '$code.${c + 1}.${v + 1}', comments.join('\n'));
+      }
+    }
+  });
+  return result;
+}
+
 void _import(String source, ImportResult result, List<String> above) {
   final json = jsonDecode(source) as Map<String, Object?>;
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';

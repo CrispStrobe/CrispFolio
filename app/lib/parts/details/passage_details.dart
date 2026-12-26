@@ -211,7 +211,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   ),
                 SelectableText(
                   n['text'] as String,
-                  style: readingStyle(context, 'en', _shelf.textSize * 0.88),
+                  textDirection: directionOf(n['text'] as String),
+                  style: readingStyle(context, n['language'] as String, _shelf.textSize * 0.88),
                 ),
                 const SizedBox(height: 14),
               ],

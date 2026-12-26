@@ -68,6 +68,39 @@ void main() {
     expect(read('דבר', 'דבר').text, 'דָּבָר');
   });
 
+  test('a mark that an edition has twice by mistake is learnt once', () {
+    const twice = 'ל\u05B9\u05B9א';
+    final hebrew = Marker('he')..learn('$twice טוֹב');
+    expect(hebrew.restore('לא').single.text, 'לֹא');
+    expect(hebrew.restore(twice).single.text, twice);
+  });
+
+  test('Hebrew abbreviations stay without points', () {
+    final hebrew = Marker('he')..learn('בַּב דָּ מֵט הַגָּדוֹל שָׁלוֹם רַבִּי גַּם');
+    String marked(String text) => hebrew.restore(text).map((w) => w.text).join();
+    for (final text in ['בב"ד', 'בב״ד', 'גם׳ ', "גם' ", 'רבי׳']) {
+      expect(marked(text), text);
+    }
+    expect(hebrew.restore('בב"ד').first.marking, Marking.kept);
+    // Quotations are none.
+    expect(marked('"שלום"'), '"שָׁלוֹם"');
+    expect(marked('ה"גדול"'), contains('"'));
+    expect(marked("'שלום'"), "'שָׁלוֹם'");
+    expect(marked('ב"שלום רבי"'), endsWith('"שָׁלוֹם רַבִּי"'));
+  });
+
+  test('rules decide more often where many words were never learnt', () {
+    final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
+    String text(int unknown) =>
+        [for (var i = 0; i < 1000; i++) i < unknown ? 'חדש' : 'דבר'].join(' ');
+    expect(hebrew.sureAgainstRules([text(0)]), closeTo(0.52, 0.01));
+    expect(hebrew.sureAgainstRules([text(50)]), closeTo(0.71, 0.01));
+    expect(hebrew.sureAgainstRules([text(500)]), 0.9);
+    // One word says nothing yet.
+    expect(hebrew.sureAgainstRules(['דבר']), closeTo(0.9, 0.01));
+    expect(hebrew.sureAgainstRules([]), 0.9);
+  });
+
   test('what else a model would read comes after the readings of the texts', () {
     const others = ['דָּבָר', 'דֹּבֵר'];
     List<Reading> read(double share) =>

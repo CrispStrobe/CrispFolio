@@ -115,6 +115,7 @@ final List<CatalogueEntry> catalogue = [
   _nestle1904,
   _wlc,
   _mishnah,
+  _rashi,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,
