@@ -15,6 +15,15 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "greek_ranking": {
+        "nicander": "17435520781a851ddf2474b1f6cf13bd39454cc91392324ab08f26c9fe8827bb",
+        "HHDemeter": "5b77490ed705a016c7d238bce36207f5edd5a136dd73c96935302bfbc76686a7",
+        "qsmyrnaeus1": "78a86c49dec229365e16bd0fcf04bf48c38a6df1fc1c23db55244d51f7e73f20",
+    },
+    "latin_ranking": {
+        "silius1": "d45f2eef454fccddeb0386ccfcd7ad5fa44228492cb7b04e7b485e7bcd93c809",
+        "calpurnius": "55bb4cfc20b789406efbe2fd94ff5341384344c21d8f618fd0f95d734170f44c",
+    },
     "greek_authors": {
         "theogony": "03650cbf0895ceae36aa24bf11ab8bfddc454c40e26a5f8482f44eb4249dbfab",
         "aratus": "5a45890f1f0ad6ec2220b8ecd382734daa3dd8daa41c71ad0dae4544ef858eaf",
@@ -189,10 +198,10 @@ def reference(line, language):
     return result
 
 
-GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors")
+GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors", "greek_ranking")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
          "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary",
-         "latin_offset", "latin_hiatus", "latin_authors")
+         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking")
 
 
 def prepare(folder, split):
@@ -215,7 +224,10 @@ def prepare(folder, split):
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Unexpected version of {book}")
         total = invalid = duplicate = 0
+        new_poem = False
         for line in data.decode().splitlines():
+            if '<div class="poem ' in line and total:
+                new_poem = True
             if not line.startswith('<div class="line'):
                 continue
             total += 1
@@ -230,6 +242,9 @@ def prepare(folder, split):
                 duplicate += 1
                 continue
             seen.add(normalized)
+            if new_poem:
+                row["newPoem"] = True
+                new_poem = False
             print(json.dumps(dict(ref=f"{book}.{total}", **row), ensure_ascii=False))
         print(book, total, "invalid", invalid, "duplicates", duplicate, file=sys.stderr)
 

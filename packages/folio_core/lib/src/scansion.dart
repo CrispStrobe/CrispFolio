@@ -655,11 +655,13 @@ class _RawSyllable {
 ///
 /// Set [mixedText] for conservative screening when the input may be prose.
 /// This excludes uncommon cadences, including some genuine epic lines.
+/// [schemePrior] optionally breaks exact score ties using five-foot D/S counts.
 HexameterLineScan scanLatinHexameter(
   String line, {
   String ref = '',
   String language = 'la',
   bool mixedText = false,
+  Map<String, int>? schemePrior,
 }) {
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
@@ -700,6 +702,7 @@ HexameterLineScan scanLatinHexameter(
           bronze: bronze,
           splitU: splitU,
           splitTroia: splitTroia,
+          schemePrior: schemePrior,
           mixedText: mixedText,
         );
         best ??= reading.scan;
@@ -735,6 +738,7 @@ HexameterLineScan scanLatinHexameter(
   required bool bronze,
   required bool splitU,
   required bool splitTroia,
+  required Map<String, int>? schemePrior,
   required bool mixedText,
 }) {
   final raw = <_RawSyllable>[];
@@ -889,7 +893,7 @@ HexameterLineScan scanLatinHexameter(
   if (active.length < 12 || active.length > 17) {
     return decline('Active syllable count ${active.length} outside Latin hexameter range (12–17)');
   }
-  final solved = _solveHexameterFeet(raw, active);
+  final solved = _solveHexameterFeet(raw, active, schemePrior);
   if (solved == null) {
     return decline('No valid 6-foot dactylic hexameter scansion satisfies syllable quantities');
   }
@@ -1028,7 +1032,12 @@ void _applyLengthByPosition(
   }
 }
 
-List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, List<int> active) {
+List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
+  List<_RawSyllable> raw,
+  List<int> active,
+  Map<String, int>? schemePrior,
+) {
+  var bestPrior = 0;
   bool canBeLong(int idx) => !raw[idx].fixedShort || raw[idx].byPosition;
   bool canBeShort(int idx) => !raw[idx].fixedLong;
 
@@ -1058,7 +1067,10 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
       if (!canBeLong(a)) return;
       final foot6 = {a: SyllableQuantity.long, b: SyllableQuantity.anceps};
       final candidate = [...acc, foot6];
-      if (bestScore == null || score > bestScore!) {
+      if (bestScore != null && score < bestScore!) return;
+      final prior = schemePrior?[acc.map((f) => f.length == 2 ? 'S' : 'D').join()] ?? 0;
+      if (bestScore == null || score > bestScore! || prior > bestPrior) {
+        bestPrior = prior;
         bestScore = score;
         best = candidate;
       }

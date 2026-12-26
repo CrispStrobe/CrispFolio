@@ -16,6 +16,14 @@ void main() {
     expect(groups.map((g) => g.length), [2, 1, 1]);
   });
 
+  test('a new poem in the same file interrupts consecutive line numbers', () {
+    final groups = verses([
+      '{"ref":"book.94","text":"a","scheme":"DDSSD"}',
+      '{"ref":"book.95","newPoem":true,"text":"b","scheme":"DDSSD"}',
+    ], (text, gold) => verse);
+    expect(groups.map((g) => g.length), [1, 1]);
+  });
+
   test('isolated readings and unseen bins keep the mixed decision', () {
     final model = PassageRanker();
     expect(model.predict([verse], 0), verse.strict);

@@ -488,6 +488,10 @@ checks continuous verse and isolated quotations separately. The offline
 model recovered 24 correct scans but added seven wrong suggestions when
 allowed only to supplement mixed mode. Reader defaults are unchanged.
 
+On [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
+breaking ties by frequency lost seven exact Latin readings overall
+and gained one Greek reading. The reader keeps the original ranking.
+
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)
 and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).

@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -556,6 +556,64 @@ Each five-foot report includes totals by book, correct counts per foot, incorrec
 reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
+
+## Competing readings and quotation checks
+
+The second holdout uses five more SHA-256 pinned files from David
+Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+(CC BY 4.0). Of 2,922 Greek rows, six failed validation and seven
+duplicated earlier text. All 1,452 Latin rows passed. The converter
+marks poem boundaries within files, including the seven Calpurnius
+eclogues and both Nicander works. Context stops at these boundaries.
+
+**Frequency experiment.** The optional `schemePrior` map supplies
+counts for the first five feet. A higher count can win only when the
+scanner scores two layouts equally. The default retains its existing
+order. We counted schemes in the original `la` (1,573 lines) and
+`grc` (967 lines) training splits. Stderr reports changed references
+and both predictions. A change between two wrong readings counts as
+neither a gain nor a loss.
+
+| Exact schemes ↑ | Lines | Default | Frequency | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Silius Italicus, Punica 1 | 694 | 673 | 670 | 0 | 3 |
+| Calpurnius, Eclogues | 758 | 728 | 724 | 2 | 6 |
+| Nicander | 1,586 | 1,578 | 1,578 | 0 | 0 |
+| Hymn to Demeter | 491 | 480 | 480 | 0 | 0 |
+| Quintus Smyrnaeus, Posthomerica 1 | 832 | 795 | 796 | 1 | 0 |
+
+Mixed mode had the same gains and losses. Latin fell from 1,392
+to 1,385 exact, Greek rose from 2,847 to 2,848. One Greek gain
+does not justify a default change. The Latin regression rules out
+using frequency alone as a general tie-break.
+
+**Passage experiment.** Separately, repeat the model below without a
+scheme prior. Use Numbers for the prose controls and synthetic
+quotation contexts. Both modes of the passage model use the original
+Genesis training windows. Add only preserved all mixed suggestions.
+It added nine right and eight wrong Latin scans, six right and one
+wrong Greek scan on continuous verse. It added no scans to isolated
+quotations or prose windows.
+
+| Metric | Lines | Mixed | Ranked | Add only |
+| --- | ---: | ---: | ---: | ---: |
+| Continuous Latin exact ↑ | 1,452 | 1,392 | 1,400 | 1,401 |
+| Continuous Greek exact ↑ | 2,909 | 2,847 | 2,852 | 2,853 |
+| Isolated Latin exact ↑ | 1,452 | 1,392 | 20 | 1,392 |
+| Isolated Greek exact ↑ | 2,909 | 2,847 | 78 | 2,847 |
+| Latin prose accepted ↓ | 2,411 | 22 | 0 | 22 |
+| Greek prose accepted ↓ | 3,114 | 43 | 0 | 43 |
+
+The zero counts come at the cost of discarding most quotations.
+Neither experiment is enabled in the reader. From `packages/folio_tools`
+with the fixtures above and the same reading packs, run
+
+```sh
+for lang in la grc; do
+  dart run tool/evaluate_ranking.dart "$lang" "$work" 2> "$work/$lang-changes.jsonl"
+  dart run tool/evaluate_passages.dart "$lang" "$work" "$FOLIO_HOME" --ranking
+done
+```
 
 ## Passage experiment
 

@@ -63,7 +63,8 @@ Iterable<List<Reading>> verses(Iterable<String> rows, Reading Function(String, S
     final parts = (data['ref'] as String).split('.');
     final number = int.parse(parts.last);
     if (parts.length != 2 || number < 1) throw const FormatException('Bad verse reference');
-    if (group.isNotEmpty && (parts.first != previous || number != last + 1)) {
+    if (group.isNotEmpty &&
+        (data['newPoem'] == true || parts.first != previous || number != last + 1)) {
       yield group;
       group = [];
     }
@@ -126,8 +127,9 @@ Map<String, int> evaluate(PassageRanker model, Iterable<List<Reading>> groups) {
 }
 
 void main(List<String> args) {
-  if (args.length != 3 || !['la', 'grc'].contains(args.first)) {
-    stderr.writeln('Usage: evaluate_passages.dart la|grc FIXTURE_FOLDER PACK_FOLDER');
+  final ranking = args.length == 4 && args.last == '--ranking';
+  if ((!ranking && args.length != 3) || !['la', 'grc'].contains(args.first)) {
+    stderr.writeln('Usage: evaluate_passages.dart la|grc FIXTURE_FOLDER PACK_FOLDER [--ranking]');
     exitCode = 2;
     return;
   }
@@ -145,8 +147,9 @@ void main(List<String> args) {
   for (final group in [...verses(rows(lang), read), ...prose(pack, 'GEN', read)]) {
     model.train(group);
   }
-  final test = verses(rows(latin ? 'latin_authors' : 'greek_authors'), read).toList();
-  final controls = prose(pack, 'LEV', read).toList();
+  final split = '${latin ? "latin" : "greek"}_${ranking ? "ranking" : "authors"}';
+  final test = verses(rows(split), read).toList();
+  final controls = prose(pack, ranking ? 'NUM' : 'LEV', read).toList();
   final flat = controls.expand((g) => g).toList();
   // Place each verse between two prose windows. Score only the centre.
   var i = 0;
@@ -161,6 +164,7 @@ void main(List<String> args) {
   stdout.writeln(
     jsonEncode({
       'language': lang,
+      'split': split,
       'exactVerseHigherBetter': evaluate(model, test),
       'acceptedProseLowerBetter': evaluate(model, controls),
       'isolatedVerseExact': isolated,
