@@ -82,6 +82,10 @@ ImportResult importTei(
     for (final t in texts)
       if (!t.ancestorElements.any((a) => a.localName == 'text')) t,
   ];
+  if (outer.isEmpty && document.descendantElements.any((e) => e.localName == 'sourceDoc')) {
+    _readSourceDoc(document, result);
+    return result;
+  }
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   final (:surfaces, :zones) = _parseFacsimile(document);
   final spoken = <_Turn>[];
@@ -107,6 +111,75 @@ ImportResult importTei(
   _attachSpeakers(result.pack, spoken);
   return result;
 }
+
+/// Read documentary TEI in source order without downloading the referenced images.
+/// Leipzig encodes folios on page zones and transcribed words inside numbered lines.
+void _readSourceDoc(XmlDocument document, ImportResult result) {
+  final used = <String>{};
+  var pageIndex = 0;
+  for (final doc in document.descendantElements.where((e) => e.localName == 'sourceDoc')) {
+    for (final surface in doc.childElements.where((e) => e.localName == 'surface')) {
+      pageIndex++;
+      final zones = surface.childElements.where((e) => e.getAttribute('type') == 'page');
+      final page = zones.firstOrNull ?? surface;
+      final id = page.attributes.where((a) => a.localName == 'id').firstOrNull?.value ?? '';
+      final leaf = RegExp(r'(?:^|_)0*([0-9]+[rv])$').firstMatch(id)?[1];
+      final label = leaf ?? surface.getAttribute('n') ?? 'surface$pageIndex';
+      final canvas = surface.getAttribute('source');
+      final first = result.pack.tokenCount;
+      var lineIndex = 0;
+      for (final line in page.descendantElements.where((e) => e.localName == 'line')) {
+        if (line.ancestorElements.any(_outsideText)) continue;
+        lineIndex++;
+        final buffer = StringBuffer();
+        void walk(XmlElement element) {
+          if (_outsideText(element)) return;
+          if (element.localName == 'w' && buffer.isNotEmpty) buffer.write(' ');
+          for (final child in element.children) {
+            if (child is XmlElement) {
+              walk(child);
+            } else if (child is XmlText || child is XmlCDATA) {
+              buffer.write((child.value ?? '').trim());
+            }
+          }
+        }
+
+        walk(line);
+        final value = buffer.toString().trim();
+        if (!wordPattern.hasMatch(value)) {
+          result.warn('Empty or nonverbal transcription line');
+          continue;
+        }
+        final number = line.getAttribute('n') ?? '$lineIndex';
+        final base = '$label.$number';
+        var ref = base;
+        for (var n = 2; !used.add(ref); n++) {
+          ref = '$base-$n';
+        }
+        addPassage(result.pack, ref, value);
+      }
+      if (result.pack.tokenCount == first) {
+        result.warn('Surface without transcribed lines');
+        continue;
+      }
+      result.pack.annotations.add(
+        Annotation('milestone', first, first, {
+          'unit': leaf == null ? 'surface' : leafUnit,
+          'n': label,
+          if (canvas != null) 'canvas': canvas,
+          if (id.isNotEmpty) 'zone': id,
+        }),
+      );
+    }
+  }
+  if (result.pack.tokenCount == 0) {
+    throw const FormatException('No readable TEI text or sourceDoc lines');
+  }
+}
+
+bool _outsideText(XmlElement e) =>
+    e.localName == 'note' ||
+    (e.localName == 'zone' && const {'fw', 'figure', 'ornament'}.contains(e.getAttribute('type')));
 
 /// Who says the words from [start] to [end].
 typedef _Turn = ({int start, int end, String speaker});
