@@ -61,20 +61,7 @@ class WorkTexts extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(source, style: theme.labelMedium),
               ),
-              for (final t in some)
-                if (t.isScan)
-                  ?t.facsimile?.tile()
-                else
-                  OfferTile(
-                    t.entry,
-                    key: ValueKey(t.id),
-                    // Bibles have names, though, and books of a work have numbers.
-                    inWork: work.title == work.author || work.partOf(t.id) != null
-                        ? null
-                        : work.shownTitle,
-                    onRead: onRead == null ? null : () => onRead!(t.id),
-                    onGet: onGet == null ? null : () => onGet!(t.id),
-                  ),
+              // Above the books: there can be ninety.
               if (_missingBooks(shelf, some) case final books when books.length > 1)
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -91,6 +78,20 @@ class WorkTexts extends StatelessWidget {
                     ),
                   ),
                 ),
+              for (final t in some)
+                if (t.isScan)
+                  ?t.facsimile?.tile()
+                else
+                  OfferTile(
+                    t.entry,
+                    key: ValueKey(t.id),
+                    // Bibles have names, though, and books of a work have numbers.
+                    inWork: work.title == work.author || work.partOf(t.id) != null
+                        ? null
+                        : work.shownTitle,
+                    onRead: onRead == null ? null : () => onRead!(t.id),
+                    onGet: onGet == null ? null : () => onGet!(t.id),
+                  ),
             ],
           ],
       ],
