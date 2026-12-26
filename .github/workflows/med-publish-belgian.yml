@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1d8824cf35069cdef54bcf50dafd53d8f81e1198
+          ref: 914d5602ba6e42b6c9113c9b022fcafbca753279
           persist-credentials: false
       - run: python -m pip install 'huggingface_hub==0.36.0'
       - name: Validate rights, compare checksums, publish and read back eight scans
