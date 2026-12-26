@@ -30,6 +30,15 @@ class HistoricalOcrTests(unittest.TestCase):
         raw = "Here is the result:\n```json\n{\"page\": {\"blocks\": []}}\n```\nDone."
         self.assertEqual({"page": {"blocks": []}}, ho.extract_json_object(raw))
 
+    def test_extract_json_object_rejects_truncated_outer_object(self):
+        raw = '{"schema_version":1,"page":{"blocks":[{"type":"paragraph","lines":["x"]}]},"review":{"changes":[{"before":"x"'
+        with self.assertRaises(ValueError):
+            ho.extract_json_object(raw)
+
+    def test_validate_review_requires_known_confidence(self):
+        self.assertEqual(["review object missing or confidence invalid"], ho.validate_review({"confidence": "unknown"}))
+        self.assertEqual([], ho.validate_review({"confidence": "high"}))
+
     def test_env_file_parsing(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = Path(tmp) / ".env"
