@@ -473,7 +473,10 @@ FootKind _classifyFoot(List<SyllableQuantity> qs, {required int footNumber}) {
 
 const _longVowels = {'ā', 'ē', 'ī', 'ō', 'ū', 'ȳ', 'Ā', 'Ē', 'Ī', 'Ō', 'Ū', 'Ȳ'};
 const _shortVowels = {'ă', 'ĕ', 'ĭ', 'ŏ', 'ŭ', 'Ă', 'Ĕ', 'Ĭ', 'Ŏ', 'Ŭ'};
-const _plainVowels = {'a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y'};
+// A ligature is one long nucleus. Preserve the glyph for display and
+// elision records, and keep it distinct from explicit quantity marks.
+const _ligatures = {'æ', 'Æ', 'œ', 'Œ'};
+const _plainVowels = {..._ligatures, 'a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y'};
 const _diphthongs = {'ae', 'oe', 'au'};
 
 // Ordinary Latin e + u is hiatus (deum, meus). Only a small group of
@@ -573,7 +576,7 @@ final _quantityHints = <String, String>{
     crūdēlis ămŏr crūdēlī pĭĕtātĕ sŏlĭō
     ŏpŭlĕntĭa nōdīs prĭŏr fīnis rŭĭt ĭgnī sēcum
     cŭpīdō vĭcēs hērōs lăcrĭmās ĕquōs ĕquō
-    ĕum ĕundem ĭit
+    ĕt ăd ĭn ŭt ĕum ĕundem ĭit
     trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
     rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
     pătĕrās prĕcĭbŭs grăvĭdī lăcĕssīta cedrō itălus
@@ -779,6 +782,7 @@ HexameterLineScan scanLatinHexameter(
         }
       }
       final joined = beforeVowel && _joinedPair(lower, i, lower.substring(i, i + 2), bronze);
+      final diphthong = joined || _ligatures.contains(ch);
       final end = i + (joined ? 2 : 1);
       final mark = hint != null && i < hint.length ? hint[i] : '';
       final preference = _longVowels.contains(mark)
@@ -790,10 +794,10 @@ HexameterLineScan scanLatinHexameter(
         _RawSyllable(
           text: w.substring(i, end),
           wordIndex: wIdx,
-          fixedLong: joined || _longVowels.contains(ch),
+          fixedLong: diphthong || _longVowels.contains(ch),
           fixedShort: _shortVowels.contains(ch),
           preference: preference,
-          hint: joined || _longVowels.contains(ch) || _shortVowels.contains(ch)
+          hint: diphthong || _longVowels.contains(ch) || _shortVowels.contains(ch)
               ? 0
               : _longVowels.contains(mark)
               ? 1
