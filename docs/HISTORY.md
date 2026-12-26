@@ -14,6 +14,10 @@ Completed plan items and lanes, newest first.
   columns, and where one was not recognised, the regular distance of the others. Cusanus 1514: the leaves of volumes 1 and 3,
   592 sides. (The scan lacks volume 2; that it had all three was wrong.) Other TEI and First1KGreek texts: every page or
   milestone with a side (`112r`). The program can do all this; the packs offered for download were made before.
+- **Scans of Migne: columns below text that runs across the page.** The reader found the strip between two columns only
+  if most of the page has them. Where a wide text stands above or below, as in the commentaries of Lanfranc (117 of the 843
+  pages of volume 150), it mixed the lines of both; it looks at stretches of the page now. Ends of lines of the page
+  beside, which the picture shows at its edge, no longer get between the words.
 - **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
   Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
   Latin ones for Greek ones. `importColumns(…, legible: 'la')` tells such lines from the others and leaves them out, so
