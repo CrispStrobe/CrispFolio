@@ -364,11 +364,14 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 const _sefariaVocalizedCommit = 'b3ffc6b231f8e45ffa76aad355eb4eca93e728fe';
 
 Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, _] = work.place.split('|');
-  final uri = Uri.parse(
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '$_sefariaVocalizedCommit/$path',
-  );
+  final [path, digest, source] = work.place.split('|');
+  // The Tanakh commentaries postdate the pinned mirror.
+  final uri = source.startsWith('Tanakh/')
+      ? Uri.parse('https://storage.googleapis.com/sefaria-export/json/$source')
+      : Uri.parse(
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+          '$_sefariaVocalizedCommit/$path',
+        );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
     throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
@@ -1222,7 +1225,7 @@ final List<Collection> collections = [
     title: 'Pointed Hebrew from Sefaria',
     about:
         'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'two midrashim, liturgical poetry and the Wisdom of Solomon',
+        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',
