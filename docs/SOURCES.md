@@ -230,6 +230,13 @@ Of Rufinus: the two books that continue Eusebius, the *Historia monachorum*, *De
 and verse), a *Liber de fide* and the *Verba seniorum*. Left out: the *Confessio fidei*, which has the same text as the
 *Libellus*, and two prefaces of a few lines.
 
+Of Cassiodorus: *Variae* (`1.10`: book and letter; the edicts and formulae have only a number, hence `EPISTOLA|%`), *De
+anima*, *Chronicon*, *De orthographia*, *Complexiones* (parts and numbers are headings of the wiki, `=,=#`), *De
+institutione divinarum litterarum* and the preface to his Psalms, whose commentary is not there. Their Latin is
+sound: *Variae* and *De anima* were compared word by word with the critical text in The Latin Library, and differ only in
+spelling and readings. An earlier note here said otherwise. Left out: *Institutiones*, which is the edition of Mynors.
+`~Gar.` are the pages of Garet's edition.
+
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
@@ -245,7 +252,7 @@ again like those of the church fathers after a change of the importer.
 Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
-ascribed to him; Agobard's *De correctione antiphonarii*; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
+ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
 found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Haymo's *Homiliae* (seven pages that overlap, without the homilies 125–134), Odo's *Opuscula de musica* (tables and several treatises mixed)
 and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.

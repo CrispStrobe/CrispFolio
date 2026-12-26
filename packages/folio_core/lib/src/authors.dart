@@ -55,7 +55,7 @@ const _names = <String, List<String>>{
   'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
   'Bonaventure': ['Bonaventura', 'Bonaventura de Balneoregio'],
   'Caesar': ['Julius Caesar', 'Gaius Julius Caesar'],
-  'Cassiodorus': ['Cassiodorus Vivariensis Abbas'],
+  'Cassiodorus': ['Cassiodorus Vivariensis Abbas', 'Cassiodorus Vivariensis'],
   'Cicero': [
     'Marcus Tullius Cicero',
     'Cicero, Marcus Tullius',

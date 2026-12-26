@@ -23,7 +23,9 @@ import 'web_texts.dart' show TextPage;
 /// are the chapters of the Bible and `@` the verses, with `^@` also `Vers. 3.` in small
 /// letters at the beginning of a line. Where Migne has nothing
 /// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
-/// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`.
+/// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`,
+/// and `=#` those below them whose heading is only a number, `====3.====`. `EPISTOLA|%` are letters among
+/// which some have only the number before their title, `XVIII. EDICTUM`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
 /// Greek, and `!from WORDS` everything from the last line that begins with these words: what a
@@ -151,7 +153,10 @@ class _Migne {
           // Matches nothing.
           '(?!)(?<n$i>)'
         else if (w == '=')
-          '^\\x01(?<n$i>)'
+          // Where headings with only a number are smaller parts, not these.
+          '^\\x01${words.contains('=#') ? r'(?!\s*\d+\.?\s*$)' : ''}(?<n$i>)'
+        else if (w == '=#')
+          '^\\x01\\s*(?<n$i>\\d+)\\.?\\s*\$'
         else if (w == '@')
           '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
               // `CAP. II.--VERS. 1, 2.` as a line, `VERS. 3:--` within one.
@@ -167,7 +172,8 @@ class _Migne {
         else if (w == '%')
           '(?:^:?|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
         else
-          '(?<!\\p{L})(?:$w)${w.startsWith('CAPUT') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
+          '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
+              '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
     unicode: true,
     multiLine: true,
@@ -184,7 +190,7 @@ class _Migne {
     final (text, begin) = _withoutContents(
       _plain(
         withoutGreek ? _latinOf(page.text) : page.text,
-        headings: words.contains('='),
+        headings: words.contains('=') || words.contains('=#'),
         titled: words.first != '¶',
       ),
     );

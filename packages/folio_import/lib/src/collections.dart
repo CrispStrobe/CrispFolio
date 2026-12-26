@@ -704,9 +704,10 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, '
+        'Works of twelve writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, '
         'Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on'
-        ' logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his'
+        ' logic, music and arithmetic with his translations of Aristotle, Cassiodorus with his letters '
+        'of state, Isidore of Seville with his'
         ' Etymologies',
     licence: 'CC-BY-SA-4.0',
     credit:
@@ -722,7 +723,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3dfa95d486a39b981f407ebe8c3dc663d11dddd4/packs',
     build: _migneLatin,
   ),
   Collection(

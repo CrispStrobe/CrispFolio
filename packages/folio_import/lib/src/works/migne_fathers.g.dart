@@ -181,4 +181,11 @@ migne-fathers.rufinus-in-amos	la	155	Rufinus Aquileiensis	Commentarius in Amos (
 migne-fathers.rufinus-liber-de-fide	la	89	Rufinus Aquileiensis	Liber de fide (auctor incertus)	Migne, Patrologia Latina 21	%;226532
 migne-fathers.rufinus-libellus-de-fide	la	4	Rufinus Aquileiensis	Libellus de fide	Migne, Patrologia Latina 21	%;226531
 migne-fathers.rufinus-verba-seniorum	la	202	Rufinus Aquileiensis	Verba seniorum (auctor incertus)	Migne, Patrologia Latina 73	#,~Vall.;264146
+migne-fathers.cassiodorus-de-anima	la	80	Cassiodorus Vivariensis	De anima	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227320
+migne-fathers.cassiodorus-chronicon	la	72	Cassiodorus Vivariensis	Chronicon	Migne, Patrologia Latina 69	¶,~Gar.;229001
+migne-fathers.cassiodorus-complexiones	la	240	Cassiodorus Vivariensis	Complexiones in Epistulas, Actus apostolorum et Apocalypsin	Migne, Patrologia Latina 70	=,=#;227319
+migne-fathers.cassiodorus-de-institutione-divinarum-litterarum	la	121	Cassiodorus Vivariensis	De institutione divinarum litterarum	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227324
+migne-fathers.cassiodorus-de-orthographia	la	84	Cassiodorus Vivariensis	De orthographia	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;261550
+migne-fathers.cassiodorus-praefatio-in-psalterium	la	45	Cassiodorus Vivariensis	Praefatio expositionis in Psalterium	Migne, Patrologia Latina 70	CAPUT,¶,~Gar.;227460
+migne-fathers.cassiodorus-variae	la	950	Cassiodorus Vivariensis	Variae	Migne, Patrologia Latina 69	LIBER,EPISTOLA|%,¶,~Gar.;227298
 ''';

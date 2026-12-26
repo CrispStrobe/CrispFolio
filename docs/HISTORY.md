@@ -177,6 +177,12 @@ Completed plan items and lanes, newest first.
   - words that go on in the next line of an inscription or a papyrus. `Γλυκέρ α` and `συμ πλήρωσιν` were
     two words, now they are Γλυκέρα and συμπλήρωσιν. Texts that are on a device already have to be
     downloaded again for that. Over a gap nothing is joined.
+- **Search by meaning without the wait in nine more Bibles**: Nestle 1904, Elberfelder, the Textbibel of
+  Kautzsch, Young, Douay-Rheims, Brenton's Septuagint in Greek and English, the Berean Standard Bible and the Persian Bible.
+  Their directions can be downloaded, 3 to 14 MB each, instead of being computed on the device for some ten minutes.
+- **Seven works of Cassiodorus after Migne**: the *Variae*, cited by book and letter, *De anima*, *Chronicon*, *De
+  orthographia*, *De institutione divinarum litterarum*, *Complexiones* and the preface to the Psalms, 200,000
+  words. An earlier note held their Latin to be damaged; compared with the text in The Latin Library, it is not.
 
 ## 2026-12-25
 

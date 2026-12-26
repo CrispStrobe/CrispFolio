@@ -429,4 +429,27 @@ void main() {
       '1.1': '[CAPUT PRIMUM] Unum.',
     });
   });
+
+  test('letters of which some have only a number before their title', () {
+    const text =
+        'LIBER PRIMUS.\n\nEPISTOLA PRIMA. FAUSTO.\n\nUnum. Vide\n\nII. Quod dixi.\n\n'
+        '178 II. EDICTUM ATHALARICI REGIS.\n\nDuo.\n\nIII FORMULA PRAEFECTI.\n\nTria.\n\n'
+        'IV. DE ARMIS.\n\nQuattuor.';
+    expect(read([page(text)], 'LIBER,EPISTOLA|%,¶').keys, [
+      '1.1.1',
+      '1.1.2',
+      '1.2.1',
+      '1.3.1',
+      '1.4.1',
+    ]);
+  });
+
+  test('headings of the wiki with only a number are smaller parts', () {
+    const text =
+        "===EPISTOLA AD ROMANOS.===\n\n====1.====\nUnum.\n\n====<span id='2_Rom'></span>2.====\nDuo.\n\n"
+        '===EPISTOLA AD GALATAS.===\n\n====1.====\nTria.';
+    final all = read([page(text)], '=,=#');
+    expect(all.keys, ['1.1', '1.2', '2.1']);
+    expect(all['2.1'], contains('Tria.'));
+  });
 }
