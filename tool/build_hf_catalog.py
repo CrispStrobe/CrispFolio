@@ -183,6 +183,34 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "source_url": w["source_url"],
         })
 
+def add_arabic_vocalized(c: Catalog) -> int:
+    """Retain previously staged AR-VOC releases when rebuilding the catalog."""
+    from pathlib import Path
+    from mirror_arabic_vocalized import ID, PERMISSIVE, TABLES, merge
+    from mirror_arabic_vocalized import sha as digest
+    tables = {name: getattr(c, name) for name in TABLES}
+    audit_root = Path(c.out) / "audit"
+    records = {}
+    for audit in sorted(audit_root.glob("arabic-vocalized*.json")):
+        raw = audit.read_bytes()
+        if audit.name != "arabic-vocalized.json" and audit.name != f"arabic-vocalized-{digest(raw)[:16]}.json":
+            raise ValueError(f"AR-VOC audit checksum mismatch: {audit}")
+        for record in json.loads(raw)["records"]:
+            v = record["variants"]
+            if v["licence"] not in PERMISSIVE or v["quality"] != "source-vocalized":
+                raise ValueError(f"AR-VOC uncleared variant: {v['id']}")
+            expected = f"authors/{v['author']}/works/{v['work']}/{v['source']}/{v['variant']}.csv"
+            if v["path"] != expected or not all(ID.fullmatch(v[k]) for k in ("author", "work", "source", "variant")):
+                raise ValueError(f"AR-VOC invalid path: {v['path']}")
+            if c.file_info(v["path"]) != (v["bytes"], v["sha256"]):
+                raise ValueError(f"AR-VOC payload checksum mismatch: {v['path']}")
+            if v["id"] in records and records[v["id"]] != record:
+                raise ValueError(f"AR-VOC audit collision: {v['id']}")
+            records[v["id"]] = record
+    merge(tables, {}, records.values())
+    return len(records)
+
+
 def add_hq_editions(c: Catalog) -> None:
     import mirror_hq_etext as ar
     import mirror_hq_hebrew as he
