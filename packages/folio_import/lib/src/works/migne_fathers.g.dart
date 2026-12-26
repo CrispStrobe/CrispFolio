@@ -306,4 +306,43 @@ migne-fathers.vigilius-contra-arianos	la	168	Vigilius Tapsensis	Dialogus contra 
 migne-fathers.vigilius-contra-eutychetem	la	176	Vigilius Tapsensis	Contra Eutychetem	Migne, Patrologia Latina 62	LIBER,%,¶,~Chiffl.,+I:Sciens beatus apostolus Paulus;229890
 migne-fathers.vigilius-contra-marivadum	la	226	Vigilius Tapsensis	Contra Marivadum Arianum	Migne, Patrologia Latina 62	LIBER,CAPUT,~Chiffl.;264791
 migne-fathers.vigilius-de-trinitate	la	285	Vigilius Tapsensis	De Trinitate	Migne, Patrologia Latina 62	LIBER,¶,~Chiffl.;229894
+migne-fathers.vitae-patrum-antonius	la	125	Athanasius Alexandrinus	Vita B. Antonii abbatis, Evagrio interprete	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.,!skip :Vita B. Antonii>Evagrii ad Innocentium;268597
+migne-fathers.vitae-patrum-verba-seniorum-pelagius	la	380	Pelagius Diaconus	Verba seniorum (Vitae patrum V)	Migne, Patrologia Latina 73	LIBELLUS,#,~Rosw.;224112
+migne-fathers.vitae-patrum-verba-seniorum-iohannes	la	82	Iohannes Subdiaconus	Verba seniorum (Vitae patrum VI)	Migne, Patrologia Latina 73	LIBELLUS,#,~Rosw.,!skip cf. [[Verba>Abiit aliquando;256622
+migne-fathers.vitae-patrum-verba-seniorum-paschasius	la	101	Paschasius Dumiensis	Verba seniorum (Vitae patrum VII)	Migne, Patrologia Latina 73	CAPUT,#,~Rosw.;196582
+migne-fathers.vitae-patrum-excerpta-sulpicii-et-cassiani	la	97	Auctor incertus	Excerpta ex Severo Sulpicio et Cassiano (Vitae patrum IV)	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196583
+migne-fathers.vitae-patrum-historia-lausiaca	la	355	Palladius Helenopolitanus	Historia Lausiaca	Migne, Patrologia Latina 73	CAPUT|CAP,¶,+CAPUT XV:Alii Paeesius et Isaias nomine,+CAPUT XIX:Sanctorum et immortalium Patrum Macarii Aegyptii,~Rosw.;258400
+migne-fathers.vitae-patrum-paradisus-heraclidis	la	276	Palladius Helenopolitanus	Paradisus Heraclidis	Migne, Patrologia Latina 74	CAPUT|CAP,¶,~Rosw.;172440
+migne-fathers.vitae-patrum-philotheus	la	142	Theodoretus Cyrensis	Philotheus sive Theophiles	Migne, Patrologia Latina 74	CAPUT|CAP,¶;263238
+migne-fathers.vitae-patrum-pratum-spirituale	la	325	Iohannes Moschus	Pratum spirituale	Migne, Patrologia Latina 74	CAPUT|CAP,¶,+CAPUT LXXX:De fonte concesso a Deo fratribus monasterii,~Rosw.;173426
+migne-fathers.vitae-patrum-aegyptiorum-sententiae	la	32	Martinus Bracarensis	Aegyptiorum patrum sententiae	Migne, Patrologia Latina 74	#,~Rosw.;228268
+migne-fathers.vitae-patrum-barlaam-et-iosaphat	la	468	Iohannes Damascenus	Vita SS. Barlaam et Iosaphat	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196565
+migne-fathers.vitae-patrum-iohannes-eleemosynarius	la	131	Leontius Neapolitanus	Vita S. Iohannis Eleemosynarii	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;278658
+migne-fathers.vitae-patrum-pachomius	la	130	Dionysius Exiguus	Vita S. Pachomii	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;181919
+migne-fathers.vitae-patrum-basilius	la	48	Amphilochius Iconiensis	Vita S. Basilii	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;188025
+migne-fathers.vitae-patrum-simeon	la	25	Antonius Simeonis Discipulus	Vita S. Simeonis Stylitae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;181926
+migne-fathers.vitae-patrum-abraham	la	27	Ephraem Syrus	Vita S. Abrahae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;181861
+migne-fathers.vitae-patrum-maria-meretrix	la	23	Ephraem Syrus	Vita S. Mariae meretricis	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;181907
+migne-fathers.vitae-patrum-maria-aegyptiaca	la	51	Sophronius Hierosolymitanus	Vita S. Mariae Aegyptiacae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;181906
+migne-fathers.vitae-patrum-pelagia	la	21	Iacobus Diaconus	Vita S. Pelagiae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196577
+migne-fathers.vitae-patrum-onuphrius	la	23	Paphnutius	Vita S. Onuphrii	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;240884
+migne-fathers.vitae-patrum-macarius	la	33	Theophilus	Vita S. Macarii Romani	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196553
+migne-fathers.vitae-patrum-eugenia	la	42	Auctor incertus	Vita S. Eugeniae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196566
+migne-fathers.vitae-patrum-euphrasia	la	52	Auctor incertus	Vita S. Euphrasiae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196571
+migne-fathers.vitae-patrum-euphrosyna	la	24	Auctor incertus	Vita S. Euphrosynae	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196573
+migne-fathers.vitae-patrum-epictetus-et-astion	la	63	Auctor incertus	Vita SS. Epicteti et Astionis	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196554
+migne-fathers.vitae-patrum-posthumius	la	24	Auctor incertus	Vita B. Posthumii	Migne, Patrologia Latina 73	CAPUT|CAP,¶,~Rosw.;196563
+migne-fathers.gregorius-turonensis-miracula	la	261	Gregorius Turonensis	Libri miraculorum	Migne, Patrologia Latina 71	LIBER,CAPUT,¶;226013
+migne-fathers.basilius-regula-rufino-interprete	la	185	Basilius Caesariensis	Regula ad monachos, Rufino interprete	Migne, Patrologia Latina 103	INTERROGATIO,¶,+INTERROGATIO I:Quoniam dedit nobis sermo tuus potestatem,+INTERROGATIO V:Si oportet eum qui servis Dei sociari vult,+INTERROGATIO L:Quae est tristitia secundum Deum et quae,+INTERROGATIO C:Si frater junior fuerit jussus docere;228237
+migne-fathers.regula-magistri	la	308	Auctor incertus	Regula Magistri	Migne, Patrologia Latina 88	CAPUT|CAP,¶,+CAPUT V:INTERROGATIO DISCIPULI Quae est materies vel causa malorum,+CAPUT L:INTERROGATIO DISCIPULI De actu operum quotidianorum;227627
+migne-fathers.audoenus-vita-eligii	la	324	Audoenus Rothomagensis	Vita S. Eligii	Migne, Patrologia Latina 87	LIBER,CAPUT,¶,!skip MONITUM IN VITAM>BEATI AUDOENI PROLOGUS;227558
+migne-fathers.eligius-homiliae	la	182	Eligius Noviomensis	Homiliae	Migne, Patrologia Latina 87	HOMILIA,¶;227533
+migne-fathers.donatus-regula-ad-virgines	la	69	Donatus Vesontionensis	Regula ad virgines	Migne, Patrologia Latina 87	CAPUT|CAP,¶;264104
+migne-fathers.marculfus-formulae	la	140	Marculfus Parisiensis	Formulae	Migne, Patrologia Latina 87	LIBER,CAPUT,¶;227545
+migne-fathers.valerius-bergidensis-opuscula	la	100	Valerius Bergidensis	Opuscula	Migne, Patrologia Latina 87	#;227528
+migne-fathers.gesta-regum-francorum	la	134	Auctor incertus	Gesta regum Francorum	Migne, Patrologia Latina 96	CAPUT|CAP,¶;257990
+migne-fathers.gesta-dagoberti	la	75	Auctor incertus	Gesta Dagoberti I regis	Migne, Patrologia Latina 96	CAPUT|CAP,¶,+CAPUT XVIII:Quomodo de teloneo ex Massilia,+CAPUT XXVI:De morte Landegiseli qui fuerat;257992
+migne-fathers.willibaldus-vita-bonifatii	la	76	Willibaldus	Vita S. Bonifatii	Migne, Patrologia Latina 89	CAPUT,¶;227744
+migne-fathers.pirminius-scarapsus	la	59	Pirminius	Scarapsus	Migne, Patrologia Latina 89	¶;227796
+migne-fathers.cogitosus-vita-brigidae	la	38	Cogitosus	Vita S. Brigidae	Migne, Patrologia Latina 72	CAPUT|CAP,¶;253894
 ''';

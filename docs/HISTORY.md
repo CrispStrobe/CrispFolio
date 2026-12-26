@@ -247,6 +247,12 @@ Completed plan items and lanes, newest first.
   plays, Notker's sequences, Walafrid's *Hortulus*, and Smaragdus, Amalarius, Angelomus, Sedulius Scotus, Atto and Ratherius. The importer
   can leave out lists of chapters, take the years of a chronicle for headings and put speakers before their words. Jonas of Orléans and
   Theodulf's poems are left out: an automatic correction has made part of their Latin Italian.
+- **94 more works after Migne**, 1.7 million words. For the fathers, the *Vitae patrum*: the lives and sayings of the monks in Egypt, Palestine and
+  Syria in their old Latin translations, with the *Historia Lausiaca*, the *Pratum spirituale* and Barlaam and Josaphat; the *Regula Magistri*, Basil's Rule and the *Gesta
+  Francorum*. For the Carolingians, the *Libri Carolini*, Notker on Charlemagne, the Astronomer on Louis the Pious, Dhuoda, Claudius of
+  Turin, Eulogius and Alvarus of Córdoba, Alcuin's poems and Usuard's martyrology.
+- **Fixed**: in seven works of the fathers after Migne, `(PL 74 0059)` stood in the text, sometimes as a paragraph of its own, so that the numbers after it were too high
+  (Lactantius *De opificio Dei*). Such places are columns now. A cut-off note, `(no app`, no longer ends four others.
 
 ## 2026-12-25
 
