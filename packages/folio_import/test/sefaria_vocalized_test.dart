@@ -9,7 +9,7 @@ void main() {
   final collection = collections.singleWhere((c) => c.id == 'sefaria-vocalized');
   test('the pointed collection keeps per-edition rights and searchable translator names', () async {
     final works = await worksOf(collection);
-    expect(works, hasLength(21));
+    expect(works, hasLength(37));
     expect(collection.closedToBrowsers, isFalse);
     expect(worksWith(works, 'Solomon ibn Gabirol'), hasLength(2));
     expect(worksWith(works, 'Warsaw 1885').single.title, 'The Wisdom of Solomon');
@@ -44,7 +44,7 @@ void main() {
           expect(
             uri.path,
             '/datasets/cstr/crispfolio-sources/resolve/'
-            '2e6d641fd030eb4ae9c2b1310571420bce3fb36f/$path',
+            'd6232609a56ded6c0cbaddf73841af6da04ab24b/$path',
           );
           return utf8.encode('{"text":["אחר"]}');
         }),
