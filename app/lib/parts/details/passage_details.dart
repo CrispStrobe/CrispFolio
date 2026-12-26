@@ -323,6 +323,17 @@ class _PassageDetailsState extends State<_PassageDetails> {
           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: readingStyle(context, info.language, _shelf.textSize * 0.95),
         ),
+        if (e['apparatus'] case final List<Object?> rows)
+          ExpansionTile(
+            title: Text(tr('Notes and readings ({0})', [rows.length])),
+            children: [
+              for (final row in rows.cast<Json>())
+                ListTile(
+                  title: SelectableText(_readingDetails(row['data'] as Json)),
+                  subtitle: Text(row['ref'] as String),
+                ),
+            ],
+          ),
         if (refs.isNotEmpty)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -335,6 +346,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
       ],
     );
   }
+
+  String _readingDetails(Json data) => [
+    if (data['shown'] != null) tr('Reading in the text'),
+    for (final entry in data.entries)
+      if (entry.key != 'shown') entry.value,
+  ].join(' · ');
 
   Widget _annotation(BuildContext context, Annotation a) {
     final theme = Theme.of(context);
@@ -440,10 +457,26 @@ class _PassageDetailsState extends State<_PassageDetails> {
         words.writeln();
       }
 
+      void readings(Iterable<Json> entries) {
+        for (final row in entries) {
+          final data = row['data'] as Map<String, Object?>;
+          words.writeln(
+            '> ${row['ref']} · ${row['kind']} · ${_readingDetails(data).replaceAll('\n', '\n> ')}\n',
+          );
+        }
+      }
+
       words.writeln('# $_shownRange\n');
       excerpt(_pack.info, _rangeRef, _quotation);
+      readings([
+        for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
+          for (final a in _pack.annotationsOf(p))
+            if (a.type == 'reading' || a.type == 'note')
+              {'ref': _pack.refs[p], 'kind': a.type, 'data': a.data},
+      ]);
       for (final e in editions) {
         excerpt(info(e), (e['refs'] as List).join(', '), e['text'] as String);
+        readings((e['apparatus'] as List? ?? const []).cast<Json>());
       }
       if (notes.isNotEmpty) words.writeln("# ${tr('Study notes')}\n");
       for (final n in notes) {
