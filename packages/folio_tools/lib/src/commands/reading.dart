@@ -41,8 +41,12 @@ Future<Json> _read(Library library, Json a) async {
     for (final q in passages)
       {'ref': other!.refs[q], 'text': _passageText(other, q, caseEndings: caseEndings)},
   ];
+  final notesFrom = noteSourceOf(pack.info.id);
   return {
     'source': _source(pack.info),
+    if (notesFrom != null &&
+        found.take(limit).any((p) => pack.annotationsOf(p).any((n) => n.type == 'note')))
+      'notes_from': notesFrom,
     if (other != null) ...{
       'beside': _source(other.info),
       // Terminals do not agree on where a line from right to left begins.

@@ -33,10 +33,7 @@ void main() {
       await tester.tap(find.text('Title of bare'));
       await tester.pumpAndSettle();
       if (size == phone) {
-        await tester.tap(find.byTooltip('More places and facts'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Dictionaries and other aids'));
-        await tester.pumpAndSettle();
+        await chooseInMenu(tester, 'Reading aids & models…');
       }
       const offer = 'Add the accents and breathings that this text leaves out';
       await tester.tap(

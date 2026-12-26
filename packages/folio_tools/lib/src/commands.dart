@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
+        noteSourceOf,
         collections,
         manuscriptBooks,
         manuscriptCredit,

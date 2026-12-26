@@ -1,0 +1,94 @@
+part of '../reader_page.dart';
+
+/// In place of a text that a link or the address names and that is not on this
+/// device: what it is, the way to get it, and the other languages of the work.
+class _MissingText extends StatefulWidget {
+  const _MissingText(this.id, {this.ref});
+
+  final String id;
+  final String? ref;
+
+  @override
+  State<_MissingText> createState() => _MissingTextState();
+}
+
+class _MissingTextState extends State<_MissingText> {
+  Future<(CorpusWork, CorpusText?)?>? _known;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _known ??= knownText(ShelfScope.of(context), widget.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
+    return FutureBuilder(
+      future: _known,
+      builder: (context, found) {
+        if (found.connectionState != ConnectionState.done) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: const Center(child: CircularProgressIndicator()),
+          );
+        }
+        final (work, text) = found.data ?? (null, null);
+        final entry = text?.entry;
+        final loading = shelf.downloads.containsKey(widget.id);
+        return PageFrame(
+          title: work?.shownTitle ?? tr('Text'),
+          actions: const [LanguageMenu(), SizedBox(width: 8)],
+          children: [
+            if (work != null && work.author != work.title && work.author.isNotEmpty)
+              Text(shownAuthor(work.author), style: theme.titleMedium),
+            if (entry == null)
+              Message(tr('The text "{0}" is not installed', [widget.id]))
+            else ...[
+              Message(
+                [
+                  tr('This text is not on this device yet.'),
+                  if (widget.ref case final ref? when ref.isNotEmpty)
+                    tr('Once it is downloaded, it opens at {0}.', [
+                      shownRef(ref, entry.info().references),
+                    ]),
+                ].join(' '),
+                icon: Icons.download_outlined,
+              ),
+              OfferTile(entry, language: true, from: text!.shownSource),
+              const SizedBox(height: 12),
+              if (!loading)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.download),
+                    label: Text(tr('Download and read')),
+                    // The page looks again when the text is there.
+                    onPressed: () => unawaited(getEntry(shelf, entry)),
+                  ),
+                ),
+            ],
+            if (work != null) ...[
+              if (work.variants.any((t) => t.id != widget.id))
+                Padding(
+                  padding: const EdgeInsets.only(top: 28),
+                  child: Text(
+                    tr('Translations and other editions'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              WorkTexts(work, reading: entry?.info(), without: {widget.id}),
+            ] else
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false),
+                  child: Text(tr('Library')),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}

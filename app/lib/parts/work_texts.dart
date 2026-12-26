@@ -1,0 +1,88 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/corpus.dart';
+import '../data/shelf.dart';
+import '../words/words.dart';
+import 'common.dart';
+import 'offers.dart';
+
+/// The texts of [work] by language and source: editions of the original and
+/// translations, to download and to read.
+class WorkTexts extends StatelessWidget {
+  const WorkTexts(
+    this.work, {
+    super.key,
+    this.reading,
+    this.without = const {},
+    this.onRead,
+    this.onGet,
+  });
+
+  final CorpusWork work;
+
+  /// The text on the page. Its language comes last then, because who reads it
+  /// asks for another one.
+  final PackInfo? reading;
+
+  /// Texts that are not to be shown.
+  final Set<String> without;
+
+  /// Opens one of them, if not in a reader of its own.
+  final void Function(String id)? onRead;
+
+  /// Downloads one of them, if more is to be done than that.
+  final void Function(String id)? onGet;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final theme = Theme.of(context).textTheme;
+    final last = reading?.language.split('-').first;
+    final groups = reading == null ? work.languages : work.languagesFor(shelf, last: last);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (:language, :variants) in groups)
+          if ([
+                for (final t in variants)
+                  if (!without.contains(t.id)) t,
+              ]
+              case final texts when texts.isNotEmpty) ...[
+            SectionTitle(trLanguage(language)),
+            for (final MapEntry(key: source, value: some) in _bySource(texts).entries) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(source, style: theme.labelMedium),
+              ),
+              for (final t in some)
+                OfferTile(
+                  t.entry,
+                  key: ValueKey(t.id),
+                  // Bibles have names, though.
+                  inWork: work.title == work.author ? null : work.shownTitle,
+                  onRead: onRead == null ? null : () => onRead!(t.id),
+                  onGet: onGet == null ? null : () => onGet!(t.id),
+                ),
+            ],
+          ],
+      ],
+    );
+  }
+
+  Map<String, List<CorpusText>> _bySource(List<CorpusText> texts) {
+    final sources = <String, List<CorpusText>>{};
+    // What is from the same source as the text on the page is divided like it.
+    final same = work.variants.where((t) => t.id == reading?.id).firstOrNull?.collection?.id;
+    for (final t in [
+      for (final t in texts)
+        if (t.collection?.id == same) t,
+      for (final t in texts)
+        if (t.collection?.id != same) t,
+    ]) {
+      (sources[t.shownSource] ??= []).add(t);
+    }
+    return sources;
+  }
+}

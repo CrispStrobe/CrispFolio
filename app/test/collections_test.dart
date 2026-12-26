@@ -1,4 +1,5 @@
-import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/data/corpus.dart';
+import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
@@ -17,19 +18,25 @@ void main() {
     await tester.enterText(find.byType(TextField), 'De mystica theologia');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    for (final title in [
-      'Pseudo-Dionysius',
-      'De mystica theologia',
-      'Latin (la)',
-      'Vetera Novis: scholastic texts',
-    ]) {
-      await tester.tap(find.text(title).last);
-      await tester.pumpAndSettle();
-    }
-    expect(find.byType(OfferTile), findsOneWidget);
+    final work = find.widgetWithText(WorkTile, 'De mystica theologia');
     expect(
-      tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id,
-      'vetera-novis.mystical-theology.la',
+      find.descendant(of: work, matching: find.textContaining('Pseudo-Dionysius')),
+      findsOneWidget,
+    );
+    await tester.tap(work);
+    await tester.pumpAndSettle();
+    expect(find.text('Latin'), findsOneWidget);
+    expect(find.text('Vetera Novis: scholastic texts'), findsWidgets);
+    final ids = tester
+        .widgetList<OfferTile>(find.byType(OfferTile))
+        .map((tile) => tile.entry.info().id);
+    expect(
+      ids,
+      containsAll([
+        'pg3.de-mystica-theologia',
+        'vetera-novis.mystical-theology',
+        'vetera-novis.mystical-theology.la',
+      ]),
     );
     expect(tester.takeException(), isNull);
   });

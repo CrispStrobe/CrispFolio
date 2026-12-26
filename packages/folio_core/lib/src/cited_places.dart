@@ -56,6 +56,9 @@ final _greekBible = {
     'tlg0527.tlg${'$key'.padLeft(3, '0')}': value,
 };
 
+/// The book of the Bible that [work] is, such as `MAT` for `tlg0031.tlg001`, or null.
+String? bibleBookOf(String work) => _greekBible[work];
+
 /// Whether [info] may be an edition or translation of [work], as its id tells.
 bool holdsWork(PackInfo info, String work) {
   if (idHoldsWork(info.id, work)) return true;

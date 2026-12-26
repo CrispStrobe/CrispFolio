@@ -58,6 +58,7 @@ final List<Command> _textCommands = [
     _read,
     (r) => [
       for (final p in _list(r, 'passages')) _showPassage(p, columns: r['view'] == 'columns'),
+      if (r['notes_from'] case final String from) 'Notes: $from',
       if (r['more'] != null) '… ${r['more']} more',
       _credit(r),
       if (r['beside'] case final Json b) '[${b['licence']}] ${b['attribution']}',

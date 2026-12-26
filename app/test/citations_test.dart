@@ -163,11 +163,10 @@ void main() {
     final shelf = await shelfWith(_citationLibrary());
     await show(tester, shelf, desktop);
 
-    // Open CitationsPage from ReaderBar on Aquinas.
+    // Open CitationsPage from the menu of the reader on Aquinas.
     await tester.tap(find.text('Summa Theologiae'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Citations'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Inline citations');
     expect(find.byType(CitationsPage), findsOneWidget);
     expect(find.text('Cites (2)'), findsOneWidget);
     expect(find.text('Cited by (0)'), findsOneWidget);
@@ -185,8 +184,7 @@ void main() {
     expect(find.text('Metaphysica'), findsOneWidget);
 
     // Opening Citations on Metaphysica defaults to Cited by (1).
-    await tester.tap(find.text('Citations'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Inline citations');
     expect(find.text('Cited by (1)'), findsOneWidget);
     expect(find.text('1.1.1 · Summa Theologiae'), findsOneWidget);
     expect(tester.takeException(), isNull);

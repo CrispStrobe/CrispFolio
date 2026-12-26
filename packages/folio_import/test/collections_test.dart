@@ -42,7 +42,7 @@ void main() {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
       PackInfo infoOf(Work w) => collection.entry(w).info();
       final volume = groupByAuthorAndWork(albert, infoOf).single.works.single;
-      expect(volume.languages(infoOf).single.sources.single.variants, hasLength(2));
+      expect(volume.languages.single.sources(infoOf).single.variants, hasLength(2));
       final revised = collection.entry(albert.singleWhere((w) => w.id.endsWith('-headings')));
       await expectLater(
         revised.build((uri, {range}) async => utf8.encode('Different scan')),
@@ -54,7 +54,7 @@ void main() {
       durand,
       (w) => collection.entry(w).info(),
     ).single.works.single;
-    expect(group.languages((w) => collection.entry(w).info()).single.sources, hasLength(3));
+    expect(group.languages.single.sources((w) => collection.entry(w).info()), hasLength(3));
     final entry = collection.entry(durand.first);
     expect(entryOf(entry.ticket).info().source, startsWith('https://archive.org/details/'));
     expect(entry.info().licence.id, 'LicenseRef-Public-Domain');

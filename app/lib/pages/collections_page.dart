@@ -1,22 +1,16 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
-import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
-
-/// Collections whose files this platform can fetch.
-final List<Collection> collectionsHere = [
-  for (final c in collections)
-    if (!kIsWeb || c.inBrowsers) c,
-];
+import 'authors_page.dart';
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
 Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workCount}) =>
@@ -90,8 +84,8 @@ enum _LicenceFilter { all, permissive, ccBy, shareAlike, nonCommercial }
 const _catalogueFilterId = ':catalogue';
 
 /// Scholarly source browser and search across the catalogue and all collections,
-/// supporting both the canonical `Author → Work → Language → Source → Variant`
-/// hierarchy and technical corpus/collection browsing, with 1-row dropdown filters.
+/// grouped by author and work or by collection. Each work lists its languages,
+/// sources and editions.
 class CollectionsPage extends StatefulWidget {
   const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = true});
 
@@ -121,6 +115,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
   String? _collectionId;
   String? _language;
   _LicenceFilter _licence = _LicenceFilter.all;
+
+  /// The first letter of the authors to show.
+  String? _letter;
 
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load() async {
@@ -163,6 +160,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _query.trim().isNotEmpty ||
       _collectionId != null ||
       _language != null ||
+      _letter != null ||
       _licence != _LicenceFilter.all;
 
   static bool _matchesLicence(Licence lic, _LicenceFilter filter) => switch (filter) {
@@ -240,9 +238,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
     FolioWords.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.collection == null ? tr('Collections') : trMessage(widget.collection!.title),
-        ),
+        title: Text(switch (widget.collection) {
+          final c? => trMessage(c.title),
+          null when _byAuthor => tr('Browse by author and work'),
+          null => tr('Collections'),
+        }),
         actions: [
           if (widget.collection case final c?)
             IconButton(
@@ -349,7 +349,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
           if (widget.collection == null) ...[
             PopupMenuButton<bool>(
               tooltip: tr('Group by'),
-              onSelected: (v) => setState(() => _byAuthor = v),
+              onSelected: (v) => setState(() {
+                _byAuthor = v;
+                _letter = null;
+              }),
               itemBuilder: (_) => [
                 PopupMenuItem(value: true, child: Text(tr('By author'))),
                 PopupMenuItem(value: false, child: Text(tr('By source'))),
@@ -360,6 +363,21 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 active: _byAuthor,
               ),
             ),
+            if (_byAuthor)
+              PopupMenuButton<String>(
+                tooltip: tr('First letter'),
+                onSelected: (v) => setState(() => _letter = v.isEmpty ? null : v),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: '', height: 36, child: Text(tr('All authors'))),
+                  for (var c = 0x41; c <= 0x5A; c++)
+                    PopupMenuItem(
+                      value: String.fromCharCode(c),
+                      height: 36,
+                      child: Text(String.fromCharCode(c)),
+                    ),
+                ],
+                child: _filterChip(context, label: _letter ?? 'A–Z', active: _letter != null),
+              ),
             PopupMenuButton<String>(
               tooltip: tr('Source'),
               onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
@@ -416,6 +434,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   _query = '';
                   _collectionId = null;
                   _language = null;
+                  _letter = null;
                   _licence = _LicenceFilter.all;
                 });
               },
@@ -434,95 +453,109 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  // Construct deeper groups only for the selected author. Never turn a
-  // selection into a text query: e.g. Albert must not match his commentators.
-  Widget _authors(List<_Offer> found) {
-    final byName = <String, List<_Offer>>{};
-    for (final item in found) {
-      final name = authorGroupOf(item.$1.info());
-      byName.putIfAbsent(name, () => []).add(item);
+  /// Whether a text passes the filters for source, language and licence.
+  bool _passes(CorpusText t) =>
+      (_collectionId == null || _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
+      (_language == null || t.language.split('-').first == _language) &&
+      _matchesLicence(t.licence, _licence);
+
+  /// Authors, and works if somebody looks for one: each leads one level down.
+  Widget _authors(
+    BuildContext context,
+    Corpus<CorpusText> corpus,
+    _Listed all,
+    List<CatalogueEntry> catEntries,
+  ) {
+    final query = [
+      for (final w in plainName(_query).split(' '))
+        if (w.isNotEmpty) w,
+    ];
+    bool names(String name) {
+      final hay = ' ${plainName(name)}';
+      return query.every((w) => hay.contains(' $w'));
     }
-    final names = byName.keys.toList()
-      ..sort((a, b) {
-        int rank(String name) => switch (name) {
-          'Bible' => 0,
-          "Qur'an" => 1,
-          '' => 3,
-          _ => 2,
-        };
-        final order = rank(a).compareTo(rank(b));
-        return order != 0 ? order : a.toLowerCase().compareTo(b.toLowerCase());
-      });
+
+    // Editions and ids are known to the lists only.
+    final matches = _matcher(_query);
+    final ids = query.isEmpty
+        ? const <String>{}
+        : {
+            for (final e in catEntries)
+              if (matches(e.info())) e.info().id,
+            for (final (_, works) in all)
+              for (final w in worksWith(works, _query)) w.id,
+          };
+    final filtered = _collectionId != null || _language != null || _licence != _LicenceFilter.all;
+    final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
+    for (final a in corpus.authors) {
+      final name = shownAuthor(a.author);
+      if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
+      // The work itself stays whole: its other languages are what readers want next.
+      final fitting = filtered
+          ? AuthorGroup(
+              author: a.author,
+              works: [
+                for (final w in a.works)
+                  if (w.variants.any(_passes)) w,
+              ],
+            )
+          : a;
+      if (fitting.works.isEmpty) continue;
+      final itself = query.isEmpty || a.author.isNotEmpty && names('${a.author} $name');
+      if (itself) authors.add(fitting);
+      if (query.isEmpty) continue;
+      for (final w in fitting.works) {
+        if (itself
+            ? names(w.shownTitle)
+            : names('${a.author} $name ${w.title} ${w.shownTitle}') ||
+                  w.variants.any((t) => ids.contains(t.id))) {
+          works.add(w);
+        }
+      }
+    }
+    if (authors.isEmpty && works.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Message(tr('Nothing found'), icon: Icons.search_off),
+        ),
+      );
+    }
+    final words = FolioWords.of(context);
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      itemCount: names.length,
-      itemBuilder: (context, index) {
-        final author = names[index];
-        final items = byName[author]!;
-        final label = author.isEmpty ? tr('Other') : author;
-        return _branch(label, grouped(items.length), () {
-          final works = groupByAuthorAndWork(items, (item) => item.$1.info()).single.works;
-          return [
-            for (final work in works)
-              _branch(
-                work.title,
-                label,
-                () => [
-                  for (final language in work.languages((item) => item.$1.info()))
-                    _branch(
-                      '${trLanguage(language.language)} (${language.language})',
-                      work.title,
-                      () => [
-                        for (final source in language.sources)
-                          _branch(
-                            source.source.startsWith('https://archive.org/details/')
-                                ? source.variants.first.$1.info().edition ?? source.source
-                                : source.variants.first.$2 ?? tr('Source'),
-                            source.source,
-                            () => [
-                              for (final (entry, _, note, _) in source.variants)
-                                OfferTile(
-                                  entry,
-                                  key: ValueKey(entry.info().id),
-                                  language: true,
-                                  note: note,
-                                ),
-                            ],
-                            heading: work.title,
-                          ),
-                      ],
-                      heading: work.title,
-                    ),
-                ],
-              ),
-          ];
-        });
+      itemCount: 1 + authors.length + works.length,
+      itemBuilder: (context, i) {
+        if (i == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              [
+                if (authors.isNotEmpty) words.plural(authors.length, '1 author', '{0} authors'),
+                if (works.isNotEmpty) words.plural(works.length, '1 work', '{0} works'),
+              ].join(' · '),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          );
+        }
+        return i <= authors.length
+            ? AuthorTile(authors[i - 1])
+            : WorkTile(works[i - 1 - authors.length], author: true);
       },
     );
   }
 
-  Widget _branch(
-    String title,
-    String subtitle,
-    List<Widget> Function() children, {
-    String? heading,
-  }) => Builder(
-    builder: (context) => ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(title),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => PageFrame(title: heading ?? title, children: children()),
-        ),
-      ),
-    ),
-  );
-
   Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
-    if (widget.collection == null && !_hasFilters && !_byAuthor) {
+    if (widget.collection == null && _byAuthor) {
+      return Later<Corpus<CorpusText>>(
+        corpusFor(ShelfScope.of(context)),
+        (corpus) => _authors(context, corpus, all, catEntries),
+        explain: explain,
+      );
+    }
+    if (widget.collection == null && !_hasFilters) {
       return ListView(
         padding: sides,
         children: [
@@ -555,7 +588,6 @@ class _CollectionsPageState extends State<CollectionsPage> {
         final info = e.info();
         if (_language != null && info.language.split('-').first != _language) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
-        if (_byAuthor && !_hasFilters && !isText(info)) continue;
         if (!matches(info)) continue;
         found.add((e, tr('Catalogue'), null, null));
       }
@@ -579,9 +611,6 @@ class _CollectionsPageState extends State<CollectionsPage> {
       }
     }
 
-    if (widget.collection == null && _byAuthor && found.isNotEmpty) {
-      return _authors(found);
-    }
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
       for (final (entry, _, note, group) in found) {

@@ -434,6 +434,9 @@ const _frenchNames = {
   'REV': 'Apocalypse',
 };
 
+/// The codes of all books, in the order of printed Bibles.
+Iterable<String> get bookCodes => _books.keys;
+
 /// The books of the New Testament. They come last in the list above.
 final newTestament = _books.keys.skipWhile((code) => code != 'MAT').toSet();
 
