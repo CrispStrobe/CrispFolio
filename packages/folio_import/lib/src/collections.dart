@@ -461,7 +461,7 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   return importBenYehuda(utf8.decode(bytes), info);
 }
 
-const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
 Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
     importHqEtext(info, work.place, fetch, _hqRevision);
@@ -1449,12 +1449,12 @@ final List<Collection> collections = [
     id: 'arabic-vocalized',
     title: 'Vocalized Arabic texts',
     about:
-        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+        'Hadith, sermons, letters, sayings and audiobook transcription with supplied vowel marks',
     licence: 'CC-BY-4.0',
-    credit: 'Hadith API and ClArTTS contributors',
+    credit: 'Hadith API, ClArTTS and Stichting Thaqalayn contributors',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
-      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+      'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
     ],
     build: _hqEdition,
   ),

@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 9)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 12)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -52,7 +52,7 @@ void main() {
             expect(
               uri.toString(),
               'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-              'd6232609a56ded6c0cbaddf73841af6da04ab24b/$path',
+              '76acb123673ed714576ae4ca84b9eb70591af9f9/$path',
             );
             return utf8.encode('different bytes');
           }),
@@ -65,14 +65,16 @@ void main() {
 
   test('vocalized CSV keeps segment references, marks and quoted commas', () async {
     final collection = named('arabic-vocalized');
-    final bytes = utf8.encode('"42","قَالَ, نَعَمْ"\n"43","الْعِلْمُ"\n');
+    final bytes = utf8.encode(
+      '"42","قَالَ, نَعَمْ"\n"https://thaqalayn.com/hadith/32/1/1/1","الْعِلْمُ"\n',
+    );
     final work = at(
       'authors/a/works/w/clartts/ar-test.csv|${sha256.convert(bytes)}',
       language: 'ar',
     );
     final result = await collection.entry(work).build((uri, {range}) async => bytes);
     final pack = Pack.open(result.pack.build());
-    expect(refsOf(pack), ['42', '43']);
+    expect(refsOf(pack), ['42', 'https://thaqalayn.com/hadith/32/1/1/1']);
     expect(pack.passageText(0), 'قَالَ, نَعَمْ');
     expect(pack.passageText(1), 'الْعِلْمُ');
   });
