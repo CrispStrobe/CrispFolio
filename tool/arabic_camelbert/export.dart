@@ -11,7 +11,7 @@ void main(List<String> args) {
   final positional = wordsOnly ? args.take(args.length - 1).toList() : args;
   if (positional.length < 2) {
     stderr.writeln(
-      'Usage: dart run tool/arabic_camelbert/export.dart PACK REF [REF ...] [--words-only]',
+      'Usage: dart run tool/arabic_camelbert/export.dart PACK (--all | REF [REF ...]) [--words-only]',
     );
     exitCode = 64;
     return;
@@ -22,8 +22,11 @@ void main(List<String> args) {
   if (!wordsOnly && candidates == null) {
     throw const FormatException('Expected a pack with CAMeL Morph candidates');
   }
-  final requested = positional.skip(1).toSet();
-  if (requested.length != positional.length - 1) {
+  final all = positional.length == 2 && positional.last == '--all';
+  final requested = all
+      ? {for (var p = 0; p < pack.passageCount; p++) pack.refs[p]}
+      : positional.skip(1).toSet();
+  if (!all && requested.length != positional.length - 1) {
     throw const FormatException('Passage references must be unique');
   }
   final passages = [

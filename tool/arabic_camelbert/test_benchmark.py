@@ -6,6 +6,19 @@ from benchmark import cap_candidates, load_examples, metrics, reading_key
 
 
 class BenchmarkTest(unittest.TestCase):
+    def test_imported_references_are_namespaced_and_cannot_train(self):
+        passages = {"reference/verse/1": {"tokens": [{"word": "كتب", "candidates": []}]}}
+        with tempfile.TemporaryDirectory() as directory:
+            labels = Path(directory) / "labels.tsv"
+            template = "split\tref\ttoken\tword\treading\n{}\t1\t0\tكتب\tكَتَبَ\n"
+            labels.write_text(template.format("test"), encoding="utf-8")
+            row, = load_examples(labels, passages, reference="verse")
+            self.assertEqual(row[:2], ("reference/verse", ("reference/verse/1", 0)))
+
+            labels.write_text(template.format("train"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid split"):
+                load_examples(labels, passages, reference="verse")
+
     def test_reading_key_preserves_final_mood_and_hamza(self):
         self.assertEqual(reading_key("الْحَقّ"), reading_key("الحَقّ"))
         self.assertEqual(reading_key("صَغِيراً"), reading_key("صَغِيرًا"))

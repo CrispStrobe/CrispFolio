@@ -17,7 +17,7 @@ categories. The projection and feature vocabulary are fitted on training tokens.
 | [Ibn Ṭufayl, *Ḥayy ibn Yaqẓān*](https://raw.githubusercontent.com/OpenITI/0600AH/b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f/data/0581IbnTufayl/0581IbnTufayl.HayyIbnYaqzan/0581IbnTufayl.HayyIbnYaqzan.Shamela0009734-ara1) | 1.1–1.3 | 40 transfer readings, annotated from the text before viewing the candidates |
 
 The source editions and the source-derived benchmark tables are under OpenITI’s
-CC BY-NC-SA 4.0 terms. The readers’ labels use connected vowel and case endings.
+CC BY-NC-SA 4.0 terms. The pilot labels use connected vowel and case endings.
 Matching equates optional internal sukūn, alif waṣla, and alternate tanwīn
 placement on alif. It preserves final sukūn, hamza, shadda and inflectional
 endings. The benchmark reports candidate coverage, top-one accuracy, and mean
@@ -101,4 +101,91 @@ can help.
 
 These samples support testing larger offline candidate lists in more works.
 They provide little evidence that CAMeLBERT-CA improves the first reading
-across works. The reader keeps its current ranking.
+across works. The optional classical ordering in prepared editions uses local
+grammatical cues and operates independently of this frozen-encoder experiment.
+
+## Expanded cross-genre evaluation
+
+| Source slice | Source readings | Context-reviewed readings |
+| --- | ---: | ---: |
+| [Al-Māwardī, *Adab al-dunyā wa-al-dīn*, ClArTTS test split](https://huggingface.co/datasets/MBZUAI/ClArTTS/tree/2f6e820abba8b5168b346c43479a324d8d37e35a) | 300 | 293 |
+| [*Ṣaḥīḥ al-Bukhārī*, CTAN hadith chapters 1, 5 and 27](https://ctan.org/pkg/hadith) | 250 | 248 |
+| [*Muwaṭṭaʾ Mālik*, CTAN hadith chapters 1, 14 and 58](https://ctan.org/pkg/hadith) | 200 | 199 |
+| [Imruʾ al-Qays, *Muʿallaqa*, Arabic Wikisource revision 532024](https://ar.wikisource.org/w/index.php?oldid=532024) | 115 | 173 |
+
+The 865 imported targets were selected by a fixed digest of source, passage
+reference and token offset. Selection required at least one mark and either a
+word-final mark or a final long-vowel letter. It skipped passage edges and
+words followed by sentence-ending punctuation. The complete unpointed passages
+supply context. ClArTTS consists of human transcriptions of a single LibriVox
+reader, with recordings split at pauses. Some transcribed fragments leave
+written inflection unclear. The CTAN data use the source's orthography,
+including the location of fatḥa on alif in certain words.
+
+An AI reviewer checked the imported targets in their source contexts before
+seeing analyzer output, recorded 22 proposed corrections, and excluded twelve
+targets with unresolved readings. The reviewed verse set also includes 60 new
+AI-annotated targets. The reviewed layer has **913 distinct targets**. Combined
+with the 89 held-out pilot targets, it gives **1,002 held-out readings** with the
+original 46 training labels. Review status and corrections are in
+`reference_*_review.tsv` and `reference_qays_extra.tsv`. `reference_audit.tsv`
+records the initial 20-per-source spot check. The model scores imported and
+reviewed versions separately because the datasets overlap. Agreement with the editorial reading can vary by edition. Independent human
+annotation would help quantify label uncertainty in poetry and in fragmentary
+audiobook contexts.
+
+ClArTTS is CC BY 4.0, credited to Ajinkya Kulkarni, Atharva Kulkarni, Sara
+Abedalmon’em Mohammad Shatnawi and Hanan Aldarmaki (2023). The CTAN `.def` files
+are marked public domain and credit [the Unlicense upstream](https://github.com/fawazahmed0/hadith-api).
+The Wikisource revision credits its Arabic Wikisource contributors and is made
+available under CC BY-SA 4.0. The selector strips marks and reformats excerpts
+for evaluation. It keeps corrected labels separately. The source corpora are
+local inputs to the research tooling.
+
+Download the pinned inputs and generate the reference packs after preparing the
+two pilot packs above. The ClArTTS extraction also needs `pyarrow` and reads
+only the `file` and `text` columns.
+
+```sh
+curl -fL 'https://huggingface.co/datasets/MBZUAI/ClArTTS/resolve/2f6e820abba8b5168b346c43479a324d8d37e35a/data/test-00000-of-00001.parquet' -o clartts-test.parquet
+curl -fL 'https://mirrors.ctan.org/macros/unicodetex/latex/hadith.zip' -o ctan-hadith.zip
+curl -fL 'https://ar.wikisource.org/w/index.php?oldid=532024&action=raw' -o qays-wikisource.txt
+
+for group in mawardi bukhari malik qays; do
+  case "$group" in
+    mawardi) source=clartts-test.parquet ;;
+    qays) source=qays-wikisource.txt ;;
+    *) source=ctan-hadith.zip ;;
+  esac
+  target="reference-$group"
+  python3 tool/arabic_camelbert/prepare_references.py "$group" "$source" "$target" || exit
+  dart run tool/arabic_camelbert/reference_pack.dart "$target/source.json" "$target/source.folio" || exit
+  dart run packages/folio_tools/tool/arabic_camel.dart \
+    "$camel_cli" "$database_manifest" "$ranking_manifest" "$target/source.folio" "$target/candidates.folio" --all-candidates || exit
+  dart run tool/arabic_camelbert/export.dart "$target/candidates.folio" --all > "$target/candidates.json" || exit
+done
+
+python3 tool/arabic_camelbert/benchmark.py munqidh-candidates.json \
+  tool/arabic_camelbert/munqidh_readings.tsv /path/to/camelbert-ca \
+  --transfer hayy-candidates.json tool/arabic_camelbert/hayy_readings.tsv \
+  --reference mawardi reference-mawardi/candidates.json reference-mawardi/imported.tsv \
+  --reference bukhari reference-bukhari/candidates.json reference-bukhari/imported.tsv \
+  --reference malik reference-malik/candidates.json reference-malik/imported.tsv \
+  --reference qays reference-qays/candidates.json reference-qays/imported.tsv \
+  --reviewed-reference mawardi reference-mawardi/candidates.json reference-mawardi/reviewed.tsv \
+  --reviewed-reference bukhari reference-bukhari/candidates.json reference-bukhari/reviewed.tsv \
+  --reviewed-reference malik reference-malik/candidates.json reference-malik/reviewed.tsv \
+  --reviewed-reference qays reference-qays/candidates.json reference-qays/reviewed.tsv \
+  > expanded-report.json
+```
+
+The selector verifies input digests before reading passages. If the CTAN mirror
+has advanced to a new release, use the ZIP with SHA-256
+`3e8588b67dcf1766b6648042e2625df83807ef4ac8f418e06bbdf050f065cd1d`.
+The report groups imported and context-reviewed scores under separate fields.
+The same 46 *al-Munqidh* readings fit each trainable ranker.
+
+The existing CrispEmbed ordering gives **293/913** exact first readings and
+**790/913** candidate coverage on the four newly reviewed sets. The corresponding
+top-one counts are 103/293 for al-Māwardī, 82/248 for al-Bukhārī, 58/199 for
+Mālik and 50/173 for Imruʾ al-Qays.

@@ -64,20 +64,25 @@ def encode_passages(passages, model_dir):
          if key != "embeddings.position_ids" and not key.startswith("pooler.")}
     )
     model.eval()
-    embeddings = {}
+    embeddings, encoded_sentences = {}, {}
     with torch.inference_mode():
         for ref, passage in passages.items():
             for words, source in sentences(passage["tokens"]):
-                batch = tokenizer(words, is_split_into_words=True, return_tensors="pt")
-                if batch.input_ids.shape[1] > config.max_position_embeddings:
-                    raise ValueError(f"{ref} contains a sentence longer than the encoder supports")
-                pieces = batch.word_ids()
-                vector = model(**batch).last_hidden_state[0]
+                sentence = tuple(words)
+                if sentence not in encoded_sentences:
+                    batch = tokenizer(words, is_split_into_words=True, return_tensors="pt")
+                    if batch.input_ids.shape[1] > config.max_position_embeddings:
+                        raise ValueError(f"{ref} contains a sentence longer than the encoder supports")
+                    pieces = batch.word_ids()
+                    vector = model(**batch).last_hidden_state[0]
+                    encoded_sentences[sentence] = {
+                        word: vector[[i for i, piece in enumerate(pieces) if piece == word]].mean(0).numpy()
+                        for word in set(pieces) if word is not None
+                    }
                 for index, word in source:
-                    positions = [i for i, piece in enumerate(pieces) if piece == word]
-                    if not positions:
+                    if word not in encoded_sentences[sentence]:
                         raise ValueError(f"No encoder pieces for token {index} in {ref}")
-                    embeddings[ref, index] = vector[positions].mean(0).numpy()
+                    embeddings[ref, index] = encoded_sentences[sentence][word]
     return embeddings
 
 
@@ -130,15 +135,18 @@ def load_passages(path, prefix=""):
     return passages
 
 
-def load_examples(path, passages, *, transfer=False):
+def load_examples(path, passages, *, transfer=False, reference=None, reviewed=False):
     examples = []
     seen = set()
+    reference_type = "reviewed" if reviewed else "reference"
+    prefix = f"{reference_type}/{reference}/" if reference else "transfer/" if transfer else ""
+    evaluation_only = transfer or reference is not None
     with path.open(encoding="utf-8", newline="") as stream:
         for label in csv.DictReader(stream, delimiter="\t"):
-            ref = ("transfer/" if transfer else "") + label["ref"]
+            ref = prefix + label["ref"]
             key = ref, int(label["token"])
             split = label["split"]
-            if key in seen or split not in ({"test"} if transfer else {"train", "test"}):
+            if key in seen or split not in ({"test"} if evaluation_only else {"train", "test"}):
                 raise ValueError(f"Duplicate token or invalid split: {key}")
             seen.add(key)
             if ref not in passages or not 0 <= key[1] < len(passages[ref]["tokens"]):
@@ -154,8 +162,8 @@ def load_examples(path, passages, *, transfer=False):
                 i for i, candidate in enumerate(candidates)
                 if reading_key(candidate.get("diac", "")) in wanted
             ]
-            examples.append(("transfer" if transfer else split, key, label["word"], good, candidates))
-    if transfer:
+            examples.append((prefix.rstrip("/") if evaluation_only else split, key, label["word"], good, candidates))
+    if evaluation_only:
         return examples
     train = {key[0] for split, key, *_ in examples if split == "train"}
     test = {key[0] for split, key, *_ in examples if split == "test"}
@@ -293,6 +301,14 @@ def evaluate(passages, examples, embeddings):
         name: [row for row in examples if row[0] == split]
         for name, split in (("held_out", "test"), ("transfer", "transfer"))
     }
+    reference_results = {}
+    for prefix, section in (("reference/", "imported_reference"), ("reviewed/", "reviewed_reference")):
+        groups = {}
+        for split in sorted({row[0] for row in examples if row[0].startswith(prefix)}):
+            rows = [row for row in examples if row[0] == split]
+            groups[split.removeprefix(prefix)] = {name: metrics(rows, ranking) for name, ranking in rankings.items()}
+        if groups:
+            reference_results[section] = groups
     return {
         "training_labels": dict(Counter(
             "covered" if row[3] else "missing" for row in examples if row[0] == "train"
@@ -301,6 +317,7 @@ def evaluate(passages, examples, embeddings):
             split: {name: metrics(rows, ranking) for name, ranking in rankings.items()}
             for split, rows in checks.items() if rows
         },
+        **reference_results,
         "predictions": [
             {
                 "split": split, "ref": ref, "token": i, "word": word, "accepted": good,
@@ -325,6 +342,14 @@ def main():
     parser.add_argument("labels", type=Path)
     parser.add_argument("model", type=Path, help="Local CAMeLBERT-CA base checkpoint")
     parser.add_argument("--transfer", nargs=2, type=Path, metavar=("PASSAGES", "LABELS"))
+    parser.add_argument(
+        "--reference", action="append", nargs=3, default=[], metavar=("GROUP", "PASSAGES", "LABELS"),
+        help="Evaluate a named imported reference set, without adding it to training",
+    )
+    parser.add_argument(
+        "--reviewed-reference", action="append", nargs=3, default=[], metavar=("GROUP", "PASSAGES", "LABELS"),
+        help="Evaluate a separate context-reviewed reference set",
+    )
     parser.add_argument("--compare-cutoff", type=int, help="Also compare training and evaluation at this cap")
     args = parser.parse_args()
     if args.compare_cutoff is not None and args.compare_cutoff < 1:
@@ -341,6 +366,19 @@ def main():
             "transfer_passages": sha(transfer_passages),
             "transfer_labels": sha(transfer_labels),
         })
+    loaded_references = {}
+    for kind, references in (("reference", args.reference), ("reviewed", args.reviewed_reference)):
+        for group, candidate_path, label_path in references:
+            source_key = f"{kind}_{group}"
+            if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", group) or f"{source_key}_labels" in sources:
+                parser.error("Reference names must be distinct lowercase identifiers within each type")
+            candidate_path, label_path = Path(candidate_path), Path(label_path)
+            if candidate_path not in loaded_references:
+                loaded_references[candidate_path] = load_passages(candidate_path), sha(candidate_path)
+            reference_passages, reference_digest = loaded_references[candidate_path]
+            passages.update({f"{kind}/{group}/{ref}": passage for ref, passage in reference_passages.items()})
+            examples.extend(load_examples(label_path, passages, reference=group, reviewed=kind == "reviewed"))
+            sources.update({f"{source_key}_passages": reference_digest, f"{source_key}_labels": sha(label_path)})
 
     embeddings = encode_passages(passages, args.model)
     report = {
@@ -360,7 +398,7 @@ def main():
     if args.compare_cutoff is not None:
         cap = args.compare_cutoff
         report["capped_train_and_test"] = evaluate(
-            passages, cap_candidates(examples, cap, {"train", "test", "transfer"}), embeddings
+            passages, cap_candidates(examples, cap, {row[0] for row in examples}), embeddings
         )
         report["capped_train_uncapped_test"] = evaluate(
             passages, cap_candidates(examples, cap, {"train"}), embeddings
