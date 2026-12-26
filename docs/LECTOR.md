@@ -22,7 +22,7 @@ generation is reported as an error. For large pages, compare separate columns.
 
 Both checkpoints are Apache-2.0 conversions of julioalonzom's Lector models.
 Sizes indicate downloads, not memory use. Each alias is verified against the
-[registry receipts](https://github.com/CrispStrobe/CrispEmbed/tree/2f4c51547666c8d9bae65bc89963a1f27f373c1b/tests/results/lector).
+[registry receipts](https://github.com/CrispStrobe/CrispEmbed/tree/0ac316335929f725c157295c627f57f5aa3d4175/tests/results/lector).
 The 4B model targets long ſ. The 2B model normalizes it to s. Check notes,
 abbreviations and line endings against the scan. Incunabula, German Fraktur
 and manuscript hands need separate comparisons on transcribed material.

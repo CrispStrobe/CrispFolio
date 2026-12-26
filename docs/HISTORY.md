@@ -7,7 +7,10 @@ Completed plan items and lanes, newest first.
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
-  and 16 focused tests passed. Accuracy on medieval manuscripts remains unmeasured.
+  and 16 focused tests passed. The [initial Linux package](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
+  passed six clean-cache CLI tests and six offline replays of a synthetic Latin page.
+  The build now pins [CrispEmbed #356](https://github.com/CrispStrobe/CrispEmbed/commit/0ac316335929f725c157295c627f57f5aa3d4175).
+  Accuracy on medieval manuscripts remains unmeasured.
 
 ## 2026-12-25
 

@@ -251,8 +251,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         `native/crispembed.cmake`, added full-page VLM support (zero segmenter required) + verbatim
         Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
         and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
-    - **Still open (Phase 2b)**. Verify the [native Lector consumer](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
-      against [CrispEmbed #356](https://github.com/CrispStrobe/CrispEmbed/pull/356) before promotion.
+    - **Still open (Phase 2b)**. Qualify the [six Lector aliases](LECTOR.md) on packaged targets
+      using the [merged CrispEmbed pin](https://github.com/CrispStrobe/CrispEmbed/commit/0ac316335929f725c157295c627f57f5aa3d4175).
       Keep the gates and check native builds for each target. Deploy `server/` to `crispstro.be` with
       OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
       `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line

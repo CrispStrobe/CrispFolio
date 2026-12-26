@@ -64,7 +64,7 @@ both() {
 
 mkdir -p "$work"
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed 2f4c51547666c8d9bae65bc89963a1f27f373c1b "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 0ac316335929f725c157295c627f57f5aa3d4175 "${CRISPEMBED_SOURCE:-}")
 # The App Store takes libraries only as frameworks, not as single files.
 framework() { # engine, SDK, folder of the library
   name=folio_$1
