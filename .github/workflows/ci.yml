@@ -8,6 +8,11 @@ on:
     paths-ignore: ['docs/**', '*.md']
   pull_request:
 
+permissions:
+  contents: read
+  # To find what an earlier run has checked.
+  actions: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   # Only the newest revision of each PR or main needs this verification.
@@ -25,66 +30,74 @@ jobs:
   packages:
     name: Packages
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Select web builds
+      - name: Checked before?
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tool/ci_checked.py | tee -a "$GITHUB_OUTPUT"
+      - name: Select what a pull request needs
         id: web
         if: github.event_name == 'pull_request'
         run: python3 tool/ci_web.py >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@v2
+        if: steps.earlier.outputs.builds != 'none'
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - name: Resolve
+        if: steps.earlier.outputs.builds != 'none'
         run: dart pub get
       - name: Format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: dart format --output=none --set-exit-if-changed packages tool/licence_check.dart
       - name: Analyse
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: dart analyze packages tool/licence_check.dart
       - name: Test
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         # Share the VM test runner and compilation across the workspace.
-        run: dart test packages/*/test
+        run: dart test -j "$(nproc)" packages/*/test
       - name: Licences
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: dart run tool/licence_check.dart
       - name: Tool unit tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: PYTHONPATH=tool python3 -B -m unittest discover -s tool -p 'test_*.py' -v
       - name: Companion server security tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: PYTHONPATH=server python3 -B -m unittest discover -s server -p 'test_*.py' -v
       - name: App, resolve
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.builds != 'none' }}
         working-directory: app
         run: flutter pub get
       - name: App, licences
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: dart tool/licence_check.dart --app
       - name: App, format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         working-directory: app
         run: dart format --output=none --set-exit-if-changed lib test
       - name: App, analyse
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         working-directory: app
         run: flutter analyze --no-pub
       # Browsers mostly wait for one compiler each, so the app's tests have room beside them.
       - name: Browser tests and app tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' && steps.web.outputs.docs != 'only' }}
         run: >-
           tool/side_by_side.sh
           'Browser tests' 'python3 tool/browser_tests.py'
-          'App tests' 'cd app && flutter test --no-pub'
+          'App tests' 'cd app && flutter test --no-pub -j "$(nproc)"'
       # Keep both release variants on main and on store-sensitive pull requests.
       # Each needs a folder of its own to build in.
       - name: App, web builds (one as for Apple's App Store)
-        if: ${{ success() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
+        if: ${{ success() && steps.earlier.outputs.builds == '' && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/store"
           (cd "$RUNNER_TEMP/store/app" && flutter pub get)
@@ -94,6 +107,19 @@ jobs:
       - name: App, web build
         if: ${{ success() && steps.web.outputs.builds == 'standard' }}
         run: tool/build_web.sh
+      - name: App, web build as for Apple's App Store (the other was built before)
+        if: ${{ success() && steps.earlier.outputs.builds == 'store' }}
+        run: FOLIO_STORE_BUILD=true tool/build_web.sh
+      # The name says it all, see tool/ci_checked.py; the file only has to be there.
+      - name: Remember what was checked
+        if: ${{ success() && github.event_name == 'pull_request' && steps.web.outputs.docs != 'only' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: checked-${{ steps.earlier.outputs.tree }}-${{ steps.web.outputs.builds }}
+          path: tool/ci_checked.py
+          retention-days: 7
+          overwrite: true
 
   # Branch protection requires this name. The job above runs the checks of the app. A skipped job
   # counts as passed and needs no runner.

@@ -19,6 +19,15 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 ### Backlog
 
+**Taken on next** (26 December 2026, branch `claude/inspiring-keller-2jkkp9`; others please choose
+something else):
+
+- Item 11: further Latin authors from Wikisource after Migne, beginning with Remigius of Auxerre,
+  Haymo, Smaragdus and Rufinus.
+- Item 7: finished directions for the search by meaning in more Bibles.
+- Searches that find nothing without saying why: look up references, headings and values of the
+  analysis in texts of every collection, as was done for 33 texts.
+
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
