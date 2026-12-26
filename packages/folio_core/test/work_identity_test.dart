@@ -416,6 +416,50 @@ void main() {
     // Without the works that it holds, a volume stays with its editor.
     expect(corpus([texts.last]).authors.single.author, 'Adolfus Busse');
   });
+
+  test('a volume opens where the work begins in it, or was left', () {
+    const id = 'tlg0358.tlg001.1st1k-grc1';
+    final all = corpus([
+      _info(id, 'Introductio arithmetica', author: 'Nicomachus'),
+      _info('tlg0358.tlg005.1st1k-grc1', 'Problemata', author: 'Nicomachus'),
+      _info('ogl.philo-4', 'De Abrahamo; De Iosepho', author: 'Philo'),
+      _info('tlg0018.tlg020.1st1k-grc1', 'De Abrahamo', author: 'Philo'),
+      _info('tlg0018.tlg021.1st1k-grc1', 'De Josepho', author: 'Philo'),
+    ]);
+    WorkGroup<PackInfo> work(String title) =>
+        all.authors.expand((a) => a.works).singleWhere((w) => w.title == title);
+    Pack volume(String id, List<String> refs) {
+      final b = PackBuilder(_info(id, 'Volume'));
+      for (final ref in refs) {
+        b
+          ..passage(ref)
+          ..token('λόγος');
+      }
+      return Pack.open(b.build());
+    }
+
+    final [abraham, joseph] = [work('De Abrahamo'), work('De Josepho')];
+    final philo = volume('ogl.philo-4', [
+      'p1',
+      'VOL._IV..1.head1',
+      'VOL._IV..1.1',
+      'VOL._IV..2.head1',
+      'VOL._IV..2.1',
+      'VOL._IV..3.head1',
+    ]);
+    expect(joseph.placeIn('ogl.philo-4'), 'VOL._IV..2.head1');
+    expect(joseph.placeIn('tlg0018.tlg021.1st1k-grc1'), isNull);
+    expect(joseph.readingPlaceIn(philo), 'VOL._IV..2.head1');
+    expect(joseph.readingPlaceIn(philo, last: 'VOL._IV..2.1'), 'VOL._IV..2.1');
+    for (final elsewhere in ['p1', 'VOL._IV..1.1', 'VOL._IV..3.head1', 'gone']) {
+      expect(joseph.readingPlaceIn(philo, last: elsewhere), 'VOL._IV..2.head1');
+    }
+    expect(abraham.readingPlaceIn(philo, last: 'VOL._IV..1.1'), 'VOL._IV..1.1');
+    // Another version of the volume may count otherwise.
+    expect(joseph.readingPlaceIn(volume('ogl.philo-4', ['1', '2']), last: '2'), isNull);
+    // The work that the volume is called after has no place in the list.
+    expect(work('Problemata').placeIn(id), '3.head1');
+  });
 }
 
 final hasLengthOne = predicate<WorkGroup<PackInfo>>((w) => w.variants.length == 1);

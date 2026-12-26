@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **A volume opens at the work.** Whoever chose "De Clementia" in Stewart's volume of Seneca, or the Euthyphro in one of
+  Schleiermacher's, got its first page. Now it opens where the work begins, or where the reader left it, if that is within
+  this work. `folio corpus` says the place: `with other works; from 13.1`. `placesWithin` has 245 places in 67 volumes, all
+  but one (Themistius on the *Metaphysics*). `packages/folio_tools/tool/places_in_volumes.dart` finds them by the words of
+  another edition; 78, most in translations and scans, were looked up by hand. It also says which are no longer
+  there when a volume was made anew.
 - **Texts whose title was only a name.** 262 texts of The Latin Library and LacusCurtius had their author as the title and
   no author ("Hrabanus Maurus", "Phaedrus"), a file name ("Arsloquendi", "Prud") or the author of another text (Holberg's
   epigrams stood under Augustin Tünger, a poem of Paulinus under "O Comes"). Each was looked at;

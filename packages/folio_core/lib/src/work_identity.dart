@@ -44,12 +44,30 @@ class WorkGroup<T> {
     this._volumes = const {},
   });
 
-  /// The ids of the texts that hold other works besides this one.
-  final Set<String> _volumes;
+  /// The texts that hold other works besides this one, by their ids: where this one
+  /// begins there, if that is known.
+  final Map<String, String?> _volumes;
 
   /// Whether the text with this [id] holds other works, too, as a volume of an
   /// author's collected writings does.
-  bool holdsMore(String id) => _volumes.contains(basePackId(id));
+  bool holdsMore(String id) => _volumes.containsKey(basePackId(id));
+
+  /// The place where the work begins in the text with this [id], if that is a volume and
+  /// the place is known.
+  String? placeIn(String id) => _volumes[basePackId(id)];
+
+  /// Where to go on reading the work in a [volume]: at the [last] place if that is in this
+  /// work, else where it begins. Null if nothing is known of the volume.
+  String? readingPlaceIn(Pack volume, {String? last}) {
+    int? passageAt(String? ref) => ref == null ? null : volume.find(ref).firstOrNull;
+    final place = placeIn(volume.info.id), begin = passageAt(place), at = passageAt(last);
+    if (begin == null) return null;
+    if (at == null || at < begin) return place;
+    for (final other in placesWithin[basePackId(volume.info.id)]!.values) {
+      if (passageAt(other) case final next? when next > begin && next <= at) return place;
+    }
+    return last;
+  }
 
   /// By the ids of the texts that hold only a part: which one.
   final Map<String, List<int>> _parts;
@@ -180,12 +198,12 @@ class Corpus<T> {
                   languages: _languages(
                     [
                       for (final t in texts)
-                        if (!volumes.contains((key, basePackId(t.facts.id)))) t,
+                        if (!volumes.containsKey((key, basePackId(t.facts.id)))) t,
                     ],
                     (f) => titles.partOf(author, f)?.part ?? const [],
                     volumes: [
                       for (final t in texts)
-                        if (volumes.contains((key, basePackId(t.facts.id)))) t,
+                        if (volumes.containsKey((key, basePackId(t.facts.id)))) t,
                     ],
                   ),
                   parts: {
@@ -194,7 +212,8 @@ class Corpus<T> {
                   },
                   volumes: {
                     for (final t in texts)
-                      if (volumes.contains((key, basePackId(t.facts.id)))) basePackId(t.facts.id),
+                      if (volumes.containsKey((key, basePackId(t.facts.id))))
+                        basePackId(t.facts.id): volumes[(key, basePackId(t.facts.id))],
                   },
                 );
                 for (final t in texts) {
@@ -226,8 +245,8 @@ class Corpus<T> {
 
   /// Puts the texts that hold several works under each of these, and those of other
   /// authors under both. Tells which are [volumes] there, by the keys of the works and
-  /// their ids, and which work of each text is its [own].
-  static ({Set<(String, String)> volumes, Map<String, String> own}) _placeVolumes<T>(
+  /// their ids, with the place where the work begins, and which work of each text is its [own].
+  static ({Map<(String, String), String?> volumes, Map<String, String> own}) _placeVolumes<T>(
     Map<String, Map<String, List<({T item, WorkFacts facts})>>> found, {
     required bool once,
   }) {
@@ -245,19 +264,21 @@ class Corpus<T> {
         }
       });
     });
-    final before = {...own}, volumes = <(String, String)>{};
+    final before = {...own}, volumes = <(String, String), String?>{};
     for (final (author, key, :item, :facts) in moved) {
       final id = basePackId(facts.id);
-      final targets = {
-        for (final work in worksWithin[id] ?? alsoWorks[id]!)
-          if (authorOf.containsKey('cts:$work')) 'cts:$work' else ?before[work],
-      };
+      final targets = <String>{};
+      for (final work in worksWithin[id] ?? alsoWorks[id]!) {
+        final target = authorOf.containsKey('cts:$work') ? 'cts:$work' : before[work];
+        if (target == null) continue;
+        targets.add(target);
+        if (worksWithin.containsKey(id)) volumes[(target, id)] = placesWithin[id]?[work];
+      }
       // It may be called after one of them.
-      if (targets.remove(key) && worksWithin.containsKey(id)) volumes.add((key, id));
+      targets.remove(key);
       if (targets.isEmpty) continue;
       for (final target in targets) {
         found[authorOf[target]]![target]!.add((item: item, facts: facts));
-        if (worksWithin.containsKey(id)) volumes.add((target, id));
       }
       if (!underWorksAlone.contains(id)) continue;
       own[facts.id] = targets.first;

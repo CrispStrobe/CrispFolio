@@ -105,6 +105,20 @@ void main() {
     );
   });
 
+  test('the places of works in volumes lead to these works', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    final works = [for (final a in corpus.authors) ...a.works];
+    placesWithin.forEach((id, places) {
+      expect(worksWithin[id], containsAll(places.keys), reason: id);
+      expect(places.values.toSet(), hasLength(places.length), reason: '$id: each its own place');
+      expect(
+        {for (final w in works) ?w.placeIn(id)},
+        places.values.toSet(),
+        reason: '$id: each work knows its place',
+      );
+    });
+  });
+
   test('every title of the list leads texts to their work', () async {
     final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
     final corpus = Corpus.of([

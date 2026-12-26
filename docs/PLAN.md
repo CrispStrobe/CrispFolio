@@ -24,8 +24,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Going to a work in a volume**: a volume opens at its first page. Where in it a work begins could be found by its
-  words, as `worksWithin` was, so that "De Abrahamo" opens Cohn's fourth volume at its page.
 - The volumes of fragments (Kock, Meineke, Nauck, Diels, von Arnim, Peter) stand under their editors only.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
@@ -146,6 +148,52 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a volume opens where the work begins, or was left', (tester) async {
+    const id = 'philosophy-translations.schleiermacher-1-2';
+    final volume = PackBuilder(info(id, 'de', 'plain'));
+    for (var i = 1; i < 600; i++) {
+      volume
+        ..passage('$i')
+        ..token('Absatz', after: ' ')
+        ..token('$i', after: '.');
+    }
+    final shelf = await shelfWith([ImportResult(volume)]);
+    final corpus = await tester.runAsync(() => corpusFor(shelf));
+    final work = corpus!.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.key == 'cts:$_euthyphro');
+    final begin = work.placeIn(id)!;
+    await show(tester, shelf, desktop);
+    unawaited(
+      Navigator.of(tester.element(find.byType(Scaffold).first))
+          .push(MaterialPageRoute<void>(builder: (_) => WorkPage(work))),
+    );
+    await tester.pumpAndSettle();
+    Future<String?> read() async {
+      final button = find.descendant(
+        of: find.byKey(const ValueKey(id)),
+        matching: find.byIcon(Icons.menu_book_outlined),
+      );
+      await tester.scrollUntilVisible(button, 200, scrollable: find.byType(Scrollable).last);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final ref = tester.widget<ReaderPage>(find.byType(ReaderPage)).ref;
+      Navigator.of(tester.element(find.byType(ReaderPage))).pop();
+      await tester.pumpAndSettle();
+      return ref;
+    }
+
+    expect(await read(), begin);
+    final further = '${int.parse(begin) + 40}';
+    shelf.places[id] = further;
+    expect(await read(), further);
+    // In the Charmides, which comes before it.
+    shelf.places[id] = '30';
+    expect(await read(), begin);
+  });
 
   testWidgets('the menu of translations offers what is not here, and shows it at once', (
     tester,

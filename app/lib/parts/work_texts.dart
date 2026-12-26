@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'offers.dart';
@@ -96,13 +97,28 @@ class WorkTexts extends StatelessWidget {
                         ? null
                         : work.shownTitle,
                     note: work.holdsMore(t.id) ? tr('Holds other works, too') : null,
-                    onRead: onRead == null ? null : () => onRead!(t.id),
+                    onRead: onRead != null
+                        ? () => onRead!(t.id)
+                        : work.placeIn(t.id) != null
+                        ? () => unawaited(_readVolume(context, shelf, t.id))
+                        : null,
                     onGet: onGet == null ? null : () => onGet!(t.id),
                   ),
             ],
           ],
       ],
     );
+  }
+
+  /// Opens a volume with several works where this one begins, or where the reader left it.
+  Future<void> _readVolume(BuildContext context, Shelf shelf, String id) async {
+    String? ref;
+    try {
+      ref = work.readingPlaceIn(await shelf.open(id), last: shelf.places[id]);
+    } on Object {
+      // The reader says what is wrong with it.
+    }
+    if (context.mounted) await openReader(context, id, ref: ref);
   }
 
   /// The books among [texts], all from one source, that are not here yet. Not the volumes of a

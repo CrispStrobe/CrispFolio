@@ -1051,6 +1051,14 @@ void main() {
     expect(none['works'], isEmpty);
     expect(none['only_in'], containsAll(['la', 'en']));
 
+    // A volume with other works says where this one begins in it.
+    final joseph = await run('corpus', {'query': 'philo de josepho'});
+    final volume = [
+      for (final l in joseph['languages'] as List) ...(l as Json)['texts'] as List,
+    ].cast<Json>().singleWhere((t) => t['id'] == 'ogl.philo-4');
+    expect(volume['begins_at'], 'VOL._IV..2.head1');
+    expect(showCorpus(joseph), contains('with other works; from VOL._IV..2.head1'));
+
     // Without an author, and what the user has.
     final mark = await run('corpus', {'query': 'gospel of mark'});
     expect((mark['author'], mark['title']), ('Bible', 'Mark'));

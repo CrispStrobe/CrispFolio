@@ -171,7 +171,12 @@ Json _listed(
     final languages = <String, List<Json>>{};
     for (final t in texts(work)) {
       (languages[t.facts.language] ??= []).add(
-        _offer(t, part: work.partOf(t.facts.id), volume: work.holdsMore(t.facts.id)),
+        _offer(
+          t,
+          part: work.partOf(t.facts.id),
+          volume: work.holdsMore(t.facts.id),
+          begins: work.placeIn(t.facts.id),
+        ),
       );
     }
     return {
@@ -205,13 +210,14 @@ Map<String, int> _countOf(List<String> languages) {
 
 String _countText(Object? n, String what) => '$n $what${n == 1 ? '' : 's'}';
 
-Json _offer(_CorpusItem t, {List<int>? part, bool volume = false}) {
+Json _offer(_CorpusItem t, {List<int>? part, bool volume = false, String? begins}) {
   final info = t.own ?? t.offered!.info;
   return {
     'id': info.id,
     'title': info.title,
     'part': ?part?.join('.'),
     if (volume) 'holds_other_works': true,
+    'begins_at': ?begins,
     'edition': ?info.edition,
     'licence': info.licence.id,
     'collection': ?t.offered?.collection?.id,
@@ -241,7 +247,7 @@ String showCorpus(Json r) => [
       for (final t in _list(l, 'texts'))
         '  ${t['id']}  '
             '${t['part'] == null && t['holds_other_works'] != true ? t['edition'] ?? t['title'] : t['title']} '
-            '(${[t['licence'], if (t['holds_other_works'] == true) 'with other works', if (t['installed'] == true) 'installed'].join('; ')})',
+            '(${[t['licence'], if (t['holds_other_works'] == true) 'with other works', if (t['begins_at'] != null) 'from ${t['begins_at']}', if (t['installed'] == true) 'installed'].join('; ')})',
     ],
   ],
   if (r['more'] != null) '… ${r['more']} more',
