@@ -43,15 +43,17 @@ class TextTranslation {
         if (annotation.type != 'machineTranslation' ||
             annotation.data['language'] != target ||
             annotation.start < 0 ||
-            annotation.start >= pack.tokenCount)
+            annotation.start >= pack.tokenCount) {
           continue;
+        }
         final p = pack.passageOf(annotation.start);
         final text = annotation.data['text'];
         if (text == null ||
             text.trim().isEmpty ||
             pack.start(p) != annotation.start ||
-            pack.end(p) != annotation.end)
+            pack.end(p) != annotation.end) {
           continue;
+        }
         final links = _translationLinks(annotation, text);
         done[p] = (passage: p, text: text, links: links);
       }
