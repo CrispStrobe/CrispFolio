@@ -283,10 +283,10 @@ const germanMessages = {
       'Die Vokalisierung variiert je nach Ausgabe. Einige Bücher enthalten moderne Einleitungen.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Zohar Chadash und Tikkunei Zohar sind überwiegend auf Aramäisch verfasst und enthalten hebräische Passagen.',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
-  '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon': '37 punktierte hebräische Ausgaben, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, Bibelkommentare, Midraschim, liturgische Dichtung und die Weisheit Salomos',
-  'Historical Arabic and Judaica OCR': 'Historische arabische Drucke und Judaica (OCR)',
+  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  'Historical Arabic and Judaica OCR': 'Historische arabische und judaistische OCR',
   '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
-      '35 von Programmen gelesene arabische Drucke und historische Judaica-Kataloge',
+      '35 OCR-Zeugen arabischer Drucke und historisch-judaistischer Kataloge',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
   'Missing or invalid edition revision': 'Fehlende oder ungültige Versionsangabe der Ausgabe',
