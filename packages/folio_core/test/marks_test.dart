@@ -120,6 +120,22 @@ void main() {
     for (final other in [read(0.89), read(null), read(0.99, rules: false)]) {
       expect((other.text, other.marking), (texts.text, Marking.added));
     }
+    // One alone may, too, where it has proved to be right more often.
+    MarkedWord alone(double weakest, [String reading = 'רִבִּי']) => hebrew
+        .restore(
+          'רבי',
+          model: [Reading(reading, 0.8, weakest: weakest)],
+          surer: true,
+          overrules: true,
+        )
+        .single;
+    final overruled = alone(0.9);
+    expect((overruled.text, overruled.marking), (compose('רִבִּי'), Marking.modelled));
+    expect(overruled.share, Marker.agreedAgainstTexts, reason: 'it stays doubtful');
+    expect(compose(overruled.readings[1].text), compose(texts.text));
+    for (final other in [alone(0.89), alone(0.99, 'רְבִּי')]) {
+      expect((other.text, other.marking, other.share), (texts.text, Marking.added, texts.share));
+    }
     // Nor where the text itself is quoted.
     final quoted = Marker('he')..learn('רְבִּי');
     expect(

@@ -127,6 +127,7 @@ String? readingsToJson(ModelReadings? read) => read == null
         'read_by': read.readBy,
         'surer': read.surer,
         'rules': read.rules,
+        'overrules': read.overrules,
         'passages': [
           for (final p in read.passages)
             [
@@ -142,6 +143,7 @@ ModelReadings? readingsFromJson(String? json) {
     readBy: read['read_by']! as String,
     surer: read['surer']! as bool,
     rules: read['rules']! as bool,
+    overrules: read['overrules']! as bool,
     passages: [
       for (final p in read['passages']! as List)
         [

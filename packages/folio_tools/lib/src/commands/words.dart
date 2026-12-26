@@ -87,6 +87,7 @@ Future<Json> _marks(Library library, Json a) async {
             sure: sure,
             surer: model?.surer ?? false,
             rules: model?.rules ?? false,
+            overrules: model?.overrules ?? false,
           );
           final resolved = [
             for (final w in words)

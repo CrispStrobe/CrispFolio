@@ -269,6 +269,10 @@ class MarkModel extends LocalModel {
   /// If rules for the same language are used, too: the share that the least
   /// certain letter of a word must have for this model to read it in their place.
   final double? overRules;
+
+  /// Whether it may overrule texts that are sure, too, see [Marker.restore]. What
+  /// beats the rules beats them as well.
+  bool get overrules => overRules != null;
 }
 
 /// Models for the search by meaning, the best first.
