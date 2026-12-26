@@ -6,10 +6,6 @@ on:
     paths:
       - tool/medieval_text_sources.json
       - tool/medieval_dionysius.json
-      - tool/mirror_medieval_codices.py
-      - tool/medieval_scan_pins.json
-      - tool/mirror_medieval_texts.py
-      - .github/workflows/medieval-text-publish.yml
 permissions:
   contents: read
 concurrency:
@@ -35,8 +31,9 @@ jobs:
         run: |
           test -n "$HF_TOKEN" || { echo "::error::Configure HF_TOKEN with write access to cstr/crispfolio-sources"; exit 1; }
           python tool/mirror_medieval_texts.py --output "$RUNNER_TEMP/medieval" --publish
+  # A full 833-image refresh is explicit. Registry changes only publish the relevant text assets.
   codices:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     needs: publish
     strategy:
       max-parallel: 1
