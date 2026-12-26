@@ -364,6 +364,35 @@ class ParallelFinder {
     }
     out.sort((a, b) => b.score.compareTo(a.score));
     found = _distinct(out);
+    if (latin && found.length > 3) found = _balance(found);
+  }
+
+  // A repeated introductory formula can occupy every visible result.
+  // Keep three strong matches intact. Discount a later hit only when every
+  // source token it explains has already appeared in stronger matches.
+  List<Parallel> _balance(List<Parallel> hits) {
+    final coverage = List.filled(to - from, 0);
+    final ranked = <Parallel>[];
+    for (final hit in hits) {
+      var repeats = hits.length;
+      for (final t in hit.shared) {
+        repeats = math.min(repeats, coverage[t - from]++);
+      }
+      if (repeats < 3) {
+        ranked.add(hit);
+        continue;
+      }
+      ranked.add((
+        start: hit.start,
+        end: hit.end,
+        otherStart: hit.otherStart,
+        otherEnd: hit.otherEnd,
+        shared: hit.shared,
+        otherShared: hit.otherShared,
+        score: hit.score / (1 + math.log(repeats - 1)),
+      ));
+    }
+    return ranked..sort((a, b) => b.score.compareTo(a.score));
   }
 
   /// Weighs a cluster and adds the common words that agree as well.

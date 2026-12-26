@@ -206,6 +206,17 @@ class HexameterLineScan {
   /// A manual reading never gains an inferred break.
   CaesuraPosition? get suggestedCaesura => caesuraCandidates.firstOrNull;
 
+  /// Mark an inferred break on a display copy, preserving accents and
+  /// punctuation. A stored manual scan does not supply inferred breaks.
+  String showCaesura(CaesuraPosition cut) {
+    if (!caesuraCandidates.contains(cut)) throw ArgumentError.value(cut, 'cut');
+    final matches = _wordSplitRe.allMatches(sourceText.replaceAll('ʼ', '’')).toList();
+    final index = cut.wordIndex;
+    if (index < 0 || index + 1 >= matches.length) return sourceText;
+    final next = matches[index + 1].start;
+    return '${sourceText.substring(0, next).trimRight()} ‖ ${sourceText.substring(next)}';
+  }
+
   /// Experimental alternative. Lexical cues can favour an editorial pause
   /// over the conventional metrical break. Never override a stored reading.
   CaesuraPosition? get contextualCaesura {
