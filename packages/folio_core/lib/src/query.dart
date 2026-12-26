@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'pack.dart';
 import 'similar.dart';
+import 'strongs.dart';
 
 /// Tokens [start] up to [end] that match one part of a query.
 typedef Span = ({int start, int end});
@@ -15,10 +16,12 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `λογος αρχη`: both words in the same passage, accents optional
 /// * `"εν αρχη"`: a phrase, also across a passage boundary
 /// * `"εν ..2 λογος"`: up to two words in between
-/// * `lemma:λεγω`, `morph:V-A*`, `strong:3056`: other layers; `*` and `?`
+/// * `lemma:λεγω`, `morph:V-A*`: other layers; `*` and `?`
+/// * `strong:G25`, `strong:3056`: Strong’s numbers, however the text writes them
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
 /// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
 ///   dictionary said it
+/// * `gloss:"to kill"`, or `gloss:to_kill`: a value of several words
 /// * `text=λόγος`: exact spelling with `=`
 /// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
 ///   `iustitia~1`: and with one wrong letter, as after text recognition
@@ -43,9 +46,9 @@ class Query {
   /// this, such a query would find nothing and look like a real answer.
   void checkLayers(Pack pack) {
     for (final layer in layers) {
-      if (!pack.searchLayers.contains(layer)) {
+      if (!pack.queryLayers.contains(layer)) {
         throw FormatException(
-          '${pack.info.id} has no "$layer". It has: ${pack.searchLayers.join(', ')}',
+          '${pack.info.id} has no "$layer". It has: ${pack.queryLayers.join(', ')}',
         );
       }
     }
@@ -281,22 +284,23 @@ class _Test {
     if (target == null || !target.indexed) return _BoundTest(pack, const []);
     final english = const {'gloss', 'sense', 'domain'}.contains(layer);
     final language = english ? 'en' : pack.info.language;
+    // A blank ends a word of the query, so `_` stands for one.
+    final spaced = {
+      for (final v in values) ...[v, v.replaceAll('_', ' ')],
+    }.toList();
     return _BoundTest(pack, [
       _Matches(
         target,
-        companion == null ? values : [for (final v in values) _fold(_spaced(v), language)],
+        companion == null ? spaced : [for (final v in spaced) _fold(v, language)],
         language,
         exact: companion == null,
+        numbers: layer == 'strong' && !exact,
         parts:
             const {'sense', 'domain'}.contains(layer) ||
             layer == 'morph' && values.any((v) => v.contains('=')),
       ),
     ]);
   }
-
-  /// A blank ends a word of the query, so `_` stands for one.
-  String _spaced(String value) =>
-      layer == 'domain' || layer == 'sense' ? value.replaceAll('_', ' ') : value;
 
   /// Folds around the wildcards, which folding must not touch.
   static String _fold(String value, String language) =>
@@ -358,6 +362,7 @@ class _Matches {
     String language, {
     bool exact = false,
     bool parts = false,
+    bool numbers = false,
   }) {
     final terms = _layer.terms;
     if (parts) {
@@ -365,6 +370,12 @@ class _Matches {
       return;
     }
     for (final pattern in patterns) {
+      if (numbers ? strongMatcher(pattern) : null case final matches?) {
+        for (var i = 0; i < terms.length; i++) {
+          if (matches(terms[i])) _ids.add(i);
+        }
+        continue;
+      }
       if (_tilde.firstMatch(pattern) case final m? when !exact) {
         final wanted = spellingKey(pattern.substring(0, m.start), language);
         final errors = int.parse(m[1] ?? '0');
@@ -457,7 +468,13 @@ class _Parser {
 
   Never _fail(String why) => throw FormatException('$why in query', source);
 
+  static final _quotedValue = RegExp(r'(?<=(?:^|[\s\-&])[a-z]+[:=])"([^"]*)"');
+
   List<_Unit> parse() {
+    final source = this.source.replaceAllMapped(
+      _quotedValue,
+      (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_'),
+    );
     final units = <_Unit>[];
     int? near;
     for (final m in RegExp(r'(-?)(?:"([^"]*)"|(\S+))').allMatches(source)) {

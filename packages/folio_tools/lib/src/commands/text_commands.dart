@@ -70,7 +70,7 @@ final List<Command> _textCommands = [
         '"a b" is a phrase, "a ..2 b" allows up to two words between, a NEAR/5 b is within five words, '
         '-a excludes, a|b is either, * and ? are wildcards. '
         'lemma:, morph:, pos:, strong: and gloss: search the analysis, & joins conditions on one word '
-        '(lemma:λεγω&morph:V-A*, strong:G3056), text=λόγος is exact spelling, '
+        '(lemma:λεγω&morph:V-A*, strong:G3056, gloss:"to kill"), text=λόγος is exact spelling, '
         'iustitia~ also finds medieval and early modern spellings (iusticia), '
         'iustitia~1 or ~2 also words with that many wrong letters, as in scanned texts. '
         'Long passages are shortened to the words around the first match.',

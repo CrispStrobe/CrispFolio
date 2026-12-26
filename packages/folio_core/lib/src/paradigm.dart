@@ -5,8 +5,8 @@ library;
 import 'fold.dart';
 import 'morphology.dart';
 import 'pack.dart';
+import 'strongs.dart';
 import 'unicode.dart';
-import 'word_study.dart';
 
 /// A form of the word, how often it occurs and the first passage with it.
 typedef AttestedForm = ({String form, int count, int first});
@@ -90,8 +90,8 @@ List<ParadigmTable> paradigmOf(Pack pack, String query, {bool? byStrong}) {
   final known = <String, bool>{};
   final exact = compose(wanted), folded = fold(wanted, language);
   bool isExact(String value) => compose(value.trim()) == exact;
-  bool isNear(String value) =>
-      strong ? hasStrongNumber(value, wanted) : fold(value, language) == folded;
+  final hasNumber = strongMatcher(wanted) ?? (_) => false;
+  bool isNear(String value) => strong ? hasNumber(value) : fold(value, language) == folded;
   final all = [
     for (var t = 0; t < pack.tokenCount; t++)
       if (keys.value(t) case final v when v.isNotEmpty && (known[v] ??= isNear(v))) t,
