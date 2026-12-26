@@ -183,6 +183,12 @@ void main() {
       'Old Persian Version', 'القرآن الكريم', 'The Meaning of the Glorious Koran', 'The Koran',
       'Der edle Qur’an',
       'GEN–DEU', 'JOS–EST', 'JOB–SNG', 'ISA–JER', 'LAM–MAL', 'MAT–ACT', 'ROM–REV',
+      'Easton’s Bible Dictionary',
+      'Smith’s Bible Dictionary',
+      'Hitchcock’s Bible Names Dictionary',
+      'Hastings’ Dictionary of the Bible',
+      'Schaff’s Dictionary of the Bible',
+      'Nave’s Topical Bible',
       'STEPBible · TAGNT apparatus',
       // Source titles and bibliographical identifiers.
       "American Standard Version (1901)",
