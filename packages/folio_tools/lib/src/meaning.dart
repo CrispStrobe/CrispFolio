@@ -38,12 +38,26 @@ const finishedMeanings = {
   'segond': 12,
   'reina-valera': 12,
   'vandyck': 12,
+  'nestle1904': 3,
+  'elberfelder': 12,
+  'kautzsch': 12,
+  'ylt': 12,
+  'douay': 14,
+  'lxx-brenton': 11,
+  'brenton': 11,
+  'bsb': 12,
+  'persian-bible': 12,
 };
 const finishedModel = 'meaning';
 
+/// Where they are. A commit of its own, since these files are newer than the packs of
+/// [CatalogueEntry.ourFiles].
+const _finished =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/482f71be1491c845dd3a7f89375d8bd0422572b1/meaning';
+
 Uri? finishedMeaning(String text, [String? model]) =>
     finishedMeanings.containsKey(text) && (model ?? finishedModel) == finishedModel
-    ? Uri.parse('${CatalogueEntry.ourFiles}/meaning/$text.$finishedModel')
+    ? Uri.parse('$_finished/$text.$finishedModel')
     : null;
 
 /// A place that means something similar: tokens [start] to [end], and how
