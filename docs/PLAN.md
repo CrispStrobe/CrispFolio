@@ -38,8 +38,9 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: Haymo and Smaragdus. (Rufinus, Remigius
-  of Auxerre and of Lyon and Odo of Cluny are done.)
+- Item 11: further Latin authors from Wikisource after Migne: Gregory of Tours and others, and the
+  homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
+  Smaragdus there are only two prefaces.)
 - Item 7: finished directions for the search by meaning in more Bibles.
 - Searches that find nothing without saying why: look up references, headings and values of the
   analysis in texts of every collection, as was done for 33 texts.
@@ -82,7 +83,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
      cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
