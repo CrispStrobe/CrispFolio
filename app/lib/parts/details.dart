@@ -1,7 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
-    show Collection, collectionsOf, manuscriptBooks, manuscriptDocId, manuscriptsAddress, noteOf;
+    show
+        Collection,
+        collectionsOf,
+        manuscriptBooks,
+        manuscriptDocId,
+        manuscriptsAddress,
+        noteOf,
+        noteSourceOf;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 

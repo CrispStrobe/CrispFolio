@@ -4,6 +4,25 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **One corpus: author, work, language, source, edition** (`work_identity.dart`, `authors.dart`,
+  `work_corpus.dart`). All 16,000 texts of the catalogue and the collections stand in one order,
+  whatever collection they come from. The numbers in their ids teach which spellings are one author,
+  and titles join texts without numbers to numbered works, so Plato's Euthyphro has its Greek, German
+  and English texts from five collections together. Books of the Bible are works of their own.
+  - "Browse by author and work" has a page for each level. Search leads to authors and works.
+  - The reader's menu of translations offers what can be downloaded of the same work, with the
+    reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
+  - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
+    A link that wants more texts beside it offers to fetch them.
+- **Reader**: one bar with title, (i), view, translation and display where there is room, the language
+  of the app, and one menu for machine translation, tools, files and settings.
+- **Shorter credits**: dictionaries, study notes and cross-references show name and licence; © opens the
+  full credit.
+- **Fixed**: the notes of the Vulgate say that they are the Glossa ordinaria (ed. Migne), also in the
+  command line and for assistants. The Plato Reader's numbers of Symposium, Parmenides and Philebus
+  are exchanged, which put one dialogue beside another; the corpus corrects them. Verses of the Bible
+  no longer offer a Latin hexameter.
+
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis

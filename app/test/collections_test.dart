@@ -1,4 +1,4 @@
-import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';

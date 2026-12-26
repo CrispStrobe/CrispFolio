@@ -6,7 +6,7 @@ import '../data/shelf.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'cited_place.dart';
-import 'common.dart';
+import 'offers.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
 Future<Json> runCommand(Shelf shelf, String name, Json arguments) =>
@@ -176,7 +176,7 @@ class _EntryState extends State<_Entry> {
             e['headword'] as String,
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
           ),
-          Text(info.shownTitle, style: Theme.of(context).textTheme.bodySmall),
+          SourceCredit(info),
           // A long article begins with forms and places. This says first what the word means.
           if (long && e['gloss'] != null)
             Padding(
@@ -189,7 +189,7 @@ class _EntryState extends State<_Entry> {
           const SizedBox(height: 6),
           SelectableText.rich(
             key: _article,
-            _linked(long && !_open ? _cut(text, 380) : text.length, style),
+            _linked(long && !_open ? cutAt(text, 380) : text.length, style),
           ),
           if (long)
             TextButton(
@@ -197,14 +197,14 @@ class _EntryState extends State<_Entry> {
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
               child: Text(_open ? tr('Show less') : tr('Show the whole article')),
             ),
-          if (_open || !long) Credit('${e['attribution']}'),
         ],
       ),
     );
   }
+}
 
-  static int _cut(String text, int near) {
-    final space = text.lastIndexOf(RegExp(r'\s'), near);
-    return space < near ~/ 2 ? near : space;
-  }
+/// The end of the last whole word before [near].
+int cutAt(String text, int near) {
+  final space = text.lastIndexOf(RegExp(r'\s'), near);
+  return space < near ~/ 2 ? near : space;
 }

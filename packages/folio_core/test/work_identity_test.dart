@@ -92,22 +92,76 @@ void main() {
     },
   );
 
-  test('groupByAuthorAndWork builds Author -> Work -> Language/Variant hierarchy', () {
-    final items = [
-      _info('tlg0059.tlg009.plato-eng', 'Symposium', author: 'Plato', language: 'en'),
-      _info('tlg0059.tlg009.plato-grc', 'Symposium', author: 'Plato', language: 'grc'),
+  Corpus<PackInfo> corpus(List<PackInfo> texts) => Corpus.of(texts, factsOf);
+
+  test('a corpus has authors, works, languages and texts', () {
+    final authors = corpus([
+      _info('tlg0059.tlg001.plato-eng', 'Euthyphro', author: 'Plato', language: 'en'),
+      _info('tlg0059.tlg001.plato-grc', 'Euthyphro', author: 'Plato'),
+      _info('tlg0059.tlg001.schleiermacher-deu', 'Euthyphron', author: 'Plato', language: 'de'),
       _info('luther', 'Lutherbibel', language: 'de', references: 'bible'),
       _info('sblgnt', 'SBLGNT', language: 'grc', references: 'bible'),
+      _info('mine', 'Notes of mine', language: 'en'),
       _info('kant-krv', 'Kritik der reinen Vernunft', author: 'Immanuel Kant', language: 'de'),
-    ];
-    final grouped = groupByAuthorAndWork(items, (i) => i, unattributedAuthor: 'Other');
-    expect(grouped.map((g) => g.author).toList(), ['Bible', 'Immanuel Kant', 'Plato']);
-    // Bible variants sorted with original Greek before German translation.
-    expect(grouped[0].works.single.variants.map((v) => v.id).toList(), ['sblgnt', 'luther']);
-    // Plato Symposium variants sorted with Greek before English Loeb.
-    expect(grouped[2].works.single.variants.map((v) => v.id).toList(), [
-      'tlg0059.tlg009.plato-grc',
-      'tlg0059.tlg009.plato-eng',
+    ]).authors;
+    expect(authors.map((a) => a.author), ['Bible', 'Immanuel Kant', 'Plato', '']);
+    // Editions of the original come before translations.
+    expect(authors.first.works.single.variants.map((v) => v.id), ['sblgnt', 'luther']);
+    final euthyphro = authors[2].works.single;
+    expect(euthyphro.languages.map((l) => l.language), ['grc', 'de', 'en']);
+    expect(authors[2].variantCount, 3);
+  });
+
+  test('one work has different numbers, spellings and titles in the collections', () {
+    final all = corpus([
+      _info('tlg0059.tlg001.perseus-grc1', 'Euthyphro', author: 'Plato'),
+      _info('glaux.0059-001', 'Euthyphro', author: 'Plato'),
+      _info('diorisis.0059-001', 'Euthyphro', author: 'Plato'),
+      _info('vetera-novis-sa.plato-euthyphro', 'Euthyphro', author: 'Plato'),
+      _info('tlg0062.tlg001.perseus-grc1', 'Phalaris', author: 'Lucian of Samosata'),
+      _info('tlg0062.tlg002.1st1k-grc1', 'Hippias', author: 'Lucianus Samosatenus'),
+      _info('other.hippias', 'Hippias', author: 'Lucianus Samosatenus', language: 'la'),
+      _info('g1', 'al-Munqidh', author: 'Abū Ḥāmid al-Ghazālī', language: 'ar'),
+      _info('g2', 'al-Munqidh', author: 'al-Ghazali', language: 'en'),
     ]);
+    expect(all.authors.map((a) => a.author), ['Al-Ghazali', 'Lucian of Samosata', 'Plato']);
+    expect(all.authors[0].works.single.variants, hasLength(2));
+    expect(all.authors[1].works.map((w) => w.variants.length), [2, 1]);
+    expect(all.authors[2].works.single.variants, hasLength(4));
+    // A text that is not in the corpus itself finds its work, too.
+    final made = factsOf(_info('tlg0059.tlg001.plato-grc-de-machine', 'x', language: 'de'));
+    expect(all.workOf(made)?.title, 'Euthyphro');
+    expect(all.workOf(factsOf(_info('unknown', 'Unknown'))), isNull);
+  });
+
+  test('the three dialogues with wrong numbers stand with the right ones', () {
+    final works = corpus([
+      _info('tlg0059.tlg010.plato-grc', 'Parmenides', author: 'Plato'),
+      _info('tlg0059.tlg009.perseus-grc2', 'Parmenides', author: 'Plato'),
+      _info('tlg0059.tlg011.plato-eng', 'Philebus', author: 'Plato', language: 'en'),
+      _info('tlg0059.tlg010.perseus-grc2', 'Philebus', author: 'Plato'),
+      _info('tlg0059.tlg009.schleiermacher-deu', 'Gastmahl', author: 'Plato', language: 'de'),
+      _info('tlg0059.tlg011.perseus-grc2', 'Symposium', author: 'Plato'),
+    ]).authors.single.works;
+    expect(works, hasLength(3));
+    for (final w in works) {
+      expect(w.variants, hasLength(2), reason: w.title);
+    }
+  });
+
+  test('books of the Bible are works of their own, in their order, after whole Bibles', () {
+    final works = corpus([
+      _info('coptic.bohairic-mark', 'Mark, Bohairic', language: 'cop', references: 'bible'),
+      _info('tlg0031.tlg001.perseus-grc2', 'Matthew'),
+      _info('nt.matthew', 'Matthew (Stephanus)', references: 'bible'),
+      _info('vetera-novis.genesis', 'Genesis', language: 'la', references: 'bible'),
+      _info('luther', 'Lutherbibel', language: 'de', references: 'bible'),
+      _info('quran', 'القرآن', language: 'ar'),
+      _info('bubenheim', 'Der edle Qurʾān', language: 'de'),
+    ]).authors;
+    expect(works.map((a) => a.author), ['Bible', "Qur'an"]);
+    expect(works.first.works.map((w) => w.book), [null, 'GEN', 'MAT', 'MRK']);
+    expect(works.first.works[2].variants, hasLength(2));
+    expect(works.last.works.single.variants, hasLength(2));
   });
 }
