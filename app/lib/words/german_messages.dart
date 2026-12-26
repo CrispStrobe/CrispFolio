@@ -266,6 +266,8 @@ const germanMessages = {
   'Project Ben-Yehuda: unpointed Hebrew': 'Projekt Ben-Yehuda: unpunktiertes Hebräisch',
   'Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
       'Gemeinfreie hebräische Werke aus dem Projekt Ben-Yehuda, unpunktiert und ohne Niqqud',
+  'Project Ben-Yehuda: pointed Hebrew': 'Projekt Ben-Yehuda: punktiertes Hebräisch',
+  'Hebrew works with vowel points: Sefer HaAggadah by Bialik and Ravnitzky, legends, fables, poetry and plays, from Berechiah ha-Nakdan to the Haskalah and after': 'Hebräische Werke mit Vokalzeichen: Sefer HaAggada von Bialik und Rawnitzki, Legenden, Fabeln, Gedichte und Dramen, von Berechja ha-Nakdan bis zur Haskala und danach',
   'Unaccented Greek New Testament editions': 'Griechische Neutestament-Ausgaben ohne Akzente',
   'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)': 'Fünf gemeinfreie Ausgaben des griechischen Neuen Testaments ohne Akzente: Westcott–Hort, Elzevir, Stephanus, Scrivener und Antoniades (je 27 Bücher)',
   'Tosefta (Lieberman Edition)': 'Tosefta (Lieberman-Ausgabe)',
@@ -275,6 +277,14 @@ const germanMessages = {
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Zehn gemeinfreie unpunktierte hebräische Klassiker: Schulchan Aruch, Führer der Unschlüssigen, Acht Kapitel, Akeidat Jitzchak, Die Kriege des Herrn, HaEmunot veHaDeot und Ohr Haschem',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  'The text differs from the verified copy of {0}':
+      'Der Text weicht von der geprüften Fassung von {0} ab',
+  'Aramaic Targums': 'Aramäische Targumim',
+  'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
+  'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',
+  'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
+  'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',
+  'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Jaakow, der Kusari in der Übersetzung von Juda ibn Tibbon, Orchot Zadikim, Kaw HaJaschar, Erzählungen von Nachman von Brazlaw, Gebete und Klagelieder, mit Vokalzeichen',
   'Sefaria edition differs from the verified copy of {0}':
       'Die Sefaria-Ausgabe von „{0}“ weicht von der überprüften Fassung ab.',
   'The points belong to the supplied edition. Their accuracy may vary.':
