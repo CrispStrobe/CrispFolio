@@ -5,7 +5,7 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 ## Implementation checkpoint
 
 - [OpenITI readings](docs/OPENITI_READINGS.md) already cover the *Fihrist*, *Bidāya*, *Muḫtaṣar*, *ʿUmda*, *Minhāǧ*, three works by Mullā Ṣadrā and three by al-Nābulusī in Tier B. Continue with distinct editions and missing traditions. The first extension adds nine law and philosophy downloads, including two Ǧaʿfarī texts.
-- [Transmission](docs/TRANSMISSION.md) records seven direct Sefaria downloads and four groups of work-level commentary links. The direct downloads use immutable upstream commits. HF mirroring and chapter-level alignment remain open.
+- [Transmission](docs/TRANSMISSION.md) records seven direct Sefaria downloads and four groups of work-level commentary links. The seven Sefaria files use a verified HF mirror. OpenITI remains on demand at pinned upstream revisions. [Chapter coverage](docs/GUIDE_CHAPTERS.md) provides 726 candidates for review. Passage-level alignment remains open.
 - The [inventory check](tool/test_historical_inventory.py) covers the original 147 records and reader indexes. Live catalog reconciliation and completeness checks across other collections remain open.
 - The [offline research tools](tool/historical_reading.mjs) provide an experimental script view, Steinschneider OCR anchors and a holdout candidate list. Outstanding work includes scan checks, linguistic review, passage deduplication and benchmark scoring.
 

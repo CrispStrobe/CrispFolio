@@ -1,5 +1,7 @@
 """Cross-check the pinned historical edition registries and their reader indexes offline."""
+import hashlib
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -64,3 +66,26 @@ class HistoricalInventory(unittest.TestCase):
         anchors = [r["byte_offset"] for r in pilot["entries"]]
         self.assertEqual(anchors, sorted(set(anchors)))
         self.assertTrue(all(0 <= n < source["bytes"] for n in anchors))
+
+    def test_transmission(self):
+        raw = (ROOT / "docs/transmission-archive.json").read_bytes()
+        audit = json.loads(raw)
+        docs = read("docs/TRANSMISSION.md")
+        self.assertIn("audit/sefaria-transmission-" + hashlib.sha256(raw).hexdigest() + ".json", docs)
+        code = read(IMPORT / "catalogue/transmission.dart")
+        self.assertIn(audit["archive"], code)
+        rev = re.search(r"_transmissionRevision = '([a-f0-9]{40})'", code).group(1)
+        self.assertIn("/tree/" + rev, docs)
+        records = {r["reader_id"]: r for r in audit["records"]}
+        self.assertEqual(len(records), 7)
+        entries = code.split("  _transmissionText(\n")[1:]
+        self.assertEqual(len(entries), len(records))
+        for entry in entries:
+            fields = dict(re.findall(r"^    (\w+): '([^']*)',", entry, re.MULTILINE))
+            row = records.pop(fields["id"])
+            self.assertEqual(fields["digest"], row["sha256"])
+            self.assertEqual(fields["licence"], row["licence"])
+            self.assertEqual(fields["rights"], row["rights"]["label"])
+            self.assertEqual(int(re.search(r"size: (\d+)", entry).group(1)), row["bytes"])
+            path = f"authors/{fields['work']}/sefaria-archive-{fields['digest'][:12]}/{fields['language']}-json.json"
+            self.assertEqual(path, row["path"])

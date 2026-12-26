@@ -1,5 +1,6 @@
 part of '../catalogue.dart';
 
+const _transmissionRevision = 'ebd9a01eb458f4c85a2d7e336a5fe8a0f51c0026';
 const _exportRevision = '0494cd32f48bfe1fa6aa33083a83f7e426299fd6';
 
 // Sefaria files these exports under Hebrew, including both other languages.
@@ -10,6 +11,7 @@ CatalogueEntry _transmissionText({
   required String language,
   required String edition,
   required String directory,
+  required String work,
   required String licence,
   required String rights,
   required int size,
@@ -17,6 +19,12 @@ CatalogueEntry _transmissionText({
 }) {
   const archive = 'Sefaria/Sefaria-Export-Archive/$_exportRevision';
   final uri = raw('$archive/json/$directory/Hebrew/$edition.json');
+  final sourceId = 'sefaria-archive-${digest.substring(0, 12)}';
+  final mirror = Uri.https(
+    'huggingface.co',
+    '/datasets/cstr/crispfolio-sources/resolve/$_transmissionRevision/'
+    'authors/$work/$sourceId/$language-json.json',
+  );
   return CatalogueEntry(
     size / 1000000,
     () => PackInfo(
@@ -30,7 +38,7 @@ CatalogueEntry _transmissionText({
       source: uri.toString(),
     ),
     (info, fetch) async {
-      final bytes = await fetch.bytes(uri);
+      final bytes = await fetch.bytes(mirror);
       if (bytes.length != size || sha256.convert(bytes).toString() != digest) {
         throw FormatException('Edition differs from the verified copy of $title');
       }
@@ -51,6 +59,7 @@ CatalogueEntry _transmissionText({
 final _transmission = [
   _transmissionText(
     id: 'transmission-tafsir-rasag',
+    work: 'saadia-gaon/works/tafsir-rasag',
     author: 'Saadia Gaon',
     title: 'Tafsir Rasag',
     language: 'jrb',
@@ -63,6 +72,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-tov-halevanon',
+    work: 'israel-ben-moshe-halevi-of-zamosc/works/tov-halevanon',
     author: 'Israel ben Moshe HaLevi of Zamosc',
     title: 'Tov haLevanon',
     language: 'he',
@@ -75,6 +85,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-kuzari-jrb',
+    work: 'judah-halevi/works/kuzari',
     author: 'Judah Halevi',
     title: 'Kuzari',
     language: 'jrb',
@@ -87,6 +98,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-kuzari-ar',
+    work: 'judah-halevi/works/kuzari',
     author: 'Judah Halevi',
     title: 'Kuzari',
     language: 'ar',
@@ -99,6 +111,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-minchat-kenaot',
+    work: 'abba-mari-ben-moses/works/minchat-kenaot',
     author: 'Abba Mari ben Moses of Lunel',
     title: 'Minchat Kenaot',
     language: 'he',
@@ -111,6 +124,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-treatise-on-logic',
+    work: 'moses-maimonides/works/treatise-on-logic',
     author: 'Moses Maimonides (attributed)',
     title: 'Treatise on Logic',
     language: 'he',
@@ -123,6 +137,7 @@ final _transmission = [
   ),
   _transmissionText(
     id: 'transmission-yesod-mora',
+    work: 'abraham-ibn-ezra/works/yesod-mora',
     author: 'Abraham ibn Ezra',
     title: 'Yesod Mora VeSod HaTorah',
     language: 'he',
