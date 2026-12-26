@@ -8,6 +8,7 @@ library;
 
 import 'fold.dart';
 import 'pack.dart';
+import 'strongs.dart';
 
 /// One sample occurrence of the studied word.
 typedef StudySample = ({String ref, String form, String pos, String morph, int token});
@@ -51,21 +52,6 @@ class WordStudy {
   final List<StudySample> samples;
 }
 
-final _strongPattern = RegExp(r'^[GH]\d+[a-z]?$', caseSensitive: false);
-final _strongParts = RegExp(r'[\s,;+/]+');
-final _zeros = RegExp(r'(?<=^[GH])0+(?=\d)');
-
-/// Whether [query] looks like a Strong’s number: `G3056`, `h7225`.
-bool isStrongNumber(String query) => _strongPattern.hasMatch(query);
-
-/// Whether one of the numbers in [value] is [number]. Some texts write `H0559`
-/// for `H559`.
-bool hasStrongNumber(String value, String number) {
-  String plain(String s) => s.toUpperCase().replaceFirst(_zeros, '');
-  final wanted = plain(number);
-  return value.split(_strongParts).any((s) => plain(s) == wanted);
-}
-
 /// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
 /// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
 /// or [query] looks like a Strong's number (`G3056`, `H7225`).
@@ -100,6 +86,7 @@ WordStudy studyWord(
   }
 
   final wanted = useStrong ? trimmed.toUpperCase() : fold(trimmed, pack.info.language);
+  final isWanted = strongMatcher(wanted) ?? (_) => false;
   final textLayer = pack.layer('text');
   final posLayer = pack.layer('pos');
   final morphLayer = pack.layer('morph');
@@ -118,9 +105,7 @@ WordStudy studyWord(
     for (var t = pack.start(p); t < pack.end(p); t++) {
       final raw = keyLayer.value(t).trim();
       if (raw.isEmpty) continue;
-      final matched = useStrong
-          ? hasStrongNumber(raw, wanted)
-          : fold(raw, pack.info.language) == wanted;
+      final matched = useStrong ? isWanted(raw) : fold(raw, pack.info.language) == wanted;
       if (!matched) continue;
 
       total++;
