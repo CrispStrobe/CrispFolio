@@ -8,11 +8,11 @@ classics, and whatever you import.
 own device, the command line, or an assistant through MCP. All of them do the same work with
 the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
-The library includes [123 Arabic reading texts](docs/hq-arabic-etexts.md) and
+The library includes [127 Arabic reading texts](docs/hq-arabic-etexts.md) and
 [14 Hebrew and Aramaic editions](docs/hq-hebrew-etexts.md). Search for إخوان الصفا
 to find all four volumes or Narboni to read his commentary on Maimonides.
-The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b)
-also preserves Galen’s original scholarly TEI.
+The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/76acb123673ed714576ae4ca84b9eb70591af9f9)
+also preserves Galen’s original scholarly TEI and contains twelve vocalized Arabic CSV editions, including the three [Thaqalayn texts](docs/ARABIC_THAQALAYN.md).
 
 The collections include 37 pointed Hebrew editions from Sefaria and 35 historical
 Arabic and Judaica OCR witnesses. Seven PDF facsimiles appear under “Medieval

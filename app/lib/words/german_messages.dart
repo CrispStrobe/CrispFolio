@@ -283,10 +283,12 @@ const germanMessages = {
       'Die Vokalisierung variiert je nach Ausgabe. Einige Bücher enthalten moderne Einleitungen.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Zohar Chadash und Tikkunei Zohar sind überwiegend auf Aramäisch verfasst und enthalten hebräische Passagen.',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon': '37 punktierte hebräische Ausgaben, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, Bibelkommentare, Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'Historical Arabic and Judaica OCR': 'Historische arabische und judaistische OCR',
   '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
       '35 OCR-Zeugen arabischer Drucke und historisch-judaistischer Kataloge',
+  'Uncorrected OCR. Text and scripts may be incomplete.':
+      'Unkorrigierter OCR-Text. Text und Schriftzeichen können unvollständig sein.',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
   'Missing or invalid edition revision': 'Fehlende oder ungültige Versionsangabe der Ausgabe',
@@ -299,7 +301,7 @@ const germanMessages = {
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Kommentare zum Führer der Unschlüssigen, Sefer Jezira, jüdisches Recht und Mystik',
   'Vocalized Arabic texts': 'Vokalisierte arabische Texte',
-  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sieben Hadith-Sammlungen und zwei Teile einer Hörbuchtranskription mit Vokalzeichen der Quellen',
+  'Hadith, sermons, letters, sayings and audiobook transcription with supplied vowel marks': 'Hadithe, Predigten, Briefe, Sprüche und eine Hörbuchtranskription mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
   'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',

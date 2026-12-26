@@ -36,7 +36,8 @@ ImportResult importOpenIti(String source, PackInfo info) {
       path.length = level;
       path[level - 1]++;
       paragraph = 0;
-      body = block.substring(heading.end);
+      // OpenITI marks automatically identified headings in some editions.
+      body = block.substring(heading.end).replaceFirst(RegExp(r'^AUTO\s+'), '');
       ref = [...path, 'h'].join('.');
     } else {
       if (block.startsWith('### ')) {
