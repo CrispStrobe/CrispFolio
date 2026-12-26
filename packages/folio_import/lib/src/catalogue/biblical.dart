@@ -216,7 +216,10 @@ final CatalogueEntry _rashi = CatalogueEntry(
         'digitized by Sefaria',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     references: 'commentary',
-    notes: const ['The words that Rashi explains are printed without points.'],
+    notes: const [
+      'The words that Rashi explains are printed without points.',
+      'Numbers has the points as corrected at Sefaria, which does not say by whom.',
+    ],
   ),
   (info, fetch) async {
     const books = {
