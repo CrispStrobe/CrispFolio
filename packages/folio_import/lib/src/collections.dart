@@ -735,10 +735,12 @@ final List<Collection> collections = [
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
-        'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
-        'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
-        'of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert',
+        'Works of 48 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
+        'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
+        'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
+        'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
+        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -753,7 +755,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b900f067eed83a75f88a39de7e8e45bc810b6615/packs',
     build: _migneLatin,
   ),
   Collection(

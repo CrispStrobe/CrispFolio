@@ -37,9 +37,8 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: next the Carolingian writers that are missing: Smaragdus, Atto,
-  Flodoard, Angelomus, Amalarius, Walafrid, Sedulius Scotus, Ratherius, Regino, Freculf and Jonas of Orléans. Then Tertullian, whose
-  pages on Wikisource only point to the pages of the scan. They are found in the dump of Wikisource (docs/SOURCES.md).
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian, whose
+  pages on Wikisource only point to the pages of the scan; then writers of the 11th and 12th centuries that no other collection has. They are found in the dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 

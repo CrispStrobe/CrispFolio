@@ -268,7 +268,11 @@ too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
 Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
-Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
+Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Since 26 December 2026 also 79 works of 33 other writers up to
+the early 11th century: 8 each of Walafrid Strabo and Ratherius of Verona, 6 of Atto of Vercelli, 5 of Flodoard, 4 of Amalarius, 3 each of
+Smaragdus, Angelomus, Sedulius Scotus, Regino, Einhard, Theodulf, Liutprand and Hucbald, 2 each of Christian of Stavelot (whom Migne calls Druthmar), Notker,
+Hrotsvitha and Abbo of Fleury, and one each of Freculf, Benedict of Aniane, Thietmar, Widukind, Nithard, Amulo, Heterius,
+Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
@@ -280,11 +284,19 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
 found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
-and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
+and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
+*LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
+*Collectiones*. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
 goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
+
+**What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
+begins with the first words to the next one with the others (Liutprand, Widukind, John the Deacon; Pertz on Einhard). `!heads A|B` makes headings of
+the lines in capitals that begin like this: the years in the annals of Flodoard and in Regino's chronicle from 818 on, the readings in Smaragdus.
+Regino's chronicle is so cited by its place in this row, not by the year itself. `!speakers`
+joins the name of a speaker to the words, in Hrotsvitha's plays, whose arguments and scenes are counted from 1 to 91 through all six.
 
 **Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
 some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back

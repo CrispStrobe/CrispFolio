@@ -32,7 +32,10 @@ import 'web_texts.dart' show TextPage;
 /// later editor has added, or the whole text once more. `!again WORDS` ends each page before the
 /// first such line that is not its beginning, where the pages go back to what others have too.
 /// `!without WORDS` leaves out the part of the wiki whose heading begins like this: a letter to the
-/// author, say.
+/// author, say. `!skip WORDS>WORDS` leaves out what stands between a line that begins with the
+/// first words and the next one with the others: a list of chapters, or a preface of the editor.
+/// `!heads A|B` makes headings for `=` of the lines in capitals that begin like this, such as the
+/// years of a chronicle. `!speakers` puts the name of a speaker before the words, not above them.
 ///
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
@@ -81,8 +84,32 @@ ImportResult importMigne(
       if (l.startsWith('!without '))
         RegExp('^=*${RegExp.escape(l.substring(9))}[^]*?(?=^==|(?![^]))', multiLine: true),
   ];
+  final skipped = [
+    for (final l in levels)
+      if (l.startsWith('!skip '))
+        if (l.substring(6).split('>') case [final first, final last])
+          RegExp('^=*${RegExp.escape(first)}[^]*?(?=^=*${RegExp.escape(last)})', multiLine: true),
+  ];
+  final heads = [
+    for (final l in levels)
+      if (l.startsWith('!heads '))
+        RegExp(
+          '^(?=(?:${l.substring(7)})(?![\\p{L}])[^\\p{Ll}\\n]*\$)',
+          multiLine: true,
+          unicode: true,
+        ),
+  ];
   for (final page in pages) {
     var text = page.text;
+    for (final part in skipped) {
+      text = text.replaceAll(part, '');
+    }
+    for (final head in heads) {
+      text = text.replaceAll(head, '==');
+    }
+    if (levels.contains('!speakers')) {
+      text = text.replaceAllMapped(_speaker, (m) => '${m[1]} ');
+    }
     for (final part in without) {
       text = text.replaceFirst(part, '');
     }
@@ -190,7 +217,7 @@ class _Migne {
         else if (w == '#')
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
-          '(?:^[ :*]*|(?<=[.?!»)]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s))'
+          '(?:^[ :*]*|(?<=[.?!»)]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s|--))'
         else
           '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
@@ -282,7 +309,7 @@ class _Migne {
     final level = words.indexOf('%');
     final ones = level < 0
         ? const <int>[]
-        : [for (final m in RegExp(r'^I\.\s', multiLine: true).allMatches(text)) m.start];
+        : [for (final m in RegExp(r'^:?I\.(?:\s|--)', multiLine: true).allMatches(text)) m.start];
     if (ones.isEmpty) return (text, 0);
     if (level == 0) return (text, ones.last);
     text = _withoutLists(text, RegExp('^=*(?:${words[level - 1]})\\s', multiLine: true));
@@ -829,6 +856,13 @@ final _title = RegExp(r'\|\s*OperaeTitulus *=([^|\n}]*)');
 final _volumeOf = RegExp(r'Patrologia Latina/(\d+)');
 
 final _greek = RegExp(r'\p{Script=Greek}', unicode: true);
+
+/// A line with only the name of who speaks.
+final _speaker = RegExp(
+  r'^(\p{Lu}[\p{Lu} ,]{2,40}\.)[ \t]*\n\s*(?=[^=\s])',
+  multiLine: true,
+  unicode: true,
+);
 
 /// The paragraphs that are not in Greek.
 String _latinOf(String text) => text
