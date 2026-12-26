@@ -213,6 +213,12 @@ Completed plan items and lanes, newest first.
   before the rules read them, a shin with a dot gets no second one, and joiners do not part a word.
   Before, about 5 % of the words in such texts differed from the package crisp_diacritics, now none of
   12,449. The rules are pinned at `e067acb0` (Jerusalem Talmud 68.2 → 68.5 %, Rashi 82.6 → 82.7 %).
+- **FD-21, Hebrew and the Talmuds learn from each other**: until now nothing that was learnt from Hebrew
+  served texts in Aramaic, and these got no rules. The Babylonian Talmud, which is not pointed, now takes
+  its points from the Jerusalem Talmud, the Mishnah, the Bible and the rules. If nothing is installed, the
+  longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
+  now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
+  or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

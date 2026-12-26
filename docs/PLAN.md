@@ -115,14 +115,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-20, more pointed Hebrew to learn from** (next, needs the six pointed editions of Sefaria in the
-      collections): measured with the six as text files beside `wlc` and `mishnah`. Texts alone: Rashi
-      74.7 → 83.1 %, Jerusalem Talmud 61.0 → 66.1 %, held-out Mishnah 83.8 → 85.7 %. Then the rules
-      should decide only where the texts are less than 60 % sure, not 90 %: 84.8, 69.3 and 86.3 %
-      instead of 84.0, 68.9 and 83.0 %. Without the six, 90 % stays better for Rashi (82.7 against
-      81.0 %) and the Talmud (68.5 against 67.7 %), so the limit has to depend on what was learnt from.
-      To do: that limit, and `_advice` for `he` names one of them. Sefaria does not say who pointed
-      them, so they are no test.
+    - **FD-20, more pointed Hebrew to learn from** (next): Rashi on the Pentateuch (Rosenbaum and
+      Silbermann, 1929-1934, public domain, at Sefaria) as a text of its own. Learnt from three of its
+      books, the other two gain 83.4 → 85.3 %. The six pointed editions of Sefaria (Midrash and
+      medieval prose) would give 1.5 points beyond the texts of today; nobody says who pointed them, so
+      they are no test.
+    - **FD-22, the model again**: CrispEmbed trains `older-hebrew-points` on Rashi and the Jerusalem
+      Talmud, too (DIA-06). If it beats the rules, it comes first again.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

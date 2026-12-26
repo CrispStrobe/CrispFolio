@@ -68,6 +68,18 @@ void main() {
     expect(read('דבר', 'דבר').text, 'דָּבָר');
   });
 
+  test('rules decide more often where many words were never learnt', () {
+    final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
+    String text(int unknown) =>
+        [for (var i = 0; i < 1000; i++) i < unknown ? 'חדש' : 'דבר'].join(' ');
+    expect(hebrew.sureAgainstRules([text(0)]), closeTo(0.52, 0.01));
+    expect(hebrew.sureAgainstRules([text(50)]), closeTo(0.71, 0.01));
+    expect(hebrew.sureAgainstRules([text(500)]), 0.9);
+    // One word says nothing yet.
+    expect(hebrew.sureAgainstRules(['דבר']), closeTo(0.9, 0.01));
+    expect(hebrew.sureAgainstRules([]), 0.9);
+  });
+
   test('what else a model would read comes after the readings of the texts', () {
     const others = ['דָּבָר', 'דֹּבֵר'];
     List<Reading> read(double share) =>

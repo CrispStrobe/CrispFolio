@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'fold.dart';
@@ -465,6 +466,26 @@ class Marker {
   /// the texts, by whether the texts had theirs for the word. Measured on Rashi
   /// and the Jerusalem Talmud, see docs/DESIGN.md.
   static const listedByRules = 0.55, newByRules = 0.45;
+
+  /// The share from which on a reading of what was learnt is right more often
+  /// than rules that contradict it, for [texts] to be marked. The more of their
+  /// words were never learnt, the less is known of how such texts are marked:
+  /// it is 0.5 if all are known, and 0.9 if a tenth is not. Measured on Rashi, the
+  /// Jerusalem Talmud, the Mishnah and modern Hebrew, after learning ten
+  /// collections, see docs/DESIGN.md.
+  double sureAgainstRules(Iterable<String> texts) {
+    // Few words say little. They count as if they stood among 50 others.
+    var words = 50, unknown = 5;
+    for (final text in texts) {
+      for (final word in restore(text)) {
+        if (word.marking == null) continue;
+        words++;
+        if (word.marking == Marking.unknown) unknown++;
+      }
+      if (words > 5000) break;
+    }
+    return min(0.9, 0.5 + 4 * unknown / words);
+  }
 
   MarkedWord _between(String text) => MarkedWord(text, text, null, const []);
 

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, entryOf;
 
 import 'analysis.dart';
 import 'library.dart';
@@ -128,7 +128,7 @@ Future<List<List<Reading>>> readMarks(
 /// right more often than the model, see docs/DESIGN.md. That for modern Hebrew is not
 /// used for the Bible, where it makes more mistakes than the texts alone. The
 /// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
-/// first for them.
+/// first for them. Aramaic has none of its own.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
@@ -136,7 +136,7 @@ Iterable<MarkModel> markModelsFor(String language) {
     final other => other,
   };
   return [
-    if (wanted == 'he')
+    if (wanted == 'he' || wanted == 'arc')
       for (final m in markModels)
         if (m.language == 'hbo') m,
     for (final m in markModels)
@@ -178,16 +178,31 @@ Future<ModelReadings> readByModel(
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
 
-/// Biblical and modern Hebrew help each other.
+/// Biblical and later Hebrew and the Aramaic of the Talmuds help each other.
 String _group(String language) => switch (language.split('-').first) {
-  'hbo' || 'he' || 'heb' => 'hbo',
+  'hbo' || 'he' || 'heb' || 'arc' => 'hbo',
   'ar' || 'ara' => 'ar',
   final other => other,
 };
 
+/// The Jerusalem Talmud is pointed, the Babylonian Talmud is not. Shabbat is its longest tractate.
+const _aramaic = 'sefaria.yerushalmi.shabbat';
+
+/// As in the collection, whose list only loads with a wait.
+const _aramaicTicket =
+    'sefaria\tsefaria.yerushalmi.shabbat\t'
+    'arc\t'
+    '500\t'
+    '\t'
+    'Jerusalem Talmud, Shabbat\t'
+    'edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015\t'
+    'Talmud/Yerushalmi/Seder%20Moed/Jerusalem%20Talmud%20Shabbat/Hebrew/The%20Jerusalem%20Talmud%2C%20edition%20by%20Heinrich%20W.%20Guggenheimer.%20Berlin%2C%20De%20Gruyter%2C%201999-2015.json\t'
+    'CC-BY-4.0\t'
+    'Heinrich W. Guggenheimer, De Gruyter, by way of Sefaria, CC BY 4.0';
+
 /// What to download for each language if nothing with marks is installed. The
 /// Mishnah spells and marks more like later Hebrew than the Bible does.
-const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'ar': 'vandyck', 'grc': 'sblgnt'};
+const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'arc': _aramaic, 'ar': 'vandyck', 'grc': 'sblgnt'};
 
 String? _advised(String language) =>
     _advice[language.split('-').first] ?? _advice[_group(language)];
@@ -290,7 +305,15 @@ String _readBy(MarkModel model) =>
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {
-  final id = hasOptionalMarks(text.language) ? _advised(text.language) : null;
+  var id = hasOptionalMarks(text.language) ? _advised(text.language) : null;
+  if (id == _aramaic) {
+    final entry = entryOf(_aramaicTicket);
+    // Browsers may not download it. The Bible has some Aramaic, too.
+    if (!const bool.fromEnvironment('dart.library.js_interop') || !entry.closedToBrowsers) {
+      return entry;
+    }
+    id = _advice['hbo'];
+  }
   return id == null ? null : catalogue.where((e) => e.info().id == id).firstOrNull;
 }
 
