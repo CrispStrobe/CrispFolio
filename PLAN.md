@@ -76,3 +76,24 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
+
+## Biblical editions and textual criticism (BIB, claimed 2026-12-26)
+
+**Owner** — CrispFolio biblical study thread (Emmaus comparison), branch
+`feature/biblical-evidence`. Coordinate overlapping changes here before
+starting a second implementation. Baseline on main includes #70, #72 and #77.
+
+| ID | Status and scope | Acceptance checks |
+| --- | --- | --- |
+| BIB-01 | Claimed · Link Greek variant hits to their source row and base reading. | Preserve source revision, STEP position, form, Strong number, morphology and explicit support in CLI/MCP evidence. Keep multiple alternatives apart and handle verses absent from the base. |
+| BIB-02 | Claimed · Review TAGNT support and provide reproducible full-source checks. | Verify the two pinned files, reconcile variant counts and displaced sigla, test John 1.18 and Matthew 13.4, and keep alternative words out of base concordance counts. |
+| BIB-03 | Claimed · Test verified publisher ZIP installation through the web reader. | Exercise picker cancellation, wrong edition, replacement protection and store-tier gating. Reuse the catalogue digest and attribution checks. |
+| BIB-04 | Claimed · Audit missing biblical witnesses and commentary coverage. | Record rights per edition, actual book coverage, numbering and gaps. Revisit Turkish and Burmese only with new rights evidence. |
+
+This scope is limited to biblical packs and their study tools. SCH-01/02
+and #79 own Guide links and Judaeo-Arabic, ALC and #80 own Arabic–Latin
+relationships, MED-32/33 own medieval TEI and scholastic references.
+Coordinate shared reader changes with those owners. Leave general SCH-09
+classification, OCR, diacritics training and corpus publication to their
+respective threads. Preserve both licence tiers. Keep tests offline by
+default and use existing CI.
