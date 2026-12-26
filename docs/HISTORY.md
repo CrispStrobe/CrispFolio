@@ -253,7 +253,8 @@ Completed plan items and lanes, newest first.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
 - **Greek editions that have accents in part**: the reader can leave accented words as they are and
-  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.106, which also leaves labels of diagrams
+  such as `τῷ Ζ Η Θ Ι` alone).
 - **Notes follow their passage**: where a newer edition of a text numbers its passages in another way,
   bookmarks, notes and the place read last go to the passage with the same opening words, also from
   a backup. If these words are there more than once or not at all, a note stays at its number.
