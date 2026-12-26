@@ -43,6 +43,9 @@ void main() {
     final aids = aidsFor(
       entry('tr').info(),
     ).where((a) => a.kind == AidKind.commentary).map((a) => a.id);
+    final volumes = aidsFor(entry('tr').info()).where((a) => a.id.startsWith('gill-'));
+    expect(volumes.map((a) => a.title).toSet(), hasLength(7));
+    expect(volumes.firstWhere((a) => a.id == 'gill-mat').title, contains('MAT–ACT'));
     expect(aids, containsAll(['jfb', 'gill-mat', 'tagnt-notes']));
     expect(aidsFor(entry('quran').info()).where((a) => a.kind == AidKind.commentary), isEmpty);
   });
