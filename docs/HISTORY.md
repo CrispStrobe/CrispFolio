@@ -4,6 +4,28 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
+  title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
+  a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:
+  twelve commentaries on Paul of the Ambrosiaster stood under Ambrose as well, and John the Deacon's life of Gregory the Great
+  under Gregory. `textAuthors` says who wrote such a text; the text itself still shows what its edition says.
+- **The poets of the *Anthologia Graeca*.** Its five volumes stood under "Greek Anthology" alone, though each epigram names its
+  poet by a number. Now all 3,046 epigrams with a poet have them in the layer `speaker`: the search understands
+  `speaker:Meleager ερως`, and the reader says whose verses these are. The poets stand in the list with *Epigrammata*, each volume
+  opening at their first one, and with their editions: Simonides, Callimachus, Posidippus. With the Fathers of the catenae
+  187 names are new. The edition has only "Antipater" for two poets; namesakes have a second name where it is certain
+  (`Antipater Sidonius`), and 78 epigrams by others, such as two of the Dionysii, only the bare name and no place in the list.
+  The volumes say which books they hold, and the fifth comes last, not first.
+  Other spellings can now be searched beside `speaker:"John Chrysostom"` and `gloss:"to kill"`, whose words got a `~`, too.
+- **Who speaks in a catena.** The *catenae* on the New Testament name each Father before his words (`Ὠριγένους.`),
+  but a whole chapter was one passage, and nobody could tell or search whose words it had. Now each extract is a passage, and
+  the layer `speaker` has its author: 4,709 extracts from 35 Fathers, 1,562 of them from Chrysostom. `catena.dart`
+  knows the names in their many misprints (`Ὠριφένους`, `Κυτίλλου`), `Τοῦ αὐτοῦ` as whoever spoke last, the see that tells
+  one Theodore from another, and extracts of two. A bare `Γρηγορίου` stays "Gregory", and an extract without a name
+  has none. The reader says "Words of Origen, as the edition says", the search has a menu of the Fathers and understands
+  `speaker:Origen θεος`, and each Father has *Fragmenta in catenis* in the list, which opens at his first extract
+  (`speakersWithin`). All references from before still lead there; catenae that are here already stay as they are until
+  they are fetched again. Not done: Cramer's volumes in `editions` (`ogl.catenae-1` to `-8`), the same text from another scan.
 - **The Latin Fathers after Migne stand with their other editions.** Of the 59 works that came from Wikisource, 34 stood
   beside the same work under another title: *Historia Francorum* and *Historiae Ecclesiasticae Francorum Libri Decem*,
   *De idolorum vanitate* and *Quod Idola Dii non sint*, eight of Cyprian. Each pair was compared word by word. The

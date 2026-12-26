@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
+import 'catena.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
 import 'epidoc.dart';
@@ -282,7 +284,11 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       final path = work.place.isNotEmpty
           ? work.place
           : '$repository/data/${parts[0]}/${parts[1]}/$file.xml';
-      return importTei(await fetch(raw(path)), info, cited: true);
+      final source = await fetch(raw(path));
+      // The Catenae Graecorum Patrum in Novum Testamentum.
+      if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
+      if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      return importTei(source, info, cited: true);
     };
 
 /// The numbers in `7 20-23`, which may also be `1234a`.

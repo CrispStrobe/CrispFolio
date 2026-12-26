@@ -95,6 +95,15 @@ LANGUAGES = {'grc': 'grc', 'gre': 'grc', 'lat': 'la', 'eng': 'en', 'fre': 'fr', 
              'spa': 'es', 'mul': 'la', 'far': 'fa', 'heb': 'he', 'ara': 'ar', 'cop': 'cop', 'por': 'pt'}
 
 
+# The books in each volume of the Greek Anthology, which have one title.
+ANTHOLOGY = {
+    'tlg7000.tlg001.perseus-grc6': 'Books 1–6',
+    'tlg7000.tlg001.perseus-grc7': 'Books 7–8',
+    'tlg7000.tlg001.perseus-grc8': 'Book 9',
+    'tlg7000.tlg001.perseus-grc9': 'Books 10–12',
+    'tlg7000.tlg001.perseus-grc10': 'Books 13–16',
+}
+
 # Authors with a number of their own and the name of another one: this is the commentator on
 # the Psalms from the fifth century, not Arnobius of Sicca.
 NAMESAKES = {'stoa0034a': 'Arnobius the Younger'}
@@ -139,7 +148,8 @@ def cts(repo, taken=''):
         path = os.path.relpath(f, base)
         prefix = 'pl.' if taken and os.path.exists(f'{SRC}{taken}/{path}') else ''
         place = '' if path == derived and not prefix else f'{repo}/{path}'
-        yield row(prefix + name, language, os.path.getsize(f), author, short(title, 150), short(about), place)
+        about = '. '.join(filter(None, (ANTHOLOGY.get(name), short(about))))
+        yield row(prefix + name, language, os.path.getsize(f), author, short(title, 150), about, place)
 
 
 FURTHER = {

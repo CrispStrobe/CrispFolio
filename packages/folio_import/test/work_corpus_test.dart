@@ -52,6 +52,12 @@ void main() {
     // The third book on farming is not that on the Latin language.
     expect(work('lacus-curtius.varro'), same(work('lacus-curtius.varro-de-re-rustica')));
     expect(work('latin-library.sen-sen-hercules').title, 'Hercules Oetaeus');
+    // By Ambrosiaster, though they stand among the works of Ambrose.
+    for (final id in textAuthors.keys) {
+      expect(work(id).author, textAuthors[id], reason: id);
+    }
+    expect(work('stoa0022.stoa055a.opp-lat1'), same(work('migne-fathers.ambrosiaster-ad-romanos')));
+    expect(work('tmp1272.tmp1272.opp-lat1').variants, hasLength(2));
     // GLAUx has letters where the Thesaurus has one number, or two.
     expect(work('glaux.0007-084a'), same(work('tlg0007.tlg084a.perseus-grc3')));
     expect(work('glaux.0007-084b'), same(work('tlg0007.tlg084b.perseus-grc3')));
@@ -80,7 +86,7 @@ void main() {
         );
       }
       // Its own work comes to these, unless it is one of them, and authors without a numbered one.
-      final places = authorsWithin[id]?.values.toSet() ?? const {};
+      final places = {...?authorsWithin[id]?.values, ...?speakersWithin[id]?.values};
       final others = under.where(
         (w) =>
             places.contains(w.placeIn(id)) &&
@@ -178,6 +184,40 @@ void main() {
     expect(cratinus.variants.map((t) => t.id), ['ogl.comicorumatticorum-1', 'ogl.meineke-fcg2']);
     // As historian, poet and philosopher.
     expect(authors['Ion Chius']!.works.single.variants, hasLength(5));
+  });
+
+  test('a Father stands with his extracts, and a poet with his epigrams', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    final authors = {for (final a in corpus.authors) a.author: a};
+    speakersWithin.forEach((id, places) {
+      places.forEach((name, place) {
+        final works = authors[knownAuthor(name)]?.works.where((w) => w.placeIn(id) == place);
+        expect(works, hasLength(1), reason: '$name in $id');
+        final title = id.startsWith('tlg7000.') ? 'Epigram' : 'Fragmenta in catenis';
+        expect(works!.single.title, startsWith(title), reason: name);
+      });
+    });
+    // He has no other text here. The catenae stay with the rest of their own, too.
+    expect(authors['Severian of Gabala']!.works.single.variants, hasLength(greaterThan(15)));
+    expect(authors['Catenae (Novum Testamentum)']!.works, hasLength(greaterThan(25)));
+    // The volumes in their order, 10 after 9.
+    expect(authors['Meleager']!.works.single.variants.map((t) => t.id), [
+      for (var n = 6; n <= 10; n++) 'tlg7000.tlg001.perseus-grc$n',
+    ]);
+    // With the epigrams that are here on their own.
+    final theodoridas = authors['Theodoridas']!.works.single.variants.map((t) => t.id);
+    expect(theodoridas, contains('glaux.1715-001'));
+    expect(theodoridas.length, greaterThan(1));
+    // Two poets have this name, and a historian.
+    expect(authors['Antipater']!.works.map((w) => w.title), isNot(contains('Epigrammata')));
+    expect(
+      authors['Callimachus']!.works
+          .where((w) => w.title.startsWith('Epigram'))
+          .first
+          .variants
+          .map((t) => t.id),
+      containsAll(['glaux.0533-003', 'tlg7000.tlg001.perseus-grc6']),
+    );
   });
 
   test('every title of the list leads texts to their work', () async {
