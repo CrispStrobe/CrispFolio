@@ -395,4 +395,142 @@ void main() {
     expect(works.first.works[2].variants, hasLength(2));
     expect(works.last.works.single.variants, hasLength(2));
   });
+
+  test('a volume stands under the works that it holds, and once in a list of what is here', () {
+    final texts = [
+      _info('tlg0018.tlg020.1st1k-grc1', 'De Abrahamo', author: 'Philo'),
+      _info('tlg0018.tlg021.1st1k-grc1', 'De Josepho', author: 'Philo'),
+      _info('ogl.philo-4', 'De Abrahamo; De Iosepho; De Decalogo', author: 'Philo'),
+      _info('tlg2034.tlg006.opp-grc1', 'Isagoge', author: 'Porphyrius'),
+      _info('ogl.commentaria-04-1', 'Commentaria 04, 1', author: 'Adolfus Busse'),
+    ];
+    final all = corpus(texts);
+    expect(all.authors.map((a) => a.author), hasLength(2));
+    final philo = all.authors.singleWhere((a) => a.author.startsWith('Philo'));
+    expect(philo.works, hasLength(3));
+    expect(philo.variantCount, 3);
+    final abraham = philo.works.first;
+    expect(abraham.variants.map((t) => t.id), ['tlg0018.tlg020.1st1k-grc1', 'ogl.philo-4']);
+    expect(abraham.holdsMore('ogl.philo-4'), isTrue);
+    expect(abraham.areApart('tlg0018.tlg020.1st1k-grc1', 'ogl.philo-4'), isTrue);
+    // Who opens the volume itself is not led to one of its works.
+    expect(all.workOf(factsOf(texts[2]))!.variants, hasLength(1));
+    expect(all.workOf(factsOf(texts[4]))!.title, 'Isagoge');
+
+    final once = Corpus.of(texts, factsOf, once: true);
+    expect(once.authors, hasLength(3));
+    expect(once.authors.expand((a) => a.works), everyElement(hasLengthOne));
+    // Without the works that it holds, a volume stays with its editor.
+    expect(corpus([texts.last]).authors.single.author, 'Adolfus Busse');
+  });
+
+  test('a Latin translation that says so in its title stands beside the original', () {
+    final greek = _info('dfhg.abydenus', 'Fragmenta', author: 'Abydenus');
+    final latin = _info(
+      'dfhg.abydenus.la',
+      'Fragmenta in Latin',
+      author: 'Abydenus',
+      language: 'la',
+    );
+    final work = corpus([latin, greek]).authors.single.works.single;
+    expect(work.title, 'Fragmenta');
+    expect({for (final l in work.languages) l.language}, {'grc', 'la'});
+    expect(isSameWork(greek, latin), isTrue);
+    expect(work.areApart(greek.id, latin.id), isFalse);
+  });
+
+  test('a volume opens where the work begins in it, or was left', () {
+    const id = 'tlg0358.tlg001.1st1k-grc1';
+    final all = corpus([
+      _info(id, 'Introductio arithmetica', author: 'Nicomachus'),
+      _info('tlg0358.tlg005.1st1k-grc1', 'Problemata', author: 'Nicomachus'),
+      _info('ogl.philo-4', 'De Abrahamo; De Iosepho', author: 'Philo'),
+      _info('tlg0018.tlg020.1st1k-grc1', 'De Abrahamo', author: 'Philo'),
+      _info('tlg0018.tlg021.1st1k-grc1', 'De Josepho', author: 'Philo'),
+    ]);
+    WorkGroup<PackInfo> work(String title) =>
+        all.authors.expand((a) => a.works).singleWhere((w) => w.title == title);
+    Pack volume(String id, List<String> refs) {
+      final b = PackBuilder(_info(id, 'Volume'));
+      for (final ref in refs) {
+        b
+          ..passage(ref)
+          ..token('λόγος');
+      }
+      return Pack.open(b.build());
+    }
+
+    final [abraham, joseph] = [work('De Abrahamo'), work('De Josepho')];
+    final philo = volume('ogl.philo-4', [
+      'p1',
+      'VOL._IV..1.head1',
+      'VOL._IV..1.1',
+      'VOL._IV..2.head1',
+      'VOL._IV..2.1',
+      'VOL._IV..3.head1',
+    ]);
+    expect(joseph.placeIn('ogl.philo-4'), 'VOL._IV..2.head1');
+    expect(joseph.placeIn('tlg0018.tlg021.1st1k-grc1'), isNull);
+    expect(joseph.readingPlaceIn(philo), 'VOL._IV..2.head1');
+    expect(joseph.readingPlaceIn(philo, last: 'VOL._IV..2.1'), 'VOL._IV..2.1');
+    for (final elsewhere in ['p1', 'VOL._IV..1.1', 'VOL._IV..3.head1', 'gone']) {
+      expect(joseph.readingPlaceIn(philo, last: elsewhere), 'VOL._IV..2.head1');
+    }
+    expect(abraham.readingPlaceIn(philo, last: 'VOL._IV..1.1'), 'VOL._IV..1.1');
+    // Another version of the volume may count otherwise.
+    expect(joseph.readingPlaceIn(volume('ogl.philo-4', ['1', '2']), last: '2'), isNull);
+    // The work that the volume is called after has no place in the list.
+    expect(work('Problemata').placeIn(id), '3.head1');
+  });
+
+  test('an author of whom only collections of fragments have something stands under the name', () {
+    final texts = [
+      _info('ogl.fragmentevorsokratiker-1', 'Vorsokratiker, vol. 1', author: 'Hermann Diels'),
+      _info('ogl.fragmentevorsokratiker-2', 'Vorsokratiker, vol. 2', author: 'Hermann Diels'),
+      _info('ogl.poetaelyrici-2', 'Poetae Lyrici Graeci, vol. 2', author: 'Theodor Bergk'),
+      _info('dfhg.ion-chius', 'Fragmenta', author: 'Ion Chius'),
+      _info('tlg0593.1st1k001.1st1k-grc1', 'Encomium of Helen', author: 'Gorgias of Leontini'),
+      _info('glaux.0593-001', 'Testimonium', author: 'Gorgias'),
+    ];
+    final all = Corpus.of(texts, factsOf);
+    List<WorkGroup<PackInfo>> of(String author) =>
+        all.authors.singleWhere((a) => a.author == author).works;
+    final hippon = of('Hippon').single;
+    expect(hippon.title, 'Fragmenta');
+    expect(hippon.variants.map((t) => t.id), {
+      'ogl.fragmentevorsokratiker-1',
+      'ogl.poetaelyrici-2',
+    });
+    expect(hippon.variants.every((t) => hippon.holdsMore(t.id)), isTrue);
+    expect(hippon.placeIn('ogl.fragmentevorsokratiker-1'), 'VOL..26.head1');
+    // Beside the fragments that others have of him.
+    final ion = of('Ion Chius').single;
+    expect(ion.variants.first.id, 'dfhg.ion-chius');
+    expect(ion.variants, hasLength(3));
+    // The volume itself stays where it was, and is not counted among the works of a poet.
+    expect(all.workOf(factsOf(texts[2]))!.author, 'Theodor Bergk');
+    // A list in which each text stands once does not name them.
+    final once = Corpus.of(texts, factsOf, once: true);
+    expect(once.authors.map((a) => a.author), isNot(contains('Hippon')));
+    // GLAUx has no title for it.
+    final helen = of('Gorgias').singleWhere((w) => w.variants.any((t) => t.id == 'glaux.0593-001'));
+    expect(helen.title, 'Encomium of Helen');
+
+    // A copy from before the long parts were divided opens at the part.
+    Pack volume(List<String> refs) {
+      final b = PackBuilder(texts[1]);
+      for (final ref in refs) {
+        b
+          ..passage(ref)
+          ..token('λόγος');
+      }
+      return Pack.open(b.build());
+    }
+
+    expect(helen.placeIn('ogl.fragmentevorsokratiker-2'), 'vol..14.p66');
+    expect(helen.readingPlaceIn(volume(['vol..14.head1', 'vol..14.p66'])), 'vol..14.p66');
+    expect(helen.readingPlaceIn(volume(['vol..13', 'vol..14.head1'])), 'vol..14');
+  });
 }
+
+final hasLengthOne = predicate<WorkGroup<PackInfo>>((w) => w.variants.length == 1);

@@ -118,12 +118,18 @@ Future<List<String>> _installedTexts(Library library, String wanted) async {
   if (library.packs.any((p) => p.id == wanted)) return [wanted];
   final words = plainName(wanted).split(' ')..removeWhere((w) => w.isEmpty);
   if (words.isEmpty) return [wanted];
-  final found = [
-    for (final w in _lookUp(await _corpusWith(library), words).works)
-      for (final t in w.variants)
-        if (t.own case final own?) own.id,
-  ];
-  return found.isEmpty ? [wanted] : found;
+  final found = <String>{}, volumes = <String>{};
+  for (final w in _lookUp(await _corpusWith(library), words).works) {
+    for (final t in w.variants) {
+      if (t.own case final own?) (w.holdsMore(own.id) ? volumes : found).add(own.id);
+    }
+  }
+  // A volume with other works in it only if there is nothing else.
+  return found.isNotEmpty
+      ? found.toList()
+      : volumes.isNotEmpty
+      ? volumes.toList()
+      : [wanted];
 }
 
 /// The works that have [words] in the title of one of their texts. If one is
@@ -164,7 +170,14 @@ Json _listed(
   if (some case [final work] when open || some.length == 1) {
     final languages = <String, List<Json>>{};
     for (final t in texts(work)) {
-      (languages[t.facts.language] ??= []).add(_offer(t, part: work.partOf(t.facts.id)));
+      (languages[t.facts.language] ??= []).add(
+        _offer(
+          t,
+          part: work.partOf(t.facts.id),
+          volume: work.holdsMore(t.facts.id),
+          begins: work.placeIn(t.facts.id),
+        ),
+      );
     }
     return {
       'author': work.author,
@@ -197,12 +210,14 @@ Map<String, int> _countOf(List<String> languages) {
 
 String _countText(Object? n, String what) => '$n $what${n == 1 ? '' : 's'}';
 
-Json _offer(_CorpusItem t, {List<int>? part}) {
+Json _offer(_CorpusItem t, {List<int>? part, bool volume = false, String? begins}) {
   final info = t.own ?? t.offered!.info;
   return {
     'id': info.id,
     'title': info.title,
     'part': ?part?.join('.'),
+    if (volume) 'holds_other_works': true,
+    'begins_at': ?begins,
     'edition': ?info.edition,
     'licence': info.licence.id,
     'collection': ?t.offered?.collection?.id,
@@ -230,8 +245,9 @@ String showCorpus(Json r) => [
     for (final l in languages.cast<Json>()) ...[
       '\n${l['language']}',
       for (final t in _list(l, 'texts'))
-        '  ${t['id']}  ${t['part'] == null ? t['edition'] ?? t['title'] : t['title']} '
-            '(${[t['licence'], if (t['installed'] == true) 'installed'].join('; ')})',
+        '  ${t['id']}  '
+            '${t['part'] == null && t['holds_other_works'] != true ? t['edition'] ?? t['title'] : t['title']} '
+            '(${[t['licence'], if (t['holds_other_works'] == true) 'with other works', if (t['begins_at'] != null) 'from ${t['begins_at']}', if (t['installed'] == true) 'installed'].join('; ')})',
     ],
   ],
   if (r['more'] != null) '… ${r['more']} more',

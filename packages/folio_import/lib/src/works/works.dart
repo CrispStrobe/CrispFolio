@@ -16,6 +16,8 @@ import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
+import 'hq_arabic.g.dart' deferred as hq_arabic;
+import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -53,6 +55,12 @@ import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'hq-arabic':
+      await hq_arabic.loadLibrary();
+      return hq_arabic.rows;
+    case 'hq-hebrew':
+      await hq_hebrew.loadLibrary();
+      return hq_hebrew.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
