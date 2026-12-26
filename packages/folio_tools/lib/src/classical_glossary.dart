@@ -3,9 +3,7 @@
 /// These glosses are keyed by CAMeL lemma or a known inflected headword. Several
 /// senses may fit a lemma, so the surrounding text determines the meaning.
 String? classicalArabicGloss(String lemma) =>
-    classicalArabicTerms[lemma
-        .replaceAll(_optionalMarks, '')
-        .replaceAll('ٱ', 'ا')];
+    classicalArabicTerms[lemma.replaceAll(_optionalMarks, '').replaceAll('ٱ', 'ا')];
 
 final _optionalMarks = RegExp(r'[ـً-ْٰ]');
 

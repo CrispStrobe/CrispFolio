@@ -575,11 +575,13 @@ List<String> _letters(String text) {
 /// A proposed vocalization may only change marks on this exact source token.
 bool _canChooseArabicReading(Pack pack, int token, String reading) {
   final raw = pack.layer('camelCandidates')?.value(token);
-  if (raw == null || raw.isEmpty || reading.isEmpty || reading.contains(RegExp(r'[\s:]')))
+  if (raw == null || raw.isEmpty || reading.isEmpty || reading.contains(RegExp(r'[\s:]'))) {
     return false;
+  }
   final source = pack.layer('text')!.value(token);
-  if (!sameArabicLetters(source, reading) || _wholeWord(pack, token) != (token, token + 1))
+  if (!sameArabicLetters(source, reading) || _wholeWord(pack, token) != (token, token + 1)) {
     return false;
+  }
   try {
     final values = jsonDecode(raw);
     return values is List && values.any((v) => v is Map && v['diac'] == reading);
