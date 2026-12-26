@@ -156,11 +156,18 @@ Future<List<List<Reading>>> readMarks(
   List<String> texts, {
   MarkModel? helper,
 }) async {
+  // Both at once, but in a browser each would take all of its workers.
+  const inBrowser = bool.fromEnvironment('dart.library.js_interop');
+  final first = library.mark(model, texts);
+  if (inBrowser && helper != null) await first;
+  final [own, ...others] = await Future.wait([
+    first,
+    if (helper != null) library.mark(helper, texts),
+  ]);
   final read = [
-    for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
+    for (final words in own) [for (final r in words) model.judged(r)],
   ];
-  if (helper == null) return read;
-  takeSure(read, await library.mark(helper, texts), helper.overRules!);
+  if (helper != null) takeSure(read, others.single, helper.overRules!);
   return read;
 }
 

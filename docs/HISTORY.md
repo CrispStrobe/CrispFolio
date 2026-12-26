@@ -393,6 +393,7 @@ Completed plan items and lanes, newest first.
   were missing as installed.
 - **FD-27, what a model or text gains**: beside each model and text that helps with points, the app and
   `folio aids` say how many of 100 words were right in a test with it and without, given what is installed.
+- **Rules and model at the same time**: outside of browsers they read a text at once, not one after the other.
 - **Adding points is faster**: quotations are found in about a tenth of the time, and the native library
   is asked by several isolates at once, which took 10 instead of 28 seconds for 13,000 words. The results
   are the same.

@@ -32,8 +32,7 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
   limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
-- **FD-29**: open rules and model once for a whole text, not for each 10,000 letters, and ask both
-  at the same time where that does not need more workers in a browser.
+- **FD-29**: open the model once for a whole text, not for each 10,000 letters.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
