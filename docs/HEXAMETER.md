@@ -557,9 +557,80 @@ reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
 
+## Latin hiatus and initial i
+
+The scanner now treats *eum* and *eundem* as beginning with two vowels,
+including when an enclitic follows. The initial *i* of *iit* counts as a
+vowel for both syllabification and elision. For *Troia* the scanner tries
+a separate *i* when the ordinary glide reading fails, lacks a central
+break or has a spondaic fifth foot. A tie keeps the glide. The earlier
+[boundary audit](#exact-pause-positions) used the scanner at `6535a8f`.
+The revision fixes Aeneid 1.376 and 5.239 in both modes and recovers
+2.763 in mixed mode. At 1.249 the unmarked form still permits two
+readings. An explicit short final vowel (*Trōiă*) gives the source scan.
+Forcing that quantity everywhere lost five correct mixed scans in a
+development trial.
+
+The regression set pools all Latin JSONL splits through `latin_offset`.
+The separate test uses David Chamberlain’s
+[Hypotactic](https://hypotactic.com/latin/about.html) annotations for
+Lucretius 1 and 6 (CC BY 4.0), excluding 23 invalid and 97 duplicate
+lines. These two books have no explicit primary marks. No previously
+correct foot pattern was lost in either set or mode.
+
+| Metric | Ordinary before | Ordinary now | Mixed before | Mixed now |
+| --- | ---: | ---: | ---: | ---: |
+| Exact feet / 30,547 earlier lines | 29,013 | 29,045 | 28,664 | 28,696 |
+| Full primary mark / 602 earlier marks | 587 | 589 | 580 | 583 |
+| Exact feet / 2,280 new lines | 2,194 | 2,197 | 2,151 | 2,154 |
+| Sole possible cut / 1,070 new lines | 1,040 | 1,041 | 1,015 | 1,016 |
+| Prose accepted / 65,780 windows | 6,373 | 6,209 | 1,784 | 1,721 |
+
+The prose comparison uses the [Clementina pack](READING_BENCHMARKS.md).
+Ordinary mode dropped 269 windows and added 105. Mixed mode dropped
+85 and added 22. These are acceptance counts on narrative controls.
+Widths overlap and some passages contain verse.
+
+To repeat the comparison, use the same fixtures with the previous and
+current `scansion.dart`. The two additional books are a provisional
+sample. The original download hashes were lost when the workspace went
+offline. The commands below log fresh hashes for comparison between runs.
+Check for 1,116 and 1,284 source rows respectively. Matching counts alone
+cannot guarantee identical editions. Run at the repository root with
+the earlier fixtures in `$work` and the reading packs in `$FOLIO_HOME`.
+
+```sh
+for book in lucretius1 lucretius6; do
+  curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
+done
+PYTHONPATH=tool python3 - "$work" > "$work/latin_hiatus.jsonl" <<'PY'
+import hashlib, sys
+from pathlib import Path
+import prepare_caesura as p
+
+folder = Path(sys.argv[1])
+p.LATIN += ("latin_hiatus",)
+books = p.BOOKS["latin_hiatus"] = {}
+for book in ("lucretius1", "lucretius6"):
+    books[book] = hashlib.sha256((folder / (book + ".html")).read_bytes()).hexdigest()
+    print(book, books[book], file=sys.stderr)
+p.prepare(folder, "latin_hiatus")
+PY
+for split in la confirm latin_next latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset; do
+  cat "$work/$split.jsonl"
+done > "$work/earlier-la.jsonl"
+cd packages/folio_tools
+for mode in la la-mixed; do
+  dart run tool/evaluate_caesura.dart "$mode" "$work/earlier-la.jsonl"
+  dart run tool/evaluate_caesura.dart "$mode" "$work/latin_hiatus.jsonl"
+done
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" --unique \
+  vulgata:ACT vulgata:LUK vulgata:JHN vulgata:MAT vulgata:MRK vulgata:GEN vulgata:EXO
+```
+
 ## Exact pause positions
 
-The new Hypotactic samples use the unchanged scanners. The Latin set covers
+The following results predate the Latin hiatus revision. The Latin set covers
 Aeneid 2, Georgics 1, Metamorphoses 8 and Lucretius 5. Preparation excludes
 87 invalid lines and 102 overlaps. Iliad 7 and Odyssey 7 lose 115 overlaps.
 Both modes include abstentions in the denominator. The last column tests

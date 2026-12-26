@@ -482,6 +482,8 @@ bool _joinedEu(String word, int offset) {
   final lower = word.toLowerCase();
   // Present participle of eo, including the compound forms.
   if (lower.startsWith('eunt', offset)) return false;
+  // The pronoun e-um and its compound e-undem keep two vowels.
+  if (offset == 0 && _pronounEu.hasMatch(lower)) return false;
   if (offset == 0) return lower.length == 2 || !_isVowelChar(lower[2]);
   if (offset == 1 && lower.startsWith('teucr')) return true;
   return const {
@@ -542,8 +544,17 @@ bool _joinedPair(String word, int offset, String pair, bool bronze) {
   return _diphthongs.contains(pair);
 }
 
-// Iulus has vocalic initial i, unlike Iuppiter and ius.
-final _iulus = RegExp(r'^iul(us|um|o|i|e)$');
+final _troia = RegExp(r'^tr[oō]i[aă]$', caseSensitive: false);
+final _pronounEu = RegExp(r'^eu(?:m|ndem)(?:que|ve|ne)?$');
+// Iulus and the perfect of eo have vocalic initial i. Use the same
+// decision for the preceding word's elision and for the nucleus itself.
+final _vocalicI = RegExp(r'^i(?:ul(?:us|um|o|i|e)|i(?:t|sti|stis|mus|sse)?)(?:que|ve|ne)?$');
+bool _initialGlide(String word) =>
+    word.length > 1 &&
+    word.startsWith('i') &&
+    _isVowelChar(word[1]) &&
+    !_vocalicI.hasMatch(word.split('').map(_stripMacron).join());
+
 // The Greek patronymic Priam-e-i-a has a syllabic i between vowels.
 final _priamEia = RegExp(r'^priamei[ao](?:m|s|que)?$');
 final _air = RegExp(r'^aer($|a$|e$|is$|em$|i$|i[auo])');
@@ -562,6 +573,7 @@ final _quantityHints = <String, String>{
     crūdēlis ămŏr crūdēlī pĭĕtātĕ sŏlĭō
     ŏpŭlĕntĭa nōdīs prĭŏr fīnis rŭĭt ĭgnī sēcum
     cŭpīdō vĭcēs hērōs lăcrĭmās ĕquōs ĕquō
+    ĕum ĕundem ĭit
     trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
     rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
     pătĕrās prĕcĭbŭs grăvĭdī lăcĕssīta cedrō itălus
@@ -668,31 +680,41 @@ HexameterLineScan scanLatinHexameter(
   // conflicts without using verse references or inferring a word's meaning.
   final ambiguousAir = words.any((w) => _air.hasMatch(w.toLowerCase()));
   final ambiguousU = words.any((w) => w.toLowerCase().startsWith('suet'));
+  // The usual Tro-ja can also be scanned Tro-i-a.
+  final ambiguousTroia = words.any((w) => _troia.hasMatch(w));
   HexameterLineScan? best;
   int? fewest;
   for (final bronze in [false, if (ambiguousAir) true]) {
     for (final splitU in [false, if (ambiguousU) true]) {
-      final reading = _scanLatin(
-        words,
-        line,
-        ref,
-        language,
-        bronze: bronze,
-        splitU: splitU,
-        mixedText: mixedText,
-      );
-      best ??= reading.scan;
-      if (!reading.scan.resolved) continue;
-      // Prefer a supported central break when syllabifications tie.
-      if (fewest == null ||
-          reading.conflicts < fewest ||
-          (reading.conflicts == fewest &&
-              best.caesuraCandidates.isEmpty &&
-              reading.scan.caesuraCandidates.isNotEmpty)) {
-        best = reading.scan;
-        fewest = reading.conflicts;
-        if (fewest == 0 && (!(ambiguousAir || ambiguousU) || best.caesuraCandidates.isNotEmpty)) {
-          return best;
+      for (final splitTroia in [false, if (ambiguousTroia) true]) {
+        final reading = _scanLatin(
+          words,
+          line,
+          ref,
+          language,
+          bronze: bronze,
+          splitU: splitU,
+          splitTroia: splitTroia,
+          mixedText: mixedText,
+        );
+        best ??= reading.scan;
+        if (!reading.scan.resolved) continue;
+        // Prefer a supported central break when syllabifications tie.
+        // For Troia, also compare the regularity of the fifth foot.
+        bool regularClose(HexameterLineScan scan) => scan.feet[4].kind == FootKind.dactyl;
+        if (fewest == null ||
+            reading.conflicts < fewest ||
+            (reading.conflicts == fewest &&
+                reading.scan.caesuraCandidates.isNotEmpty &&
+                (best.caesuraCandidates.isEmpty ||
+                    (splitTroia && !regularClose(best) && regularClose(reading.scan))))) {
+          best = reading.scan;
+          fewest = reading.conflicts;
+          if (fewest == 0 &&
+              (!(ambiguousAir || ambiguousU || ambiguousTroia) ||
+                  (best.caesuraCandidates.isNotEmpty && (!ambiguousTroia || regularClose(best))))) {
+            return best;
+          }
         }
       }
     }
@@ -707,6 +729,7 @@ HexameterLineScan scanLatinHexameter(
   String language, {
   required bool bronze,
   required bool splitU,
+  required bool splitTroia,
   required bool mixedText,
 }) {
   final raw = <_RawSyllable>[];
@@ -743,10 +766,11 @@ HexameterLineScan scanLatinHexameter(
           continue;
         }
       }
-      if (beforeVowel && c == 'i' && !(i == 6 && _priamEia.hasMatch(plain))) {
+      final vocalicTroia = splitTroia && i == 3 && _troia.hasMatch(lower);
+      if (beforeVowel && c == 'i' && !vocalicTroia && !(i == 6 && _priamEia.hasMatch(plain))) {
         final between = i > 0 && _isVowelChar(w[i - 1]) && !(i >= 2 && lower[i - 2] == 'q');
         final compound = prefix?.end == i;
-        if ((i == 0 && !_iulus.hasMatch(plain)) ||
+        if ((i == 0 && _initialGlide(lower)) ||
             between ||
             compound ||
             (i == 2 && plain.startsWith('abiet'))) {
@@ -799,11 +823,7 @@ HexameterLineScan scanLatinHexameter(
         lowerCurr.length >= 2 &&
         lowerCurr.endsWith('m') &&
         _isVowelChar(currWord[currWord.length - 2]);
-    final initialGlide =
-        lowerNext.startsWith('i') &&
-        !_iulus.hasMatch(lowerNext.split('').map(_stripMacron).join()) &&
-        nextWord.length > 1 &&
-        _isVowelChar(nextWord[1]);
+    final initialGlide = _initialGlide(lowerNext);
     final nextStartsVowelOrH =
         (!initialGlide && _isVowelChar(nextWord[0])) ||
         (lowerNext.startsWith('h') && nextWord.length >= 2 && _isVowelChar(nextWord[1]));

@@ -14,10 +14,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Investigate the early
-  [dactyls read as spondees](HEXAMETER.md#exact-pause-positions) in
-  Aeneid 1.249, 1.376 and 5.239. Check any syllabification changes
-  against held-out verse and prose. Seek more independently
+  and alternate scans on a tablet with enlarged text. Review the 22 newly
+  accepted [mixed Latin prose windows](HEXAMETER.md#latin-hiatus-and-initial-i).
+  Keep both readings of *Troia* available for review at Aeneid 1.249.
+  Pin fresh Lucretius 1 and 6 downloads and compare with the provisional
+  sample. Seek more independently
   marked Greek pauses beyond the seven printed examples.
 
 ### Taken on next
