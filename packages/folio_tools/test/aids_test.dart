@@ -81,7 +81,12 @@ void main() {
     // The Bible is not what the model for rabbinic Hebrew is for.
     final rabbinic = [...older]..insert(1, 'marks-rabbinic-hebrew');
     expect(ids(_info('he'), AidKind.points), ['mishnah', prose, ...rabbinic, 'marks-hebrew']);
-    expect(ids(_info('arc'), AidKind.points), ['sefaria.yerushalmi.shabbat', ...rabbinic]);
+    // For Aramaic it is better without the rules.
+    expect(ids(_info('arc'), AidKind.points), [
+      'sefaria.yerushalmi.shabbat',
+      'marks-rabbinic-hebrew',
+      ...older,
+    ]);
     expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);
@@ -115,10 +120,11 @@ void main() {
     }
 
     expect(gain('he', rules), (77, 82));
-    expect(gain('he', model, {rules}), (82, 83));
-    expect(gain('he', model, {rules, prose}), isNull, reason: 'no difference');
-    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (83, 85));
-    expect(gain('arc', model, {rules, prose}), (76, 81));
+    expect(gain('he', model, {rules}), (82, 84));
+    expect(gain('he', model, {rules, prose}), (85, 86));
+    expect(gain('he', rules, {model}), isNull, reason: 'no difference');
+    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (84, 86));
+    expect(gain('arc', model, {rules, prose}), (76, 82));
     expect(gain('arc', prose), isNull);
     // What is installed does not count for itself.
     expect(gain('grc', 'marks-greek', {'marks-greek'}), (88, 98));

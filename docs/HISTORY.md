@@ -437,6 +437,14 @@ Completed plan items and lanes, newest first.
   were missing as installed.
 - **FD-27, what a model or text gains**: beside each model and text that helps with points, the app and
   `folio aids` say how many of 100 words were right in a test with it and without, given what is installed.
+- **Second version of `marks-rabbinic-hebrew`**, which has also learnt from pointed legends of Project
+  Ben-Yehuda. Without the rules, Rashi on Leviticus gains 82.4 → 83.7 %, with them 83.4 → 83.8 %. It reads the
+  Aramaic of the Talmuds without the rules now, which only cost there: 80.8 → 82.0 %. Whoever has the first
+  version keeps it until `folio get marks-rabbinic-hebrew` replaces it.
+- **FD-28, the rabbinic model without the rules** now overrules texts that are sure, too, as it did
+  beside them. Berakhot of the Jerusalem Talmud gains 76.4 → 82.1 % on a sample, Rashi on Leviticus 81.5 → 82.0 %.
+- **FD-29, rules and model at the same time**: outside of browsers they read a text at once, not one after the
+  other. Rules alone get 60,000 letters at a time, since opening them takes longer than reading.
 - **Adding points is faster**: quotations are found in about a tenth of the time, and the native library
   is asked by several isolates at once, which took 10 instead of 28 seconds for 13,000 words. The results
   are the same.

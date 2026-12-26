@@ -555,6 +555,7 @@ void main() {
       readBy: 'By a model',
       surer: true,
       rules: true,
+      overrules: true,
       passages: [
         [
           Reading('كَتَبَ', 0.6, others: const ['كُتِبَ', 'كُتُبٌ']),
@@ -564,7 +565,10 @@ void main() {
       ],
     );
     final got = readingsFromJson(readingsToJson(read))!;
-    expect((got.readBy, got.surer, got.rules), (read.readBy, read.surer, read.rules));
+    expect(
+      (got.readBy, got.surer, got.rules, got.overrules),
+      (read.readBy, read.surer, read.rules, read.overrules),
+    );
     expect(
       [
         for (final p in got.passages)
