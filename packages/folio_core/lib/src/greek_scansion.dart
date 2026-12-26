@@ -86,10 +86,36 @@ int _cost(List<_Vowel> vowels, String pattern) {
   return score;
 }
 
+// Screen the winning ordinary scan so abstention never changes its feet.
+// A 12-syllable line is all spondees. With only one dactyl, require it
+// in the fifth foot as well as a central break and a non-isolated ending.
+bool _mixedGreek(List<_Vowel> vowels, String layout, int cost, bool cut) {
+  final n = vowels.length;
+  if (n == 12) return false;
+  final cadence = layout.endsWith('-uu|-x');
+  if (n == 13 && (!cadence || !cut || vowels.last.word != vowels[n - 2].word)) {
+    return false;
+  }
+  if (cost < 6) return true;
+  // Three or more dactyls can support one exceptional lengthening at
+  // a word boundary. Two lengthenings alone would already cost twelve.
+  if (cost >= 12 || n < 15 || !cut || !cadence) return false;
+  final pattern = layout.replaceAll('|', '');
+  for (var i = 0; i < n - 1; i++) {
+    final v = vowels[i];
+    if (pattern[i] == '-' && !v.position && v.natural == -1) {
+      return v.word != vowels[i + 1].word;
+    }
+  }
+  return false;
+}
+
 /// Experimental epic hexameter. Written elisions are already truncated.
 /// Output links each NFC nucleus to its word, preserving the original line.
-HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
+/// Set [mixedText] to screen the winning layout for prose-like readings.
+HexameterLineScan scanGreekHexameter(String line, {String ref = '', bool mixedText = false}) {
   var best = 15;
+  var centralBreak = false;
   var layout = '';
   var chosen = <_Vowel>[];
   if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {
@@ -117,6 +143,7 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
         if (feet[4] == '--') cost += 3;
         if (cost < best) {
           best = cost;
+          centralBreak = cut;
           layout = feet.join('|');
           chosen = vowels;
         }
@@ -126,7 +153,7 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
 
   final all = <SyllableScan>[];
   final result = <MetricalFoot>[];
-  if (layout.isNotEmpty) {
+  if (layout.isNotEmpty && (!mixedText || _mixedGreek(chosen, layout, best, centralBreak))) {
     for (final foot in layout.split('|')) {
       final group = <SyllableScan>[];
       for (final symbol in foot.split('')) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage and verify the six Hebrew witnesses, preserving the original JSON bytes.
+"""Stage and verify the pointed Hebrew witnesses, preserving the original JSON bytes.
 
 Run from the root with python tool/mirror_sefaria_vocalized.py --download.
 Pass --check-versions to compare the live Sefaria versions API as well.

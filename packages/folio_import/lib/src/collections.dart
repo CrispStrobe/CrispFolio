@@ -234,12 +234,9 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   final isNew = work.startsWith('tlg0031.');
   if (isNew || work.startsWith('tlg0527.')) {
     // Whole Bibles are of more use than single books.
-    final id = language == 'la'
-        ? 'vulgata'
-        : isNew
-        ? 'sblgnt'
-        : 'lxx-swete';
-    return [?await findEntry(id)];
+    if (language == 'la') return [?await findEntry('vulgata')];
+    if (isNew) return [?await findEntry('sblgnt')];
+    return [?await findEntry('lxx-brenton'), ?await findEntry('lxx-swete')];
   }
   final ids = work.startsWith('phi')
       ? const ['perseus-latin']
@@ -314,7 +311,7 @@ const _correctedNote =
 
 /// Finished packs of scans whose misread words `folio_tools/tool/corrected.dart` corrected.
 const _correctedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de6724fb9730d24dc134b2718cf179d67b0671bd/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -340,18 +337,15 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
 
-// Pin this small collection independently of the older catalogue. Before a mirror
-// is published the native reader can use the same verified Sefaria exports.
-const _sefariaVocalizedCommit = '';
+// Pin these editions separately from the older catalogue.
+const _sefariaVocalizedCommit = 'b3ffc6b231f8e45ffa76aad355eb4eca93e728fe';
 
 Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, export] = work.place.split('|');
-  final uri = _sefariaVocalizedCommit.isEmpty
-      ? Uri.parse('https://storage.googleapis.com/sefaria-export/json/$export')
-      : Uri.parse(
-          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-          '$_sefariaVocalizedCommit/$path',
-        );
+  final [path, digest, _] = work.place.split('|');
+  final uri = Uri.parse(
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$_sefariaVocalizedCommit/$path',
+  );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
     throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
@@ -746,11 +740,15 @@ final List<Collection> collections = [
         'J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); '
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
-    notes: const [
-      'Raw OCR of microfilm and library scans: not proofread; page headers and OCR errors remain.',
-      'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
-          'Migne volumes.',
-    ],
+    packs: (
+      at: _correctedPacks,
+      notes: const [
+        _correctedNote,
+        'Page headers stand in the text, and the columns of a page may run into each other.',
+        'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
+            'Migne volumes.',
+      ],
+    ),
     build: _migneVolume,
   ),
   Collection(
@@ -1176,16 +1174,15 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Six works with vowel points, including Duties of the Heart in Judah ibn Tibbon’s '
-        'translation, Sefer HaChinukh and two midrashim',
+        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
+        'two midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',
     notes: const [
       'The points belong to the supplied edition. Their accuracy may vary.',
-      'Sefaria marks Pirkei DeRabbi Eliezer as public domain and the other five editions as CC0.',
+      'Sefaria identifies each edition as CC0 or public domain. See the individual credits.',
     ],
-    closedToBrowsers: _sefariaVocalizedCommit.isEmpty,
     build: _sefariaVocalized,
   ),
   Collection(

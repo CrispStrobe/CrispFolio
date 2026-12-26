@@ -329,11 +329,11 @@ void main() {
   );
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
-      for (final name in ['bonaventure', 'public-domain'])
+      for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
         for (final w in await worksOf(named(name)))
           if (w.place.startsWith('pack:')) w.id: named(name).entry(w),
     };
-    expect(corrected, hasLength(14));
+    expect(corrected, hasLength(14 + 221));
     for (final MapEntry(key: id, value: entry) in corrected.entries) {
       expect(entry.canBuild, isFalse);
       expect('${entry.made}', matches(RegExp('/resolve/[0-9a-f]{40}/packs/$id.folio.gz\$')));
@@ -607,6 +607,16 @@ void main() {
     expect(song.passageText(song.find('SNG.1.1').single), 'Sponsa. Osculetur me.');
   });
 
+  test('Greek Brenton is a separate public-domain edition', () async {
+    final greek = (await findEntry('lxx-brenton'))!.info();
+    final english = (await findEntry('brenton'))!.info();
+    expect(greek.language, 'grc');
+    expect(english.language, 'en');
+    expect(greek.source, 'https://ebible.org/details.php?id=grcbrent');
+    expect(greek.licence.id, 'LicenseRef-Public-Domain');
+    expect(greek.numbering, english.numbering);
+  });
+
   test('the works that dictionaries cite can be downloaded', () async {
     Future<List<String>> ids(String work, [String language = 'grc']) async => [
       for (final e in await editionsOf(work, language)) e.info().id,
@@ -623,7 +633,7 @@ void main() {
     expect(await ids('phi0690.phi003', 'la'), contains('phi0690.phi003.perseus-lat2'));
     expect(await ids('phi1348.phi011', 'la'), contains('phi1348.abo011.perseus-lat2'));
     expect(await ids('tlg0031.tlg004'), ['sblgnt']);
-    expect(await ids('tlg0527.tlg001'), ['lxx-swete']);
+    expect(await ids('tlg0527.tlg001'), ['lxx-brenton', 'lxx-swete']);
     expect(await ids('tlg0031.tlg004', 'la'), ['vulgata']);
     expect(await ids('tlg4083.tlg001'), isEmpty);
   });

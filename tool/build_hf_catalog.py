@@ -691,9 +691,12 @@ tables under `catalog/` are the same data split by level.
   `audit/sefaria_hebrew_works.json`.
 
 - **Pointed Hebrew from Sefaria** includes Duties of the Heart in Judah ibn
-  Tibbon’s translation, Sefer HaChinukh, Sha’arei Teshuvah, Mesillat Yesharim
-  and Sifrei Devarim (CC0), plus Pirkei DeRabbi Eliezer (public domain).
-  See `audit/sefaria_vocalized_works.json` for the edition, rights and checksum of each file.
+  Tibbon’s translation, Sefer HaChinukh, Sha’arei Teshuvah, Mesillat Yesharim,
+  Sifrei Devarim, Bnei Machshava Tova and Mei HaShiloach (CC0). Public-domain
+  editions include Pirkei DeRabbi Eliezer, Solomon ibn Gabirol’s Azharot and
+  Keter Malkhut, Sefer Hamitzvot of Rasag, the Hebrew Wisdom of Solomon
+  (Warsaw, 1885) and the Pesach Haggadah. Pointing varies by edition.
+  See `audit/sefaria_vocalized_works.json` for rights, sources and checksums.
 
 - **Open-Hadith-Data (unvocalized Arabic):** {len(had['works'])} canonical hadith
   collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi,

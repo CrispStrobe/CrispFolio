@@ -9,7 +9,18 @@ void main() {
   final collection = collections.singleWhere((c) => c.id == 'sefaria-vocalized');
   test('the pointed collection keeps per-edition rights and searchable translator names', () async {
     final works = await worksOf(collection);
-    expect(works, hasLength(6));
+    expect(works, hasLength(13));
+    expect(collection.closedToBrowsers, isFalse);
+    expect(worksWith(works, 'Solomon ibn Gabirol'), hasLength(2));
+    expect(worksWith(works, 'Warsaw 1885').single.title, 'The Wisdom of Solomon');
+    const publicDomain = {
+      'pirkei-derabbi-eliezer',
+      'azharot-of-solomon-ibn-gabirol',
+      'keter-malkhut',
+      'sefer-hamitzvot-of-rasag',
+      'the-wisdom-of-solomon',
+      'pesach-haggadah',
+    };
     expect(worksWith(works, 'Judah ibn Tibbon').single.title, 'Duties of the Heart');
     expect(worksWith(works, 'חובות הלבבות').single.title, 'Duties of the Heart');
     for (final work in works) {
@@ -19,7 +30,7 @@ void main() {
       expect(info.licence.storeSafe, isTrue);
       expect(
         info.licence.id,
-        work.id.endsWith('.pirkei-derabbi-eliezer') ? 'LicenseRef-Public-Domain' : 'CC0-1.0',
+        publicDomain.contains(work.id.split('.').last) ? 'LicenseRef-Public-Domain' : 'CC0-1.0',
       );
       final [path, digest, source] = work.place.split('|');
       expect(path, endsWith('/sefaria-vocalized/he-json.json'));
@@ -29,13 +40,9 @@ void main() {
       // Reject changed bytes before attempting to interpret the contents.
       await expectLater(
         entry.build((uri, {range}) async {
-          if (collection.closedToBrowsers) {
-            expect(uri.toString(), 'https://storage.googleapis.com/sefaria-export/json/$source');
-          } else {
-            expect(uri.host, 'huggingface.co');
-            expect(uri.path, matches(RegExp('/resolve/[0-9a-f]{40}/')));
-            expect(uri.path, endsWith('/$path'));
-          }
+          expect(uri.host, 'huggingface.co');
+          expect(uri.path, matches(RegExp('/resolve/[0-9a-f]{40}/')));
+          expect(uri.path, endsWith('/$path'));
           return utf8.encode('{"text":["אחר"]}');
         }),
         throwsA(isA<FormatException>().having((e) => e.message, 'message', contains(work.title))),
@@ -57,5 +64,34 @@ void main() {
       expect(pack.refs[0], ref);
       expect(pack.passageText(0), 'חֹכְמָה');
     }
+  });
+
+  test('nested pointed passages keep their tokens and original line numbers', () async {
+    // Rasag has unnamed sections and initials styled separately from the
+    // word. Other editions wrap whole verses in small type or use dividers.
+    final source = jsonEncode({
+      'text': {
+        'Positive Commandments': {
+          '': ['<big><strong>אֶ</strong></big>ת יְיָ'],
+        },
+        'Magid': {
+          'The Ten Plagues': ['<small>דָּם</small>', '-----', 'בָּרָד<br/>אַרְבֶּה'],
+        },
+      },
+    });
+    final bytes = utf8.encode(source);
+    final digest = sha256.convert(bytes);
+    final work = Work('sefaria-vocalized.test\the\t1\t\tTest\t\tauthors/a.json|$digest|a.json');
+    final result = await collection.entry(work).build((uri, {range}) async => bytes);
+    final pack = Pack.open(result.pack.build());
+    expect(result.warnings, {'part without words left out': 1});
+    expect(pack.passageCount, 3);
+    expect(pack.refs[0], 'Positive Commandments.1');
+    expect(pack.refs[1], 'Magid.The Ten Plagues.1');
+    expect(pack.refs[2], 'Magid.The Ten Plagues.3');
+    expect(pack.tokenCount, 5);
+    expect(pack.layer('text')!.value(0), 'אֶת');
+    expect(pack.passageText(1), 'דָּם');
+    expect(pack.passageText(2), 'בָּרָד אַרְבֶּה');
   });
 }

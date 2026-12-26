@@ -62,7 +62,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
 | `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
-| `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Raw OCR of microfilm and library scans; not proofread. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
+| `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
 | `dfhg` | Digital Fragmenta Historicorum Graecorum | 972 | CC BY-SA 4.0 | Greek with Müller's notes, and his Latin translation as texts of their own |
 | `lacus-curtius` | LacusCurtius, through the Classical Language Toolkit | 126 | Public domain | Only pages that the site marks as in the public domain |
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
@@ -80,7 +80,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
-| `sefaria-vocalized` | Sefaria Vocalized Editions | 6 works | CC0 for five editions, public domain for Pirkei DeRabbi Eliezer | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
+| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b3ffc6b231f8e45ffa76aad355eb4eca93e728fe) | 13 works | Seven CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
 | `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
 | `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 | `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
@@ -269,10 +269,14 @@ Tests of the crisp-diacritics fonts on these corpora and the problems found are 
 
 The **sefaria-vocalized** collection keeps the vowel points of the supplied editions. Bahya ibn
 Paquda’s *Duties of the Heart* is Judah ibn Tibbon’s Hebrew translation. The translator of
-Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon. The other five
-pointed works are *Sefer HaChinukh*, *Sha’arei Teshuvah*, *Mesillat Yesharim*, *Pirkei DeRabbi
+Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon. The collection also includes *Sefer HaChinukh*, *Sha’arei Teshuvah*, *Mesillat Yesharim*, *Pirkei DeRabbi
 Eliezer* and *Sifrei Devarim*. Sefaria credits Louis Finkelstein’s edition and Dan Beeri’s 2026
 punctuation for *Sifrei Devarim*. The pointing may contain errors.
+
+Solomon ibn Gabirol’s *Azharot* and *Keter Malkhut*, Saadia Gaon’s *Sefer Hamitzvot*,
+*Bnei Machshava Tova*, *Mei HaShiloach*, the Warsaw 1885 Hebrew *Wisdom of Solomon*
+and the *Pesach Haggadah* extend the selection to poetry, Hasidic writing, the Apocrypha
+and liturgy. Some Haggadah passages are in Aramaic and some rubrics lack points.
 
 The [Sefaria export index](https://github.com/Sefaria/Sefaria-Export/blob/b271cadec2cb978599a7742a7626eefc37a41cfa/books.json)
 identifies each version by name and URL. We checked the licence in each Hebrew JSON against
@@ -281,7 +285,7 @@ API both give CC0, resolving a discrepancy in the older registry. *Pirkei DeRabb
 labelled public domain. The download checks each file against its SHA-256 digest before
 importing. A new mirror revision can be pinned independently of the unpointed collections.
 
-To stage the six original JSONs before running the full catalog builder, run
+To stage the original JSONs before running the full catalog builder, run
 `python3 tool/mirror_sefaria_vocalized.py --download --check-versions`. To verify a local
 snapshot without network access, run the command without flags. The files are staged
 under `build/hf-crispfolio-sources`. This step does not publish them. Changes to source
@@ -345,7 +349,7 @@ catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. The Latin
-Bonaventure volumes and the Cusanus of 1514 come instead as finished packs whose misread words a program has corrected
+Bonaventure volumes and the Cusanus of 1514 come instead, like all of `patrologia-latina-migne`, as finished packs whose misread words a program has corrected
 (`tool/corrected_works.json`, made by `folio_tools/tool/corrected.dart`); the raw OCR stays in the mirror. A build with `--dart-define=FOLIO_STORE_BUILD=true`
 (only for Apple's App Store; all other builds have everything) omits every CC BY-NC or share-alike
 pack from the catalogue, collections and reading aids.

@@ -15,6 +15,27 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "greek_boundary": {
+        "iliad3": "8bcc5bb0e8f0a8945f52b4b6642d5dcc057e0f6d35f2b2d55a0c1dab1c4a42b4",
+        "iliad11": "bfeb562dd9095f699aa7139770792108b5cc3e73442e5691607162ca5448e395",
+        "iliad19": "933d22f2de72968f977d7ba372e540e857914564639ef75191c71e0de98efbd0",
+        "iliad24": "30cb72cad1f0779777db873741639a8b218e61bbfd65a8f0509c6d9312c40dcb",
+        "odyssey5": "53fdc54bc1338a67c8fd92163c597ebe096d31ad9d45e92f8ecc8e8a00b8e661",
+        "odyssey8": "19e79bea420500f881a4f704b1938cf9f145634d323d39f20cecfb3d038a62bf",
+        "odyssey18": "4c3f66e85573072fd8cd3b19a31c85faa10278db03d37e2046dc690d0a27a979",
+        "odyssey23": "7dc7b08603f6dcab981f10c11097d2e4f42c615cefc123190defcfbc43f6f9d3",
+    },
+    "greek_mixed": {
+        "iliad17": "c2c0e478d2bebaddbc3e6177ae17494ae62459e6791f3efe67ffbe9d19f45cae",
+        "iliad21": "5d95f1cab4db147eb46ee66f869ae8e931a179fcdd150f574d757e95527dafc3",
+        "odyssey13": "7f72ff7523375ec998556b69f98970e010684f8adec0594f0a29a24179849ff8",
+        "odyssey20": "03418b3fe5785f972950cd06f039ef961adeab1d44b69eeb6c7a386b40e0c5ca",
+    },
+    "latin_boundary": {
+        "lucan10": "b99bba953e8608f1af2c2d5c70c486c12a49477dba1cd280d95ef255481b40fa",
+        "lucretius3": "ffcde60a16e87f41686080fad92b0e6483c3b9a69bc390503ed20d7baf5d526e",
+        "lucretius4": "9bce06ddc34d7244f38d24a0dfb3a9f7d5785a5436b23a92efd0c55138274ac4",
+    },
     "latin_followup": {
         "met4": "7d34466ecf4d59631676f9a5fa56d6831faba73fae8ebf128765ba06e7b2c19c",
         "met6": "82fa121a359970047c3be9ebcfe657fecf34a262ddb72a97bda16a6c076273cc",
@@ -144,9 +165,9 @@ def reference(line, language):
     return result
 
 
-GREEK = ("grc", "greek_next", "greek_recall")
+GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
-         "latin_check", "latin_recall", "latin_marks", "latin_followup")
+         "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary")
 
 
 def prepare(folder, split):

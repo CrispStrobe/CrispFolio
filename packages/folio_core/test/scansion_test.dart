@@ -73,6 +73,32 @@ void main() {
       expect(scan.suggestedCaesura, (foot: 3, offset: 1, after: 6, wordIndex: 3));
     });
 
+    test('a stop before a liquid across a word boundary closes the syllable', () {
+      expect(scanLatinHexameter('dedit rursus').syllables[1].byPosition, isTrue);
+      expect(scanLatinHexameter('patris').syllables.first.byPosition, isFalse);
+      expect(scanLatinHexameter('alta trahit').syllables[1].byPosition, isFalse);
+    });
+
+    test('nine mixed-text regressions retain the annotated feet', () {
+      // Hypotactic, CC BY 4.0, sources and transformations in docs/HEXAMETER.md.
+      for (final (text, expected) in [
+        ('hactenus antiquo signis fulgentibus aere', 'DSSSD'),
+        ('scire dedit referam tota notissima Cypro', 'DDSSD'),
+        ('aeternis chalybis nodis et carcere Ditis', 'SDSSD'),
+        ('Peliacisque dedit rursus geminare cavernis', 'DDSDD'),
+        ('nutrimenta dedit rapuitque in fomite flammam', 'SDDSD'),
+        ('post tergum nodis fremet horridus ore cruento', 'SSDDD'),
+        ('crudelis aras traiectaque pectora ferro', 'SSSDD'),
+        ('non licuit finis Italos fataliaque arva', 'DSDSD'),
+        ('nexantem nodis seque in sua membra plicantem', 'SSSDD'),
+      ]) {
+        final scan = scanLatinHexameter(text, mixedText: true);
+        expect(scan.resolved, isTrue, reason: text);
+        expect(scan.firstFourScheme, expected.substring(0, 4), reason: text);
+        expect(scan.feet[4].kind, FootKind.dactyl, reason: text);
+      }
+    });
+
     test('a weak double spondee does not establish a verse', () {
       expect(scanLatinHexameter('Eodem die naves in portum venerunt').resolved, isFalse);
       final marked = scanLatinHexameter(List.filled(12, 'mā').join(' '));
