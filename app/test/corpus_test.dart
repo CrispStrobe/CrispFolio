@@ -140,6 +140,7 @@ void main() {
       expect(find.text('Euthyphro'), findsWidgets);
       expect(find.text('Download and read'), findsOneWidget);
       expect(find.textContaining('opens at 2a'), findsOneWidget);
+      expect(find.text('Translations and other editions'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('English'),
         200,
@@ -148,6 +149,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('other volumes of a series are no other editions of one', (tester) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, desktop, route: '/read/ogl.comicorumatticorum-2/vol._ii.5.p6');
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(find.text('Translations and other editions'), findsNothing);
+  });
 
   testWidgets('a volume opens where the work begins, or was left', (tester) async {
     const id = 'philosophy-translations.schleiermacher-1-2';

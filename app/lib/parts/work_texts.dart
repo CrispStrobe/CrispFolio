@@ -38,6 +38,12 @@ class WorkTexts extends StatelessWidget {
   /// Downloads one of them, if more is to be done than that.
   final void Function(String id)? onGet;
 
+  /// Whether [text] is offered. Neither a facsimile nor another volume can stand beside the
+  /// text on the page.
+  bool shows(CorpusText text) =>
+      !without.contains(text.id) &&
+      !(reading != null && (text.isScan || work.areApart(text.id, reading!.id)));
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -50,10 +56,7 @@ class WorkTexts extends StatelessWidget {
         for (final (:language, :variants) in groups)
           if ([
                 for (final t in variants)
-                  // A facsimile cannot stand beside a text.
-                  if (!without.contains(t.id) &&
-                      !(reading != null && (t.isScan || work.areApart(t.id, reading!.id))))
-                    t,
+                  if (shows(t)) t,
               ]
               case final texts when texts.isNotEmpty) ...[
             SectionTitle(trLanguage(language)),
