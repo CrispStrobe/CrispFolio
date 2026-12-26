@@ -2,7 +2,7 @@
 
 2026-12-26. Prefer edited electronic texts to raw OCR. The new
 `tool/medieval_etexts.json` is an edition-level, hash-pinned admission
-registry, (first 275 payloads verified at HF revision `e5fb8b807f6e71cbb75c7d49a0fa269c519cb131`).
+registry (all 279 payloads verified at HF revision `e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3`).
 The original TEI has an explicit CC BY 4.0 grant, except W0004,
 which refers to the Salamanca project website and has no separate licence
 notice; the project explicitly applies CC BY 4.0 in the absence of exceptions.
