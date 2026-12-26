@@ -15,6 +15,7 @@ import html
 import json
 import os
 import re
+import runpy
 import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -1113,7 +1114,14 @@ def philosophy_translations():
                   w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
+def hq_editions(name):
+    # The generator also runs under python -I, without tool/ on sys.path.
+    return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
+
+
 COLLECTIONS = {
+    'hq-arabic': lambda: hq_editions('hq-arabic'),
+    'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,

@@ -175,6 +175,28 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "source_url": w["source_url"],
         })
 
+def add_hq_editions(c: Catalog) -> None:
+    import mirror_hq_etext as ar
+    import mirror_hq_hebrew as he
+
+    arabic = json.loads(ar.REGISTRY.read_bytes())
+    hebrew = json.loads(he.REGISTRY.read_bytes())
+    tables = {name: getattr(c, name) for name in ar.TABLES}
+    manifest = {}
+    for rows, merge in [(arabic['books'] + arabic['tei'], ar.merge_catalog),
+                        (hebrew['works'], he.merge)]:
+        for record in rows:
+            if c.file_info(record['path']) != (record['bytes'], record['sha256']):
+                raise ValueError('HQ edition checksum mismatch: ' + record['path'])
+        merge(tables, manifest, rows)
+    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
+        data = registry.read_bytes()
+        dest = os.path.join(c.out, 'audit', prefix + ar.sha(data) + '.json')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'wb') as stream:
+            stream.write(data)
+
+
 def add_arabic_vocalized(c: Catalog) -> int:
     """Retain previously staged AR-VOC releases when rebuilding the catalog."""
     from pathlib import Path
@@ -616,6 +638,7 @@ def main() -> int:
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
     ar_voc_count = add_arabic_vocalized(c)
+    add_hq_editions(c)
     c.write()
 
     # Snapshot copies for auditability.
@@ -769,6 +792,10 @@ tables under `catalog/` are the same data split by level.
   Hume and Nietzsche, plus Schleiermacher's German Plato (six OCR volumes from Internet Archive).
   The Project Gutenberg files retain the PG License verbatim; Schleiermacher's volumes are raw OCR,
   not proofread and without Stephanus alignment. Snapshot: `audit/philosophy_works.json`.
+
+- **Edited Arabic, Hebrew and Aramaic texts** include 122 Hindawi books and
+  Galen in TEI and reading text (CC BY 4.0), plus 14 public-domain Sefaria
+  editions. The two Zohar editions use the Aramaic language code.
 
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
