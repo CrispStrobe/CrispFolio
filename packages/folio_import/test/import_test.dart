@@ -448,7 +448,7 @@ void main() {
 
   test('OpenITI: headings, joined lines, pages that close', () {
     final r = importOpenIti(
-      '######OpenITI#\n#META#Header#End#\n### | باب\n# كلام\n~~طويل ms01\n# PageV01P005\n# آخر PageV01P006\n',
+      '######OpenITI#\n#META#Header#End#\n### | AUTO باب\n# كلام\n~~طويل ms01\n# PageV01P005\n# آخر PageV01P006\n',
       info('ar'),
     );
     expect(texts(r), {'1.h': 'باب', '1.1': 'كلام طويل', '1.2': 'آخر'});

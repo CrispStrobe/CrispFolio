@@ -24,9 +24,13 @@ Other highlights: Ibn Ṭufayl, al-Ǧāḥiẓ, al-Maʿarrī, Abū Ḥayyān al-
 
 Galen, *Commentary on Hippocratic Aphorisms* (Arabic, *Tafsīr kitāb al-fuṣūl*), University of Manchester, 2017, [Graeco-Arabic Studies](https://www.graeco-arabic-studies.org/texts). The complete TEI file explicitly declares CC BY 4.0 in its own publication statement. We retain the unmodified TEI plus a plain reading-text derivative, preserving headings, paragraphs and quotations and removing page milestones. Attribution is in both catalog entries and the importer. The separate Ibn Riḍwān witness was audited but excluded: its actual XML declares CC BY-SA 4.0, despite the project's general licence information.
 
+## HQ-AR-05 — Four additional historical prose editions
+
+The [prose supplement](../tool/hq_arabic_prose_supplement.json) adds Ibrāhīm Zaydān’s *Nawādir al-ḫulafāʾ* and *Nawādir al-muṭriba*, Kurd ʿAlī’s *Rasāʾil al-bulaghaʾ*, and Elias al-Mawṣilī’s 17th-century travelogue in Anton Rabbat’s 1906 edition. These complete Hindawi publisher e-texts have individual public-domain original-text colophons and CC BY 4.0 dataset attribution. The first is nearly completely marked at the word level (99.82%); the others have partial marking (48.58%, 30.26%, and 7.38% respectively). The original text bytes and the historical scope of each edition are retained. The [reader](hq-reader-integration.md) lists all 127 Arabic reading texts.
+
 ## Arabic vocalization and evaluation
 
-For the 123 plain-text sources, the pinned audit counts 6,610,911 Arabic word tokens, of which 832,885 contain at least one of the ordinary Arabic vowel marks (including shadda/sukūn and dagger alif): **12.6% marked**, not 12.6% fully marked and not a quality/correctness score. The source's publisher word counts, derived word counts, and underlying text/edition quality are separate measures. Partially marked material can support lexicon discovery, masked-label training, genre-specific adaptation and language modeling. Never use absent marks as verified negative labels. Do not mix held-out works or near-duplicate editions into the training set.
+Across the 127 plain-text sources, the pinned audits count 6,740,636 Arabic word tokens, of which 873,396 contain at least one of the ordinary Arabic vowel marks (including shadda/sukūn and dagger alif): **12.96% marked**. This measures the presence of marks, not complete vocalization or grammatical correctness. The source's publisher word counts, derived word counts, and underlying text/edition quality are separate measures. Partially marked material can support lexicon discovery, masked-label training, genre-specific adaptation and language modeling. Never use absent marks as verified negative labels. Do not mix held-out works or near-duplicate editions into the training set.
 
 ## Reproduce / publish
 

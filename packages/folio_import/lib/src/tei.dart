@@ -82,6 +82,7 @@ ImportResult importTei(
   ];
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   final (:surfaces, :zones) = _parseFacsimile(document);
+  final spoken = <_Turn>[];
   for (final text in outer) {
     prepare?.call(text);
     _closeWords(text);
@@ -96,11 +97,100 @@ ImportResult importTei(
       starts: starts,
       surfaces: surfaces,
       zones: zones,
+      spoken: spoken,
     ).run(text);
   }
   _attachEditionLayer(result.pack);
+  _attachSpeakers(result.pack, spoken);
   return result;
 }
+
+/// Who says the words from [start] to [end].
+typedef _Turn = ({int start, int end, String speaker});
+
+/// The layer [speakerLayer] for plays and dialogues, with the speaker at each word of a turn.
+/// Where only one speaks, as who tells the *Republic*, it says nothing. The names stand
+/// there as the edition has them, but one person has one spelling: `PSEVDOLVS` is `Pseudolus`.
+void _attachSpeakers(PackBuilder pack, List<_Turn> turns) {
+  final latin = pack.info.language.startsWith('la');
+  final spellings = <String, Map<String, int>>{};
+  for (final t in turns) {
+    (spellings[plainName(t.speaker)] ??= {}).update(t.speaker, (n) => n + 1, ifAbsent: () => 1);
+  }
+  spellings.remove('');
+  final names = <String, String>{
+    for (final MapEntry(:key, :value) in spellings.entries)
+      key: _personName(
+        // One that is not all in capitals tells more.
+        (value.entries.toList()..sort((a, b) {
+              final capitals = (_inCapitals(a.key) ? 1 : 0) - (_inCapitals(b.key) ? 1 : 0);
+              return capitals != 0 ? capitals : b.value - a.value;
+            }))
+            .first
+            .key,
+        latin: latin,
+      ),
+  };
+  // `Clyt.` is whoever has the only name that begins so, if only at the head of a scene.
+  final words = {
+    for (final name in names.values)
+      for (final word in name.split(' '))
+        if (!word.endsWith('.')) plainName(word): word,
+  };
+  final full = {
+    for (final n in names.entries)
+      if (!n.value.endsWith('.') && !n.value.contains(' ')) n.key: n.value,
+  };
+  for (final MapEntry(:key, value: name) in names.entries.toList()) {
+    if (!name.endsWith('.')) continue;
+    var whole = {
+      for (final n in full.entries)
+        if (n.key.startsWith(key)) n.value,
+    };
+    if (whole.isEmpty) {
+      whole = {
+        for (final w in words.entries)
+          if (w.key.startsWith(key)) w.value,
+      };
+    }
+    names[key] = whole.length == 1 ? whole.single : name.substring(0, name.length - 1);
+  }
+  // Seneca's scenes begin with all who are in them, `Clytemestra Nutrix`, and not with who speaks.
+  if (latin) {
+    final single = {
+      for (final name in names.values)
+        if (!name.contains(' ')) name,
+    };
+    names.removeWhere((_, name) {
+      final all = name.split(' '), known = all.where(single.contains).length;
+      return known > 1 || known == 1 && all.length > 2;
+    });
+  }
+  if (names.values.toSet().length < 2) return;
+  final layer = List.filled(pack.tokenCount, '');
+  for (final t in turns) {
+    layer.fillRange(t.start, t.end, names[plainName(t.speaker)] ?? '');
+  }
+  pack.layer(speakerLayer, layer);
+}
+
+bool _inCapitals(String name) => name == name.toUpperCase();
+
+String _personName(String name, {required bool latin}) {
+  var out = name;
+  if (_inCapitals(name) && name.length > 1 || name == name.toLowerCase()) {
+    out = name
+        .toLowerCase()
+        .replaceAll(_lastSigma, 'ς')
+        .replaceAllMapped(_initial, (m) => m[0]!.toUpperCase());
+  }
+  // In capitals V is U, and some editions have made `Libanvs` of it.
+  return latin ? out.replaceAll('vv', 'vu').replaceAllMapped(_vowelV, (_) => 'u') : out;
+}
+
+final _initial = RegExp(r'(?<![\p{L}\p{M}])\p{L}', unicode: true);
+final _lastSigma = RegExp(r'σ(?![\p{L}\p{M}])', unicode: true);
+final _vowelV = RegExp('v(?![aeiouyæœ])');
 
 /// Populates [editionLayer] from TEI `<choice>` regularisations, corrections,
 /// and expansions while keeping the primary `text` layer strictly diplomatic.
@@ -364,7 +454,16 @@ class _TeiWalker {
     this.starts = const {},
     this.surfaces = const {},
     this.zones = const {},
+    this.spoken,
   }) : _path = [?root];
+
+  /// The turns of the speakers in plays and dialogues, if somebody wants to know them.
+  final List<_Turn>? spoken;
+
+  /// Who speaks now, and from where in the text of the passage somebody else does.
+  String _speaker = '';
+  final _turns = <({int start, String speaker})>[];
+  String _turnsFrom = '';
 
   /// The tables of contents so far, for each place that has some.
   final _lists = <String, int>{};
@@ -437,6 +536,52 @@ class _TeiWalker {
 
   void _element(XmlElement e) {
     final name = e.localName;
+    if (_skipped.contains(name)) return;
+    if (spoken != null) {
+      final speaker = switch (name) {
+        'sp' || 'said' => _speakerOf(e),
+        // What says who speaks, and how, is nobody's words.
+        'speaker' || 'stage' => '',
+        'label' when e.parentElement?.localName == 'said' => '',
+        _ => _speaker,
+      };
+      if (speaker != _speaker) {
+        final before = _speaker;
+        _turn(speaker);
+        _read(e, name);
+        return _turn(before);
+      }
+    }
+    _read(e, name);
+  }
+
+  void _turn(String speaker) => _turns.add((start: _text.length, speaker: _speaker = speaker));
+
+  /// The name before the words, or that in `who="#Σωκράτης"`, where the text has `Σω.` at most.
+  static String _speakerOf(XmlElement e) {
+    final written = e.childElements.where((c) => c.localName == 'speaker').firstOrNull;
+    final out = StringBuffer();
+    void read(XmlNode node) {
+      if (node is XmlElement) {
+        if (!const {'note', 'app', 'stage'}.contains(node.localName)) node.children.forEach(read);
+      } else if (node is XmlText || node is XmlCDATA) {
+        out.write(node.value);
+      }
+    }
+
+    if (written != null) read(written);
+    if (written == null) {
+      out.write((e.getAttribute('who') ?? '').replaceAll('#', ' ').replaceAll('_', ' '));
+    }
+    final name = out.toString().replaceAll(_spaces, ' ').replaceAll(_aroundName, '');
+    return _inBrackets.firstMatch(name)?[1] ?? name;
+  }
+
+  static final _spaces = RegExp(r'\s+');
+  static final _aroundName = RegExp(r'^[\s,:;—-]+|[\s,:;—-]+$');
+  static final _inBrackets = RegExp(r'^[(\[<]([^)\]>]*)[)\]>]\.?$');
+
+  void _read(XmlElement e, String name) {
     // Perseus writes "tr" for lines that only the translation has, and "#Χάρων"
     // for a speaker.
     final n = switch (e.getAttribute('n')) {
@@ -444,7 +589,6 @@ class _TeiWalker {
       final n? when n.startsWith('#') => null,
       final n => n,
     };
-    if (_skipped.contains(name)) return;
     // What a papyrus calls its parts, such as "recto", is not on it.
     if (lines && name == 'head') return;
     if (_divisions.contains(name)) return _division(e, name, n);
@@ -824,6 +968,20 @@ class _TeiWalker {
       final first = pack.tokenCount;
       final spans = tokenSpans(text, fixed: fixed);
       addPassage(pack, ref, text, fixed: fixed);
+      var turn = 0, speaker = _turnsFrom;
+      for (final (i, s) in spans.indexed) {
+        while (turn < _turns.length && _turns[turn].start <= s.start) {
+          speaker = _turns[turn++].speaker;
+        }
+        if (speaker.isNotEmpty) {
+          final at = first + i, last = spoken?.lastOrNull;
+          if (last != null && last.end == at && last.speaker == speaker) {
+            spoken!.last = (start: last.start, end: at + 1, speaker: speaker);
+          } else {
+            spoken?.add((start: at, end: at + 1, speaker: speaker));
+          }
+        }
+      }
       for (final m in _marks) {
         if (m.end > m.start) {
           var firstIdx = -1, lastIdx = -1;
@@ -876,6 +1034,8 @@ class _TeiWalker {
       }
     }
     _ref = null;
+    _turnsFrom = _speaker;
+    _turns.clear();
     _text.clear();
     _fixed.clear();
     _space = true;

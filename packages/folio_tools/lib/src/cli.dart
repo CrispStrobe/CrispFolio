@@ -19,6 +19,7 @@ import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
 import 'folder.dart';
+import 'historical_batch_io.dart';
 import 'historical_ocr.dart';
 import 'import_text.dart';
 import 'library.dart';
@@ -86,6 +87,8 @@ Future<int> runCli(
           return await _get(shelf, rest, cancel: token, client: client);
         case 'import':
           return await _import(shelf, rest, cancel: token);
+        case 'historical-ocr':
+          return await historicalBatchCli(shelf, rest, token, client);
         case 'transcribe':
           return await _transcribe(
             shelf,
@@ -154,6 +157,10 @@ final _own = {
         '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
+  ),
+  'historical-ocr': (
+    'Exports historical scans or saved OCR to ALTO, TEI and a diplomatic pack',
+    historicalBatchHelp,
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',

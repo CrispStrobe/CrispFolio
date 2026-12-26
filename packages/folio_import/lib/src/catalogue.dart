@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
@@ -13,6 +14,7 @@ import 'lexicon.dart';
 import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
+import 'sword.dart';
 import 'tatoeba.dart';
 import 'translations.dart';
 import 'ubs.dart';
@@ -20,8 +22,11 @@ import 'usfm.dart';
 import 'words_lexicon.dart';
 
 part 'catalogue/biblical.dart';
+part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
+part 'catalogue/openiti.dart';
+part 'catalogue/transmission.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -30,6 +35,7 @@ class CatalogueEntry {
     this.info,
     this._build, {
     this.closedToBrowsers = false,
+    this.verifiedArchive,
     this.alsoMade = false,
     this.madeAt = ourPacks,
     this._ticket,
@@ -52,6 +58,7 @@ class CatalogueEntry {
   CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
     : _build = null,
       alsoMade = true,
+      verifiedArchive = null,
       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
@@ -84,6 +91,10 @@ class CatalogueEntry {
   /// app then needs a copy of the source beside it, see [mirrorName], which the
   /// licence must allow.
   final bool closedToBrowsers;
+
+  /// Single publisher ZIP whose contents the builder authenticates against
+  /// a pinned digest. Readers can supply it locally if direct downloads fail.
+  final Uri? verifiedArchive;
 
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
@@ -122,9 +133,13 @@ final List<CatalogueEntry> catalogue = [
   ..._lexiconsAndCommentaries,
   _masnavi1,
   _munqidh,
+  ..._openItiReadings,
+  ..._transmission,
   _edh,
   _bsb,
   ..._bibles,
+  for (final entry in _critical)
+    if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
   _quranEntry,
   ..._formsAndInflections,
   ..._quranTranslations,

@@ -1118,6 +1118,7 @@ void main() {
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
@@ -2036,6 +2037,21 @@ void main() {
     final byStrong = await study(lib, {'text': 'gnt-s', 'word': 'G3056'});
     expect(byStrong['by_strong'], isTrue);
     expect(byStrong['total'], 2);
+    final ranked = await study(lib, {'text': 'gnt-s', 'word': 'G3056', 'anchor': 1, 'samples': 1});
+    expect(study.show(ranked), contains('JHN.1.14 [1]'));
+    final scoped = await study(lib, {
+      'text': 'gnt-s',
+      'word': 'λογος',
+      'form': 'λόγον',
+      'offset': 1,
+    });
+    expect(scoped['total'], 2);
+    expect(scoped['matching'], 1);
+    expect(scoped['samples'], isEmpty);
+    await expectLater(
+      study(lib, {'text': 'gnt-s', 'word': 'G3056', 'anchor': 999}),
+      throwsA(isA<UserError>()),
+    );
   });
 
   test('a model that repeats itself is cut off', () async {

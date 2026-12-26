@@ -767,6 +767,12 @@ def patrologia_graeca_migne():
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+        if (greek := id + '.grc') in CORRECTED:
+            yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
+                      edition, place, licence,
+                      'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
+                      'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
+                      'https://doi.org/10.5281/zenodo.23999544)')
 
 
 # Volumes of the Patrologia Graeca that belong to one author, whom their titles do not name.
@@ -889,6 +895,18 @@ def vetera_novis_safe():
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
 
 
+def medieval_priority(collection):
+    receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
+    for w in receipt['files']:
+        if w['id'].split('.')[0] != collection:
+            continue
+        expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
+        if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
+            raise ValueError('Unverified medieval edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+
+
 def medieval_ocr():
     for batch in ('text_sources', 'dionysius', 'scholastic'):
         for w in json.loads(read(HERE + '/tool/medieval_' + batch + '.json'))['texts']:
@@ -992,9 +1010,20 @@ def sefaria_hebrew(collection):
 def arabic_vocalized():
     for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
         source = item['source']
-        edition = 'Hadith API' if source == 'hadith-api' else 'ClArTTS / ' + item['variant']
+        if source == 'hadith-api':
+            edition = 'Hadith API'
+        elif source == 'clartts':
+            edition = 'ClArTTS / ' + item['variant']
+        elif source == 'thaqalayn':
+            edition = 'Thaqalayn / volume 8' if item['variant'] == 'ar-vol-8-vocalized' else 'Thaqalayn'
+        elif source == 'tashkeela':
+            edition = 'Tashkeela 0.3 · Tier B'
+        elif source == 'arabic-wikisource':
+            edition = 'Arabic Wikisource · Tier B'
+        else:
+            raise ValueError(f'Unknown vocalized Arabic source: {source}')
         yield row('arabic-vocalized.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
-                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'],
+                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'] + ('|' + item['revision'] if item.get('revision') else ''),
                   item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
 
 
@@ -1145,6 +1174,7 @@ def hq_editions(name):
 COLLECTIONS = {
     'arabic-vocalized': arabic_vocalized,
     'hq-arabic': lambda: hq_editions('hq-arabic'),
+    'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
@@ -1165,6 +1195,8 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'medieval-tei': lambda: medieval_priority('medieval-tei'),
+    'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),

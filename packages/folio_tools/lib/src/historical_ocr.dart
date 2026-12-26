@@ -1,12 +1,17 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart' show Licence, PackInfo;
+import 'package:folio_import/folio_import.dart' show importAlto;
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart' show UserError;
 import 'ocr_service.dart' show detectImageMediaType;
 import 'services.dart';
+
+part 'historical_batch.dart';
 
 /// Default OCR model for the two-pass historical transcription pipeline.
 const defaultLlmOcrModel = 'qwen/qwen3-vl-235b-a22b-instruct';
@@ -27,7 +32,8 @@ class HistoricalOcrBlock {
   /// Lines including the footnote marker, for display and line-level consumers.
   List<String> get fullLines {
     final mark = marker;
-    if (mark == null || mark.isEmpty || lines.isEmpty || lines.first.startsWith('$mark ')) {
+    if (mark == null || mark.isEmpty || lines.isEmpty) return lines;
+    if (lines.first == mark || lines.first.startsWith('$mark ')) {
       return lines;
     }
     return ['$mark ${lines.first}', ...lines.skip(1)];
@@ -68,10 +74,9 @@ class HistoricalOcrPage {
     if (printedPage != null) parts.add(printedPage!);
     if (runningHeader != null) parts.add(runningHeader!);
     for (final block in blocks) {
-      final text = _readingLines(block.lines);
+      final text = _readingLines(block.fullLines);
       if (text.isEmpty) continue;
-      final mark = block.marker;
-      parts.add(mark == null || mark.isEmpty ? text : '$mark $text');
+      parts.add(text);
     }
     return parts.join('\n\n');
   }
@@ -118,6 +123,7 @@ class HistoricalOcrReview {
 /// Complete result of the two-pass LLM OCR pipeline for one page scan.
 class HistoricalOcrResult {
   const HistoricalOcrResult({
+    this.draft,
     required this.page,
     required this.review,
     required this.ocrModel,
@@ -125,6 +131,7 @@ class HistoricalOcrResult {
     required this.passesUsed,
   });
 
+  final HistoricalOcrPage? draft;
   final HistoricalOcrPage page;
   final HistoricalOcrReview review;
   final String ocrModel, reviewModel;
@@ -138,6 +145,7 @@ class HistoricalOcrResult {
 
   Map<String, Object?> toJson() => {
     'schema_version': 1,
+    if (draft != null) 'draft': draft!.toJson(),
     'page': page.toJson(),
     'review': review.toJson(),
     'ocr_model': ocrModel,
@@ -317,16 +325,26 @@ HistoricalOcrReview _normaliseReview(Object? raw) {
   return HistoricalOcrReview(confidence: confidence, changes: changes, notes: notes);
 }
 
-List<String> _validateReview(HistoricalOcrReview review) => const {
-  'high',
-  'medium',
-  'low',
-}.contains(review.confidence)
+List<String> _validateReview(HistoricalOcrReview review) =>
+    const {'high', 'medium', 'low'}.contains(review.confidence)
     ? const []
     : const ['review object missing or confidence invalid'];
 
-List<String> _validatePage(HistoricalOcrPage page) {
+List<String> _validatePage(
+  HistoricalOcrPage page, {
+  String? expectedPrintedPage,
+  bool fraktur = false,
+}) {
   final errors = <String>[];
+  if (expectedPrintedPage != null && page.printedPage != expectedPrintedPage) {
+    errors.add('Expected printed page $expectedPrintedPage, received ${page.printedPage}');
+  }
+  if (fraktur) {
+    final body = page.bodyText;
+    if (body.length >= 500 && 's'.allMatches(body).length >= 10 && !body.contains('ſ')) {
+      errors.add('No long ſ in a full Fraktur page. Check medial s against the scan.');
+    }
+  }
   if (page.printedPage == 'NNN') {
     errors.add('printed_page is still the prompt placeholder NNN');
   }
@@ -578,6 +596,8 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
   String reviewModel = defaultLlmReviewModel,
   http.Client? client,
   int maxTokens = 12288,
+  String? expectedPrintedPage,
+  bool fraktur = false,
   void Function(int pass, String stage)? onProgress,
 }) async {
   if (!service.supportsLlmOcr) {
@@ -611,7 +631,10 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
   );
   var finalPage = _normalisePage(reviewedRaw);
   var review = _normaliseReview(reviewedRaw);
-  var errors = [..._validatePage(finalPage), ..._validateReview(review)];
+  var errors = [
+    ..._validatePage(finalPage, expectedPrintedPage: expectedPrintedPage, fraktur: fraktur),
+    ..._validateReview(review),
+  ];
   var passes = 2;
 
   if (errors.isNotEmpty) {
@@ -628,13 +651,17 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
     );
     finalPage = _normalisePage(repairedRaw);
     review = _normaliseReview(repairedRaw);
-    errors = [..._validatePage(finalPage), ..._validateReview(review)];
+    errors = [
+      ..._validatePage(finalPage, expectedPrintedPage: expectedPrintedPage, fraktur: fraktur),
+      ..._validateReview(review),
+    ];
     passes = 3;
   }
   if (errors.isNotEmpty) {
     throw UserError('Two-pass LLM OCR validation failed: ${errors.join('; ')}');
   }
   return HistoricalOcrResult(
+    draft: draftPage,
     page: finalPage,
     review: review,
     ocrModel: ocrModel,

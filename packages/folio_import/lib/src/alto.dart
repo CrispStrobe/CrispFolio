@@ -133,11 +133,16 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
     throw FormatException('Expected <alto> root, found <${root.localName}>');
   }
 
-  final tags = <String, String>{};
+  final tags = <String, String>{}, images = <String, String>{};
   for (final e in root.descendantElements) {
     if (e.localName == 'OtherTag') {
       final id = e.getAttribute('ID'), label = e.getAttribute('LABEL');
-      if (id != null && label != null && label.isNotEmpty) tags[id] = label;
+      if (id == null || label == null || label.isEmpty) continue;
+      if (e.getAttribute('TYPE') == 'CrispFolioImage') {
+        images[id] = label;
+      } else {
+        tags[id] = label;
+      }
     }
   }
 
@@ -176,12 +181,16 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
     }
 
     final regions = <ManuscriptRegion>[];
+    var pageImage = fileName;
     var regionIndex = 0;
     for (final block in page.descendantElements) {
       if (block.localName != 'TextBlock') continue;
       regionIndex++;
       final regionId = block.getAttribute('ID') ?? 'b$regionIndex';
       final tagRefs = (block.getAttribute('TAGREFS') ?? '').split(RegExp(r'\s+'));
+      for (final tag in tagRefs) {
+        pageImage = images[tag] ?? pageImage;
+      }
       final regionType =
           tagRefs.map((t) => tags[t]).whereType<String>().firstOrNull ??
           block.ancestorElements.map((e) => e.localName).where(_margins.contains).firstOrNull ??
@@ -240,11 +249,11 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
     pages.add(
       ManuscriptPage(
         folio: pageFolio,
-        image: fileName,
+        image: pageImage,
         width: _intAttr(page, 'WIDTH'),
         height: _intAttr(page, 'HEIGHT'),
         regions: regions,
-        metadata: meta,
+        metadata: {...meta, if (pageImage.isNotEmpty) 'image': pageImage},
       ),
     );
   }

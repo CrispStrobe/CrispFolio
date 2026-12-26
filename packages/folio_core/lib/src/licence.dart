@@ -16,6 +16,9 @@ enum Distribution {
 /// `--dart-define=FOLIO_STORE_BUILD=true`.
 const bool storeBuild = bool.fromEnvironment('FOLIO_STORE_BUILD');
 
+/// The corpus distribution tiers (not a grant beyond the actual licence).
+enum CorpusTier { a, b, excluded }
+
 /// The licence of a text, dictionary or annotation layer.
 class Licence {
   const Licence(
@@ -43,12 +46,46 @@ class Licence {
   /// Whether a store build may offer this pack: public-domain, attribution or
   /// permissive licences only, never non-commercial, share-alike,
   /// no-derivatives, or live/unknown terms.
-  bool get storeSafe =>
-      distribution != Distribution.live && !nonCommercial && !shareAlike && !noDerivatives;
+  CorpusTier get corpusTier {
+    if (distribution == Distribution.live || noDerivatives) return CorpusTier.excluded;
+    if (shareAlike || nonCommercial) return CorpusTier.b;
+    return CorpusTier.a;
+  }
+
+  bool get storeSafe => corpusTier == CorpusTier.a;
+
+  bool get openCorpus => corpusTier != CorpusTier.excluded;
+
+  bool availableInCorpus({required bool forStore}) => forStore ? storeSafe : openCorpus;
 
   /// Every licence that has been reviewed.
   static const known = [
     Licence('CC0-1.0', Distribution.bundle),
+    Licence('MIT', Distribution.download),
+    Licence('BSD-2-Clause', Distribution.download),
+    Licence('BSD-3-Clause', Distribution.download),
+    Licence('Apache-2.0', Distribution.download),
+    Licence('MPL-2.0', Distribution.download),
+    Licence('CC-BY-2.0', Distribution.download),
+    Licence('CC-BY-2.5', Distribution.download),
+    Licence('CC-BY-SA-2.0', Distribution.download, shareAlike: true),
+    Licence('CC-BY-SA-2.5', Distribution.download, shareAlike: true),
+    Licence('CC-BY-NC-2.0', Distribution.download, nonCommercial: true),
+    Licence('CC-BY-NC-2.5', Distribution.download, nonCommercial: true),
+    Licence('CC-BY-NC-3.0', Distribution.download, nonCommercial: true),
+    Licence('CC-BY-NC-SA-2.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    Licence('CC-BY-NC-SA-2.5', Distribution.download, shareAlike: true, nonCommercial: true),
+    Licence('GPL-2.0-only', Distribution.download, shareAlike: true),
+    Licence('GPL-2.0-or-later', Distribution.download, shareAlike: true),
+    Licence('GPL-3.0-only', Distribution.download, shareAlike: true),
+    Licence('GPL-3.0-or-later', Distribution.download, shareAlike: true),
+    Licence('LGPL-2.1-only', Distribution.download, shareAlike: true),
+    Licence('LGPL-2.1-or-later', Distribution.download, shareAlike: true),
+    Licence('LGPL-3.0-only', Distribution.download, shareAlike: true),
+    Licence('LGPL-3.0-or-later', Distribution.download, shareAlike: true),
+    Licence('AGPL-3.0-only', Distribution.download, shareAlike: true),
+    Licence('AGPL-3.0-or-later', Distribution.download, shareAlike: true),
+    Licence('ODbL-1.0', Distribution.download, shareAlike: true),
     Licence('Unlicense', Distribution.download),
     Licence('LicenseRef-Public-Domain', Distribution.bundle),
     Licence('CC-BY-3.0', Distribution.download),
@@ -68,7 +105,8 @@ class Licence {
     Licence('CC-BY-NC-SA-3.0', Distribution.download, shareAlike: true, nonCommercial: true),
     Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
     // Unchanged, with credit to QuranEnc.com and the version.
-    Licence('LicenseRef-QuranEnc', Distribution.download),
+    Licence('LicenseRef-QuranEnc', Distribution.download, noDerivatives: true),
+    Licence('LicenseRef-Tanzil-Verbatim', Distribution.download, noDerivatives: true),
     Licence('LicenseRef-Unknown', Distribution.live),
   ];
 

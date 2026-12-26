@@ -8,11 +8,11 @@ classics, and whatever you import.
 own device, the command line, or an assistant through MCP. All of them do the same work with
 the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
-The library includes [123 Arabic reading texts](docs/hq-arabic-etexts.md) and
+The library includes [127 Arabic reading texts](docs/hq-arabic-etexts.md) and
 [14 Hebrew and Aramaic editions](docs/hq-hebrew-etexts.md). Search for إخوان الصفا
 to find all four volumes or Narboni to read his commentary on Maimonides.
-The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b)
-also preserves Galen’s original scholarly TEI.
+The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/76acb123673ed714576ae4ca84b9eb70591af9f9)
+also preserves Galen’s original scholarly TEI and contains twelve vocalized Arabic CSV editions, including the three [Thaqalayn texts](docs/ARABIC_THAQALAYN.md).
 
 The collections include 37 pointed Hebrew editions from Sefaria and 35 historical
 Arabic and Judaica OCR witnesses. Seven PDF facsimiles appear under “Medieval
@@ -71,6 +71,93 @@ lists what fits a text.
 The app speaks English and German, as the device does or as chosen in the settings. It needs
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
+
+## From a passage to its evidence
+
+In the details of a Bible verse or range, **Inspect words** opens an installed
+parallel edition at its own verse numbers. Select a word for its lexical entry.
+**Word by word** gives the analysis in the current text. Lemmas, glosses,
+Strong’s numbers and parsing depend on the edition. A passage correspondence
+does not by itself establish a word alignment.
+
+**Word study → Full concordance** lists every matching token in this edition.
+Select the book, written form or parsing chip to restrict results to that
+attribute of the selected word. Exact morphology ranks first, then exact
+spelling within each group. Turn ranking off for text order. The JSON export
+preserves the query, filters, source, zero-based token indices, one-based
+positions in each passage and up to five context tokens on each side.
+
+```sh
+./folio study sblgnt G3056 --section=JHN --samples=25 --offset=0
+```
+
+Use a bracketed token index from the output as `--anchor` for ranking.
+`--form` and `--morph` are exact filters. The same parameters work with MCP
+`word_study`. The breakdown covers the whole edition. Filters affect the
+examples and the JSON field `matching`.
+
+**Export passage study (Markdown)** collects the displayed editions,
+commentary and source credits. For a single verse it includes cross-reference
+previews. Private bookmarks and personal notes stay out of this export.
+
+### Historical editions and textual criticism
+
+In Reading aids, choose **Commentaries and apparatus**. For a comparison at
+John 1,18 with the Greek evidence and two period commentaries, try
+
+```sh
+./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
+./folio compare JHN.1.18
+./folio notes JHN.1.18 --sources=gill-mat,geneva-notes
+./folio variants tagnt-notes --within=JHN.1.18 --witness=TR --strong=G5207
+./folio variants tagnt-notes --within=MAT.13.4 --witness=Treg --morph=V-2AAI-3P
+./folio variants tagnt-notes --kind=spelling --limit=25 --offset=0
+./folio study tagnt G3056 --section=JHN
+```
+
+[STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c)
+supplies Greek forms, lemmas, morphology, glosses and edition sigla.
+Only N/n rows count towards word frequencies. The original STEP word IDs
+retain alternate numbering. The apparatus includes readings at 40 references
+absent from that base text. The apparatus records 3,932 meaning variants, 2,535 spelling variants
+and 4,450 additional word rows. These totals count individual readings.
+One source row can supply multiple readings with different support.
+
+Expand **Notes and readings** under a parallel edition and tap a siglum to
+filter by source. Tap it again to clear the filter. TR and Treg are distinct.
+The CLI and MCP tool `find_variant_readings` also accept `kind`, `within`,
+`strong`, `morph`, `offset` and `limit`. Use `tagnt-notes` for full coverage.
+Only explicit support is searchable. A missing siglum alone does not establish
+an omission. Consult the Münster view for manuscript evidence. If you already
+installed TAGNT before this change, rebuild both packs to index the new fields.
+
+| Historical commentary | Pack IDs | Imported entries |
+| --- | --- | ---: |
+| Matthew Henry, complete | `mhc-*` | 5,360 |
+| Matthew Henry, concise | `mhcc` | 4,059 |
+| John Gill | `gill-*` | 31,102 |
+| John Calvin | `calvin-*` | 11,063 |
+| Geneva Bible notes | `geneva-notes` | 14,847 |
+| Jamieson–Fausset–Brown | `jfb` | 16,945 |
+| Scofield | `scofield` | 3,214 |
+| Lightfoot | `lightfoot` | 847 |
+
+Replace `*` with `gen` (Gen–Deut), `jos` (Josh–Esth), `job` (Job–Song),
+`isa` (Isa–Jer), `lam` (Lam–Mal), `mat` (Matt–Acts) or `rom` (Rom–Rev).
+Each volume indexes its portion of the source archive independently. An entry
+can cover several verses. Coverage varies by author and source module.
+
+The [catalogue](packages/folio_import/lib/src/catalogue/critical.dart) records
+the publisher, licence, credit and revision checks for each download.
+Tier A includes the public-domain CrossWire and SermonIndex modules,
+36 public-domain eBible editions, and CC BY 4.0 downloads for TCENT and
+STEPBible. Tier B adds `fbv` and `ulb` under CC BY-SA 4.0 outside store builds.
+The public-domain web mirror excludes licensed downloads. If a browser blocks
+a direct request, use **Publisher ZIP** on the catalogue entry, then
+**Verify and install ZIP** on that same entry. Keep the ZIP intact. The
+importer verifies the edition and applies the same tier and credit rules.
+For a multi-volume commentary, the same ZIP works for each volume. Turkish YTC (ND)
+and the Burmese archive with conflicting territorial terms are excluded.
 
 ## Search and compare
 

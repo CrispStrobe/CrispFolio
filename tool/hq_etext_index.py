@@ -1,4 +1,4 @@
-"""Generate 123 Arabic and 14 Hebrew/Aramaic reader entries from the HQ manifest.
+"""Generate Arabic and Hebrew/Aramaic reader entries from the HQ registries.
 
 Call rows('hq-arabic'|'hq-hebrew', repository_root) from generate_works.py,
 or directly to emit the two Dart row files. The original TEI is preserved in
@@ -17,7 +17,8 @@ def rows(collection, root=ROOT):
         raise ValueError("unknown HQ collection")
     if ar:
         r = json.loads((root / "tool/hq_etext_works.json").read_text())
-        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"]
+        extra = json.loads((root / "tool/hq_arabic_prose_supplement.json").read_text())
+        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"]
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
     for x in source:
@@ -41,6 +42,8 @@ def rows(collection, root=ROOT):
                 group = "medicine"
             licence, lang, url = "CC-BY-4.0", "ar", x["source_url"]
             description = "Edited e-text; partial or unverified vowel marks. Original source preserved."
+            if "historical_scope" in x:
+                description += " " + x["historical_scope"]
         else:
             title, edition = x["title"], x["heTitle"] + " · " + x["source"]["versionTitle"]
             credit = f"{x['author_name']}, {title}, {edition}; Sefaria and edition contributors, public domain."

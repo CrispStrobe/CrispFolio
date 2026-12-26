@@ -80,7 +80,7 @@ class CollectionsTile extends StatelessWidget {
   }
 }
 
-enum _LicenceFilter { all, permissive, ccBy, shareAlike, nonCommercial }
+enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
 const _catalogueFilterId = ':catalogue';
 
@@ -138,12 +138,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
         worksOf(c).then(
           (works) => (
             c,
-            restricted
-                ? [
-                    for (final w in works)
-                      if (c.entry(w).info().licence.storeSafe) w,
-                  ]
-                : works,
+            [
+              for (final w in works)
+                if (c.entry(w).info().licence.availableInCorpus(forStore: restricted)) w,
+            ],
           ),
         ),
     ]);
@@ -176,7 +174,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _licence != _LicenceFilter.all;
 
   static bool _matchesLicence(Licence lic, _LicenceFilter filter) => switch (filter) {
-    _LicenceFilter.all => true,
+    _LicenceFilter.all => lic.openCorpus,
+    _LicenceFilter.tierA => lic.corpusTier == CorpusTier.a,
+    _LicenceFilter.tierB => lic.corpusTier == CorpusTier.b,
     _LicenceFilter.permissive =>
       lic.distribution == Distribution.bundle || lic.id == 'LicenseRef-Public-Domain',
     _LicenceFilter.ccBy => !lic.shareAlike && !lic.nonCommercial && lic.id.startsWith('CC-BY'),
@@ -186,6 +186,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   static String _licenceLabel(_LicenceFilter f) => switch (f) {
     _LicenceFilter.all => tr('All licences'),
+    _LicenceFilter.tierA => tr('Tier A · permissive'),
+    _LicenceFilter.tierB => tr('Tier B · extended open'),
     _LicenceFilter.permissive => 'PD / CC0',
     _LicenceFilter.ccBy => 'CC BY',
     _LicenceFilter.shareAlike => 'CC BY-SA',
@@ -318,7 +320,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (_restricted == false || e.info().licence.storeSafe) e,
+              if (e.info().licence.availableInCorpus(forStore: _restricted != false)) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.

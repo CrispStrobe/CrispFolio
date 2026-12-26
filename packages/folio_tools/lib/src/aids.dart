@@ -17,6 +17,7 @@ enum AidKind {
   names('Persons, places and peoples'),
   meanings('Meanings at each place'),
   crossReferences('Cross-references'),
+  commentary('Commentaries and apparatus'),
   translation('Printed translations'),
   machine('Machine translation'),
   search('Search by meaning');
@@ -44,7 +45,9 @@ class Aid {
   late final PackInfo? _info = entry?.info();
 
   String get id => _info?.id ?? model!.id;
-  String get title => _info?.title ?? model!.title;
+  String get title => kind == AidKind.commentary && detail.isNotEmpty
+      ? '${_info!.title} · $detail'
+      : _info?.title ?? model!.title;
   String get detail => _info?.edition ?? '';
   int get megabytes => (entry?.megabytes ?? model!.megabytes).ceil();
   String get licence =>
@@ -147,6 +150,15 @@ List<Aid> aidsFor(
     if (text.references == 'bible' && !_quran(text))
       for (final e in catalogue)
         if (e.info().references == crossReferences) Aid._(AidKind.crossReferences, entry: e),
+    if (text.references == 'bible' && !_quran(text))
+      for (final entry in catalogue)
+        if (entry.info() case final i
+            when i.references == 'commentary' &&
+                i.licence.availableInCorpus(forStore: storeBuild) &&
+                (readers.contains(_main(i.language)) ||
+                    i.language == language ||
+                    i.id == 'tagnt-notes'))
+          Aid._(AidKind.commentary, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

@@ -267,6 +267,28 @@ final List<Command> _studyCommands = [
     ].join('\n').trimRight(),
   ),
   Command(
+    'variants',
+    'find_variant_readings',
+    'Lists readings in a critical apparatus, including alternative words outside the base concordance. TAGNT sigla denote editions. Counts are of readings, not manuscripts.',
+    const [
+      _text,
+      Param('within', 'Passage or range in this edition'),
+      Param('witness', 'Exact support siglum, e.g. TR or Treg'),
+      Param('kind', 'base, additional, meaning, spelling or alternative'),
+      Param('strong', 'Strong number supplied for the reading, e.g. G5207'),
+      Param('morph', 'Exact morphological code supplied for the reading'),
+      Param('offset', 'Skip this many matches', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum readings to return', type: 'integer', fallback: 50),
+    ],
+    _variants,
+    (r) => [
+      for (final hit in _list(r, 'readings'))
+        '${hit['ref']}  ${hit['kind']}  ${_remark(hit['data'] as Json)}',
+      'Readings: ${r['total']}',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'compare',
     'compare_editions',
     'Puts the same biblical passage from all installed editions side by side. Editions that '
@@ -274,7 +296,11 @@ final List<Command> _studyCommands = [
     const [_ref, _counted],
     _compare,
     (r) => [
-      for (final e in _list(r, 'editions')) '${e['id']}  ${e['text']}',
+      for (final e in _list(r, 'editions')) ...[
+        '${e['id']}  ${e['text']}',
+        for (final row in _list(e, 'apparatus'))
+          '  ${row['ref']}  ${row['kind']}  ${(row['data'] as Json).entries.map((d) => '${d.key}=${d.value}').join(' · ')}',
+      ],
       if (r['note'] != null) 'Note: ${r['note']}',
     ].join('\n'),
   ),
@@ -326,7 +352,7 @@ final List<Command> _studyCommands = [
     'notes',
     'read_commentary',
     'Shows the study notes that cover a biblical verse.',
-    const [_ref, _counted],
+    const [_ref, _counted, Param('sources', 'Comma-separated commentary IDs to open')],
     _notes,
     (r) => [
       for (final n in _list(r, 'notes'))
@@ -631,6 +657,15 @@ final List<Command> _studyCommands = [
         required: true,
       ),
       Param('samples', 'Maximum sample occurrences to list', type: 'integer', fallback: 10),
+      Param('offset', 'Skip this many matching occurrences', type: 'integer', fallback: 0),
+      Param('section', 'Restrict examples to one book or section, e.g. JHN'),
+      Param('form', 'Restrict examples to this exact written form'),
+      Param('morph', 'Restrict examples to this exact morphology code'),
+      Param(
+        'anchor',
+        'Rank by matching morphology, then form of this zero-based token',
+        type: 'integer',
+      ),
     ],
     _study,
     (r) {
@@ -643,6 +678,8 @@ final List<Command> _studyCommands = [
           'Forms: ${[for (final e in forms.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
         for (final f in features.entries)
           '  ${f.key}: ${[for (final v in (f.value as Map<String, Object?>).entries) '${v.key} ${v.value}'].join(', ')}',
+        for (final hit in _list(r, 'samples'))
+          "${hit['ref']} [${hit['token']}] ${hit['left']} ⟨${hit['form']}⟩ ${hit['right']}  ${hit['morph']}",
         if (sections.isNotEmpty)
           'Sections: ${[for (final e in sections.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
         _credit(r),

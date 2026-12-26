@@ -2,9 +2,71 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### Session handoff — 26 December 2026 (LLM OCR + Drey)
+
+State when this session ended (verify before editing; other agents are pushing):
+
+- `main` was `28497c26` (`Read the Greek of the Patrologia Graeca on Kaggle, Colab or a Mac` merged into main), with open PR **#78** (`codex/qualified-reader`, Arabic dictionary/context suggestions, OCR provenance and ALTO links) and active CI/publish runs. Earlier in the session the two-pass OCR work was pushed at `6215a1b1`.
+- Landed on `main`:
+  - Two-pass LLM OCR: Qwen3-VL-235B-A22B-Instruct page OCR, then DeepSeek V4.1 Flash 1214 page-grounded review with `reasoning_effort=none`, structured JSON, validation, and an automatic repair pass when validation fails. Core: `packages/folio_tools/lib/src/historical_ocr.dart`; transport: `TranslationService.completeVisionPrompt` in `packages/folio_tools/lib/src/services.dart`.
+  - CLI: `folio transcribe … --id=<id> --engine=llm --service=<name> [--ocr-model=…] [--review-model=…]`; writes resumable diplomatic `.folio` packs/passages, including footnote note annotations. Help and cache stamping are in `packages/folio_tools/lib/src/cli.dart` and `transcribe.dart`.
+  - GUI: **Settings → Two-pass LLM OCR** (`shelf.dart`, `service_settings.dart`, `settings_page.dart`) and **Proofread → What reads the scan → OCR: Qwen + DeepSeek** (`proofread_page.dart`); auto-selects the two-pass path when the configured service host is OpenRouter. New UI strings are translated in EN/DE/FR.
+  - Batch tool: `tool/historical_ocr.py` (structured page JSON, raw responses, TEI, ALTO, optional `.folio` pack, concurrent workers; an automatic long-s density guard is not yet wired—see tasks below). Tests: `tool/test_historical_ocr.py`, `packages/folio_tools/test/ocr_service_test.dart`, `packages/folio_tools/test/transcribe_test.dart`, `app/test/proofread_contribute_test.dart`.
+  - 50-page Drey run completed on the SSD: printed pp. **100–149** (IA leaves `n109–n158`; sampled relation leaf `n = printed + 9`). 47 pages downloaded full-resolution; the existing full-resolution p111/p121/p131 images were reused. Final run: **50/50 valid**, 50 high-confidence, 2 passes each, 231 blocks / 1,541 lines / 81,416 chars / 3,053 `ſ`, all pages ≥41 `ſ` (median 62), `.folio` pack **1,278 passages / 9,716 words**. Inputs: `/Volumes/PortableSSD/CrispFolio/sources/drey-50/` (`pages.json` + 50 JPEGs); outputs: `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-50-2026-12-26/` (`pages/`, `raw/`, `tei/drey-50.tei.xml`, `alto/drey-50.alto.xml`, `packs/drey-50.folio`, `drey-50.manifest.json`). The original 3-page output remains untouched at `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-transcription-2026-12-26/`.
+  - The first 50-page pass exposed two real issues: 15 pages had long-s normalized to `s`/`f`, and 2 pages had truncated/missing DeepSeek review JSON. The Python parser was fixed to require a complete outer JSON object, prompts were tightened (explicit Fraktur long-s rule + compact review change cap), review validation added, and 17 affected pages rerun; p104 needed one additional retry from model variance. Final 50 pages have no low-long-s pages. Old 3-page vs new 50-page text differs only slightly: p111 identical (0.00% s-folded CER), p121 0.25%, p131 0.66%.
+  - CI/queue hygiene done during the session: open PRs #74–#77 folded into main (`6215a1b1`) and stale runs `52000098984`, `51999632525`, `51999122378`, `51998937002` canceled. Later runs belong to newer work: PR #78 CI in progress, main `28497c26` CI queued, `med-priority-20261226` publish queued.
+- **Deployment is behind main:** live `https://crispstrobe.github.io/CrispFolio/version.json` showed `0.2.0+2`, `gitHash: 9ff70506`, while `main` is already `28497c26`. Redeploy `gh-pages` (via `.github/workflows/release.yml` `workflow_dispatch`, `deploy_web=true`, or local `tool/build_web.sh` + deploy) after the next main update, and verify `version.json` and the About page show the new short/full hash.
+- **Local worktree warning:** `/Users/christianstrobele/code/CrispFolio` is on local `main` behind `origin/main` by 2 commits with another agent’s uncommitted edits in `app/lib/data/shelf.dart`, `app/lib/pages/{collections,library,medieval_sources}_page.dart`, `app/lib/pages/reader/body.dart`, `app/lib/parts/details.dart`, `app/lib/parts/details/passage_details.dart`, `app/lib/parts/offers.dart`, `app/lib/words/{french,german}.dart`, `app/test/{corpus,quran}_test.dart`, `packages/folio_tools/lib/src/aids.dart`. Do not discard or commit those blindly; reconcile in a clean worktree or with the other agent first. All current session work is already pushed to remote `main`/`gh-pages`; no local branch is needed for it.
+
+#### Scoped next tasks
+
+**DREY-01 — Compare UB Tübingen’s Drey scan with the Internet Archive scan (blocked from this host)**
+
+- UB Tübingen OpenDigi has Drey 1819, shelfmark **Gd 37**: `https://opendigi.ub.uni-tuebingen.de/opendigi/drey1819` (DigiTheo/OpenDigi; METS, IIIF manifest, JPEG/PDF links on the page; images/PD, no delivered OCR found in the earlier audit; verify per-item terms).
+- The OpenDigi host **timed out** from this environment on direct HTML, PDF, JPEG and IIIF requests; retry from a normal network/another runner before concluding.
+- Download the same sample pages from UB (at least printed pp. 111, 121, 131, ideally also 100, 125, 149). Compare pixel dimensions/DPI, crop/skew/contrast, gutter/blemish noise, and page mapping against IA `kurzeeinleitung00dreygoog` files on the SSD. Run the existing two-pass pipeline on the UB JPEGs (same Qwen/DeepSeek settings) and compare diplomatic text/s-folded CER/`ſ` counts/footnote structure against the IA 50-page run and the three old references.
+- Acceptance: a short `docs/` or SSD report records both image properties and OCR comparison; recommend one source; if UB is clearly better, migrate the Drey map/images and document rights/provenance. Preserve the IA 50-page outputs as reference.
+
+**DREY-02 — Complete and publish the Drey transcription (1819, PD)**
+
+- Extend the 50-page map to all available canvases (IA item has 265 canvases; Drey 1819 has front matter and printed pp. 1–255). Verify the leaf↔printed-page mapping for front matter and every quire instead of assuming `+9` outside pp. 100–149.
+- Use full-resolution page images (not `norm/`), one reusable manifest with `id`, `image`, `printed_page`, `leaf`; keep the 50 existing pages and the old 3-page directory intact. Bulk images/output stay on `/Volumes/PortableSSD/CrispFolio/`; do not commit them to Git.
+- Add an automatic Fraktur long-s guard to the Dart pipeline (e.g. require/expect long-s for German Fraktur pages or flag `long_s == 0` and retry/repair) and a CLI concurrency/worker option so 265 pages finish in bounded time. Save raw pass metadata per page for audit; keep validation for complete/valid review JSON and page numbers.
+- Run all remaining pages, inspect statistical outliers (chars/lines/`ſ` density/review confidence/diff size), manually sample pages across quires, and regenerate TEI/ALTO/`.folio` + manifest. The existing 50-page run costs about minutes with 6 Python workers; budget/runtime for 265 pages should be measured before starting.
+- After quality review, package Drey as a PD CrispFolio corpus pack/collection entry (with source, licence and provenance metadata) and add it to the catalogue/publication workflow only if the rights audit permits. Keep the LLM output documented as machine transcription with no human review; do not claim perfection.
+
+**OCR-LLM-02 — Harden CLI and GUI integration**
+
+- Run a live GUI smoke test on desktop (and web if configured) with an OpenRouter key: attach a scan in Proofread → run **OCR: Qwen + DeepSeek** → verify inserted diplomatic body text, error notices, progress, persistence of model fields, and store/full build behaviour. Core/unit tests cover the HTTP shape and proofread menu (`6` proofread tests), but no live GUI OCR run was performed.
+- Improve the Dart prompt/validation parity with the improved Python tool: `tool/historical_ocr.py` now has the stronger long-s instruction, compact change list, brace-safe JSON extraction, and review-missing validation; mirror any remaining differences in `historical_ocr.dart` and add a test for truncated/nested JSON and missing review (Dart already has review validation and a repair pass; verify with a real 50-page sample).
+- Measure throughput and failure recovery for a 265-page batch: current CLI `transcribe` processes folios serially; Python batch uses `--workers`; decide whether to add worker concurrency to the Dart CLI or keep Python as the batch tool. Ensure retries/re-runs are cheap because model variance can change long-s handling (p104 needed one retry).
+
+**CI-QUEUE-02 — Keep the shared runner queue clear and deployment current**
+
+- Check open PR **#78** (`codex/qualified-reader`) when green; fold it into `main` if appropriate and close it rather than running redundant PR + main pipelines. Cancel any superseded/stale queued runs for merged/closed branches; leave genuinely active publication jobs alone unless clearly obsolete. Keep one runner per CI run (`ci.yml` already uses one `Packages` job plus skipped `App`).
+- Check `med-priority-20261226` publication run (`52001800637`) and `med-priority-20261226` branch state; complete/cancel if stale.
+- After `main` settles, rebuild/deploy `gh-pages` from the latest `main` and verify `version.json` (`version`, `gitHash`, `commit`) and About page. Current live deployment is behind (`9ff70506` vs main `28497c26`).
+
+**Older open work still relevant to OCR (not blocking Drey 50-page result)**
+
+- Lector-4B-v2 full-page inference had no completed quality verdict on the 16 GB M1 (Q8 timed out; try Q4_K or another host/less load); SHA-256 readback of local 4B Q8 was not completed (size matched `cstr`).
+- Medusa-0.4B was not evaluated (no weights downloaded; designed for handwritten lines, not printed pages).
+- Earlier broader pending plan items remain in the sections below: Cusanus/Baumgarten/Drey open transcriptions (item 15), Lector aliases packaged verification (item 27), further German Aristotle translations, paragraph-level Bekker projections, Schleiermacher Republic OCR, Morpheus/greCy/Persian/Syriac/Coptic analyzers, ghazali/rights-blocked sources, and BKV permission-limited sources.
+
 ### AR-VOC — Classical Arabic vocalized sources
 
 See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, rights gates, and historical prose targets. First: pinned ClArTTS text and the seven Arabic Hadith API witnesses, published in one leased HF commit. Then register the verified immutable HF paths in the app and consumers. Continue with independently cleared historical editions and transcription, not automatically generated vowel labels. Keep publication to one runner.
+
+### GRC-OCR — Greek of the Patrologia Graeca from the pictures
+
+See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check. No paid computing.
+
+- **GRC-OCR-1**. Run `--check` on Kaggle, Colab and the Mac (M1, 16 GB) and write down speed and wrong letters. Nobody has run the ways for
+  graphics cards yet.
+- **GRC-OCR-2**. Read the 40 volumes in `tool/greek/volumes.json`: 1.28 million lines, longest first. The cloud session of
+  `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
+- **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
+- **GRC-OCR-4**. After the owner's yes: upload, catalogue, notes and SOURCES.md, deploy.
 
 ### Next verification
 
@@ -35,8 +97,8 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae and the Anthology. Plays have the persons
-  before their lines, Plato's dialogues their speakers, and Athenaeus and Stobaeus the authors whom they quote.
+- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae, the Anthology, plays and dialogues.
+  Athenaeus names the authors whom he quotes. The Plato Reader's and GLAUx's dialogues have the speakers as text or not at all.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
@@ -54,10 +116,13 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: what is left on Wikisource (in the dump, docs/SOURCES.md) has
-  first to be compared with what other collections have: Bede's homilies, Primasius on Paul, Paterius, Alulfus, Agnellus, the Mozarabic books, Smaragdus'
-  *Summarium*, letters of popes and councils. Tertullian is complete in three other editions. The pages stop at about volume 139, so the writers of the 11th and 12th centuries
-  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) need another source, whose terms must be looked at first.
+- Item 11: further Latin from Wikisource after Migne. Next: compare the *Glossa ordinaria* there (volumes 113 and 114, under the name of Anselm of Laon,
+  5.7 MB) with the notes of our Vulgate, which are the same work, and take it as a text of its own if it has more. Then the letters of the popes from Zacharias to Clement III (volumes 89 to 204; Nicholas I,
+  John VIII, Gregory VII, Urban II, Paschal II, Eugene III, Adrian IV), Innocent III (*De contemptu mundi*, *De missarum mysteriis*, *De quadripartita
+  specie nuptiarum*, on the penitential psalms, the register on the empire), Eckbert of Schönau against the Cathars, Bernard of Cluny and Simon Aurea Capra. Most
+  are later than the collection of Carolingian writers says, so they need one of their own. Then the councils of Spain and the *Missale mixtum*.
+  Up to volume 80 or so, Open Greek and Latin (`opp-lat1`) has Migne already. Most writers of the 11th and 12th centuries
+  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) are not on Wikisource and need another source, whose terms must be looked at first.
 
 ### Backlog
 
@@ -82,10 +147,8 @@ Branch `claude/inspiring-keller-2jkkp9`:
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
-   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
-   Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
-   that reads Greek and the pictures of the pages.
+11. **Collections**: upload the 30 packs of `patrologia-graeca` with the columns of Migne, which `tool/corrected.dart` makes, and
+   offer them (`claude/sweet-newton-v8q165`; waits for the owner's yes).
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are

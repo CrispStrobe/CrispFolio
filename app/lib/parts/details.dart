@@ -40,6 +40,7 @@ import 'save_file.dart';
 import 'typed.dart' show directionOf;
 
 part 'details/citations.dart';
+part 'details/concordance.dart';
 part 'details/citing_articles.dart';
 part 'details/counterparts.dart';
 part 'details/cross_references.dart';

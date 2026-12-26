@@ -6,7 +6,7 @@ supplied by the witness from machine-inferred marks, and spelling-only text
 from a complete reading (including case endings). Do not train on held-out
 benchmarks.
 
-The [reader index](hq-reader-integration.md) includes all nine published CSV files.
+The [reader index](hq-reader-integration.md) includes all twelve published CSV files, including [three Thaqalayn editions](ARABIC_THAQALAYN.md).
 
 ## Acquisition status (2026-12-26)
 
@@ -73,8 +73,7 @@ three are partial historical reading texts, NOT fully vocalized labels;
 modern editorial sections and embedded verse must be segregated for modeling.
 All payloads are complete publisher e-texts, not OCR; metadata, colophon,
 text hashes, counts and source attribution are pinned in
-`tool/hq_arabic_prose_supplement.json`. Readback is required before app
-registration and the reader's immutable HF URL is advanced.
+`tool/hq_arabic_prose_supplement.json`. The [reader index](hq-reader-integration.md) now includes all four editions. Its immutable revision was advanced after checking all existing and new payload hashes.
 
 The most highly marked other unmirrored books were predominantly 20th-century
 children's adaptations or poetry. Do not substitute these for historical prose.

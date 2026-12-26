@@ -67,7 +67,6 @@ void main() {
       'CC0-1.0',
       'CC-BY-4.0',
       'LicenseRef-Etalab-2.0',
-      'LicenseRef-QuranEnc',
     ]) {
       expect(Licence.parse(id).storeSafe, isTrue, reason: id);
     }
@@ -78,9 +77,25 @@ void main() {
       'CC-BY-NC-SA-3.0',
       'CC-BY-NC-SA-4.0',
       'LicenseRef-Unknown',
+      'LicenseRef-QuranEnc',
+      'LicenseRef-Tanzil-Verbatim',
+      'GPL-2.0-only',
+      'AGPL-3.0-only',
     ]) {
       expect(Licence.parse(id).storeSafe, isFalse, reason: id);
     }
+  });
+
+  test('corpus tiers distinguish extended open from excluded', () {
+    for (final id in ['GPL-2.0-only', 'CC-BY-SA-4.0', 'CC-BY-NC-4.0', 'ODbL-1.0']) {
+      final lic = Licence.parse(id);
+      expect(lic.corpusTier, CorpusTier.b);
+      expect(lic.availableInCorpus(forStore: false), isTrue);
+      expect(lic.availableInCorpus(forStore: true), isFalse);
+    }
+    expect(Licence.parse('MPL-2.0').corpusTier, CorpusTier.a);
+    expect(Licence.parse('LicenseRef-Unknown').openCorpus, isFalse);
+    expect(Licence.parse('LicenseRef-QuranEnc').openCorpus, isFalse);
   });
 
   group('references', () {

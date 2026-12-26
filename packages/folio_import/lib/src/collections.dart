@@ -264,9 +264,82 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   return [for (final (w, c) in own.followedBy(others)) c.entry(w)];
 }
 
-/// The works that have all words of [query], or words that begin like them, in
-/// author, title, edition or id. Accents and capitals do not matter.
+// Reviewed work-level relationships in ALCorpus 0.4.0. A shared prefix is
+// insufficient: the Latin logic section of Maqasid is only a partial witness.
+// Preserve the separate IDs of translations and never infer passage numbers.
+const _arabicToLatin = <String, List<String>>{
+  'abeng-simplmed': ['abeng-simplmed'],
+  'albat-stellarum': ['albat-stellarum'],
+  'albu-abbr': ['albu-abbr'],
+  'albu-coni': ['albu-coni'],
+  'albu-intro': ['albu-intro-her', 'albu-intro-js'],
+  'albucasis-chirurgia': ['albucasis-chirurgia'],
+  'alcab-intro': ['alcab-intro'],
+  'alex-sens': ['alex-sens'],
+  'algorismi-algebra': ['algorismi-algebra-gc', 'algorismi-algebra-rc'],
+  'alhaz-conf': ['alhaz-conf'],
+  'alhaz-opt': ['alhaz-opt'],
+  'alpet-celorum': ['alpet-celorum'],
+  'aris-anpost': ['aris-anpost'],
+  'aris-anim2': ['aris-anim2'],
+  'aris-anim3': ['aris-anim3'],
+  'aris-meteora': ['aris-meteora'],
+  'averiunior-int': ['averiunior-int'],
+  'aver-colliget': ['aver-colliget'],
+  'aver-epparv': ['aver-epparv'],
+  'aver-mcanprio': ['aver-mcanprio'],
+  'aver-mcint': ['aver-mcint'],
+  'avic-an': ['avic-an'],
+  'avic-caelo': ['avic-caelo'],
+  'avic-canon': ['avic-canon'],
+  'avic-cantica': ['avic-cantica'],
+  'avic-gen': ['avic-gen'],
+  'avic-log': ['avic-log'],
+  'avic-met': ['avic-met'],
+  'avic-qual': ['avic-qual'],
+  'avic-vircord': ['avic-vircord'],
+  'fara-int': ['fara-int'],
+  'fara-scien': ['fara-scien-gc'],
+  'gazali-maqasid': ['gazali-maqasid'],
+  'ibntum-unione': ['ibntum-unione'],
+  'jazzar-obl': ['jazzar-obl'],
+  'juzjani-prol': ['juzjani-prol'],
+  'kindi-grad': ['kindi-grad'],
+  'kindi-int': ['kindi-int-dg', 'kindi-int-gc'],
+  'kindi-som': ['kindi-som'],
+  'mesue-aph': ['mesue-aph-a', 'mesue-aph-b'],
+  'nico-plan': ['nico-plan'],
+  'ps-aris-caus': ['ps-aris-caus'],
+  'ps-fara-flos': ['ps-fara-flos'],
+  'rhaz-alman': ['rhaz-alman-b'],
+  'rhaz-aph': ['rhaz-aph'],
+  'rhaz-intro': ['rhaz-intro'],
+  'saffar-astrolab': ['saffar-astrolab-js', 'saffar-astrolab-pt'],
+  'thab-almag': ['thab-almag'],
+  'thab-ann': ['thab-ann'],
+  'theod-habit': ['theod-habit'],
+  'zahel-elect': ['zahel-elect'],
+};
+
+final _relatedEditions = <String, List<String>>{
+  for (final entry in _arabicToLatin.entries)
+    for (final id in _editionIds(entry)) id: _editionIds(entry),
+};
+
+List<String> _editionIds(MapEntry<String, List<String>> entry) => [
+  'alcorpus-${entry.key}.ar',
+  for (final latin in entry.value) 'alcorpus-$latin.la',
+];
+
+/// Find works by author, title, edition or ID, ignoring case and accents.
+/// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
+/// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
+  final id = query.trim().toLowerCase();
+  if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+    final related = _relatedEditions[id] ?? [id];
+    return works.where((w) => related.contains(w.id));
+  }
   final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
   String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
   final words = [
@@ -275,7 +348,10 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   ];
   return works.where((w) {
     final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    return words.every(all.contains);
+    if (words.every(all.contains)) return true;
+    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
+    final credits = plain(w.credit!);
+    return words.every((word) => all.contains(word) || credits.contains(word));
   });
 }
 
@@ -346,7 +422,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
         work.id.endsWith('.la')
             ? Uri.https(
                 'huggingface.co',
-                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+                '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/${work.place}',
               )
             : _mirrored(work.place),
       ),
@@ -358,12 +434,15 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  final revision = work.id.startsWith('medieval-tei')
+      ? 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3'
+      : _medievalCommit;
   var document = 0;
   return importTei(
     await fetch(
       Uri.https(
         'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
       ),
     ),
     info,
@@ -461,10 +540,14 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   return importBenYehuda(utf8.decode(bytes), info);
 }
 
-const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
-Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
-    importHqEtext(info, work.place, fetch, _hqRevision);
+Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
+  final fields = work.place.split('|');
+  return fields.length == 3
+      ? importHqEtext(info, fields.take(2).join('|'), fetch, fields[2])
+      : importHqEtext(info, work.place, fetch, _hqRevision);
+}
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -792,7 +875,7 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -813,20 +896,21 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
         'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
-        'the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba',
+        'the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) '
+        'and Constantinople (869) in the Latin of Anastasius, and many lives of saints',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -841,7 +925,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1182,6 +1266,28 @@ final List<Collection> collections = [
     build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
   ),
   Collection(
+    id: 'medieval-tei',
+    title: 'Medieval Latin critical editions',
+    about: 'Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses',
+    licence: 'CC-BY-4.0',
+    credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
+    source: 'https://zenodo.org/records/18331542',
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'medieval-tei-research',
+    title: 'Medieval Latin editions and manuscript transcriptions',
+    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Latin Text Archive and Digital Latin Library',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3',
+    notes: const [
+      'Noncommercial use. See each edition for attribution, licence and revision status.',
+      'The original XML preserves the apparatus. Draft readings require verification.',
+    ],
+    build: _medievalEtext,
+  ),
+  Collection(
     id: 'openmgh',
     title: 'openMGH: medieval edition texts',
     about: 'Medieval theological, political and historical texts in scholarly TEI editions',
@@ -1367,8 +1473,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',
@@ -1448,13 +1554,13 @@ final List<Collection> collections = [
   Collection(
     id: 'arabic-vocalized',
     title: 'Vocalized Arabic texts',
-    about:
-        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+    about: 'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks',
     licence: 'CC-BY-4.0',
-    credit: 'Hadith API and ClArTTS contributors',
+    credit: 'Hadith API, ClArTTS, Stichting Thaqalayn, Tashkeela and individual contributors',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
-      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+      'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
+      'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
     build: _hqEdition,
   ),
@@ -1468,6 +1574,20 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'alcorpus',
+    title: 'Arabic and Latin Corpus',
+    about: '53 Arabic and 156 Latin scholarly TEI editions of historical texts',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Arabic and Latin Corpus v0.4.0, University of Würzburg; CC BY-SA 4.0',
+    source: 'https://doi.org/10.5281/zenodo.21065898',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.',
+      'Philosophy, medicine, mathematics and other historical texts.',
+    ],
     build: _hqEdition,
   ),
   Collection(

@@ -30,7 +30,8 @@ where tokens are parts of words, as in Hebrew), and from the source `lemma`,
 `morph`, `pos`, `strong`, `gloss`. `lemma~` and `gloss~` are folded. `sense` and `domain`
 are in English and indexed only folded. `refers`, `subject`, `frame` and `head` hold the
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
-`speaker` names the author of an extract, at the words that name them in the text.
+`speaker` names the author of an extract, at the words that name them in the text, and in plays and
+dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
@@ -917,6 +918,31 @@ before it if there are several, and the siglum of the book as `witness`).
 - The Patrologia Graeca has the letters between Greek and Latin. The numbers of a column that is left out are of the
   unit `PG beside`: they lead to the translation, but nothing is cited by them.
 - `markLeaves` finds the pages of a scan by their first words in a text that was made without pages.
+- `calfaColumns` (`matched_pages.dart`) finds Migne's columns for the volumes that Calfa and GREgORI analysed, which are
+  cited by page and line of their own scan. In our scan of the volume the Greek is illegible, but each word is as long
+  as the printed one. Five lengths in a row are rare enough to tell which page is which (`matchPages`), also where one of
+  the scans lacks pages or has some twice. Then the two pages are laid beside each other word by word, by the
+  lengths alone, which tells before which of their lines a column or a letter begins.
+  Ten of the volumes have works in `patrologia-graeca-works`, read independently and with columns: of 4,809 beginnings of
+  columns that could be compared, 91 % are within two words of the place there, 95 % within eight, about one line, and
+  96 % within sixteen.
+
+#### Greek that the Archive could not read
+
+Most volumes of the Patrologia Graeca were read with Latin letters only. The word file of the scan still tells where
+the Greek lines stand (`illegibleLines`, written by `folio_tools/tool/greek_lines.dart`). `tool/read_greek.py` cuts them out
+of the pictures of the pages, reads them and puts the words in the place of the illegible ones. `importColumns`
+then reads the file with `legible: 'grc'` like any other, with columns and letters.
+[GREEK_OCR.md](GREEK_OCR.md) tells how to run it on Kaggle, Colab or a Mac.
+
+- The model is the *CLLG Polytonic Greek Model* (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice; CC BY 4.0,
+  [Zenodo 23999544](https://doi.org/10.5281/zenodo.23999544)). It is no part of the app; what is made with it has to name it.
+- On lines of Migne that people have checked ([Zenodo 20008699](https://doi.org/10.5281/zenodo.20008699)) 2 to 3 % of the letters
+  are wrong and 13 to 15 % of the words, with every accent counted.
+- Rows of the page are found again from the pieces, since the Archive's program cut many lines in two or missed them.
+- One line at a time and as many at once as there are processors is twice as fast as several lines together: about
+  50 ms for a line on four processors. Narrower pictures are not worth it: at 85 % of the width 3.6 instead of 2.8 % of
+  the letters are wrong, at 70 % it is 6 %.
 
 ### Citations
 

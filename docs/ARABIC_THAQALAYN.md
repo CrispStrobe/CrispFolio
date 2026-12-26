@@ -25,7 +25,7 @@ Git branch only because the connected HF credential cannot write. It must
 not be merged into main. The publisher verifies archive and audit SHA-256,
 expected variants and source URL references, uniqueness, exact CSV bytes,
 canonical record fields, and mark coverage before using the existing
-atomic HF catalog publisher. Register reader links only after readback.
+atomic HF catalog publisher. Publication run [51990030452](https://github.com/CrispStrobe/CrispFolio/actions/runs/51990030452) succeeded at HF revision `3edbe07865308fa50b407e15275e387ad1996663`. The frozen archive, audit, all three payloads and their source and variant catalog records were independently verified again at the newer [reader snapshot](hq-reader-integration.md). The reader now offers the three editions, preserves their original reference URLs, and labels al-Kāfī as volume 8.
 
 Excluded from this vocalized lane: Thaqalayn API books 5, 6, 14, 3,
 24, 8 and 11 were acquired for coverage screening but had less than 50%

@@ -56,6 +56,12 @@ class Query {
     }
   }
 
+  /// The first word of each turn, of spans that follow each other.
+  static List<Span> _turns(List<Span> spans) => [
+    for (final (i, s) in spans.indexed)
+      if (i == 0 || spans[i - 1].end < s.start) s,
+  ];
+
   /// All matching passages in text order.
   List<Hit> run(Pack pack) {
     // Start with the rarest part. The others then only matter in the passages
@@ -63,11 +69,30 @@ class Query {
     final units = [for (final u in _units) u.bind(pack)]
       ..sort((a, b) => a.negative != b.negative ? (a.negative ? 1 : -1) : a.cost.compareTo(b.cost));
     Map<int, List<Span>>? found;
+    // Whose words these are is no word that was looked for, but says which ones count.
+    final speakers = [
+      for (final u in units)
+        if (u.isSpeaker) u,
+    ];
+    final others = units.any((u) => !u.negative && !u.isSpeaker);
     for (final unit in units) {
       final here = unit.byPassage(found?.keys);
-      // Whose words these are is no word that was looked for.
-      if (unit.isSpeaker && units.any((u) => !u.negative && !u.isSpeaker)) {
-        here.updateAll((_, _) => []);
+      if (unit.isSpeaker) {
+        if (others) {
+          if (unit.negative) continue;
+          here.updateAll((_, _) => []);
+        } else {
+          // A mark for each turn is enough.
+          here.updateAll((_, spans) => _turns(spans));
+        }
+      } else if (speakers.isNotEmpty && !unit.negative) {
+        here.updateAll(
+          (_, spans) => [
+            for (final s in spans)
+              if (speakers.every((u) => u.speaks(s.start) != u.negative)) s,
+          ],
+        );
+        here.removeWhere((_, spans) => spans.isEmpty);
       }
       if (unit.negative) {
         here.keys.forEach(found!.remove);
@@ -114,6 +139,20 @@ class _BoundUnit {
 
   /// Positions that have to be looked at.
   late final int cost = _phrases.map((p) => p.cost).reduce((a, b) => a < b ? a : b);
+
+  /// Whether the word at [token] is by whom this asks for: by its own mark, or if it has
+  /// none, by those of its passage.
+  bool speaks(int token) {
+    if (_names?.value(token).isNotEmpty ?? false) return _saidAt(token);
+    final p = _pack.passageOf(token);
+    for (var t = _pack.start(p); t < _pack.end(p); t++) {
+      if (_saidAt(t)) return true;
+    }
+    return false;
+  }
+
+  late final _names = _pack.layer(speakerLayer);
+  bool _saidAt(int token) => _phrases.any((p) => p.words.first.end(token) >= 0);
 
   /// Matches by passage. With [only], other passages may be left out.
   Map<int, List<Span>> byPassage(Iterable<int>? only) {

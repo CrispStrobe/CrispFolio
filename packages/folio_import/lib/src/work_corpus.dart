@@ -63,7 +63,36 @@ Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
 /// [texts] by author, work and language, see [Corpus].
 Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(texts, (t) => t.facts);
 
+/// Edition IDs for work-level commentary links. Chapter numbering can differ.
+const commentariesByText = <String, List<String>>{
+  'sefaria-classics.guide-for-the-perplexed': [
+    'hq-hebrew.efodi-on-guide-for-the-perplexed',
+    'hq-hebrew.crescas-on-guide-for-the-perplexed',
+    'hq-hebrew.abarbanel-on-guide-for-the-perplexed',
+    'hq-hebrew.shem-tov-on-guide-for-the-perplexed',
+    'hq-hebrew.narboni-on-guide-for-the-perplexed',
+  ],
+  'hq-hebrew.sefer-yetzirah-gra-version': [
+    'hq-hebrew.ra-avad-on-sefer-yetzirah',
+    'hq-hebrew.rasag-on-sefer-yetzirah',
+    'hq-hebrew.ramban-on-sefer-yetzirah',
+  ],
+  'hq-hebrew.sefer-hamitzvot': ['hq-hebrew.hasagot-haramban-on-sefer-hamitzvot'],
+  'sefaria-vocalized.duties-of-the-heart': ['transmission-tov-halevanon'],
+};
+
 extension Books on WorkGroup<CorpusText> {
+  /// Related texts outside the work, in either direction.
+  Set<String> get relatedIds {
+    final ids = variants.map((t) => t.id).toSet();
+    final related = <String>{};
+    for (final entry in commentariesByText.entries) {
+      if (ids.contains(entry.key)) related.addAll(entry.value);
+      if (entry.value.any(ids.contains)) related.add(entry.key);
+    }
+    return related..removeAll(ids);
+  }
+
   /// The books of the edition that the text with this [id] is a book of, in order, if
   /// books are texts of their own. Otherwise there are none.
   List<CorpusText> booksWith(String id) {

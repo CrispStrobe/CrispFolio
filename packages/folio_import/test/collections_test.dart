@@ -35,16 +35,25 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 9)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 23)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
       for (final work in works) {
-        final [path, digest] = work.place.split('|');
+        final fields = work.place.split('|');
+        final path = fields[0], digest = fields[1];
+        final revision = fields.length == 3
+            ? fields[2]
+            : '76acb123673ed714576ae4ca84b9eb70591af9f9';
         expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
+          expect(fields, hasLength(3));
+          expect(entry.info().licence.corpusTier, CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isFalse);
+        }
         var requested = false;
         await expectLater(
           entry.build((uri, {range}) async {
@@ -52,7 +61,7 @@ void main() {
             expect(
               uri.toString(),
               'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-              'd6232609a56ded6c0cbaddf73841af6da04ab24b/$path',
+              '$revision/$path',
             );
             return utf8.encode('different bytes');
           }),
@@ -65,14 +74,16 @@ void main() {
 
   test('vocalized CSV keeps segment references, marks and quoted commas', () async {
     final collection = named('arabic-vocalized');
-    final bytes = utf8.encode('"42","قَالَ, نَعَمْ"\n"43","الْعِلْمُ"\n');
+    final bytes = utf8.encode(
+      '"42","قَالَ, نَعَمْ"\n"https://thaqalayn.com/hadith/32/1/1/1","الْعِلْمُ"\n',
+    );
     final work = at(
       'authors/a/works/w/clartts/ar-test.csv|${sha256.convert(bytes)}',
       language: 'ar',
     );
     final result = await collection.entry(work).build((uri, {range}) async => bytes);
     final pack = Pack.open(result.pack.build());
-    expect(refsOf(pack), ['42', '43']);
+    expect(refsOf(pack), ['42', 'https://thaqalayn.com/hadith/32/1/1/1']);
     expect(pack.passageText(0), 'قَالَ, نَعَمْ');
     expect(pack.passageText(1), 'الْعِلْمُ');
   });
@@ -424,7 +435,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(344));
+    expect(works, hasLength(371));
     expect(
       {for (final w in works) w.author},
       {
@@ -525,6 +536,19 @@ void main() {
         'Willibaldus',
         'Pirminius',
         'Cogitosus',
+        'Egbertus Eboracensis',
+        'Chrodegangus Metensis',
+        'Cummianus Hibernus',
+        'Ambrosius Autpertus',
+        'Isidorus Pacensis',
+        'Elipandus Toletanus',
+        'Lullus Moguntinus',
+        'Wicbodus',
+        'Crisconius Africanus',
+        'Fructuosus Bracarensis',
+        'Desiderius Cadurcensis',
+        'Petrus archidiaconus',
+        'Orsiesius',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -539,7 +563,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(302));
+    expect(works, hasLength(393));
     expect(
       {for (final w in works) w.author},
       {
@@ -620,6 +644,47 @@ void main() {
         'Iohannes Sancti Arnulfi',
         'Iohannes Venetus',
         'Heregerius Lobiensis',
+        'Ludgerus Mimigardefordensis',
+        'Altfridus Monasteriensis',
+        'Leidradus Lugdunensis',
+        'Ethelwolfus',
+        'Benedictus diaconus',
+        'Frotharius Tullensis',
+        'Adalhardus Corbeiensis',
+        'Josephus sacerdos',
+        'Aimoinus Sangermanensis',
+        'Wandalbertus Prumiensis',
+        'Iso Sangallensis',
+        'Carolus II Calvus',
+        'Hincmarus Laudunensis',
+        'Isaacus Lingonensis',
+        'Anastasius Bibliothecarius',
+        'Wolfhardus Hasenrietanus',
+        'Hebernus Turonensis',
+        'Sebastianus Salmanticensis',
+        'Odilo Suessionensis',
+        'Salomon Constantiensis',
+        'Stephanus Leodiensis',
+        'Auctor incertus',
+        'Nalgodus Cluniacensis',
+        'Osbernus Cantuariensis',
+        'Fridegodus',
+        'Adalgerus episcopus',
+        'Gumpoldus Mantuanus',
+        'Helpericus Sangallensis',
+        'Bernerus Humolariensis',
+        'Wolstanus Wintoniensis',
+        'Adalbero Remensis',
+        'Letaldus Miciacensis',
+        'Agius presbyter',
+        'Adso Dervensis',
+        'Purchardus Augiensis',
+        'Benedictus Sancti Andreae',
+        'Rorico Moissiacensis',
+        'Constantinus Sancti Symphoriani',
+        'Notgerus Leodiensis',
+        'Bridfertus Ramesiensis',
+        'Gerardus S. Medardi',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -715,6 +780,25 @@ void main() {
     });
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
+  });
+  test('priority TEI preserves the published revision and distribution tiers', () async {
+    for (final id in ['medieval-tei', 'medieval-tei-research']) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      final store = id == 'medieval-tei';
+      expect(works, hasLength(store ? 1 : 49));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.storeSafe, store);
+        expect(entry.info().licence.openCorpus, isTrue);
+        await entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.pathSegments[4], 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          expect(uri.path, endsWith(work.place));
+          return utf8.encode('<TEI><text><body><p>De fide.</p></body></text></TEI>');
+        });
+      }
+    }
   });
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {

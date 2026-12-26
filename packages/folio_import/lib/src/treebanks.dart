@@ -116,14 +116,34 @@ String featuresOfPostag(String code) {
 
 /// Reads a volume of the Patrologia Graeca as recognised and analysed by Calfa
 /// and GREgORI: a word, its letters, its dictionary form and its class in each
-/// block. The places are the pages and lines of the scan, not Migne's columns.
-ImportResult importCalfa(Iterable<String> lines, PackInfo info) {
+/// block. The places are the pages and lines of the scan. Where Migne's columns and their letters begin
+/// is in [columns], for each page, before the line `at`, counted from 1 (see [greekPlaces]).
+ImportResult importCalfa(
+  Iterable<String> lines,
+  PackInfo info, {
+  Map<int, List<({int at, String n})>> columns = const {},
+}) {
   final result = ImportResult(PackBuilder(info)), line = RunningText(result.pack);
   final place = RegExp(r'Page (\d+), Line (\d+)');
+  var page = 0;
+  var waiting = <({int at, String n})>[];
   for (final l in lines) {
     if (l.startsWith('<')) {
       final m = l.startsWith('<w') ? place.firstMatch(l) : null;
-      if (m != null) line.at('${m[1]}.${m[2]}');
+      if (m != null) {
+        line.at('${m[1]}.${m[2]}');
+        final (now, row) = (int.parse(m[1]!), int.parse(m[2]!));
+        if (now != page) {
+          // One whose first line is not in the text begins on the page all the same.
+          waiting = [...?columns[page = now]];
+        }
+        while (waiting.isNotEmpty && waiting.first.at <= row) {
+          final token = result.pack.tokenCount;
+          result.pack.annotations.add(
+            Annotation('milestone', token, token, {'unit': 'PG', 'n': waiting.removeAt(0).n}),
+          );
+        }
+      }
       continue;
     }
     final cells = l.split('\t');

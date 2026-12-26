@@ -1,6 +1,6 @@
 # Reading the historical e-text collections
 
-CrispFolio uses [this dataset snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b) for all three collections. The index lists 123 edited Arabic texts, 14 Hebrew or Aramaic editions and nine [vocalized Arabic files](ARABIC_VOCALIZED.md). The scholarly TEI for Galen remains available alongside the plain reading version in the dataset.
+CrispFolio uses [this dataset snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/76acb123673ed714576ae4ca84b9eb70591af9f9) for all three collections. The index lists 127 edited Arabic texts, 14 Hebrew or Aramaic editions and twelve [vocalized Arabic files](ARABIC_VOCALIZED.md). The scholarly TEI for Galen remains available alongside the plain reading version in the dataset.
 
 Each entry records the edition, attribution, source URL, file path and SHA-256. The importer checks downloaded bytes before decoding. Arabic paragraphs pass directly to the plain-text reader. Sefaria editions retain named sections and numbered references. The Zohar entries use the Aramaic language code.
 
@@ -14,6 +14,6 @@ For a new dataset revision, verify the paths and hashes for all three collection
 `_hqRevision` and the corresponding test. To rebuild the local source catalogue, stage the
 files with the [Arabic](hq-arabic-etexts.md) and [Hebrew](hq-hebrew-etexts.md) importers
 in the same output directory as the other collections. The catalogue builder checks each byte
-pin and records copies of both registries in the audit directory.
+pin and records copies of the HQ registries, including the Arabic prose supplement in the audit directory.
 
-The vocalized files keep the original segment references and the separate ClArTTS splits. The seven hadith files use the upstream Unlicense declaration. The specific editions behind their marks are undocumented. Stage the CSV files with their AR-VOC audit record before rebuilding. A rebuild that would drop a published variant stops before replacing the local manifest.
+The vocalized files keep the original segment references, separate ClArTTS splits, and original Thaqalayn passage URLs. The Thaqalayn texts remain unassigned to training/test splits. The seven hadith files use the upstream Unlicense declaration. The specific editions behind their marks are undocumented. Stage the CSV files with their AR-VOC audit record before rebuilding. A rebuild that would drop a published variant stops before replacing the local manifest.

@@ -9,8 +9,9 @@ class HQReaderIndexTests(unittest.TestCase):
     def test_exact_pins_and_counts(self):
         ar=json.loads((index.ROOT/"tool/hq_etext_works.json").read_text())
         he=json.loads((index.ROOT/"tool/hq_hebrew_works.json").read_text())
+        extra=json.loads((index.ROOT/"tool/hq_arabic_prose_supplement.json").read_text())
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"],123),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"],127),
             ("hq-hebrew",he["works"],14),
         ):
             rows=list(index.rows(name))

@@ -2,6 +2,11 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Expected a historical OCR page record, schema version 1':
+      'Une page OCR historique au format de schéma version 1 est attendue.',
+  'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
+  'Expected an object in {0}': 'Un objet est attendu dans {0}.',
+  'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
       'Installez marks-older-hebrew-rules pour utiliser les leçons d’après Kaufmann.',
@@ -246,9 +251,9 @@ const frenchMessages = {
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
-  'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the Lives and Sayings of the desert fathers (Vitae patrum)': 'Œuvres de 96 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies, et les vies et sentences des Pères du désert (Vitae patrum)',
+  'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the Lives and Sayings of the desert fathers (Vitae patrum)': 'Œuvres de 109 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies, et les vies et sentences des Pères du désert (Vitae patrum)',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
-  'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba': 'Œuvres de 76 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, ainsi qu’Euloge et Alvare de Cordoue',
+  'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 116 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
   'openMGH: medieval edition texts': 'openMGH : éditions de textes médiévaux',
   'Medieval theological, political and historical texts in scholarly TEI editions':
       'Textes théologiques, politiques et historiques du Moyen Âge en éditions scientifiques TEI',
@@ -282,28 +287,35 @@ const frenchMessages = {
   'Vowel marks vary by edition. Some books include modern introductions.': 'La vocalisation varie selon les éditions. Certains livres comportent une introduction moderne.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Le Zohar Chadash et les Tikkunei Zohar sont principalement en araméen et comportent des passages en hébreu.',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
+  '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon': '37 éditions en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, des commentaires bibliques, des midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'Historical Arabic and Judaica OCR': 'OCR historique arabe et juif',
   '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
       '35 témoignages OCR d’imprimés arabes et de catalogues historiques juifs',
+  'Uncorrected OCR. Text and scripts may be incomplete.':
+      'Texte OCR non corrigé. Le texte et les caractères peuvent être incomplets.',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
   'Missing or invalid edition revision': 'Révision de l’édition absente ou incorrecte',
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
   'Edition language does not match the file format':
       'La langue de l’édition ne correspond pas au format du fichier',
+  'Arabic and Latin Corpus': 'Corpus arabe et latin',
+  '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
+      '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
   'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
   'Vocalized Arabic texts': 'Textes arabes vocalisés',
-  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sept recueils de hadiths et deux parties d’une transcription de livre audio avec les voyelles des sources',
+  'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks':
+      'Prose classique arabe, droit, hadiths, sermons et lettres avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Yaakov, le Kouzari dans la traduction de Juda ibn Tibbon, Orhot Tsadikim, Kav HaYachar, contes de Nahman de Bratslav, prières et élégies, avec points-voyelles',
+  'Unexpected Sefaria edition for {0}': 'Édition Sefaria inattendue pour {0}',
   'Edition differs from the verified copy of {0}':
       'L’édition « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':

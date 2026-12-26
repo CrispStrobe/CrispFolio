@@ -34,6 +34,8 @@ List<String> column(int left, String name, {int from = 0, int to = 16}) => [
 
 List<String> texts(Pack pack) => [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)];
 
+const nowhere = (left: 0, top: 0, right: 0, bottom: 0);
+
 void main() {
   test('Greek that was read with Latin letters is left out', () {
     // The Greek column is the left one. Its number leads to the translation.
@@ -76,6 +78,29 @@ void main() {
     expect(texts(all).join(' '), contains('xal'));
   });
 
+  test('the lines of illegible Greek are found, with their columns', () {
+    final xml = [
+      for (var i = 0; i < 4; i++)
+        page([
+          line(150, 100, '${201 + 2 * i}'),
+          line(1700, 100, '${202 + 2 * i}'),
+          for (var k = 0; k < 16; k++)
+            line(150, 300 + k * 60, 'xal thy rov Oeov tH $i$k; Goa aut6v dt'),
+          for (var k = 0; k < 16; k++)
+            line(1050, 300 + k * 60, 'et primo quae Dominus locutus est nobis'),
+        ]),
+    ].join();
+    final found = illegibleLines(xml).toList();
+    expect([for (final p in found) p.lines.length], [16, 16, 16, 16]);
+    expect((found.first.width, found.first.height), (2000, 3000));
+    expect((found.first.lines.first.left, found.first.lines.first.top), (150, 300));
+    expect(found.first.lines.every((l) => l.right < 1050), isTrue);
+    final places = greekPlaces(xml, '160');
+    expect([for (final p in places) p.rows.length], [16, 16, 16, 16]);
+    expect(places[1].marks, [(at: 0, n: '160.203')]);
+    expect(places[1].rows.first, startsWith('xal thy rov'));
+  });
+
   test('Latin that was read with Greek letters is left out', () {
     const greek = [
       'καὶ θρασὺς ἄχνυτο Πέτρος ὅτι τρίτον εἶπεν Ἰησοῦς',
@@ -86,7 +111,9 @@ void main() {
       'Ετ φϑρ}8 ἀρβίαγϑθί! ; οἱ αἰνὶπἰβ ἃ μοι ΐθυ8 ΠΟ586',
     ];
     List<String> kept(List<String> rows) => [
-      for (final r in legibleRows([for (final r in rows) (text: r, starts: false, y: 0)], 'grc'))
+      for (final r in legibleRows([
+        for (final r in rows) (text: r, starts: false, y: 0, box: nowhere),
+      ], 'grc'))
         r.text,
     ];
     expect(kept([...greek, ...greek]), [...greek, ...greek]);
@@ -97,7 +124,9 @@ void main() {
 
   test('a line alone does not tell whether a column is Greek', () {
     List<String> kept(List<String> rows) => [
-      for (final r in legibleRows([for (final r in rows) (text: r, starts: false, y: 0)], 'la'))
+      for (final r in legibleRows([
+        for (final r in rows) (text: r, starts: false, y: 0, box: nowhere),
+      ], 'la'))
         r.text,
     ];
     const latin = ['sed et Isaias sic ait ad populum', 'ejus qui est Dominus in terra'];
