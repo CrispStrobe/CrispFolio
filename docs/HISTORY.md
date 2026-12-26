@@ -12,7 +12,8 @@ Completed plan items and lanes, newest first.
 - **Misread Greek words are corrected.** `correctMisreadings` knows which Greek letters, breathings and accents are taken
   for one another (`χαὶ`, `ἔλαδεν`). Of the Panarion of Epiphanius as First1KGreek has it, 66 % of the words stand in the
   right order in the corrected volume 41, 54 % before; the text recognition of the Archive had 53 % with more than twice as
-  many words around them. The packs of the 62 volumes are made, but not yet offered for download.
+  many words around them. The finished packs of the 62 volumes (17.7 million words, 1.4 million of them
+  corrected) come from `cstr/crispfolio-sources`.
 - **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
   cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
   proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
