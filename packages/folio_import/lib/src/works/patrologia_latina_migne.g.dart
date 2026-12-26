@@ -75,7 +75,7 @@ migne-latina.71	la	7495	Patres Ecclesiae Latinae	Patrologia Latina, vol. 71	Mign
 migne-latina.72	la	5703	Patres Ecclesiae Latinae	Patrologia Latina, vol. 72	Migne, Patrologia Latina 72	pack:bim_early-english-books-1641-1700_1849_72	LicenseRef-Public-Domain
 migne-latina.73	la	6995	Patres Ecclesiae Latinae	Patrologia Latina, vol. 73	Migne, Patrologia Latina 73	pack:bim_early-english-books-1641-1700_1849_73	LicenseRef-Public-Domain
 migne-latina.74	la	8281	Patres Ecclesiae Latinae	Patrologia Latina, vol. 74	Migne, Patrologia Latina 74	pack:bim_early-english-books-1641-1700_1850_74	LicenseRef-Public-Domain
-migne-latina.75	la	13153	Patres Ecclesiae Latinae	Patrologia Latina, vol. 75	Migne, Patrologia Latina 75	pack:bim_early-english-books-1641-1700_1849_75	LicenseRef-Public-Domain
+migne-latina.75	la	13153	Patres Ecclesiae Latinae	Patrologia Latina, vol. 75	Migne, Patrologia Latina 75–76	pack:bim_early-english-books-1641-1700_1849_75	LicenseRef-Public-Domain
 migne-latina.76	la	8724	Patres Ecclesiae Latinae	Patrologia Latina, vol. 76	Migne, Patrologia Latina 76	pack:patrologiaecursu76mign	LicenseRef-Public-Domain
 migne-latina.77	la	9863	Patres Ecclesiae Latinae	Patrologia Latina, vol. 77	Migne, Patrologia Latina 77	pack:bim_early-english-books-1641-1700_1849_77	LicenseRef-Public-Domain
 migne-latina.78	la	7901	Patres Ecclesiae Latinae	Patrologia Latina, vol. 78	Migne, Patrologia Latina 78	pack:bim_early-english-books-1641-1700_1849_78	LicenseRef-Public-Domain
