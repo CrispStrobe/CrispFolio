@@ -329,11 +329,11 @@ void main() {
   );
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
-      for (final name in ['bonaventure', 'public-domain'])
+      for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
         for (final w in await worksOf(named(name)))
           if (w.place.startsWith('pack:')) w.id: named(name).entry(w),
     };
-    expect(corrected, hasLength(14));
+    expect(corrected, hasLength(14 + 221));
     for (final MapEntry(key: id, value: entry) in corrected.entries) {
       expect(entry.canBuild, isFalse);
       expect('${entry.made}', matches(RegExp('/resolve/[0-9a-f]{40}/packs/$id.folio.gz\$')));
