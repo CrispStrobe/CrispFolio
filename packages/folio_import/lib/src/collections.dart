@@ -319,7 +319,7 @@ const _correctedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
 /// The same for later ones: Migne read column by column, and Cusanus with abbreviations written out.
-const _latinPacks = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/COMMIT/packs';
+const _latinPacks = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'

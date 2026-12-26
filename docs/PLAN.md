@@ -67,21 +67,16 @@ Branch `claude/inspiring-keller-2jkkp9`:
    volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
    of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
    Taken next, in this order:
-   - **LAT-1 · New packs of the Patrologia Latina**: `importColumns` reads the scans column by column and
-     finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
-     read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
-     collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
-   - **LAT-2 · New pack of Cusanus 1514** with the abbreviations written out (`writeOutAbbreviations`): once the
-     owner agrees, change its note on abbreviations (`tool/hf_clearance.json`), make it with
-     `corrected.dart`, upload it and write its size into the catalogue. Then join words that a line
-     cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
+   - **LAT-2 · Words cut in two**: join words that a line cut without a hyphen (`reperíun tur`) when misread
+     words are corrected, and offer to write out abbreviations (`writeOutAbbreviations`) in the app beside
+     “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
-   McGill copy, misread words corrected by a program, abbreviations not written out); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   McGill copy, misread words corrected and clear abbreviations written out by a program); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`

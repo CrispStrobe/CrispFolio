@@ -12,12 +12,12 @@ Completed plan items and lanes, newest first.
   `cōtractū` as `contractum` by what other Latin texts have between the same words, beside what is
   printed. Of the words with a sign in the Cusanus of 1514 that can be compared with the proofread text, 92 to
   95 % are written out, and 95 to 96 % of these are right ([DESIGN.md](DESIGN.md)). A search now also finds the words
-  of an edition layer, whatever is printed. The pack offered for download is still the earlier one.
+  of an edition layer, whatever is printed. The Cusanus is offered as a new pack made so.
 - **Patrologia Latina column by column** (LAT-1, the program): the scans are read by the place of each word, so
   the two columns no longer run into each other and heads of pages are gone from the text. Misread
   column numbers are put right by their sequence, and “PL 199, 823” leads to its column, in a typed edition if
   one is installed that has it. Measured on five volumes in [DESIGN.md](DESIGN.md). Correcting misread words
-  now keeps notes and marks. The packs offered for download are still the earlier ones.
+  now keeps notes and marks. All 221 volumes are offered as new packs made so.
 - **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
   can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
   Kaufmann Mishnah readings beside the installed Hebrew rules or use
