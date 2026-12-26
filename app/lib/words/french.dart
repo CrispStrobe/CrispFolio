@@ -1,5 +1,27 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Batch OCR': 'OCR par lot',
+  'Enter a title, a language code and a positive first page number.':
+      'Saisissez un titre, un code de langue et un numéro de première page positif.',
+  'Send scans for OCR?': 'Envoyer les images pour la reconnaissance de texte ?',
+  'Send {0} scans, title, language and page references to {1}? The service will process each image with {2} and review it with {3}. A repair pass may follow. Charges may apply.': 'Envoyer {0} images, le titre, la langue et les références de page à {1} ? Le service traitera chaque image avec {2} et la vérifiera avec {3}. Une passe de correction est possible. Des frais peuvent s’appliquer.',
+  'Send scans': 'Envoyer les images',
+  'Scan {0} of {1} · pass {2}': 'Image {0} sur {1} · passe {2}',
+  'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
+      'Choisissez un service compatible avec OpenAI dans les réglages pour l’OCR en deux passes.',
+  'Choose scans': 'Choisir les images',
+  'Check the page order before sending.': 'Vérifiez l’ordre des pages avant l’envoi.',
+  'Move scan up': 'Monter l’image',
+  'Move scan down': 'Descendre l’image',
+  'Language code': 'Code de langue',
+  'First printed page': 'Première page imprimée',
+  'German Fraktur · check long ſ': 'Fraktur allemande · vérifier le ſ long',
+  'Stopping…': 'Arrêt en cours…',
+  'Continue with remaining scans': 'Continuer avec les images restantes',
+  '{0} of {1} scans transcribed': '{0} images transcrites sur {1}',
+  'Stop prevents further passes. A request already sent may finish.':
+      'L’arrêt empêche de nouvelles passes. Une requête déjà envoyée peut se terminer.',
+  'Save the completed pages before leaving.': 'Enregistrez les pages terminées avant de quitter.',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
   'Additional word': 'Mot supplémentaire',

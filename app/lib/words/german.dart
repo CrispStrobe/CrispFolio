@@ -1,5 +1,26 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Batch OCR': 'Stapel-OCR',
+  'Enter a title, a language code and a positive first page number.':
+      'Bitte Titel, Sprachcode und eine positive erste Seitenzahl eingeben.',
+  'Send scans for OCR?': 'Scans zur Texterkennung senden?',
+  'Send {0} scans, title, language and page references to {1}? The service will process each image with {2} and review it with {3}. A repair pass may follow. Charges may apply.': '{0} Scans, Titel, Sprache und Seitenangaben an {1} senden? Der Dienst verarbeitet jedes Bild mit {2} und prüft es mit {3}. Ein Korrekturdurchgang kann folgen. Es können Kosten entstehen.',
+  'Send scans': 'Scans senden',
+  'Scan {0} of {1} · pass {2}': 'Scan {0} von {1} · Durchgang {2}',
+  'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
+      'Für die zweistufige OCR in den Einstellungen einen OpenAI-kompatiblen Dienst wählen.',
+  'Choose scans': 'Scans auswählen',
+  'Check the page order before sending.': 'Vor dem Senden die Seitenreihenfolge prüfen.',
+  'Move scan up': 'Scan nach oben',
+  'Move scan down': 'Scan nach unten',
+  'Language code': 'Sprachcode',
+  'First printed page': 'Erste gedruckte Seitenzahl',
+  'German Fraktur · check long ſ': 'Deutsche Fraktur · langes ſ prüfen',
+  'Stopping…': 'Wird angehalten…',
+  'Continue with remaining scans': 'Mit den übrigen Scans fortfahren',
+  '{0} of {1} scans transcribed': '{0} von {1} Scans transkribiert',
+  'Stop prevents further passes. A request already sent may finish.': 'Anhalten verhindert weitere Durchgänge. Bereits gesendete Anfragen können noch abgeschlossen werden.',
+  'Save the completed pages before leaving.': 'Vor dem Verlassen die fertigen Seiten speichern.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
   'Additional word': 'Zusätzliches Wort',

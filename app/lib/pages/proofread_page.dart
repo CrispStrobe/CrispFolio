@@ -17,6 +17,7 @@ import '../parts/folio_scan.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'batch_ocr_page.dart';
 import 'contribute_page.dart';
 
 /// OCR backend selection inside [ProofreadPage].
@@ -795,6 +796,20 @@ class _ProofreadPageState extends State<ProofreadPage> {
                     }),
                     child: MenuText(name),
                   ),
+                MenuItemButton(
+                  leadingIcon: const Icon(Icons.document_scanner_outlined, size: 18),
+                  onPressed: _runningOcr || _saving
+                      ? null
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => BatchOcrPage(
+                              language: _pack.info.language,
+                              httpClient: widget.httpClient,
+                            ),
+                          ),
+                        ),
+                  child: MenuText(tr('Batch OCR')),
+                ),
               ]),
               _menu(Icons.auto_fix_high_outlined, tr('Corrections'), [
                 MenuItemButton(
