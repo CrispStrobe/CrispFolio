@@ -15,5 +15,6 @@ dev_dependencies:
   archive: ^4.0.0
   folio_tools: ^0.1.0
   folio_translate: ^0.1.0
+  crypto: ^3.0.0
   coverage: ^1.16.2
   lints: ^6.0.0
