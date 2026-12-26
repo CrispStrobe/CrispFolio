@@ -51,7 +51,9 @@ ImportResult importMigne(
 }) {
   final levels = division.split(',');
   final added = levels.where((l) => l.startsWith('!from ')).firstOrNull?.substring(6);
-  final end = added == null ? null : RegExp('^${RegExp.escape(added)}', multiLine: true);
+  final end = added == null
+      ? null
+      : RegExp('^(?:\\d{2,3}\\.\\d{4}[A-D]?\\| *)?${RegExp.escape(added)}', multiLine: true);
   final reader = _Migne(
     ImportResult(PackBuilder(info)),
     [
@@ -119,7 +121,14 @@ ImportResult importMigne(
       if (at >= 0) text = text.substring(0, at);
     }
     final from = end == null ? -1 : text.lastIndexOf(end);
-    if (from >= 0) text = text.substring(0, from);
+    if (from >= 0) {
+      text = text.substring(0, from).trimRight();
+      // The title on a line of its own, where the whole page is given twice.
+      final line = text.substring(text.lastIndexOf('\n') + 1);
+      if (line.isNotEmpty && added!.startsWith('$line (')) {
+        text = text.substring(0, text.length - line.length);
+      }
+    }
     lost.removeWhere((l) {
       final at = text.indexOf(l.before);
       if (at < 0) return false;
@@ -311,7 +320,8 @@ class _Migne {
         ? const <int>[]
         : [for (final m in RegExp(r'^:?I\.(?:\s|--)', multiLine: true).allMatches(text)) m.start];
     if (ones.isEmpty) return (text, 0);
-    if (level == 0) return (text, ones.last);
+    // Numbers that are right as they are may have a list within one of the parts.
+    if (level == 0) return (text, _right.first ? 0 : ones.last);
     text = _withoutLists(text, RegExp('^=*(?:${words[level - 1]})\\s', multiLine: true));
     final parent = text.indexOf(RegExp('^(?:${words[level - 1]})\\s', multiLine: true));
     if (ones.first >= parent) return (text, 0);
@@ -911,8 +921,10 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
   return text
       .replaceAll(RegExp(r'\[\[Categoria:[^\]]*\]\]', caseSensitive: false), '')
       .replaceAll(_added, '')
-      // At the end of a page often cut off: `(no app`.
-      .replaceAll(RegExp(r'\(no ap(?:paratus\)|[a-z]*\s*$)'), '')
+      // At the end of a page often cut off: `(no app`, or even `(n`.
+      .replaceAll(RegExp(r'\(no ap(?:paratus\)|[a-z]*\s*$)|\n\(no?\s*$'), '')
+      // A link to another version of the work.
+      .replaceAll(RegExp(r"^''\(cf\. [^\n]*\]\)''$", multiLine: true), '')
       // A column of Migne named with its volume: `(PL 74 0015A)`.
       .replaceAllMapped(RegExp(r'\(PL \d{1,3} (\d{4}[A-D]?)\)'), (m) => '(${m[1]})')
       .replaceAll(RegExp(r'\[https?:[^\]\n]*\]'), '')

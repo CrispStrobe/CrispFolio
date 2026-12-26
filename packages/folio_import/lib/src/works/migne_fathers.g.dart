@@ -345,4 +345,31 @@ migne-fathers.gesta-dagoberti	la	75	Auctor incertus	Gesta Dagoberti I regis	Mign
 migne-fathers.willibaldus-vita-bonifatii	la	76	Willibaldus	Vita S. Bonifatii	Migne, Patrologia Latina 89	CAPUT,¶;227744
 migne-fathers.pirminius-scarapsus	la	59	Pirminius	Scarapsus	Migne, Patrologia Latina 89	¶;227796
 migne-fathers.cogitosus-vita-brigidae	la	38	Cogitosus	Vita S. Brigidae	Migne, Patrologia Latina 72	CAPUT|CAP,¶;253894
+migne-fathers.egbertus-poenitentiale	la	89	Egbertus Eboracensis	Poenitentiale	Migne, Patrologia Latina 89	LIBER,CAPUT,¶,+LIBER I:CAPUT PRIMUM De presbyteri prudentia,!from EX EJUSDEM;227736
+migne-fathers.egbertus-excerptiones	la	58	Egbertus Eboracensis	Excerptiones e dictis et canonibus sanctorum patrum	Migne, Patrologia Latina 89	%,¶,!skip IN COLLECTIONES>PRAEFATIO;227735
+migne-fathers.egbertus-de-remediis	la	27	Egbertus Eboracensis	De remediis peccatorum	Migne, Patrologia Latina 89	%,¶;227738
+migne-fathers.chrodegangus-regula	la	58	Chrodegangus Metensis	Regula canonicorum (ed. Labbe)	Migne, Patrologia Latina 89	¶;227781
+migne-fathers.chrodegangus-regula-longior	la	105	Chrodegangus Metensis	Regula canonicorum (ed. Dachery)	Migne, Patrologia Latina 89	CAPUT,¶;227782
+migne-fathers.cummianus-de-mensura	la	55	Cummianus Hibernus	De mensura poenitentiarum	Migne, Patrologia Latina 87	CAPUT,¶,!skip BENEVOLO LECTORI>PROLOGUS;227550
+migne-fathers.autpertus-in-transfiguratione	la	44	Ambrosius Autpertus	Homilia in transfiguratione Domini	Migne, Patrologia Latina 89	#,¶;227757
+migne-fathers.autpertus-de-cupiditate	la	43	Ambrosius Autpertus	Sermo de cupiditate	Migne, Patrologia Latina 89	#,¶,!skip OBSERVATIO PRAEVIA>INCIPIT SERMO;227808
+migne-fathers.autpertus-de-lectione-evangelica	la	37	Ambrosius Autpertus	Sermo de lectione evangelica	Migne, Patrologia Latina 89	#,¶;227807
+migne-fathers.autpertus-vita-paldonis	la	33	Ambrosius Autpertus	Vita SS. Paldonis, Tasonis et Tatonis	Migne, Patrologia Latina 89	=#,!skip Observationes praeviae>Prologus auctoris;276503
+migne-fathers.paulus-diaconus-de-episcopis-metensibus	la	61	Paulus Vinfridus	De ordine episcoporum Metensium	Migne, Patrologia Latina 95	¶;196075
+migne-fathers.paulus-diaconus-homiliae	la	48	Paulus Vinfridus	Homiliae	Migne, Patrologia Latina 95	HOMILIA,¶;196082
+migne-fathers.isidorus-pacensis-chronicon	la	68	Isidorus Pacensis	Chronicon	Migne, Patrologia Latina 96	#;228999
+migne-fathers.elipandus-epistolae	la	66	Elipandus Toletanus	Epistolae	Migne, Patrologia Latina 96	EPISTOLA,#;256273
+migne-fathers.lullus-epistolae	la	78	Lullus Moguntinus	Epistolae	Migne, Patrologia Latina 96	EPISTOLA,¶;256301
+migne-fathers.wicbodus-quaestiones-in-octateuchum	la	175	Wicbodus	Quaestiones in Octateuchum	Migne, Patrologia Latina 96	¶;196131
+migne-fathers.crisconius-breviarium-canonicum	la	302	Crisconius Africanus	Breviarium canonicum	Migne, Patrologia Latina 88	%,¶;227626
+migne-fathers.fructuosus-regulae	la	90	Fructuosus Bracarensis	Regulae monachorum	Migne, Patrologia Latina 87	*,CAPUT,¶,!skip [Ex Brochie>INCIPIT REGULA A.,!skip REGULA MONASTICA COMMUNIS>INCIPIT REGULA S.;264107
+migne-fathers.desiderius-epistolae	la	45	Desiderius Cadurcensis	Epistolae	Migne, Patrologia Latina 87	LIBER,EPISTOLA,¶;256268
+migne-fathers.valerius-vita-fructuosi	la	30	Valerius Bergidensis	Vita S. Fructuosi	Migne, Patrologia Latina 87	¶;227530
+migne-fathers.hisperica-famina	la	26	Auctor incertus	Hisperica famina	Migne, Patrologia Latina 90	¶;229227
+migne-fathers.julianus-in-nahum	la	147	Julianus Toletanus	Commentarius in Nahum	Migne, Patrologia Latina 96	#,¶;263976
+migne-fathers.hildefonsus-sermones	la	148	Hildefonsus Toletanus	Sermones	Migne, Patrologia Latina 96	SERMO,¶;227855
+migne-fathers.hildefonsus-de-corona-virginis	la	104	Hildefonsus Toletanus	De corona Virginis	Migne, Patrologia Latina 96	CAPUT,¶;227862
+migne-fathers.petrus-in-danielem	la	40	Petrus archidiaconus	Quaestiones in Danielem	Migne, Patrologia Latina 96	#;196143
+migne-fathers.orsiesius-doctrina	la	67	Orsiesius	Doctrina de institutione monachorum	Migne, Patrologia Latina 103	%,¶;278686
+migne-fathers.basilius-admonitio-ad-filium	la	41	Basilius Caesariensis	Admonitio ad filium spiritualem	Migne, Patrologia Latina 103	CAPUT,¶;228241
 ''';
