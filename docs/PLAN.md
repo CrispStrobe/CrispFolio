@@ -131,9 +131,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-19, rules for Greek** (next): measure whether the rules of Crisp Diacritics help where the
-      texts are in doubt. Alone they are as good as the model (92.4 and 92.2 % on Euripides and
-      Xenophon, CrispEmbed), but the model says how sure it is.
+    - **FD-20, more pointed Hebrew to learn from** (next): Rashi on the Pentateuch (Rosenbaum and
+      Silbermann, 1929-1934, public domain, at Sefaria) as a text of its own. Learnt from three of its
+      books, the other two gain 83.4 → 85.3 %. The six pointed editions of Sefaria (Midrash and
+      medieval prose) would give 85.0 % without it and 86.3 % with it. Nobody says who pointed them, so
+      they are no test.
+    - **FD-22, the model again**: CrispEmbed trains `older-hebrew-points` on Rashi and the Jerusalem
+      Talmud, too (DIA-06). If it beats the rules, it comes first again.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

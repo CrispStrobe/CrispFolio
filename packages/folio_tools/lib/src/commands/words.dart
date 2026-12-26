@@ -67,6 +67,7 @@ Future<Json> _marks(Library library, Json a) async {
     optional: model != null && a['from'] == null,
   );
   final editions = [for (final s in wanted) await library.open(s)];
+  final sure = model != null && model.rules ? marker.sureAgainstRules(parts) : sureShare;
   return {
     'language': language,
     if (pack != null) 'source': _source(pack.info),
@@ -79,7 +80,7 @@ Future<Json> _marks(Library library, Json a) async {
             quoted: quoted,
             accents: accents == 'yes',
             model: model == null ? const [] : read[i],
-            sure: sureShare,
+            sure: sure,
             surer: model?.surer ?? false,
             rules: model?.rules ?? false,
           );

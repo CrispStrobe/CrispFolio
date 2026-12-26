@@ -70,29 +70,19 @@ class RuleMarker {
   /// The reading of each word of [text]. Its share is 0, as rules do not say how
   /// sure they are. Abbreviations and single letters stay bare.
   List<Reading> read(String text) {
-    // Each letter with the marks behind it: where it starts, and its runes.
-    final letters = <(int, List<int>)>[];
-    var at = 0;
-    for (final rune in text.runes) {
-      if (letters.isNotEmpty && isMark(rune)) {
-        letters.last.$2.add(rune);
-      } else {
-        letters.add((at, [rune]));
-      }
-      at += rune > 0xFFFF ? 2 : 1;
-    }
+    final letters = _lettersOf(text);
     final run = GlyphRun(
       [
-        for (final (_, runes) in letters)
-          for (final r in runes) _glyphs[r] ?? (isMark(r) ? _blank : 0),
+        for (final l in letters)
+          for (final r in l.runes) _glyphs[r] ?? (isMark(r) ? _blank : 0),
       ],
       [
-        for (final (i, (_, runes)) in letters.indexed)
-          for (final _ in runes) i,
+        for (final (i, l) in letters.indexed)
+          for (final _ in l.runes) i,
       ],
     );
     _table.apply(run);
-    final added = [for (final _ in letters) <int>[]];
+    final added = [for (final _ in letters) <int>{}];
     for (final (i, glyph) in run.glyphs.indexed) {
       added[run.sources[i]].addAll(_marks[glyph] ?? const []);
     }
@@ -100,28 +90,68 @@ class RuleMarker {
     return [
       for (final word in wordPattern.allMatches(text))
         () {
+          // What is printed is copied as it is, and the marks go behind their letters.
           final marked = StringBuffer();
-          while (next < letters.length && letters[next].$1 < word.end) {
-            final (start, runes) = letters[next];
-            if (start >= word.start) {
-              marked.write(String.fromCharCodes(_withMarks(runes, added[next])));
-            }
-            next++;
+          var at = word.start;
+          for (; next < letters.length && letters[next].end <= word.end; next++) {
+            final letter = letters[next];
+            if (letter.end <= word.start) continue;
+            marked
+              ..write(text.substring(at, letter.end))
+              ..write(String.fromCharCodes(_missing(letter.runes, added[next])));
+            at = letter.end;
           }
+          marked.write(text.substring(at, word.end));
           final read = compose('$marked');
           return Reading(read == compose(word[0]!) ? word[0]! : read, 0);
         }(),
     ];
   }
 
-  static List<int> _withMarks(List<int> letter, List<int> added) {
+  /// Those of [added] that [letter] does not have yet.
+  static Iterable<int> _missing(List<int> letter, Set<int> added) {
     final there = decompose(String.fromCharCodes(letter));
     // A shin has one dot: that which was printed.
     final dotted = there.contains(0x5C1) || there.contains(0x5C2);
-    return [
-      ...letter,
-      for (final mark in added.toSet())
-        if (!there.contains(mark) && !(dotted && (mark == 0x5C1 || mark == 0x5C2))) mark,
-    ];
+    return added.where((m) => !there.contains(m) && !(dotted && (m == 0x5C1 || m == 0x5C2)));
   }
+
+  /// The letters of [text], each with its marks in the order in which the rules
+  /// expect them, and with where the last of them ends.
+  static List<({int end, List<int> runes})> _lettersOf(String text) {
+    final letters = <({int end, List<int> runes})>[];
+    var at = 0;
+    for (final rune in text.runes) {
+      at += rune > 0xFFFF ? 2 : 1;
+      // Joiners and signs of direction do not part a word.
+      if (_isInvisible(rune)) continue;
+      if (isMark(rune) && letters.isNotEmpty) {
+        letters.last = (end: at, runes: letters.last.runes..add(rune));
+      } else {
+        letters.add((end: at, runes: [rune]));
+      }
+    }
+    // As a shaper puts them: the dot of the shin, dagesh, vowels, accents.
+    int rank(int rune) => switch (rune) {
+      0x5C1 || 0x5C2 => 1,
+      0x5BC => 2,
+      0x5BF => 3,
+      >= 0x5B0 && <= 0x5C7 => 4,
+      _ => 5,
+    };
+    for (final (:runes, end: _) in letters) {
+      if (runes.length < 3) continue;
+      final marks = runes.sublist(1).indexed.toList()
+        ..sort((a, b) => rank(a.$2) != rank(b.$2) ? rank(a.$2) - rank(b.$2) : a.$1 - b.$1);
+      runes.setAll(1, [for (final (_, m) in marks) m]);
+    }
+    return letters;
+  }
+
+  static bool _isInvisible(int rune) =>
+      rune == 0xAD ||
+      (rune >= 0x200B && rune <= 0x200F) ||
+      (rune >= 0x202A && rune <= 0x202E) ||
+      (rune >= 0x2060 && rune <= 0x2069) ||
+      rune == 0xFEFF;
 }

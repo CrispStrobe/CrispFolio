@@ -78,9 +78,27 @@ void main() {
     const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];
     expect(ids(_info('hbo'), AidKind.points), ['wlc', ...older]);
     expect(ids(_info('he'), AidKind.points), ['mishnah', ...older, 'marks-hebrew']);
+    expect(ids(_info('arc'), AidKind.points), ['sefaria.yerushalmi.shabbat', ...older]);
     expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);
+  });
+
+  test('the text offered for Aramaic is that of the collection', () async {
+    final entry = marksFor(_info('arc'))!;
+    expect(entry.ticket, (await findEntry('sefaria.yerushalmi.shabbat'))!.ticket);
+    expect(entry.info().licence.id, 'CC-BY-4.0');
+    // It is learnt from for Hebrew, too, and Hebrew texts for Aramaic.
+    final library = MemoryLibrary([
+      for (final language in ['arc', 'hbo', 'he', 'grc'])
+        Pack.open(
+          (PackBuilder(
+            PackInfo.fromJson({..._info(language).toJson(), 'id': language}),
+          )..passage('1')).build(),
+        ),
+    ]);
+    expect(markSources(library, 'he'), hasLength(3));
+    expect(markSources(library, 'arc'), hasLength(3));
   });
 
   test('the analysis of another edition goes to the same words', () async {
