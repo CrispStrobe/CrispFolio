@@ -319,7 +319,7 @@ class CrispNlpModel extends LocalModel {
   const CrispNlpModel(this.language, String label, int size, String hash)
     : super(
         id: 'nlp-$language-v3',
-        title: 'CrispNLP v3 ($label)',
+        title: label,
         licence: 'MIT',
         credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address:
@@ -334,31 +334,31 @@ class CrispNlpModel extends LocalModel {
 const crispNlpModels = [
   CrispNlpModel(
     'ar',
-    'Arabic',
+    'CrispNLP v3 (Arabic)',
     10,
     '6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737',
   ),
   CrispNlpModel(
     'grc',
-    'Ancient Greek',
+    'CrispNLP v3 (Ancient Greek)',
     6,
     'db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f',
   ),
   CrispNlpModel(
     'he',
-    'Hebrew',
+    'CrispNLP v3 (Hebrew)',
     9,
     '2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d',
   ),
   CrispNlpModel(
     'fa',
-    'Persian',
+    'CrispNLP v3 (Persian)',
     9,
     'a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d',
   ),
   CrispNlpModel(
     'la',
-    'Latin',
+    'CrispNLP v3 (Latin)',
     6,
     '11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85',
   ),
