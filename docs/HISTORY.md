@@ -219,6 +219,7 @@ Completed plan items and lanes, newest first.
   longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
   now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
   or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
+- **Hebrew abbreviations** such as ב"ד and גמ׳ stay without points, as editions leave them.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

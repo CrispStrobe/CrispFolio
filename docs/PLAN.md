@@ -118,7 +118,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-20, more pointed Hebrew to learn from** (next): Rashi on the Pentateuch (Rosenbaum and
       Silbermann, 1929-1934, public domain, at Sefaria) as a text of its own. Learnt from three of its
       books, the other two gain 83.4 → 85.3 %. The six pointed editions of Sefaria (Midrash and
-      medieval prose) would give 1.5 points beyond the texts of today; nobody says who pointed them, so
+      medieval prose) would give 85.0 % without it and 86.3 % with it. Nobody says who pointed them, so
       they are no test.
     - **FD-22, the model again**: CrispEmbed trains `older-hebrew-points` on Rashi and the Jerusalem
       Talmud, too (DIA-06). If it beats the rules, it comes first again.

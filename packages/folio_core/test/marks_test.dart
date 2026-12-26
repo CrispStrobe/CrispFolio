@@ -68,6 +68,20 @@ void main() {
     expect(read('דבר', 'דבר').text, 'דָּבָר');
   });
 
+  test('Hebrew abbreviations stay without points', () {
+    final hebrew = Marker('he')..learn('בַּב דָּ מֵט הַגָּדוֹל שָׁלוֹם רַבִּי גַּם');
+    String marked(String text) => hebrew.restore(text).map((w) => w.text).join();
+    for (final text in ['בב"ד', 'בב״ד', 'גם׳ ', "גם' ", 'רבי׳']) {
+      expect(marked(text), text);
+    }
+    expect(hebrew.restore('בב"ד').first.marking, Marking.kept);
+    // Quotations are none.
+    expect(marked('"שלום"'), '"שָׁלוֹם"');
+    expect(marked('ה"גדול"'), contains('"'));
+    expect(marked("'שלום'"), "'שָׁלוֹם'");
+    expect(marked('ב"שלום רבי"'), endsWith('"שָׁלוֹם רַבִּי"'));
+  });
+
   test('rules decide more often where many words were never learnt', () {
     final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
     String text(int unknown) =>

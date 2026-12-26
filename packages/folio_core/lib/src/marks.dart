@@ -251,6 +251,7 @@ class Marker {
       // In a pointed text, a word without points is one that the edition left
       // so on purpose, such as a Hebrew word that is not read as written.
       if (!greek && word.letters > 1 && word.marked == 0) continue;
+      if (_abbreviated(passage, matches[i])) continue;
       _words++;
       final count = word.count ??= (_readings[word.id] ??= {}).putIfAbsent(
         word.reading,
@@ -326,6 +327,31 @@ class Marker {
     );
   }
 
+  /// Whether [word] is a part of a Hebrew abbreviation, such as ב"ד or גמ׳. It is
+  /// read as the words it stands for, and editions leave it without points.
+  bool _abbreviated(String text, Match word) {
+    if (_family != 'hebrew') return false;
+    bool letter(int at) =>
+        at >= 0 && at < text.length && text.codeUnitAt(at) >= 0x5D0 && text.codeUnitAt(at) <= 0x5EA;
+    bool isIn(int at, String signs) => at >= 0 && at < text.length && signs.contains(text[at]);
+    const two = '"\u05F4\u201D';
+    final start = word.start, end = word.end;
+    // The sign stands before the last letter. After it, a quotation may begin.
+    if (isIn(end, two) && letter(end + 1)) {
+      var last = end + 2;
+      while (last < text.length && isMark(text.codeUnitAt(last))) {
+        last++;
+      }
+      return !letter(last);
+    }
+    if (isIn(start - 1, two) &&
+        start > 1 &&
+        (letter(start - 2) || isMark(text.codeUnitAt(start - 2)))) {
+      return _letters(word[0]!, _family).length == 1;
+    }
+    return isIn(end, '\u05F3') || isIn(end, "'\u2019") && !isIn(start - 1, "'\u2018\u2019");
+  }
+
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
 
@@ -385,6 +411,10 @@ class Marker {
       at = m.end;
       final next = i + 1 < words.length ? matches[i + 1] : null;
       final noPause = next != null && _noPause(text, m, next);
+      if (_abbreviated(text, m)) {
+        out.add(MarkedWord(m[0]!, m[0]!, Marking.kept, const []));
+        continue;
+      }
       if (printed[i] case (final from, final edition)) {
         final marks = _reading(edition).split(',');
         if (_agrees(words[i], marks)) {
