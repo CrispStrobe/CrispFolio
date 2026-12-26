@@ -1289,7 +1289,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", type=Path, required=True, help="output directory")
     parser.add_argument("--id", dest="book_id", default="drey", help="book/work id")
     parser.add_argument("--title", default="Kurze Einleitung in das Studium der Theologie")
-    parser.add_argument("--author", default="Johann August Drey")
+    parser.add_argument("--author", default="Johann Sebastian Drey")
     parser.add_argument("--language", default="de")
     parser.add_argument("--licence", default="LicenseRef-Public-Domain")
     parser.add_argument("--source", default="Internet Archive kurzeeinleitung00dreygoog")
