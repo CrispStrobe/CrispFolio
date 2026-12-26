@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'fold.dart';
@@ -76,7 +77,9 @@ List<_Letter> _letters(String word, String family) {
         final bare = <int>[];
         for (final (i, rune) in decompose(written).indexed) {
           if (addable.contains(rune)) {
-            marks.add(_same[rune] ?? rune);
+            final mark = _same[rune] ?? rune;
+            // Some editions have the same one twice by mistake.
+            if (!marks.contains(mark)) marks.add(mark);
           } else if (i == 0 || _spelling.contains(rune)) {
             bare.add(rune == 0x671 ? 0x627 : rune);
           } else {
@@ -250,6 +253,7 @@ class Marker {
       // In a pointed text, a word without points is one that the edition left
       // so on purpose, such as a Hebrew word that is not read as written.
       if (!greek && word.letters > 1 && word.marked == 0) continue;
+      if (_abbreviated(passage, matches[i])) continue;
       _words++;
       final count = word.count ??= (_readings[word.id] ??= {}).putIfAbsent(
         word.reading,
@@ -325,6 +329,31 @@ class Marker {
     );
   }
 
+  /// Whether [word] is a part of a Hebrew abbreviation, such as ב"ד or גמ׳. It is
+  /// read as the words it stands for, and editions leave it without points.
+  bool _abbreviated(String text, Match word) {
+    if (_family != 'hebrew') return false;
+    bool letter(int at) =>
+        at >= 0 && at < text.length && text.codeUnitAt(at) >= 0x5D0 && text.codeUnitAt(at) <= 0x5EA;
+    bool isIn(int at, String signs) => at >= 0 && at < text.length && signs.contains(text[at]);
+    const two = '"\u05F4\u201D';
+    final start = word.start, end = word.end;
+    // The sign stands before the last letter. After it, a quotation may begin.
+    if (isIn(end, two) && letter(end + 1)) {
+      var last = end + 2;
+      while (last < text.length && isMark(text.codeUnitAt(last))) {
+        last++;
+      }
+      return !letter(last);
+    }
+    if (isIn(start - 1, two) &&
+        start > 1 &&
+        (letter(start - 2) || isMark(text.codeUnitAt(start - 2)))) {
+      return _letters(word[0]!, _family).length == 1;
+    }
+    return isIn(end, '\u05F3') || isIn(end, "'\u2019") && !isIn(start - 1, "'\u2018\u2019");
+  }
+
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
 
@@ -384,6 +413,10 @@ class Marker {
       at = m.end;
       final next = i + 1 < words.length ? matches[i + 1] : null;
       final noPause = next != null && _noPause(text, m, next);
+      if (_abbreviated(text, m)) {
+        out.add(MarkedWord(m[0]!, m[0]!, Marking.kept, const []));
+        continue;
+      }
       if (printed[i] case (final from, final edition)) {
         final marks = _reading(edition).split(',');
         if (_agrees(words[i], marks)) {
@@ -465,6 +498,26 @@ class Marker {
   /// the texts, by whether the texts had theirs for the word. Measured on Rashi
   /// and the Jerusalem Talmud, see docs/DESIGN.md.
   static const listedByRules = 0.55, newByRules = 0.45;
+
+  /// The share from which on a reading of what was learnt is right more often
+  /// than rules that contradict it, for [texts] to be marked. The more of their
+  /// words were never learnt, the less is known of how such texts are marked:
+  /// it is 0.5 if all are known, and 0.9 if a tenth is not. Measured on Rashi, the
+  /// Jerusalem Talmud, the Mishnah and modern Hebrew, after learning ten
+  /// collections, see docs/DESIGN.md.
+  double sureAgainstRules(Iterable<String> texts) {
+    // Few words say little. They count as if they stood among 50 others.
+    var words = 50, unknown = 5;
+    for (final text in texts) {
+      for (final word in restore(text)) {
+        if (word.marking == null) continue;
+        words++;
+        if (word.marking == Marking.unknown) unknown++;
+      }
+      if (words > 5000) break;
+    }
+    return min(0.9, 0.5 + 4 * unknown / words);
+  }
 
   MarkedWord _between(String text) => MarkedWord(text, text, null, const []);
 

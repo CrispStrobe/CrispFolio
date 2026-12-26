@@ -543,6 +543,9 @@ is right if all its marks are:
   88.7 %, and for 80.3 % of seven suras instead of 78.4 %. `DartMarker` finds them itself; the native
   library has them since `crispembed_diacritizer_read_words`, and without it there are none.
 - The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
+- The rules for Greek are not offered. On Euripides and Xenophon (15,562 words) they have 90.8 % of the
+  words right alone and 90.9 % with the texts, `marks-greek` with the texts 92.6 %. Asked only where
+  that is still in doubt, they would make it 92.9 %.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more. For texts in modern Hebrew (`he`), those for older Hebrew are still asked first, since
   the texts with that code in the collections are rabbinic.
@@ -554,7 +557,7 @@ is right if all its marks are:
 | Tested on | Texts alone | With `marks-older-hebrew` | With the rules |
 |---|---|---|---|
 | Rashi on Genesis and Leviticus (6,033 words) | 75.0 % | 77.7 % | 82.7 % |
-| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 60.7 % | 62.4 % | 68.2 % |
+| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 60.7 % | 62.4 % | 68.5 % |
 | six tractates of the Mishnah, not learnt from (14,134 words) | 84.1 % | 86.5 % | 85.2 % |
 
 - The Mishnah is pointed after the Kaufmann manuscript, in its own way, which the model has learnt.
@@ -562,6 +565,24 @@ is right if all its marks are:
 - Where the rules contradicted the likeliest reading of the texts, they were right for 62 and 47 % of
   the words if the texts had theirs too, and for 50 and 34 % if not (Rashi, Talmud). They are shown
   with 55 and 45 %, and all of these words count as doubtful.
+- Rules decide only where the texts are not sure enough, and how sure is enough depends on the text:
+  50 % if they know all of its words, 90 % if a tenth of them is missing (`Marker.sureAgainstRules`,
+  from 5,000 words of the text). Fitted on 40 pairs of what was learnt and what was tested: 0.25
+  points below the best limit for each on average, where a fixed one of 90 % is 0.97 below.
+- Hebrew and the Aramaic of the Talmuds (`arc`) learn from each other. Of the Talmuds only that of
+  Jerusalem is pointed (Guggenheimer, CC BY 4.0, 37 tractates). Words right with the rules, tested
+  on texts that were not learnt from:
+
+| Learnt from | Rashi | Jerusalem Talmud, Berakhot and Peah | Mishnah, six tractates |
+|---|---|---|---|
+| `wlc`, `mishnah`, limit of 90 % | 82.7 % | 68.5 % | 84.6 % |
+| `wlc`, `mishnah` | 82.6 % | 68.5 % | 86.6 % |
+| and Shabbat of the Jerusalem Talmud | 82.9 % | 75.6 % | 86.5 % |
+| and all of its tractates but the two | 83.4 % | 81.9 % | 85.3 % |
+
+- The tractates of the Jerusalem Talmud share many passages. In lines that have no three words in a
+  row in common with the others (1,552 words), it is 70.6 → 76.6 %. The Babylonian Talmud has no pointed
+  edition to measure with. The Bible gains, too: 72.2 → 73.2 % of five books, by the texts alone.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
   other work they took up to fifty times as long.
