@@ -247,17 +247,20 @@ Branch `claude/inspiring-keller-2jkkp9`:
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
         [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
-        landmarks and gaps in identification. Check the post-merge Clm 8717 publication
-        against the 217 expected paths. The reader opens Clm 13501 at scan 28 and Ansbach
+        landmarks and gaps in identification. All four codices (1,344 scans) and 26 fragment
+        JPEGs have a [pinned inventory](../tool/medieval_hf_inventory.json). Clm 26897
+        has verified anchors for the question and Berthold citation on scans 92–93.
+        Next, compare Berthold 8D with the Regensburg discussion and the evidence
+        for Cusa’s knowledge of the work. Keep the two transmission paths distinct.
+        The reader opens Clm 13501 at scan 28 and Ansbach
         Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the
         questions and check modern edition coverage before claiming an unedited work.
         Compare Cod. Cus. 96 f. 105rb against Albert's Dionysian tradition.
       - **MED-13/14**: Author browsing and library search keep languages above sources.
-        The source shortcut remains available. The historical prints collection uses 59 OCR
-        files at HF revision `4c501792dc9a6e490cbaadece3b3f7f933774e95`. Three reviewed Latin
+        The source shortcut remains available. The historical prints collection uses 60 OCR
+        files at HF revision `66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579`. Three reviewed Latin
         Dionysius TEI variants share the Greek works. Run `python tool/mirror_medieval_latin.py
-        --output <dataset>` before rebuilding the HF catalogue. The publication workflow
-        verifies provenance and hashes and adds the Latin files after merge.
+        --output <dataset>` before rebuilding the HF catalogue. All three Latin files passed HF read-back.
       - **MED-15/16** in progress. [Albert XIII and XIV](MED_ALBERT.md) have separate readings with
         63 outline entries and 17 reversible heading corrections. Book I of the Sentences
         has 46 checked openings and two entries after gaps. Verify the other
