@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- Landed on `main`:
+  - Two-pass LLM OCR: Qwen3-VL-235B-A22B-Instruct page OCR, then DeepSeek V4.1 Flash 1214 page-grounded review with `reasoning_effort=none`, structured JSON, validation, and an automatic repair pass when validation fails. Core: `packages/folio_tools/lib/src/historical_ocr.dart`; transport: `TranslationService.completeVisionPrompt` in `packages/folio_tools/lib/src/services.dart`.
+  - CLI: `folio transcribe … --id=<id> --engine=llm --service=<name> [--ocr-model=…] [--review-model=…]`; writes resumable diplomatic `.folio` packs/passages, including footnote note annotations. Help and cache stamping are in `packages/folio_tools/lib/src/cli.dart` and `transcribe.dart`.
+  - GUI: **Settings → Two-pass LLM OCR** (`shelf.dart`, `service_settings.dart`, `settings_page.dart`) and **Proofread → What reads the scan → OCR: Qwen + DeepSeek** (`proofread_page.dart`); auto-selects the two-pass path when the configured service host is OpenRouter. New UI strings are translated in EN/DE/FR.
+  - Batch tool: `tool/historical_ocr.py` (structured page JSON, raw responses, TEI, ALTO, optional `.folio` pack, concurrent workers; an automatic long-s density guard is not yet wired—see tasks below). Tests: `tool/test_historical_ocr.py`, `packages/folio_tools/test/ocr_service_test.dart`, `packages/folio_tools/test/transcribe_test.dart`, `app/test/proofread_contribute_test.dart`.
+  - 50-page Drey run completed on the SSD: printed pp. **100–149** (IA leaves `n109–n158`; sampled relation leaf `n = printed + 9`). 47 pages downloaded full-resolution; the existing full-resolution p111/p121/p131 images were reused. Final run: **50/50 valid**, 50 high-confidence, 2 passes each, 231 blocks / 1,541 lines / 81,416 chars / 3,053 `ſ`, all pages ≥41 `ſ` (median 62), `.folio` pack **1,278 passages / 9,716 words**. Inputs: `/Volumes/PortableSSD/CrispFolio/sources/drey-50/` (`pages.json` + 50 JPEGs); outputs: `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-50-2026-12-26/` (`pages/`, `raw/`, `tei/drey-50.tei.xml`, `alto/drey-50.alto.xml`, `packs/drey-50.folio`, `drey-50.manifest.json`). The original 3-page output remains untouched at `/Volumes/PortableSSD/CrispFolio/models/ocr/drey-transcription-2026-12-26/`.
+  - The first 50-page pass exposed two real issues: 15 pages had long-s normalized to `s`/`f`, and 2 pages had truncated/missing DeepSeek review JSON. The Python parser was fixed to require a complete outer JSON object, prompts were tightened (explicit Fraktur long-s rule + compact review change cap), review validation added, and 17 affected pages rerun; p104 needed one additional retry from model variance. Final 50 pages have no low-long-s pages. Old 3-page vs new 50-page text differs only slightly: p111 identical (0.00% s-folded CER), p121 0.25%, p131 0.66%.
+  - CI/queue hygiene done during the session: open PRs #74–#77 folded into main (`6215a1b1`) and stale runs `52000098984`, `51999632525`, `51999122378`, `51998937002` canceled. Later runs belong to newer work: PR #78 CI in progress, main `28497c26` CI queued, `med-priority-20261226` publish queued.
+
+
 - **Word search.** Readers build a query from the selected word’s available
   layers. Conditions can apply to one token or anywhere in the passage.
   The book or sura filter applies to the results, counts and statistics.
@@ -86,8 +96,9 @@ Completed plan items and lanes, newest first.
   reading: 95 % are within eight words. `importCalfa` takes them as marks. The packs are still to be uploaded.
 - **A program that reads the Greek of the scans** whose Greek is illegible in the Internet Archive’s text
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
-  under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. The packs are
-  still to be made.
+  under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. It runs on Kaggle, Colab
+  and a Mac as well ([how](GREEK_OCR.md)), goes on after a stop, and first checks on a known page whether the machine reads right.
+  Volume 142 is read: 330,362 words with columns and letters. The other 40 are open.
 - **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
   title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
   a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:

@@ -1,0 +1,29 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import verify_catalog
+
+
+class CatalogAudit(unittest.TestCase):
+    def test_entries_resolve_to_pins(self):
+        rows = list(verify_catalog.entries())
+        self.assertTrue(rows)
+        self.assertTrue(any(key.startswith("vetera-novis.") and key.endswith(".la")
+                            for _, key, *_ in rows))
+
+    def test_catalogue_rejects_mismatched_pin_data(self):
+        rev, path = "a" * 40, "authors/a"
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d)
+            variant = dict(path=path, sha256="1" * 64, licence="CC0-1.0")
+            (cache / rev).write_text(json.dumps({"variant": variant}))
+            for field in variant:
+                with self.subTest(field=field):
+                    bad = dict(variant, **{field: "different"})
+                    row = (rev, "work", bad["path"], bad["sha256"], bad["licence"])
+                    with patch.object(verify_catalog, "entries", return_value=[row]):
+                        with self.assertRaisesRegex(SystemExit, "work differs"):
+                            verify_catalog.audit(cache)

@@ -12,6 +12,10 @@ const germanMessages = {
   'Expected a JSON list of tafsir entries': 'Eine JSON-Liste mit Koran-Kommentaren wird erwartet',
   'Invalid or duplicate tafsir entry at row {0}':
       'Ungültiger oder doppelter Kommentar in Eintrag {0}',
+  'Expected a historical OCR page record, schema version 1':
+      'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
+  'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
+  'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -322,6 +326,7 @@ const germanMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
   'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Jaakow, der Kusari in der Übersetzung von Juda ibn Tibbon, Orchot Zadikim, Kaw HaJaschar, Erzählungen von Nachman von Brazlaw, Gebete und Klagelieder, mit Vokalzeichen',
+  'Unexpected Sefaria edition for {0}': 'Unerwartete Sefaria-Ausgabe für {0}',
   'Edition differs from the verified copy of {0}':
       'Die Ausgabe „{0}“ weicht von der überprüften Fassung ab.',
   'The points belong to the supplied edition. Their accuracy may vary.':

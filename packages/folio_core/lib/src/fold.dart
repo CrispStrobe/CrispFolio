@@ -26,7 +26,7 @@ String fold(String text, String language) {
 /// The group of languages that share one folding.
 String familyOf(String language) => switch (language.split('-').first) {
   'grc' || 'el' || 'cop' => 'greek',
-  'hbo' || 'he' || 'heb' || 'arc' || 'yi' => 'hebrew',
+  'hbo' || 'he' || 'heb' || 'jrb' || 'arc' || 'yi' => 'hebrew',
   'ar' || 'ara' || 'fa' || 'fas' || 'per' || 'ota' || 'ur' => 'arabic',
   'la' || 'lat' => 'latin',
   'de' || 'deu' || 'gmh' || 'goh' || 'gsw' => 'german',

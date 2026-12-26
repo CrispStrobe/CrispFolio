@@ -1,0 +1,82 @@
+{
+  "status": "OCR candidates only. Printed pages require scan review.",
+  "source": "authors/moritz-steinschneider/works/hebraeische-uebersetzungen/ia-diehebraeischenuebersetzungendesmitt/de-ocr.txt",
+  "sha256": "4da706e3f143c8dc2e2ec4458f84608b1ea9c4400d68ac1f7500d100ac5a3165",
+  "revision": "d11db1a9ffda71abe68f26daa5afb88e03022364",
+  "scan": "https://archive.org/details/DieHebraeischenUebersetzungenDesMitt",
+  "entries": [
+    {
+      "section": 233,
+      "printed_page_candidate": 402,
+      "scan_leaf": null,
+      "topic": "Judah Halevi",
+      "reader_id": "transmission-kuzari-jrb",
+      "byte_offset": 1908387,
+      "anchor": "§  233.  Jehada  ha-Levi  b.  Sa"
+    },
+    {
+      "section": 234,
+      "printed_page_candidate": 403,
+      "scan_leaf": null,
+      "topic": "Kuzari translations by Judah ibn Tibbon and others",
+      "reader_id": "transmission-kuzari-jrb",
+      "byte_offset": 1914041,
+      "anchor": "§  234.  Dieses  Werk  wurde  zw"
+    },
+    {
+      "section": 242,
+      "printed_page_candidate": 414,
+      "scan_leaf": null,
+      "topic": "Guide for the Perplexed",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 1960735,
+      "anchor": "§  242.  1.  (Der  Führer.)330"
+    },
+    {
+      "section": 243,
+      "printed_page_candidate": 415,
+      "scan_leaf": null,
+      "topic": "Samuel ibn Tibbon’s translation and correspondence",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 1964714,
+      "anchor": "§  248.  Am  Anfang  des  XII.",
+      "caution": "OCR reads 248. Section 243 inferred from running header and sequence."
+    },
+    {
+      "section": 244,
+      "printed_page_candidate": 420,
+      "scan_leaf": null,
+      "topic": "Samuel ibn Tibbon’s glossary and criticism",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 1984002,
+      "anchor": "§  244.  (Das  Glossar,  die  Kr"
+    },
+    {
+      "section": 245,
+      "printed_page_candidate": 423,
+      "scan_leaf": null,
+      "topic": "Editions, translations and commentaries",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 1997382,
+      "anchor": "§  245.  (Ausgaben,  Uebersetzun"
+    },
+    {
+      "section": 246,
+      "printed_page_candidate": 426,
+      "scan_leaf": null,
+      "topic": "Introductions and verse adaptations",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 2009779,
+      "anchor": "§  246.  (Einleitung,  Versifica"
+    },
+    {
+      "section": 247,
+      "printed_page_candidate": 428,
+      "scan_leaf": null,
+      "topic": "Judah al-Ḥarizi’s translation",
+      "reader_id": "sefaria-classics.guide-for-the-perplexed",
+      "byte_offset": 2017056,
+      "anchor": "§  247.  Kurz  nach  Samuel  (12"
+    }
+  ]
+}

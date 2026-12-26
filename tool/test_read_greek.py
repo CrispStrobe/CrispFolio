@@ -1,6 +1,7 @@
 import importlib.util
 import os
 import re
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +50,41 @@ class Replace(unittest.TestCase):
 
     def test_what_is_latin_stays_as_the_archive_read_it(self):
         self.assertIn('rov', self.replaced([['rum', 100, 150]]).split('</OBJECT>')[1])
+
+
+class Kept(unittest.TestCase):
+    row = [[[90, 0, 300, 100], [['τοῦ', 100, 150]]]]
+
+    def test_a_run_goes_on_after_the_last_whole_page(self):
+        with tempfile.TemporaryDirectory() as t:
+            rows = read_greek.Rows(t, 142)
+            rows.add(7, self.row)
+            with open(rows.path, 'a') as f:
+                f.write('[8,[[[90,')
+            again = read_greek.Rows(t, 142)
+            self.assertEqual(again.pages, {7: self.row})
+            again.add(8, [])
+            again.finish()
+            done = read_greek.Rows(t, 142)
+            self.assertTrue(done.finished)
+            self.assertEqual(done.pages, {7: self.row, 8: []})
+            self.assertEqual(os.listdir(t), ['142.rows.jsonl.gz'])
+
+    def test_only_what_is_more_and_wanted_comes_from_an_earlier_run(self):
+        with tempfile.TemporaryDirectory() as earlier, tempfile.TemporaryDirectory() as out:
+            for volume in 15, 142, 143:
+                rows = read_greek.Rows(earlier, volume)
+                rows.add(1, self.row)
+            here = read_greek.Rows(out, 142)
+            here.add(1, [])
+            here.add(2, [])
+            read_greek.bring(earlier, out, [15, 142])
+            self.assertEqual(sorted(os.listdir(out)), ['142.rows.jsonl', '15.rows.jsonl'])
+            self.assertEqual(len(read_greek.Rows(out, 142).pages), 2)
+
+    def test_letters_that_differ(self):
+        self.assertEqual(read_greek.differing('λόγος', 'λόγον'), 1)
+        self.assertEqual(read_greek.differing('', 'λόγον'), 5)
 
 
 if __name__ == '__main__':

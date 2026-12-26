@@ -13,6 +13,10 @@ const frenchMessages = {
   'Expected a JSON list of tafsir entries': 'Liste JSON de commentaires coraniques attendue',
   'Invalid or duplicate tafsir entry at row {0}':
       'Commentaire invalide ou en double à la ligne {0}',
+  'Expected a historical OCR page record, schema version 1':
+      'Une page OCR historique au format de schéma version 1 est attendue.',
+  'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
+  'Expected an object in {0}': 'Un objet est attendu dans {0}.',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -322,6 +326,7 @@ const frenchMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Yaakov, le Kouzari dans la traduction de Juda ibn Tibbon, Orhot Tsadikim, Kav HaYachar, contes de Nahman de Bratslav, prières et élégies, avec points-voyelles',
+  'Unexpected Sefaria edition for {0}': 'Édition Sefaria inattendue pour {0}',
   'Edition differs from the verified copy of {0}':
       'L’édition « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':

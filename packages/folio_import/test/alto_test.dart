@@ -16,6 +16,20 @@ Map<String, String> _passages(Pack pack) => {
 };
 
 void main() {
+  test('multi-page OCR preserves each scan and its printed number', () {
+    final pages = parseAltoPages('''
+<alto><Tags>
+<OtherTag ID="a" TYPE="CrispFolioImage" LABEL="first.jpg"/>
+<OtherTag ID="b" TYPE="CrispFolioImage" LABEL="second.jpg"/>
+</Tags><Layout>
+<Page PRINTED_IMG_NR="100"><TextBlock TAGREFS="a"/></Page>
+<Page PRINTED_IMG_NR="101"><TextBlock TAGREFS="b"/></Page>
+</Layout></alto>''');
+    expect(pages.map((p) => p.image), ['first.jpg', 'second.jpg']);
+    expect(pages.last.metadata['image'], 'second.jpg');
+    expect(pages.last.folio, '101');
+  });
+
   group('ALTO XML', () {
     const sampleAlto = '''<?xml version="1.0" encoding="UTF-8"?>
 <alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">

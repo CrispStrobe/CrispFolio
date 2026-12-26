@@ -160,6 +160,7 @@ ProofreadEditResult editPassage(
   ProofreadStatus? status,
   String reviewer = '',
   String note = '',
+  List<Map<String, String>> ocrRuns = const [],
 }) {
   if (passage < 0 || passage >= pack.passageCount) {
     throw RangeError.index(passage, pack.refs, 'passage');
@@ -252,6 +253,11 @@ ProofreadEditResult editPassage(
         ? (a.start == a.end ? targetNewStart : targetNewEnd)
         : remapEnd(a.end);
     builder.annotations.add(Annotation(a.type, mappedStart, mappedEnd, a.data));
+  }
+
+  // Each completed recognition survives corrections and status-only edits.
+  for (final run in ocrRuns) {
+    builder.annotations.add(Annotation('ocr-run', targetNewStart, targetNewEnd, Map.of(run)));
   }
 
   // Record raw OCR snapshot once text has diverged from original (or if already present).
