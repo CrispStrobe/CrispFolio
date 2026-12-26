@@ -115,9 +115,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-19, rules for Greek** (next): measure whether the rules of Crisp Diacritics help where the
-      texts are in doubt. Alone they are as good as the model (92.4 and 92.2 % on Euripides and
-      Xenophon, CrispEmbed), but the model says how sure it is.
+    - **FD-20, more pointed Hebrew to learn from** (next): once pointed rabbinic and medieval editions
+      are in the library, measure whether the texts learnt from them read Rashi and the Jerusalem
+      Talmud better than 82.7 and 68.5 %. Only editions pointed by people count.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

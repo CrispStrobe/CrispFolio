@@ -69,8 +69,8 @@ const markModels = [
         'Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts',
     address:
         'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-        'd19409a8f9e0325ba2dcc65668b1d812cf904c49/dart/lib/assets/hebrew.cdr',
-    sha256: '6471536a1d8a7fbc2967e982f88529c56ebea9fcaff9cf32bed74e4c071b1f0f',
+        'e067acb0dcd013b7dfc03512264432e760520114/dart/lib/assets/hebrew.cdr',
+    sha256: '76dcecfd919570e141712eafb4fecc178728d8f1e138af3334d8a02d1aeed986',
     rules: true,
   ),
   MarkModel(

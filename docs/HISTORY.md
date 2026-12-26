@@ -203,6 +203,12 @@ Completed plan items and lanes, newest first.
 - **FD-18, rules and model together**: tried and not kept. If the model decides between the texts and
   the rules where they differ, Rashi loses 0.4 % and the Jerusalem Talmud 0.3 %, and only the Mishnah
   gains (84.5 → 86.3 %), which is there with its points anyway. It would need both downloads.
+- **FD-19, rules for Greek**: measured and not kept. Where texts and model are in doubt, the rules of
+  Crisp Diacritics give 92.6 → 92.9 % on Euripides and Xenophon, for a download more.
+- **Partly pointed Hebrew by the rules**: marks that are printed are now sorted as a font sorts them
+  before the rules read them, a shin with a dot gets no second one, and joiners do not part a word.
+  Before, about 5 % of the words in such texts differed from the package crisp_diacritics, now none of
+  12,449. The rules are pinned at `e067acb0` (Jerusalem Talmud 68.2 → 68.5 %, Rashi 82.6 → 82.7 %).
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

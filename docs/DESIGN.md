@@ -543,6 +543,9 @@ is right if all its marks are:
   88.7 %, and for 80.3 % of seven suras instead of 78.4 %. `DartMarker` finds them itself; the native
   library has them since `crispembed_diacritizer_read_words`, and without it there are none.
 - The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
+- The rules for Greek are not offered. On Euripides and Xenophon (15,562 words) they have 90.8 % of the
+  words right alone and 90.9 % with the texts, `marks-greek` with the texts 92.6 %. Asked only where
+  that is still in doubt, they would make it 92.9 %.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more. For texts in modern Hebrew (`he`), those for older Hebrew are still asked first, since
   the texts with that code in the collections are rabbinic.
@@ -554,7 +557,7 @@ is right if all its marks are:
 | Tested on | Texts alone | With `marks-older-hebrew` | With the rules |
 |---|---|---|---|
 | Rashi on Genesis and Leviticus (6,033 words) | 75.0 % | 77.7 % | 82.7 % |
-| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 60.7 % | 62.4 % | 68.2 % |
+| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 60.7 % | 62.4 % | 68.5 % |
 | six tractates of the Mishnah, not learnt from (14,134 words) | 84.1 % | 86.5 % | 85.2 % |
 
 - The Mishnah is pointed after the Kaufmann manuscript, in its own way, which the model has learnt.
