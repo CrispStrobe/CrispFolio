@@ -36,6 +36,12 @@ jobs:
           cmake -S embed -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PROJECT_INCLUDE="$PWD/native/crispembed.cmake"
           cmake --build build --parallel 3 --target folio
           sha256sum build/libfolio_crispembed.so
+      - uses: actions/upload-artifact@v4
+        with:
+          name: folio-native-fb468a70
+          path: build/libfolio_crispembed.so
+          if-no-files-found: error
+          retention-days: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -59,6 +65,7 @@ jobs:
           CRISPEMBED_LECTOR_OCR: '1'
           CRISPEMBED_QWEN35_QUANT: '1'
         run: |
+          set -euo pipefail
           export CRISPEMBED_LIBRARY="$PWD/build/libfolio_crispembed.so"
           export FOLIO_TEST_LECTOR_IMAGE="$PWD/page.png"
           sudo mkdir -p /mnt/lector
@@ -67,7 +74,20 @@ jobs:
             export FOLIO_TEST_LECTOR_ALIAS="$alias"
             export CRISPEMBED_CACHE_DIR="$(mktemp -d /mnt/lector/cache.XXXXXX)"
             echo "Testing $alias"
-            FOLIO_TEST_LECTOR_DOWNLOAD=1 dart test -r expanded packages/folio_tools/test/lector_test.dart
+            for attempt in 1 2 3; do
+              log="$RUNNER_TEMP/$alias-$attempt.log"
+              if FOLIO_TEST_LECTOR_DOWNLOAD=1 dart test -r expanded packages/folio_tools/test/lector_test.dart 2>&1 | tee "$log"; then
+                break
+              fi
+              # Only retry a resumable transport failure. Keep the same cache.
+              test "$attempt" -lt 3 || exit 1
+              test -s "$CRISPEMBED_CACHE_DIR/$alias.gguf.tmp" || exit 1
+              test ! -e "$CRISPEMBED_CACHE_DIR/$alias.gguf" || exit 1
+              grep -Fq 'Download failed; partial' "$log" || exit 1
+              if grep -Ei 'mismatch|Verifying SHA-256|corrupt' "$log"; then exit 1; fi
+              stat -c '%s bytes in partial' "$CRISPEMBED_CACHE_DIR/$alias.gguf.tmp"
+              sleep "$((attempt * 5))"
+            done
             CRISPEMBED_OFFLINE=1 dart test -r expanded packages/folio_tools/test/lector_test.dart
             rm "$CRISPEMBED_CACHE_DIR/$alias.gguf"
             rmdir "$CRISPEMBED_CACHE_DIR"
