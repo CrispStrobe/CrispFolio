@@ -276,7 +276,7 @@ faster (see [below](#faster-with-native-libraries)):
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
-`./folio get mishnah sefaria-vocalized.sefer-hachinukh`. *Sefer HaAggadah* helps, too: the six parts
+`./folio get mishnah sefaria-vocalized.sefer-hachinukh bible-commentaries.or-hachaim`. *Sefer HaAggadah* helps, too: the six parts
 `ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825` and `pby-22661`. For commentaries
 on the Bible, those of the same kind help most: `bible-commentaries.rashi`, `.ramban`, `.sforno`, `.kli-yakar`,
 `.or-hachaim` and `.bahya-genesis`.
@@ -498,6 +498,15 @@ as possible verse ↓** (lower is better). Across 32,827 annotated lines,
 31,254 scans match exactly, up from 31,247. On 18,037 additional prose
 windows from 1 and 2 Kings, mixed mode accepted 384 (2.13%), down from
 406 (2.25%). Prose can include quotations, so these are acceptance rates.
+
+A [six-author passage experiment](docs/HEXAMETER.md#passage-experiment)
+checks continuous verse and isolated quotations separately. The offline
+model recovered 24 correct scans but added seven wrong suggestions when
+allowed only to supplement mixed mode. Reader defaults are unchanged.
+
+On [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
+breaking ties by frequency lost seven exact Latin readings overall
+and gained one Greek reading. The reader keeps the original ranking.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

@@ -13,8 +13,12 @@ bool isText(PackInfo info) => const {'bible', 'plain'}.contains(info.references)
 /// The query [source] with `~` after every plain word, or null if there is
 /// nothing to add it to.
 String? withOtherSpellings(String source) {
-  final word = RegExp(r'''(?<=^|[\s"-])[\p{L}\p{M}'’]+(?=$|[\s"])''', unicode: true);
-  final wider = source.trim().replaceAllMapped(word, (m) => '${m[0]}~');
+  // What a layer has, as in `gloss:"to kill"`, is no word of the text.
+  final word = RegExp(
+    r'''\p{L}+:"[^"]*"|(?<=^|[\s"-])([\p{L}\p{M}'’]+)(?=$|[\s"])''',
+    unicode: true,
+  );
+  final wider = source.trim().replaceAllMapped(word, (m) => m[1] == null ? m[0]! : '${m[0]}~');
   return wider == source.trim() ? null : wider;
 }
 

@@ -34,14 +34,14 @@ void main() {
       importVerseLines('אָמַר', 'JHN 1:1', info('mishnah', 'he', 'plain')),
       importVerseLines('אמר לו', 'JHN 1:1', info('bare', 'he', 'plain')),
     ]);
-    final more = moreMarksFor((await shelf.open('bare')).info)!.info();
+    final more = moreMarksFor((await shelf.open('bare')).info).first.info();
     final model = markModelsFor('he').first;
     await pump(tester, shelf);
     expect(find.text(_add), findsOneWidget);
-    // The rules, and the model.
-    for (final right in [82, 84]) {
-      final gain = 'In a test, $right of 100 words were right with it, 77 without';
-      expect(find.text(gain), findsOneWidget);
+    // A further text; the rules and the model.
+    for (final (right, times) in [(76, 1), (80, 2)]) {
+      final gain = 'In a test, $right of 100 words were right with it, 69 without';
+      expect(find.text(gain), findsNWidgets(times));
     }
     // Nothing of this is here yet.
     expect(find.byIcon(Icons.check), findsNothing);

@@ -4,6 +4,9 @@
 /// It is asked only for texts without a number. Each line was looked at, and
 /// `folio_import/test/work_corpus_test.dart` tells when one leads nowhere.
 const workTitles = <String, Map<String, List<String>>>{
+  'Adamnan of Iona': {
+    'Vita sancti Columbae': ['Vita S. Columbae'],
+  },
   'Albinus': {
     'Introductio in Platonem': ["Introduction to Plato's Dialogues"],
   },
@@ -45,6 +48,32 @@ const workTitles = <String, Map<String, List<String>>>{
     'Expositio Psalmi CXVIII': ['Expositio in psalmum CXVIII'],
     'Hymni': ['Hymni Ambrosio attributi'],
   },
+  'Ambrosiaster': {
+    'Commentaria in Epistolam ad Colossenses': ['In Epistolam Beati Pauli Ad Colossenses'],
+    'Commentaria in Epistolam ad Corinthios Primam': [
+      'In Epistolam Beati Pauli Ad Corinthios Primam',
+    ],
+    'Commentaria in Epistolam ad Corinthios Secundam': [
+      'In Epistolam Beati Pauli Ad Corinthios Secundam',
+    ],
+    'Commentaria in Epistolam ad Ephesios': ['In Epistolam Beati Pauli Ad Ephesios'],
+    'Commentaria in Epistolam ad Galatas': ['In Epistolam Beati Pauli Ad Galatas'],
+    'Commentaria in Epistolam ad Philippenses': ['In Epistolam Beati Pauli Ad Philippenses'],
+    'Commentaria in Epistolam ad Romanos': ['In Epistolam Beati Pauli Ad Romanos'],
+    'Commentaria in Epistolam ad Thessalonicenses Primam': [
+      'In Epistolam Beati Pauli Ad Thessalonicenses Primam',
+    ],
+    'Commentaria in Epistolam ad Thessalonicenses Secundam': [
+      'In Epistolam Beati Pauli Ad Thessalonicenses Secundam',
+    ],
+    'Commentaria in Epistolam ad Timotheum Primam': [
+      'In Epistolam Beati Pauli Ad Timotheum Primam',
+    ],
+    'Commentaria in Epistolam ad Timotheum Secundam': [
+      'In Epistolam Beati Pauli Ad Timotheum Secundam',
+    ],
+    'Commentaria in Epistolam ad Titum': ['In Epistolam Beati Pauli Ad Titum'],
+  },
   'Ammianus Marcellinus': {
     'Res Gestae': ['Ammianus'],
   },
@@ -67,6 +96,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Arnobius': {
     'Adversus Nationes': ['Arnobii adversus nationes Libri VII', 'Disputationes adversus gentes'],
+  },
+  'Arnobius the Younger': {
+    'Commentarii in Psalmos': ['Commentarii In Pslamos'],
   },
   'Athanasius of Alexandria': {
     'De Incarnatione Verbi': ['Oratio de incarnatione Verbi'],
@@ -316,6 +348,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Protrepticus': ['Protrepticus ad gentes'],
     'Stromata': ['Stromata, libri I–IV', 'Stromata, libri V–VIII'],
   },
+  'Columbanus': {
+    'Epistulae': ['Epistolae Sex Ad Diversos'],
+    'Instructiones': ['Instructiones Variae Vulgo Dictae Semones'],
+    'Regula coenobialis': ['Regula Coenobialis [Ex Gallandii Biblioth]'],
+  },
   'Columella, Lucius Junius Moderatus': {
     'Res Rustica': ['de Re Rustica'],
   },
@@ -349,8 +386,12 @@ const workTitles = <String, Map<String, List<String>>>{
   'Egeria': {
     'S. Silviae Peregrinatio': ['Itinerarium'],
   },
+  'Einhard': {
+    'Vita Caroli Magni': ['Life of Charlemagne'],
+  },
   'Ennodius': {
     'Panegyricus Theodorico Regi Dictus': ['Panegyricus Regi Theoderico'],
+    'Epistulae': ['Epistolae'],
   },
   'Eucherius of Lyon': {
     'De Laude Heremi': ['De laude eremi'],
@@ -358,12 +399,17 @@ const workTitles = <String, Map<String, List<String>>>{
     'Formulae spiritalis intelligentiae': ['Formulae Spiritalis Intellegentiae'],
   },
   'Eugippius': {
-    'Vita Sancti Severini': ['Life of Saint Severinus'],
+    'Excerpta ex Operibus Augustini': ['Thesaurus ex S. Augustini operibus'],
+    'Vita Sancti Severini': ['Life of Saint Severinus', 'Vita S. Severini'],
   },
   'Eusebius of Caesarea': {
     'Generalis elementaria introductio': ['Eclogae propheticae'],
     'Historia Ecclesiastica': ['Ecclesiastical History'],
     'Vita Constantini': ['De vita Constantini'],
+  },
+  'Faustus of Riez': {
+    'De gratia Dei et libero arbitrio': ['De Gratia Libri Duo'],
+    'Epistulae': ['Epistulae.', 'Epistolae'],
   },
   'Florus, Lucius Annaeus': {
     'Epitome Rerum Romanorum': ['Epitome', 'Epitome of Roman Wars'],
@@ -395,6 +441,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistolae In Unum Corpus Nunc Primum Collactae': ['Epistulae'],
     'Fidei Catholicae Instrumenta [Excerpta]': ['Contra Fabianum fragmenta'],
     'Pro Fide Catholica Adversus Pintam Episcopum Arianum Liber Unus': ['Contra Arianos'],
+  },
+  'Gaudentius of Brescia': {
+    'Tractatus Vel Sermones Qui Exstant': ['Sermones'],
   },
   'Gellius, Aulus': {
     'Noctes Atticae, Capitula': ['Capitula'],
@@ -545,6 +594,12 @@ const workTitles = <String, Map<String, List<String>>>{
     'De coenobiorum institutis': ['Institutiones'],
     'De incarnatione Christi': ['De Incarnatione Domini Contra Nestorum'],
   },
+  'John the Deacon': {
+    'Vita S. Gregorii Magni': ['Vita [Joanne Diacono]'],
+  },
+  'Julianus Pomerius': {
+    'De vita contemplativa': ['De Vita Contemplativa Libri Tres'],
+  },
   'Junillus': {
     'De Partibus Divinae Legis Liber Duo': ['Instituta regularia divinae legis'],
   },
@@ -556,8 +611,14 @@ const workTitles = <String, Map<String, List<String>>>{
     'Codex': ['Codex of Justinian'],
     'Digest': ['Digest of Justinian'],
   },
+  'Justus of Urgell': {
+    'In Cantica Canticorum Salomonis Explicatio Mystica': ['Explicatio in Cantica canticorum'],
+  },
   'Juvenal': {
     'Saturae': ['Satires'],
+  },
+  'Juvencus': {
+    'Evangeliorum libri quattuor': ['Historia evangelica'],
   },
   'Lactantius': {
     'Divinarum Institutionum': ['Divinarum Institutionum Liber I', 'Divinae institutiones'],
@@ -578,6 +639,9 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Epistulae': ['Epistulae 1-839'],
     'Orationes': ['Oratio', 'Orationes I-V', 'Orationes XXVI-L', 'Orationes LI-LXIV'],
+  },
+  'Liberatus of Carthage': {
+    'Breviarium causae Nestorianorum et Eutychianorum': ['Breviarium'],
   },
   'Livy': {
     'Periochae': ['Periocha'],
@@ -645,11 +709,17 @@ const workTitles = <String, Map<String, List<String>>>{
     'Timoleon': ['Life of Timoleon'],
     'Timotheus': ['Life of Timotheus'],
   },
+  'Nithard': {
+    'Historiae': ['De dissensionibus filiorum Ludovici Pii'],
+  },
   'Novatian': {
     'De cibis Iudaicis': ["Epistola 'De Cibis Judaicis'"],
   },
   'Onasander': {
     'Strategicus': ['Strategikos'],
+  },
+  'Optatus of Milevis': {
+    'De schismate Donatistarum': ['S. Optati Milevitani libri VII'],
   },
   'Origen': {
     'Commentarii In Evangelium Joannis': ['Commentaria in Joannem'],
@@ -669,9 +739,16 @@ const workTitles = <String, Map<String, List<String>>>{
   'Ovid': {
     'Epistulae': ['Heroides'],
   },
+  'Pacian of Barcelona': {
+    'Epistolae Tres Ad Sympronianum Novantianum': ['Epistolae'],
+    'Paraenesis, sive Exhortatorius Libellus, ad Poenitentiam': ['Paraenesis ad poenitentiam'],
+  },
+  'Paul the Deacon': {
+    'Historia Langobardorum': ['De gestis Langobardorum'],
+  },
   'Paulinus of Nola': {
-    'Carmina': ['Poems'],
     'Epistulae': ['Epistolae'],
+    'Carmina': ['Poems', 'Poemata'],
   },
   'Peter Lombard': {
     'Sententiae': ['Sentences, Books I–II'],
@@ -681,6 +758,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Phaedrus': {
     'The Fables of Phaedrus': ['Fabulae'],
+  },
+  'Philastrius of Brescia': {
+    'Diversarum hereseon liber': ['De haeresibus'],
   },
   'Philo of Alexandria': {
     'De Vita Contemplativa': [
@@ -707,6 +787,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Pontius the Deacon': {
     'Vita Caecilii Cypriani': ['De vita et passione Cypriani'],
+  },
+  'Primasius of Hadrumetum': {
+    'Commentaria in Apocalypsim': ['Commentariorum Super Apocalypsim Beati Joannis Liber Quinque'],
   },
   'Proba': {
     'Cento': ['Centones Virgiliani Ad Testimonium Veteris Et Novi Testamenti'],
@@ -748,11 +831,18 @@ const workTitles = <String, Map<String, List<String>>>{
     'Libellus de fide': ['Libellus De Fide Seu Duodecim Anathematismi [Incertus]'],
     'Liber de fide': ['Provinciae Palestinae Liber De Fide [Incertus]'],
   },
+  'Ruricius of Limoges': {
+    'Epistulae': ['Epistolae'],
+  },
   'Sallust': {
     'Catilinae Coniuratio': ['Bellum Catilinae'],
     'Invective Against Cicero': ['pseudo In Ciceronem'],
     'Speech of Lepidus': ['Histories Oratio Lepidi'],
     'Speech of Philippus': ['Histories Oratio Philippi'],
+  },
+  'Salonius': {
+    'In Ecclesiasten Expositio Mystica': ['Expositio mystica in Ecclesiasten'],
+    'In Parabolas Salomonis Expositio Mystica': ['Expositio mystica in Parabolas Salomonis'],
   },
   'Salvian': {
     'Epistulae': ['Epistolae'],
@@ -804,6 +894,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Dialogus': ['Dialogus de Oratoribus'],
     'Historiae': ['Histories'],
   },
+  'Taio of Zaragoza': {
+    'Sententiarum Libri Quinque': ['Sententiae'],
+  },
   'Tatianus': {
     'Oratio ad Graecos': ['Oratio adversus Graecos'],
   },
@@ -848,9 +941,20 @@ const workTitles = <String, Map<String, List<String>>>{
       'The Imitation of Christ',
     ],
   },
+  'Valerian of Cimiez': {
+    'Homiliae XX': ['Homiliae'],
+  },
   'Varro': {
     'De lingua Latina': ['Lingua Latina', 'Lingua Latina, Fragmenta'],
     'Res rusticae': ['de Re Rustica', 'De Agri Cultura', 'Res rusticae, Liber III'],
+  },
+  'Vigilius of Thapsus': {
+    'Contra Arianos Dialogus Probo Judice Interlocutoribus': [
+      'Dialogus contra Arianos, Sabellianos et Photinianos',
+    ],
+    'Contra Eutychetem': ['Contra Eutychetem Libri Quinqe'],
+    'Contra Marivadum Arianum': ['Contra Marivadum Arianum Diaconum Libri Tres'],
+    'De Trinitate': ['De Trinitate Libri Duodecim'],
   },
   'Vincent of Lérins': {
     'Commonitorium': ['Commonitoria', 'Commonitorium Primum [ex Editione Baluziana]'],
@@ -863,6 +967,26 @@ const workTitles = <String, Map<String, List<String>>>{
   'Vitruvius': {
     'On Architecture': ['De architectura'],
   },
+};
+
+/// Texts that stand under the name of someone else in their source, by their ids: who wrote
+/// them. Found by comparing the texts themselves; what is only doubtful is not here.
+const textAuthors = <String, String>{
+  // Once ascribed to Ambrose, and printed with his works.
+  'stoa0022.stoa055a.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055b.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055c.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055d.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055e.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055f.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055g.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055h.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055i.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055j.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055k.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055l.opp-lat1': 'Ambrosiaster',
+  'stoa0022.stoa055m.opp-lat1': 'Ambrosiaster',
+  'tmp1272.tmp1272.opp-lat1': 'John the Deacon', // his life of Gregory the Great
 };
 
 /// Texts that have the number of another work, or the title of another one or of a

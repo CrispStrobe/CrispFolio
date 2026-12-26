@@ -534,6 +534,32 @@ void main() {
     expect(all['1.2'], 'GALLICANUS. Tua res est.');
   });
 
+  test('the months of a martyrology are headings, though the wiki indents them', () {
+    const text = ':MENSIS MAIUS.\n\nKalendis.\n\nVI Nonas.\n\n:MENSIS JUNIUS.\n\nKalendis.';
+    expect(read([page(text)], '=,¶,!heads MENSIS').keys, ['1.1', '1.2', '2.1']);
+  });
+
+  test('a note that is cut off at the end of a page is not part of the text', () {
+    for (final note in ['(no app', '(no apparatu', '(no apparatus)']) {
+      final all = read([page('CAPUT PRIMUM.\n\nUnum. Amen.\n\n$note\n')], 'CAPUT,¶');
+      expect(all.values.single, endsWith('Unum. Amen.'), reason: note);
+    }
+  });
+
+  test('a column may be named with its volume', () {
+    const text = 'CAPUT PRIMUM.\n\n(PL 74 0015A)\nUnum.\n\n(PL 74 0016B)\n\nCAPUT II.\n\nDuo.';
+    final all = read([page(text)], 'CAPUT,¶');
+    expect(all.keys, ['1.1', '2.1']);
+    expect(all.values.join(), isNot(contains('PL')));
+  });
+
+  test('the note on the file may stand in one line with the first heading', () {
+    const text =
+        'Sen 73 J. P. Migne 1849 Corpus Corporum project (uzh) Classical Latin orthography latin '
+        'LIBELLUS PRIMUS. De silentio.\n\nTace.\n\nLIBELLUS II.\n\nQuiesce.';
+    expect(read([page(text)], 'LIBELLUS,¶').keys, ['1.1', '2.1']);
+  });
+
   test('a dash may follow a Roman number', () {
     const text = 'I. De honore.\nII. De rege.\n\n:I.-- De honore. Unum.\n\n:II.-- De rege. Duo.';
     final all = read([page(text)], '%');

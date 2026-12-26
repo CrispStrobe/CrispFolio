@@ -404,6 +404,9 @@ const french = {
 
   // Names
   'Names': 'Noms propres',
+  'Words of {0}, as the edition says': 'Paroles de {0}, d’après l’édition',
+  'Whose words': 'Les paroles de qui',
+  'Words of anybody': 'Paroles de tous',
   'Persons, places and peoples in this text.': 'Personnes, lieux et peuples dans ce texte.',
   'A program found these names. Some are missing or of the wrong kind.':
       'Un programme a repéré ces noms. Certains manquent ou sont mal classés.',
@@ -963,7 +966,13 @@ const french = {
   'OCR: Auto': 'OCR : Auto',
   'OCR: BYOK Vision': 'OCR : Vision BYOK',
   'OCR: CrispEmbed': 'OCR : CrispEmbed',
+  'OCR: Qwen + DeepSeek': 'OCR : Qwen + DeepSeek',
   'OCR: Server': 'OCR : Serveur',
+  'OCR model': 'Modèle OCR',
+  'Review model': 'Modèle de révision',
+  'Two-pass LLM OCR': 'OCR LLM en deux passes',
+  'Uses the configured OpenAI-compatible service address and key. Qwen reads each page; DeepSeek reviews it against the page image.': 'Utilise l’adresse et la clé du service compatible OpenAI configuré. Qwen lit chaque page ; DeepSeek la vérifie à partir de l’image.',
+  'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.': 'Choisissez ci-dessus un service compatible OpenAI tel qu’OpenRouter pour utiliser l’OCR LLM en deux passes.',
   'On-device OCR (CrispEmbed GGUF)': 'OCR sur l’appareil (CrispEmbed GGUF)',
   'Protected terms (comma-separated)': 'Termes protégés (séparés par des virgules)',
   'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':

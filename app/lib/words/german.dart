@@ -400,6 +400,9 @@ const german = {
 
   // Names
   'Names': 'Namen',
+  'Words of {0}, as the edition says': 'Worte von {0}, wie die Ausgabe angibt',
+  'Whose words': 'Wessen Worte',
+  'Words of anybody': 'Worte von allen',
   'Persons, places and peoples in this text.': 'Personen, Orte und Völker in diesem Text.',
   'A program found these names. Some are missing or of the wrong kind.':
       'Ein Programm hat diese Namen gefunden. Einige fehlen oder sind falsch eingeordnet.',
@@ -964,7 +967,13 @@ const german = {
   'OCR: Auto': 'OCR: Automatisch',
   'OCR: BYOK Vision': 'OCR: BYOK Vision',
   'OCR: CrispEmbed': 'OCR: CrispEmbed',
+  'OCR: Qwen + DeepSeek': 'OCR: Qwen + DeepSeek',
   'OCR: Server': 'OCR: Server',
+  'OCR model': 'OCR-Modell',
+  'Review model': 'Prüfmodell',
+  'Two-pass LLM OCR': 'Zweistufige LLM-OCR',
+  'Uses the configured OpenAI-compatible service address and key. Qwen reads each page; DeepSeek reviews it against the page image.': 'Verwendet Adresse und Schlüssel des eingerichteten OpenAI-kompatiblen Dienstes. Qwen liest jede Seite, DeepSeek prüft sie am Seitenbild.',
+  'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.': 'Wählen Sie oben einen OpenAI-kompatiblen Dienst wie OpenRouter, um die zweistufige LLM-OCR zu nutzen.',
   'On-device OCR (CrispEmbed GGUF)': 'On-Device-OCR (CrispEmbed GGUF)',
   'Protected terms (comma-separated)': 'Geschützte Begriffe (kommagetrennt)',
   'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':

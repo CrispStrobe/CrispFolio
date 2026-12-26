@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 REGISTRY = ROOT / 'medieval_etexts.json'
 SAL_URL = 'https://www.salamanca.school/data/sal-tei-corpus.zip'
 MGH_URL = 'https://data.mgh.de/openmgh/'
+SAL_PROJECT_RIGHTS = 'https://www.salamanca.school/project.html'
 BY = 'https://creativecommons.org/licenses/by/4.0'
 NS = 'http://www.tei-c.org/ns/1.0'
 XML = '{http://www.w3.org/XML/1998/namespace}'
@@ -54,7 +55,18 @@ def parse(raw, provider):
         # Some official MGH corpus headers state the exact grant in prose.
         return provider == 'openmgh' and clean(e).startswith(
             'Distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.')
-    if not licenses or any(not permitted(e) for e in root.findall('.//{*}teiHeader//{*}licence')):
+    # W0004 explicitly refers readers to the project website for digital
+    # edition information. The project's CC BY 4.0 default applies if not
+    # stated otherwise. Require the exact ID and no edition-specific notice.
+    project_default = (
+        provider == 'salamanca' and root.get(XML+'id') == 'W0004'
+        and not root.findall('.//{*}availability')
+        and not root.findall('.//{*}licence')
+        and header.find('.//{*}publicationStmt/{*}publisher/{*}ref[@target="https://www.salamanca.school"]') is not None
+        and any(clean(e) == 'https://id.salamanca.school/texts/W0004'
+                for e in header.findall('.//{*}publicationStmt//{*}idno'))
+    )
+    if (not licenses and not project_default) or any(not permitted(e) for e in root.findall('.//{*}teiHeader//{*}licence')):
         raise ValueError('missing or non-CC-BY edition licence')
     return root, header
 
@@ -66,6 +78,17 @@ def archive_member(z, name):
     if len(matches) != 1 or matches[0].file_size > 120_000_000:
         raise ValueError('ambiguous or oversized member')
     return z.read(matches[0])
+
+
+# The publisher's official volume list identifies these older corpus exports
+# by exact archive URL; the corpus-level bibliographic fields are blank.
+# Only these three known exports may use the external catalogue fallback.
+MGH_CATALOGUE = {
+    'bsb00066349': ('Die Urkunden Friedrichs II. Teil 2: Die Urkunden Friedrichs II. 1212-1217', 'MGH DD F II. 2', 255),
+    'bsb00002026': ('Die Urkunden Friedrichs II. Teil 3: Die Urkunden Friedrichs II. 1218-1220', 'MGH DD F II. 3', 232),
+    'bsb00002027': ('Die Urkunden Friedrichs II. Teil 4: Die Urkunden Friedrichs II. 1220-1222: Texte', 'MGH DD F II. 4,1', 273),
+}
+MGH_CATALOGUE_URL = 'https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende'
 
 
 def edition(provider, id, raw):
@@ -99,10 +122,17 @@ def edition(provider, id, raw):
         if not parts:
             parts = [text]
     elif provider == 'openmgh':
-        if pub.findtext('{*}idno[@type="BSB"]') != id:
-            raise ValueError('MGH identity mismatch')
+        bsb_id = pub.findtext('{*}idno[@type="BSB"]')
         title = clean(h.find('.//{*}sourceDesc//{*}titleStmt/{*}title'))
         ed = clean(h.find('.//{*}publicationStmt/{*}idno[@type="MGH"]'))
+        if bsb_id != id:
+            expected = MGH_CATALOGUE.get(id)
+            publishers = {clean(p) for p in pub.findall('{*}publisher')}
+            if (not expected or bsb_id or title or ed or root.tag != '{' + NS + '}teiCorpus'
+                    or publishers != {'Monumenta Germaniae Historica (MGH)', 'Bavarian State Library (BSB), München'}
+                    or len(root.findall('{*}TEI')) != expected[2]):
+                raise ValueError('MGH identity mismatch')
+            title, ed, _ = expected
         author = ''  # mixed authorship in source volumes; curated externally
         language = ''
         credit = 'Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0'
@@ -176,6 +206,10 @@ def append_catalog(tables, manifest, meta):
             publisher=meta['credit'].split(';')[0],licence=meta['licence'],credit=meta['credit'],
             url=meta['source_url'],collection=s,quality=meta['quality'],
             rights=dict(uri=meta['rights_uri'],evidence=meta['source_url']))
+    if meta['id'] == 'W0004' and meta['provider'] == 'salamanca':
+        sr['rights']['evidence'] = SAL_PROJECT_RIGHTS
+    if meta['id'] in MGH_CATALOGUE and meta['provider'] == 'openmgh':
+        sr['identity_evidence'] = MGH_CATALOGUE_URL
     for t,r in [('authors',ar),('works',wr),('sources',sr)]:
         old=tables[t].setdefault(r['id'],r)
         if t != 'authors' and old != r:
@@ -195,7 +229,9 @@ def append_catalog(tables, manifest, meta):
 
 def acquire(registry, output, cached=None):
     rows=registry['editions']
-    sal=zipfile.ZipFile(cached/'sal.zip' if cached else io.BytesIO(fetch(SAL_URL,'salamanca.school')))
+    sal = None
+    if any(m['provider'] == 'salamanca' for m in rows):
+        sal=zipfile.ZipFile(cached/'sal.zip' if cached else io.BytesIO(fetch(SAL_URL,'salamanca.school')))
     for meta in rows:
         id=meta['id']
         if meta['provider']=='salamanca':
@@ -209,7 +245,8 @@ def acquire(registry, output, cached=None):
             dest=output/v['path']; dest.parent.mkdir(parents=True,exist_ok=True)
             dest.write_bytes(data)
         print('Verified',meta['provider'],id,flush=True)
-    sal.close()
+    if sal is not None:
+        sal.close()
 
 
 def publish(registry, output):
@@ -255,8 +292,14 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--cached',type=Path)
     parser.add_argument('--publish',action='store_true')
+    parser.add_argument('--only', nargs='+', help='Publish only specified registered edition IDs')
     args=parser.parse_args()
     registry=json.loads(REGISTRY.read_text())
+    if args.only:
+        requested = set(args.only)
+        registry['editions'] = [m for m in registry['editions'] if m['id'] in requested]
+        if {m['id'] for m in registry['editions']} != requested:
+            parser.error('unknown edition ID')
     acquire(registry,args.output,args.cached)
     if args.publish:
         publish(registry,args.output)

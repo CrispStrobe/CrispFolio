@@ -13,6 +13,39 @@ Completed plan items and lanes, newest first.
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
   under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. The packs are
   still to be made.
+- **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
+  title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
+  a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:
+  twelve commentaries on Paul of the Ambrosiaster stood under Ambrose as well, and John the Deacon's life of Gregory the Great
+  under Gregory. `textAuthors` says who wrote such a text; the text itself still shows what its edition says.
+- **The poets of the *Anthologia Graeca*.** Its five volumes stood under "Greek Anthology" alone, though each epigram names its
+  poet by a number. Now all 3,046 epigrams with a poet have them in the layer `speaker`: the search understands
+  `speaker:Meleager ερως`, and the reader says whose verses these are. The poets stand in the list with *Epigrammata*, each volume
+  opening at their first one, and with their editions: Simonides, Callimachus, Posidippus. With the Fathers of the catenae
+  187 names are new. The edition has only "Antipater" for two poets; namesakes have a second name where it is certain
+  (`Antipater Sidonius`), and 78 epigrams by others, such as two of the Dionysii, only the bare name and no place in the list.
+  The volumes say which books they hold, and the fifth comes last, not first.
+  Other spellings can now be searched beside `speaker:"John Chrysostom"` and `gloss:"to kill"`, whose words got a `~`, too.
+- **Who speaks in a catena.** The *catenae* on the New Testament name each Father before his words (`Ὠριγένους.`),
+  but a whole chapter was one passage, and nobody could tell or search whose words it had. Now each extract is a passage, and
+  the layer `speaker` has its author: 4,709 extracts from 35 Fathers, 1,562 of them from Chrysostom. `catena.dart`
+  knows the names in their many misprints (`Ὠριφένους`, `Κυτίλλου`), `Τοῦ αὐτοῦ` as whoever spoke last, the see that tells
+  one Theodore from another, and extracts of two. A bare `Γρηγορίου` stays "Gregory", and an extract without a name
+  has none. The reader says "Words of Origen, as the edition says", the search has a menu of the Fathers and understands
+  `speaker:Origen θεος`, and each Father has *Fragmenta in catenis* in the list, which opens at his first extract
+  (`speakersWithin`). All references from before still lead there; catenae that are here already stay as they are until
+  they are fetched again. Not done: Cramer's volumes in `editions` (`ogl.catenae-1` to `-8`), the same text from another scan.
+- **FD-31**. For later Hebrew, the app offers the pointed commentary Or HaChaim as a second text to learn points from. On seven
+  samples, 83.7 instead of 83.2 % of the words come out right with both models, and 79.9 instead of 76.3 % without them.
+  [What each text brings, and why more will hardly help](DESIGN.md).
+- **DID-05A–C**. Checked [competing readings](HEXAMETER.md#competing-readings-and-quotation-checks)
+  on 4,361 more verses. Added an opt-in tie-break and stopped passage
+  context at poem boundaries within a source file.
+
+- **DID-05A–C**. Added a [six-author passage benchmark](HEXAMETER.md#passage-experiment)
+  and an offline Dart model comparing scansion against abstention.
+  Isolated quotations exposed a recall loss. Reader defaults stay unchanged.
+
 - **The Latin Fathers after Migne stand with their other editions.** Of the 59 works that came from Wikisource, 34 stood
   beside the same work under another title: *Historia Francorum* and *Historiae Ecclesiasticae Francorum Libri Decem*,
   *De idolorum vanitate* and *Quod Idola Dii non sint*, eight of Cyprian. Each pair was compared word by word. The
@@ -310,6 +343,12 @@ Completed plan items and lanes, newest first.
   plays, Notker's sequences, Walafrid's *Hortulus*, and Smaragdus, Amalarius, Angelomus, Sedulius Scotus, Atto and Ratherius. The importer
   can leave out lists of chapters, take the years of a chronicle for headings and put speakers before their words. Jonas of Orléans and
   Theodulf's poems are left out: an automatic correction has made part of their Latin Italian.
+- **94 more works after Migne**, 1.7 million words. For the fathers, the *Vitae patrum*: the lives and sayings of the monks in Egypt, Palestine and
+  Syria in their old Latin translations, with the *Historia Lausiaca*, the *Pratum spirituale* and Barlaam and Josaphat; the *Regula Magistri*, Basil's Rule and the *Gesta
+  Francorum*. For the Carolingians, the *Libri Carolini*, Notker on Charlemagne, the Astronomer on Louis the Pious, Dhuoda, Claudius of
+  Turin, Eulogius and Alvarus of Córdoba, Alcuin's poems and Usuard's martyrology.
+- **Fixed**: in seven works of the fathers after Migne, `(PL 74 0059)` stood in the text, sometimes as a paragraph of its own, so that the numbers after it were too high
+  (Lactantius *De opificio Dei*). Such places are columns now. A cut-off note, `(no app`, no longer ends four others.
 
 ## 2026-12-25
 

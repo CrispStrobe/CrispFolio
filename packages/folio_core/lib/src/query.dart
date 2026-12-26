@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'pack.dart';
 import 'similar.dart';
+import 'speakers.dart';
 import 'strongs.dart';
 
 /// Tokens [start] up to [end] that match one part of a query.
@@ -21,6 +22,7 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
 /// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
 ///   dictionary said it
+/// * `speaker:Origen θεος`: only in extracts from him, where a commentary names whom it quotes
 /// * `gloss:"to kill"`, or `gloss:to_kill`: a value of several words
 /// * `text=λόγος`: exact spelling with `=`
 /// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
@@ -63,6 +65,10 @@ class Query {
     Map<int, List<Span>>? found;
     for (final unit in units) {
       final here = unit.byPassage(found?.keys);
+      // Whose words these are is no word that was looked for.
+      if (unit.isSpeaker && units.any((u) => !u.negative && !u.isSpeaker)) {
+        here.updateAll((_, _) => []);
+      }
       if (unit.negative) {
         here.keys.forEach(found!.remove);
         continue;
@@ -90,15 +96,19 @@ class _Unit {
   final List<_Phrase> phrases;
   final List<int> distances;
 
+  /// Whether it asks for nothing but whose words the passage has.
+  bool get isSpeaker =>
+      phrases.every((p) => p.words.every((w) => w.tests.every((t) => t.layer == speakerLayer)));
+
   _BoundUnit bind(Pack pack) =>
-      _BoundUnit(pack, negative, [for (final p in phrases) p.bind(pack)], distances);
+      _BoundUnit(pack, negative, isSpeaker, [for (final p in phrases) p.bind(pack)], distances);
 }
 
 class _BoundUnit {
-  _BoundUnit(this._pack, this.negative, this._phrases, this._distances);
+  _BoundUnit(this._pack, this.negative, this.isSpeaker, this._phrases, this._distances);
 
   final Pack _pack;
-  final bool negative;
+  final bool negative, isSpeaker;
   final List<_BoundPhrase> _phrases;
   final List<int> _distances;
 

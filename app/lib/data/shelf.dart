@@ -524,6 +524,10 @@ class Shelf extends ChangeNotifier
   String htrSegmenterPath = '', htrRecognizerPath = '';
   HtrRecognizerKind htrKind = HtrRecognizerKind.auto;
 
+  /// Models for the two-pass LLM OCR pipeline (uses [service] for address/key).
+  String llmOcrModel = defaultLlmOcrModel;
+  String llmReviewModel = defaultLlmReviewModel;
+
   /// Whether on-device CrispEmbed OCR is available on this platform.
   bool get supportsLocalOcr => _models.supportsLocalOcr;
 
@@ -609,6 +613,8 @@ class Shelf extends ChangeNotifier
       htrSegmenterPath = s['htrSegmenterPath'] as String? ?? '';
       htrRecognizerPath = s['htrRecognizerPath'] as String? ?? '';
       htrKind = HtrRecognizerKind.values.asNameMap()[s['htrKind']] ?? HtrRecognizerKind.auto;
+      llmOcrModel = s['llmOcrModel'] as String? ?? defaultLlmOcrModel;
+      llmReviewModel = s['llmReviewModel'] as String? ?? defaultLlmReviewModel;
       language = s['language'] as String?;
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
@@ -1061,6 +1067,8 @@ class Shelf extends ChangeNotifier
       'htrSegmenterPath': htrSegmenterPath,
       'htrRecognizerPath': htrRecognizerPath,
       'htrKind': htrKind.name,
+      'llmOcrModel': llmOcrModel,
+      'llmReviewModel': llmReviewModel,
       'readers': readers,
       'language': ?language,
     });

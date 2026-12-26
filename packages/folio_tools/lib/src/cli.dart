@@ -19,6 +19,7 @@ import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
 import 'folder.dart';
+import 'historical_ocr.dart';
 import 'import_text.dart';
 import 'library.dart';
 import 'marks.dart';
@@ -155,19 +156,27 @@ final _own = {
         'A file that fails does not stop the others.',
   ),
   'transcribe': (
-    'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR',
+    'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',
     'folio transcribe <image, folder or iiif-manifest>… --id=<id> [--segmenter=<blla.gguf>] --recognizer=<GGUF or alias>\n\n'
         'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
         'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
         'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, medieval TrOCR, or\n'
         'Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
+        'Two-pass LLM OCR:\n'
+        '  folio transcribe <images> --id=<id> --engine=llm --service=<service> [--ocr-model=…] [--review-model=…]\n'
+        '  Uses a configured OpenAI-compatible service (for example OpenRouter) for Qwen3-VL page OCR\n'
+        '  followed by DeepSeek V4.1 Flash page-grounded LLM review. No human review step.\n\n'
         '  --id         pack id for the transcribed manuscript (required)\n'
         '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
         '  --recognizer GGUF path or cached Lector alias (or \$FOLIO_HTR_RECOGNIZER)\n'
         '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
         '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
         '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
-        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, lector2b or lector4b\n'
+        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, lector2b,\n'
+        '               lector4b, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
+        '  --service    configured service to use with --engine=llm (default: service)\n'
+        '  --ocr-model  OCR model for --engine=llm (qwen/qwen3-vl-235b-a22b-instruct)\n'
+        '  --review-model review model for --engine=llm (deepseek/deepseek-v4.1-flash-1214)\n'
         '  --prompt     custom prompt for qwen35 VLM recognizers\n'
         '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
         '  --folios     folio range to select, e.g. 1r-10v,12r; a number is a position\n'
@@ -754,6 +763,9 @@ Future<int> _transcribe(
     'segmenter',
     'recognizer',
     'engine',
+    'service',
+    'ocr-model',
+    'review-model',
     'prompt',
     'library',
     'folios',
@@ -797,7 +809,9 @@ Future<int> _transcribe(
     'all' => HtrRedoMode.all,
     _ => throw UserError('Unknown --redo="$redoArg" (use nothing, doubtful, or all)'),
   };
-  final recognizerKind = _parseRecognizerKind(parsed.option('engine') ?? 'auto');
+  final engineArg = (parsed.option('engine') ?? 'auto').trim().toLowerCase();
+  final llmEngine = const {'llm', 'llm-2pass', 'two-pass', 'qwen-deepseek'}.contains(engineArg);
+  final recognizerKind = llmEngine ? HtrRecognizerKind.auto : _parseRecognizerKind(engineArg);
   final recognizerPrompt = parsed.option('prompt') ?? '';
 
   final resolved = await resolveFolioSources(
@@ -837,6 +851,35 @@ Future<int> _transcribe(
   final bool ownedEngine;
   if (engineOverride != null) {
     engine = engineOverride;
+    ownedEngine = false;
+  } else if (llmEngine) {
+    final serviceName = (parsed.option('service') ?? 'service').trim();
+    if (serviceName.isEmpty) throw UserError('Give --service=<name> for --engine=llm');
+    final service = library.serviceNamed(serviceName);
+    if (service == null) {
+      throw UserError(
+        'No service "$serviceName". Try: folio services add openrouter --provider=openrouter --model=...',
+      );
+    }
+    if (!service.supportsLlmOcr) {
+      throw UserError(
+        'Service "$serviceName" must use an OpenAI-compatible provider such as OpenRouter for --engine=llm',
+      );
+    }
+    engine = LlmHtrEngine(
+      service: service,
+      ocrModel: parsed.option('ocr-model')?.trim().isNotEmpty == true
+          ? parsed.option('ocr-model')!.trim()
+          : defaultLlmOcrModel,
+      reviewModel: parsed.option('review-model')?.trim().isNotEmpty == true
+          ? parsed.option('review-model')!.trim()
+          : defaultLlmReviewModel,
+      language: info.language,
+      title: info.title,
+      context: id,
+      httpClient: client,
+      onProgress: (pass, stage) => stderr.writeln('  LLM OCR pass $pass/3: $stage'),
+    );
     ownedEngine = false;
   } else {
     final seg = parsed.option('segmenter') ?? Platform.environment['FOLIO_HTR_SEGMENTER'] ?? '';

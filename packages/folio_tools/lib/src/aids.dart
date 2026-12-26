@@ -120,12 +120,21 @@ List<Aid> aidsFor(
             case final targets when targets.isNotEmpty)
           (m, targets),
   ];
+  final points = [
+    for (final entry in moreMarksFor(text)) Aid._(AidKind.points, entry: entry, more: true),
+  ];
+  final pointModels = [
+    for (final m in markModelsFor(text.language))
+      if (fitsHere(m)) Aid._(AidKind.points, model: m),
+  ];
   return [
     if (marksFor(text) case final entry? when entry.info().id != text.id)
       Aid._(AidKind.points, entry: entry),
-    if (moreMarksFor(text) case final entry?) Aid._(AidKind.points, entry: entry, more: true),
-    for (final m in markModelsFor(text.language))
-      if (fitsHere(m)) Aid._(AidKind.points, model: m),
+    // What helps most comes first, as the app shows four at once.
+    ...points.take(1),
+    ...pointModels.take(2),
+    ...points.skip(1),
+    ...pointModels.skip(2),
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
     if (edition != null) Aid._(AidKind.edition, entry: edition),
     for (final m in analysisFor(text))

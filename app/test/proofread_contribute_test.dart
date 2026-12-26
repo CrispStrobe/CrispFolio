@@ -170,6 +170,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('ProofreadPage offers the two-pass LLM OCR backend', (tester) async {
+    final shelf = await shelfWith([_ocrText()]);
+    await show(tester, shelf, const Size(1100, 900));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    final pack = await shelf.open('cusanus-ocr');
+    nav.push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack))).ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('What reads the scan'));
+    await tester.pumpAndSettle();
+    expect(find.text('OCR: Qwen + DeepSeek'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('ProofreadPage bulk find & replace skips protected terms and persists HTR settings', (
     tester,
   ) async {
@@ -179,13 +192,17 @@ void main() {
       ..htrSegmenterPath = '/models/blla.gguf'
       ..htrRecognizerPath = '/models/medusa.gguf'
       ..htrKind = HtrRecognizerKind.qwen35
-      ..iiifProxyEndpoint = 'https://folio.crispstro.be/api/iiif-proxy';
+      ..iiifProxyEndpoint = 'https://folio.crispstro.be/api/iiif-proxy'
+      ..llmOcrModel = 'custom/ocr'
+      ..llmReviewModel = 'custom/review';
     await shelf.saveSettings();
     final reloaded = await shelfWith(const [], storage: storage);
     expect(reloaded.htrSegmenterPath, '/models/blla.gguf');
     expect(reloaded.htrRecognizerPath, '/models/medusa.gguf');
     expect(reloaded.htrKind, HtrRecognizerKind.qwen35);
     expect(reloaded.iiifProxyEndpoint, 'https://folio.crispstro.be/api/iiif-proxy');
+    expect(reloaded.llmOcrModel, 'custom/ocr');
+    expect(reloaded.llmReviewModel, 'custom/review');
 
     final pack = await shelf.open('cusanus-ocr');
     await show(tester, shelf, const Size(1100, 900));

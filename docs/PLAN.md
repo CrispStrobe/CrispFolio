@@ -8,6 +8,11 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 ### Next verification
 
+- **DID-05A–C**. Review the [nine lost Latin ties](HEXAMETER.md#competing-readings-and-quotation-checks)
+  for independent quantity evidence. Test real quotations with source
+  boundaries before considering any passage filter in the reader.
+  Keep both experimental rankings off by default.
+
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
   separately. Keep the profile opt-in for other rabbinic works.
@@ -30,19 +35,16 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Who speaks in a catena.** The 30 *catenae* on the New Testament name each Father within the text, before his words
-  (`Ὠριγένους.`), hundreds of times in one. One place for each author, as in the collections of fragments, does not fit:
-  mark the names as speakers, so that the search can be limited to one Father and the reader says whose words these are.
-- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have in passing, and the
-  authors in the *Anthologia Graeca*.
+- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae and the Anthology. Plays have the persons
+  before their lines, Plato's dialogues their speakers, and Athenaeus and Stobaeus the authors whom they quote.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
   76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
-- **FD-31**: let the app offer the pointed commentaries to learn from (`moreMarksFor`). They help with
-  [other works, too](DESIGN.md): 84.8 instead of 81.9 % of the words. Choose which are worth their size (Rashi and Or HaChaim
-  first), and check whether the model is still needed beside them.
+- **FD-32**: a better model for rabbinic Hebrew. Of the wrong words, 55 % need a better choice between known forms, and to weigh
+  what is there already differently [does not help](DESIGN.md). The model reads 76 % of the seven samples right, the
+  rules 81 %. Train it on all pointed works of Project Ben-Yehuda (DIA-06 in CrispEmbed), without those samples.
 - **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
   Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
@@ -52,8 +54,10 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: next Tertullian, whose
-  pages on Wikisource only point to the pages of the scan; then writers of the 11th and 12th centuries that no other collection has. They are found in the dump of Wikisource (docs/SOURCES.md).
+- Item 11: further Latin authors from Wikisource after Migne: what is left on Wikisource (in the dump, docs/SOURCES.md) has
+  first to be compared with what other collections have: Bede's homilies, Primasius on Paul, Paterius, Alulfus, Agnellus, the Mozarabic books, Smaragdus'
+  *Summarium*, letters of popes and councils. Tertullian is complete in three other editions. The pages stop at about volume 139, so the writers of the 11th and 12th centuries
+  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) need another source, whose terms must be looked at first.
 
 ### Backlog
 
@@ -85,7 +89,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): some 3,000 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): those most worth having are here since 26 December 2026. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the

@@ -5,6 +5,7 @@ library;
 
 import 'authors.dart';
 import 'authors_within.dart';
+import 'speakers_within.dart';
 import 'cited_places.dart';
 import 'pack.dart';
 import 'refs.dart';
@@ -71,7 +72,11 @@ class WorkGroup<T> {
     final begin = passageAt(place), at = passageAt(last);
     if (begin == null) return null;
     if (at == null || at < begin) return place;
-    for (final other in [...?placesWithin[id]?.values, ...?authorsWithin[id]?.values]) {
+    for (final other in [
+      ...?placesWithin[id]?.values,
+      ...?authorsWithin[id]?.values,
+      ...?speakersWithin[id]?.values,
+    ]) {
       if (passageAt(other) case final next? when next > begin && next <= at) return place;
     }
     return last;
@@ -170,7 +175,8 @@ class Corpus<T> {
       final name = names.of(a.facts), author = spelt[plainName(name)] ??= name;
       if (author != bibleAuthor && author != quranAuthor) {
         final raw = plainName(a.facts.author ?? '');
-        if (raw.isNotEmpty && !_Names._nobody.contains(raw)) {
+        final own = !textAuthors.containsKey(basePackId(a.facts.id));
+        if (own && raw.isNotEmpty && !_Names._nobody.contains(raw)) {
           (spellings[author] ??= {}).add(raw);
         }
       }
@@ -314,7 +320,8 @@ class Corpus<T> {
   }
 
   /// Puts the collections of fragments under each author in them who has no work of a number
-  /// there: under the fragments that others have of the same author, if there are any.
+  /// there: under the fragments that others have of the same author, if there are any. The
+  /// catenae stand together under each Father whom they quote, and the Anthology under its poets.
   static void _placeAuthors<T>(
     List<({T item, WorkFacts facts})> all,
     Map<String, Map<String, List<({T item, WorkFacts facts})>>> found,
@@ -335,10 +342,25 @@ class Corpus<T> {
         texts.add(text);
         volumes[(key, id)] = place;
       }
+      for (final MapEntry(key: name, value: place) in (speakersWithin[id] ?? const {}).entries) {
+        final author = known(name), titles = titled[author] ??= {};
+        final epigrams = id.startsWith('tlg7000.');
+        final title = epigrams ? 'Epigrammata' : 'Fragmenta in catenis';
+        final key =
+            titles.entries
+                .where((t) => epigrams ? _epigrams.hasMatch(t.value) : t.value == title)
+                .firstOrNull
+                ?.key ??
+            _titled(author, title);
+        titles[key] ??= title;
+        ((found[author] ??= {})[key] ??= []).add(text);
+        volumes[(key, id)] = place;
+      }
     }
   }
 
-  static final _fragments = RegExp('^(?:Testimonia et )?Fragment');
+  static final _epigrams = RegExp(r'^Epigram(?:ma|mata|s)$');
+  static final _fragments = RegExp('^(?:Testimonia et )?Fragment(?!a in catenis)');
 
   /// The texts by language, and after them the [volumes] that hold more than the work.
   static List<LanguageGroup<T>> _languages<T>(
@@ -374,7 +396,8 @@ class Corpus<T> {
 
   static int _byTitleAndId<T>(({T item, WorkFacts facts}) a, ({T item, WorkFacts facts}) b) {
     final order = a.facts.title.compareTo(b.facts.title);
-    return order != 0 ? order : a.facts.id.compareTo(b.facts.id);
+    // `…grc6` before `…grc10`, as with names.
+    return order != 0 ? order : _compareNames(a.facts.id, b.facts.id);
   }
 
   static int _byTitle<T>(WorkGroup<T> a, WorkGroup<T> b) {
@@ -451,7 +474,7 @@ class _Names {
   final Map<String, String> _byNumber, _byName;
 
   String of(WorkFacts facts) {
-    if (_scripture(facts) case final name?) return name;
+    if (_scripture(facts) ?? textAuthors[basePackId(facts.id)] case final name?) return name;
     final raw = facts.author?.trim() ?? '';
     if (_byNumber[_authorNumber(facts.id)] case final name?) return name;
     if (raw.isEmpty) return '';
@@ -751,7 +774,7 @@ final _bookOrder = bookCodes.toList();
 /// fall back to an empty string (displayed under an unattributed/other group).
 String authorGroupOf(PackInfo info) {
   final facts = factsOf(info);
-  return _scripture(facts) ?? knownAuthor(facts.author ?? '');
+  return _scripture(facts) ?? textAuthors[basePackId(facts.id)] ?? knownAuthor(facts.author ?? '');
 }
 
 /// Canonical work key shared across editions, languages, and translations of

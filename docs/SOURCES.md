@@ -260,6 +260,15 @@ Philippians once more; Gildas and Fredegar, whose chapters have no numbers that 
 version of Julian's *Historia rebellionis Pauli* and what follows it. Chapters whose numbers Wikisource
 has lost (Adamnan 1.10, 1.21, 1.22, 3.16, 3.30 and 3.32, Aldhelm *De laudibus virginitatis* 28, 39 and 58) belong to the one before.
 
+Since 26 December 2026 also 39 works of the monks and of the Merovingian time. 26 are of the *Vitae patrum* in Rosweyde's edition, reprinted in volumes 73 and 74: Evagrius'
+translation of the life of Antony, the *Verba seniorum* of Pelagius, John and Paschasius (that of Rufinus was here), Palladius' *Historia Lausiaca* and *Paradisus
+Heraclidis*, Theodoret's *Philotheus*, Moschus' *Pratum spirituale*, Barlaam and Josaphat, and the lives of Pachomius, Simeon, Mary of Egypt and others. The
+author named is that of the Greek work, or the translator where that is unknown. The others: Gregory of Tours on the martyrs and on Julian, the Rule of Basil in Rufinus' translation, the *Regula
+Magistri*, that of Donatus, Audoin's life of Eligius and the homilies under his name, Marculf's formulae, Valerius of Bierzo with his letter on Egeria, the *Gesta regum
+Francorum* and *Gesta Dagoberti*, Willibald on Boniface, Pirmin and Cogitosus. `~Rosw.` are the pages of Rosweyde. The page of the *Philotheus* lacks the
+chapters 3, 4, 10 and 17 and all after 20.
+Left out: Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
+
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
 before each book are left out.
 
@@ -276,7 +285,10 @@ Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Since 26 De
 the early 11th century: 8 each of Walafrid Strabo and Ratherius of Verona, 6 of Atto of Vercelli, 5 of Flodoard, 4 of Amalarius, 3 each of
 Smaragdus, Angelomus, Sedulius Scotus, Regino, Einhard, Theodulf, Liutprand and Hucbald, 2 each of Christian of Stavelot (whom Migne calls Druthmar), Notker,
 Hrotsvitha and Abbo of Fleury, and one each of Freculf, Benedict of Aniane, Thietmar, Widukind, Nithard, Amulo, Heterius,
-Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Eriugena's
+Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Then 55 more, most of writers not here before:
+4 of Paul Alvarus and 3 of Eulogius of Córdoba, the *Libri Carolini* and the letters of Charlemagne, Notker's *De gestis Caroli* (Migne's
+*Monachus Sangallensis*), the Astronomer, the Poeta Saxo and the annals of 741 to 829, Paulinus of Aquileia, Claudius of Turin on Galatians and Kings, Dhuoda, Ado's
+chronicle and Usuard's martyrology, Aeneas of Paris, Auxilius, Alcuin's poems and grammar, the other poems of Hrotsvitha, and lives and miracles of saints. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
@@ -301,6 +313,9 @@ begins with the first words to the next one with the others (Liutprand, Widukind
 the lines in capitals that begin like this: the years in the annals of Flodoard and in Regino's chronicle from 818 on, the readings in Smaragdus.
 Regino's chronicle is so cited by its place in this row, not by the year itself. `!speakers`
 joins the name of a speaker to the words, in Hrotsvitha's plays, whose arguments and scenes are counted from 1 to 91 through all six.
+
+**Pages that are not what they say.** *Vita Joannis Gorziensis* has the *Historia translationis S. Glodesindis* and is here under that name. The first page of Usuard has four months twice. The questions on Kings in volume 92 (version 241178, not used here) have nonsense of a visitor in the
+middle of a sentence (*tralaler tralala … hipopotamo*): **look for words that no other page has** before taking one. None of the pages used here has such.
 
 **Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
 some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back

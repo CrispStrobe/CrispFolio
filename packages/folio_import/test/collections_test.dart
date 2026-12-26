@@ -424,7 +424,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(305));
+    expect(works, hasLength(344));
     expect(
       {for (final w in works) w.author},
       {
@@ -497,6 +497,34 @@ void main() {
         'Tichonius',
         'Valerianus Cemeliensis',
         'Vigilius Tapsensis',
+        'Athanasius Alexandrinus',
+        'Pelagius Diaconus',
+        'Iohannes Subdiaconus',
+        'Paschasius Dumiensis',
+        'Auctor incertus',
+        'Palladius Helenopolitanus',
+        'Theodoretus Cyrensis',
+        'Iohannes Moschus',
+        'Martinus Bracarensis',
+        'Iohannes Damascenus',
+        'Leontius Neapolitanus',
+        'Dionysius Exiguus',
+        'Amphilochius Iconiensis',
+        'Antonius Simeonis Discipulus',
+        'Ephraem Syrus',
+        'Sophronius Hierosolymitanus',
+        'Iacobus Diaconus',
+        'Paphnutius',
+        'Theophilus',
+        'Basilius Caesariensis',
+        'Audoenus Rothomagensis',
+        'Eligius Noviomensis',
+        'Donatus Vesontionensis',
+        'Marculfus Parisiensis',
+        'Valerius Bergidensis',
+        'Willibaldus',
+        'Pirminius',
+        'Cogitosus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -511,7 +539,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(247));
+    expect(works, hasLength(302));
     expect(
       {for (final w in works) w.author},
       {
@@ -563,6 +591,35 @@ void main() {
         'Ruotgerus Coloniensis',
         'Johannes Hymmonides',
         'Joannes Italus',
+        'Carolus Magnus',
+        'Astronomus',
+        'Poeta Saxo',
+        'Paulinus Aquileiensis',
+        'Pseudo-Alcuinus',
+        'Ardo',
+        'Claudius Taurinensis',
+        'Candidus Fuldensis',
+        'Eigil Fuldensis',
+        'Dhuoda',
+        'Rudolfus Fuldensis',
+        'Eulogius Cordubensis',
+        'Paulus Alvarus Cordubensis',
+        'Aeneas Parisiensis',
+        'Gotteschalcus Orbacensis',
+        'Milo S. Amandi',
+        'Ado Viennensis',
+        'Usuardus Sangermanensis',
+        'Adrevaldus Floriacensis',
+        'Auxilius Francus',
+        'Dulcidius Salmanticensis',
+        'Gerardus Augustanus',
+        'Gezo Dertonensis',
+        'Folcuinus Laubiensis',
+        'Syrus Cluniacensis',
+        'Iohannes Canaparius',
+        'Iohannes Sancti Arnulfi',
+        'Iohannes Venetus',
+        'Heregerius Lobiensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -665,6 +722,20 @@ void main() {
       final works = await worksOf(collection);
       expect(works, isNotEmpty);
       expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+      final added = id == 'openmgh'
+          ? ['openmgh.bsb00066349', 'openmgh.bsb00002026', 'openmgh.bsb00002027']
+          : ['salamanca.w0004'];
+      for (final workId in added) {
+        final newWork = works.singleWhere((w) => w.id == workId);
+        Uri? newUrl;
+        await collection.entry(newWork).build((uri, {range}) async {
+          newUrl = uri;
+          return utf8.encode('<TEI><text><body><p>De fide.</p></body></text></TEI>');
+        });
+        expect(newUrl?.pathSegments[4], 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3');
+        expect(newUrl?.path, endsWith(newWork.place));
+        expect(newWork.language, id == 'openmgh' ? 'mul' : 'es');
+      }
       final w = works.first;
       final entry = collection.entry(w);
       expect(entry.info().licence.storeSafe, isTrue);
@@ -678,7 +749,7 @@ void main() {
         );
       });
       expect(fetched?.host, 'huggingface.co');
-      expect(fetched?.pathSegments[4], 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131');
+      expect(fetched?.pathSegments[4], 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3');
       expect(fetched?.path, endsWith(w.place));
       expect(Pack.open(built.pack.build()).passageText(0), 'De fide et spe.');
     }
