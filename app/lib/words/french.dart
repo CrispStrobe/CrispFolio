@@ -100,6 +100,7 @@ const french = {
   'This text is not on this device yet.': 'Ce texte n’est pas encore sur cet appareil.',
   'Once it is downloaded, it opens at {0}.': 'Une fois téléchargé, il s’ouvre à {0}.',
   'Download and read': 'Télécharger et lire',
+  'Retry': 'Réessayer',
   'First letter': 'Première lettre',
   'All authors': 'Tous les auteurs',
   '1 author': '1 auteur',

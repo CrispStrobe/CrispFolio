@@ -95,3 +95,7 @@ final _known = {
 
 /// The name under which [author] stands in lists, for one that has many.
 String knownAuthor(String author) => _known[plainName(author)] ?? author.trim();
+
+/// Alternate names for lookup only. Matching a spelling does not establish
+/// that two works have the same author.
+Iterable<String> authorAliases(String author) => _names[knownAuthor(author)] ?? const [];
