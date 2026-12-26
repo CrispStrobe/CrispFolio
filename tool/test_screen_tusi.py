@@ -58,3 +58,22 @@ class TusiScreenTests(unittest.TestCase):
             self.assertIn('error', first)
             self.assertEqual(second['sample']['commentary']['blocks'], 1)
             self.assertNotIn('كتاب', json.dumps(result, ensure_ascii=False))
+
+    @patch('screen_tusi.COUNTS', [(1, 1)])
+    def test_translation_only_commentary_and_inline_arabic(self):
+        from acquire_tusi_41 import reports
+        page = Page()
+        page.feed('<a href="/commentary/41/1/0/1">Commentary</a><p>English only.</p>'
+                  '<a href="/hadith/41/1/0/1">Hadith #1</a><p>قَالَ <b>زَيْدٌ</b></p>'
+                  '<p>Translation.</p><p>صحيح</p>')
+        entries, sample = reports(page, 0, None)
+        self.assertEqual(entries[0]['arabic'], 'قَالَ زَيْدٌ')
+        self.assertEqual(sample['commentary']['without_arabic'], ['/commentary/41/1/0/1'])
+
+    @patch('screen_tusi.COUNTS', [(1, 0)])
+    def test_missing_translation_boundary_rejected(self):
+        from acquire_tusi_41 import reports
+        page = Page()
+        page.feed('<a href="/hadith/41/1/0/1">Hadith #1</a><p>قَالَ</p>')
+        with self.assertRaises(ValueError):
+            reports(page, 0, None)

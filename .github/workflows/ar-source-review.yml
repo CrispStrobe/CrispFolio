@@ -2,6 +2,11 @@ name: Check Arabic source revisions and chapter inventories
 on:
   workflow_dispatch:
     inputs:
+      extract_reports:
+        description: Extract Arabic reports and audit the chapter counts
+        required: false
+        default: false
+        type: boolean
       include_grammar:
         description: Also review the pinned grammar pages
         required: false
@@ -42,8 +47,11 @@ jobs:
                   print('review', str(exc), repr(body[:95]), repr(body[-165:]))
           PY
       - name: Screen both roles in all 24 chapters
-        if: always()
+        if: always() && !inputs.extract_reports
         run: python3 tool/screen_tusi.py
+      - name: Acquire and check the reports separately from commentary
+        if: always() && inputs.extract_reports
+        run: python3 tool/acquire_tusi_41.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,5 +59,6 @@ jobs:
           path: |
             review/
             screen/
+            review-tusi/
           retention-days: 2
           if-no-files-found: error

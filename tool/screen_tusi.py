@@ -16,11 +16,15 @@ class Page(HTMLParser):
         self.current = None
         self.items = {}
         self.hrefs = []
+        self.originals = {}
+        self.finished = set()
+        self.in_link = False
 
     def handle_starttag(self, tag, attrs):
         if tag in ('script', 'style'):
             self.skip = True
         if tag == 'a':
+            self.in_link = True
             href = (dict(attrs).get('href') or '').removeprefix('https://thaqalayn.com')
             self.hrefs.append(href)
             if re.fullmatch(r'/(?:hadith|commentary)/41/\d+/\d+/\d+', href):
@@ -28,14 +32,22 @@ class Page(HTMLParser):
                 if href in self.items:
                     raise ValueError(f'duplicate reference {href}')
                 self.items[href] = []
+                self.originals[href] = []
 
     def handle_endtag(self, tag):
+        if tag == 'a':
+            self.in_link = False
         if tag in ('script', 'style'):
             self.skip = False
 
     def handle_data(self, data):
         if self.skip or not self.current:
             return
+        if not self.in_link and self.current not in self.finished:
+            if re.search('[a-zA-Z]', data):
+                self.finished.add(self.current)
+            elif data.strip() or self.originals[self.current]:
+                self.originals[self.current].append(data)
         words = WORD.findall(data)
         if words:
             self.items[self.current].append(data.strip())
@@ -89,15 +101,22 @@ def screen(page, chapter):
     for role, expected in zip(('hadith', 'commentary'), COUNTS[chapter]):
         prefix = f'/{role}/41/1/{chapter}/'
         rows = []
+        missing = []
         for ref, parts in page.items.items():
             if not ref.startswith(prefix):
                 continue
             if not parts:
-                raise ValueError(f'missing Arabic block at {ref}')
+                # A translation can stand alone. An empty link cannot.
+                if role == 'hadith' or ref not in page.finished:
+                    raise ValueError(f'missing Arabic block at {ref}')
+                missing.append(ref)
+                continue
             rows.append((ref, parts[0]))
-        if len(rows) != expected:
+        if len(rows) + len(missing) != expected:
             raise ValueError(f'{role} in chapter {chapter}: {len(rows)} of {expected}')
         result[role] = dict(blocks=len(rows), **stats(rows))
+        if missing:
+            result[role]['without_arabic'] = missing
     if len(page.items) != sum(COUNTS[chapter]):
         raise ValueError('foreign reference on chapter page')
     return result
