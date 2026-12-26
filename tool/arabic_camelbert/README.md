@@ -240,3 +240,35 @@ classical order and 31.5% with native order. A matching reading is available
 for 874 targets. These figures measure the portable ranker on deduplicated
 research exports. The production CLI orders analyses before deduplication.
 The four losses and the 128 missing readings warrant review against editions.
+
+## Optional reader suggestions
+
+Use the native-order six-passage `munqidh-candidates.json` prepared above as
+training input. Only its 46 training labels are used to fit the projection and
+ranker. The target can be a complete local Arabic edition. For a small trial,
+set `edition` to the six-passage `munqidh.folio` from the benchmark.
+
+```sh
+dart run packages/folio_tools/tool/arabic_camel.dart \
+  "$camel_cli" "$database_manifest" "$ranking_manifest" "$edition" \
+  target-research.folio --classical --all-candidates
+dart run tool/arabic_camelbert/export.dart target-research.folio --all > target.json
+FOLIO_CA_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python3 tool/arabic_camelbert/recommend.py munqidh-candidates.json target.json \
+  /path/to/camelbert-ca suggestions.json
+dart run tool/arabic_camelbert/annotate.dart target-research.folio suggestions.json target-ca.folio
+```
+
+Open the output edition, select a word, expand **CAMeL Morph readings** and
+enable **CAMeLBERT-CA suggestion (experimental)** to try the suggested reading.
+This per-selection preview preserves the original candidate order when disabled.
+An explicit reading choice always takes priority. A suggestion must preserve
+the source letters. Already pointed words are skipped. The reader runs no
+encoder and receives only a flag on the suggested candidate. Research features
+are dropped when building the output. The attachment tool checks the digest
+of the full candidate export, all passage lengths and candidate indices.
+
+This is a local research workflow. Keep the OpenITI credit and NC-SA terms
+in mind before distributing any output. The figures above describe the
+benchmark, before the reader's spelling filter. Evaluating the resulting pack
+on its training passages would overstate performance.

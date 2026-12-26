@@ -55,6 +55,16 @@ class _WordDetailsState extends State<_WordDetails> {
   bool get _arabic => isArabic(_pack.info.language);
   bool _guessed(Map<String, String> part) => part['guess'] != null || isGuessed(_pack.info);
   late final _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
+  late final _evidence = [
+    for (final part in _parts)
+      if (part['camelCandidates'] case final String raw when _arabic)
+        arabicCandidateEvidence(
+          part['text']!,
+          _decoded.putIfAbsent(raw, () => _decodeReadings(raw)),
+        )
+      else
+        null,
+  ];
   late final _morphs = [
     for (final part in _parts)
       _arabic && (_guessed(part) || part['lemma'] == null)
@@ -76,6 +86,7 @@ class _WordDetailsState extends State<_WordDetails> {
         if (_lexemes[i] case final entry?) (entry.laneHeadword, false),
         if (lemma != null && (!_arabic || !_guessed(part))) (lemma, false),
         (surface, false),
+        if (_evidence[i]?.lemma case final lemma?) (lemma, true),
         if (morph != null && morph.proclitics.isNotEmpty)
           (
             morph.normalized.substring(
@@ -120,6 +131,8 @@ class _WordDetailsState extends State<_WordDetails> {
             if (entry['tokenPart'] == i && entry['possibleMatch'] != true)
               if (entry['root'] case final String root) root,
         };
+        final tentative = roots.isEmpty;
+        if (tentative && _evidence[i]?.root != null) roots.add(_evidence[i]!.root!);
         for (final root in roots) {
           final result = await runCommand(_shelf, 'define', {
             'word': root,
@@ -129,7 +142,13 @@ class _WordDetailsState extends State<_WordDetails> {
           if (!mounted) return found;
           found.addAll([
             for (final entry in (result['entries'] as List).cast<Json>())
-              if (entry['headword'] == root) {...entry, 'tokenPart': i, 'rootArticle': true},
+              if (entry['headword'] == root)
+                {
+                  ...entry,
+                  'tokenPart': i,
+                  'rootArticle': true,
+                  if (tentative) 'possibleMatch': true,
+                },
           ]);
         }
       }
@@ -144,9 +163,10 @@ class _WordDetailsState extends State<_WordDetails> {
     final word =
         entry?.laneHeadword ??
         (morph == null ? part['lemma'] : null) ??
+        _evidence.firstOrNull?.lemma ??
         morph?.stem ??
         part['text']!;
-    final root = entry?.root ?? morph?.root;
+    final root = entry?.root ?? _evidence.firstOrNull?.root ?? morph?.root;
     return [
       _dictionaryLink(
         "Lane’s Arabic–English Lexicon",
@@ -436,6 +456,7 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 
   bool _classical = true;
+  bool _contextual = false;
 
   // The pane rebuilds when definitions arrive or a display setting changes.
   // Cache only this selection and keep the original classical ordering intact.
@@ -466,13 +487,20 @@ class _WordDetailsState extends State<_WordDetails> {
     final chosen = AddedMarks.of(_pack, token)?.chosen == true
         ? shownWholeWord(_pack, token)
         : null;
+    final source = _pack.layer('text')!.value(token);
+    final contextual = candidates.indexWhere(
+      (c) =>
+          c['ca'] == true && c['diac'] is String && sameArabicLetters(source, c['diac'] as String),
+    );
+    final useContext = _contextual && contextual >= 0 && chosen == null;
+    if (useContext) candidates.insert(0, candidates.removeAt(contextual));
     final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
     if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
-    final source = _pack.layer('text')!.value(token);
-    final first = candidates.first['diac'];
-    final preview = first is String && first != source && sameArabicLetters(source, first)
-        ? first
-        : null;
+    final preview = candidates
+        .map((c) => c['diac'])
+        .whereType<String>()
+        .where((form) => form != source && sameArabicLetters(source, form))
+        .firstOrNull;
     const previewCount = 6;
     Widget reading(Map<String, dynamic> candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
@@ -499,7 +527,7 @@ class _WordDetailsState extends State<_WordDetails> {
           [
             candidate['diac'],
             candidate['lex'],
-            candidate['root'],
+            if (camelRoot(candidate['root']) != null) candidate['root'],
           ].whereType<String>().where((value) => value.isNotEmpty).toSet().join('  ·  '),
           textDirection: TextDirection.rtl,
           style: style,
@@ -536,17 +564,27 @@ class _WordDetailsState extends State<_WordDetails> {
                     Text(latin, textDirection: TextDirection.ltr),
               ],
             ),
-          Text(
-            tr(
-              canRank && _classical
-                  ? 'Classical spelling and case cues with modern context scores'
-                  : 'Ranked in context by a model trained on modern Arabic',
+          if (useContext)
+            Text(tr('CAMeLBERT-CA suggestion (experimental)'))
+          else
+            Text(
+              tr(
+                canRank && _classical
+                    ? 'Classical spelling and case cues with modern context scores'
+                    : 'Ranked in context by a model trained on modern Arabic',
+              ),
             ),
-          ),
         ],
       ),
       children: [
-        if (canRank)
+        if (contextual >= 0 && chosen == null)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('CAMeLBERT-CA suggestion (experimental)')),
+            value: _contextual,
+            onChanged: (value) => setState(() => _contextual = value),
+          ),
+        if (canRank && !useContext)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(tr('Classical Arabic')),
@@ -578,6 +616,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final theme = Theme.of(context);
     final info = _pack.info;
     final entry = _lexemes[index], arabicMorph = _morphs[index];
+    final possibleRoot = _evidence[index]?.root ?? arabicMorph?.root;
     final guessed = _guessed(part);
     final byForm = _arabic && (guessed || part['lemma'] == null);
     final code = byForm ? null : part['morph'];
@@ -622,7 +661,13 @@ class _WordDetailsState extends State<_WordDetails> {
           ),
           if (_arabic) ...[
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
-              arabic(headword),
+              arabic(headword)
+            else if (_evidence[index]?.lemma case final lemma?)
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [Text(tr('Possible lemma (CAMeL Morph)')), arabic(lemma)],
+              ),
             if (entry != null) ...[
               Text(tr(entry.gloss), style: theme.textTheme.bodyLarge),
               Wrap(
@@ -723,21 +768,21 @@ class _WordDetailsState extends State<_WordDetails> {
                   ...arabicMorph.enclitics,
                 ].join(' + '),
               ),
-            if (entry == null && arabicMorph.root.length >= 3)
+            if (entry == null && possibleRoot != null && possibleRoot.length >= 3)
               Wrap(
                 spacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                children: [Text(tr('Possible root')), arabic(arabicMorph.root.split('').join(' '))],
+                children: [Text(tr('Possible root')), arabic(possibleRoot.split('').join(' '))],
               ),
           ],
-          if (entry?.root ?? arabicMorph?.root case final root?
+          if (entry?.root ?? possibleRoot case final root?
               when root.length >= 3 && _shelf.has('arabic-verb-tables'))
             TextButton.icon(
               icon: const Icon(Icons.menu_book_outlined, size: 20),
               label: Text(tr('Look up verb patterns for {0}', [root])),
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
+              onPressed: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
           ?_camelCandidates(context, token, part['camelCandidates']),
           _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),

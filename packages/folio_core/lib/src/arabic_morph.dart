@@ -7,6 +7,8 @@
 /// strips verbal/nominal template affixes to estimate the consonantal root.
 library;
 
+import 'marks_layer.dart';
+
 /// Result of lightweight rule-based Arabic morphological analysis.
 class ArabicMorph {
   const ArabicMorph({
@@ -490,4 +492,31 @@ String _extractRoot(String stem) {
   }
   final result = stripped.toString();
   return result.length >= 3 ? result.substring(0, result.length > 4 ? 3 : result.length) : s;
+}
+
+final _radicals = RegExp(r'^(?:[ء-غف-ي]{3,4}|[ء-غف-ي](?:\.[ء-غف-ي]){2,3})$');
+final _headword = RegExp(r'^[ء-غف-ي]+$');
+
+/// CAMeL Morph also emits placeholders such as NTWS for unknown roots.
+String? camelRoot(Object? raw) =>
+    raw is String && _radicals.hasMatch(raw) ? raw.replaceAll('.', '') : null;
+
+/// Conservative dictionary fallbacks. An analyzer ranking by itself is not
+/// evidence for a particular lemma or root. Require agreement independently
+/// for each field across every reading preserving the source spelling.
+({String? lemma, String? root}) arabicCandidateEvidence(
+  String surface,
+  Iterable<Map<String, dynamic>> candidates,
+) {
+  final roots = <String?>{}, lemmas = <String?>{};
+  for (final candidate in candidates) {
+    final form = candidate['diac'];
+    if (form is! String || !sameArabicLetters(surface, form)) continue;
+    roots.add(camelRoot(candidate['root']));
+    final lex = candidate['lex'];
+    final bare = lex is String ? lex.replaceAll(_diacritics, '') : '';
+    lemmas.add(_headword.hasMatch(bare) ? bare : null);
+    if (roots.length > 1 && lemmas.length > 1) break;
+  }
+  return (lemma: lemmas.singleOrNull, root: roots.singleOrNull);
 }
