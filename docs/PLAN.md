@@ -35,11 +35,8 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Who speaks in a catena.** The 30 *catenae* on the New Testament name each Father within the text, before his words
-  (`Ὠριγένους.`), hundreds of times in one. One place for each author, as in the collections of fragments, does not fit:
-  mark the names as speakers, so that the search can be limited to one Father and the reader says whose words these are.
-- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have in passing, and the
-  authors in the *Anthologia Graeca*.
+- **Whose words these are**, elsewhere: the layer `speaker` is there for the catenae and the Anthology. Plays have the persons
+  before their lines, Plato's dialogues their speakers, and Athenaeus and Stobaeus the authors whom they quote.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 

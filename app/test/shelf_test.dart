@@ -97,6 +97,7 @@ void main() {
       '"in~ principio~" -caelum~ NEAR/5 λόγος~',
     );
     expect(withOtherSpellings('lemma:λόγος caelum~ a* ..2'), isNull);
+    expect(withOtherSpellings('gloss:"to kill" θεος'), 'gloss:"to kill" θεος~');
   });
   test('words are linked in an isolate', () async {
     final texts = [
