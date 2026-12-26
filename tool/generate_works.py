@@ -767,6 +767,12 @@ def patrologia_graeca_migne():
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+        if (greek := id + '.grc') in CORRECTED:
+            yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
+                      edition, place, licence,
+                      'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
+                      'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
+                      'https://doi.org/10.5281/zenodo.23999544)')
 
 
 # Volumes of the Patrologia Graeca that belong to one author, whom their titles do not name.
