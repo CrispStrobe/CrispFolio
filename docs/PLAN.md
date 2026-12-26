@@ -67,9 +67,6 @@ Branch `claude/inspiring-keller-2jkkp9`:
    volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
    of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
    Taken next, in this order:
-   - **LAT-2 · Words cut in two**: join words that a line cut without a hyphen (`reperíun tur`) when misread
-     words are corrected, and offer to write out abbreviations (`writeOutAbbreviations`) in the app beside
-     “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound

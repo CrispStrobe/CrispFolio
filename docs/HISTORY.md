@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
+  cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
+  proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
+  if there are Latin texts to learn from. The packs offered for download were made before the joining.
 - **DID-05**. Preserve the exact position of a manual Greek or Latin
   pause through JSON and pack updates. The reader now distinguishes
   the two possible breaks within a dactyl in its quantity display.

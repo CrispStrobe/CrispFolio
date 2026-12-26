@@ -416,6 +416,36 @@ String _spelled(String word, String printed) {
   return first == first.toLowerCase() ? made : made[0].toUpperCase() + made.substring(1);
 }
 
+/// Whether [pack] is an old Latin print with abbreviations that [writeOutAbbreviations] has
+/// not written out. Some strokes are in many texts, over foreign names above all.
+bool hasAbbreviations(Pack pack) {
+  if (pack.info.language.split('-').first != 'la') return false;
+  if (pack.info.notes.contains(abbreviationNote)) return false;
+  final text = pack.layer('text')!;
+  final step = math.max(1, pack.tokenCount ~/ 20000);
+  var words = 0, strokes = 0;
+  for (var t = 0; t < pack.tokenCount; t += step) {
+    words++;
+    if (_stroke.hasMatch(compose(text.value(t)))) strokes++;
+  }
+  // Where nearly every other word has one, they are the long vowels of a schoolbook.
+  return strokes * 50 > words && strokes * 5 < words * 2;
+}
+
+/// A vowel or `q` with a tilde, a line or what a program takes for one.
+final _stroke = RegExp('[aeiouqAEIOUQ][\u0303\u0304\u0305]|[ãẽĩõũāēīōūűőå]', caseSensitive: false);
+
+/// How many words [writeOutAbbreviations] has written out in [pack].
+int wordsWrittenOut(Pack pack) {
+  final text = pack.layer('text')!, edition = pack.layer(editionLayer);
+  if (edition == null) return 0;
+  var words = 0;
+  for (var t = 0; t < pack.tokenCount; t++) {
+    if (_hasSign(text.value(t)) && edition.value(t) != text.value(t)) words++;
+  }
+  return words;
+}
+
 /// Stands in the notes of a text whose abbreviations [writeOutAbbreviations] has written out.
 const abbreviationNote =
     'A program wrote out the abbreviations of the print by other Latin texts. What is printed '
