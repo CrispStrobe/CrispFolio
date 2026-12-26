@@ -67,8 +67,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
-   Taken by `claude/sweet-newton-v8q165`: offer the packs of the 62 volumes that `clement315` does not
-   have. Then the Greek of the other 59, which needs a program that reads Greek and the pictures of the pages.
+   Taken by `claude/sweet-newton-v8q165`: places as they are cited, `PL 199, 823 B` and `fol. 12rb`: the letters
+   A to D beside the columns of Migne, the sides of the leaves in the Cusanus of 1514 and in the
+   scholastic texts of SCTA. Then the Greek of 59 volumes of the Patrologia Graeca, which needs a program that reads
+   Greek and the pictures of the pages.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are

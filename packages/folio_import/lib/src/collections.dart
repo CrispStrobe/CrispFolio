@@ -323,7 +323,8 @@ const _latinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
 
 /// The legible columns of the volumes of the Patrologia Graeca that `clement315` does not have.
-const _graecaPacks = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/COMMIT/packs';
+const _graecaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/43678d3e2b16089668aef92bcb26f4020948960c/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
