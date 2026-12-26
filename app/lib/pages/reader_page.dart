@@ -48,6 +48,7 @@ import 'translate_page.dart';
 part 'reader/body.dart';
 part 'reader/menu.dart';
 part 'reader/missing.dart';
+part 'reader/next_book.dart';
 part 'reader/row.dart';
 part 'reader/view_bar.dart';
 

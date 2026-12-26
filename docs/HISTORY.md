@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Preserve the exact position of a manual Greek or Latin
+  pause through JSON and pack updates. The reader now distinguishes
+  the two possible breaks within a dactyl in its quantity display.
+
 - **Abbreviations of old Latin prints** (LAT-2, the program): `folio expand <text> --from=all` writes out
   `cōtractū` as `contractum` by what other Latin texts have between the same words, beside what is
   printed. Of the words with a sign in the Cusanus of 1514 that can be compared with the proofread text, 92 to
@@ -48,6 +52,9 @@ Completed plan items and lanes, newest first.
   - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
+    Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
+    Another book is not offered as a translation, and the end of one leads to the next.
   - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
   - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
@@ -129,11 +136,16 @@ Completed plan items and lanes, newest first.
   are now compiled in groups (`tool/browser_tests.py`), tests use all processors, and the two workers of the web app compile side by side. When a pull request is
   merged and `main` has not moved since its check, `main` has exactly the files that were checked, so
   only a web build that is still missing is made (`tool/ci_checked.py`).
-- **24 more Latin works after Migne**, 870,000 words: nine of Rufinus of Aquileia, six each of
-  Remigius of Auxerre and Odo of Cluny, three of Remigius of Lyon. Commentaries that print `Vers. 3.`
+- **34 more Latin works after Migne**, 1.8 million words: ten of Haymo, nine of Rufinus of Aquileia, six
+  each of Remigius of Auxerre and Odo of Cluny, three of Remigius of Lyon. Commentaries that print `Vers. 3.`
   at the beginning of a line are cited by chapter and verse of the Bible (`^@` in the division).
 - **Fixed**: where Migne prints the number of a chapter twice and then goes on with the right one,
   the second is the next chapter. Rabanus' *De universo* has a chapter 8.3 now.
+- **Fixed**: chapter 5 of all 15 books of Augustine's *De Trinitate*, and of 19 other works, among them
+  Bede on Acts, Mark and Luke and Florus on Paul. Our source has lost those headings, so that the
+  chapter was the end of chapter 4. [How they are found](SOURCES.md).
+- **Fixed**: chapters of Augustine that begin within a numbered paragraph have its number too: *lib.
+  arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
 

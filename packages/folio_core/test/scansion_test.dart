@@ -129,6 +129,29 @@ void main() {
       expect(scanLatinHexameter('regĭna').syllables[1].quantity, SyllableQuantity.short);
     });
 
+    test('manual breaks count active syllables and reject ambiguous marks', () {
+      HexameterLineScan read(String third) => parseManualHexameter(
+        ref: '1',
+        sourceText: 'verse',
+        annotation: '-uu|-uu|$third|--|-uu|-x',
+      );
+      for (final bad in ['//-uu', '-uu‖', '-//u‖u', '‿//-uu', '-uu//‿']) {
+        expect(read(bad).resolved, isFalse, reason: bad);
+      }
+      final early = read('-‿//uu'), late = read('-u‖u');
+      expect(early.caesuraOffset, 1);
+      expect(late.caesuraOffset, 2);
+      expect(early.formattedPattern, late.formattedPattern);
+      expect(early.patternWithCaesura, contains('— ‖ ◡◡'));
+      expect(late.patternWithCaesura, contains('—◡ ‖ ◡'));
+      final old = HexameterLineScan.fromJson(late.toJson()..remove('caesuraOffset'));
+      expect(old.caesuraFoot, 3);
+      expect(old.patternWithCaesura, old.formattedPattern);
+      final corrupt = HexameterLineScan.fromJson(late.toJson()..['caesuraOffset'] = 999);
+      expect(corrupt.caesuraOffset, isNull);
+      expect(corrupt.patternWithCaesura, late.formattedPattern);
+    });
+
     test('manual annotations without a caesura never acquire one', () {
       final line = parseManualHexameter(
         ref: '1',
@@ -324,6 +347,8 @@ void main() {
       expect(loaded!.resolved, isTrue);
       expect(loaded.firstFourScheme, 'DDSS');
       expect(loaded.caesuraFoot, 3);
+      expect(loaded.caesuraOffset, 1);
+      expect(loaded.patternWithCaesura, scan.patternWithCaesura);
 
       final second = scanLatinHexameter(original.passageText(1), ref: '1.2');
       final edited = Pack.open(attachScansionLayer(withLayer, [second]));

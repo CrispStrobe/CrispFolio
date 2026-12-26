@@ -40,6 +40,22 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the books of a work stand below it in order', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Lingua Latina');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'De lingua Latina').first);
+    await tester.pumpAndSettle();
+    double top(String title) => tester.getTopLeft(find.text(title, skipOffstage: false)).dy;
+    expect(top('Lingua Latina V'), lessThan(top('Lingua Latina VI')));
+    expect(top('Lingua Latina VIII'), lessThan(top('Lingua Latina VIIII')));
+    expect(top('Lingua Latina VIIII'), lessThan(top('Lingua Latina X')));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('author search leads to a work with its languages, sources and variants', (
     tester,
   ) async {

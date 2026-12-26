@@ -69,7 +69,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
 | `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
-| `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
+| `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
 | `dfhg` | Digital Fragmenta Historicorum Graecorum | 972 | CC BY-SA 4.0 | Greek with Müller's notes, and his Latin translation as texts of their own |
 | `lacus-curtius` | LacusCurtius, through the Classical Language Toolkit | 126 | Public domain | Only pages that the site marks as in the public domain |
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
@@ -233,7 +233,7 @@ and verse), a *Liber de fide* and the *Verba seniorum*. Left out: the *Confessio
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
-Reims, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+Reims, 10 each of Paschasius Radbertus and Haymo, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
 Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
@@ -246,8 +246,19 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
-and the abridged life of Gerald which Mabillon added after Odo's.
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Haymo's *Homiliae* (seven pages that overlap, without the homilies 125–134), Odo's *Opuscula de musica* (tables and several treatises mixed)
+and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
+Halberstadt are now mostly given to Haimo of Auxerre.
+
+**Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
+some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back
+before the words it stood before. The places are known from the first verse of the chapter in commentaries on the Bible,
+from Migne's summaries, and for *De Trinitate* from the critical text in The Latin Library, which has `[V 8]`. Not
+restored, for want of a second text: *De perfectione iustitiae hominis* 5, Hincmar's *De divortio* (5th question),
+Prudentius' *Annales* 5 and single chapters in letters and sermons of Leo and in Haymo's *Epitome*.
+
+Where a chapter of Augustine begins within a numbered paragraph, both have its number, as he is cited: *trin.* 5.4.6 and
+5.5.6, *lib. arb.* 2.19.50.
 
 ### Catalog and unvocalized texts
 

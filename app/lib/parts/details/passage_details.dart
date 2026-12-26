@@ -675,7 +675,7 @@ class _VerseMetreState extends State<VerseMetre> {
                   ? tr('Manual scansion')
                   : tr('Suggested scansion'),
             ),
-            SelectableText(scan.formattedPattern, textDirection: TextDirection.ltr),
+            SelectableText(scan.patternWithCaesura, textDirection: TextDirection.ltr),
             if (scan.caesuraFoot case final foot?) Text(tr('Caesura in foot {0}', [foot])),
             if (cuts.isNotEmpty)
               SelectableText(scan.showCaesura(cuts.first), textDirection: TextDirection.ltr),

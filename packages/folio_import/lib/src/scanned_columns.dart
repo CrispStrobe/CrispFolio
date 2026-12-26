@@ -17,13 +17,14 @@ import 'tokenise.dart';
 /// they count up by two from page to page, which tells what was printed.
 ///
 /// [volumes] are those that the scan has. Each counts from 1, so where the numbers
-/// begin again, the next one begins. A part that is none, as a preface with numbers
-/// of its own, is much shorter and has no marks.
+/// begin again, the next one begins. A shorter part that is none of them, as a preface
+/// with numbers of its own, has no marks.
 ImportResult importColumns(String xml, PackInfo info, {required List<String> volumes}) {
   final result = ImportResult(PackBuilder(info));
   final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
-  final numbers = columnNumbers([for (final p in pages) p.numbers]);
-  final volume = _volumes(numbers, volumes);
+  final places = _places([for (final p in pages) p.numbers], volumes.length);
+  final numbers = [for (final p in places) p?.number];
+  final volume = [for (final p in places) p == null ? null : volumes[p.volume]];
 
   // Paragraphs run on over columns and pages.
   final paragraphs = <({StringBuffer text, List<({int at, String n})> marks})>[];
@@ -102,33 +103,6 @@ ImportResult importColumns(String xml, PackInfo info, {required List<String> vol
   return result;
 }
 
-/// Which of [volumes] each page belongs to, by its [numbers].
-List<String?> _volumes(List<int?> numbers, List<String> volumes) {
-  final parts = <({int from, int to, int count})>[];
-  int? last;
-  for (final (i, n) in numbers.indexed) {
-    if (n == null) continue;
-    // A page may be scanned twice, which is no beginning.
-    final begins = last == null || n < last - 100;
-    if (begins) {
-      parts.add((from: i, to: i + 1, count: 1));
-    } else {
-      final part = parts.removeLast();
-      parts.add((from: part.from, to: i + 1, count: part.count + 1));
-    }
-    last = n;
-  }
-  final longest = ([...parts]..sort((a, b) => b.count - a.count)).take(volumes.length).toList()
-    ..sort((a, b) => a.from - b.from);
-  final out = List<String?>.filled(numbers.length, null);
-  for (final (v, p) in longest.indexed) {
-    for (var i = p.from; i < p.to; i++) {
-      if (numbers[i] != null) out[i] = volumes[v];
-    }
-  }
-  return out;
-}
-
 final _sign = RegExp('\u0001([^\u0002]*)\u0002|[^\u0001]+');
 
 /// A mark goes before the first whole word of its column: after a broken one's second part.
@@ -157,7 +131,15 @@ String _marked(String text, List<({int at, String n})> marks) {
 ///
 /// Two columns to a page, the numbers go up by two. Where a book leaves out
 /// numbers or has a page without them, they go on from another one.
-List<int?> columnNumbers(List<List<int>> read) {
+///
+/// In a scan of several [volumes] they begin again in each, and nowhere else.
+List<int?> columnNumbers(List<List<int>> read, {int volumes = 1}) => [
+  for (final p in _places(read, volumes)) p?.number,
+];
+
+/// The number of the left column of each page as [columnNumbers] has it, and in the how many
+/// of the [volumes] it is.
+List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
   // What the number of a page is ahead of twice its place in the book.
   Iterable<int> ahead(int page) => {for (final n in read[page]) (n.isOdd ? n : n - 1) - 2 * page};
   final votes = <int, int>{};
@@ -166,50 +148,80 @@ List<int?> columnNumbers(List<List<int>> read) {
       votes[a] = (votes[a] ?? 0) + 1;
     }
   }
-  final states = [
+  final starts = [
     for (final MapEntry(:key, :value) in votes.entries)
       if (value >= 3) key,
-  ];
-  if (states.isEmpty) return List.filled(read.length, null);
+  ]..sort();
+  final out = List<({int number, int volume})?>.filled(read.length, null);
+  if (starts.isEmpty) return out;
 
-  // The way through the book with the most numbers that fit and the fewest changes.
+  // The way through the book with the most numbers that fit and the fewest changes. Each
+  // state is one of the starts in one of the volumes.
   const change = 4.0;
-  var score = List.filled(states.length, 0.0);
+  final count = starts.length;
+  var score = [for (var s = 0; s < count * volumes; s++) s < count ? 0.0 : double.negativeInfinity];
   final before = <List<int>>[];
   for (var i = 0; i < read.length; i++) {
     final here = ahead(i).toSet();
-    var best = 0;
-    for (var s = 1; s < states.length; s++) {
-      if (score[s] > score[best]) best = s;
-    }
-    final next = List.filled(states.length, 0.0), from = List.filled(states.length, 0);
-    for (var s = 0; s < states.length; s++) {
-      final stay = score[s] >= score[best] - change;
-      from[s] = stay ? s : best;
-      next[s] = (stay ? score[s] : score[best] - change) + (here.contains(states[s]) ? 1 : 0);
+    final next = List.filled(score.length, 0.0), from = List.filled(score.length, 0);
+    for (var v = 0; v < volumes; v++) {
+      final first = v * count;
+      // The best one from which the numbers go on. A page may be scanned twice, so that they
+      // go back a little.
+      var on = first, behind = 0;
+      // The best one of the volume before from which they begin again.
+      int? again;
+      if (v > 0) {
+        for (var s = first - count; s < first; s++) {
+          if (again == null || score[s] > score[again]) again = s;
+        }
+      }
+      for (var s = 0; s < count; s++) {
+        while (behind < count && starts[behind] <= starts[s] + 100) {
+          if (score[first + behind] > score[on]) on = first + behind;
+          behind++;
+        }
+        final state = first + s;
+        var (best, by) = (score[state], state);
+        for (final other in [on, ?again]) {
+          if (score[other] - change > best) (best, by) = (score[other] - change, other);
+        }
+        from[state] = by;
+        next[state] = best + (here.contains(starts[s]) ? 1 : 0);
+      }
     }
     score = next;
     before.add(from);
   }
   var state = 0;
-  for (var s = 1; s < states.length; s++) {
+  for (var s = 1; s < score.length; s++) {
     if (score[s] > score[state]) state = s;
   }
-  final out = List<int?>.filled(read.length, null);
   for (var i = read.length - 1; i >= 0; i--) {
-    final first = states[state] + 2 * i;
-    out[i] = first > 0 ? first : null;
+    final number = starts[state % count] + 2 * i;
+    out[i] = number > 0 ? (number: number, volume: state ~/ count) : null;
     state = before[i][state];
   }
   // Title pages and plates before the first and after the last number that fits have none.
-  bool fits(int i) => out[i] != null && ahead(i).contains(out[i]! - 2 * i);
-  for (var i = 0; i < out.length && !fits(i); i++) {
-    out[i] = null;
-  }
-  for (var i = out.length - 1; i >= 0 && !fits(i); i--) {
-    out[i] = null;
+  bool fits(int i) => ahead(i).contains(out[i]!.number - 2 * i);
+  for (var v = 0; v < volumes; v++) {
+    final pages = [
+      for (var i = 0; i < out.length; i++)
+        if (out[i]?.volume == v) i,
+    ];
+    for (final way in [pages, pages.reversed]) {
+      for (final i in way.takeWhile((i) => out[i] != null && !fits(i)).toList()) {
+        out[i] = null;
+      }
+    }
   }
   return out;
+}
+
+/// The number that a word in the head of a page is. A 5 of old type is often read as `$`.
+int? _numeral(String word) {
+  final digits = RegExp(r'^[^\w$£]*([\d$£]{1,4})[^\w$£]*$').firstMatch(word)?[1];
+  return digits == null ? null : int.tryParse(digits.replaceAll(RegExp(r'[$£]'), '5'));
 }
 
 final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}', unicode: true);
@@ -477,10 +489,7 @@ class _Page {
       final letters = row.map((w) => w.text).join().replaceAll(_noLetter, '');
       if (row.length < 2 && letters.length < 4) continue;
       final capitals = letters.replaceAll(_noCapital, '').length;
-      final digits = [
-        for (final w in row)
-          if (RegExp(r'^\W*(\d{1,4})\W*$').firstMatch(w.text) case final m?) int.parse(m[1]!),
-      ];
+      final digits = [for (final w in row) ?_numeral(w.text)];
       final isHead = letters.isEmpty ? digits.isNotEmpty : capitals > letters.length * .6;
       if (!isHead) return 0;
       numbers.addAll(digits);

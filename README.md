@@ -356,7 +356,8 @@ reading order. A match suggests a passage to check and does not establish borrow
   precedence. Otherwise the reader tries a local suggestion without saving it.
   For mixed passages, turn on **Stricter prose filter** to suppress weaker
   suggestions. Leave it off for known verse. The panel shows quantities,
-  any recorded caesura and elisions. Automatic scans mark a suggested
+  any recorded caesura and elisions. New manual readings preserve the exact
+  break inside the foot in the quantity pattern. Automatic scans mark a suggested
   break with ‖. Expand **Other possible breaks** to compare alternatives
   without changing the saved reading. A possible pattern
   cannot establish that the text is verse.

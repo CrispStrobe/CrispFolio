@@ -50,14 +50,17 @@ void main() {
           final found = [
             for (final w in group.works)
               for (final t in w.variants)
-                if (plainName(_bare(t.title)) == plainName(other)) (w, t),
+                if (plainName(_bare(t.title)) == plainName(other) ||
+                    w.partOf(t.id) != null &&
+                        plainName(workPartOf(_bare(t.title))!.whole) == plainName(other))
+                  (w, t),
           ];
           if (found.isEmpty) problems.add('$author: nobody has "$other"');
           for (final (w, t) in found) {
             if (w.variants.length < 2) problems.add('$author: "$other" (${t.id}) stays alone');
           }
         }
-        if (work.isEmpty && title != 'De Imitatione Christi') {
+        if (work.isEmpty && !const {'De Imitatione Christi', 'Periochae'}.contains(title)) {
           problems.add('$author: no work is called "$title"');
         }
       }

@@ -199,7 +199,8 @@ for passages like one in such a text, no model is needed then; for words of one'
   may lean. Lines that run across it, headings and notes, divide the page into zones, and each column of a zone is read by
   itself. Heads of pages, the letters A to D and slivers of the next page are left out. Notes below the text wait
   for the end of the paragraph. The numbers of the columns, a third of them misread, go up by two from page to
-  page; the way through the book on which the most of them fit gives them all. They become marks like those
+  page; the way through the book on which the most of them fit gives them all. They begin again only where the
+  next of the volumes that the scan has begins (42 and 43, 75 and 76); `$01` is 501. They become marks like those
   of the typed editions, so that “PL 122, 441” opens there. Words of the typed edition that are found in the
   scan in the right order, before (read across the page) and after, both before misread words are corrected
   (Migne 25 has 73.9 % after that, where it had 58.8 %):

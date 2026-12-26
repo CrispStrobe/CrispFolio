@@ -95,7 +95,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Imperio Cn. Pompei Ad Quirites': ['De Imperio Cn. Pompei'],
     'De Republica': ['de Re Publica'],
     'Divinatio in Q. Caecilium': ['In Caecilium Oratio'],
-    'In C. Verrem': ['In Verrem I', 'In Verrem II'],
+    'In C. Verrem': ['In Verrem'],
     'In L. Calpurnium Pisonem': ['In Pisonem'],
     'Letters to Atticus': ['ad Atticum'],
     'Letters to Brutus': ['ad Brutum'],
@@ -149,6 +149,10 @@ const workTitles = <String, Map<String, List<String>>>{
   'Eugippius': {
     'Vita Sancti Severini': ['Life of Saint Severinus'],
   },
+  'Eusebius of Caesarea': {
+    'Historia Ecclesiastica': ['Ecclesiastical History'],
+    'Vita Constantini': ['De vita Constantini'],
+  },
   'Eutropius': {
     'Breviarium historiae romanae': ['Eutropius'],
   },
@@ -171,8 +175,12 @@ const workTitles = <String, Map<String, List<String>>>{
   'Juvenal': {
     'Saturae': ['Satires'],
   },
+  'Lactantius': {
+    'Divinarum Institutionum': ['Divinarum Institutionum Liber I'],
+  },
   'Livy': {
     'Ab urbe condita': ['Liv'],
+    'Periochae': ['Periocha'],
   },
   'Lucan': {
     'Civil War': ['Lucan'],
@@ -215,6 +223,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Petronius': {
     'Satyricon': ['Satiricon'],
+  },
+  'Pliny, the Elder': {
+    'Naturalis Historia': ['Natural History', 'Natural History, Preface'],
   },
   'Plutarch': {
     'Agis and Cleomenes': ['Agis et Cleomenes'],
@@ -300,6 +311,7 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Varro': {
+    'De lingua Latina': ['Lingua Latina', 'Lingua Latina, Fragmenta'],
     'Res rusticae': ['de Re Rustica', 'De Agri Cultura'],
   },
   'Virgil': {

@@ -341,6 +341,7 @@ const french = {
   'Prepare': 'Préparer',
   'Go on': 'Poursuivre',
   'Prepare {0}': 'Préparer {0}',
+  'Next: {0}': 'Suite : {0}',
   'Go on with {0}': 'Poursuivre {0}',
   'Search in all your texts': 'Rechercher dans tous vos textes',
   'Nothing in {0}': 'Rien dans {0}',

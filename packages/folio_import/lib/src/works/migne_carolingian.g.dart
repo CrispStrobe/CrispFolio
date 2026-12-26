@@ -21,10 +21,10 @@ migne-carolingian.alcuinus-de-virtutibus-et-vitiis	la	70	Alcuinus	De virtutibus 
 migne-carolingian.alcuinus-disputatio-puerorum	la	128	Alcuinus	Disputatio puerorum (auctor dubius)	Migne, Patrologia Latina 101	CAPUT,¶,~Frob.;228172
 migne-carolingian.alcuinus-enchiridion-in-psalmos	la	194	Alcuinus	Enchiridion in Psalmos	Migne, Patrologia Latina 100	^PSALMUS,¶,~Frob.;228130
 migne-carolingian.alcuinus-epistulae	la	891	Alcuinus	Epistulae	Migne, Patrologia Latina 100	EPISTOLA,¶,~Frob.;256238
-migne-carolingian.alcuinus-in-apocalypsin	la	206	Alcuinus	Commentaria in Apocalypsin	Migne, Patrologia Latina 100	LIBER,CAPUT,¶;263920
-migne-carolingian.alcuinus-in-cantica	la	69	Alcuinus	Compendium in Cantica canticorum	Migne, Patrologia Latina 100	CAPUT,¶,~Frob.;264051
-migne-carolingian.alcuinus-in-ecclesiasten	la	163	Alcuinus	Commentaria super Ecclesiasten	Migne, Patrologia Latina 100	CAPUT,¶,~Frob.;263956
-migne-carolingian.alcuinus-in-epistulas-pauli	la	227	Alcuinus	Tractatus super III Pauli epistulas	Migne, Patrologia Latina 100	*,CAPUT,¶,~Frob.;263912
+migne-carolingian.alcuinus-in-apocalypsin	la	206	Alcuinus	Commentaria in Apocalypsin	Migne, Patrologia Latina 100	LIBER,CAPUT,¶,+CAPUT V:VERS. 1.-- Et vidi in dextera sedentis;263920
+migne-carolingian.alcuinus-in-cantica	la	69	Alcuinus	Compendium in Cantica canticorum	Migne, Patrologia Latina 100	CAPUT,¶,~Frob.,+CAPUT V:VERS. 1.-- Veni in hortum meum;264051
+migne-carolingian.alcuinus-in-ecclesiasten	la	163	Alcuinus	Commentaria super Ecclesiasten	Migne, Patrologia Latina 100	CAPUT,¶,~Frob.,+CAPUT V:VERS. 1 2 Ne temere quid loquaris;263956
+migne-carolingian.alcuinus-in-epistulas-pauli	la	227	Alcuinus	Tractatus super III Pauli epistulas	Migne, Patrologia Latina 100	*,CAPUT,¶,~Frob.,+CAPUT V:VERS. 1.-- Omnis namque pontifex;263912
 migne-carolingian.alcuinus-in-genesin	la	150	Alcuinus	Interrogationes et responsiones in Genesin	Migne, Patrologia Latina 100	¶,~Frob.;264808
 migne-carolingian.alcuinus-propositiones-ad-acuendos-iuvenes	la	38	Alcuinus	Propositiones ad acuendos iuvenes	Migne, Patrologia Latina 101	%,~Frob.;228173
 migne-carolingian.alcuinus-vita-martini	la	17	Alcuinus	De vita sancti Martini Turonensis	Migne, Patrologia Latina 101	%;228156
@@ -60,7 +60,7 @@ migne-carolingian.rabanus-in-machabaeos	la	380	Rabanus Maurus	Commentaria in lib
 migne-carolingian.rabanus-in-matthaeum	la	1260	Rabanus Maurus	Commentaria in Matthaeum	Migne, Patrologia Latina 107	LIBER,CAPUT,¶;263965
 migne-carolingian.rabanus-in-numeros	la	750	Rabanus Maurus	Enarrationes in librum Numerorum	Migne, Patrologia Latina 108	LIBER,CAPUT,¶;230908
 migne-carolingian.rabanus-in-paralipomena	la	770	Rabanus Maurus	Commentaria in libros II Paralipomenon	Migne, Patrologia Latina 109	LIBER,CAPUT,¶;230914
-migne-carolingian.rabanus-in-proverbia	la	325	Rabanus Maurus	Expositio in Proverbia Salomonis	Migne, Patrologia Latina 111	LIBER,CAPUT,¶;230921
+migne-carolingian.rabanus-in-proverbia	la	325	Rabanus Maurus	Expositio in Proverbia Salomonis	Migne, Patrologia Latina 111	LIBER,CAPUT,¶,+CAPUT V:Fili mi attende ad sapientiam meam;230921
 migne-carolingian.rabanus-in-reges	la	788	Rabanus Maurus	Commentaria in libros IV Regum	Migne, Patrologia Latina 109	LIBRUM,CAPUT,¶;230913
 migne-carolingian.rabanus-in-ruth	la	69	Rabanus Maurus	Commentaria in librum Ruth	Migne, Patrologia Latina 108	CAPUT,¶;230905
 migne-carolingian.rabanus-in-sapientiam	la	268	Rabanus Maurus	Commentaria in librum Sapientiae	Migne, Patrologia Latina 109	LIBER,CAPUT,¶;230917
@@ -87,12 +87,12 @@ migne-carolingian.prudentius-de-praedestinatione	la	1038	Prudentius Trecensis	De
 migne-carolingian.prudentius-de-vita-et-morte-maurae	la	19	Prudentius Trecensis	Sermo de vita et morte gloriosae virginis Maurae	Migne, Patrologia Latina 115	¶;257837
 migne-carolingian.prudentius-florilegium	la	51	Prudentius Trecensis	Florilegium ex sacra Scriptura	Migne, Patrologia Latina 115	¶;210309
 migne-carolingian.florus-adversus-amalarium	la	70	Florus Lugdunensis	Opuscula adversus Amalarium	Migne, Patrologia Latina 119	%,#;206001
-migne-carolingian.florus-adversus-iohannem-scotum	la	418	Florus Lugdunensis	Liber adversus Iohannem Scotum	Migne, Patrologia Latina 119	CAPUT,¶;206023
+migne-carolingian.florus-adversus-iohannem-scotum	la	418	Florus Lugdunensis	Liber adversus Iohannem Scotum	Migne, Patrologia Latina 119	CAPUT,¶,+CAPUT V:Quinto capitulo hujusmodi propositiones;206023
 migne-carolingian.florus-carmina-religiosa	la	50	Florus Lugdunensis	Carmina religiosa	Migne, Patrologia Latina 119	=,/;257053
 migne-carolingian.florus-carmina-varia	la	22	Florus Lugdunensis	Carmina varia	Migne, Patrologia Latina 119	=,/;256939
 migne-carolingian.florus-de-electionibus-episcoporum	la	8	Florus Lugdunensis	Liber de electionibus episcoporum	Migne, Patrologia Latina 119	%;205992
 migne-carolingian.florus-de-expositione-missae	la	169	Florus Lugdunensis	De expositione missae	Migne, Patrologia Latina 119	#;206000
-migne-carolingian.florus-in-epistulas-pauli	la	374	Florus Lugdunensis	Expositio in epistulas beati Pauli	Migne, Patrologia Latina 119	*,CAPUT,¶;264016
+migne-carolingian.florus-in-epistulas-pauli	la	374	Florus Lugdunensis	Expositio in epistulas beati Pauli	Migne, Patrologia Latina 119	*,CAPUT,¶,+CAPUT V:Justificati ergo,+CAPUT V:Omnino auditur usque ad,+CAPUT V:Scimus enim quoniam si terrestris domus nostra,+CAPUT V:State,+CAPUT V:Estote ergo imitatores Dei,+CAPUT V:De temporibus,+CAPUT V:Seniorem,+CAPUT V:Omnis namque pontifex;264016
 migne-carolingian.florus-sermo-de-praedestinatione	la	12	Florus Lugdunensis	Sermo de praedestinatione	Migne, Patrologia Latina 119	¶;206002
 migne-carolingian.hincmarus-ad-episcopos-regni	la	27	Hincmarus Remensis	Ad episcopos regni	Migne, Patrologia Latina 125	CAP\.,¶;228378
 migne-carolingian.hincmarus-ad-ludovicum-balbum	la	16	Hincmarus Remensis	Instructio ad Ludovicum Balbum	Migne, Patrologia Latina 125	CAP\.,¶;228373
@@ -122,7 +122,7 @@ migne-carolingian.gerbertus-epistulae	la	112	Gerbertus Aureliacensis (Silvester 
 migne-carolingian.lupus-collectaneum	la	48	Lupus Ferrariensis	Collectaneum de tribus quaestionibus	Migne, Patrologia Latina 119	¶,~Bal.;206026
 migne-carolingian.lupus-de-tribus-quaestionibus	la	65	Lupus Ferrariensis	Liber de tribus quaestionibus	Migne, Patrologia Latina 119	¶,~Bal.;206025
 migne-carolingian.lupus-epistulae	la	276	Lupus Ferrariensis	Epistulae	Migne, Patrologia Latina 119	EPISTOLA,¶,~Bal.;256302
-migne-carolingian.lupus-vita-maximini	la	24	Lupus Ferrariensis	Vita sancti Maximini	Migne, Patrologia Latina 119	CAPUT,¶,~Bal.;256432
+migne-carolingian.lupus-vita-maximini	la	24	Lupus Ferrariensis	Vita sancti Maximini	Migne, Patrologia Latina 119	CAPUT,¶,~Bal.,+CAPUT V:Quanto autem studio pro conservanda integritate fidei;256432
 migne-carolingian.lupus-vita-wigberti	la	24	Lupus Ferrariensis	Vita sancti Wigberti	Migne, Patrologia Latina 119	CAPIT\.|CAPITULUM,¶,~Bal.;256427
 migne-carolingian.agobardus-ad-bartholomeum	la	15	Agobardus Lugdunensis	Epistula ad Bartholomeum	Migne, Patrologia Latina 104	%;256632
 migne-carolingian.agobardus-adversum-dogma-felicis-urgellensis	la	93	Agobardus Lugdunensis	Liber adversum dogma Felicis Urgellensis	Migne, Patrologia Latina 104	%;228310
@@ -158,4 +158,14 @@ migne-carolingian.odo-moralia-in-iob	la	1176	Odo Cluniacensis	Moralia in Job	Mig
 migne-carolingian.odo-sermones	la	110	Odo Cluniacensis	Sermones	Migne, Patrologia Latina 133	SERMO,¶;228701
 migne-carolingian.odo-de-translatione-martini	la	33	Odo Cluniacensis	De translatione B. Martini (auctor incertus)	Migne, Patrologia Latina 133	%;228703
 migne-carolingian.odo-hymni	la	4	Odo Cluniacensis	Hymni	Migne, Patrologia Latina 133	=,/;253111
+migne-carolingian.haymo-in-isaiam	la	1106	Haymo Halberstatensis	Commentaria in Isaiam	Migne, Patrologia Latina 116	-LIBER,CAPUT,¶,+CAPUT V:Cantabo nunc dilecto meo canticum,+CAPUT L:Haec dicit Dominus Quis est liber repudii;263945
+migne-carolingian.haymo-in-psalmos	la	1478	Haymo Halberstatensis	Commentaria in Psalmos	Migne, Patrologia Latina 116	IN PSALMUM|IN|PSALMUM,¶;263954
+migne-carolingian.haymo-in-cantica	la	51	Haymo Halberstatensis	Commentaria in Cantica (aliquot)	Migne, Patrologia Latina 116	¶;263921
+migne-carolingian.haymo-in-canticum-canticorum	la	189	Haymo Halberstatensis	Commentarium in Cantica canticorum	Migne, Patrologia Latina 117	^CAPUT,¶,+CAPUT V:Veniat dilectus meus in hortum suum;263964
+migne-carolingian.haymo-de-varietate-librorum	la	236	Haymo Halberstatensis	De varietate librorum	Migne, Patrologia Latina 118	LIBER,CAPUT,¶;205963
+migne-carolingian.haymo-in-prophetas-minores	la	838	Haymo Halberstatensis	Enarratio in duodecim prophetas minores	Migne, Patrologia Latina 117	*,CAPUT,¶,+CAPUT V:Audite hoc sacerdotes,+CAPUT V:Audite verbum istud,+CAPUT V:Nunc vastaberis,+CAPUT V:Et conversus sum;205837
+migne-carolingian.haymo-in-apocalypsin	la	846	Haymo Halberstatensis	Expositio in Apocalypsin	Migne, Patrologia Latina 117	LIBER,CAPUT,¶,+CAPUT V:Et vidi in dextera sedentis in throno librum scriptum,!from Expositio in Apocalypsin (Haymo Halberstatensis);264011
+migne-carolingian.haymo-in-epistulas-pauli	la	1693	Haymo Halberstatensis	Expositio in D. Pauli epistolas	Migne, Patrologia Latina 117	*,CAPUT,¶,+CAPUT V:Justificati igitur ex fide,+CAPUT V:Scimus enim quoniam si terrestris domus nostra,+CAPUT V:Dico autem in Christo Spiritu ambulate,+CAPUT V:Estote imitatores Dei sicut filii,+CAPUT V:De temporibus,+CAPUT V:Seniorem ne increpaveris,+CAPUT V:Omnis namque pontifex ex hominibus assumptus;264014
+migne-carolingian.haymo-historiae-sacrae-epitome	la	141	Haymo Halberstatensis	Historiae sacrae epitome	Migne, Patrologia Latina 118	LIBER,CAPUT,¶;205962
+migne-carolingian.haymo-de-corpore-et-sanguine-domini	la	6	Haymo Halberstatensis	De corpore et sanguine Domini	Migne, Patrologia Latina 118	¶;205961
 ''';
