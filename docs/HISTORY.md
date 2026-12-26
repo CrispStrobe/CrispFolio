@@ -59,6 +59,11 @@ Completed plan items and lanes, newest first.
   written: with or without zeros and letter (`strong:3056`), and also as one of several, as in
   `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
   `strong=` still means exactly as written.
+- **Shorter checks**. Runners are shared by all repositories and waited for. The tests for browsers
+  are now compiled as one program (`tool/browser_tests.py`: 20 instead of 71 seconds here), tests use
+  all processors, and the two workers of the web app compile side by side. When a pull request is
+  merged and `main` has not moved since its check, `main` has exactly the files that were checked, so
+  only a web build that is still missing is made (`tool/ci_checked.py`).
 
 ## 2026-12-25
 
