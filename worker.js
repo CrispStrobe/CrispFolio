@@ -13806,7 +13806,7 @@ l=m.length
 if(!(n<l))return A.a(m,n)
 k=m[n];++n
 if(!(n<l))return A.a(m,n)
-f.v_(p.mA(k,m[n]))}if(f.y>g&&o===0)B.a.k(s,p.a)}if(s.length===0&&!c){if(a==="he")j="wlc mishnah"
+f.v_(p.mA(k,m[n]))}if(f.y>g&&o===0)B.a.k(s,p.a)}if(s.length===0&&!c){if(a==="he")j="wlc mishnah sefaria-vocalized.sefer-hachinukh"
 else{h=B.c0.i(0,B.a.gC(a.split("-")))
 j=h==null?B.c0.i(0,A.Wy(a)):h}i=B.a.gS(b)?"":" among "+B.a.bk(b,new A.CW(),i).E(0,", ")
 h=j==null?"":" Try: folio get "+j
@@ -31172,9 +31172,11 @@ b9=q[b9]}if(a6)b7=-1
 else{if(!(a5<b7))return A.a(q,a5)
 b7=q[a5]}i=d1.rE(b3,b4,b8,b9,b7,a8)
 b3=i.c
-if(b3===B.ap||b3===B.T){b4=i.d
-b4=(b4.length===0?0:B.a.gC(b4).b)<d7&&d4.length!==0}else b4=!1
-if(b4){if(!(a3<d4.length))return A.a(d4,a3)
+b4=!1
+if(b3===B.ap||b3===B.T)if(d4.length!==0){b7=i.d
+if(!((b7.length===0?0:B.a.gC(b7).b)<d7)){if(d6){if(!(a3<d4.length))return A.a(d4,a3)
+b4=d4[a3].c
+b4=(b4==null?0:b4)>=0.9}}else b4=!0}if(b4){if(!(a3<d4.length))return A.a(d4,a3)
 c0=d4[a3]}else c0=d2
 if(c0!=null&&n){b4=q.length
 if(!(a3<b4))return A.a(q,a3)
