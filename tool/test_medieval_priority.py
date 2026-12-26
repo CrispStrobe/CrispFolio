@@ -4,10 +4,36 @@ import unittest
 
 from mirror_medieval_priority import check_blb_record, checked_blb, check_hus, materialize, merge, sha, TABLES
 
+from mirror_medieval_priority import editions, checked_tei, NC, NCSA, ZERO
+
+
 class PriorityTests(unittest.TestCase):
+    def test_batch_scope(self):
+        items = list(editions())
+        self.assertEqual([sum(row[3] == grant for row in items) for grant in (NC,NCSA,ZERO)],
+                         [16,33,4])
+        self.assertEqual(len({row[1] for row in items}), len(items))
+        self.assertEqual(sum(row[5] == 'critical-tei' for row in items), 20)
+        self.assertTrue(all(row[4] for row in items if row[3] != ZERO))
+
+    def test_tei_grant_and_pin(self):
+        data = (f'<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><availability>'
+                f'<licence target="{NC}/"/></availability></teiHeader>'
+                '<text><body><p>In principio</p></body></text></TEI>').encode()
+        pin = dict(bytes=len(data), sha256=sha(data))
+        checked_tei(data, NC, pin)
+        with self.assertRaises(ValueError):
+            checked_tei(data.replace(b'principio', b'principia'), NC, pin)
+        with self.assertRaises(ValueError):
+            checked_tei(data, ZERO)
+        with self.assertRaises(ValueError):
+            checked_tei(data.replace(b'</availability>', f'<licence target="{NCSA}"/></availability>'.encode()), NC)
+
     def test_blb_record(self):
         html = b'<a rel="license" href="https://creativecommons.org/publicdomain/mark/1.0/deed.de">PDM</a> urn:nbn:de:bsz:31-311669 Commentarius in primum librum Sententiarum Petri Lombardi Bonaventura <a href="/blbtra/download/ftpack/plain/7621173">OCR</a><a href="/blbtra/download/ftpack/alto/7621173">ALTO</a>'
         check_blb_record(html)
+        check_blb_record(html.replace(b'href="/blbtra/', b'href="https://digital.blb-karlsruhe.de/blbtra/')
+                            .replace(b'primum librum', b'primum\n librum'))
         check_blb_record(html.replace(b"/deed.de", b"/deed.en"))
         check_blb_record(html.replace(b"/deed.de", b"/"))
         for invalid in (

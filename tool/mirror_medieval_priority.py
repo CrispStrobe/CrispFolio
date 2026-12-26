@@ -1,4 +1,4 @@
-"""Incremental, separate BLB historical OCR and optional Hus critical TEI acquisition."""
+"""Publish reviewed medieval editions and separate raw OCR with per-file checks."""
 import argparse
 import hashlib
 from html.parser import HTMLParser
@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import urllib.error
+import urllib.parse
 from xml.etree import ElementTree as ET
 
 from mirror_medieval_texts import REPO, TABLES, fetch, jsonl, load_jsonl, snapshot
@@ -34,7 +35,7 @@ class Record(HTMLParser):
             a = dict(attrs)
             link = a.get("href", "")
             self.links.append(link)
-            if a.get("rel") == "license":
+            if "license" in (a.get("rel") or "").lower().split():
                 self.rights.append(link)
 
     def handle_data(self, data):
@@ -44,18 +45,20 @@ class Record(HTMLParser):
 def check_blb_record(raw):
     page = Record()
     page.feed(raw.decode("utf-8"))
-    text = " ".join(page.words)
-    # BLB localizes the Creative Commons deed link (e.g. deed.de or deed.en).
-    # All accepted URLs identify the same Public Domain Mark, not a licence
-    # with different conditions. Keep the single-rights-link requirement.
-    allowed_rights = {PDM, PDM + "/", PDM + "/deed.de", PDM + "/deed.en"}
-    if (len(page.rights) != 1 or page.rights[0] not in allowed_rights
-            or "urn:nbn:de:bsz:31-311669" not in text
-            or "Commentarius in primum librum Sententiarum Petri Lombardi" not in text
-            or "Bonaventura" not in text
-            or any(f"/blbtra/download/ftpack/{kind}/7621173" not in page.links
-                   for kind in ("plain", "alto"))):
-        raise ValueError("BLB record identity or rights changed")
+    text = " ".join(" ".join(page.words).split())
+    allowed = {PDM, PDM + "/", PDM + "/deed.de", PDM + "/deed.en"}
+    links = {urllib.parse.urljoin("https://"+BLB+"/", link) for link in page.links}
+    checks = {
+        "rights": bool(page.rights) and set(page.rights) <= allowed,
+        "URN": "urn:nbn:de:bsz:31-311669" in text,
+        "title": "Commentarius in primum librum Sententiarum Petri Lombardi" in text,
+        "author": "Bonaventura" in text,
+        **{kind: f"https://{BLB}/blbtra/download/ftpack/{kind}/7621173" in links
+           for kind in ("plain", "alto")},
+    }
+    missing = [k for k,ok in checks.items() if not ok]
+    if missing:
+        raise ValueError(f"BLB record failed {missing}, response bytes={len(raw)}, links={len(links)}")
 
 
 def xml(raw):
@@ -144,28 +147,128 @@ def merge(tables, manifest, rows):
             raise ValueError("manifest collision: " + key)
 
 
-def acquire(output, cached=None, include_hus=False):
+NC = "https://creativecommons.org/licenses/by-nc/4.0"
+NCSA = "https://creativecommons.org/licenses/by-nc-sa/4.0"
+ZERO = "https://creativecommons.org/publicdomain/zero/1.0"
+GRANTS = {NC: "CC-BY-NC-4.0", NCSA: "CC-BY-NC-SA-4.0", ZERO: "CC0-1.0"}
+HELD = (OSError, ValueError, ET.ParseError, urllib.error.URLError)
+
+
+def checked_tei(raw, grant, pin=None):
+    if pin and (len(raw) != pin["bytes"] or sha(raw) != pin["sha256"]):
+        raise ValueError("reviewed TEI changed")
+    root = xml(raw)
+    if root.tag not in (NS+"TEI", NS+"teiCorpus"):
+        raise ValueError("not a TEI edition")
+    headers = root.findall(".//"+NS+"teiHeader")
+    if not headers or not any("".join(b.itertext()).strip() for b in root.iter(NS+"body")):
+        raise ValueError("missing header or text")
+    for h in headers:
+        notice = ET.tostring(h, encoding="unicode")
+        urls = set(re.findall(r'https?://creativecommons\.org/((?:licenses|publicdomain)/[a-z-]+/[0-9.]+)', notice))
+        if (grant == ZERO and "creativecommons.org/publicdomain/zero/1.0/" not in notice):
+            raise ValueError("CC0 declaration absent")
+        if urls != {grant.split(".org/")[1]} or re.search(
+                r"research.only|no.derivatives|all rights reserved|by[- ](?:nc[- ])?nd\b", notice, re.I):
+            raise ValueError("missing or conflicting TEI grant")
+    return root
+
+
+def editions():
+    lta = json.loads(REGISTRY.with_name("medieval_lta_rights_audit.json").read_text())
+    authors = {"Albertus": ("albert-the-great", "Albertus Magnus"),
+               "Petrus Aba": ("peter-abelard", "Petrus Abaelardus"),
+               "Bernardus": ("bernard-of-clairvaux", "Bernardus Claraevallensis"),
+               "Petrus Lom": ("peter-lombard", "Petrus Lombardus"),
+               "Nicolaus": ("nicholas-of-cusa", "Nicolaus Cusanus")}
+    for e in lta["editions"]:
+        a,name = next(v for k,v in authors.items() if e["author"].startswith(k))
+        if e["licences"] != [NC+"/"] or e["source_url"] != "https://lta.bbaw.de/text/xml/"+e["id"]:
+            raise ValueError("unexpected LTA audit")
+        work = re.sub("[^a-z0-9]+", "-", e["title"].lower()).strip("-")
+        yield (dict(author_id=a, author=name, work=work, title=e["title"],
+                    source="lta-"+e["id"].replace("_","-"), edition=e["edition"],
+                    year="", credit=f'{name}, {e["edition"]}, Latin Text Archive, BBAW, CC BY-NC 4.0',
+                    source_url=e["source_url"], rights_uri=NC+"/"),
+               e["source_url"], "lta.bbaw.de", NC, e, "edition-tei", "la")
+    audit = json.loads(REGISTRY.with_name("medieval_priority_rights_audit.json").read_text())
+    repo = next(r for r in audit["repositories"] if r["repository"].endswith("/MAA-gracilis-1-1-20"))
+    for e in repo["files"]:
+        m = re.fullmatch(r"(lon_)?pg-b1q([1-9]|1[0-9]|20)\.xml", e["path"])
+        if not m or [u.replace("http:", "https:").rstrip("/") for u in e["tei_rights"]] != [NCSA]:
+            continue
+        n = m[2]
+        kind = "diplomatic" if m[1] else "critical"
+        url = repo["repository"].replace("https://github.com/", "https://raw.githubusercontent.com/") + "/" + repo["commit"] + "/" + e["path"]
+        yield (dict(author_id="peter-gracilis", author="Petrus Gracilis",
+                    work="sentences-i-lectio-"+n, title="In I Sententiarum, lectio "+n,
+                    source="ldlt-"+kind, edition="LDLT, "+("London Royal 10 A I" if m[1] else "critical text"),
+                    year="", credit="Jeffrey C. Witt and John T. Slotemaker, Digital Latin Library, MAA, CC BY-NC-SA 4.0",
+                    source_url=e["url"], rights_uri=NCSA+"/"),
+               url, "raw.githubusercontent.com", NCSA, e, kind+"-tei", "la")
+    for ms,title,language in [(687,"Predigtsammlungen","gmh"),(688,"Sermones de tempore","gmh"),
+                              (758,"Theologische Sammelhandschrift","mul"),(762,"Predigten, Summa confessionis","mul")]:
+        url = f"https://labcontent.sbb.berlin/transkribathon-ergebnisse/UBL_Ms{ms}/UBL_Ms{ms}_all_transcriptions.xml"
+        yield (dict(author_id="anonymous", author="Anonymous", work=f"leipzig-ms-{ms}-excerpts",
+                    title=title+" (excerpts)", source="faithful-transcriptions", edition=f"Leipzig UB Ms {ms}",
+                    year="2021", credit="Faithful Transcriptions, SBB Berlin and UB Leipzig, CC0 1.0",
+                    source_url="https://lab.sbb.berlin/datensets-transkribathon/", rights_uri=ZERO+"/"),
+               url, "labcontent.sbb.berlin", ZERO, None, "partial-transcription", language)
+
+
+def collect_editions():
+    for meta,url,host,grant,pin,quality,language in editions():
+        try:
+            raw = fetch(url,host)
+            root = checked_tei(raw,grant,pin)
+            if grant == ZERO:
+                ms = meta["edition"].split()[-1]
+                if not re.search(r"Ms[._\s]*"+ms+r"\b", raw.decode("utf-8"), re.I):
+                    raise ValueError("shelfmark absent")
+            revision = root.find(".//"+NS+"revisionDesc")
+            status = revision.get("status") if revision is not None else None
+            note = "Unmodified source XML. "+("Partial manuscript transcription. " if grant == ZERO else "")
+            note += "TEI revision status: "+(status or "unspecified")+". See original header for full credits and scope."
+            spec = dict(variant=language+"-tei",format="xml",url=url)
+            common,v,data = materialize(meta,[(spec,raw)],quality,GRANTS[grant],note)[0]
+            v.update(language=language,tier="A" if grant == ZERO else "B")
+            yield common,v,data
+        except HELD as exc:
+            print("Held",url,str(exc)[:240],flush=True)
+
+
+def acquire(output, cached=None, include_hus=False, include_editions=False):
     reg=json.loads(REGISTRY.read_text())
     b=reg["blb"]
     def get(url, host, cached_name):
         return (cached/cached_name).read_bytes() if cached else fetch(url,host)
-    check_blb_record(get(b["source_url"],BLB,"record.html"))
-    variants = [(v,checked_blb(b,v,get(v["url"],BLB,("plain.zip" if v["format"]=="txt" else "alto.zip"))))
-                for v in b["variants"]]
-    rows = materialize(b,variants,"raw-ocr","public_domain",
-                       "Provider HTR; uncorrected; 353 physical page records, 330 with recognized text. No CER established for this book. ALTO retains coordinates and abbreviations.")
+    rows = []
+    try:
+        check_blb_record(get(b["source_url"],BLB,"record.html"))
+        variants = [(v,checked_blb(b,v,get(v["url"],BLB,("plain.zip" if v["format"]=="txt" else "alto.zip"))))
+                    for v in b["variants"]]
+        rows = materialize(b,variants,"raw-ocr","public_domain",
+                           "Provider HTR; uncorrected; 353 physical page records, 330 with recognized text. No CER established for this book. ALTO retains coordinates and abbreviations.")
+    except HELD as exc:
+        if not include_editions:
+            raise
+        print("BLB held:", exc, flush=True)
     if include_hus:
         h=reg["hus"]
         try:
             lic=get(HUS+"LICENSE.txt?download=1","zenodo.org","LICENSE.txt")
             raw=get(HUS+"Proice_omnia_edition.xml?download=1","zenodo.org","Proice_omnia_edition.xml")
             check_hus(h,lic,raw)
-        except (urllib.error.URLError, TimeoutError, ValueError, ET.ParseError) as error:
+        except HELD as error:
             print("Hus held (not published):",error,flush=True)
         else:
             rows += materialize(h,[({"variant":"la-tei","format":"xml","url":HUS+"Proice_omnia_edition.xml?download=1"},raw)],
                                 "critical-edition-tei","CC-BY-4.0","Original TEI, three manuscript witnesses; attribution to Jan Hus; separate publisher CC BY 4.0 grant.")
             print("Hus cleared and verified:",sha(raw),flush=True)
+    if include_editions:
+        rows.extend(collect_editions())
+    if not rows:
+        raise ValueError("No verified editions to publish")
     for _,v,raw in rows:
         out=output/v["path"]; out.parent.mkdir(parents=True,exist_ok=True); out.write_bytes(raw)
         print("Verified",v["path"],v["bytes"],v["sha256"],flush=True)
@@ -185,6 +288,7 @@ def publish(rows):
     files={v["path"]:raw for _,v,raw in rows}
     receipt=json.dumps({"registry":json.loads(REGISTRY.read_text()),"published":[v for _,v,_ in rows]},
                        indent=2,ensure_ascii=False).encode()
+    print("Receipt:", "audit/"+snapshot(receipt), flush=True)
     files["audit/"+snapshot(receipt)]=receipt
     files.update({f"catalog/{t}.jsonl":jsonl(tables[t]) for t in TABLES})
     files["manifest.jsonl"]=jsonl(manifest)
@@ -210,9 +314,10 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--cached",type=Path)
     p.add_argument("--include-hus",action="store_true")
+    p.add_argument("--include-editions",action="store_true")
     p.add_argument("--publish",action="store_true")
     args=p.parse_args()
-    rows=acquire(args.output,args.cached,args.include_hus)
+    rows=acquire(args.output,args.cached,args.include_hus,args.include_editions)
     if args.publish:
         publish(rows)
 
