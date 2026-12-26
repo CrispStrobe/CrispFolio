@@ -72,8 +72,8 @@ installed, since keys for services are kept in the keyring.
 ./folio manuscripts Mk 1,1                       # which manuscript reads what, from Münster
 ./folio woerterbuch Vernunft                     # Grimm and others, through Wörterbuchnetz
 
-./folio get lxx-swete && ./folio parallels sblgnt --with=lxx-swete     # unmarked quotations
-./folio parallels sblgnt --with=lxx-swete --mode=spelling
+./folio get lxx-brenton && ./folio parallels sblgnt --with=lxx-brenton     # unmarked quotations
+./folio parallels sblgnt --with=lxx-brenton --mode=spelling
 ./folio words sblgnt --within=Heb                # what is characteristic of Hebrews
 ./folio get meaning && ./folio prepare sblgnt    # search by meaning, across languages
 ./folio meaning sblgnt 'Vertrauen auf das, was man nicht sieht'
@@ -278,7 +278,11 @@ excerpt to see its partner and the key used to match them. Tap a heading to open
 The same choices are available through `folio parallels --mode=…` and the `mode` argument
 of `find_parallel_passages`. The default `auto` uses dictionary forms when available.
 If a single-passage search returns nothing, it also checks for continuous
-phrases of five or more tokens with one uncommon word.
+phrases of five or more tokens with one uncommon word. Short tagged
+selections also get this check when another passage has already matched.
+If the initial search found nothing, a quotation of 6–16 tagged tokens
+can match in a different order when at least 80% of its tokens and five
+distinct keys agree.
 Use `exact` for printed tokens including case and accents, `spelling` for normalised
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
@@ -302,11 +306,11 @@ reading order. A match suggests a passage to check and does not establish borrow
 ## Checking parallel search
 
 The [reading benchmarks](docs/READING_BENCHMARKS.md) include a reproducible
-alternative using permissively licensed Greek and Hebrew annotations,
-public-domain Latin texts and a separate Augustine check. They report
+comparison using permissively licensed Greek and Hebrew annotations,
+the public-domain Greek Brenton Septuagint, Latin texts and a separate Augustine check. They report
 results by search mode and timings for frequent Greek and Hebrew forms.
 
-With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
+With `sblgnt`, `lxx-brenton` and `vulgata` installed, run from the repository root:
 
 ```sh
 cd packages/folio_tools
@@ -317,7 +321,10 @@ python3 ../../tool/review_parallels.py < results.jsonl > review.json
 The optional second argument is a pack directory. Each tab-separated row gives a source
 pack, one reference, a target pack, comma-separated known targets and unrelated controls.
 The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
-in Greek and Latin. Nearby controls may share vocabulary. The optional
+in Greek and Latin. Greek Brenton has no lemma tags. Automatic search uses
+spelling for this pair. The separate `tool/parallel_transfer.tsv` adds 16
+cases across the Septuagint, Synoptics and Vulgate. Nearby controls may
+share vocabulary. The optional
 `tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
 8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
 No edition is downloaded by the benchmark.
@@ -348,7 +355,7 @@ expected from the entire text.
 ## Profiling word usage
 
 From `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or
-`dart run tool/profile_usage.dart sblgnt 0 lxx-swete`. Replace zero with the selected
+`dart run tool/profile_usage.dart sblgnt 0 lxx-brenton`. Replace zero with the selected
 token's zero-based index. Append installed IDs of the same language to vary the corpus.
 The JSON includes first-call and seven warm timings in microseconds, neighbour counts,
 per-book lookup time, OS, Dart version, available edition metadata and process memory.

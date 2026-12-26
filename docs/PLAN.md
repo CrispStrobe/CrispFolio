@@ -146,17 +146,19 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
     - **DID-01 · Tesserae / Diogenes**. The [pinned comparisons](READING_BENCHMARKS.md)
-      cover the Synoptics, the Clementina and Augustine. Find an independently
-      permissive Greek Old Testament for the remaining cross-edition cases.
-      Review the missed Hosea 11.1 and Mark 2.28 before broadening search.
+      cover the Greek Brenton Septuagint, Synoptics, Clementina and Augustine.
+      Mark 2.28 now surfaces for Matthew 12.8. Investigate Latin inflection
+      and short quotations (Habakkuk 2.4, Psalm 36.11 and Jeremiah 7.11).
+      Check new examples before relaxing the frequency threshold.
     - **DID-02 · Logeion / Alpheios**. Greek and Hebrew [desktop profiles](READING_BENCHMARKS.md)
-      now include first and warm calls and peak memory. Repeat on physical
-      tablets and check two-column word study with enlarged system text.
+      now include first and warm calls and peak memory. Flutter tests cover enlarged
+      text up to 200% and widths through 1366 logical pixels. Repeat the
+      timing and layout checks on physical tablets.
     - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
       previous mixed-mode regressions and three known prose matches. Validate
       on new running prose and seek explicit pauses from a second annotator
       before changing the default ranking.
-      Run the reader widget tests in Flutter.
+      Flutter tests cover Greek suggestions, stored readings and prose.
 
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see

@@ -8,7 +8,7 @@ No benchmark text or prepared pack is distributed with the application.
 
 The [offline builder](../packages/folio_tools/tool/prepare_reading_benchmarks.dart)
 stores the checked SHA-256 digest as the pack revision. It uses the concatenated
-USFM files in filename order for the Vulgate because ZIP timestamps change.
+USFM files in filename order for both eBible packs because ZIP timestamps change.
 The other digests cover the downloaded bytes. An upstream change stops the
 build. The benchmark directory must be empty and separate from the user's library.
 
@@ -16,14 +16,17 @@ build. The benchmark directory must be empty and separate from the user's librar
 | --- | ---: | --- |
 | sblgnt | 137,741 | SBLGNT, © 2010 Society of Biblical Literature and Logos Bible Software. MACULA Greek © 2022–2024 Biblica, Inc. [CC BY 4.0](https://github.com/Clear-Bible/macula-greek/blob/main/LICENSE.md). Text and morphology without apparatus or glosses. |
 | wlc | 469,476 | Westminster Leningrad Codex, tanach.us. Open Scriptures Hebrew Bible and MACULA Hebrew © 2022–2024 Biblica, Inc. [CC BY 4.0](https://github.com/Clear-Bible/macula-hebrew/blob/main/LICENSE.md). Written tokens and morphology, omitting unwritten articles. |
+| lxx-brenton | 577,359 | Public-domain [Greek Brenton](https://ebible.org/details.php?id=grcbrent), USFM without lemma tags. |
 | vulgata | 612,221 | Public-domain [Clementina](https://ebible.org/details.php?id=latVUC), USFM without Strong numbers. |
 | confessiones | 371 | Augustine, [Confessiones](https://www.gutenberg.org/ebooks/33849), ed. Pusey and Goibaud Du Bois, public-domain Latin. Only 8.12.29–30, removing notes, page numbers and typographical markup. |
 
-The five Greek starter cases are new comparisons within the Synoptic Gospels.
-The catalogue's Swete transcription and analysis require share-alike terms.
-These results cannot stand in for the pending comparison against the Greek
-Old Testament. All Greek queries and known targets had lemma coverage.
-The Latin packs had none. Missing modes are omitted from averages.
+The Greek starter comparison within the Synoptic Gospels uses tagged
+text on both sides. The five cross-edition starter queries use the Greek
+Brenton Septuagint instead of the share-alike Swete transcription. Brenton
+and the Latin packs have no lemma coverage. Missing modes are omitted from
+averages. Greek and English Brenton use the same numbering profile, though
+chapter lengths differ in Proverbs. Check the actual reference before
+assuming a verse correspondence.
 
 ## Parallel search
 
@@ -39,7 +42,7 @@ ten as denominator. Other candidates may also be genuine parallels.
 | Additional Greek, 6 | .10 / .667 / .583 | .15 / .917 / .917 | .167 / 1 / 1 | .167 / 1 / 1 | .10 / .667 / .583 |
 | Additional Latin, 6 | .117 / .833 / .694 | .117 / .833 / .694 | .117 / .833 / .694 | .117 / .833 / .694 | unavailable |
 
-No labelled control appeared in the top ten. The starter review exported
+No labelled control appeared in the top ten. The initial starter review exported
 29 Greek, 44 Latin and 51 Augustine unjudged rows across modes, including
 repeated references. Matthew 19.21 in Augustine 8.12.29 and Ephesians 3.20
 in 8.12.30 are other quotations in those paragraphs. In Latin, Luke 4
@@ -47,18 +50,45 @@ competes with the Deuteronomy references. In Greek, Mark 1.16 contributes
 a shared word next to the labelled Mark 1.17. We retained the original
 targets and did not label every unjudged row a false positive.
 
-When an automatic query within a single passage returns nothing, a second
-pass looks for at least five consecutive matching tokens with at least
-three distinct keys and one uncommon anchor. It uses the original frequency
-weights, minimum score and matching keys. It stays within a target passage
-and skips whole-book queries and selections over 512 tokens. Existing
-rankings and explicit modes are unchanged.
+### Follow-up on short quotations
 
-The twelve additional queries were kept separate from development. The
-retry recovered Luke 6.5 for Matthew 12.8 but missed Mark 2.28. It also
-returned Luke 16.17 for Matthew 24.35, a plausible extra parallel.
-Matthew 2.15 still failed to surface Hosea 11.1 in Latin. The frequent
-introductory formula already produces results, so the retry never runs.
+This comparison uses `87a33411fe2ccafe7eb311c74e94f8ea141e20a2` as its
+baseline (the “after” column above). It revisits the six Greek queries
+that exposed a miss and adds 21 cases. The new cases are hand-selected
+checks, not a random sample. The transfer set informed the choice of
+retry policy and should no longer be treated as an unseen test set.
+
+| Cases | Auto before | Auto after | Exact | Spelling | Lemma |
+| --- | --- | --- | --- | --- | --- |
+| Additional Greek revisited, 6 | .15 / .917 / .917 | .167 / 1 / .917 | .167 / 1 / 1 | .167 / 1 / 1 | .10 / .667 / .583 |
+| Brenton starter, 5 | .10 / 1 / 1 | .10 / 1 / 1 | .10 / 1 / .90 | .10 / 1 / 1 | unavailable |
+| Brenton transfer, 6 | .083 / .75 / .833 | .083 / .75 / .833 | .10 / .833 / .639 | .067 / .583 / .667 | unavailable |
+| Synoptic transfer, 5 | .10 / .80 / .60 | .14 / 1 / .667 | .14 / 1 / .80 | .14 / 1 / .80 | .10 / .80 / .60 |
+| Vulgate transfer, 5 | .08 / .70 / .467 | .08 / .70 / .467 | .08 / .70 / .467 | .08 / .70 / .467 | unavailable |
+
+Automatic search retries empty single-passage queries of 5–512 tokens
+using a run of five matching tokens, at least three distinct keys and
+one uncommon anchor. It excludes whole books. For 5–32 tokens with tags
+on both sides, a matching formula elsewhere no longer prevents that
+retry. If the first search was empty, tagged queries of 6–16 tokens can also
+match in a different order within a target passage up to twice as long.
+This requires five distinct keys and one-to-one matches for at least 80%
+of query tokens. The original score threshold still applies.
+
+Mark 2.28 now joins Luke 6.5 for Matthew 12.8. Mark 1.11 and Luke 3.22
+surface for Matthew 3.17 despite a competing match at Matthew 17.5.
+The change also raises unjudged rows across modes from 43 to 49 on the
+Synoptic transfer set. These require review before estimating precision.
+No labelled control surfaced in automatic mode. Exact mode returned the
+nearby control Isaiah 40.6 for Matthew 3.3 in Brenton.
+
+In the Latin check, Hosea 11.1 was already sixth for Matthew 2.15.
+The miss was Habakkuk 2.4 for Romans 1.17 (*in fide sua vivet* versus
+*ex fide vivit*). Automatic search also misses Psalm 36.11 and the
+Jeremiah 7.11 half of Matthew 21.13 in both untagged targets. Broadening
+the phrase retry to nonempty Latin results lowered reciprocal rank
+from .694 to .617 on the six additional cases without improving recall.
+The restricted retry leaves those rankings unchanged.
 
 ## Word usage
 
@@ -78,10 +108,24 @@ the existing canonical index before normalizing a lookup. Counts of
 collocations before and after the token stayed at 3,046 and 3,121 in
 Greek and 3,246 and 2,762 in Hebrew.
 
+## Reader checks
+
+The Flutter widget suite exercises headword positions at 659 and 660
+logical pixels with normal text, 768 and 1366 at 200%, and 1024 at 150%.
+It also covers tapping paired words, filtering installed texts, reader
+navigation, Greek metre suggestions and the priority of stored readings.
+Run from `app/` with dependencies installed.
+
+```sh
+flutter test -j 1 test/dictionary_columns_test.dart test/parallel_words_test.dart test/latin_metre_test.dart test/reader_test.dart
+```
+
+These simulated layouts do not measure physical device performance.
+
 ## Reproduce
 
 From the repository root with resolved Dart packages, Python 3 and curl,
-run the following in a shell with network access for the four inputs.
+run the following in a shell with network access for the five inputs.
 The Dart tools themselves operate offline.
 
 ```sh
@@ -89,6 +133,7 @@ set -e
 work=$(mktemp -d)
 curl -fsSL https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv -o "$work/nt"
 curl -fsSL https://media.githubusercontent.com/media/Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv -o "$work/wlc"
+curl -fsSL https://ebible.org/Scriptures/grcbrent_usfm.zip -o "$work/grcbrent"
 curl -fsSL https://ebible.org/Scriptures/latVUC_usfm.zip -o "$work/lat"
 curl -fsSL https://www.gutenberg.org/cache/epub/33849/pg33849.txt -o "$work/aug"
 export FOLIO_HOME="$work/packs"
@@ -96,11 +141,15 @@ cd packages/folio_tools
 dart run tool/prepare_reading_benchmarks.dart "$work" "$FOLIO_HOME"
 dart compile exe tool/benchmark_parallels.dart -o "$work/bench"
 dart compile exe tool/profile_usage.dart -o "$work/profile"
+grep '^sblgnt' tool/parallel_cases.tsv > "$work/lxx.tsv"
+for target in sblgnt vulgata lxx-brenton; do
+  awk -v t="$target" '$3 == t' tool/parallel_transfer.tsv > "$work/transfer-$target.tsv"
+done
 grep '^vulgata' tool/parallel_cases.tsv > "$work/latin.tsv"
 for lang in sblgnt vulgata; do
   grep "^$lang" tool/parallel_check.tsv > "$work/$lang.tsv"
 done
-for cases in tool/parallel_{synoptic,augustine}.tsv "$work"/{latin,sblgnt,vulgata}.tsv; do
+for cases in tool/parallel_{synoptic,augustine}.tsv "$work"/*.tsv; do
   out="$work/$(basename "$cases" .tsv)"
   "$work/bench" "$cases" > "$out.jsonl"
   python3 ../../tool/review_parallels.py < "$out.jsonl" > "$out.json"

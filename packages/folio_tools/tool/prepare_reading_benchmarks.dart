@@ -12,6 +12,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/io.dart';
 
 const revisions = {
+  'grcbrent': 'f6965ae24ee8a4ac3c8a831a665532adf2a260c2c8ff50d950e3a30194d20d85',
   'nt': '7f71504fdee8659bdd9f85342e4103d645864c2851b8205915bb298f0c004cc5',
   'wlc': '965cb0599beed2fe31283b615bcc369178141c0e718a66d97518d94309cfc124',
   'lat': 'ca206efff319e2fc5bcf8730c61ff7251099a0fc8e805fa9f750436dbd73d0df',
@@ -25,9 +26,23 @@ void verify(String key, List<int> bytes) {
 }
 
 PackBuilder prepare(String key, Uint8List bytes) {
+  if (key == 'lat' || key == 'grcbrent') {
+    final id = key == 'lat' ? 'vulgata' : 'lxx-brenton';
+    final info = catalogue.singleWhere((entry) => entry.info().id == id).info()
+      ..revision = revisions[key];
+    final books =
+        ZipDecoder()
+            .decodeBytes(bytes)
+            .files
+            .where((f) => f.isFile && f.name.endsWith('.usfm'))
+            .toList()
+          ..sort((a, b) => a.name.compareTo(b.name));
+    verify(key, [for (final book in books) ...book.content]);
+    return importUsfm(books.map((book) => utf8.decode(book.content)), info, strongs: false).pack;
+  }
   final info = PackInfo(
-    id: const {'nt': 'sblgnt', 'wlc': 'wlc', 'lat': 'vulgata', 'aug': 'confessiones'}[key]!,
-    title: const {'nt': 'SBLGNT', 'wlc': 'WLC', 'lat': 'Vulgata', 'aug': 'Confessiones'}[key]!,
+    id: const {'nt': 'sblgnt', 'wlc': 'wlc', 'aug': 'confessiones'}[key]!,
+    title: const {'nt': 'SBLGNT', 'wlc': 'WLC', 'aug': 'Confessiones'}[key]!,
     language: key == 'nt'
         ? 'grc'
         : key == 'wlc'
@@ -38,14 +53,12 @@ PackBuilder prepare(String key, Uint8List bytes) {
     edition: const {
       'nt': 'MACULA SBLGNT',
       'wlc': 'MACULA WLC',
-      'lat': 'Clementina',
       'aug': 'Gutenberg 33849 VIII.12.29–30',
     }[key],
     revision: revisions[key],
     source: const {
       'nt': 'https://github.com/Clear-Bible/macula-greek',
       'wlc': 'https://github.com/Clear-Bible/macula-hebrew',
-      'lat': 'https://ebible.org/details.php?id=latVUC',
       'aug': 'https://www.gutenberg.org/ebooks/33849',
     }[key]!,
     attribution: const {
@@ -53,18 +66,10 @@ PackBuilder prepare(String key, Uint8List bytes) {
           'SBLGNT © 2010 Society of Biblical Literature and Logos Bible Software. MACULA Greek © Biblica, Inc. CC BY 4.0, text and morphology only.',
       'wlc':
           'Westminster Leningrad Codex, tanach.us. Open Scriptures Hebrew Bible Project. MACULA Hebrew © Biblica, Inc. CC BY 4.0, text and morphology only.',
-      'lat': 'Public domain, eBible.org',
       'aug':
           'Augustine, Confessiones, ed. Pusey and Goibaud Du Bois. Public domain, notes removed.',
     }[key]!,
   );
-  if (key == 'lat') {
-    final books =
-        ZipDecoder().decodeBytes(bytes).files.where((f) => f.name.endsWith('.usfm')).toList()
-          ..sort((a, b) => a.name.compareTo(b.name));
-    verify(key, [for (final book in books) ...book.content]);
-    return importUsfm(books.map((book) => utf8.decode(book.content)), info, strongs: false).pack;
-  }
   verify(key, bytes);
   final text = utf8.decode(bytes);
   if (key == 'aug') {

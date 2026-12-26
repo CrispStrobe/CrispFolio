@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-01 / DID-02**. Added the public-domain Greek Brenton Septuagint,
+  tested 21 more passage searches and extended enlarged-text layout tests.
+  Short tagged selections now also find quotations with reordered words.
+
 - **DID-01 / DID-02**. Added [passage benchmarks and usage profiles](READING_BENCHMARKS.md),
   a phrase retry for empty automatic queries and reuse of normalized words
   during a usage lookup.

@@ -10,7 +10,7 @@ void main() {
   testWidgets('dictionary columns respond to width and enlarged text', (tester) async {
     final shelf = await shelfWith([greek(), latin()]);
     tester.view
-      ..physicalSize = const Size(1024, 1024)
+      ..physicalSize = const Size(1366, 1024)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     Json entry(String id, String word) => {
@@ -45,5 +45,6 @@ void main() {
     await check(660, 1, true);
     await check(768, 2, false);
     await check(1024, 1.5, true);
+    await check(1366, 2, true);
   });
 }

@@ -1,7 +1,12 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
-Pack _book(String id, {int split = -1, bool tagged = false}) {
+Pack _book(
+  String id, {
+  int split = -1,
+  bool tagged = false,
+  List<String> words = const ['et', 'de', 'cognatione', 'tua', 'et'],
+}) {
   final b = PackBuilder(
     PackInfo(
       id: id,
@@ -13,12 +18,12 @@ Pack _book(String id, {int split = -1, bool tagged = false}) {
     ),
   );
   b.passage('1');
-  for (final (i, word) in ['et', 'de', 'cognatione', 'tua', 'et'].indexed) {
+  for (final (i, word) in words.indexed) {
     if (i == split) b.passage('2');
     b.token(word, layers: {if (tagged) 'lemma': word == 'cognatione' ? 'cognatio' : word});
   }
   b.passage('3');
-  for (final word in ['et', 'de', 'tua']) {
+  for (final word in words.toSet()..removeAll(['cognatione', 'arma', 'virum', 'cano'])) {
     for (var i = 0; i < 30; i++) {
       b.token(word, layers: {if (tagged) 'lemma': word});
     }
@@ -50,6 +55,40 @@ void main() {
       }
     });
   }
+  test('short tagged quotations may reorder words but cannot reuse a token', () {
+    Pack passage(String id, String text, {bool tagged = true}) =>
+        _book(id, tagged: tagged, words: text.split(' '));
+    final a = passage('a', 'et de cognatione tua ad te et nunc');
+    const changed = 'nunc ad te de tua et cognatione';
+    final b = passage('b', changed);
+    final hit = _find(a, b, end: 8).single;
+    expect(parallelMatches(a, b, hit).map((m) => m.otherToken).toSet(), {0, 1, 2, 3, 4, 5, 6});
+    expect(_find(a, b, end: 8, mode: ParallelMode.lemma), isEmpty);
+    expect(_find(a, passage('c', changed, tagged: false), end: 8), isEmpty);
+    // Six tokens cannot meet the 80% threshold even though 'et' occurs twice in a.
+    expect(_find(a, passage('d', 'ad te de tua et cognatione'), end: 8), isEmpty);
+  });
+
+  test('a tagged introduction does not hide a second one-anchor quotation', () {
+    final words = [
+      'arma',
+      'virum',
+      'cano',
+      ...List.filled(10, 'et'),
+      'de',
+      'cognatione',
+      'tua',
+      'et',
+      'ad',
+    ];
+    for (final tagged in [true, false]) {
+      final a = _book('a', words: words, tagged: tagged);
+      final b = _book('b', words: words, tagged: tagged, split: 13);
+      final hits = _find(a, b, end: words.length);
+      expect(hits.map((hit) => hit.otherStart), unorderedEquals([0, if (tagged) 13]));
+    }
+  });
+
   test('a phrase does not bridge either passage boundary', () {
     expect(_find(_book('a'), _book('b', split: 3)), isEmpty);
     expect(_find(_book('a', split: 2), _book('b')), isEmpty);

@@ -216,19 +216,24 @@ class ParallelFinder {
       }
     }
     open.values.forEach(close);
-    out.sort((a, b) => b.score.compareTo(a.score));
-    found = _distinct(out);
-    // A quotation can have just one uncommon word. Retry only an empty
-    // automatic passage query, using the same keys and frequency index.
-    if (found.isNotEmpty ||
+    // A phrase may have only one uncommon anchor. For short tagged
+    // selections also look beyond a matching introductory formula.
+    final width = to - from;
+    final shortTagged = tagged && width <= 32;
+    final hasHit = out.any((hit) => hit.score >= _leastScore);
+    if ((hasHit && !shortTagged) ||
         mode != ParallelMode.auto ||
-        to - from < 5 ||
-        to - from > 512 ||
+        width < 5 ||
+        width > 512 ||
         (from == 0 && to == pack.tokenCount) ||
         pack.passageOf(from) != pack.passageOf(to - 1)) {
+      out.sort((a, b) => b.score.compareTo(a.score));
+      found = _distinct(out);
       return;
     }
-    out.clear();
+    // Relax word order only if the two-anchor search failed.
+    final reorder = tagged && width >= 6 && width <= 16 && !hasHit;
+    final checked = <int>{};
     for (var i = from; i < to; i++) {
       final word = here[i];
       if (word < 0 || counts[word] > common) continue;
@@ -236,6 +241,31 @@ class ParallelFinder {
         if (_same && (p - i).abs() <= 20) continue;
         final passage = other.passageOf(p);
         final left = other.start(passage), right = other.end(passage);
+        if (reorder &&
+            right - left <= width * 2 &&
+            checked.add(passage) &&
+            (!_same || right + 20 <= from || left >= to + 20)) {
+          final available = <int, List<int>>{};
+          for (var t = right - 1; t >= left; t--) {
+            if (there[t] >= 0) (available[there[t]] ??= []).add(t);
+          }
+          final keys = <int>{};
+          _Cluster? nearby;
+          for (var t = from; t < to; t++) {
+            final positions = available[here[t]];
+            if (positions == null || positions.isEmpty) continue;
+            final u = positions.removeLast();
+            keys.add(here[t]);
+            if (nearby == null) {
+              nearby = _Cluster(t, u, 0);
+            } else {
+              nearby.add(t, u);
+            }
+          }
+          if (nearby != null && keys.length >= 5 && nearby.pairs.length * 5 >= width * 4) {
+            close(nearby);
+          }
+        }
         bool agrees(int t) => here[t] >= 0 && here[t] == there[p + t - i];
         var lo = i, hi = i + 1;
         while (lo > from && p + lo - i > left && agrees(lo - 1)) {
