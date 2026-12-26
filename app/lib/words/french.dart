@@ -184,6 +184,8 @@ const french = {
   'Points and accents were added to this text by a program':
       'Des signes vocaliques ou des accents ont été ajoutés à ce texte par un programme',
   'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
+  'Learn the points from this text, too: {0}':
+      'Apprendre les points-voyelles aussi de ce texte : {0}',
   'Add the vowel points that this text leaves out':
       'Ajouter les points-voyelles omis dans ce texte',
   'Add the vowel signs that this text leaves out':

@@ -279,6 +279,20 @@ const _aramaicTicket =
     'CC-BY-4.0\t'
     'Heinrich W. Guggenheimer, De Gruyter, by way of Sefaria, CC BY 4.0';
 
+/// Rabbinic prose with marks, the best of six for Rashi, see docs/DESIGN.md.
+/// Nobody says who pointed it.
+const _proseTicket =
+    'sefaria-vocalized\t'
+    'sefaria-vocalized.sefer-hachinukh\t'
+    'he\t'
+    '3868\t'
+    'Anonymous (Sefer HaChinukh)\t'
+    'Sefer HaChinukh\t'
+    'ספר החינוך · Sefaria Vocalized Edition\t'
+    'authors/sefer-hachinukh/works/sefer-hachinukh/sefaria-vocalized/he-json.json|41a02454e53ebdc0c9c3363b2da75a7bca436069746629eda8952c1741297475|Halakhah/Sifrei%20Mitzvot/Sefer%20HaChinukh/Hebrew/Sefaria%20Vocalized%20Edition.json\t'
+    'CC0-1.0\t'
+    'Anonymous (Sefer HaChinukh), Sefer HaChinukh, Sefaria Vocalized Edition, via Sefaria, CC0, https://www.sefaria.org';
+
 /// What to download for each language if nothing with marks is installed. The
 /// Mishnah spells and marks more like later Hebrew than the Bible does.
 const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'arc': _aramaic, 'ar': 'vandyck', 'grc': 'sblgnt'};
@@ -342,7 +356,9 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   }
   if (used.isEmpty && !optional) {
     // Of words that were typed, only the script is known.
-    final advice = language == 'he' ? 'wlc mishnah' : _advised(language);
+    final advice = language == 'he'
+        ? 'wlc mishnah sefaria-vocalized.sefer-hachinukh'
+        : _advised(language);
     throw UserError(
       'There is no text with marks to learn from'
       '${sources.isEmpty ? '' : ' among ${sources.map((s) => s.info.id).join(', ')}'}.'
@@ -395,6 +411,20 @@ CatalogueEntry? marksFor(PackInfo text) {
   }
   return id == null ? null : catalogue.where((e) => e.info().id == id).firstOrNull;
 }
+
+/// A further text for [text], from which more words are learnt than from that of
+/// [marksFor] alone.
+CatalogueEntry? moreMarksFor(PackInfo text) {
+  final wanted = text.language.split('-').first == 'he' && hasOptionalMarks(text.language);
+  final entry = wanted ? entryOf(_proseTicket) : null;
+  return entry?.info().id == text.id ? null : entry;
+}
+
+/// Whether the marks of [text] were added before [source] was there to learn from.
+bool isMarkedBefore(PackInfo text, PackInfo source) =>
+    hasAddedMarks(text) &&
+    !marksNotes(text).any((n) => n.contains(source.title) || _notAllNamed.hasMatch(n));
+final _notAllNamed = RegExp(r' and \d+ more\.');
 
 /// [text] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources].
