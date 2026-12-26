@@ -47,6 +47,17 @@ void main() {
     expect(rahim.root, 'رحم');
   });
 
+  test('preserves the attested hamzated root of prophecy after clitics', () {
+    for (final word in ['النُّبُوَّةِ', 'وَبِالنُّبُوَّةِ', 'النُّبُوءَةِ']) {
+      expect(arabicLexeme(word)?.headword, 'نُبُوَّة');
+      final analysis = analyzeArabicWord(word)!;
+      expect(analysis.root, 'نبأ');
+      expect(analysis.pos, 'NOUN');
+      expect(analysis.features, containsAll(['Definite=Def', 'Gender=Fem', 'Number=Sing']));
+    }
+    expect(arabicLexeme('النب'), isNull);
+  });
+
   test('recognises closed-class particles and returns null for non-Arabic tokens', () {
     final prep = analyzeArabicWord('فِي')!;
     expect(prep.pos, 'ADP');

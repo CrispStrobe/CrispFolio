@@ -74,6 +74,12 @@ void main() {
     expect(study.features['Case'], {'Nom': 2, 'Acc': 1, 'Gen': 1});
   });
 
+  test('concordance can sample distinct passages while counting all forms', () {
+    final study = studyWord(_analysedGreek(), 'λόγος', distinctPassages: true);
+    expect(study.total, 4);
+    expect(study.samples.map((s) => s.ref), ['JHN.1.1', 'JHN.1.14', 'ROM.9.6']);
+  });
+
   test('studyWord handles missing layer or absent lemma cleanly', () {
     final pack = _analysedGreek();
     final none = studyWord(pack, 'θεός');

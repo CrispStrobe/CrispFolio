@@ -1,32 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'csv_row.dart';
 import 'report.dart';
 import 'tokenise.dart';
-
-/// Parses one CSV record of Open-Hadith-Data: a hadith number and its text.
-List<String> _csvRow(String line) {
-  final fields = <String>[];
-  final cur = StringBuffer();
-  var quoted = false;
-  for (var i = 0; i < line.length; i++) {
-    final ch = line[i];
-    if (ch == '"') {
-      if (quoted && i + 1 < line.length && line[i + 1] == '"') {
-        cur.write('"');
-        i++;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (ch == ',' && !quoted) {
-      fields.add(cur.toString());
-      cur.clear();
-    } else {
-      cur.write(ch);
-    }
-  }
-  fields.add(cur.toString());
-  return fields;
-}
 
 /// Imports an Open-Hadith-Data unvocalized CSV: rows of hadith number and text.
 ImportResult importHadith(String source, PackInfo info) {
@@ -35,7 +11,7 @@ ImportResult importHadith(String source, PackInfo info) {
   for (final rawLine in source.replaceAll('\uFEFF', '').split(RegExp(r'\r?\n'))) {
     final line = rawLine.trim();
     if (line.isEmpty) continue;
-    final row = _csvRow(line);
+    final row = csvRow(line);
     if (row.length < 2) {
       result.warn('row without a text column left out');
       continue;

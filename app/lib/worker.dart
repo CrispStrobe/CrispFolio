@@ -1,5 +1,5 @@
 /// The worker of the web app: does the long work beside the page. It becomes the
-/// file `worker.js` (see tool/deploy_web.sh).
+/// files `worker.wasm` and `worker.js` (see tool/deploy_web.sh).
 library;
 
 import 'dart:async';

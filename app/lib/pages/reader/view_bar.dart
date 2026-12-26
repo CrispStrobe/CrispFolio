@@ -9,7 +9,7 @@ class _ViewBar extends StatelessWidget {
     required this.compared,
     required this.others,
     required this.suggestedBibles,
-    required this.progress,
+    required this.compact,
     required this.onView,
     required this.onBeside,
     required this.onToggleBible,
@@ -18,7 +18,6 @@ class _ViewBar extends StatelessWidget {
     required this.onMore,
     required this.onLink,
     required this.onChooseAligner,
-    this.onCancelLink,
     this.onAids,
     this.onScreen,
     this.onStatistics,
@@ -43,8 +42,7 @@ class _ViewBar extends StatelessWidget {
   /// Core Bible editions from the catalogue not yet installed.
   final List<CatalogueEntry> suggestedBibles;
 
-  /// Progress of active word linking, if running.
-  final double? progress;
+  final bool compact;
 
   final ValueChanged<ReadingView> onView;
   final ValueChanged<String?> onBeside;
@@ -52,7 +50,6 @@ class _ViewBar extends StatelessWidget {
   final ValueChanged<CatalogueEntry> onInstallBible;
   final VoidCallback onTranslate, onMore, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
-  final VoidCallback? onCancelLink;
   final VoidCallback? onAids;
   final VoidCallback? onScreen;
   final VoidCallback? onStatistics;
@@ -94,8 +91,12 @@ class _ViewBar extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Container(
-      constraints: BoxConstraints(maxWidth: maxWidth, minHeight: 34),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      constraints: BoxConstraints(
+        maxWidth: maxWidth,
+        minHeight: short ? 44 : 34,
+        minWidth: short ? 44 : 0,
+      ),
+      padding: EdgeInsets.symmetric(horizontal: short ? 0 : 10, vertical: 5),
       decoration: BoxDecoration(
         color: active ? colors.secondaryContainer : colors.surface,
         border: Border.all(color: active ? colors.secondaryContainer : colors.outlineVariant),
@@ -103,10 +104,11 @@ class _ViewBar extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             icon,
-            size: 16,
+            size: short ? 20 : 16,
             color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
             semanticLabel: short ? label : null,
           ),
@@ -123,12 +125,13 @@ class _ViewBar extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(width: 2),
-          Icon(
-            Icons.arrow_drop_down,
-            size: 18,
-            color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
-          ),
+          if (!short) const SizedBox(width: 2),
+          if (!short)
+            Icon(
+              Icons.arrow_drop_down,
+              size: 18,
+              color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
+            ),
         ],
       ),
     );
@@ -175,7 +178,6 @@ class _ViewBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final theme = Theme.of(context);
     final isBible = pack.info.references == 'bible';
     final activeCompared = view == ReadingView.text ? const <Pack>[] : compared;
     final primary = activeCompared.firstOrNull;
@@ -191,6 +193,7 @@ class _ViewBar extends StatelessWidget {
             (pack.tokenCount > 0 &&
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
     final glosses = byWord && pack.layerNames.contains('gloss');
+    final linking = primary != null && shelf.linking.containsKey((pack.info.id, primary.info.id));
     final isLinked = primary != null && linked(pack, primary);
     final fittingLinkModels = primary == null
         ? const <WordLinkModel>[]
@@ -211,11 +214,11 @@ class _ViewBar extends StatelessWidget {
     final arabic = allOpen.any((p) => isArabic(p.info.language));
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));
     final greek = allOpen.any((p) => isAncientGreek(p.info.language));
-    final needsLink = primary != null && !isLinked && progress == null;
+    final needsLink = primary != null && !isLinked && !linking;
     final canLinkBetter =
         primary != null &&
         isLinked &&
-        progress == null &&
+        !linking &&
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);
     final hasTopOptions =
@@ -249,376 +252,322 @@ class _ViewBar extends StatelessWidget {
         ? nameOf(activeCompared.single.info)
         : '${activeCompared.first.info.shownTitle} +${activeCompared.length - 1}';
 
-    return Container(
-      width: double.infinity,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
-      ),
-      // Everything has to be in sight: who does not see the options cannot know
-      // that there are any.
-      child: LayoutBuilder(
-        builder: (context, room) {
-          final short = room.maxWidth < 560;
-          return Row(
-            children: [
-              // 1. View mode dropdown
-              PopupMenuButton<ReadingView>(
-                tooltip: tr('Reading view'),
-                onSelected: onView,
-                itemBuilder: (_) => [
-                  for (final v in const [
-                    ReadingView.text,
-                    ReadingView.words,
-                    ReadingView.lines,
-                    ReadingView.columns,
-                  ])
-                    _checkItem(v, _viewLabel(v), v == view),
-                ],
-                child: _dropdownChip(
-                  context,
-                  icon: _viewIcon(view),
-                  label: _viewLabel(view),
-                  maxWidth: 165,
-                  short: short,
-                ),
-              ),
-              const SizedBox(width: 8),
+    final short = compact;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 1. View mode dropdown
+        PopupMenuButton<ReadingView>(
+          tooltip: tr('Reading view'),
+          onSelected: onView,
+          itemBuilder: (_) => [
+            for (final v in const [
+              ReadingView.text,
+              ReadingView.words,
+              ReadingView.lines,
+              ReadingView.columns,
+            ])
+              _checkItem(v, _viewLabel(v), v == view),
+          ],
+          child: _dropdownChip(
+            context,
+            icon: _viewIcon(view),
+            label: _viewLabel(view),
+            maxWidth: 165,
+            short: short,
+          ),
+        ),
+        const SizedBox(width: 8),
 
-              // 2. Parallel text / Bible edition comparison dropdown
-              Flexible(
-                child: PopupMenuButton<String>(
-                  tooltip: tr('Show another text beside this one'),
-                  onSelected: (id) {
-                    if (id == _machine) {
-                      onTranslate();
-                    } else if (id == _more) {
-                      onMore();
-                    } else if (id.startsWith(_installPrefix)) {
-                      final targetId = id.substring(_installPrefix.length);
-                      final entry = suggestedBibles
-                          .where((e) => e.info().id == targetId)
-                          .firstOrNull;
-                      if (entry != null) onInstallBible(entry);
-                    } else if (id.isEmpty) {
-                      onBeside(null);
-                    } else {
-                      onToggleBible(id);
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    _checkItem('', tr('Only this text'), activeIds.isEmpty),
-                    for (final o in others)
-                      _checkItem(o.id, nameOf(o), activeIds.contains(o.id), badge: o.language),
-                    if (isBible && suggestedBibles.isNotEmpty) ...[
-                      const PopupMenuDivider(),
-                      for (final e in suggestedBibles)
-                        PopupMenuItem<String>(
-                          value: '$_installPrefix${e.info().id}',
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
-                              Expanded(
-                                child: Text(
-                                  '${e.info().shownTitle} (${e.info().language})',
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
+        // 2. Parallel text / Bible edition comparison dropdown
+        PopupMenuButton<String>(
+          tooltip: tr('Show another text beside this one'),
+          onSelected: (id) {
+            if (id == _machine) {
+              onTranslate();
+            } else if (id == _more) {
+              onMore();
+            } else if (id.startsWith(_installPrefix)) {
+              final targetId = id.substring(_installPrefix.length);
+              final entry = suggestedBibles.where((e) => e.info().id == targetId).firstOrNull;
+              if (entry != null) onInstallBible(entry);
+            } else if (id.isEmpty) {
+              onBeside(null);
+            } else {
+              onToggleBible(id);
+            }
+          },
+          itemBuilder: (_) => [
+            _checkItem('', tr('Only this text'), activeIds.isEmpty),
+            for (final o in others)
+              _checkItem(o.id, nameOf(o), activeIds.contains(o.id), badge: o.language),
+            if (isBible && suggestedBibles.isNotEmpty) ...[
+              const PopupMenuDivider(),
+              for (final e in suggestedBibles)
+                PopupMenuItem<String>(
+                  value: '$_installPrefix${e.info().id}',
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
+                      Expanded(
+                        child: Text(
+                          '${e.info().shownTitle} (${e.info().language})',
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
                         ),
+                      ),
                     ],
-                    const PopupMenuDivider(),
-                    PopupMenuItem<String>(
-                      value: _machine,
-                      child: Row(
-                        children: [
-                          const SizedBox(width: 28, child: Icon(Icons.translate, size: 18)),
-                          Expanded(child: Text(tr('Translate by machine…'))),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<String>(
-                      value: _more,
-                      child: Row(
-                        children: [
-                          const SizedBox(
-                            width: 28,
-                            child: Icon(Icons.library_add_outlined, size: 18),
-                          ),
-                          Expanded(child: Text(tr('More translations…'))),
-                        ],
-                      ),
-                    ),
-                  ],
-                  child: _dropdownChip(
-                    context,
-                    icon: isBible ? Icons.compare_arrows : Icons.translate,
-                    label: compareLabel,
-                    active: activeCompared.isNotEmpty,
-                    maxWidth: 230,
                   ),
                 ),
-              ),
-
-              // 3. Display options dropdown (consolidates all former option chips)
-              if (hasDisplayOptions) ...[
-                const SizedBox(width: 8),
-                PopupMenuButton<String>(
-                  tooltip: tr('Options'),
-                  onSelected: (action) {
-                    switch (action) {
-                      case 'latin':
-                        shelf.showTransliteration = !shelf.showTransliteration;
-                        unawaited(shelf.saveSettings());
-                      case 'glosses':
-                        shelf.showGlosses = !shelf.showGlosses;
-                        unawaited(shelf.saveSettings());
-                      case 'points':
-                        shelf.showPoints = !shelf.showPoints;
-                        unawaited(shelf.saveSettings());
-                      case 'edition':
-                        shelf.showEdition = !shelf.showEdition;
-                        unawaited(shelf.saveSettings());
-                      case 'case':
-                        shelf.showCaseEndings = !shelf.showCaseEndings;
-                        unawaited(shelf.saveSettings());
-                      case 'vowels':
-                        unawaited(
-                          shelf.showArabicIn(
-                            shelf.arabicLetters == ArabicLetters.vowels
-                                ? ArabicLetters.plain
-                                : ArabicLetters.vowels,
-                          ),
-                        );
-                      case 'metre':
-                        unawaited(
-                          shelf.showArabicIn(
-                            shelf.arabicLetters == ArabicLetters.metre
-                                ? ArabicLetters.plain
-                                : ArabicLetters.metre,
-                          ),
-                        );
-                      case 'niqqud':
-                        unawaited(
-                          shelf.showHebrewIn(
-                            shelf.hebrewLetters == HebrewLetters.niqqud
-                                ? HebrewLetters.plain
-                                : HebrewLetters.niqqud,
-                          ),
-                        );
-                      case 'heNoDagesh':
-                        shelf.hebrewNoDagesh = !shelf.hebrewNoDagesh;
-                        unawaited(shelf.saveSettings());
-                      case 'heKnownOnly':
-                        shelf.hebrewKnownOnly = !shelf.hebrewKnownOnly;
-                        unawaited(shelf.saveSettings());
-                      case 'heBareYhwh':
-                        shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
-                        unawaited(shelf.saveSettings());
-                      case 'polytonic':
-                        unawaited(
-                          shelf.showGreekIn(
-                            shelf.greekLetters == GreekLetters.polytonic
-                                ? GreekLetters.plain
-                                : GreekLetters.polytonic,
-                          ),
-                        );
-                      case 'grcBreathingsOnly':
-                        shelf.greekBreathingsOnly = !shelf.greekBreathingsOnly;
-                        unawaited(shelf.saveSettings());
-                      case 'grcAcuteOnly':
-                        shelf.greekAcuteOnly = !shelf.greekAcuteOnly;
-                        unawaited(shelf.saveSettings());
-                      case 'sentence':
-                        shelf.bySentence = !shelf.bySentence;
-                        unawaited(shelf.saveSettings());
-                      case 'linkAlone':
-                        shelf.linkAlone = !shelf.linkAlone;
-                        unawaited(shelf.saveSettings());
-                      case 'link':
-                        onLink();
-                      case 'linkBetter':
-                        if (better != null) onLink(better);
-                      case 'chooseAligner':
-                        onChooseAligner();
-                      case 'aids':
-                        onAids?.call();
-                      case 'screen':
-                        onScreen?.call();
-                      case 'statistics':
-                        onStatistics?.call();
-                      case 'translate':
-                        onTranslate();
-                      case 'collate':
-                        onCollate?.call();
-                      case 'citations':
-                        onCitations?.call();
-                      case 'scan':
-                        onToggleScan?.call();
-                      case 'proofread':
-                        onProofread?.call();
-                      case 'contribute':
-                        onContribute?.call();
-                      case 'export':
-                        onExport?.call();
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    if (latin)
-                      _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
-                    if (glosses) _checkItem('glosses', tr('Glosses'), shelf.showGlosses),
-                    if (points)
-                      _checkItem('points', tr('Added points and accents'), shelf.showPoints),
-                    if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
-                    if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
-                    if (arabic) ...[
-                      _checkItem(
-                        'vowels',
-                        tr('Vowel signs by the font'),
-                        shelf.arabicLetters == ArabicLetters.vowels,
-                        badge: 'Tashkeel Kitab',
-                      ),
-                      _checkItem(
-                        'metre',
-                        tr('Metre'),
-                        shelf.arabicLetters == ArabicLetters.metre,
-                        badge: 'Poetry Kitab',
-                      ),
-                    ],
-                    if (hebrew) ...[
-                      _checkItem(
-                        'niqqud',
-                        tr('Niqqud by the font'),
-                        shelf.hebrewLetters == HebrewLetters.niqqud,
-                        badge: 'Niqqud Noto',
-                      ),
-                      if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
-                        _checkItem(
-                          'heNoDagesh',
-                          tr('Vowels only (hide dagesh)'),
-                          shelf.hebrewNoDagesh,
-                          badge: 'ss01',
-                        ),
-                        _checkItem(
-                          'heKnownOnly',
-                          tr('Known lexicon words only'),
-                          shelf.hebrewKnownOnly,
-                          badge: 'ss03',
-                        ),
-                        _checkItem(
-                          'heBareYhwh',
-                          tr('Leave YHWH bare'),
-                          shelf.hebrewBareYhwh,
-                          badge: 'ss04',
-                        ),
-                      ],
-                    ],
-                    if (greek) ...[
-                      _checkItem(
-                        'polytonic',
-                        tr('Polytonic accents by the font'),
-                        shelf.greekLetters == GreekLetters.polytonic,
-                        badge: 'Polytonic Gentium',
-                      ),
-                      if (shelf.greekLetters == GreekLetters.polytonic) ...[
-                        _checkItem(
-                          'grcBreathingsOnly',
-                          tr('Breathings and iota only'),
-                          shelf.greekBreathingsOnly,
-                          badge: 'ss02',
-                        ),
-                        _checkItem(
-                          'grcAcuteOnly',
-                          tr('Acute instead of grave'),
-                          shelf.greekAcuteOnly,
-                          badge: 'ss06',
-                        ),
-                      ],
-                    ],
-                    if (primary != null) ...[
-                      _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
-                      _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
-                    ],
-                    if (needsLink || canLinkBetter || primary != null && progress == null)
-                      const PopupMenuDivider(),
-                    if (needsLink) _actionItem('link', Icons.link, tr('Link the words')),
-                    if (canLinkBetter)
-                      _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
-                    if (primary != null && progress == null)
-                      _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
-                    if (hasTopOptions && hasTools) const PopupMenuDivider(),
-                    if (onAids != null)
-                      _actionItem(
-                        'aids',
-                        Icons.auto_fix_high_outlined,
-                        tr('Reading aids & models…'),
-                      ),
-                    if (onScreen != null)
-                      _actionItem(
-                        'screen',
-                        Icons.fact_check_outlined,
-                        tr('Check text & expand edition'),
-                      ),
-                    if (onStatistics != null)
-                      _actionItem(
-                        'statistics',
-                        Icons.bar_chart_outlined,
-                        tr('Word & phrase statistics'),
-                      ),
-                    if (!Shelf.isMachine(pack.info.id))
-                      _actionItem('translate', Icons.translate, tr('Machine translation')),
-                    if (onCollate != null)
-                      _actionItem('collate', Icons.compare_outlined, tr('Collate with witness')),
-                    if (onCitations != null)
-                      _actionItem('citations', Icons.format_quote_outlined, tr('Inline citations')),
-                    if (onToggleScan != null) _checkItem('scan', tr('Folio scan'), scanOpen),
-                    if (onProofread != null)
-                      _actionItem(
-                        'proofread',
-                        Icons.edit_document,
-                        tr('Proofread & OCR correction…'),
-                      ),
-                    if (onContribute != null)
-                      _actionItem(
-                        'contribute',
-                        Icons.cloud_upload_outlined,
-                        tr('Upload translation or OCR…'),
-                      ),
-                    if (onExport != null)
-                      _actionItem('export', Icons.save_alt, tr('Save as a file…')),
-                  ],
-                  child: _dropdownChip(
-                    context,
-                    icon: Icons.tune,
-                    label: tr('Display'),
-                    maxWidth: 130,
-                    short: short,
-                  ),
-                ),
-              ],
-
-              // Inline linking status (only while linking runs)
-              if (progress != null) ...[
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: short ? 32 : 80,
-                  child: LinearProgressIndicator(value: progress),
-                ),
-                if (onCancelLink != null)
-                  IconButton(
-                    tooltip: tr('Cancel'),
-                    icon: const Icon(Icons.close, size: 18),
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onCancelLink,
-                  ),
-              ],
             ],
-          );
-        },
-      ),
+            const PopupMenuDivider(),
+            PopupMenuItem<String>(
+              value: _machine,
+              child: Row(
+                children: [
+                  const SizedBox(width: 28, child: Icon(Icons.translate, size: 18)),
+                  Expanded(child: Text(tr('Translate by machine…'))),
+                ],
+              ),
+            ),
+            PopupMenuItem<String>(
+              value: _more,
+              child: Row(
+                children: [
+                  const SizedBox(width: 28, child: Icon(Icons.library_add_outlined, size: 18)),
+                  Expanded(child: Text(tr('More translations…'))),
+                ],
+              ),
+            ),
+          ],
+          child: _dropdownChip(
+            context,
+            icon: isBible ? Icons.compare_arrows : Icons.translate,
+            label: compareLabel,
+            active: activeCompared.isNotEmpty,
+            maxWidth: 230,
+            short: short,
+          ),
+        ),
+
+        // 3. Display options dropdown (consolidates all former option chips)
+        if (hasDisplayOptions) ...[
+          const SizedBox(width: 8),
+          PopupMenuButton<String>(
+            tooltip: tr('Options'),
+            onSelected: (action) {
+              switch (action) {
+                case 'latin':
+                  shelf.showTransliteration = !shelf.showTransliteration;
+                  unawaited(shelf.saveSettings());
+                case 'glosses':
+                  shelf.showGlosses = !shelf.showGlosses;
+                  unawaited(shelf.saveSettings());
+                case 'points':
+                  shelf.showPoints = !shelf.showPoints;
+                  unawaited(shelf.saveSettings());
+                case 'edition':
+                  shelf.showEdition = !shelf.showEdition;
+                  unawaited(shelf.saveSettings());
+                case 'case':
+                  shelf.showCaseEndings = !shelf.showCaseEndings;
+                  unawaited(shelf.saveSettings());
+                case 'vowels':
+                  unawaited(
+                    shelf.showArabicIn(
+                      shelf.arabicLetters == ArabicLetters.vowels
+                          ? ArabicLetters.plain
+                          : ArabicLetters.vowels,
+                    ),
+                  );
+                case 'metre':
+                  unawaited(
+                    shelf.showArabicIn(
+                      shelf.arabicLetters == ArabicLetters.metre
+                          ? ArabicLetters.plain
+                          : ArabicLetters.metre,
+                    ),
+                  );
+                case 'niqqud':
+                  unawaited(
+                    shelf.showHebrewIn(
+                      shelf.hebrewLetters == HebrewLetters.niqqud
+                          ? HebrewLetters.plain
+                          : HebrewLetters.niqqud,
+                    ),
+                  );
+                case 'heNoDagesh':
+                  shelf.hebrewNoDagesh = !shelf.hebrewNoDagesh;
+                  unawaited(shelf.saveSettings());
+                case 'heKnownOnly':
+                  shelf.hebrewKnownOnly = !shelf.hebrewKnownOnly;
+                  unawaited(shelf.saveSettings());
+                case 'heBareYhwh':
+                  shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
+                  unawaited(shelf.saveSettings());
+                case 'polytonic':
+                  unawaited(
+                    shelf.showGreekIn(
+                      shelf.greekLetters == GreekLetters.polytonic
+                          ? GreekLetters.plain
+                          : GreekLetters.polytonic,
+                    ),
+                  );
+                case 'grcBreathingsOnly':
+                  shelf.greekBreathingsOnly = !shelf.greekBreathingsOnly;
+                  unawaited(shelf.saveSettings());
+                case 'grcAcuteOnly':
+                  shelf.greekAcuteOnly = !shelf.greekAcuteOnly;
+                  unawaited(shelf.saveSettings());
+                case 'sentence':
+                  shelf.bySentence = !shelf.bySentence;
+                  unawaited(shelf.saveSettings());
+                case 'linkAlone':
+                  shelf.linkAlone = !shelf.linkAlone;
+                  unawaited(shelf.saveSettings());
+                case 'link':
+                  onLink();
+                case 'linkBetter':
+                  if (better != null) onLink(better);
+                case 'chooseAligner':
+                  onChooseAligner();
+                case 'aids':
+                  onAids?.call();
+                case 'screen':
+                  onScreen?.call();
+                case 'statistics':
+                  onStatistics?.call();
+                case 'translate':
+                  onTranslate();
+                case 'collate':
+                  onCollate?.call();
+                case 'citations':
+                  onCitations?.call();
+                case 'scan':
+                  onToggleScan?.call();
+                case 'proofread':
+                  onProofread?.call();
+                case 'contribute':
+                  onContribute?.call();
+                case 'export':
+                  onExport?.call();
+              }
+            },
+            itemBuilder: (_) => [
+              if (latin) _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
+              if (glosses) _checkItem('glosses', tr('Glosses'), shelf.showGlosses),
+              if (points) _checkItem('points', tr('Added points and accents'), shelf.showPoints),
+              if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
+              if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
+              if (arabic) ...[
+                _checkItem(
+                  'vowels',
+                  tr('Vowel signs by the font'),
+                  shelf.arabicLetters == ArabicLetters.vowels,
+                  badge: 'Tashkeel Kitab',
+                ),
+                _checkItem(
+                  'metre',
+                  tr('Metre'),
+                  shelf.arabicLetters == ArabicLetters.metre,
+                  badge: 'Poetry Kitab',
+                ),
+              ],
+              if (hebrew) ...[
+                _checkItem(
+                  'niqqud',
+                  tr('Niqqud by the font'),
+                  shelf.hebrewLetters == HebrewLetters.niqqud,
+                  badge: 'Niqqud Noto',
+                ),
+                if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
+                  _checkItem(
+                    'heNoDagesh',
+                    tr('Vowels only (hide dagesh)'),
+                    shelf.hebrewNoDagesh,
+                    badge: 'ss01',
+                  ),
+                  _checkItem(
+                    'heKnownOnly',
+                    tr('Known lexicon words only'),
+                    shelf.hebrewKnownOnly,
+                    badge: 'ss03',
+                  ),
+                  _checkItem(
+                    'heBareYhwh',
+                    tr('Leave YHWH bare'),
+                    shelf.hebrewBareYhwh,
+                    badge: 'ss04',
+                  ),
+                ],
+              ],
+              if (greek) ...[
+                _checkItem(
+                  'polytonic',
+                  tr('Polytonic accents by the font'),
+                  shelf.greekLetters == GreekLetters.polytonic,
+                  badge: 'Polytonic Gentium',
+                ),
+                if (shelf.greekLetters == GreekLetters.polytonic) ...[
+                  _checkItem(
+                    'grcBreathingsOnly',
+                    tr('Breathings and iota only'),
+                    shelf.greekBreathingsOnly,
+                    badge: 'ss02',
+                  ),
+                  _checkItem(
+                    'grcAcuteOnly',
+                    tr('Acute instead of grave'),
+                    shelf.greekAcuteOnly,
+                    badge: 'ss06',
+                  ),
+                ],
+              ],
+              if (primary != null) ...[
+                _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
+                _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
+              ],
+              if (needsLink || canLinkBetter || primary != null && !linking)
+                const PopupMenuDivider(),
+              if (needsLink) _actionItem('link', Icons.link, tr('Link the words')),
+              if (canLinkBetter)
+                _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
+              if (primary != null && !linking)
+                _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
+              if (hasTopOptions && hasTools) const PopupMenuDivider(),
+              if (onAids != null)
+                _actionItem('aids', Icons.auto_fix_high_outlined, tr('Reading aids & models…')),
+              if (onScreen != null)
+                _actionItem('screen', Icons.fact_check_outlined, tr('Check text & expand edition')),
+              if (onStatistics != null)
+                _actionItem('statistics', Icons.bar_chart_outlined, tr('Word & phrase statistics')),
+              if (!Shelf.isMachine(pack.info.id))
+                _actionItem('translate', Icons.translate, tr('Machine translation')),
+              if (onCollate != null)
+                _actionItem('collate', Icons.compare_outlined, tr('Collate with witness')),
+              if (onCitations != null)
+                _actionItem('citations', Icons.format_quote_outlined, tr('Inline citations')),
+              if (onToggleScan != null) _checkItem('scan', tr('Folio scan'), scanOpen),
+              if (onProofread != null)
+                _actionItem('proofread', Icons.edit_document, tr('Proofread & OCR correction…')),
+              if (onContribute != null)
+                _actionItem(
+                  'contribute',
+                  Icons.cloud_upload_outlined,
+                  tr('Upload translation or OCR…'),
+                ),
+              if (onExport != null) _actionItem('export', Icons.save_alt, tr('Save as a file…')),
+            ],
+            child: _dropdownChip(
+              context,
+              icon: Icons.tune,
+              label: tr('Display'),
+              maxWidth: 130,
+              short: short,
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

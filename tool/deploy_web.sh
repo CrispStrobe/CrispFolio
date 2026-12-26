@@ -21,6 +21,20 @@ fi
 # Finished packs, models and directions for the search by meaning are not part of the
 # site: see tool/publish_assets.py. A folder of an older build may still have them.
 rm -rf "$site/packs" "$site/models" "$site/meaning"
+# Reader downloads are separate from the Flutter app. Preserve the versioned
+# editions across subsequent Pages deployments without source credentials.
+if git fetch -q origin gh-pages; then
+  if git cat-file -e FETCH_HEAD:readings 2>/dev/null; then
+    git archive FETCH_HEAD readings | tar -x -C "$site"
+  fi
+fi
+if [ -f build/arabic/publish/manifest.json ]; then
+  mkdir -p "$site/readings/v1"
+  for id in munqidh arabic-chainbank arabic-wordnet arabic-verb-tables lane-ar lisan-ar; do
+    cp "build/arabic/publish/$id.folio.gz" "$site/readings/v1/"
+  done
+  cp build/arabic/publish/manifest.json "$site/readings/v1/"
+fi
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

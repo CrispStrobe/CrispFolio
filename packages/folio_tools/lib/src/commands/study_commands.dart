@@ -251,6 +251,7 @@ final List<Command> _studyCommands = [
     'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
     const [
       Param('word', 'Headword or Strong number', required: true),
+      Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
       Param('dictionary', 'Only this dictionary'),
       Param('language', 'Only dictionaries of this language, such as la or grc'),
       Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),

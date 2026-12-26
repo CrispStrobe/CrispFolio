@@ -166,7 +166,8 @@ class _EntryState extends State<_Entry> {
     final info = shelf.packs.firstWhere((p) => p.id == id);
     final text = _text;
     final long = text.length > 420;
-    final style = readingStyle(context, 'en', shelf.textSize * 0.88);
+    final arabicBody = id == 'lisan-ar';
+    final style = readingStyle(context, arabicBody ? 'ar' : 'en', shelf.textSize * 0.88);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(
@@ -175,8 +176,14 @@ class _EntryState extends State<_Entry> {
           Text(
             e['headword'] as String,
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
+            textDirection: info.rightToLeft ? TextDirection.rtl : null,
           ),
-          Text(info.shownTitle, style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            e['possibleMatch'] == true
+                ? tr('Possible match · {0}', [info.shownTitle])
+                : info.shownTitle,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           // A long article begins with forms and places. This says first what the word means.
           if (long && e['gloss'] != null)
             Padding(
@@ -190,6 +197,7 @@ class _EntryState extends State<_Entry> {
           SelectableText.rich(
             key: _article,
             _linked(long && !_open ? _cut(text, 380) : text.length, style),
+            textDirection: arabicBody ? TextDirection.rtl : null,
           ),
           if (long)
             TextButton(
