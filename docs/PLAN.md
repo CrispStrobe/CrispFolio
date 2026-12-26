@@ -69,9 +69,9 @@ Branch `claude/inspiring-keller-2jkkp9`:
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
-   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
-   volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
-   of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
+   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
+   Taken by `claude/sweet-newton-v8q165`: offer the packs of the 62 volumes that `clement315` does not
+   have. Then the Greek of the other 59, which needs a program that reads Greek and the pictures of the pages.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are

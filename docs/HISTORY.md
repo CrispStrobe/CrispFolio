@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
+  Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
+  Latin ones for Greek ones. `importColumns(…, legible: 'la')` tells such lines from the others and leaves them out, so
+  that the text runs on from page to page; the number of a column that is left out leads to the one beside it, and a
+  citation like “PG 160, 346” finds its place. Volumes 41 to 43 have Greek as their language now.
+- **Misread Greek words are corrected.** `correctMisreadings` knows which Greek letters, breathings and accents are taken
+  for one another (`χαὶ`, `ἔλαδεν`). Of the Panarion of Epiphanius as First1KGreek has it, 66 % of the words stand in the
+  right order in the corrected volume 41, 54 % before; the text recognition of the Archive had 53 % with more than twice as
+  many words around them. The packs of the 62 volumes are made, but not yet offered for download.
 - **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
   cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
   proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
