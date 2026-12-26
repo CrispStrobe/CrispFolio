@@ -33,7 +33,10 @@ class AuthorGroup<T> {
   int get variantCount => works.fold(0, (n, w) => n + w.variants.length);
 }
 
-final _ctsWork = RegExp(r'^((?:tlg|phi|stoa)\d{4}\.(?:tlg|phi|stoa)\d{3})\b', caseSensitive: false);
+final _ctsWork = RegExp(
+  r'^((?:tlg|phi|stoa)\d{4}\.(?:tlg|phi|stoa)\d{3})\b',
+  caseSensitive: false,
+);
 final _machineSuffix = RegExp(r'-[a-z]{2,3}-machine$');
 final _matchedSuffix = RegExp(r'-as-(.+)$');
 final _parenthetical = RegExp(r'\s*\([^)]*\)\s*$');
@@ -83,15 +86,23 @@ String authorGroupOf(PackInfo info) {
     'nikolaus uon kues' => 'Nicholas of Cusa',
     'plato' || 'platon' => 'Plato',
     'aristotle' || 'aristoteles' => 'Aristotle',
-    'augustine' || 'augustinus' || 'aurelius augustinus' || 'augustine of hippo' => 'Augustine',
+    'augustine' ||
+    'augustinus' ||
+    'aurelius augustinus' ||
+    'augustine of hippo' => 'Augustine',
     'thomas aquinas' || 'aquinas' || 'thomas von aquin' => 'Thomas Aquinas',
-    'al ghazali' || 'al-ghazali' || 'ghazali' || 'abu hamid al ghazali' => 'Al-Ghazali',
+    'al ghazali' ||
+    'al-ghazali' ||
+    'ghazali' ||
+    'abu hamid al ghazali' => 'Al-Ghazali',
     'cicero' || 'marcus tullius cicero' => 'Cicero',
     'seneca' || 'lucius annaeus seneca' => 'Seneca',
     'immanuel kant' || 'kant' => 'Immanuel Kant',
-    'georg wilhelm friedrich hegel' || 'hegel' => 'Georg Wilhelm Friedrich Hegel',
+    'georg wilhelm friedrich hegel' ||
+    'hegel' => 'Georg Wilhelm Friedrich Hegel',
     'johann gottlieb fichte' || 'fichte' => 'Johann Gottlieb Fichte',
-    'friedrich wilhelm joseph schelling' || 'schelling' => 'Friedrich Wilhelm Joseph Schelling',
+    'friedrich wilhelm joseph schelling' ||
+    'schelling' => 'Friedrich Wilhelm Joseph Schelling',
     _ => raw,
   };
 }
@@ -109,7 +120,8 @@ String workTitleOf(PackInfo info) {
     'mystical theology' ||
     'de mystica theologia' => 'De mystica theologia',
     'on the divine names' || 'de divinis nominibus' => 'De divinis nominibus',
-    'the celestial hierarchy' || 'de caelesti hierarchia' => 'De caelesti hierarchia',
+    'the celestial hierarchy' ||
+    'de caelesti hierarchia' => 'De caelesti hierarchia',
     _ => title,
   };
 }
@@ -168,7 +180,8 @@ bool isParallelCandidate(PackInfo base, PackInfo candidate) {
   final baseAuthor = authorGroupOf(base);
   final candAuthor = authorGroupOf(candidate);
   if (baseAuthor.isNotEmpty || candAuthor.isNotEmpty) return false;
-  if (_ctsWork.hasMatch(base.id) || _ctsWork.hasMatch(candidate.id)) return false;
+  if (_ctsWork.hasMatch(base.id) || _ctsWork.hasMatch(candidate.id))
+    return false;
   return true;
 }
 
@@ -200,7 +213,10 @@ List<AuthorGroup<T>> groupByAuthorAndWork<T>(
     final key = workKeyOf(info);
     final works = byAuthor.putIfAbsent(author, () => {});
     final cleanTitle = workTitleOf(info);
-    works.putIfAbsent(key, () => (title: cleanTitle, variants: [])).variants.add(item);
+    works
+        .putIfAbsent(key, () => (title: cleanTitle, variants: []))
+        .variants
+        .add(item);
   }
 
   final authors = <AuthorGroup<T>>[];
@@ -260,7 +276,10 @@ extension WorkLanguages<T> on WorkGroup<T> {
       final info = infoOf(item);
       final language = info.language.toLowerCase();
       final source = info.source.trim();
-      groups.putIfAbsent(language, () => {}).putIfAbsent(source, () => []).add(item);
+      groups
+          .putIfAbsent(language, () => {})
+          .putIfAbsent(source, () => [])
+          .add(item);
     }
     final codes = groups.keys.toList()
       ..sort((a, b) {
