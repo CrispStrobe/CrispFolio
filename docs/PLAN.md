@@ -4,6 +4,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 ### Next verification
 
+- **Hebrew readings**. Compare Kaufmann and default rules on a separate
+  pointed edition, reporting disagreement on quotations and abbreviations
+  separately. Keep the profile opt-in for other rabbinic works.
+
 - **Corpus browser**. Compare the author index with source browsing for
   ambiguous titles, manuscript-only witnesses and anonymous works.
   Verify that changing the active edition retains the citation and

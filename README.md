@@ -232,6 +232,8 @@ the installed texts that have them:
 
 ```sh
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
+./folio get marks-older-hebrew-rules
+./folio marks --model=mishnah 'רבי אינו הלל'              # optional Kaufmann Mishnah readings
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio add-marks <text>                                  # the whole text, stored beside it

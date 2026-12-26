@@ -598,6 +598,17 @@ class _AidTile extends StatelessWidget {
               children: [
                 Text(title, style: theme.bodyMedium),
                 ?choice,
+                if (aid.kind == AidKind.points && here && model?.id == mishnahRules.id)
+                  TextButton(
+                    onPressed: adding || loading
+                        ? null
+                        : () => add(
+                            shelf.addPoints(id, mishnah: true),
+                            tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+                            tr('Kaufmann Mishnah readings'),
+                          ),
+                    child: Text(tr('Kaufmann Mishnah readings')),
+                  ),
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),

@@ -176,6 +176,7 @@ const german = {
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
   'Points and accents were added to this text by a program':
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':

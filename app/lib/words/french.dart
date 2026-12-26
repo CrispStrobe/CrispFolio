@@ -176,6 +176,7 @@ const french = {
   'The names in this text are marked': 'Les noms de ce texte sont signalés',
   'Points and accents were added to this text by a program':
       'Des signes vocaliques ou des accents ont été ajoutés à ce texte par un programme',
+  'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
   'Add the vowel points that this text leaves out':
       'Ajouter les points-voyelles omis dans ce texte',
   'Add the vowel signs that this text leaves out':

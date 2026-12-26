@@ -1360,13 +1360,17 @@ class Shelf extends ChangeNotifier
   /// Adds the vowel points or accents that the writing of a text leaves out.
   /// Downloads a text that has them if there is none to learn from. A model that
   /// is installed reads the words that such texts leave in doubt.
-  Future<void> addPoints(String id) =>
-      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel));
+  Future<void> addPoints(String id, {bool mishnah = false}) =>
+      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel, mishnah));
 
-  Future<void> _addPoints(String id, CancellationToken cancel) async {
+  Future<void> _addPoints(String id, CancellationToken cancel, bool mishnah) async {
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
     if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
-    final model = markModelFor(this, info.language);
+    final normal = markModelFor(this, info.language);
+    if (mishnah && normal?.id != mishnahRules.id) {
+      throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
+    }
+    final model = mishnah ? mishnahRules : normal;
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null
