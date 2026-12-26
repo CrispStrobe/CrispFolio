@@ -335,8 +335,11 @@ List<String> _editionIds(MapEntry<String, List<String>> entry) => [
 /// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
 /// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
-  final related = _relatedEditions[query.trim().toLowerCase()];
-  if (related != null) return works.where((w) => related.contains(w.id));
+  final id = query.trim().toLowerCase();
+  if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+    final related = _relatedEditions[id] ?? [id];
+    return works.where((w) => related.contains(w.id));
+  }
   final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
   String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
   final words = [

@@ -69,3 +69,30 @@ audit from the pinned HF snapshot. It validates the audit digest and compares
 all edition fields, including attribution, order, file locations, digests and
 sizes, against the checked-in registry. A staged catalog rebuild also performs
 this check after re-reading the TEI files. Neither check publishes anything.
+
+## Supplied marks in the shortest Arabic editions
+
+The [pilot CSV](alcorpus-marks.csv) covers every Arabic XML file under
+120,000 bytes in the pinned release. Across these 21 editions, 4,661 of
+88,692 paragraph words (5.26%) have a mark in the original broad measure.
+Only 1,874 (2.11%) have a short vowel, tanwīn or sukūn. Abū Maʿšar’s
+*Abbreviation of the Introduction* has 583 marked words, all with šadda
+alone. In al-Kindī’s *On Sleep and Dreams*, 263 of 2,418 words have a
+vowel or sukūn. The file-size selection favors short texts and cannot
+estimate rates for the rest of the corpus.
+
+Run from the repository root with a local copy of the pinned dataset.
+
+```sh
+python3 tool/alcorpus_marks.py /path/to/snapshot --under-bytes 120000
+```
+
+Omit the size option to check all 53 Arabic editions. The script verifies
+each selected file before emitting CSV. Each column counts words once per
+category. Internal and final vowels can co-occur. Final means the sign is
+on the last written letter, without interpreting grammatical case. Hamza
+counts ء أ ؤ إ ئ and combining hamza above/below independently of vowel
+marks. The broad measure includes šadda and superscript alif. The projection
+uses body paragraphs with original readings, excluding headings, notes,
+figures and separately encoded verse lines. Manually check genre, embedded
+verse and introductory material before selecting any evaluation passages.

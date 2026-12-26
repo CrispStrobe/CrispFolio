@@ -3,10 +3,19 @@ from copy import deepcopy
 from unittest.mock import patch
 import unittest
 
+from alcorpus_marks import counts
 from alcorpus_index import REGISTRY, REVISION, rows, verify_reader
 
 
 class ReaderIndexTest(unittest.TestCase):
+    def test_mark_categories_and_editorial_exclusions(self):
+        xml = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <head>مَتْنٌ</head><p>نصّ قَالَ أَمر <choice><sic>علم</sic><corr>عِلْمٌ</corr></choice>
+        <note>مَتْنٌ</note></p><note><p>مَتْنٌ</p></note>
+        <p>عِلْمٌ</p></body></text></TEI>"""
+        self.assertEqual(counts(xml.encode()), dict(words=5, marked=4, vowel_or_sukun=3,
+                                                   internal=3, final=2, shadda=1, hamza=1))
+
     def test_exact_generated_index(self):
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         entries = list(rows(registry))
