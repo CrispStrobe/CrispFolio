@@ -31,7 +31,7 @@ void main() {
           {'reference': 'unassigned reference'},
         ],
       },
-      'ABDA': {'name': 'Abda', 'definitions': []},
+      'ABDA': {'name': 'Abda', 'definitions': <Json>[]},
     });
     final result = importBibleDictionary(book('smith'), [file], 'SMI', 2, empty: 1);
     expect(result.warnings.values.single, 1);
