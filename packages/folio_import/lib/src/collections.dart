@@ -1367,8 +1367,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',

@@ -282,10 +282,12 @@ const frenchMessages = {
   'Vowel marks vary by edition. Some books include modern introductions.': 'La vocalisation varie selon les éditions. Certains livres comportent une introduction moderne.',
   'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Le Zohar Chadash et les Tikkunei Zohar sont principalement en araméen et comportent des passages en hébreu.',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
+  '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon': '37 éditions en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, des commentaires bibliques, des midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'Historical Arabic and Judaica OCR': 'OCR historique arabe et juif',
   '35 OCR witnesses of Arabic prints and historical Judaica catalogues':
       '35 témoignages OCR d’imprimés arabes et de catalogues historiques juifs',
+  'Uncorrected OCR. Text and scripts may be incomplete.':
+      'Texte OCR non corrigé. Le texte et les caractères peuvent être incomplets.',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
   'Missing or invalid edition revision': 'Révision de l’édition absente ou incorrecte',
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
