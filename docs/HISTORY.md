@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Revised the Greek mixed-text filter and added duplicate
+  detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
+  cover 4,020 Homeric lines and 84,015 narrative windows.
+
 - **DID-05**. Added an optional prose filter to the reader for both
   languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
   on four more Homeric books and three more narrative books.

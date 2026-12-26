@@ -396,8 +396,10 @@ accuracy.
 
 On 2,895 additional Latin verses the scanner matched 2,731 exact foot
 patterns, or 2,669 with `scanLatinHexameter(line, mixedText: true)`.
-On 2,084 new Greek verses it matched 2,036 patterns, or 1,973 with
-`scanGreekHexameter(line, mixedText: true)`. Mixed mode
+On 4,020 new Greek verses it matched 3,933 patterns, or 3,886 with
+`scanGreekHexameter(line, mixedText: true)`. The revised filter raised
+exact Greek recall from 94.23% to 96.67% and reduced suggestions in
+84,015 narrative windows from 3.39% to 1.46%. Mixed mode
 rejects more prose and can also reject unusual verse. The [evaluation guide](docs/HEXAMETER.md) separates
 explicit caesura marks from possible breaks and gives the sample sources,
 limitations and commands to repeat the checks.
