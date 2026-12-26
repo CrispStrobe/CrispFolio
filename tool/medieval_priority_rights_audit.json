@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "checked": "2026-12-26",
+  "note": "Metadata only. No rights-conflicted or restrictive text copied to HF.",
+  "repositories": [
+    {
+      "repository": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I",
+      "commit": "60ea3f8c24f27d3f96966a709940d7b0de3f87fe",
+      "repository_readme_licence": "CC-BY-NC-SA-4.0",
+      "root_licence_conflict": true,
+      "files": [
+        {
+          "path": "PetrusGracilis_Bio.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I/blob/60ea3f8c24f27d3f96966a709940d7b0de3f87fe/PetrusGracilis_Bio.xml",
+          "sha256": "fb3b006463bac00a6e1bd82165fe07b47ddc05c32da762efaafd8dc957cdf573",
+          "bytes": 9900,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "PetrusGracilis_ep.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I/blob/60ea3f8c24f27d3f96966a709940d7b0de3f87fe/PetrusGracilis_ep.xml",
+          "sha256": "ce0784325a8992feb922d9d77ce8669870bbd2f9d790b7afa935181632f16748",
+          "bytes": 4142,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "PetrusGracilis_msdesc_lon.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I/blob/60ea3f8c24f27d3f96966a709940d7b0de3f87fe/PetrusGracilis_msdesc_lon.xml",
+          "sha256": "f2a79ca95ce5b04556f86cd86cff254e6d51349bf8a5b41b3518589ddef400b4",
+          "bytes": 5782,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "PetrusGracilis_pg-b1q1_intro.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I/blob/60ea3f8c24f27d3f96966a709940d7b0de3f87fe/PetrusGracilis_pg-b1q1_intro.xml",
+          "sha256": "81e2fc959d7bc8b4bc0b2aef6714b6503c9c16b78f3830ed4acf886233866aab",
+          "bytes": 2586,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q1.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-Petrus-Gracilis-Liber-I-Quaestio-I/blob/60ea3f8c24f27d3f96966a709940d7b0de3f87fe/pg-b1q1.xml",
+          "sha256": "10ebdb6e54c75e0df384933ee538016f2dc03e1fb447371dc9d6ed78984eb72e",
+          "bytes": 70159,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20",
+      "commit": "3ba27862f756939e1eb83d114431f620a2c39aa6",
+      "repository_readme_licence": "CC-BY-NC-SA-4.0",
+      "root_licence_conflict": false,
+      "files": [
+        {
+          "path": "PetrusGracilis_Bio.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/PetrusGracilis_Bio.xml",
+          "sha256": "5645c7a5f84db9be91530ed4242e4195ca2602cf9e8d833495a567ceb0e46813",
+          "bytes": 9741,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "PetrusGracilis_ep.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/PetrusGracilis_ep.xml",
+          "sha256": "509b0532a9d17dcb3698e678ade2fb027d36eb780ca04a03ec0dd2388872bb3a",
+          "bytes": 7387,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "PetrusGracilis_msdesc_lon.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/PetrusGracilis_msdesc_lon.xml",
+          "sha256": "57e3f395722f28f00e5dd5a26afab3597d3f54cc56a2dde5fd34588a0c9fbf02",
+          "bytes": 5819,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q1.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q1.xml",
+          "sha256": "dbf2fa5e9321da1a11d9c5961fc1cbb769d251fcffbc5de342c1c407a13dc03f",
+          "bytes": 43787,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q10.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q10.xml",
+          "sha256": "4ace4ae5f042d3e79fc0e667fe0ba5c61e7613385dd5d4e781b8c54700de565d",
+          "bytes": 38683,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q11.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q11.xml",
+          "sha256": "42c7f82435c4ef56974ff99ee9910af15bfa599845281b7e5c31307c1060bbfe",
+          "bytes": 52180,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q12.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q12.xml",
+          "sha256": "3e80395ebe8dced3bdf59a293b87cff753f29bdeb4135dd3ac9607d9097b04d6",
+          "bytes": 41443,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q13.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q13.xml",
+          "sha256": "34fbcc486c330d0adfccc3b93577256a28fff04b23a3c527c16efb18c7ac7125",
+          "bytes": 35217,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q14.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q14.xml",
+          "sha256": "0882f1a1df10459c24b2f80e3d923c1e1d429d41f2f1fa6fd25b47433efaa7c0",
+          "bytes": 34682,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q15.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q15.xml",
+          "sha256": "33e0ba83b6c80d245dcaebd64d7ad9d78d614d565eb8f4d7e632ca8cfd324833",
+          "bytes": 34228,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q16.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q16.xml",
+          "sha256": "b3b89c76c8d0dfab1dc5fea1f66b01cd6f08820c23cff3226ac21206dd827810",
+          "bytes": 35927,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q17.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q17.xml",
+          "sha256": "b5b1c92f9ac4348d1589b30d8aeaa23db8019d342248cd4435790641db757755",
+          "bytes": 38399,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q18.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q18.xml",
+          "sha256": "dd92643e0fb85ab93a0d023f25c6afb0640a2886fd82f383368369eb5eeae478",
+          "bytes": 28980,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q19.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q19.xml",
+          "sha256": "3392df155a5f9ec62802ec474cc35a1f1f4dccf312635796d5a907308ea87906",
+          "bytes": 46388,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q2.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q2.xml",
+          "sha256": "2f9c88e4d31beda50489630c9e3f591929228540bf48a92ea3ee0678d1284516",
+          "bytes": 44946,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by/4.0"
+          ],
+          "decision": "hold-conflicting-file-and-repository-licence"
+        },
+        {
+          "path": "lon_pg-b1q20.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q20.xml",
+          "sha256": "dc90d8e85942fe8dc10b7afbec884544f13e741e3edda963851cf70327c9db0a",
+          "bytes": 33712,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q3.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q3.xml",
+          "sha256": "76cd574494e08c525a451166e68db1a584c5d949a5b785217d43515e3235ba12",
+          "bytes": 43451,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q4.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q4.xml",
+          "sha256": "2c869906f24006ec7edc5a35f0bdbc374a9dc83772a27a8e3c7c2ac05df12cc5",
+          "bytes": 42494,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q5.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q5.xml",
+          "sha256": "af0e69a3fd6412ad896869fd8d350ec01a1ffc6aeaa8299671d630c72dee0d2d",
+          "bytes": 30914,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q6.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q6.xml",
+          "sha256": "7d0a2ff0ac0272b22180d9e2a621dc081f413519fcee1b49ddccab78c79d7659",
+          "bytes": 37095,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q7.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q7.xml",
+          "sha256": "42e2daf0d8b5501e32a1680f88b3d67402fa11299fb474b30d8ef2f990fd1de4",
+          "bytes": 27646,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q8.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q8.xml",
+          "sha256": "1ec2ca8e59121748e5c3f7bd4b46acb0a4915d172a54522f7e9782a6817010dd",
+          "bytes": 40871,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "lon_pg-b1q9.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/lon_pg-b1q9.xml",
+          "sha256": "baa940f9e24275b92867c471517f9693ac511d5fc323055f4fb5406eba529fbf",
+          "bytes": 42899,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q1.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q1.xml",
+          "sha256": "1db9209ea7b033c850722ea300a2264a2b3ddf29e0ce3dd19ab55845ee526cb9",
+          "bytes": 67543,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q10.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q10.xml",
+          "sha256": "b4dc78828e4b11de2b9ec4a45d12a9dd93e5046087091ca686dd06a8c6cadb62",
+          "bytes": 73797,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q11.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q11.xml",
+          "sha256": "4cb13f68579ddbbd8e51294f81512e9b28327a59595d410a6338009a8de597a9",
+          "bytes": 102847,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q12.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q12.xml",
+          "sha256": "bae67b2d2980f1c2bca9316da54d989dc6e76221a2caee49bfa6b3663dbe5aab",
+          "bytes": 79289,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q13.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q13.xml",
+          "sha256": "55f96903312457ab810cfbcca6de55ae0007c098993d1d7525c1f2e0372844ac",
+          "bytes": 63726,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q14.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q14.xml",
+          "sha256": "32767bb37d1ec0401763fe24374ffd132d7f5ac31e038edb62a3164dcf8676b1",
+          "bytes": 67669,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q15.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q15.xml",
+          "sha256": "178d3fd8e1e73f0299304d12acdcd8fee89676cada442be745e3a4f96fdcf69a",
+          "bytes": 53991,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q16.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q16.xml",
+          "sha256": "41db822cbef2554c915f30c88f65695509bd25e07c297ba0405584422230aecf",
+          "bytes": 74417,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q17.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q17.xml",
+          "sha256": "f07153f9a5dcc0f521f2d22f8f137399cd1cf73a546ce4899f7bdb3df179e9cf",
+          "bytes": 74385,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q18.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q18.xml",
+          "sha256": "f66d924657f0829cba48c07ea738a0535779f20b8ecf3734b4260b9f720020d6",
+          "bytes": 47666,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q19.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q19.xml",
+          "sha256": "9809acf0740b9adbf8059282815b75ad1cb6cfac0a30e7e606567f206550401a",
+          "bytes": 73137,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q2.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q2.xml",
+          "sha256": "ff96dafacf5e47b2b07d3c485b76eb73682dfb7373a3dd6c28e26f49dcc8919f",
+          "bytes": 72310,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q20.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q20.xml",
+          "sha256": "a42228913080b7051a2a69a225683c9a00ca5436031dbd04671d2263cbaa89f9",
+          "bytes": 52340,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q3.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q3.xml",
+          "sha256": "9dc2caf0bca7faaacc77a310c3ca6be028060c5660fa8416a25b8a61f22bd8a7",
+          "bytes": 79963,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q4.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q4.xml",
+          "sha256": "8b89f57e670dd3086d9bc3696b03c488ac05e38c2cf3e270b73d1ce8d86d016b",
+          "bytes": 74897,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q5.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q5.xml",
+          "sha256": "9995e04902d282bf38cc38977a81394c8e94a9cba574cfdc25ce0ca6f79aa303",
+          "bytes": 45021,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q6.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q6.xml",
+          "sha256": "b031945a02fdfae88d0d4739dab2341328164693d280a4994596d30cb332dd23",
+          "bytes": 61475,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q7.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q7.xml",
+          "sha256": "f97d379f6119647c0044e3b8c48cc7e3c6a9a2fd9ed6d9f0959b9e430e959386",
+          "bytes": 52439,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q8.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q8.xml",
+          "sha256": "d999fe5a618fe2a9962685116ca3fe6a677997faf04554141948ab54add91553",
+          "bytes": 71365,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "pg-b1q9.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/MAA-gracilis-1-1-20/blob/3ba27862f756939e1eb83d114431f620a2c39aa6/pg-b1q9.xml",
+          "sha256": "22031abea3f493fc3423fadded66c398e62f1b03bf123822d46527ab950a6e0f",
+          "bytes": 70594,
+          "tei_rights": [
+            "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/Library-of-Digital-Latin-Texts/maa-hedon-d3c6-reviewed-repo",
+      "commit": "32876dfe4d4e8694b37a7476c6b9474e099819f5",
+      "repository_readme_licence": "CC-BY-NC-SA-4.0",
+      "root_licence_conflict": false,
+      "files": [
+        {
+          "path": "da-3-HedonsDeAnima.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/maa-hedon-d3c6-reviewed-repo/blob/32876dfe4d4e8694b37a7476c6b9474e099819f5/da-3-HedonsDeAnima.xml",
+          "sha256": "df888d63a45c9019318a4b5af5d1f13b1e5a148602480772867fa9e3d3578e2d",
+          "bytes": 9785,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        },
+        {
+          "path": "da-3-about-da-3-d3c6.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/maa-hedon-d3c6-reviewed-repo/blob/32876dfe4d4e8694b37a7476c6b9474e099819f5/da-3-about-da-3-d3c6.xml",
+          "sha256": "b4b298d4b1067aad907734544e6f3fede85f670a3c34f61f426e19d410c8bdcc",
+          "bytes": 3778,
+          "decision": "exclude-invalid-xml",
+          "error": "not well-formed (invalid token): line 60, column 68"
+        },
+        {
+          "path": "da-3-d3c6.xml",
+          "url": "https://github.com/Library-of-Digital-Latin-Texts/maa-hedon-d3c6-reviewed-repo/blob/32876dfe4d4e8694b37a7476c6b9474e099819f5/da-3-d3c6.xml",
+          "sha256": "913372611953614a2f67a06b5ec87eb04865e3d07a3c3fb1efcd3dc6078cc1ff",
+          "bytes": 101556,
+          "tei_rights": [
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ],
+          "decision": "exclude-from-permissive-collection"
+        }
+      ]
+    }
+  ]
+}

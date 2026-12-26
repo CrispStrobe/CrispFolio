@@ -2,7 +2,11 @@
 
 2026-12-26. Prefer edited electronic texts to raw OCR. The new
 `tool/medieval_etexts.json` is an edition-level, hash-pinned admission
-registry (all 279 payloads verified at HF revision `e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3`).
+registry. All 279 payload paths and sizes were independently confirmed at HF
+revision `e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3`; the four incremental payloads were independently downloaded
+and matched against their registry SHA-256 digests. The reader is pinned to
+this immutable revision. The initial 275 payloads were hash-verified at
+`e5fb8b807f6e71cbb75c7d49a0fa269c519cb131`.
 The original TEI has an explicit CC BY 4.0 grant, except W0004,
 which refers to the Salamanca project website and has no separate licence
 notice; the project explicitly applies CC BY 4.0 in the absence of exceptions.
@@ -84,8 +88,8 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 
 | Task | Next action |
 |---|---|
-| MED-17 | Finish and verify openMGH publication; verify incremental three-volume publication and pin reader to its revision; refine individual work and language metadata. |
-| MED-18 | Complete Salamanca publication, validate app reading of real large volumes and verify incremental W0004 publication and pin reader to its revision. |
+| MED-17 | 153/153 advertised editions published; independently verified incremental revision and pinned reader. Refine individual work and language metadata. |
+| MED-18 | 64/64 available TEI documents published; W0004 independently verified and reader pinned. Continue large-volume reader coverage. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |
 | MED-21 | Corpus Corporum: import only individually cleared original-source variants; compare SCTA (existing separate NC-SA collection), ALIM (ND examples excluded), DARE, Richard Rufus, Textor, PaLaFra, ITTB, Vetera Novis and Logic Museum. |
@@ -145,3 +149,65 @@ reader tests, not estimated from download counts.
   explicitly identifies the TEI as CC BY 4.0, but the [Zenodo deposit](https://zenodo.org/records/18331542)
   lists copyright plus a separate licence file; the download endpoint
   returned 403. Recheck the file and licence before mirroring.
+
+## Third-pass priority witness audit (2026-12-26)
+
+The [machine-readable audit](../tool/medieval_priority_rights_audit.json)
+records repository commits, file-level rights, SHA-256 hashes and decisions
+for the peer-reviewed Library of Digital Latin Texts material. It is
+metadata only; it is not an ingestion manifest.
+
+* **Peter Gracilis**, book I lectures 1–20 and question 1: the critical texts
+  carry CC BY-NC-SA 4.0. The question 1 repository has conflicting CC BY-SA
+  in LICENSE.md but its TEI and README are NC-SA. The lectures repository
+  also contains London diplomatic transcriptions with mixed file licences:
+  six CC BY-SA and exactly one CC BY 4.0 (`lon_pg-b1q2.xml`, lectio 2,
+  London Royal 10 A I). The latter is a valuable lead, but its file-level
+  grant conflicts with the root NC-SA announcement and the revision status
+  is draft despite a peer-reviewed milestone. Hold until the editor confirms
+  the separate permissive grant and status. SCTA already indexes the work as
+  `graciliscommentary`; avoid duplicate critical edition imports.
+* **William of Hedon**, *Tractatus de anima* d3c6: primary TEI CC BY-SA
+  versus NC-SA README; the surrounding material is NC-SA and one XML file
+  is malformed. Not admitted to the permissive collection.
+* **Wroot Sententiae** [colophon](https://sententiae.wrootpress.com/colophon/)
+  and [export](https://sententiae.wrootpress.com/export/): pilot I.17, six
+  cruxes, 33 witnesses, 59 threads. The publisher grants CC BY 4.0 on its own
+  graph and English, labels the historical Latin PD, and excludes third-party
+  copyrighted Auriol notes and marked third-party SA material. Several
+  supposed author witnesses are reports by Capreolus or Denys rather than
+  direct quotations. The graph is not a continuous commentary and includes
+  scanner gaps; the bulk download returned HTTP 403. Retain as a candidate
+  for a separate, provenance-aware excerpt collection only after actual
+  per-witness file review. Preserve reporting author and original edition
+  references; never inflate counts of complete commentaries.
+* **Eckhart**: [Stanford Global Medieval Sourcebook sermon](https://sourcebook.stanford.edu/text/eckhart_sermon_coming_lord/index.html)
+  has a Middle High German text based on Strauch's *Paradisus* and a modern
+  English translation. The PD label concerns the illustration, not the
+  edition; the page claims copyright. Locate an independent Strauch
+  transcription. For the Latin corpus, prioritize Denifle's historical
+  publications and independently cleared text witnesses; do not import a
+  modern DW/LW text simply because the medieval author is PD.
+* **Cusanus**: [Cusanus Portal](https://www.cusanus-portal.de/) offers the
+  Heidelberg Academy/Meiner critical edition; no blanket redistribution
+  grant established. The 1937 Koch edition of
+  [four sermons in Eckhart's spirit](https://digi.hadw-bw.de/view/sbhadwphkl_1936_1937_2/0057)
+  is a particularly relevant source lead, not a cleared HQ text.
+* **Aldobrandinus de Tuscanella**: distinguish *Sermones de tempore*,
+  *Sermones de sanctis* and *Scala fidei*. Concrete witnesses:
+  [Innsbruck Cod. 356](https://ulb-exhibition.uibk.ac.at/s/stams/item/3091),
+  [Vatican Pal. lat. 449](https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/bav_pal_lat_449.html),
+  [Pal. lat. 389](https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/bav_pal_lat_389.html)
+  and the [Bibale Scala fidei authority](https://bibale.irht.cnrs.fr/38915).
+  The 1937 Koch study identifies the relationship to the Cusanus material.
+  Verify manuscript-level rights and exact folio ranges before enrolling
+  in the separate facsimile lane; these are not verified e-texts.
+* **Unedited Sentences commentaries**: [AHDLMA](https://www.ahdlma.com/)
+  expressly publishes manuscript-based editions. A high-priority modern
+  item is Hugh of Saint-Cher, *In Sent.* I d. 28 (AHDLMA 74, 2007,
+  starting p. 161); no permissive grant established. Arnoldus de Seehusen,
+  BSB Clm 3546, is [a concrete manuscript witness](https://iiif.biblissima.fr/collections/manifest/cc0aa291a222afad5df182359714b232f49f4a43),
+  but its digital image grant is CC BY-NC-SA 4.0. Do not copy it. Seek
+  explicitly PD/CC BY manuscript witnesses and editor-provided TEI for
+  genuinely unedited works, recording each shelfmark, folio range, text
+  status and who owns the transcription rights.

@@ -622,6 +622,20 @@ void main() {
       final works = await worksOf(collection);
       expect(works, isNotEmpty);
       expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+      final added = id == 'openmgh'
+          ? ['openmgh.bsb00066349', 'openmgh.bsb00002026', 'openmgh.bsb00002027']
+          : ['salamanca.w0004'];
+      for (final workId in added) {
+        final newWork = works.singleWhere((w) => w.id == workId);
+        Uri? newUrl;
+        await collection.entry(newWork).build((uri, {range}) async {
+          newUrl = uri;
+          return utf8.encode('<TEI><text><body><p>De fide.</p></body></text></TEI>');
+        });
+        expect(newUrl?.pathSegments[4], 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3');
+        expect(newUrl?.path, endsWith(newWork.place));
+        expect(newWork.language, id == 'openmgh' ? 'mul' : 'es');
+      }
       final w = works.first;
       final entry = collection.entry(w);
       expect(entry.info().licence.storeSafe, isTrue);
