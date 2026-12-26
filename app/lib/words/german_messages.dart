@@ -279,6 +279,23 @@ const germanMessages = {
       '33 Traktate der Tosefta in unpunktiertem Hebräisch, Lieberman-Ausgabe, über Sefaria',
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria: Halacha und jüdisches Denken',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Zehn gemeinfreie unpunktierte hebräische Klassiker: Schulchan Aruch, Führer der Unschlüssigen, Acht Kapitel, Akeidat Jitzchak, Die Kriege des Herrn, HaEmunot veHaDeot und Ohr Haschem',
+  'Edited Arabic e-texts': 'Arabische Textausgaben',
+  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Lyrik und Prosa aus dem Hindawi-Verlag sowie Galens Hippokrates-Kommentar in arabischer Übersetzung',
+  'Medieval Hebrew and Aramaic e-texts': 'Hebräische und aramäische Texte des Mittelalters',
+  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism': 'Kommentare zum Führer der Unschlüssigen und zum Sefer Jezira sowie Texte zu jüdischem Recht und Mystik',
+  'HQ edition lacks an immutable revision/pin':
+      'Für diese Ausgabe fehlt die feste Versionsangabe oder die Prüfsumme.',
+  'Invalid HQ edition path or digest':
+      'Der Dateipfad oder die Prüfsumme dieser Ausgabe ist ungültig.',
+  'HQ edition differs from the verified copy of {0}':
+      'Die Ausgabe von „{0}“ weicht von der geprüften Fassung ab.',
+  'Unexpected JSON edition language':
+      'Die Sprache der JSON-Ausgabe entspricht nicht der erwarteten Sprache.',
+  'Unexpected plain edition language':
+      'Die Sprache der Textdatei entspricht nicht der erwarteten Sprache.',
+  'Vowel marks vary by edition. Some books include modern introductions.':
+      'Die Vokalisierung variiert je nach Ausgabe. Einige Bücher enthalten moderne Einleitungen.',
+  'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Zohar Chadash und Tikkunei Zohar sind überwiegend auf Aramäisch verfasst und enthalten hebräische Passagen.',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'The text differs from the verified copy of {0}':

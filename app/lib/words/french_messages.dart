@@ -279,6 +279,22 @@ const frenchMessages = {
       '33 traités de la Tosefta en hébreu non ponctué, édition Lieberman, via Sefaria',
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria : Halakha et pensée juive',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Dix classiques hébraïques non ponctués du domaine public : Choulkhan Aroukh, Guide des égarés, Huit chapitres, Akeidat Yitzhak, Les Guerres du Seigneur, HaEmunot veHaDeot et Ohr Hashem',
+  'Edited Arabic e-texts': 'Éditions numériques de textes arabes',
+  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose des éditions Hindawi, avec le commentaire de Galien sur Hippocrate en traduction arabe',
+  'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux en hébreu et en araméen',
+  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
+      'Commentaires du Guide des égarés et du Sefer Yetsira, textes de droit et de mystique juifs',
+  'HQ edition lacks an immutable revision/pin':
+      'La référence de version ou la somme de contrôle de cette édition manque.',
+  'Invalid HQ edition path or digest':
+      'Le chemin ou la somme de contrôle de cette édition est incorrect.',
+  'HQ edition differs from the verified copy of {0}':
+      'L’édition de « {0} » diffère de la version vérifiée.',
+  'Unexpected JSON edition language':
+      'La langue de cette édition JSON diffère de la langue attendue.',
+  'Unexpected plain edition language': 'La langue du fichier texte diffère de la langue attendue.',
+  'Vowel marks vary by edition. Some books include modern introductions.': 'La vocalisation varie selon les éditions. Certains livres comportent une introduction moderne.',
+  'Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.': 'Le Zohar Chadash et les Tikkunei Zohar sont principalement en araméen et comportent des passages en hébreu.',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
