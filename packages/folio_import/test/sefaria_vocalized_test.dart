@@ -40,13 +40,12 @@ void main() {
       // Reject changed bytes before attempting to interpret the contents.
       await expectLater(
         entry.build((uri, {range}) async {
-          if (source.startsWith('Tanakh/')) {
-            expect(uri.toString(), 'https://storage.googleapis.com/sefaria-export/json/$source');
-          } else {
-            expect(uri.host, 'huggingface.co');
-            expect(uri.path, matches(RegExp('/resolve/[0-9a-f]{40}/')));
-            expect(uri.path, endsWith('/$path'));
-          }
+          expect(uri.host, 'huggingface.co');
+          expect(
+            uri.path,
+            '/datasets/cstr/crispfolio-sources/resolve/'
+            '2e6d641fd030eb4ae9c2b1310571420bce3fb36f/$path',
+          );
           return utf8.encode('{"text":["אחר"]}');
         }),
         throwsA(isA<FormatException>().having((e) => e.message, 'message', contains(work.title))),
