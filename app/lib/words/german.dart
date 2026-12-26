@@ -130,6 +130,7 @@ const german = {
   'Notes: {0}': 'Anmerkungen: {0}',
   'Show the whole note': 'Ganze Anmerkung zeigen',
   'No other texts of this work are known.': 'Weitere Texte dieses Werkes sind nicht bekannt.',
+  'Related works': 'Verwandte Werke',
   'Title of the work': 'Titel des Werkes',
   'Whole Bibles, which contain this book too': 'Ganze Bibeln, die auch dieses Buch enthalten',
   'Menu': 'Menü',

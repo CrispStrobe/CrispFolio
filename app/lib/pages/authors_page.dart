@@ -76,7 +76,7 @@ class WorkTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // A volume opens where the work begins in it, which its page knows.
-    if (work.variants case [final only] when !work.holdsMore(only.id)) {
+    if (work.variants case [final only] when !work.holdsMore(only.id) && work.relatedIds.isEmpty) {
       return only.isScan
           ? only.facsimile?.tile(alone: true) ?? const SizedBox.shrink()
           : OfferTile(only.entry, language: true, from: only.shownSource);
@@ -182,6 +182,21 @@ class WorkPage extends StatelessWidget {
         if (work.author != work.title && work.author.isNotEmpty)
           Text(shownAuthor(work.author), style: Theme.of(context).textTheme.titleMedium),
         WorkTexts(work),
+        if (work.relatedIds.isNotEmpty)
+          FutureBuilder(
+            future: Future.wait([for (final id in work.relatedIds) knownText(shelf, id)]),
+            builder: (context, snapshot) {
+              final texts = snapshot.data?.map((row) => row?.$2).whereType<CorpusText>().toList();
+              if (texts == null || texts.isEmpty) return const SizedBox.shrink();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SectionTitle(tr('Related works')),
+                  for (final t in texts) OfferTile(t.entry, language: true, from: t.shownSource),
+                ],
+              );
+            },
+          ),
         // Whoever looks for a translation of Genesis finds it in a Bible.
         if (work.book != null)
           FutureBuilder(

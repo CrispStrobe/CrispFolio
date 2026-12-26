@@ -131,6 +131,7 @@ const french = {
   'Notes: {0}': 'Notes : {0}',
   'Show the whole note': 'Afficher toute la note',
   'No other texts of this work are known.': 'Aucun autre texte de cette œuvre n’est connu.',
+  'Related works': 'Œuvres associées',
   'Title of the work': 'Titre de l’œuvre',
   'Whole Bibles, which contain this book too': 'Bibles entières, qui contiennent aussi ce livre',
   'Menu': 'Menu',

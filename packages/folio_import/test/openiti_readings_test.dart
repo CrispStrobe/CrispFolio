@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(11));
+    expect(readings, hasLength(20));
     for (final entry in readings) {
       final info = entryOf(entry.ticket).info();
       expect(info.licence.id, 'CC-BY-NC-SA-4.0');
