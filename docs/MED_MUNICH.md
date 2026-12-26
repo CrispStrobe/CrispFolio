@@ -108,7 +108,7 @@ content-addressed receipts and checks the local sample pins.
 | Clm 26897 | 294 | 6 | 231,782,396 |
 
 Run `python tool/verify_medieval_archive.py` from the repository root.
-It reads public receipts and file metadata for the four codices and the 26
+It reads public receipts and file metadata for the four codices and the 34
 archived Fragmentarium JPEGs. It needs no credentials and downloads no images.
 For a fresh acquisition from the BSB without uploading, use
 `python tool/mirror_medieval_codices.py bsb00126898 --output /path/outside/git`.

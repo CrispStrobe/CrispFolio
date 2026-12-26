@@ -133,7 +133,40 @@ void main() {
         expect(MedievalWitness({...w.data, key: ''}).archivedScan(0), isNull);
       }
     }
-    expect(links, hasLength(26));
+    expect(links, hasLength(34));
+    for (final id in ['f-lv10', 'f-wpad']) {
+      final w = fragments.singleWhere((w) => w.value('id') == id);
+      final ids = (w.data['archive_canvases']! as List<Object?>).cast<String>();
+      expect(ids, hasLength(w.count));
+      String live(Iterable<String> order) => jsonEncode({
+        '@id': w.value('manifest'),
+        'license': w.rights,
+        'sequences': [
+          {
+            'canvases': [
+              for (final canvasId in order)
+                {
+                  '@id': canvasId,
+                  'images': [
+                    {
+                      'resource': {'@id': 'https://fragmentarium.ms/test.jpg'},
+                    },
+                  ],
+                },
+            ],
+          },
+        ],
+      });
+      expect(checkedMedievalManifest(w, live(ids)).canvases, hasLength(w.count));
+      expect(() => checkedMedievalManifest(w, live(ids.reversed)), throwsFormatException);
+      expect(w.archiveForCanvas(0, ids.first), endsWith('/$id/00001.jpg'));
+      expect(w.archiveForCanvas(0, ids.last), isNull);
+      expect(w.archiveForCanvas(-1, ids.first), isNull);
+      expect(w.archiveForCanvas(w.count, ids.last), isNull);
+      expect(MedievalReading.fromWitness(w).single.info.language, 'la');
+      final altered = MedievalWitness({...w.data, 'status': 'pending'});
+      expect(altered.archiveForCanvas(0, ids.first), isNull);
+    }
     final torun = rows.singleWhere((r) => r['id'] == 'f-boxn');
     expect(MedievalWitness({...torun, 'image_rights': pd}).archivedScan(0), isNull);
     expect(MedievalWitness({...torun, 'credit': 'unknown'}).archivedScan(0), isNull);
