@@ -65,6 +65,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Rhetoric': ['Ars rhetorica'],
     'Ventorum Situs': ['Ventorum situs et cognomina'],
   },
+  'Arnobius': {
+    'Adversus Nationes': ['Arnobii adversus nationes Libri VII', 'Disputationes adversus gentes'],
+  },
   'Athanasius of Alexandria': {
     'De Incarnatione Verbi': ['Oratio de incarnatione Verbi'],
     'Oratio quarta contra Arianos [Sp.]': ['Oratio IV contra Arianos'],
@@ -239,7 +242,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Bucolica': ['Eclogues'],
   },
   'Cassiodorus': {
-    'Variae': ['Variarum Libri Duodecim'],
+    'Chronicon': ['Chronicum Ad Theodorum Regem'],
+    'Complexiones in Epistulas, Actus apostolorum et Apocalypsin': [
+      'Complexiones In Epistollis Apostolorum',
+    ],
+    'Variae': ['Variarum Libri Duodecim', 'Variae, Praefatio'],
   },
   'Cato, Marcus Porcius': {
     'De agricultura': ['De Agri Cvltvra'],
@@ -318,6 +325,16 @@ const workTitles = <String, Map<String, List<String>>>{
   'Curtius Rufus': {
     'Historiarum Alexandri Magni': ['Historiae Alexandri Magni'],
   },
+  'Cyprian': {
+    'De exhortatione martyrii ad Fortunatum': ['De Exhortatione Martyrii'],
+    'De habitu virginum': ['De Disciplina et Habitu Virginum Liber'],
+    'De idolorum vanitate': ['Quod Idola Dii non sint'],
+    'De mortalitate': ['De Mortalite'],
+    'De oratione dominica': ['De Dominica Oratione'],
+    'De unitate ecclesiae': ['De Unitate Ecclesiae Catholicae Liber'],
+    'Epistulae': ['Epistolae'],
+    'Testimonia adversus Iudaeos': ['Testimoniorum Libri Tres adversus Judaeos'],
+  },
   'Dexippus': {
     'In Aristotelis Categorias Commentarium': [
       'In Aristotelis Categorias dubitationes et solutiones',
@@ -337,6 +354,8 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Eucherius of Lyon': {
     'De Laude Heremi': ['De laude eremi'],
+    'Epistola paraenetica': ['Epistola Paraenetica Ad Valerianum Cognatum'],
+    'Formulae spiritalis intelligentiae': ['Formulae Spiritalis Intellegentiae'],
   },
   'Eugippius': {
     'Vita Sancti Severini': ['Life of Saint Severinus'],
@@ -381,8 +400,8 @@ const workTitles = <String, Map<String, List<String>>>{
     'Noctes Atticae, Capitula': ['Capitula'],
   },
   'Gorgias': {
-    'Testimonia': ['Defense of Palamedes'],
-    'Testimonium': ['Encomium of Helen'],
+    'Defense of Palamedes': ['Testimonia'],
+    'Encomium of Helen': ['Testimonium'],
   },
   'Grattius': {
     'Cynegetica': ['Cynegeticon'],
@@ -392,6 +411,15 @@ const workTitles = <String, Map<String, List<String>>>{
     'Christus Patiens [Dub.]': ['Christus Patiens; Tragoedia Christiana, Quae Inscribi Solet'],
     'De Spiritu Sancto': ['Oratio XXXI: Theologica V: De Spiritu sancto'],
     'De Theologia': ['Oratio XXVIII: Theologica II: De theologia'],
+  },
+  'Gregory of Tours': {
+    'De gloria beatorum confessorum': ['Liber De Gloria Beatorum Confessorum'],
+    'De miraculis S. Martini': [
+      'De Miraculis Sancti Martini Episcopi',
+      'De Virtutibus Sancti Martini Episcopi',
+    ],
+    'De vita patrum': ['Vitae Patrum'],
+    'Historiae Ecclesiasticae Francorum Libri Decem': ['Historia Francorum'],
   },
   'Gregory the Great': {
     'Dialogi': ['Dialogorum Libri IV De Vita Et Miraculis Patrum Italicorum'],
@@ -512,6 +540,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Vita Malchi monachi': ['Life of Malchus'],
     'Vita Sancti Pauli Eremitae': ['Life of Paul'],
   },
+  'John Cassian': {
+    'Collationes': ['Conlationes Patrum'],
+    'De coenobiorum institutis': ['Institutiones'],
+    'De incarnatione Christi': ['De Incarnatione Domini Contra Nestorum'],
+  },
   'Junillus': {
     'De Partibus Divinae Legis Liber Duo': ['Instituta regularia divinae legis'],
   },
@@ -527,7 +560,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Saturae': ['Satires'],
   },
   'Lactantius': {
-    'Divinarum Institutionum': ['Divinarum Institutionum Liber I'],
+    'Divinarum Institutionum': ['Divinarum Institutionum Liber I', 'Divinae institutiones'],
   },
   'Leo the Great': {
     'Epistula ad Demetriadem': [
@@ -578,6 +611,10 @@ const workTitles = <String, Map<String, List<String>>>{
     'Opusculum De Ira': ['De ira'],
     'Opusculum Exhortatio Humilitatis': ['Exhortatio Humilitatis'],
   },
+  'Maximus of Turin': {
+    'Homiliae': ['Homiliae In Quatuor Classes Distributae'],
+    'Sermones': ['Sermones In Tres Classes Distributi'],
+  },
   'Nemesianus': {
     'Eclogae': ['Eclogues'],
   },
@@ -608,6 +645,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Timoleon': ['Life of Timoleon'],
     'Timotheus': ['Life of Timotheus'],
   },
+  'Novatian': {
+    'De cibis Iudaicis': ["Epistola 'De Cibis Judaicis'"],
+  },
   'Onasander': {
     'Strategicus': ['Strategikos'],
   },
@@ -624,12 +664,14 @@ const workTitles = <String, Map<String, List<String>>>{
       'Ad Augustinum Consultatio',
       'Consultatio Sive Commonitorium Ad Sanctum Augustinum',
     ],
+    'Liber Apologeticus': ['De arbitrii libertate'],
   },
   'Ovid': {
     'Epistulae': ['Heroides'],
   },
   'Paulinus of Nola': {
     'Carmina': ['Poems'],
+    'Epistulae': ['Epistolae'],
   },
   'Peter Lombard': {
     'Sententiae': ['Sentences, Books I–II'],
@@ -663,15 +705,23 @@ const workTitles = <String, Map<String, List<String>>>{
   'Polycarp': {
     'Epistula ad Philippenses': ['Epistola ad Philippenses; Fragmenta'],
   },
+  'Pontius the Deacon': {
+    'Vita Caecilii Cypriani': ['De vita et passione Cypriani'],
+  },
   'Proba': {
     'Cento': ['Centones Virgiliani Ad Testimonium Veteris Et Novi Testamenti'],
   },
   'Prosper of Aquitaine': {
     'De Gratia Dei Et Libero Voluntatis Arbitrio': ['Epistola ad Rufinum'],
+    'Expositio Psalmorum a C usque ad CL': ['Expositio Psalmorum A Centesimo Usque Ad CL'],
     'Liber contra Collatorem': [
       'Pro Defensione Augustini Contra Cassiani Presbyteri Librum / Liber Contra Collatorem / S. PROSPERI AQUITANI DE GRATIA DEI ET LIBERO ARBITRIO a LIBER…',
+      'Contra collatorem',
     ],
-    'Liber Sententiarum': ['Sententiarum Ex Operibus Augustini Delibatarum Liber Unus'],
+    'Liber Sententiarum': [
+      'Sententiarum Ex Operibus Augustini Delibatarum Liber Unus',
+      'Sententiae ex operibus S. Augustini',
+    ],
     'Libri Duo De Vocatione Omnium Gentium [Incertus]': ['De Vocatione Omnium Gentium'],
   },
   'Pseudo-Cyprian': {
@@ -703,6 +753,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Invective Against Cicero': ['pseudo In Ciceronem'],
     'Speech of Lepidus': ['Histories Oratio Lepidi'],
     'Speech of Philippus': ['Histories Oratio Philippi'],
+  },
+  'Salvian': {
+    'Epistulae': ['Epistolae'],
   },
   'Sedulius': {
     'Hymnus II.': ['A solis ortus cardine'],
@@ -745,7 +798,7 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Sulpicius Severus': {
     'Chronica': ['Chronicles'],
-    'Vita Sancti Martini': ['Life of St. Martin'],
+    'Vita Sancti Martini': ['Life of St. Martin', 'De vita beati Martini'],
   },
   'Tacitus, Cornelius': {
     'Dialogus': ['Dialogus de Oratoribus'],
@@ -799,6 +852,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De lingua Latina': ['Lingua Latina', 'Lingua Latina, Fragmenta'],
     'Res rusticae': ['de Re Rustica', 'De Agri Cultura', 'Res rusticae, Liber III'],
   },
+  'Vincent of Lérins': {
+    'Commonitorium': ['Commonitoria', 'Commonitorium Primum [ex Editione Baluziana]'],
+  },
   'Virgil': {
     'Aeneid': ['Aeneis'],
     'Eclogues': ['Eclogae'],
@@ -830,6 +886,8 @@ const textTitles = <String, String>{
   'public-domain.pg19950': 'Summa Theologiae, Tertia Pars',
   'tlg0557.tlg003a.perseus-eng3': 'Fragments', // the Greek has another number
   'tlg0557.tlg003a.perseus-eng4': 'Fragments',
+  // Doubtful ones, not the three about Martin.
+  'migne-fathers.sulpicius-epistolae': 'Epistolae [Dubiae]',
   'scta.ferv7a': 'Commentaria in Summam contra Gentiles, Liber III',
 };
 

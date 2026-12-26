@@ -134,6 +134,30 @@ void main() {
     });
   });
 
+  test('the Latin Fathers after Migne stand with their other editions', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> of(String id) =>
+        corpus.authors.expand((a) => a.works).singleWhere((w) => w.variants.any((t) => t.id == id));
+    for (final (migne, other) in [
+      ('arnobius-adversus-gentes', 'stoa0034.stoa001.opp-lat1'),
+      ('cassianus-collationes', 'stoa0076c.stoa001.opp-lat2'),
+      ('cassiodorus-chronicon', 'tmp1181.tmp1181.opp-lat1'),
+      ('cyprianus-de-idolorum-vanitate', 'stoa0104a.stoa006.opp-lat1'),
+      ('gregorius-turonensis-historia-francorum', 'latin-library.gregorytours-gregorytours'),
+      ('lactantius-divinae-institutiones', 'stoa0171.stoa009.opp-lat1'),
+      ('orosius-de-arbitrii-libertate', 'stoa0215c.stoa002.opp-lat1'),
+      ('vincentius-commonitoria', 'vetera-novis.commonitorium'),
+    ]) {
+      expect(of('migne-fathers.$migne'), same(of(other)), reason: migne);
+    }
+    // Two numbers for one work.
+    expect(of('stoa0249a.stoa001.opp-lat1'), same(of('stoa0249a.stoa004.opp-lat1')));
+    // Doubtful letters, not the three on Martin.
+    expect(of('migne-fathers.sulpicius-epistolae'), isNot(same(of('stoa0270.stoa005.opp-lat1'))));
+    // Another man, two hundred years later.
+    expect(of('stoa0034a.stoa003.opp-lat1').author, 'Arnobius the Younger');
+  });
+
   test('authors who are only in collections stand under their names, each once', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     final authors = {for (final a in corpus.authors) a.author: a};

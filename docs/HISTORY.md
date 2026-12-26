@@ -4,10 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **The Latin Fathers after Migne stand with their other editions.** Of the 59 works that came from Wikisource, 34 stood
+  beside the same work under another title: *Historia Francorum* and *Historiae Ecclesiasticae Francorum Libri Decem*,
+  *De idolorum vanitate* and *Quod Idola Dii non sint*, eight of Cyprian. Each pair was compared word by word. The
+  other way round, the doubtful letters of Sulpicius Severus are not his three on Martin any more, and Arnobius the
+  Younger is not Arnobius of Sicca. A title in `workTitles` can now be better than that of a text with a number, too: *De mortalitate*
+  and not "De Mortalite", Gorgias' *Encomium of Helen* and not "Testimonium". 8,211 works, 2,797 of them with several texts.
 - **Poets, philosophers and historians who are only in collections.** Nobody found Cratinus, Eupolis, Alcman or Leucippus by
   name, since Kock, Meineke, Bergk, Nauck, Kinkel, Diels, Peter and von Arnim stood under their own names alone. `authorsWithin` has
   455 authors in 16 volumes and where each begins; they were taken from the headings, and
-  each place was looked at. 386 of them are new in the list, which has 2,354 now, each with "Fragmenta" and the volumes, which open at the author. The
+  each place was looked at. 386 of them are new in the list, which has 2,352 now, each with "Fragmenta" and the volumes, which open at the author. The
   fragments in Müller stand with them: Ion of Chios as historian, poet and philosopher. Namesakes stay apart: `Crates Comicus`.
   Not in it: whom these editions only name and quote nothing of, and Kock's comic poets after Callias, whom the file of
   his first volume does not have.

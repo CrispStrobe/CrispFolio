@@ -59,9 +59,9 @@ stoa0022.stoa055m.opp-lat1	la	17	Ambrosius	In Epistolam Beati Pauli Ad Philemone
 stoa0022.stoa056.opp-lat1	la	72	Ambrosius	Liber De Vitiorum Virtutumque Conflictu [Incertus]
 stoa0022.stoa057.opp-lat1	la	30	Ambrosius	Philosophorum Aliquot Epistolae [Incertus]
 stoa0022.stoa058.opp-lat1	la	49	Ambrosius	Precationes Duae Hactenius Ambrosio Attributae
-stoa0034a.stoa001.opp-lat1	la	43	Arnobius	Annotationes Ad Quaedam Evangeliorum Loca
-stoa0034a.stoa002.opp-lat1	la	346	Arnobius	Conflictus De Deo Trino Et Uno
-stoa0034a.stoa003.opp-lat1	la	923	Arnobius	Commentarii In Pslamos
+stoa0034a.stoa001.opp-lat1	la	43	Arnobius the Younger	Annotationes Ad Quaedam Evangeliorum Loca
+stoa0034a.stoa002.opp-lat1	la	346	Arnobius the Younger	Conflictus De Deo Trino Et Uno
+stoa0034a.stoa003.opp-lat1	la	923	Arnobius the Younger	Commentarii In Pslamos
 stoa0040.stoa002.opp-lat1	la	157	Augustinus	De Catechizandis Rudibus
 stoa0040.stoa004.opp-lat1	la	53	Augustinus	Principia Dialecticae
 stoa0040.stoa004a.opp-lat1	la	80	Augustinus	De Diligendo Deo [Incertus]

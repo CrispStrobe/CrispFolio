@@ -490,10 +490,12 @@ const _misnumbered = {
   'tlg011': 'tlg010', // Philebus
 };
 
-/// Texts without numbers in their ids whose works share a title with others.
+/// Texts without numbers in their ids whose works share a title with others, and one that has
+/// another number than the same work elsewhere.
 const _numberOf = {
   'pg36.oratio-29': ('tlg2022', 'tlg009'), // the first speech on the Son
   'pg36.oratio-30': ('tlg2022', 'tlg010'), // the second
+  'stoa0249a.stoa001.opp-lat1': ('stoa0249a', 'stoa004'), // Salvian, Ad ecclesiam
 };
 
 final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})([a-z])?\b');
@@ -610,6 +612,7 @@ class _WorkTitles {
 
   factory _WorkTitles.of(Iterable<(String author, WorkFacts facts)> texts) {
     final numbers = <String, Map<String, bool>>{};
+    final otherwise = <String, Set<String>>{};
     final parts = <String, Set<int>>{};
     for (final (author, facts) in texts) {
       if (_numberedKey(facts.id) case final key?) {
@@ -619,6 +622,7 @@ class _WorkTitles {
           (before) => before && whole,
           ifAbsent: () => whole,
         );
+        (otherwise[_otherwiseTitled(author, facts.title)] ??= {}).add(key);
       } else if (_named(author)) {
         if (_part(facts) case final p?) {
           (parts[_otherwiseTitled(author, p.whole)] ??= {}).add(p.part.first);
@@ -627,6 +631,9 @@ class _WorkTitles {
     }
     return _WorkTitles(
       {
+        // The list may have a better title for a work than its numbered texts.
+        for (final MapEntry(key: title, value: works) in otherwise.entries)
+          title: works.length == 1 ? works.single : null,
         for (final MapEntry(key: title, value: works) in numbers.entries)
           title: switch (works.length) {
             1 => works.keys.single,
@@ -698,8 +705,14 @@ Map<String, String> _shownTitles(
       key: _title(key, texts, author, known),
   };
   final count = <String, int>{};
-  for (final title in titles.values) {
-    count.update(plainName(title), (n) => n + 1, ifAbsent: () => 1);
+  void add(String title) => count.update(plainName(title), (n) => n + 1, ifAbsent: () => 1);
+  titles.values.forEach(add);
+  // The better titles of the list, unless another work is called so.
+  for (final MapEntry(:key, value: title) in titles.entries.toList()) {
+    final better = knownTitle(author, title);
+    if (count.containsKey(plainName(better)) || count[plainName(title)] != 1) continue;
+    titles[key] = better;
+    add(better);
   }
   return {
     for (final MapEntry(:key, value: title) in titles.entries)
@@ -726,14 +739,6 @@ String _title(String key, Iterable<WorkFacts> texts, String author, _WorkTitles 
   }
   final title = _most(titles, orElse: titles.keys.first);
   if (numbered.isEmpty) return knownTitle(author, title);
-  // GLAUx says no more than that of the speeches of Gorgias. Others name them.
-  if (const {'Testimonium', 'Testimonia'}.contains(title)) {
-    return [
-          for (final f in texts)
-            if (_numberedKey(f.id) == null) _titleOf(f),
-        ].firstOrNull ??
-        title;
-  }
   return title;
 }
 
@@ -772,10 +777,7 @@ bool isSameWork(PackInfo a, PackInfo b) {
   return _named(author) &&
       plainName(a.title.replaceFirst(_parenthetical, '')).isNotEmpty &&
       author == authorGroupOf(b) &&
-      switch (_numberedKey(a.id) == null) {
-        true => _otherwiseTitled(author, a.title) == _titled(author, b.title),
-        false => _titled(author, a.title) == _otherwiseTitled(author, b.title),
-      };
+      _otherwiseTitled(author, a.title) == _otherwiseTitled(author, b.title);
 }
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the

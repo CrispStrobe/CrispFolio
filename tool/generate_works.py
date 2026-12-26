@@ -95,6 +95,11 @@ LANGUAGES = {'grc': 'grc', 'gre': 'grc', 'lat': 'la', 'eng': 'en', 'fre': 'fr', 
              'spa': 'es', 'mul': 'la', 'far': 'fa', 'heb': 'he', 'ara': 'ar', 'cop': 'cop', 'por': 'pt'}
 
 
+# Authors with a number of their own and the name of another one: this is the commentator on
+# the Psalms from the fifth century, not Arnobius of Sicca.
+NAMESAKES = {'stoa0034a': 'Arnobius the Younger'}
+
+
 def cts(repo, taken=''):
     base = SRC + repo.split('/')[1]
     for f in sorted(glob.glob(base + '/data/*/*/*.xml')):
@@ -111,6 +116,7 @@ def cts(repo, taken=''):
                       w, re.S)
         entry = m[2] if m else ''
         author = find(r'<ti:groupname[^>]*>(.*?)</ti:groupname>', g) or find(r'<author\b[^>]*>(.*?)</author>', head)
+        author = NAMESAKES.get(name.split('.')[0], author)
         title = find(r'<ti:title[^>]*>(.*?)</ti:title>', w) or find(r'<title\b[^>]*>(.*?)</title>', head)
         about = find(r'<ti:description[^>]*>(.*?)</ti:description>', entry)
         if not about:
