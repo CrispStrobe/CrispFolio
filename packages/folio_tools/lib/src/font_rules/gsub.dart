@@ -1,6 +1,5 @@
 // From the package crisp_diacritics 0.2.0 (https://github.com/CrispStrobe/crisp-diacritics),
-// MIT License, Copyright (c) 2026 CrispStrobe. Unchanged but for the format and
-// braces.
+// MIT License, Copyright (c) 2026 CrispStrobe. Adapted to expose the available options.
 import 'dart:typed_data';
 
 /// Runs the lookups of an OpenType GSUB table on a line of glyphs, as a text
@@ -40,6 +39,8 @@ class GsubTable {
 
   int _u16(int at) => _data[at] << 8 | _data[at + 1];
   int _u32(int at) => _u16(at) * 0x10000 + _u16(at + 2);
+
+  bool hasOption(String name) => _options.containsKey(name);
 
   /// Applies the lookups to [run], and those of [options], in the order in which
   /// the table has them.

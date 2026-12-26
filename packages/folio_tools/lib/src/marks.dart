@@ -69,8 +69,8 @@ const markModels = [
         'Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts',
     address:
         'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-        'e067acb0dcd013b7dfc03512264432e760520114/dart/lib/assets/hebrew.cdr',
-    sha256: '76dcecfd919570e141712eafb4fecc178728d8f1e138af3334d8a02d1aeed986',
+        '89b31db661418afc11e549541a3b04347a45399a/dart/lib/assets/hebrew.cdr',
+    sha256: 'dd89817280dc924338253136e01f8cc23c9f7177ec3f90a7f710f78e64d645fd',
     rules: true,
   ),
   MarkModel(
@@ -104,6 +104,23 @@ const markModels = [
     surer: true,
   ),
 ];
+
+/// An explicit reading of the installed Niqqud Noto rules. Both profiles
+/// refer to the same download. Ordinary Hebrew never selects ss06 by default.
+final mishnahRules = _kaufmann(markModels.singleWhere((m) => m.id == 'marks-older-hebrew-rules'));
+
+MarkModel _kaufmann(MarkModel base) => MarkModel(
+  id: base.id,
+  title: 'Kaufmann Mishnah readings',
+  language: base.language,
+  megabytes: base.megabytes,
+  licence: base.licence,
+  address: base.address,
+  sha256: base.sha256,
+  credit: "${base.credit}, with Dan Be’eri’s Kaufmann Mishnah readings (ss06)",
+  rules: true,
+  mishnah: true,
+);
 
 /// A library that can ask a [MarkModel].
 abstract interface class MarkingLibrary implements Library {

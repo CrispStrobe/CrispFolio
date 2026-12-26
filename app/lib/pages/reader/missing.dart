@@ -15,10 +15,16 @@ class _MissingText extends StatefulWidget {
 class _MissingTextState extends State<_MissingText> {
   Future<(CorpusWork, CorpusText?)?>? _known;
 
+  bool? _restricted;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _known ??= knownText(ShelfScope.of(context), widget.id);
+    final shelf = ShelfScope.of(context);
+    if (_restricted != shelf.forStore) {
+      _restricted = shelf.forStore;
+      _known = knownText(shelf, widget.id);
+    }
   }
 
   @override
@@ -31,6 +37,19 @@ class _MissingTextState extends State<_MissingText> {
           return Scaffold(
             appBar: AppBar(),
             body: const Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (found.hasError) {
+          return PageFrame(
+            title: tr('Text'),
+            children: [
+              Message(explain(found.error!), icon: Icons.error_outline),
+              TextButton.icon(
+                icon: const Icon(Icons.refresh),
+                label: Text(tr('Retry')),
+                onPressed: () => setState(() => _known = knownText(shelf, widget.id)),
+              ),
+            ],
           );
         }
         final (work, text) = found.data ?? (null, null);

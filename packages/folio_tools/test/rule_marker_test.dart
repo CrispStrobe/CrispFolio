@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 /// Rules for the glyphs 1 to 3 (dalet, bet, resh), 4 to 6 (qamats, dagesh, tsere), and 8 and 9
 /// (shin and its right dot): dalet gets the first two marks, bet the last, shin its dot, and resh a
 /// tsere if dagesh and qamats follow it in this order.
-Uint8List _rules({String script = 'hebr'}) {
+Uint8List _rules({String script = 'hebr', bool withOption = false}) {
   final table = BytesBuilder();
   void u16(List<int> values) {
     for (final v in values) {
@@ -44,6 +44,10 @@ Uint8List _rules({String script = 'hebr'}) {
       'glyphs': 10,
       'marks': [4, 5, 6, 7, 9],
       'lookups': [0, 1, 2],
+      if (withOption)
+        'options': {
+          'mishnah': [3],
+        },
       'characters': {
         '${0x5D3}': 1,
         '${0x5D1}': 2,
@@ -69,6 +73,19 @@ Uint8List _rules({String script = 'hebr'}) {
 }
 
 void main() {
+  test('the Kaufmann option uses the same file and cannot leak into default readings', () {
+    final defaultRules = markModels.singleWhere((m) => m.id == mishnahRules.id);
+    expect(defaultRules.mishnah, isFalse);
+    expect(mishnahRules.mishnah, isTrue);
+    expect(mishnahRules.address, defaultRules.address);
+    expect(mishnahRules.sha256, defaultRules.sha256);
+    final marker = RuleMarker.ofFile(_rules(withOption: true));
+    expect(marker.read('רב').single.text, compose('רבֵ'));
+    expect(marker.read('רב', mishnah: true).single.text, compose('רֵבֵ'));
+    expect(marker.read('רב').single.text, compose('רבֵ'));
+    expect(() => RuleMarker.ofFile(_rules()).read('רב', mishnah: true), throwsFormatException);
+  });
+
   test('rules of a font become marks of a text', () {
     final file = _rules(), marker = RuleMarker.ofFile(file);
     List<String> read(String text) => [for (final r in marker.read(text)) r.text];

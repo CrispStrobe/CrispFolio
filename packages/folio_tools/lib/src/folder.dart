@@ -269,7 +269,7 @@ class FolderLibrary
   @override
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
     final path = modelFile(model.id).path;
-    if (model.rules) return Isolate.run(() => _byRules(path, texts));
+    if (model.rules) return Isolate.run(() => _byRules(path, texts, model.mishnah));
     if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
       return NativeMarker(library, path).mark(texts);
     }
@@ -277,9 +277,9 @@ class FolderLibrary
     return markTexts(path, texts, workers: most.clamp(1, 6));
   }
 
-  static List<List<Reading>> _byRules(String path, List<String> texts) {
+  static List<List<Reading>> _byRules(String path, List<String> texts, bool mishnah) {
     final marker = RuleMarker.ofFile(File(path).readAsBytesSync());
-    return [for (final t in texts) marker.read(t)];
+    return [for (final t in texts) marker.read(t, mishnah: mishnah)];
   }
 
   File _directions(String text, String model) {

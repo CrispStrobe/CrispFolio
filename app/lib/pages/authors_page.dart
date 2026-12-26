@@ -210,56 +210,59 @@ class _AuthorIndexState extends State<AuthorIndex> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(tr('All authors'))),
-    body: Later<Corpus<CorpusText>>(corpusFor(ShelfScope.of(context)), (corpus) {
-      final names = corpus.authors;
-      String initial(String name) => plainName(name).characters.take(1).toString().toUpperCase();
-      final letters = {
-        for (final a in names)
-          if (a.author.isNotEmpty) initial(a.author),
-      }..remove('');
-      final results = [
-        for (final a in names)
-          if ((_letter.isEmpty || initial(a.author) == _letter) &&
-              plainName('${a.author} ${shownAuthor(a.author)}').contains(_query))
-            a,
-      ];
-      return Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  decoration: InputDecoration(
-                    labelText: tr('Search'),
-                    prefixIcon: const Icon(Icons.search),
+    body: KeyedSubtree(
+      key: ValueKey(ShelfScope.of(context).forStore),
+      child: Later<Corpus<CorpusText>>(corpusFor(ShelfScope.of(context)), (corpus) {
+        final names = corpus.authors;
+        String initial(String name) => plainName(name).characters.take(1).toString().toUpperCase();
+        final letters = {
+          for (final a in names)
+            if (a.author.isNotEmpty) initial(a.author),
+        }..remove('');
+        final results = [
+          for (final a in names)
+            if ((_letter.isEmpty || initial(a.author) == _letter) &&
+                a.matchesName(_query, localized: shownAuthor(a.author)))
+              a,
+        ];
+        return Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      labelText: tr('Search'),
+                      prefixIcon: const Icon(Icons.search),
+                    ),
+                    onChanged: (value) => setState(() => _query = plainName(value)),
                   ),
-                  onChanged: (value) => setState(() => _query = plainName(value)),
+                ),
+                PopupMenuButton<String>(
+                  tooltip: tr('First letter'),
+                  onSelected: (letter) => setState(() => _letter = letter),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: '', child: Text(tr('All authors'))),
+                    for (final letter in letters.toList()..sort())
+                      PopupMenuItem(value: letter, child: Text(letter)),
+                  ],
+                  icon: _letter.isEmpty ? const Icon(Icons.sort_by_alpha) : Text(_letter),
+                ),
+              ],
+            ),
+            Text(FolioWords.of(context).plural(results.length, '1 author', '{0} authors')),
+            if (results.isEmpty)
+              Message(tr('Nothing found'), icon: Icons.search_off)
+            else
+              Expanded(
+                child: ListView.builder(
+                  itemCount: results.length,
+                  itemBuilder: (_, i) => AuthorTile(results[i]),
                 ),
               ),
-              PopupMenuButton<String>(
-                tooltip: tr('First letter'),
-                onSelected: (letter) => setState(() => _letter = letter),
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: '', child: Text(tr('All authors'))),
-                  for (final letter in letters.toList()..sort())
-                    PopupMenuItem(value: letter, child: Text(letter)),
-                ],
-                icon: _letter.isEmpty ? const Icon(Icons.sort_by_alpha) : Text(_letter),
-              ),
-            ],
-          ),
-          Text(FolioWords.of(context).plural(results.length, '1 author', '{0} authors')),
-          if (results.isEmpty)
-            Message(tr('Nothing found'), icon: Icons.search_off)
-          else
-            Expanded(
-              child: ListView.builder(
-                itemCount: results.length,
-                itemBuilder: (_, i) => AuthorTile(results[i]),
-              ),
-            ),
-        ],
-      );
-    }, explain: explain),
+          ],
+        );
+      }, explain: explain),
+    ),
   );
 }
