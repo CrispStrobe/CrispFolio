@@ -494,33 +494,15 @@ class _WordDetailsState extends State<_WordDetails> {
 
   // The pane rebuilds when definitions arrive or a display setting changes.
   // Cache only this selection and keep the original classical ordering intact.
-  final _decoded = <String, List<Map<String, dynamic>>>{};
-
-  List<Map<String, dynamic>> _decodeReadings(String raw) {
-    try {
-      final value = jsonDecode(raw);
-      if (value is List) return value.whereType<Map<String, dynamic>>().toList();
-    } on FormatException {
-      return const [];
-    }
-    return const [];
-  }
+  final _decoded = <String, List<Json>>{};
 
   Widget? _camelCandidates(BuildContext context, int token, String? raw) {
     if (raw == null) return null;
-    final candidates = _decoded.putIfAbsent(raw, () => _decodeReadings(raw)).toList();
-    if (candidates.isEmpty) return null;
+    final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
+    if (stored.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21);
-    final canRank = candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
-    if (canRank && !_classical) {
-      candidates.sort((a, b) {
-        final rank = (a['nativeRank'] as int).compareTo(b['nativeRank'] as int);
-        return rank == 0 ? (a['modernOrder'] as int).compareTo(b['modernOrder'] as int) : rank;
-      });
-    }
-    final chosen = AddedMarks.of(_pack, token)?.chosen == true
-        ? shownWholeWord(_pack, token)
-        : null;
+    final (:candidates, :canRank, :chosen) =
+        arabicCandidates(_pack, token, stored, modern: !_classical);
     final source = _pack.layer('text')!.value(token);
     final contextual = candidates.indexWhere(
       (c) =>
@@ -528,15 +510,13 @@ class _WordDetailsState extends State<_WordDetails> {
     );
     final useContext = _contextual && contextual >= 0 && chosen == null;
     if (useContext) candidates.insert(0, candidates.removeAt(contextual));
-    final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
-    if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
     final preview = candidates
         .map((c) => c['diac'])
         .whereType<String>()
         .where((form) => form != source && sameArabicLetters(source, form))
         .firstOrNull;
     const previewCount = 6;
-    Widget reading(Map<String, dynamic> candidate) => ListTile(
+    Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
       trailing: switch (candidate['diac']) {

@@ -439,6 +439,90 @@ without a server. For Greek there are odyCy (small) and
 biblical Greek). Nobody has checked the results. How good they are, by language and kind of
 text, is in [docs/DESIGN.md](docs/DESIGN.md#analysis).
 
+### Inspect pasted text or a passage in a book
+
+Open **Dictionaries → On this device → Analyse text without a book**, choose
+the language and paste up to 4,096 characters. **Analyse** works offline, even
+with an empty library. Each row gives the word and its search form. Arabic
+also shows possible clitics, stems, roots and grammatical features. Treat these
+rule-based suggestions as hypotheses. Arabic, Ancient Greek and Persian have
+transliteration. Greek and Latin have suggested hexameter for single lines of
+up to 300 characters. **Analysis as JSON** shows the structured result.
+On desktop you can run CrispNLP separately below the result and expand its own
+JSON for the complete native output.
+
+The corresponding commands work without installed books or weights.
+
+```sh
+./folio inspect ar 'وَالْكِتَابُ' --json
+./folio inspect grc 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος'
+./folio inspect he 'שָׁלוֹם'
+./folio inspect fa 'او کتاب خواند.'
+./folio inspect la 'Arma virumque cano Troiae qui primus ab oris' --mixed=yes
+```
+
+For installed editions, replace `BOOK` and `REF` with the text ID and reference.
+Use `--json` for structured output. These views leave the edition unchanged.
+
+| Reader action | Command |
+| --- | --- |
+| Open **Latin hexameter** or **Experimental Greek hexameter** with the stricter prose filter | `./folio metre BOOK REF --mixed=yes` |
+| Open **CAMeL Morph readings** in the word pane | `./folio word BOOK REF --readings=classical` |
+| Switch CAMeL to modern ranking | `./folio word BOOK REF --readings=modern` |
+| Read stored grammatical analysis | `./folio word BOOK REF` |
+| Inspect sentence dependencies | `./folio syntax BOOK REF` |
+| Read the interlinear view | `./folio interlinear BOOK REF` |
+
+Metre prefers an existing scan for the same text and reference. CAMeL needs
+an edition with stored candidates. Any chosen reading stays first. Older
+editions without ranking scores retain their saved order. Omitting
+`--readings` preserves the original serialized candidate field.
+The MCP tools are `inspect_words`, `scan_metre` and `analyse_word`.
+
+### CrispNLP passage predictions
+
+The desktop reader can predict Universal POS tags, grammatical splits and dependencies
+for one passage on demand. This is an experimental second reading. The edition,
+including existing morphology and lemmas, stays unchanged. See the
+[accuracy table, reading guidance and source priorities](docs/crispnlp.md).
+
+Build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-compact/tools/nlp).
+The standalone build requires ggml. These commands start in that checkout.
+
+```sh
+git submodule update --init ggml
+cmake -S tools/arabic_nlp -B build-nlp -DCMAKE_BUILD_TYPE=Release
+cmake --build build-nlp --target crisp-ar
+export CRISPNLP_EXECUTABLE="$PWD/build-nlp/crisp-ar"
+```
+
+Launch the desktop app from the same environment or put `crisp-ar` beside its executable
+(`crisp-ar.exe` on Windows). Open a passage reference and choose the CrispNLP download
+action. It fetches the [compact Q8_0 model](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
+only after you ask, and checks its SHA-256. Subsequent predictions work offline. The
+number after the arrow identifies the predicted head word in this passage. The button
+to remove the model appears alongside the results. Web and mobile builds hide this
+desktop-only action.
+
+The command line can also use its own local model folder under `FOLIO_HOME`.
+
+```sh
+folio get nlp-ar-v3 nlp-grc-v3 nlp-he-v3 nlp-fa-v3 nlp-la-v3
+echo 'وكتب علي' | folio nlp ar
+echo 'Ἐν ἀρχῇ ἦν ὁ λόγος.' | folio nlp grc
+echo 'בְּרֵאשִׁית' | folio nlp he
+echo 'او کتاب خواند.' | folio nlp fa
+echo 'Arma virumque cano.' | folio nlp la
+```
+
+Give one passage of at most 64 KiB on standard input. The output is UTF-8 JSON.
+Offsets are half-open byte ranges in the exact input, including intervening whitespace.
+Head indices start at zero in JSON. A root points to itself. For the reader, displayed
+indices start at one. Only the local `crisp-ar` process receives the passage. It uses
+the experimental runtime flag `CRISPEMBED_ARABIC_NLP=1` for all five languages.
+The models have different training coverage. Verify predictions on historical texts
+against the edition or a lexicon, particularly Hebrew outside parliamentary language.
+
 ## Points and accents
 
 Hebrew, Arabic and Ancient Greek that is written without vowel points or accents gets them from

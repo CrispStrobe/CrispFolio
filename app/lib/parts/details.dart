@@ -33,6 +33,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'citations.dart';
 import 'common.dart';
+import 'crisp_nlp.dart';
 import 'entries.dart';
 import 'mark_note.dart';
 import 'offers.dart';

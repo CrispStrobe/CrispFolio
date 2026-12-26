@@ -736,6 +736,9 @@ class Shelf extends ChangeNotifier
 
   bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      _models.predictPassage(model, text, cancel);
+
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
 

@@ -264,6 +264,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
               ),
             ),
         ],
+        if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
+          PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
         if (_isRange && task == _StudyTask.words) ...[
           Row(
             children: [
@@ -1022,32 +1024,8 @@ class _VerseMetreState extends State<VerseMetre> {
     }
   }
 
-  HexameterLineScan? _read() {
-    final pack = widget.pack, p = widget.passage;
-    final line = pack.passageText(p).trim();
-    try {
-      final stored = scansionOf(pack, p);
-      if (stored != null) {
-        if (stored.sourceText.trim() != line || stored.ref != pack.refs[p]) return null;
-        return stored;
-      }
-      if (line.length > 300 || line.contains('\n')) return null;
-      if (_epic(pack.info.language)) {
-        return scanGreekHexameter(line, ref: pack.refs[p], mixedText: _mixedText);
-      }
-      return scanLatinHexameter(
-        line,
-        ref: pack.refs[p],
-        language: pack.info.language,
-        mixedText: _mixedText,
-      );
-    } on FormatException {
-      return null;
-    } on TypeError {
-      // An older or malformed annotation must not break passage details.
-      return null;
-    }
-  }
+  HexameterLineScan? _read() =>
+      scanPassageMetre(widget.pack, widget.passage, mixedText: _mixedText);
 
   @override
   Widget build(BuildContext context) {

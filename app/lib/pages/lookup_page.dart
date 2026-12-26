@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/crisp_nlp.dart';
 import '../parts/entries.dart';
 import '../parts/script_keys.dart';
 import '../words/words.dart';
@@ -88,6 +89,7 @@ class _LookupPageState extends State<LookupPage> {
           }),
         ),
         const SizedBox(height: 16),
+        if (!_isOnline) const InspectText(),
         if (_isOnline) ...[
           DropdownButtonFormField<String>(
             initialValue: _dictionary,

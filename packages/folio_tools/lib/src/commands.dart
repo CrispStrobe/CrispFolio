@@ -38,6 +38,7 @@ import 'parallels.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
 
+part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/words.dart';
 part 'commands/meaning.dart';
@@ -169,7 +170,7 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
-final List<Command> commands = [..._textCommands, ..._studyCommands];
+final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 
