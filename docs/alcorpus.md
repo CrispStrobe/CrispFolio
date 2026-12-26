@@ -33,3 +33,39 @@ before publication (18,500 Arabic and 34,411 Latin passages). The reader
 index pins each edition's exact revision and SHA-256, with its source credits,
 and uses the same paragraph-aware importer. Source metadata can be rebuilt
 from the published audit using `tool/alcorpus_index.py <audit.json>`.
+
+## Finding a parallel edition
+
+In the collection search, paste a full edition ID such as
+`alcorpus-kindi-int.ar`. The results include both Latin translations, each
+with its own attribution. Search for `Intellect Gundisalvi` to narrow the
+list by contributor. The source credit retains the qualification “probably”.
+The language and licence filters still apply. The links describe whole works.
+They make no claims about page numbers or passage correspondence.
+
+The reviewed set covers 51 Arabic editions and 56 Latin counterparts.
+Forty-four pairs share the same upstream work stem and author. The remaining
+seven use the following Latin suffixes, checked against titles and credits.
+
+| Arabic stem | Latin suffixes |
+| --- | --- |
+| albu-intro | her, js |
+| algorismi-algebra | gc, rc |
+| fara-scien | gc |
+| kindi-int | dg, gc |
+| mesue-aph | a, b |
+| rhaz-alman | b |
+| saffar-astrolab | js, pt |
+
+The Logic section of al-Ġazālī’s *Maqāṣid* has narrower scope than the
+complete work. Galen’s *On the Pulse for Beginners* and Ibn Rušd’s middle
+commentary on the *Posterior Analytics* have no verified Latin counterpart
+in this release. Keep them separately accessible.
+
+## Checking a local snapshot
+
+Run `python3 tool/alcorpus_index.py --check <audit.json>` with the original
+audit from the pinned HF snapshot. It validates the audit digest and compares
+all edition fields, including attribution, order, file locations, digests and
+sizes, against the checked-in registry. A staged catalog rebuild also performs
+this check after re-reading the TEI files. Neither check publishes anything.
