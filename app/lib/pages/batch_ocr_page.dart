@@ -41,6 +41,7 @@ class BatchOcrPage extends StatefulWidget {
 
 class _BatchOcrPageState extends State<BatchOcrPage> {
   final _title = TextEditingController(), _source = TextEditingController();
+  final _author = TextEditingController(), _leaf = TextEditingController();
   final _first = TextEditingController(text: '1');
   late final _language = TextEditingController(text: widget.language);
   final _id = 'ocr-${DateTime.now().millisecondsSinceEpoch}';
@@ -55,7 +56,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   @override
   void dispose() {
     _stop = true;
-    for (final controller in [_title, _source, _first, _language]) {
+    for (final controller in [_title, _source, _first, _language, _author, _leaf]) {
       controller.dispose();
     }
     super.dispose();
@@ -85,6 +86,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   HistoricalOcrBook get _book => HistoricalOcrBook(
     id: _id,
     title: _title.text.trim(),
+    author: _author.text.trim(),
     language: _language.text.trim(),
     source: _source.text.trim(),
     licence: _licence,
@@ -104,11 +106,20 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       );
       return;
     }
+    final leaf = int.tryParse(_leaf.text.trim());
+    if (_leaf.text.trim().isNotEmpty && (leaf == null || leaf < 0)) {
+      setState(() => _error = tr('Enter a nonnegative leaf number or leave it empty.'));
+      return;
+    }
     final start = _pages.length;
     http.Client? owned;
     bool cancelled() => _stop || !mounted;
     try {
-      final scans = historicalOcrScans(_files.map((f) => f.name).toList(), firstPage: first);
+      final scans = historicalOcrScans(
+        _files.map((f) => f.name).toList(),
+        firstPage: first,
+        firstLeaf: leaf,
+      );
       final files = {for (final (i, scan) in scans.indexed) scan.id: _files[i]};
       final remaining = scans.skip(start).toList();
       final destination = Uri.parse(service.address).origin;
@@ -146,6 +157,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
         readImage: (scan) => files[scan.id]!.readAsBytes(),
         id: _id,
         title: _title.text.trim(),
+        author: _author.text.trim(),
         language: _language.text.trim(),
         source: _source.text.trim(),
         licence: _licence,
@@ -238,8 +250,9 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             Text(tr('Choose an OpenAI-compatible service in Settings for two-pass OCR.')),
             TextButton(
               onPressed: () async {
-                await Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage()));
+                await Navigator.of(
+                  context,
+                ).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage()));
                 if (mounted) setState(() {});
               },
               child: Text(tr('Settings')),
@@ -289,9 +302,13 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               ),
               field(_title, tr('Title')),
               gap,
+              field(_author, tr('Author')),
+              gap,
               field(_language, tr('Language code'), hint: 'ar, la, de, …'),
               gap,
               field(_first, tr('First printed page')),
+              gap,
+              field(_leaf, tr('First scan leaf (optional)')),
               gap,
               CheckboxListTile(
                 value: _fraktur,
