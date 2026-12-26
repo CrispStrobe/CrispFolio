@@ -4,29 +4,35 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 ### Next verification
 
-- **Corpus browser**. Compare the author index with source browsing for
-  ambiguous titles, manuscript-only witnesses and anonymous works.
-  Verify that changing the active edition retains the citation and
-  that restricted editions stay outside the store catalogue.
-
-- **CI**. Keep the required checks on one runner. Measure the effect of
-  sharing browser compilation across the two packages. Preserve full
-  release checks on main and for unknown inputs.
+- **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
+  `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Reuse readings while the same passage is open. Verify
   ordinary and stricter readings independently, including unresolved lines.
   On tablets, check repeated filter changes and switching editions at
   enlarged text sizes alongside the DID-02 layout checks.
 
-### Backlog
+### Taken on next
 
-**Taken on next** (26 December 2026, branch `claude/inspiring-keller-2jkkp9`; others please choose
-something else):
+26 December 2026. Others please choose something else.
+
+Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
+
+- **Works under several titles.** Texts without a number join a work by its title only, so a
+  translation called "Republic" stays apart from "De re publica" of the same author. Find the works
+  of one author that have just one language each, and join those that are the same after a look.
+- **The corpus in the command line and for assistants**: `folio works`, which leads from an author to
+  the works, their languages and what can be downloaded, as the pages of the app do.
+- **Facsimiles beside the text**: the page of a work names them; the reader's menu does not yet.
+
+Branch `claude/inspiring-keller-2jkkp9`:
 
 - Item 11: further Latin authors from Wikisource after Migne, beginning with Remigius of Auxerre,
   Haymo, Smaragdus and Rufinus.
 - Item 7: finished directions for the search by meaning in more Bibles.
 - Searches that find nothing without saying why: look up references, headings and values of the
   analysis in texts of every collection, as was done for 33 texts.
+
+### Backlog
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
@@ -168,7 +174,7 @@ something else):
       To do: publish the model, pin it, and offer both as one choice.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
-      author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
+      one model for library, catalogue, collections and facsimiles, `Corpus.of`), same-work
       parallel candidate filtering in `ReaderController`), multi-column comparison & `/read/a,b,c/REF`
       deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 31 Schleiermacher
       works, Aristotle, Quran, etc.), complete Perseus LSJ (`lsj-full`) and Lewis & Short

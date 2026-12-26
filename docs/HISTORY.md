@@ -10,6 +10,9 @@ Completed plan items and lanes, newest first.
   and titles join texts without numbers to numbered works, so Plato's Euthyphro has its Greek, German
   and English texts from five collections together. Books of the Bible are works of their own.
   - "Browse by author and work" has a page for each level. Search leads to authors and works.
+    Facsimiles stand among the texts of their work.
+  - Some 70 authors who were listed twice under different names are one now. Each pair was looked at:
+    people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
@@ -28,6 +31,15 @@ Completed plan items and lanes, newest first.
   close and reopen checks and enlarged Hebrew tablet layouts.
 - **DID-05**. Show the suggested pause in the verse and let readers
   inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
+
+- **Fonts for points and accents are renewed.** They were downloaded once and kept for ever, so
+  corrections never arrived. A font has a version now; the one on the device is shown until the new
+  one is loaded, which the next session uses (`diacritics_fonts.dart`).
+- **Mishnah as in the Kaufmann manuscript**: a new option of Niqqud Noto 2.006 in the reader.
+- **CI** needs fewer and shorter turns on the shared runners. `main` does not repeat what a pull
+  request was checked with on the same files (`tool/ci_checked.py`), browser tests compile in
+  batches (152 to 31 s here), app tests run beside them, both web builds side by side, and changes of
+  documentation alone skip browser and app tests.
 
 - **DID-05**. Revised the Greek mixed-text filter and added duplicate
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)

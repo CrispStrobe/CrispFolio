@@ -407,6 +407,9 @@ class _ViewBar extends StatelessWidget {
                       case 'heBareYhwh':
                         shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
                         unawaited(shelf.saveSettings());
+                      case 'heMishnah':
+                        shelf.hebrewMishnah = !shelf.hebrewMishnah;
+                        unawaited(shelf.saveSettings());
                       case 'polytonic':
                         unawaited(
                           shelf.showGreekIn(
@@ -482,6 +485,12 @@ class _ViewBar extends StatelessWidget {
                           tr('Leave YHWH bare'),
                           shelf.hebrewBareYhwh,
                           badge: 'ss04',
+                        ),
+                        _checkItem(
+                          'heMishnah',
+                          tr('Mishnah as in the Kaufmann manuscript'),
+                          shelf.hebrewMishnah,
+                          badge: 'ss06',
                         ),
                       ],
                     ],
