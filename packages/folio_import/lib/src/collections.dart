@@ -130,7 +130,7 @@ class Collection {
           work.kilobytes / 1000,
           () => _info(
             work,
-            source: 'https://archive.org/details/${work.place.substring(5)}',
+            source: work.sourceUrl ?? 'https://archive.org/details/${work.place.substring(5)}',
             notes: packs!.notes,
           ),
           madeAt: packs!.at,
@@ -736,6 +736,14 @@ final List<Collection> collections = [
       'Recognised and analysed by a program, without correction.',
       'The numbers are the page of the scan and the line, not the columns of Migne.',
     ],
+    packs: (
+      at: _scannedPacks,
+      notes: const [
+        'Recognised and analysed by a program, without correction.',
+        'The numbers are the page of the scan and the line. The columns of Migne are marks beside them, so that “PG 124, 501 B” can be found.',
+        'We found the columns by another scan of the same volume, in which the lengths of the words are the same. The beginning of a column or of a part A to D can be off by a line or two, and a few pages have none.',
+      ],
+    ),
     build: (info, work, fetch) async => importCalfa(
       const LineSplitter().convert(
         await fetch.unzipped(
