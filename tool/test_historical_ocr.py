@@ -35,6 +35,19 @@ class HistoricalOcrTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ho.extract_json_object(raw)
 
+    def test_fraktur_guard_is_explicit(self):
+        page = {"schema_version": 1, "page": {"printed_page": "1", "blocks": [
+            {"type": "paragraph", "lines": ["dieses Beispiel " * 50]}]}}
+        self.assertFalse(ho.validate_page(page)[0])
+        self.assertIn("long ſ", ho.validate_page(page, fraktur=True)[0][0])
+
+    def test_manifest_rejects_output_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "pages.json"
+            manifest.write_text(json.dumps([{"id": "../escape", "image": "pages.json"}]))
+            with self.assertRaisesRegex(SystemExit, "unsafe page id"):
+                ho.collect_sources([], manifest)
+
     def test_validate_review_requires_known_confidence(self):
         self.assertEqual(["review object missing or confidence invalid"], ho.validate_review({"confidence": "unknown"}))
         self.assertEqual([], ho.validate_review({"confidence": "high"}))
@@ -196,6 +209,11 @@ class HistoricalOcrTests(unittest.TestCase):
             opts.force = False
             source = ho.PageSource("drey_p121", image, leaf="n130")
             self.assertEqual("n130", ho.process_page(source, opts)["source"]["leaf"])
+            opts.offline = True
+            with self.assertRaisesRegex(ValueError, "no cached page"):
+                ho.process_page(ho.PageSource("missing", image), opts)
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                ho.process_page(ho.PageSource("drey_p121", image, sha256="0" * 64), opts)
             image.write_bytes(b"replacement")
             with self.assertRaisesRegex(ValueError, "cached scan"):
                 ho.process_page(source, opts)

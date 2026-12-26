@@ -151,6 +151,7 @@ class PageSource:
     image: Path
     printed_page: str | None = None
     leaf: str | None = None
+    sha256: str | None = None
 
     @property
     def expected_printed(self) -> str | None:
@@ -180,6 +181,8 @@ class Options:
     response_format: bool
     make_pack: bool = False
     folio_repo: Path | None = None
+    fraktur: bool = False
+    offline: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -517,6 +520,7 @@ def validate_page(
     *,
     page_id: str | None = None,
     expected_printed: str | None = None,
+    fraktur: bool = False,
 ) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -567,6 +571,8 @@ def validate_page(
                 warnings.append(f"block {index}: footnote marker repeated in first line")
     if not total_text.strip():
         errors.append("page contains no text")
+    if fraktur and len(total_text) >= 500 and total_text.count("s") >= 10 and "ſ" not in total_text:
+        errors.append("No long ſ in a full Fraktur page. Check all medial s against the scan and restore printed ſ.")
     if len(total_text) > 30000:
         warnings.append("page transcription is unusually long")
     return errors, warnings
@@ -761,6 +767,8 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     raw_dir.mkdir(parents=True, exist_ok=True)
     final_path = page_dir / f"{source.id}.json"
     image_sha = hashlib.sha256(source.image.read_bytes()).hexdigest()
+    if source.sha256 and source.sha256.lower() != image_sha:
+        raise ValueError(f"{source.id}: image differs from manifest checksum")
     if final_path.exists() and not opts.force:
         cached = json.loads(final_path.read_text(encoding="utf-8"))
         original = cached["source"]
@@ -776,10 +784,16 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
             log(f"WARNING {source.id}: legacy cached scan has no image hash")
         if source.leaf and not original.get("leaf"):
             original["leaf"] = source.leaf
+        errors, warnings = validate_page(cached, expected_printed=source.expected_printed, fraktur=opts.fraktur)
+        errors.extend(validate_review(cached["review"]))
+        cached["validation"] = {"ok": not errors, "errors": errors, "warnings": warnings}
+        cached["metrics"] = page_metrics(cached)
         if log:
             log(f"CACHED {source.id}")
         return cached
 
+    if opts.offline:
+        raise ValueError(f"{source.id}: no cached page in offline mode")
     image_url = image_data_url(source.image)
     started = time.time()
 
@@ -805,7 +819,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         json.dumps(draft_page, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     draft_errors, draft_warnings = validate_page(
-        draft_page, page_id=source.id, expected_printed=source.expected_printed
+        draft_page, page_id=source.id, expected_printed=source.expected_printed, fraktur=opts.fraktur
     )
     if log:
         log(f"PASS1 {source.id} blocks={len(draft_page['page']['blocks'])} errors={len(draft_errors)}")
@@ -832,7 +846,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     final_page = normalise_page(reviewed_raw)
     review_info = normalise_review(reviewed_raw)
     errors, warnings = validate_page(
-        final_page, page_id=source.id, expected_printed=source.expected_printed
+        final_page, page_id=source.id, expected_printed=source.expected_printed, fraktur=opts.fraktur
     )
     errors.extend(validate_review(review_info))
     passes_used = 2
@@ -863,7 +877,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         final_page = normalise_page(third_raw)
         review_info = normalise_review(third_raw)
         errors, warnings = validate_page(
-            final_page, page_id=source.id, expected_printed=source.expected_printed
+            final_page, page_id=source.id, expected_printed=source.expected_printed, fraktur=opts.fraktur
         )
         errors.extend(validate_review(review_info))
         passes_used = 3
@@ -1262,6 +1276,7 @@ def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSourc
                 PageSource(
                     id=page_id,
                     image=image,
+                    sha256=entry.get("sha256") or entry.get("image_sha256"),
                     printed_page=str(entry["printed_page"]) if entry.get("printed_page") is not None else None,
                     leaf=str(entry["leaf"]) if entry.get("leaf") is not None else None,
                 )
@@ -1275,6 +1290,9 @@ def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSourc
                 raise SystemExit(f"duplicate page id in inputs: {page_id}")
             seen.add(page_id)
             sources.append(PageSource(id=page_id, image=image))
+    for source in sources:
+        if source.id in (".", "..") or re.search(r"[/\\\x00]", source.id):
+            raise SystemExit(f"unsafe page id: {source.id!r}")
     if not sources:
         raise SystemExit("Give image files/directories or --manifest")
     return sources
@@ -1300,6 +1318,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="environment variable name for the API key (default: OPENROUTER_API_KEY4, OPENROUTER_API_KEY)")
     parser.add_argument("--env-file", action="append", type=Path, default=[],
                         help="KEY=VALUE file to read API keys from (repeatable)")
+    parser.add_argument("--offline", action="store_true", help="revalidate and export cached pages without API requests")
+    parser.add_argument("--fraktur", action="store_true", help="check for lost long s on full Fraktur pages")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=300.0)
     parser.add_argument("--max-tokens", type=int, default=8192)
@@ -1317,7 +1337,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     sources = collect_sources(args.images, args.manifest)
     key_names = args.key_env or ["OPENROUTER_API_KEY4", "OPENROUTER_API_KEY"]
-    api_key = resolve_api_key(args.env_file, key_names)
+    if args.offline and args.force:
+        parser.error("--offline and --force cannot be combined")
+    if not args.book_id or args.book_id in (".", "..") or re.search(r"[/\\\x00]", args.book_id):
+        parser.error("Choose a book id without path separators")
+    api_key = "" if args.offline else resolve_api_key(args.env_file, key_names)
     args.out.mkdir(parents=True, exist_ok=True)
     opts = Options(
         out=args.out,
@@ -1338,6 +1362,8 @@ def main(argv: list[str] | None = None) -> int:
         response_format=not args.no_response_format,
         make_pack=args.folio_pack,
         folio_repo=args.folio_repo,
+        fraktur=args.fraktur,
+        offline=args.offline,
     )
 
     def log(message: str) -> None:
@@ -1369,9 +1395,11 @@ def main(argv: list[str] | None = None) -> int:
                     log(f"FAIL {source.id}: {exc}")
 
     records = [records_by_id[s.id] for s in sources if s.id in records_by_id]
-    if records:
-        write_combined_outputs(records, opts, log=log)
     invalid = [r["id"] for r in records if not r["validation"]["ok"]]
+    if records and not failures and not invalid:
+        write_combined_outputs(records, opts, log=log)
+    elif records:
+        log("Partial or invalid run. Saved page records only. Any prior combined files are unchanged.")
     if log:
         log(
             f"COMPLETE pages={len(records)}/{len(sources)} failed_requests={len(failures)} "
