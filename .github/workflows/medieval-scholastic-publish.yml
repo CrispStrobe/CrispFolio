@@ -1,10 +1,11 @@
-name: Publish scholastic prints to HF
+name: Publish scholastic witnesses to HF
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - tool/medieval_scholastic.json
+      - tool/medieval_scan_pins.json
 permissions:
   contents: read
 concurrency:
@@ -32,3 +33,4 @@ jobs:
           flags=()
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then flags+=(--missing-only); fi
           python tool/mirror_scholastic.py --output "$RUNNER_TEMP/medieval" --publish "${flags[@]}"
+          python tool/mirror_medieval_codices.py bsb00126898 --missing-only --output "$RUNNER_TEMP/medieval" --publish
