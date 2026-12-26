@@ -87,12 +87,13 @@ jobs:
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         working-directory: app
         run: flutter analyze --no-pub
-      # Browsers mostly wait for one compiler, so the app's tests have room beside them.
+      # Browsers mostly wait for a compiler, so the app's tests have room beside them. The browser
+      # suites run in groups to reduce repeated dart2js work.
       - name: Browser tests and app tests
         if: ${{ !cancelled() && steps.earlier.outputs.tests != 'done' }}
         run: >-
           tool/side_by_side.sh
-          'Browser tests' 'python3 tool/browser_tests.py packages/folio_core packages/folio_translate'
+          'Browser tests' 'python3 tool/browser_tests.py'
           'App tests' 'cd app && flutter test --no-pub -j "$(nproc)"'
       # Keep both release variants on main and on store-sensitive pull requests.
       # Each needs a folder of its own to build in.

@@ -1,0 +1,58 @@
+import 'package:folio_core/folio_core.dart';
+
+import 'catalogue.dart';
+import 'collections.dart';
+
+/// A text to download: one line of a [collection], or an entry of the catalogue.
+class CorpusText {
+  CorpusText.of(Collection this.collection, Work this.work) : _single = null;
+  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null;
+
+  /// Null for the single texts of the catalogue.
+  final Collection? collection;
+  final Work? work;
+  final CatalogueEntry? _single;
+
+  late final CatalogueEntry entry = _single ?? collection!.entry(work!);
+  late final PackInfo info = entry.info();
+
+  String get id => work?.id ?? info.id;
+  String get language => work?.language ?? info.language;
+
+  Licence get licence => work == null
+      ? info.licence
+      : _licences[work!.licence ?? collection!.licence] ??= Licence.parse(
+          work!.licence ?? collection!.licence,
+        );
+
+  // There are thousands of texts, and few licences.
+  static final _licences = <String, Licence>{};
+
+  WorkFacts get facts => switch (work) {
+    final w? => (
+      id: w.id,
+      author: w.author,
+      title: w.title,
+      language: w.language,
+      references: w.references,
+      book: w.book,
+    ),
+    null => factsOf(info),
+  };
+}
+
+/// All texts to read, of the catalogue and of the collections in [from].
+Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
+  // Each index is a file of its own on the web, so they come side by side.
+  final works = await Future.wait([
+    for (final c in from) worksOf(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
+  ]);
+  return [
+    for (final e in catalogue)
+      if (const {'bible', 'plain'}.contains(e.info().references)) CorpusText.single(e),
+    for (final some in works) ...some,
+  ];
+}
+
+/// [texts] by author, work and language, see [Corpus].
+Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(texts, (t) => t.facts);

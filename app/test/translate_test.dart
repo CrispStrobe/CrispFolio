@@ -528,9 +528,7 @@ void main() {
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
 
-    // Open TranslatePage directly from the 1-tap AppBar translate icon.
-    await tester.tap(find.byTooltip('Machine translation'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Machine translation');
 
     // Configured service is ready first; glossary/wishes are visible for chat services.
     expect(find.text('Backend'), findsOneWidget);

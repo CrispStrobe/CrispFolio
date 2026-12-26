@@ -11,6 +11,23 @@ something else):
 - Searches that find nothing without saying why: look up references, headings and values of the
   analysis in texts of every collection, as was done for 33 texts.
 
+### Next verification
+
+- **Corpus browser**. Compare the author index with source browsing for
+  ambiguous titles, manuscript-only witnesses and anonymous works.
+  Verify that changing the active edition retains the citation and
+  that restricted editions stay outside the store catalogue.
+
+- **CI**. Keep the required checks on one runner. Measure the effect of
+  sharing browser compilation across the two packages. Preserve full
+  release checks on main and for unknown inputs.
+- **DID-05**. Reuse readings while the same passage is open. Verify
+  ordinary and stricter readings independently, including unresolved lines.
+  On tablets, check repeated filter changes and switching editions at
+  enlarged text sizes alongside the DID-02 layout checks.
+
+### Backlog
+
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
@@ -36,6 +53,14 @@ something else):
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   Taken next, in this order:
+   - **LAT-1 · Columns of the Patrologia Latina**: read the column numbers in the heads of the 221
+     volumes, correct misread ones by their sequence, take the heads out of the text, and open
+     “PL 199, 823” at its column. To be measured on volumes whose columns are known from
+     Wikisource. New packs for the readers need the owner's consent first.
+   - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
+     what is printed, and measure it against the proofread Latin that we have.
+   - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.

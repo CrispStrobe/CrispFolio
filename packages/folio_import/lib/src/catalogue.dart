@@ -99,6 +99,16 @@ class CatalogueEntry {
 /// dictionary in English has the plain id, the others end in `-fr` and so on.
 const ubsLanguages = {'en': 'English', 'fr': 'French', 'es': 'Spanish', 'pt': 'Portuguese'};
 
+/// Whose the notes in the text [id] are, where they are not those of the edition
+/// itself. The publisher says it on a page of its own and not in the notes, so a
+/// reader could not know it; it holds for copies made of the text, too.
+String? noteSourceOf(String id) => _noteSources[basePackId(id)];
+
+const _noteSources = {
+  // eBible.org: "with Glossa Ordinaria Migne edition 1880 in Latin".
+  'vulgata': 'Glossa ordinaria, ed. J.-P. Migne (1880)',
+};
+
 /// Texts and dictionaries whose terms have been reviewed for download.
 final List<CatalogueEntry> catalogue = [
   _sblgnt,

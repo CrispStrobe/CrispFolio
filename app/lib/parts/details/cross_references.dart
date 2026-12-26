@@ -49,11 +49,8 @@ class _CrossReferencesState extends State<_CrossReferences> {
                 child: Text(tr('{0} more', [all.length - most])),
               ),
             ),
-          for (final credit in {
-            for (final p in ShelfScope.of(context).packs)
-              if (p.references == crossReferences) p.attribution,
-          })
-            Credit(credit),
+          for (final p in ShelfScope.of(context).packs)
+            if (p.references == crossReferences) SourceCredit(p),
         ],
       );
     },

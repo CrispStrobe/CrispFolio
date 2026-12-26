@@ -55,9 +55,8 @@ void main() {
     await tester.tap(find.text('Codex QA'));
     await tester.pumpAndSettle();
 
-    // Open ScreenPage from ReaderBar.
-    await tester.tap(find.byTooltip('Check text'));
-    await tester.pumpAndSettle();
+    // Open ScreenPage from the menu of the reader.
+    await chooseInMenu(tester, 'Check text & expand edition');
     expect(find.byType(ScreenPage), findsOneWidget);
     expect(find.text('ſcientia'), findsOneWidget);
     expect(find.text('quæſtio'), findsAtLeastNWidgets(1));
@@ -157,8 +156,7 @@ void main() {
     await tester.tap(find.text('Title of ms-doubt'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Check text'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Check text & expand edition');
     expect(find.byType(ScreenPage), findsOneWidget);
     await choose(tester, 'What is shown', 'Doubts (1)');
     expect(find.text('et uerbum erat apud dnm'), findsOneWidget);
@@ -204,8 +202,7 @@ void main() {
     await tester.tap(find.text('Title of ms-raw'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Check text'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Check text & expand edition');
     expect(find.text('Edition text'), findsNothing);
     expect(find.text('ſcientia'), findsOneWidget);
 
@@ -266,7 +263,9 @@ void main() {
 
     await tester.tap(find.text('Title of ms-de'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Text prüfen'));
+    await tester.tap(find.byTooltip('Menü'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Text prüfen & Ausgabe erweitern'));
     await tester.pumpAndSettle();
     await choose(tester, 'Was gezeigt wird', 'Unsicher (1)');
     expect(find.textContaining('geringe Erkennungssicherheit'), findsOneWidget);
