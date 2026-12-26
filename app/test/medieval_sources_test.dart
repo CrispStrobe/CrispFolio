@@ -64,6 +64,42 @@ void main() {
     expect(source.landmarks, isEmpty);
   });
 
+  test('PDF clearance is bound to the exact source and cannot authorise IIIF', () {
+    final doc =
+        jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
+    final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+    final pdf = MedievalWitness(rows.singleWhere((r) => r['id'] == 'wroclaw-if724'));
+    expect(pdf.cleared, isTrue);
+    expect(pdf.clearedIiif, isFalse);
+    expect(() => checkedMedievalManifest(pdf, '{}'), throwsFormatException);
+    for (final key in [
+      'status',
+      'credit',
+      'image_rights',
+      'source',
+      'pdf_url',
+      'pdf_sha256',
+      'pdf_pages',
+    ]) {
+      final modified = MedievalWitness({...pdf.data, key: ''});
+      expect(modified.cleared, isFalse);
+      expect(MedievalReading.fromWitness(modified), isEmpty);
+    }
+    final readings = rows.map(MedievalWitness.new).expand(MedievalReading.fromWitness).toList();
+    expect(readings.map((r) => r.info.id).toSet(), hasLength(readings.length));
+    final scotus = readings.where((r) => r.witness.shelfmark == 'BSB Clm 8717');
+    expect(scotus.map((r) => r.witness.openingIndex), [4, 126]);
+    expect(
+      readings
+          .singleWhere(
+            (r) => r.witness.openingIndex == 77 && r.witness.shelfmark == 'BSB Clm 13501',
+          )
+          .info
+          .author,
+      'Anonymous / disputed',
+    );
+  });
+
   test('opening scans use one-based canvas numbers within the witness', () {
     expect(source.openingIndex, 0);
     for (final scan in [null, 0, -1, 401, '28', 28.5]) {

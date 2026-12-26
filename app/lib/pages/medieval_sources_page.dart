@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' as widgets;
-import 'package:folio_core/folio_core.dart' show EditionGapDashboard;
+import 'package:folio_core/folio_core.dart' show EditionGapDashboard, Licence, PackInfo;
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -102,7 +102,23 @@ class MedievalWitness {
   }
 
   Set<String> get hosts => _hosts[value('provider')] ?? const {};
-  bool get cleared =>
+  // The PDF has no IIIF manifest. Restrict its exception to the reviewed
+  // shelfmark, document, rights record and page, even for malformed assets.
+  bool get clearedPdf =>
+      status == 'cleared' &&
+      value('id') == 'wroclaw-if724' &&
+      value('provider') == 'wroclaw' &&
+      shelfmark == 'Wrocław I F 724' &&
+      source == 'https://bibliotekacyfrowa.pl/dlibra/publication/32901/' &&
+      value('rights_evidence') == source &&
+      credit.isNotEmpty &&
+      rights == 'https://creativecommons.org/publicdomain/mark/1.0/' &&
+      value('pdf_url') == 'https://bibliotekacyfrowa.pl/Content/41059/PDF/document.pdf#page=166' &&
+      value('pdf_sha256') == 'd89a662719ec895d5e5f54aae4c3faf079e5eb0c681b2c4f5e2521a4aa2d83e4' &&
+      data['pdf_pages'] == 203;
+
+  bool get cleared => clearedPdf || clearedIiif;
+  bool get clearedIiif =>
       status == 'cleared' &&
       _permissive.contains(_canonical(rights)) &&
       credit.isNotEmpty &&
@@ -119,7 +135,7 @@ class MedievalWitness {
 /// Validate rights and the original image origin before exposing a remote scan.
 /// A permissive metadata licence never substitutes for the image licence.
 IiifManifest checkedMedievalManifest(MedievalWitness witness, String json) {
-  if (!witness.cleared) throw const FormatException('Image rights not cleared');
+  if (!witness.clearedIiif) throw const FormatException('Image rights not cleared');
   final decoded = jsonDecode(json);
   if (decoded is! Map<String, Object?> ||
       (decoded['id'] ?? decoded['@id']) != witness.value('manifest') ||
@@ -146,6 +162,62 @@ String _imageAddress(MedievalWitness witness, IiifCanvas canvas) {
   return _trusted(scaled, witness.hosts) ? scaled : canvas.image!.url;
 }
 
+/// Each view represents one work in a witness. Counts in the edition
+/// dashboard continue to use the physical records, not these entry points.
+class MedievalReading {
+  MedievalReading(this.info, this.witness);
+
+  final PackInfo info;
+  final MedievalWitness witness;
+
+  static Iterable<MedievalReading> fromWitness(MedievalWitness witness) sync* {
+    if (!witness.cleared) return;
+    final licence = switch (_canonical(witness.rights)) {
+      'https://creativecommons.org/publicdomain/mark/1.0/' => 'LicenseRef-Public-Domain',
+      'https://creativecommons.org/licenses/by/4.0/' => 'CC-BY-4.0',
+      _ => null,
+    };
+    final readings = witness.data['readings'];
+    if (licence == null || readings is! List<Object?>) return;
+    for (final item in readings) {
+      if (item is! Map<String, Object?>) continue;
+      final title = item['title'], language = item['language'], scan = item['scan'];
+      if (title is! String || title.isEmpty || language is! String || language.isEmpty) continue;
+      if (scan != null && (scan is! int || !witness.landmarks.containsKey(scan - 1))) continue;
+      final view = scan == null
+          ? witness
+          : MedievalWitness({...witness.data, 'opening_scan': scan});
+      yield MedievalReading(
+        PackInfo(
+          id: 'facsimile.${witness.value('id')}.${view.openingIndex + 1}',
+          title: title,
+          author: item['author'] as String? ?? witness.author,
+          language: language,
+          edition: [witness.shelfmark, ?item['scope'] as String?].join(' · '),
+          source: witness.source,
+          attribution: witness.credit,
+          licence: Licence.parse(licence),
+        ),
+        view,
+      );
+    }
+  }
+
+  Widget tile() => Builder(
+    builder: (context) => ListTile(
+      title: Text(tr('Open facsimile')),
+      subtitle: Text('${info.edition} · ${info.licence.name}'),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: witness))),
+    ),
+  );
+}
+
+Future<List<MedievalReading>> medievalReadings() async => [
+  for (final witness in await _readRegistry()) ...MedievalReading.fromWitness(witness),
+];
+
 Future<List<MedievalWitness>> _readRegistry() async {
   final decoded = jsonDecode(await rootBundle.loadString(_asset)) as Map<String, Object?>;
   if (decoded['version'] != 1) throw const FormatException('Unknown registry version');
@@ -156,7 +228,7 @@ Future<List<MedievalWitness>> _readRegistry() async {
 }
 
 Future<IiifManifest> _loadManifest(MedievalWitness witness) async {
-  if (!witness.cleared) throw const FormatException('Image rights not cleared');
+  if (!witness.clearedIiif) throw const FormatException('Image rights not cleared');
   final client = http.Client();
   try {
     final request = http.Request('GET', Uri.parse(witness.value('manifest')))
@@ -257,7 +329,11 @@ class _MedievalSourcesPageState extends State<MedievalSourcesPage> {
                   contentPadding: EdgeInsets.zero,
                   title: Text('${entry.author}: ${entry.title}'),
                   subtitle: Text(
-                    '${entry.shelfmark}\n${entry.cleared ? '${entry.count} canvases' : entry.status} '
+                    '${entry.shelfmark}\n${entry.clearedPdf
+                        ? 'PDF'
+                        : entry.cleared
+                        ? '${entry.count} canvases'
+                        : entry.status} '
                     '· ${entry.value('group')}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
@@ -306,9 +382,7 @@ class _WitnessPage extends StatelessWidget {
             onPressed: () => _openLink(context, entry.value('rights_evidence')),
             child: Text(tr('Rights evidence')),
           ),
-        if (entry.value('id') == 'wroclaw-if724' &&
-            _permissive.contains(_canonical(entry.rights)) &&
-            entry.value('pdf_url').isNotEmpty)
+        if (entry.clearedPdf)
           FilledButton.icon(
             onPressed: () => _openLink(context, entry.value('pdf_url')),
             icon: const Icon(Icons.auto_stories_outlined),

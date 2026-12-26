@@ -1059,7 +1059,9 @@ final List<Collection> collections = [
       await fetch(
         Uri.https(
           'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
+          work.id == 'medieval-ocr.ia-bub-gb-wfzc3bro0agc'
+              ? '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'
+              : '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
         ),
       ),
       info,
