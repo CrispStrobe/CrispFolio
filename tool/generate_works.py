@@ -909,6 +909,18 @@ def vetera_novis_safe():
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
 
 
+def medieval_priority(collection):
+    receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
+    for w in receipt['files']:
+        if w['id'].split('.')[0] != collection:
+            continue
+        expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
+        if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
+            raise ValueError('Unverified medieval edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+
+
 def medieval_ocr():
     for batch in ('text_sources', 'dionysius', 'scholastic'):
         for w in json.loads(read(HERE + '/tool/medieval_' + batch + '.json'))['texts']:
@@ -1199,6 +1211,8 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'medieval-tei': lambda: medieval_priority('medieval-tei'),
+    'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),

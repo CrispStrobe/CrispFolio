@@ -456,9 +456,17 @@ Future<String> _medievalSource(Work work, Loader fetch) => fetch(
 );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  final revision = work.id.startsWith('medieval-tei')
+      ? 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3'
+      : _medievalCommit;
   var document = 0;
   return importTei(
-    await _medievalSource(work, fetch),
+    await fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
+      ),
+    ),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
@@ -1310,6 +1318,28 @@ final List<Collection> collections = [
         'd11db1a9ffda71abe68f26daa5afb88e03022364',
     notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
     build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
+    id: 'medieval-tei',
+    title: 'Medieval Latin critical editions',
+    about: 'Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses',
+    licence: 'CC-BY-4.0',
+    credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
+    source: 'https://zenodo.org/records/18331542',
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'medieval-tei-research',
+    title: 'Medieval Latin editions and manuscript transcriptions',
+    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Latin Text Archive and Digital Latin Library',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3',
+    notes: const [
+      'Noncommercial use. See each edition for attribution, licence and revision status.',
+      'The original XML preserves the apparatus. Draft readings require verification.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'openmgh',

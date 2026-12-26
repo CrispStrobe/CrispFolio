@@ -848,6 +848,25 @@ void main() {
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
   });
+  test('priority TEI preserves the published revision and distribution tiers', () async {
+    for (final id in ['medieval-tei', 'medieval-tei-research']) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      final store = id == 'medieval-tei';
+      expect(works, hasLength(store ? 1 : 49));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.storeSafe, store);
+        expect(entry.info().licence.openCorpus, isTrue);
+        await entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.pathSegments[4], 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          expect(uri.path, endsWith(work.place));
+          return utf8.encode('<TEI><text><body><p>De fide.</p></body></text></TEI>');
+        });
+      }
+    }
+  });
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {
       final collection = named(id);

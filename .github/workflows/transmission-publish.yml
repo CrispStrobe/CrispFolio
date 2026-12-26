@@ -1,12 +1,6 @@
 name: Verify and publish the Sefaria transmission archive
 on:
-  push:
-    branches: [corpus/transmission-archive-20261226]
-    paths:
-      - tool/transmission_archive.json
-      - tool/transmission_catalog.json
-      - tool/publish_transmission.py
-      - .github/workflows/transmission-publish.yml
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

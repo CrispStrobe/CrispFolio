@@ -250,3 +250,19 @@ metadata only; it is not an ingestion manifest.
 The separate priority publication job processes only new assets. The
 registry is `tool/medieval_priority_acquisition.json`; reader integration
 is gated on the actual immutable HF revision and catalogue receipt.
+
+## MED-24–27 publication and reader
+
+The [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3/audit/medieval_4f98896c4e67ccdeb86e14f584d77528655e6298146889631517ec2b7ce550da.json)
+supersedes the fourth-pass Hus hold. The publisher verified all 50 files on read-back.
+The pinned reader uses one Tier A Hus edition and 49 opt-in Tier B texts
+(16 LTA files, 20 Gracilis critical texts, 13 London diplomatic texts).
+Preserve per-file revision labels. The seven London files with differing rights
+remain excluded. The earlier LTA decisions still apply to store builds.
+
+The first 100 records of [Reichenau](https://digital.blb-karlsruhe.de/topic/view/7530707?max=100)
+included 98 item records listing PDM, OCR and ALTO. The other two records
+(7786123 and 7621167) lacked the paired downloads on inspection.
+The registry describes candidates. Only verified HF payloads may enter the reader.
+Leipzig's CC0 transcription uses TEI sourceDoc/surface/zone/line/w.
+The importer checks shelfmark and surface count while keeping the original XML.

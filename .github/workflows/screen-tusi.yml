@@ -1,5 +1,6 @@
 name: Screen Arabic legal prose
 on:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
