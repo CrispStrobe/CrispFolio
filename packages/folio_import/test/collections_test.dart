@@ -296,7 +296,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(187));
+    expect(works, hasLength(238));
     expect(
       {for (final w in works) w.author},
       {
@@ -312,6 +312,26 @@ void main() {
         'Fulgentius Ruspensis',
         'Rufinus Aquileiensis',
         'Cassiodorus Vivariensis',
+        'Cyprianus Carthaginensis',
+        'Pontius diaconus',
+        'Novatianus',
+        'Minucius Felix',
+        'Arnobius',
+        'Lactantius',
+        'Sulpicius Severus',
+        'Joannes Cassianus',
+        'Prosper Tiro Aquitanus',
+        'Eucherius Lugdunensis',
+        'Vincentius Lirinensis',
+        'Petrus Chrysologus',
+        'Maximus Taurinensis',
+        'Salvianus Massiliensis',
+        'Paulinus Nolanus',
+        'Sidonius Apollinaris',
+        'Gregorius Turonensis',
+        'Caesarius Arelatensis',
+        'Paulus Orosius',
+        'Venantius Fortunatus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));

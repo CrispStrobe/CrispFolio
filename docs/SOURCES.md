@@ -237,6 +237,22 @@ sound: *Variae* and *De anima* were compared word by word with the critical text
 spelling and readings. An earlier note here said otherwise. Left out: *Institutiones*, which is the edition of Mynors.
 `~Gar.` are the pages of Garet's edition.
 
+Of the writers before and beside them, 51 works: 13 of Cyprian, his *Life* by Pontius, 2 of Novatian, 3 of Lactantius, 4 each of Sulpicius
+Severus, Prosper and Gregory of Tours, 3 each of Cassian and Eucherius, 2 each of Maximus of Turin, Sidonius and Venantius
+Fortunatus, one each of Minucius Felix, Arnobius, Vincent of Lérins, Peter Chrysologus, Salvian, Paulinus of Nola, Caesarius and Orosius. Some 20
+of Cyprian's letters, to and from Cornelius and on baptism (such as 73), have only the summary, since Migne prints them in another volume; the spurious ones
+after letter 83 are left out. The four letters of
+Augustine among those of Paulinus are left out as well (`!without`), so that Paulinus is cited as usual. The fifth letter of each
+book of Sidonius had lost its heading. The chapters of Gregory's *Historia Francorum* are Migne's: 1.43 is 1.48 in
+modern editions, and 4.52 is 4.51.
+
+Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
+before each book are left out.
+
+**Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
+`dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
+too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,100 under 800 names are not here yet.
+
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of

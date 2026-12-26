@@ -31,6 +31,8 @@ import 'web_texts.dart' show TextPage;
 /// Greek, and `!from WORDS` everything from the last line that begins with these words: what a
 /// later editor has added, or the whole text once more. `!again WORDS` ends each page before the
 /// first such line that is not its beginning, where the pages go back to what others have too.
+/// `!without WORDS` leaves out the part of the wiki whose heading begins like this: a letter to the
+/// author, say.
 ///
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
@@ -74,8 +76,16 @@ ImportResult importMigne(
     for (final l in levels)
       if (l.startsWith('!again ')) RegExp('^${RegExp.escape(l.substring(7))}', multiLine: true),
   ];
+  final without = [
+    for (final l in levels)
+      if (l.startsWith('!without '))
+        RegExp('^=*${RegExp.escape(l.substring(9))}[^]*?(?=^==|(?![^]))', multiLine: true),
+  ];
   for (final page in pages) {
     var text = page.text;
+    for (final part in without) {
+      text = text.replaceFirst(part, '');
+    }
     for (final words in again) {
       // The title above the text is not part of it.
       final at = text.indexOf(words, min(200, text.length));
@@ -164,9 +174,9 @@ class _Migne {
           '(?!)(?<n$i>)'
         else if (w == '=')
           // Where headings with only a number are smaller parts, not these.
-          '^\\x01${words.contains('=#') ? r'(?!\s*\d+\.?\s*$)' : ''}(?<n$i>)'
+          '^\\x01${words.contains('=#') ? r'(?!\s*(?:\d+|[IVXLC]+)\.?\s*$)' : ''}(?<n$i>)'
         else if (w == '=#')
-          '^\\x01\\s*(?<n$i>\\d+)\\.?\\s*\$'
+          '^\\x01\\s*(?<n$i>\\d+|[IVXLC]+)\\.?\\s*\$'
         else if (w == '@')
           '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
               // `CAP. II.--VERS. 1, 2.` as a line, `VERS. 3:--` within one.
@@ -180,7 +190,7 @@ class _Migne {
         else if (w == '#')
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
-          '(?:^:?|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
+          '(?:^[ :*]*|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s))'
         else
           '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
@@ -219,7 +229,7 @@ class _Migne {
         if (m.start >= begin) (m, _levelOf(m), _numberIn(m, _levelOf(m))),
     ];
     for (final (i, (m, next, number)) in signs.indexed) {
-      final n = words[next] == '=' ? numbers[next] + 1 : number;
+      final n = words[next] == '=' || _isMisprint(signs, i, text) ? numbers[next] + 1 : number;
       // Verse 5 after verse 26, and the next heading leaves out a chapter: that one begins here.
       final unnamed =
           words[next] == '@' &&
@@ -275,6 +285,7 @@ class _Migne {
         : [for (final m in RegExp(r'^I\.\s', multiLine: true).allMatches(text)) m.start];
     if (ones.isEmpty) return (text, 0);
     if (level == 0) return (text, ones.last);
+    text = _withoutLists(text, RegExp('^=*(?:${words[level - 1]})\\s', multiLine: true));
     final parent = text.indexOf(RegExp('^(?:${words[level - 1]})\\s', multiLine: true));
     if (ones.first >= parent) return (text, 0);
     // A letter before the first book may be divided too, but not into single lines.
@@ -283,6 +294,35 @@ class _Migne {
     if (list.split(_space).length > 60 * items) return (text, 0);
     return (text.replaceRange(ones.first, parent, ''), 0);
   }
+
+  /// Without the list of its chapters that may stand at the beginning of each [book].
+  static String _withoutLists(String text, RegExp book) {
+    final begins = [for (final m in book.allMatches(text)) m.end, text.length];
+    final kept = StringBuffer(text.substring(0, begins.first));
+    for (var i = 0; i + 1 < begins.length; i++) {
+      final part = text.substring(begins[i], begins[i + 1]);
+      final items = _items.allMatches(part).toList();
+      final numbers = [for (final m in items) _roman(m[1]!) ?? 0];
+      // The chapters begin where the numbers do so for the last time.
+      final first = [
+        for (var k = 3; k < items.length; k++)
+          if (numbers[k] <= 2 && numbers[k] < numbers[k - 1]) k,
+      ].lastOrNull;
+      final end = first == null ? -1 : part.indexOf('\n', items[first - 1].end);
+      final list = end < 0 ? '' : part.substring(items.first.start, end);
+      if (end < 0 || list.split(_space).length > 30 * first!) {
+        kept.write(part);
+        continue;
+      }
+      kept.write(part.substring(0, items.first.start));
+      // The first may have lost its number.
+      if (numbers[first] == 2) kept.write('\n\nI.\n');
+      kept.write(part.substring(end));
+    }
+    return '$kept';
+  }
+
+  static final _items = RegExp(r'^([IVXLC]+)\.\s', multiLine: true);
 
   bool _isNumber(int level) => level >= 0 && (words[level] == '#' || words[level] == '%');
 
@@ -303,6 +343,24 @@ class _Migne {
       _shown = true;
     }
   }
+
+  /// Whether a Roman number at the beginning of a line is another than the one due, but the
+  /// next goes on as if it were that one: `XXI`, `XII`, `XXIII`.
+  bool _isMisprint(List<(RegExpMatch, int, int?)> signs, int i, String text) {
+    final (m, level, n) = signs[i];
+    if (words[level] != '%' || n == null || !_begins(m, text)) return false;
+    final last = numbers[level];
+    if (last == 0 || n == last + 1) return false;
+    final next = signs
+        .skip(i + 1)
+        .takeWhile((s) => s.$2 >= level)
+        .where((s) => s.$2 == level && _begins(s.$1, text))
+        .firstOrNull;
+    return next?.$3 == last + 2;
+  }
+
+  static bool _begins(RegExpMatch m, String text) =>
+      m.start == 0 || text[m.start - 1] == '\n' || text[m.start - 1] == ':';
 
   /// Whether we are in the preface to a book, before its first verse.
   bool _inPreface = false;
@@ -392,7 +450,7 @@ class _Migne {
     // Some are missing or misprinted. But if the one that is due still comes,
     // this is another number.
     final due = RegExp('(?:^|[\\s:—-])${last + 1}\\.\\s', multiLine: true);
-    final begins = m.start == 0 || text[m.start - 1] == '\n' || text[m.start - 1] == ':';
+    final begins = _begins(m, text);
     if (words[level] == '%') {
       return begins ||
           n == last + 2 && _afterWord(m, text) && !_comes(last + 1, text.substring(m.end));

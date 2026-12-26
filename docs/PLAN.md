@@ -37,8 +37,9 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: those still missing. (Rufinus, Cassiodorus, Remigius,
-  Haymo and Odo of Cluny are done; of Smaragdus there are only two prefaces.)
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian (from the pages of his chapters), Ambrosiaster,
+  Primasius, Eugippius, Julian of Toledo, Ildefonsus, Walafrid, Sedulius Scotus, Atto and Smaragdus. They are found in the
+  dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 
@@ -58,7 +59,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning**: finished directions for more Bibles than the nine there are. They have
+7. **Search by meaning**: finished directions for more Bibles than the 18 there are. They have
    room now: `tool/publish_assets.py` puts them into `cstr/crispfolio-sources`.
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
@@ -72,7 +73,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): Cassiodorus is done. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): some 3,100 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete

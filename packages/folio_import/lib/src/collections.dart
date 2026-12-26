@@ -701,18 +701,19 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of twelve writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, '
-        'Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on'
-        ' logic, music and arithmetic with his translations of Aristotle, Cassiodorus with his letters '
-        'of state, Isidore of Seville with his'
-        ' Etymologies',
+        'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
+        'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
+        'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
+        'Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, '
+        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -727,7 +728,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3dfa95d486a39b981f407ebe8c3dc663d11dddd4/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -752,7 +753,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c131d51e3e5b4a9d2a9a6f0f53e5132ab74a7502/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
     build: _migneLatin,
   ),
   Collection(

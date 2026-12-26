@@ -467,4 +467,31 @@ void main() {
     ], 'HOMILIA,¶');
     expect(all.keys, ['1.1', '2.1', '2.2', '3.1']);
   });
+
+  test('a misprinted Roman number is the one that is due, if the next goes on from there', () {
+    const text = 'XXI. Unum.\n\nXII. Duo.\n\nXXIII. Tria.\n\n XXIV [Al. XXIII]. Quattuor.';
+    final before = [for (final n in _roman) '$n. Primum.'].join('\n\n');
+    expect(read([page('$before\n\n$text')], '%').keys.skip(20), ['21', '22', '23', '24']);
+  });
+
+  test('the list of chapters before each book is left out', () {
+    String book(String name, String first) =>
+        'LIBER $name.\n\nI. De uno.\nII. De duobus.\nIII. De tribus.\nIV. De quattuor.\n\n'
+        '${first}Unum fuit.\n\nII.\nDuo.\n\nIII.\nTria.\n\n';
+    final all = read([page(book('PRIMUS', 'I.\n') + book('SECUNDUS', ''))], 'LIBER,%');
+    expect(all.keys, ['1.1', '1.2', '1.3', '2.1', '2.2', '2.3']);
+    expect(all['2.1'], '[LIBER SECUNDUS] Unum fuit.');
+  });
+
+  test('a letter to the author is left out', () {
+    const text =
+        '==EPISTOLA PRIMA.==\n\nUnum.\n\n==EPISTOLA XXVII (Al. XXXII) AUGUSTINI.==\n\nAliud.\n\n'
+        '==EPISTOLA II.==\n\nDuo.';
+    expect(read([page(text)], 'EPISTOLA,¶,!without EPISTOLA XXVII (Al').keys, ['1.1', '2.1']);
+  });
 }
+
+const _roman = [
+  ...['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV'],
+  ...['XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'],
+];
