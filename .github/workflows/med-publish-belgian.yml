@@ -1,0 +1,25 @@
+name: Publish Belgian Sentences fragments
+on:
+  push:
+    branches: [med/publish-1d8824cf]
+    paths: [.github/workflows/med-publish-belgian.yml]
+permissions:
+  contents: read
+concurrency: crispfolio-hf-medieval-publish
+jobs:
+  publish:
+    if: github.repository == 'CrispStrobe/CrispFolio' && github.ref == 'refs/heads/med/publish-1d8824cf'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1d8824cf35069cdef54bcf50dafd53d8f81e1198
+          persist-credentials: false
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Validate rights, compare checksums, publish and read back eight scans
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          HF_HUB_DISABLE_XET: '1'
+        run: python tool/mirror_belgian_fragments.py --output "$RUNNER_TEMP/med" --publish
