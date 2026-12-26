@@ -456,14 +456,65 @@ ImportResult importTagnt(Iterable<String> lines, PackInfo info, {bool apparatus 
   void flush() {
     if (rows.isEmpty) return;
     bool base(List<String> r) => r.first.split('=').last.toUpperCase().startsWith('N');
+    bool variant(List<String> r) => !base(r) || r[6].isNotEmpty || r[7].isNotEmpty;
+
+    void evidence(List<String> r, int at, String surface) {
+      void reading(String kind, String text, String? support, {String? analysis}) {
+        final parts = analysis?.split('=');
+        final strong = parts == null ? null : simple.firstMatch(parts.first)?[0];
+        pack.annotations.add(
+          Annotation('reading', at, at + 1, {
+            'kind': kind,
+            if (kind == 'base') 'shown': 'yes',
+            'text': text,
+            'wit': ?support,
+            'position': r.first,
+            'strong': ?strong,
+            if (parts != null && parts.length > 1) 'morph': parts[1],
+          }),
+        );
+      }
+
+      reading(base(r) ? 'base' : 'additional', surface, r[5], analysis: r[3]);
+      // A broken bar separates distinct alternatives, each with its own
+      // support and parse. Preserve the full source wording for inspection.
+      for (final raw in r[6].split('¦')) {
+        final alt = raw.trim();
+        if (alt.isEmpty) continue;
+        final split = alt.lastIndexOf(' in: ');
+        final text = split < 0 ? alt : alt.substring(0, split);
+        final grammar = text.lastIndexOf(' - ');
+        reading(
+          'meaning',
+          text,
+          split < 0 ? null : alt.substring(split + 5),
+          analysis: grammar < 0 ? null : text.substring(grammar + 3),
+        );
+      }
+      for (final spelling in r[7].split(';')) {
+        if (spelling.trim().isEmpty) continue;
+        final split = spelling.indexOf(':');
+        reading(
+          'spelling',
+          spelling.substring(split + 1).trim(),
+          split < 0 ? null : spelling.substring(0, split).trim().replaceFirst(RegExp(r'^\+'), ''),
+        );
+      }
+    }
+
     if (apparatus) {
-      // Preserve the words of whole verses absent from the N text as well.
-      final variants = [
-        for (final r in rows)
-          if (!base(r) || r[6].isNotEmpty || r[7].isNotEmpty)
-            [r.first, r[1], r[3], r[5], r[6], r[7]].where((s) => s.isNotEmpty).join(' · '),
-      ];
-      if (variants.isNotEmpty) addPassage(pack, ref!, variants.join('\n'));
+      final variants = rows.where(variant).toList();
+      if (variants.isEmpty) return;
+      final text = StringBuffer(), marks = <int>[];
+      for (final r in variants) {
+        if (text.isNotEmpty) text.writeln();
+        marks.add(text.length);
+        text.write([r.first, r[1], r[3], r[5], r[6], r[7]].where((s) => s.isNotEmpty).join(' · '));
+      }
+      final positions = addPassage(pack, ref!, text.toString(), marks: marks);
+      for (final (i, r) in variants.indexed) {
+        evidence(r, positions[i], r[1].split(' (').first);
+      }
       return;
     }
     if (!rows.any(base)) {
@@ -478,9 +529,7 @@ ImportResult importTagnt(Iterable<String> lines, PackInfo info, {bool apparatus 
       if (!base(r)) {
         // Anchor an insertion to the preceding word (or first word at verse start).
         final at = max(first, pack.tokenCount - 1);
-        pack.annotations.add(
-          Annotation('reading', at, at + 1, {'text': surface, 'wit': sigla, 'position': r.first}),
-        );
+        evidence(r, at, surface);
         continue;
       }
       final start = pack.tokenCount;
@@ -500,20 +549,7 @@ ImportResult importTagnt(Iterable<String> lines, PackInfo info, {bool apparatus 
           'step': r.first,
         },
       );
-      if (r[6].isNotEmpty) {
-        pack.annotations.add(
-          Annotation('reading', start, start + 1, {'shown': 'yes', 'text': surface, 'wit': sigla}),
-        );
-        for (final alt in r[6].split(' // ')) {
-          final split = alt.lastIndexOf(' in: ');
-          pack.annotations.add(
-            Annotation('reading', start, start + 1, {
-              'text': split < 0 ? alt : alt.substring(0, split),
-              if (split >= 0) 'wit': alt.substring(split + 5),
-            }),
-          );
-        }
-      }
+      if (variant(r)) evidence(r, start, surface);
     }
   }
 

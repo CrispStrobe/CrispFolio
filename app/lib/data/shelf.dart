@@ -1140,29 +1140,36 @@ class Shelf extends ChangeNotifier
 
   /// Downloads a text of the catalogue or a collection. If that is under way,
   /// waits for it.
-  Future<Map<String, int>> install(CatalogueEntry entry, {CancellationToken? cancel}) async {
+  Future<Map<String, int>> install(
+    CatalogueEntry entry, {
+    CancellationToken? cancel,
+    Uint8List? archive,
+  }) async {
     final info = entry.info();
     if (!_allowed(entry)) {
       throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
     }
-    return _once(_coming, info.id, () => _install(entry, info.id, cancel), cancel);
+    return _once(_coming, info.id, () => _install(entry, info.id, cancel, archive), cancel);
   }
 
   Future<Map<String, int>> _install(
     CatalogueEntry entry,
     String id,
     CancellationToken? cancel,
+    Uint8List? archive,
   ) async {
     final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
     notifyListeners();
     try {
-      final built = await _download(entry.ticket, (bytes) {
-        final before = downloads[id] ?? 0;
-        downloads[id] = bytes;
-        if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
-      }, cancel: token);
+      final built = archive != null
+          ? await verifiedLocalArchive(entry, archive, cancel: token)
+          : await _download(entry.ticket, (bytes) {
+              final before = downloads[id] ?? 0;
+              downloads[id] = bytes;
+              if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
+            }, cancel: token);
       token.throwIfCancelled();
       if (id == 'munqidh' && has(id)) {
         await _inTurn(id, token, () async {

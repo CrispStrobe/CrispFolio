@@ -368,7 +368,13 @@ Future<Json> _notes(Library library, Json a) async {
   final commentaries = library.packs.where((p) => p.references == 'commentary');
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
+  final sources = (a['sources'] as String?)
+      ?.split(',')
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .toSet();
   for (final info in commentaries) {
+    if (sources != null && sources.isNotEmpty && !sources.contains(info.id)) continue;
     final bounds = _recountedRangeCodes(start, end, numbering, info);
     if (bounds == null) continue;
     final (minCode, maxCode) = bounds;
@@ -656,4 +662,51 @@ Future<Json> _citations(Library library, Json a) async {
       ],
     },
   };
+}
+
+/// Preserve distinct sigla (TR and Treg), ignoring STEP word-order offsets.
+Iterable<String> readingSigla(String? support) => (support ?? '')
+    .split(_siglaSplit)
+    .where((s) => s.isNotEmpty)
+    .map((s) => s.replaceFirst(_displacement, ''));
+
+final _siglaSplit = RegExp(r'[+,;\s]+'), _displacement = RegExp(r'[«»]\d+$');
+
+/// Concordance of explicitly attested readings. An edition's absence from
+/// the support list never implies a positive reading or a manuscript vote.
+Future<Json> _variants(Library library, Json a) async {
+  final pack = await openOnce(library, a['text'] as String);
+  final within = a['within'] as String?;
+  final support = (a['witness'] as String?)?.trim().toLowerCase();
+  final strong = (a['strong'] as String?)?.toUpperCase();
+  final kind = a['kind'], morph = a['morph'];
+  final offset = a['offset'] as int, limit = a['limit'] as int;
+  final places = within == null ? Iterable<int>.generate(pack.passageCount) : _find(pack, within);
+  final hits = <Json>[], counts = <String, int>{};
+  var total = 0;
+  for (final p in places) {
+    for (final note in pack.annotationsOf(p)) {
+      if (note.type != 'reading') continue;
+      final d = note.data;
+      final type = d['kind'] ?? (d.containsKey('shown') ? 'base' : 'alternative');
+      if (kind != null && kind != type ||
+          strong != null && d['strong'] != strong ||
+          morph != null && d['morph'] != morph) {
+        continue;
+      }
+      if (support != null && !readingSigla(d['wit']).any((w) => w.toLowerCase() == support)) {
+        continue;
+      }
+      counts.update(type, (n) => n + 1, ifAbsent: () => 1);
+      if (total++ < offset || hits.length >= limit) continue;
+      hits.add({
+        'ref': pack.refs[p],
+        'kind': type,
+        'from': note.start - pack.start(p),
+        'to': note.end - pack.start(p),
+        'data': d,
+      });
+    }
+  }
+  return {'source': _source(pack.info), 'total': total, 'counts': counts, 'readings': hits};
 }

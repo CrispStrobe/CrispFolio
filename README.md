@@ -108,7 +108,10 @@ John 1,18 with the Greek evidence and two period commentaries, try
 ```sh
 ./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
 ./folio compare JHN.1.18
-./folio notes JHN.1.18
+./folio notes JHN.1.18 --sources=gill-mat,geneva-notes
+./folio variants tagnt-notes --within=JHN.1.18 --witness=TR --strong=G5207
+./folio variants tagnt-notes --within=MAT.13.4 --witness=Treg --morph=V-2AAI-3P
+./folio variants tagnt-notes --kind=spelling --limit=25 --offset=0
 ./folio study tagnt G3056 --section=JHN
 ```
 
@@ -116,8 +119,17 @@ John 1,18 with the Greek evidence and two period commentaries, try
 supplies Greek forms, lemmas, morphology, glosses and edition sigla.
 Only N/n rows count towards word frequencies. The original STEP word IDs
 retain alternate numbering. The apparatus includes readings at 40 references
-absent from that base text. Sigla identify printed editions, not individual
-manuscripts. Consult the Münster view for manuscript evidence.
+absent from that base text. The apparatus records 3,932 meaning variants, 2,535 spelling variants
+and 4,450 additional word rows. These totals count individual readings.
+One source row can supply multiple readings with different support.
+
+Expand **Notes and readings** under a parallel edition and tap a siglum to
+filter by source. Tap it again to clear the filter. TR and Treg are distinct.
+The CLI and MCP tool `find_variant_readings` also accept `kind`, `within`,
+`strong`, `morph`, `offset` and `limit`. Use `tagnt-notes` for full coverage.
+Only explicit support is searchable. A missing siglum alone does not establish
+an omission. Consult the Münster view for manuscript evidence. If you already
+installed TAGNT before this change, rebuild both packs to index the new fields.
 
 | Historical commentary | Pack IDs | Imported entries |
 | --- | --- | ---: |
@@ -140,8 +152,11 @@ the publisher, licence, credit and revision checks for each download.
 Tier A includes the public-domain CrossWire and SermonIndex modules,
 36 public-domain eBible editions, and CC BY 4.0 downloads for TCENT and
 STEPBible. Tier B adds `fbv` and `ulb` under CC BY-SA 4.0 outside store builds.
-The public-domain web mirror excludes licensed downloads. Use the native app
-or CLI if a publisher blocks direct browser requests. Turkish YTC (ND)
+The public-domain web mirror excludes licensed downloads. If a browser blocks
+a direct request, use **Publisher ZIP** on the catalogue entry, then
+**Verify and install ZIP** on that same entry. Keep the ZIP intact. The
+importer verifies the edition and applies the same tier and credit rules.
+For a multi-volume commentary, the same ZIP works for each volume. Turkish YTC (ND)
 and the Burmese archive with conflicting territorial terms are excluded.
 
 ## Search and compare

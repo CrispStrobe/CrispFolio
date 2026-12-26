@@ -34,6 +34,7 @@ class CatalogueEntry {
     this.info,
     this._build, {
     this.closedToBrowsers = false,
+    this.verifiedArchive,
     this.alsoMade = false,
     this.madeAt = ourPacks,
     this._ticket,
@@ -56,6 +57,7 @@ class CatalogueEntry {
   CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
     : _build = null,
       alsoMade = true,
+      verifiedArchive = null,
       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
@@ -88,6 +90,10 @@ class CatalogueEntry {
   /// app then needs a copy of the source beside it, see [mirrorName], which the
   /// licence must allow.
   final bool closedToBrowsers;
+
+  /// Single publisher ZIP whose contents the builder authenticates against
+  /// a pinned digest. Readers can supply it locally if direct downloads fail.
+  final Uri? verifiedArchive;
 
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;

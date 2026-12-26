@@ -82,8 +82,44 @@ void main() {
       final edition = (compare['editions'] as List).single as Json;
       final readings = (edition['apparatus'] as List).cast<Json>();
       expect((readings[1]['data'] as Map)['wit'], 'TR+Byz');
+      final selected = await commands.singleWhere((c) => c.name == 'notes')(lib, {
+        'ref': 'JHN.5.4',
+        'sources': 'gill-mat, geneva-notes',
+      });
+      expect(selected['notes'], isEmpty);
       final notes = await commands.singleWhere((c) => c.name == 'notes')(lib, {'ref': 'JHN.5.4'});
       expect(((notes['notes'] as List).single as Json)['text'], contains('ἄγγελος'));
     },
   );
+  test('variant sigla, grammar and spelling stay on their own source rows', () async {
+    final rows = [
+      'Mat.13.4#13=N(k)(o)\tἐλθόντα (elthonta)\thaving come\tG2064=V-2AAP-NPN\tἔρχομαι=come\tNA28\tἦλθεν (t=ēlthen) it came - G2064=V-2AAI-3S in: TR+Byz ¦ ἦλθον (o=ēlthon) they came - G2064=V-2AAI-3P in: Treg\tWH: spelling1 ; +TR»2: spelling2 ;\t\t\t\tG2064',
+      'Jhn.5.4#01=K\tἄγγελος (angelos)\tangel\tG0032=N-NSM\tἄγγελος=angel\tTR\t\t\t\t\t\tG0032',
+    ];
+    final command = commands.singleWhere((c) => c.name == 'variants');
+    for (final id in ['tagnt', 'tagnt-notes']) {
+      final pack = Pack.open(
+        importTagnt(rows, entry(id).info(), apparatus: id == 'tagnt-notes').pack.build(),
+      );
+      final lib = MemoryLibrary([pack]);
+      Future<Json> query(Json a) => command(lib, {'text': id, ...a});
+      final hit = await query({'strong': 'G2064', 'witness': 'TR', 'kind': 'meaning'});
+      expect(hit['total'], 1);
+      expect(command.show(hit), contains('V-2AAI-3S'));
+      expect(command.show(hit), isNot(contains('V-2AAI-3P')));
+      expect((await query({'morph': 'V-2AAI-3P', 'witness': 'Treg'}))['total'], 1);
+      expect((await query({'kind': 'spelling', 'witness': 'tr'}))['total'], 1);
+      final page = await query({'within': 'MAT.13.4', 'offset': 1, 'limit': 1});
+      expect(page['total'], 5);
+      expect(page['readings'], hasLength(1));
+      expect((await query({'strong': 'G0032'}))['total'], id == 'tagnt' ? 0 : 1);
+    }
+  });
+
+  test('local archives use the same pinned source checks as the catalogue', () async {
+    expect(entry('asv').verifiedArchive!.pathSegments.last, 'eng-asv_usfm.zip');
+    for (final id in ['tagnt', 'jfb']) {
+      await expectLater(verifiedLocalArchive(entry(id), Uint8List(3)), throwsFormatException);
+    }
+  });
 }

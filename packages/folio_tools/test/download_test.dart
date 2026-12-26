@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
@@ -34,6 +35,23 @@ CatalogueEntry entry({bool alsoMade = false}) => CatalogueEntry(
 
 void main() {
   const file = '__salve__';
+
+  test('supplying the publisher archive keeps the network revision and credit', () async {
+    final url = Uri.parse('https://example.org/archive.zip');
+    final bytes = Uint8List.fromList(utf8.encode('salve'));
+    final source = CatalogueEntry(1, entry().info, (info, fetch) async {
+      final pack = PackBuilder(info)..passage('1');
+      pack.token(utf8.decode(await fetch.bytes(url)));
+      return ImportResult(pack);
+    }, verifiedArchive: url);
+    final local = await verifiedLocalArchive(source, bytes);
+    final network = await download(
+      source,
+      MockClient((_) async => http.Response.bytes(bytes, 200)),
+    );
+    expect(local.bytes, network.bytes);
+    expect(Pack.open(local.bytes).info.revision, startsWith('sha256:'));
+  });
 
   test('a part of a file is asked for, and its digest says which', () async {
     final asked = <String?>[];

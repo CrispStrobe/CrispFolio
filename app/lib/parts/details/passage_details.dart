@@ -38,15 +38,14 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final Future<List<Json>> _notes = () async {
     if (!_bible || verseCode(_ref) == null) return const <Json>[];
     if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
-    final all =
-        ((await runCommand(_shelf, 'notes', {'ref': _rangeRef, ..._counted}))['notes'] as List)
-            .cast<Json>();
     final only = widget.detail.commentaryIds;
-    if (only == null || only.isEmpty) return all;
-    return [
-      for (final n in all)
-        if (only.contains(n['id'])) n,
-    ];
+    return ((await runCommand(_shelf, 'notes', {
+              'ref': _rangeRef,
+              ..._counted,
+              if (only != null && only.isNotEmpty) 'sources': only.join(','),
+            }))['notes']
+            as List)
+        .cast<Json>();
   }();
 
   late final Future<List<Json>> _editions = () async {
@@ -323,17 +322,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: readingStyle(context, info.language, _shelf.textSize * 0.95),
         ),
-        if (e['apparatus'] case final List<Object?> rows)
-          ExpansionTile(
-            title: Text(tr('Notes and readings ({0})', [rows.length])),
-            children: [
-              for (final row in rows.cast<Json>())
-                ListTile(
-                  title: SelectableText(_readingDetails(row['data'] as Json)),
-                  subtitle: Text(row['ref'] as String),
-                ),
-            ],
-          ),
+        if (e['apparatus'] case final List<Object?> rows) _apparatus(info.id, rows.cast<Json>()),
         if (refs.isNotEmpty)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -347,16 +336,63 @@ class _PassageDetailsState extends State<_PassageDetails> {
     );
   }
 
+  final _support = <String, String>{};
+  Widget _apparatus(String id, List<Json> rows) {
+    Iterable<String> sigla(Json row) => readingSigla((row['data'] as Json)['wit'] as String?);
+    final choices = rows.expand(sigla).toSet().toList()..sort();
+    final selected = _support[id];
+    final shown = selected == null
+        ? rows
+        : rows.where((row) => sigla(row).contains(selected)).toList();
+    return ExpansionTile(
+      title: Text(tr('Notes and readings ({0})', [shown.length])),
+      children: [
+        if (choices.length > 1)
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final siglum in choices)
+                ChoiceChip(
+                  label: Text(siglum),
+                  selected: siglum == selected,
+                  onSelected: (on) => setState(() {
+                    if (on) {
+                      _support[id] = siglum;
+                    } else {
+                      _support.remove(id);
+                    }
+                  }),
+                ),
+            ],
+          ),
+        for (final row in shown)
+          ListTile(
+            title: SelectableText(_readingDetails(row['data'] as Json)),
+            subtitle: Text(row['ref'] as String),
+          ),
+      ],
+    );
+  }
+
+  String? _readingKind(Object? kind) => switch (kind) {
+    'meaning' => tr('Variant reading'),
+    'spelling' => tr('Spelling variant'),
+    'additional' => tr('Additional word'),
+    _ => null,
+  };
+
   String _readingDetails(Json data) => [
     if (data['shown'] != null) tr('Reading in the text'),
+    ?_readingKind(data['kind']),
     for (final entry in data.entries)
-      if (entry.key != 'shown') entry.value,
+      if (entry.key != 'shown' && entry.key != 'kind') entry.value,
   ].join(' · ');
 
   Widget _annotation(BuildContext context, Annotation a) {
     final theme = Theme.of(context);
     final title = switch (a.type) {
       'reading' when a.data['shown'] != null => tr('Reading in the text'),
+      'reading' => _readingKind(a.data['kind']) ?? _noteTitles['reading']!,
       'alternative' => switch (a.data['kind']) {
         'reg' => tr('Regular spelling'),
         'corr' => tr('Correction'),
