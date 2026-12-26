@@ -264,9 +264,82 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   return [for (final (w, c) in own.followedBy(others)) c.entry(w)];
 }
 
-/// The works that have all words of [query], or words that begin like them, in
-/// author, title, edition or id. Accents and capitals do not matter.
+// Reviewed work-level relationships in ALCorpus 0.4.0. A shared prefix is
+// insufficient: the Latin logic section of Maqasid is only a partial witness.
+// Preserve the separate IDs of translations and never infer passage numbers.
+const _arabicToLatin = <String, List<String>>{
+  'abeng-simplmed': ['abeng-simplmed'],
+  'albat-stellarum': ['albat-stellarum'],
+  'albu-abbr': ['albu-abbr'],
+  'albu-coni': ['albu-coni'],
+  'albu-intro': ['albu-intro-her', 'albu-intro-js'],
+  'albucasis-chirurgia': ['albucasis-chirurgia'],
+  'alcab-intro': ['alcab-intro'],
+  'alex-sens': ['alex-sens'],
+  'algorismi-algebra': ['algorismi-algebra-gc', 'algorismi-algebra-rc'],
+  'alhaz-conf': ['alhaz-conf'],
+  'alhaz-opt': ['alhaz-opt'],
+  'alpet-celorum': ['alpet-celorum'],
+  'aris-anpost': ['aris-anpost'],
+  'aris-anim2': ['aris-anim2'],
+  'aris-anim3': ['aris-anim3'],
+  'aris-meteora': ['aris-meteora'],
+  'averiunior-int': ['averiunior-int'],
+  'aver-colliget': ['aver-colliget'],
+  'aver-epparv': ['aver-epparv'],
+  'aver-mcanprio': ['aver-mcanprio'],
+  'aver-mcint': ['aver-mcint'],
+  'avic-an': ['avic-an'],
+  'avic-caelo': ['avic-caelo'],
+  'avic-canon': ['avic-canon'],
+  'avic-cantica': ['avic-cantica'],
+  'avic-gen': ['avic-gen'],
+  'avic-log': ['avic-log'],
+  'avic-met': ['avic-met'],
+  'avic-qual': ['avic-qual'],
+  'avic-vircord': ['avic-vircord'],
+  'fara-int': ['fara-int'],
+  'fara-scien': ['fara-scien-gc'],
+  'gazali-maqasid': ['gazali-maqasid'],
+  'ibntum-unione': ['ibntum-unione'],
+  'jazzar-obl': ['jazzar-obl'],
+  'juzjani-prol': ['juzjani-prol'],
+  'kindi-grad': ['kindi-grad'],
+  'kindi-int': ['kindi-int-dg', 'kindi-int-gc'],
+  'kindi-som': ['kindi-som'],
+  'mesue-aph': ['mesue-aph-a', 'mesue-aph-b'],
+  'nico-plan': ['nico-plan'],
+  'ps-aris-caus': ['ps-aris-caus'],
+  'ps-fara-flos': ['ps-fara-flos'],
+  'rhaz-alman': ['rhaz-alman-b'],
+  'rhaz-aph': ['rhaz-aph'],
+  'rhaz-intro': ['rhaz-intro'],
+  'saffar-astrolab': ['saffar-astrolab-js', 'saffar-astrolab-pt'],
+  'thab-almag': ['thab-almag'],
+  'thab-ann': ['thab-ann'],
+  'theod-habit': ['theod-habit'],
+  'zahel-elect': ['zahel-elect'],
+};
+
+final _relatedEditions = <String, List<String>>{
+  for (final entry in _arabicToLatin.entries)
+    for (final id in _editionIds(entry)) id: _editionIds(entry),
+};
+
+List<String> _editionIds(MapEntry<String, List<String>> entry) => [
+  'alcorpus-${entry.key}.ar',
+  for (final latin in entry.value) 'alcorpus-$latin.la',
+];
+
+/// Find works by author, title, edition or ID, ignoring case and accents.
+/// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
+/// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
+  final id = query.trim().toLowerCase();
+  if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+    final related = _relatedEditions[id] ?? [id];
+    return works.where((w) => related.contains(w.id));
+  }
   final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
   String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
   final words = [
@@ -275,7 +348,10 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   ];
   return works.where((w) {
     final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    return words.every(all.contains);
+    if (words.every(all.contains)) return true;
+    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
+    final credits = plain(w.credit!);
+    return words.every((word) => all.contains(word) || credits.contains(word));
   });
 }
 
