@@ -2,6 +2,10 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### AR-VOC — Classical Arabic vocalized sources
+
+See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, rights gates, and historical prose targets. First: pinned ClArTTS text and the seven Arabic Hadith API witnesses, published in one leased HF commit. Then register the verified immutable HF paths in the app and consumers. Continue with independently cleared historical editions and transcription, not automatically generated vowel labels. Keep publication to one runner.
+
 ### Next verification
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
