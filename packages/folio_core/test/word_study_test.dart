@@ -50,6 +50,19 @@ Pack _analysedGreek() {
 }
 
 void main() {
+  test('ranked concordance preserves repeated words, scopes and context boundaries', () {
+    final pack = _analysedGreek();
+    final hits = studyWord(pack, 'G03056').samples;
+    expect(concordance(hits, anchor: hits.last).map((s) => s.token), [4, 0, 2, 3]);
+    expect(concordance(hits, section: 'ROM').map((s) => s.token), [3, 4]);
+    expect(concordance(hits, form: 'λόγος', morph: 'Case=Nom|Number=Sing').length, 2);
+    expect(concordance(hits, form: 'λογος'), isEmpty);
+    final context = studyContext(pack, hits.last);
+    expect(context['left'], 'λόγον');
+    expect(context['right'], '');
+    expect(context['position'], 2);
+    expect(context['strong'], 'G3056');
+  });
   test('studyWord aggregates forms, POS, grammatical features, and sections by lemma', () {
     final pack = _analysedGreek();
     // Accent-insensitive lookup matches λόγος.

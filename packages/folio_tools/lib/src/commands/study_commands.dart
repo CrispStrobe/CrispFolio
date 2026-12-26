@@ -631,6 +631,15 @@ final List<Command> _studyCommands = [
         required: true,
       ),
       Param('samples', 'Maximum sample occurrences to list', type: 'integer', fallback: 10),
+      Param('offset', 'Skip this many matching occurrences', type: 'integer', fallback: 0),
+      Param('section', 'Restrict examples to one book or section, e.g. JHN'),
+      Param('form', 'Restrict examples to this exact written form'),
+      Param('morph', 'Restrict examples to this exact morphology code'),
+      Param(
+        'anchor',
+        'Rank by matching morphology, then form of this zero-based token',
+        type: 'integer',
+      ),
     ],
     _study,
     (r) {
@@ -643,6 +652,8 @@ final List<Command> _studyCommands = [
           'Forms: ${[for (final e in forms.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
         for (final f in features.entries)
           '  ${f.key}: ${[for (final v in (f.value as Map<String, Object?>).entries) '${v.key} ${v.value}'].join(', ')}',
+        for (final hit in _list(r, 'samples'))
+          "${hit['ref']} [${hit['token']}] ${hit['left']} ⟨${hit['form']}⟩ ${hit['right']}  ${hit['morph']}",
         if (sections.isNotEmpty)
           'Sections: ${[for (final e in sections.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
         _credit(r),

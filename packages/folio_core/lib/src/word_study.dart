@@ -101,7 +101,7 @@ WordStudy studyWord(
 
   for (var p = 0; p < pack.passageCount; p++) {
     final ref = pack.refs[p];
-    final section = _sectionOf(ref);
+    final section = studySection(ref);
     for (var t = pack.start(p); t < pack.end(p); t++) {
       final raw = keyLayer.value(t).trim();
       if (raw.isEmpty) continue;
@@ -160,10 +160,50 @@ WordStudy studyWord(
   );
 }
 
-String _sectionOf(String ref) {
+String studySection(String ref) {
   final dot = ref.indexOf('.');
   if (dot > 0) return ref.substring(0, dot);
   final space = ref.indexOf(' ');
   if (space > 0) return ref.substring(0, space);
   return ref;
+}
+
+/// Rank by similarity to the selected occurrence. Empty morphology is unknown,
+/// never a match. Pack order breaks ties, including repeated words in a verse.
+List<StudySample> concordance(
+  Iterable<StudySample> occurrences, {
+  String? section,
+  String? form,
+  String? morph,
+  StudySample? anchor,
+}) {
+  final groups = List.generate(4, (_) => <StudySample>[]);
+  for (final hit in occurrences) {
+    if (section != null && studySection(hit.ref) != section) continue;
+    if (form != null && hit.form != form) continue;
+    if (morph != null && hit.morph != morph) continue;
+    final sameForm = anchor != null && hit.form.isNotEmpty && hit.form == anchor.form;
+    final sameParse = anchor != null && hit.morph.isNotEmpty && hit.morph == anchor.morph;
+    groups[(sameParse ? 0 : 2) + (sameForm ? 0 : 1)].add(hit);
+  }
+  return [for (final group in groups) ...group];
+}
+
+/// A reproducible token address within this edition and a bounded context
+/// that never borrows words from a neighbouring passage.
+Map<String, Object?> studyContext(Pack pack, StudySample hit) {
+  final t = hit.token, p = pack.passageOf(t);
+  final start = pack.start(p), end = pack.end(p);
+  return {
+    'ref': hit.ref,
+    'token': t,
+    'position': t - start + 1,
+    'left': pack.text((t - 5).clamp(start, t), t),
+    'form': hit.form,
+    'right': pack.text(t + 1, (t + 6).clamp(t + 1, end)),
+    'pos': hit.pos,
+    'morph': hit.morph,
+    for (final key in ['lemma', 'strong', 'gloss'])
+      if (pack.layer(key)?.value(t) case final value? when value.isNotEmpty) key: value,
+  };
 }
