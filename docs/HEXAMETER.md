@@ -557,6 +557,49 @@ reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
 
+## Reading the Latin benchmarks
+
+**Verse accuracy ↑** counts exact five-foot schemes. Higher is better.
+Abstentions count as misses. **Prose acceptance ↓** counts windows that
+the scanner accepts as possible verse. Lower is better on these controls.
+Embedded quotations and overlap across widths make this an estimate of
+prose sensitivity. The windows are not individually labelled errors.
+
+The scanner adds quantity hints for common Latin words while leaving
+ambiguous final vowels in *anima*, *ipsa* and *mea* open. An early trial
+forced the short ending in *anima* and *ipsa* and lost valid ablatives.
+The comparison below uses PR #56 (`7098a48`) as the baseline.
+
+| Metric | Ordinary before | Ordinary now | Mixed before | Mixed now |
+| --- | ---: | ---: | ---: | ---: |
+| Exact verse scans ↑ / 32,827 | 31,247 | 31,254 | 30,852 | 30,859 |
+| Prose accepted ↓ / 65,780 | 5,687 | 5,463 | 1,527 | 1,412 |
+| Prose accepted ↓ / 32,466 | 2,773 | 2,636 | 702 | 644 |
+| Fresh Kings prose accepted ↓ / 18,037 | 1,528 | 1,452 | 406 | 384 |
+
+The verse sets are regression checks. Seven previously missed patterns
+were recovered in each mode, with no previously exact pattern lost.
+Neither mode changed any foot pattern on the 2,280 Lucretius lines.
+Five of the 17 remaining *eum* cases now abstain. Mixed mode dropped
+122 earlier prose windows and accepted seven new ones in the first
+group. In the second group it dropped 59 and added one. The additional
+1 and 2 Kings check dropped 23 and added one. The mixed acceptance
+rate on those two books fell from 2.25% to 2.13%.
+
+For verse, pool the two inputs in [the hiatus check](#latin-hiatus-and-initial-i).
+For prose, append `vulgata:1KI vulgata:2KI` to the command in the next
+section and sum the last two books separately. Keep the previous twelve
+books in order for duplicate detection. By default the evaluator emits
+per-width counts. The optional `--summary` flag pools all supplied books
+and widths by window count and reports the direction, denominator,
+accepted counts and percentages. A missing denominator gives a null
+percentage. Example for the first group from `packages/folio_tools`:
+
+```sh
+dart run tool/evaluate_prose.dart --summary "$FOLIO_HOME" --unique \
+  vulgata:ACT vulgata:LUK vulgata:JHN vulgata:MAT vulgata:MRK vulgata:GEN vulgata:EXO
+```
+
 ## Ligatures and short function words
 
 Latin *æ* and *œ*, including their capitals, now count as single long

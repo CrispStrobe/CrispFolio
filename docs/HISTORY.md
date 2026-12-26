@@ -45,6 +45,11 @@ Completed plan items and lanes, newest first.
   other editions: the five books of Manilius, four of Propertius, Persius, Tibullus, Vitruvius, the *Regula* of Benedict,
   the *Getica* of Iordanes beside his other work. The *Appendix Vergiliana* stands under each poem, the *Passio
   Perpetuae* and Adso's book on the Antichrist beside their editions under other names, and the wars after Caesar's with Caesar.
+
+- **DID-05**. [Latin quantity hints and prose reporting](HEXAMETER.md#reading-the-latin-benchmarks)
+  recovered seven verse patterns in each mode. The prose evaluator now
+  offers pooled acceptance counts and percentages with `--summary`.
+
 - **DID-05**. [Latin ligatures and short function words](HEXAMETER.md#ligatures-and-short-function-words)
   reduced mixed prose acceptances by 194 on earlier windows and 85 on
   five additional books. Recovered and pinned both Lucretius source files.
