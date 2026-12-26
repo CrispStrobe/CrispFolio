@@ -296,6 +296,9 @@ const germanMessages = {
   'Invalid edition path or checksum': 'Ungültiger Dateipfad oder ungültige Prüfsumme der Ausgabe',
   'Edition language does not match the file format':
       'Die Sprache der Ausgabe passt nicht zum Dateiformat',
+  'Arabic and Latin Corpus': 'Arabisch-lateinisches Korpus',
+  '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
+      '53 arabische und 156 lateinische wissenschaftliche TEI-Editionen historischer Texte',
   'Edited Arabic e-texts': 'Arabische Texteditionen',
   'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Dichtung und Prosa von Hindawi sowie Galens arabischer Kommentar zu Hippokrates',
   'Medieval Hebrew and Aramaic e-texts': 'Mittelalterliche hebräische und aramäische Texte',

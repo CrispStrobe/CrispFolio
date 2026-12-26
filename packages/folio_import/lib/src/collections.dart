@@ -1475,6 +1475,20 @@ final List<Collection> collections = [
     build: _hqEdition,
   ),
   Collection(
+    id: 'alcorpus',
+    title: 'Arabic and Latin Corpus',
+    about: '53 Arabic and 156 Latin scholarly TEI editions of historical texts',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Arabic and Latin Corpus v0.4.0, University of Würzburg; CC BY-SA 4.0',
+    source: 'https://doi.org/10.5281/zenodo.21065898',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.',
+      'Philosophy, medicine, mathematics and other historical texts.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
     id: 'hq-hebrew',
     title: 'Medieval Hebrew and Aramaic e-texts',
     about: 'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism',

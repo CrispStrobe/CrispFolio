@@ -294,6 +294,9 @@ const frenchMessages = {
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
   'Edition language does not match the file format':
       'La langue de l’édition ne correspond pas au format du fichier',
+  'Arabic and Latin Corpus': 'Corpus arabe et latin',
+  '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
+      '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
   'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',

@@ -7,6 +7,7 @@ import 'hadith.dart';
 import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
+import 'tei.dart';
 import 'tustep.dart' show importPlain;
 
 /// Fetch a high-quality text from an immutable HF revision, verify its exact
@@ -24,13 +25,17 @@ Future<ImportResult> importHqEtext(
   }
   final [path, digest] = fields;
   if (!RegExp(
-        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv)$',
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
       ).hasMatch(path) ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid edition path or checksum');
   }
-  final json = path.endsWith('.json');
-  if (json ? info.language != 'he' && info.language != 'arc' : info.language != 'ar') {
+  final languages = switch (path.split('.').last) {
+    'xml' => const {'ar', 'la'},
+    'json' => const {'he', 'arc'},
+    _ => const {'ar'},
+  };
+  if (!languages.contains(info.language)) {
     throw const FormatException('Edition language does not match the file format');
   }
   final uri = Uri(
@@ -50,7 +55,8 @@ Future<ImportResult> importHqEtext(
     throw FormatException('The text differs from the verified copy of ${info.title}');
   }
   final source = utf8.decode(bytes);
-  if (json) return importSefaria(source, info);
+  if (path.endsWith('.xml')) return importTei(source, info, paragraphs: true);
+  if (path.endsWith('.json')) return importSefaria(source, info);
   if (path.endsWith('.csv')) return importHadith(source, info);
   return importPlain(source, info);
 }
