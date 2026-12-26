@@ -1,8 +1,0 @@
-/// Storage and command line for desktop systems.
-library;
-
-export 'src/analyse_io.dart';
-export 'src/cli.dart';
-export 'src/expand.dart';
-export 'src/folder.dart';
-export 'src/transcribe.dart';
