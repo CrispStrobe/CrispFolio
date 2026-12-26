@@ -246,12 +246,22 @@ Augustine among those of Paulinus are left out as well (`!without`), so that Pau
 book of Sidonius had lost its heading. The chapters of Gregory's *Historia Francorum* are Migne's: 1.43 is 1.48 in
 modern editions, and 4.52 is 4.51.
 
+Then 67 works of 38 writers up to the 8th century: 12 commentaries of Ambrosiaster on Paul, 4 works each of Vigilius of Thapsus,
+Julian of Toledo and Ildefonsus, 3 of Columbanus, two each of Pacian, Arnobius the Younger, Salonius, Faustus, Eugippius, Aldhelm and Boniface, and one each of
+Optatus, Philastrius, Gaudentius, Chromatius, Phoebadius, Possidius, Tyconius, Juvencus, Sedulius, Paulinus of Nola (his poems), Dracontius, Claudianus Mamertus,
+Valerian, Ruricius, Pomerius, Ennodius, Facundus, Liberatus, Primasius, Justus of Urgell, Taio, Braulio, Jonas of Bobbio, Defensor,
+Adamnan and Paul the Deacon. `~Chiffl.` are the pages of Chifflet's edition, `~Du Pin` of Du Pin's, `~Ben.` of the Benedictines',
+and `~ed. ant.` of an earlier edition that we have not identified. Left out: Ambrosiaster on Philemon, where Wikisource has the commentary on
+Philippians once more; Gildas and Fredegar, whose chapters have no numbers that count through; Aldhelm's riddles, which are not from Migne; the later
+version of Julian's *Historia rebellionis Pauli* and what follows it. Chapters whose numbers Wikisource
+has lost (Adamnan 1.10, 1.21, 1.22, 3.16, 3.30 and 3.32, Aldhelm *De laudibus virginitatis* 28, 39 and 58) belong to the one before.
+
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
 before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,100 under 800 names are not here yet.
+too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,000 under 760 names are not here yet.
 
 ### Carolingian writers (Latin Wikisource)
 

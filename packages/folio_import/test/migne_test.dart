@@ -487,6 +487,18 @@ void main() {
     expect(all['2.1'], '[LIBER SECUNDUS] Unum fuit.');
   });
 
+  test('a Roman number is found after a column and the page of an earlier edition', () {
+    const text = '(0101)\n\n(0101A)12 I. Unum.\n\n(0101B)II. Duo.\n\n13 III. Tria.';
+    expect(read([page(text)], '%').keys, ['1', '2', '3']);
+  });
+
+  test('80 may be written XXC', () {
+    final all = read([
+      page('CAPUT LXXIX.\n\nUnum.\n\nCAPUT XXC.\n\nDuo.\n\nCAPUT XXCI.\n\nTria.'),
+    ], 'CAPUT');
+    expect(all.keys, ['79', '80', '81']);
+  });
+
   test('a letter to the author is left out', () {
     const text =
         '==EPISTOLA PRIMA.==\n\nUnum.\n\n==EPISTOLA XXVII (Al. XXXII) AUGUSTINI.==\n\nAliud.\n\n'

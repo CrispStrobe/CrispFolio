@@ -704,14 +704,14 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 69 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -731,7 +731,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -756,7 +756,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
