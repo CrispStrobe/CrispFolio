@@ -364,4 +364,35 @@ void main() {
         'Ad regem\n\nCAPUT PRIMUM.\n\nUnum.';
     expect(read([page(text)], 'CAPUT,¶').keys, ['0.1', '1.1']);
   });
+
+  test('verses in small letters at the beginning of a line, also after a column', () {
+    const text =
+        'CAPUT PRIMUM.\n\nVers. 1 et 2.-- Verbum. Sic et Vers. 9 infra.\n\n131.0068C| Vers. 3. Tria.\n\n'
+        'CAPUT II.\n\nVers. 14.-17.-- Propter hoc.';
+    expect(read([page(text)], 'CAPUT,^@').keys, ['1.1', '1.3', '2.14']);
+    expect(read([page(text)], 'CAPUT,@').keys, ['1', '2']);
+  });
+
+  test('a chapter without a heading begins where the verses do, if the next leaves it out', () {
+    String text(String next) =>
+        'CAPUT IV.\n\nVers. 1. Unum.\n\nVers. 26. Sed.\n\nVers. 5. Et factum.\n\nCAPUT $next.\n\nVers. 1. Cum.';
+    expect(read([page(text('VI'))], '^CAPUT,^@').keys, ['4.1', '4.26', '5.5', '6.1']);
+    expect(read([page(text('V'))], '^CAPUT,^@').keys, ['4.1', '4.26', '5.1']);
+  });
+
+  test('a heading printed twice is the next one, if the one after it leaves that out', () {
+    const text =
+        'CAPUT PRIMUM.\n\nUnum.\n\nCAPUT II.\n\nDuo.\n\nCAPUT II.\n\nTria.\n\nCAPUT IV.\n\nQuattuor.';
+    expect(read([page(text)], 'CAPUT,¶').keys, ['1.1', '2.1', '3.1', '4.1']);
+    // The word again within the heading of a psalm is not the next heading.
+    const psalms =
+        'PSALMUS LXIV. PSALMUS CANTICI DAVID.\n\nUnum.\n\nPSALMUS LXV. CANTICUM.\n\nDuo.\n\n'
+        'PSALMUS LXV. IN FINEM PSALMUS CANTICI DAVID.\n\nTria.\n\nPSALMUS LXVII. PSALMUS CANTICI.\n\nQuattuor.';
+    expect(read([page(psalms)], 'PSALMUS,¶').keys, ['64.1', '65.1', '66.1', '67.1']);
+  });
+
+  test('what a later editor has added is left out', () {
+    const text = 'CAPUT PRIMUM.\n\nUnum.\n\nVITAE COMPENDIUM. (Apud Mabill.)\n\nAliud.';
+    expect(read([page(text)], 'CAPUT,¶,!from VITAE COMPENDIUM').keys, ['1.1']);
+  });
 }

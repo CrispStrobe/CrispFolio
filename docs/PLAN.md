@@ -5,8 +5,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 **Taken on next** (26 December 2026, branch `claude/inspiring-keller-2jkkp9`; others please choose
 something else):
 
-- Item 11: further Latin authors from Wikisource after Migne, beginning with Remigius of Auxerre,
-  Haymo, Smaragdus and Rufinus.
+- Item 11: further Latin authors from Wikisource after Migne: Haymo and Smaragdus. (Rufinus, Remigius
+  of Auxerre and of Lyon and Odo of Cluny are done.)
 - Item 7: finished directions for the search by meaning in more Bibles.
 - Searches that find nothing without saying why: look up references, headings and values of the
   analysis in texts of every collection, as was done for 33 texts.
@@ -37,8 +37,7 @@ something else):
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Smaragdus, Remigius, Rufinus, Odo of Cluny, Gregory of Tours
-   and others. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
