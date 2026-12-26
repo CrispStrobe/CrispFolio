@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Places as they are cited: recto and verso, columns a and b, the letters A to D of Migne.** `PL 199, 823 B`,
+  `fol. 12 recto b`, `f. XIIv` and `vol. II, fol. 3v` find their place, alone and as a range (`PL 199, 823 B–D`). The
+  reader shows where each column or leaf begins within the text (`823 B`, `12rb`; “Columns and leaves” in the options
+  hides it), names the place of a passage and copies it with the reference; `folio read` and the MCP server say it as
+  `place`. If several manuscripts have a text, each place has its siglum: `S: fol. 7v; P: fol. 12rb`.
+- **Where the places come from.** SCTA texts: the pages and columns of the manuscripts and early prints. Migne from
+  Wikisource: the letters, where the pages have them (about half of the texts). Scans of Migne: the letters between the
+  columns, and where one was not recognised, the regular distance of the others. Cusanus 1514: the leaves of volumes 1 and 3,
+  592 sides. (The scan lacks volume 2; that it had all three was wrong.) Other TEI and First1KGreek texts: every page or
+  milestone with a side (`112r`). The program can do all this; the packs offered for download were made before.
 - **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
   Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
   Latin ones for Greek ones. `importColumns(…, legible: 'la')` tells such lines from the others and leaves them out, so
@@ -12,7 +22,8 @@ Completed plan items and lanes, newest first.
 - **Misread Greek words are corrected.** `correctMisreadings` knows which Greek letters, breathings and accents are taken
   for one another (`χαὶ`, `ἔλαδεν`). Of the Panarion of Epiphanius as First1KGreek has it, 66 % of the words stand in the
   right order in the corrected volume 41, 54 % before; the text recognition of the Archive had 53 % with more than twice as
-  many words around them. The packs of the 62 volumes are made, but not yet offered for download.
+  many words around them. The finished packs of the 62 volumes (17.7 million words, 1.4 million of them
+  corrected) come from `cstr/crispfolio-sources`.
 - **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
   cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
   proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
@@ -390,6 +401,13 @@ Completed plan items and lanes, newest first.
   points a text again that was pointed before it came. Rashi on Leviticus gains 83.4 → 85.4 %.
 - **Models for points can be downloaded again** from the list of what helps with reading. It showed those that
   were missing as installed.
+- **FD-27, what a model or text gains**: beside each model and text that helps with points, the app and
+  `folio aids` say how many of 100 words were right in a test with it and without, given what is installed.
+- **Adding points is faster**: quotations are found in about a tenth of the time, and the native library
+  is asked by several isolates at once, which took 10 instead of 28 seconds for 13,000 words. The results
+  are the same.
+- **FD-26, Sifrei Devarim, not done**: Sefaria ascribes its punctuation to Dan Be'eri, not its points, so
+  the model for rabbinic Hebrew is not trained on it.
 - **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
   In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a

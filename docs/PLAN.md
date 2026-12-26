@@ -30,9 +30,10 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-26**: the model for rabbinic Hebrew trained on Sifrei Devarim as well, whose points
-  Sefaria ascribes to Dan Be'eri and gives under CC0. Compare on Rashi and the Jerusalem Talmud.
-- **FD-27**: say in the app how much a further text or model gains, instead of its size alone.
+- **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
+  limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
+- **FD-29**: open rules and model once for a whole text, not for each 10,000 letters, and ask both
+  at the same time where that does not need more workers in a browser.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
@@ -67,16 +68,20 @@ Branch `claude/inspiring-keller-2jkkp9`:
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
-   Taken by `claude/sweet-newton-v8q165`: offer the packs of the 62 volumes that `clement315` does not
-   have. Then the Greek of the other 59, which needs a program that reads Greek and the pictures of the pages.
+   Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
+   that reads Greek and the pictures of the pages.
+   Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
+   that about half of these texts have in Wikisource.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): Cassiodorus and others. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
-   in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
-   McGill copy, misread words corrected and clear abbreviations written out by a program); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   in `public-domain` and `cstr/crispfolio-sources` (OCR of the
+   McGill copy, volumes 1 and 3, misread words corrected and clear abbreviations written out by a program). Volume 2 is missing: of its second part (letters, mathematics)
+   there is a scan in Seville (Archive.org `ARes38417`) whose text recognition is too poor, so its pictures have to be read anew;
+   for the *Excitationes* we need a scan. Further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`

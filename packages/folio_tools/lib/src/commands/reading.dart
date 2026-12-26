@@ -57,6 +57,7 @@ Future<Json> _read(Library library, Json a) async {
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
+          'place': ?citedPlace(pack, pack.start(p), pack.end(p)),
           'text': _passageText(pack, p, caseEndings: caseEndings),
           if (marks) ...{
             'marked':
@@ -106,6 +107,8 @@ List<String> _milestones(List<Json> annotations) {
   for (final a in annotations) {
     if (a['type'] != 'milestone') continue;
     final data = a['data'] as Map;
+    // The place says it better.
+    if (const {'PL', 'PG', besideUnit, leafUnit}.contains(data['unit'])) continue;
     units.putIfAbsent('${data['unit'] ?? ''}', () => []).add('${data['n'] ?? ''}');
   }
   return [
@@ -121,6 +124,7 @@ String _showPassage(Json p, {required bool columns}) {
       if (a['type'] != 'milestone')
         '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
     ..._milestones(_list(p, 'annotations')),
+    if (p['place'] case final place?) '    [place] $place',
   ];
   final marked = p['marked'] as String?, doubtful = (p['doubtful'] as List?) ?? const [];
   if (doubtful.isNotEmpty) notes.insert(0, '    doubtful marks: ${doubtful.join(', ')}');

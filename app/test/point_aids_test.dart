@@ -38,6 +38,10 @@ void main() {
     final model = markModelsFor('he').first;
     await pump(tester, shelf);
     expect(find.text(_add), findsOneWidget);
+    expect(
+      find.text('In a test, 82 of 100 words were right with it, 77 without'),
+      findsNWidgets(2),
+    );
     // Nothing of this is here yet.
     expect(find.byIcon(Icons.check), findsNothing);
     expect(find.byTooltip('Download ${more.title}'), findsOneWidget);

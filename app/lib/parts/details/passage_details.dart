@@ -91,8 +91,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final text = [
       for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++) _pack.passageText(p),
     ].join('\n');
-    return '$text\n($_shownRange, ${_pack.info.shownEdition ?? _pack.info.shownTitle})';
+    return '$text\n(${[_shownRange, _pack.info.shownEdition ?? _pack.info.shownTitle, ?_place].join(', ')})';
   }
+
+  /// The column or the leaf of the print or the manuscript.
+  String? get _place =>
+      citedPlace(_pack, _pack.start(widget.detail.passage), _pack.end(widget.detail.lastPassage));
 
   Future<void> _copy() async {
     final notices = ShelfScope.of(context).notices;
@@ -158,7 +162,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ),
           ],
         ),
-        if (page != null) Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
+        if (page != null && _place == null)
+          Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
+        if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
         if (mark != null && mark.note.isNotEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),

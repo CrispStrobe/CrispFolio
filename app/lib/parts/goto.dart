@@ -35,6 +35,12 @@ class _GoToState extends State<_GoTo> {
     return here == null || here.sections.isEmpty ? null : here;
   }();
   String? _error;
+
+  /// Where the text is now, in the print or the manuscript.
+  late final String? _place = () {
+    final pack = widget.pack, at = pack.start(widget.current);
+    return pack.places.length == 1 ? citedPlace(pack, at, at + 1) : null;
+  }();
   late final bool _quran = isQuran(widget.pack);
   _Order _order = _Order.chapters;
 
@@ -88,7 +94,7 @@ class _GoToState extends State<_GoTo> {
                     ? tr('Mk 1,1 or John 3:16')
                     : _quran
                     ? tr('2:255, Al-Baqara 255 or Juz 30')
-                    : widget.pack.refs[widget.current],
+                    : _place ?? widget.pack.refs[widget.current],
                 errorText: _error,
               ),
             ),

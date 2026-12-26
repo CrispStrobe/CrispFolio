@@ -186,6 +186,8 @@ const german = {
       'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
   'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Learn the points from this text, too: {0}': 'Die Vokalzeichen auch aus diesem Text lernen: {0}',
+  'In a test, {0} of 100 words were right with it, {1} without':
+      'In einem Test waren damit {0} von 100 Wörtern richtig, ohne {1}',
   'Add the vowel points that this text leaves out':
       'Die Vokalzeichen ergänzen, die dieser Text weglässt',
   'Add the vowel signs that this text leaves out':
@@ -621,6 +623,7 @@ const german = {
   'Show in this text': 'In diesem Text zeigen',
   'No citations found between this text and the other texts in your library.': 'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Verweise gefunden.',
   'Edition text': 'Editionstext',
+  'Columns and leaves': 'Spalten und Blätter',
   'Diplomatic text: {0}': 'Diplomatischer Text: {0}',
   'Edition text: {0}': 'Editionstext: {0}',
   'Diplomatic → Edition': 'Diplomatisch → Edition',
