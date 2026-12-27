@@ -329,7 +329,7 @@ const germanMessages = {
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Ältere Übersetzungen von Pseudepigraphen, apokryphen Apostelakten, Heiligenleben, Chroniken, Kirchenordnungen und Liturgien, viele aus dem Syrischen, Koptischen und Äthiopischen',
   'Ancient and Medieval Works in English (Wikisource)':
       'Antike und mittelalterliche Werke auf Englisch (Wikisource)',
-  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Senecas Tragödien, Cicero, Pindar, Arrian, Dionysius Areopagita und anderen',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Cicero, Pindar, Arrian, den griechischen Dramatikern, Senecas Tragödien, Dionysius Areopagita, al-Ghazali, dem Kalevala und anderen',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Die Inschriften des antiken Sizilien in allen Sprachen, nach Orten',
   'Latin inscriptions': 'Lateinische Inschriften',

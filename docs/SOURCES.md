@@ -89,7 +89,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
-| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `ce6de20` | 67 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
+| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -252,18 +252,19 @@ passages are numbered.
 
 ### Ancient and Medieval Works in English (Wikisource)
 
-`tool/wikisource_tei.py` makes a TEI file for each of 67 works from the wikitext of en.wikisource.org and the scanned pages it includes;
+`tool/wikisource_tei.py` makes a TEI file for each of 118 works from the wikitext of en.wikisource.org and the scanned pages it includes;
 `tool/wikisource_works.json` says from which pages and how its passages are numbered.
 
 - **Terms.** Only translators who are known to have died before 1956, so that the texts are in the public domain in Europe as well as in the United States.
   Left out for that reason: the *Sixth Ennead* in MacKenna's Plotinus, translated with B. S. Page (died 1993), Mozley's Statius (1928), Jamil-ur-Rehman's
   Averroes (1921) and Cardew's *Eclogues* (1908), the years of whose deaths we did not find.
-- **How exact.** The volunteers of Wikisource compared 39 works with the printed pages, but of Chinnock's *Anabasis* only half. 28 stand there without scans:
-  Julian, Dionysius the Areopagite, Williams's *Aeneid*, Longus, most of Proclus, Sallustius, Demophilus, Geoffrey and Nennius. The notes of the collection tell the reader so.
-- **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius and
-  Seneca's tragedies by lines of the Latin, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
-  count the paragraphs. A program compared 28 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
-- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus.
+  Procopius waits until 2027, because H. B. Dewing died in 1956. The Aristophanes of 1912 names no translator, only the Athenian Society that printed it.
+- **How exact.** The volunteers of Wikisource compared 80 works with the printed pages, but of Chinnock's *Anabasis* only half. 38 stand there wholly or in part without scans:
+  nine comedies of Aristophanes, most of the *Heimskringla*, Julian, Dionysius the Areopagite, Williams's *Aeneid*, Longus, most of Proclus, Sallustius, Demophilus, Geoffrey and Nennius. The notes of the collection tell the reader so.
+- **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius,
+  Seneca, Sophocles, Euripides and Swanwick's Aeschylus by lines of the originals, every tenth, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
+  count the paragraphs. A program compared 74 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
+- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus, and of Way's Euripides the *Ion*, the *Suppliants* and *Hippolytus*.
 
 ### Vetera Novis mirror
 

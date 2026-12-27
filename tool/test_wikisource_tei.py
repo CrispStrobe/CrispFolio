@@ -91,6 +91,15 @@ class WikisourceTei(unittest.TestCase):
         self.assertGreater(len(found), 3)
         self.assertEqual(' / '.join(found.values()).count('ends here.'), 200)
 
+    def test_speeches_have_their_speakers_and_stand_together(self):
+        play = '{{c|THE PLAY.}}\n\n{{c|Chorus.}}\n\nWoe, woe is me for all the ships of the great king!\n\n{{c|Xerxes.}}\n\nThe ships are lost.\n\n{{c|Chorus.}}\n\n' + LONG
+        self.assertEqual(list(passages(play, speakers=1)), ['p1', 'p2', 'p3'])
+        together = passages(play, speakers=1, gather=15)
+        self.assertEqual(list(together), ['p1', 'p2'])
+        self.assertIn('Chorus. / Woe, woe is me for all the ships of the great king!', together['p1'])
+        self.assertIn('Xerxes. / The ships are lost.', together['p1'])
+        self.assertIn(f'Chorus. / {LONG}', together['p2'])
+
 
 if __name__ == '__main__':
     unittest.main()
