@@ -55,11 +55,12 @@ Completed plan items and lanes, newest first.
 - [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
   covered 26 verses and 184 written words with three models. Optional analysis
   without vowel marks restores the original spelling and UTF-8 byte ranges.
-- The Hadith browser groups 17 vocalized, two partly vocalized and nine
+- The Hadith browser groups 19 vocalized, four partly vocalized and nine
   unvocalized editions.
   The store filter applies per edition. The first five volumes of
   al-Ṭūsī’s *Tahḏīb al-aḥkām* contain 7,008 reports. The first three books of
-  *al-Kāfī* I and both volumes of *ʿUyūn aḫbār al-Riḍā* are also available.
+  *al-Kāfī* I, books 2–4 of volume II, *Kāmil al-ziyārāt* and both volumes
+  of *ʿUyūn aḫbār al-Riḍā* are also available.
 - BIB-06/07 added [21 historical witness selections](BIBLICAL_APOCRYPHA.md)
   under Apocrypha and pseudepigrapha with German and French catalogue labels.
 - Drey’s 1819 edition is available as a reading text and diplomatic transcript.

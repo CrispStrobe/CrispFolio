@@ -627,7 +627,11 @@ String? _category(PackInfo info) => switch (info.references) {
 
 int _hadithOrder(PackInfo info) {
   final id = basePackId(info.id);
-  if (id.startsWith('arabic-vocalized.al-saduq.uyun-akhbar-al-rida-vol-')) return 1;
+  if (id.startsWith('arabic-vocalized.al-saduq.uyun-akhbar-al-rida-vol-') ||
+      id.startsWith('arabic-vocalized.al-kulayni.al-kafi-vol-2-book-2.') ||
+      id.startsWith('arabic-vocalized.ibn-qulawayh.kamil-al-ziyarat.')) {
+    return 1;
+  }
   if (isVocalizedHadith(id)) return 0;
   if (id.startsWith('hadith.')) return 2;
   return 3;

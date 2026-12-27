@@ -202,8 +202,9 @@ bool isVocalizedHadith(String id) {
   return base.startsWith('arabic-vocalized.') &&
       (base.contains('.hadith-api.') ||
           base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          base.startsWith('arabic-vocalized.ibn-qulawayh.kamil-al-ziyarat.thaqalayn.') ||
           RegExp(
-            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3])?\.thaqalayn\.',
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4])?\.thaqalayn\.',
           ).hasMatch(base) ||
           RegExp(
             r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
