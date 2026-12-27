@@ -1,0 +1,23 @@
+name: Prepare pinned Arabic tafsir and studies for review
+on:
+  push:
+    branches: [screen/tafsir-witnesses]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: PYTHONPATH=tool python3 -m unittest -v test_tafsir
+      - run: python3 tool/mirror_tafsir.py prepared
+      - run: rm prepared/quran.db && sha256sum prepared/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tafsir-reviewed-input
+          retention-days: 5
+          path: prepared/
+          if-no-files-found: error
