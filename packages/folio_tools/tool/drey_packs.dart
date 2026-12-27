@@ -8,7 +8,7 @@ import 'package:folio_core/folio_core.dart';
 /// Rebuild the two catalogue downloads from a verified Drey edition directory.
 void main(List<String> args) {
   final edition = Directory(args.single);
-  final target = Directory('app/web/editions/drey/v1')..createSync(recursive: true);
+  final target = Directory('build/drey')..createSync(recursive: true);
 
   for (final reading in [true, false]) {
     final name = reading ? 'reading' : 'diplomatic';
@@ -50,6 +50,14 @@ void main(List<String> args) {
     final re = Pack.open(bytes);
     if (re.refs.length != (reading ? 816 : 6792) || re.tokenCount != (reading ? 50010 : 51812)) {
       throw StateError('Unexpected Drey edition size for $name');
+    }
+    if (reading &&
+        (re.annotations.where((a) => a.type == 'note').length != 153 ||
+            !List.generate(
+              re.passageCount,
+              (i) => re.refs[i],
+            ).toSet().containsAll(['title.1', '14.1', '216.1']))) {
+      throw StateError('Missing notes or restored Drey passages');
     }
     final file = File('${target.path}/${info.id}.folio.gz')..writeAsBytesSync(gzip.encode(bytes));
     print('${file.path} ${file.lengthSync()}');

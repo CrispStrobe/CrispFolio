@@ -191,5 +191,5 @@ CatalogueEntry _drey1819(bool reading) => CatalogueEntry.made(
       if (reading) 'Langes ſ als s. Anmerkungen sind dem vorangehenden Absatz zugeordnet.',
     ],
   ),
-  madeAt: 'https://crispstrobe.github.io/CrispFolio/editions/drey/v1',
+  madeAt: CatalogueEntry.readingPacks,
 );

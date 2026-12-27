@@ -176,10 +176,11 @@ repository root with the following commands.
 ```sh
 (cd "$EDITION" && python3 verify.py)
 dart packages/folio_tools/tool/drey_packs.dart "$EDITION"
-dart test packages/folio_import/test/drey_test.dart
+DREY_PACKS="$PWD/build/drey" dart test packages/folio_import/test/drey_test.dart
 ```
 
-The versioned downloads live in `app/web/editions/drey/v1/`. The edition
+Publish the two files from `build/drey/` to `readings/v1/` on the gh-pages branch.
+The deploy script preserves this directory. Keep both files out of main. The edition
 directory, scans and raw captures stay outside the web build. When revising
 the edition, review the expected passage and token totals and publish in a
 new version directory so older clients keep stable downloads.
