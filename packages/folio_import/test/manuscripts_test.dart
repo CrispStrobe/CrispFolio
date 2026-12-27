@@ -110,10 +110,11 @@ void main() {
     expect(pack.passageCount, 1);
     expect(pack.refs[0], 'MRK.1.1');
     expect(pack.passageText(0), 'αρχη του ευαγγε[λιου] ιυ χυ');
-    expect(
-      pack.annotations.where((a) => a.type == 'note').single.data['text'],
-      '(om.) → υυ θυ (C1)',
-    );
+    final states = TextStates.of(pack);
+    String of(String hand) => stateText(states.textOf(pack, 0, hand));
+    expect(states.states.keys, ['firsthand', 'C1']);
+    expect(of('firsthand'), 'αρχη του ευαγγε[λιου] ιυ χυ');
+    expect(of('C1'), 'αρχη του ευαγγε[λιου] ιυ χυ υυ θυ');
   });
 
   test('verses are found by either name that Münster gives them', () {

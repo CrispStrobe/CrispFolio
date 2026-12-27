@@ -1,0 +1,593 @@
+part of 'pack.dart';
+
+/// What a [TextState] is.
+enum StateKind {
+  /// A manuscript, a print or a translation that has the text.
+  witness,
+
+  /// One hand in a witness: the first scribe or a corrector.
+  hand,
+
+  /// A stage in the making of a text: a draft, a campaign of revision.
+  stage,
+
+  /// A person or an edition that proposes a reading.
+  editor,
+}
+
+/// One shape in which a text exists or existed.
+///
+/// A manuscript, the corrector of a manuscript, the second draft of a novel and the edition
+/// of a scholar have in common that each has a text of its own, which is the same as that of
+/// the others except at some [VariationPlace]s. So they are the same thing here.
+class TextState {
+  const TextState(this.id, {this.kind = StateKind.witness, this.name, this.siglum, this.base});
+
+  /// What the readings call it: `M`, `01C1`, `corrector2`.
+  final String id;
+  final StateKind kind;
+
+  /// What it is in words, and the sign that the edition prints if that is not the [id].
+  final String? name, siglum;
+
+  /// The state that it changes. Where nothing is said about this one, it has the text of that: a
+  /// corrector that of the scribe, a second draft that of the first.
+  final String? base;
+
+  String get sign => siglum ?? id;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    if (kind != StateKind.witness) 'kind': kind.name,
+    'name': ?name,
+    'siglum': ?siglum,
+    'base': ?base,
+  };
+
+  static TextState fromJson(Map<String, Object?> j) => TextState(
+    j['id']! as String,
+    // A kind of a later version is a witness for us.
+    kind: StateKind.values.asNameMap()[j['kind']] ?? StateKind.witness,
+    name: j['name'] as String?,
+    siglum: j['siglum'] as String?,
+    base: j['base'] as String?,
+  );
+}
+
+/// Kinds of readings that say nothing about the words of their witnesses.
+abstract final class NoReading {
+  /// The page is lost or cannot be read.
+  static const missing = 'missing';
+
+  /// The witness could stand for several readings.
+  static const unclear = 'unclear';
+}
+
+/// What some states have at a [VariationPlace].
+class VariantReading {
+  const VariantReading(this.text, this.states, {this.shown = false, this.data = const {}});
+
+  /// The words, or nothing where they are left out.
+  final String text;
+  final Set<String> states;
+
+  /// Whether it stands in the text of the edition.
+  final bool shown;
+
+  /// What else is known: `kind`, `cause`, `by`, `cert`, `note`, `parent`.
+  final Map<String, String> data;
+
+  bool get isMissing => data['kind'] == NoReading.missing;
+
+  /// Whether we know the words that its states have here.
+  bool get isText => !isMissing && data['kind'] != NoReading.unclear;
+
+  /// The names of the readings from which this one arose, in the view of the edition.
+  List<String> get parents => _split(data['parent']);
+
+  static List<String> _split(String? names) => [...?names?.split(' ').where((n) => n.isNotEmpty)];
+}
+
+/// A stretch of the text where its states differ.
+class VariationPlace {
+  const VariationPlace(
+    this.start,
+    this.end,
+    this.readings, {
+    this.from,
+    this.to,
+    this.passage,
+    this.loose = false,
+  });
+
+  /// Token positions; both are the same where the text has nothing and others have something.
+  final int start, end;
+
+  /// Characters after the beginning of [start], where the place does not begin or end with a word.
+  final int? from, to;
+
+  /// The passage, if there are no words in it from which one could tell.
+  final int? passage;
+
+  /// Whether the edition does not say which of its words the readings replace.
+  final bool loose;
+  final List<VariantReading> readings;
+}
+
+/// How we know the words of a state at some place.
+enum StateBasis {
+  /// The edition notes nothing here, so all have its text, as far as it tells.
+  common,
+
+  /// The edition names the state for these words.
+  attested,
+
+  /// It names the state that this one changes, or the first hand of this one.
+  inherited,
+
+  /// The states differ here, and nothing is said about this one. The words are those of the edition.
+  unrecorded,
+
+  /// The state has a gap here, or what it has cannot be told.
+  lacking,
+}
+
+/// A stretch of the text of one state.
+typedef StateRun = ({String text, StateBasis basis, VariationPlace? place});
+
+/// The states of a text and the places where they differ: what a critical apparatus says, and
+/// what the deletions and additions in a draft say.
+class TextStates {
+  TextStates(Iterable<TextState> states, this.places) : states = {for (final s in states) s.id: s} {
+    // Who is only named at a reading is a state as well.
+    for (final p in places) {
+      for (final r in p.readings) {
+        for (final id in r.states) {
+          if (id != rest) this.states[id] ??= TextState(id);
+        }
+      }
+    }
+    for (final s in this.states.values) {
+      if (s.base case final base?) (_changed[base] ??= []).add(s);
+    }
+  }
+
+  /// Stands for all witnesses that a place does not name.
+  static const rest = '..';
+
+  /// The state before all changes, and the one after them, in a text with deletions and additions.
+  static const first = 'first', last = 'last';
+
+  final Map<String, TextState> states;
+
+  /// In the order of the text.
+  final List<VariationPlace> places;
+  final _changed = <String, List<TextState>>{};
+
+  /// Reads the states and places of [pack].
+  factory TextStates.of(Pack pack) => _statesOf(pack);
+
+  /// What [state] has at [place], and how we know it.
+  (VariantReading?, StateBasis) readingOf(String state, VariationPlace place) {
+    VariantReading? named(String id) =>
+        place.readings.where((r) => r.isText && r.states.contains(id)).firstOrNull ??
+        place.readings.where((r) => r.states.contains(id)).firstOrNull;
+    (VariantReading?, StateBasis) known(VariantReading r, StateBasis basis) =>
+        (r, r.isText ? basis : StateBasis.lacking);
+
+    if (named(state) case final r?) return known(r, StateBasis.attested);
+    // `M` where the edition has `Mac` and `Mc`: the scribe wrote the text of `M`.
+    for (final hand in _changed[state] ?? const <TextState>[]) {
+      if (_firstHand.hasMatch(hand.sign) || _firstHand.hasMatch(hand.id)) {
+        if (named(hand.id) case final r?) return known(r, StateBasis.inherited);
+      }
+    }
+    final seen = {state};
+    for (var id = states[state]?.base; id != null && seen.add(id); id = states[id]?.base) {
+      if (named(id) case final r?) return known(r, StateBasis.inherited);
+      for (final hand in _changed[id]!) {
+        if (hand.id != state && (_firstHand.hasMatch(hand.sign) || _firstHand.hasMatch(hand.id))) {
+          if (named(hand.id) case final r?) return known(r, StateBasis.inherited);
+        }
+      }
+    }
+    // An editor who is not named has said nothing.
+    if (states[state]?.kind != StateKind.editor) {
+      if (named(rest) case final r?) return known(r, StateBasis.attested);
+    }
+    return (null, StateBasis.unrecorded);
+  }
+
+  static final _firstHand = RegExp(r'(?:\*|ac|a\.c\.)$');
+
+  /// How often each state is named, those that are named most often first.
+  Map<String, int> get mentions {
+    final out = {for (final id in states.keys) id: 0};
+    for (final p in places) {
+      for (final id in {for (final r in p.readings) ...r.states}) {
+        if (id != rest) out.update(id, (n) => n + 1);
+      }
+    }
+    return Map.fromEntries(out.entries.toList()..sort((a, b) => b.value - a.value));
+  }
+
+  /// The text that [state] has in a passage of [pack].
+  ///
+  /// It never pretends to know more than the edition says: see [StateBasis.unrecorded].
+  List<StateRun> textOf(Pack pack, int passage, String state) {
+    final start = pack.start(passage), end = pack.end(passage);
+    final written = StringBuffer(pack.lead(passage)), at = <int>[], ends = <int>[];
+    final words = pack.layer('text')!, after = pack.layer('after')!;
+    for (var t = start; t < end; t++) {
+      at.add(written.length);
+      written.write(words.value(t));
+      ends.add(written.length);
+      written.write(after.value(t));
+    }
+    final text = '$written';
+    // Where a place begins and ends among the characters.
+    (int, int) within(VariationPlace p) {
+      if (p.start >= end) return (text.trimRight().length, text.trimRight().length);
+      // It can have begun in the passage before.
+      if (p.start < start) return (0, ends[(p.end - 1).clamp(start, end - 1) - start]);
+      final word = at[p.start - start];
+      final from = (word + (p.from ?? 0)).clamp(0, text.length);
+      final to = switch (p.to) {
+        final to? when p.end <= end => (word + to).clamp(from, text.length),
+        _ => p.end > p.start ? ends[(p.end - 1).clamp(start, end - 1) - start] : from,
+      };
+      return (from, to);
+    }
+
+    final here = [
+      for (final (i, p) in _placesIn(pack, passage).indexed)
+        if (!p.loose) (place: p, at: within(p), order: i),
+    ];
+    bool isPoint((int, int) at) => at.$1 == at.$2;
+    here.sort((a, b) {
+      final first = a.at.$1 - b.at.$1;
+      if (first != 0) return first;
+      // Words that were deleted before others come before them, and a place before those in it.
+      if (isPoint(a.at) != isPoint(b.at)) return isPoint(a.at) ? -1 : 1;
+      final wider = b.at.$2 - a.at.$2;
+      return wider != 0 ? wider : a.order - b.order;
+    });
+    final out = <StateRun>[];
+    var done = 0;
+    void common(int to) {
+      if (to > done) {
+        out.add((text: text.substring(done, to), basis: StateBasis.common, place: null));
+        done = to;
+      }
+    }
+
+    for (final (:place, at: (from, to), order: _) in here) {
+      // Inside words that this state does not have.
+      if (from < done) continue;
+      final (reading, basis) = readingOf(state, place);
+      final own = switch (basis) {
+        StateBasis.unrecorded => null,
+        StateBasis.lacking => '',
+        _ => reading!.shown ? null : _partIn(place, reading.text, start, end),
+      };
+      if (own == null) {
+        // The text of the edition, in which there may be other places.
+        final inner = here.any(
+          (o) => o.place != place && o.at.$1 >= from && o.at.$2 <= to && to > from,
+        );
+        if (inner || to == from) continue;
+        common(from);
+        out.add((text: text.substring(from, to), basis: basis, place: place));
+        done = to;
+        continue;
+      }
+      common(from);
+      final joins = reading?.data['joins'] ?? '';
+      final before = out.where((r) => r.text.isNotEmpty).lastOrNull?.text ?? '';
+      final apart = to == from && own.isNotEmpty;
+      out.add((
+        text: [
+          if (apart && !joins.contains('<') && before.isNotEmpty && !_blankEnd.hasMatch(before))
+            ' ',
+          own,
+          if (apart &&
+              !joins.contains('>') &&
+              from < text.length &&
+              !_blankStart.hasMatch(text.substring(from)))
+            ' ',
+        ].join(),
+        basis: basis,
+        place: place,
+      ));
+      done = to;
+    }
+    common(text.length);
+    return out;
+  }
+
+  /// What of [text], which a state has at [place], belongs to the passage from [start] to [end]. If it
+  /// has as many words as the edition, each stands for one; else all are where the place begins.
+  static String _partIn(VariationPlace place, String text, int start, int end) {
+    if (place.start >= start && place.end <= end || place.end <= place.start) return text;
+    final words = text.split(' ');
+    if (words.length != place.end - place.start) return place.start >= start ? text : '';
+    return [
+      for (final (i, w) in words.indexed)
+        if (place.start + i >= start && place.start + i < end) w,
+    ].join(' ');
+  }
+
+  static final _blankEnd = RegExp(r'[\s([{«„“]$'), _blankStart = RegExp(r'^[\s.,;:!?·)\]}»]');
+
+  late final _starts = Int32List.fromList([for (final p in places) p.start]);
+
+  /// How many words the longest place has: one can begin in the passage before.
+  late final int _reach = [0, for (final p in places) p.end - p.start].reduce(max);
+
+  /// The places of a passage, for which [places] must be in order.
+  Iterable<VariationPlace> _placesIn(Pack pack, int passage) sync* {
+    final start = pack.start(passage), end = pack.end(passage);
+    var low = 0, high = places.length;
+    while (low < high) {
+      final middle = (low + high) >> 1;
+      _starts[middle] < start - _reach ? low = middle + 1 : high = middle;
+    }
+    for (var i = low; i < places.length && places[i].start <= end; i++) {
+      final p = places[i];
+      final here = p.passage != null
+          ? p.passage == passage
+          : p.end == p.start && p.from == null
+          // Between two passages, a point belongs to the end of the earlier one.
+          ? p.start > start || passage == 0
+          : p.start < end && (p.start >= start || p.end > start);
+      if (here) yield p;
+    }
+  }
+}
+
+/// The words of [runs] one after the other, with single spaces.
+String stateText(Iterable<StateRun> runs) =>
+    runs.map((r) => r.text).join().replaceAll(RegExp(r'\s+'), ' ').trim();
+
+TextStates _statesOf(Pack pack) {
+  final places = <VariationPlace>[];
+  final groups = <String, List<Annotation>>{};
+  final changes = <Annotation>[];
+  for (final a in pack.annotations) {
+    if (a.type == 'reading') {
+      // Editions without numbered places have one at the same words.
+      final own = a.data['position'] ?? a.data['unit'] ?? '';
+      (groups[a.data['app'] ?? '${a.start}-${a.end}-$own'] ??= []).add(a);
+    } else if (a.type == 'deleted' && a.data['kind'] == surplus) {
+      // In a place with readings, those say who has the words.
+      if (a.data['app'] != null) continue;
+      places.add(
+        _place(pack, a, [
+          const VariantReading('', {}, shown: true),
+          VariantReading(a.data['text'] ?? '', const {TextStates.rest}, data: a.data),
+        ]),
+      );
+    } else if (a.type == 'deleted' || a.type == 'added') {
+      changes.add(a);
+    }
+  }
+  final step = pack.layer('step');
+  for (final group in groups.values) {
+    final a = group.first;
+    final readings = [
+      for (final r in group)
+        VariantReading(
+          _wordsOf(r),
+          {
+            ..._sigla(r.data['wit']),
+            ...VariantReading._split(r.data['source']),
+            ?r.data['witness'],
+          },
+          shown: r.data['shown'] != null || r.data['kind'] == 'base',
+          data: r.data,
+        ),
+    ];
+    final row = a.data['position'];
+    if (row != null && a.data['kind'] == 'additional') {
+      // STEP: a word that is not in the text, with the word before it, or the first of a verse.
+      final before = (step?.value(a.start) ?? '').compareTo(row) > 0;
+      places.add(
+        VariationPlace(a.start, a.start, [
+          const VariantReading('', {}, shown: true),
+          ...readings,
+        ], from: before ? 0 : pack.text(a.start, a.start + 1).length),
+      );
+      continue;
+    }
+    if (row != null) {
+      // STEP: an edition with another spelling of the word is also among those that have the word.
+      final others = {
+        for (final r in readings)
+          if (!r.shown) ...r.states,
+      };
+      for (final r in readings) {
+        if (r.shown) r.states.removeAll(others);
+      }
+    }
+    places.add(_place(pack, a, _filled(pack, a, readings)));
+  }
+  if (pack.layer(_editionsLayer) case final editions?) _addSupport(pack, editions, places);
+  final states = [...pack.states];
+  if (changes.isNotEmpty) _addChanges(changes, states, places, pack);
+  final order = [for (final (i, p) in places.indexed) (i, p)]
+    ..sort((a, b) {
+      final c = a.$2.start - b.$2.start;
+      return c != 0 ? c : a.$1 - b.$1;
+    });
+  return TextStates(states, [for (final (_, p) in order) p]);
+}
+
+/// The layer in which STEP says for each word which editions have it.
+const _editionsLayer = 'editions';
+
+/// Adds the words that not all editions have, and about which there is no reading. What the others
+/// have there is not said, so for them it is [StateBasis.unrecorded].
+void _addSupport(Pack pack, Layer editions, List<VariationPlace> places) {
+  final known = {
+    for (final p in places)
+      if (p.end > p.start) p.start,
+  };
+  final sets = <String, Set<String>>{};
+  Set<String> of(int t) => sets[editions.value(t)] ??= {..._sigla(editions.value(t))};
+  // Some are named only where they are remarkable, such as a single manuscript.
+  final counts = <String, int>{};
+  for (var t = 0; t < pack.tokenCount; t++) {
+    for (final id in of(t)) {
+      counts.update(id, (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+  final all = [
+    for (final MapEntry(:key, :value) in counts.entries)
+      if (value * 2 > pack.tokenCount) key,
+  ];
+  for (var t = 0; t < pack.tokenCount; t++) {
+    final own = of(t);
+    if (own.isEmpty || all.every(own.contains) || known.contains(t)) continue;
+    places.add(VariationPlace(t, t + 1, [VariantReading(pack.text(t, t + 1), own, shown: true)]));
+  }
+}
+
+/// Puts words of the text for the `…` in [readings], as in `Βόες … Βόες ] Βοὸζ … Βοὸζ`.
+List<VariantReading> _filled(Pack pack, Annotation a, List<VariantReading> readings) {
+  final lemma = readings.where((r) => r.shown).firstOrNull?.text;
+  if (lemma == null || !lemma.contains(_between)) return readings;
+  final language = pack.info.language;
+  String form(String w) => fold(w, language).replaceAll(_noLetters, '');
+  List<String> formsOf(String s) => [
+    for (final w in s.split(' '))
+      if (form(w) case final f when f.isNotEmpty) f,
+  ];
+  final words = [for (var t = a.start; t < a.end; t++) form(pack.text(t, t + 1))];
+  final gaps = <String>[];
+  var from = 0, before = 0;
+  for (final (i, part) in lemma.split(_between).indexed) {
+    final own = formsOf(part);
+    var at = from;
+    while (at + own.length <= words.length &&
+        [for (final (k, w) in own.indexed) words[at + k] == w].contains(false)) {
+      at++;
+    }
+    if (own.isEmpty || at + own.length > words.length) return readings;
+    if (i > 0) gaps.add(at > before ? pack.text(a.start + before, a.start + at) : '');
+    before = from = at + own.length;
+  }
+  return [
+    for (final r in readings)
+      if (r.text.split(_between) case final parts when parts.length == gaps.length + 1)
+        VariantReading(
+          [
+            for (final (i, part) in parts.indexed) ...[if (i > 0) gaps[i - 1], part.trim()],
+          ].where((s) => s.isNotEmpty).join(' '),
+          r.states,
+          shown: r.shown,
+          data: r.data,
+        )
+      else
+        r,
+  ];
+}
+
+final _between = RegExp('…'), _noLetters = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
+/// The kind of a deletion that is that of an editor: the witnesses have the words.
+const surplus = 'surplus';
+
+/// The words of a reading. STEP has their meaning and analysis after them.
+String _wordsOf(Annotation a) {
+  final text = a.data['text'] ?? '';
+  return a.data['position'] == null ? text : text.split(_afterWords).first.trim();
+}
+
+final _afterWords = RegExp(r' \(| - G\d');
+
+VariationPlace _place(Pack pack, Annotation a, List<VariantReading> readings) {
+  int? number(String key) => int.tryParse(a.data[key] ?? '');
+  return VariationPlace(
+    a.start,
+    a.end,
+    readings,
+    from: number(a.end > a.start ? 'from' : 'at'),
+    to: number('to'),
+    passage: a.end > a.start ? null : pack.emptyPassage(a.data['in'] ?? a.data['sourceRef']),
+    loose: a.data['loose'] != null,
+  );
+}
+
+/// The names in `TR+Byz` and `WH Treg; NIV`. STEP writes `TR»05` for an edition that has the word at
+/// another place of the verse. So it does not have it here, and what it has here is not said.
+Iterable<String> _sigla(String? support) => [
+  for (final id in (support ?? '').split(_betweenSigla))
+    if (id.isNotEmpty && !id.contains(_elsewhere)) id,
+];
+
+final _betweenSigla = RegExp(r'[+,;⟦⟧\s]+'), _elsewhere = RegExp('[«»]');
+
+/// Makes places of the deletions and additions in a manuscript, and the states of its text: before
+/// all changes, after those of each stage or hand, and after all.
+///
+/// Stages that follow each other have what those before them did. Of hands we do not know which came
+/// first, so each has only its own changes, on the text as its writer had left it.
+void _addChanges(
+  List<Annotation> changes,
+  List<TextState> states,
+  List<VariationPlace> places,
+  Pack pack,
+) {
+  final known = {for (final s in states) s.id: s};
+  final stages = [
+    for (final s in states)
+      if (s.kind == StateKind.stage) s.id,
+  ];
+  String layerOf(Annotation a) => a.data['change'] ?? a.data['hand'] ?? '';
+  final layers = {for (final c in changes) layerOf(c)}..remove('');
+  states.insert(0, const TextState(TextStates.first, kind: StateKind.stage));
+  for (final l in layers) {
+    if (!known.containsKey(l)) states.add(TextState(l, kind: StateKind.hand));
+  }
+  states.add(const TextState(TextStates.last, kind: StateKind.stage));
+  final all = {TextStates.first, ...stages, ...layers, TextStates.last};
+  Set<String> after(String layer) {
+    if (layer.isEmpty) return all.difference({TextStates.first});
+    final out = {layer, TextStates.last};
+    // Those that are said to change this one, and those that change them.
+    for (var grown = true; grown;) {
+      grown = false;
+      for (final s in known.values) {
+        if (s.base != null && out.contains(s.base)) grown = out.add(s.id) || grown;
+      }
+    }
+    return out;
+  }
+
+  for (final a in changes) {
+    final has = after(layerOf(a)), before = all.difference(has);
+    final added = a.type == 'added';
+    final words = added ? '' : a.data['before'] ?? a.data['text'] ?? '';
+    // Who does not have an addition does not have what was deleted in it either.
+    final within = switch (a.data['since']) {
+      final since? => after(since),
+      _ => null,
+    };
+    places.add(
+      _place(pack, a, [
+        VariantReading(
+          added && a.end > a.start ? pack.text(a.start, a.end) : '',
+          has,
+          shown: true,
+          data: a.data,
+        ),
+        if (within == null)
+          VariantReading(words, before, data: a.data)
+        else ...[
+          VariantReading(words, before.intersection(within), data: a.data),
+          VariantReading('', before.difference(within), data: a.data),
+        ],
+      ]),
+    );
+  }
+}

@@ -3,6 +3,7 @@ import 'package:xml/xml.dart';
 
 import 'ocr.dart' show brokenWords;
 import 'report.dart';
+import 'tei_states.dart';
 import 'tokenise.dart';
 import 'vetera_novis.dart' show isOnlyNumber;
 
@@ -46,7 +47,8 @@ class _Entities extends XmlDefaultEntityMapping {
 /// become passages: `2.3.1`. The printed text is what the source prints:
 /// original spelling, abbreviations and errors stay, and the editor's
 /// regularisations, expansions, corrections, notes and variant readings are
-/// kept beside it as annotations.
+/// kept beside it as annotations. The witnesses and the stages of the text, whether they
+/// are in the text or in an apparatus of their own, become [TextStates].
 ///
 /// With [cited], the smallest numbered parts of the text are the passages, as in
 /// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
@@ -82,8 +84,13 @@ ImportResult importTei(
     for (final t in texts)
       if (!t.ancestorElements.any((a) => a.localName == 'text')) t,
   ];
-  if (outer.isEmpty && document.descendantElements.any((e) => e.localName == 'sourceDoc')) {
-    _readSourceDoc(document, result);
+  final states = TeiStates(document, result);
+  if (outer.isEmpty &&
+      document.descendantElements.any(
+        (e) => e.localName == 'sourceDoc' || e.localName == 'surface' && e.parentElement == null,
+      )) {
+    _readSourceDoc(document, result, states);
+    states.addTo(result.pack, _placesOf(result.pack));
     return result;
   }
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
@@ -105,20 +112,42 @@ ImportResult importTei(
       zones: zones,
       spoken: spoken,
       writers: writers,
+      states: states,
     ).run(text);
   }
+  states.addTo(result.pack, _placesOf(result.pack));
   _attachEditionLayer(result.pack);
   _attachSpeakers(result.pack, spoken);
   return result;
 }
 
+/// Takes the places of elements that [_TeiWalker] has noted out of the remarks.
+Map<String, Annotation> _placesOf(PackBuilder pack) {
+  final out = {
+    for (final a in pack.annotations)
+      if (a.type == _namedPlace) a.data['id']!: a,
+  };
+  if (out.isNotEmpty) pack.annotations.removeWhere((a) => a.type == _namedPlace);
+  return out;
+}
+
+const _namedPlace = '\u0000place';
+
 /// Read documentary TEI in source order without downloading the referenced images.
 /// Leipzig encodes folios on page zones and transcribed words inside numbered lines.
-void _readSourceDoc(XmlDocument document, ImportResult result) {
+void _readSourceDoc(XmlDocument document, ImportResult result, TeiStates states) {
   final used = <String>{};
   var pageIndex = 0;
-  for (final doc in document.descendantElements.where((e) => e.localName == 'sourceDoc')) {
-    for (final surface in doc.childElements.where((e) => e.localName == 'surface')) {
+  // Some projects have a file for each page.
+  final docs = document.rootElement.localName == 'surface'
+      ? [document.rootElement]
+      : [
+          for (final doc in document.descendantElements)
+            if (doc.localName == 'sourceDoc')
+              ...doc.childElements.where((e) => e.localName == 'surface'),
+        ];
+  {
+    for (final surface in docs) {
       final zones = surface.childElements
           .where((e) => e.localName == 'zone' && e.getAttribute('type') == 'page')
           .toList();
@@ -148,6 +177,8 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
         for (final line in page.descendantElements.where((e) => e.localName == 'line')) {
           if (line.ancestorElements.any(_outsideText)) continue;
           lineIndex++;
+          final number = line.getAttribute('n') ?? '$lineIndex';
+          final base = '$label.$number';
           final buffer = StringBuffer();
           void walk(XmlElement element) {
             if (_outsideText(element)) return;
@@ -167,14 +198,17 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
             result.warn('Empty or nonverbal transcription line');
             continue;
           }
-          final number = line.getAttribute('n') ?? '$lineIndex';
-          final base = '$label.$number';
           var ref = base;
           for (var n = 2; !used.add(ref); n++) {
             ref = '$base-$n';
           }
           final start = result.pack.tokenCount;
-          addPassage(result.pack, ref, value);
+          // Where something was changed, not all words of the line are its text.
+          if (line.descendantElements.any((e) => _changes.contains(e.localName))) {
+            _TeiWalker(result, null, states: states).line(ref, line);
+          } else {
+            addPassage(result.pack, ref, value);
+          }
           final x = coordinate(line, 'ulx'),
               y = coordinate(line, 'uly'),
               right = coordinate(line, 'lrx'),
@@ -227,6 +261,8 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
     throw const FormatException('No readable TEI text or sourceDoc lines');
   }
 }
+
+const _changes = {'del', 'add', 'app', 'choice', 'surplus', 'metamark', 'restore', 'undo'};
 
 bool _outsideText(XmlElement e) =>
     e.localName == 'note' ||
@@ -443,6 +479,9 @@ void _joinWords(XmlElement text, String language) {
   }
 }
 
+/// Whether this is the end of a word that began before.
+bool _goesOn(XmlElement word) => const {'M', 'F'}.contains(word.getAttribute('part'));
+
 /// Takes away the blanks before a break within a word. I.Sicily writes `Γλυκέρ`, a new line of the
 /// file, and `<lb break="no"/>α`.
 void _closeWords(XmlElement text) {
@@ -466,7 +505,8 @@ void _closeWords(XmlElement text) {
       }
       since.add(node);
     } else if (node is XmlElement) {
-      if (_breaks.contains(node.localName) && node.getAttribute('break') == 'no') {
+      if (_breaks.contains(node.localName) && node.getAttribute('break') == 'no' ||
+          node.localName == 'w' && _goesOn(node)) {
         broken = true;
       } else if (_breaks.contains(node.localName) ||
           // Nobody knows how a word goes on in a gap.
@@ -508,6 +548,7 @@ typedef TeiDocument = ({String ref, String source, String heading});
 /// each line is kept as a mark: `2222.5` is line 5 of document 2222.
 ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
+  var places = 0;
   for (final d in documents) {
     final XmlDocument document;
     try {
@@ -528,7 +569,16 @@ ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
     final pack = result.pack, from = pack.tokenCount;
     if (edition != null) {
       _closeWords(edition);
-      _TeiWalker(result, d.ref.isEmpty ? null : d.ref, cited: true, lines: true).whole(edition);
+      final states = TeiStates(document, result, placesBefore: places);
+      _TeiWalker(
+        result,
+        d.ref.isEmpty ? null : d.ref,
+        cited: true,
+        lines: true,
+        states: states,
+      ).whole(edition);
+      states.addTo(pack, _placesOf(pack));
+      places = states.placeCount;
     }
     if (pack.tokenCount == from) {
       result.warn('document without legible words');
@@ -568,7 +618,16 @@ const _divisions = {
   'back',
   'group',
 };
-const _skipped = {'teiHeader', 'fw', 'figure', 'facsimile', 'standOff', 'index'};
+const _skipped = {
+  'teiHeader',
+  'fw',
+  'figure',
+  'facsimile',
+  'standOff',
+  'index',
+  'listApp',
+  'metamark',
+};
 
 class _TeiWalker {
   _TeiWalker(
@@ -583,7 +642,11 @@ class _TeiWalker {
     this.zones = const {},
     this.spoken,
     this.writers,
+    required this.states,
   }) : _path = [?root];
+
+  /// The witnesses, and the apparatus.
+  final TeiStates states;
 
   /// The turns of the speakers in plays and dialogues, if somebody wants to know them.
   final List<_Turn>? spoken;
@@ -655,6 +718,13 @@ class _TeiWalker {
     _part = null;
   }
 
+  /// Reads one line of a manuscript as the passage [ref].
+  void line(String ref, XmlElement e) {
+    _ref = ref;
+    _children(e);
+    _flush();
+  }
+
   void _children(XmlElement e) => e.children.forEach(_node);
 
   void _node(XmlNode node) {
@@ -667,6 +737,25 @@ class _TeiWalker {
 
   void _element(XmlElement e) {
     final name = e.localName;
+    if (states.places.isNotEmpty) {
+      final id = e.attributes.where((a) => a.localName == 'id').firstOrNull?.value.trim();
+      if (id != null && states.places.contains(id)) {
+        final start = _text.length, before = _result.pack.tokenCount;
+        _known(e, name);
+        final after = _result.pack.tokenCount;
+        if (after > before) {
+          // It has whole passages.
+          _result.pack.annotations.add(Annotation(_namedPlace, before, after, {'id': id}));
+        } else {
+          _mark(_namedPlace, start, {'id': id});
+        }
+        return;
+      }
+    }
+    _known(e, name);
+  }
+
+  void _known(XmlElement e, String name) {
     if (_skipped.contains(name)) return;
     if (spoken != null) {
       final speaker = switch (name) {
@@ -756,9 +845,16 @@ class _TeiWalker {
       case 'note' || 'app' || 'choice' || 'del' || 'surplus':
         _editorial(e, name, n);
       case 'add' || 'supplied' || 'unclear':
-        final start = _text.length;
+        final start = _text.length, about = _attributes(e);
+        if (name == 'add') _additions.add(about['change'] ?? about['hand'] ?? '');
         _children(e);
-        _mark(name == 'add' ? 'added' : name, start, _attributes(e));
+        if (name == 'add') _additions.removeLast();
+        _mark(name == 'add' ? 'added' : name, start, about);
+      case 'restore' || 'undo':
+        // What was deleted here is valid again.
+        for (final c in e.children) {
+          c is XmlElement && c.localName == 'del' ? _children(c) : _node(c);
+        }
       case 'gap':
         _mark('gap', _text.length, _attributes(e));
       case 'pb':
@@ -810,6 +906,15 @@ class _TeiWalker {
         _children(e);
         _mark('supplied', start, const {'reason': 'abbreviation'});
       case 'w':
+        // Two words with nothing between them, as in a collation.
+        if (!_space &&
+            !_join &&
+            _fixed.lastOrNull?.end == _text.length &&
+            !_goesOn(e) &&
+            !e.ancestorElements.any((a) => a.localName == 'w') &&
+            _standsApart(e)) {
+          _write(' ');
+        }
         final start = _text.length;
         _children(e);
         // The space before a word belongs to the text, not to the word.
@@ -818,6 +923,7 @@ class _TeiWalker {
         while (from < written.length && written[from] == ' ') {
           from++;
         }
+        if (_goesOn(e) && _fixed.lastOrNull?.end == from) from = _fixed.last.start;
         final pos = e.getAttribute('pos'), morph = e.getAttribute('msd') ?? e.getAttribute('ana');
         if (written.length > from) {
           // The parts of a word can be marked as words again.
@@ -831,6 +937,22 @@ class _TeiWalker {
       default:
         _children(e);
     }
+  }
+
+  /// Whether a word that follows another without a blank is one of its own. If the words of the text
+  /// have blanks between them, one without is the end of the word before, as in *arma|que*.
+  bool _standsApart(XmlElement word) =>
+      word.previousElementSibling?.localName != 'w' || !(_blanks ??= _hasBlanks(word));
+  bool? _blanks;
+
+  static bool _hasBlanks(XmlElement word) {
+    final text = word.ancestorElements.last;
+    var spaced = 0, joined = 0;
+    for (final w in text.descendantElements.where((d) => d.localName == 'w')) {
+      if (w.nextElementSibling?.localName != 'w') continue;
+      w.nextSibling is XmlElement ? joined++ : spaced++;
+    }
+    return spaced > joined;
   }
 
   /// Begins a passage at a mark such as `17a` or `2:4`.
@@ -961,22 +1083,35 @@ class _TeiWalker {
           'bbox': ?zone?.bbox,
         });
       case 'del' || 'surplus':
-        _mark('deleted', start, {'text': _plain(e), ..._attributes(e)});
+        final before = TeiStates.wordsOf(e, additions: false, deletions: true);
+        final text = TeiStates.wordsOf(e, deletions: true);
+        _mark('deleted', start, {
+          'text': text,
+          if (name == 'surplus') ...{
+            'kind': surplus,
+            // Who has them is said there.
+            if (e.ancestorElements.any((a) => a.localName == 'app')) 'app': '${states.placeCount}',
+          },
+          // What was added and deleted again was not there at first.
+          if (before != text) 'before': before,
+          'since': ?_additions.lastOrNull,
+          ..._attributes(e),
+        });
+        _joinable();
       case 'app':
-        final readings = [
-          for (final c in e.childElements)
-            if (c.localName == 'lem' || c.localName == 'rdg') c,
-        ];
-        final shown =
-            readings.where((r) => r.localName == 'lem').firstOrNull ?? readings.firstOrNull;
+        // Its words stand in the text already, and it says itself where.
+        if (states.isApart(e)) return;
+        final (:shown, :readings, :notes) = states.readings(e);
         if (shown == null) return;
         _children(shown);
+        // Those that are marked as words do not go on in what stands beside them.
+        final words = e.descendantElements.any((d) => d.localName == 'w');
         for (final r in readings) {
-          _mark('reading', start, {
-            'text': _plain(r),
-            'wit': ?r.getAttribute('wit'),
-            if (identical(r, shown)) 'shown': 'yes',
-          });
+          _mark('reading', start, r);
+          if (_text.length == start && !words) _joinable();
+        }
+        for (final note in notes) {
+          _mark('note', _text.length, {'text': note, 'kind': 'apparatus'});
         }
       case 'choice':
         const printed = ['orig', 'sic', 'abbr'];
@@ -1009,9 +1144,28 @@ class _TeiWalker {
         'quantity',
         'unit',
         'place',
+        'change',
+        'instant',
       }.contains(a.localName))
-        a.localName: a.value,
+        a.localName: const {'hand', 'change', 'resp'}.contains(a.localName)
+            ? a.value.replaceAll(_pointers, '')
+            : a.value,
   };
+
+  static final _pointers = RegExp(r'(?<!\S)#');
+
+  /// By whom or when the additions were made that we are in.
+  final _additions = <String>[];
+
+  /// Marks at one point whose words may belong to the word before or after.
+  final _joining = <int>{};
+
+  /// Says of the last mark whether it follows a letter directly.
+  void _joinable() {
+    if (_marks.last.start != _text.length) return;
+    if (!_space && _text.isNotEmpty) _marks.last.data['joins'] = '<';
+    _joining.add(_marks.length - 1);
+  }
 
   /// The words of [e] in one line. Lines and paragraphs end words, unless the
   /// source says that a word goes on.
@@ -1062,6 +1216,14 @@ class _TeiWalker {
       if (s.trim().isEmpty) return;
       _ref = _part ?? _reference('text', null);
     }
+    if (_joining.isNotEmpty && s.isNotEmpty) {
+      if (!_blank.hasMatch(s[0])) {
+        for (final i in _joining) {
+          _marks[i].data.update('joins', (j) => '$j>', ifAbsent: () => '>');
+        }
+      }
+      _joining.clear();
+    }
     final written = StringBuffer();
     for (final c in s.split('')) {
       if (c == ' ' || c == '\n' || c == '\t' || c == '\r') {
@@ -1076,7 +1238,13 @@ class _TeiWalker {
     _text.write(written);
   }
 
+  static final _blank = RegExp(r'\s');
+
+  /// Marks from which another state of the text is made, so that commas count, too.
+  static const _exact = {'reading', 'deleted', 'added'};
+
   void _flush() {
+    _joining.clear();
     final text = _text.toString().trimRight();
     if (paragraphs && text.isEmpty && _result.pack.tokenCount > 0) {
       // A paragraph that has only a footnote: it belongs to the one before.
@@ -1090,7 +1258,8 @@ class _TeiWalker {
     final ref = _ref;
     // Page and column breaks between passages wait for the next one.
     if (ref != null &&
-        (text.isNotEmpty || _marks.any((m) => m.type != 'page' && m.type != 'column'))) {
+        (text.isNotEmpty ||
+            _marks.any((m) => !const {'page', 'column', _namedPlace}.contains(m.type)))) {
       final pack = _result.pack;
       final fixed = [
         for (final f in _fixed)
@@ -1115,6 +1284,10 @@ class _TeiWalker {
         }
       }
       for (final m in _marks) {
+        if (_exact.contains(m.type)) {
+          pack.annotations.add(exactMark(m, first, spans, text, pack.lastRef));
+          continue;
+        }
         if (m.end > m.start) {
           var firstIdx = -1, lastIdx = -1;
           for (var i = 0; i < spans.length; i++) {

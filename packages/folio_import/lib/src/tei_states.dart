@@ -1,0 +1,545 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
+
+import 'report.dart';
+import 'tokenise.dart';
+
+/// What the header of a TEI document says about the states of its text: the witnesses with
+/// their hands, the persons who propose readings, and the stages in which it was written.
+///
+/// Also collects what is outside the text: the variants of a separate apparatus, which is
+/// joined to the words by [addTo] once the text is there.
+class TeiStates {
+  TeiStates(XmlDocument document, this._result, {int placesBefore = 0}) : _apps = placesBefore {
+    for (final e in document.descendantElements) {
+      switch (e.localName) {
+        case 'witness':
+          _witness(e);
+        case 'handNote' when _id(e) != null:
+          _add(TextState(_id(e)!, kind: StateKind.hand, name: _name(e)));
+        case 'listChange' when !_isRevision(e):
+          _stages(e);
+        case 'variantEncoding':
+          _method ??= e.getAttribute('method');
+        case 'app' when _isApart(e):
+          _apart.add(e);
+          for (final name in const ['from', 'to']) {
+            if (_pointer(e.getAttribute(name)) case final id?) places.add(id);
+          }
+        case 'lacunaStart' || 'lacunaEnd' || 'witStart' || 'witEnd':
+          _result.warn('beginning or end of a witness not taken into account');
+        case 'addSpan' || 'delSpan' || 'transpose':
+          _result.warn('<${e.localName}> not taken into account');
+      }
+    }
+    for (final e in document.descendantElements) {
+      final id = _id(e);
+      if (id != null &&
+          const {'person', 'bibl', 'biblStruct', 'editor', 'org'}.contains(e.localName)) {
+        _people[id] = _name(e);
+      }
+    }
+  }
+
+  final ImportResult _result;
+  final _states = <String, TextState>{};
+  final _people = <String, String?>{};
+  final _apart = <XmlElement>{};
+  final _used = <String>{};
+  String? _method;
+
+  /// How many places there are, with those of other documents in the same pack.
+  int get placeCount => _apps;
+  int _apps;
+
+  /// The names of the elements at which variants begin or end.
+  final places = <String>{};
+
+  /// Whether the readings of [app] are beside the text, and none of them in it.
+  bool _isApart(XmlElement app) =>
+      app.getAttribute('from') != null ||
+      app.getAttribute('loc') != null ||
+      const {'double-end-point', 'location-referenced'}.contains(_method) ||
+      app.ancestorElements.any((a) => const {'listApp', 'standOff'}.contains(a.localName));
+
+  bool isApart(XmlElement app) => _apart.contains(app);
+
+  static String? _id(XmlElement e) {
+    for (final a in e.attributes) {
+      if (a.localName == 'id' && a.value.trim().isNotEmpty) return a.value.trim();
+    }
+    return null;
+  }
+
+  /// `#M`, `M` and `https://example.org/witnesses.xml#M` are the same.
+  static String? _pointer(String? value) {
+    final plain = value?.trim() ?? '';
+    if (plain.isEmpty) return null;
+    return plain.substring(plain.lastIndexOf('#') + 1);
+  }
+
+  static List<String> pointers(String? value) => [
+    for (final p in (value ?? '').split(RegExp(r'[\s,;]+'))) ?_pointer(p),
+  ];
+
+  static bool _isRevision(XmlElement e) =>
+      e.ancestorElements.any((a) => a.localName == 'revisionDesc');
+
+  /// Adds those that the header did not name.
+  void addHands(Iterable<TextState> hands) {
+    for (final h in hands) {
+      _used.add(h.id);
+      _add(h);
+    }
+  }
+
+  void _add(TextState s) => _states.putIfAbsent(s.id, () => s);
+
+  void _witness(XmlElement e) {
+    final id = _id(e) ?? e.getAttribute('n')?.trim();
+    if (id == null || id.isEmpty) return;
+    final around = e.ancestorElements.where((a) => a.localName == 'witness').firstOrNull;
+    final above = around == null ? null : _id(around) ?? around.getAttribute('n');
+    // In a list of witnesses those within another can be its hands or its descendants. Only the
+    // former have its text, and their names begin with its name.
+    final hand = above != null && id.length > above.length && id.startsWith(above);
+    final ofHand = e.ancestorElements.any((a) => a.localName == 'handNote');
+    final before = ofHand
+        ? e.siblingElements
+              .takeWhile((s) => s != e)
+              .where((s) => s.localName == 'witness')
+              .lastOrNull
+        : null;
+    final siglum = e.childElements
+        .where((c) => c.localName == 'abbr' && c.getAttribute('type') == 'siglum')
+        .map((c) => c.innerText.replaceAll(_spaces, ' ').trim())
+        .firstOrNull;
+    _add(
+      TextState(
+        id,
+        kind: hand || ofHand ? StateKind.hand : StateKind.witness,
+        name: _name(e, siglum: siglum),
+        siglum: siglum == null || siglum == id || siglum.isEmpty ? null : siglum,
+        base: hand
+            ? above
+            : before == null
+            ? null
+            : _id(before) ?? before.getAttribute('n'),
+      ),
+    );
+  }
+
+  /// The stages of [list], each after the one before if the list says that they are in order.
+  void _stages(XmlElement list) {
+    final ordered = list.getAttribute('ordered') == 'true';
+    String? before;
+    for (final c in list.childElements.where((c) => c.localName == 'change')) {
+      final id = _id(c);
+      if (id == null) continue;
+      _add(TextState(id, kind: StateKind.stage, name: _name(c), base: ordered ? before : null));
+      before = id;
+    }
+  }
+
+  static final _spaces = RegExp(r'\s+');
+
+  /// What an entry says, without the lists in it.
+  static String? _name(XmlElement e, {String? siglum}) {
+    final out = StringBuffer();
+    void read(XmlNode node) {
+      if (node is XmlText || node is XmlCDATA) {
+        out.write(node.value);
+      } else if (node is XmlElement &&
+          !const {'listWit', 'listChange', 'listBibl', 'note'}.contains(node.localName) &&
+          !(node.localName == 'abbr' && node.getAttribute('type') == 'siglum')) {
+        out.write(_isName(node) ? ' ' : '');
+        node.children.forEach(read);
+      }
+    }
+
+    e.children.forEach(read);
+    final text = out.toString().replaceAll(_spaces, ' ').trim();
+    if (text.isEmpty) return null;
+    return text.length <= 300 ? text : '${text.substring(0, 300)}…';
+  }
+
+  static bool _isName(XmlElement e) =>
+      const {'author', 'title', 'date', 'surname', 'forename', 'persName'}.contains(e.localName);
+
+  /// The number of a new place.
+  String nextPlace() => '${++_apps}';
+
+  /// What an [app] says: the element whose words stand in the text, the data of each reading, and
+  /// remarks on the place as a whole.
+  ({XmlElement? shown, List<Map<String, String>> readings, List<String> notes}) readings(
+    XmlElement app,
+  ) {
+    final found = <({XmlElement e, Map<String, String> data})>[];
+    void collect(XmlElement parent, Map<String, String> given) {
+      for (final e in parent.childElements) {
+        if (e.localName == 'rdgGrp') {
+          collect(e, {...given, ..._about(e)});
+        } else if (e.localName == 'lem' || e.localName == 'rdg') {
+          found.add((e: e, data: {'text': wordsOf(e), ...given, ..._about(e)}));
+        }
+      }
+    }
+
+    collect(app, const {});
+    XmlElement? shown =
+        (found.where((r) => r.e.localName == 'lem').firstOrNull ?? found.firstOrNull)?.e;
+    final place = nextPlace(), notes = <String>[];
+    final byName = <String, Map<String, String>>{
+      for (final r in found) ...{?_id(r.e): r.data, ?r.e.getAttribute('n'): r.data},
+    };
+    for (final r in found) {
+      final e = r.e, d = r.data;
+      if (_id(e) ?? e.getAttribute('n') case final key?) d['key'] = key;
+      if (identical(e, shown)) d['shown'] = 'yes';
+      if (d['text']!.isEmpty && e.descendantElements.any((c) => c.localName == 'gap')) {
+        d['kind'] = NoReading.missing;
+      }
+      // Its witnesses can stand after it.
+      if (!d.containsKey('wit')) {
+        final next = e.nextElementSibling;
+        if (next?.localName == 'wit') d['wit'] = _sigla(next!.innerText);
+      }
+    }
+    // The editor takes words out that the witnesses of the lemma have, unless it says elsewhere who
+    // has them: then these are the ones that leave them out.
+    if (shown != null && shown.descendantElements.any((d) => d.localName == 'surplus')) {
+      final lemma = found.firstWhere((r) => identical(r.e, shown));
+      final whole = wordsOf(shown, surplus: true);
+      if (lemma.data['wit'] != null && !found.any((r) => r != lemma && r.data['text'] == whole)) {
+        found.add((
+          e: shown,
+          data: {...lemma.data..remove('shown'), 'text': whole, 'wit': lemma.data.remove('wit')!},
+        ));
+        lemma.data['shown'] = 'yes';
+      }
+    }
+    // A lemma that only repeats one of the readings, which has the witnesses.
+    if (shown?.localName == 'lem') {
+      final lemma = found.firstWhere((r) => identical(r.e, shown)).data;
+      if (!lemma.containsKey('wit') && !lemma.containsKey('source')) {
+        final same = found.where((r) => r.data != lemma && r.data['text'] == lemma['text']);
+        if (same.firstOrNull case final own?) {
+          own.data['shown'] = 'yes';
+          found.removeWhere((r) => identical(r.data, lemma));
+        }
+      }
+    }
+    for (final e in app.childElements) {
+      switch (e.localName) {
+        case 'note':
+          if (e.descendantElements.any((d) => d.localName == 'graph')) {
+            _descent(e, byName);
+            continue;
+          }
+          if (e.descendantElements.any((d) => d.localName == 'listRelation')) {
+            _result.warn('judgement on the origin of readings left out');
+            continue;
+          }
+          final text = wordsOf(e, notes: true);
+          if (text.isEmpty) continue;
+          final about = pointers(e.getAttribute('target')).map((id) => byName[id]).nonNulls;
+          if (about.isEmpty) notes.add(text);
+          for (final d in about) {
+            d.update('note', (n) => '$n; $text', ifAbsent: () => text);
+          }
+        case 'witDetail':
+          _detail(e, byName, found);
+      }
+    }
+    for (final r in found) {
+      r.data['app'] = place;
+      if (app.getAttribute('type') case final type?) r.data['type'] = type;
+      _used.addAll(pointers(r.data['wit']));
+      for (final s in pointers(r.data['source'])) {
+        if (_people.containsKey(s) || !_states.containsKey(s)) {
+          _add(TextState(s, kind: StateKind.editor, name: _people[s]));
+        }
+      }
+    }
+    return (shown: shown, readings: [for (final r in found) r.data], notes: notes);
+  }
+
+  static String _sigla(String? wit) => pointers(wit).join(' ');
+
+  /// What the attributes of a reading or a group of readings say.
+  Map<String, String> _about(XmlElement e) {
+    String? of(String name) => switch (e.getAttribute(name)?.trim()) {
+      '' || null => null,
+      final v => v,
+    };
+    final kind = of('type'), hand = _pointer(of('hand'));
+    final wit = _sigla(of('wit'));
+    // The address of a passage that is quoted is nobody who reads something.
+    final source = _sigla(of('source')?.replaceAll(RegExp(r'\S+://[^\s#]+(?=\s|$)'), ''));
+    // In the transcription of one manuscript the hands are the witnesses.
+    if (hand != null && wit.isEmpty) {
+      _add(TextState(hand, kind: StateKind.hand));
+    }
+    return {
+      'wit': ?(wit.isEmpty ? hand : wit),
+      if (source.isNotEmpty) 'source': source,
+      'hand': ?(wit.isEmpty ? null : hand),
+      if (kind != null) 'kind': _lost.contains(kind) ? NoReading.missing : kind,
+      'cause': ?of('cause'),
+      'by': ?_pointer(of('resp')),
+      'cert': ?of('cert'),
+      'seq': ?of('varSeq'),
+      if (of('require') case final r?) 'requires': _sigla(r),
+      if (of('exclude') case final x?) 'excludes': _sigla(x),
+    };
+  }
+
+  static const _lost = {'lac', 'lacuna', 'lacunose', 'lacunosa', 'illegible'};
+
+  /// Which reading arose from which, in the graph that programs for the genealogy of manuscripts
+  /// use.
+  void _descent(XmlElement note, Map<String, Map<String, String>> byName) {
+    for (final arc in note.descendantElements.where((d) => d.localName == 'arc')) {
+      final from = _pointer(arc.getAttribute('from')), to = _pointer(arc.getAttribute('to'));
+      if (from == null || to == null) continue;
+      byName[to]?.update('parent', (p) => '$p $from', ifAbsent: () => from);
+    }
+  }
+
+  void _detail(
+    XmlElement e,
+    Map<String, Map<String, String>> byName,
+    List<({XmlElement e, Map<String, String> data})> found,
+  ) {
+    final wit = _sigla(e.getAttribute('wit')), type = e.getAttribute('type') ?? '';
+    final targets = pointers(e.getAttribute('target')), text = wordsOf(e, notes: true);
+    if (_lost.contains(type) || type == 'ambiguous') {
+      found.add((
+        e: e,
+        data: {
+          'text': '',
+          'wit': wit,
+          'kind': _lost.contains(type) ? NoReading.missing : NoReading.unclear,
+          if (targets.isNotEmpty) 'targets': targets.join(' '),
+          if (text.isNotEmpty) 'note': text,
+          'cause': ?e.getAttribute('cause'),
+        },
+      ));
+      return;
+    }
+    final about = targets.map((id) => byName[id]).nonNulls.toList();
+    final note = [wit, text].where((s) => s.isNotEmpty).join(': ');
+    if (note.isEmpty) return;
+    for (final d in about.isEmpty ? [?found.lastOrNull?.data] : about) {
+      d.update('note', (n) => '$n; $note', ifAbsent: () => note);
+    }
+  }
+
+  /// The words that a reading, a note or a deletion puts into the text: of an apparatus within it
+  /// the reading of the edition, and nothing that is deleted there.
+  static String wordsOf(
+    XmlElement e, {
+    bool notes = false,
+    bool additions = true,
+    bool deletions = false,
+    bool surplus = false,
+  }) {
+    final out = StringBuffer();
+    void read(XmlNode node) {
+      if (node is XmlText || node is XmlCDATA) {
+        out.write(node.value);
+        return;
+      }
+      if (node is! XmlElement) return;
+      switch (node.localName) {
+        case 'note' when !notes:
+        case 'del' when !deletions:
+        case 'surplus' when !deletions && !surplus:
+        case 'metamark' || 'fw' || 'witDetail' || 'wit' || 'gap':
+          return;
+        case 'add' when !additions:
+          return;
+        case 'app':
+          final all = node.childElements;
+          final shown =
+              all.where((c) => c.localName == 'lem').firstOrNull ??
+              node.descendantElements.where((c) => c.localName == 'rdg').firstOrNull;
+          if (shown != null) shown.children.forEach(read);
+        case 'choice':
+          final all = node.childElements;
+          final shown =
+              all.where((c) => const {'orig', 'sic', 'abbr'}.contains(c.localName)).firstOrNull ??
+              all.firstOrNull;
+          if (shown != null) shown.children.forEach(read);
+        case 'lb' || 'pb' || 'cb' || 'gb' || 'milestone':
+          if (node.getAttribute('break') != 'no') out.write(' ');
+        case 'w' || 'l' || 'p' || 'ab' || 'seg':
+          // Words can stand without anything between them.
+          final apart = node.localName != 'seg';
+          if (apart) out.write(' ');
+          node.children.forEach(read);
+          if (apart) out.write(' ');
+        default:
+          node.children.forEach(read);
+      }
+    }
+
+    e.children.forEach(read);
+    return out.toString().replaceAll(_spaces, ' ').trim();
+  }
+
+  /// Gives the pack the states, and the variants that are not within its text. [placeOf] says where
+  /// the elements of [places] are.
+  void addTo(PackBuilder pack, Map<String, Annotation> placeOf) {
+    for (final app in _apart) {
+      _addApart(pack, app, placeOf);
+    }
+    _deriveHands();
+    pack.states.addAll([
+      for (final s in _states.values)
+        // The scholars of a bibliography, and hands that did nothing, are not in the way.
+        if (s.kind != StateKind.hand || s.base != null || s.name != null || _used.contains(s.id)) s,
+    ]);
+  }
+
+  void _addApart(PackBuilder pack, XmlElement app, Map<String, Annotation> placeOf) {
+    final from = placeOf[_pointer(app.getAttribute('from'))];
+    final to = placeOf[_pointer(app.getAttribute('to'))] ?? from;
+    final (:shown, readings: all, :notes) = readings(app);
+    if (all.isEmpty) return;
+    int start, end;
+    var loose = false;
+    final lemma = shown?.localName == 'lem' ? all.firstWhere((r) => r.containsKey('shown')) : null;
+    if (from != null && to != null) {
+      start = from.start;
+      end = to.end;
+    } else {
+      final loc = app.getAttribute('loc') ?? app.getAttribute('n');
+      final passage = loc == null ? null : _passages(pack)[_plainRef(loc)];
+      if (passage == null) {
+        _result.warn('variant without a place in the text left out');
+        return;
+      }
+      final words = [
+        for (final m in wordPattern.allMatches(lemma?['text'] ?? ''))
+          fold(m[0]!, pack.info.language),
+      ];
+      final places = _find(pack, words, passage);
+      if (places.length > 1) _result.warn('variant put at the first of several equal places');
+      start = places.firstOrNull ?? passage.$1;
+      end = start + (places.isEmpty ? 0 : words.length);
+      loose = places.isEmpty;
+      if (loose) _result.warn('variant whose words are not known kept as a remark on the passage');
+    }
+    if (end < start) end = start;
+    // Without a lemma the words between the two places are the reading of the edition.
+    if (lemma == null) {
+      for (final r in all) {
+        r.remove('shown');
+      }
+    }
+    final own = [
+      for (var t = start; t < end; t++) ...[
+        (_words ??= pack.words)[t],
+        if (t + 1 < end) pack.after(t).contains(RegExp(r'\S')) ? pack.after(t) : ' ',
+      ],
+    ].join();
+    for (final r in [
+      if (lemma == null) {'text': own, 'shown': 'yes', 'app': all.first['app']!},
+      ...all,
+    ]) {
+      pack.annotations.add(Annotation('reading', start, end, {...r, if (loose) 'loose': 'yes'}));
+    }
+    for (final n in notes) {
+      pack.annotations.add(Annotation('note', end, end, {'text': n, 'kind': 'apparatus'}));
+    }
+  }
+
+  static String _plainRef(String ref) =>
+      ref.trim().toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '.');
+
+  Map<String, (int, int)>? _byRef;
+  Map<String, (int, int)> _passages(PackBuilder pack) =>
+      _byRef ??= {for (final MapEntry(:key, :value) in pack.places.entries) _plainRef(key): value};
+
+  List<String>? _folded, _words;
+
+  List<int> _find(PackBuilder pack, List<String> words, (int, int) passage) {
+    if (words.isEmpty) return const [];
+    final all = _folded ??= [for (final w in pack.words) fold(w, pack.info.language)];
+    return [
+      for (var t = passage.$1; t + words.length <= passage.$2; t++)
+        if ([for (final (i, w) in words.indexed) all[t + i] == w].every((same) => same)) t,
+    ];
+  }
+
+  /// `01*`, `01C2` and `Mc` are hands of `01` and `M`, though the list of witnesses does not say so.
+  void _deriveHands() {
+    final all = {..._states.keys, ..._used};
+    for (final id in _used) {
+      if (_states[id] case final s? when s.base != null || s.name != null) continue;
+      if (_states[id]?.kind == StateKind.editor) continue;
+      final m = _handOf.firstMatch(id);
+      final base = m?[1];
+      if (base == null || !(all.contains(base) || _number.hasMatch(base))) continue;
+      final n = int.tryParse(RegExp(r'\d+$').firstMatch(m![2]!)?[0] ?? '') ?? 0;
+      final before = '$base${m[2]!.replaceAll(RegExp(r'\d+$'), '')}${n - 1}';
+      _states[id] = TextState(
+        id,
+        kind: StateKind.hand,
+        base: n > 1 && all.contains(before) ? before : base,
+      );
+      _add(TextState(base));
+    }
+  }
+
+  static final _handOf = RegExp(r'^(.+?)(\*+|ac|pc|[Cc]\d*)$');
+  static final _number = RegExp(r'^[PL]?\d+$');
+}
+
+/// The mark [m] on the words of a passage, and where it begins and ends among the characters if
+/// that is not where the words do.
+Annotation exactMark(
+  ({int start, int end, String type, Map<String, String> data}) m,
+  int first,
+  List<FixedToken> spans,
+  String text,
+  String ref,
+) {
+  if (spans.isEmpty) return Annotation(m.type, first, first, {...m.data, 'in': ref});
+  var from = m.start.clamp(0, text.length), to = m.end.clamp(from, text.length);
+  while (to > from && _aBlank.hasMatch(text[to - 1])) {
+    to--;
+  }
+  while (from < to && _aBlank.hasMatch(text[from])) {
+    from++;
+  }
+  final a = spans.indexWhere((s) => s.end > from && s.start < to);
+  if (from < to && a >= 0) {
+    final b = spans.lastIndexWhere((s) => s.end > from && s.start < to), start = spans[a].start;
+    return Annotation(m.type, first + a, first + b + 1, {
+      ...m.data,
+      if (from != start || to != spans[b].end) ...{
+        'from': '${from - start}',
+        'to': '${to - start}',
+      },
+    });
+  }
+  // Before a word, or after one if the text goes on with a comma or ends.
+  var w = spans.lastIndexWhere((s) => s.start <= from);
+  if (w + 1 < spans.length &&
+      (w < 0 || from > spans[w].end) &&
+      text.substring(from, spans[w + 1].start).trim().isEmpty) {
+    w++;
+    from = to = spans[w].start;
+  }
+  if (w < 0) w = 0;
+  final start = spans[w].start;
+  return Annotation(m.type, first + w, first + w, {
+    ...m.data,
+    'at': '${from - start}',
+    if (to > from) 'to': '${to - start}',
+  });
+}
+
+final _aBlank = RegExp(r'\s');

@@ -59,6 +59,7 @@ export 'src/sefaria.dart';
 export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
+export 'src/tei_states.dart' show TeiStates;
 export 'src/tokenise.dart' show addPassage, FixedToken;
 export 'src/quran_morphology.dart';
 export 'src/translations.dart';

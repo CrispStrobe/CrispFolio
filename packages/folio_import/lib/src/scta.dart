@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
 import 'report.dart';
+import 'tei_states.dart';
 import 'tokenise.dart';
 
 /// Stands where a word goes on after the end of a line.
@@ -9,7 +10,10 @@ const _joined = '\u0000';
 
 /// Stands where a page or a column of one of the books begins.
 const _place = '\u0001';
-final _between = RegExp('[\\s$_joined$_place]+');
+
+/// Stand where words begin and end that other witnesses have in another way.
+const _from = '\u0002', _to = '\u0003';
+final _between = RegExp('[\\s$_joined$_place$_from$_to]+');
 final _blank = RegExp(r'\s');
 
 /// `12-r`, `94va`, `12 v`, `100`, and `a` for a column.
@@ -24,15 +28,27 @@ String _idOf(XmlElement e) =>
         ?.replaceAll(RegExp(r'\s+'), '_') ??
     '';
 
-/// [text] without the signs for places, and where each of them stood.
-(String, List<int>) _withoutPlaces(String text) {
-  final parts = text.split(_place), at = <int>[];
-  var length = 0;
-  for (final part in parts.take(parts.length - 1)) {
-    at.add(length += part.length);
+/// [text] without the signs, where each place stood, and where the variants begin and end.
+(String, List<int>, List<(int, int)>) _withoutPlaces(String text) {
+  final out = StringBuffer(), at = <int>[], open = <int>[], variants = <(int, int)>[];
+  for (final part in text.splitMapJoin(_signs, onMatch: (m) => '\n${m[0]}\n').split('\n')) {
+    switch (part) {
+      case _place:
+        at.add(out.length);
+      case _from:
+        open.add(variants.length);
+        variants.add((out.length, out.length));
+      case _to:
+        final i = open.removeLast();
+        variants[i] = (variants[i].$1, out.length);
+      default:
+        out.write(part);
+    }
   }
-  return (parts.join().trimRight(), at);
+  return ('$out'.trimRight(), at, variants);
 }
+
+final _signs = RegExp('[$_place$_from$_to]');
 
 /// Imports the TEI of a work from the Scholastic Commentaries and Texts
 /// Archive (SCTA). Each paragraph becomes a passage named by the `xml:id` of
@@ -40,7 +56,8 @@ String _idOf(XmlElement e) =>
 /// kept as passages of their own.
 ///
 /// Where the leaves, sides and columns of a manuscript or a print begin (`<pb ed="#S" n="12-r"/>`,
-/// `<cb ed="#S" n="b"/>`), marks stand, so that `12rb` can be found; the notes name the books.
+/// `<cb ed="#S" n="b"/>`), marks stand, so that `12rb` can be found; the notes name the books. What
+/// the other witnesses have is beside the text, as in [importTei].
 ImportResult importScta(String source, PackInfo info) {
   final document = XmlDocument.parse(source);
   final books = <String, String>{
@@ -70,6 +87,9 @@ ImportResult importScta(String source, PackInfo info) {
       .where((e) => e.localName == 'text')
       .where((e) => !e.ancestorElements.any((a) => a.localName == 'text'))
       .toList();
+  final states = TeiStates(document, result);
+  // What the apparatus of the paragraph says, in the order of its places.
+  final variants = <({List<Map<String, String>> readings, List<String> notes})>[];
   final used = <String>{};
   var doc = 0;
   // The page or side where each book is, and the places that wait for a word.
@@ -124,11 +144,15 @@ ImportResult importScta(String source, PackInfo info) {
         }
         // The text the editors chose, or the first reading if they chose none.
         if (name == 'app') {
+          final (shown: _, readings: all, :notes) = states.readings(node);
+          variants.add((readings: all, notes: notes));
+          out.write(_from);
           final readings = node.childElements;
           final shown =
               readings.where((c) => c.localName == 'lem').firstOrNull ??
               readings.where((c) => c.localName == 'rdg').firstOrNull;
           if (shown != null) walk(shown);
+          out.write(_to);
           return;
         }
         if (name == 'choice') {
@@ -150,7 +174,7 @@ ImportResult importScta(String source, PackInfo info) {
     return out.toString().replaceAllMapped(_between, (m) {
       final between = m[0]!;
       final isWord = between.contains(_joined) || !between.contains(_blank);
-      return '${isWord ? '' : ' '}${between.replaceAll(RegExp('[^$_place]'), '')}';
+      return '${isWord ? '' : ' '}${between.replaceAll(RegExp('[^$_place$_from$_to]'), '')}';
     }).trim();
   }
 
@@ -161,13 +185,26 @@ ImportResult importScta(String source, PackInfo info) {
       final name = e.localName;
       if (name == 'teiHeader' || name == 'note' || name == 'app' || name == 'figure') return;
       if (name == 'head' || name == 'p') {
-        final (written, at) = _withoutPlaces(read(e));
+        variants.clear();
+        final (written, at, between) = _withoutPlaces(read(e));
         if (!wordPattern.hasMatch(written)) return;
         final isHead = name == 'head';
         final fallback = 'd$doc.${isHead ? 'h' : 'p'}${isHead ? ++heads : ++paragraphs}';
         final ref = unique(_idOf(e), fallback);
         final first = result.pack.tokenCount;
         final tokens = addPassage(result.pack, ref, written, marks: at);
+        final spans = tokenSpans(written);
+        for (final (i, (start, end)) in between.indexed) {
+          for (final (type, data) in [
+            for (final r in variants[i].readings) ('reading', r),
+            for (final n in variants[i].notes) ('note', {'text': n, 'kind': 'apparatus'}),
+          ]) {
+            final mark = (start: start, end: end, type: type, data: data);
+            result.pack.annotations.add(
+              exactMark(mark, first, spans, written, result.pack.lastRef),
+            );
+          }
+        }
         // Places that wait from before the passage come first.
         final missing = places.length - at.length;
         for (final (i, (:book, :n)) in places.indexed) {
@@ -211,5 +248,6 @@ ImportResult importScta(String source, PackInfo info) {
       walk(text);
     }
   }
+  states.addTo(result.pack, const {});
   return result;
 }
