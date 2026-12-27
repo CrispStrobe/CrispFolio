@@ -257,6 +257,8 @@ void main() {
     expect(made.annotations.where((a) => a.type == 'note').single.data['text'], contains('Wort'));
     await tester.tap(find.bySemanticsLabel(RegExp('^Details of')).first);
     await tester.pumpAndSettle();
+    expect(find.text('ὅρα τὸν νόμον'), findsNothing);
+    await tapVisible(tester, find.text('Included with this edition'));
     expect(find.text('ὅρα τὸν νόμον'), findsOneWidget);
     expect(find.text('Translated by a machine'), findsOneWidget);
     expect(tester.takeException(), isNull);

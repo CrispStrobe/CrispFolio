@@ -433,6 +433,9 @@ class _ReadingAidsState extends State<ReadingAids> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final kind in <AidKind>{
+          // For a text missing its marks, restoration directly affects the
+          // displayed words. Keep it ahead of optional external resources.
+          AidKind.points,
           if (info.references == 'bible' || isQuran(widget.pack)) ...[
             AidKind.translation,
             AidKind.crossReferences,

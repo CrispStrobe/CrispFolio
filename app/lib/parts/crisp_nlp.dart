@@ -282,82 +282,85 @@ class _InspectTextState extends State<InspectText> {
   }
 
   @override
-  Widget build(BuildContext context) => ExpansionTile(
-    title: Text(tr('Analyse text without a book')),
-    tilePadding: EdgeInsets.zero,
-    expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      DropdownButtonFormField<String>(
-        initialValue: _language,
-        decoration: InputDecoration(labelText: tr('Language')),
-        items: [
-          for (final m in crispNlpModels)
-            DropdownMenuItem(value: m.language, child: Text(trLanguage(m.language))),
-        ],
-        onChanged: (value) => setState(() {
-          _language = value!;
-          _clear();
-        }),
-      ),
-      TextField(
-        controller: _field,
-        textDirection: const {'ar', 'fa', 'he'}.contains(_language)
-            ? TextDirection.rtl
-            : TextDirection.ltr,
-        minLines: 2,
-        maxLines: 5,
-        maxLength: 4096,
-        decoration: InputDecoration(
-          labelText: tr('Text'),
-          errorText: _empty ? tr('Enter one or more words.') : null,
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return ExpansionTile(
+      title: Text(tr('Analyse text without a book')),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DropdownButtonFormField<String>(
+          initialValue: _language,
+          decoration: InputDecoration(labelText: tr('Language')),
+          items: [
+            for (final m in crispNlpModels)
+              DropdownMenuItem(value: m.language, child: Text(trLanguage(m.language))),
+          ],
+          onChanged: (value) => setState(() {
+            _language = value!;
+            _clear();
+          }),
         ),
-        onChanged: (_) {
-          if (_result != null || _empty) setState(_clear);
-        },
-      ),
-      Wrap(
-        spacing: 10,
-        children: [
-          FilledButton(onPressed: _inspect, child: Text(tr('Analyse'))),
-          if (_language == 'grc' || _language == 'la')
-            FilterChip(
-              label: Text(tr('Stricter prose filter')),
-              selected: _mixed,
-              onSelected: (value) => setState(() {
-                _mixed = value;
-                _clear();
-              }),
-            ),
-        ],
-      ),
-      if (_result case final data?) ...[
-        if (data['transliteration'] case final String latin)
-          SelectableText("${tr('Transliteration')} · $latin", textDirection: TextDirection.ltr),
-        Text(tr('Word and search form'), style: Theme.of(context).textTheme.labelLarge),
-        SelectableText(
-          [
-            for (final row in (data['words']! as List<Object?>).cast<Json>())
-              [
-                row['text'],
-                row['folded'],
-                if (row['suggestion'] case final Json m) ...[
-                  m['segmentation'],
-                  ?m['pos'],
-                  ...(m['features']! as List<String>),
-                  if (m['root'] != null) "${tr('Possible root')} · ${m['root']}",
-                ],
-              ].join('   '),
-          ].join('\n'),
+        TextField(
+          controller: _field,
+          textDirection: const {'ar', 'fa', 'he'}.contains(_language)
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+          minLines: 2,
+          maxLines: 5,
+          maxLength: 4096,
+          decoration: InputDecoration(
+            labelText: tr('Text'),
+            errorText: _empty ? tr('Enter one or more words.') : null,
+          ),
+          onChanged: (_) {
+            if (_result != null || _empty) setState(_clear);
+          },
         ),
-        if (data['metre'] case final Json metre)
-          if (metre['patternWithCaesura'] case final String pattern) ...[
-            Text(tr('Suggested scansion')),
-            SelectableText(pattern, textDirection: TextDirection.ltr),
-          ] else
-            Text(tr('No reliable scansion for this line')),
-        _AnalysisJson(data),
-        PassageNlp.text(_language, () => data['text']! as String, key: ObjectKey(data)),
+        Wrap(
+          spacing: 10,
+          children: [
+            FilledButton(onPressed: _inspect, child: Text(tr('Analyse'))),
+            if (_language == 'grc' || _language == 'la')
+              FilterChip(
+                label: Text(tr('Stricter prose filter')),
+                selected: _mixed,
+                onSelected: (value) => setState(() {
+                  _mixed = value;
+                  _clear();
+                }),
+              ),
+          ],
+        ),
+        if (_result case final data?) ...[
+          if (data['transliteration'] case final String latin)
+            SelectableText("${tr('Transliteration')} · $latin", textDirection: TextDirection.ltr),
+          Text(tr('Word and search form'), style: Theme.of(context).textTheme.labelLarge),
+          SelectableText(
+            [
+              for (final row in (data['words']! as List<Object?>).cast<Json>())
+                [
+                  row['text'],
+                  row['folded'],
+                  if (row['suggestion'] case final Json m) ...[
+                    m['segmentation'],
+                    ?m['pos'],
+                    ...(m['features']! as List<String>),
+                    if (m['root'] != null) "${tr('Possible root')} · ${m['root']}",
+                  ],
+                ].join('   '),
+            ].join('\n'),
+          ),
+          if (data['metre'] case final Json metre)
+            if (metre['patternWithCaesura'] case final String pattern) ...[
+              Text(tr('Suggested scansion')),
+              SelectableText(pattern, textDirection: TextDirection.ltr),
+            ] else
+              Text(tr('No reliable scansion for this line')),
+          _AnalysisJson(data),
+          PassageNlp.text(_language, () => data['text']! as String, key: ObjectKey(data)),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }

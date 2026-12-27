@@ -123,8 +123,7 @@ void main() {
     shelf.beside = {'de': 'gr'};
     shelf.views = {'de': ReadingView.words};
     await show(tester, shelf, phone);
-    await tester.tap(find.text('Title of de'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Title of de'));
     expect(find.text('ἀρχῇ²'), findsOneWidget);
     expect(find.text('archē'), findsOneWidget);
     await toggleOption(tester, 'Transliteration');

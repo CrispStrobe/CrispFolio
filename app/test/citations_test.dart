@@ -70,14 +70,20 @@ List<ImportResult> _citationLibrary() => [
   ),
 ];
 
+Future<void> openAquinas(WidgetTester tester) async {
+  // Find the installed work even on screens that only show the top of Browse.
+  await tester.enterText(find.byType(TextField), 'Summa Theologiae');
+  await tester.pumpAndSettle();
+  await tapVisible(tester, find.text('Summa Theologiae'));
+}
+
 void main() {
   testWidgets('verified inline citations are underlined and jump to target passage on tap', (
     tester,
   ) async {
     final shelf = await shelfWith(_citationLibrary());
     await show(tester, shelf, desktop);
-    await tester.tap(find.text('Summa Theologiae'));
-    await tester.pumpAndSettle();
+    await openAquinas(tester);
 
     // Verified citations (Rom. 5, 12 and Arist. Metaph. IV 2) are underlined;
     // unresolvable Gen. 99, 1 stays plain.
@@ -136,8 +142,7 @@ void main() {
     await show(tester, shelf, desktop);
 
     // Outgoing citations in Aquinas passage details.
-    await tester.tap(find.text('Summa Theologiae'));
-    await tester.pumpAndSettle();
+    await openAquinas(tester);
     await tester.tap(find.bySemanticsLabel('Details of 1.1.1'));
     await tester.pumpAndSettle();
     expect(find.text('Citations'), findsAtLeastNWidgets(1));
@@ -146,8 +151,7 @@ void main() {
     expect(find.textContaining('Propterea sicut'), findsOneWidget);
 
     // Tapping a citation tile opens the cited passage.
-    await tester.tap(find.text('Romans 5:12 · Vulgate'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Romans 5:12 · Vulgate'));
     expect(find.text('Vulgate'), findsOneWidget);
 
     // Incoming "Cited by" backlink on Vulgate Romans 5:12.
@@ -164,8 +168,7 @@ void main() {
     await show(tester, shelf, desktop);
 
     // Open CitationsPage from the menu of the reader on Aquinas.
-    await tester.tap(find.text('Summa Theologiae'));
-    await tester.pumpAndSettle();
+    await openAquinas(tester);
     await chooseInMenu(tester, 'Inline citations');
     expect(find.byType(CitationsPage), findsOneWidget);
     expect(find.text('Cites (2)'), findsOneWidget);

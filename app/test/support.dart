@@ -264,6 +264,14 @@ Future<void> show(WidgetTester tester, Shelf shelf, Size size, {String? route}) 
   await tester.pumpAndSettle();
 }
 
+/// Scroll before tapping controls that can fall below the fold on a phone.
+Future<void> tapVisible(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 /// Taps [word] where it is drawn.
 Future<void> tapWord(WidgetTester tester, String word) async {
   final text = find.byWidgetPredicate(

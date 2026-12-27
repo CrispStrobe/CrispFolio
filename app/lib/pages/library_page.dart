@@ -266,7 +266,9 @@ class _LibraryPageState extends State<LibraryPage> {
             },
           ),
         ],
-        if (q.isEmpty && MediaQuery.sizeOf(context).height < 720)
+        if (q.isEmpty &&
+            (MediaQuery.sizeOf(context).height < 720 ||
+                MediaQuery.textScalerOf(context).scale(16) >= 24))
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             leading: const Icon(Icons.explore_outlined),
@@ -274,8 +276,9 @@ class _LibraryPageState extends State<LibraryPage> {
             subtitle: Text(tr('Religious scriptures and sources')),
             children: [browse, ...offers],
           )
-        else ...[
-          if (q.isEmpty) ...[SectionTitle(tr('Browse')), browse],
+        else if (q.isEmpty) ...[
+          SectionTitle(tr('Browse')),
+          browse,
           ...offers,
         ],
         if (q.isEmpty) SectionTitle(tr('Downloaded and recent')),
@@ -325,6 +328,9 @@ class _LibraryPageState extends State<LibraryPage> {
           if (group.author.isNotEmpty && texts.length > 1) SectionTitle(shownAuthor(group.author)),
           for (final work in group.works) _WorkTiles(work),
         ],
+        // A broad language query can match hundreds of remote editions.
+        // Keep local matches reachable before expanding the download results.
+        if (q.isNotEmpty) ...offers,
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
         if (resources.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
         for (final group in resources.keys.toList()..sort())
