@@ -310,7 +310,7 @@ const frenchMessages = {
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
-  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, des tragédies de Sénèque, de Cicéron, Pindare, Arrien, Denys l’Aréopagite et d’autres',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',
@@ -325,6 +325,10 @@ const frenchMessages = {
   'Bonaventure in four languages': 'Bonaventure en quatre langues',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventure : version de travail de Wroot, latin et anglais',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de l’édition de Quaracchi et traduction anglaise provisoire de Wilson Pruitt ; numéros des sections de la source et apparat',
+  'Invalid embedding batch': 'Le modèle a reçu des données inutilisables',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',

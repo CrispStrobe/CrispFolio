@@ -340,7 +340,8 @@ const french = {
   'Position only': 'Position seule',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Choisissez un mot pour affiner les suggestions ou un passage pour l’ouvrir. Les nombres indiquent la position des unités du texte.',
   'Remove from recent comparisons': 'Retirer des comparaisons récentes',
-  'Unverified suggestions from nearby passage lengths.': 'Suggestions non vérifiées selon la longueur des passages voisins.',
+  'Unverified suggestions from nearby passage lengths.':
+      'Suggestions non vérifiées selon la longueur des passages voisins.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
   'Saved passage links': 'Passages parallèles enregistrés',
   'Remove saved passage link': 'Supprimer le lien enregistré',
@@ -349,9 +350,12 @@ const french = {
   'Compare with an installed text': 'Comparer avec un texte installé',
   'Choose another edition or translation': 'Choisir une autre édition ou traduction',
   'No automatic match for this passage.': 'Aucune correspondance automatique pour ce passage.',
-  'Unverified suggestions from division lengths and recurring words.': 'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
-  'Unverified suggestions from division lengths.': 'Suggestions non vérifiées selon la longueur des sections.',
-  'Unverified suggestions by relative position in the whole text.': 'Suggestions non vérifiées selon la position relative dans le texte entier.',
+  'Unverified suggestions from division lengths and recurring words.':
+      'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
+  'Unverified suggestions from division lengths.':
+      'Suggestions non vérifiées selon la longueur des sections.',
+  'Unverified suggestions by relative position in the whole text.':
+      'Suggestions non vérifiées selon la position relative dans le texte entier.',
   'Restore original order': 'Rétablir l’ordre initial',
   'Rank previews by meaning': 'Classer les extraits par proximité de sens',
   'Word {0}': 'Mot {0}',
