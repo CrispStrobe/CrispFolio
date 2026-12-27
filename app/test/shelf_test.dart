@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart' show Closeable;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -35,9 +36,42 @@ class SlowStorage extends MemoryStorage {
   }
 }
 
+class _TrackedModels extends FakeModels implements Closeable {
+  int closed = 0;
+
+  @override
+  Future<void> close() async {
+    closed++;
+  }
+}
+
 void main() {
   // These are plain tests, but the shelf uses the widgets binding.
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('disposing a shelf closes only a model store it has opened', () {
+    final models = _TrackedModels();
+    var opened = 0;
+    Shelf shelf() => Shelf(
+      MemoryStorage(),
+      openModels: (_) {
+        opened++;
+        return models;
+      },
+    );
+
+    shelf().dispose();
+    expect(opened, 0);
+    expect(models.closed, 0);
+
+    final used = shelf();
+    expect(used.linksFast, isFalse);
+    expect(used.linksFast, isFalse);
+    expect(opened, 1);
+    used.dispose();
+    expect(opened, 1);
+    expect(models.closed, 1);
+  });
 
   test('the shelf keeps texts, places and settings', () async {
     final storage = MemoryStorage();
