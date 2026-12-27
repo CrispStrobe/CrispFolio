@@ -67,3 +67,9 @@ The [Persian Digital Library manifest](../tool/persian_works.json) adds 110 work
 For a future blind review, compare Nāṣir-i Khusraw’s travel prose (`pdl.naserkhosro.safarname`) with Hujvīrī’s Sufi prose (`pdl.hojviri.kashfol-mahjoob`). Use the verse selection `pdl.saadi.golestan` as a separate poetry sample. It cannot measure performance on the prose of the *Golestan*.
 
 Retain the source path, revision, passage ID, attribution and original spelling. Group parallel spellings of a passage together and check for overlap with Ganjoor, pesOPV and the existing evaluation panel. Freeze passage IDs before prediction. Have two readers annotate and adjudicate each sample. Report prose and verse separately, including raw span F1 and POS on agreed boundaries. These works have no new scores or labels here.
+
+## Keep the Hebrew panel separate
+
+The [Ben-Yehuda classics manifest](../tool/ben_yehuda_classics.json) records 400 texts covering 1,281 works, with original paths, authors, translators, editions and SHA-256 digests. Credit the Project Ben-Yehuda volunteers. The public-domain texts provide about 9.4 million words for possible Hebrew training. They do not supply gold POS tags.
+
+Before deriving training labels, exclude Lilienblum and the PBY 661 review text, including reprints, alternative editions and quoted passages. Check overlap with the existing pointed and unpointed Ben-Yehuda selections. Split by work and translator before tokenization and retain the original identifiers with the labels. The five published POS checkpoints predate this expansion.

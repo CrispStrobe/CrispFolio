@@ -1,0 +1,9186 @@
+{
+ "source": "https://github.com/projectbenyehuda/public_domain_dump",
+ "commit": "5e4277fead7b565f32cc4b352abd3565023a77d8",
+ "rights_index": "https://github.com/HeOCR/htext/tree/dfd22d675b41a2f69730606c99980ed32d5d830b",
+ "credit": "Project Ben-Yehuda volunteers, https://benyehuda.org",
+ "works": [
+  {
+   "id": "pby-35732",
+   "title": "ידיעות הטבע – חלק ב",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "Pesach Ruderman"
+   ],
+   "deaths": [
+    1884,
+    1886
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p1829/m35732"
+   ],
+   "words": 29639,
+   "bytes": 283444,
+   "sha256": "86cbde5aa7d3383874389dd7dfee2238276d68de1e548cd1699f1cf3f6ed1eee"
+  },
+  {
+   "id": "pby-35733",
+   "title": "ידיעות הטבע – חלק א",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "Pesach Ruderman"
+   ],
+   "deaths": [
+    1884,
+    1886
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p1829/m35733"
+   ],
+   "words": 25612,
+   "bytes": 241494,
+   "sha256": "b9868c20e41c2cfdd9f28dfc1b2c3779f28acce81397b16e7f511ee83e8837a5"
+  },
+  {
+   "id": "pby-35734",
+   "title": "ידיעות הטבע – חלק ג",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p142/m35734"
+   ],
+   "words": 29361,
+   "bytes": 268493,
+   "sha256": "a8f6d32a07bb995d15314d69667ac72572488991296e993b2f0f5a73debc027a"
+  },
+  {
+   "id": "pby-35736",
+   "title": "ידיעות הטבע – חלק ד",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p142/m35736"
+   ],
+   "words": 32397,
+   "bytes": 306319,
+   "sha256": "61bd8faa053e8dfea4f4b20a909bfa38595c06b47bbbaf7ab71260b017155e7d"
+  },
+  {
+   "id": "pby-36136",
+   "title": "ידיעות הטבע – חלק ה",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p142/m36136"
+   ],
+   "words": 28316,
+   "bytes": 264013,
+   "sha256": "4736d9fa3659d0e085f517e25d1a0b76f2ab7718c90dfb3241a3af117a534cbd"
+  },
+  {
+   "id": "pby-36137",
+   "title": "ידיעות הטבע - חלק ו",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m36137"
+   ],
+   "words": 24388,
+   "bytes": 227078,
+   "sha256": "3e5d725c8182dd35691235cea9b3334c0dbdc948d8458da710529547eef719cd"
+  },
+  {
+   "id": "pby-36941",
+   "title": "ידיעות הטבע - חלק ז",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p142/m36941"
+   ],
+   "words": 24631,
+   "bytes": 227343,
+   "sha256": "653d2c0a03b90396425602a7e3c76fbc4b8a8f14a34243420ba6466a161fb79d"
+  },
+  {
+   "id": "pby-36942",
+   "title": "ידיעות הטבע – חלק ח",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ. ג. זאקס"
+   ],
+   "paths": [
+    "p142/m36942"
+   ],
+   "words": 28231,
+   "bytes": 260653,
+   "sha256": "7a4c277f99ca36d523fefd21687d56c69a1579b51ec4eab5b1a5964b1bf3d9f0"
+  },
+  {
+   "id": "pby-36943",
+   "title": "ידיעות הטבע – חלק ט",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m36943"
+   ],
+   "words": 19744,
+   "bytes": 180564,
+   "sha256": "a360fbb4a0e460817c82209dd517f65e0745eecf42bd5206b71d17ae047d1e14"
+  },
+  {
+   "id": "pby-37315",
+   "title": "ידיעות הטבע – חלק י",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37315"
+   ],
+   "words": 25773,
+   "bytes": 235936,
+   "sha256": "4ce024bf6f2b1c28eb782a98a96dcefd7d87d694ceecb253518818e617f46093"
+  },
+  {
+   "id": "pby-37325",
+   "title": "ידיעות הטבע – חלק יא",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37325"
+   ],
+   "words": 19135,
+   "bytes": 174237,
+   "sha256": "a607ffe9a9a97ace31101bd72be79187baeea703a1d24a9044ad1821b714e896"
+  },
+  {
+   "id": "pby-37500",
+   "title": "ידיעות הטבע – חלק יב",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37500"
+   ],
+   "words": 24788,
+   "bytes": 223708,
+   "sha256": "67e149aceee74b4af178368cbd42ac03b9dd59c30ad49499a8e48f09dd51551b"
+  },
+  {
+   "id": "pby-37819",
+   "title": "ידיעות הטבע – חלק יג",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37819"
+   ],
+   "words": 22416,
+   "bytes": 201528,
+   "sha256": "4c806851624b3bcd7651310106c4a45a7b41d5650a7ccf00705ed92afd4d52ab"
+  },
+  {
+   "id": "pby-37834",
+   "title": "ידיעות הטבע – חלק יד",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37834"
+   ],
+   "words": 18947,
+   "bytes": 169838,
+   "sha256": "2584408494ddebfb1afb985aa70debd9f8b765dd002660aa0e8adeebd033b8ff"
+  },
+  {
+   "id": "pby-37835",
+   "title": "ידיעות הטבע – חלק טו",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37835"
+   ],
+   "words": 18150,
+   "bytes": 165876,
+   "sha256": "98e63cf661c4f2cc16d9fed55dd04a8543ddce6f6effe03e031bd7f46d41b84e"
+  },
+  {
+   "id": "pby-37901",
+   "title": "ידיעות הטבע – חלק טז",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m37901"
+   ],
+   "words": 26243,
+   "bytes": 235678,
+   "sha256": "9952883556563a1824e9e512e9a22b180764a1c579d078eac1ebb540a437ad58"
+  },
+  {
+   "id": "pby-38145",
+   "title": "ידיעות הטבע – חלק יז",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m38145"
+   ],
+   "words": 24986,
+   "bytes": 228903,
+   "sha256": "d5cbea7d56da73ca4926fb1093b26de22e81b3393d297be5d25c7882301c9db7"
+  },
+  {
+   "id": "pby-38308",
+   "title": "ידיעות הטבע – חלק יח",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m38308"
+   ],
+   "words": 25150,
+   "bytes": 228933,
+   "sha256": "0aa08c015b761954f7b60e7def878e6eadd2e57127670691128b7b8adb52e052"
+  },
+  {
+   "id": "pby-38380",
+   "title": "ידיעות הטבע – חלק כ",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m38380"
+   ],
+   "words": 33499,
+   "bytes": 315309,
+   "sha256": "2ebb6aff58faa7ae6ed04072123edc6b51540871770114ebe91915035cdb6102"
+  },
+  {
+   "id": "pby-38398",
+   "title": "ידיעות הטבע – מילואים",
+   "authors": [
+    "Aaron Bernstein"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1884,
+    1922
+   ],
+   "editions": [
+    "ורשה: נ“ג זאקס"
+   ],
+   "paths": [
+    "p142/m38398"
+   ],
+   "words": 18445,
+   "bytes": 172859,
+   "sha256": "29011dab9c8f8baeb0c6008f0f945b9ccd10003f468aff6fb30c0f40fa11cab8"
+  },
+  {
+   "id": "pby-57596",
+   "title": "הנקמה (ספור ממאה השש עשרה)",
+   "authors": [
+    "Abraham Abba Rakowski"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ורשה: אליעזר יצחק שפירא"
+   ],
+   "paths": [
+    "p3463/m57596"
+   ],
+   "words": 18734,
+   "bytes": 168461,
+   "sha256": "0e4d2499f2db74292ea17f959c71e2b6d2d941922ae88a31ce055c1b191773ef"
+  },
+  {
+   "id": "pby-59872",
+   "title": "נדחי ישראל, או: האנוסים בספרד",
+   "authors": [
+    "Abraham Abba Rakowski"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ורשא : דפוס יצחק גולדמן"
+   ],
+   "paths": [
+    "p3463/m59872"
+   ],
+   "words": 37770,
+   "bytes": 357905,
+   "sha256": "f9d1efb5436ba5063f0db9927639b1524a7cd1cfd405fc6bb0e3232920bc7c81"
+  },
+  {
+   "id": "abraham-geiger",
+   "title": "Shorter writings",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m57883",
+    "p1053/m64361",
+    "p1053/m64362"
+   ],
+   "words": 9177,
+   "bytes": 83760,
+   "sha256": "d41fe59624a1df6319749f060219cfb6d1e90438215b9405b6b1876d2f21762a"
+  },
+  {
+   "id": "pby-28901",
+   "title": "מלוא חפניים",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ברלין: זאב וולף ווילציג"
+   ],
+   "paths": [
+    "p1053/m28901"
+   ],
+   "words": 22515,
+   "bytes": 210775,
+   "sha256": "decf5e6143f046f9b45023641a8765f016969817eceff95df70f038c5bfede37"
+  },
+  {
+   "id": "pby-52399",
+   "title": "ענינים שונים לקבוצת מאמרים",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m52399"
+   ],
+   "words": 25013,
+   "bytes": 220912,
+   "sha256": "cdfd74e2d63c3bf66278babac19fec07a9d329fa6a5e0208ecdfcd31443c8935"
+  },
+  {
+   "id": "pby-57717",
+   "title": "ב) פעל כדר",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m57717"
+   ],
+   "words": 14006,
+   "bytes": 119522,
+   "sha256": "39e1ba1e3f137703cc2139f3eddd43bb4a72b56084dcda3322a37af33428e92a"
+  },
+  {
+   "id": "pby-57759",
+   "title": "ציצים ופרחים: משדי ספרד ואיטליא נלקחים",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "לייפציג : לעאופולד שנויס"
+   ],
+   "paths": [
+    "p1053/m57759"
+   ],
+   "words": 7949,
+   "bytes": 75890,
+   "sha256": "c42b518cd9e66f7c071541aec82f7d7bfe466aea6ab40eaf97ab096cc2d3cf4b"
+  },
+  {
+   "id": "pby-58059",
+   "title": "דברי בקרת אחדים, עם ספרי הגדול[^1] נצמדים",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m58059"
+   ],
+   "words": 11437,
+   "bytes": 100995,
+   "sha256": "51996be8b3cb82a6066094d8b67045ce6b40cf60c34ac5622dffe1098150efdd"
+  },
+  {
+   "id": "pby-64359",
+   "title": "ו) תולדות הרד\"ק",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m64359"
+   ],
+   "words": 8963,
+   "bytes": 78809,
+   "sha256": "6a60ffefebe85dc8da87b44f05c059644349b5f1348c6f45eeb57733dba23b66"
+  },
+  {
+   "id": "pby-64360",
+   "title": "ז) מאמר על ר' לוי בר אברהם בר חיים וקצת בני דורו",
+   "authors": [
+    "Abraham Geiger"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1053/m64360"
+   ],
+   "words": 11765,
+   "bytes": 104826,
+   "sha256": "b618b33ecb2bcbfc9d1dca470f24384998f5a57761756b619c02b19902e7e010"
+  },
+  {
+   "id": "pby-18378",
+   "title": "שולמית",
+   "authors": [
+    "Abraham Goldfaden"
+   ],
+   "translators": [
+    "Yaakov Lerner"
+   ],
+   "deaths": [
+    1908,
+    1918
+   ],
+   "editions": [
+    "ורשה: פ. קנטורוביץ"
+   ],
+   "paths": [
+    "p169/m18378"
+   ],
+   "words": 10230,
+   "bytes": 139626,
+   "sha256": "5650bf7dba9fb67628f557f6c1b3c93a705432db20aab4fe7159d244cfceeaa4"
+  },
+  {
+   "id": "pby-43496",
+   "title": "לקורות הכתות בישראל",
+   "authors": [
+    "Abraham Harkavy"
+   ],
+   "translators": [],
+   "deaths": [
+    1919
+   ],
+   "editions": [
+    "וארשה: דפוס אלאפין"
+   ],
+   "paths": [
+    "p2007/m43496"
+   ],
+   "words": 8429,
+   "bytes": 81158,
+   "sha256": "c907ba3da7d297b3e869226ab102da3ba29e8c3a21982d9825224e5959099299"
+  },
+  {
+   "id": "pby-52760",
+   "title": "המאור הגדול: השמש",
+   "authors": [
+    "Abraham Kaplan"
+   ],
+   "translators": [],
+   "deaths": [
+    1897
+   ],
+   "editions": [
+    "קראקוב: יוסף פישר"
+   ],
+   "paths": [
+    "p1720/m52760"
+   ],
+   "words": 6556,
+   "bytes": 63747,
+   "sha256": "72e9b1db4aba09333831a9b5392696386a31c79fd8e1858b317d34008f1f9a04"
+  },
+  {
+   "id": "pby-13231",
+   "title": "שבילי עולם",
+   "authors": [
+    "Abraham Menahem Mendel Mohr"
+   ],
+   "translators": [],
+   "deaths": [
+    1868
+   ],
+   "editions": [
+    "יוזעפאף : ברוך זעצער"
+   ],
+   "paths": [
+    "p550/m13231"
+   ],
+   "words": 206729,
+   "bytes": 1943068,
+   "sha256": "1626903be5349587c4b56743734289dd1d86415cf779c39c9aca619034a93a70"
+  },
+  {
+   "id": "abraham-shalom-friedberg",
+   "title": "Shorter writings",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m18549",
+    "p21/m58439"
+   ],
+   "words": 8015,
+   "bytes": 78330,
+   "sha256": "fa0250182653955eb5258b6aa3acfe22ff0d13cf50ecbc97829707d3640c0d52"
+  },
+  {
+   "id": "pby-13944",
+   "title": "שני המכתבים",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "אחיאסף"
+   ],
+   "paths": [
+    "p21/m13944"
+   ],
+   "words": 15903,
+   "bytes": 153440,
+   "sha256": "0476595ae8d8b61d6580f546b639746b4e44589c80d33681adb4d799bb32fb6e"
+  },
+  {
+   "id": "pby-168",
+   "title": "הצלוחית",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m168"
+   ],
+   "words": 9225,
+   "bytes": 88305,
+   "sha256": "5deee0319e53e0963e9235f6e7ddbbabc01e486f79c00752d3ff275f96cd0126"
+  },
+  {
+   "id": "pby-1959",
+   "title": "הַקְּוֻצָּה",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m1959"
+   ],
+   "words": 15518,
+   "bytes": 151503,
+   "sha256": "d9a172f872f2eca620d2c051b135b5df4b150ae88bd40579544509cc6e587922"
+  },
+  {
+   "id": "pby-2275",
+   "title": "הכינור",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m2275"
+   ],
+   "words": 11168,
+   "bytes": 105515,
+   "sha256": "d20bc9a458b25c4e56974480dcba0bcd98392c385f61d8bd3dba8fbfd22f2cc1"
+  },
+  {
+   "id": "pby-2588",
+   "title": "חליפות ותמורות",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m2588"
+   ],
+   "words": 68980,
+   "bytes": 694946,
+   "sha256": "5fd91017714fd6635af2d5d5047f4d0d6d5fe253bbfc4b636281be22d2d8229a"
+  },
+  {
+   "id": "pby-2902",
+   "title": "המאכלת",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m2902"
+   ],
+   "words": 16864,
+   "bytes": 164373,
+   "sha256": "6fdf22c4a0f7933bafb684d6fe1b41be1e8e7e3ac3a6863fa0c171bdf006395d"
+  },
+  {
+   "id": "pby-29788",
+   "title": "חותם הנשיא",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ע\"פ הוצאת “אחיאסף”, וארשה"
+   ],
+   "paths": [
+    "p21/m29788"
+   ],
+   "words": 14810,
+   "bytes": 143071,
+   "sha256": "a833f9fc3c7b70887fef91c45bc0588ea0ee9a843f91ece7e83477b453766423"
+  },
+  {
+   "id": "pby-32006",
+   "title": "עמק הארזים",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "וארשה: דפוס קלטר"
+   ],
+   "paths": [
+    "p21/m32006"
+   ],
+   "words": 67978,
+   "bytes": 643456,
+   "sha256": "60a1c826bd855ecd0efb7ca715a9a1827b069a62597adf0e8113134c35d2305e"
+  },
+  {
+   "id": "pby-3230",
+   "title": "זדון ומשוגה",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m3230"
+   ],
+   "words": 41417,
+   "bytes": 403749,
+   "sha256": "e72b38f4a30485ba179801eb2631fd6bf4aeddc4456ce5c96b51d37df4b08a59"
+  },
+  {
+   "id": "pby-33",
+   "title": "הַתַּכְרִיך",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m33"
+   ],
+   "words": 8784,
+   "bytes": 84744,
+   "sha256": "7689844af06d63f8e305da87331830e6ccc0e0966f9e2c2f1c2330a350570f7a"
+  },
+  {
+   "id": "pby-3540",
+   "title": "הַכֶּבֶל וְהַקּוֹץ",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m3540"
+   ],
+   "words": 51981,
+   "bytes": 513118,
+   "sha256": "ceaacf2680c87c46bd82880f318e170b87fc99f52258cccaf4af9b9347a53ae1"
+  },
+  {
+   "id": "pby-38623",
+   "title": "הרב להושיע: ספור משנות הבינים",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "וארשה: דפוס לוינסקי"
+   ],
+   "paths": [
+    "p21/m38623"
+   ],
+   "words": 40478,
+   "bytes": 382599,
+   "sha256": "abc45fb11ef0599d916f6254e5b6e99ed6e27d983006b7dba4d5f026652d38bf"
+  },
+  {
+   "id": "pby-4837",
+   "title": "הסוגר",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m4837"
+   ],
+   "words": 11054,
+   "bytes": 106070,
+   "sha256": "bf37d3d4434f00a53768c0ab29c18a0073cf8b918e9c318bcf3ce961b3e2f5f7"
+  },
+  {
+   "id": "pby-5205",
+   "title": "הנעל",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m5205"
+   ],
+   "words": 18248,
+   "bytes": 175050,
+   "sha256": "6c8095d58fd1a5c201fb667b238d378f4f7215273cbed145fa18064bcb0b8748"
+  },
+  {
+   "id": "pby-52246",
+   "title": "קורות היהודים בספרד",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "הוצאת \"אחיאסף\" ווארשא"
+   ],
+   "paths": [
+    "p21/m52246"
+   ],
+   "words": 9701,
+   "bytes": 93480,
+   "sha256": "75cf8411efaee6105cf38dfc339153c1a6be80f76a3ce93e1738158c04c736a2"
+  },
+  {
+   "id": "pby-52613",
+   "title": "קֹרות היהודים בספרד",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "אחיאסף\" ווארשא"
+   ],
+   "paths": [
+    "p21/m52613"
+   ],
+   "words": 72703,
+   "bytes": 705243,
+   "sha256": "b3844e7a346d7251da337554f21484241509b5bed947870a0e8ab8289ffba6d4"
+  },
+  {
+   "id": "pby-5521",
+   "title": "זר הדפנים",
+   "authors": [
+    "Abraham Shalom Friedberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p21/m5521"
+   ],
+   "words": 11084,
+   "bytes": 114119,
+   "sha256": "5b49ba5b8e218ed9c36a53e47013c7ad6f5a5b5be52fbb1fe3a8f2b2b891f656"
+  },
+  {
+   "id": "pby-21195",
+   "title": "ציץ נובל",
+   "authors": [
+    "Abraham Zinger"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "אודיסה : מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p488/m21195"
+   ],
+   "words": 4760,
+   "bytes": 44264,
+   "sha256": "363d10f5aed8bbcf5d768562cde2c681e1f7c68e6705188301f1f6a1544093b7"
+  },
+  {
+   "id": "pby-22504",
+   "title": "המתנחם",
+   "authors": [
+    "Abraham Zuckermann"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס א. גינז"
+   ],
+   "paths": [
+    "p765/m22504"
+   ],
+   "words": 10785,
+   "bytes": 98449,
+   "sha256": "b8e7a36bcd0e7915bcbd1c8a061d3717c0a87415304e0a0d8c2fff7f6c1f5902"
+  },
+  {
+   "id": "pby-17480",
+   "title": "אגרת ארחות עולם",
+   "authors": [
+    "Abraham ben Mordecai Farissol"
+   ],
+   "translators": [],
+   "deaths": [
+    1526
+   ],
+   "editions": [
+    "ונציה דפוס זואן דיגארה"
+   ],
+   "paths": [
+    "p636/m17480"
+   ],
+   "words": 18566,
+   "bytes": 188382,
+   "sha256": "733c7134f25bfc8200802dd944f4141840082fbb3fd379b6bda357c16e4b47d8"
+  },
+  {
+   "id": "abraham-ibn-ezra",
+   "title": "Poems",
+   "authors": [
+    "Abraham ibn Ezra"
+   ],
+   "translators": [],
+   "deaths": [
+    1167
+   ],
+   "editions": [
+    "ווארשא : אחיאסף"
+   ],
+   "paths": [
+    "p20/m21049",
+    "p20/m21050",
+    "p20/m21051",
+    "p20/m21052",
+    "p20/m21053",
+    "p20/m21054",
+    "p20/m21055",
+    "p20/m21056",
+    "p20/m21057",
+    "p20/m21058",
+    "p20/m21059",
+    "p20/m21143",
+    "p20/m21144",
+    "p20/m21145",
+    "p20/m21146",
+    "p20/m21147",
+    "p20/m21148",
+    "p20/m21149",
+    "p20/m21150",
+    "p20/m21151",
+    "p20/m21152",
+    "p20/m21153",
+    "p20/m21154",
+    "p20/m21155",
+    "p20/m21156",
+    "p20/m21157",
+    "p20/m21158",
+    "p20/m21159",
+    "p20/m21160",
+    "p20/m21161",
+    "p20/m21162",
+    "p20/m21163",
+    "p20/m21164",
+    "p20/m21182",
+    "p20/m21183",
+    "p20/m21184",
+    "p20/m21185",
+    "p20/m21186",
+    "p20/m21187",
+    "p20/m21188",
+    "p20/m21189",
+    "p20/m21190",
+    "p20/m21191",
+    "p20/m21192",
+    "p20/m21193",
+    "p20/m21194",
+    "p20/m21445",
+    "p20/m21446",
+    "p20/m21447",
+    "p20/m21448"
+   ],
+   "words": 4872,
+   "bytes": 74113,
+   "sha256": "02e2a55900eac8c4c2ecc4509cfeac4556d0a2da80cf36e7bd42ec81448a4faa"
+  },
+  {
+   "id": "pby-17928",
+   "title": "ספר העצמים",
+   "authors": [
+    "Abraham ibn Ezra"
+   ],
+   "translators": [],
+   "deaths": [
+    1167
+   ],
+   "editions": [
+    "מהדורת לונדון"
+   ],
+   "paths": [
+    "p20/m17928"
+   ],
+   "words": 13742,
+   "bytes": 124992,
+   "sha256": "58666dec6a3dab8eb39beed46852b9f7191c5a2cd8de0845280d7bb1469d0e8a"
+  },
+  {
+   "id": "adolf-jellinek",
+   "title": "Shorter writings",
+   "authors": [
+    "Adolf Jellinek"
+   ],
+   "translators": [
+    "Avrom Ber Gotlober"
+   ],
+   "deaths": [
+    1893,
+    1899
+   ],
+   "editions": [
+    "ווילנא: דפוס ש. פ. גארבער"
+   ],
+   "paths": [
+    "p27/m42226",
+    "p27/m42227"
+   ],
+   "words": 5994,
+   "bytes": 56719,
+   "sha256": "31e31bd3d752ce1c9ce6aa5333686b4f688e60f97210fc8274deaa5755b13656"
+  },
+  {
+   "id": "aleksander-zederbaum",
+   "title": "Shorter writings",
+   "authors": [
+    "Aleksander Zederbaum"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "הוספה להמליץ גליון 287 ש\"ע, נאסף ונקבץ ע\"י המול מה\"ע המליץ; ס\"ט פטרבורג: בדפוס וו' עטטינגער"
+   ],
+   "paths": [
+    "p714/m55940",
+    "p714/m55941",
+    "p714/m55942",
+    "p714/m55943",
+    "p714/m55944",
+    "p714/m55945",
+    "p714/m55946",
+    "p714/m55947",
+    "p714/m55948",
+    "p714/m55949",
+    "p714/m55950",
+    "p714/m55951",
+    "p714/m55952"
+   ],
+   "words": 14070,
+   "bytes": 135948,
+   "sha256": "39dbd2489c354535b2f390438965acbf642b9afd7dcebdb0221647593f4905ba"
+  },
+  {
+   "id": "pby-19631",
+   "title": "אערכה משפטי ודיני",
+   "authors": [
+    "Aleksander Zederbaum"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "מתוך: המליץ; סן פטרסבורג: דפוס י.ס. לוי ובניו"
+   ],
+   "paths": [
+    "p714/m19631"
+   ],
+   "words": 7306,
+   "bytes": 67407,
+   "sha256": "3a8018376712170a9eaf89e571c53c86a290cd54817fe15df1215eed0ce93870"
+  },
+  {
+   "id": "pby-31971",
+   "title": "לאומית והתבוללות",
+   "authors": [
+    "Aleksander Zederbaum"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "המליץ"
+   ],
+   "paths": [
+    "p714/m31971"
+   ],
+   "words": 9767,
+   "bytes": 97766,
+   "sha256": "6ae23d7d0a5ef7aba8437ac8d40760ad7fc425cacf179f03d5d0f5f3b594b42e"
+  },
+  {
+   "id": "pby-32896",
+   "title": "וירא הקהל וישפוט",
+   "authors": [
+    "Aleksander Zederbaum"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "ס\"ט פטרבורג: בערמאן וראבינאוויטש"
+   ],
+   "paths": [
+    "p714/m32896"
+   ],
+   "words": 13647,
+   "bytes": 139457,
+   "sha256": "a4f233c35777d0e398983332506113e90b88e2deae55444cf02f85c0f618b5ac"
+  },
+  {
+   "id": "arkady-kovner",
+   "title": "Shorter writings",
+   "authors": [
+    "Arkady Kovner"
+   ],
+   "translators": [],
+   "deaths": [
+    1909
+   ],
+   "editions": [
+    "אדעססא: דפוס מ' בילנבוסנב"
+   ],
+   "paths": [
+    "p819/m23923",
+    "p819/m23926",
+    "p819/m23927",
+    "p819/m23928",
+    "p819/m23929",
+    "p819/m23930"
+   ],
+   "words": 22929,
+   "bytes": 222992,
+   "sha256": "245fa9be7db3139fa3c6f60f3f6d9db17b4f70c772dc0d00250d1578cfa50b48"
+  },
+  {
+   "id": "pby-23924",
+   "title": "פרחי \"המליץ\"",
+   "authors": [
+    "Arkady Kovner"
+   ],
+   "translators": [],
+   "deaths": [
+    1909
+   ],
+   "editions": [
+    "אדעססא: דפוס מ' בילנבוסנב"
+   ],
+   "paths": [
+    "p819/m23924"
+   ],
+   "words": 5877,
+   "bytes": 56932,
+   "sha256": "e1a684482882b94a20d353019348b487142fe7797490cffbd785e32382d5b2c3"
+  },
+  {
+   "id": "pby-23925",
+   "title": "אולת שׂמחה לחסר לב",
+   "authors": [
+    "Arkady Kovner"
+   ],
+   "translators": [],
+   "deaths": [
+    1909
+   ],
+   "editions": [
+    "אדעססא: דפוס מ' בילנבוסנב"
+   ],
+   "paths": [
+    "p819/m23925"
+   ],
+   "words": 24511,
+   "bytes": 237834,
+   "sha256": "3d095fab1d831a5c0385302e2478f834e455d918458ebb1f65a8a6885e48182f"
+  },
+  {
+   "id": "asher-lemel-levi",
+   "title": "Poems",
+   "authors": [
+    "Asher Lemel Levi"
+   ],
+   "translators": [],
+   "deaths": [
+    1853
+   ],
+   "editions": [
+    "ברלין: מ' פופלאואר"
+   ],
+   "paths": [
+    "p1319/m47105",
+    "p1319/m47107"
+   ],
+   "words": 1878,
+   "bytes": 18455,
+   "sha256": "f3605afeb616c8403ffd1bfdcb4839074e284a8ef849e0d01c55ed04b0b9639c"
+  },
+  {
+   "id": "avraham-dov-ber-lebensohn",
+   "title": "Poems",
+   "authors": [
+    "Avraham Dov Ber Lebensohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1878
+   ],
+   "editions": [
+    "לייפציג: ק.ל. פריטצשע",
+    "וילנה: האלמנה והאחים ראָם",
+    "ייפציג: ק.ל. פריטצשע",
+    "וילנה: האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p29/m38139",
+    "p29/m38142",
+    "p29/m38143",
+    "p29/m40898",
+    "p29/m40899",
+    "p29/m41364",
+    "p29/m41366",
+    "p29/m41368",
+    "p29/m41369",
+    "p29/m41370",
+    "p29/m41375",
+    "p29/m41379",
+    "p29/m41380",
+    "p29/m52337",
+    "p29/m52338",
+    "p29/m53996",
+    "p29/m53997",
+    "p29/m53998",
+    "p29/m53999",
+    "p29/m54001",
+    "p29/m54003",
+    "p29/m57487"
+   ],
+   "words": 8401,
+   "bytes": 116339,
+   "sha256": "c558385890b36f1321255af33a39fa709180450ea49f3f3e6842584ffe991006"
+  },
+  {
+   "id": "avraham-heiman-charlap",
+   "title": "Shorter writings",
+   "authors": [
+    "Avraham Heiman Charlap"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "שיקגו: דפוס מייטעס"
+   ],
+   "paths": [
+    "p1910/m38371",
+    "p1910/m38441",
+    "p1910/m38442",
+    "p1910/m38443",
+    "p1910/m38444",
+    "p1910/m38445",
+    "p1910/m38446",
+    "p1910/m38447",
+    "p1910/m38448",
+    "p1910/m38449",
+    "p1910/m38450",
+    "p1910/m38452",
+    "p1910/m38453",
+    "p1910/m38468",
+    "p1910/m38469"
+   ],
+   "words": 31060,
+   "bytes": 295226,
+   "sha256": "84e03e53b139c5a4774c0794b668dc435d87fec2bb5b227d31187d42d6e2bc2d"
+  },
+  {
+   "id": "pby-38451",
+   "title": "נספּה בלא משפט",
+   "authors": [
+    "Avraham Heiman Charlap"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "שיקגו: דפוס מייטעס"
+   ],
+   "paths": [
+    "p1910/m38451"
+   ],
+   "words": 7359,
+   "bytes": 72115,
+   "sha256": "247ce7e0c0cd05ebd423704ce7a5fdb03d56892c53ef8d0b89b939bcda563656"
+  },
+  {
+   "id": "pby-63760",
+   "title": "זכרונות העיר כבשן",
+   "authors": [
+    "Avraham Heiman Charlap"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "שיקגו: אידישע טאגעבלאט"
+   ],
+   "paths": [
+    "p1910/m63760"
+   ],
+   "words": 32712,
+   "bytes": 309998,
+   "sha256": "dd0c1c4e776c88de6a0bfd7f82da41001fd64df9ccc5687f22ebe266ce71a16e"
+  },
+  {
+   "id": "avraham-mosheh-hen-tamim",
+   "title": "Shorter writings",
+   "authors": [
+    "Avraham Mosheh Hen Tamim"
+   ],
+   "translators": [],
+   "deaths": [
+    1913
+   ],
+   "editions": [
+    "ירושלים: א\"מ לונץ"
+   ],
+   "paths": [
+    "p839/m56426",
+    "p839/m56427"
+   ],
+   "words": 8853,
+   "bytes": 86292,
+   "sha256": "95ad483c720da88dfcf53e989b463a6b8db344ebda7442f58598c4aa478a00ce"
+  },
+  {
+   "id": "pby-24413",
+   "title": "אורח לחיים או חכמת המסכן",
+   "authors": [
+    "Avraham Mosheh Hen Tamim"
+   ],
+   "translators": [],
+   "deaths": [
+    1913
+   ],
+   "editions": [
+    "ירושלים: מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p839/m24413"
+   ],
+   "words": 25558,
+   "bytes": 246779,
+   "sha256": "99e28eb355bb82738feee3e9418b02cad4bb76b53488360e19499e7a963efedf"
+  },
+  {
+   "id": "pby-42916",
+   "title": "אמונים נוצר",
+   "authors": [
+    "Avraham Mosheh Hen Tamim"
+   ],
+   "translators": [],
+   "deaths": [
+    1913
+   ],
+   "editions": [
+    "ירושלם: דפוס רי“ד פרומקין"
+   ],
+   "paths": [
+    "p839/m42916"
+   ],
+   "words": 13593,
+   "bytes": 130271,
+   "sha256": "7e8f72ecb53e5e4c43c4c53d8d7096250b0b85e14decc0bce843f1c64c46f664"
+  },
+  {
+   "id": "avrom-ber-gotlober",
+   "title": "Shorter writings",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "יוזפוב: דפוס וקס",
+    "ז'יטומיר: דפוס שאדאוו",
+    "וילנה: יוסף ראובן ראם"
+   ],
+   "paths": [
+    "p27/m38473",
+    "p27/m40687",
+    "p27/m40688",
+    "p27/m40692",
+    "p27/m40695",
+    "p27/m40696",
+    "p27/m40699",
+    "p27/m40700",
+    "p27/m40702",
+    "p27/m40704",
+    "p27/m40706",
+    "p27/m40708",
+    "p27/m40709",
+    "p27/m40710",
+    "p27/m40712",
+    "p27/m40713",
+    "p27/m40714",
+    "p27/m40715",
+    "p27/m40716",
+    "p27/m40717",
+    "p27/m40718",
+    "p27/m57672",
+    "p27/m57674",
+    "p27/m57675",
+    "p27/m57676",
+    "p27/m57677"
+   ],
+   "words": 5504,
+   "bytes": 65672,
+   "sha256": "7bc4882a5675aff0b47a151c71722b8b8933d8051036352c2b4d1600fa4abbc7"
+  },
+  {
+   "id": "pby-34141",
+   "title": "הזהרו בבני העניים: ספור, יסודתו בחיי עמנו בזמננו",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "וארשה: דפוס ה\"י אלאפין"
+   ],
+   "paths": [
+    "p27/m34141"
+   ],
+   "words": 17413,
+   "bytes": 157706,
+   "sha256": "ef9009bed0d80db7f4c9b620fe5bcb3789e785aee882a118af9d17ef8bb7b242"
+  },
+  {
+   "id": "pby-38472",
+   "title": "אגרת צער בעלי חיים",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ז'יטומיר: דפוס שאדאוו"
+   ],
+   "paths": [
+    "p27/m38472"
+   ],
+   "words": 11576,
+   "bytes": 106264,
+   "sha256": "07c7a0c1cce91728aa8e2e12a546e0d75a45ea6e7c9f05e26c042d7207a92c92"
+  },
+  {
+   "id": "pby-40683",
+   "title": "בקרת לתולדות הקראים",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "וילנה: דפוס שמואל יוסף פין ואברהם צבי ראזענקראנץ"
+   ],
+   "paths": [
+    "p27/m40683"
+   ],
+   "words": 120923,
+   "bytes": 1086819,
+   "sha256": "22a7316cfd9af9dc700d943af0c263ec6bebf993986cbe6ba00f9b842d410e68"
+  },
+  {
+   "id": "pby-40811",
+   "title": "מכתבים",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "יוזפוב: דפוס וקס"
+   ],
+   "paths": [
+    "p27/m40811"
+   ],
+   "words": 12353,
+   "bytes": 115930,
+   "sha256": "152a2051a7dc89f494f36dd7abacc762afafad52b67e49949a8a8666d89bdb96"
+  },
+  {
+   "id": "pby-65640",
+   "title": "אורות מאופל",
+   "authors": [
+    "Avrom Ber Gotlober"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "וארשה: דפוס אלאפין"
+   ],
+   "paths": [
+    "p27/m65640"
+   ],
+   "words": 29655,
+   "bytes": 267999,
+   "sha256": "02ec8b6efaa13023d138628f79278782883d16985f7c02b9b043c36ed839ddae"
+  },
+  {
+   "id": "ben-avigdor",
+   "title": "Shorter writings",
+   "authors": [
+    "Ben Avigdor"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ורשה: תושיה",
+    "וורשה: דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p178/m3678",
+    "p178/m24668"
+   ],
+   "words": 5240,
+   "bytes": 54934,
+   "sha256": "fd0a5066d940d1c3885adf3ba6b247d42eab49b21bd85544497eba6cfd3e2254"
+  },
+  {
+   "id": "pby-10869",
+   "title": "אחד העם ו\"בני משה\"",
+   "authors": [
+    "Ben Avigdor"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "בתוך הקובץ \"נתיבות\", [וארשה]: [מוציא לאור לא ידוע]"
+   ],
+   "paths": [
+    "p178/m10869"
+   ],
+   "words": 22783,
+   "bytes": 224640,
+   "sha256": "f5222e67b8e097dacf344684353f38266f0f77ce698d01e18b5cd310c588021d"
+  },
+  {
+   "id": "pby-24669",
+   "title": "לאה מוכרת הדגים",
+   "authors": [
+    "Ben Avigdor"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "וורשה: דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p178/m24669"
+   ],
+   "words": 11060,
+   "bytes": 104797,
+   "sha256": "e9e2a06b77bfc0146163d67c5fb984938fa334b97baada36824f4d3c9eb9e4b0"
+  },
+  {
+   "id": "pby-25392",
+   "title": "מלכי צדק: שיר על דרך החזיון בשלוש מערכות",
+   "authors": [
+    "Benjamin Aryeh Weiss"
+   ],
+   "translators": [],
+   "deaths": [
+    1912
+   ],
+   "editions": [
+    "צ'רנוביץ: ר' אקהרדט"
+   ],
+   "paths": [
+    "p877/m25392"
+   ],
+   "words": 7588,
+   "bytes": 109975,
+   "sha256": "c69a1e21a2d3bf611fe4accfac82f140b70f39f5159e39f8d5baeb286c11f753"
+  },
+  {
+   "id": "pby-32898",
+   "title": "ליזר וכלבו (ציור)",
+   "authors": [
+    "Berl Shafir"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "אודסה: אחיאסף"
+   ],
+   "paths": [
+    "p955/m32898"
+   ],
+   "words": 7604,
+   "bytes": 73172,
+   "sha256": "216e278025e2afceba8eb89c5ccc2afaab6434de166804fb58be657855594af9"
+  },
+  {
+   "id": "pby-32458",
+   "title": "הנגר הנאור",
+   "authors": [
+    "Bernard Gorin"
+   ],
+   "translators": [],
+   "deaths": [
+    1925
+   ],
+   "editions": [
+    "בתוך: ספרי אגורה; ורשה: הוצאת בן־אביגדור"
+   ],
+   "paths": [
+    "p1375/m32458"
+   ],
+   "words": 16164,
+   "bytes": 150993,
+   "sha256": "a2100f2b59f3293ca5ce5f9890db5809c3b56556ec1676f958eec3855e5910d4"
+  },
+  {
+   "id": "pby-32459",
+   "title": "העגונה",
+   "authors": [
+    "Bernard Gorin"
+   ],
+   "translators": [],
+   "deaths": [
+    1925
+   ],
+   "editions": [
+    "בתוך: ספרי אגורה; ורשה: הוצאת בן־אביגדור"
+   ],
+   "paths": [
+    "p1375/m32459"
+   ],
+   "words": 8221,
+   "bytes": 76896,
+   "sha256": "25b1e80562ab9058a556223ad8d67246c8b530537a1ac3b7e3a60537c0a5a7f4"
+  },
+  {
+   "id": "pby-31970",
+   "title": "אפרים קוה",
+   "authors": [
+    "Berthold Auerbach"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1882,
+    1920
+   ],
+   "editions": [
+    "ווארשא: אחיאסף"
+   ],
+   "paths": [
+    "p59/m31970"
+   ],
+   "words": 83820,
+   "bytes": 810910,
+   "sha256": "6b475521017413eba99fde848af530538a7fc1bc7d71a328b639a0066fc8f066"
+  },
+  {
+   "id": "pby-45175",
+   "title": "ההולך על שתיים",
+   "authors": [
+    "Carl Ewald"
+   ],
+   "translators": [
+    "Hayyim Eliezer Muschkat"
+   ],
+   "deaths": [
+    1908,
+    1916
+   ],
+   "editions": [
+    "בנדין: דפוס זיידנר"
+   ],
+   "paths": [
+    "p1912/m45175"
+   ],
+   "words": 13828,
+   "bytes": 125697,
+   "sha256": "b2d1bcd3bd4a57f01d90a68637b5c152f908abd68a5aa6aad88371c3c2a67802"
+  },
+  {
+   "id": "pby-17246",
+   "title": "גמול עתליה",
+   "authors": [
+    "David Franco Mendes"
+   ],
+   "translators": [],
+   "deaths": [
+    1792
+   ],
+   "editions": [
+    "מהדורת אמסטרדם"
+   ],
+   "paths": [
+    "p603/m17246"
+   ],
+   "words": 11883,
+   "bytes": 163281,
+   "sha256": "ab3e0fadc4288a2111b8e391ea55180d76e3f702f8aeae8f1d75897d136241cf"
+  },
+  {
+   "id": "david-frischmann",
+   "title": "Shorter writings",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "כל כתבי דוד פרישמן - על הספרות, כרך שני / דוד פרישמן; מהד' ב, ורשה-ניו-יורק: לילי פרישמאן",
+    "כל כתבי דוד פרישמן, כרך שישי; מהד' ב, ורשה-ניו-יורק: לילי פרישמאן",
+    "ורשה: הוצאת אברהם יוסף שטיבל",
+    "ניו־יורק: הוצאת לילי פרישמאן",
+    "ניו־יורק: הוצאת לילי פרישמן",
+    "ברלין: “מוריה” ו“יודישר פרלג”, מהדורה חמישית",
+    "ורשה: שטיבל",
+    "כל כתבי דוד פרישמן, כרך שלישי / דוד פרישמן; מהד' ב, ורשה-ניו-יורק: לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m93",
+    "p142/m1790",
+    "p142/m5671",
+    "p142/m10876",
+    "p142/m10877",
+    "p142/m10880",
+    "p142/m10881",
+    "p142/m10883",
+    "p142/m10884",
+    "p142/m12031",
+    "p142/m12032",
+    "p142/m12033",
+    "p142/m12034",
+    "p142/m12035",
+    "p142/m12036",
+    "p142/m12037",
+    "p142/m12038",
+    "p142/m12039",
+    "p142/m12352",
+    "p142/m12354",
+    "p142/m12356",
+    "p142/m12357",
+    "p142/m12358",
+    "p142/m12359",
+    "p142/m12360",
+    "p142/m12361",
+    "p142/m19064",
+    "p142/m19065",
+    "p142/m19066",
+    "p142/m19067",
+    "p142/m19068",
+    "p142/m19069"
+   ],
+   "words": 53583,
+   "bytes": 521845,
+   "sha256": "88a6598c0e16daafc39e528cc74e3499a32e6a647f7aaf1624dd9c134068ae86"
+  },
+  {
+   "id": "pby-12353",
+   "title": "מֶנְדֶלִי מוֹכֵר-סְפָרִים",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "כל כתבי דוד פרישמן, כרך שישי; מהד' ב, ורשה-ניו-יורק: לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m12353"
+   ],
+   "words": 13658,
+   "bytes": 133419,
+   "sha256": "001811176db6c5c078e3353ec58b645589aac77fdc91931780d628a1887ca753"
+  },
+  {
+   "id": "pby-12355",
+   "title": "קַיִּן",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "כל כתבי דוד פרישמן, כרך שישי; מהד' ב, ורשה-ניו-יורק: לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m12355"
+   ],
+   "words": 10598,
+   "bytes": 102496,
+   "sha256": "33501342da31ae1dcd283cbb260f221b9200aa4ac1707d14c212005eba41ef2d"
+  },
+  {
+   "id": "pby-13227",
+   "title": "אגרות ליצחק יעקב ווייסברג",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ניו יורק: לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m13227"
+   ],
+   "words": 24397,
+   "bytes": 234449,
+   "sha256": "14aa0c487208c5912b392df96a8d61aa8d8f5abb5adeedd349eae009fe90cb4a"
+  },
+  {
+   "id": "pby-13341",
+   "title": "בארץ",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "אחיספר"
+   ],
+   "paths": [
+    "p142/m13341"
+   ],
+   "words": 13988,
+   "bytes": 132288,
+   "sha256": "0c3518b1c75fd3bf329e46eb884812f7333580ebe57e385dadc750c29398a43d"
+  },
+  {
+   "id": "pby-13368",
+   "title": "לורד ביירון: מבוא למחזה \"קין\"",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p142/m13368"
+   ],
+   "words": 10536,
+   "bytes": 102312,
+   "sha256": "671bfc732673c60742971db540f90334a4eeaf3e1a7cd1a818bcb13877260ee3"
+  },
+  {
+   "id": "pby-2481",
+   "title": "היינריך היינה",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ורשה–ניו־יורק: הוצאת לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m2481"
+   ],
+   "words": 5851,
+   "bytes": 60098,
+   "sha256": "b6a1d519fb7d8cf4900dd885e4f5e4a427dd8302c8ee05dbf89681e9cab47280"
+  },
+  {
+   "id": "pby-28128",
+   "title": "אגרון עברי פולני",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ווארשא : גילמאווסקי"
+   ],
+   "paths": [
+    "p142/m28128"
+   ],
+   "words": 14930,
+   "bytes": 134681,
+   "sha256": "493d946b3cbe2f6fbd008700c79de668b064dba178f08a9d23ba1673f8ae39d7"
+  },
+  {
+   "id": "pby-6000",
+   "title": "ברתולד אויארבך היהודי",
+   "authors": [
+    "David Frischmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ורשה–ניו־יורק: הוצאת לילי פרישמאן"
+   ],
+   "paths": [
+    "p142/m6000"
+   ],
+   "words": 9532,
+   "bytes": 88222,
+   "sha256": "bbe7e30e0b929e1f3a4ff440ee284938334de1b4b0e911f02c0f16f2efb6fa3b"
+  },
+  {
+   "id": "pby-53240",
+   "title": "אליכם אישים אקרא: הקדמה ל\"אגרות\" שמואל דוד לוצטו",
+   "authors": [
+    "David Kaufmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p1740/m53240"
+   ],
+   "words": 3209,
+   "bytes": 28996,
+   "sha256": "e964cdbadd9bdbfd34f40eefba670f173c6640f783fef2d472dbb895c8620592"
+  },
+  {
+   "id": "pby-17990",
+   "title": "ספר לתולדות רס\"ג",
+   "authors": [
+    "David Kohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "קראקא: דפוס י' פישער"
+   ],
+   "paths": [
+    "p597/m17990"
+   ],
+   "words": 14908,
+   "bytes": 138036,
+   "sha256": "93a34584da1d4d1f2f1538233652d1aaffc8f6d6e7c7e6adaed1ed040a1b1cae"
+  },
+  {
+   "id": "pby-25754",
+   "title": "מבוא ופירוש – חכמת שמעון בן סירא",
+   "authors": [
+    "David Kohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p597/m25754"
+   ],
+   "words": 5625,
+   "bytes": 50584,
+   "sha256": "127e615ded528fc7514d7f7c9a42c57250db4b50f983932021d011bf065cce2f"
+  },
+  {
+   "id": "pby-38471",
+   "title": "אור חדש",
+   "authors": [
+    "David Kohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "וארשה: דפוס אלאפין"
+   ],
+   "paths": [
+    "p597/m38471"
+   ],
+   "words": 10327,
+   "bytes": 95511,
+   "sha256": "a8e7b6260dcbd2017b1aa31486e50b90a85064ff65111db70720bcdabce3a31e"
+  },
+  {
+   "id": "pby-40814",
+   "title": "מחקרי קהלת בן דוד: מבוא לספר קהלת ונלוה אליו אשרי תמימי דרך ביאור על שיר קי’ט בתהלים",
+   "authors": [
+    "David Kohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "ווילנא: יהודא ליב מ\"ץ"
+   ],
+   "paths": [
+    "p597/m40814"
+   ],
+   "words": 27234,
+   "bytes": 251776,
+   "sha256": "2b1afa81742185389c5f87fb97d93517e0ff38ea12901c42101df098eb44c6e6"
+  },
+  {
+   "id": "david-samosz",
+   "title": "Poems",
+   "authors": [
+    "David Samosz"
+   ],
+   "translators": [],
+   "deaths": [
+    1864
+   ],
+   "editions": [
+    "ברסלאו: דפוס ליב זולצבאך ובנו",
+    "[ברסלאו]: דפוס הירש זולצבאך"
+   ],
+   "paths": [
+    "p99/m24215",
+    "p99/m31913"
+   ],
+   "words": 558,
+   "bytes": 7957,
+   "sha256": "aa25822305cf522d557b0b09aa9c86128ff758b1f38df0a1f9339e1f841912f5"
+  },
+  {
+   "id": "david-leventhal",
+   "title": "Shorter writings",
+   "authors": [
+    "Daṿid Leṿenṭhal"
+   ],
+   "translators": [],
+   "deaths": [
+    1868
+   ],
+   "editions": [
+    "ורשה",
+    "ווארשא: דפוס לעבענסאהן"
+   ],
+   "paths": [
+    "p1488/m38467",
+    "p1488/m38474",
+    "p1488/m38476",
+    "p1488/m38477",
+    "p1488/m38478",
+    "p1488/m38479",
+    "p1488/m38480",
+    "p1488/m38481",
+    "p1488/m38483",
+    "p1488/m38484",
+    "p1488/m38485",
+    "p1488/m38486",
+    "p1488/m38487",
+    "p1488/m38488",
+    "p1488/m38489",
+    "p1488/m38550",
+    "p1488/m38551",
+    "p1488/m38552",
+    "p1488/m38553",
+    "p1488/m38554",
+    "p1488/m38555",
+    "p1488/m38556",
+    "p1488/m38557",
+    "p1488/m38571",
+    "p1488/m38572",
+    "p1488/m38573",
+    "p1488/m38574",
+    "p1488/m38575",
+    "p1488/m38576",
+    "p1488/m38579",
+    "p1488/m38591",
+    "p1488/m38592",
+    "p1488/m38593",
+    "p1488/m38595",
+    "p1488/m38596",
+    "p1488/m38605",
+    "p1488/m38606",
+    "p1488/m38607",
+    "p1488/m38608",
+    "p1488/m38943",
+    "p1488/m38944",
+    "p1488/m38945",
+    "p1488/m38946",
+    "p1488/m38947",
+    "p1488/m38952",
+    "p1488/m38953",
+    "p1488/m38958",
+    "p1488/m38959",
+    "p1488/m38961",
+    "p1488/m38962",
+    "p1488/m38963",
+    "p1488/m38964",
+    "p1488/m38965",
+    "p1488/m38966",
+    "p1488/m38980",
+    "p1488/m38981",
+    "p1488/m38982",
+    "p1488/m38983",
+    "p1488/m38984",
+    "p1488/m38985",
+    "p1488/m38986",
+    "p1488/m38987",
+    "p1488/m38988",
+    "p1488/m38989",
+    "p1488/m38990",
+    "p1488/m38991",
+    "p1488/m39004",
+    "p1488/m39005",
+    "p1488/m39006",
+    "p1488/m39015",
+    "p1488/m39016",
+    "p1488/m39017",
+    "p1488/m39018",
+    "p1488/m39020",
+    "p1488/m39021",
+    "p1488/m39022",
+    "p1488/m39023"
+   ],
+   "words": 11919,
+   "bytes": 158919,
+   "sha256": "7b8507a6ecd15374aefe695465b62ee4896ad6dbf0ec24b79c0188341cf53c81"
+  },
+  {
+   "id": "pby-26313",
+   "title": "שבחי הבעש\"ט",
+   "authors": [
+    "Dov ben Samuel Baer"
+   ],
+   "translators": [],
+   "deaths": [
+    1819
+   ],
+   "editions": [
+    "קאפוסט: דפוס ישראל יפה"
+   ],
+   "paths": [
+    "p939/m26313"
+   ],
+   "words": 52504,
+   "bytes": 447958,
+   "sha256": "f2a8ffef0afbe2b2b732bf06a24faa73572a90192faa07d807856162782218a3"
+  },
+  {
+   "id": "edward-natan-frenk",
+   "title": "Shorter writings",
+   "authors": [
+    "Edward Natan Frenk"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p87/m47636",
+    "p87/m47637",
+    "p87/m47638",
+    "p87/m47639",
+    "p87/m47640",
+    "p87/m47641",
+    "p87/m47642",
+    "p87/m47643",
+    "p87/m47644",
+    "p87/m47645",
+    "p87/m47646",
+    "p87/m47647",
+    "p87/m48658",
+    "p87/m48659",
+    "p87/m48660",
+    "p87/m48661",
+    "p87/m48662",
+    "p87/m48663",
+    "p87/m48664",
+    "p87/m48665",
+    "p87/m48666",
+    "p87/m48667",
+    "p87/m48668",
+    "p87/m48669",
+    "p87/m48670",
+    "p87/m48671",
+    "p87/m48672"
+   ],
+   "words": 36656,
+   "bytes": 358904,
+   "sha256": "3bdf2600959e97164f7b1ec10af8d95326176691bc249cbef98425881e9f8b31"
+  },
+  {
+   "id": "pby-49087",
+   "title": "העירונים והיהודים בפולין",
+   "authors": [
+    "Edward Natan Frenk"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "הצפירה, וארשה"
+   ],
+   "paths": [
+    "p87/m49087"
+   ],
+   "words": 37175,
+   "bytes": 385387,
+   "sha256": "a4d767413ef722a6bf0a10a6c672a3dd87cc86e92f8a6e2975030ecfabb8657d"
+  },
+  {
+   "id": "pby-1501",
+   "title": "נגד צחוק הקרטי",
+   "authors": [
+    "Efraïm Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1792
+   ],
+   "editions": [
+    "ע“פ מהדורת מ”ה לטריס"
+   ],
+   "paths": [
+    "p122/m1501"
+   ],
+   "words": 93,
+   "bytes": 1274,
+   "sha256": "74d339eeecb5a32fa001d8cb3305a49db58164e1d3cf57e14c149bfc92b9c4d5"
+  },
+  {
+   "id": "pby-11128",
+   "title": "חוכמת ישראל ותכונתה בימים ההם",
+   "authors": [
+    "Elhanan Leib Lewinsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "האסם, מאסף לספרות ולמדע, סנקט פטרבורג"
+   ],
+   "paths": [
+    "p33/m11128"
+   ],
+   "words": 6184,
+   "bytes": 60382,
+   "sha256": "588c213c6a49860fe9aba33034919e5dcbe749d973ba4d205d13091d197c6a3f"
+  },
+  {
+   "id": "pby-17455",
+   "title": "מלכותא דרקיעא ומלכותא דארעא: (הרהורים ליום הכיפורים).",
+   "authors": [
+    "Elhanan Leib Lewinsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "הד־הזמן"
+   ],
+   "paths": [
+    "p33/m17455"
+   ],
+   "words": 1600,
+   "bytes": 16448,
+   "sha256": "d0222a119765b1b8931b471016a929b33a047fc3a036316eef1c64acf3e42730"
+  },
+  {
+   "id": "pby-5579",
+   "title": "מסע לארץ־ישראל בשנת ת\"ת לאלף הששי",
+   "authors": [
+    "Elhanan Leib Lewinsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "ברלין: כלל"
+   ],
+   "paths": [
+    "p33/m5579"
+   ],
+   "words": 16588,
+   "bytes": 163180,
+   "sha256": "ce8a0f50d0d0613d0acff4d0eab3f48db08e6a89cecd82a426c6690e0a2b4e75"
+  },
+  {
+   "id": "pby-15367",
+   "title": "ספר ארץ ישראל",
+   "authors": [
+    "Eliezer Ben-Yehuda"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "יואל משה סלומון"
+   ],
+   "paths": [
+    "p22/m15367"
+   ],
+   "words": 25350,
+   "bytes": 242850,
+   "sha256": "97cf210ac83baec83ea7e1ab85729c30373f23db2415f180020f9974a7d4a2d6"
+  },
+  {
+   "id": "pby-16402",
+   "title": "המדינה היהודית: מאמרים שׁונים ע\"ד הצעת מזרח-אפריקה.",
+   "authors": [
+    "Eliezer Ben-Yehuda"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ורשה: הוצאת \"מדינה\""
+   ],
+   "paths": [
+    "p22/m16402"
+   ],
+   "words": 7113,
+   "bytes": 68247,
+   "sha256": "bb17d702b7d70d36fe44f84474b9f5ab4e2c8768d3cba7a7e78da1af6eabacce"
+  },
+  {
+   "id": "pby-60137",
+   "title": "ויכוח יין עם המים",
+   "authors": [
+    "Elijah Loans"
+   ],
+   "translators": [],
+   "deaths": [
+    1636
+   ],
+   "editions": [
+    "אמשטרדם : ליב בן משה זוסמאן ויאן יאנסון"
+   ],
+   "paths": [
+    "p3723/m60137"
+   ],
+   "words": 2285,
+   "bytes": 26261,
+   "sha256": "750e33492797e783de0a5f1fc30a1c1b45645afb5ae66a0018ec43866a40c751"
+  },
+  {
+   "id": "elijah-saphir",
+   "title": "Shorter writings",
+   "authors": [
+    "Elijah Saphir"
+   ],
+   "translators": [],
+   "deaths": [
+    1911
+   ],
+   "editions": [
+    "יפו: ח' אנגלו־פלשתינה",
+    "יפו: חברת אנגלו-פלשתינה",
+    "יפו: חברת אנגלו־פלשתינה"
+   ],
+   "paths": [
+    "p1835/m48334",
+    "p1835/m48335",
+    "p1835/m48336",
+    "p1835/m48337",
+    "p1835/m48338",
+    "p1835/m48796",
+    "p1835/m48797",
+    "p1835/m48799",
+    "p1835/m48800",
+    "p1835/m48801",
+    "p1835/m48802"
+   ],
+   "words": 24936,
+   "bytes": 243633,
+   "sha256": "cbf285b75ee4735ffc40fe7d37b90bb7b568492a5a6ce8ae81a83a7b0f106d05"
+  },
+  {
+   "id": "pby-48295",
+   "title": "הַגָלִיל",
+   "authors": [
+    "Elijah Saphir"
+   ],
+   "translators": [],
+   "deaths": [
+    1911
+   ],
+   "editions": [
+    "יפו: חברת אנגלו-פלשתינה"
+   ],
+   "paths": [
+    "p1835/m48295"
+   ],
+   "words": 13879,
+   "bytes": 146323,
+   "sha256": "de331bb6a9de2834a3926d67bc04d18ffa8f48f6ba4b115ac1a06f68d0f81ba1"
+  },
+  {
+   "id": "pby-48798",
+   "title": "צמחי ארץ ישראל",
+   "authors": [
+    "Elijah Saphir"
+   ],
+   "translators": [],
+   "deaths": [
+    1911
+   ],
+   "editions": [
+    "יפו: חברת אנגלו־פלשתינה"
+   ],
+   "paths": [
+    "p1835/m48798"
+   ],
+   "words": 6451,
+   "bytes": 65370,
+   "sha256": "60a83f2fc0f441e8c69a82e27152fc0618c30f0649497575a455915b8857bd22"
+  },
+  {
+   "id": "pby-9370",
+   "title": "היתום",
+   "authors": [
+    "Eliyahu Meidanik"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p35/m9370"
+   ],
+   "words": 7555,
+   "bytes": 71683,
+   "sha256": "372c7e51caa4d9455041c4befdcc07d43953ba5e16d28bfd0ee0665aa979e671"
+  },
+  {
+   "id": "pby-41593",
+   "title": "מירטלה: ספור מימי גלות רומא",
+   "authors": [
+    "Eliza Orzeszkowa"
+   ],
+   "translators": [
+    "Edward Natan Frenk"
+   ],
+   "deaths": [
+    1910,
+    1924
+   ],
+   "editions": [
+    "ורשה: הוצאת מ\"י פרייד"
+   ],
+   "paths": [
+    "p87/m41593"
+   ],
+   "words": 8572,
+   "bytes": 84332,
+   "sha256": "038886687b24cf4c80042e4b28bbddce0c529e29e544ff02ce0a4b0b7ed1ab2f"
+  },
+  {
+   "id": "pby-18607",
+   "title": "שפת יהודית־אשכנזית וספרותה מקץ המאה הט\"ו עד קץ שנות המאה הי\"ח",
+   "authors": [
+    "Elʻazar Shulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "ריגה"
+   ],
+   "paths": [
+    "p652/m18607"
+   ],
+   "words": 76077,
+   "bytes": 715425,
+   "sha256": "d9787c7656650ec6133a77472a831932e75ed96c36c75c08a61e982cfa10d4ea"
+  },
+  {
+   "id": "pby-44553",
+   "title": "אלומות קטנות",
+   "authors": [
+    "Elʻazar Shulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "בתוך: הגרן: מאסף לספרות ומדע, ס\"ט פטרבורג"
+   ],
+   "paths": [
+    "p652/m44553"
+   ],
+   "words": 8929,
+   "bytes": 83635,
+   "sha256": "20dd8966ffd80a0d371d32f474c93d033ae556f3c94bc6034bc7cfd49b446656"
+  },
+  {
+   "id": "pby-65990",
+   "title": "הגאווה, או: הנסיכה",
+   "authors": [
+    "Eugène Sue"
+   ],
+   "translators": [
+    "Eliezer Isaac Schapira"
+   ],
+   "deaths": [
+    1857,
+    1915
+   ],
+   "editions": [
+    "וורשה : דפוס גולדמן"
+   ],
+   "paths": [
+    "p1907/m65990"
+   ],
+   "words": 26685,
+   "bytes": 244938,
+   "sha256": "a9f7ea9cc631109c5a50efbc275667712a6cb6e439520d3a76c4c7e65db3650d"
+  },
+  {
+   "id": "ezra-goldin",
+   "title": "Shorter writings",
+   "authors": [
+    "Ezra Goldin"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "וארשׁה: דפוס ר' יצחק גאלדמאן",
+    "וארשה: יצחק גאלדמאן"
+   ],
+   "paths": [
+    "p1017/m44943",
+    "p1017/m44944",
+    "p1017/m44945",
+    "p1017/m44946",
+    "p1017/m44947",
+    "p1017/m44948",
+    "p1017/m44949",
+    "p1017/m44950",
+    "p1017/m44951",
+    "p1017/m44952",
+    "p1017/m44953",
+    "p1017/m44954",
+    "p1017/m44956",
+    "p1017/m44957",
+    "p1017/m44958",
+    "p1017/m44959",
+    "p1017/m44960",
+    "p1017/m44961",
+    "p1017/m44962",
+    "p1017/m44963",
+    "p1017/m44964",
+    "p1017/m44966",
+    "p1017/m44968",
+    "p1017/m44983",
+    "p1017/m44984",
+    "p1017/m44985",
+    "p1017/m44986",
+    "p1017/m44987",
+    "p1017/m44988",
+    "p1017/m44989",
+    "p1017/m44990",
+    "p1017/m44993",
+    "p1017/m44994"
+   ],
+   "words": 3281,
+   "bytes": 49286,
+   "sha256": "866638723b7712ac3880cb28f1cf87b5ffbcdcf4dd9b03ff078c7345a64a1d80"
+  },
+  {
+   "id": "pby-28138",
+   "title": "למקום תורה: ספור מימי העבר הקרוב",
+   "authors": [
+    "Ezra Goldin"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "וארשה: בן־אביגדור"
+   ],
+   "paths": [
+    "p1017/m28138"
+   ],
+   "words": 13784,
+   "bytes": 129992,
+   "sha256": "546d0d704ab54f8b592e9069207e8979c095f614cd484aa3689e9d120faa7e78"
+  },
+  {
+   "id": "pby-28282",
+   "title": "דמון יהודי",
+   "authors": [
+    "Ezra Goldin"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1017/m28282"
+   ],
+   "words": 16208,
+   "bytes": 153874,
+   "sha256": "72a1766b35311f701b50f0305216997babf577d0f998e3aaabcdd6040919cb21"
+  },
+  {
+   "id": "pby-52872",
+   "title": "שְׁכֹל וְאַלְמֹן",
+   "authors": [
+    "Ezra Goldin"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "וארשה: דפוס האחים שולדברג"
+   ],
+   "paths": [
+    "p1017/m52872"
+   ],
+   "words": 8308,
+   "bytes": 77383,
+   "sha256": "04926e76c453d400108199cbe8e8327560f594f9ecc3dcf6c1762f5eba0ec884"
+  },
+  {
+   "id": "pby-16404",
+   "title": "קורות הפילוסופיה החדשה",
+   "authors": [
+    "Fabius Mieses"
+   ],
+   "translators": [],
+   "deaths": [
+    1898
+   ],
+   "editions": [
+    "לייפציג : הוצאת מיזס פביוס"
+   ],
+   "paths": [
+    "p607/m16404"
+   ],
+   "words": 56616,
+   "bytes": 616276,
+   "sha256": "a3b71b88e90a7bfb381c69626e0cab1610f20ee6aef6e97261e4445237ef1df8"
+  },
+  {
+   "id": "pby-19983",
+   "title": "שלמה מימון",
+   "authors": [
+    "Fabius Mieses"
+   ],
+   "translators": [],
+   "deaths": [
+    1898
+   ],
+   "editions": [
+    "מהדורת לייפציג"
+   ],
+   "paths": [
+    "p607/m19983"
+   ],
+   "words": 11388,
+   "bytes": 124335,
+   "sha256": "1dbf3512b7ddf83dc74d2e70eea0973a7855bb7ecb79567eb424dc2132dd3e7b"
+  },
+  {
+   "id": "friedrich-schiller",
+   "title": "Poems",
+   "authors": [
+    "Friedrich Schiller"
+   ],
+   "translators": [
+    "Matityahu Simcha Rabener"
+   ],
+   "deaths": [
+    1805,
+    1894
+   ],
+   "editions": [
+    "יאסי: דפוס קאדרעסקא וגאסטי"
+   ],
+   "paths": [
+    "p2575/m47060",
+    "p2575/m47061",
+    "p2575/m47062",
+    "p2575/m47063",
+    "p2575/m63780",
+    "p2575/m64054",
+    "p2575/m64055",
+    "p2575/m64056",
+    "p2575/m64057",
+    "p2575/m64102",
+    "p2575/m64103"
+   ],
+   "words": 1492,
+   "bytes": 24075,
+   "sha256": "dccfffc73dba7cc659570ba98db2ebecd59e91702916bb8c7517c8d94d0f69a8"
+  },
+  {
+   "id": "pby-19719",
+   "title": "על שפת הים [סיפור]",
+   "authors": [
+    "Friedrich Spielhagen"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1911,
+    1922
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p142/m19719"
+   ],
+   "words": 68128,
+   "bytes": 614296,
+   "sha256": "47be2d51dce6be405ab4a31fc900aef918497d121bb238367f891d8a8d9267cf"
+  },
+  {
+   "id": "pby-17464",
+   "title": "תולדות עמי המזרח הקדמונים",
+   "authors": [
+    "Gaston Maspero"
+   ],
+   "translators": [
+    "Abraham Ludvipol"
+   ],
+   "deaths": [
+    1916,
+    1921
+   ],
+   "editions": [
+    "אחיאסף"
+   ],
+   "paths": [
+    "p633/m17464"
+   ],
+   "words": 22272,
+   "bytes": 221339,
+   "sha256": "a229299dc95d04f4a3f2cf403d7f68e2a8a3576db598c70285fa05dae6b73984"
+  },
+  {
+   "id": "pby-8072",
+   "title": "דניאל דירונדה",
+   "authors": [
+    "George Eliot"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1880,
+    1922
+   ],
+   "editions": [
+    "ורשה: שטיבל"
+   ],
+   "paths": [
+    "p142/m8072"
+   ],
+   "words": 254464,
+   "bytes": 2294031,
+   "sha256": "4e694a2a74d8d246732839d2b78ed3960d4eb6629e4b38bf469797e96d83193e"
+  },
+  {
+   "id": "pby-1230",
+   "title": "נתן החכם",
+   "authors": [
+    "Gotthold Ephraim Lessing"
+   ],
+   "translators": [
+    "Avrom Ber Gotlober"
+   ],
+   "deaths": [
+    1781,
+    1899
+   ],
+   "editions": [
+    "וינה: דפוס שפיטצער עט האלצווארטה יוניאר"
+   ],
+   "paths": [
+    "p27/m1230"
+   ],
+   "words": 31497,
+   "bytes": 417649,
+   "sha256": "ee30c66a3714d7d78851c020f2fdd2bbe969dccfd60d8002294ceff2560370b6"
+  },
+  {
+   "id": "pby-15028",
+   "title": "היהודים",
+   "authors": [
+    "Gotthold Ephraim Lessing"
+   ],
+   "translators": [
+    "Hirsch Lazar Teller"
+   ],
+   "deaths": [
+    1781,
+    1914
+   ],
+   "editions": [
+    "וויען: דפוס בארג"
+   ],
+   "paths": [
+    "p165/m15028"
+   ],
+   "words": 14454,
+   "bytes": 201668,
+   "sha256": "ec2c462901160c3b98e9b0f3fe9dd91980e71da7a1f77cdfa0539d3e5fc2f147"
+  },
+  {
+   "id": "grigory-syrkin",
+   "title": "Shorter writings",
+   "authors": [
+    "Grigory Syrkin"
+   ],
+   "translators": [],
+   "deaths": [
+    1922
+   ],
+   "editions": [
+    "ווירסייליס: סערף ובנו",
+    "אדעסא: לי ניטשע עט א' צעדרבוים"
+   ],
+   "paths": [
+    "p1102/m29165",
+    "p1102/m32293"
+   ],
+   "words": 8463,
+   "bytes": 81938,
+   "sha256": "f70e22fc878d892ef3d3b050c412c9cb5406d71543c51d74a411122202bdc6d8"
+  },
+  {
+   "id": "hans-christian-andersen",
+   "title": "Shorter writings",
+   "authors": [
+    "Hans Christian Andersen"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1875,
+    1922
+   ],
+   "editions": [
+    "ברלין: “מוריה” ו“יודישר פרלג”, מהדורה חמישית",
+    "וורשא: הוצאת אלכסנדר ז' כהן"
+   ],
+   "paths": [
+    "p142/m1294",
+    "p142/m1433",
+    "p142/m1855",
+    "p142/m2110",
+    "p142/m3311",
+    "p142/m5871",
+    "p142/m6977",
+    "p142/m7557",
+    "p142/m7823",
+    "p142/m8005",
+    "p142/m8008",
+    "p142/m8233",
+    "p142/m8269",
+    "p142/m11164",
+    "p142/m11165",
+    "p142/m11166",
+    "p142/m17249",
+    "p142/m37326",
+    "p142/m37327",
+    "p142/m37328",
+    "p142/m37329",
+    "p142/m41476"
+   ],
+   "words": 42440,
+   "bytes": 395068,
+   "sha256": "b2fb4a41f1fadc105adb44797ecfc733cbf081fe7022f5209a105012b7374105"
+  },
+  {
+   "id": "pby-2926",
+   "title": "הַצֵּל",
+   "authors": [
+    "Hans Christian Andersen"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1875,
+    1922
+   ],
+   "editions": [
+    "ברלין: “מוריה” ו“יודישר פרלג”, מהדורה חמישית"
+   ],
+   "paths": [
+    "p142/m2926"
+   ],
+   "words": 5444,
+   "bytes": 48865,
+   "sha256": "85cda6d301601d5e3237198c2e163556af48891889eb27ceef538085071562f6"
+  },
+  {
+   "id": "pby-41477",
+   "title": "הַנֶּפֶשׁ  (תַּבְנִית פֶּסֶל פְּסִיכֵי)",
+   "authors": [
+    "Hans Christian Andersen"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1875,
+    1922
+   ],
+   "editions": [
+    "וורשא: הוצאת אלכסנדר ז' כהן"
+   ],
+   "paths": [
+    "p142/m41477"
+   ],
+   "words": 5521,
+   "bytes": 52657,
+   "sha256": "b9566e55807868e0ea87ec77f3fe55678c5bfad9b5569de94fa9d0875c9cf0c7"
+  },
+  {
+   "id": "pby-4491",
+   "title": "גַּן-הָעֵדֶן",
+   "authors": [
+    "Hans Christian Andersen"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1875,
+    1922
+   ],
+   "editions": [
+    "ברלין: “מוריה” ו“יודישר פרלג”, מהדורה חמישית"
+   ],
+   "paths": [
+    "p142/m4491"
+   ],
+   "words": 5793,
+   "bytes": 53334,
+   "sha256": "9bdb38af6c407302a36f37974ab06a7e4ff7957dad01de13582fe47dbfd81c7e"
+  },
+  {
+   "id": "pby-11434",
+   "title": "אֹהֶל תָּם: או החיים בין עבדי־עולם: ספור",
+   "authors": [
+    "Harriet Beecher Stowe"
+   ],
+   "translators": [
+    "Abraham Zinger"
+   ],
+   "deaths": [
+    1896,
+    1920
+   ],
+   "editions": [
+    "ורשה: האחים לוין-אפשטין"
+   ],
+   "paths": [
+    "p488/m11434"
+   ],
+   "words": 107857,
+   "bytes": 993500,
+   "sha256": "69b2346b9b08b8d0f45bb9df3ee5a30ac0e8482764bc85ff3f161b18beb19a00"
+  },
+  {
+   "id": "pby-45129",
+   "title": "על הרי ישראל",
+   "authors": [
+    "Hayyim Eliezer Muschkat"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "וארשה: אונטערהנדלער"
+   ],
+   "paths": [
+    "p1912/m45129"
+   ],
+   "words": 9320,
+   "bytes": 90141,
+   "sha256": "69c26665e07ab0204742dce418f7e0104e9d9b286b19f445ed0a87f3a0fbc8fd"
+  },
+  {
+   "id": "pby-45422",
+   "title": "תקוות חנף: ספור",
+   "authors": [
+    "Hayyim Eliezer Muschkat"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "וארשה: דפוס שריפטגיסר"
+   ],
+   "paths": [
+    "p1912/m45422"
+   ],
+   "words": 8514,
+   "bytes": 75720,
+   "sha256": "6913dbfe5be3ae73d43f25fd10093c49b8b937510999994890dd37881466ee38"
+  },
+  {
+   "id": "hayyim-selig-sonimski",
+   "title": "Shorter writings",
+   "authors": [
+    "Hayyim Selig Słonimski"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "הצפירה, כ\"ח כסלו התרנ\"ב",
+    "אדעססא : א' דוכנא"
+   ],
+   "paths": [
+    "p767/m37252",
+    "p767/m59441"
+   ],
+   "words": 2338,
+   "bytes": 22658,
+   "sha256": "124f085a43c917d62f7b6ced1f8659d2436de025911e2e07f724d891a5344398"
+  },
+  {
+   "id": "pby-22455",
+   "title": "אות זכרון לאלכסנדר פאן הומבאלד",
+   "authors": [
+    "Hayyim Selig Słonimski"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "בערלין: פייט ושותפו דפוס יוליוס זיטטענפעלד"
+   ],
+   "paths": [
+    "p767/m22455"
+   ],
+   "words": 24402,
+   "bytes": 242064,
+   "sha256": "deb759dcac909062f09ef35aff07644ff72a9c23aeced887f5cd00852c15874b"
+  },
+  {
+   "id": "pby-22491",
+   "title": "כוכבא דשביט",
+   "authors": [
+    "Hayyim Selig Słonimski"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "וילנה: בנימין ראטנברג"
+   ],
+   "paths": [
+    "p767/m22491"
+   ],
+   "words": 19218,
+   "bytes": 182293,
+   "sha256": "b69bbdcef44804af84645dfaf79e4f8773511264adc5d91fb604fa2e78f590ac"
+  },
+  {
+   "id": "pby-31308",
+   "title": "תולדות השמיים",
+   "authors": [
+    "Hayyim Selig Słonimski"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "ז'יטומיר"
+   ],
+   "paths": [
+    "p767/m31308"
+   ],
+   "words": 56824,
+   "bytes": 539413,
+   "sha256": "ddf1c209f0e61424ba46f7aecbd2cc0ee0ec33bc5a8446a268154e40d8eab510"
+  },
+  {
+   "id": "pby-39031",
+   "title": "יסודי העיבור",
+   "authors": [
+    "Hayyim Selig Słonimski"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "ווארשׁא"
+   ],
+   "paths": [
+    "p767/m39031"
+   ],
+   "words": 20256,
+   "bytes": 176937,
+   "sha256": "88702cdc51362a97e3115bc4a004e66fdf2d49fbb3a894d7dbfcf171d5000b6d"
+  },
+  {
+   "id": "hirsch-lazar-teller",
+   "title": "Shorter writings",
+   "authors": [
+    "Hirsch Lazar Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1914
+   ],
+   "editions": [
+    "פשמשל; דראהביטש: דפוס א\"ה זופניק",
+    "לביב: לעמבערג",
+    "ע\"פ מהדורת דרוהוביץ",
+    "דרוהוביץ': משה לינדנבוים"
+   ],
+   "paths": [
+    "p165/m17929",
+    "p165/m28104",
+    "p165/m28107",
+    "p165/m28110",
+    "p165/m28111",
+    "p165/m49798",
+    "p165/m49800",
+    "p165/m49801",
+    "p165/m49802",
+    "p165/m49803",
+    "p165/m49804",
+    "p165/m49806",
+    "p165/m49807",
+    "p165/m49808",
+    "p165/m63216",
+    "p165/m63217",
+    "p165/m63218",
+    "p165/m63219",
+    "p165/m63220",
+    "p165/m63222",
+    "p165/m63224",
+    "p165/m63225",
+    "p165/m63228",
+    "p165/m63229",
+    "p165/m63230",
+    "p165/m63231",
+    "p165/m63233",
+    "p165/m63234",
+    "p165/m63235",
+    "p165/m63236",
+    "p165/m63237",
+    "p165/m63238",
+    "p165/m63239",
+    "p165/m63240",
+    "p165/m63241",
+    "p165/m63242",
+    "p165/m63244",
+    "p165/m63246",
+    "p165/m63247",
+    "p165/m63250",
+    "p165/m63251",
+    "p165/m63252",
+    "p165/m63253",
+    "p165/m63255",
+    "p165/m63256",
+    "p165/m63257",
+    "p165/m63258",
+    "p165/m63259"
+   ],
+   "words": 13893,
+   "bytes": 165986,
+   "sha256": "9f7005d7d8290802e00a63f403dba686ba9bdce4eac642aa457c488e7070a34c"
+  },
+  {
+   "id": "pby-27864",
+   "title": "אחרתי לבוא: תוצאות מספר יומי של תלמיד אחד (סיפור)",
+   "authors": [
+    "Hirsch Lazar Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1914
+   ],
+   "editions": [
+    "לבוב: יחד שבטי ישראל"
+   ],
+   "paths": [
+    "p165/m27864"
+   ],
+   "words": 16043,
+   "bytes": 153990,
+   "sha256": "6b4e191ea2e2c22e4ad993d43af4d35589d83010bcb8182b699a0168858760de"
+  },
+  {
+   "id": "pby-57512",
+   "title": "מסתרים : ספור / מאת עט רעל [פסידונים של צבי אלעזר טעללער]",
+   "authors": [
+    "Hirsch Lazar Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1914
+   ],
+   "editions": [
+    "דראהאביטש : דפוס א\"ה זופניק"
+   ],
+   "paths": [
+    "p165/m57512"
+   ],
+   "words": 23030,
+   "bytes": 214376,
+   "sha256": "e8ece90b9bec353d59e7a46a216dac78d849b036d9ce9f01ea2c0bc808f897eb"
+  },
+  {
+   "id": "pby-39896",
+   "title": "זנגויל בתור מספר",
+   "authors": [
+    "Isaac Aizik Lubetzky"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "אודיסה: אחיאסף"
+   ],
+   "paths": [
+    "p2053/m39896"
+   ],
+   "words": 3074,
+   "bytes": 32912,
+   "sha256": "5944812503cad293fc882357d2915799807c69b5e7f5b1a0c12ceaf8a6ced73f"
+  },
+  {
+   "id": "pby-39281",
+   "title": "היהודים ונוסעי הצלב או ריכרד לב הארי: ספור היסטורי",
+   "authors": [
+    "Isaac Asher Francolm"
+   ],
+   "translators": [
+    "Miriam Mosessohn"
+   ],
+   "deaths": [
+    1849,
+    1920
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p2046/m39281"
+   ],
+   "words": 30470,
+   "bytes": 289251,
+   "sha256": "cd3886dcf10b9d6d756c7d09a47aec428bc3b2f12ba688bdbee01e116bb1c527"
+  },
+  {
+   "id": "isaac-baer-levinsohn",
+   "title": "Shorter writings",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "וארשה",
+    "ווילנא: יוסף ראובן בן מנחם ראם"
+   ],
+   "paths": [
+    "p568/m14044",
+    "p568/m14695",
+    "p568/m14696",
+    "p568/m14697",
+    "p568/m37797"
+   ],
+   "words": 4690,
+   "bytes": 42401,
+   "sha256": "cbb708713ebc968903a00275cfa91836c06a0146f1c49f9e747fb5f6cbb4e203"
+  },
+  {
+   "id": "pby-13775",
+   "title": "אור לארבעה עשר",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "אודסה"
+   ],
+   "paths": [
+    "p568/m13775"
+   ],
+   "words": 9445,
+   "bytes": 90631,
+   "sha256": "c8b704b3e0b577c2f923ad96bb96c92d49f5d7ae4eae3d45849c889322c4b9ce"
+  },
+  {
+   "id": "pby-18730",
+   "title": "אלה תולדות יש\"ר",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "ביקורי ריב\"ל, וארשה"
+   ],
+   "paths": [
+    "p568/m18730"
+   ],
+   "words": 47288,
+   "bytes": 428357,
+   "sha256": "f8108b3d5f45ace8c9beaffe7f5a2f893d83f1004ec60be3250e45952cf6624d"
+  },
+  {
+   "id": "pby-28139",
+   "title": "תער הסופר",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "ביקורי ריב\"ל, וארשה"
+   ],
+   "paths": [
+    "p568/m28139"
+   ],
+   "words": 10417,
+   "bytes": 97982,
+   "sha256": "c1de24d517d83df24da3418801302da2f6f1d6d339e42b392927928db1405119"
+  },
+  {
+   "id": "pby-41325",
+   "title": "זרבבל: … [נגד] דעת ראש משטינינו … בספרו נתיבות עולם",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "ווארשא: ד“ב נאטאנזאהן"
+   ],
+   "paths": [
+    "p568/m41325"
+   ],
+   "words": 190691,
+   "bytes": 1758369,
+   "sha256": "694195c877a4f15a1042ab1863aa5fdc10db5ddd86064828e6da074275d5b918"
+  },
+  {
+   "id": "pby-56894",
+   "title": "ענפי הדסה: קצת הערות במגלת אסתר",
+   "authors": [
+    "Isaac Baer Levinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "אדעסא: דפוס מ“א בעלינסאן"
+   ],
+   "paths": [
+    "p568/m56894"
+   ],
+   "words": 6866,
+   "bytes": 63519,
+   "sha256": "4a090d00fe9a7413933b6c962e6ccb72aacf526b13d08a69c8b49d9847ae0834"
+  },
+  {
+   "id": "isaac-fernhof",
+   "title": "Shorter writings",
+   "authors": [
+    "Isaac Fernhof"
+   ],
+   "translators": [],
+   "deaths": [
+    1919
+   ],
+   "editions": [
+    "דייטשר, פודגורוזה \"המצפה\"",
+    "הוצאת „המצפה”. – בדפוס ש. ל. דיטשר, ־ פודגורזה"
+   ],
+   "paths": [
+    "p735/m21127",
+    "p735/m21128",
+    "p735/m21129",
+    "p735/m21130",
+    "p735/m21131",
+    "p735/m21132",
+    "p735/m21133",
+    "p735/m21134",
+    "p735/m21135",
+    "p735/m21136",
+    "p735/m21137",
+    "p735/m21138",
+    "p735/m21139",
+    "p735/m21140",
+    "p735/m21141",
+    "p735/m21956",
+    "p735/m21957",
+    "p735/m21958",
+    "p735/m21959",
+    "p735/m21960",
+    "p735/m21961",
+    "p735/m21962",
+    "p735/m21963",
+    "p735/m21964",
+    "p735/m21965",
+    "p735/m21966",
+    "p735/m21967",
+    "p735/m21968",
+    "p735/m21969",
+    "p735/m21970",
+    "p735/m21971",
+    "p735/m21972",
+    "p735/m21973",
+    "p735/m21974",
+    "p735/m21975",
+    "p735/m21976",
+    "p735/m21977",
+    "p735/m21978",
+    "p735/m21979",
+    "p735/m21980",
+    "p735/m21981"
+   ],
+   "words": 15966,
+   "bytes": 159431,
+   "sha256": "56f9614fcaf8e480efc6085a3df958489bcf825d8be18002acd0bf9df3d8c146"
+  },
+  {
+   "id": "pby-47090",
+   "title": "נאד של דמעות",
+   "authors": [
+    "Isaac Jacob Reines"
+   ],
+   "translators": [],
+   "deaths": [
+    1915
+   ],
+   "editions": [
+    "ב\"המחוקק\" מו\"ה אליהזר ליפמן מ\"ץ"
+   ],
+   "paths": [
+    "p1898/m47090"
+   ],
+   "words": 62638,
+   "bytes": 578308,
+   "sha256": "4edddd322f4176d51d36f30c9aaf02e6d4c02d91524b3d1a81f76365470936cf"
+  },
+  {
+   "id": "pby-48286",
+   "title": "האורח",
+   "authors": [
+    "Isaac Mayer Dick"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "קניגסברג: [חמו\"ל]"
+   ],
+   "paths": [
+    "p558/m48286"
+   ],
+   "words": 11800,
+   "bytes": 115908,
+   "sha256": "58097c6b1dbf188ec02b1acdd7ffdfef472e8fa4196cc312e8002f9a706b8020"
+  },
+  {
+   "id": "pby-48339",
+   "title": "זפרונה",
+   "authors": [
+    "Isaac Mayer Dick"
+   ],
+   "translators": [],
+   "deaths": [
+    1893
+   ],
+   "editions": [
+    "וילנה: דפוס אברהם דבורז'עץ"
+   ],
+   "paths": [
+    "p558/m48339"
+   ],
+   "words": 15601,
+   "bytes": 150206,
+   "sha256": "0b94c60c74a64011779ac7d30d5408e530c2216420e57118ed27cb90cc36ff33"
+  },
+  {
+   "id": "pby-21178",
+   "title": "ספר החזיון",
+   "authors": [
+    "Isaac Satanow"
+   ],
+   "translators": [],
+   "deaths": [
+    1805
+   ],
+   "editions": [
+    "ברלין"
+   ],
+   "paths": [
+    "p532/m21178"
+   ],
+   "words": 50004,
+   "bytes": 478442,
+   "sha256": "18f96006865d14c3b4d1054d16c3adec1849eb19a65574f472dbbc6334f8e8f7"
+  },
+  {
+   "id": "pby-30440",
+   "title": "הממך הזמן יפליא סתריו",
+   "authors": [
+    "Isaac ibn Ezra"
+   ],
+   "translators": [],
+   "deaths": [
+    1158
+   ],
+   "editions": [
+    "קובץ חכמת הראב״ע ב׳"
+   ],
+   "paths": [
+    "p206/m30440"
+   ],
+   "words": 475,
+   "bytes": 8056,
+   "sha256": "563e845de9d6408b659d40879d37f200fba535df301b113ccfa19a5bbaf6ced7"
+  },
+  {
+   "id": "pby-55228",
+   "title": "הַשִּׁיר הָרְבִיעִי",
+   "authors": [
+    "Isaak Goldmann"
+   ],
+   "translators": [],
+   "deaths": [
+    1905
+   ],
+   "editions": [
+    "וילנה: מ\"צ"
+   ],
+   "paths": [
+    "p1787/m55228"
+   ],
+   "words": 210,
+   "bytes": 3229,
+   "sha256": "f2ca49da5aa84cb3be407baa8c17ae78bae4d792cb3ebe2227fd2ef7c701bffa"
+  },
+  {
+   "id": "isaiah-bershadsky",
+   "title": "Shorter writings",
+   "authors": [
+    "Isaiah Bershadsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "ורשה: תושיה",
+    "ורשה תושיה"
+   ],
+   "paths": [
+    "p186/m57146",
+    "p186/m60354",
+    "p186/m60355"
+   ],
+   "words": 925,
+   "bytes": 9576,
+   "sha256": "2803043b5525c9fecc7ddfc4eb6acf7e797bad428e09896d6b224f23feb301f1"
+  },
+  {
+   "id": "pby-1297",
+   "title": "נגד הזרם",
+   "authors": [
+    "Isaiah Bershadsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p186/m1297"
+   ],
+   "words": 77581,
+   "bytes": 751703,
+   "sha256": "5f71a7dae82db42ce4239cc38b01697ddd7bc082e2b569183c78c2ce3017afd2"
+  },
+  {
+   "id": "pby-4127",
+   "title": "באין מטרה",
+   "authors": [
+    "Isaiah Bershadsky"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p186/m4127"
+   ],
+   "words": 65387,
+   "bytes": 646174,
+   "sha256": "05e0cabe1793963938bccedd9b78ef81c2a58c744d4612d6b0560ed7db7e2dfd"
+  },
+  {
+   "id": "pby-20516",
+   "title": "שיחת שני שברי זכוכית",
+   "authors": [
+    "Israel Binyamin Levner"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "ורשה: תושיה. בתוך: הביבליותיקה לנערים"
+   ],
+   "paths": [
+    "p426/m20516"
+   ],
+   "words": 2172,
+   "bytes": 21642,
+   "sha256": "47f974175b0c47720d5f676f9556b7963d8525ddfc6b84eb174a88aebe517de3"
+  },
+  {
+   "id": "pby-20729",
+   "title": "האח העיוור או מאפלה לאורה",
+   "authors": [
+    "Israel Binyamin Levner"
+   ],
+   "translators": [],
+   "deaths": [
+    1916
+   ],
+   "editions": [
+    "פיעטרקוב: תושיה"
+   ],
+   "paths": [
+    "p426/m20729"
+   ],
+   "words": 18985,
+   "bytes": 182170,
+   "sha256": "d6c5774f413fdeb3c8c6d6be19d42612857e803e8cb628b264641d7569e4711a"
+  },
+  {
+   "id": "israel-chaim-tawiow",
+   "title": "Shorter writings",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "\"החבר\" היומי גליונות 58 ־ 64",
+    "המליץ",
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p59/m33344",
+    "p59/m47900",
+    "p59/m60338"
+   ],
+   "words": 6791,
+   "bytes": 68110,
+   "sha256": "361b9f5e87a004972bbd39fc6f0713caf75dd4ecc53ca6ce534bd9ac6863dce5"
+  },
+  {
+   "id": "pby-15100",
+   "title": "פסוקי המקרא שבתלמוד",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "\"השלח\""
+   ],
+   "paths": [
+    "p59/m15100"
+   ],
+   "words": 6932,
+   "bytes": 64855,
+   "sha256": "5a89c286fa3c00713732394d054d799bf8a1950b0792e6b88ec062e5e51b0e88"
+  },
+  {
+   "id": "pby-17467",
+   "title": "התנ\"ך לפי השׁערת מבקריו",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "נדפס ב\"התקופה\", ספר שלישי"
+   ],
+   "paths": [
+    "p59/m17467"
+   ],
+   "words": 17941,
+   "bytes": 176957,
+   "sha256": "fc171e457151ab114cf0f7bedd557a41b77dc5fa53f6a1e559fab1cf4e8ab595"
+  },
+  {
+   "id": "pby-33343",
+   "title": "איש הרוח: חזיון בשלוש מערכות (בחתימת יעקב וויטאל)",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "ווארשה: בן אביגדור"
+   ],
+   "paths": [
+    "p59/m33343"
+   ],
+   "words": 19252,
+   "bytes": 180527,
+   "sha256": "517e38164425592c3b482039b163c1ccc29ea4a09a2dad1b7c1df6f75b57385e"
+  },
+  {
+   "id": "pby-33345",
+   "title": "שמות משפחה עבריים",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "\"החבר\" השבועי"
+   ],
+   "paths": [
+    "p59/m33345"
+   ],
+   "words": 9114,
+   "bytes": 97757,
+   "sha256": "1d1b2bc7cf07663e46cd404b7a9c0a2ed15e867fef765fe18459fed8dd900a41"
+  },
+  {
+   "id": "pby-8515",
+   "title": "ספרי הזכרונות לסיר משה מונטיפיורי ורעייתו יהודית",
+   "authors": [
+    "Israel Chaim Tawiow"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "ווארשא: תושיה"
+   ],
+   "paths": [
+    "p59/m8515"
+   ],
+   "words": 81360,
+   "bytes": 797543,
+   "sha256": "7d6b4c429257544b8245f0654caacd724b4eafc6d5608f6ce6dca7484c23dc83"
+  },
+  {
+   "id": "pby-47032",
+   "title": "ספר מחקרי ארץ אבותינו",
+   "authors": [
+    "Israel S. Horowitz"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "ירושלם : דפוס האחים ליפשיטץ"
+   ],
+   "paths": [
+    "p2553/m47032"
+   ],
+   "words": 30138,
+   "bytes": 272129,
+   "sha256": "bc74cdac05a58747fd421a35982a672a2d611ba5be4cb954cab4e851a217a736"
+  },
+  {
+   "id": "pby-65790",
+   "title": "אָבֵל: חקירה על אדות כל המקומות הנקראים בשם זה בתנ\"ך, ספרי חז\"ל וספרי יוסף בן מתתיהו הכהן",
+   "authors": [
+    "Israel S. Horowitz"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "ירושלים: דפוס אברהם משה לונץ"
+   ],
+   "paths": [
+    "p2553/m65790"
+   ],
+   "words": 5165,
+   "bytes": 49396,
+   "sha256": "5b1d7f38d5a6de077562c5243fb9bbf7fe42e6d2e681678adac144dedefd847f"
+  },
+  {
+   "id": "pby-29969",
+   "title": "בינה בתולדות אבותינו אברהם יצחק ויעקב",
+   "authors": [
+    "Israel Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "יפו: א. אלמאליח"
+   ],
+   "paths": [
+    "p1050/m29969"
+   ],
+   "words": 6648,
+   "bytes": 59609,
+   "sha256": "92bcf007ae1a1ff1d75356726ba2ea87d326b29d8ad3cb88a4500bc3c0cb1195"
+  },
+  {
+   "id": "pby-62884",
+   "title": "מבט חפשי בדקדוק לשוננו",
+   "authors": [
+    "Israel Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ירושלים: ההשקפה"
+   ],
+   "paths": [
+    "p1050/m62884"
+   ],
+   "words": 6155,
+   "bytes": 57804,
+   "sha256": "8baa57446e4d839c96c73a3004d993da6c7faef2a6873fd9e2fc40af6dab4879"
+  },
+  {
+   "id": "pby-62894",
+   "title": "ציון לנפש אבי המנוח ה\"ר יהודה הלוי טלר ז\"ל",
+   "authors": [
+    "Israel Teller"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "וויען : ג' בראג"
+   ],
+   "paths": [
+    "p1050/m62894"
+   ],
+   "words": 128,
+   "bytes": 1644,
+   "sha256": "ba5e7c93be327a57954a7cfceda931f366b2cd216eb361c056dd3356bb1dc67d"
+  },
+  {
+   "id": "pby-50042",
+   "title": "קורות העתים",
+   "authors": [
+    "Jacob Bodek"
+   ],
+   "translators": [],
+   "deaths": [
+    1855
+   ],
+   "editions": [
+    "לעמבערג: דפוס שרענציל"
+   ],
+   "paths": [
+    "p1327/m50042"
+   ],
+   "words": 35981,
+   "bytes": 353081,
+   "sha256": "3b8768adf77b3e865b7d539c55563af8ff6b88120a254da013dcebf1e4d8fb49"
+  },
+  {
+   "id": "jacob-eichenbaum",
+   "title": "Shorter writings",
+   "authors": [
+    "Jacob Eichenbaum"
+   ],
+   "translators": [],
+   "deaths": [
+    1861
+   ],
+   "editions": [
+    "לייפציג: אדוארד קומר",
+    "LEIPZIG : E. KUMMER",
+    "למברג: ד’ה' שרענצעל"
+   ],
+   "paths": [
+    "p712/m22549",
+    "p712/m56419",
+    "p712/m56420",
+    "p712/m56421",
+    "p712/m56422",
+    "p712/m56424",
+    "p712/m56425",
+    "p712/m56789",
+    "p712/m56790",
+    "p712/m56791",
+    "p712/m56792",
+    "p712/m57698",
+    "p712/m57699",
+    "p712/m62759"
+   ],
+   "words": 6098,
+   "bytes": 63419,
+   "sha256": "b0a59b3cc41fd6a9a6446e83b6939390ec6c435197523ed1c84e89b260d78a54"
+  },
+  {
+   "id": "pby-33589",
+   "title": "איגרת תימן השניה; על אודות משיח-שוא שקם מחדש בתימן",
+   "authors": [
+    "Jacob Saphir"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "מיינץ: [חמו\"ל]"
+   ],
+   "paths": [
+    "p43/m33589"
+   ],
+   "words": 20224,
+   "bytes": 182634,
+   "sha256": "10fe2e26ae7008e0f484339067b16f15ddd02b80c7f21cb7746b8d4881407320"
+  },
+  {
+   "id": "pby-26111",
+   "title": "ספר המסע לארץ הקדושה",
+   "authors": [
+    "Jacob ben Moses Bachrach"
+   ],
+   "translators": [],
+   "deaths": [
+    1896
+   ],
+   "editions": [
+    "דפוס בוימריטטער"
+   ],
+   "paths": [
+    "p921/m26111"
+   ],
+   "words": 39376,
+   "bytes": 365658,
+   "sha256": "a9b5fdf67dc6577aab6e32a55df007fe633791cbf0d26e18bbc3ba4b17ba288b"
+  },
+  {
+   "id": "pby-10772",
+   "title": "אחרון המוהיקנים",
+   "authors": [
+    "James Fenimore Cooper"
+   ],
+   "translators": [
+    "Israel Binyamin Levner"
+   ],
+   "deaths": [
+    1851,
+    1916
+   ],
+   "editions": [
+    "ורשה: תושיה; בתוך הביבליותיקה לנערים."
+   ],
+   "paths": [
+    "p426/m10772"
+   ],
+   "words": 24985,
+   "bytes": 238175,
+   "sha256": "25ef2c99dc260ba97ff338824a095520cf5eb3a927c839635733697776e23064"
+  },
+  {
+   "id": "pby-28921",
+   "title": "קולומבוס, הוא ספר מציאת ארץ אמעריקא זה כארבע מאות שנה",
+   "authors": [
+    "Joachim Heinrich Campe"
+   ],
+   "translators": [
+    "Abraham Menahem Mendel Mohr"
+   ],
+   "deaths": [
+    1818,
+    1868
+   ],
+   "editions": [
+    "לבוב, למברג חוה גרוסמן"
+   ],
+   "paths": [
+    "p550/m28921"
+   ],
+   "words": 37559,
+   "bytes": 354800,
+   "sha256": "5b08defdd34d4aad53c3b65bb50467db8202e417ead1d08828624e07b4d1ae2e"
+  },
+  {
+   "id": "pby-57858",
+   "title": "מסעות הים",
+   "authors": [
+    "Joachim Heinrich Campe"
+   ],
+   "translators": [
+    "Menachem Mendel Lefin"
+   ],
+   "deaths": [
+    1818,
+    1826
+   ],
+   "editions": [
+    "נעתקו מספרי מסעות החכם קאמפע"
+   ],
+   "paths": [
+    "p1071/m57858"
+   ],
+   "words": 35589,
+   "bytes": 340350,
+   "sha256": "31c46fb2890c8130baf0d200747b272b63cf8d4555e8a9b213d2b4e607e45963"
+  },
+  {
+   "id": "pby-21238",
+   "title": "ויגרש את האדם (גן העדן האבוד)",
+   "authors": [
+    "John Milton"
+   ],
+   "translators": [
+    "Isaac Edward Salkinson"
+   ],
+   "deaths": [
+    1674,
+    1883
+   ],
+   "editions": [
+    "(וינה): מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p107/m21238"
+   ],
+   "words": 59656,
+   "bytes": 955149,
+   "sha256": "a88127a3e931b85b8463318ea59f1e47de697e47152d332e07e1b9b5a2ca2d83"
+  },
+  {
+   "id": "pby-66454",
+   "title": "שמשון הגבור",
+   "authors": [
+    "John Milton"
+   ],
+   "translators": [
+    "Joseph Massel"
+   ],
+   "deaths": [
+    1674,
+    1912
+   ],
+   "editions": [
+    "מאנשעסטער: יוסף מזל"
+   ],
+   "paths": [
+    "p742/m66454"
+   ],
+   "words": 10111,
+   "bytes": 154241,
+   "sha256": "eb96cb30916643a9f12cb19889331e7591fde5ac28bc607277d8103dbcb92a58"
+  },
+  {
+   "id": "pby-46106",
+   "title": "גבעת ירושלם: חקירה על התלמוד הירושלמי ענינו ומקורו, זמנו ומחברו",
+   "authors": [
+    "Jonas Julius Wiesner"
+   ],
+   "translators": [],
+   "deaths": [
+    1889
+   ],
+   "editions": [
+    "וינה: דפוס יוזף האלצווארטה יוניאר"
+   ],
+   "paths": [
+    "p2543/m46106"
+   ],
+   "words": 32937,
+   "bytes": 289567,
+   "sha256": "ece852df4140b3b9fd4bfadb113669298d3288e12c451a41201f6ecc2a3c930c"
+  },
+  {
+   "id": "joseph-almanzi",
+   "title": "Poems",
+   "authors": [
+    "Joseph Almanzi"
+   ],
+   "translators": [],
+   "deaths": [
+    1860
+   ],
+   "editions": [
+    "Wien: Franz von Schmid"
+   ],
+   "paths": [
+    "p1332/m37049",
+    "p1332/m37050",
+    "p1332/m37051",
+    "p1332/m37052",
+    "p1332/m37053",
+    "p1332/m37054",
+    "p1332/m37055",
+    "p1332/m37056",
+    "p1332/m37057",
+    "p1332/m37058",
+    "p1332/m37059",
+    "p1332/m37060",
+    "p1332/m37061",
+    "p1332/m37062",
+    "p1332/m37063",
+    "p1332/m37064",
+    "p1332/m37065",
+    "p1332/m37066",
+    "p1332/m37067",
+    "p1332/m37068",
+    "p1332/m37069",
+    "p1332/m37070",
+    "p1332/m37071",
+    "p1332/m37072",
+    "p1332/m37073",
+    "p1332/m37074",
+    "p1332/m37075",
+    "p1332/m37076",
+    "p1332/m37077",
+    "p1332/m37078",
+    "p1332/m37079",
+    "p1332/m37080",
+    "p1332/m37081",
+    "p1332/m37082",
+    "p1332/m37084",
+    "p1332/m37085",
+    "p1332/m37086",
+    "p1332/m37087",
+    "p1332/m37092",
+    "p1332/m37093",
+    "p1332/m37094",
+    "p1332/m37095",
+    "p1332/m37096",
+    "p1332/m37097",
+    "p1332/m37098",
+    "p1332/m37099",
+    "p1332/m37100",
+    "p1332/m37101",
+    "p1332/m37102",
+    "p1332/m37103",
+    "p1332/m37104",
+    "p1332/m37105",
+    "p1332/m37106",
+    "p1332/m37107",
+    "p1332/m37108",
+    "p1332/m37109",
+    "p1332/m37111",
+    "p1332/m37112",
+    "p1332/m37113",
+    "p1332/m37114",
+    "p1332/m37116",
+    "p1332/m37117"
+   ],
+   "words": 5517,
+   "bytes": 83692,
+   "sha256": "360a897e1074a0b8df80484002ac5d098d0c69c35478ed355ab7c4838ea8dbe6"
+  },
+  {
+   "id": "pby-38600",
+   "title": "הכוזרים על דבר קורותיהם כפי הידיעות הנמצאות בספרי דברי הימים.",
+   "authors": [
+    "Joseph Judah Lerner"
+   ],
+   "translators": [],
+   "deaths": [
+    1907
+   ],
+   "editions": [
+    "אודסה: דפוס ביילינסון"
+   ],
+   "paths": [
+    "p1176/m38600"
+   ],
+   "words": 6515,
+   "bytes": 63541,
+   "sha256": "a1e9e1ef1fe5d07a379bb3f11c5e7e4f6f065a3d2de38f3b6a9784e2092a3ccc"
+  },
+  {
+   "id": "joseph-massel",
+   "title": "Poems",
+   "authors": [
+    "Joseph Massel"
+   ],
+   "translators": [],
+   "deaths": [
+    1912
+   ],
+   "editions": [
+    "מנשסתר: דפוס יוסף מזל",
+    "[מנשסתר]: [דפוס יוסף מזל]",
+    "[מנשסתר] : [דפוס יוסף מזל]"
+   ],
+   "paths": [
+    "p742/m59867",
+    "p742/m65429",
+    "p742/m65430",
+    "p742/m65431",
+    "p742/m65432",
+    "p742/m65433",
+    "p742/m65434",
+    "p742/m65435",
+    "p742/m65436",
+    "p742/m65437",
+    "p742/m65438",
+    "p742/m65439",
+    "p742/m65440",
+    "p742/m65441",
+    "p742/m65442",
+    "p742/m65443",
+    "p742/m65444",
+    "p742/m65445",
+    "p742/m65446"
+   ],
+   "words": 3697,
+   "bytes": 37725,
+   "sha256": "419f9d7a7d8513baf7edcd1578550a72db11ccd73c8943a6e9645ec6aeec4fcc"
+  },
+  {
+   "id": "pby-27967",
+   "title": "עמק הבכא",
+   "authors": [
+    "Joseph ha-Kohen"
+   ],
+   "translators": [],
+   "deaths": [
+    1577
+   ],
+   "editions": [
+    "מהדורת לייפציג"
+   ],
+   "paths": [
+    "p734/m27967"
+   ],
+   "words": 9206,
+   "bytes": 87577,
+   "sha256": "6601d6c2a5f34bf19468324eff13b6838734c2bb0202d4fb23178ad2403aa342"
+  },
+  {
+   "id": "pby-11124",
+   "title": "ספר תולדות יוסף",
+   "authors": [
+    "Josephus"
+   ],
+   "translators": [
+    "Kalman Schulman"
+   ],
+   "deaths": [
+    100,
+    1899
+   ],
+   "editions": [
+    "ווילנא: דפוס י\"ר ראם"
+   ],
+   "paths": [
+    "p40/m11124"
+   ],
+   "words": 26796,
+   "bytes": 260994,
+   "sha256": "71e34233affdcc66253e08be90e6ab9c9971e62afad07908592ab3ea78d9471a"
+  },
+  {
+   "id": "pby-31152",
+   "title": "יעקב קאפל טהעבן: תולדות חייו ופעולתו בישראל",
+   "authors": [
+    "Joshua Lewinsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1911
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1268/m31152"
+   ],
+   "words": 24084,
+   "bytes": 233202,
+   "sha256": "c6fc39ddb465fab7cf80291edac15efa6751dc402ef60a138ed97c2ce1128a2d"
+  },
+  {
+   "id": "josua-eisenstadt",
+   "title": "Shorter writings",
+   "authors": [
+    "Josua Eisenstadt"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "יפו: דפוס א. אתין"
+   ],
+   "paths": [
+    "p91/m2054",
+    "p91/m2368",
+    "p91/m2992",
+    "p91/m3636",
+    "p91/m3958",
+    "p91/m4598",
+    "p91/m4971",
+    "p91/m5296"
+   ],
+   "words": 14484,
+   "bytes": 140488,
+   "sha256": "39403be981da7850f9c2bcf53ad5c5d24177b948966bcd9b9624e8104a37cb28"
+  },
+  {
+   "id": "pby-2682",
+   "title": "אַיֶּלֶת הַשַּׁחַר",
+   "authors": [
+    "Josua Eisenstadt"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "יפו: דפוס א. אתין"
+   ],
+   "paths": [
+    "p91/m2682"
+   ],
+   "words": 7313,
+   "bytes": 70930,
+   "sha256": "dd8b929e98687209619c3c9bf996e054787cb904a78073b7bcc3339b0eee1119"
+  },
+  {
+   "id": "pby-4272",
+   "title": "ימי בכורי ענבים",
+   "authors": [
+    "Josua Eisenstadt"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "יפו: דפוס א. אתין"
+   ],
+   "paths": [
+    "p91/m4272"
+   ],
+   "words": 10766,
+   "bytes": 104249,
+   "sha256": "7db414dc5da29c9504839ffc02af2f886f71546fd14b0b0f4226652d34a0e737"
+  },
+  {
+   "id": "pby-50571",
+   "title": "הבחלן: מחזה צחוק בשלש מערכות",
+   "authors": [
+    "Josua Eisenstadt"
+   ],
+   "translators": [],
+   "deaths": [
+    1918
+   ],
+   "editions": [
+    "ירושלים: שלמה ישראל שיריזלי"
+   ],
+   "paths": [
+    "p91/m50571"
+   ],
+   "words": 5712,
+   "bytes": 54786,
+   "sha256": "567822482a6cadb75def11816b4795c1911186e996ae1a870279b9a01fe207e6"
+  },
+  {
+   "id": "judah-leib-gordon",
+   "title": "Shorter writings",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג",
+    "ווארשא",
+    "ברלין: רימון, -192",
+    "וינה: דפוס בראג"
+   ],
+   "paths": [
+    "p46/m5162",
+    "p46/m28092",
+    "p46/m28093",
+    "p46/m28095",
+    "p46/m28096",
+    "p46/m28097",
+    "p46/m28098",
+    "p46/m28099",
+    "p46/m42528",
+    "p46/m42531",
+    "p46/m42532",
+    "p46/m42533",
+    "p46/m42534",
+    "p46/m45662"
+   ],
+   "words": 37285,
+   "bytes": 358387,
+   "sha256": "595b675b5645c3ea96ff11ad75f1d1ea6c232337bb1cd55fb12c52c9d1be0f28"
+  },
+  {
+   "id": "pby-28100",
+   "title": "שנת תרל\"ח",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m28100"
+   ],
+   "words": 7538,
+   "bytes": 68815,
+   "sha256": "88dda8ee4365e86c7780ffecc486d50801e18571856f3bf454814951a51da79a"
+  },
+  {
+   "id": "pby-28101",
+   "title": "שנת תרל\"ט",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m28101"
+   ],
+   "words": 5534,
+   "bytes": 50236,
+   "sha256": "8abde7cd0fdc7097d295e1ea72a0f549329d6830298e7f4715f4d34640f44bdc"
+  },
+  {
+   "id": "pby-28102",
+   "title": "שנת תר\"ם",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m28102"
+   ],
+   "words": 8649,
+   "bytes": 77539,
+   "sha256": "792349f96f51b1de81d7a4ced3b9be3fb174f8ac6db11a71b916120a7611f26f"
+  },
+  {
+   "id": "pby-28103",
+   "title": "שנת תרמ\"א",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m28103"
+   ],
+   "words": 8762,
+   "bytes": 78971,
+   "sha256": "b84f90dcd669d6805ef71c993750614aee73d35b7c80d2099043defaccdabe0d"
+  },
+  {
+   "id": "pby-42527",
+   "title": "שנת תרי\"ט",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ווארשא"
+   ],
+   "paths": [
+    "p46/m42527"
+   ],
+   "words": 6215,
+   "bytes": 57184,
+   "sha256": "1989787300cf04a4eff66556b949e9329a9c48490675390fabb4497c9e7a7ea9"
+  },
+  {
+   "id": "pby-52387",
+   "title": "שנת תר\"ל",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה"
+   ],
+   "paths": [
+    "p46/m52387"
+   ],
+   "words": 6179,
+   "bytes": 58128,
+   "sha256": "e23e4fd0ad890efe01ca5a520f7ba5cef93f6602ba5ec0ae1b3c456dffbe3c2c"
+  },
+  {
+   "id": "pby-55346",
+   "title": "שנת תרכ\"ח",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה"
+   ],
+   "paths": [
+    "p46/m55346"
+   ],
+   "words": 5666,
+   "bytes": 52226,
+   "sha256": "91fc1a41f3e2860ca6c42f9df1c6dc422641c7ba00bcd756dadc3b824f4741de"
+  },
+  {
+   "id": "pby-56729",
+   "title": "שנת תרמ\"ו",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m56729"
+   ],
+   "words": 21586,
+   "bytes": 193212,
+   "sha256": "90894ad3caa6ad446886afdfc409a2c17e0049e974b265a94e4178ccc3c47606"
+  },
+  {
+   "id": "pby-56911",
+   "title": "שנת תרמ\"ה",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולבערג"
+   ],
+   "paths": [
+    "p46/m56911"
+   ],
+   "words": 16042,
+   "bytes": 149356,
+   "sha256": "f41b5cd91de4a4890bdf31441db270e3b914bd229c10fe760250f74a976290d3"
+  },
+  {
+   "id": "pby-57749",
+   "title": "שנת תרמ\"ב",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ווארשא : דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p46/m57749"
+   ],
+   "words": 6215,
+   "bytes": 56796,
+   "sha256": "96f2a1ac52c8efd9c662444cb2611e23914539031d63149e29d130123086b8e8"
+  },
+  {
+   "id": "pby-57750",
+   "title": "שנת תרמ\"ג",
+   "authors": [
+    "Judah Leib Gordon"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "ווארשא : דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p46/m57750"
+   ],
+   "words": 12085,
+   "bytes": 109431,
+   "sha256": "cea1bf7101d67f610422443f73694e65fd6fcb98f89f2fc7094c7f9abfe72c4f"
+  },
+  {
+   "id": "judah-steinberg",
+   "title": "Shorter writings",
+   "authors": [
+    "Judah Steinberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "בתוך הביבליותיקה לנערים; כרך 5; ורשה: תושיה",
+    "וארשה: תושיה",
+    "הביבליותיקה לנערים; כרך 5; ורשה: תושיה"
+   ],
+   "paths": [
+    "p117/m10570",
+    "p117/m10571",
+    "p117/m10673",
+    "p117/m10674",
+    "p117/m10676",
+    "p117/m45144",
+    "p117/m45145"
+   ],
+   "words": 7274,
+   "bytes": 76707,
+   "sha256": "2e13d999cff4c8183b17d21d590408e742c290a0ec14ff2ede23a539675fb03a"
+  },
+  {
+   "id": "pby-10675",
+   "title": "אהבת אם",
+   "authors": [
+    "Judah Steinberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "בתוך הביבליותיקה לנערים; כרך 5; ורשה: תושיה"
+   ],
+   "paths": [
+    "p117/m10675"
+   ],
+   "words": 8714,
+   "bytes": 88960,
+   "sha256": "39974b3d9719bb80774f5bdc9ff5c886155bc7f22cb99e6459872ade1ec4c780"
+  },
+  {
+   "id": "pby-44773",
+   "title": "ניב שפתים: או סגנוני הלשון למחלקותיה בספרות הפרוזית והפיוטית בשני חלקים: העיוני והמעשי",
+   "authors": [
+    "Judah Steinberg"
+   ],
+   "translators": [],
+   "deaths": [
+    1908
+   ],
+   "editions": [
+    "ברדיטשוב"
+   ],
+   "paths": [
+    "p117/m44773"
+   ],
+   "words": 33055,
+   "bytes": 328957,
+   "sha256": "0778a692a7aae0eb5f9d2c271d17682594f9a9269700dd364af9ba60cc9cd85d"
+  },
+  {
+   "id": "pby-54034",
+   "title": "בבטן האדמה: ידיעות געאלאגיות מעלפות בספור נחמד",
+   "authors": [
+    "Jules Verne"
+   ],
+   "translators": [
+    "Israel Wolf Sperling"
+   ],
+   "deaths": [
+    1899,
+    1905
+   ],
+   "editions": [
+    "דפוס חיים קעלטער"
+   ],
+   "paths": [
+    "p2956/m54034"
+   ],
+   "words": 45226,
+   "bytes": 440369,
+   "sha256": "7e8ae3cc4227027200dceabf2c354fe3c67592f85a213e9bc5bd041289281e87"
+  },
+  {
+   "id": "pby-54202",
+   "title": "במצלות ים: ספורי ידיעות טבע הים מעלפות בספור מנסיעה סביב כדור הארץ בלב ימים יסודתם בשפת צרפת",
+   "authors": [
+    "Jules Verne"
+   ],
+   "translators": [
+    "Israel Wolf Sperling"
+   ],
+   "deaths": [
+    1899,
+    1905
+   ],
+   "editions": [
+    "ורשה, דפוס חיים קלטר"
+   ],
+   "paths": [
+    "p2956/m54202"
+   ],
+   "words": 43800,
+   "bytes": 442012,
+   "sha256": "3d2a3283e79ec755a809d413be2a631dbc1d081b6db2782bfc43b767f7e39140"
+  },
+  {
+   "id": "pby-14017",
+   "title": "ספר ארץ הקדם",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "וילנה: דפוס האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m14017"
+   ],
+   "words": 44854,
+   "bytes": 446940,
+   "sha256": "ed6acc535043678c8c2205fba2e5f713703801af5d847dcf0da04484e913523c"
+  },
+  {
+   "id": "pby-15025",
+   "title": "קִרְיַת מֶלֶךְ רָב",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא בדפוס ר' יוסף ראובן בר' מנחם מן ראם"
+   ],
+   "paths": [
+    "p40/m15025"
+   ],
+   "words": 19952,
+   "bytes": 219208,
+   "sha256": "0ce800dc2428165a288c7e566c825463d3ddf4e090d58f15a1048003b7ac87ec"
+  },
+  {
+   "id": "pby-15101",
+   "title": "מֶחְקְרֵי אֶרֶץ רוּסְיָא",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "דפוס יוסף ראובן ראָם (Romm)"
+   ],
+   "paths": [
+    "p40/m15101"
+   ],
+   "words": 65716,
+   "bytes": 730903,
+   "sha256": "dad8e5059c8b6b1c779bdeb12cdfb5e95b4283a071056437337c1711a7504804"
+  },
+  {
+   "id": "pby-15693",
+   "title": "דִּבְרֵי יְמֵי עוֹלָם: כרך א",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא: בדפוס והוצאות האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m15693"
+   ],
+   "words": 120254,
+   "bytes": 1251567,
+   "sha256": "6673775dbc70939a7f8f434a075279978bc22a752c8709ea345ac398efe04804"
+  },
+  {
+   "id": "pby-15996",
+   "title": "ספר דִבְרֵי יְמֵי עוֹלָם: כרך ב",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא: בדפוס והוצאות האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m15996"
+   ],
+   "words": 117284,
+   "bytes": 1205208,
+   "sha256": "e94be68c1babf4ceb4adba4f1c1480eb26b65da60c879eb95a63c4ce9323474a"
+  },
+  {
+   "id": "pby-16017",
+   "title": "דברי ימי עולם - כרך ג",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא: בדפוס והוצאות האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m16017"
+   ],
+   "words": 116452,
+   "bytes": 1199166,
+   "sha256": "08309626654b7595b14e51555ddd01a48d7af29106bf578140db8e18df95410d"
+  },
+  {
+   "id": "pby-16018",
+   "title": "דברי ימי עולם: כרך ה",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא: בדפוס והוצאות האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m16018"
+   ],
+   "words": 79763,
+   "bytes": 836139,
+   "sha256": "2243d90783eee2a5c1978959e60cd0670765ce1c4917dbd5b76ff50f05a98e48"
+  },
+  {
+   "id": "pby-16162",
+   "title": "דברי ימי עולם : כרך ט",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "ווילנא: בדפוס והוצאות האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p40/m16162"
+   ],
+   "words": 63139,
+   "bytes": 655815,
+   "sha256": "18648cb3b551f9974bd04ca11904699ad71ba6fb412fe60b7ab87ce424dbb12b"
+  },
+  {
+   "id": "pby-45929",
+   "title": "מוסדי ארץ",
+   "authors": [
+    "Kalman Schulman"
+   ],
+   "translators": [],
+   "deaths": [
+    1899
+   ],
+   "editions": [
+    "וילנא: ראם"
+   ],
+   "paths": [
+    "p40/m45929"
+   ],
+   "words": 35929,
+   "bytes": 395289,
+   "sha256": "cc25524d56870163112265c2ab3cc379ae5894d60f44c02e7c7c2969ed124e61"
+  },
+  {
+   "id": "pby-31022",
+   "title": "ספר חיי יהודה",
+   "authors": [
+    "Leon of Modena"
+   ],
+   "translators": [],
+   "deaths": [
+    1648
+   ],
+   "editions": [
+    "קיוב : מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p994/m31022"
+   ],
+   "words": 25204,
+   "bytes": 229647,
+   "sha256": "b362962a6f04aea6fee502852f61ed73b6373f5bb9c79648c3ac04b873e65fdc"
+  },
+  {
+   "id": "pby-31251",
+   "title": "מאמר מגן וצנה (ונוסף עליו קיצור שני חבוריו מגן וחרב עם חיי יהודה)",
+   "authors": [
+    "Leon of Modena"
+   ],
+   "translators": [],
+   "deaths": [
+    1648
+   ],
+   "editions": [
+    "ברעסלויא: דפוס ה' זולצבאך"
+   ],
+   "paths": [
+    "p994/m31251"
+   ],
+   "words": 17873,
+   "bytes": 158232,
+   "sha256": "b93ea175f1fe17f6e966ceccff6c6fe1bab70afb16fc458bfc4de31d8b08851c"
+  },
+  {
+   "id": "pby-33055",
+   "title": "תלמיד צחקן מוסרי",
+   "authors": [
+    "Leon of Modena"
+   ],
+   "translators": [],
+   "deaths": [
+    1648
+   ],
+   "editions": [
+    "פירדא: דפוס אברהם בינג ובונפט שניאור"
+   ],
+   "paths": [
+    "p994/m33055"
+   ],
+   "words": 6010,
+   "bytes": 54574,
+   "sha256": "e2d27c0514bdb01d17bddf6e9b4be41160723ffab4e87aed43b187723244ea78"
+  },
+  {
+   "id": "pby-17950",
+   "title": "שׁוֹשָׁנָה: סיפור",
+   "authors": [
+    "Leopold Kompert"
+   ],
+   "translators": [
+    "Ze'ev Yavetz"
+   ],
+   "deaths": [
+    1886,
+    1924
+   ],
+   "editions": [
+    "ורשה: בדפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p166/m17950"
+   ],
+   "words": 10118,
+   "bytes": 91232,
+   "sha256": "48db0abff3842b414dffdb649ed3709f2aa399cfedd7027d972d94ec0ef6fe1f"
+  },
+  {
+   "id": "pby-31824",
+   "title": "עיר ובהלות: ספור מחיי אחינו במדינת ליטה במאה העברה",
+   "authors": [
+    "Lev Levanda"
+   ],
+   "translators": [
+    "Abraham Shalom Friedberg"
+   ],
+   "deaths": [
+    1888,
+    1902
+   ],
+   "editions": [
+    "ורשה: [חסרים פרטי הוצאה]"
+   ],
+   "paths": [
+    "p21/m31824"
+   ],
+   "words": 32049,
+   "bytes": 305746,
+   "sha256": "38aeb8460cf6446aff76f54a2a49be87edcf3693330f61c13747f39938eac06b"
+  },
+  {
+   "id": "lord-byron",
+   "title": "Poems",
+   "authors": [
+    "Lord Byron"
+   ],
+   "translators": [
+    "Salomon Mandelkern"
+   ],
+   "deaths": [
+    1824,
+    1902
+   ],
+   "editions": [
+    "מהדורת לייפציג"
+   ],
+   "paths": [
+    "p720/m20492",
+    "p720/m20493",
+    "p720/m20494",
+    "p720/m20495",
+    "p720/m20496",
+    "p720/m20497",
+    "p720/m20498",
+    "p720/m20499",
+    "p720/m20500",
+    "p720/m20501",
+    "p720/m20502",
+    "p720/m20503",
+    "p720/m20504",
+    "p720/m20505",
+    "p720/m20508",
+    "p720/m20509",
+    "p720/m20510",
+    "p720/m20511",
+    "p720/m20512",
+    "p720/m20513",
+    "p720/m20514"
+   ],
+   "words": 2752,
+   "bytes": 41602,
+   "sha256": "ac1fafc61a369b443c870f4ea4e9f26a6b8c632142cdc4cf9e1249382ebd77e2"
+  },
+  {
+   "id": "pby-63347",
+   "title": "משא אליעזר",
+   "authors": [
+    "Louis Loewe"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1888,
+    1891
+   ],
+   "editions": [
+    "וילנה: יוסף ראובן ראם"
+   ],
+   "paths": [
+    "p127/m63347"
+   ],
+   "words": 3998,
+   "bytes": 42027,
+   "sha256": "4b67ad48cb7779d81b9f71a6cb67d77d56b55f7fe52a333ec7b9533f457e4933"
+  },
+  {
+   "id": "pby-18379",
+   "title": "הלצה קדמונית",
+   "authors": [
+    "Lucian of Samosata"
+   ],
+   "translators": [
+    "Solomon Rubin"
+   ],
+   "deaths": [
+    180,
+    1910
+   ],
+   "editions": [
+    "קראקוב: אהרן פויסט"
+   ],
+   "paths": [
+    "p109/m18379"
+   ],
+   "words": 10209,
+   "bytes": 99680,
+   "sha256": "7b5eb0e83adce6c8a83fe0fa4198807f27940a4a64b0928186b864ce320c21eb"
+  },
+  {
+   "id": "pby-18394",
+   "title": "תולדות אלכסנדר מאבאנטייכס",
+   "authors": [
+    "Lucian of Samosata"
+   ],
+   "translators": [
+    "Max Letteris"
+   ],
+   "deaths": [
+    180,
+    1871
+   ],
+   "editions": [
+    "ז'ולקווה: \"הצפירה\", חוברת ראשונה, עמ' יג–מב"
+   ],
+   "paths": [
+    "p160/m18394"
+   ],
+   "words": 5782,
+   "bytes": 54781,
+   "sha256": "03c9c371b2d3685b544c9496e83286323af7ea867557d2e611dc765648ae93e5"
+  },
+  {
+   "id": "pby-43725",
+   "title": "ממצרים",
+   "authors": [
+    "Ludwig August von Frankl"
+   ],
+   "translators": [
+    "Avrom Ber Gotlober"
+   ],
+   "deaths": [
+    1894,
+    1899
+   ],
+   "editions": [
+    "וינה: דפוס יוזף האלצווארטה יוניאר"
+   ],
+   "paths": [
+    "p27/m43725"
+   ],
+   "words": 82391,
+   "bytes": 815038,
+   "sha256": "ac41b12cc655dc1da20099c9f09e96ae9f1b1688581283a3c5233973bd76d4e5"
+  },
+  {
+   "id": "pby-48595",
+   "title": "מלך אביון",
+   "authors": [
+    "Ludwig August von Frankl"
+   ],
+   "translators": [
+    "Simon Bacher"
+   ],
+   "deaths": [
+    1891,
+    1894
+   ],
+   "editions": [
+    "בודאפסט"
+   ],
+   "paths": [
+    "p1648/m48595"
+   ],
+   "words": 24558,
+   "bytes": 336287,
+   "sha256": "3cc9f7a437fc8b757dc4febf01ae8997d570d70983cce46aa561217747c43229"
+  },
+  {
+   "id": "pby-10670",
+   "title": "רבי שמואל הלוי: או: עלילת הדם בדמשק",
+   "authors": [
+    "Ludwig Philippson"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1889,
+    1891
+   ],
+   "editions": [
+    "וארשה; ווילנא: י' פונק"
+   ],
+   "paths": [
+    "p127/m10670"
+   ],
+   "words": 5101,
+   "bytes": 47381,
+   "sha256": "ac4a84fe19b8f56408c150b75cd9eb27b041cc4022cc728ad3b478e2551fc599"
+  },
+  {
+   "id": "pby-43501",
+   "title": "עזרא הסופר",
+   "authors": [
+    "Ludwig Philippson"
+   ],
+   "translators": [
+    "Salomon Mandelkern"
+   ],
+   "deaths": [
+    1889,
+    1902
+   ],
+   "editions": [
+    "ווילנא: שמואל יוסף פין ואברהם צבי ראזענקראנץ"
+   ],
+   "paths": [
+    "p720/m43501"
+   ],
+   "words": 18500,
+   "bytes": 181034,
+   "sha256": "c46151dc76618c026a3cb8c02c32c50bb71d36410c9083cc7e98b852de6d71c6"
+  },
+  {
+   "id": "pby-6383",
+   "title": "יעקב טיראדא",
+   "authors": [
+    "Ludwig Philippson"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1889,
+    1891
+   ],
+   "editions": [
+    "וילנה: דפוס ש“י פין, א”צ ראזענקראץ ומ“מ שריפטזעטצער"
+   ],
+   "paths": [
+    "p127/m6383"
+   ],
+   "words": 57596,
+   "bytes": 546994,
+   "sha256": "5b06142d8b51586c8908d5d33536c384fc8be9fa69a3057254fb1ef3968e11af"
+  },
+  {
+   "id": "pby-3087",
+   "title": "בוסתנאי: סיפור מימי הגאונים",
+   "authors": [
+    "Marcus Lehmann"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1890,
+    1891
+   ],
+   "editions": [
+    "וילנה: דפוס ש“י פין, א”צ ראזענקראץ ומ“מ שריפטזעטצער"
+   ],
+   "paths": [
+    "p127/m3087"
+   ],
+   "words": 27187,
+   "bytes": 255775,
+   "sha256": "d531adf4cfe5b5f41bc555276f0c896e8cb21f0292f1f363df0738adcd4be2e4"
+  },
+  {
+   "id": "pby-5744",
+   "title": "החילוף",
+   "authors": [
+    "Marcus Lehmann"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1890,
+    1891
+   ],
+   "editions": [
+    "וילנה: דפוס ש“י פין, א”צ ראזענקראנץ ומ“מ שריפטזעטצער"
+   ],
+   "paths": [
+    "p127/m5744"
+   ],
+   "words": 22932,
+   "bytes": 212520,
+   "sha256": "07d93c8a1269c34eb0ebaabe828181acfd5b66183563f733059277d2f9e83eb3"
+  },
+  {
+   "id": "pby-8761",
+   "title": "מאורעות תום",
+   "authors": [
+    "Mark Twain"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1910,
+    1920
+   ],
+   "editions": [
+    "אודסה: הוצאת “תורגמן”"
+   ],
+   "paths": [
+    "p59/m8761"
+   ],
+   "words": 47523,
+   "bytes": 471880,
+   "sha256": "5354ed8e55fa0a0277d109e1c31835cabee763d6ea4638a923c090d1eba5ee12"
+  },
+  {
+   "id": "pby-58513",
+   "title": "משבצת חן ויקר: הקדמה \"ליהוכין\"",
+   "authors": [
+    "Max Emanuel Stern"
+   ],
+   "translators": [],
+   "deaths": [
+    1873
+   ],
+   "editions": [
+    "וויען : יורשי ר\"י קנאפפלמאכע"
+   ],
+   "paths": [
+    "p1504/m58513"
+   ],
+   "words": 1008,
+   "bytes": 9552,
+   "sha256": "33a48ef62c9d9f1b2d25ae9c1ea3b06f7b214f1be2b2e4173e413ecb5e091a75"
+  },
+  {
+   "id": "pby-47209",
+   "title": "תולדות הרב החכם החוקר המהולל מו\"ה נחמן הכהן קראָחמאַל זצ\"ל",
+   "authors": [
+    "Max Letteris"
+   ],
+   "translators": [],
+   "deaths": [
+    1871
+   ],
+   "editions": [
+    "וארשה: דפוס אלאפין"
+   ],
+   "paths": [
+    "p160/m47209"
+   ],
+   "words": 10711,
+   "bytes": 99539,
+   "sha256": "0c6b2253c3975e2965a5124b15b310f6916f4f3aa067d332010406ae4a18e1d4"
+  },
+  {
+   "id": "pby-65355",
+   "title": "[הקדמה ל\"נשיא בישראל\" מאת פרנקל]",
+   "authors": [
+    "Max Letteris"
+   ],
+   "translators": [],
+   "deaths": [
+    1871
+   ],
+   "editions": [
+    "וינה: דפוס יוזף האלצווארטה יוניאר"
+   ],
+   "paths": [
+    "p160/m65355"
+   ],
+   "words": 2420,
+   "bytes": 23183,
+   "sha256": "5e23d35eaf650dd78de926cac7055075871c45697526cb71224e6b136b6e5d79"
+  },
+  {
+   "id": "pby-52535",
+   "title": "פאר מקדושים",
+   "authors": [
+    "Menachem Mendel Bodek"
+   ],
+   "translators": [],
+   "deaths": [
+    1874
+   ],
+   "editions": [
+    "לעמבערג: דפוס אברהם יהושע העשיל"
+   ],
+   "paths": [
+    "p2913/m52535"
+   ],
+   "words": 22622,
+   "bytes": 202211,
+   "sha256": "30353aea38682388cbf4dde336c3712463c6462892a08e022f28e9fe2708e943"
+  },
+  {
+   "id": "micha-josef-berdyczewski",
+   "title": "Shorter writings",
+   "authors": [
+    "Micha Josef Berdyczewski"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ברסלוי : צעירים",
+    "ברלין, אחיספר",
+    "בתוך: ניצנים, ורשה: תושיה"
+   ],
+   "paths": [
+    "p164/m17944",
+    "p164/m17945",
+    "p164/m17946",
+    "p164/m17947",
+    "p164/m17948",
+    "p164/m17949",
+    "p164/m18103",
+    "p164/m18104",
+    "p164/m18107"
+   ],
+   "words": 12377,
+   "bytes": 117949,
+   "sha256": "2ed9596e6355bc95b554c685c565959b5586063a932b69ef758ce967685c894a"
+  },
+  {
+   "id": "pby-10932",
+   "title": "צמח דוד",
+   "authors": [
+    "Moise Giacomo Ottolenghi"
+   ],
+   "translators": [],
+   "deaths": [
+    1901
+   ],
+   "editions": [
+    "סאלוניקי: עץ החיים"
+   ],
+   "paths": [
+    "p448/m10932"
+   ],
+   "words": 9094,
+   "bytes": 80340,
+   "sha256": "241c5a454c8a9aeb721bad1ec703ff65c0941984aceedadf361fdc2dad19a309"
+  },
+  {
+   "id": "mordecai-aaron-gunzburg",
+   "title": "Shorter writings",
+   "authors": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "translators": [],
+   "deaths": [
+    1846
+   ],
+   "editions": [
+    "וורשא: דפוס גינז",
+    "תושיה ורשה"
+   ],
+   "paths": [
+    "p445/m13345",
+    "p445/m13346",
+    "p445/m13347",
+    "p445/m13348",
+    "p445/m49342",
+    "p445/m49343",
+    "p445/m49345",
+    "p445/m49346",
+    "p445/m49347"
+   ],
+   "words": 17497,
+   "bytes": 162851,
+   "sha256": "bff89fa1a4fc3957e3dbe924d07f93faa8ea1793ad7a2c4d020c7567c6e370d7"
+  },
+  {
+   "id": "pby-33041",
+   "title": "חמת דמשק",
+   "authors": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "translators": [],
+   "deaths": [
+    1846
+   ],
+   "editions": [
+    "קניגסברג? : מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p445/m33041"
+   ],
+   "words": 26380,
+   "bytes": 245324,
+   "sha256": "bc1c0a2a34ee88c01d484a24af7ab75dc0ff841b68c4f5ccc27e90d63dbfcd48"
+  },
+  {
+   "id": "pby-41434",
+   "title": "עתותי רוסיא: מעת היותם לגוי עד ימי הדור הזה",
+   "authors": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "translators": [],
+   "deaths": [
+    1846
+   ],
+   "editions": [
+    "וארשה: שמואל אייזיק פעשעס"
+   ],
+   "paths": [
+    "p445/m41434"
+   ],
+   "words": 16275,
+   "bytes": 154764,
+   "sha256": "4c9151206262a8068c09dbc76e0a19d155c01af4c10b1cd8eba025046af84760"
+  },
+  {
+   "id": "pby-49344",
+   "title": "תולדות נאפאליאן בן־פָרט",
+   "authors": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "translators": [],
+   "deaths": [
+    1846
+   ],
+   "editions": [
+    "וורשא: דפוס גינז"
+   ],
+   "paths": [
+    "p445/m49344"
+   ],
+   "words": 11158,
+   "bytes": 106225,
+   "sha256": "8223c6a4beb2ce892ec8507dab14e4475fc81956adbb7b0b4886011d5003d543"
+  },
+  {
+   "id": "pby-66071",
+   "title": "הצרפתים ברוסיא",
+   "authors": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "translators": [],
+   "deaths": [
+    1846
+   ],
+   "editions": [
+    "וילנא: הוצאת האלמנה והאחים ראם"
+   ],
+   "paths": [
+    "p445/m66071"
+   ],
+   "words": 29183,
+   "bytes": 282154,
+   "sha256": "538cae01c651669f81e13a10dca043663ba2bd23b186222f2656fec630e0b6b1"
+  },
+  {
+   "id": "pby-19056",
+   "title": "שבט אלוה",
+   "authors": [
+    "Mordecai Plungian"
+   ],
+   "translators": [],
+   "deaths": [
+    1883
+   ],
+   "editions": [
+    "מהדורת וילנה"
+   ],
+   "paths": [
+    "p598/m19056"
+   ],
+   "words": 29875,
+   "bytes": 274033,
+   "sha256": "99ce98644821c605288d5653390e3f650a09e2100518988cc0ffe82f1c045276"
+  },
+  {
+   "id": "pby-19059",
+   "title": "בן פורת",
+   "authors": [
+    "Mordecai Plungian"
+   ],
+   "translators": [],
+   "deaths": [
+    1883
+   ],
+   "editions": [
+    "וילנא: דפוס יוסף ראובן ראם"
+   ],
+   "paths": [
+    "p598/m19059"
+   ],
+   "words": 48894,
+   "bytes": 434540,
+   "sha256": "dbe6d911af3ea6a5960d837c8a727463cb255bc22e4af4784b3ac1df20d8ddbd"
+  },
+  {
+   "id": "pby-19060",
+   "title": "תל פיות",
+   "authors": [
+    "Mordecai Plungian"
+   ],
+   "translators": [],
+   "deaths": [
+    1883
+   ],
+   "editions": [
+    "ווילנא: דפוס י\"ר ראם"
+   ],
+   "paths": [
+    "p598/m19060"
+   ],
+   "words": 35104,
+   "bytes": 289241,
+   "sha256": "060d1ce12cfb7d1c3d23f1ec7896cbf20f50eb603f0e0e56c555937ef1c461b7"
+  },
+  {
+   "id": "pby-19070",
+   "title": "אור בוקר",
+   "authors": [
+    "Mordecai Plungian"
+   ],
+   "translators": [],
+   "deaths": [
+    1883
+   ],
+   "editions": [
+    "וילנא: בדפוס יוסף ראובן מן ראם"
+   ],
+   "paths": [
+    "p598/m19070"
+   ],
+   "words": 50609,
+   "bytes": 433631,
+   "sha256": "ad40ef0259ba0a6a460f16eabc39583c57a92ef0a7efcabc8a51ee65f06cb20d"
+  },
+  {
+   "id": "pby-8484",
+   "title": "שתי רעיות: ספור",
+   "authors": [
+    "Mordecai Spector"
+   ],
+   "translators": [
+    "Uri Nissan Gnessin"
+   ],
+   "deaths": [
+    1913,
+    1925
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p9/m8484"
+   ],
+   "words": 3668,
+   "bytes": 35266,
+   "sha256": "ab0862e092c98bfb8725b694b468c38b62f6f09551259a13c34ab316edf4656c"
+  },
+  {
+   "id": "mordecai-zvi-mane",
+   "title": "Shorter writings",
+   "authors": [
+    "Mordecai Zvi Mane"
+   ],
+   "translators": [],
+   "deaths": [
+    1886
+   ],
+   "editions": [
+    "ורשה: צנטרל",
+    "ורשה : צנטרל",
+    "ווארשא: תושיה"
+   ],
+   "paths": [
+    "p68/m143",
+    "p68/m28897",
+    "p68/m59234"
+   ],
+   "words": 918,
+   "bytes": 10612,
+   "sha256": "04a6a7ce999c5236351f91d5bf239e4a69b24b1a3a03672ed43d92981a76ef2b"
+  },
+  {
+   "id": "pby-30349",
+   "title": "ימים מקדם, או, אפיון: ספור יסודתו בקורות ימי המאה הראשונה לסה\"נ",
+   "authors": [
+    "Moritz Friedländer"
+   ],
+   "translators": [
+    "Yehudah Leib Levin"
+   ],
+   "deaths": [
+    1919,
+    1925
+   ],
+   "editions": [
+    "ורשה: בוימריטטער־גאנשאר"
+   ],
+   "paths": [
+    "p1178/m30349"
+   ],
+   "words": 51798,
+   "bytes": 492114,
+   "sha256": "a54379ea9ef483887b9aa5c71d4ce5c3af4810685c2f2ff7a937005da24c4d71"
+  },
+  {
+   "id": "pby-27904",
+   "title": "אגרות",
+   "authors": [
+    "Moses Mendelssohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1786
+   ],
+   "editions": [
+    "וינה"
+   ],
+   "paths": [
+    "p351/m27904"
+   ],
+   "words": 13636,
+   "bytes": 131661,
+   "sha256": "9a3f2fe5d6c26b94eb0fa9f39dcc973cf38921969a857c9ae93b9aa2ad91ccfb"
+  },
+  {
+   "id": "pby-7365",
+   "title": "מאמר על ההשגחה",
+   "authors": [
+    "Moses Mendelssohn"
+   ],
+   "translators": [
+    "Samuel Joseph Fuenn"
+   ],
+   "deaths": [
+    1786,
+    1891
+   ],
+   "editions": [
+    "וילנה: ש“י פין א’צ ראזענקראנץ ומ”מ שריפטזעטצער"
+   ],
+   "paths": [
+    "p127/m7365"
+   ],
+   "words": 12805,
+   "bytes": 123516,
+   "sha256": "9a2ca72095b183a327942e9b6e4b57c0bd68e845dac08b23d3e902747036cc4e"
+  },
+  {
+   "id": "moses-ornstein",
+   "title": "Shorter writings",
+   "authors": [
+    "Moses Ornstein"
+   ],
+   "translators": [],
+   "deaths": [
+    1906
+   ],
+   "editions": [
+    "דפוס: וינה, C.M. HELLMANN",
+    "פראג : דפוס אלמנת ש. פרוינד ושותפה"
+   ],
+   "paths": [
+    "p601/m17863",
+    "p601/m17864"
+   ],
+   "words": 6254,
+   "bytes": 57736,
+   "sha256": "c240dbfd66dbf2da774898312eb21a1e78f2d25a9916dfa91ab9a368734a41a7"
+  },
+  {
+   "id": "pby-17862",
+   "title": "איש חמודות או הפלאי",
+   "authors": [
+    "Moses Ornstein"
+   ],
+   "translators": [],
+   "deaths": [
+    1906
+   ],
+   "editions": [
+    "לעמבערג"
+   ],
+   "paths": [
+    "p601/m17862"
+   ],
+   "words": 23892,
+   "bytes": 222898,
+   "sha256": "b69200f1afeb92ebf290964bf78a137f9d8bc420fa01d116c9a5001ebfb6bd43"
+  },
+  {
+   "id": "pby-33301",
+   "title": "הספר הראשון הוא מצרים גוי ואלהיו",
+   "authors": [
+    "Moses Ornstein"
+   ],
+   "translators": [],
+   "deaths": [
+    1906
+   ],
+   "editions": [
+    "וויען: דפוס געארג בראג"
+   ],
+   "paths": [
+    "p601/m33301"
+   ],
+   "words": 62571,
+   "bytes": 599108,
+   "sha256": "59df093a383e2126369f4d2590b6f1b249bc2a2268136859aeb2e2c2cc8a6325"
+  },
+  {
+   "id": "pby-21664",
+   "title": "בְּשֵׁם אֵל אֲשֶׁר אָמַר",
+   "authors": [
+    "Moses ibn Ezra"
+   ],
+   "translators": [],
+   "deaths": [
+    1139
+   ],
+   "editions": [
+    "קובץ חכמת הראב״ע"
+   ],
+   "paths": [
+    "p170/m21664"
+   ],
+   "words": 1674,
+   "bytes": 30135,
+   "sha256": "3a48dfc3a2ba8e60f5173353162e1f3e4ed815534426f8cd4e7381260e5bdaad"
+  },
+  {
+   "id": "moshe-leib-lilienblum",
+   "title": "Shorter writings",
+   "authors": [
+    "Moshe Leib Lilienblum"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "בתוך: כל כתבי משה ליב לילינבלום, קרקא: דפוס יוסף פישר",
+    "קרקא: דפוס יוסף פישר"
+   ],
+   "paths": [
+    "p58/m34362",
+    "p58/m42610"
+   ],
+   "words": 4480,
+   "bytes": 43670,
+   "sha256": "91ece78495a4437dec66a6b60724e541a77fd5a4b57c323eee050f035891c0de"
+  },
+  {
+   "id": "pby-31151",
+   "title": "קונטרס שאלו שלום ירושלם: ממצב העיר הקדש: היושבים שמה ושערי עניינים",
+   "authors": [
+    "Moshe Nehemiah Kahanov"
+   ],
+   "translators": [],
+   "deaths": [
+    1887
+   ],
+   "editions": [
+    "ירושלים: דפוס שאלאמאן"
+   ],
+   "paths": [
+    "p1269/m31151"
+   ],
+   "words": 13215,
+   "bytes": 119413,
+   "sha256": "8f4c217b217ddff446abdf2442557c7cd37726553c9d9916fd9e368673de33c2"
+  },
+  {
+   "id": "pby-52398",
+   "title": "אגרת השמד להרמב\"ם ועוד ענינים לו",
+   "authors": [
+    "Moshe ben Maimon"
+   ],
+   "translators": [],
+   "deaths": [
+    1204
+   ],
+   "editions": [
+    "[ברעסלויא: דפוס זולצבאך]"
+   ],
+   "paths": [
+    "p569/m52398"
+   ],
+   "words": 7023,
+   "bytes": 60121,
+   "sha256": "7fd9b573c2a97ba132c66a6594d5baa160d090f28a3a8b90989df4aa3b88c40e"
+  },
+  {
+   "id": "pby-47208",
+   "title": "מורה נבוכי הזמן",
+   "authors": [
+    "Nachman Krochmal"
+   ],
+   "translators": [],
+   "deaths": [
+    1840
+   ],
+   "editions": [
+    "וארשה: דפוס אלאפין"
+   ],
+   "paths": [
+    "p1220/m47208"
+   ],
+   "words": 192958,
+   "bytes": 1867847,
+   "sha256": "63f4e93879bcb43f7e8ea59a5e9771250215579089669fcf3e4639893e93f096"
+  },
+  {
+   "id": "pby-5572",
+   "title": "כתבי הנ\"ץ: מאמרים נמרצים ונמלצים, ספורים וציורים",
+   "authors": [
+    "Naftali Hertz Neimanovitch"
+   ],
+   "translators": [],
+   "deaths": [
+    1898
+   ],
+   "editions": [
+    "ורשה: בדפוס ר' יוסף לבנזון"
+   ],
+   "paths": [
+    "p102/m5572"
+   ],
+   "words": 30124,
+   "bytes": 280680,
+   "sha256": "5536c705f166f5b8ea037ed88374c32de46bbb87a67de85b6dfb568c9342f645"
+  },
+  {
+   "id": "naftali-herz-imber",
+   "title": "Shorter writings",
+   "authors": [
+    "Naftali Herz Imber"
+   ],
+   "translators": [],
+   "deaths": [
+    1909
+   ],
+   "editions": [
+    "ועד יובל החמשים להכתב \"התקוה\""
+   ],
+   "paths": [
+    "p41/m16453",
+    "p41/m16454",
+    "p41/m16455",
+    "p41/m16456",
+    "p41/m16457",
+    "p41/m16458"
+   ],
+   "words": 4852,
+   "bytes": 47392,
+   "sha256": "e7c826fa4f020df904d72f018b6fec61107c67505cf6a03584ae5a71707021c5"
+  },
+  {
+   "id": "naphtali-hirz-wessely",
+   "title": "Shorter writings",
+   "authors": [
+    "Naphtali Hirz Wessely"
+   ],
+   "translators": [],
+   "deaths": [
+    1805
+   ],
+   "editions": [
+    "מהדורת ורשה"
+   ],
+   "paths": [
+    "p989/m32892",
+    "p989/m32895",
+    "p989/m33327",
+    "p989/m33469",
+    "p989/m59020"
+   ],
+   "words": 13500,
+   "bytes": 141368,
+   "sha256": "5d18843b9c4816168c61df1e5dafd1272dcd7fc9ad9544c22b39d47c27debeb4"
+  },
+  {
+   "id": "pby-32891",
+   "title": "פתיחת המשורר",
+   "authors": [
+    "Naphtali Hirz Wessely"
+   ],
+   "translators": [],
+   "deaths": [
+    1805
+   ],
+   "editions": [
+    "מהדורת ורשה"
+   ],
+   "paths": [
+    "p989/m32891"
+   ],
+   "words": 5130,
+   "bytes": 47670,
+   "sha256": "aff5b66a4f14a93bf575be1e8f1930e2423355c2bca52c9905144d0af494d2dc"
+  },
+  {
+   "id": "pby-33335",
+   "title": "פתיחת המשורר",
+   "authors": [
+    "Naphtali Hirz Wessely"
+   ],
+   "translators": [],
+   "deaths": [
+    1805
+   ],
+   "editions": [
+    "מהדורת ורשה"
+   ],
+   "paths": [
+    "p989/m33335"
+   ],
+   "words": 5906,
+   "bytes": 52786,
+   "sha256": "658ca30cdba73b5e22d5b577d0a3c4239b2999c45142f641c6176d78ef69aeb4"
+  },
+  {
+   "id": "pby-33338",
+   "title": "הערות לחוברת הרביעית",
+   "authors": [
+    "Naphtali Hirz Wessely"
+   ],
+   "translators": [],
+   "deaths": [
+    1805
+   ],
+   "editions": [
+    "מהדורת ורשה"
+   ],
+   "paths": [
+    "p989/m33338"
+   ],
+   "words": 6882,
+   "bytes": 60993,
+   "sha256": "f47da7375ca31a258f4a80a3a99254c6cb0c295a510aec4da4f1f9ff0d115f42"
+  },
+  {
+   "id": "nathan-samuely",
+   "title": "Shorter writings",
+   "authors": [
+    "Nathan Samuely"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ורשה: בן־אביגדור"
+   ],
+   "paths": [
+    "p2055/m48347",
+    "p2055/m48348",
+    "p2055/m48349",
+    "p2055/m48350",
+    "p2055/m48351",
+    "p2055/m48352",
+    "p2055/m48353",
+    "p2055/m48354",
+    "p2055/m48355",
+    "p2055/m48356",
+    "p2055/m48357",
+    "p2055/m48358",
+    "p2055/m48359",
+    "p2055/m48360",
+    "p2055/m48361"
+   ],
+   "words": 40086,
+   "bytes": 367556,
+   "sha256": "862a7458e608d29bf5a6346c09d9686f9feb239c4319e146b51cc5b4d0ce2540"
+  },
+  {
+   "id": "omar-khayyam",
+   "title": "Poems",
+   "authors": [
+    "Omar Khayyám"
+   ],
+   "translators": [
+    "Joseph Massel",
+    "Naftali Herz Imber"
+   ],
+   "deaths": [
+    1131,
+    1909,
+    1912
+   ],
+   "editions": [
+    "מהדורת מנצ'סטר",
+    "ניו יורק: ממשלת ארצות הברית"
+   ],
+   "paths": [
+    "p742/m21179",
+    "p41/m25961"
+   ],
+   "words": 4385,
+   "bytes": 56248,
+   "sha256": "8d29586939b825aaa83cc640f94acee5f238318f8e96efb86eb1546dfbeb1590"
+  },
+  {
+   "id": "pby-4329",
+   "title": "מִמַּעֲמַקִּים",
+   "authors": [
+    "Oscar Wilde"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1900,
+    1922
+   ],
+   "editions": [
+    "ורשה: שטיבל"
+   ],
+   "paths": [
+    "p142/m4329"
+   ],
+   "words": 17537,
+   "bytes": 173098,
+   "sha256": "16062b6bbca639c9a27cd9ac0ad244386316501a44b4cf159b1f514de55150dc"
+  },
+  {
+   "id": "pby-5916",
+   "title": "מניפה של לידי וינדרמיר",
+   "authors": [
+    "Oscar Wilde"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1900,
+    1920
+   ],
+   "editions": [
+    "ורשה – א\"י: שטיבל"
+   ],
+   "paths": [
+    "p59/m5916"
+   ],
+   "words": 16730,
+   "bytes": 164297,
+   "sha256": "fbb561e6d6743abcdfc38d53cd26540d205e55d4ee4470034be115c5854e07f8"
+  },
+  {
+   "id": "pby-6949",
+   "title": "תמונתו של דוריאן גריי",
+   "authors": [
+    "Oscar Wilde"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1900,
+    1920
+   ],
+   "editions": [
+    "מוסקוה – א\"י: שטיבל"
+   ],
+   "paths": [
+    "p59/m6949"
+   ],
+   "words": 63463,
+   "bytes": 625288,
+   "sha256": "63ddfa4452feec6671617a4e34e494ae49b063c927c2db80620a30f01cf9b7f0"
+  },
+  {
+   "id": "peretz-smolenskin",
+   "title": "Shorter writings",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וילנה: האלמנה והאחים ראם",
+    "השחר, שנת שתים-עשרה",
+    "השחר, שנת אחת-עשרה",
+    "פראג : דפוס אלמנת ש' פריינד ושותפה",
+    "השחר, שנה עשירית",
+    "השחר, שנה תשיעית",
+    "וילנה: האחים והאלמנה ראם",
+    "השחר, שנת שתיים-עשר",
+    "אדעסא : ל' ניטצשע וא' צעדערבוים"
+   ],
+   "paths": [
+    "p95/m105",
+    "p95/m574",
+    "p95/m952",
+    "p95/m1604",
+    "p95/m2039",
+    "p95/m2354",
+    "p95/m2538",
+    "p95/m3494",
+    "p95/m3622",
+    "p95/m8067",
+    "p95/m8390",
+    "p95/m30434",
+    "p95/m57271",
+    "p95/m57272",
+    "p95/m57273",
+    "p95/m57274",
+    "p95/m57275",
+    "p95/m57276",
+    "p95/m57277",
+    "p95/m57278",
+    "p95/m57426",
+    "p95/m57735",
+    "p95/m58053",
+    "p95/m58054"
+   ],
+   "words": 50342,
+   "bytes": 454205,
+   "sha256": "28e2eb5a92f8736fee1c1ec0c4cd76ce34b717081deae82545549ec0ea7c67de"
+  },
+  {
+   "id": "pby-1289",
+   "title": "הירושה: כרך ראשון",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וארשה: מ. קאצענעלענבאגען"
+   ],
+   "paths": [
+    "p95/m1289"
+   ],
+   "words": 71469,
+   "bytes": 625226,
+   "sha256": "c2fe7a90a3e1c720c61ff35a71353d87b5187ce594fba31ce98f6ce202aad51e"
+  },
+  {
+   "id": "pby-1428",
+   "title": "חנוך לעם על פי דרכו",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנת שתים-עשרה"
+   ],
+   "paths": [
+    "p95/m1428"
+   ],
+   "words": 7330,
+   "bytes": 64656,
+   "sha256": "5d4617c126e0ad14ca6b63650226ca675b690eb0a44ab4d2f118b426a173198d"
+  },
+  {
+   "id": "pby-1725",
+   "title": "אבותינו חטאו ואינם",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m1725"
+   ],
+   "words": 10834,
+   "bytes": 97188,
+   "sha256": "68c7d4417d4829e4c7101ddfcd8e41a0c4e3ff844cea14aa169e56d8308340bb"
+  },
+  {
+   "id": "pby-2075",
+   "title": "מאה מכתבים",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וילנא: הוצ' קאצענעלענבוגאן"
+   ],
+   "paths": [
+    "p95/m2075"
+   ],
+   "words": 5880,
+   "bytes": 52206,
+   "sha256": "57993be5eff0242a6a4cebd90e5441bb245af807fe9a870a50a21fcf53229534"
+  },
+  {
+   "id": "pby-22454",
+   "title": "גמול ישרים: כרך שלישי",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וארשא: הוצאת בית מסחר הספרים של מרדכי קאצענעלענבאגען בוילנה"
+   ],
+   "paths": [
+    "p95/m22454"
+   ],
+   "words": 46319,
+   "bytes": 412891,
+   "sha256": "621a9317e8d940cb6696dfb86b88e2907d90da0d5a064e509a87e2cf9fb6f712"
+  },
+  {
+   "id": "pby-26496",
+   "title": "פתח דבר ל'איתיאל: הכושי מוינעציא'",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וויען: דפוס שפיטצער עט האלטוצווארטה"
+   ],
+   "paths": [
+    "p95/m26496"
+   ],
+   "words": 8796,
+   "bytes": 78882,
+   "sha256": "9855354cac9e56aec9a640a1465db5fa7ac2e7433d82b42e43434a9e85771a49"
+  },
+  {
+   "id": "pby-2857",
+   "title": "עת לטעת: חלק שני",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה שמינית"
+   ],
+   "paths": [
+    "p95/m2857"
+   ],
+   "words": 31406,
+   "bytes": 281858,
+   "sha256": "5b5a68e55ebb881488008542106713efcf722baf6f3a6caaf625f773794df49a"
+  },
+  {
+   "id": "pby-2983",
+   "title": "דרך לעבור גאולים",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m2983"
+   ],
+   "words": 12907,
+   "bytes": 115717,
+   "sha256": "94145728d8dc1febe2354954c9e8ae0f9cab5ad86989e45882212336761bd57f"
+  },
+  {
+   "id": "pby-3179",
+   "title": "שמחת חנף או אהבה התלויה בדבר",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וינה: דפוס ברעג"
+   ],
+   "paths": [
+    "p95/m3179"
+   ],
+   "words": 68420,
+   "bytes": 608128,
+   "sha256": "ab261cc787b2f93be0a88a60eb31f7a2b2d24b2b9c93decf9abd58318e48ed2b"
+  },
+  {
+   "id": "pby-3304",
+   "title": "הירושה: כרך שני",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "ווארשא: מ. קאצענעלענבאגען"
+   ],
+   "paths": [
+    "p95/m3304"
+   ],
+   "words": 83040,
+   "bytes": 724801,
+   "sha256": "694ad10e13c394adb5295a7b05d640404d6f57ed14e50707836b258ae2948f92"
+  },
+  {
+   "id": "pby-33384",
+   "title": "שאלת היהודים – שאלת החיים: מאמר ראשון",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר שנה עשירית"
+   ],
+   "paths": [
+    "p95/m33384"
+   ],
+   "words": 11645,
+   "bytes": 103548,
+   "sha256": "40b0fce36b9f88c1a346a29fe6d1201504903019f32ee381d53ef263f06df770"
+  },
+  {
+   "id": "pby-4136",
+   "title": "שאלת היהודים – שאלת החיים: מאמר שני",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה י\"א"
+   ],
+   "paths": [
+    "p95/m4136"
+   ],
+   "words": 19612,
+   "bytes": 175866,
+   "sha256": "88676931cf4d2ba39a0ef91e81b9a1b251cf78fe47368d5953516a1deed6ac25"
+  },
+  {
+   "id": "pby-5155",
+   "title": "הוצא עם עור",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה י\"א"
+   ],
+   "paths": [
+    "p95/m5155"
+   ],
+   "words": 8577,
+   "bytes": 75100,
+   "sha256": "e46b20cc8dff23cba0a1be83fc80e7aae1f59ed797175a0b9d2f3f19d1e7c6ba"
+  },
+  {
+   "id": "pby-57256",
+   "title": "משפט לעשוקים",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וויען : דפוס ג' בראג"
+   ],
+   "paths": [
+    "p95/m57256"
+   ],
+   "words": 6227,
+   "bytes": 50852,
+   "sha256": "c9aead721501f1edce3c2b0e4808f760ef97517df51c159bc80bdc8438a9cd8a"
+  },
+  {
+   "id": "pby-57425",
+   "title": "בקורת תהיה",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "אדעסא : ל' ניטצשע וא' צעדערבוים"
+   ],
+   "paths": [
+    "p95/m57425"
+   ],
+   "words": 6207,
+   "bytes": 58514,
+   "sha256": "9e9d1618f07f884382ecb7f7d7cba32f8295632c1ece53c7148096571a118496"
+  },
+  {
+   "id": "pby-5797",
+   "title": "אם לא עכשיו אימתי?!",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m5797"
+   ],
+   "words": 8887,
+   "bytes": 79436,
+   "sha256": "5cac4bb0e8c33da4ef79e7f50826d0d118e295b4a74ba185c3c34d1f07576d89"
+  },
+  {
+   "id": "pby-6118",
+   "title": "עת לטעת: חלק שלישי",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה תשיעית"
+   ],
+   "paths": [
+    "p95/m6118"
+   ],
+   "words": 17035,
+   "bytes": 153718,
+   "sha256": "713ced7c729d11930a30b68d5016ac1c88f76acc6933a0baccb37beeb1695008"
+  },
+  {
+   "id": "pby-6442",
+   "title": "אל תזרעו אל קוצים!",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m6442"
+   ],
+   "words": 8828,
+   "bytes": 77969,
+   "sha256": "3fe6c311287926d2e4c4c9cbca3f87cc75a68c818d1f50258e12be7af6b438e4"
+  },
+  {
+   "id": "pby-66580",
+   "title": "גאון ושבר",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וינה: [חסר מו\"ל]"
+   ],
+   "paths": [
+    "p95/m66580"
+   ],
+   "words": 83047,
+   "bytes": 735089,
+   "sha256": "81eb9a321a73eb4473ee5aca155cbd9ae027934b39f3297fa31d111c6f493b7c"
+  },
+  {
+   "id": "pby-6772",
+   "title": "הירושה: כרך שלישי",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וארשה: מ. קאצענעלענבאגען"
+   ],
+   "paths": [
+    "p95/m6772"
+   ],
+   "words": 44299,
+   "bytes": 385957,
+   "sha256": "ede5826fa389383d424d79103b7112a40853eee75e6da4e17ce9c95074f7dfd7"
+  },
+  {
+   "id": "pby-7097",
+   "title": "עת לטעת: חלק ראשון",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה ששית"
+   ],
+   "paths": [
+    "p95/m7097"
+   ],
+   "words": 51039,
+   "bytes": 454426,
+   "sha256": "759d1afb9fed4608820dab6d19c6d7dc2110825d20309eafda212a309a45f0ab"
+  },
+  {
+   "id": "pby-7429",
+   "title": "נחפשה דרכינו",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m7429"
+   ],
+   "words": 9641,
+   "bytes": 86038,
+   "sha256": "bad5afc4070ffeaef6e885a2fe7a0ac8b715e9e2d16ba4f055a7ee69ec6d6b31"
+  },
+  {
+   "id": "pby-7747",
+   "title": "חזו נכוחות",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "השחר, שנה עשירית"
+   ],
+   "paths": [
+    "p95/m7747"
+   ],
+   "words": 7646,
+   "bytes": 68971,
+   "sha256": "c6b4c7ac6b97f4a4489c3b1bf828ac8ddf55f7a938ec6ad9d032e52e6ba4d2ea"
+  },
+  {
+   "id": "pby-784",
+   "title": "קבורת חמור: או מדחי אל דחי: רומן",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וילנה: דפוס רוזנקרנץ ושריפטזעצר"
+   ],
+   "paths": [
+    "p95/m784"
+   ],
+   "words": 55529,
+   "bytes": 497727,
+   "sha256": "bfa697d031045ad2db071a594b597514b8df168ca0b410a57492ae2f6ff1d0ff"
+  },
+  {
+   "id": "pby-8433",
+   "title": "הגמול",
+   "authors": [
+    "Peretz Smolenskin"
+   ],
+   "translators": [],
+   "deaths": [
+    1885
+   ],
+   "editions": [
+    "וארשה: מ. קאצענעלענבאגען"
+   ],
+   "paths": [
+    "p95/m8433"
+   ],
+   "words": 13553,
+   "bytes": 125154,
+   "sha256": "a5c19f6d390bf0b5ed9d23b9e62d497919905226ac9d7f56139cbe7c2be8c0d0"
+  },
+  {
+   "id": "pby-26142",
+   "title": "אהבה תעורר רפאים: ספור מחיי בני ישראל בימים האלה",
+   "authors": [
+    "Peter Davidsohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1909
+   ],
+   "editions": [
+    "למברג: מיכאל וולף"
+   ],
+   "paths": [
+    "p929/m26142"
+   ],
+   "words": 6176,
+   "bytes": 55912,
+   "sha256": "9e6db1aabb28228c60fe22a3758ca52364187bb6432dee68cda7eb4284e98429"
+  },
+  {
+   "id": "pby-32986",
+   "title": "המלאכות אל קאיוס קאליגולה הקיסר השלישי לרומים",
+   "authors": [
+    "Philo of Alexandria"
+   ],
+   "translators": [
+    "Mordecai Aaron Günzburg"
+   ],
+   "deaths": [
+    50,
+    1846
+   ],
+   "editions": [
+    "וילנה: א' דבורץ"
+   ],
+   "paths": [
+    "p445/m32986"
+   ],
+   "words": 18983,
+   "bytes": 176268,
+   "sha256": "4d3918fae43804af72a38c553ffd05174aabae700105b377f4d3d937498b2a11"
+  },
+  {
+   "id": "pby-11015",
+   "title": "עיר דובנא ורבניה",
+   "authors": [
+    "Phinehas Pesis"
+   ],
+   "translators": [],
+   "deaths": [
+    1904
+   ],
+   "editions": [
+    "ירושלים: [חמו\"ל]"
+   ],
+   "paths": [
+    "p453/m11015"
+   ],
+   "words": 12827,
+   "bytes": 108451,
+   "sha256": "7ffd3e09c6c09cd74c3ac101f132b8971f69edbb3a603f47506da8536a4d91c3"
+  },
+  {
+   "id": "rachel-morpurgo",
+   "title": "Shorter writings",
+   "authors": [
+    "Rachel Morpurgo"
+   ],
+   "translators": [],
+   "deaths": [
+    1871
+   ],
+   "editions": [
+    "קראקוב: דפוס יוסף פישר"
+   ],
+   "paths": [
+    "p137/m58906",
+    "p137/m58943"
+   ],
+   "words": 4301,
+   "bytes": 39918,
+   "sha256": "32ac49cd65be5fc3c0ee89e0461eb8b30655a04a13fccd5cf924181bab86f214"
+  },
+  {
+   "id": "pby-24510",
+   "title": "טובת מראה",
+   "authors": [
+    "Raphael Ohana"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ירושלים: משה ליליענטהאל"
+   ],
+   "paths": [
+    "p845/m24510"
+   ],
+   "words": 70565,
+   "bytes": 573453,
+   "sha256": "152ee18ea569cd27e99412956857d6045948e3bc14c79193f871ac71a504daa4"
+  },
+  {
+   "id": "pby-32320",
+   "title": "ספר מראה הילדים",
+   "authors": [
+    "Raphael Ohana"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ירושלים: ח. ר. אוחנה"
+   ],
+   "paths": [
+    "p845/m32320"
+   ],
+   "words": 80374,
+   "bytes": 683158,
+   "sha256": "c67d41f8a568e057694f31b9e2d31109664e17dfb4a5c182ac10ab3559237e84"
+  },
+  {
+   "id": "reuben-asher-braudes",
+   "title": "Shorter writings",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "וינה: אביגדור חיים שטרנברג",
+    "קראקא: יוסף פישר"
+   ],
+   "paths": [
+    "p422/m10532",
+    "p422/m10533",
+    "p422/m13350",
+    "p422/m25785",
+    "p422/m25999",
+    "p422/m49291"
+   ],
+   "words": 17494,
+   "bytes": 161481,
+   "sha256": "cfc41a2b29eb3d23669417a9302ef93ab5b6cfcdbaa9192c8b2bcb45b708a2af"
+  },
+  {
+   "id": "pby-10531",
+   "title": "הרימון",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "דפוס יוסף פישר, קראקוב"
+   ],
+   "paths": [
+    "p422/m10531"
+   ],
+   "words": 16006,
+   "bytes": 148873,
+   "sha256": "24dca54a47fe9f5661f2ad37396c3c8b31090acefbab9859fc87b73daedb4b5d"
+  },
+  {
+   "id": "pby-10534",
+   "title": "אהבה תחולל נפלאות",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "לעמבערג: M. WOLF"
+   ],
+   "paths": [
+    "p422/m10534"
+   ],
+   "words": 11080,
+   "bytes": 100329,
+   "sha256": "2ec05806a8ca2ce71c13f0cbac59087abb4d0fc365b6404f7fdb988ec1155bf8"
+  },
+  {
+   "id": "pby-25755",
+   "title": "מודה ועוזב",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "ורשה: שריפטגיסר"
+   ],
+   "paths": [
+    "p422/m25755"
+   ],
+   "words": 9378,
+   "bytes": 85074,
+   "sha256": "3c0198cb3777a8038c07f592f94c4a5b43f57d81ba23372b233c5b9162152c7e"
+  },
+  {
+   "id": "pby-26000",
+   "title": "מסתרי בית צפניה",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "וינה: אביגדור חיים שטרנברג"
+   ],
+   "paths": [
+    "p422/m26000"
+   ],
+   "words": 9348,
+   "bytes": 83953,
+   "sha256": "227e5a51ffe218dbe84a997198725a3c6f21766269e7ebaf6c9a14590adcac9b"
+  },
+  {
+   "id": "pby-26198",
+   "title": "איש חסיד",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "וינה: אביגדור חיים שטרנברג"
+   ],
+   "paths": [
+    "p422/m26198"
+   ],
+   "words": 6546,
+   "bytes": 61770,
+   "sha256": "155fcd209971b86fe8ffed4e6ced734b00f7d21b0a5ded235046ac3ae30027ea"
+  },
+  {
+   "id": "pby-35436",
+   "title": "שאינו יודע לשאול: סיפור",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "קראקא: יוסף פישר"
+   ],
+   "paths": [
+    "p422/m35436"
+   ],
+   "words": 7505,
+   "bytes": 68091,
+   "sha256": "ce116afb8792e8cd366dc7d80824ff45ebd2c2441dcd8d682f6cb3eead35c5b2"
+  },
+  {
+   "id": "pby-40579",
+   "title": "שירים עתיקים",
+   "authors": [
+    "Reuben Asher Braudes"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "קרקא: יוסף פישר"
+   ],
+   "paths": [
+    "p422/m40579"
+   ],
+   "words": 19649,
+   "bytes": 197520,
+   "sha256": "752279b231ef088da1ba0d5342f37dfcede04c2d3f93d6a9709e8d6c9f25257a"
+  },
+  {
+   "id": "pby-34208",
+   "title": "חיי שלמה מימון כתובים בידי עצמו – חלק ראשון",
+   "authors": [
+    "Salomon Maimon"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1800,
+    1920
+   ],
+   "editions": [
+    "“תושיה”, ורשה"
+   ],
+   "paths": [
+    "p59/m34208"
+   ],
+   "words": 34914,
+   "bytes": 329555,
+   "sha256": "8b287ab0bfcf8372e39540401860b8e327d49c8b041b5d92779a025d0d6a7860"
+  },
+  {
+   "id": "pby-34209",
+   "title": "חיי שלמה מימון כתובים בידי עצמו – חלק שני",
+   "authors": [
+    "Salomon Maimon"
+   ],
+   "translators": [
+    "Israel Chaim Tawiow"
+   ],
+   "deaths": [
+    1800,
+    1920
+   ],
+   "editions": [
+    "“תושיה”, ורשה"
+   ],
+   "paths": [
+    "p59/m34209"
+   ],
+   "words": 35054,
+   "bytes": 333522,
+   "sha256": "e643aa3d8c142a507014ad5a452cab977a0085b33a8bf84c27ae25692e959497"
+  },
+  {
+   "id": "salomon-mandelkern",
+   "title": "Poems",
+   "authors": [
+    "Salomon Mandelkern"
+   ],
+   "translators": [],
+   "deaths": [
+    1902
+   ],
+   "editions": [
+    "Leipzig : Selbstverlag des Verfassers",
+    "ווילנא: בדפוס ר' שמואל יוסף פין, ור' אברהם צבי ראזענקראנץ"
+   ],
+   "paths": [
+    "p720/m20318",
+    "p720/m20319",
+    "p720/m20320",
+    "p720/m20321",
+    "p720/m20322",
+    "p720/m20323",
+    "p720/m20324",
+    "p720/m20325",
+    "p720/m20326",
+    "p720/m20327",
+    "p720/m20328",
+    "p720/m20329",
+    "p720/m20330",
+    "p720/m20331",
+    "p720/m20332",
+    "p720/m20333",
+    "p720/m20334",
+    "p720/m20335",
+    "p720/m20336",
+    "p720/m20337",
+    "p720/m20338",
+    "p720/m20339",
+    "p720/m20340",
+    "p720/m20341",
+    "p720/m20342",
+    "p720/m20343",
+    "p720/m20344",
+    "p720/m20345",
+    "p720/m20346",
+    "p720/m20347",
+    "p720/m20348",
+    "p720/m20349",
+    "p720/m20350",
+    "p720/m20351",
+    "p720/m20352",
+    "p720/m20353",
+    "p720/m20354",
+    "p720/m20355",
+    "p720/m20356",
+    "p720/m20357",
+    "p720/m20358",
+    "p720/m20359",
+    "p720/m20360",
+    "p720/m20361",
+    "p720/m20362",
+    "p720/m20363",
+    "p720/m20364",
+    "p720/m20365",
+    "p720/m20366",
+    "p720/m20367",
+    "p720/m20368",
+    "p720/m20369",
+    "p720/m20370",
+    "p720/m20371",
+    "p720/m20372",
+    "p720/m20373",
+    "p720/m20374",
+    "p720/m20375",
+    "p720/m20376",
+    "p720/m20377",
+    "p720/m20378",
+    "p720/m20379",
+    "p720/m20380",
+    "p720/m20381",
+    "p720/m20382",
+    "p720/m20383",
+    "p720/m20384",
+    "p720/m20385",
+    "p720/m20386",
+    "p720/m20387",
+    "p720/m20388",
+    "p720/m20389",
+    "p720/m20390",
+    "p720/m20391",
+    "p720/m20392",
+    "p720/m20393",
+    "p720/m20394",
+    "p720/m20395",
+    "p720/m20396",
+    "p720/m62217",
+    "p720/m62225",
+    "p720/m62226",
+    "p720/m62227",
+    "p720/m62229",
+    "p720/m62230",
+    "p720/m62232",
+    "p720/m62234",
+    "p720/m62235",
+    "p720/m62236",
+    "p720/m62237",
+    "p720/m62238",
+    "p720/m62239",
+    "p720/m62240",
+    "p720/m62241",
+    "p720/m62242",
+    "p720/m62244",
+    "p720/m62245",
+    "p720/m62246",
+    "p720/m62247",
+    "p720/m62248",
+    "p720/m62249",
+    "p720/m62250",
+    "p720/m62251",
+    "p720/m62252",
+    "p720/m62253",
+    "p720/m62254",
+    "p720/m62255",
+    "p720/m62256",
+    "p720/m62257",
+    "p720/m62258",
+    "p720/m62259",
+    "p720/m62260",
+    "p720/m62261",
+    "p720/m62262",
+    "p720/m62263",
+    "p720/m62264",
+    "p720/m62265",
+    "p720/m62266",
+    "p720/m62267",
+    "p720/m62268",
+    "p720/m62269",
+    "p720/m62270",
+    "p720/m62271",
+    "p720/m62272",
+    "p720/m62273",
+    "p720/m62274",
+    "p720/m62275",
+    "p720/m62276",
+    "p720/m62277",
+    "p720/m62278",
+    "p720/m62279",
+    "p720/m62280",
+    "p720/m62281",
+    "p720/m62282",
+    "p720/m62283",
+    "p720/m62284",
+    "p720/m62285",
+    "p720/m62286",
+    "p720/m62287",
+    "p720/m62288",
+    "p720/m62289",
+    "p720/m62290",
+    "p720/m62291",
+    "p720/m62292",
+    "p720/m62293",
+    "p720/m62294",
+    "p720/m62295",
+    "p720/m62296",
+    "p720/m62297",
+    "p720/m62298",
+    "p720/m62299",
+    "p720/m62300",
+    "p720/m62301",
+    "p720/m62302",
+    "p720/m62303",
+    "p720/m62304",
+    "p720/m62305",
+    "p720/m62306",
+    "p720/m62307",
+    "p720/m62308",
+    "p720/m62309",
+    "p720/m62310",
+    "p720/m62311",
+    "p720/m62312",
+    "p720/m62313",
+    "p720/m62314",
+    "p720/m62315",
+    "p720/m62316",
+    "p720/m62317",
+    "p720/m62318",
+    "p720/m62319",
+    "p720/m62320",
+    "p720/m62321",
+    "p720/m62322",
+    "p720/m62323"
+   ],
+   "words": 10731,
+   "bytes": 171215,
+   "sha256": "710aa9deb89bb2c6b96f3ba1f943555fd0a37b2a9540166cd463e2104a10be72"
+  },
+  {
+   "id": "pby-44823",
+   "title": "אנשי קירואן: מסודרים על סדר א ב",
+   "authors": [
+    "Samuel Abraham Poznański"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ברלין: דפוס צ\"ה איטצקאווסקי"
+   ],
+   "paths": [
+    "p2056/m44823"
+   ],
+   "words": 22009,
+   "bytes": 186826,
+   "sha256": "29ff847ea33e251436d07e77f0884645aaf69477ff648334557ed249c3548842"
+  },
+  {
+   "id": "pby-52182",
+   "title": "ראש דבר לקבוצת מאמרים מאת אברהם גייגר",
+   "authors": [
+    "Samuel Abraham Poznański"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p2056/m52182"
+   ],
+   "words": 444,
+   "bytes": 4429,
+   "sha256": "28a2af4e1b75ed9f0f1699130a76145e8501730916dd5ae364996611465c7a05"
+  },
+  {
+   "id": "samuel-david-luzzatto",
+   "title": "Shorter writings",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "וארשה: הצפירה",
+    "ורשה: הצפירה",
+    "ע“פ מהדורת וורשה",
+    "פאדובה: בבית דפוס לודוויקו קרישיני",
+    "קראקוב: דפוס יוסף פישר"
+   ],
+   "paths": [
+    "p145/m34353",
+    "p145/m34354",
+    "p145/m34355",
+    "p145/m34357",
+    "p145/m34359",
+    "p145/m44425",
+    "p145/m44427",
+    "p145/m57105",
+    "p145/m58942"
+   ],
+   "words": 6257,
+   "bytes": 73182,
+   "sha256": "21ba51b2a0947956ec54e67705b45b106502b3508904d73f04e562a837ca4141"
+  },
+  {
+   "id": "pby-33313",
+   "title": "אגרות XXI עד LXVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m33313"
+   ],
+   "words": 35123,
+   "bytes": 325450,
+   "sha256": "c1b90834ef1b007e5a113bd95df92eb49e3b68fa50bc26b0580628b9131b0d31"
+  },
+  {
+   "id": "pby-34347",
+   "title": "אגרות LXVII עד LXXVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m34347"
+   ],
+   "words": 27330,
+   "bytes": 250814,
+   "sha256": "ff8a8b011076c44831ece9c57e55d0e83c40bee5869da34009d5e6cb16a64f31"
+  },
+  {
+   "id": "pby-34543",
+   "title": "אגרות CCCXXI עד CCCXXVIII",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "קראקוב: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m34543"
+   ],
+   "words": 10231,
+   "bytes": 94456,
+   "sha256": "d592273db362c2ba6cd58c6e14145a2210bfd7daf19bcfa982aad12891f74097"
+  },
+  {
+   "id": "pby-35745",
+   "title": "אגרות CCCII עד CCCXX",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "קראקוב: שאלתיאל אייזיק גרֶאבּער"
+   ],
+   "paths": [
+    "p145/m35745"
+   ],
+   "words": 9955,
+   "bytes": 97284,
+   "sha256": "302baa3463dbdbac283ae73320e1a1f907eee60a6391026a4d8acaec47e0f882"
+  },
+  {
+   "id": "pby-35748",
+   "title": "אגרות LXXXVII עד CI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m35748"
+   ],
+   "words": 10868,
+   "bytes": 99573,
+   "sha256": "99b17ddf89545225728e71d15d4f1c894169d249d2adc9cc2ad908111b37bbb7"
+  },
+  {
+   "id": "pby-36092",
+   "title": "אגרות CXI עד CXXXII",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבער"
+   ],
+   "paths": [
+    "p145/m36092"
+   ],
+   "words": 12460,
+   "bytes": 117992,
+   "sha256": "c9300828856973fa1b0008bbcab9494854cb3fc9384eafc914b54d90fb133b5d"
+  },
+  {
+   "id": "pby-36653",
+   "title": "אגרות LXXVIII עד LXXXVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבער"
+   ],
+   "paths": [
+    "p145/m36653"
+   ],
+   "words": 21127,
+   "bytes": 192529,
+   "sha256": "94a89c9a654c94c607c74bee085cee5d1e34c872e3ef72ecd197db35925434f9"
+  },
+  {
+   "id": "pby-36902",
+   "title": "אגרות CII עד CX",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פאדובה: דפוס פ.סאקיטו"
+   ],
+   "paths": [
+    "p145/m36902"
+   ],
+   "words": 5407,
+   "bytes": 53446,
+   "sha256": "5c7c2517700b97a4ab688becd20cfa9d857377d8481a90488cfafcf548370918"
+  },
+  {
+   "id": "pby-44426",
+   "title": "תהלות מלאכת השיר",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "וארשה: הצפירה"
+   ],
+   "paths": [
+    "p145/m44426"
+   ],
+   "words": 12613,
+   "bytes": 120162,
+   "sha256": "330600577ecfb47fad945972b187dd1f5f5a704a81ab3a30ed97815b2e23054f"
+  },
+  {
+   "id": "pby-52577",
+   "title": "אגרות CXCIX עד CCIV",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m52577"
+   ],
+   "words": 19982,
+   "bytes": 189521,
+   "sha256": "7c5ad9d24ff3c8b8878a3423af6d8e2f425fe837af654f9e4fd47f66178ffa10"
+  },
+  {
+   "id": "pby-54891",
+   "title": "אגרות CCV עד CCXIV",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m54891"
+   ],
+   "words": 21021,
+   "bytes": 205126,
+   "sha256": "5844995a8b9651344cdc496cfed6b1add107225a1b945b18a962af4d15117a55"
+  },
+  {
+   "id": "pby-55042",
+   "title": "אגרות CCXV עד CCXLVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m55042"
+   ],
+   "words": 29176,
+   "bytes": 271488,
+   "sha256": "8c3b990bf7d336fd4a9989785c8d082c9d7e8e31faa0e4630245c43e72fd1b85"
+  },
+  {
+   "id": "pby-57121",
+   "title": "אגרות I עד XI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m57121"
+   ],
+   "words": 11634,
+   "bytes": 106150,
+   "sha256": "62e413c33ca745f60c1bf45ac8715cfd095c457d376ee484c1a3c605e92e0d34"
+  },
+  {
+   "id": "pby-60817",
+   "title": "אגרות CCLXXXIX עד CCCI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m60817"
+   ],
+   "words": 13729,
+   "bytes": 127317,
+   "sha256": "bd173d7b2acac5c4ff761a7d60526fd5a41ae3dff4db33c4cd497cb8c10e78e0"
+  },
+  {
+   "id": "pby-60818",
+   "title": "אגרות CCCXXXIV עד CCCXLVII",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "קראקוב: שאלתיאל אייזיק גרֶאבּער"
+   ],
+   "paths": [
+    "p145/m60818"
+   ],
+   "words": 10369,
+   "bytes": 96047,
+   "sha256": "91467f2d845a29fcb9f796c25148b41bd09f7646b58fe068c5d56c1d722960ca"
+  },
+  {
+   "id": "pby-61552",
+   "title": "אגרות CCCLXIV עד CCCLXXVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "קראקוב: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m61552"
+   ],
+   "words": 9450,
+   "bytes": 85704,
+   "sha256": "0d918a855183962390341b17bc7accfdc85c657d1c934be658ddd4d036972c17"
+  },
+  {
+   "id": "pby-62328",
+   "title": "איגרות XII עד XX",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גרֶאבּער"
+   ],
+   "paths": [
+    "p145/m62328"
+   ],
+   "words": 22303,
+   "bytes": 200880,
+   "sha256": "486392c81e3ceb51d91f5a10ff02574e976e7e3114f256bf852b51e0ef2c656c"
+  },
+  {
+   "id": "pby-62459",
+   "title": "אגרות CDXLVII עד CDLXXVII",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m62459"
+   ],
+   "words": 11605,
+   "bytes": 107808,
+   "sha256": "6a7bfdc3fe592b8b4e55890df64642e2b0f9ddb3d91acf16084886d81476a2b9"
+  },
+  {
+   "id": "pby-62460",
+   "title": "אגרות DXX עד DXLV",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גראבר"
+   ],
+   "paths": [
+    "p145/m62460"
+   ],
+   "words": 10621,
+   "bytes": 99340,
+   "sha256": "f5d1782d5571a778bd54d04afc3e1c86cf62e504a19dc54ceae0f70a8b76f2ec"
+  },
+  {
+   "id": "pby-62756",
+   "title": "אגרות DCXLV\\  עד Nr. DCXLVI",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גרֶאבּער"
+   ],
+   "paths": [
+    "p145/m62756"
+   ],
+   "words": 12761,
+   "bytes": 120143,
+   "sha256": "9b63036919522526c439e30b34d921e72fb659898e1e3571d3f5ec2285499371"
+  },
+  {
+   "id": "pby-63169",
+   "title": "אגרות CXLIX עד CLXXVII",
+   "authors": [
+    "Samuel David Luzzatto"
+   ],
+   "translators": [],
+   "deaths": [
+    1865
+   ],
+   "editions": [
+    "פשמישל: שאלתיאל אייזיק גרֶאבּער"
+   ],
+   "paths": [
+    "p145/m63169"
+   ],
+   "words": 9978,
+   "bytes": 94921,
+   "sha256": "b0ebbcf0b4fe7823ab612415ab65bbcbb940e2c5a28bf7989860eaecf84ae9ed"
+  },
+  {
+   "id": "samuel-joseph-fuenn",
+   "title": "Shorter writings",
+   "authors": [
+    "Samuel Joseph Fuenn"
+   ],
+   "translators": [],
+   "deaths": [
+    1891
+   ],
+   "editions": [
+    "וילנה: דפוס מ' ראם וז' טיפוגראף",
+    "וילנא: דפוס יוסף ראובן ראם"
+   ],
+   "paths": [
+    "p127/m9683",
+    "p127/m45609"
+   ],
+   "words": 5223,
+   "bytes": 49609,
+   "sha256": "a717315522f28b4b5bdd88bbdc2bbcdd9153a4eb0cee15b50f4f799cdaa91410"
+  },
+  {
+   "id": "pby-10483",
+   "title": "קריה נאמנה: קורות עדת ישראל בעיר וילנא",
+   "authors": [
+    "Samuel Joseph Fuenn"
+   ],
+   "translators": [],
+   "deaths": [
+    1891
+   ],
+   "editions": [
+    "וילנה: דפוס ראם"
+   ],
+   "paths": [
+    "p127/m10483"
+   ],
+   "words": 111922,
+   "bytes": 1003737,
+   "sha256": "316c060ee249c8e63d0ec282be0f7bda047916a1dc8763a63712f52cc6d753cc"
+  },
+  {
+   "id": "pby-32427",
+   "title": "שפה לנאמנים",
+   "authors": [
+    "Samuel Joseph Fuenn"
+   ],
+   "translators": [],
+   "deaths": [
+    1891
+   ],
+   "editions": [
+    "ווילנא: דפוס יהודה ליב מ\"ץ"
+   ],
+   "paths": [
+    "p127/m32427"
+   ],
+   "words": 62940,
+   "bytes": 629620,
+   "sha256": "0ca32b25f862acdc4a1b535c4958f5f820cf3838d962d943cebdf2b7f9c01e79"
+  },
+  {
+   "id": "pby-50854",
+   "title": "סופרי ישראל: קבוצת מכתבי גדולי סופרי ישראל מימי הנשיא רב חסדאי בן שפרוט בימי המאה השביעית לאלף החמישי עד ימי הדור הזה",
+   "authors": [
+    "Samuel Joseph Fuenn"
+   ],
+   "translators": [],
+   "deaths": [
+    1891
+   ],
+   "editions": [
+    "ווילנא: דפוס ש’ פין יא\"צ ראזענקראנץ"
+   ],
+   "paths": [
+    "p127/m50854"
+   ],
+   "words": 46522,
+   "bytes": 442825,
+   "sha256": "8e056398d2d7195182dba9b8df011516842c9a30bbcef3f1dd446f4c9fd54e2e"
+  },
+  {
+   "id": "pby-49273",
+   "title": "מטבעות היהודים",
+   "authors": [
+    "Samuel Raffaeli"
+   ],
+   "translators": [],
+   "deaths": [
+    1923
+   ],
+   "editions": [
+    "ירושלם: דפוס צוקערמאן"
+   ],
+   "paths": [
+    "p2074/m49273"
+   ],
+   "words": 34466,
+   "bytes": 341379,
+   "sha256": "ade4d554db98575e5c8404e0af2a67abd80a05c2d70a1f5ff0a3220882b871f3"
+  },
+  {
+   "id": "pby-33051",
+   "title": "תורת האדם: חלק ראשון",
+   "authors": [
+    "Samuel ben Shalom"
+   ],
+   "translators": [],
+   "deaths": [
+    1829
+   ],
+   "editions": [
+    "צפת"
+   ],
+   "paths": [
+    "p1401/m33051"
+   ],
+   "words": 23538,
+   "bytes": 209859,
+   "sha256": "dc69897ffbba96dfa4fd0893c22f231fde0d40adf5654a6980dac3b05a4daa7b"
+  },
+  {
+   "id": "pby-33052",
+   "title": "ספר תורת האדם: חלק שני: ספר כתב יושר",
+   "authors": [
+    "Samuel ben Shalom"
+   ],
+   "translators": [],
+   "deaths": [
+    1829
+   ],
+   "editions": [
+    "צפת"
+   ],
+   "paths": [
+    "p1401/m33052"
+   ],
+   "words": 7088,
+   "bytes": 62907,
+   "sha256": "6af6a52110f77ef18d01fc8ce71837182a313b70583b01b1d07e52dc1a76d164"
+  },
+  {
+   "id": "pby-28955",
+   "title": "מוצאי גולה",
+   "authors": [
+    "Saul Phinehas Rabbinowitz"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "ורשה:הוצאת אחיאסף"
+   ],
+   "paths": [
+    "p1035/m28955"
+   ],
+   "words": 103699,
+   "bytes": 1045868,
+   "sha256": "c27fdda3711c1afaaf02d261fdbab20f6fb3e6775e8a490e6353370bc8a9bf61"
+  },
+  {
+   "id": "pby-56223",
+   "title": "עמל ותרצה: שירת דודים בשלושה חלקים",
+   "authors": [
+    "Schalom Jakob Kohen"
+   ],
+   "translators": [],
+   "deaths": [
+    1845
+   ],
+   "editions": [
+    "אלעקסאנדער גינז"
+   ],
+   "paths": [
+    "p374/m56223"
+   ],
+   "words": 11093,
+   "bytes": 138854,
+   "sha256": "e8487ff2a654509affc9e8650606ead98425ca6d3c6efd1e5e46f8125baaf86b"
+  },
+  {
+   "id": "pby-65208",
+   "title": "ספר מעשים מפוארים",
+   "authors": [
+    "Shelomo Bekhor Hussein"
+   ],
+   "translators": [],
+   "deaths": [
+    1892
+   ],
+   "editions": [
+    "בגדאד : מוציא לאור לא ידוע"
+   ],
+   "paths": [
+    "p1655/m65208"
+   ],
+   "words": 24355,
+   "bytes": 219594,
+   "sha256": "ff7282b5a15a3a1b6cb3293c62d3566e9269e7a6abdf9e26313e8cfde0f02285"
+  },
+  {
+   "id": "pby-1315",
+   "title": "הצלב",
+   "authors": [
+    "Sigbjørn Obstfelder"
+   ],
+   "translators": [
+    "Uri Nissan Gnessin"
+   ],
+   "deaths": [
+    1900,
+    1913
+   ],
+   "editions": [
+    "ורשה: אחיספר"
+   ],
+   "paths": [
+    "p9/m1315"
+   ],
+   "words": 16436,
+   "bytes": 156208,
+   "sha256": "332024b29e662f06fc40f5a14ec8bdf8eec6c72641af09e6b975e0d1849d21af"
+  },
+  {
+   "id": "simon-bacher",
+   "title": "Shorter writings",
+   "authors": [
+    "Simon Bacher"
+   ],
+   "translators": [],
+   "deaths": [
+    1891
+   ],
+   "editions": [
+    "פעשט : שלעזינגער עט וואהלויער",
+    "וויען : יורשי ר\"י קנאפפלמאכע"
+   ],
+   "paths": [
+    "p1648/m58329",
+    "p1648/m58331",
+    "p1648/m58333",
+    "p1648/m58336",
+    "p1648/m58337",
+    "p1648/m58339",
+    "p1648/m58340",
+    "p1648/m58344",
+    "p1648/m58346",
+    "p1648/m58347",
+    "p1648/m58348",
+    "p1648/m58349",
+    "p1648/m58350",
+    "p1648/m58351",
+    "p1648/m58352",
+    "p1648/m58353",
+    "p1648/m58354",
+    "p1648/m58355",
+    "p1648/m58357",
+    "p1648/m58359",
+    "p1648/m58360",
+    "p1648/m58362",
+    "p1648/m58363",
+    "p1648/m58366",
+    "p1648/m58367",
+    "p1648/m58368",
+    "p1648/m58369",
+    "p1648/m58370",
+    "p1648/m58371",
+    "p1648/m58514"
+   ],
+   "words": 9637,
+   "bytes": 120130,
+   "sha256": "190fb3fb54afd46898489e84ff5cb966af5eaa085410ee3a89e6c5e2792c80e9"
+  },
+  {
+   "id": "pby-57673",
+   "title": "שִׁירַת דוֹדִים: הקדמה ל\"פרחי האביב\"",
+   "authors": [
+    "Solomon Ettinger"
+   ],
+   "translators": [],
+   "deaths": [
+    1856
+   ],
+   "editions": [
+    "יוזפוב: דפוס וקס"
+   ],
+   "paths": [
+    "p3472/m57673"
+   ],
+   "words": 67,
+   "bytes": 878,
+   "sha256": "16eae46e573ce213c4384a1fcfcee4d685ae10d24d02e1108598e21a8e84592a"
+  },
+  {
+   "id": "pby-47089",
+   "title": "מליצת ישורון:  כולל למודי המליצה העברית מבוארים במשלים רבים ממליצות ספרי הקודש",
+   "authors": [
+    "Solomon Löwisohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1822
+   ],
+   "editions": [
+    "וינה: אנטון שמיד"
+   ],
+   "paths": [
+    "p1013/m47089"
+   ],
+   "words": 40009,
+   "bytes": 435384,
+   "sha256": "b976806f18ca3522cc173a529cd1e87dfee0fdb36ce431ce2ceb2e2fb3bcf7c7"
+  },
+  {
+   "id": "pby-56074",
+   "title": "בית האוסף: כולל כמה חקירות בדקדוק לשון עבר",
+   "authors": [
+    "Solomon Löwisohn"
+   ],
+   "translators": [],
+   "deaths": [
+    1822
+   ],
+   "editions": [
+    "פראג: דפוס פראנץ זומר"
+   ],
+   "paths": [
+    "p1013/m56074"
+   ],
+   "words": 6113,
+   "bytes": 58160,
+   "sha256": "badfe3858c1b2a51c6b91f474e9c047096526dc536408aec3e26329cdd2f0379"
+  },
+  {
+   "id": "pby-10908",
+   "title": "נגינה וכלי זמר במקרא",
+   "authors": [
+    "Solomon Rubin"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "פאדגוזע : דפוס ש\"ח רייטשער"
+   ],
+   "paths": [
+    "p109/m10908"
+   ],
+   "words": 4041,
+   "bytes": 40537,
+   "sha256": "a9284067a11f55acddc834190fdd58bd2afd0c5114084c5ed0136badad543ec5"
+  },
+  {
+   "id": "pby-31623",
+   "title": "הגיוני שפינוזה: על האלהות התבל ונפש האדם או שיטת הפילוסופיא של שפינוזה",
+   "authors": [
+    "Solomon Rubin"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "קראקוב: אהרן פויסט"
+   ],
+   "paths": [
+    "p109/m31623"
+   ],
+   "words": 8460,
+   "bytes": 79324,
+   "sha256": "89c109363822ab7d9a3b65eac654a151d6e21ed0ee1d270b873eaffc544e7591"
+  },
+  {
+   "id": "pby-40868",
+   "title": "מנחם הבבלי",
+   "authors": [
+    "Solomon Rubin"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "וויען: דפוס של יאזעף האלצווארטה יוניאר"
+   ],
+   "paths": [
+    "p109/m40868"
+   ],
+   "words": 32730,
+   "bytes": 308206,
+   "sha256": "6a8b18d3f85d21bb01db51bd360f96aa7d7f6a23046d5be0f777ab716379007d"
+  },
+  {
+   "id": "pby-53241",
+   "title": "חֵקֶר אֱלוֹהַ עִם  תּוֹרַת הָאָדָם (אתיקה) מבוא",
+   "authors": [
+    "Solomon Rubin"
+   ],
+   "translators": [],
+   "deaths": [
+    1910
+   ],
+   "editions": [
+    "וויען: דפוס געארג בראג"
+   ],
+   "paths": [
+    "p109/m53241"
+   ],
+   "words": 16377,
+   "bytes": 162726,
+   "sha256": "7ef6897732f83915c4a1a1070f4e1b31377ec9ac41cb919627707db7d03f1046"
+  },
+  {
+   "id": "pby-64188",
+   "title": "עמק השדים",
+   "authors": [
+    "Suliman Menaḥem ben Eliyahu Mani"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "ירושלים: הצבי, 5–26 ביוני"
+   ],
+   "paths": [
+    "p2292/m64188"
+   ],
+   "words": 2442,
+   "bytes": 23249,
+   "sha256": "30e9e28a08dffccb7106793290a76c60437bd3d4a2d0c343a00b6c64c735146d"
+  },
+  {
+   "id": "tobias-ben-moses-katz",
+   "title": "Poems",
+   "authors": [
+    "Tobias ben Moses Katz"
+   ],
+   "translators": [],
+   "deaths": [
+    1898
+   ],
+   "editions": [
+    "ורשה: חיים קעלטער"
+   ],
+   "paths": [
+    "p48/m28452",
+    "p48/m28453",
+    "p48/m28454",
+    "p48/m28455",
+    "p48/m28456",
+    "p48/m28458",
+    "p48/m28459"
+   ],
+   "words": 712,
+   "bytes": 10444,
+   "sha256": "27b218ad4be93ac6f7bcb4d3a054b6b1bb1cd8463a6ff56f933e0a46322e3f43"
+  },
+  {
+   "id": "vittorio-castiglioni",
+   "title": "Shorter writings",
+   "authors": [
+    "Vittorio Castiglioni"
+   ],
+   "translators": [],
+   "deaths": [
+    1911
+   ],
+   "editions": [
+    "קראקוב: דפוס יוסף פישר"
+   ],
+   "paths": [
+    "p379/m58922",
+    "p379/m58929"
+   ],
+   "words": 7699,
+   "bytes": 75972,
+   "sha256": "e521f5b626a16163c852aa8b0aabe0b9421c7f68b55a44a14f996bc616796b80"
+  },
+  {
+   "id": "jacob-grimm-wilhelm-grimm",
+   "title": "Shorter writings",
+   "authors": [
+    "Wilhelm Grimm",
+    "Jacob Grimm"
+   ],
+   "translators": [
+    "Israel Teller"
+   ],
+   "deaths": [
+    1859,
+    1863,
+    1921
+   ],
+   "editions": [
+    "יפו: ספריה קטנה לילדים - מדרגה ראשונה י\"ז"
+   ],
+   "paths": [
+    "p1050/m28869",
+    "p1050/m28870"
+   ],
+   "words": 244,
+   "bytes": 3756,
+   "sha256": "82d3b8f0ec21c1af2eeb1efdd620b15899f9e5083efb6312157b3c5d9bad5e07"
+  },
+  {
+   "id": "pby-11350",
+   "title": "כתבי משפחה עבריים",
+   "authors": [
+    "Wilhelm Herzberg"
+   ],
+   "translators": [
+    "Yehiel Mikhal Pines"
+   ],
+   "deaths": [
+    1897,
+    1913
+   ],
+   "editions": [
+    "[ירושלם] : [מוציא לאור לא ידוע]"
+   ],
+   "paths": [
+    "p397/m11350"
+   ],
+   "words": 23133,
+   "bytes": 214317,
+   "sha256": "964f1bcd553ac905ce4a652beaad0e1bba58c50ae1d2810c1af5530996d91608"
+  },
+  {
+   "id": "pby-12942",
+   "title": "איתיאל: הכושי מוינעציא",
+   "authors": [
+    "William Shakespeare"
+   ],
+   "translators": [
+    "Isaac Edward Salkinson"
+   ],
+   "deaths": [
+    1616,
+    1883
+   ],
+   "editions": [
+    "וויען: דפוס שפיטצער עט האלטוצווארטה"
+   ],
+   "paths": [
+    "p107/m12942"
+   ],
+   "words": 22562,
+   "bytes": 337319,
+   "sha256": "73cc6ebcccb4da08d15d9556aaef609a801b23244d31dd7669aa9727f1430376"
+  },
+  {
+   "id": "pby-31508",
+   "title": "מוּסַר סוֹרֵרָה [אילוף הסוררת]",
+   "authors": [
+    "William Shakespeare"
+   ],
+   "translators": [
+    "Ya'akov Hilel Elkind"
+   ],
+   "deaths": [
+    1616,
+    1894
+   ],
+   "editions": [
+    "ברדיטשוב"
+   ],
+   "paths": [
+    "p529/m31508"
+   ],
+   "words": 15491,
+   "bytes": 236227,
+   "sha256": "9b914613ce09a9202dcad03ab8ea24eca24eaae8ac72cd0a09071270d888f20e"
+  },
+  {
+   "id": "pby-5160",
+   "title": "קוֹרְיוֹלָנוּס",
+   "authors": [
+    "William Shakespeare"
+   ],
+   "translators": [
+    "David Frischmann"
+   ],
+   "deaths": [
+    1616,
+    1922
+   ],
+   "editions": [
+    "ורשה: אחיאסף"
+   ],
+   "paths": [
+    "p142/m5160"
+   ],
+   "words": 27817,
+   "bytes": 421660,
+   "sha256": "8e44896221ee9846152423c8406ec622b11f7c7e7a5a3280ce4f3ce46b2d3dad"
+  },
+  {
+   "id": "yehiel-mikhal-pines",
+   "title": "Shorter writings",
+   "authors": [
+    "Yehiel Mikhal Pines"
+   ],
+   "translators": [],
+   "deaths": [
+    1913
+   ],
+   "editions": [
+    "ווארשא: דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p397/m9673",
+    "p397/m9674",
+    "p397/m9675"
+   ],
+   "words": 1935,
+   "bytes": 18137,
+   "sha256": "ec6d615ecf7017c33e2640e9a31eeb00176b5426c1fc595de1c3f5632ad6a582"
+  },
+  {
+   "id": "yehoshua-mezah",
+   "title": "Shorter writings",
+   "authors": [
+    "Yehoshua Mezah"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "וארשה: דפוס בוימריטר",
+    "וילנה: דפוס ציונזון",
+    "וארשה: [חמו\"ל]"
+   ],
+   "paths": [
+    "p1935/m38135",
+    "p1935/m47854",
+    "p1935/m47855",
+    "p1935/m47856",
+    "p1935/m47857",
+    "p1935/m52616"
+   ],
+   "words": 15347,
+   "bytes": 142896,
+   "sha256": "7c35e306b7b581be1d8c3a963db7f489cd0ccb1527cc486d76bd3144bb16e747"
+  },
+  {
+   "id": "pby-45896",
+   "title": "במלון ביער או אותיות מחכימות",
+   "authors": [
+    "Yehoshua Mezah"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "ברדיטשב: חיים יעקב שעפטיל"
+   ],
+   "paths": [
+    "p1935/m45896"
+   ],
+   "words": 5030,
+   "bytes": 44652,
+   "sha256": "d48a22eb33a690abd482051c33f55490a34d060cbbc344cf6e705e4eb04b0154"
+  },
+  {
+   "id": "pby-52627",
+   "title": "במת ישחק, או: משא גיא חזיון",
+   "authors": [
+    "Yehoshua Mezah"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "ווארשא: דפוס א. בוימריטר ונ. גאנשאר"
+   ],
+   "paths": [
+    "p1935/m52627"
+   ],
+   "words": 10919,
+   "bytes": 104001,
+   "sha256": "aaa8d60c032a99de543a6fcf72c7498bd888bb9c939524be153ccf8a2d0d6116"
+  },
+  {
+   "id": "pby-52900",
+   "title": "האמונה וההשכלה או שלשה מאמרי בקרת בדרך ספור משני רעים אהובים מאמין ומשכיל",
+   "authors": [
+    "Yehoshua Mezah"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "וילנה: דפוס ש\"י פין, א\"צ ראזענקראנץ, מ\"מ שריפטזעטצער"
+   ],
+   "paths": [
+    "p1935/m52900"
+   ],
+   "words": 15257,
+   "bytes": 139898,
+   "sha256": "e88ad95205efc7f391c7892beeb249ab49db8e496f7c94af95ed437ab3458319"
+  },
+  {
+   "id": "pby-53495",
+   "title": "מכתבים משר של ים",
+   "authors": [
+    "Yehoshua Mezah"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "ווארשא: דפוס אפרים בוימריטטער ונפתלי גאנשאר"
+   ],
+   "paths": [
+    "p1935/m53495"
+   ],
+   "words": 60493,
+   "bytes": 567470,
+   "sha256": "f5d6ff529d31affdf4941e5fb61a524f49fc867e94879eef90f49c78303e648c"
+  },
+  {
+   "id": "pby-1973",
+   "title": "עברית וז'רגון",
+   "authors": [
+    "Yehuda L. Katzenelson"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "קראקא: עבריה"
+   ],
+   "paths": [
+    "p132/m1973"
+   ],
+   "words": 3389,
+   "bytes": 32719,
+   "sha256": "1775bbc99fb7323e600053d432ed741cbb584b4b9422b5212e85c12effb6cbf7"
+  },
+  {
+   "id": "pby-53407",
+   "title": "מערפלי ימי־קדם: ציור היסטורי",
+   "authors": [
+    "Yehuda L. Katzenelson"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "[אודסה]: [אחיאסף]"
+   ],
+   "paths": [
+    "p132/m53407"
+   ],
+   "words": 5010,
+   "bytes": 49814,
+   "sha256": "ef003007c8d214e264a5eab0c09f66da8618b3d0412accc32cf194171052350e"
+  },
+  {
+   "id": "pby-55912",
+   "title": "תולדות פושקין",
+   "authors": [
+    "Yehuda L. Katzenelson"
+   ],
+   "translators": [],
+   "deaths": [
+    1917
+   ],
+   "editions": [
+    "בתוך: שירי פושקין בתרגום דוד פרישמן; סנט פטרבורג: הוצאת ועד החברה \"מפיצי השכלה בין היהודים ברוסיא\""
+   ],
+   "paths": [
+    "p132/m55912"
+   ],
+   "words": 7485,
+   "bytes": 73741,
+   "sha256": "2a564a25f86e879eba88240947a8adf6caf9691c6b5ba76b37020ecc31d80b2a"
+  },
+  {
+   "id": "yehudah-leib-levin",
+   "title": "Poems",
+   "authors": [
+    "Yehudah Leib Levin"
+   ],
+   "translators": [],
+   "deaths": [
+    1925
+   ],
+   "editions": [
+    "ורשה: תושיה"
+   ],
+   "paths": [
+    "p1178/m51523",
+    "p1178/m51524",
+    "p1178/m51525"
+   ],
+   "words": 341,
+   "bytes": 5736,
+   "sha256": "9dfbc427a62cd83a9cd20b133dc95fd1fd320d568e2827984f7e0147b0917cc2"
+  },
+  {
+   "id": "pby-33427",
+   "title": "זכרון בספר: רשומים מתולדותי וקורותי",
+   "authors": [
+    "Yehudah Leib Levin"
+   ],
+   "translators": [],
+   "deaths": [
+    1925
+   ],
+   "editions": [
+    "ז'יטומיר: ועד היובל של יהל\"ל"
+   ],
+   "paths": [
+    "p1178/m33427"
+   ],
+   "words": 15888,
+   "bytes": 153891,
+   "sha256": "918184154794be18ef6bbaf5f1133404fe9f834018ad9afd1f53d1fdce6946f3"
+  },
+  {
+   "id": "pby-17262",
+   "title": "הגורל והירושה: ספור מחיי היהודים והנוצרים בכפרים ובערים הקטנות ברוסיא המערבית",
+   "authors": [
+    "Yisrael Weissbrem"
+   ],
+   "translators": [],
+   "deaths": [
+    1919
+   ],
+   "editions": [
+    "האחים שולדבערג"
+   ],
+   "paths": [
+    "p623/m17262"
+   ],
+   "words": 20026,
+   "bytes": 184520,
+   "sha256": "5a31b55dfa29e2b4dc271a66b265d879e60455bb3728016677dac6ea8ace85d8"
+  },
+  {
+   "id": "pby-36609",
+   "title": "קונטרס - נְקַם ברית",
+   "authors": [
+    "Yitzchak Taubes"
+   ],
+   "translators": [],
+   "deaths": [
+    1920
+   ],
+   "editions": [
+    "בוקרסט: א. טויבש"
+   ],
+   "paths": [
+    "p1849/m36609"
+   ],
+   "words": 3211,
+   "bytes": 28227,
+   "sha256": "e66771d3d09f2ec3c266753e9a440853633e1bb293871ca76911f036019a4a51"
+  },
+  {
+   "id": "yosef-haim-brenner",
+   "title": "Shorter writings",
+   "authors": [
+    "Yosef Haim Brenner"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "י“א במר-חשון התרס”ו, הוצ. ברנר, לונדון",
+    "ורשה: בדפוס שולדברג ושותפ"
+   ],
+   "paths": [
+    "p66/m372",
+    "p66/m17355"
+   ],
+   "words": 9381,
+   "bytes": 94810,
+   "sha256": "1fb16705576babccd2753b4ea84c04451f6bf9563f472fe6b9797249c1649ae2"
+  },
+  {
+   "id": "pby-17296",
+   "title": "הַ\"יְרוּשַׁלְמִי\".",
+   "authors": [
+    "Yosef Haim Brenner"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "[אחיאסף] מתוך: \"השלח\", י\"ג"
+   ],
+   "paths": [
+    "p66/m17296"
+   ],
+   "words": 5828,
+   "bytes": 56502,
+   "sha256": "072c22451dc17bb9bb29bd9b09711234f99d43848fa42de7b8a116f3d051416c"
+  },
+  {
+   "id": "pby-743",
+   "title": "האדם והטבע",
+   "authors": [
+    "Yosef Haim Brenner"
+   ],
+   "translators": [],
+   "deaths": [
+    1921
+   ],
+   "editions": [
+    "יפו: הוצאת לעם, התר\"ע."
+   ],
+   "paths": [
+    "p66/m743"
+   ],
+   "words": 5246,
+   "bytes": 53117,
+   "sha256": "c1e31bc92f8bd7c62cf1011c0591443debcdf1e9e1f2eda0d717eb62f08f6824"
+  },
+  {
+   "id": "ze-ev-yavetz",
+   "title": "Shorter writings",
+   "authors": [
+    "Ze'ev Yavetz"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "ווארשא: דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p166/m9678",
+    "p166/m9679",
+    "p166/m9680",
+    "p166/m9681"
+   ],
+   "words": 9331,
+   "bytes": 87795,
+   "sha256": "05fcfcaa9ea3b25c0c8f049f2f796eaeb249a1dd6704c77db5ff13922cb00ee0"
+  },
+  {
+   "id": "pby-11125",
+   "title": "חרבות לאתים: תמונה מחיי אכרים באה\"ק",
+   "authors": [
+    "Ze'ev Yavetz"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "ווארשא: דפוס האחים שולדבערג"
+   ],
+   "paths": [
+    "p166/m11125"
+   ],
+   "words": 8573,
+   "bytes": 79974,
+   "sha256": "592e57d8a4f5e260dec488d858ba1d952406a371e0d5daf439cb2837840216e1"
+  },
+  {
+   "id": "pby-22995",
+   "title": "להשיב דבר",
+   "authors": [
+    "Ze'ev Yavetz"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "האסם, מאסף לספרות ולמדע, סנקט פטרבורג"
+   ],
+   "paths": [
+    "p166/m22995"
+   ],
+   "words": 9299,
+   "bytes": 86052,
+   "sha256": "0467ffc3cf88de92c129def53ebf83429831464ec599eb4fe1adb55a1dd78501"
+  },
+  {
+   "id": "pby-28050",
+   "title": "טל ילדות: ללמד בני יהודה ראשית דעת",
+   "authors": [
+    "Ze'ev Yavetz"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "ירושלים: בדפוס ר\"ש הלוי צוקערמאן ושותפו"
+   ],
+   "paths": [
+    "p166/m28050"
+   ],
+   "words": 9702,
+   "bytes": 136861,
+   "sha256": "f72b51b67b644f788dd8d78d1a68b396bffa8061ae70fabcb5627cf9afe94950"
+  },
+  {
+   "id": "pby-50385",
+   "title": "שיחות מני קדם: עם מאמר הגיוני על סגלת המליצה הספורית בהגדות חז\"ל בשם המקרא והאגדה",
+   "authors": [
+    "Ze'ev Yavetz"
+   ],
+   "translators": [],
+   "deaths": [
+    1924
+   ],
+   "editions": [
+    "לונדון: הספר"
+   ],
+   "paths": [
+    "p166/m50385"
+   ],
+   "words": 43101,
+   "bytes": 604418,
+   "sha256": "1ff10f6b00b992d7dbf152aa00058da8400e5d6091e6363bdd747b04dffe0223"
+  },
+  {
+   "id": "pby-38370",
+   "title": "צדק ועטרה",
+   "authors": [
+    "Ṭoviyah Hakohen"
+   ],
+   "translators": [],
+   "deaths": [
+    1898
+   ],
+   "editions": [
+    "בתוך ספר עלית טוביה; ורשה: דפוס חיים קעלטער"
+   ],
+   "paths": [
+    "p1730/m38370"
+   ],
+   "words": 8329,
+   "bytes": 79090,
+   "sha256": "90212045a1deaeda3d014c7bb027d11a26ebbd500007cca7c778947142c5a949"
+  }
+ ]
+}

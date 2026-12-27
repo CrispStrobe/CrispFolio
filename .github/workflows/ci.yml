@@ -1,15 +1,17 @@
 name: CI
 
+# Runners are shared by all repositories of the account and often have to be waited for, for hours on
+# some days. A merge has been checked as a pull request, so main is checked once a day only.
 on:
-  push:
-    branches: [main]
-    # Runners are shared by all repositories of the account and often have to be waited for. Pull
-    # requests are always checked: without a run, their required checks would never be there.
-    paths-ignore: ['docs/**', '*.md']
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  # Pull requests are always checked: without a run, their required checks would never be there. A
+  # draft waits until it is ready.
   pull_request:
-    # `closed` starts a run that needs no runner. It takes the place of the one that still waits or
-    # works, which checks a pull request that nobody waits for any more.
-    types: [opened, synchronize, reopened, closed]
+    # `closed` and `converted_to_draft` start a run that needs no runner. It takes the place of the
+    # one that still waits or works, which checks what nobody waits for any more.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, closed]
 
 permissions:
   contents: read
@@ -19,10 +21,8 @@ permissions:
 concurrency:
   # The number, because the ref of a closed pull request can be that of its base.
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  # Only the newest revision of each PR or main needs this verification. On main, though, the first
-  # run keeps its place in the queue and goes on to its end, and only the newest waits behind it.
-  # Otherwise, on a day with a merge every few minutes, none would ever be complete.
-  # Publication workflows have separate concurrency groups.
+  # Only the newest revision of a pull request needs this verification. Publication workflows have
+  # separate concurrency groups.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -35,7 +35,7 @@ env:
 jobs:
   packages:
     name: Packages
-    if: github.event.action != 'closed'
+    if: github.event.action != 'closed' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -120,11 +120,11 @@ jobs:
         run: FOLIO_STORE_BUILD=true tool/build_web.sh
       # The name says it all, see tool/ci_checked.py; the file only has to be there.
       - name: Remember what was checked
-        if: ${{ success() && github.event_name == 'pull_request' && steps.web.outputs.docs != 'only' }}
+        if: ${{ success() && steps.earlier.outputs.tests != 'done' && steps.web.outputs.docs != 'only' }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: checked-${{ steps.earlier.outputs.tree }}-${{ steps.web.outputs.builds }}
+          name: checked-${{ steps.earlier.outputs.tree }}-${{ steps.web.outputs.builds || 'both' }}
           path: tool/ci_checked.py
           retention-days: 7
           overwrite: true
