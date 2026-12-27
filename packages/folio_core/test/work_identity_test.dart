@@ -188,6 +188,18 @@ void main() {
       'Bible',
     );
     expect(authorGroupOf(_info('quran-ar', 'Al-Quran', language: 'ar')), "Qur'an");
+    // A book about the Qur'an is not the Qur'an.
+    expect(
+      authorGroupOf(
+        _info(
+          'quran-studies.itqan',
+          'al-Itqān fī ʿulūm al-Qurʾān',
+          author: 'al-Suyūṭī',
+          language: 'ar',
+        ),
+      ),
+      'al-Suyūṭī',
+    );
     expect(authorGroupOf(_info('p1', 'Symposium', author: 'Platon')), 'Plato');
     expect(authorGroupOf(_info('p2', 'Symposium', author: 'Plato')), 'Plato');
     expect(authorGroupOf(_info('a1', 'Confessiones', author: 'Aurelius Augustinus')), 'Augustine');

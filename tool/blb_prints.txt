@@ -1,0 +1,218 @@
+# Who wrote the early prints of the Badische Landesbibliothek Karlsruhe (most from Reichenau), and what they are:
+# number, language, author, work, divided by tabs. The records of the library have a title at most for many of them,
+# no language, or a name such as `Petrus <Paris, Bischof>`. Read from the first pages of each. `(attributed)` and
+# `Pseudo-` where the print or the catalogue names somebody who did not write it; Anonymous where nobody is named.
+7621173	la	Bonaventure	Commentaria in quatuor libros Sententiarum (book I)
+7868867	la	Jacobus de Paradiso	Tractatus de apparitionibus animarum
+7868868	la	Anonymous	Alphabetum divini amoris
+7868870	la	Albertus Magnus (attributed)	Mariale
+7869512	la	Gregory the Great	Homiliae in Ezechielem
+7589915	la	Pseudo-Thomas Aquinas	De arte et vero modo praedicandi
+7645854	la	Gregory the Great	Expositio super Cantica canticorum
+7397612	la	Pseudo-Bonaventure	Meditationes vitae Christi
+7397614	la	Matthaeus de Cracovia	Dialogus rationis et conscientiae de frequenti usu Communionis
+7397621	la	Martin of Braga	De quattuor virtutibus cardinalibus
+7568737	la	John Duns Scotus	Scriptum super Sententias (book I)
+7568738	la	John Duns Scotus	Quaestiones quodlibetales
+7648133	la	John Duns Scotus	Scriptum super Sententias (book III)
+7701252	la	Peter Lombard	Sententiae
+7475790	la	Pseudo-Boethius	De disciplina scholarium
+7473651	la	Henricus de Gorichem	Tractatus consultatorii
+7474051	la	Anonymous	Auctoritates Aristotelis
+7621178	la	Antonius de Bitonto	Sermones dominicales per totum annum
+7621174	la	Johannes Melber	Vocabularius praedicantium
+7621179	la	Roberto Caracciolo	Sermones quadragesimales de peccatis
+7743787	la	Guilelmus Durantis	Rationale divinorum officiorum
+6877008	la	Guido de Monte Rochen	Manipulus curatorum
+6877009	la	Anonymous	Summa poenitentiae
+6877010	la	Pseudo-Aristotle	Chiromantia
+6878164	la	Ulrich Molitor	De lamiis et phitonicis mulieribus
+7589074	la	Paschasius Radbertus	In Lamentationes Ieremiae
+7589075	la	Anonymous	Margarita decretalium
+7589076	la	Johannes Foeniseca	Foedus christianum
+7589077	la	Anonymous	De genealogia beatissimae virginis Barbarae
+7589078	la	Jakob Wimpfeling	De vita et miraculis Joannis Gerson
+7589079	la	Various authors	Vita M. Catonis, De vitis Caesarum, De nomine imperatorio, Epithoma rerum Germanicarum
+7789012	la	Martin of Braga	De quattuor virtutibus cardinalibus
+7789052	la	Jean Gerson	Appellatio peccatoris ad divinam misericordiam
+7789068	la	Pseudo-Aristotle	Problemata determinantia multas quaestiones de variis corporum humanorum dispositionibus
+7872542	la	Donatus	Ars Minor
+7872543	la	Anonymous	Legenda S. Catharinae Alexandrinae
+7789171	la	Galvanus de Bononia	Differentiae legum et canonum
+7786343	la	Anonymous	Passio S. Meginradi
+7786375	la	Piccolomini	Proverbia et De divinis et humanis
+7786391	la	Anonymous	Epistola de miseria curatorum
+7786415	la	Johannes Trithemius	Institutio vitae sacerdotalis
+7475962	la	Giovanni Tortelli	De orthographia dictionum e Graecis tractarum
+7475002	la	Johannes Reuchlin	Vocabularius breviloquus
+7475014	la	Johannes Balbus	Catholicon
+7868866	la	Anonymous	Tractatus de contractibus et vitalitiis
+7868869	la	Augustine	Manuale [Incertus]
+7869513	la	Anonymous	Tractatus de martyrio sanctorum
+7589087	la	Antoninus of Florence	Confessionale "Defecerunt"
+7589088	la	Anonymous	Tractatulus compendiosus per modum dialogi timidis ac devotis viris editus
+7589089	la	Jean Gerson	De pollutione nocturna
+7589091	la	Pope Paul II	Bullae tres
+7589910	la	Antoninus of Florence	Confessionale "Defecerunt"
+7589911	la	Guido de Monte Rochen	Manipulus curatorum
+7589912	la	Jacobus de Paradiso	De valore et utilitate missarum pro defunctis celebratarum
+7589913	la	Anonymous	Stella clericorum
+7589914	la	Anonymous	Manuale parochialium sacerdotum
+7349336	la	Leo of Naples	Historia de preliis Alexandri Magni
+7471767	de	Anonymous	Epistolae et Evangelia
+7481498	mul	Anonymous	Psalterium cum apparatu vulgari
+7621166	la	Dares Phrygius	De excidio Troiae historia
+7621168	la	Pseudo-Bernard of Clairvaux	Sermo de humana miseria
+7621169	la	Anonymous	Geistliche Texte (Dg 46)
+7621170	la	John of Wales	De sex aetatibus hominis
+7621171	la	John of Damascus	Barlaam et Josaphat
+7645855	la	Gregory the Great	Homiliae in Ezechielem
+7645856	la	Gregory the Great	Regula pastoralis
+7645857	la	Gregory the Great	Dialogi
+7743777	la	Cassiodorus	Historia Ecclesiastica Vocata Tripartita
+7558900	la	Nicolaus de Blony	Tractatus sacerdotalis de sacramentis deque divinis officiis
+7552155	la	Gabriel Biel	Epitoma expositionis sacri canonis missae
+7552293	la	Adam of Aldersbach (attributed)	Summula de Summa Raymundi
+7559160	la	Johannes de Lapide	Resolutorium dubiorum circa celebrationem missarum occurrentium
+7397609	la	Anonymous	De vita et origine Pilati
+7397610	la	Johannes Trithemius	Institutio vitae sacerdotalis
+7397611	la	Anonymous	Evangelium Nicodemi
+7397613	la	Johannes de Lapide	Resolutorium dubiorum circa celebrationem missarum occurrentium
+7397615	la	Anonymous	De fraternitatibus
+7397616	la	Konrad Summenhart	Tractatus exhortatorius ad attendendum super decem defectibus virorum monasticorum
+7397617	la	Anonymous	Oratio querulosa contra invasores sacerdotum
+7397618	de	Anonymous	Chronik von der Stiftung des Gotteshauses Unserer Lieben Frau zu Einsiedeln
+7397619	de	Anonymous	Von Sankt Meinrad
+7397620	la	Baptista Mantuanus	De patientia
+7607605	la	Anonymous	Venustissima materia passionis Christi
+7645860	la	Anonymous	Acta et decreta Concilii Constantiensis
+7645861	la	Anonymous	Decreta Concilii Basiliensis
+7475770	la	Jakob Wimpfeling	Epistola excusatoria ad Suevos
+7473831	la	Martin Plantsch	Opusculum de sagis maleficis
+7473937	la	Various authors	Auctores octo cum glossa
+7474159	la	Amerigo Vespucci	Mundus novus (De ora antarctica)
+7474179	de	Amerigo Vespucci	Mundus novus (Von der neu gefundenen Region)
+7475930	la	Petrus Ludovicus Maldura	Vita S. Rochi
+7621175	la	Anonymous	Composita verborum
+7621176	la	Wenceslaus Brack	Vocabularius rerum
+7786123	la	Walter of Châtillon	Alexandreis
+7475013	la	Johannes Reuchlin	Vocabularius breviloquus
+7476362	la	Nestor Dionysius of Novara	Vocabularius
+7868865	la	Juan de Torquemada	De efficacia aquae benedictae
+7589090	la	Henricus de Gorichem	De superstitiosis quibusdam casibus
+7621165	la	John Chrysostom	Sermo super psalmum quinquagesimum
+7621167	la	Pseudo-Bernard of Clairvaux	Speculum de honestate vitae
+7559114	la	Anonymous	Directorium missae
+7481499	la	Johannes Nivicellensis	Concordantiae Bibliae et Canonum
+7481500	la	Martin of Opava	Margarita decreti
+7645868	la	Peter Lombard	Collectanea in epistolas Pauli
+7568714	la	Jacobus de Voragine	Legenda aurea
+7670927	la	Astesanus of Asti	Summa de casibus conscientiae
+7670840	la	Henry of Langenstein	Expositio super orationem dominicam
+7670841	la	Thomas Aquinas	De articulis fidei et ecclesiae sacramentis
+7670842	la	Ludolph of Saxony	Expositio in Psalterium (abridged)
+7670843	la	Domenico Bollani	De conceptione Beatae Virginis Mariae
+7670844	la	Alberto Trotti	De horis canonicis
+7670845	la	Anonymous	De communione et conversatione Iudaeorum et Christianorum
+7670846	la	Bonjohannes of Messina	Speculum sapientiae
+7670847	la	Hieronymus de Vallibus	Iesuida
+7670848	la	Proba	Cento
+7621187	la	Jacobus de Teramo	Consolatio peccatorum, seu Processus Belial
+7592869	la	Astesanus of Asti	Summa de casibus conscientiae (part 1)
+7592870	la	Astesanus of Asti	Summa de casibus conscientiae (part 2)
+7571923	la	John of Wales	Communiloquium
+7670928	la	Johannes Nider	Praeceptorium divinae legis
+7571924	la	William Peraldus	Summa de vitiis
+7645711	la	Guilelmus Durantis	Rationale divinorum officiorum
+7490757	la	Angel de Clavasio	Summa Angelica
+7589918	la	Hugh Ripelin of Strasbourg	Compendium theologicae veritatis
+7589919	la	Heinrich Kramer	Malleus maleficarum
+7489866	la	Jean Gerson	Opera (part 1)
+7489868	la	Jean Gerson	Opera (part 3)
+7489869	la	Jean Gerson	Opera (index)
+7481495	de	Anonymous	Biblia germanica (part 2, Augsburg)
+7483636	de	Anonymous	Biblia germanica (part 2, Augsburg)
+7544203	de	Anonymous	Biblia germanica
+7538692	la	Nicholas of Lyra	Biblia latina cum Postilla litterali (part 1)
+7538695	la	Nicholas of Lyra	Biblia latina cum Postilla litterali (part 2)
+7538696	la	Nicholas of Lyra	Biblia latina cum Postilla litterali (part 3)
+7589927	la	Anonymous	Decisiones Rotae Romanae
+7645867	la	Anonymous	Biblia latina
+7568715	la	Albert of Padua	Expositio evangeliorum dominicalium
+7621180	la	William of Auvergne	Rhetorica divina
+7621181	la	Ephrem the Syrian	Sermones
+7621183	la	Johannes Herolt	Sermones super epistolas dominicales
+7621184	la	Johannes de Verdena	Sermones "Dormi secure" de tempore
+7621186	la	Hugo de Prato Florido	Sermones dominicales super evangelia et epistolas
+7568725	la	Peter of Palude (attributed)	Sermones thesauri novi de sanctis
+7568726	la	Peter of Palude (attributed)	Sermones thesauri novi de tempore
+7568727	la	Peter of Palude (attributed)	Sermones thesauri novi de tempore
+7645862	la	Peter of Palude (attributed)	Sermones thesauri novi de sanctis
+7645863	la	Vincent Ferrer	Sermones de tempore et de sanctis
+7483633	la	Pseudo-Jerome	De essentia divinitatis
+7645852	la	Augustine	De civitate dei
+7645853	la	Augustine	De Trinitate
+7539784	la	Augustine	Epistulae
+7568731	la	Augustine	Sermones
+7568702	la	John Cassian	De coenobiorum institutis
+7645858	la	Rufinus of Aquileia	Historia ecclesiastica
+7645859	la	Nicolaus de Hanapis	Auctoritates utriusque Testamenti
+7483635	la	Alexander of Hales	Summa universae theologiae (part 3)
+7539785	la	Peter Lombard	Sententiae
+7539786	la	Bonaventure	Commentaria in quatuor libros Sententiarum (book II)
+7556843	la	Thomas Aquinas	Scriptum (book IV)
+7603618	la	Thomas Aquinas	Catena aurea
+7555046	la	Thomas Aquinas	Summa Theologiae, Prima Secundae
+7555047	la	Thomas Aquinas	Summa Theologiae, Secunda Secundae
+7555048	la	Juan de Torquemada	De efficacia aquae benedictae
+7555049	la	Heinrich Kramer	Malleus maleficarum
+7555050	la	Felix Hemmerli	Variae oblectationis opuscula et tractatus
+7568701	la	Hugh of Saint-Victor	De sacramentis (book II)
+7674065	la	Giovanni Bertachini	Repertorium iuris utriusque (part 1)
+7674066	la	Giovanni Bertachini	Repertorium iuris utriusque (part 2)
+7674067	la	Giovanni Bertachini	Repertorium iuris utriusque (part 3)
+7705627	la	Justinian	Institutiones
+7705628	la	Anonymous	Vocabularius iuris utriusque
+7698713	la	Bartolus of Saxoferrato	Lectura super prima parte Infortiati
+7701253	la	Bartolus of Saxoferrato	Lectura super secunda parte Infortiati
+7701254	la	Bartolus of Saxoferrato	Lectura super prima parte Digesti novi
+7701255	la	Bartolus of Saxoferrato	Lectura super secunda parte Digesti novi
+7719596	la	Gratian	Decretum
+7719597	la	Boniface VIII	Liber Sextus Decretalium
+7719598	la	Boniface VIII	Liber Sextus Decretalium
+7857216	la	Bonaventure	Commentaria in quatuor libros Sententiarum (book I)
+7857217	la	Bonaventure	Commentaria in quatuor libros Sententiarum (book II)
+7857218	la	Johannes Beckenhaub	Index alphabeticus in scripta divi Bonaventurae super Sententiarum libros
+7857219	la	Johannes Andreae	Lectura super arboribus consanguinitatis et affinitatis
+7743783	la	Clement V	Constitutiones Clementinae
+7743761	la	Giovanni Antonio Sangiorgi	Lectura super quarto libro Decretalium
+7743762	la	Dinus de Mugello	De regulis iuris
+7743763	la	Johannes Andreae	Mercuriales
+7743790	la	Gregory IX	Decretals
+7749100	la	Gregory IX	Decretals
+7717788	la	Gregory IX	Decretals
+7785759	la	Johannes Engel	Astrolabium planum
+7752386	la	Clement V	Constitutiones Clementinae
+7861380	la	Werner Rolevinck	Fasciculus temporum
+7861381	la	Werner Rolevinck	Fasciculus temporum
+7705629	la	Werner Rolevinck	Fasciculus temporum
+7705630	la	Anonymous	Expositio officii missae sacrique canonis
+7707991	la	Werner Rolevinck	Fasciculus temporum
+7491804	la	Jakob Pflaum	Kalendarium 1477–1552
+7491805	la	Wenceslaus Brack	Vocabularius rerum
+7670931	de	Werner Rolevinck	Fasciculus temporum
+7707992	de	Aesop	Vita et Fabulae
+7776851	la	Antonius Andreas	Quaestiones super duodecim libros Metaphysicae
+7707993	la	Geraldus Odonis	Expositio in Aristotelis Ethicam
+7790127	la	Lambertus de Monte	Copulata super tres libros De anima
+7752389	la	Cicero	On Oratory
+7752390	la	Terence	Comoediae cum commento Donati
+7752391	la	Boethius	De consolatione philosophiae
+7752387	la	Priscian	Opera
+7758696	la	Valerius Maximus	Facta et Dicta Memorabilia
+7783706	la	Bartholomaeus Anglicus	De proprietatibus rerum
+7719599	la	Baptista Mantuanus	Parthenice
+7719600	la	Baptista Mantuanus	Opus calamitatum
+7719601	la	Prester John	De ritu et moribus Indorum
+7491806	la	Petrarch	De remediis utriusque fortunae
+7788726	de	Anonymous	Formulare und deutsch Rhetorica
