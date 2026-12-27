@@ -17,7 +17,8 @@ Checked in December 2026 against the publishers' own statements.
 | `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, in `cstr/crispfolio-sources`. The marks on single words are not taken over |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
-| `openiti-*` | [11 Arabic reading editions](OPENITI_READINGS.md) | CC BY-NC-SA 4.0 | Tier B, direct downloads in non-store builds |
+| `transmission-*` | [Sefaria archive](TRANSMISSION.md) | Five public domain, one CC BY 3.0, one CC BY-SA 3.0 | Seven mirrored editions in Hebrew, Judaeo-Arabic and Arabic. Share-alike edition in Tier B only. |
+| `openiti-*` | [20 Arabic reading editions](OPENITI_READINGS.md) | CC BY-NC-SA 4.0 | Tier B, direct downloads in non-store builds |
 | `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur. Also in French, Spanish and Portuguese: `ubs-greek-fr` and so on |
 | `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
@@ -92,7 +93,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
-| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/2e6d641fd030eb4ae9c2b1310571420bce3fb36f) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
+| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364) | 37 works | 31 CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
 | `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
 | `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 | `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
@@ -401,9 +402,9 @@ Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon.
 Eliezer* and *Sifrei Devarim*. Sefaria credits Louis Finkelstein’s edition and Dan Beeri’s 2026
 punctuation for *Sifrei Devarim*. The pointing may contain errors.
 
-All 21 downloads are pinned to the same mirror revision and verified against the Sefaria export digests.
-The eight CC0 Bible commentaries include Radak and Ramban on Genesis, Kli Yakar on Exodus, Or HaChaim on Leviticus,
-Sforno on Deuteronomy and Rashi on Amos, Jonah and Job.
+All 37 downloads are pinned to the same mirror revision and verified against the Sefaria export digests.
+The 24 CC0 Bible commentaries cover all five Torah books for Kli Yakar, Or HaChaim, Ramban
+and Sforno, plus Radak on Genesis and Rashi on Amos, Jonah and Job.
 
 Solomon ibn Gabirol’s *Azharot* and *Keter Malkhut*, Saadia Gaon’s *Sefer Hamitzvot*,
 *Bnei Machshava Tova*, *Mei HaShiloach*, the Warsaw 1885 Hebrew *Wisdom of Solomon*

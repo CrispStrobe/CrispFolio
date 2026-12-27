@@ -26,6 +26,8 @@ def web_builds(files, changes):
     # non-shipping inputs. Tests, analysis and licence checks still run.
     source = False
     for name in files:
+        if re.fullmatch(r"tool/(?:test_\w+|mirror_\w+|historical_ocr|benchmark_reader|verify_catalog)\.py", name):
+            continue
         if name.startswith(("docs/", "server/", "app/test/")) or name.endswith(".md"):
             continue
         if re.match(r"packages/[^/]+/test/", name):

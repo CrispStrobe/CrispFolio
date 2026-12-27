@@ -4,7 +4,8 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, CorpusText;
+import 'package:folio_import/folio_import.dart'
+    show CatalogueEntry, CorpusText, counterpartEdition, counterpartPassages;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -46,6 +47,7 @@ import 'statistics_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
+part 'reader/counterpart.dart';
 part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';

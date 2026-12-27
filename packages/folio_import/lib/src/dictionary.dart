@@ -496,3 +496,91 @@ List<String> _article(XmlElement entry, XmlElement head) {
   }
   return out;
 }
+
+/// Independent English headwords and searchable definitions. A single token
+/// keeps a multiword heading intact for define, with body words indexed separately.
+class _BibleArticles {
+  _BibleArticles(PackInfo info) : result = ImportResult(PackBuilder(info));
+
+  final ImportResult result;
+  var _records = 0, _empty = 0;
+  static final _words = RegExp(r'(\S+)(\s*)');
+
+  Never invalid() {
+    final title = result.pack.info.title;
+    throw FormatException('The text differs from the verified copy of $title');
+  }
+
+  void add(String key, String name, String body) {
+    if (name.trim().isEmpty || key.isEmpty) invalid();
+    _records++;
+    if (body.trim().isEmpty) {
+      _empty++;
+      result.warn('entry without a word or text left out');
+      return;
+    }
+    final head = name.trim();
+    final pack = result.pack..passage(key);
+    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    pack.token(head, after: '\n', layers: {'lemma': head});
+    for (final m in _words.allMatches(body.trim())) {
+      pack.token(m[1]!, after: m[2]!);
+    }
+  }
+
+  ImportResult finish(int expected, int empty) {
+    if (_records != expected || _empty != empty) invalid();
+    return result;
+  }
+}
+
+/// NEUU separated Easton and Smith by definition source but retained a
+/// combined scripture_refs list. Only use references inside the actual text.
+ImportResult importBibleDictionary(
+  PackInfo info,
+  Iterable<String> files,
+  String source,
+  int expected, {
+  int empty = 0,
+}) {
+  final articles = _BibleArticles(info);
+  for (final file in files) {
+    final entries = jsonDecode(file) as Map<String, Object?>;
+    for (final item in entries.entries) {
+      final row = item.value as Map<String, Object?>;
+      final definitions = (row['definitions'] as List<Object?>).cast<Map<String, Object?>>();
+      final body = <String>[];
+      for (final definition in definitions) {
+        if (definition['source'] != source) articles.invalid();
+        body.add(definition['text'] as String);
+      }
+      articles.add(item.key, row['name'] as String, body.join('\n'));
+    }
+  }
+  return articles.finish(expected, empty);
+}
+
+/// Quoted topics often span several physical lines. Doubled quotes contribute
+/// an even number of delimiters and are decoded by csvRow after assembly.
+ImportResult importNave(PackInfo info, Iterable<String> lines, {int expected = 5319}) {
+  final articles = _BibleArticles(info);
+  final record = StringBuffer();
+  var header = true, quoted = false;
+  for (final line in lines) {
+    if (header) {
+      if (line.replaceFirst('\uFEFF', '') != 'section,subject,entry') articles.invalid();
+      header = false;
+      continue;
+    }
+    if (record.isNotEmpty) record.writeln();
+    record.write(line);
+    if ('"'.allMatches(line).length.isOdd) quoted = !quoted;
+    if (quoted) continue;
+    final fields = csvRow(record.toString());
+    record.clear();
+    if (fields.length != 3) articles.invalid();
+    articles.add(fields[1], fields[1], fields[2]);
+  }
+  if (header || quoted) articles.invalid();
+  return articles.finish(expected, 0);
+}

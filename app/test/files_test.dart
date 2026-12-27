@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crispfolio/pages/batch_ocr_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/proofread_page.dart';
@@ -17,7 +18,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'support.dart' show greek, info, shelfWith, show;
+import 'support.dart' show choose, greek, info, shelfWith, show;
 
 class _Files extends FileSelectorPlatform {
   List<XFile> picked = const [];
@@ -64,6 +65,112 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('batch OCR maps by filename and rejects a different selection', (tester) async {
+    final shelf = await shelfWith([]);
+    files.picked = [_file('a.png', 'one'), _file('b.png', 'two')];
+    await show(tester, shelf, const Size(1100, 1300));
+    await open(tester, const BatchOcrPage());
+    await tap(tester, 'Choose scans');
+    files.picked = [_file('map.json', '[{"image":"a.png","printed_page":13}]')];
+    await tap(tester, 'Load page map (JSON)');
+    expect(find.textContaining('exactly the images'), findsOneWidget);
+    files.picked = [
+      _file(
+        'map.json',
+        jsonEncode({
+          'pages': [
+            {'image': 'b.png', 'printed_page': 13, 'leaf': 'n26', 'witness': 'Harvard'},
+            {'image': 'a.png', 'printed_page': 14, 'leaf': 'PA14', 'witness': 'Bern'},
+          ],
+        }),
+      ),
+    ];
+    await tap(tester, 'Load page map (JSON)');
+    expect(find.text('13 · Harvard · n26 · b.png'), findsOneWidget);
+    expect(find.text('14 · Bern · PA14 · a.png'), findsOneWidget);
+    expect(find.text('First printed page'), findsNothing);
+    await tap(tester, 'Remove page map');
+    expect(find.text('1. b.png'), findsOneWidget);
+  });
+
+  testWidgets('batch OCR requires consent and resumes from the first unfinished scan', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    await shelf.setService(
+      TranslationService(
+        ServiceKind.chat,
+        address: 'https://example.org/v1',
+        key: 'secret',
+        model: 'translation',
+      ),
+    );
+    final hold = Completer<void>();
+    final sent = <String>[];
+    final client = MockClient((request) async {
+      final body = jsonDecode(request.body) as Map<String, Object?>;
+      sent.add(body['model']! as String);
+      final page = sent.length <= 2 ? '1' : '2';
+      if (sent.length == 3) await hold.future;
+      final response = {
+        'schema_version': 1,
+        'page': {
+          'printed_page': page,
+          'blocks': [
+            {
+              'type': 'paragraph',
+              'lines': ['Transcription $page.'],
+            },
+          ],
+        },
+        'review': {'confidence': 'high', 'changes': <Object?>[], 'notes': <Object?>[]},
+      };
+      return http.Response(
+        jsonEncode({
+          'choices': [
+            {
+              'message': {'content': jsonEncode(response)},
+            },
+          ],
+        }),
+        200,
+        headers: {'content-type': 'application/json'},
+      );
+    });
+    files.picked = [
+      for (final name in ['first.jpg', 'second.jpg'])
+        XFile.fromData(Uint8List.fromList([0xff, 0xd8, 0xff, 0xe0]), name: name, path: name),
+    ];
+    await show(tester, shelf, const Size(1100, 1300));
+    await open(tester, BatchOcrPage(language: 'la', httpClient: client));
+    await tap(tester, 'Choose scans');
+    await tester.enterText(find.widgetWithText(TextField, 'Title'), 'My book');
+    await tap(tester, 'Run OCR');
+    expect(sent, isEmpty);
+    expect(find.textContaining('https://example.org'), findsOneWidget);
+    expect(find.textContaining('secret'), findsNothing);
+    await tap(tester, 'Cancel');
+    expect(sent, isEmpty);
+    await tap(tester, 'Run OCR');
+    await tap(tester, 'Send scans');
+    expect(sent, [defaultLlmOcrModel, defaultLlmReviewModel, defaultLlmOcrModel]);
+    await tap(tester, 'Stop');
+    hold.complete();
+    await tester.pumpAndSettle();
+    expect(sent, hasLength(3));
+    expect(find.text('1 of 2 scans transcribed'), findsOneWidget);
+    expect(find.text('TEI'), findsOneWidget);
+    await tap(tester, 'Continue with remaining scans');
+    expect(sent, hasLength(3));
+    await tap(tester, 'Send scans');
+    expect(sent.skip(3), [defaultLlmOcrModel, defaultLlmReviewModel]);
+    expect(find.text('2 of 2 scans transcribed'), findsOneWidget);
+    expect(find.text('ALTO'), findsOneWidget);
+    expect(find.text('JSON'), findsOneWidget);
+    expect(find.textContaining('Transcription 2.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final change in ['edit', 'next passage', 'none']) {
     testWidgets('delayed OCR result after $change', (tester) async {
       final shelf = await shelfWith([
@@ -91,6 +198,10 @@ void main() {
       ];
       await tap(tester, 'Attach page scan');
       await tester.tap(find.text('Run OCR'));
+      await tester.pumpAndSettle();
+      expect(sent, isFalse);
+      await choose(tester, 'What reads the scan', 'OCR: Server');
+      await tester.tap(find.text('Run OCR'));
       await tester.pump();
       expect(sent, isTrue);
       if (change == 'edit') {
@@ -109,7 +220,18 @@ void main() {
         }),
         findsWidgets,
       );
-      if (change != 'none') expect(find.text('Recognized'), findsNothing);
+      if (change != 'none') {
+        expect(find.text('Recognized'), findsNothing);
+      } else {
+        await tester.tap(find.text('Save & mark proofread'));
+        await tester.pumpAndSettle();
+        final saved = await shelf.open('draft');
+        final data = saved.annotationsOf(0).singleWhere((a) => a.type == 'ocr-run').data;
+        expect(data['backend'], 'server');
+        expect(data['text'], 'Recognized');
+        expect(proofreadStateOf(saved, 0).rawOcr, 'Prima.');
+        expect(data.toString(), isNot(contains('example.org')));
+      }
     });
   }
 

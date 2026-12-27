@@ -48,6 +48,21 @@ def registry_from_audit(raw):
     return registry
 
 
+def verify_reader(raw, registry=None):
+    """Compare every reader field with the independently pinned publication audit."""
+    expected = registry_from_audit(raw)
+    if registry is None:
+        registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    if registry != expected:
+        for i, (actual, wanted) in enumerate(zip(registry["works"], expected["works"])):
+            if actual != wanted:
+                fields = sorted(k for k in actual.keys() | wanted.keys()
+                                if actual.get(k) != wanted.get(k))
+                raise ValueError(f"ALCorpus reader drift at {i} ({wanted['id']}): {fields}")
+        raise ValueError("ALCorpus release metadata or edition count changed")
+    return len(expected["works"])
+
+
 def rows(registry=None):
     if registry is None:
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
@@ -68,6 +83,8 @@ def rows(registry=None):
                                     + f"alcorpus-v040-{lang}/{lang}-tei[.]xml", w["path"])
                 or not re.fullmatch(r"[a-f0-9]{64}", w["sha256"])):
             raise ValueError("invalid ALCorpus reader entry: " + w["id"])
+        if w["path"].split("/")[3] != w["id"].rsplit(".", 1)[0]:
+            raise ValueError("ALCorpus work ID and source path disagree: " + w["id"])
         cells = [w["id"], lang, max(1, round(w["bytes"] / 1000)), w["author"], w["title"],
                  w["edition"], w["path"] + "|" + w["sha256"] + "|" + REVISION,
                  w["licence"], w["credit"], "plain", "", "", w["group"],
@@ -79,6 +96,9 @@ def rows(registry=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        print("Verified reader editions:", verify_reader(Path(sys.argv[2]).read_bytes()))
+        sys.exit(0)
     if len(sys.argv) != 2:
         sys.exit("usage: alcorpus_index.py <verified audit.json> > tool/alcorpus_works.json")
     print(json.dumps(registry_from_audit(Path(sys.argv[1]).read_bytes()), ensure_ascii=False, indent=2))

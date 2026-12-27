@@ -211,3 +211,79 @@ metadata only; it is not an ingestion manifest.
   explicitly PD/CC BY manuscript witnesses and editor-provided TEI for
   genuinely unedited works, recording each shelfmark, folio range, text
   status and who owns the transcription rights.
+
+## Fourth-pass acquisition (2026-12-26)
+
+* [Bonaventure, In I Sententiarum, BLB D̄ḡ 212](https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7621173):
+  Strasbourg, c.1474–1477 (no later than 1479), digitized in 2023.
+  The item-level Public Domain Mark applies to the supplied plain text and ALTO.
+  Local download and SHA-256 verified: 2,067,814 bytes plain UTF-8 and
+  38,071,775 bytes ALTO XML; 353 physical page records, 330 with recognized
+  strings, 40,898 text lines. This is **provider machine recognition**, not an
+  edited commentary; preserve abbreviation characters, coordinate mappings and
+  empty pages. The [Reichenau project](https://www.blb-karlsruhe.de/blblog/artikel/projekt-reichenauer-inkunabeln)
+  used Transkribus; its separate [ground truth deposit](https://zenodo.org/records/11046062)
+  is CC BY-SA 4.0, not admitted to the permissive corpus.
+* [Hus, Proice omnia ista](https://zenodo.org/records/18331542): the deposit's
+  licence section explicitly lists CC BY 4.0; the university record confirms
+  the grant applies to the TEI. A preview confirms three manuscripts (X C 3,
+  X H 18, VIII E 5), editors and title. Raw file and licence downloads still
+  return 403 here. The incremental publisher admits this exact version only
+  if both advertised MD5s, the explicit licence text and TEI identity match;
+  it leaves Hus out if any check fails. No reconstructed preview.
+* Additional independent leads: [Strauch, Paradisus anime intelligentis
+  (1919), SLUB](https://katalog.slub-dresden.de/en/id/0-1891156055) marks the
+  digital edition PDM; locate the downloadable object and distinguish OCR from
+  corrected transcription. [Wellcome Pierre d'Ailly, Quaestiones (c.1485)](https://wellcomecollection.org/works/c2r5gkkc)
+  is PDM, seven leaves missing; not a complete witness. The ReM
+  [reference corpus](https://zenodo.org/records/13982324) is CC BY-SA;
+  retain as a research lead only. [Pal. lat. 156](https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/bav_pal_lat_156.html)
+  contains Scala fidei excerpts (ff. 1r–11av); its [manifest discovery record](https://iiif.biblissima.fr/collections/manifest/b29bc48580bf9682ae1fc164f573f139c7fe61a3)
+  identifies Vatican image copyright, not an unrestricted witness.
+* The [Cusanus Stift](https://cusanus.de/handschriften/) identifies Cod. Cus. 21
+  as Eckhart in Cusa's personal collection; no blanket image or transcription
+  grant established. [Bibliotheca Augustana Cusanus](https://www2.hs-augsburg.de/~harsch/Chronologia/Lspost15/Cusa/cus_intr.html)
+  includes modern critical-text witnesses (e.g. the Autobiographia credits
+  the Heidelberg Academy); verify each underlying edition rather than
+  redistributing the entire compilation.
+
+The separate priority publication job processes only new assets. The
+registry is `tool/medieval_priority_acquisition.json`; reader integration
+is gated on the actual immutable HF revision and catalogue receipt.
+
+## MED-24–27 publication and reader
+
+The [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3/audit/medieval_4f98896c4e67ccdeb86e14f584d77528655e6298146889631517ec2b7ce550da.json)
+supersedes the fourth-pass Hus hold. All 50 files passed publisher read-back and an independent HTTP checksum check.
+The pinned reader uses one Tier A Hus edition and 49 opt-in Tier B texts
+(16 LTA files, 20 Gracilis critical texts, 13 London diplomatic texts).
+Preserve per-file revision labels. The seven London files with differing rights
+remain excluded. The earlier LTA decisions still apply to store builds.
+
+The first 100 records of [Reichenau](https://digital.blb-karlsruhe.de/topic/view/7530707?max=100)
+included 98 item records listing PDM, OCR and ALTO. The other two records
+(7786123 and 7621167) lacked the paired downloads on inspection.
+The registry describes candidates. Only verified HF payloads may enter the reader.
+Leipzig's CC0 transcription uses TEI sourceDoc/surface/zone/line/w.
+The importer checks shelfmark and surface count while keeping the original XML.
+
+### Verified BLB and Leipzig witnesses
+
+Both publications verified 93 BLB plain OCR and ALTO pairs, including
+Bonaventure BLB 7621173. The second publication also independently fetched and
+hashed all 148 files in its batch. Six reviewed downloads failed with connection
+refusals (7475013, 7476362, 7868865, 7589090, 7621165, 7559114).
+Catalogue discovery returned no usable records at offsets 1, 101 or 201, so
+coverage beyond the reviewed records is unverified. Two items in the first
+catalogue page lacked paired downloads. These records are outside the reader.
+
+The four CC0 Leipzig excerpts are UB Ms 687, 688, 758 and 762. The reader parses
+each transcribed line in the original documentary TEI and retains the folio
+and canvas reference. Coverage is 5, 26, 15 and 5 surfaces respectively.
+
+- [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/82fa6be7c03ec5cadd94d5034b4cdb7829e852d1/audit/medieval_fba8432db94749a21a90f8b1e6b5c3b5935c4c6215818f96b272abf284d22754.json) at `82fa6be7c03ec5cadd94d5034b4cdb7829e852d1` for 21 reader entries.
+- [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/31db3a44cca6cb67ec70dcf44bc4764a37eeac01/audit/medieval_171498db3cf76909a69e4f65907808e59d70e762c7a4eafb3a92dd2c16936f2c.json) at `31db3a44cca6cb67ec70dcf44bc4764a37eeac01` for 76 reader entries.
+
+The reader checks SHA-256 for each new plain OCR or TEI file. ALTO remains
+archival, with file sizes and digests recorded in the receipt. Each earlier
+reader entry retains its original revision.
