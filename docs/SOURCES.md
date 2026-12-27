@@ -91,6 +91,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
+| `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -282,6 +283,15 @@ passages are numbered.
   tenth line for the *Aeneid*. The others are divided at their paragraphs and stand beside the original by their sentences. A program compared 145 with originals of the catalogue.
 - **The Qur'an** counts its verses as Savary did, in some suras a few more or fewer than the edition of Cairo.
 - **Left out**: introductions, summaries of the plays and notes.
+
+### Church Fathers in German
+
+First and Second Clement, the seven letters of Ignatius and the *Shepherd of Hermas*, translated by Franz Zeller († 1953, printed 1918);
+Justin's two Apologies and the letter to Diognetus by Gerhard Rauschen († 1917), Tatian by R. C. Kukula († 1919) and Aristides by Kaspar Julius († 1940), all printed 1913.
+etgladium.de offers the files whole; its editor, Sachariy Mark, revised the text of the Fribourg site lightly.
+`python3 tool/german_fathers_tei.py FOLDER OUT` makes TEI of them. The numbers are those of the Greek texts, checked against First1KGreek: seven verses of First Clement
+(16.3, 26.3, 35.12, 36.3, 38.2 and chapter 65, which the file lacks) and one each of Second Clement (2.5) and Hermas (3.3.5) have no number of their own.
+Justin's *Dialogue with Trypho* and Eusebius are there too, but their translator Philipp Haeuser died in 1960, so they stay out until 2031.
 
 ### Vetera Novis mirror
 

@@ -66,6 +66,8 @@ Completed plan items and lanes, newest first.
   recovered 133 ordinary and 126 mixed exact scans on 10,459 Latin lines.
   Mixed screening removed 98 matches and added none on 155,761 prose windows.
 
+- **The Apostolic Fathers and Justin in German.** Nine works, 105,000 words, proofread, beside their Greek originals: First and Second Clement, Ignatius, Hermas, Justin's Apologies, Tatian, Aristides and Diognetus. See [Sources](SOURCES.md#church-fathers-in-german).
+
 - **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
   Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-french-wikisource)).
