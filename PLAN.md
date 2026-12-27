@@ -122,5 +122,12 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-03 follow-up — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
 - ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
 
-- **ECC-06** · Audit [Bachofen](https://archive.org/details/1917CodeOfCanonLawCommentary) and compare the [Toronto](https://archive.org/details/newcanonlaw00woywuoft) and [California](https://archive.org/details/newcanonlawcomme00woywiala) copies of Woywod. Identify volume boundaries and canon references. Preserve the printed section numbers. Label English commentary and summaries separately from translations and keep unchecked OCR out of the reading corpus.
-- **ECC-07** · Compare French and English versions of the 1917 Code at canons 864–865. Record translator, date, textual scope and reuse terms before expanding coverage. Keep the German interface to the Latin Code distinct from a German translation. Check French Trent against the Latin session and decree divisions.
+- **ECC-06** · Review unlinked headings and multi-canon sections in the
+  [commentary index](docs/cic1917/README.md) against print. Compare
+  [Bachofen](https://archive.org/details/1917CodeOfCanonLawCommentary) with
+  [Toronto](https://archive.org/details/newcanonlaw00woywuoft) and
+  [California](https://archive.org/details/newcanonlawcomme00woywiala)
+  copies of Woywod. Keep uncertain OCR out of both tiers.
+- **ECC-07** · Check French Trent against the Latin sessions and decrees.
+  Review German and English translation rights by edition. Keep German
+  interface labels distinct from translated canon text.

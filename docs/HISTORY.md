@@ -24,6 +24,10 @@ Completed plan items and lanes, newest first.
   The 2007 transcription covers 2,414 canons in five books and lacks an
   apparatus. Added [1,971 chapter links to Robinson’s Liber extra](CHURCH_SOURCES.md#canon-law-witnesses).
   Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-06 and ECC-07.** The [canon index](cic1917/README.md) links 1,839
+  Latin quotations in Bachofen and 1,188 English summary sections in
+  Woywod. It maps 2,414 Latin–French headings, including displaced headings
+  867–869. The French edition remains external.
 - **ECC-05.** [Ten Tier A packs](https://github.com/CrispStrobe/CrispFolio/pull/111)
   cover Trent, Vatican I, Leo XIII and confessional texts. The Augsburg
   Confession and Heidelberg Catechism have 157 German–English pairs.
@@ -54,7 +58,7 @@ Completed plan items and lanes, newest first.
 - **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
   the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
 - **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
-- **Greek of four more volumes.** 10, 19, 131 and 143 are read, checked and offered, 609,000 words. Apostrophes, words broken at the end of a
+- **Greek of six more volumes.** 10, 19, 40, 131, 142 and 143 are read, checked and offered, 1.1 million words. Apostrophes, words broken at the end of a
   line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
   words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the

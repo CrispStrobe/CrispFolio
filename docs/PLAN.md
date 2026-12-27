@@ -97,8 +97,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
-- **GRC-OCR-4**. Regenerate volume 142 with the current `read_greek.py`
-  and find a legible scan of volume 15. After approval of each batch,
+- **GRC-OCR-4**. Find a legible scan of volume 15. After approval of each batch,
   upload the files, update the catalogue and source notes, and deploy.
 - **GRC-OCR-5**. Retrain the [Greek and Latin word links](DESIGN.md#collections)
   with `word_pairs.dart` as volumes arrive. Compare lemma matching with the
