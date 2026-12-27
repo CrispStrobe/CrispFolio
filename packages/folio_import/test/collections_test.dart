@@ -771,7 +771,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(422));
+    expect(works, hasLength(424));
     expect(
       {for (final w in works) w.author},
       {

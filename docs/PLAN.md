@@ -165,10 +165,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Two works after Migne whose pages on Wikisource an automatic translation has spoiled are still missing: Theodulf's poems (volume 105) and
-  Eriugena on the *Celestial Hierarchy* (122). [Seventeen pages are mended](SOURCES.md#mended-pages) after the scans; for these two it
-  is harder, since verse and Greek words are read badly there.
-- Bede's *De libro Psalmorum* (volume 93), whose commentary is on subpages that the file of the whole site lacks.
+- Bede's *De libro Psalmorum* (volume 93), whose commentary is on subpages. They are in the file with the
+  [full history](SOURCES.md#mended-pages) of the site.
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.
 
