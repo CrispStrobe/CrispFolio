@@ -1,19 +1,34 @@
 part of '../export.dart';
 
-List<String> _teiHead(List<Pack> texts, List<String> credits, {String type = ''}) {
+List<String> _teiHead(
+  List<Pack> texts,
+  List<String> credits, {
+  String type = '',
+  _TeiApparatus? apparatus,
+}) {
   final info = texts.first.info;
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"$type><teiHeader><fileDesc>',
     '<titleStmt><title>${_x(info.title)}</title>'
         '${info.author == null ? '' : '<author>${_x(info.author!)}</author>'}</titleStmt>',
-    '<publicationStmt><availability><licence>${_x(info.licence.id)}</licence></availability>'
-        '</publicationStmt>',
-    '<sourceDesc>${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
-    '</fileDesc><profileDesc><langUsage><language ident="${_attribute(info.language)}"/></langUsage>'
+    '<publicationStmt>$_teiPublisher<availability><licence>${_x(info.licence.id)}</licence>'
+        '</availability></publicationStmt>',
+    if (apparatus?.sources case final sources? when sources.isNotEmpty)
+      // Lists cannot stand beside paragraphs.
+      '<sourceDesc>${[for (final c in credits) '<bibl>${_x(c)}</bibl>'].join()}\n'
+          '${sources.join('\n')}\n</sourceDesc>'
+    else
+      '<sourceDesc>${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
+    '</fileDesc>${apparatus?.encoding ?? ''}<profileDesc>${apparatus?.profile.join() ?? ''}'
+        '<langUsage><language ident="${_attribute(info.language)}"/></langUsage>'
         '</profileDesc></teiHeader>',
+    ...?apparatus?.apart,
   ];
 }
+
+/// Without somebody who makes a file available, there can be no licence in it.
+const _teiPublisher = '<authority>Written with CrispFolio</authority>';
 
 /// A dictionary as TEI Lex-0. Numbered lines are the meanings; what stands
 /// above them describes the word.
@@ -72,6 +87,10 @@ String _tei(
 }) {
   final primary = texts.first;
   final primaryPassages = passages ?? const <int>[];
+  final states = TextStates.mayBeIn(primary)
+      ? _TeiApparatus(primary, passages ?? Iterable<int>.generate(primary.passageCount))
+      : null;
+  final apparatus = states == null || states.isEmpty ? null : states;
   final isEpidoc = primary.annotations.any(
     (a) =>
         a.type == 'gap' ||
@@ -80,12 +99,15 @@ String _tei(
         (a.type == 'milestone' && a.data['unit'] == 'line'),
   );
   String body(int text) {
-    if (text == 0 && primaryPassages.length == rows.length) {
+    if (text == 0 && passages != null) {
       final inner = [
-        for (var i = 0; i < rows.length; i++)
-          '<ab n="${_attribute(rows[i].ref)}">'
-              '${_teiPassage(primary, primaryPassages[i], marks: marks, caseEndings: caseEndings, edition: edition)}'
-              '</ab>',
+        for (final p in primaryPassages)
+          if (primary.end(p) > primary.start(p) ||
+              primary.lead(p).trim().isNotEmpty ||
+              (apparatus?.isAt(p) ?? false))
+            '<ab n="${_attribute(primary.refs[p])}">'
+                '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus)}'
+                '</ab>',
       ].join('\n');
       return isEpidoc
           ? '<div type="edition" xml:lang="${_attribute(primary.info.language)}">\n$inner\n</div>'
@@ -106,7 +128,7 @@ String _tei(
       '<text xml:lang="${_attribute(texts[i].info.language)}"'
       '${texts.length > 1 ? ' n="${_attribute(texts[i].info.id)}"' : ''}><body>\n${body(i)}\n</body></text>';
   return [
-    ..._teiHead(texts, credits),
+    ..._teiHead(texts, credits, apparatus: apparatus),
     if (texts.length == 1)
       one(0)
     else
@@ -116,7 +138,99 @@ String _tei(
   ].join('\n');
 }
 
-typedef _TeiSpan = ({int from, int to, String open, String close, int order});
+typedef _TeiEntry = ({VariationPlace place, int order});
+typedef _TeiAnchor = ({VariationPlace place, int order, bool end});
+
+/// Where [p] begins and ends in the text of a passage, of whose words we know where they are.
+(int, int) _within(
+  VariationPlace p,
+  int start,
+  int end,
+  List<int> starts,
+  List<int> ends,
+  int length,
+) {
+  if (start == end) return (0, 0);
+  // In a passage before or after it.
+  final first = p.start < start ? 0 : p.start - start;
+  if (first >= starts.length) return (length, length);
+  final from = p.start < start ? 0 : (starts[first] + (p.from ?? 0)).clamp(0, length);
+  // Between words there can be a stop.
+  if (p.end <= p.start) return (from, (starts[first] + (p.to ?? 0)).clamp(from, length));
+  if (p.end > end) return (from, length);
+  final to = p.to != null && p.start >= start ? starts[first] + p.to! : ends[p.end - 1 - start];
+  return (from, to.clamp(from, length));
+}
+
+typedef _TeiSpan = ({int from, int to, String open, String close, int order, bool whole});
+
+/// Earlier ones first, then wider ones, then as they were declared.
+int _outerFirst(_TeiSpan a, _TeiSpan b) {
+  final c = a.from.compareTo(b.from);
+  if (c != 0) return c;
+  final d = b.to.compareTo(a.to);
+  return d != 0 ? d : a.order.compareTo(b.order);
+}
+
+List<_TeiSpan> _cut(_TeiSpan s, int at) => [
+  (from: s.from, to: at, open: s.open, close: s.close, order: s.order, whole: s.whole),
+  (from: at, to: s.to, open: s.open, close: s.close, order: s.order, whole: s.whole),
+];
+
+/// [s] in parts, where one of [all] that stays whole begins or ends within it and goes on outside.
+Iterable<_TeiSpan> _dividedBy(_TeiSpan s, List<_TeiSpan> all) sync* {
+  if (!s.whole) {
+    for (final o in all) {
+      if (!o.whole) continue;
+      final at = o.from < s.from && s.from < o.to && o.to < s.to
+          ? o.to
+          : s.from < o.from && o.from < s.to && s.to < o.to
+          ? o.from
+          : null;
+      if (at == null) continue;
+      for (final part in _cut(s, at)) {
+        yield* _dividedBy(part, all);
+      }
+      return;
+    }
+  }
+  yield s;
+}
+
+/// The attributes of an addition or a deletion.
+String _changeAttrs(Map<String, String> data, _TeiApparatus? apparatus) => _teiAttrs(
+  {
+    ...data,
+    for (final name in const ['hand', 'change'])
+      if (data[name] case final id?) name: apparatus?.pointer(id) ?? id,
+  },
+  const ['reason', 'place', 'hand', 'change', 'instant', 'resp', 'cert'],
+);
+
+/// Words that were deleted, with those among them that had been added before.
+String _deletedWords(Map<String, String> data) {
+  final all = data['text'] ?? '', first = data['before'];
+  if (first == null || first == all) return _x(all);
+  final now = all.split(' '), then = first.isEmpty ? const <String>[] : first.split(' ');
+  var a = 0, z = 0;
+  while (a < then.length && a < now.length && then[a] == now[a]) {
+    a++;
+  }
+  while (z < then.length - a &&
+      z < now.length - a &&
+      then[then.length - 1 - z] == now[now.length - 1 - z]) {
+    z++;
+  }
+  String words(Iterable<String> w) => _x(w.join(' '));
+  final added = now.sublist(a, now.length - z), gone = then.sublist(a, then.length - z);
+  return [
+    if (a > 0) words(now.take(a)),
+    if (gone.isNotEmpty) words(gone),
+    if (added.isNotEmpty) '<add>${words(added)}</add>',
+    if (z > 0) words(now.skip(now.length - z)),
+  ].join(' ');
+}
+
 typedef _TeiPoint = ({int pos, String xml, int order});
 
 String _teiAttrs(Map<String, String> data, List<String> keys) {
@@ -134,6 +248,7 @@ String _teiPassage(
   required bool marks,
   required bool caseEndings,
   required bool edition,
+  _TeiApparatus? apparatus,
 }) {
   final start = pack.start(passage), end = pack.end(passage);
   final count = end - start;
@@ -159,6 +274,32 @@ String _teiPassage(
   final refPrefix = '${pack.refs[passage]}.';
   var order = 0;
 
+  bool blankBefore(int at) => at == 0 || raw[at - 1].trim().isEmpty;
+  bool blankAfter(int at) => at == raw.length || raw[at].trim().isEmpty;
+
+  // Pages, lines and sections end words, unless it is said that they do not: after a bracket, for one.
+  String goesOn(int at) => blankBefore(at) || blankAfter(at) ? '' : ' break="no"';
+
+  // Who made the addition within which [pos] is.
+  String? additionAt(int pos) {
+    String? layer;
+    var length = raw.length + 1;
+    for (final a in pack.annotationsOf(passage)) {
+      if (a.type != 'added' || a.end <= a.start || a.start < start || a.end > end) continue;
+      final base = tokStarts[a.start - start];
+      final from = base + (int.tryParse(a.data['from'] ?? '') ?? 0);
+      final to = switch (int.tryParse(a.data['to'] ?? '')) {
+        final to? => base + to,
+        _ => tokEnds[a.end - 1 - start],
+      };
+      if (from < pos && pos < to && to - from < length) {
+        layer = a.data['change'] ?? a.data['hand'] ?? '';
+        length = to - from;
+      }
+    }
+    return layer;
+  }
+
   int pointPos(Annotation a, {bool preferAfter = false}) {
     if (count == 0) return raw.length;
     if (a.data['at'] case final rawAt?) {
@@ -181,6 +322,37 @@ String _teiPassage(
     return tokStarts[a.start - start];
   }
 
+  for (final (:place, :order) in apparatus?._inside[passage] ?? const <_TeiEntry>[]) {
+    final (from, to) = _within(place, start, end, tokStarts, tokEnds, raw.length);
+    if (from == to) {
+      points.add((
+        pos: from,
+        xml:
+            '<app${_TeiApparatus._typeOf(place)}>${apparatus!._lemma(place, order)}</lem>'
+            '${apparatus._readings(place, order, tight: (!blankBefore(from), !blankAfter(from)))}</app>',
+        order: order,
+      ));
+    } else {
+      spans.add((
+        from: from,
+        to: to,
+        open: '<app${_TeiApparatus._typeOf(place)}>${apparatus!._lemma(place, order)}',
+        close: '</lem>${apparatus._readings(place, order)}</app>',
+        // The words of an apparatus have their own marks in them.
+        order: order - apparatus._states.places.length,
+        whole: true,
+      ));
+    }
+  }
+  for (final (:place, :order, end: isEnd) in apparatus?._anchors[passage] ?? const <_TeiAnchor>[]) {
+    final (from, to) = _within(place, start, end, tokStarts, tokEnds, raw.length);
+    points.add((
+      pos: isEnd ? to : from,
+      xml: '<anchor xml:id="p$order${isEnd ? '.e' : ''}"/>',
+      order: order,
+    ));
+  }
+
   // Include page breaks inside this passage alongside its normal annotations.
   final all = [
     ...pack.annotationsOf(passage),
@@ -196,25 +368,28 @@ String _teiPassage(
         var n = a.data['n'] ?? '';
         if (unit == 'line') {
           if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
-          final brk = a.data['break'] == 'no' ? ' break="no"' : '';
+          final pos = pointPos(a);
+          final brk = a.data['break'] == 'no' ? ' break="no"' : goesOn(pos);
           points.add((
-            pos: pointPos(a),
+            pos: pos,
             xml: '<lb${n.isEmpty ? '' : ' n="${_attribute(n)}"'}$brk/>',
             order: order,
           ));
         } else {
+          final pos = pointPos(a);
           points.add((
-            pos: pointPos(a),
+            pos: pos,
             xml:
-                '<milestone${unit.isEmpty ? '' : ' unit="${_attribute(unit)}"'}'
+                '<milestone${goesOn(pos)}${unit.isEmpty ? '' : ' unit="${_attribute(unit)}"'}'
                 '${n.isEmpty ? '' : ' n="${_attribute(n)}"'}/>',
             order: order,
           ));
         }
       case 'page':
+        final pos = pointPos(a);
         points.add((
-          pos: pointPos(a),
-          xml: '<pb${_teiAttrs(a.data, const ['n', 'facs'])}/>',
+          pos: pos,
+          xml: '<pb${_teiAttrs(a.data, const ['n', 'facs'])}${goesOn(pos)}/>',
           order: order,
         ));
       case 'gap':
@@ -225,11 +400,29 @@ String _teiPassage(
           order: order,
         ));
       case 'deleted':
-        final text = a.data['text'] ?? '';
+        final pos = pointPos(a), joins = a.data['joins'] ?? '';
+        // Words that stood apart from the letters beside them bring their space with them.
+        final before = blankBefore(pos) || joins.contains('<') ? '' : ' ';
+        final behind = blankAfter(pos) || joins.contains('>') ? '' : ' ';
+        if (a.data['kind'] == surplus) {
+          // Outside of the variants to which they belong, all witnesses would have the words.
+          if (a.data['app'] == null || spans.any((s) => s.whole && s.from < pos && pos < s.to)) {
+            points.add((
+              pos: pos,
+              xml: '<surplus>$before${_x(a.data['text'] ?? '')}$behind</surplus>',
+              order: order,
+            ));
+          }
+          continue;
+        }
+        final xml =
+            '<del${_changeAttrs(a.data, apparatus)}>$before${_deletedWords(a.data)}$behind</del>';
+        final since = a.data['since'];
         points.add((
-          pos: pointPos(a),
-          xml:
-              '<del${_teiAttrs(a.data, const ['reason', 'hand', 'resp', 'place'])}>${_x(text)}</del>',
+          pos: pos,
+          xml: since == null || since == additionAt(pos)
+              ? xml
+              : '<add${since.isEmpty ? '' : ' ${apparatus?.kindOf(since) ?? 'hand'}="${_attribute(apparatus?.pointer(since) ?? since)}"'}>$xml</add>',
           order: order,
         ));
       case 'note':
@@ -240,6 +433,9 @@ String _teiPassage(
         if (a.data['by'] case final by? when by.isNotEmpty) {
           attrs.write(' resp="${_attribute(by)}"');
         }
+        if (a.data['kind'] case final kind? when kind.isNotEmpty && !kind.contains(' ')) {
+          attrs.write(' type="${_attribute(kind)}"');
+        }
         points.add((
           pos: pointPos(a, preferAfter: true),
           xml: '<note$attrs>${_x(text)}</note>',
@@ -247,19 +443,28 @@ String _teiPassage(
         ));
       case 'supplied' || 'unclear' || 'added' || 'alternative':
         if (edition && a.type != 'added') continue;
-        if (count == 0 || a.end <= a.start) continue;
+        // A stop can be added, too.
+        final stop = a.type == 'added' && a.end == a.start && a.data['to'] != null;
+        if (count == 0 || a.end <= a.start && !stop) continue;
         final sIdx = (a.start - start).clamp(0, count - 1);
         final eIdx = (a.end - 1 - start).clamp(sIdx, count - 1);
         final baseFrom = tokStarts[sIdx];
         final baseTo = tokEnds[eIdx];
-        final relFrom = int.tryParse(a.data['from'] ?? '');
+        final relFrom = int.tryParse(a.data[stop ? 'at' : 'from'] ?? '');
         final relTo = int.tryParse(a.data['to'] ?? '');
         final charFrom = relFrom == null ? baseFrom : (baseFrom + relFrom).clamp(0, raw.length);
         final charTo = relTo == null ? baseTo : (baseFrom + relTo).clamp(charFrom, raw.length);
         if (charTo <= charFrom) continue;
         if (a.type == 'supplied') {
           if (a.data['reason'] == 'abbreviation') {
-            spans.add((from: charFrom, to: charTo, open: '<ex>', close: '</ex>', order: order));
+            spans.add((
+              from: charFrom,
+              to: charTo,
+              open: '<ex>',
+              close: '</ex>',
+              order: order,
+              whole: false,
+            ));
           } else {
             final attrs = _teiAttrs(a.data, const ['reason', 'cert', 'resp']);
             spans.add((
@@ -268,6 +473,7 @@ String _teiPassage(
               open: '<supplied$attrs>',
               close: '</supplied>',
               order: order,
+              whole: false,
             ));
           }
         } else if (a.type == 'unclear') {
@@ -278,15 +484,17 @@ String _teiPassage(
             open: '<unclear$attrs>',
             close: '</unclear>',
             order: order,
+            whole: false,
           ));
         } else if (a.type == 'added') {
-          final attrs = _teiAttrs(a.data, const ['place', 'hand', 'resp', 'cert']);
+          final attrs = _changeAttrs(a.data, apparatus);
           spans.add((
             from: charFrom,
             to: charTo,
             open: '<add$attrs>',
             close: '</add>',
             order: order,
+            whole: false,
           ));
         } else {
           final kind = a.data['kind'] ?? 'reg';
@@ -303,26 +511,28 @@ String _teiPassage(
             open: '<choice><$origTag>',
             close: '</$origTag><$altTag>${_x(altText)}</$altTag></choice>',
             order: order,
+            whole: true,
           ));
         }
     }
   }
 
-  // Sort spans outer-first (earlier start, wider extent, then declaration order).
-  spans.sort((a, b) {
-    final c = a.from.compareTo(b.from);
-    if (c != 0) return c;
-    final d = b.to.compareTo(a.to);
-    return d != 0 ? d : a.order.compareTo(b.order);
-  });
-  // Drop any span that partially overlaps an outer span so emitted XML is always well-formed.
+  // Elements cannot overlap. One that would is divided, unless it says something of all its words.
   final nested = <_TeiSpan>[];
   final stack = <_TeiSpan>[];
-  for (final s in spans) {
+  final waiting = [for (final s in spans) ..._dividedBy(s, spans)]..sort(_outerFirst);
+  while (waiting.isNotEmpty) {
+    final s = waiting.removeAt(0);
     while (stack.isNotEmpty && stack.last.to <= s.from) {
       stack.removeLast();
     }
-    if (stack.isNotEmpty && s.to > stack.last.to) continue;
+    if (stack.isNotEmpty && s.to > stack.last.to) {
+      if (s.whole) continue;
+      waiting
+        ..addAll(_cut(s, stack.last.to))
+        ..sort(_outerFirst);
+      continue;
+    }
     nested.add(s);
     stack.add(s);
   }
@@ -385,7 +595,10 @@ String _xmlId(String raw, Set<String> used, String prefix) {
 
 ({int ulx, int uly, int lrx, int lry})? _parseBbox(String? raw) {
   if (raw == null || raw.trim().isEmpty) return null;
-  final parts = raw.split(',').map((s) => int.tryParse(s.trim())).toList();
+  final parts = raw.split(',').map((s) {
+    final v = double.tryParse(s.trim());
+    return v == null || !v.isFinite ? null : v.round();
+  }).toList();
   if (parts.length != 4 || parts.any((v) => v == null)) return null;
   final x = parts[0]!, y = parts[1]!, w = parts[2]!, h = parts[3]!;
   if (w <= 0 || h <= 0) return null;
@@ -493,8 +706,8 @@ String exportManuscriptTei(
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc>',
     '<titleStmt><title>${_x(pack.info.title)}</title>'
         '${pack.info.author == null ? '' : '<author>${_x(pack.info.author!)}</author>'}</titleStmt>',
-    '<publicationStmt><availability><licence>${_x(pack.info.licence.id)}</licence></availability>'
-        '</publicationStmt>',
+    '<publicationStmt>$_teiPublisher<availability><licence>${_x(pack.info.licence.id)}</licence>'
+        '</availability></publicationStmt>',
     '<sourceDesc>'
         '${shelfmark != null && shelfmark.trim().isNotEmpty ? '<msDesc><msIdentifier><idno>${_x(shelfmark.trim())}</idno></msIdentifier></msDesc>' : ''}'
         '${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',

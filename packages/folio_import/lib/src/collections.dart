@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
@@ -36,7 +37,9 @@ import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
+import 'works/mishnah_commentaries.g.dart' as on_mishnah;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
+import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
 import 'works/talmud_novellae.g.dart' as more_on_talmud;
 import 'works/works.dart' as index;
 
@@ -190,7 +193,7 @@ class Collection {
             'quran-studies',
           }.contains(id)
           ? [...notes, ?work.description]
-          : notes,
+          : [...notes, if (_isMended(work)) _mendedNote],
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -251,11 +254,15 @@ final hadithEditions = List<CatalogueEntry>.unmodifiable([
 
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
-  if (!basePackId(text.id).startsWith('sefaria.bavli.')) return const [];
+  final base = basePackId(text.id);
   return [
-    for (final (id, rows) in const [
-      ('talmud-commentaries', on_talmud.rows),
-      ('talmud-novellae', more_on_talmud.rows),
+    for (final (id, rows) in [
+      if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
+      if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
+      if (base.startsWith('sefaria.bavli.')) ...const [
+        ('talmud-commentaries', on_talmud.rows),
+        ('talmud-novellae', more_on_talmud.rows),
+      ],
     ])
       if (collections.firstWhere((c) => c.id == id) case final collection)
         for (final row in const LineSplitter().convert(rows))
@@ -651,6 +658,19 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
     importMishnah(await _sefariaParts(work, fetch), info);
 
+/// One file, `=path`, or one for each part, `Berakhot=path`.
+Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) async =>
+    switch (await _sefariaParts(work, fetch)) {
+      {'': final source} => importSefaria(source, info),
+      final parts => importMishnah(parts, info),
+    };
+
+Future<ImportResult> _jerusalemComments(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria((await _sefariaParts(work, fetch))['']!, info, comments: 3);
+
+Future<ImportResult> _mishnahComments(PackInfo info, Work work, Loader fetch) async =>
+    importMishnah(await _sefariaParts(work, fetch), info, comments: 2);
+
 /// What the files of [work] have, by the names before their places.
 Future<Map<String, String>> _sefariaParts(Work work, Loader fetch) async {
   final files = {
@@ -720,7 +740,9 @@ Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async {
   if (!info.licence.openCorpus) throw const FormatException('Aristotle edition rights unresolved');
-  return importAristotle(await fetch(_catalog(work.place)), info);
+  final source = await fetch(_catalog(work.place));
+  info.revision = _catalogCommit;
+  return importAristotle(source, info);
 }
 
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
@@ -731,22 +753,50 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
+/// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
+/// sentences restored after the scan of the volume. The README there says how.
+const _mendedPages =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b9fbb38eef7e64e36f9b6f9665e7f7a92ac2deb3/mended';
+
+/// What a reader of such a page should know.
+const _mendedNote =
+    'The text on Wikisource was damaged by an automatic translation. Its words and lost sentences '
+    'were restored with the help of a scan of the edition, read by a program; some errors remain. '
+    'Each place shows what stood there, except in headings.';
+
+bool _isMended(Work work) =>
+    work.id.startsWith('migne-') && work.place.contains(RegExp(r'[;|]m\d'));
+
 /// The place is the division of the work, a semicolon, and the versions of its
-/// pages as in [_pages].
+/// pages as in [_pages], with `m` before those that are [_mendedPages].
 Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
   final [division, versions] = work.place.split(';');
   final pages = [for (final v in versions.split('|')) v.split('=')];
+  final mended = [
+    for (final (i, p) in pages.indexed)
+      if (p.first.startsWith('m')) (page: i, version: p.first.substring(1)),
+  ];
   final texts = await fetch.all([
     for (final p in pages)
-      Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
+      p.first.startsWith('m')
+          ? Uri.parse('$_mendedPages/${p.first.substring(1)}.txt')
+          : Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
+    for (final m in mended) Uri.parse('$_mendedPages/changes/${m.version}.tsv'),
   ]);
-  return importMigne(
+  final result = importMigne(
     [for (final (i, p) in pages.indexed) (part: p.elementAtOrNull(1), text: texts[i])],
     info,
     division: division,
     // The edition may be in two volumes: `Migne, Patrologia Latina 36–37`.
     volume: RegExp(r' (\d+)$').firstMatch(work.edition!)?[1],
   );
+  if (mended.isNotEmpty) {
+    addDamage(result, witness: 'Wikisource', [
+      for (final (i, m) in mended.indexed)
+        (version: m.version, text: texts[m.page], changes: texts[pages.length + i]),
+    ]);
+  }
+  return result;
 }
 
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
@@ -1074,16 +1124,17 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
+        'Jonas of Orléans on lay life, kings and images, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
         'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
@@ -1103,7 +1154,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1588,7 +1639,11 @@ final List<Collection> collections = [
       'Matched source chunk references, not verified paragraph-level or word-level alignment.',
       'Source page markers and linked apparatus notes are kept; consult the original Markdown for complete editorial material.',
     ],
-    build: (info, work, fetch) async => importTei(await _verifiedWitness(work, fetch), info),
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info);
+    },
   ),
   Collection(
     id: 'public-domain',
@@ -1955,6 +2010,18 @@ final List<Collection> collections = [
     build: _sefariaNovellae,
   ),
   Collection(
+    id: 'yerushalmi-commentaries',
+    title: 'Commentaries on the Jerusalem Talmud',
+    about:
+        'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _jerusalemComments,
+  ),
+  Collection(
     id: 'mishneh-torah',
     title: 'Mishneh Torah',
     about: 'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew',
@@ -1963,6 +2030,65 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: _sefariaTreatises,
+  ),
+  Collection(
+    id: 'mishnah-commentaries',
+    title: 'Commentaries on the Mishnah',
+    about:
+        'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, '
+        'to read beside the Mishnah',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _mishnahComments,
+  ),
+  Collection(
+    id: 'hebrew-law',
+    title: 'Jewish law',
+    about:
+        'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot '
+        'Gedolot to Mishnah Berurah',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-responsa',
+    title: 'Responsa',
+    about:
+        'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-thought',
+    title: 'Jewish thought and learning',
+    about:
+        'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, '
+        'from the Middle Ages to the early 20th century',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-mysticism',
+    title: 'Kabbalah and Hasidism',
+    about:
+        'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the '
+        'Zohar, and the masters of Hasidism',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
   ),
   Collection(
     id: 'midrash',

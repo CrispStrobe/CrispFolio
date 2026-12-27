@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
 import 'report.dart';
+import 'tei_states.dart';
 import 'tokenise.dart';
 
 /// The New Testament as the Münster service names its books.
@@ -94,61 +95,115 @@ typedef ManuscriptTranscript = ({String ref, String text, List<ManuscriptCorrect
 
 /// Parses an NTVMR `teiraw` XML response from [manuscriptTranscriptAddress]
 /// into diplomatic verse transcriptions.
-List<ManuscriptTranscript> manuscriptTranscripts(String xml) {
-  final XmlElement root;
+List<ManuscriptTranscript> manuscriptTranscripts(String xml) => [
+  for (final v in _verses(_document(xml)))
+    if (v.words.isNotEmpty)
+      (
+        ref: v.ref,
+        text: v.words.join(' '),
+        corrections: [
+          for (final p in v.places)
+            for (final c in p.corrections)
+              if (c.text != p.orig) (orig: p.orig, corr: c.text, hand: c.hand),
+        ],
+      ),
+];
+
+XmlDocument _document(String xml) {
   try {
-    root = XmlDocument.parse(xml).rootElement;
+    return XmlDocument.parse(xml);
   } on XmlException {
     throw const FormatException('The answer from Münster cannot be read');
   }
-  final order = <String>[];
-  final texts = <String, List<String>>{};
-  final corrections = <String, List<ManuscriptCorrection>>{};
+}
 
-  for (final ab in root.findAllElements('ab')) {
+/// A place where another hand has changed something: which words it is about, what the scribe wrote
+/// and who has what instead.
+typedef _Corrected = ({
+  int from,
+  int to,
+  String orig,
+  String? scribe,
+  List<({String text, String? hand})> corrections,
+});
+typedef _Verse = ({String ref, List<String> words, List<_Corrected> places});
+
+/// The verses of a transcript. One that only a corrector has is without words: in Sinaiticus the
+/// scribe left out Mark 1:33.
+List<_Verse> _verses(XmlDocument document) {
+  final verses = <String, _Verse>{};
+  for (final ab in document.findAllElements('ab')) {
     final ref = _bkvRef(ab.getAttribute('n'));
     if (ref == null) continue;
-    final words = texts.putIfAbsent(ref, () {
-      order.add(ref);
-      return <String>[];
-    });
-    final corrs = corrections.putIfAbsent(ref, () => <ManuscriptCorrection>[]);
-    _collectAb(ab, words, corrs);
+    _collectAb(ab, verses[ref] ??= (ref: ref, words: [], places: []));
   }
-
   return [
-    for (final ref in order)
-      if (texts[ref]!.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim() case final text
-          when text.isNotEmpty)
-        (ref: ref, text: compose(text), corrections: corrections[ref]!),
+    for (final v in verses.values)
+      if (v.words.isNotEmpty || v.places.isNotEmpty) v,
   ];
 }
 
 /// Turns an NTVMR `teiraw` XML transcription of a single manuscript into a
-/// Bible-referenced [ImportResult] pack that can stand beside other editions.
+/// Bible-referenced [ImportResult] pack that can stand beside other editions. The text is that of the
+/// scribe, and each corrector has a state of its own.
 ImportResult importManuscriptTranscript(String xml, PackInfo info) {
-  final verses = manuscriptTranscripts(xml);
+  final document = _document(xml), verses = _verses(document);
   final pack = PackBuilder(
     info.references == 'bible'
         ? info
         : PackInfo.fromJson({...info.toJson(), 'references': 'bible'}),
   );
+  final result = ImportResult(pack), states = TeiStates(document, result), hands = <String>{};
+  // Those that the header does not name wrote on what the scribe had written.
+  String handOf(String? name, String other) {
+    final id = name == null || name.trim().isEmpty
+        ? other
+        : name.trim().split(RegExp(r'\s+')).join('_');
+    hands.add(id);
+    return id;
+  }
+
   for (final v in verses) {
-    final marks = addPassage(pack, v.ref, v.text);
-    final start = marks.isEmpty ? pack.tokenCount : marks.first;
-    final end = pack.tokenCount;
-    for (final c in v.corrections) {
-      final label = [
-        if (c.orig.isEmpty) '(om.)' else c.orig,
-        '→',
-        if (c.corr.isEmpty) '(om.)' else c.corr,
-        if (c.hand case final h? when h.isNotEmpty) '($h)',
-      ].join(' ');
-      pack.annotations.add(Annotation('note', start, end, {'series': 'Correction', 'text': label}));
+    // Where each word begins.
+    final at = <int>[0];
+    for (final w in v.words) {
+      at.add(at.last + w.length + 1);
+    }
+    final text = v.words.join(' '), first = pack.tokenCount;
+    addPassage(pack, v.ref, text);
+    final spans = tokenSpans(text);
+    for (final (:from, :to, :orig, :scribe, :corrections) in v.places) {
+      final place = states.nextPlace();
+      for (final (text: reading, :hand, shown: isShown) in [
+        (text: orig, hand: handOf(scribe, _scribe), shown: true),
+        for (final c in corrections)
+          (text: c.text, hand: handOf(c.hand, 'corrector'), shown: false),
+      ]) {
+        final mark = (
+          start: at[from],
+          end: to > from ? at[to] - 1 : at[from],
+          type: 'reading',
+          data: {
+            'text': reading,
+            'wit': hand,
+            'app': place,
+            if (isShown) 'shown': 'yes' else 'kind': 'correction',
+          },
+        );
+        pack.annotations.add(exactMark(mark, first, spans, text, v.ref));
+      }
     }
   }
-  return ImportResult(pack);
+  final scribe = hands.contains(_scribe) ? _scribe : hands.firstOrNull;
+  states.addHands([
+    for (final h in hands) TextState(h, kind: StateKind.hand, base: h == scribe ? null : scribe),
+  ]);
+  states.addTo(pack, const {});
+  return result;
 }
+
+/// The first hand, as Münster calls it.
+const _scribe = 'firsthand';
 
 final _booksByName = {for (final MapEntry(:key, :value) in _books.entries) value: key};
 
@@ -162,13 +217,21 @@ String? _bkvRef(String? n) {
   return book == null ? null : '$book.${int.parse(m[3]!)}.${int.parse(m[4]!)}';
 }
 
-void _collectAb(XmlElement ab, List<String> words, List<ManuscriptCorrection> corrections) {
+void _collectAb(XmlElement ab, _Verse verse) {
+  final words = verse.words;
+  void add(String written) =>
+      words.addAll(compose(written).split(RegExp(r'\s+')).where((w) => w.isNotEmpty));
   for (final child in ab.children) {
     if (child is! XmlElement) continue;
     switch (child.localName) {
       case 'w':
-        final word = _wordText(child);
-        if (word.isNotEmpty) words.add(word);
+        final word = compose(_wordText(child));
+        // The end of a word that began on the page before.
+        if (words.isNotEmpty && const {'M', 'F'}.contains(child.getAttribute('part'))) {
+          words.last += word;
+        } else {
+          add(word);
+        }
       case 'pc':
         final mark = child.innerText.trim();
         if (mark.isNotEmpty) {
@@ -181,27 +244,31 @@ void _collectAb(XmlElement ab, List<String> words, List<ManuscriptCorrection> co
       case 'gap':
         words.add('[…]');
       case 'app':
-        String? origText;
-        final corrList = <({String text, String? hand})>[];
+        String? orig, scribe;
+        final corrections = <({String text, String? hand})>[];
         for (final rdg in child.findElements('rdg')) {
           final type = rdg.getAttribute('type') ?? '';
-          final text = _rdgText(rdg);
+          final text = compose(_rdgText(rdg)), hand = rdg.getAttribute('hand');
           if (type == 'orig') {
-            origText = text;
+            orig = text;
+            scribe = hand;
           } else if (type == 'corr') {
-            corrList.add((text: text, hand: rdg.getAttribute('hand')));
+            corrections.add((text: text, hand: hand));
           }
         }
-        final shown = origText ?? corrList.firstOrNull?.text ?? '';
-        if (shown.isNotEmpty) words.add(shown);
-        for (final c in corrList) {
-          if (c.text != (origText ?? '')) {
-            corrections.add((orig: origText ?? '', corr: c.text, hand: c.hand));
-          }
-        }
+        final from = words.length;
+        add(orig ?? corrections.firstOrNull?.text ?? '');
+        if (corrections.isEmpty) continue;
+        verse.places.add((
+          from: from,
+          to: words.length,
+          orig: orig ?? '',
+          scribe: scribe,
+          corrections: corrections,
+        ));
       default:
         // Recurse into grouping elements such as <seg> or <supplied> wrapping <w>.
-        _collectAb(child, words, corrections);
+        _collectAb(child, verse);
     }
   }
 }
@@ -323,6 +390,134 @@ List<ManuscriptPlace> manuscriptReadings(String xml) {
         (after: _wordBefore(place.getAttribute('wordsegs'), words), readings: readings),
   ];
 }
+
+/// The state in [manuscriptVerse] for all the manuscripts that the edition does not name in the verse.
+const otherManuscripts = 'others';
+
+/// The text of a verse with the readings of all manuscripts that Münster's answer to [manuscriptsAddress]
+/// names, so that [TextStates] can say what each of them has. Null if there are none for the verse.
+Pack? manuscriptVerse(String ref, String xml) {
+  final XmlElement root;
+  try {
+    root = XmlDocument.parse(xml).rootElement;
+  } on XmlException {
+    throw const FormatException('The answer from Münster cannot be read');
+  }
+  String tidy(String? s) => compose((s ?? '').replaceAll('&gt;', '>').trim());
+  final words = [
+    for (final w in tidy(root.getAttribute('baselineReading')).split('|'))
+      if (w.isNotEmpty) w,
+  ];
+  final segments = root.findAllElements('segment').toList();
+  if (words.isEmpty || segments.isEmpty) return null;
+  final pack = PackBuilder(
+    PackInfo(
+      id: 'muenster',
+      title: ref,
+      language: 'grc',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: manuscriptCredit,
+      source: '${manuscriptsAddress(ref) ?? 'https://ntvmr.uni-muenster.de'}',
+      references: 'bible',
+    ),
+  )..passage(ref);
+  final bare = <String>[];
+  for (final w in words) {
+    // Marks are not part of the readings, so they are not part of the word.
+    final mark = RegExp(r'[.,;·:]*$').firstMatch(w)!.start;
+    bare.add(w.substring(0, mark));
+    pack.token(bare.last, after: '${w.substring(mark)} ');
+  }
+  final all = <String>{},
+      places =
+          <
+            ({
+              int from,
+              int to,
+              List<(Map<String, String>, Set<String>)> readings,
+              Set<String> elsewhere,
+            })
+          >[];
+  for (final s in segments) {
+    final numbers = [
+      ...RegExp(r'\d+').allMatches(s.getAttribute('wordsegs') ?? '').map((m) => int.parse(m[0]!)),
+    ];
+    if (numbers.isEmpty) continue;
+    // Words have even numbers, and the gaps between them odd ones. Also a place can begin or end with a gap.
+    final from = (numbers.first - 1) ~/ 2;
+    final to = numbers.last.isEven ? numbers.last ~/ 2 : (numbers.last - 1) ~/ 2;
+    // Readings of other words than these would give a text that nobody has.
+    if (from > words.length || to > words.length || to < from) return null;
+    final here = bare.sublist(from, to).join(' ');
+    final readings = <(Map<String, String>, Set<String>)>[], elsewhere = <String>{};
+    for (final r in s.findAllElements('segmentReading')) {
+      final label = tidy(r.getAttribute('label')), kind = _kindOf(label);
+      final read = tidy(r.getAttribute('reading')).replaceFirst(_parallel, '').trim();
+      final text = kind == ReadingKind.missing || _omitted.hasMatch(read) ? '' : read;
+      final witnesses = {
+        for (final w in tidy(r.getAttribute('witnesses')).split(RegExp(r'\s+')))
+          // In a long place, `…` says that the places within it name them.
+          if (w.isNotEmpty && w != '…') _siglum(w.replaceAll(RegExp(r'[\[\]]'), '')),
+      };
+      // Where a longer place says what they have, the places within it do not.
+      if (label == 'zu') {
+        elsewhere.addAll(witnesses);
+        continue;
+      }
+      all.addAll(witnesses);
+      readings.add((
+        {
+          'text': text,
+          if (kind == ReadingKind.missing) 'kind': NoReading.missing,
+          if (kind == ReadingKind.unclear) 'kind': NoReading.unclear,
+          if (kind == ReadingKind.reading && text == here) 'shown': 'true',
+        },
+        witnesses,
+      ));
+    }
+    if (readings.isEmpty) continue;
+    places.add((from: from, to: to, readings: readings, elsewhere: elsewhere));
+  }
+  all.remove(TextStates.rest);
+  for (final (i, place) in places.indexed) {
+    final named = {...place.elsewhere, for (final (_, w) in place.readings) ...w};
+    for (final (data, witnesses) in place.readings) {
+      pack.annotations.add(
+        Annotation('reading', place.from, place.to, {
+          ...data,
+          'app': '$i',
+          'wit': [
+            for (final w in witnesses)
+              if (w != TextStates.rest) w,
+            // All the other manuscripts, but not Fathers and versions. Of a corrector, it is his scribe.
+            if (witnesses.contains(TextStates.rest)) otherManuscripts,
+            if (witnesses.contains(TextStates.rest))
+              for (final w in all)
+                if (!named.contains(w) && _greek.hasMatch(w) && !named.contains(_scribeOf(w))) w,
+          ].join(' '),
+        }),
+      );
+    }
+  }
+  pack.states.addAll([
+    for (final w in all)
+      if (_scribeOf(w) case final scribe when scribe != w) TextState(w, base: scribe),
+  ]);
+  return Pack.open(pack.build());
+}
+
+/// The verse from which a reading may come, as in `χριστου [Mt 1,1]`, and what a longer reading says of shorter ones.
+final _parallel = RegExp(r'\s*(?:\[.*\]|\(cf\..*\))\s*$'), _omitted = RegExp(r'^om\.?$');
+
+/// A manuscript in Greek, such as `P45`, `01`, `1739S`, `L844`, and its first hand or a corrector.
+final _greek = RegExp(r'^((?:P|L|0)?\d+S?\d?)(?:C\d?|A|K|T)?$');
+
+/// The siglum without what the edition says of the reading: `V` that it seems to be there, `r` and `f` that it is spelled in
+/// another way or wrong. The first hand (`*`) has the text of the manuscript.
+String _siglum(String written) => written.replaceFirstMapped(_remarks, (m) => m[1]!);
+final _remarks = RegExp(r'^((?:P|L|0)?\d+S?\d?(?:C\d?|A|K|T)?)(?:\(?\*\)?)?[rfV]*$');
+
+String _scribeOf(String siglum) => _greek.firstMatch(siglum)?[1] ?? siglum;
 
 ReadingKind _kindOf(String label) => switch (label) {
   'zz' => ReadingKind.missing,

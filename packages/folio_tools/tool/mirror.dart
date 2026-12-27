@@ -13,18 +13,30 @@ Future<void> main(List<String> arguments) async {
   final target = arguments[0], cache = arguments.elementAtOrNull(1) ?? target;
   Directory(target).createSync(recursive: true);
   Directory(cache).createSync(recursive: true);
-  final ids = [
-    for (final e in catalogue)
-      if (e.closedToBrowsers) e.info().id,
-  ];
+  final batches = mirrorBatches(catalogue);
   await Future.wait([
-    for (var worker = 0; worker < 3; worker++)
+    for (final ids in batches)
       Isolate.run(() async {
-        for (var i = worker; i < ids.length; i += 3) {
-          await _copy(ids[i], target, cache);
+        for (final id in ids) {
+          await _copy(id, target, cache);
         }
       }),
   ]);
+}
+
+/// Volumes of one commentary share a ZIP. Keep them on one worker so that
+/// another volume cannot truncate the file while its digest is being checked.
+List<List<String>> mirrorBatches(Iterable<CatalogueEntry> entries) {
+  final batches = List.generate(3, (_) => <String>[]);
+  final workers = <String, int>{};
+  for (final entry in entries.where((e) => e.closedToBrowsers)) {
+    final id = entry.info().id;
+    final archive = entry.verifiedArchive;
+    final key = archive == null ? id : mirrorName(archive);
+    final worker = workers.putIfAbsent(key, () => workers.length % batches.length);
+    batches[worker].add(id);
+  }
+  return batches;
 }
 
 Future<void> _copy(String id, String target, String cache) async {

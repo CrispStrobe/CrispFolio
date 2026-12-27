@@ -24,7 +24,8 @@ import 'web_texts.dart' show TextPage;
 /// letters at the beginning of a line. Where Migne has nothing
 /// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
 /// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`,
-/// and `=#` those below them whose heading is only a number, `====3.====` or `===XI.===`. `EPISTOLA|%` are letters among
+/// and `=#` those below them whose heading is only a number, `====3.====`, `===XI.===` or
+/// `=== [03] ===`. `EPISTOLA|%` are letters among
 /// which some have only the number before their title, `XVIII. EDICTUM`. `%CONCILIUM` are parts whose
 /// number stands before this word at the beginning of a line: `XLVI CONCILIUM TOLETANUM`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
@@ -219,9 +220,9 @@ class _Migne {
           '(?!)(?<n$i>)'
         else if (w == '=')
           // Where headings with only a number are smaller parts, not these.
-          '^\\x01${words.contains('=#') ? r'(?!\s*(?:\d+|[IVXLC]+)\.?\s*$)' : ''}(?<n$i>)'
+          '^\\x01${words.contains('=#') ? r'(?!\s*\[?(?:\d+|[IVXLC]+)\]?\.?\s*$)' : ''}(?<n$i>)'
         else if (w == '=#')
-          '^\\x01\\s*(?<n$i>\\d+|[IVXLC]+)\\.?\\s*\$'
+          '^\\x01\\s*\\[?(?<n$i>\\d+|[IVXLC]+)\\]?\\.?\\s*\$'
         else if (w == '@')
           '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
               // `CAP. II.--VERS. 1, 2.` as a line, `VERS. 3:--` within one.
@@ -239,7 +240,8 @@ class _Migne {
         else if (w.startsWith('%'))
           '^[ :*]*(?:\\d+ )?(?:CAP\\. )?(?<n$i>[IVXLCD]+)\\.?\\s+(?=(?:${w.substring(1)})(?!\\p{L}))'
         else
-          '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
+          // With the mark of a heading of the wiki, `== LIBER II ==`, which else is left behind.
+          '(?:\\x01[ \\t]*)?(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
     unicode: true,
@@ -657,10 +659,16 @@ class _Migne {
         at: _text.length,
         type: 'head',
         data: {
-          'text': [
-            if (heading != '\x01') heading,
-            _withoutPages(title).replaceAll(_column, ''),
-          ].join(title.isEmpty ? '' : '. ').replaceAll('==', '').replaceAll(_space, ' ').trim(),
+          'text':
+              [
+                    if (heading != '\x01') heading.replaceFirst(RegExp('^\x01[ \\t]*'), ''),
+                    _withoutPages(title).replaceAll(_column, '').replaceAll('\x01', ''),
+                  ]
+                  .join(title.isEmpty ? '' : '. ')
+                  .replaceAll('==', '')
+                  .replaceAll(_space, ' ')
+                  .trim()
+                  .replaceFirstMapped(RegExp(r'^\[0*(\d+)\]$'), (m) => m[1]!),
         },
       ));
       _headings++;
@@ -747,7 +755,8 @@ class _Migne {
   }
 
   void _put(String s) {
-    final text = s.replaceAll(_space, ' ');
+    // The mark of a heading of the wiki that is no division is not text.
+    final text = s.replaceAll('\x01', '').replaceAll(_space, ' ');
     final added = _open ? text.trimLeft() : text;
     if (added.isEmpty) return;
     _text.write(added);
@@ -873,9 +882,9 @@ class _Migne {
 final _space = RegExp(r'\s+');
 final _dashes = RegExp(r'^[\s—-]+');
 
-/// `42.0819|`, `p. 0819|` or `(0819)`, where a column begins.
+/// `42.0819|`, `p. 0819|`, `(0819)` or `[819A]`, where a column begins.
 final _column = RegExp(
-  r'(\d{2,3})\.(\d{4}|\d{3}(?=[A-D]\|))[A-D]?\|?|p\. (\d{4})[A-D]?\||[(\[](\d{4})[A-D]?[)\]]',
+  r'(\d{2,3})\.(\d{4}|\d{3}(?=[A-D]\|))[A-D]?\|?|p\. (\d{4})[A-D]?\||[(\[](\d{4}|(?<=\[)\d{3}(?=[A-D]\]))[A-D]?[)\]]',
 );
 
 /// The letter of a part of a column: `42.0819B|`.
@@ -922,7 +931,10 @@ String _latinOf(String text) => text
 /// A text not [titled] is without the title that stands once more before it, which would
 /// count as a paragraph.
 String _plain(String source, {bool headings = false, bool titled = true}) {
-  var text = source.replaceAll('\r', '').replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
+  // U+FFFD is what is left of a character that was lost; the words around it are whole.
+  var text = source
+      .replaceAll(RegExp('[\r\uFFFD]'), '')
+      .replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
   final title = _title.firstMatch(text)?[1]!.trim() ?? '';
   for (var before = ''; before != text;) {
     before = text;

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:folio_core/folio_core.dart' show TextStates;
 import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
@@ -289,3 +290,10 @@ class BarAction extends StatelessWidget {
       ? IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed)
       : TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: Text(label));
 }
+
+/// What to call the state [id], whose own name is [label].
+String stateLabel(String id, String label) => switch (id) {
+  TextStates.first => tr('Before all changes'),
+  TextStates.last => tr('After all changes'),
+  _ => label,
+};

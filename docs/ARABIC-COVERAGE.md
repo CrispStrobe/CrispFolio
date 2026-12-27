@@ -68,7 +68,7 @@ and passage hashes travel. Import checks both editions before adding any
 links and accepts reversed pairs. A changed or ambiguous reference rejects
 the entire batch. Clipboard contents are read only on a paste action.
 
-For new Arabic model readings, open word details to inspect the score
-for each newly marked letter. A letter with several signs has a joint
+For new Arabic model readings, select a word and use the information button
+beside the vowel source to inspect scores for newly marked letters. A letter with several signs has a joint
 score. The original source, hidden final signs, incomplete mappings,
 unscored suggestions and reader choices carry no generated letter score.

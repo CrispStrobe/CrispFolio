@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -10,7 +11,9 @@ import 'library.dart';
 import 'marks.dart';
 
 part 'export/docx.dart';
+part 'export/ocr.dart';
 part 'export/tei.dart';
+part 'export/tei_apparatus.dart';
 part 'export/text_formats.dart';
 
 /// Formats a text can be written in, with their names and file endings.

@@ -2,8 +2,33 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Invalid embedding batch': 'Das Modell hat ungültige Textvektoren geliefert.',
   'Invalid or stale passage links': 'Ungültige oder veraltete Stellenverknüpfungen',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, Geschichte, Theologie, Lyrik und Prosa von Hindawi, Thaqalayn und Graeco-Arabic Studies',
+  "Bonaventure: Wroot Latin and English working draft":
+      "Bonaventura: Lateinischer Text und englischer Arbeitsentwurf aus Wroot",
+  "Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus": "Lateinische Lesetexte aus Quaracchi und Wilson Pruitts englischer Übersetzungsentwurf mit Verweisen auf die Quellabschnitte und Apparat",
+  "GGUF SHA-256": "Falsche GGUF-Prüfsumme (SHA-256)",
+  "GGUF length": "Falsche GGUF-Dateigröße",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Seitenmaße fehlen. Als TEI oder JSON exportieren.",
+  "No OCR pages to export.": "Keine OCR-Seiten zum Exportieren.",
+  "Wroot source archive does not match the verified receipt":
+      "Das Wroot-Quellenarchiv entspricht nicht dem geprüften Nachweis",
+  "Missing or duplicate Wroot index: {0}": "Fehlendes oder doppeltes Wroot-Register: {0}",
+  "Wroot source indices are noncommercial only":
+      "Wroot-Quellenregister dürfen nur nichtkommerziell verwendet werden",
+  "Duplicate Wroot work prefix": "Doppeltes Wroot-Werkpräfix",
+  "Unknown or duplicate Wroot chunk: {0}": "Unbekannter oder doppelter Wroot-Abschnitt: {0}",
+  "Index row for unadmitted chunk: {0}": "Registerzeile für nicht zugelassenen Abschnitt: {0}",
+  "Wroot archive index coverage differs from verified receipt":
+      "Der Umfang des Wroot-Archivregisters weicht vom geprüften Nachweis ab",
+  "Empty Wroot index": "Leeres Wroot-Register",
+  "Invalid Wroot index header": "Ungültiger Wroot-Registerkopf",
+  "Ragged Wroot index record": "Wroot-Registereintrag mit falscher Feldzahl",
+  "Unexpected characters after quoted TSV field":
+      "Unerwartete Zeichen nach TSV-Feld in Anführungszeichen",
+  "Unterminated quoted TSV field": "Nicht abgeschlossenes TSV-Feld in Anführungszeichen",
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
@@ -323,10 +348,6 @@ const germanMessages = {
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
   'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions': 'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
-  'Bonaventure: Wroot Latin and English working draft':
-      'Bonaventura: Arbeitsfassung von Wroot, lateinisch und englisch',
-  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Lateinische Lesetexte nach der Ausgabe von Quaracchi und Wilson Pruitts englische Rohübersetzung; mit den Abschnittsnummern der Quelle und dem Apparat',
-  'Invalid embedding batch': 'Das Modell erhielt unbrauchbare Eingaben',
   'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',
@@ -334,7 +355,7 @@ const germanMessages = {
   'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
   'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words': 'Werke von 112 Autoren auf Latein, von Cyprian, Minucius Felix und Laktanz bis Beda: Ambrosius, Hieronymus, Rufinus, Hilarius, Leo und Gregor der Große zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Johannes Cassian über die Mönche, Prosper und Fulgentius über die Gnade, Sulpicius Severus und Gregor von Tours zur Geschichte, Gedichte von Sidonius und Venantius Fortunatus, Boethius zu Logik, Musik und Arithmetik, Cassiodor mit seinen Staatsbriefen, Isidor von Sevilla mit seinen Etymologien, die Leben und Sprüche der Wüstenväter (Vitae patrum), die Homilien zum Kirchenjahr unter dem Namen des Paulus Diaconus und Festus über die Wörter',
   'Carolingian writers, after Migne': 'Karolingische Autoren nach Migne',
-  'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Werke von 118 Autoren des 8. bis frühen 11. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Walahfrid Strabo, Paschasius Radbertus, Ratramnus, Haimo, Remigius von Auxerre, Smaragdus, Amalar und Sedulius Scotus, die Geschichtsschreiber Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind und Thietmar, Hrotsvits Dramen, Notkers Sequenzen, Odo von Cluny, Gerbert, die Libri Carolini, Dhuoda, Eulogius und Alvarus von Córdoba, die Konzilien von Nizäa (787) und Konstantinopel (869) im Latein des Anastasius sowie viele Heiligenleben',
+  'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orléans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Werke von 120 Autoren des 8. bis frühen 11. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Walahfrid Strabo, Jonas von Orléans über das Leben der Laien, Könige und Bilder, Paschasius Radbertus, Ratramnus, Haimo, Remigius von Auxerre, Smaragdus, Amalar und Sedulius Scotus, die Geschichtsschreiber Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind und Thietmar, Hrotsvits Dramen, Notkers Sequenzen, Odo von Cluny, Gerbert, die Libri Carolini, Dhuoda, Eulogius und Alvarus von Córdoba, die Konzilien von Nizäa (787) und Konstantinopel (869) im Latein des Anastasius sowie viele Heiligenleben',
   'Popes and later writers, after Migne': 'Päpste und spätere Autoren nach Migne',
   'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Briefe und Dekrete von 57 Päpsten des 7. bis frühen 13. Jahrhunderts auf Latein, mit den Nummern der Briefe: Martin I., Leo III., Nikolaus I., Johannes VIII., die Konzilien Gregors VII., Urban II., Paschalis II., Calixt II., Innozenz II., Eugen III., Hadrian IV. und Innozenz III. mit seinen Werken über das Elend des Menschen und über die Messe; dazu die Predigten Ekberts von Schönau gegen die Katharer',
   'Councils and liturgy, after Migne': 'Konzilien und Liturgie nach Migne',
@@ -416,6 +437,18 @@ const germanMessages = {
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
       'Kommentar ohne gefundene Zeile zum vorigen gestellt',
+  'Commentaries on the Mishnah': 'Kommentare zur Mischna',
+  'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, to read beside the Mishnah': 'Maimonides, Bartenura, Tosafot Jom Tow, Melechet Schlomo, Tiferet Jisrael und andere, zum Lesen neben der Mischna',
+  'Jewish law': 'Jüdisches Recht',
+  'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot Gedolot to Mishnah Berurah': 'Der Rif und der Rosch, der Tur, Kommentare zum Schulchan Aruch und Gesetzbücher von den Halachot Gedolot bis zur Mischna Berura',
+  'Responsa': 'Responsen',
+  'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century': 'Antworten von Rabbinern auf Rechtsfragen, von den Geonim und Maimonides bis ins 19. Jahrhundert',
+  'Jewish thought and learning': 'Jüdisches Denken und Lernen',
+  'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, Ethik, Kommentare zum Midrasch und zur Haggada, Grammatik und Gebete, vom Mittelalter bis ins frühe 20. Jahrhundert',
+  'Kabbalah and Hasidism': 'Kabbala und Chassidismus',
+  'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Jezira, Gikatilla, Cordovero, die Schriften von Chaim Vital, Kommentare zum Sohar und die Meister des Chassidismus',
+  'Commentaries on the Jerusalem Talmud': 'Kommentare zum Jerusalemer Talmud',
+  'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Mosche, Korban HaEda, der Ridbas, der Gaon von Wilna und andere aus der Ausgabe von Piotrków, zum Lesen neben dem Traktat',
   'Mishneh Torah': 'Mischne Tora',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew': 'Das Gesetzbuch des Maimonides in seinen vierzehn Büchern, mit der Einleitung, unpunktiertes Hebräisch',
   'Passages have the numbers of the lines of the Talmud that they explain.':
@@ -701,6 +734,7 @@ const germanMessages = {
   "Unsupported church edition: {0}": "Nicht unterstützte kirchliche Ausgabe: {0}",
   "Empty church edition: {0}": "Leere kirchliche Ausgabe: {0}",
   "Invalid LiLa terminal": "Ungültiges LiLa-Token",
+  'The changes of {0} do not fit its text': 'Die Änderungen von {0} passen nicht zu ihrem Text',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

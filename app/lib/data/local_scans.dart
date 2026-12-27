@@ -6,6 +6,7 @@ import 'package:folio_import/folio_import.dart' show addPassage;
 import 'package:folio_tools/folio_tools.dart';
 
 import '../words/words.dart';
+import 'ocr_compare.dart';
 import 'scan_proof.dart';
 import 'storage.dart';
 
@@ -55,13 +56,16 @@ class LocalScans {
     required List<HistoricalOcrScan> scans,
     required List<HistoricalOcrRecord> records,
     required Future<Uint8List> Function(int) render,
+    Future<LocalReading> Function(int, Uint8List, String)? recognize,
     required void Function(int) progress,
   }) async {
     if (base(id) != id || scans.isEmpty || await storage.read('$id.index') != null) {
       throw ArgumentError.value(id);
     }
-    final manual = records.isEmpty;
-    if (!manual && records.length != scans.length) throw ArgumentError('Incomplete OCR');
+    final manual = records.isEmpty && recognize == null;
+    if (recognize == null && !manual && records.length != scans.length) {
+      throw ArgumentError('Incomplete OCR');
+    }
     PackBuilder builder(String key, String name) => PackBuilder(
       PackInfo(
         id: key,
@@ -85,7 +89,7 @@ class LocalScans {
         progress(i);
         final bytes = await render(i);
         final hash = scan.checkImage(bytes);
-        final record = manual ? null : records[i];
+        final record = records.isEmpty ? null : records[i];
         if (record?.imageSha256 != null && record!.imageSha256 != hash) {
           throw FormatException('Image changed: ${scan.imageName}');
         }
@@ -105,6 +109,57 @@ class LocalScans {
           if (scan.leaf != null) 'leaf': scan.leaf!,
           if (notes.isNotEmpty) ...{'note': notes.join('\n'), 'uncertain': true},
         };
+        if (recognize != null) {
+          final pair = await recognize(i, bytes, hash);
+          final page = pair.primary;
+          final rows = printedLines(page);
+          final alternatives = pair.second == null
+              ? null
+              : alignReadings(rows, printedLines(pair.second!));
+          final evidence = [
+            for (final (j, row) in rows.indexed) lineEvidence(row, pair, alternatives?[j]),
+          ];
+          if (evidence.any((e) => e.containsKey('reason'))) pages[n]!['uncertain'] = true;
+          var paragraph = 0;
+          for (var j = 0; j < rows.length; j++) {
+            if (j == 0 ||
+                rows[j].regionId != rows[j - 1].regionId ||
+                rows[j].column != rows[j - 1].column) {
+              var end = j + 1;
+              while (end < rows.length &&
+                  rows[end].regionId == rows[j].regionId &&
+                  rows[end].column == rows[j].column) {
+                end++;
+              }
+              spans.add([reading.passageCount, n, lines.passageCount]);
+              _passage(
+                reading,
+                '$n.${++paragraph}',
+                rows.getRange(j, end).map((r) => r.text).join(' '),
+                n,
+                scan.imageName,
+              );
+            }
+            _passage(
+              lines,
+              '$n.${j + 1}',
+              rows[j].text,
+              n,
+              scan.imageName,
+              evidence: evidence[j],
+              pageData: j == 0
+                  ? {
+                      'width': '${page.width}',
+                      'height': '${page.height}',
+                      'sha256': hash,
+                      'ocr': jsonEncode(page.toJson()),
+                      if (pair.second != null) 'comparison': jsonEncode(pair.second!.toJson()),
+                    }
+                  : const {},
+            );
+          }
+          continue;
+        }
         final texts = manual
             ? ['']
             : [for (final block in record!.result.page.blocks) ...block.fullLines];
@@ -146,13 +201,24 @@ class LocalScans {
     }
   }
 
-  void _passage(PackBuilder b, String ref, String text, String n, String image) {
+  void _passage(
+    PackBuilder b,
+    String ref,
+    String text,
+    String n,
+    String image, {
+    Map<String, String> evidence = const {},
+    Map<String, String> pageData = const {},
+  }) {
     final start = b.tokenCount;
     if (ref.endsWith('.1')) {
-      b.annotations.add(Annotation('page', start, start, {'n': n, 'image': image}));
+      b.annotations.add(Annotation('page', start, start, {'n': n, 'image': image, ...pageData}));
     }
     addPassage(b, ref, text);
     if (b.tokenCount == start) b.token('');
-    b.annotations.add(Annotation('line', start, b.tokenCount, {'id': ref}));
+    b.annotations.add(Annotation('line', start, b.tokenCount, {'id': ref, ...evidence}));
+    if (evidence['reason'] case final reason?) {
+      b.annotations.add(Annotation('doubt', start, b.tokenCount, {'reason': reason}));
+    }
   }
 }

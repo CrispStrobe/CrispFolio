@@ -1,10 +1,13 @@
 import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show stateMark;
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
-import 'word_score.dart';
+import '../words/words.dart';
 import 'citations.dart';
+import 'word_score.dart';
+import 'token_reveal.dart';
 
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
 /// inline citations can be tapped.
@@ -17,6 +20,7 @@ class PassageText extends StatefulWidget {
     required this.style,
     this.lead = '',
     this.marked = const [],
+    this.reveal,
     this.selected,
     this.counterparts = const {},
     this.scoreSource,
@@ -43,6 +47,7 @@ class PassageText extends StatefulWidget {
 
   /// Search matches.
   final List<Span> marked;
+  final TokenReveal? reveal;
 
   /// The word whose explanation is open.
   final (int, int)? selected;
@@ -168,17 +173,32 @@ class _PassageTextState extends State<PassageText> {
     final after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
+    // In the text of a manuscript or a stage: where it is not that of the edition, and where nobody knows.
+    final differing = <int>{}, unrecorded = <int>{}, without = <int, String>{};
     Color? colorOf(int token) {
       if (widget.selected case final s? when token >= s.$1 && token < s.$2) {
         return colors.primaryContainer;
       }
       if (widget.counterparts.contains(token)) return colors.secondaryContainer;
-      return widget.marked.any((m) => token >= m.start && token < m.end) ? markedColor : null;
+      if (widget.marked.any((m) => token >= m.start && token < m.end)) return markedColor;
+      return differing.contains(token) ? colors.tertiaryContainer : null;
     }
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    for (final a in annotations) {
+      if (a.type != stateMark) continue;
+      final lost = a.data['basis'] == StateBasis.lacking.name;
+      if (a.end == a.start) {
+        // A sign for the words that it leaves out, or that are lost.
+        without[a.start] = lost ? '[…]' : '‸';
+      } else {
+        (a.data['basis'] == StateBasis.unrecorded.name ? unrecorded : differing).addAll([
+          for (var t = a.start; t < a.end; t++) t,
+        ]);
+      }
+    }
     final passageNotes = widget.diplomatic ? annotations : const <Annotation>[];
     // For ordinary prose keep the citation gutter inline rather than forcing
     // artificial source line breaks. Never suppress the stored full anchors.
@@ -206,6 +226,22 @@ class _PassageTextState extends State<PassageText> {
       for (final suggestion in widget.suggestedLines) {
         if (!storedLines.contains(suggestion.ref) && shownLine(suggestion.ref)) {
           (lineAt[suggestion.targetToken] ??= []).add('≈${suggestion.ref}');
+        }
+      }
+      // Keep edition line starts distinct from actual chapter word boundaries.
+      // A projected or aligned translation marker always retains its ≈ label.
+      if (passage != null && !widget.diplomatic) {
+        for (final anchor in aristotleChapterAnchors(
+          pack,
+          passage,
+          projections: widget.suggestedLines,
+        )) {
+          final estimated = const {'aligned', 'approximate', 'projected'}.contains(anchor.evidence);
+          final label = tr('Ch. {0} · {1}', [
+            aristotleChapterLabel(pack, anchor.chapter),
+            anchor.chapter.line,
+          ]);
+          (lineAt[anchor.token] ??= []).add(estimated ? '≈$label' : label);
         }
       }
     }
@@ -240,6 +276,7 @@ class _PassageTextState extends State<PassageText> {
     var length = 0;
     final doubted = widget.points && pack.layerNames.contains(marksLayer);
     bool isDoubtful(int token) =>
+        unrecorded.contains(token) ||
         doubted && (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false);
     Color? color;
     var doubtful = false;
@@ -325,6 +362,7 @@ class _PassageTextState extends State<PassageText> {
         );
         length += shown.length;
       }
+      if (without[t] case final sign?) writePlain('$sign ', colors.tertiaryContainer, false, null);
       for (final label in lineAt[t] ?? const <String>[]) {
         writePlain('$label ', null, true, null);
       }
@@ -378,6 +416,9 @@ class _PassageTextState extends State<PassageText> {
       // Hemistichs are joined by a stroke in the text and stand on lines here.
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
     }
+    if (widget.to == end && without[end] != null) {
+      writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
+    }
     if (passageNotes.isNotEmpty && widget.to == end) {
       for (final a in passageNotes) {
         if (a.type == 'gap' && a.start == end && a.end == end) {
@@ -406,6 +447,27 @@ class _PassageTextState extends State<PassageText> {
           : DefaultSelectionStyle.of(context).selectionColor ??
                 colors.primary.withValues(alpha: 0.3),
     );
+    if (widget.reveal case final request?
+        when request.pending && request.token >= widget.from && request.token < widget.to) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !identical(widget.reveal, request) || !request.pending) return;
+        final box = _key.currentContext?.findRenderObject();
+        final index = request.token - widget.from;
+        if (box is! RenderParagraph ||
+            index < 0 ||
+            index >= _offsets.length ||
+            _wordLengths[index] == 0) {
+          return;
+        }
+        final boxes = box.getBoxesForSelection(
+          TextSelection(
+            baseOffset: _offsets[index],
+            extentOffset: _offsets[index] + _wordLengths[index],
+          ),
+        );
+        if (boxes.isNotEmpty) request.show(context, box, boxes.first.toRect());
+      });
+    }
     final content = ranges.isEmpty ? paragraph : ScoreHints(ranges: ranges, child: paragraph);
     if (widget.onWord == null && widget.onCitation == null) return content;
     return MouseRegion(

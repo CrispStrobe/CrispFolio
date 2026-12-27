@@ -6,7 +6,16 @@ For the desktop helper and all five CLI examples see [setup](../README.md). In t
 
 ## Linux preview
 
-The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) includes the command line, graphical app, neural parser and Arabic verse scanner. Use a recent Linux x86-64 system with AVX2, GTK 3 and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
+The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) includes the command line, graphical app, neural parser and Arabic verse scanner. Use a recent Linux x86-64 system with AVX2, GTK 3, libsecret, glibc 2.38+ and GLIBCXX_3.4.32+. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
+
+Preview 2 includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-2/crispnlp-linux.md) includes package verification and startup commands.
+
+```sh
+bin/folio get nlp-ar-v3-continued
+printf '%s\n' 'سافر محمد من دمشق إلى بغداد.' | bin/folio nlp ar
+```
+
+Look for محمد as a person and دمشق and بغداد as places. The CLI reports UTF-8 byte offsets. Unset `CRISPNLP_EXECUTABLE` if it points to an older helper. The updated helper finds more names and makes more false positive predictions. On modern Arabic IAHLT text, entity token F1 rose from 80.03% to 81.61% while precision fell from 86.91% to 83.66%. Review suggested names in historical prose separately.
 
 The [new dependency decoder](https://github.com/CrispStrobe/CrispEmbed/blob/639e6d40d/docs/validation/nlp/trees/README.md) picks a complete tree for the predicted root. Hebrew name suggestions recover more named tokens, with more false positives. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` before launch to reproduce the previous decoder. The POS models are unchanged. Keep suggestions separate from the source text.
 

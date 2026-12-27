@@ -38,6 +38,8 @@ export 'src/manuscripts.dart';
 export 'src/matched_pages.dart';
 export 'src/medieval_providers.dart';
 export 'src/mgh.dart' show importMgh;
+export 'src/mended.dart';
+export 'src/state_pack.dart';
 export 'src/migne.dart' show importMigne;
 export 'src/scanned_columns.dart'
     show
@@ -60,6 +62,7 @@ export 'src/sefaria.dart';
 export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
+export 'src/tei_states.dart' show TeiStates;
 export 'src/tokenise.dart' show addPassage, FixedToken;
 export 'src/quran_morphology.dart';
 export 'src/translations.dart';
@@ -75,3 +78,4 @@ export 'src/wordnet.dart';
 export 'src/work_corpus.dart';
 export 'src/words_lexicon.dart';
 export 'src/vetera_novis.dart' show importVeteraNovis;
+export 'src/wroot_evidence.dart';

@@ -5,9 +5,12 @@ import 'package:crispfolio/data/parsha.dart';
 import 'package:crispfolio/data/routes.dart';
 import 'package:crispfolio/pages/daf_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart' show PackBuilder;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support.dart' show desktop, info, shelfWith, show, tapWord;
 
 const text = {
   'mainText': {'hebrew': 'א ב ג ד'},
@@ -80,6 +83,31 @@ final pieces = {
 };
 
 void main() {
+  testWidgets('Bavli roots and online lookups respect separate study pane settings', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    const id = 'sefaria.bavli.shabbat';
+    final b = PackBuilder(info(id, 'he', 'plain'))
+      ..passage('31a.1')
+      ..token('איתמר')
+      ..token('אמר');
+    await shelf.add(b.build());
+    shelf.studyLayouts['word'] = {'word': 'closed', 'sources': 'hidden'};
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of $id'));
+    await tester.pumpAndSettle();
+    await tapWord(tester, 'איתמר');
+    final root = find.textContaining('Root · אמר');
+    expect(root, findsNothing);
+    await tester.tap(find.text('Word study'));
+    await tester.pumpAndSettle();
+    expect(root, findsOneWidget);
+    await tapWord(tester, 'אמר');
+    expect(find.textContaining('Send word to talmud.dev'), findsNothing);
+    expect(root, findsNothing);
+  });
+
   test('Common forms, ambiguous words, and opt-in word lookup', () async {
     expect(knownDafWord('דִּכְתִיב:'), ('arc', 'כתב'));
     expect(knownDafWord('אמר'), isNull);

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'fold.dart';
 import 'pack.dart';
 import 'same_words.dart';
@@ -31,6 +33,7 @@ class CollationFlag {
     required this.baseText,
     required this.witnessText,
     required this.context,
+    required this.words,
     this.detail,
   });
 
@@ -41,6 +44,9 @@ class CollationFlag {
   final String witnessText;
   final String context;
   final String? detail;
+
+  /// Where the words of the base are, or the words before and after which the others stand.
+  final ({int start, int end, bool behind})? words;
 }
 
 /// Full report of [collateWitnesses].
@@ -105,8 +111,10 @@ class _WitnessToken {
     required this.norm,
     required this.before,
     required this.after,
+    required this.token,
   });
 
+  final int token;
   final String ref;
   final String surface;
   final String norm;
@@ -242,8 +250,30 @@ CollationReport collateWitnesses(
     counts[flag.kind] = (counts[flag.kind] ?? 0) + 1;
   }
 
-  void emitRawGap(int aFrom, int aTo, int bFrom, int bTo) {
-    if (aFrom == aTo && bFrom == bTo) return;
+  // Where both count alike, each verse has a difference of its own.
+  List<(int, int, int, int)> byRef(int aFrom, int aTo, int bFrom, int bTo) {
+    final whole = [(aFrom, aTo, bFrom, bTo)];
+    if (bFrom == bTo) return whole;
+    final refs = <String>[];
+    for (var k = max(0, aFrom - 1); k < min(a.length, aTo + 1); k++) {
+      if (refs.lastOrNull != a[k].ref) refs.add(a[k].ref);
+    }
+    final out = <(int, int, int, int)>[];
+    var i = aFrom, j = bFrom;
+    for (final ref in refs) {
+      final (iFrom, jFrom) = (i, j);
+      while (i < aTo && a[i].ref == ref) {
+        i++;
+      }
+      while (j < bTo && b[j].ref == ref) {
+        j++;
+      }
+      if (i > iFrom || j > jFrom) out.add((iFrom, i, jFrom, j));
+    }
+    return j == bTo ? out : whole;
+  }
+
+  void emitOne(int aFrom, int aTo, int bFrom, int bTo) {
     // A chapter that only one of them has is at the same place in the other.
     final baseRef = _refAt(a.isEmpty ? b : a, a.isEmpty ? bFrom : aFrom);
     final witnessRef = _refAt(b.isEmpty ? a : b, b.isEmpty ? aFrom : bFrom);
@@ -252,6 +282,15 @@ CollationReport collateWitnesses(
     final context = _contextAround(a, aFrom, aTo);
 
     if (aFrom == aTo) {
+      // Words at the beginning of a verse belong to it, and not to the end of the one before.
+      final behind =
+          aFrom > 0 &&
+          (aFrom == a.length || a[aFrom - 1].ref == b[bFrom].ref || a[aFrom].ref != b[bFrom].ref);
+      final at = a.isEmpty
+          ? null
+          : behind
+          ? a[aFrom - 1].token
+          : a[aFrom].token;
       addFlag(
         CollationFlag(
           kind: CollationKind.insertion,
@@ -260,10 +299,12 @@ CollationReport collateWitnesses(
           baseText: '',
           witnessText: witnessText,
           context: context,
+          words: at == null ? null : (start: at, end: at, behind: behind),
         ),
       );
       return;
     }
+    final words = (start: a[aFrom].token, end: a[aTo - 1].token + 1, behind: false);
     if (bFrom == bTo) {
       addFlag(
         CollationFlag(
@@ -273,6 +314,7 @@ CollationReport collateWitnesses(
           baseText: baseText,
           witnessText: '',
           context: context,
+          words: words,
         ),
       );
       return;
@@ -286,8 +328,16 @@ CollationReport collateWitnesses(
         baseText: baseText,
         witnessText: witnessText,
         context: context,
+        words: words,
       ),
     );
+  }
+
+  void emitRawGap(int aFrom, int aTo, int bFrom, int bTo) {
+    if (aFrom == aTo && bFrom == bTo) return;
+    for (final (i, iTo, j, jTo) in byRef(aFrom, aTo, bFrom, bTo)) {
+      emitOne(i, iTo, j, jTo);
+    }
   }
 
   void checkSpanPunctuation(int aStart, int aEnd, int bStart, int bEnd) {
@@ -309,6 +359,7 @@ CollationReport collateWitnesses(
           baseText: '${aFirst.before.trimLeft()}$baseWord',
           witnessText: '${bFirst.before.trimLeft()}$witnessWord',
           context: context,
+          words: (start: aFirst.token, end: aLast.token + 1, behind: false),
           detail: aQuote ? 'opening quote only in base' : 'opening quote only in witness',
         ),
       );
@@ -335,6 +386,7 @@ CollationReport collateWitnesses(
           baseText: '${aFirst.before.trimLeft()}$baseWord${aLast.after.trimRight()}',
           witnessText: '${bFirst.before.trimLeft()}$witnessWord${bLast.after.trimRight()}',
           context: context,
+          words: (start: aFirst.token, end: aLast.token + 1, behind: false),
           detail: detail,
         ),
       );
@@ -381,6 +433,7 @@ CollationReport collateWitnesses(
           baseText: [for (var m = matchAStart; m < matchAEnd; m++) a[m].surface].join(' '),
           witnessText: [for (var m = matchBStart; m < matchBEnd; m++) b[m].surface].join(' '),
           context: _contextAround(a, matchAStart, matchAEnd),
+          words: (start: a[matchAStart].token, end: a[matchAEnd - 1].token + 1, behind: false),
         ),
       );
       checkSpanPunctuation(matchAStart, matchAEnd, matchBStart, matchBEnd);
@@ -449,7 +502,16 @@ List<_WitnessToken> _extractTokens(Pack pack, String layerName, Iterable<int>? p
       if (norm.isEmpty) continue;
       final before = t == start ? pack.lead(p) : (afterLayer?.value(t - 1) ?? '');
       final after = afterLayer?.value(t) ?? '';
-      list.add(_WitnessToken(ref: ref, surface: surface, norm: norm, before: before, after: after));
+      list.add(
+        _WitnessToken(
+          ref: ref,
+          surface: surface,
+          norm: norm,
+          before: before,
+          after: after,
+          token: t,
+        ),
+      );
     }
   }
   return list;

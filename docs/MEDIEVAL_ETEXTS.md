@@ -433,3 +433,44 @@ real Dart TEI packs were built and reopened (6,096 nonempty passages, 142,330
 annotations, all 57 Latin/English pairs have identical ordered chunk IDs).
 This verifies importability and chunk correspondence, not correctness of the
 translation, source apparatus assignments or unreviewed citation targets.
+
+### Wroot source index reader (27 December 2026)
+
+The optional Tier B auxiliary index derives locally from the existing verified
+43,753,447-byte Wroot archival ZIP at HF revision
+`dc2ae49383a88bda77b5db70f6cead340bc9e7cd`; no additional upload. It checks
+the archive SHA-256 before parsing. The actual pack reopened with 3,048 chunk
+references, 69,490 citation rows and 22,863 authority rows (92,353 total,
+1,017,506 tokens; 41,877,180-byte pack). All 11,473 candidate chunk-to-chunk
+links and backlinks have exact admitted reading-chunk IDs; they are source
+suggestions, not independently verified citations or claims of dependence.
+Ambiguous and unresolved source rows remain searchable. The index is separate
+from the 114 bilingual reading TEIs, excluded from store builds, and does not
+claim paragraph-level alignment or critical-edition status.
+
+The structured evidence search operates on this same offline ledger, with
+case/accent-insensitive free text, citation/authority type, structured author
+and work filters, and bounded paginated results. Selecting a result opens its
+admitted source chunk, not an independently adjudicated destination. No
+additional dataset publication or new source grant is needed.
+
+For bilingual reading, the same pinned work and revision have a shared
+chunk-address system. The existing parallel navigation and `TextMatcher`
+can constrain suggestions to that matching chunk, using the existing
+sentence matcher for bounded excerpts where it supplies non-doubtful
+evidence. Estimated positions are labelled; a missing chunk is not replaced
+with an unrelated one. This is not a paragraph-level gold alignment.
+
+Local evidence on the actual verified archive: 92,353 rows searchable;
+69,490 citations, 22,863 authorities, including 3,715 structured Aristotle
+author matches and 447 with an Ethica work match. A nine-work, two-direction
+sample across the pinned bilingual Wroot editions returned all 18 requested
+chunk IDs, 14 with the existing sentence matcher's non-doubtful suggestion
+and four with an address-only position estimate. This checks navigation
+coverage, not independent sentence-level accuracy. The reader also reuses
+the shared `ParallelHistory` for explicitly saved bidirectional passage
+links, invalidated when an endpoint's text/revision changes. Opening a parallel
+preview now highlights and reveals its proposed target word if the exact
+edition and passage tokens still agree. This improves within-chunk navigation,
+without inferring exact sentence correspondence or persisting a word-level
+share link. Flutter widget verification is pending hosted CI.
