@@ -101,6 +101,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
+- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 from the pictures, too. Their text by the Internet Archive has 83, 83 and only 69 % of
+  the Greek words right as far as other texts have them.
 - **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
   again with `word_pairs.dart` when some ten more volumes are read, and compare
   with the figures there.
