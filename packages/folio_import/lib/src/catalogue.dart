@@ -13,6 +13,7 @@ import 'inscriptions.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
+import 'ocp.dart';
 import 'report.dart';
 import 'sefaria.dart';
 import 'sword.dart';
@@ -28,6 +29,8 @@ part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
 part 'catalogue/transmission.dart';
+part 'catalogue/ocp.dart';
+part 'catalogue/ocp.g.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
