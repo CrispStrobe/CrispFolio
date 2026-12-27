@@ -257,6 +257,34 @@ void main() {
     expect(shelf.progress.linking('gnt', 'vulgate').value, isNull);
   });
 
+  test('reuse unchanged alignment across restart and invalidate changed input', () async {
+    final storage = MemoryStorage();
+    var calls = 0;
+    Shelf make() => Shelf(
+      storage,
+      openModels: (_) => FakeModels(),
+      linker: (job, progress, {cancel}) async {
+        calls++;
+        return (startLinking(job)..run().forEach(progress)).pack;
+      },
+    );
+    final first = make();
+    await first.add(greek().pack.build());
+    await first.add(latin().pack.build());
+    await first.linkWords('gnt', 'vulgate');
+    first.dispose();
+    final next = make();
+    addTearDown(next.dispose);
+    await next.load();
+    await next.linkWords('gnt', 'vulgate');
+    expect(calls, 1);
+    await next.linkWords('gnt', 'vulgate', reuse: false);
+    expect(calls, 2);
+    await next.add(latin().pack.build());
+    await next.linkWords('gnt', 'vulgate');
+    expect(calls, 3);
+  });
+
   test('a model for meaning reads the sentences of texts divided differently', () async {
     final jobs = <LinkJob>[];
     final shelf = Shelf(

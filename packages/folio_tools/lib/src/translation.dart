@@ -1,12 +1,49 @@
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'alignment_semantics.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'models.dart';
+
+/// Fingerprint both complete inputs (including segmentation and any helper
+/// editions). Never reuse an inference whose model revision is unknown.
+String? alignmentFingerprint(
+  Uint8List source,
+  Uint8List target,
+  List<(Uint8List, Uint8List)> helpers,
+  WordLinkModel? model,
+  MeaningSearchModel? semantic,
+) {
+  if ((model != null && model.sha256 == null) || (semantic != null && semantic.sha256 == null)) {
+    return null;
+  }
+  String hash(Uint8List bytes) => sha256.convert(bytes).toString();
+  return sha256
+      .convert(
+        utf8.encode(
+          jsonEncode([
+            'alignment-v1',
+            hash(source),
+            hash(target),
+            model?.id,
+            model?.sha256,
+            model?.matching.name,
+            semantic?.id,
+            semantic?.sha256,
+            semantic?.prompt,
+            for (final (s, t) in helpers) [hash(s), hash(t)],
+          ]),
+        ),
+      )
+      .toString();
+}
+
+String alignmentOutputHash(Uint8List bytes) => sha256.convert(bytes).toString();
 
 /// Installed texts with translations in the languages of [source] and
 /// [translation]. They teach the aligner the vocabulary when the texts
@@ -224,6 +261,9 @@ class TranslationLinks {
 Uint8List? withLinksOf(Uint8List now, Uint8List linked, String source) {
   final text = Pack.open(now), done = Pack.open(linked), layer = done.layer(linkLayer(source))!;
   if (text.tokenCount != done.tokenCount || text.passageCount != done.passageCount) return null;
+  for (var i = 0; i < text.passageCount; i++) {
+    if (text.refs[i] != done.refs[i] || text.start(i) != done.start(i)) return null;
+  }
   for (var t = 0; t < text.tokenCount; t++) {
     if (text.layer('text')!.value(t) != done.layer('text')!.value(t)) return null;
   }

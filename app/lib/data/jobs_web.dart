@@ -163,7 +163,10 @@ class Jobs {
                 [
                   l.source,
                   l.weight,
-                  if (r.links case ScoredLinks<Object?> scored) scored.scores[i],
+                  if (r.links case ScoredLinks<Object?> scored) ...[
+                    scored.scores[i],
+                    scored.alternatives?[i],
+                  ],
                 ],
             ]).toJS,
           );
@@ -199,7 +202,8 @@ class Jobs {
           return jsonEncode([
             for (final words in step)
               [
-                for (final w in words) [w.text, w.share, w.weakest ?? w.share, w.others],
+                for (final w in words)
+                  [w.text, w.share, w.weakest ?? w.share, w.others, w.letterScores],
               ],
           ]).toJS;
         }

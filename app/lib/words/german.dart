@@ -1,5 +1,37 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Model scores for added marks, grouped by letter':
+      'Modellwerte für ergänzte Zeichen je Buchstabe',
+  'Saved word corrections use different passage boundaries.':
+      'Gespeicherte Wortkorrekturen verwenden andere Abschnittsgrenzen.',
+  'Alternative reading · {0}': 'Alternative Übersetzung · {0}',
+  'Strict spelling test including long vowels. Shadda alone does not count.':
+      'Strenge Prüfung einschließlich Langvokalen. Šadda allein zählt nicht.',
+  'Final marks include shadda and do not establish grammatical case.':
+      'Auch Šadda zählt als Endzeichen. Der Kasus lässt sich daraus nicht ableiten.',
+  'Each Arabic letter counts once, including letters with multiple marks.':
+      'Jeder arabische Buchstabe zählt einmal, auch mit mehreren Zeichen.',
+  'Arabic coverage': 'Arabische Diakritika',
+  'Exclude raw OCR': 'Unkorrigierte OCR ausschließen',
+  'Tier A only': 'Nur Stufe A',
+  'Raw OCR': 'Unkorrigierte OCR',
+  'Vowel or sukun on every letter': 'Vokal oder Sukūn an jedem Buchstaben',
+  'Words with a final mark': 'Wörter mit markiertem Auslaut',
+  'Marked Arabic letters': 'Markierte arabische Buchstaben',
+  'Invalid links or changed passages.': 'Ungültige Verknüpfungen oder geänderte Stellen.',
+  'New passage links saved: {0}': 'Neue Stellenverknüpfungen gespeichert: {0}',
+  'Merge links from clipboard': 'Verknüpfungen aus der Zwischenablage hinzufügen',
+  'Saved links copied.': 'Gespeicherte Verknüpfungen kopiert.',
+  'Copy saved links': 'Gespeicherte Verknüpfungen kopieren',
+  'Exchange references and hashes for these two editions.':
+      'Stellenangaben und Prüfsummen für diese beiden Ausgaben austauschen.',
+  'Only this passage has flagged words.': 'Nur diese Stelle enthält auffällige Wörter.',
+  'No flagged words in this view.': 'Keine auffälligen Wörter in dieser Ansicht.',
+  'Review words below either threshold and all doubtful links.':
+      'Wörter unter einem der Schwellenwerte und alle unsicheren Zuordnungen prüfen.',
+  'Word review thresholds': 'Schwellenwerte für die Wortprüfung',
+  'Next passage to review': 'Nächste Prüfstelle',
+  'Alignment': 'Zuordnung',
   'Model evidence only. These scores do not measure correctness.':
       'Modellwerte. Sie geben keine Wahrscheinlichkeit für die Richtigkeit an.',
   'Doubtful alignment': 'Unsichere Zuordnung',

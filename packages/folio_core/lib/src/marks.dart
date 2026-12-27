@@ -124,7 +124,14 @@ String withoutMarks(String text, String language) {
 
 /// One way to mark a word.
 class Reading {
-  Reading(this.text, this.share, {this.weakest, this.others = const [], this.agreed = false});
+  Reading(
+    this.text,
+    this.share, {
+    this.weakest,
+    this.letterScores = const [],
+    this.others = const [],
+    this.agreed = false,
+  });
 
   final String text;
 
@@ -136,6 +143,10 @@ class Reading {
   /// words better than the share of all letters together, but compares with none
   /// of the texts.
   final double? weakest;
+
+  /// Raw joint mark-label scores in base-letter order. A word can have
+  /// unsupported letters, so only a complete mapping can be shown.
+  final List<double> letterScores;
 
   /// What a model that is not sure would read next, the likeliest first.
   final List<String> others;
@@ -505,6 +516,7 @@ class Marker {
                 : listed
                 ? listedByRules
                 : newByRules,
+            letterScores: chosen.letterScores,
           );
           others = [for (final r in others) Reading(r.text, r.share * (1 - chosen.share))];
         }
@@ -514,7 +526,7 @@ class Marker {
         if (plain(chosen.text) == plain(word.text)) {
           chosen = null;
         } else {
-          chosen = Reading(chosen.text, agreedAgainstTexts);
+          chosen = Reading(chosen.text, agreedAgainstTexts, letterScores: chosen.letterScores);
           others = [for (final r in others) Reading(r.text, r.share * (1 - agreedAgainstTexts))];
         }
       }
