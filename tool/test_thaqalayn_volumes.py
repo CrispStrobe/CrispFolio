@@ -70,3 +70,20 @@ class VolumeTests(unittest.TestCase):
         self.assertIn('Muhammad Sarwar', v['credit'])
         self.assertIn(b'"1.1.0.36"', payload[v['path']])
         self.assertEqual(len(extra), 2)
+
+    def test_devotional_inventory(self):
+        import json
+        from pathlib import Path
+        from thaqalayn_volumes import DEVOTIONAL
+
+        registry = json.loads(Path(__file__).with_name('thaqalayn_devotional.json').read_text())
+        self.assertEqual(set(registry['sha256']), set(DEVOTIONAL))
+        self.assertEqual(set(registry['inventory']), set(DEVOTIONAL))
+        for key, size in {'24': 108, '2.2': 60, '2.3': 14, '2.4': 30}.items():
+            prefix = '24/2' if key == '24' else key.replace('.', '/')
+            chapters = registry['inventory'][key]
+            expected = ['/chapter/24/1/1'] if key == '24' else []
+            expected.extend(f'/chapter/{prefix}/{n}' for n in range(1, size + 1))
+            self.assertEqual(list(chapters), expected)
+            self.assertEqual(sum(n for n, _ in chapters.values()), DEVOTIONAL[key][0])
+            self.assertRegex(registry['sha256'][key], r'^[0-9a-f]{64}$')
