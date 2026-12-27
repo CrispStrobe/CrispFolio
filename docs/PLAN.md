@@ -104,7 +104,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   six-letter baseline and measure whether coverage exceeds one third.
   On word selection, show Migne’s most frequent equivalents, such as
   *verbum*, *sermo* and *ratio* for λόγος.
-- **GRC-OCR-6**. Find the few Greek lines of pages that are mostly other text, such as the beginning of a book ([where](GREEK_OCR.md#what-becomes-of-it)).
+- **GRC-OCR-6**. Rebuild the Greek packs of volumes 10, 19, 131 and 143
+  with the next batch. Rebuild the affected Latin packs too. Check the
+  [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
+  against the scans in both languages.
 
 ### Next verification
 
