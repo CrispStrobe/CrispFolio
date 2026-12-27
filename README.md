@@ -219,6 +219,12 @@ Smith’s 73 empty records are counted and skipped. The shared verse lists
 for Easton and Smith cannot reliably identify which author cited a passage.
 The reader keeps citations found in the individual definitions.
 
+### Church history, councils and canon law
+
+[Church sources](docs/CHURCH_SOURCES.md) lists the optional Greek, Latin,
+English, German and French editions. Start with `./folio get church.friedberg-ii`
+and `./folio read church.friedberg-ii X.3.5.12` to look up a decretal.
+
 ### Cross-edition concordance
 
 The CLI command `kwic` (MCP `corpus_concordance`) compares
