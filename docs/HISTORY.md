@@ -4,10 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
+  authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
+  *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
+  in prose, sections in the order 1, 10, 11, 2. Here they have titles, their own order and places as readers cite them, such as
+  `ghazal.22.3`. The authors are found under their Persian names and the usual English ones.
 - **More commentaries beside the Talmud: Ramban, Ritva, Rabbeinu Chananel, Tosafot Rid, Maharsha and others.** The collection
   `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
   the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
   known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
+- **1,281 more Hebrew works of Project Ben-Yehuda, 9.4 million words.** The collection `ben-yehuda-classics` has authors who
+  died by 1925: Smolenskin, Krochmal, Schulman, Fuenn, Milton and Shakespeare in Hebrew, Leon Modena, and poems by Abraham ibn Ezra.
+  Short works stand together, a text for each author. [Which, and what is left out](SOURCES.md#authors-of-project-ben-yehuda-who-died-by-1925):
+  of the medieval poets almost all, since the dump has them after modern editions. A note number between two words no longer joins them.
+- **Points for the Hebrew of the Haskalah: the rules stay first.** On 20 pointed works of Project Ben-Yehuda the rules with the
+  rabbinic model have 78 to 81 % of the words right, the model for modern Hebrew 64 to 66 %, fewer than no model
+  ([measurements](DESIGN.md#points-for-the-hebrew-of-the-haskalah)).
 - **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
   `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
   57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where

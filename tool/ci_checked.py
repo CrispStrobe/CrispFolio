@@ -3,7 +3,7 @@
 A pull request is checked as it would look when merged. If `main` has not moved since, the merge
 gives the same files, and checking them again only holds a runner that others wait for. So a
 successful run leaves an artifact named after the tree of its files and the web builds that it made,
-and the run for `main` looks for it. Prints for the workflow:
+and the daily run for `main` looks for it. Prints for the workflow:
 
     tests=done        if the checks need not run again
     builds=…          the web builds that are left: `both`, `store` or `none`
@@ -53,7 +53,7 @@ def _artifacts_named(name):
 def main():
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
     print(f"tree={tree}")
-    if os.environ.get("GITHUB_EVENT_NAME") != "push":
+    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
         return
     try:
         found = left_to_do(tree, int(os.environ["GITHUB_REPOSITORY_ID"]), _artifacts_named)

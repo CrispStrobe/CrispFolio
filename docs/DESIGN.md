@@ -822,6 +822,27 @@ Dictionaries whose sources are too large for phones and browsers (German Wiktion
 `wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources if the pack
 is not to be had, or with `fresh`.
 
+### Points for the Hebrew of the Haskalah
+
+The collections of Project Ben-Yehuda are not rabbinic. So we took the points away from 20 pointed works, 14 of `ben-yehuda-pointed`
+(prose, fables, plays; about 1,000 words each) and 6 of `ben-yehuda-classics` (Milton, Shakespeare, Almanzi, Yavetz; up to 5,000 each),
+and added them again after the Bible and the Mishnah. Words right with all points:
+
+| Reads the words in doubt | 14 works, 15,289 words | 6 works, 29,047 words |
+| --- | ---: | ---: |
+| nothing | 68.3 % | 67.1 % |
+| model for modern Hebrew (Nakdimon) | 65.9 % | 63.9 % |
+| rabbinic Hebrew model | 77.6 % | 74.1 % |
+| rules | 80.5 % | 78.4 % |
+| rules, and the rabbinic model where it is sure | **80.6 %** | **78.4 %** |
+
+The last one is what the app does if both are installed, so nothing changes. The model for modern Hebrew was the worst
+for 15 of the 20 works, and for the others only better than no model. The rules and the rabbinic model have learnt from Project
+Ben-Yehuda, too, so that they may know some of the 14 works.
+
+To have a pointed work of the time to learn from hardly helps. On eight works, *Paradise Lost*, legends by Levner and *Wilhelm Tell*
+together raise 68.3 to 71.3 % without a model, but only 81.2 to 81.4 % with the rules.
+
 ### Commentaries on the lines of the Talmud
 
 The files of Sefaria do not say whether the second number of a comment is a line of the tractate or only counts the

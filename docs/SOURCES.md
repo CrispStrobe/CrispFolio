@@ -86,6 +86,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `lacus-curtius` | LacusCurtius, through the Classical Language Toolkit | 126 | Public domain | Only pages that the site marks as in the public domain |
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
+| `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -104,6 +105,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
 | `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364) | 37 works | 31 CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
@@ -166,7 +168,17 @@ None is used unless the user sets it up. Their terms apply to what is sent.
 
 ## Worth adding
 
-Checked in December 2026; the cleared rows are now in the catalogue and on Hugging Face.
+Checked in December 2026; the cleared rows are now in the catalogue and on Hugging Face. What is still open:
+
+| Source | Licence | State |
+|---|---|---|
+| English Church Fathers (*Ante-Nicene*, *Nicene and Post-Nicene Fathers*, 37 volumes) | Public domain. tertullian.org says "Copy freely"; CCEL wants to be asked before its files are published again | The greatest gap: hardly any Father has a translation here. tertullian.org shows programs a page to wait on for many volumes, so its owner should be asked, or Wikisource be used |
+| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So ask the editor, Gregor Emmenegger, for the files of the whole. The date of death of each translator has to be checked, as for the three that are here |
+| The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
+| Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
+| *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
+| Old translations of the Persian poets (Whinfield, Arnold, Bell, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched |
+| Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
 |---|---|---|
@@ -175,6 +187,23 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Nicholas of Cusa, *Haec accurata recognitio trium voluminum operum* (Paris 1514) | Public domain | First collected edition, 3 volumes in 2, edited by Jacques Lefèvre d’Étaples, printed by Josse Badius Ascensius. Author died 1464; editor died c. 1536; printer died 1535; published 1514. The McGill University Library copy (630 scans) on Archive.org, raw OCR, has volumes 1 (leaves 1 to 221) and 3 (1 to 76), but not 2; the Seville copy (`ARes38417`) has volume 3 and the second part of volume 2 (letters, mathematics), whose text recognition is too poor to use. The *Excitationes* are in neither. Contains *De docta ignorantia*, *Apologia*, *De coniecturis*, *De filiatione Dei*, *De genesi*, *Idiota*, *De visione Dei*, *De pace fidei*, *Cribratio Alchoran*, *De ludo globi*, *Compendium*, *Dialogus de possest*, *De beryllo*, *De dato patris luminum*, *De quaerendo Deum*, *De venatione sapientiae*, *De apice theoriae* and *De concordantia catholica*. Added to `cstr/crispfolio-sources` (38 files) and the `public-domain` collection |
 | Bibliothek der Kirchenväter, bkv.unifr.ch | No formal licence; the site says the texts are no longer under copyright and may be used freely with a source note | Per-item audit: cleared and mirrored: German Benedict (tr. Pius Bihlmeyer 1876–1931, 1914) and French Jacobus de Voragine (tr. J.-B. M. Roze 1810–1899, 1902), converted from BKV EPUBs. Cleared but not yet mirrored: German Aquinas *Summa* (tr. Ceslaus Maria Schneider 1840–1908, 1886–92) and Latin Leonine *Summa* (1888), because BKV serves these only as division HTML. Held back: German John of Damascus 1923 (tr. Dionys Steinhofer, death unknown); German Boethius 1932 (tr. Eberhard Gothein 1853–1923; US copyright until 2028). The site statement is not a per-file licence; keep the BKV attribution |
 | Project Gutenberg | US public domain; the Project Gutenberg licence and trademark apply to their files | Cleared and mirrored: Aquinas English *Summa theologica* parts I, I-II, II-II and III (Fathers of the English Dominican Province, corporate/anonymous, 1911–25); Boethius (Stewart/Rand 1918; James 1897; Chaucer/Morris 1868); Bernard, *Life of St Malachy* (Lawlor 1860–1938, 1920); à Kempis (Benham 1831–1910; Challoner 1691–1781; Lamennais 1782–1854, 1859 edition); Julian of Norwich (Warrack 1855–1932, 1901). PG e-texts are kept verbatim with their PG licence; PG 21152 (*On Loving God*) is audio only. These are exposed in the `public-domain` collection |
+
+### Persian Digital Library
+
+The Roshan Institute of the University of Maryland made this TEI in 2015 and 2016 from the texts of Ganjoor, "with permission", and
+its README puts it under CC BY-SA 4.0. Neither says which printed editions the texts follow, and the app says so with each work.
+
+- **Two files of one work.** 58 of the works are there twice: with punctuation and signs such as `ۀ`, and without. We take the first.
+- **Left out**: Shahriar, Rahi Moʿayyeri and Khalili, who died in 1988, 1968 and 1987. Attar's *Conference of the Birds*,
+  Khayyam and the divans of Saadi, Jabali and Kesayi have a folder there, but no text.
+- **Only the verses of the *Golestan*** are in its file, so it is called that. Amir Khusrow's masnavis are the selections that Ganjoor
+  had. The titles of single poems and sections are not in the files.
+- **Order.** The three prose works have their sections in the order of the alphabet (1, 10, 11, 2), and *Kalileh va Demneh* its
+  chapters too. We put them right. Two sections of the *Safarnameh* are there twice, and come once.
+- **Places.** Chapters have codes such as `15sohrab` in the files, and kinds of poems `Gh` or `Tj`. The titles and numbers of
+  Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
+  `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
+  so they stand side by side.
 
 ### Vetera Novis mirror
 
@@ -497,6 +526,26 @@ those of the poems of Ibn Gabirol and Judah Halevi: their points can be an edito
 The import takes each file from the pinned commit of the dump and checks its SHA-256 digest. Notes at the end of a
 file go to the word that has their number; all 25,429 have found theirs. To choose the works anew, run
 `python3 tool/pointed_ben_yehuda.py`, then `python3 tool/generate_works.py . ben-yehuda-pointed`.
+
+### Authors of Project Ben-Yehuda who died by 1925
+
+The **ben-yehuda-classics** collection has 1,281 further works, most without points: novels by Smolenskin and Braudes, histories by
+Schulman and Fuenn, Krochmal's *Guide of the Perplexed of the Time*, *Paradise Lost* and *Othello* in Salkinson's Hebrew,
+*Daniel Deronda*, *Uncle Tom's Cabin*, the *Life of Judah* by Leon Modena, and 50 poems by Abraham ibn Ezra. Works of less
+than 5,000 words stand together, a text for each author, with their titles above them.
+
+All authors and translators died by 1925, so that the reason in the section before holds for all: free in Israel before 1996, and
+therefore in the United States. Left out are
+
+- editions of our time, some 400 works. Many have notes or introductions by an editor whom the dump does not name. We found them by
+  the years they mention: an introduction to Berdyczewski of 1984, notes of the 1930s in the history of Yavetz;
+- works without a named edition, 1,676 of authors since 1740;
+- 11 works by Sholem Aleichem and a few by others who also wrote in Yiddish or German: the dump names no translator;
+- almost all medieval poets. The dump has their poems after editions by Habermann, Jarden, Schirmann, Levin and others, and for many
+  names none. Ibn Ezra's are after Kahana, Warsaw 1894.
+
+The import checks one digest for all files of a text. All 9,420,697 words of the files are in the texts and their notes. To choose the
+works anew, run `python3 tool/ben_yehuda_classics.py`, then `python3 tool/generate_works.py . ben-yehuda-classics`.
 
 ### Hadith (unvocalized Arabic)
 

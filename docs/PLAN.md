@@ -2,6 +2,9 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+GitHub gives this account few runners, and the queue is shared by all its repositories. So open a pull request as a
+draft while you still push to it: checks begin when it is marked as ready. `main` is checked once a day.
+
 ### Reader checks
 
 - Measure peak browser memory for a whole-book UGARIT alignment on desktop
@@ -142,9 +145,23 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
   those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
-- **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
-  Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
-  them to one text for each author, after checking the rights of the editions.
+- **Medieval Hebrew poets**: Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and Moses ibn Ezra from editions of their own time or before
+  1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
+  they need another source or scans. Hebrew OCR in CrispEmbed could read them.
+
+### Persian texts
+
+- Put translations beside the works of the [Persian Digital Library](SOURCES.md#persian-digital-library): Whinfield for the
+  *Masnavi*, Arnold for the *Golestan*, Bell for Hafez. Their numbers of the couplets
+  can differ from ours.
+- The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
+
+### Translations of the Church Fathers
+
+- Of 1,069 works by twenty-five of the Fathers in the catalogue, three have a translation. The *Bibliothek der
+  Kirchenväter* in Fribourg has over a thousand in German, English and French, under the numbers of the *Clavis*. Next step, for the owner:
+  ask its editor for the files ([terms](SOURCES.md#worth-adding)). Greek originals beside translations of church histories and councils are also ECC-02,
+  claimed on `feature/church-sources`.
 
 ### Latin sources
 

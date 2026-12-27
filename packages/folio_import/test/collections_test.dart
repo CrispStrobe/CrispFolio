@@ -85,7 +85,7 @@ void main() {
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 43),
-      ('tafsir', 29),
+      ('tafsir', 61),
       ('quran-studies', 21),
     ]) {
       final collection = named(name);
@@ -1211,6 +1211,59 @@ void main() {
     );
     expect((await open(text)).passageText(0), 'שָׁלוֹם');
     await expectLater(open('$text '), throwsFormatException);
+  });
+  test('authors who died by 1925: a text for each longer work, one for the shorter ones', () async {
+    final collection = named('ben-yehuda-classics');
+    final works = await worksOf(collection);
+    expect(works, hasLength(400));
+    final taken = {
+      for (final id in ['ben-yehuda', 'ben-yehuda-pointed'])
+        for (final w in await worksOf(named(id))) w.id.split('.').last,
+    };
+    final paths = [for (final w in works) ...w.place.split('|').first.split(',')];
+    expect(paths, hasLength(1281));
+    expect({...paths}, hasLength(1281));
+    expect(paths.where((p) => taken.contains('pby-${p.split('/m').last}')), isEmpty);
+    for (final w in works) {
+      expect(w.place, matches(RegExp(r'^p\d+/m\d+(,p\d+/m\d+)*\|[0-9a-f]{64}$')), reason: w.id);
+    }
+
+    const texts = {
+      // The sign at the beginning of a file is not part of the text.
+      'm1':
+          '\uFEFFשִׁיר\n\t\nאחת1 שתים\n\n\n שלש\n\n\n\n\n\nהערה &nbsp;↩︎\n\n\n\n'
+          'את הטקסט: https://benyehuda.org/read/1',
+      'm2': 'מכתב\n\t\nארבע\n\n\n את הטקסט: https://benyehuda.org/read/2',
+    };
+    final digest = sha256.convert(utf8.encode(texts.values.join().substring(1)));
+    Future<Pack> open(String digest) async => Pack.open(
+      (await collection
+              .entry(Work('ben-yehuda-classics.a\the\t1\tA\tPoems\tE\tp1/m1,p2/m2|$digest'))
+              .build((uri, {range}) async {
+                expect(uri.path, contains('/public_domain_dump/'));
+                return Uint8List.fromList(
+                  utf8.encode(texts[uri.pathSegments.last.replaceAll('.txt', '')]!),
+                );
+              }))
+          .pack
+          .build(),
+    );
+    final pack = await open('$digest');
+    expect(refsOf(pack), ['1.1', '1.2', '2.1']);
+    expect(pack.passageText(2), 'ארבע');
+    expect([
+      for (final a in pack.annotations) (a.type, a.start, a.data['text']),
+    ], unorderedEquals([('head', 0, 'שִׁיר'), ('note', 1, 'הערה'), ('head', 3, 'מכתב')]));
+    await expectLater(open('0' * 64), throwsFormatException);
+  });
+  test('a note number between two words parts them', () {
+    final pack = Pack.open(
+      importBenYehuda(
+        'שיר\n\t\nקבול1בארמון על־2העיר\n\n\n\n\n\nא &nbsp;↩︎\n\n\n\nב &nbsp;↩︎\n\n\n\nסוף',
+        named('ben-yehuda-pointed').entry(at('', language: 'he')).info(),
+      ).pack.build(),
+    );
+    expect(pack.passageText(0), 'קבול בארמון על־העיר');
   });
   test('notes of Project Ben-Yehuda stand at their words', () {
     final result = importBenYehuda(

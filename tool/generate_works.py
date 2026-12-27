@@ -539,6 +539,18 @@ def papyri():
                       f'{corpus}/{mode}/{files}')
 
 
+def persian():
+    """The Persian Digital Library, as tool/persian_works.json lists it. The place names the file and
+    its chapters, with the numbers and titles that they have here."""
+    listed = json.loads(read(HERE + '/tool/persian_works.json'))
+    for w in listed['works']:
+        chapters = ['='.join(c) for c in w.get('chapters', [])]
+        assert not any('|' in c or c.count('=') != 2 for c in chapters), w['id']
+        through = ['+'] if w.get('couplets') else []
+        yield row(w['id'], 'fa', os.path.getsize(f"{SRC}PDL/data/{w['file']}"), w['author'], w['title'],
+                  f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1045,6 +1057,19 @@ def ben_yehuda_pointed():
                   w['title'], edition, f"{w['path']}|{w['sha256']}")
 
 
+def ben_yehuda_classics():
+    data = json.loads(read(HERE + '/tool/ben_yehuda_classics.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']) or max(w['deaths']) > 1925:
+            raise ValueError(f"Unexpected work: {w['title']}")
+        editions = w['editions']
+        edition = '; '.join(editions[:3]) + (f'; {len(editions) - 3} more' if len(editions) > 3 else '')
+        if w['translators']:
+            edition = f"Hebrew by {', '.join(w['translators'])} · {edition}"
+        yield row(f"ben-yehuda-classics.{w['id']}", 'he', w['bytes'], ', '.join(w['authors']), w['title'],
+                  edition, f"{','.join(w['paths'])}|{w['sha256']}")
+
+
 def greek_nt_editions():
     data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
     editions = data['editions']
@@ -1281,6 +1306,7 @@ COLLECTIONS = {
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,
+    'ben-yehuda-classics': ben_yehuda_classics,
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
@@ -1299,6 +1325,7 @@ COLLECTIONS = {
     'lacus-curtius': lacus,
     'latin-library': latin_library,
     'papyri': papyri,
+    'persian': persian,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

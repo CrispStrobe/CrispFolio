@@ -23,6 +23,7 @@ import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
+import 'persian.dart';
 import 'plato.dart';
 import 'report.dart';
 import 'scta.dart';
@@ -645,6 +646,24 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   return importBenYehuda(utf8.decode(bytes), info);
 }
 
+/// One work or several, `p23/m10,p23/m11`, and the digest of all of them.
+Future<ImportResult> _benYehudaClassics(PackInfo info, Work work, Loader fetch) async {
+  final [paths, digest] = work.place.split('|');
+  final texts = await fetch.all([
+    for (final path in paths.split(','))
+      raw(
+        'projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/'
+        'txt/$path.txt',
+      ),
+  ]);
+  if (sha256.convert(utf8.encode(texts.join())).toString() != digest) {
+    throw FormatException('The text differs from the verified copy of ${work.title}');
+  }
+  return texts.length == 1
+      ? importBenYehuda(texts.single, info)
+      : importBenYehudaWorks(texts, info);
+}
+
 const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
 Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
@@ -1217,6 +1236,33 @@ final List<Collection> collections = [
     build: _papyrusVolume,
   ),
   Collection(
+    id: 'persian',
+    title: 'Persian Digital Library',
+    about: 'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Persian Digital Library, Roshan Institute, University of Maryland, from texts of Ganjoor '
+        '(ganjoor.net), CC BY-SA 4.0',
+    source: 'https://github.com/PersDigUMD/PDL',
+    notes: const [
+      'The source does not say which printed editions the texts follow.',
+      'Sections and chapters are those of Ganjoor. The titles of single poems are not in the source.',
+    ],
+    build: (info, work, fetch) async {
+      final [file, ...rest] = work.place.split('|');
+      return importPersian(
+        await fetch(raw('PersDigUMD/PDL/1d9ec2450d62874f60dc5fd9e6c55c7048c5a36c/data/$file')),
+        info,
+        through: rest.contains('+'),
+        chapters: [
+          for (final c in rest)
+            if (c.split('=') case [final code, final number, final title])
+              (code: code, number: number, title: title),
+        ],
+      );
+    },
+  ),
+  Collection(
     id: 'isicily',
     title: 'I.Sicily',
     about: 'The inscriptions of ancient Sicily in all languages, by place',
@@ -1558,6 +1604,24 @@ final List<Collection> collections = [
       'Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points.',
     ],
     build: _benYehudaPointed,
+  ),
+  Collection(
+    id: 'ben-yehuda-classics',
+    title: 'Project Ben-Yehuda: authors who died by 1925',
+    about:
+        'Novels, histories, essays and poems from the Haskalah to Brenner, Milton, Shakespeare and '
+        'George Eliot in Hebrew, and poems by Abraham ibn Ezra',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Text and points are those of the printed edition, as typed by the volunteers. Most works '
+          'have points on a few words only.',
+      'All authors and translators died by 1925; public domain in Israel since before 1996, and '
+          'therefore in the United States.',
+      'The shorter works of an author stand together in one text.',
+    ],
+    build: _benYehudaClassics,
   ),
   Collection(
     id: 'greek-nt-editions',

@@ -4,6 +4,7 @@ import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
+import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
 import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
@@ -44,6 +45,7 @@ import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'persian.g.dart' deferred as persian;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
@@ -174,6 +176,9 @@ Future<String> rowsOf(String collection) async {
     case 'ben-yehuda-pointed':
       await ben_yehuda_pointed.loadLibrary();
       return ben_yehuda_pointed.rows;
+    case 'ben-yehuda-classics':
+      await ben_yehuda_classics.loadLibrary();
+      return ben_yehuda_classics.rows;
     case 'greek-nt-editions':
       await greek_nt_editions.loadLibrary();
       return greek_nt_editions.rows;
@@ -228,6 +233,9 @@ Future<String> rowsOf(String collection) async {
     case 'papyri':
       await papyri.loadLibrary();
       return papyri.rows;
+    case 'persian':
+      await persian.loadLibrary();
+      return persian.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;
