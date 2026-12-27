@@ -571,6 +571,26 @@ const germanMessages = {
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
   'A program corrected words that had been misread; what was read is kept beside them.': 'Ein Programm hat falsch gelesene Wörter berichtigt; was gelesen worden war, steht noch dabei.',
+  // Online Critical Pseudepigrapha
+  'OCP source digest mismatch: {0}': 'Die Prüfsumme der OCP-Quelle stimmt nicht überein: {0}',
+  'Expected an OCP legacy book': 'Ein Buch im älteren OCP-Format wird erwartet.',
+  'Unknown OCP version': 'Unbekannte OCP-Fassung',
+  'OCP version title changed': 'Der Titel der OCP-Fassung hat sich geändert.',
+  'Missing or duplicate OCP siglum': 'Fehlende oder doppelte OCP-Sigle',
+  'Invalid OCP witness': 'Ungültiger OCP-Textzeuge',
+  'OCP alternatives must be declared and same-language':
+      'OCP-Varianten müssen ausgewiesen und in derselben Sprache verfasst sein.',
+  'No OCP text': 'Kein OCP-Text vorhanden',
+  'Unsupported inline OCP reading markup': 'Unbekannte Auszeichnung in der OCP-Lesart',
+  'Unnumbered OCP division': 'Abschnitt ohne Nummer im OCP-Text',
+  'Unaddressable OCP unit': 'OCP-Einheit ohne Stellenangabe',
+  'Duplicate OCP address: {0}': 'Doppelte OCP-Stellenangabe: {0}',
+  'No readings: {0}': 'Keine Lesarten: {0}',
+  'Ambiguous witness: {0}': 'Mehrdeutiger Textzeuge: {0}',
+  'Ambiguous alternative: {0}': 'Mehrdeutige Variante: {0}',
+  'Unsupported OCP structure: {0}': 'Unbekannte OCP-Struktur: {0}',
+  'Empty OCP witness': 'Leerer OCP-Textzeuge',
+  'Unit not attested by selected witness': 'Einheit im gewählten Textzeugen nicht belegt',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
