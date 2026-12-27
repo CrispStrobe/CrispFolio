@@ -12,6 +12,8 @@ import 'build.dart';
 import 'office_web.dart';
 import 'storage.dart';
 
+VerseScanner? get arabicVerseScanner => null;
+
 // Reuse at most one worker between successive reading choices. Check it out
 // exclusively so that cancelling one edit cannot stop a different edit.
 Desk? _idleReader;

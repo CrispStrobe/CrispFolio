@@ -2,6 +2,7 @@
 library;
 
 export 'src/analyse_io.dart';
+export 'src/arud_io.dart';
 export 'src/cli.dart';
 export 'src/crisp_nlp_io.dart';
 export 'src/expand.dart';

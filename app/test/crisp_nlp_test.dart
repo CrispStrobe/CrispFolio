@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:crispfolio/data/shelf.dart';
@@ -127,5 +128,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Possible root'), findsNothing);
     expect(find.textContaining('Download CrispNLP v3'), findsNothing);
+  });
+
+  testWidgets('Arabic metre preserves separators and ignores outdated replies', (tester) async {
+    const draft = 'قَلَمٌ   كَتَبَ';
+    final pending = Completer<List<Json>>();
+    final sent = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: InspectText(
+              arud: (text, cancel) async {
+                sent.add(text);
+                if (sent.length == 1) return pending.future;
+                return [
+                  {'status': 'needs_vowels'},
+                ];
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Analyse text without a book'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), draft);
+    await tester.tap(find.text('Scan Arabic metre'));
+    await tester.pump();
+    expect(sent, [draft]);
+    await tester.enterText(find.byType(TextField), 'كتب # قلم');
+    pending.complete([
+      {'status': 'separator'},
+    ]);
+    await tester.pumpAndSettle();
+    expect(find.text('1. Separate the halves with # or three spaces'), findsNothing);
+    await tester.tap(find.text('Scan Arabic metre'));
+    await tester.pumpAndSettle();
+    expect(find.text('1. Add vowels to both halves'), findsOneWidget);
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'كتب # قلم');
   });
 }
