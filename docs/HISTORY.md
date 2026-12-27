@@ -234,6 +234,9 @@ Completed plan items and lanes, newest first.
   the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
   `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
   [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
+- **Migne's Latin beside his Greek.** A volume of the Patrologia Graeca in Greek and the same one in Latin can be read
+  side by side or line by line at once, in the app (which offers the other volume for download), with
+  `folio read pg.124 "PG 124, 501 B" --with=migne-graeca.124` and in MCP. Possible for 17 volumes now, and for each whose Greek is read.
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds

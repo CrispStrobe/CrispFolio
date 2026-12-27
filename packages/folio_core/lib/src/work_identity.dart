@@ -7,6 +7,7 @@ import 'authors.dart';
 import 'authors_within.dart';
 import 'speakers_within.dart';
 import 'cited_places.dart';
+import 'facing_columns.dart';
 import 'pack.dart';
 import 'refs.dart';
 import 'work_parts.dart';
@@ -833,6 +834,7 @@ final _onTalmud = RegExp(r'^talmud-commentaries\.[a-z]+\.(.+)$');
 bool isParallelCandidate(PackInfo base, PackInfo candidate) {
   if (base.id == candidate.id) return false;
   if (explains(candidate, base) || explains(base, candidate)) return true;
+  if (sameVolume(base.id).contains(candidate.id)) return true;
   if (base.references != candidate.references) return false;
   if (isSameWork(base, candidate)) return true;
   final baseAuthor = authorGroupOf(base);

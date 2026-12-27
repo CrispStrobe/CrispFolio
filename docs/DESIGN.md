@@ -980,6 +980,13 @@ before it if there are several, and the siglum of the book as `witness`).
   Ten of the volumes have works in `patrologia-graeca-works`, read independently and with columns: of 4,809 beginnings of
   columns that could be compared, 91 % are within two words of the place there, 95 % within eight, about one line, and
   96 % within sixteen.
+- `FacingColumns` (`facing_columns.dart`) sets the Latin of Migne beside his Greek, without preparation, if one text has
+  the columns of one language and the other those of the other. He printed both on a page, line by line at the same
+  height: `124.501B` faces `124.502B`. Within a letter, a word is as far from its beginning as its translation is, in
+  proportion. Measured by names that both texts have, in eight volumes, half of them are within 4 to 12 words of the
+  place, three of four within 9 to 24. Names that are farther off than 150 words were not counted, as they may be others. Of 40
+  lines picked at random from ten volumes and read, 31 have their translation there or within a line. The others are
+  farther off, mostly near footnotes, or the scans are too bad to tell.
 
 #### Greek that the Archive could not read
 

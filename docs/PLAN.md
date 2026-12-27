@@ -95,9 +95,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. After the owner's yes: upload, catalogue, notes and SOURCES.md, deploy.
-- **GRC-OCR-5**. The Latin column beside the Greek one as its translation: `PG 142, 448 C` in Greek is `447 C` or `449 C` in Latin, and samples from
-  volumes 142 and 151 say the same at the same letter. Possible for the volumes whose Latin was read (18 of Calfa's and those read here). Divide the Latin at the
-  Greek passages by columns and letters, then match the sentences within each letter. Measure on pages checked by hand.
+- **GRC-OCR-5**. The Latin columns stand beside the Greek ones ([how](DESIGN.md#collections)), to 4 to 12 words in the
+  middle. Next: give `TextMatcher` the letters of the columns as anchors, so that sentences and words can be linked, and
+  keep footnotes out of the last letter of a column. Compare with the figures there.
 
 ### Next verification
 
