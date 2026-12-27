@@ -333,7 +333,7 @@ const frenchMessages = {
   'Translations of the earliest Fathers from the Bibliothek der Kirchenväter: Clement of Rome, Ignatius, Hermas, Justin and other apologists': 'Traductions allemandes des plus anciens Pères, tirées de la Bibliothek der Kirchenväter : Clément de Rome, Ignace, Hermas, Justin et d’autres apologistes',
   'Church Fathers in German, from Scans':
       'Pères de l’Église en allemand, d’après des numérisations',
-  'Translations of Tertullian, Irenaeus, Ambrose and Leo the Great from the first Bibliothek der Kirchenväter (1869–1888), read by machine': 'Traductions allemandes de Tertullien, Irénée, Ambroise et Léon le Grand, tirées de la première Bibliothek der Kirchenväter (1869–1888), lues par machine',
+  'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Ambrose, Leo the Great and others': 'Traductions allemandes de la première Bibliothek der Kirchenväter (1869–1888), lues par machine : Tertullien, Irénée, Athanase, Basile, Ambroise, Léon le Grand et d’autres',
   'Ancient and Medieval Works in French (Wikisource)':
       'Œuvres antiques et médiévales en français (Wikisource)',
   'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres',

@@ -57,6 +57,14 @@ MARK = re.compile(r"\W{0,2}(?:[\dIlJſi*½]{1,2}|\*{1,3})\s?[)“”\"?](?!\w\.)
 def _split(L, size, norms=None, sect=False):
     """The notes are set closer (their lines follow each other faster) and in smaller type: the line is sought after which both change."""
     head = None
+    # dirt above the head line
+    if (
+        len(L) > 2
+        and L[0]['conf'] < 55
+        and L[1]['top'] < size[1] * 0.09
+        and re.match(r'\W{0,3}\d{1,3}\b.{0,20}$|.{0,45}\D\d{1,3}\W?$', norm(L[1]['t']))
+    ):
+        L = L[1:]
     if (
         L
         and L[0]['top'] < size[1] * 0.09
@@ -81,7 +89,10 @@ def _split(L, size, norms=None, sect=False):
         if l['right'] - l['left'] > wide:
             like[i] += 0.45 * max(-1, min(1, (l['w'] - (W + Wn) / 2) / max((W - Wn) / 2, 0.5)))
     best = None
-    for i in range(1, len(L)):
+    # a number or `Inhalt` alone in its line stands above text, also above a summary in small type
+    alone = lambda i: (L[i]['w'] > 1.2 * W and pitch[i : i + 1] > [1.2 * P] and re.match(r'\W*(?:[IJ]n ?h ?alt|[IVXLC]{2,9})\W*$', norm(L[i]['t'])))
+    top = max(filter(alone, range(len(L))), default=-1)
+    for i in range(top + 2, len(L)):
         gap = pitch[i - 1] / P
         t = L[i]['t']
         m = MARK.match(t)

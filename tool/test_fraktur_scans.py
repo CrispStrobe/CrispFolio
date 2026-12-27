@@ -67,6 +67,36 @@ class FrakturScans(unittest.TestCase):
         out = tei.tei({}, [(3, [(1, 5, 'Eins', [(1, ['Erster Text.'])])]), (3, [(2, 7, 'Zwei', [(1, ['Zweiter Text.'])])])])
         self.assertEqual((out.count('subtype="book"'), out.count('subtype="chapter"')), (1, 2))
 
+    def test_numbers_in_words(self):
+        self.assertEqual([tei.ordinal(n) for n in (1, 7, 12, 21, 30)], ['erste', 'siebente', 'zwölfte', 'einundzwanzigste', 'dreißigste'])
+        self.assertEqual(tei.spelled('Vierte Srage. Von der Furcht', 55, 'Frage'), '4. Von der Furcht')
+
+    def test_a_summary_below_a_number_is_no_note(self):
+        L = [line(100 + 70 * i, 'im Fortschritte der Gottesfurcht besteht') for i in range(12)]
+        L += [line(1100, 'LXVII.', 43, 900, 1100), line(1230, 'V. 1. Zum Ende, ein Psalm Davids.', 45), line(1380, 'Inhalt.', 44, 900, 1100)]
+        L += [line(1480 + 63 * i, 'In diesem Psalm deutet er die Ankunft', 26) for i in range(12)]
+        self.assertEqual(scan.split(L, SIZE)[2], [])
+
+    def test_psalms_and_verses(self):
+        P = tei.psalms(
+            [
+                (1, 'head', 'V. 5. „Preiset ihn.“ Das'),
+                (1, 'p', 'sagt er allen. XLVIII.'),
+                (2, 'head', 'V. 1. Zum Ende, ein Psalm. In halt.'),
+                (2, 'p', 'Er lobt Gott.'),
+                (2, 'head', 'V. 1. „Lobet.“'),
+                (3, 'head', 'V. 1. „Hilf.“ Denn'),
+            ]
+        )
+        self.assertEqual([t for _, k, t in P if k == 'head'], ['XLVIII. Psalm', '. Psalm'])
+        self.assertEqual(
+            [t for _, k, t in P if k == 'p'][:3], ['5. „Preiset ihn.“ Das sagt er allen.', '1. Zum Ende, ein Psalm. Inhalt.', 'Er lobt Gott.']
+        )
+
+    def test_running_heads_limit_the_numbers(self):
+        limits = tei.between({10: 5, 12: 6, 14: 99, 16: 8}, 20)
+        self.assertEqual([limits(11), limits(14), limits(18)], [(5, 6), (6, 8), (8, 20)])
+
     def test_the_works_name_their_volumes(self):
         d = tei.listed()
         for w in d['works']:

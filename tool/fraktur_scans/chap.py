@@ -52,8 +52,8 @@ def readings(tok):
     return out
 
 
-def pick(P, last, wild=True, first=1, text=0.45):
-    """[(position in P, number, rest of the text)]"""
+def pick(P, last, wild=True, first=1, text=0.45, limits=None):
+    """[(position in P, number, rest of the text)]; `limits` tells the least and the greatest number that a page may have, and only headings are taken."""
     C = []
     for i, (pg, k, t) in enumerate(P):
         if k == 'x':
@@ -62,7 +62,7 @@ def pick(P, last, wild=True, first=1, text=0.45):
         if m:
             r = readings(m[1])
             rest = t[m.end() :]
-            free = wild and k == 'head' and (len(m[1]) <= 3 or rest == 'Kap') or re.search(r'\d', m[1])
+            free = wild and k == 'head' and (len(m[1]) <= 3 or rest == 'Kap' or limits) or re.search(r'\d', m[1])
         elif k == 'any':
             m = None
             r = {}
@@ -93,7 +93,7 @@ def pick(P, last, wild=True, first=1, text=0.45):
         new = {}
         for n in range(first, last + 1):
             s = r.get(n, any_)
-            if s <= 0:
+            if s <= 0 or limits and (P[i][1] != 'head' or not limits(P[i][0])[0] <= n <= limits(P[i][0])[1]):
                 continue
             b = max(((sc - 1.2 * (n - p - 1), p) for p, (sc, _) in best.items() if p < n), default=None)
             if b and (n not in best or b[0] + s > best[n][0]):
@@ -108,11 +108,13 @@ def pick(P, last, wild=True, first=1, text=0.45):
     return out[::-1]
 
 
-def chapters(P, last, first=1, mark=None):
+def chapters(P, last, first=1, mark=None, limits=None):
     """[[number, page, heading, [(kind, text)]]]"""
     at = {
         i: (n, rest)
-        for i, n, rest in pick([(a, 'x', t) if k == 'p' and mark == ')' else (a, k, t) for a, k, t in P], last, True, first, 0.2 if mark else 0.45)
+        for i, n, rest in pick(
+            [(a, 'x', t) if k == 'p' and mark == ')' else (a, k, t) for a, k, t in P], last, True, first, 0.2 if mark else 0.45, limits
+        )
     }
     out = []
     for i, (pg, k, t) in enumerate(P):
