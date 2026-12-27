@@ -1,0 +1,73 @@
+import 'dart:convert';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/src/parallel_history.dart';
+import 'package:folio_tools/src/parallel_navigation.dart';
+import 'package:test/test.dart';
+
+Pack _book(String id, Map<String, String> rows, {String references = 'plain'}) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: 'en',
+      references: references,
+      licence: Licence.parse('CC0-1.0'),
+      source: 'test',
+      attribution: 'test',
+    ),
+  );
+  for (final e in rows.entries) {
+    b
+      ..passage(e.key)
+      ..token(e.value);
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  final a = _book('a', {'1': 'one', '2': 'two'}), b = _book('b', {'x': 'uno', 'y': 'dos'});
+  test('recent editions and saved links persist independently in both directions', () {
+    final h = ParallelHistory()
+      ..remember('a', 'b')
+      ..remember('a', 'c')
+      ..remember('b', 'a');
+    expect(h.partners('a'), ['b', 'c']);
+    expect(h.saved(a, 0, b), isEmpty);
+    h
+      ..setSaved(a, 0, b, 1, true)
+      ..setSaved(a, 0, b, 0, true)
+      ..forget('a', 'b');
+    final raw = jsonEncode(h.toJson());
+    expect(raw, isNot(contains('uno')));
+    final restored = ParallelHistory()..restore(jsonDecode(raw));
+    expect(restored.partners('a'), ['c']);
+    expect(restored.saved(a, 0, b), {0, 1});
+    expect(restored.saved(b, 1, a), {0});
+    restored.setSaved(b, 1, a, 0, false);
+    expect(restored.saved(a, 0, b), {0});
+    restored.removeEdition('b');
+    expect(restored.saved(a, 0, b), isEmpty);
+  });
+  test('reference survives insertion, edits on either side invalidate the link', () {
+    final h = ParallelHistory()..setSaved(a, 0, b, 1, true);
+    expect(h.saved(a, 0, _book('b', {'intro': 'intro', 'x': 'uno', 'y': 'dos'})), {2});
+    expect(h.saved(a, 0, _book('b', {'x': 'uno', 'y': 'edited'})), isEmpty);
+    expect(h.saved(_book('a', {'1': 'changed'}), 0, b), isEmpty);
+    h.restore({
+      'pairs': [1, null, <Object?>[]],
+      'links': ['bad'],
+    });
+    expect(h.partners('a'), isEmpty);
+  });
+  test('Bible lookup leaves missing verses unmatched', () {
+    final x = _book('x', {'GEN.1.1': 'one', 'GEN.1.2': 'two'}, references: 'bible');
+    final y = _book('y', {'GEN.1.2': 'dos'}, references: 'bible');
+    expect(suggestParallel(x, 0, y).choices, isEmpty);
+    expect(suggestParallel(y, 0, x).choices.single.passage, 1);
+  });
+  test('a displaced length pattern can match while uniform passages abstain', () {
+    final sizes = List.generate(70, (i) => 1 + (i * i + 3 * i) % 41);
+    expect(sequenceMatch(sizes, 40, [5, 12, ...sizes]), 42);
+    expect(sequenceMatch(List.filled(50, 10), 20, List.filled(50, 12)), isNull);
+  });
+}
