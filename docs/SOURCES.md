@@ -90,6 +90,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
+| `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -181,7 +182,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 | Source | Licence | State |
 |---|---|---|
-| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So ask the editor, Gregor Emmenegger, for the files of the whole. The date of death of each translator has to be checked, as for the three that are here |
+| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So we read the texts one after the other at that pace; the first German ones are on their way. The date of death of each translator has to be checked, as for the three that are here |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
@@ -265,6 +266,21 @@ passages are numbered.
   Seneca, Sophocles, Euripides and Swanwick's Aeschylus by lines of the originals, every tenth, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
   count the paragraphs. A program compared 74 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
 - **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus, and of Way's Euripides the *Ion*, the *Suppliants* and *Hippolytus*.
+
+### Ancient and Medieval Works in French (Wikisource)
+
+`python3 tool/wikisource_tei.py --french` does the same with fr.wikisource.org, whose templates `tool/wikisource_french.py` knows;
+[`tool/wikisource_french_works.json`](../tool/wikisource_french_works.json) lists the 226 works, 6 million words.
+
+- **What is there.** Cousin's Plato (25 dialogues), Talbot's Xenophon, Aristophanes and Lucian, Pierron's *Lives* of Plutarch and *Metaphysics*, Ruelle's *Rhetoric* and *Poetics*, Larcher's Herodotus,
+  Leconte de Lisle's Homer, Aeschylus, Hesiod, Theocritus and Horace, Artaud's Sophocles and Euripides, Bouillet's Plotinus, Daremberg's Galen, Burnouf's Tacitus, Virgil and Ovid of Nisard's collection,
+  Lefèvre's Lucretius, Savary's Qur'an, Defrémery and Sanguinetti's Ibn Battuta beside the Arabic, Guizot's Gregory of Tours, Langlois's *Rigveda*, Senart's *Bhagavadgītā*, Julien's Laozi, the *Edda* and the *Nibelungenlied*.
+- **Terms.** Printed before 1931, by translators who died before 1956. Who of the four translators named in Nisard's Ovid did which book, and who translated two of the speeches of Cicero, the prints of 1850 do not say.
+- **How exact.** Only works whose pages the volunteers compared with the print. Not taken for that reason: most of Genoud's Tertullian, Gréard's Abelard, the last two books of Couat's Marcus Aurelius, de Sacy's Pliny, which has only the first books.
+- **Places** are those of the originals where the print has them: Stephanus' pages for eleven dialogues of Plato, chapters for Herodotus, Tacitus, Aristotle, Plotinus, Marcus Aurelius and Lucian, verses for the Qur'an, every
+  tenth line for the *Aeneid*. The others are divided at their paragraphs and stand beside the original by their sentences. A program compared 145 with originals of the catalogue.
+- **The Qur'an** counts its verses as Savary did, in some suras a few more or fewer than the edition of Cairo.
+- **Left out**: introductions, summaries of the plays and notes.
 
 ### Vetera Novis mirror
 

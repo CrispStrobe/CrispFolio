@@ -594,6 +594,9 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
+/// Where the French translations from Wikisource are.
+const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
+
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
@@ -1445,6 +1448,34 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'wikisource-french',
+    title: 'Ancient and Medieval Works in French (Wikisource)',
+    about:
+        'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, '
+        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the French Wikisource; divided and numbered for this program',
+    source: 'https://fr.wikisource.org',
+    notes: const [
+      'The volunteers compared the texts with the printed pages.',
+      'Introductions and notes of the translators are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
+          'the translation where the original is cited by other numbers.',
+      'Of Couat’s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceFrenchCommit/${work.place}',
         ),
       ),
       info,

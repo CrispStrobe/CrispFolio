@@ -5,7 +5,9 @@ The input is a folder with main.json and pages.json, {title: wikitext} of the ma
 from the dump of en.wikisource.org; the works are listed in wikisource_works.json. The notes, introductions and
 running heads of the editors are left out.
 
-    python3 tool/wikisource_tei.py <folder of the texts> <folder for the TEI files> [id…]
+    python3 tool/wikisource_tei.py <folder of the texts> <folder for the TEI files> [--french] [id…]
+
+With --french the dump is that of fr.wikisource.org and the works are those of wikisource_french_works.json.
 """
 import html
 import json
@@ -13,9 +15,12 @@ import os
 import re
 import sys
 
+from wikisource_french import french
 from early_tei import HERE, Chapter, divided, escape, roman, sections, squeeze
 
 LINE, MARK, HEAD = '\x06', '\x0e%s\x0f', '\x04%s\x05'
+# The templates of another Wikisource: a function (name, what it is given) -> text, or None for those that are as in the English one.
+LOCAL = None
 # Templates that only move or space what they do not hold, or that hold what is not of the text.
 NOTHING = set('''anchor anchors anon authority control|auto parents|auxtoc|auxiliary table of contents|bar|brace|brace2|brace2-png|cr|cr/s
 center block/e|center block/s|block center/s|block center/e|c/s|c/e|center/s|center/e|custom rule|default layout|dent/s|dent/e|dhr|div end
@@ -61,6 +66,8 @@ def template(m):
             count += 1
             given[str(count)] = p
     one = given.get('1', '')
+    if LOCAL and (s := LOCAL(name, given)) is not None:
+        return s
     if name == 'ls':
         return 's'
     if name in ('pline', 'right sidenote', 'verse', 'versell', 'stref', 'linenum'):
@@ -145,12 +152,17 @@ class Wiki:
             for i, n in enumerate(ns):
                 s = self.scan(index, n, arg(a, 'fromsection') if i == 0 else None, arg(a, 'tosection') if i == len(ns) - 1 else None, arg(a, 'onlysection'))
                 s = re.sub(r'<section [^>]*/>', '', s).rstrip()
+                if LOCAL and out and (re.match(r'\s*\{\{tiret2', s) or re.match(r'\s*[a-zà-ÿœ]', s) and re.search(r'(?:[^\W\d_]|,)$', out)):
+                    # A paragraph that goes on overleaf.
+                    s = ' ' + s.lstrip()
                 if re.match(r'\s*<br ?/?>', out[-8:]) or re.search(r'<br\s*/?>$', out):
                     out += '\n' + s
                 else:
                     out += ('' if out.endswith('-') and re.match(r'[a-z]', s) else ' ' if out and not s.startswith('\n') else '\n\n' if out else '') + s
             return out
-        s = re.sub(r'<pages\b([^>]*?)/?>', pages, self.main[title])
+        s = re.sub(r'<pages\b([^>]*?)/?>', pages, title if title.startswith('<pages') else self.main[title])
+        if LOCAL:
+            s = re.sub(r'\{\{Page\|([^|}]*)/(\d+)\|(?:section=(\w+)\|)?[^}]*\}\}\s*', lambda m: re.sub(r'<section [^>]*/>', '', self.scan(m[1], int(m[2]), None, None, m[3])).rstrip() + ' ', s)
         return re.sub(r'<noinclude>.*?</noinclude>', '', s, flags=re.S)
 
 
@@ -158,9 +170,13 @@ def plain(s):
     """Wikitext as text: \\n\\n between paragraphs, LINE between verses, MARK for the numbers of lines."""
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
     s = s.replace('{{ls}ame', 'same').replace('{{sc|At]}', 'At').replace('</br>', '<br/>').replace('{{pline|490|r}<br', '{{pline|490|r}}<br').replace("{{sic||'lt", "'lt")
+    if LOCAL:
+        s = re.sub(r'\{\{ancre\|\w+(?:\]\]|\}(?!\}))', '', s)
+        s = re.sub(r'(?<!\{)\{(lang\|[^{}]*)\}(?!\})', r'{{\1}}', s)
+        s = re.sub(r'(?i)<(div|p)\b[^>]*center[^>]*>((?:(?!</?\1\b).){0,300})</\1>', '\n\n\x11\\2\x12\n\n', re.sub('_{3,}', '', s), flags=re.S)
     s = re.sub(r'(?i)<ref\b[^>]*/>', '', s)
     s = re.sub(r'(?i)<ref\b[^>]*>.*?</ref>', '', s, flags=re.S)
-    s = re.sub(r'\[\[(?:File|Image):(?:[^\[\]]|\[[^\[\]]*\])*\]\]', '', s)
+    s = re.sub(r'\[\[(?:File|Image|Fichier):(?:[^\[\]]|\[[^\[\]]*\])*\]\]', '', s)
     s = re.sub(r'<(math|score|gallery|table)\b.*?</\1>', '', s, flags=re.S)
     while True:
         t = re.sub(r'\{\{((?:[^{}]|\{(?!\{)|\}(?!\}))*)\}\}', template, s)
@@ -170,7 +186,7 @@ def plain(s):
     s = re.sub(r'<ref\b[^>]*>.*?</ref>', '', s, flags=re.S)
     s = re.sub(r'(?ms)^\{\|.*?^\|\}', '', s)
     s = re.sub(r'\{\|[| \n]*|\|\}', '', s)
-    s = re.sub(r'\[\[(?:Category|File|Image|[a-z]{2,3}):[^\]]*\]\]', '', s)
+    s = re.sub(r'\[\[(?:Category|Catégorie|Fichier|File|Image|[a-z]{2,3})\s*:[^\]]*\]\]', '', s)
     s = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]', r'\1', s)
     s = re.sub(r'\[(?:https?:)?//\S+\s*([^\]]*)\]', r'\1', s)
     s = re.sub(r'<p\b[^>]*>', '\n\n', s)
@@ -185,12 +201,14 @@ def plain(s):
     for a, b in (('ﬁ', 'fi'), ('ﬂ', 'fl'), ('ﬀ', 'ff'), ('ﬃ', 'ffi'), ('ﬄ', 'ffl')):
         s = s.replace(a, b)
     s = re.sub(r'\|\d+ ', '', s)
+    if LOCAL:
+        s = re.sub(r'(?m)^\|[ \t]*$| \|(?=\w)', ' ', s)
     s = html.unescape(s).replace('\xa0', ' ').replace('\u200b', '').replace('\xad', '')
     return re.sub(r'__[A-Z]+__|\[\[|\]\]', '', s)
 
 
 def blocks(s):
-    out = []
+    out, marks = [], ''
     for p in re.split(r'\n\s*\n|\n(?==)|(?<==)\n|\n(?=[:*#;])', plain(s)):
         p = p.strip(' \n')
         if m := re.fullmatch(r'(=+)\s*(.*?)\s*\1', p, re.S):
@@ -198,20 +216,25 @@ def blocks(s):
             continue
         # A line in the middle of the page is a heading, a whole paragraph there is text.
         if (m := re.fullmatch('\x11([^\x11]*)\x12', p)) and len(m[1]) < 400 and re.search(r'\w', m[1]):
-            out.append(('h4', squeeze(re.sub('[\x02\x03\x06]', ' ', re.sub('\x0e\\d+\x0f', '', m[1])))))
+            if LOCAL:
+                marks += ''.join(re.findall('\x0e[^\x0f]*\x0f', m[1]))
+            out.append(('h4', squeeze(re.sub('[\x02\x03\x06]', ' ', re.sub('\x0e[^\x0f]*\x0f', '', m[1])))))
             continue
         p = re.sub(f'^[{LINE} :*#;]+|[{LINE} ]+$', '', re.sub('[\x11\x12]', '', p))
         p = re.sub(r'\s*\n\s*', ' ', p)
-        if re.search(r'\w', re.sub('\x0e\\d+\x0f', '', p)):
-            out.append(('p', p))
+        if re.search(r'\w', re.sub('\x0e[^\x0f]*\x0f', '', p)):
+            out.append(('p', marks + p))
+            marks = ''
+        elif LOCAL:
+            marks += ''.join(re.findall('\\x0e[^\\x0f]*\\x0f', p))
     return out
 
 
-TITLE = re.compile(r'(?:book|chapter|chap\.?|caput|section|tale|satire)\s+(?:[ivxlc]+|the \w+|\d+)\W*', re.I)
-LAST = re.compile(r'\W*(?:FINIS|THE END|Errata|\d+em)\W*|.{0,40}\b1[89]\d\d\W*|(?:here )?(?:the )?end of .{0,40}|.*\bthe end of the \w+ book\W*', re.I)
+TITLE = re.compile(r'(?:book|chapter|chap\.?|caput|section|tale|satire|livre|chapitre)\s+(?:[ivxlc]+|the \w+|\d+)\W*', re.I)
+LAST = re.compile(r'\W*(?:FINIS|THE END|Errata|\d+em)\W*|.{0,40}\b1[89]\d\d\W*|(?:here )?(?:the )?end of .{0,40}|\x02?fin\b(?: (?:de|du|des|d’).{0,60})?\W*|.*\bthe end of the \w+ book\W*', re.I)
 
 
-def titled(found):
+def titled(found, plain=False):
     """The blocks with those as headings that are titles in the print, too, and without the last lines of a book."""
     out, begun = [], False
     found = [b for b in found if not re.fullmatch(r'\W*(?:\d+em|Corrigenda|Errata)\W*', b[1])]
@@ -219,7 +242,7 @@ def titled(found):
         said = re.sub('[\x02\x03]', '', s)
         words = len(re.findall(r'\w+', said))
         if kind == 'p' and LINE not in s.strip(LINE) and not re.search('\x0e', s) and i + 1 < len(found) and not re.fullmatch(r'\W*(?:\d+|[IVXLC]+)\W*', said) and (
-                TITLE.fullmatch(said) or words < 40 and not re.search(r'[a-z]', said) and re.search(r'[A-Z]{2}', said) or not begun and words <= 10):
+                TITLE.fullmatch(said) or words < 40 and not re.search(r'[a-z]', said) and re.search(r'[A-Z]{2}', said) or not begun and not plain and words <= 10):
             kind, s = 'h4', squeeze(said)
         elif kind == 'p' and words > 10:
             begun = True
@@ -263,11 +286,14 @@ def spoken(texts):
         heads, t = re.findall('\x04([^\x05]*)\x05', t), re.sub('\x04[^\x05]*\x05', '', t).strip('\n')
         if not begun:
             # The title stands on several pages of the print.
-            title = [h for h in heads if not re.search('[a-z]', h)]
+            title = [h for h in heads if not re.search('[a-z]|^\x10', h)]
+            title = [h for h in title if not re.match('(?i)(acte|scène) ', h)]
             heads, begun = [h for h in heads if h not in title], True
             if title:
                 out.append(HEAD % title[-1])
         for i, h in enumerate(heads):
+            h = h.lstrip('\x10')
+            h = h[:1].upper() + h[1:] if LOCAL else h
             if i + 1 < len(heads) or len(h.split()) > 6:
                 out.append(f'\x02{h}\x03')
             else:
@@ -293,23 +319,47 @@ def marked(s, step):
         out.append((last or ('pr' if n == 1 else 1), s[at:begin]))
         at, last = begin, n
     out.append((last or 1, s[at:]))
-    return [(str(n), t) for n, t in out if re.search(r'\w', re.sub('\x0e\\d+\x0f', '', t))]
+    return [(str(n), t) for n, t in out if re.search(r'\w', re.sub('\x0e[^\x0f]*\x0f', '', t))]
+
+
+def places(s):
+    """The text divided at the places in the margin: 57a, 57b, as the Greek of Plato is, or 1.2 and 1.3. A speech keeps its speaker."""
+    out, last, at = [], None, 0
+    for m in re.finditer('\x0e(\\d+)([a-e]|\\.\\d+)\x0f', s):
+        n = int(m[1]), m[2] if m[2].isalpha() else int(m[2][1:])
+        if last and not (last < n and n[0] <= last[0] + 3):
+            continue
+        line = s.rfind('\n', at, m.start()) + 1 or at
+        begin = line if not re.search(r'\w', re.sub('\x02[^\x03]*\x03', '', s[line:m.start()])) else m.start()
+        if last:
+            out.append((f'{last[0]}{last[1]}' if isinstance(last[1], str) else f'{last[0]}.{last[1]}', s[at:begin].strip('\n ')))
+            at = begin
+        last = n
+    out.append((f'{last[0]}{last[1]}' if isinstance(last[1], str) else f'{last[0]}.{last[1]}', s[at:].strip('\n ')))
+    return [(n, t) for n, t in out if re.search(r'\w', re.sub('\x0e[^\x0f]*\x0f', '', t))]
 
 
 def passages(work, title, found):
     """The passages of a page of Wikisource: (reference below that of the page, text)."""
-    pattern = {k: re.compile(work[k]) for k in ('without', 'skip', 'leave', 'level', 'from', 'to') if k in work}
-    found = titled(found)
+    pattern = {k: re.compile(work[k]) for k in ('without', 'skip', 'leave', 'level', 'from', 'to', 'heading') if k in work}
+    found = titled(found, 'verses' in work)
+    if 'heading' in pattern:
+        found = [('h4' if pattern['heading'].search(s) else kind, s) for kind, s in found]
     if 'from' in pattern and (at := next((i for i, (_, s) in enumerate(found) if pattern['from'].search(s)), None)) is not None:
         found = found[at:]
     if 'to' in pattern and (at := next((i for i, (_, s) in enumerate(found) if i and pattern['to'].search(s)), None)) is not None:
         found = found[:at]
+    if not work.get('speakers'):
+        found = [(kind, s.lstrip('\x10')) for kind, s in found]
+    if 'summary' in work:
+        # What a chapter is about stands below its heading.
+        found = [('h4', re.sub('[\x02\x03\x06]', ' ', s)) if i and found[i - 1][0] == 'h4' and re.search(work['summary'], found[i - 1][1]) else (kind, s) for i, (kind, s) in enumerate(found)]
     units, held, skipping = [(None, [])], '', False
     for kind, s in found:
         if kind == 'h4':
             skipping = 'skip' in pattern and bool(pattern['skip'].search(s))
             if not skipping and 'level' in pattern and (m := pattern['level'].search(s)):
-                n, last = roman(m[1]), int(units[-1][0] or 0)
+                n, last = 1 if m[1].lower() in ('premier', 'première') else int(m[1]) if m[1].isdigit() else roman(m[1]), int(units[-1][0] or 0)
                 # A misprinted number is the one after the last.
                 units.append((str(n if last < n <= last + 5 or not last else last + 1), []))
                 held += HEAD % s[m.end():].strip(' .—') if re.search(r'\w', s[m.end():]) else ''
@@ -331,8 +381,10 @@ def passages(work, title, found):
         s = shorter('\n'.join(spoken(texts) if work.get('speakers') else texts))
         if way == 'marks':
             got = marked(s, work.get('step', 1))
+        elif way == 'places':
+            got = places(s)
         else:
-            s = re.sub('\x0e\\d+\x0f', '', s)
+            s = re.sub('\x0e[^\x0f]*\x0f', '', s)
             if way == 'whole':
                 got = [('', s)]
             else:
@@ -349,7 +401,7 @@ def passages(work, title, found):
                     elif not any(n == '1' for n, _ in got):
                         got[0] = ('1', got[0][1])
         # A number alone on its line is that of the passage; a heading at the end belongs to the next one.
-        got = [[n, '\n'.join(p for p in re.sub('\x0e\\d+\x0f', '', t).split('\n') if re.search(r'[^\W\d]|\d[^.\d]', p))] for n, t in got]
+        got = [[n, '\n'.join(p for p in re.sub('\x0e[^\x0f]*\x0f', '', t).split('\n') if re.search(r'[^\W\d]|\d[^.\d]', p))] for n, t in got]
         for here, there in zip(got, got[1:]):
             if m := re.search('(?:\x04[^\x05]*\x05\\s*)+$', here[1]):
                 here[1], there[1] = here[1][:m.start()].rstrip(), m[0].strip() + '\n' + there[1]
@@ -382,7 +434,12 @@ def convert(work, wiki):
     """The TEI of a work, and how many passages it has."""
     tree, seen = {}, []
     for ref, title in work['pages']:
-        for n, s in passages(work, title, blocks(re.sub(work['remove'], '', wiki.text(title), flags=re.S) if 'remove' in work else wiki.text(title))):
+        s = wiki.text(title)
+        if 'remove' in work:
+            s = re.sub(work['remove'], '', s, flags=re.S)
+        if 'places' in work:
+            s = re.sub(work['places'], lambda m: MARK % '.'.join(m.groups()), s)
+        for n, s in passages(work, title, blocks(s)):
             whole = f'{ref}.{n}' if ref and n and (n[0].isdigit() or re.match(r'[pc]\d', n)) else ref + n
             assert whole not in seen, (work['id'], whole)
             seen.append(whole)
@@ -404,27 +461,33 @@ def convert(work, wiki):
 
 
 def header(work):
+    french = work.get('language') == 'fr'
+    lang = 'fra' if french else 'eng'
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work.get('translators', []))
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
 <teiHeader><fileDesc>
 <titleStmt><title>{escape(work['title'])}</title><author>{escape(work['author'])}</author>{people}</titleStmt>
 <publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
-<sourceDesc><bibl>{escape(work['source'])}</bibl><bibl>Transcribed and proofread by the volunteers of Wikisource: {escape(work['wikisource'])}</bibl></sourceDesc>
+<sourceDesc><bibl>{escape(work['source'])}</bibl><bibl>Transcribed and proofread by the volunteers of {'French ' if french else ''}Wikisource: {escape(work['wikisource'])}</bibl></sourceDesc>
 </fileDesc>
-<encodingDesc><p>Made by tool/wikisource_tei.py of CrispFolio from the dump of en.wikisource.org of 1 December 2026.
+<encodingDesc><p>Made by tool/wikisource_tei.py of CrispFolio from the dump of {'fr' if french else 'en'}.wikisource.org of 1 December 2026.
 Introductions and notes are left out. Divisions p1, p2 are paragraphs, counted by the program;
 c1, c2 are the chapters of the translation, where the original is cited by other numbers;
 38b, 38c are the parts of a long passage 38.</p></encodingDesc>
 </teiHeader>
-<text xml:lang="eng"><body>
-<div type="translation" xml:lang="eng">
+<text xml:lang="{lang}"><body>
+<div type="translation" xml:lang="{lang}">
 '''
 
 
 def main():
+    global LOCAL
     source, out, only = sys.argv[1], sys.argv[2], sys.argv[3:]
-    works = json.load(open(f'{HERE}/wikisource_works.json', encoding='utf8'))['works']
+    works = json.load(open(f'{HERE}/wikisource_{"french_" * ("--french" in only)}works.json', encoding='utf8'))['works']
+    if '--french' in only:
+        only.remove('--french')
+        LOCAL = french
     wiki = Wiki(source)
     for work in works:
         if only and not any(o in work['id'] for o in only):
