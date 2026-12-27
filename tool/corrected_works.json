@@ -3868,6 +3868,33 @@
    "bytes": 1884936,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.17.la": {
+   "scan": "migne-patrologiae-cursus-completus-series-graeca-t.-17-1857",
+   "from": "https://archive.org/download/migne-patrologiae-cursus-completus-series-graeca-t.-17-1857/Migne%20Patrologiae%20cursus%20completus%20Series%20graeca,%20t.17,%201857_djvu.xml",
+   "columns": [
+    "17"
+   ],
+   "bytes": 4690113,
+   "legible": "la"
+  },
+  "migne-graeca.16.3": {
+   "scan": "migne-patrologiae-cursus-completus-series-graeca-t.-16.3-1863",
+   "from": "https://archive.org/download/migne-patrologiae-cursus-completus-series-graeca-t.-16.3-1863/Migne%20Patrologiae%20cursus%20completus%20Series%20graeca,%20t.16.3,%201863_djvu.xml",
+   "columns": [
+    "16"
+   ],
+   "bytes": 2355006,
+   "legible": "la"
+  },
+  "migne-graeca.16.3.grc": {
+   "scan": "migne-patrologiae-cursus-completus-series-graeca-t.-16.3-1863",
+   "from": "https://archive.org/download/migne-patrologiae-cursus-completus-series-graeca-t.-16.3-1863/Migne%20Patrologiae%20cursus%20completus%20Series%20graeca,%20t.16.3,%201863_djvu.xml",
+   "columns": [
+    "16"
+   ],
+   "bytes": 2483945,
+   "legible": "grc"
   }
  }
 }
