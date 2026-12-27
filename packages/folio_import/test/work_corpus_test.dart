@@ -375,7 +375,15 @@ void main() {
       }
       for (final MapEntry(key: title, value: others) in titles.entries) {
         final work = group.works
-            .where((w) => w.variants.any((t) => plainName(_bare(_called(t))) == plainName(title)))
+            .where(
+              (w) => w.variants.any(
+                (t) =>
+                    plainName(_bare(_called(t))) == plainName(title) ||
+                    // A work whose texts are its parts, as the homilies in Migne, is named after them.
+                    w.partOf(t.id) != null &&
+                        plainName(workPartOf(_bare(_called(t)))!.whole) == plainName(title),
+              ),
+            )
             .toList();
         for (final other in others) {
           final found = [

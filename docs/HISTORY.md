@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
+  words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the
+  *Confessions* to the sermons on the Psalms, Chrysostom's homilies, Jerome's letters, Tertullian, Origen, Ephrem and Aphrahat. 277 of them stand beside the Greek, Latin or
+  Syriac by the same numbers, for `tool/fathers_tei.py` gives them the sections of the originals where the translators count otherwise
+  ([what it leaves out](SOURCES.md#church-fathers-in-english)). Works that Migne prints without an author, such as the *Apostolic Constitutions* and the
+  *Testaments of the Twelve Patriarchs*, stand with their other editions now.
 - **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
   authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,

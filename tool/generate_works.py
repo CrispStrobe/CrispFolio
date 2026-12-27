@@ -551,6 +551,23 @@ def persian():
                   f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
 
 
+def church_fathers():
+    """The English Church Fathers of Philip Schaff's volumes, made into TEI by tool/fathers_tei.py."""
+    series = {'ANF': ('Ante-Nicene Fathers', 'Roberts, Donaldson and Coxe'),
+              'NPNF1': ('Nicene and Post-Nicene Fathers I', 'Schaff'),
+              'NPNF2': ('Nicene and Post-Nicene Fathers II', 'Schaff and Wace')}
+    for w in json.loads(read(HERE + '/tool/fathers_works.json'))['works']:
+        volumes = []
+        for name, _ in w['from']:
+            kind, number = re.fullmatch(r'(ANF|NPNF\d)_?(\d+)', name).groups()
+            volumes.append((*series[kind], int(number)))
+        title, editors, _ = volumes[0]
+        assert {v[0] for v in volumes} == {title}, w['id']
+        numbers = ', '.join(str(n) for n in dict.fromkeys(v[2] for v in volumes))
+        yield row(w['id'], 'en', os.path.getsize(f"{SRC}crispfolio-sources/fathers/{w['file']}"), w['author'], w['title'],
+                  f'{title}, {numbers}, ed. {editors}', 'fathers/' + w['file'])
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1326,6 +1343,7 @@ COLLECTIONS = {
     'latin-library': latin_library,
     'papyri': papyri,
     'persian': persian,
+    'church-fathers': church_fathers,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

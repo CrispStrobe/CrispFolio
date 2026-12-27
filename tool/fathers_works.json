@@ -1,0 +1,9265 @@
+{
+ "works": [
+  {
+   "id": "fathers.augustine-confessions",
+   "author": "Augustine",
+   "title": "The Confessions",
+   "file": "schaff/augustine-confessions.xml",
+   "from": [
+    [
+     "NPNF1_01",
+     [
+      "vi"
+     ]
+    ]
+   ],
+   "of": "Confessiones"
+  },
+  {
+   "id": "fathers.augustine-letters",
+   "author": "Augustine",
+   "title": "Letters",
+   "file": "schaff/augustine-letters.xml",
+   "from": [
+    [
+     "NPNF1_01",
+     [
+      "vii.1"
+     ]
+    ]
+   ],
+   "of": "Epistulae"
+  },
+  {
+   "id": "fathers.augustine-city-of-god",
+   "author": "Augustine",
+   "title": "The City of God",
+   "file": "schaff/augustine-city-of-god.xml",
+   "from": [
+    [
+     "NPNF1_02",
+     [
+      "iv"
+     ]
+    ]
+   ],
+   "of": "De civitate dei"
+  },
+  {
+   "id": "fathers.augustine-christian-doctrine",
+   "author": "Augustine",
+   "title": "On Christian Doctrine",
+   "file": "schaff/augustine-christian-doctrine.xml",
+   "from": [
+    [
+     "NPNF1_02",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "De Doctrina Christiana Libri Quatuor"
+  },
+  {
+   "id": "fathers.augustine-the-holy-trinity",
+   "author": "Augustine",
+   "title": "On the Holy Trinity",
+   "file": "schaff/augustine-the-holy-trinity.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.i"
+     ]
+    ]
+   ],
+   "of": "De Trinitate"
+  },
+  {
+   "id": "fathers.augustine-enchiridion",
+   "author": "Augustine",
+   "title": "The Enchiridion",
+   "file": "schaff/augustine-enchiridion.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.ii"
+     ]
+    ]
+   ],
+   "of": "Enchiridion"
+  },
+  {
+   "id": "fathers.augustine-the-catechising-of-the-uninstructed",
+   "author": "Augustine",
+   "title": "On the Catechising of the Uninstructed",
+   "file": "schaff/augustine-the-catechising-of-the-uninstructed.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "De Catechizandis Rudibus"
+  },
+  {
+   "id": "fathers.augustine-treatise-on-faith-and-the-creed",
+   "author": "Augustine",
+   "title": "A Treatise on Faith and the Creed",
+   "file": "schaff/augustine-treatise-on-faith-and-the-creed.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "De Fide et Symbolo"
+  },
+  {
+   "id": "fathers.augustine-faith-of-things-not-seen",
+   "author": "Augustine",
+   "title": "Concerning Faith of Things Not Seen",
+   "file": "schaff/augustine-faith-of-things-not-seen.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.v"
+     ]
+    ]
+   ],
+   "of": "De Fide Rerum Quae Non Videntur",
+   "chapters": {
+    "": [
+     1,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-profit-of-believing",
+   "author": "Augustine",
+   "title": "On the Profit of Believing",
+   "file": "schaff/augustine-the-profit-of-believing.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "De Utilitate Credendi",
+   "chapters": {
+    "": [
+     1,
+     4,
+     5,
+     10,
+     11,
+     13,
+     14,
+     20,
+     21,
+     23,
+     25,
+     26,
+     28,
+     30,
+     33,
+     34,
+     35,
+     36
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-creed-a-sermon-to-the",
+   "author": "Augustine",
+   "title": "On the Creed: A Sermon to the Catechumens",
+   "file": "schaff/augustine-the-creed-a-sermon-to-the.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "iv.vii"
+     ]
+    ]
+   ],
+   "of": "Sermones. De Symbolo Ad Catechumenos",
+   "chapters": {
+    "": [
+     1,
+     3,
+     6,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-continence",
+   "author": "Augustine",
+   "title": "On Continence",
+   "file": "schaff/augustine-continence.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.i"
+     ]
+    ]
+   ],
+   "of": "De Continentia",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-the-good-of-marriage",
+   "author": "Augustine",
+   "title": "On the Good of Marriage",
+   "file": "schaff/augustine-the-good-of-marriage.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.ii"
+     ]
+    ]
+   ],
+   "of": "De bono coniugali",
+   "chapters": {
+    "": [
+     1,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     14,
+     15,
+     16,
+     18,
+     18,
+     19,
+     21,
+     23,
+     23,
+     25,
+     27,
+     28,
+     32,
+     33,
+     34
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-holy-virginity",
+   "author": "Augustine",
+   "title": "Of Holy Virginity",
+   "file": "schaff/augustine-holy-virginity.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.iii"
+     ]
+    ]
+   ],
+   "of": "De Sancta Virginitate",
+   "chapters": {
+    "": [
+     1,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     35,
+     35,
+     36,
+     38,
+     39,
+     40,
+     41,
+     42,
+     44,
+     44,
+     45,
+     46,
+     47,
+     48,
+     48,
+     49,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-good-of-widowhood",
+   "author": "Augustine",
+   "title": "On the Good of Widowhood",
+   "file": "schaff/augustine-the-good-of-widowhood.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.iv"
+     ]
+    ]
+   ],
+   "of": "De Bono Viduitatis",
+   "chapters": {
+    "": [
+     1,
+     4,
+     4,
+     6,
+     7,
+     8,
+     11,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     20,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     28
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-lying",
+   "author": "Augustine",
+   "title": "On Lying",
+   "file": "schaff/augustine-lying.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.v"
+     ]
+    ]
+   ],
+   "of": "De Mendacio",
+   "chapters": {
+    "": [
+     1,
+     3,
+     3,
+     5,
+     6,
+     10,
+     10,
+     11,
+     12,
+     17,
+     18,
+     19,
+     22,
+     25,
+     26,
+     31,
+     35,
+     37,
+     40,
+     41,
+     42
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-against-lying",
+   "author": "Augustine",
+   "title": "Against Lying",
+   "file": "schaff/augustine-against-lying.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.vi"
+     ]
+    ]
+   ],
+   "of": "Contra Mendacium",
+   "chapters": {
+    "": [
+     1,
+     3,
+     4,
+     7,
+     8,
+     10,
+     18,
+     19,
+     20,
+     23,
+     25,
+     26,
+     27,
+     29,
+     31,
+     34,
+     34,
+     36,
+     38,
+     40,
+     41
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-work-of-monks",
+   "author": "Augustine",
+   "title": "Of the Work of Monks",
+   "file": "schaff/augustine-work-of-monks.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.vii"
+     ]
+    ]
+   ],
+   "of": "De Opere Monachorum",
+   "chapters": {
+    "": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     20,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     31,
+     32,
+     34,
+     36,
+     36,
+     37,
+     38,
+     40,
+     40,
+     41
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-patience",
+   "author": "Augustine",
+   "title": "On Patience",
+   "file": "schaff/augustine-patience.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.viii"
+     ]
+    ]
+   ],
+   "of": "De Patientia",
+   "chapters": {
+    "": [
+     1,
+     3,
+     3,
+     4,
+     4,
+     5,
+     6,
+     8,
+     9,
+     9,
+     10,
+     10,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-care-to-be-had-for-the",
+   "author": "Augustine",
+   "title": "On Care to Be Had for the Dead",
+   "file": "schaff/augustine-care-to-be-had-for-the.xml",
+   "from": [
+    [
+     "NPNF1_03",
+     [
+      "v.ix"
+     ]
+    ]
+   ],
+   "of": "De Cura pro Mortuis Gerenda ad Paulinum Episcopum",
+   "chapters": {
+    "": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17,
+     18,
+     19,
+     21,
+     22
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-morals-of-the-catholic-church",
+   "author": "Augustine",
+   "title": "On the Morals of the Catholic Church",
+   "file": "schaff/augustine-the-morals-of-the-catholic-church.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "De Moribus Ecclesiae Catholicae et de Moribus Manichaeorum",
+   "as": [
+    [
+     "^",
+     "1."
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-the-morals-of-the-manichaeans",
+   "author": "Augustine",
+   "title": "On the Morals of the Manichæans",
+   "file": "schaff/augustine-the-morals-of-the-manichaeans.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.v"
+     ]
+    ]
+   ],
+   "of": "De Moribus Ecclesiae Catholicae et de Moribus Manichaeorum",
+   "as": [
+    [
+     "^",
+     "2."
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-two-souls-against-the-manichaeans",
+   "author": "Augustine",
+   "title": "On Two Souls, Against the Manichæans",
+   "file": "schaff/augustine-two-souls-against-the-manichaeans.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "Du Duabus Animabus"
+  },
+  {
+   "id": "fathers.augustine-acts-or-disputation-against-fortunatus-the",
+   "author": "Augustine",
+   "title": "Acts or Disputation Against Fortunatus the Manichæan",
+   "file": "schaff/augustine-acts-or-disputation-against-fortunatus-the.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.vii"
+     ]
+    ]
+   ],
+   "of": "Contra Fortunatum",
+   "as": [
+    [
+     "^[12]\\.(.+)$",
+     "\\1"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-against-the-epistle-of-manichaeus-called",
+   "author": "Augustine",
+   "title": "Against the Epistle of Manichæus, Called Fundamental",
+   "file": "schaff/augustine-against-the-epistle-of-manichaeus-called.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.viii"
+     ]
+    ]
+   ],
+   "of": "Contra epistulam fundamenti"
+  },
+  {
+   "id": "fathers.augustine-reply-to-faustus-the-manichaean",
+   "author": "Augustine",
+   "title": "Reply to Faustus the Manichæan",
+   "file": "schaff/augustine-reply-to-faustus-the-manichaean.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.ix"
+     ]
+    ]
+   ],
+   "of": "Contra Faustum",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-the-nature-of-good-against-the",
+   "author": "Augustine",
+   "title": "Concerning the Nature of Good, Against the Manichæans",
+   "file": "schaff/augustine-the-nature-of-good-against-the.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "iv.x"
+     ]
+    ]
+   ],
+   "of": "De Natura Boni",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-baptism-against-the-donatists",
+   "author": "Augustine",
+   "title": "On Baptism, Against the Donatists",
+   "file": "schaff/augustine-baptism-against-the-donatists.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "v.iv"
+     ]
+    ]
+   ],
+   "of": "De Baptismo",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-answer-to-the-letters-of-petilian",
+   "author": "Augustine",
+   "title": "Answer to the Letters of Petilian, the Donatist",
+   "file": "schaff/augustine-answer-to-the-letters-of-petilian.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "v.v"
+     ]
+    ]
+   ],
+   "of": "Contra Litteras Petiliani",
+   "shift": {
+    "2": [
+     [
+      69,
+      -1
+     ]
+    ]
+   },
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-correction-of-the-donatists-letter-185",
+   "author": "Augustine",
+   "title": "The Correction of the Donatists (Letter 185)",
+   "file": "schaff/augustine-correction-of-the-donatists-letter-185.xml",
+   "from": [
+    [
+     "NPNF1_04",
+     [
+      "v.vi"
+     ]
+    ]
+   ],
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-the-merits-and-forgiveness-of-sins",
+   "author": "Augustine",
+   "title": "On the Merits and Forgiveness of Sins, and on the Baptism of Infants",
+   "file": "schaff/augustine-the-merits-and-forgiveness-of-sins.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "x"
+     ]
+    ]
+   ],
+   "of": "De Peccatorum Meritis et Remissione et de Baptismo Parvulorum",
+   "chapters": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     13,
+     15,
+     16,
+     19,
+     19,
+     21,
+     22,
+     23,
+     24,
+     26,
+     29,
+     31,
+     34,
+     34,
+     36,
+     39,
+     40,
+     55,
+     57,
+     58,
+     60,
+     61,
+     62,
+     63,
+     65,
+     67,
+     68,
+     69,
+     70
+    ],
+    "2": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11,
+     12,
+     17,
+     17,
+     18,
+     21,
+     22,
+     23,
+     26,
+     28,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     43,
+     43,
+     45,
+     47,
+     49,
+     50,
+     52,
+     53,
+     54,
+     57,
+     58
+    ],
+    "3": [
+     1,
+     2,
+     5,
+     7,
+     10,
+     12,
+     13,
+     15,
+     17,
+     18,
+     19,
+     21,
+     22
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-spirit-and-the-letter",
+   "author": "Augustine",
+   "title": "On the Spirit and the Letter",
+   "file": "schaff/augustine-the-spirit-and-the-letter.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xi"
+     ]
+    ]
+   ],
+   "of": "De Spiritu et Littera",
+   "chapters": {
+    "": [
+     1,
+     3,
+     5,
+     6,
+     7,
+     9,
+     11,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     23,
+     27,
+     28,
+     29,
+     31,
+     32,
+     35,
+     36,
+     37,
+     38,
+     39,
+     42,
+     43,
+     47,
+     49,
+     50,
+     52,
+     53,
+     55,
+     57,
+     60,
+     61,
+     64
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-nature-and-grace",
+   "author": "Augustine",
+   "title": "On Nature and Grace",
+   "file": "schaff/augustine-nature-and-grace.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xii"
+     ]
+    ]
+   ],
+   "of": "De Natura et Gratia",
+   "drop": [
+    "a2.*"
+   ],
+   "chapters": {
+    "": [
+     1,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     40,
+     42,
+     43,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     63,
+     65,
+     67,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     74,
+     76,
+     78,
+     79,
+     80,
+     82,
+     83,
+     84
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-mans-perfection-in-righteousness",
+   "author": "Augustine",
+   "title": "Concerning Man’s Perfection in Righteousness",
+   "file": "schaff/augustine-mans-perfection-in-righteousness.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xiii"
+     ]
+    ]
+   ],
+   "of": "De Perfectione Iustitiae Hominis",
+   "chapters": {
+    "": [
+     1,
+     5,
+     5,
+     9,
+     12,
+     12,
+     16,
+     17,
+     20,
+     21,
+     23,
+     29,
+     31,
+     32,
+     33,
+     37,
+     38,
+     39,
+     40,
+     43,
+     44
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-proceedings-of-pelagius",
+   "author": "Augustine",
+   "title": "On the Proceedings of Pelagius",
+   "file": "schaff/augustine-the-proceedings-of-pelagius.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xiv"
+     ]
+    ]
+   ],
+   "of": "De Gestis Pelagii",
+   "chapters": {
+    "": [
+     1,
+     4,
+     5,
+     12,
+     13,
+     16,
+     21,
+     21,
+     22,
+     22,
+     23,
+     27,
+     29,
+     30,
+     38,
+     39,
+     40,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     51,
+     52,
+     53,
+     53,
+     54,
+     56,
+     57,
+     58,
+     59,
+     60
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-grace-of-christ",
+   "author": "Augustine",
+   "title": "On the Grace of Christ",
+   "file": "schaff/augustine-the-grace-of-christ.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xv.iii"
+     ]
+    ]
+   ],
+   "of": "De Gratia Christi",
+   "chapters": {
+    "": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     9,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     25,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     35,
+     36,
+     37,
+     38,
+     39,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     51,
+     52,
+     53,
+     54,
+     55
+    ]
+   },
+   "as": [
+    [
+     "^",
+     "1."
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-original-sin",
+   "author": "Augustine",
+   "title": "On Original Sin",
+   "file": "schaff/augustine-original-sin.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xv.iv"
+     ]
+    ]
+   ],
+   "of": "De Peccato Originali",
+   "chapters": {
+    "": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     22,
+     23,
+     25,
+     26,
+     28,
+     30,
+     30,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     47
+    ]
+   },
+   "as": [
+    [
+     "^",
+     "2."
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-marriage-and-concupiscence",
+   "author": "Augustine",
+   "title": "On Marriage and Concupiscence",
+   "file": "schaff/augustine-marriage-and-concupiscence.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xvi"
+     ]
+    ]
+   ],
+   "of": "De Nuptiis et Concupiscentia",
+   "chapters": {
+    "1": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     14,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     35,
+     37,
+     38,
+     39,
+     40
+    ],
+    "2": [
+     1,
+     2,
+     7,
+     10,
+     14,
+     16,
+     17,
+     19,
+     21,
+     23,
+     24,
+     25,
+     26,
+     28,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     44,
+     48,
+     49,
+     52,
+     53,
+     54,
+     55,
+     57,
+     59
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-soul-and-its-origin",
+   "author": "Augustine",
+   "title": "On the Soul and its Origin",
+   "file": "schaff/augustine-the-soul-and-its-origin.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xvii"
+     ]
+    ]
+   ],
+   "of": "De Natura et Origine Animae",
+   "chapters": {
+    "1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12,
+     13,
+     15,
+     16,
+     17,
+     24,
+     26,
+     27,
+     29,
+     32,
+     35
+    ],
+    "2": [
+     1,
+     2,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     18,
+     19,
+     21,
+     22,
+     23
+    ],
+    "3": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15,
+     18,
+     19,
+     20,
+     22
+    ],
+    "4": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     9,
+     12,
+     13,
+     14,
+     15,
+     17,
+     19,
+     20,
+     21,
+     23,
+     25,
+     26,
+     29,
+     31,
+     34,
+     36,
+     37,
+     38
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-against-two-letters-of-the-pelagians",
+   "author": "Augustine",
+   "title": "Against Two Letters of the Pelagians",
+   "file": "schaff/augustine-against-two-letters-of-the-pelagians.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xviii"
+     ]
+    ]
+   ],
+   "of": "Contra Duas Epistulas Pelegianorum",
+   "chapters": {
+    "1": [
+     1,
+     4,
+     6,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15,
+     17,
+     23,
+     25,
+     26,
+     28,
+     29,
+     32,
+     34,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "2": [
+     1,
+     2,
+     5,
+     6,
+     9,
+     11,
+     13,
+     17,
+     19,
+     22
+    ],
+    "3": [
+     1,
+     2,
+     4,
+     6,
+     14,
+     16,
+     17,
+     24,
+     25,
+     26
+    ],
+    "4": [
+     1,
+     2,
+     5,
+     5,
+     9,
+     12,
+     17,
+     20,
+     25,
+     27,
+     29,
+     32
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-grace-and-free-will",
+   "author": "Augustine",
+   "title": "On Grace and Free Will",
+   "file": "schaff/augustine-grace-and-free-will.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xix.iv"
+     ]
+    ]
+   ],
+   "of": "De gratia et libero arbitrio",
+   "chapters": {
+    "": [
+     1,
+     3,
+     5,
+     6,
+     10,
+     13,
+     16,
+     19,
+     21,
+     22,
+     23,
+     24,
+     25,
+     27,
+     31,
+     32,
+     33,
+     37,
+     40,
+     41,
+     42,
+     44,
+     45,
+     46
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-two-letters-to-valentinus-and-the",
+   "author": "Augustine",
+   "title": "Two Letters to Valentinus and the Monks of Adrumetum",
+   "file": "schaff/augustine-two-letters-to-valentinus-and-the.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xix.iii"
+     ]
+    ]
+   ],
+   "of": "Epistulae",
+   "as": [
+    [
+     "^1\\b",
+     "214"
+    ],
+    [
+     "^2\\b",
+     "215"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-rebuke-and-grace",
+   "author": "Augustine",
+   "title": "On Rebuke and Grace",
+   "file": "schaff/augustine-rebuke-and-grace.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xx"
+     ]
+    ]
+   ],
+   "of": "De Correptione Et Gratia",
+   "chapters": {
+    "": [
+     1,
+     3,
+     5,
+     6,
+     7,
+     9,
+     11,
+     17,
+     20,
+     26,
+     29,
+     33,
+     39,
+     43,
+     46,
+     49
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-predestination-of-the-saints",
+   "author": "Augustine",
+   "title": "On the Predestination of the Saints",
+   "file": "schaff/augustine-the-predestination-of-the-saints.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xxi.ii"
+     ]
+    ]
+   ],
+   "of": "De praedestinatione sanctorum",
+   "chapters": {
+    "": [
+     1,
+     3,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     17,
+     19,
+     21,
+     23,
+     25,
+     26,
+     30,
+     32,
+     34,
+     35,
+     38,
+     40,
+     43
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-the-gift-of-perseverance",
+   "author": "Augustine",
+   "title": "On the Gift of Perseverance",
+   "file": "schaff/augustine-the-gift-of-perseverance.xml",
+   "from": [
+    [
+     "NPNF1_05",
+     [
+      "xxi.iii"
+     ]
+    ]
+   ],
+   "of": "De Dono Perseverantiae",
+   "chapters": {
+    "": [
+     1,
+     3,
+     6,
+     7,
+     8,
+     10,
+     13,
+     16,
+     21,
+     24,
+     25,
+     28,
+     32,
+     34,
+     38,
+     39,
+     42,
+     48,
+     48,
+     51,
+     54,
+     57,
+     63,
+     66
+    ]
+   }
+  },
+  {
+   "id": "fathers.augustine-our-lords-sermon-on-the-mount",
+   "author": "Augustine",
+   "title": "Our Lord’s Sermon on the Mount",
+   "file": "schaff/augustine-our-lords-sermon-on-the-mount.xml",
+   "from": [
+    [
+     "NPNF1_06",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "De Sermone Domini In Monte Secundum Matthaeum"
+  },
+  {
+   "id": "fathers.augustine-harmony-of-the-gospels",
+   "author": "Augustine",
+   "title": "The Harmony of the Gospels",
+   "file": "schaff/augustine-harmony-of-the-gospels.xml",
+   "from": [
+    [
+     "NPNF1_06",
+     [
+      "vi"
+     ]
+    ]
+   ],
+   "of": "De Consensu Evangelistarum",
+   "as": [
+    [
+     "^(\\d+)\\.[^.]+\\.(\\d+)$",
+     "\\1.\\2"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.augustine-sermons-on-selected-lessons-of-the",
+   "author": "Augustine",
+   "title": "Sermons on Selected Lessons of the New Testament",
+   "file": "schaff/augustine-sermons-on-selected-lessons-of-the.xml",
+   "from": [
+    [
+     "NPNF1_06",
+     [
+      "vii"
+     ]
+    ]
+   ],
+   "number": "\\[([IVXLC]+)\\. ?Ben"
+  },
+  {
+   "id": "fathers.augustine-tractates-on-the-gospel-according-to",
+   "author": "Augustine",
+   "title": "Tractates on the Gospel According to St. John",
+   "file": "schaff/augustine-tractates-on-the-gospel-according-to.xml",
+   "from": [
+    [
+     "NPNF1_07",
+     [
+      "iii"
+     ]
+    ]
+   ],
+   "of": "In Evangelium Joannis Tractatus CXXIV"
+  },
+  {
+   "id": "fathers.augustine-ten-homilies-on-the-first-epistle",
+   "author": "Augustine",
+   "title": "Ten Homilies on the First Epistle of John",
+   "file": "schaff/augustine-ten-homilies-on-the-first-epistle.xml",
+   "from": [
+    [
+     "NPNF1_07",
+     [
+      "iv"
+     ]
+    ]
+   ],
+   "of": "In Epistolam Joannis Ad Parthos Tractatus Decem"
+  },
+  {
+   "id": "fathers.augustine-two-books-of-soliloquies",
+   "author": "Augustine",
+   "title": "Two Books of Soliloquies",
+   "file": "schaff/augustine-two-books-of-soliloquies.xml",
+   "from": [
+    [
+     "NPNF1_07",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Soliloquiorum Libri Duo",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.augustine-expositions-on-the-book-of-psalms",
+   "author": "Augustine",
+   "title": "Expositions on the Book of Psalms",
+   "file": "schaff/augustine-expositions-on-the-book-of-psalms.xml",
+   "from": [
+    [
+     "NPNF1_08",
+     [
+      "ii"
+     ]
+    ]
+   ],
+   "of": "Enarrationes in Psalmos",
+   "number": "Lat\\.? ([IVXLC]+)",
+   "psalms": true,
+   "places": {
+    "1.6": "1.5",
+    "5.5": "5.4",
+    "5.13": "5.12",
+    "8.13": "8.12",
+    "9.1": "9.2",
+    "9.2": "9.4",
+    "9.3": "9.6",
+    "9.4": "9.7",
+    "9.5": "9.8",
+    "9.6": "9.20",
+    "9.7": "9.22",
+    "9.8": "9.23",
+    "9.9": "9.24",
+    "9.10": "9.26",
+    "9.11": "9.27",
+    "9.12": "9.28",
+    "9.13": "9.29",
+    "9.14": "9.29",
+    "9.15": "9.30",
+    "9.16": "9.32",
+    "9.17": "9.32",
+    "9.18": "9.33",
+    "9.19": "9.34",
+    "9.20": "9.35",
+    "10.11": "10.10",
+    "12.4": "12.3",
+    "12.5": "12.4",
+    "13.2": "13.1",
+    "16.2": "16.1",
+    "18.1": "18.1.1",
+    "18.2": "18.1.1",
+    "18.3": "18.1.1",
+    "18.4": "18.1.2",
+    "18.5": "18.1.3",
+    "18.6": "18.1.4",
+    "18.7": "18.2.1",
+    "18.8": "18.2.6",
+    "18.9": "18.2.7",
+    "18.10": "18.2.8",
+    "18.11": "18.2.9",
+    "18.12": "18.2.10",
+    "18.13": "18.2.11",
+    "18.14": "18.2.12",
+    "18.15": "18.2.13",
+    "21.1": "21.1.1",
+    "21.2": "21.1.2",
+    "21.3": "21.1.3",
+    "21.4": "21.1.4",
+    "21.5": "21.1.5",
+    "21.6": "21.1.6",
+    "21.7": "21.1.7",
+    "21.8": "21.1.21",
+    "21.9": "21.2.2",
+    "21.10": "21.2.10",
+    "21.11": "21.2.11",
+    "21.12": "21.2.12",
+    "21.13": "21.2.13",
+    "21.14": "21.2.14",
+    "21.15": "21.2.15",
+    "21.16": "21.2.16",
+    "21.17": "21.2.17",
+    "21.18": "21.2.18",
+    "21.19": "21.2.19",
+    "21.20": "21.2.20",
+    "21.21": "21.2.21",
+    "21.22": "21.2.22",
+    "21.23": "21.2.23",
+    "21.24": "21.2.24",
+    "21.25": "21.2.25",
+    "21.26": "21.2.26",
+    "21.27": "21.2.27",
+    "21.28": "21.2.27",
+    "21.29": "21.2.29",
+    "21.30": "21.2.30",
+    "21.31": "21.2.31",
+    "21.32": "21.2.32",
+    "25.1": "25.1.2",
+    "25.2": "25.1.9",
+    "25.3": "25.2.6",
+    "25.4": "25.2.8",
+    "25.5": "25.2.9",
+    "25.6": "25.2.9",
+    "25.7": "25.2.10",
+    "25.8": "25.2.11",
+    "25.9": "25.2.12",
+    "25.10": "25.2.12",
+    "25.11": "25.2.13",
+    "25.12": "25.2.14",
+    "26.1": "26.1.3",
+    "26.2": "26.2.2",
+    "26.3": "26.2.4",
+    "26.4": "26.2.5",
+    "26.5": "26.2.6",
+    "26.6": "26.2.10",
+    "26.7": "26.2.11",
+    "26.8": "26.2.14",
+    "26.9": "26.2.15",
+    "26.10": "26.2.16",
+    "26.11": "26.2.18",
+    "26.12": "26.2.20",
+    "26.13": "26.2.21",
+    "26.14": "26.2.22",
+    "27.2": "27.1",
+    "28.2": "28.1",
+    "28.3": "28.1",
+    "28.4": "28.1",
+    "28.5": "28.1",
+    "28.6": "28.2",
+    "28.7": "28.2",
+    "28.8": "28.2",
+    "28.9": "28.2",
+    "28.10": "28.2",
+    "28.11": "28.2",
+    "31.1": "31.1.1",
+    "31.2": "31.1.2",
+    "31.3": "31.1.3",
+    "31.4": "31.1.4",
+    "31.5": "31.2.7",
+    "31.6": "31.2.13",
+    "31.7": "31.2.19",
+    "31.8": "31.2.21",
+    "31.9": "31.2.22",
+    "31.10": "31.2.23",
+    "31.11": "31.2.24",
+    "32.1": "32.2.1.3",
+    "32.2": "32.2.1.3",
+    "32.3": "32.2.1.5",
+    "32.4": "32.2.1.8",
+    "32.5": "32.2.1.9",
+    "32.6": "32.2.1.10",
+    "32.7": "32.2.2.2",
+    "32.8": "32.2.2.3",
+    "32.9": "32.2.2.4",
+    "32.10": "32.2.2.10",
+    "32.11": "32.2.2.13",
+    "32.12": "32.2.2.14",
+    "32.13": "32.2.2.15",
+    "32.14": "32.2.2.19",
+    "32.15": "32.2.2.20",
+    "32.16": "32.2.2.21",
+    "32.17": "32.2.2.23",
+    "32.18": "32.2.2.24",
+    "32.19": "32.2.2.24",
+    "32.20": "32.2.2.25",
+    "32.21": "32.2.2.26",
+    "32.22": "32.2.2.27",
+    "33.1": "33.1.2",
+    "33.2": "33.1.3",
+    "33.3": "33.1.5",
+    "33.4": "33.1.6",
+    "33.5": "33.1.7",
+    "33.6": "33.1.8",
+    "33.7": "33.1.9",
+    "33.8": "33.1.10",
+    "33.9": "33.2.9",
+    "33.10": "33.2.11",
+    "33.11": "33.2.12",
+    "33.12": "33.2.13",
+    "33.13": "33.2.14",
+    "33.14": "33.2.15",
+    "33.15": "33.2.16",
+    "33.16": "33.2.17",
+    "33.17": "33.2.18",
+    "33.18": "33.2.19",
+    "33.19": "33.2.20",
+    "33.20": "33.2.21",
+    "33.21": "33.2.22",
+    "33.22": "33.2.23",
+    "33.23": "33.2.24",
+    "33.24": "33.2.25",
+    "33.25": "33.2.25",
+    "34.1": "34.1.1",
+    "34.2": "34.1.1",
+    "34.3": "34.1.4",
+    "34.4": "34.1.6",
+    "34.5": "34.1.7",
+    "34.6": "34.1.9",
+    "34.7": "34.1.10",
+    "34.8": "34.1.10",
+    "34.9": "34.1.12",
+    "34.10": "34.1.13",
+    "34.11": "34.1.14",
+    "34.12": "34.1.15",
+    "34.13": "34.2.2",
+    "34.14": "34.2.3",
+    "34.15": "34.2.4",
+    "34.16": "34.2.5",
+    "34.17": "34.2.6",
+    "34.18": "34.2.7",
+    "34.19": "34.2.8",
+    "34.20": "34.2.9",
+    "34.21": "34.2.10",
+    "34.22": "34.2.11",
+    "34.23": "34.2.12",
+    "34.24": "34.2.13",
+    "34.25": "34.2.14",
+    "34.26": "34.2.14",
+    "34.27": "34.2.16",
+    "35.2": "35.3",
+    "35.3": "35.4",
+    "35.4": "35.5",
+    "35.5": "35.6",
+    "35.6": "35.7",
+    "35.7": "35.8",
+    "35.8": "35.9",
+    "35.9": "35.10",
+    "35.10": "35.11",
+    "35.11": "35.12",
+    "35.12": "35.14",
+    "35.13": "35.15",
+    "35.14": "35.16",
+    "35.15": "35.17",
+    "35.16": "35.18",
+    "36.36": "36.1.1",
+    "36.36.1": "36.1.1",
+    "36.36.2": "36.1.2",
+    "36.36.3": "36.1.3",
+    "36.36.4": "36.1.4",
+    "36.36.5": "36.1.5",
+    "36.36.6": "36.1.6",
+    "36.36.7": "36.1.7",
+    "36.36.8": "36.1.8",
+    "36.36.9": "36.1.8",
+    "36.36.10": "36.1.10",
+    "36.36.11": "36.1.12",
+    "36.2": "36.2.1",
+    "36.2.1": "36.2.2",
+    "36.2.2": "36.2.3",
+    "36.2.5": "36.2.6",
+    "36.2.6": "36.2.7",
+    "36.2.8": "36.2.9",
+    "36.2.9": "36.2.10",
+    "36.2.10": "36.2.13",
+    "36.2.11": "36.2.15",
+    "36.2.12": "36.2.15",
+    "36.2.13": "36.2.16",
+    "36.2.14": "36.2.17",
+    "36.3": "36.2.20",
+    "36.3.5": "36.3.6",
+    "36.3.6": "36.3.7",
+    "36.3.7": "36.3.8",
+    "36.3.8": "36.3.9",
+    "36.3.9": "36.3.10",
+    "36.3.10": "36.3.11",
+    "36.3.11": "36.3.12",
+    "36.3.12": "36.3.13",
+    "36.3.13": "36.3.14",
+    "36.3.14": "36.3.15",
+    "36.3.15": "36.3.16",
+    "36.3.16": "36.3.17",
+    "37.2": "37.3",
+    "37.3": "37.4",
+    "37.4": "37.5",
+    "37.5": "37.6",
+    "37.6": "37.7",
+    "37.7": "37.8",
+    "37.8": "37.9",
+    "37.9": "37.10",
+    "37.10": "37.11",
+    "37.11": "37.12",
+    "37.12": "37.13",
+    "37.13": "37.14",
+    "37.14": "37.15",
+    "37.15": "37.16",
+    "37.16": "37.17",
+    "37.17": "37.18",
+    "37.18": "37.19",
+    "37.19": "37.20",
+    "37.20": "37.21",
+    "37.21": "37.22",
+    "37.22": "37.23",
+    "37.24": "37.25",
+    "37.25": "37.26",
+    "37.26": "37.27",
+    "37.27": "37.28",
+    "39.3": "39.2",
+    "39.16": "39.17",
+    "39.17": "39.18",
+    "39.18": "39.19",
+    "39.19": "39.20",
+    "39.20": "39.21",
+    "39.21": "39.22",
+    "39.22": "39.23",
+    "39.23": "39.24",
+    "39.24": "39.26",
+    "39.25": "39.27",
+    "40.4": "40.5",
+    "40.5": "40.6",
+    "40.6": "40.7",
+    "40.7": "40.8",
+    "40.8": "40.9",
+    "40.9": "40.10",
+    "40.10": "40.11",
+    "40.11": "40.12",
+    "40.12": "40.13",
+    "40.13": "40.14",
+    "41.5": "41.4",
+    "41.6": "41.5",
+    "41.7": "41.6",
+    "41.8": "41.7",
+    "41.9": "41.8",
+    "41.10": "41.9",
+    "41.11": "41.10",
+    "41.12": "41.10",
+    "41.13": "41.11",
+    "41.14": "41.12",
+    "41.15": "41.13",
+    "41.18": "41.17",
+    "42.7": "42.8",
+    "43.4": "43.5",
+    "43.5": "43.6",
+    "43.6": "43.8",
+    "43.7": "43.9",
+    "43.8": "43.10",
+    "43.9": "43.11",
+    "43.10": "43.12",
+    "43.11": "43.13",
+    "43.12": "43.14",
+    "43.13": "43.15",
+    "43.14": "43.17",
+    "43.15": "43.18",
+    "43.16": "43.20",
+    "43.17": "43.22",
+    "43.18": "43.23",
+    "43.19": "43.24",
+    "43.20": "43.26",
+    "43.21": "43.26",
+    "44.10": "44.11",
+    "44.11": "44.14",
+    "44.12": "44.14",
+    "44.13": "44.15",
+    "44.14": "44.16",
+    "44.15": "44.17",
+    "44.16": "44.18",
+    "44.17": "44.19",
+    "44.18": "44.20",
+    "44.19": "44.21",
+    "44.20": "44.22",
+    "44.21": "44.23",
+    "44.22": "44.24",
+    "44.23": "44.25",
+    "44.24": "44.26",
+    "44.25": "44.27",
+    "44.26": "44.28",
+    "44.27": "44.29",
+    "44.28": "44.31",
+    "44.29": "44.32",
+    "44.30": "44.33",
+    "45.4": "45.5",
+    "45.5": "45.6",
+    "45.6": "45.7",
+    "45.7": "45.8",
+    "45.8": "45.9",
+    "45.9": "45.10",
+    "45.10": "45.11",
+    "45.11": "45.12",
+    "45.12": "45.13",
+    "45.13": "45.14",
+    "46.2": "46.3",
+    "46.3": "46.4",
+    "46.4": "46.5",
+    "46.5": "46.6",
+    "46.6": "46.7",
+    "46.7": "46.8",
+    "46.8": "46.9",
+    "46.9": "46.10",
+    "46.10": "46.11",
+    "46.11": "46.13",
+    "47.2": "47.3",
+    "47.3": "47.4",
+    "47.9": "47.10",
+    "47.10": "47.11",
+    "47.11": "47.12",
+    "47.12": "47.13",
+    "47.13": "47.14",
+    "47.14": "47.15",
+    "48.48": "48.1.1",
+    "48.48.1": "48.1.2",
+    "48.48.2": "48.1.2",
+    "48.48.3": "48.1.3",
+    "48.48.4": "48.1.4",
+    "48.48.5": "48.1.5",
+    "48.48.6": "48.1.6",
+    "48.48.7": "48.1.7",
+    "48.48.8": "48.1.8",
+    "48.48.9": "48.1.9",
+    "48.48.10": "48.1.10",
+    "48.48.11": "48.1.11",
+    "48.48.12": "48.1.13",
+    "48.48.13": "48.1.14",
+    "48.48.14": "48.1.15",
+    "48.48.15": "48.1.16",
+    "48.48.16": "48.1.17",
+    "48.2": "48.2.1",
+    "48.2.1": "48.2.2",
+    "48.2.2": "48.2.3",
+    "48.2.3": "48.2.4",
+    "48.2.4": "48.2.5",
+    "48.2.5": "48.2.6",
+    "48.2.6": "48.2.7",
+    "48.2.7": "48.2.8",
+    "48.2.8": "48.2.9",
+    "48.2.9": "48.2.11",
+    "49.2": "49.1",
+    "49.3": "49.1",
+    "49.4": "49.5",
+    "49.5": "49.6",
+    "51.3": "51.5",
+    "51.4": "51.5",
+    "51.5": "51.7",
+    "51.6": "51.8",
+    "51.7": "51.10",
+    "51.8": "51.11",
+    "51.9": "51.12",
+    "51.10": "51.13",
+    "51.11": "51.14",
+    "51.12": "51.16",
+    "51.13": "51.17",
+    "52.2": "52.1",
+    "52.4": "52.5",
+    "52.5": "52.6",
+    "52.6": "52.7",
+    "54.7": "54.8",
+    "54.9": "54.10",
+    "54.10": "54.11",
+    "54.11": "54.12",
+    "54.12": "54.13",
+    "54.13": "54.14",
+    "54.14": "54.15",
+    "54.15": "54.16",
+    "54.16": "54.17",
+    "54.17": "54.18",
+    "54.18": "54.19",
+    "54.19": "54.20",
+    "54.20": "54.21",
+    "54.21": "54.22",
+    "54.22": "54.23",
+    "54.23": "54.24",
+    "54.24": "54.25",
+    "54.25": "54.26",
+    "54.26": "54.27",
+    "55.2": "55.1",
+    "55.3": "55.2",
+    "55.4": "55.2",
+    "55.5": "55.4",
+    "55.6": "55.5",
+    "55.7": "55.5",
+    "55.8": "55.7",
+    "55.9": "55.8",
+    "55.10": "55.9",
+    "55.11": "55.9",
+    "55.12": "55.11",
+    "55.13": "55.12",
+    "55.15": "55.14",
+    "55.16": "55.15",
+    "55.17": "55.19",
+    "55.18": "55.20",
+    "56.6": "56.7",
+    "56.7": "56.8",
+    "56.8": "56.10",
+    "56.9": "56.11",
+    "56.10": "56.13",
+    "56.11": "56.14",
+    "56.12": "56.15",
+    "56.13": "56.16",
+    "56.14": "56.17",
+    "56.15": "56.17",
+    "57.2": "57.3",
+    "57.3": "57.4",
+    "57.4": "57.5",
+    "57.5": "57.6",
+    "57.6": "57.7",
+    "57.7": "57.9",
+    "57.8": "57.11",
+    "57.9": "57.12",
+    "57.10": "57.14",
+    "57.11": "57.16",
+    "57.12": "57.17",
+    "57.13": "57.18",
+    "57.14": "57.20",
+    "57.15": "57.21",
+    "57.16": "57.21",
+    "57.17": "57.22",
+    "58.58": "58.1.1",
+    "58.58.1": "58.1.2",
+    "58.58.2": "58.1.3",
+    "58.58.3": "58.1.4",
+    "58.58.4": "58.1.5",
+    "58.58.5": "58.1.6",
+    "58.58.6": "58.1.8",
+    "58.58.7": "58.1.9",
+    "58.58.8": "58.1.10",
+    "58.58.9": "58.1.11",
+    "58.58.10": "58.1.12",
+    "58.58.11": "58.1.13",
+    "58.58.12": "58.1.14",
+    "58.58.13": "58.1.15",
+    "58.58.14": "58.1.16",
+    "58.58.15": "58.1.17",
+    "58.58.16": "58.1.19",
+    "58.58.17": "58.1.20",
+    "58.58.18": "58.1.22",
+    "58.58.19": "58.2.2",
+    "58.2": "58.2.3",
+    "58.2.1": "58.2.4",
+    "58.2.2": "58.2.5",
+    "58.2.3": "58.2.6",
+    "58.2.4": "58.2.7",
+    "58.2.5": "58.2.8",
+    "58.2.6": "58.2.9",
+    "58.2.7": "58.2.10",
+    "58.2.8": "58.2.11",
+    "59.10": "59.9",
+    "59.11": "59.10",
+    "61.1": "61.2",
+    "61.3": "61.5",
+    "61.4": "61.7",
+    "61.5": "61.8",
+    "61.6": "61.9",
+    "61.7": "61.11",
+    "61.8": "61.12",
+    "61.9": "61.14",
+    "61.10": "61.16",
+    "61.11": "61.17",
+    "61.12": "61.18",
+    "61.13": "61.19",
+    "61.14": "61.21",
+    "61.15": "61.22",
+    "62.2": "62.3",
+    "62.3": "62.4",
+    "62.4": "62.5",
+    "62.5": "62.6",
+    "62.6": "62.7",
+    "62.8": "62.10",
+    "62.9": "62.11",
+    "62.10": "62.13",
+    "62.11": "62.14",
+    "62.12": "62.15",
+    "62.13": "62.17",
+    "62.14": "62.17",
+    "62.15": "62.18",
+    "62.16": "62.19",
+    "63.8": "63.10",
+    "63.9": "63.11",
+    "63.10": "63.12",
+    "63.11": "63.13",
+    "63.12": "63.13",
+    "63.13": "63.15",
+    "63.14": "63.16",
+    "63.15": "63.17",
+    "63.16": "63.18",
+    "63.17": "63.19",
+    "64.8": "64.7",
+    "64.9": "64.7",
+    "64.12": "64.11",
+    "64.13": "64.14",
+    "64.14": "64.15",
+    "64.15": "64.16",
+    "64.16": "64.17",
+    "64.17": "64.18",
+    "65.2": "65.1",
+    "65.4": "65.5",
+    "65.5": "65.6",
+    "65.6": "65.7",
+    "65.7": "65.8",
+    "65.8": "65.9",
+    "65.9": "65.11",
+    "65.10": "65.12",
+    "65.11": "65.13",
+    "65.12": "65.14",
+    "65.13": "65.15",
+    "65.14": "65.16",
+    "65.15": "65.17",
+    "65.16": "65.18",
+    "65.17": "65.19",
+    "65.18": "65.20",
+    "65.19": "65.21",
+    "65.20": "65.22",
+    "65.21": "65.23",
+    "67.6": "67.7",
+    "67.7": "67.8",
+    "67.8": "67.9",
+    "67.9": "67.10",
+    "67.10": "67.11",
+    "67.11": "67.13",
+    "67.12": "67.14",
+    "67.13": "67.15",
+    "67.14": "67.17",
+    "67.15": "67.18",
+    "67.16": "67.19",
+    "67.17": "67.20",
+    "67.18": "67.21",
+    "67.19": "67.22",
+    "67.20": "67.23",
+    "67.21": "67.24",
+    "67.22": "67.25",
+    "67.23": "67.26",
+    "67.24": "67.27",
+    "67.25": "67.28",
+    "67.26": "67.28",
+    "67.27": "67.30",
+    "67.28": "67.31",
+    "67.29": "67.32",
+    "67.30": "67.33",
+    "67.31": "67.34",
+    "67.32": "67.35",
+    "67.33": "67.36",
+    "67.34": "67.37",
+    "67.35": "67.38",
+    "67.36": "67.39",
+    "67.37": "67.40",
+    "67.38": "67.40",
+    "67.39": "67.43",
+    "67.40": "67.44",
+    "68.1": "68.1.1",
+    "68.2": "68.1.2",
+    "68.3": "68.1.3",
+    "68.4": "68.1.4",
+    "68.5": "68.1.5",
+    "68.6": "68.1.6",
+    "68.7": "68.1.7",
+    "68.8": "68.1.9",
+    "68.9": "68.1.10",
+    "68.10": "68.1.11",
+    "68.11": "68.1.12",
+    "68.12": "68.1.13",
+    "68.13": "68.1.14",
+    "68.14": "68.1.15",
+    "68.15": "68.1.16",
+    "68.16": "68.1.17",
+    "68.17": "68.1.18",
+    "68.18": "68.1.19",
+    "68.19": "68.2.1",
+    "68.20": "68.2.2",
+    "68.21": "68.2.3",
+    "68.22": "68.2.4",
+    "68.23": "68.2.5",
+    "68.24": "68.2.7",
+    "68.25": "68.2.9",
+    "68.26": "68.2.11",
+    "68.27": "68.2.12",
+    "68.28": "68.2.13",
+    "68.29": "68.2.14",
+    "68.30": "68.2.15",
+    "68.31": "68.2.17",
+    "68.32": "68.2.19",
+    "68.33": "68.2.20",
+    "69.5": "69.6",
+    "69.6": "69.7",
+    "70.1": "70.1.1",
+    "70.2": "70.1.2",
+    "70.3": "70.1.2",
+    "70.4": "70.1.4",
+    "70.5": "70.1.5",
+    "70.6": "70.1.6",
+    "70.7": "70.1.7",
+    "70.8": "70.1.9",
+    "70.9": "70.1.10",
+    "70.10": "70.1.11",
+    "70.11": "70.1.12",
+    "70.12": "70.1.14",
+    "70.13": "70.1.15",
+    "70.14": "70.1.16",
+    "70.15": "70.1.17",
+    "70.16": "70.1.18",
+    "70.17": "70.1.19",
+    "70.18": "70.1.20",
+    "70.19": "70.2.2",
+    "70.20": "70.2.3",
+    "70.21": "70.2.4",
+    "70.22": "70.2.5",
+    "70.23": "70.2.6",
+    "70.24": "70.2.7",
+    "70.25": "70.2.8",
+    "70.26": "70.2.8",
+    "70.27": "70.2.10",
+    "70.28": "70.2.11",
+    "70.29": "70.2.12",
+    "71.2": "71.1",
+    "71.3": "71.2",
+    "71.4": "71.3",
+    "72.7": "72.8",
+    "72.8": "72.10",
+    "72.9": "72.11",
+    "72.10": "72.12",
+    "72.11": "72.14",
+    "72.12": "72.15",
+    "72.13": "72.16",
+    "72.14": "72.17",
+    "72.15": "72.19",
+    "72.16": "72.21",
+    "72.17": "72.23",
+    "72.18": "72.24",
+    "72.19": "72.25",
+    "72.20": "72.27",
+    "72.21": "72.29",
+    "72.22": "72.30",
+    "72.23": "72.31",
+    "72.24": "72.32",
+    "72.25": "72.33",
+    "72.26": "72.34",
+    "73.4": "73.5",
+    "73.5": "73.6",
+    "73.6": "73.7",
+    "73.7": "73.9",
+    "73.8": "73.11",
+    "73.9": "73.12",
+    "73.10": "73.13",
+    "73.11": "73.14",
+    "73.12": "73.15",
+    "73.13": "73.16",
+    "73.14": "73.17",
+    "73.15": "73.17",
+    "73.16": "73.19",
+    "73.17": "73.20",
+    "73.18": "73.21",
+    "73.19": "73.22",
+    "73.20": "73.23",
+    "73.21": "73.24",
+    "73.22": "73.25",
+    "73.23": "73.26",
+    "74.9": "74.8",
+    "74.10": "74.11",
+    "74.11": "74.12",
+    "74.12": "74.13",
+    "75.2": "75.1",
+    "75.4": "75.6",
+    "75.5": "75.7",
+    "75.6": "75.9",
+    "75.7": "75.10",
+    "75.8": "75.11",
+    "75.9": "75.12",
+    "75.10": "75.13",
+    "75.11": "75.16",
+    "75.12": "75.17",
+    "75.13": "75.18",
+    "76.5": "76.6",
+    "76.6": "76.7",
+    "76.7": "76.8",
+    "76.9": "76.10",
+    "76.10": "76.11",
+    "76.11": "76.12",
+    "76.12": "76.13",
+    "76.13": "76.14",
+    "76.14": "76.15",
+    "76.15": "76.16",
+    "76.16": "76.17",
+    "76.17": "76.18",
+    "76.18": "76.20",
+    "76.19": "76.21",
+    "76.20": "76.22",
+    "77.2": "77.1",
+    "77.8": "77.9",
+    "77.9": "77.10",
+    "77.10": "77.11",
+    "77.11": "77.13",
+    "77.12": "77.14",
+    "77.13": "77.15",
+    "77.14": "77.16",
+    "77.15": "77.17",
+    "77.16": "77.17",
+    "77.17": "77.19",
+    "77.18": "77.20",
+    "77.19": "77.21",
+    "77.20": "77.22",
+    "77.21": "77.23",
+    "77.22": "77.24",
+    "77.23": "77.25",
+    "77.24": "77.26",
+    "77.25": "77.27",
+    "77.26": "77.28",
+    "77.27": "77.29",
+    "77.28": "77.30",
+    "77.29": "77.31",
+    "77.30": "77.32",
+    "77.31": "77.33",
+    "77.32": "77.37",
+    "77.33": "77.40",
+    "77.34": "77.41",
+    "77.35": "77.43",
+    "77.36": "77.43",
+    "77.37": "77.45",
+    "77.38": "77.45",
+    "78.16": "78.17",
+    "79.3": "79.4",
+    "79.4": "79.5",
+    "79.5": "79.8",
+    "79.6": "79.9",
+    "79.7": "79.10",
+    "79.8": "79.11",
+    "79.9": "79.12",
+    "79.10": "79.13",
+    "79.11": "79.14",
+    "80.10": "80.12",
+    "80.11": "80.13",
+    "80.12": "80.14",
+    "80.13": "80.15",
+    "80.14": "80.15",
+    "80.15": "80.16",
+    "80.16": "80.17",
+    "80.17": "80.18",
+    "80.18": "80.19",
+    "80.19": "80.20",
+    "80.20": "80.21",
+    "80.21": "80.22",
+    "81.4": "81.6",
+    "81.5": "81.7",
+    "82.4": "82.5",
+    "82.5": "82.6",
+    "82.6": "82.7",
+    "82.7": "82.9",
+    "82.8": "82.9",
+    "82.9": "82.11",
+    "82.10": "82.12",
+    "82.11": "82.13",
+    "82.12": "82.13",
+    "83.5": "83.4",
+    "83.6": "83.5",
+    "83.7": "83.6",
+    "83.8": "83.6",
+    "83.9": "83.8",
+    "83.10": "83.9",
+    "83.11": "83.10",
+    "83.12": "83.11",
+    "83.13": "83.12",
+    "83.14": "83.13",
+    "83.15": "83.14",
+    "83.17": "83.16",
+    "84.2": "84.3",
+    "84.3": "84.5",
+    "84.4": "84.6",
+    "84.5": "84.7",
+    "84.6": "84.8",
+    "84.7": "84.10",
+    "84.8": "84.11",
+    "84.9": "84.12",
+    "84.10": "84.13",
+    "84.11": "84.14",
+    "84.12": "84.15",
+    "84.13": "84.16",
+    "85.9": "85.10",
+    "85.10": "85.11",
+    "85.11": "85.12",
+    "85.12": "85.13",
+    "85.13": "85.14",
+    "85.14": "85.15",
+    "85.15": "85.16",
+    "85.16": "85.17",
+    "85.17": "85.18",
+    "85.18": "85.19",
+    "85.19": "85.20",
+    "85.20": "85.21",
+    "85.21": "85.22",
+    "85.22": "85.23",
+    "85.23": "85.24",
+    "86.5": "86.6",
+    "86.6": "86.7",
+    "86.7": "86.8",
+    "86.8": "86.9",
+    "87.5": "87.6",
+    "87.6": "87.7",
+    "87.7": "87.8",
+    "87.8": "87.9",
+    "87.9": "87.10",
+    "87.10": "87.11",
+    "87.11": "87.13",
+    "87.12": "87.14",
+    "87.13": "87.15",
+    "88.1": "88.1.2",
+    "88.2": "88.1.2",
+    "88.3": "88.1.3",
+    "88.4": "88.1.4",
+    "88.5": "88.1.5",
+    "88.6": "88.1.6",
+    "88.7": "88.1.7",
+    "88.8": "88.1.8",
+    "88.9": "88.1.9",
+    "88.10": "88.1.9",
+    "88.11": "88.1.11",
+    "88.12": "88.1.12",
+    "88.13": "88.1.13",
+    "88.14": "88.1.14",
+    "88.15": "88.1.15",
+    "88.16": "88.1.16",
+    "88.17": "88.1.18",
+    "88.18": "88.1.19",
+    "88.19": "88.1.20",
+    "88.20": "88.1.21",
+    "88.21": "88.1.22",
+    "88.22": "88.1.23",
+    "88.23": "88.1.24",
+    "88.24": "88.1.25",
+    "88.25": "88.1.26",
+    "88.26": "88.1.27",
+    "88.27": "88.1.28",
+    "88.28": "88.1.29",
+    "88.29": "88.2.2",
+    "88.30": "88.2.3",
+    "88.31": "88.2.4",
+    "88.32": "88.2.5",
+    "88.33": "88.2.6",
+    "88.34": "88.2.6",
+    "88.35": "88.2.8",
+    "88.36": "88.2.9",
+    "88.37": "88.2.9",
+    "88.38": "88.2.11",
+    "88.39": "88.2.12",
+    "88.40": "88.2.13",
+    "88.41": "88.2.14",
+    "89.2": "89.1",
+    "89.12": "89.11",
+    "90.1": "90.1.1",
+    "90.2": "90.1.2",
+    "90.3": "90.1.3",
+    "90.4": "90.1.4",
+    "90.5": "90.1.5",
+    "90.6": "90.1.6",
+    "90.7": "90.1.6",
+    "90.8": "90.1.8",
+    "90.9": "90.1.9",
+    "90.10": "90.2.1",
+    "90.11": "90.2.2",
+    "90.12": "90.2.3",
+    "90.13": "90.2.4",
+    "90.14": "90.2.5",
+    "90.15": "90.2.6",
+    "90.16": "90.2.7",
+    "90.17": "90.2.9",
+    "90.18": "90.2.10",
+    "90.19": "90.2.11",
+    "90.20": "90.2.12",
+    "92.4": "92.5",
+    "92.5": "92.6",
+    "92.6": "92.7",
+    "92.7": "92.8",
+    "93.3": "93.7",
+    "93.4": "93.8",
+    "93.5": "93.9",
+    "93.6": "93.10",
+    "93.7": "93.11",
+    "93.8": "93.12",
+    "93.9": "93.13",
+    "93.10": "93.14",
+    "93.11": "93.15",
+    "93.12": "93.15",
+    "93.13": "93.17",
+    "93.14": "93.18",
+    "93.15": "93.20",
+    "93.16": "93.21",
+    "93.17": "93.22",
+    "93.18": "93.23",
+    "93.19": "93.24",
+    "93.20": "93.25",
+    "93.21": "93.26",
+    "93.22": "93.27",
+    "93.23": "93.28",
+    "93.24": "93.29",
+    "93.25": "93.30",
+    "94.2": "94.1",
+    "94.5": "94.6",
+    "94.6": "94.8",
+    "94.7": "94.9",
+    "94.8": "94.10",
+    "94.9": "94.11",
+    "94.10": "94.12",
+    "94.11": "94.13",
+    "94.12": "94.14",
+    "94.13": "94.15",
+    "95.2": "95.1",
+    "95.11": "95.10",
+    "95.14": "95.13",
+    "96.2": "96.1",
+    "96.3": "96.2",
+    "96.4": "96.5",
+    "96.5": "96.6",
+    "96.6": "96.8",
+    "96.7": "96.9",
+    "96.8": "96.10",
+    "96.9": "96.11",
+    "96.10": "96.12",
+    "96.11": "96.13",
+    "96.12": "96.14",
+    "96.13": "96.15",
+    "96.14": "96.16",
+    "96.15": "96.18",
+    "96.16": "96.19",
+    "96.17": "96.20",
+    "97.5": "97.6",
+    "97.6": "97.7",
+    "97.7": "97.8",
+    "98.9": "98.10",
+    "98.10": "98.13",
+    "98.11": "98.14",
+    "99.2": "99.1",
+    "99.3": "99.2",
+    "99.8": "99.9",
+    "99.9": "99.11",
+    "99.10": "99.14",
+    "99.11": "99.15",
+    "99.12": "99.15",
+    "99.13": "99.16",
+    "100.3": "100.4",
+    "100.4": "100.5",
+    "100.5": "100.6",
+    "100.6": "100.7",
+    "100.7": "100.8",
+    "100.8": "100.9",
+    "100.10": "100.11",
+    "100.11": "100.12",
+    "100.12": "100.13",
+    "101.1": "101.1.1",
+    "101.2": "101.1.2",
+    "101.3": "101.1.3",
+    "101.4": "101.1.4",
+    "101.5": "101.1.5",
+    "101.6": "101.1.6",
+    "101.7": "101.1.7",
+    "101.8": "101.1.7",
+    "101.9": "101.1.9",
+    "101.10": "101.1.10",
+    "101.11": "101.1.11",
+    "101.12": "101.1.12",
+    "101.13": "101.1.13",
+    "101.14": "101.1.14",
+    "101.15": "101.1.14",
+    "101.16": "101.1.16",
+    "101.17": "101.1.17",
+    "101.18": "101.1.18",
+    "101.19": "101.1.19",
+    "101.20": "101.2.2",
+    "101.21": "101.2.2",
+    "101.22": "101.2.5",
+    "101.23": "101.2.6",
+    "101.24": "101.2.7",
+    "101.25": "101.2.8",
+    "101.26": "101.2.9",
+    "101.27": "101.2.10",
+    "101.28": "101.2.11",
+    "101.29": "101.2.12",
+    "101.30": "101.2.13",
+    "101.31": "101.2.14",
+    "101.32": "101.2.15",
+    "102.2": "102.3",
+    "102.3": "102.4",
+    "102.4": "102.5",
+    "102.5": "102.6",
+    "102.6": "102.7",
+    "102.7": "102.8",
+    "102.8": "102.9",
+    "102.9": "102.11",
+    "102.10": "102.12",
+    "102.11": "102.13",
+    "102.12": "102.15",
+    "102.13": "102.16",
+    "102.14": "102.17",
+    "102.15": "102.18",
+    "102.16": "102.19",
+    "102.17": "102.20",
+    "102.18": "102.21",
+    "102.19": "102.22",
+    "102.20": "102.23",
+    "102.21": "102.24",
+    "102.22": "102.25",
+    "102.23": "102.26",
+    "102.24": "102.27",
+    "102.25": "102.28",
+    "102.26": "102.29",
+    "103.1": "103.1.2",
+    "103.2": "103.1.3",
+    "103.3": "103.1.3",
+    "103.4": "103.1.4",
+    "103.5": "103.1.5",
+    "103.6": "103.1.6",
+    "103.7": "103.1.7",
+    "103.8": "103.1.8",
+    "103.9": "103.1.9",
+    "103.10": "103.1.10",
+    "103.11": "103.1.11",
+    "103.12": "103.1.12",
+    "103.13": "103.1.13",
+    "103.14": "103.1.14",
+    "103.15": "103.1.15",
+    "103.16": "103.1.16",
+    "103.17": "103.1.17",
+    "103.18": "103.1.18",
+    "103.19": "103.1.19",
+    "103.20": "103.2.2",
+    "103.21": "103.2.6",
+    "103.22": "103.2.7",
+    "103.23": "103.2.9",
+    "103.24": "103.2.10",
+    "103.25": "103.2.11",
+    "103.26": "103.3.2",
+    "103.27": "103.3.3",
+    "103.28": "103.3.4",
+    "103.29": "103.3.5",
+    "103.30": "103.3.6",
+    "103.31": "103.3.7",
+    "103.32": "103.3.8",
+    "103.33": "103.3.9",
+    "103.34": "103.3.10",
+    "103.35": "103.3.11",
+    "103.36": "103.3.12",
+    "103.37": "103.3.13",
+    "103.38": "103.3.14",
+    "103.39": "103.3.15",
+    "103.40": "103.3.16",
+    "103.41": "103.3.17",
+    "103.42": "103.3.18",
+    "103.43": "103.3.20",
+    "103.44": "103.3.21",
+    "103.45": "103.3.22",
+    "103.46": "103.3.23",
+    "104.7": "104.8",
+    "104.8": "104.9",
+    "104.9": "104.10",
+    "104.10": "104.11",
+    "104.11": "104.12",
+    "104.12": "104.13",
+    "104.13": "104.14",
+    "104.14": "104.15",
+    "104.15": "104.16",
+    "104.16": "104.17",
+    "104.17": "104.18",
+    "104.18": "104.19",
+    "104.19": "104.20",
+    "104.20": "104.21",
+    "104.21": "104.22",
+    "104.22": "104.23",
+    "104.23": "104.24",
+    "104.24": "104.25",
+    "104.25": "104.26",
+    "104.26": "104.27",
+    "104.27": "104.28",
+    "104.28": "104.29",
+    "104.29": "104.30",
+    "104.30": "104.31",
+    "104.31": "104.32",
+    "104.32": "104.33",
+    "104.33": "104.34",
+    "105.7": "105.9",
+    "105.8": "105.10",
+    "105.9": "105.11",
+    "105.10": "105.12",
+    "105.11": "105.13",
+    "105.12": "105.14",
+    "105.13": "105.15",
+    "105.14": "105.16",
+    "105.15": "105.17",
+    "105.16": "105.18",
+    "105.17": "105.19",
+    "105.18": "105.20",
+    "105.19": "105.21",
+    "105.20": "105.22",
+    "105.21": "105.23",
+    "105.22": "105.24",
+    "105.23": "105.25",
+    "105.24": "105.26",
+    "105.25": "105.27",
+    "105.26": "105.28",
+    "105.27": "105.29",
+    "105.28": "105.30",
+    "105.29": "105.32",
+    "105.30": "105.32",
+    "105.31": "105.35",
+    "105.32": "105.36",
+    "105.33": "105.37",
+    "106.4": "106.3",
+    "106.5": "106.10",
+    "106.6": "106.11",
+    "106.7": "106.12",
+    "106.8": "106.13",
+    "106.9": "106.14",
+    "106.10": "106.15",
+    "108.11": "108.12",
+    "108.12": "108.13",
+    "108.13": "108.14",
+    "108.14": "108.15",
+    "108.15": "108.18",
+    "108.16": "108.19",
+    "108.17": "108.20",
+    "108.18": "108.21",
+    "108.19": "108.22",
+    "108.20": "108.23",
+    "108.21": "108.24",
+    "108.22": "108.25",
+    "108.23": "108.26",
+    "108.24": "108.27",
+    "108.25": "108.28",
+    "108.26": "108.29",
+    "108.27": "108.30",
+    "108.28": "108.31",
+    "108.29": "108.32",
+    "108.30": "108.33",
+    "109.2": "109.4",
+    "109.3": "109.5",
+    "109.4": "109.6",
+    "109.5": "109.7",
+    "109.6": "109.8",
+    "109.7": "109.9",
+    "109.8": "109.10",
+    "109.9": "109.11",
+    "109.10": "109.12",
+    "109.11": "109.17",
+    "109.12": "109.18",
+    "109.13": "109.19",
+    "109.14": "109.20",
+    "110.5": "110.6",
+    "110.7": "110.9",
+    "111.7": "111.8",
+    "112.5": "112.6",
+    "112.6": "112.7",
+    "113.1": "113.1.1",
+    "113.2": "113.1.1",
+    "113.3": "113.1.5",
+    "113.4": "113.1.10",
+    "113.5": "113.2.2",
+    "113.6": "113.2.4",
+    "113.7": "113.2.5",
+    "113.8": "113.2.6",
+    "113.9": "113.2.7",
+    "115.2": "115.1",
+    "115.3": "115.1",
+    "115.4": "115.2",
+    "115.5": "115.2",
+    "115.6": "115.2",
+    "115.7": "115.3",
+    "115.8": "115.4",
+    "115.9": "115.5",
+    "115.10": "115.6",
+    "115.11": "115.7",
+    "115.12": "115.8",
+    "115.13": "115.9",
+    "115.14": "115.9",
+    "117.1": "117.2",
+    "117.2": "117.3",
+    "117.3": "117.4",
+    "117.4": "117.5",
+    "117.5": "117.6",
+    "117.6": "117.7",
+    "117.7": "117.8",
+    "117.8": "117.9",
+    "117.9": "117.10",
+    "117.10": "117.11",
+    "117.11": "117.12",
+    "117.12": "117.13",
+    "117.13": "117.14",
+    "117.14": "117.15",
+    "117.15": "117.16",
+    "117.16": "117.17",
+    "117.17": "117.18",
+    "117.18": "117.19",
+    "117.19": "117.20",
+    "117.20": "117.21",
+    "117.21": "117.22",
+    "117.22": "117.23",
+    "118.118": "118.1.1",
+    "118.118.1": "118.1.1",
+    "118.118.2": "118.1.2",
+    "118.118.3": "118.2.1",
+    "118.118.4": "118.4.1",
+    "118.118.5": "118.4.2",
+    "118.118.6": "118.4.3",
+    "118.118.7": "118.4.4",
+    "118.118.8": "118.4.5",
+    "118.x2": "118.4.5",
+    "118.x2.9": "118.5.1",
+    "118.x2.10": "118.5.3",
+    "118.x2.11": "118.5.4",
+    "118.x2.12": "118.6.1",
+    "118.x2.13": "118.6.3",
+    "118.x2.14": "118.6.4",
+    "118.x3": "118.6.5",
+    "118.x3.15": "118.7.1",
+    "118.x3.16": "118.7.2",
+    "118.x3.17": "118.7.4",
+    "118.x3.18": "118.8.1",
+    "118.x3.19": "118.8.2",
+    "118.x3.20": "118.8.3",
+    "118.x3.21": "118.8.4",
+    "118.x3.22": "118.9.1",
+    "118.x3.23": "118.9.2",
+    "118.x3.24": "118.9.3",
+    "118.x4": "118.9.3",
+    "118.x4.25": "118.10.1",
+    "118.x4.26": "118.10.2",
+    "118.x4.27": "118.10.3",
+    "118.x4.28": "118.10.4",
+    "118.x4.29": "118.10.5",
+    "118.x4.30": "118.10.6",
+    "118.x5": "118.10.6",
+    "118.x5.31": "118.11.1",
+    "118.x5.32": "118.11.2",
+    "118.x5.33": "118.11.3",
+    "118.x5.34": "118.11.4",
+    "118.x5.35": "118.11.5",
+    "118.x5.36": "118.11.6",
+    "118.x5.37": "118.12.1",
+    "118.x5.38": "118.12.2",
+    "118.x5.39": "118.12.3",
+    "118.x5.40": "118.12.4",
+    "118.x5.41": "118.12.5",
+    "118.x6": "118.12.5",
+    "118.x6.42": "118.13.1",
+    "118.x6.43": "118.13.2",
+    "118.x6.44": "118.13.3",
+    "118.x6.45": "118.13.4",
+    "118.x6.46": "118.14.1",
+    "118.x6.47": "118.14.2",
+    "118.x6.48": "118.14.3",
+    "118.x6.49": "118.14.4",
+    "118.x7": "118.14.4",
+    "118.x7.50": "118.15.1",
+    "118.x7.51": "118.15.2",
+    "118.x7.52": "118.15.3",
+    "118.x7.53": "118.15.5",
+    "118.x7.54": "118.15.6",
+    "118.x7.55": "118.15.7",
+    "118.x7.56": "118.15.8",
+    "118.x8": "118.15.9",
+    "118.x8.57": "118.16.2",
+    "118.x8.58": "118.16.3",
+    "118.x8.59": "118.16.4",
+    "118.x8.60": "118.16.5",
+    "118.x8.61": "118.16.6",
+    "118.x9": "118.16.6",
+    "118.x9.62": "118.17.1",
+    "118.x9.63": "118.17.2",
+    "118.x9.64": "118.17.3",
+    "118.x9.65": "118.17.4",
+    "118.x9.66": "118.17.5",
+    "118.x9.67": "118.17.6",
+    "118.x9.68": "118.17.7",
+    "118.x9.69": "118.17.8",
+    "118.x9.70": "118.17.9",
+    "118.x9.71": "118.17.10",
+    "118.x10": "118.17.10",
+    "118.x10.72": "118.18.1",
+    "118.x10.73": "118.18.2",
+    "118.x10.74": "118.18.3",
+    "118.x10.75": "118.19.2",
+    "118.x10.76": "118.19.3",
+    "118.x10.77": "118.19.4",
+    "118.x10.78": "118.19.5",
+    "118.x10.79": "118.19.6",
+    "118.x10.80": "118.19.7",
+    "118.x11": "118.19.7",
+    "118.x11.81": "118.20.1",
+    "118.x11.82": "118.20.2",
+    "118.x11.83": "118.20.3",
+    "118.x11.84": "118.20.4",
+    "118.x11.85": "118.20.5",
+    "118.x11.86": "118.20.6",
+    "118.x11.87": "118.20.7",
+    "118.x11.88": "118.20.8",
+    "118.x12": "118.20.8",
+    "118.x12.89": "118.21.1",
+    "118.x12.90": "118.21.2",
+    "118.x12.91": "118.21.3",
+    "118.x12.92": "118.21.4",
+    "118.x12.93": "118.21.5",
+    "118.x12.94": "118.21.6",
+    "118.x12.95": "118.21.7",
+    "118.x12.96": "118.21.8",
+    "118.x13": "118.21.8",
+    "118.x13.97": "118.22.1",
+    "118.x13.98": "118.22.2",
+    "118.x13.99": "118.22.3",
+    "118.x13.100": "118.22.4",
+    "118.x13.101": "118.22.5",
+    "118.x13.102": "118.22.6",
+    "118.x13.103": "118.22.7",
+    "118.x13.104": "118.22.8",
+    "118.x14": "118.22.8",
+    "118.x14.105": "118.23.1",
+    "118.x14.106": "118.23.2",
+    "118.x14.107": "118.23.4",
+    "118.x14.108": "118.23.5",
+    "118.x14.109": "118.23.6",
+    "118.x14.110": "118.23.7",
+    "118.x14.111": "118.23.8",
+    "118.x15": "118.23.8",
+    "118.x15.112": "118.24.1",
+    "118.x15.113": "118.24.2",
+    "118.x15.114": "118.24.3",
+    "118.x15.115": "118.24.4",
+    "118.x15.116": "118.24.6",
+    "118.x15.117": "118.24.7",
+    "118.x15.118": "118.25.6",
+    "118.x16": "118.25.7",
+    "118.x16.119": "118.26.1",
+    "118.x16.120": "118.26.2",
+    "118.x16.121": "118.26.3",
+    "118.x16.122": "118.26.3",
+    "118.x16.123": "118.26.5",
+    "118.x16.124": "118.26.6",
+    "118.x16.125": "118.26.7",
+    "118.x16.126": "118.26.8",
+    "118.x16.127": "118.26.9",
+    "118.x17": "118.26.9",
+    "118.x17.128": "118.27.1",
+    "118.x17.129": "118.27.3",
+    "118.x17.130": "118.27.4",
+    "118.x17.131": "118.27.5",
+    "118.x17.132": "118.27.6",
+    "118.x17.133": "118.27.7",
+    "118.x17.134": "118.27.8",
+    "118.x17.135": "118.27.9",
+    "118.x18": "118.27.9",
+    "118.x18.136": "118.28.1",
+    "118.x18.137": "118.28.2",
+    "118.x18.138": "118.28.3",
+    "118.x18.139": "118.28.4",
+    "118.x18.140": "118.28.5",
+    "118.x18.141": "118.28.6",
+    "118.x18.142": "118.28.7",
+    "118.x19": "118.28.7",
+    "118.x19.143": "118.29.1",
+    "118.x19.144": "118.29.2",
+    "118.x19.145": "118.29.3",
+    "118.x19.146": "118.29.5",
+    "118.x19.147": "118.29.6",
+    "118.x19.148": "118.29.7",
+    "118.x19.149": "118.29.8",
+    "118.x19.150": "118.29.9",
+    "118.x20": "118.29.9",
+    "118.x20.151": "118.30.1",
+    "118.x20.152": "118.30.2",
+    "118.x20.153": "118.30.3",
+    "118.x20.154": "118.30.4",
+    "118.x20.155": "118.30.5",
+    "118.x20.156": "118.30.6",
+    "118.x20.157": "118.30.7",
+    "118.x20.158": "118.30.8",
+    "118.x21": "118.30.8",
+    "118.x21.159": "118.31.1",
+    "118.x21.160": "118.31.2",
+    "118.x21.161": "118.31.3",
+    "118.x21.162": "118.31.4",
+    "118.x21.163": "118.31.5",
+    "118.x21.164": "118.31.6",
+    "118.x21.165": "118.31.7",
+    "118.x22": "118.31.8",
+    "118.x22.166": "118.32.1",
+    "118.x22.167": "118.32.2",
+    "118.x22.168": "118.32.3",
+    "118.x22.169": "118.32.4",
+    "118.x22.170": "118.32.5",
+    "118.x22.171": "118.32.6",
+    "118.x22.172": "118.32.7",
+    "119.2": "119.1",
+    "119.3": "119.4",
+    "119.4": "119.5",
+    "119.6": "119.7",
+    "119.7": "119.8",
+    "119.8": "119.9",
+    "120.1": "120.4",
+    "120.2": "120.5",
+    "120.3": "120.6",
+    "120.4": "120.7",
+    "120.5": "120.8",
+    "120.6": "120.9",
+    "120.7": "120.12",
+    "120.8": "120.13",
+    "122.1": "122.2",
+    "122.2": "122.3",
+    "122.3": "122.4",
+    "122.4": "122.5",
+    "122.5": "122.6",
+    "122.6": "122.8",
+    "122.7": "122.9",
+    "122.8": "122.11",
+    "123.3": "123.4",
+    "123.4": "123.5",
+    "123.5": "123.7",
+    "123.6": "123.8",
+    "123.7": "123.9",
+    "123.8": "123.11",
+    "123.9": "123.12",
+    "123.10": "123.13",
+    "124.2": "124.1",
+    "124.3": "124.1",
+    "124.4": "124.1",
+    "124.5": "124.4",
+    "124.6": "124.5",
+    "124.10": "124.9",
+    "125.2": "125.1",
+    "125.3": "125.5",
+    "125.4": "125.6",
+    "125.5": "125.7",
+    "125.6": "125.8",
+    "125.7": "125.10",
+    "125.8": "125.11",
+    "125.9": "125.12",
+    "125.10": "125.14",
+    "125.11": "125.15",
+    "126.2": "126.3",
+    "126.3": "126.4",
+    "126.4": "126.8",
+    "126.5": "126.8",
+    "126.6": "126.9",
+    "126.7": "126.11",
+    "126.8": "126.12",
+    "127.2": "127.3",
+    "127.3": "127.6",
+    "127.4": "127.8",
+    "127.5": "127.10",
+    "127.6": "127.11",
+    "127.7": "127.15",
+    "127.8": "127.15",
+    "128.3": "128.4",
+    "128.4": "128.5",
+    "128.5": "128.6",
+    "128.6": "128.7",
+    "128.7": "128.9",
+    "128.8": "128.10",
+    "128.9": "128.11",
+    "128.10": "128.13",
+    "129.2": "129.1",
+    "129.4": "129.7",
+    "129.5": "129.9",
+    "129.6": "129.10",
+    "129.7": "129.11",
+    "129.8": "129.12",
+    "130.2": "130.4",
+    "130.3": "130.4",
+    "130.4": "130.9",
+    "130.5": "130.10",
+    "130.6": "130.11",
+    "130.7": "130.13",
+    "130.8": "130.15",
+    "131.2": "131.1",
+    "131.3": "131.4",
+    "131.4": "131.5",
+    "131.5": "131.11",
+    "131.6": "131.12",
+    "131.7": "131.13",
+    "131.8": "131.15",
+    "131.9": "131.16",
+    "131.10": "131.17",
+    "131.11": "131.18",
+    "131.12": "131.19",
+    "131.13": "131.20",
+    "131.14": "131.21",
+    "131.15": "131.22",
+    "131.16": "131.23",
+    "131.17": "131.24",
+    "131.18": "131.25",
+    "131.19": "131.26",
+    "131.20": "131.27",
+    "131.21": "131.28",
+    "132.2": "132.3",
+    "132.3": "132.4",
+    "132.4": "132.5",
+    "132.5": "132.6",
+    "132.6": "132.7",
+    "132.7": "132.10",
+    "132.8": "132.11",
+    "132.9": "132.12",
+    "134.4": "134.5",
+    "134.5": "134.8",
+    "134.6": "134.9",
+    "134.7": "134.10",
+    "134.8": "134.13",
+    "134.9": "134.14",
+    "134.10": "134.15",
+    "134.11": "134.16",
+    "134.12": "134.22",
+    "134.13": "134.23",
+    "134.14": "134.24",
+    "134.15": "134.25",
+    "134.16": "134.26",
+    "136.5": "136.6",
+    "136.6": "136.7",
+    "136.7": "136.11",
+    "136.8": "136.15",
+    "136.9": "136.17",
+    "136.10": "136.18",
+    "136.11": "136.20",
+    "136.12": "136.21",
+    "136.13": "136.22",
+    "137.2": "137.3",
+    "137.3": "137.4",
+    "137.4": "137.6",
+    "137.5": "137.7",
+    "137.6": "137.8",
+    "137.7": "137.9",
+    "137.8": "137.10",
+    "137.9": "137.11",
+    "137.10": "137.12",
+    "137.11": "137.14",
+    "137.12": "137.15",
+    "137.13": "137.16",
+    "138.2": "138.3",
+    "138.3": "138.4",
+    "138.4": "138.5",
+    "138.5": "138.7",
+    "138.6": "138.8",
+    "138.7": "138.10",
+    "138.8": "138.11",
+    "138.9": "138.13",
+    "138.10": "138.14",
+    "138.11": "138.15",
+    "138.12": "138.16",
+    "138.13": "138.18",
+    "138.14": "138.19",
+    "138.15": "138.20",
+    "138.16": "138.21",
+    "138.17": "138.24",
+    "138.18": "138.26",
+    "138.19": "138.29",
+    "138.20": "138.30",
+    "138.21": "138.31",
+    "139.6": "139.7",
+    "139.7": "139.8",
+    "139.8": "139.9",
+    "139.9": "139.10",
+    "139.10": "139.11",
+    "139.11": "139.12",
+    "139.12": "139.13",
+    "139.13": "139.14",
+    "139.14": "139.15",
+    "139.15": "139.17",
+    "139.16": "139.18",
+    "140.3": "140.4",
+    "140.4": "140.5",
+    "140.5": "140.6",
+    "140.6": "140.8",
+    "140.7": "140.9",
+    "140.8": "140.13",
+    "140.9": "140.18",
+    "140.10": "140.19",
+    "140.11": "140.21",
+    "140.12": "140.22",
+    "140.13": "140.23",
+    "140.14": "140.24",
+    "141.1": "141.2",
+    "141.2": "141.3",
+    "141.3": "141.5",
+    "141.4": "141.8",
+    "141.5": "141.10",
+    "141.6": "141.12",
+    "141.7": "141.13",
+    "141.8": "141.17",
+    "142.3": "142.6",
+    "142.4": "142.7",
+    "142.5": "142.9",
+    "142.6": "142.10",
+    "142.7": "142.11",
+    "142.8": "142.12",
+    "142.9": "142.13",
+    "142.10": "142.14",
+    "142.11": "142.16",
+    "142.12": "142.17",
+    "142.13": "142.17",
+    "143.2": "143.1",
+    "143.3": "143.7",
+    "143.4": "143.10",
+    "143.5": "143.11",
+    "143.6": "143.12",
+    "143.7": "143.15",
+    "143.8": "143.17",
+    "143.9": "143.18",
+    "143.10": "143.19",
+    "144.1": "144.2",
+    "144.2": "144.3",
+    "144.3": "144.5",
+    "144.4": "144.6",
+    "144.5": "144.7",
+    "144.6": "144.8",
+    "144.7": "144.9",
+    "144.8": "144.10",
+    "144.9": "144.12",
+    "144.10": "144.13",
+    "144.11": "144.14",
+    "144.12": "144.15",
+    "144.13": "144.16",
+    "144.14": "144.18",
+    "144.15": "144.19",
+    "144.16": "144.21",
+    "144.17": "144.22",
+    "144.18": "144.23",
+    "145.3": "145.6",
+    "145.4": "145.8",
+    "145.5": "145.11",
+    "145.6": "145.15",
+    "145.7": "145.17",
+    "145.8": "145.20",
+    "146.6": "146.5",
+    "146.7": "146.5",
+    "146.8": "146.5",
+    "146.9": "146.5",
+    "146.10": "146.6",
+    "146.11": "146.7",
+    "146.12": "146.8",
+    "146.13": "146.9",
+    "146.14": "146.10",
+    "146.15": "146.10",
+    "146.16": "146.11",
+    "146.17": "146.11",
+    "146.18": "146.12",
+    "146.19": "146.13",
+    "146.20": "146.13",
+    "146.21": "146.14",
+    "146.22": "146.14",
+    "146.23": "146.15",
+    "146.24": "146.16",
+    "146.25": "146.17",
+    "146.26": "146.17",
+    "146.27": "146.18",
+    "146.28": "146.19",
+    "146.29": "146.20",
+    "148.5": "148.6",
+    "148.6": "148.8",
+    "148.7": "148.9",
+    "148.8": "148.10",
+    "148.9": "148.11",
+    "148.10": "148.13",
+    "148.11": "148.14",
+    "149.3": "149.4",
+    "149.4": "149.7",
+    "149.5": "149.9",
+    "149.6": "149.10",
+    "149.7": "149.10",
+    "149.8": "149.12",
+    "149.9": "149.13",
+    "149.10": "149.14",
+    "149.11": "149.15",
+    "150.5": "150.6",
+    "150.6": "150.8"
+   }
+  },
+  {
+   "id": "fathers.chrysostom-the-priesthood",
+   "author": "John Chrysostom",
+   "title": "On the Priesthood",
+   "file": "schaff/chrysostom-the-priesthood.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "iv"
+     ]
+    ]
+   ],
+   "of": "De sacerdotio"
+  },
+  {
+   "id": "fathers.chrysostom-exhortation-to-theodore-after-his-fall",
+   "author": "John Chrysostom",
+   "title": "An Exhortation to Theodore After His Fall",
+   "file": "schaff/chrysostom-exhortation-to-theodore-after-his-fall.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Ad Theodorum lapsum"
+  },
+  {
+   "id": "fathers.chrysostom-letter-to-a-young-widow",
+   "author": "John Chrysostom",
+   "title": "Letter to a Young Widow",
+   "file": "schaff/chrysostom-letter-to-a-young-widow.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "vi.iii"
+     ]
+    ]
+   ],
+   "of": "Ad viduam juniorem"
+  },
+  {
+   "id": "fathers.chrysostom-homily-on-st-ignatius",
+   "author": "John Chrysostom",
+   "title": "Homily on St. Ignatius",
+   "file": "schaff/chrysostom-homily-on-st-ignatius.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "vii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homily-on-st-babylas",
+   "author": "John Chrysostom",
+   "title": "Homily on St. Babylas",
+   "file": "schaff/chrysostom-homily-on-st-babylas.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "vii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-lowliness-of-mind",
+   "author": "John Chrysostom",
+   "title": "Concerning Lowliness of Mind",
+   "file": "schaff/chrysostom-lowliness-of-mind.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "viii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-instructions-to-catechumens",
+   "author": "John Chrysostom",
+   "title": "Instructions to Catechumens",
+   "file": "schaff/chrysostom-instructions-to-catechumens.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "ix"
+     ]
+    ]
+   ],
+   "of": "Catechesis ad illuminandos"
+  },
+  {
+   "id": "fathers.chrysostom-three-homilies-concerning-the-power-of",
+   "author": "John Chrysostom",
+   "title": "Three Homilies Concerning the Power of Demons",
+   "file": "schaff/chrysostom-three-homilies-concerning-the-power-of.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "x"
+     ]
+    ]
+   ],
+   "of": "De diabolo tentatore homiliae III"
+  },
+  {
+   "id": "fathers.chrysostom-against-marcionists-and-manichaeans-on-father",
+   "author": "John Chrysostom",
+   "title": "Against Marcionists and Manichæans, on “Father, If It Be Possible”",
+   "file": "schaff/chrysostom-against-marcionists-and-manichaeans-on-father.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xi.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homily-on-the-paralytic-let-down",
+   "author": "John Chrysostom",
+   "title": "Homily on the Paralytic Let Down Through the Roof",
+   "file": "schaff/chrysostom-homily-on-the-paralytic-let-down.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xii.ii"
+     ]
+    ]
+   ],
+   "of": "In paralyticum demissum per tectum"
+  },
+  {
+   "id": "fathers.chrysostom-to-those-who-had-not-attended",
+   "author": "John Chrysostom",
+   "title": "To Those Who Had Not Attended the Assembly",
+   "file": "schaff/chrysostom-to-those-who-had-not-attended.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xiii.ii"
+     ]
+    ]
+   ],
+   "of": "In illud: Si esurierit inimicus tuus"
+  },
+  {
+   "id": "fathers.chrysostom-against-publishing-the-errors-of-the",
+   "author": "John Chrysostom",
+   "title": "Against Publishing the Errors of the Brethren",
+   "file": "schaff/chrysostom-against-publishing-the-errors-of-the.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xiv.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homily-on-eutropius",
+   "author": "John Chrysostom",
+   "title": "Homily on Eutropius",
+   "file": "schaff/chrysostom-homily-on-eutropius.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xv.iii"
+     ]
+    ]
+   ],
+   "of": "Homilia in Eutropium eunuchum"
+  },
+  {
+   "id": "fathers.chrysostom-homily-after-eutropius-had-been-found",
+   "author": "John Chrysostom",
+   "title": "Homily After Eutropius Had Been Found Outside the Church",
+   "file": "schaff/chrysostom-homily-after-eutropius-had-been-found.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xv.iv"
+     ]
+    ]
+   ],
+   "of": "De capto Eutropio et de divitiarum vanitate"
+  },
+  {
+   "id": "fathers.chrysostom-no-one-can-harm-the-man",
+   "author": "John Chrysostom",
+   "title": "No One Can Harm the Man Who Does Not Injure Himself",
+   "file": "schaff/chrysostom-no-one-can-harm-the-man.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xvi.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-letters-to-olympias",
+   "author": "John Chrysostom",
+   "title": "Letters to Olympias",
+   "file": "schaff/chrysostom-letters-to-olympias.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xvii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-correspondence-with-innocent-bishop-of-rome",
+   "author": "John Chrysostom",
+   "title": "Correspondence with Innocent, Bishop of Rome",
+   "file": "schaff/chrysostom-correspondence-with-innocent-bishop-of-rome.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xviii"
+     ]
+    ]
+   ],
+   "of": "Epistolae ad Innocentium papam, with Innocent's letters"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-statues-to-the",
+   "author": "John Chrysostom",
+   "title": "The Homilies on the Statues to the People of Antioch",
+   "file": "schaff/chrysostom-homilies-on-the-statues-to-the.xml",
+   "from": [
+    [
+     "NPNF1_09",
+     [
+      "xix"
+     ]
+    ]
+   ],
+   "of": "Ad populum Antiochenum homiliae XXI"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-gospel-of-matthew",
+   "author": "John Chrysostom",
+   "title": "Homilies on the Gospel of Matthew",
+   "file": "schaff/chrysostom-homilies-on-the-gospel-of-matthew.xml",
+   "from": [
+    [
+     "NPNF1_10",
+     [
+      "iii"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Matthaeum"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-acts-of-the",
+   "author": "John Chrysostom",
+   "title": "Homilies on the Acts of the Apostles",
+   "file": "schaff/chrysostom-homilies-on-the-acts-of-the.xml",
+   "from": [
+    [
+     "NPNF1_11",
+     [
+      "vi"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Acta Apostolorum"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-epistle-to-the",
+   "author": "John Chrysostom",
+   "title": "Homilies on the Epistle to the Romans",
+   "file": "schaff/chrysostom-homilies-on-the-epistle-to-the.xml",
+   "from": [
+    [
+     "NPNF1_11",
+     [
+      "vii"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Romanos",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-first-corinthians",
+   "author": "John Chrysostom",
+   "title": "Homilies on First Corinthians",
+   "file": "schaff/chrysostom-homilies-on-first-corinthians.xml",
+   "from": [
+    [
+     "NPNF1_12",
+     [
+      "iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam I ad Corinthios"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-second-corinthians",
+   "author": "John Chrysostom",
+   "title": "Homilies on Second Corinthians",
+   "file": "schaff/chrysostom-homilies-on-second-corinthians.xml",
+   "from": [
+    [
+     "NPNF1_12",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam II ad Corinthios"
+  },
+  {
+   "id": "fathers.chrysostom-commentary-on-galatians",
+   "author": "John Chrysostom",
+   "title": "Commentary on Galatians",
+   "file": "schaff/chrysostom-commentary-on-galatians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iii.iii"
+     ]
+    ]
+   ],
+   "of": "Commentarius in Epistolam ad Galatas"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-ephesians",
+   "author": "John Chrysostom",
+   "title": "Homilies on Ephesians",
+   "file": "schaff/chrysostom-homilies-on-ephesians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Ephesios"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-philippians",
+   "author": "John Chrysostom",
+   "title": "Homilies on Philippians",
+   "file": "schaff/chrysostom-homilies-on-philippians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Philippenses"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-colossians",
+   "author": "John Chrysostom",
+   "title": "Homilies on Colossians",
+   "file": "schaff/chrysostom-homilies-on-colossians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Colossenses"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-first-thessalonians",
+   "author": "John Chrysostom",
+   "title": "Homilies on First Thessalonians",
+   "file": "schaff/chrysostom-homilies-on-first-thessalonians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iv.v"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam I ad Thessalonicenses"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-second-thessalonians",
+   "author": "John Chrysostom",
+   "title": "Homilies on Second Thessalonians",
+   "file": "schaff/chrysostom-homilies-on-second-thessalonians.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam II ad Thessalonicenses"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-first-timothy",
+   "author": "John Chrysostom",
+   "title": "Homilies on First Timothy",
+   "file": "schaff/chrysostom-homilies-on-first-timothy.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "v.iii"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam I ad Timotheum"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-second-timothy",
+   "author": "John Chrysostom",
+   "title": "Homilies on Second Timothy",
+   "file": "schaff/chrysostom-homilies-on-second-timothy.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "v.iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam II ad Timotheum"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-titus",
+   "author": "John Chrysostom",
+   "title": "Homilies on Titus",
+   "file": "schaff/chrysostom-homilies-on-titus.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "v.v"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Titum"
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-philemon",
+   "author": "John Chrysostom",
+   "title": "Homilies on Philemon",
+   "file": "schaff/chrysostom-homilies-on-philemon.xml",
+   "from": [
+    [
+     "NPNF1_13",
+     [
+      "v.vi"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Philemonem",
+   "drop": [
+    "pr\\.p10"
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-gospel-of-john",
+   "author": "John Chrysostom",
+   "title": "Homilies on the Gospel of John",
+   "file": "schaff/chrysostom-homilies-on-the-gospel-of-john.xml",
+   "from": [
+    [
+     "NPNF1_14",
+     [
+      "iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Joannem",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.chrysostom-homilies-on-the-epistle-to-the-2",
+   "author": "John Chrysostom",
+   "title": "Homilies on the Epistle to the Hebrews",
+   "file": "schaff/chrysostom-homilies-on-the-epistle-to-the-2.xml",
+   "from": [
+    [
+     "NPNF1_14",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Homiliae in Epistolam ad Hebraeos",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-letters-on-the-books-against-eunomius",
+   "author": "Gregory of Nyssa",
+   "title": "Letters on the Books Against Eunomius, to Peter and From Him",
+   "file": "schaff/gregory-of-nyssa-letters-on-the-books-against-eunomius.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.i.i",
+      "viii.i.ii"
+     ]
+    ]
+   ],
+   "of": "Contra Eunomium: Gregory's letter to Peter of Sebaste and Peter's reply"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-against-eunomius",
+   "author": "Gregory of Nyssa",
+   "title": "Against Eunomius",
+   "file": "schaff/gregory-of-nyssa-against-eunomius.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.i.iii",
+      "viii.i.iv",
+      "viii.i.v",
+      "viii.i.vi",
+      "viii.i.vii",
+      "viii.i.viii",
+      "viii.i.ix",
+      "viii.i.x",
+      "viii.i.xi",
+      "viii.i.xii",
+      "viii.i.xiii",
+      "viii.i.xiv"
+     ]
+    ]
+   ],
+   "of": "Contra Eunomium"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-answer-to-eunomius-second-book",
+   "author": "Gregory of Nyssa",
+   "title": "Answer to Eunomius’ Second Book",
+   "file": "schaff/gregory-of-nyssa-answer-to-eunomius-second-book.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.ii.ii"
+     ]
+    ]
+   ],
+   "of": "Contra Eunomium, liber XIIb: In secundum Eunomii librum"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-holy-spirit-against-the-followers",
+   "author": "Gregory of Nyssa",
+   "title": "On the Holy Spirit, Against the Followers of Macedonius",
+   "file": "schaff/gregory-of-nyssa-the-holy-spirit-against-the-followers.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.iii"
+     ]
+    ]
+   ],
+   "of": "Adversus Macedonianos, de Spiritu sancto"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-holy-trinity-and-of-the",
+   "author": "Gregory of Nyssa",
+   "title": "On the Holy Trinity, and of the Godhead of the Holy Spirit",
+   "file": "schaff/gregory-of-nyssa-the-holy-trinity-and-of-the.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-not-three-gods",
+   "author": "Gregory of Nyssa",
+   "title": "On “Not Three Gods”",
+   "file": "schaff/gregory-of-nyssa-not-three-gods.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.v"
+     ]
+    ]
+   ],
+   "of": "Ad Ablabium, quod non sint tres dii"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-faith",
+   "author": "Gregory of Nyssa",
+   "title": "On the Faith",
+   "file": "schaff/gregory-of-nyssa-the-faith.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "viii.vi"
+     ]
+    ]
+   ],
+   "of": "Ad Simplicium, de fide"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-virginity",
+   "author": "Gregory of Nyssa",
+   "title": "On Virginity",
+   "file": "schaff/gregory-of-nyssa-virginity.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "ix.ii.ii"
+     ]
+    ]
+   ],
+   "of": "De virginitate"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-infants-early-deaths",
+   "author": "Gregory of Nyssa",
+   "title": "On Infants’ Early Deaths",
+   "file": "schaff/gregory-of-nyssa-infants-early-deaths.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "ix.iii"
+     ]
+    ]
+   ],
+   "of": "De infantibus praemature abreptis"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-pilgrimages",
+   "author": "Gregory of Nyssa",
+   "title": "On Pilgrimages",
+   "file": "schaff/gregory-of-nyssa-pilgrimages.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "ix.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-making-of-man",
+   "author": "Gregory of Nyssa",
+   "title": "On the Making of Man",
+   "file": "schaff/gregory-of-nyssa-the-making-of-man.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "x.ii.ii"
+     ]
+    ]
+   ],
+   "of": "De hominis opificio"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-soul-and-the-resurrection",
+   "author": "Gregory of Nyssa",
+   "title": "On the Soul and the Resurrection",
+   "file": "schaff/gregory-of-nyssa-the-soul-and-the-resurrection.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "x.iii.ii"
+     ]
+    ]
+   ],
+   "of": "De anima et resurrectione"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-great-catechism",
+   "author": "Gregory of Nyssa",
+   "title": "The Great Catechism",
+   "file": "schaff/gregory-of-nyssa-great-catechism.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "xi.ii"
+     ]
+    ]
+   ],
+   "of": "Oratio catechetica magna",
+   "drop": [
+    "a1.*"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-funeral-oration-on-meletius",
+   "author": "Gregory of Nyssa",
+   "title": "Funeral Oration on Meletius",
+   "file": "schaff/gregory-of-nyssa-funeral-oration-on-meletius.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "xii.ii"
+     ]
+    ]
+   ],
+   "of": "Oratio funebris in Meletium episcopum"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-the-baptism-of-christ",
+   "author": "Gregory of Nyssa",
+   "title": "On the Baptism of Christ",
+   "file": "schaff/gregory-of-nyssa-the-baptism-of-christ.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "xii.iii"
+     ]
+    ]
+   ],
+   "of": "In diem luminum"
+  },
+  {
+   "id": "fathers.gregory-of-nyssa-letters",
+   "author": "Gregory of Nyssa",
+   "title": "Letters",
+   "file": "schaff/gregory-of-nyssa-letters.xml",
+   "from": [
+    [
+     "NPNF2_05",
+     [
+      "xiii"
+     ]
+    ]
+   ],
+   "of": "Epistolae"
+  },
+  {
+   "id": "fathers.jerome-letters",
+   "author": "Jerome",
+   "title": "Letters",
+   "file": "schaff/jerome-letters.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Epistolae",
+   "summaries": true,
+   "shift": {
+    "84": [
+     [
+      9,
+      1
+     ]
+    ],
+    "108": [
+     [
+      26,
+      -1
+     ]
+    ],
+    "123": [
+     [
+      6,
+      -1
+     ]
+    ]
+   },
+   "drop": [
+    "(1|14|47|117)\\.pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-life-of-paulus-the-first-hermit",
+   "author": "Jerome",
+   "title": "The Life of Paulus the First Hermit",
+   "file": "schaff/jerome-life-of-paulus-the-first-hermit.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.i"
+     ]
+    ]
+   ],
+   "of": "Vita Sancti Pauli Eremitae",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-life-of-st-hilarion",
+   "author": "Jerome",
+   "title": "The Life of St. Hilarion",
+   "file": "schaff/jerome-life-of-st-hilarion.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.ii"
+     ]
+    ]
+   ],
+   "of": "Vita Sancti Hilarionis",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-life-of-malchus-the-captive-monk",
+   "author": "Jerome",
+   "title": "The Life of Malchus, the Captive Monk",
+   "file": "schaff/jerome-life-of-malchus-the-captive-monk.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.iii"
+     ]
+    ]
+   ],
+   "of": "Vita Malchi monachi",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-dialogue-against-the-luciferians",
+   "author": "Jerome",
+   "title": "The Dialogue Against the Luciferians",
+   "file": "schaff/jerome-dialogue-against-the-luciferians.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.iv"
+     ]
+    ]
+   ],
+   "of": "Dialogus contra Luciferianos",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-perpetual-virginity-of-blessed-mary",
+   "author": "Jerome",
+   "title": "The Perpetual Virginity of Blessed Mary",
+   "file": "schaff/jerome-perpetual-virginity-of-blessed-mary.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.v"
+     ]
+    ]
+   ],
+   "of": "Adversus Helvidium de Mariae virginitate perpetua",
+   "shift": {
+    "": [
+     [
+      9,
+      -1
+     ],
+     [
+      10,
+      -2
+     ]
+    ]
+   },
+   "begin": [
+    "1. I was requested by certain"
+   ]
+  },
+  {
+   "id": "fathers.jerome-against-jovinianus",
+   "author": "Jerome",
+   "title": "Against Jovinianus",
+   "file": "schaff/jerome-against-jovinianus.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.vi"
+     ]
+    ]
+   ],
+   "of": "Adversus Iovinianum",
+   "begin": [
+    "1. Very few days have elapsed",
+    "1. The second proposition of Jovinianus"
+   ]
+  },
+  {
+   "id": "fathers.jerome-against-vigilantius",
+   "author": "Jerome",
+   "title": "Against Vigilantius",
+   "file": "schaff/jerome-against-vigilantius.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.vii"
+     ]
+    ]
+   ],
+   "of": "Contra Vigilantium",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-to-pammachius-against-john-of-jerusalem",
+   "author": "Jerome",
+   "title": "To Pammachius Against John of Jerusalem",
+   "file": "schaff/jerome-to-pammachius-against-john-of-jerusalem.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.viii"
+     ]
+    ]
+   ],
+   "of": "Contra Iohannem Hierosolymitanum",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-against-the-pelagians",
+   "author": "Jerome",
+   "title": "Against the Pelagians",
+   "file": "schaff/jerome-against-the-pelagians.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vi.ix"
+     ]
+    ]
+   ],
+   "of": "Dialogus adversus Pelagianos",
+   "drop": [
+    "pr\\.pr"
+   ]
+  },
+  {
+   "id": "fathers.jerome-prefaces",
+   "author": "Jerome",
+   "title": "Prefaces",
+   "file": "schaff/jerome-prefaces.xml",
+   "from": [
+    [
+     "NPNF2_06",
+     [
+      "vii"
+     ]
+    ]
+   ],
+   "plain": true
+  },
+  {
+   "id": "fathers.cyril-procatechesis-or-prologue-to-the-catechetical",
+   "author": "Cyril of Jerusalem",
+   "title": "Procatechesis, or Prologue to the Catechetical Lectures",
+   "file": "schaff/cyril-procatechesis-or-prologue-to-the-catechetical.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "ii.iv"
+     ]
+    ]
+   ],
+   "of": "Procatechesis"
+  },
+  {
+   "id": "fathers.cyril-catechetical-lectures",
+   "author": "Cyril of Jerusalem",
+   "title": "The Catechetical Lectures",
+   "file": "schaff/cyril-catechetical-lectures.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "ii.v",
+      "ii.vi",
+      "ii.vii",
+      "ii.viii",
+      "ii.ix",
+      "ii.x",
+      "ii.xi",
+      "ii.xii",
+      "ii.xiii",
+      "ii.xiv",
+      "ii.xv",
+      "ii.xvi",
+      "ii.xvii",
+      "ii.xviii",
+      "ii.xix",
+      "ii.xx",
+      "ii.xxi",
+      "ii.xxii"
+     ]
+    ]
+   ],
+   "of": "Catecheses illuminandorum I-XVIII"
+  },
+  {
+   "id": "fathers.cyril-five-lectures-on-the-mysteries",
+   "author": "Cyril of Jerusalem",
+   "title": "Five Lectures on the Mysteries",
+   "file": "schaff/cyril-five-lectures-on-the-mysteries.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "ii.xxiii",
+      "ii.xxiv",
+      "ii.xxv",
+      "ii.xxvi",
+      "ii.xxvii"
+     ]
+    ]
+   ],
+   "of": "Catecheses mystagogicae I-V"
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-1-on-easter-and-his",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 1: On Easter and His Reluctance",
+   "file": "schaff/gregory-of-nazianzus-oration-1-on-easter-and-his.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.iii"
+     ]
+    ]
+   ],
+   "of": "Oratio I: In sanctum Pascha et in tarditatem",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-2-in-defence-of-his",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 2: In Defence of His Flight to Pontus",
+   "file": "schaff/gregory-of-nazianzus-oration-2-in-defence-of-his.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "Oratio II: Apologetica",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-3-to-those-who-had",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 3: To Those Who Had Invited Him, and Not Come to Receive Him",
+   "file": "schaff/gregory-of-nazianzus-oration-3-to-those-who-had.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.v"
+     ]
+    ]
+   ],
+   "of": "Oratio III: Ad eos qui ipsum acciverant nec occurrerant",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-7-panegyric-on-his-brother",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 7: Panegyric on His Brother Cæsarius",
+   "file": "schaff/gregory-of-nazianzus-oration-7-panegyric-on-his-brother.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.vi"
+     ]
+    ]
+   ],
+   "of": "Oratio VII: In laudem Caesarii fratris",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-8-on-his-sister-gorgonia",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 8: On His Sister Gorgonia",
+   "file": "schaff/gregory-of-nazianzus-oration-8-on-his-sister-gorgonia.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.vii"
+     ]
+    ]
+   ],
+   "of": "Oratio VIII: In laudem sororis Gorgoniae",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-12-to-his-father-when",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 12: To His Father, When He Had Entrusted to Him the Care of the Church of Nazianzus",
+   "file": "schaff/gregory-of-nazianzus-oration-12-to-his-father-when.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.viii"
+     ]
+    ]
+   ],
+   "of": "Oratio XII: Ad patrem, cum ei curam ecclesiae commisisset",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-16-on-his-fathers-silence",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 16: On His Father’s Silence, Because of the Plague of Hail",
+   "file": "schaff/gregory-of-nazianzus-oration-16-on-his-fathers-silence.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.ix"
+     ]
+    ]
+   ],
+   "of": "Oratio XVI: In patrem tacentem propter plagam grandinis",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-18-on-the-death-of",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 18: On the Death of His Father",
+   "file": "schaff/gregory-of-nazianzus-oration-18-on-the-death-of.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.x"
+     ]
+    ]
+   ],
+   "of": "Oratio XVIII: Funebris in patrem",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-21-on-the-great-athanasius",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 21: On the Great Athanasius",
+   "file": "schaff/gregory-of-nazianzus-oration-21-on-the-great-athanasius.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xi"
+     ]
+    ]
+   ],
+   "of": "Oratio XXI: In laudem Athanasii",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-27-the-first-theological-oration",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 27: The First Theological Oration, Against the Eunomians",
+   "file": "schaff/gregory-of-nazianzus-oration-27-the-first-theological-oration.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xiii"
+     ]
+    ]
+   ],
+   "of": "Adversus Eunomianos",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-28-the-second-theological-oration",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 28: The Second Theological Oration, On Theology",
+   "file": "schaff/gregory-of-nazianzus-oration-28-the-second-theological-oration.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xiv"
+     ]
+    ]
+   ],
+   "of": "De Theologia",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-29-the-third-theological-oration",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 29: The Third Theological Oration, On the Son",
+   "file": "schaff/gregory-of-nazianzus-oration-29-the-third-theological-oration.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xv"
+     ]
+    ]
+   ],
+   "of": "De Filio (Orat. 29)",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-30-the-fourth-theological-oration",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 30: The Fourth Theological Oration, On the Son",
+   "file": "schaff/gregory-of-nazianzus-oration-30-the-fourth-theological-oration.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xvi"
+     ]
+    ]
+   ],
+   "of": "De Filio (Orat. 30)",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-31-the-fifth-theological-oration",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 31: The Fifth Theological Oration, On the Holy Spirit",
+   "file": "schaff/gregory-of-nazianzus-oration-31-the-fifth-theological-oration.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xvii"
+     ]
+    ]
+   ],
+   "of": "De Spiritu Sancto",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-33-against-the-arians-and",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 33: Against the Arians, and Concerning Himself",
+   "file": "schaff/gregory-of-nazianzus-oration-33-against-the-arians-and.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xviii"
+     ]
+    ]
+   ],
+   "of": "Oratio XXXIII: Contra Arianos et de seipso",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-34-on-the-arrival-of",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 34: On the Arrival of the Egyptians",
+   "file": "schaff/gregory-of-nazianzus-oration-34-on-the-arrival-of.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xix"
+     ]
+    ]
+   ],
+   "of": "Oratio XXXIV: In Aegyptiorum adventum",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-37-on-the-words-of",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 37: On the Words of the Gospel, “When Jesus Had Finished These Sayings”",
+   "file": "schaff/gregory-of-nazianzus-oration-37-on-the-words-of.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xx"
+     ]
+    ]
+   ],
+   "of": "Oratio XXXVII: In dictum Evangelii: Cum consummasset Jesus hos sermones",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-38-on-the-theophany-or",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 38: On the Theophany, or Birthday of Christ",
+   "file": "schaff/gregory-of-nazianzus-oration-38-on-the-theophany-or.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxi"
+     ]
+    ]
+   ],
+   "of": "Oratio XXXVIII: In Theophania",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-39-on-the-holy-lights",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 39: On the Holy Lights",
+   "file": "schaff/gregory-of-nazianzus-oration-39-on-the-holy-lights.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxii"
+     ]
+    ]
+   ],
+   "of": "Oratio XXXIX: In sancta Lumina",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-40-on-holy-baptism",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 40: On Holy Baptism",
+   "file": "schaff/gregory-of-nazianzus-oration-40-on-holy-baptism.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxiii"
+     ]
+    ]
+   ],
+   "of": "Oratio XL: In sanctum Baptisma",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-41-on-pentecost",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 41: On Pentecost",
+   "file": "schaff/gregory-of-nazianzus-oration-41-on-pentecost.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxiv"
+     ]
+    ]
+   ],
+   "of": "Oratio XLI: In Pentecosten",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-42-the-last-farewell",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 42: The Last Farewell",
+   "file": "schaff/gregory-of-nazianzus-oration-42-the-last-farewell.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxv"
+     ]
+    ]
+   ],
+   "of": "Oratio XLII: Supremum vale",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-43-funeral-oration-on-the",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 43: Funeral Oration on the Great St. Basil",
+   "file": "schaff/gregory-of-nazianzus-oration-43-funeral-oration-on-the.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxvi"
+     ]
+    ]
+   ],
+   "of": "Oratio XLIII: Funebris in laudem Basilii Magni",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-oration-45-the-second-oration-on",
+   "author": "Gregory of Nazianzus",
+   "title": "Oration 45: The Second Oration on Easter",
+   "file": "schaff/gregory-of-nazianzus-oration-45-the-second-oration-on.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iii.xxvii"
+     ]
+    ]
+   ],
+   "of": "Oratio XLV: In sanctum Pascha",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-of-nazianzus-select-letters",
+   "author": "Gregory of Nazianzus",
+   "title": "Select Letters",
+   "file": "schaff/gregory-of-nazianzus-select-letters.xml",
+   "from": [
+    [
+     "NPNF2_07",
+     [
+      "iv.ii",
+      "iv.iii",
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "Epistolae",
+   "join": true,
+   "as": [
+    [
+     "^\\d+b?\\.(\\d+)(\\.(pr|\\d+))?$",
+     "\\1"
+    ],
+    [
+     "^\\d+b?\\.(\\d+)\\.(p\\d+)$",
+     "\\1.\\2"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.basil-the-holy-spirit",
+   "author": "Basil of Caesarea",
+   "title": "On the Holy Spirit",
+   "file": "schaff/basil-the-holy-spirit.xml",
+   "from": [
+    [
+     "NPNF2_08",
+     [
+      "vii"
+     ]
+    ]
+   ],
+   "of": "De Spiritu sancto",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.basil-hexaemeron",
+   "author": "Basil of Caesarea",
+   "title": "The Hexæmeron",
+   "file": "schaff/basil-hexaemeron.xml",
+   "from": [
+    [
+     "NPNF2_08",
+     [
+      "viii"
+     ]
+    ]
+   ],
+   "of": "Homiliae IX in Hexaemeron"
+  },
+  {
+   "id": "fathers.basil-letters",
+   "author": "Basil of Caesarea",
+   "title": "Letters",
+   "file": "schaff/basil-letters.xml",
+   "from": [
+    [
+     "NPNF2_08",
+     [
+      "ix"
+     ]
+    ]
+   ],
+   "of": "Epistulae"
+  },
+  {
+   "id": "fathers.hilary-the-councils",
+   "author": "Hilary of Poitiers",
+   "title": "On the Councils",
+   "file": "schaff/hilary-the-councils.xml",
+   "from": [
+    [
+     "NPNF2_09",
+     [
+      "ii.iv.ii"
+     ]
+    ]
+   ],
+   "of": "Liber de Synodis seu Fide Orientalium"
+  },
+  {
+   "id": "fathers.hilary-the-trinity",
+   "author": "Hilary of Poitiers",
+   "title": "On the Trinity",
+   "file": "schaff/hilary-the-trinity.xml",
+   "from": [
+    [
+     "NPNF2_09",
+     [
+      "ii.v.ii"
+     ]
+    ]
+   ],
+   "of": "De Trinitate libri duodecim"
+  },
+  {
+   "id": "fathers.hilary-homilies-on-psalms-1-53-and",
+   "author": "Hilary of Poitiers",
+   "title": "Homilies on Psalms 1, 53 and 130",
+   "file": "schaff/hilary-homilies-on-psalms-1-53-and.xml",
+   "from": [
+    [
+     "NPNF2_09",
+     [
+      "ii.vi.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.john-exact-exposition-of-the-orthodox-faith",
+   "author": "John of Damascus",
+   "title": "An Exact Exposition of the Orthodox Faith",
+   "file": "schaff/john-exact-exposition-of-the-orthodox-faith.xml",
+   "from": [
+    [
+     "NPNF2_09",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "Fons scientiae (Pege gnoseos), pars III: Expositio fidei"
+  },
+  {
+   "id": "fathers.ambrose-the-duties-of-the-clergy",
+   "author": "Ambrose",
+   "title": "On the Duties of the Clergy",
+   "file": "schaff/ambrose-the-duties-of-the-clergy.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.i"
+     ]
+    ]
+   ],
+   "of": "De Officiis Ministrorum Libri Tres"
+  },
+  {
+   "id": "fathers.ambrose-the-holy-spirit",
+   "author": "Ambrose",
+   "title": "On the Holy Spirit",
+   "file": "schaff/ambrose-the-holy-spirit.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.ii"
+     ]
+    ]
+   ],
+   "of": "De Spiritu sancto"
+  },
+  {
+   "id": "fathers.ambrose-the-decease-of-his-brother-satyrus",
+   "author": "Ambrose",
+   "title": "On the Decease of His Brother Satyrus",
+   "file": "schaff/ambrose-the-decease-of-his-brother-satyrus.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "De Excessu Fratris Sui Satyri Libri Duo"
+  },
+  {
+   "id": "fathers.ambrose-exposition-of-the-christian-faith",
+   "author": "Ambrose",
+   "title": "Exposition of the Christian Faith",
+   "file": "schaff/ambrose-exposition-of-the-christian-faith.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "De Fide Ad Gratianum Augustum Libri Quinque",
+   "drop": [
+    "pr",
+    "a2.*"
+   ],
+   "places": {
+    "4.2.16": "4.2.15",
+    "4.2.17": "4.2.16",
+    "4.2.18": "4.2.17",
+    "4.2.19": "4.2.18",
+    "4.2.20": "4.2.19",
+    "4.2.21": "4.2.20",
+    "4.2.22": "4.2.21",
+    "4.2.23": "4.2.22",
+    "4.2.24": "4.2.23",
+    "4.2.25": "4.2.24",
+    "4.2.26": "4.2.25",
+    "4.2.27": "4.2.26",
+    "4.3.28": "4.3.27",
+    "4.3.29": "4.3.28",
+    "4.3.30": "4.3.29",
+    "4.3.31": "4.3.30",
+    "4.3.32": "4.3.31",
+    "4.3.33": "4.3.32",
+    "4.3.34": "4.3.33",
+    "4.3.35": "4.3.34",
+    "4.3.36": "4.3.35",
+    "4.3.37": "4.3.36",
+    "4.3.38": "4.3.37",
+    "4.4.39": "4.4.38",
+    "4.4.40": "4.4.39",
+    "4.4.41": "4.4.40",
+    "4.4.42": "4.4.41",
+    "4.4.43": "4.4.42",
+    "4.4.44": "4.4.43",
+    "4.4.45": "4.4.44",
+    "4.4.46": "4.4.45",
+    "4.4.47": "4.4.46",
+    "4.4.48": "4.4.47",
+    "4.5.49": "4.5.48",
+    "4.5.50": "4.5.49",
+    "4.5.51": "4.5.50",
+    "4.5.52": "4.5.51",
+    "4.5.53": "4.5.52",
+    "4.5.54": "4.5.53",
+    "4.5.55": "4.5.54",
+    "4.5.56": "4.5.55",
+    "4.5.57": "4.5.56",
+    "4.5.58": "4.5.57",
+    "4.5.59": "4.5.58",
+    "4.5.60": "4.5.59",
+    "4.5.61": "4.5.60",
+    "4.5.62": "4.5.61",
+    "4.5.63": "4.5.62",
+    "4.6.64": "4.6.63",
+    "4.6.65": "4.6.64",
+    "4.6.66": "4.6.65",
+    "4.6.67": "4.6.66",
+    "4.6.68": "4.6.67",
+    "4.6.69": "4.6.68",
+    "4.6.70": "4.6.69",
+    "4.6.71": "4.6.70",
+    "4.6.72": "4.6.71",
+    "4.7.73": "4.7.72",
+    "4.7.74": "4.7.73",
+    "4.7.75": "4.7.74",
+    "4.7.76": "4.7.75",
+    "4.7.77": "4.7.76",
+    "4.8.79": "4.8.78",
+    "4.8.80": "4.8.79",
+    "4.8.81": "4.8.80",
+    "4.8.82": "4.8.81",
+    "4.8.83": "4.8.82",
+    "4.8.84": "4.8.83",
+    "4.8.85": "4.8.84",
+    "4.8.86": "4.8.85",
+    "4.8.87": "4.8.86",
+    "4.8.88": "4.8.87",
+    "4.8.89": "4.8.88",
+    "4.8.90": "4.8.89",
+    "4.8.91": "4.8.90",
+    "4.8.92": "4.8.91",
+    "4.8.93": "4.8.92",
+    "4.8.94": "4.8.93",
+    "4.8.95": "4.8.94",
+    "4.8.96": "4.8.95",
+    "4.9.97": "4.9.96",
+    "4.9.98": "4.9.97",
+    "4.9.99": "4.9.98",
+    "4.9.100": "4.9.99",
+    "4.9.101": "4.9.100",
+    "4.9.102": "4.9.101",
+    "4.9.103": "4.9.102",
+    "4.9.104": "4.9.103",
+    "4.9.105": "4.9.104",
+    "4.9.106": "4.9.105",
+    "4.9.107": "4.9.106",
+    "4.9.108": "4.9.107",
+    "4.9.109": "4.9.108",
+    "4.9.110": "4.9.109",
+    "4.9.111": "4.9.110",
+    "4.9.112": "4.9.111",
+    "4.9.113": "4.9.112",
+    "4.9.114": "4.9.113",
+    "4.9.115": "4.9.114",
+    "4.9.116": "4.9.115",
+    "4.10.118": "4.10.117",
+    "4.10.119": "4.10.118",
+    "4.10.120": "4.10.119",
+    "4.10.121": "4.10.120",
+    "4.10.122": "4.10.121",
+    "4.10.123": "4.10.122",
+    "4.10.124": "4.10.123",
+    "4.10.125": "4.10.124",
+    "4.10.126": "4.10.125",
+    "4.10.127": "4.10.126",
+    "4.10.128": "4.10.127",
+    "4.10.129": "4.10.128",
+    "4.10.130": "4.10.129",
+    "4.10.131": "4.10.130",
+    "4.10.132": "4.10.131",
+    "4.10.133": "4.10.132",
+    "4.10.134": "4.10.133",
+    "4.10.135": "4.10.134",
+    "4.10.136": "4.10.135",
+    "4.10.137": "4.10.136",
+    "4.10.138": "4.10.137",
+    "4.11.139": "4.11.138",
+    "4.11.140": "4.11.139",
+    "4.11.141": "4.11.140",
+    "4.11.142": "4.11.141",
+    "4.11.143": "4.11.142",
+    "4.11.144": "4.11.143",
+    "4.11.145": "4.11.144",
+    "4.11.146": "4.11.145",
+    "4.11.147": "4.11.146",
+    "4.11.148": "4.11.147",
+    "4.11.149": "4.11.148",
+    "4.11.150": "4.11.149",
+    "4.11.151": "4.11.150",
+    "4.11.152": "4.11.151",
+    "4.11.153": "4.11.152",
+    "4.11.154": "4.11.153",
+    "4.11.155": "4.11.154",
+    "4.11.156": "4.11.155",
+    "4.11.157": "4.11.156",
+    "4.12.158": "4.12.157",
+    "4.12.159": "4.12.158",
+    "4.12.160": "4.12.159",
+    "4.12.161": "4.12.160",
+    "4.12.162": "4.12.161",
+    "4.12.163": "4.12.162",
+    "4.12.164": "4.12.163",
+    "4.12.165": "4.12.164",
+    "4.12.166": "4.12.165",
+    "4.12.167": "4.12.166",
+    "4.12.168": "4.12.167",
+    "4.12.169": "4.12.168",
+    "5.1.20": "5.1.21",
+    "5.1.21": "5.1.22",
+    "5.1.22": "5.1.23",
+    "5.1.23": "5.1.24",
+    "5.1.24": "5.1.25",
+    "5.1.25": "5.1.26",
+    "5.1.26": "5.1.27",
+    "5.2.27": "5.2.28",
+    "5.2.28": "5.2.29",
+    "5.2.29": "5.2.30",
+    "5.2.30": "5.2.31",
+    "5.2.31": "5.2.32",
+    "5.2.32": "5.2.33",
+    "5.2.33": "5.2.34",
+    "5.2.34": "5.2.35",
+    "5.2.35": "5.2.36",
+    "5.2.36": "5.2.37",
+    "5.2.37": "5.2.38",
+    "5.2.38": "5.2.39",
+    "5.3.39": "5.3.40",
+    "5.3.40": "5.3.41",
+    "5.3.41": "5.3.42",
+    "5.3.42": "5.3.43",
+    "5.3.43": "5.3.44",
+    "5.3.44": "5.3.45",
+    "5.3.45": "5.3.46",
+    "5.3.46": "5.3.47",
+    "5.3.47": "5.3.48",
+    "5.4.48": "5.4.49",
+    "5.4.49": "5.4.50",
+    "5.4.50": "5.4.51",
+    "5.4.51": "5.4.52",
+    "5.4.52": "5.4.53",
+    "5.4.53": "5.4.54",
+    "5.5.54": "5.5.55",
+    "5.5.55": "5.5.56",
+    "5.5.56": "5.5.57",
+    "5.5.57": "5.5.58",
+    "5.5.58": "5.5.59",
+    "5.5.59": "5.5.60",
+    "5.5.60": "5.5.61",
+    "5.5.61": "5.5.62",
+    "5.5.62": "5.5.63",
+    "5.5.63": "5.5.64",
+    "5.5.64": "5.5.65",
+    "5.5.65": "5.5.66",
+    "5.5.66": "5.5.67",
+    "5.6.67": "5.6.68",
+    "5.6.68": "5.6.69",
+    "5.6.69": "5.6.70",
+    "5.6.70": "5.6.71",
+    "5.6.71": "5.6.72",
+    "5.6.72": "5.6.73",
+    "5.6.73": "5.6.74",
+    "5.6.74": "5.6.75",
+    "5.6.75": "5.6.76",
+    "5.6.76": "5.6.77",
+    "5.6.77": "5.6.78",
+    "5.6.78": "5.6.79",
+    "5.6.79": "5.6.80",
+    "5.6.80": "5.6.81",
+    "5.6.81": "5.6.82",
+    "5.6.82": "5.6.83",
+    "5.6.83": "5.6.84",
+    "5.6.84": "5.6.85",
+    "5.6.85": "5.6.86",
+    "5.6.86": "5.6.87",
+    "5.6.87": "5.6.88",
+    "5.7.88": "5.7.89",
+    "5.7.89": "5.7.90",
+    "5.7.90": "5.7.91",
+    "5.7.91": "5.7.92",
+    "5.7.92": "5.7.93",
+    "5.7.93": "5.7.94",
+    "5.7.94": "5.7.95",
+    "5.7.95": "5.7.96",
+    "5.7.96": "5.7.97",
+    "5.7.97": "5.7.98",
+    "5.7.98": "5.7.99",
+    "5.8.99": "5.8.100",
+    "5.8.100": "5.8.101",
+    "5.8.101": "5.8.102",
+    "5.8.102": "5.8.103",
+    "5.8.103": "5.8.104",
+    "5.8.104": "5.8.105",
+    "5.8.105": "5.8.106",
+    "5.8.106": "5.8.107",
+    "5.8.107": "5.8.108",
+    "5.8.108": "5.8.109",
+    "5.8.109": "5.8.110",
+    "5.8.110": "5.8.111",
+    "5.8.111": "5.8.112",
+    "5.8.112": "5.8.113",
+    "5.8.113": "5.8.114",
+    "5.8.114": "5.8.115",
+    "5.9.115": "5.9.116",
+    "5.9.116": "5.9.117",
+    "5.9.117": "5.9.118",
+    "5.10.118": "5.10.119",
+    "5.10.119": "5.10.120",
+    "5.10.120": "5.10.121",
+    "5.10.121": "5.10.122",
+    "5.10.122": "5.10.123",
+    "5.10.123": "5.10.124",
+    "5.10.124": "5.10.125",
+    "5.10.125": "5.10.126",
+    "5.10.126": "5.10.127",
+    "5.10.127": "5.10.128",
+    "5.10.128": "5.10.129",
+    "5.10.129": "5.10.130",
+    "5.10.130": "5.10.131",
+    "5.10.131": "5.10.132",
+    "5.11.132": "5.11.133",
+    "5.11.133": "5.11.134",
+    "5.11.134": "5.11.135",
+    "5.11.135": "5.11.136",
+    "5.11.136": "5.11.137",
+    "5.11.137": "5.11.138",
+    "5.11.138": "5.11.139",
+    "5.11.139": "5.11.140",
+    "5.11.140": "5.11.141",
+    "5.11.141": "5.11.142",
+    "5.11.142": "5.11.143",
+    "5.11.143": "5.11.144",
+    "5.11.144": "5.11.145",
+    "5.12.145": "5.12.146",
+    "5.12.146": "5.12.147",
+    "5.12.147": "5.12.148",
+    "5.12.148": "5.12.149",
+    "5.12.149": "5.12.150",
+    "5.12.150": "5.12.151",
+    "5.12.151": "5.12.152",
+    "5.12.152": "5.12.153",
+    "5.13.153": "5.13.154",
+    "5.13.154": "5.13.155",
+    "5.13.155": "5.13.156",
+    "5.13.156": "5.13.157",
+    "5.13.157": "5.13.158",
+    "5.13.158": "5.13.159",
+    "5.13.159": "5.13.160",
+    "5.13.160": "5.13.161",
+    "5.13.161": "5.13.162",
+    "5.13.162": "5.13.163",
+    "5.13.163": "5.13.164",
+    "5.13.164": "5.13.165",
+    "5.13.165": "5.13.166",
+    "5.13.166": "5.13.167",
+    "5.13.167": "5.13.168",
+    "5.13.168": "5.13.169",
+    "5.13.169": "5.13.170",
+    "5.14.170": "5.14.171",
+    "5.14.171": "5.14.172",
+    "5.14.172": "5.14.173",
+    "5.14.173": "5.14.174",
+    "5.14.174": "5.14.175",
+    "5.14.175": "5.14.176",
+    "5.14.176": "5.14.177",
+    "5.14.177": "5.14.178",
+    "5.14.178": "5.14.179",
+    "5.14.179": "5.14.180",
+    "5.14.180": "5.14.181",
+    "5.14.181": "5.14.182",
+    "5.15.182": "5.15.183",
+    "5.15.183": "5.15.184",
+    "5.15.184": "5.15.185",
+    "5.15.185": "5.15.186",
+    "5.15.186": "5.15.187",
+    "5.15.187": "5.15.188",
+    "5.16.188": "5.16.189",
+    "5.16.189": "5.16.190",
+    "5.16.190": "5.16.191",
+    "5.16.191": "5.16.192",
+    "5.16.192": "5.16.193",
+    "5.16.193": "5.16.194",
+    "5.16.194": "5.16.195",
+    "5.16.195": "5.16.196",
+    "5.16.196": "5.16.197",
+    "5.16.197": "5.16.198",
+    "5.16.198": "5.16.199",
+    "5.16.199": "5.16.200",
+    "5.16.200": "5.16.201",
+    "5.16.201": "5.16.202",
+    "5.16.202": "5.16.203",
+    "5.16.203": "5.16.204",
+    "5.16.204": "5.16.205",
+    "5.16.205": "5.16.206",
+    "5.16.206": "5.16.207",
+    "5.16.207": "5.16.208",
+    "5.17.208": "5.17.209",
+    "5.17.210": "5.17.211",
+    "5.17.211": "5.17.212",
+    "5.17.212": "5.17.213",
+    "5.17.213": "5.17.214",
+    "5.17.214": "5.17.215",
+    "5.17.215": "5.17.216",
+    "5.17.216": "5.17.217",
+    "5.17.217": "5.17.218",
+    "5.17.218": "5.17.219",
+    "5.18.219": "5.18.220",
+    "5.18.220": "5.18.221",
+    "5.18.221": "5.18.222",
+    "5.18.222": "5.18.223",
+    "5.18.223": "5.18.224",
+    "5.18.224": "5.18.225",
+    "5.18.225": "5.18.226",
+    "5.18.226": "5.18.227",
+    "5.19.227": "5.19.228",
+    "5.19.228": "5.19.229",
+    "5.19.229": "5.19.230",
+    "5.19.230": "5.19.231",
+    "5.19.231": "5.19.232",
+    "5.19.232": "5.19.233",
+    "5.19.233": "5.19.234",
+    "5.19.234": "5.19.235"
+   }
+  },
+  {
+   "id": "fathers.ambrose-the-mysteries",
+   "author": "Ambrose",
+   "title": "On the Mysteries",
+   "file": "schaff/ambrose-the-mysteries.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.v"
+     ]
+    ]
+   ],
+   "of": "De Mysteriis Liber Unus"
+  },
+  {
+   "id": "fathers.ambrose-repentance",
+   "author": "Ambrose",
+   "title": "Concerning Repentance",
+   "file": "schaff/ambrose-repentance.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "De paenitentia"
+  },
+  {
+   "id": "fathers.ambrose-virgins",
+   "author": "Ambrose",
+   "title": "Concerning Virgins",
+   "file": "schaff/ambrose-virgins.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.vii"
+     ]
+    ]
+   ],
+   "of": "De Virginibus Ad Marcellinam Sororem Sua Libri Tres",
+   "places": {
+    "1.9.44": "1.8.44",
+    "1.9.45": "1.8.45",
+    "1.9.46": "1.8.46",
+    "1.9.47": "1.8.47",
+    "1.9.48": "1.8.48",
+    "1.9.49": "1.8.49",
+    "1.9.50": "1.8.50",
+    "1.9.51": "1.8.51",
+    "1.9.52": "1.8.52",
+    "1.9.53": "1.8.53",
+    "1.10.53": "1.8.53",
+    "1.10.54": "1.9.54",
+    "1.10.55": "1.9.55",
+    "1.10.56": "1.9.56",
+    "1.11.57": "1.10.57",
+    "1.11.58": "1.10.58",
+    "1.11.59": "1.10.59",
+    "1.11.60": "1.10.60",
+    "1.11.61": "1.10.61",
+    "1.12.62": "1.11.62",
+    "1.12.63": "1.11.63",
+    "1.12.64": "1.11.64",
+    "1.12.65": "1.11.65",
+    "1.12.66": "1.11.66"
+   }
+  },
+  {
+   "id": "fathers.ambrose-widows",
+   "author": "Ambrose",
+   "title": "Concerning Widows",
+   "file": "schaff/ambrose-widows.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "iv.viii"
+     ]
+    ]
+   ],
+   "of": "De Viduis Liber Unus"
+  },
+  {
+   "id": "fathers.ambrose-selections-from-the-letters",
+   "author": "Ambrose",
+   "title": "Selections from the Letters",
+   "file": "schaff/ambrose-selections-from-the-letters.xml",
+   "from": [
+    [
+     "NPNF2_10",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.sulpicius-severus-the-life-of-st-martin",
+   "author": "Sulpicius Severus",
+   "title": "On the Life of St. Martin",
+   "file": "schaff/sulpicius-severus-the-life-of-st-martin.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "ii.ii"
+     ]
+    ]
+   ],
+   "of": "Vita Sancti Martini"
+  },
+  {
+   "id": "fathers.sulpicius-severus-letters",
+   "author": "Sulpicius Severus",
+   "title": "Letters",
+   "file": "schaff/sulpicius-severus-letters.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "ii.iii"
+     ]
+    ]
+   ],
+   "of": "Epistolae"
+  },
+  {
+   "id": "fathers.sulpicius-severus-dialogues",
+   "author": "Sulpicius Severus",
+   "title": "Dialogues",
+   "file": "schaff/sulpicius-severus-dialogues.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "ii.iv"
+     ]
+    ]
+   ],
+   "of": "Dialogi"
+  },
+  {
+   "id": "fathers.sulpicius-severus-doubtful-letters",
+   "author": "Sulpicius Severus",
+   "title": "The Doubtful Letters",
+   "file": "schaff/sulpicius-severus-doubtful-letters.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "ii.v"
+     ]
+    ]
+   ],
+   "of": "Epistolae [Dubiae]",
+   "places": {
+    "4": "7",
+    "5": "4",
+    "6": "5",
+    "7": "6",
+    "1.1": "1.2",
+    "1.2": "1.2",
+    "1.3": "1.3",
+    "1.4": "1.4",
+    "1.5": "1.5",
+    "1.6": "1.6",
+    "1.7": "1.7",
+    "2.1": "2.1",
+    "2.2": "2.2",
+    "2.3": "2.2",
+    "2.4": "2.3",
+    "2.5": "2.5",
+    "2.6": "2.6",
+    "2.7": "2.8",
+    "2.8": "2.9",
+    "2.9": "2.11",
+    "2.10": "2.12",
+    "2.11": "2.14",
+    "2.12": "2.15",
+    "2.13": "2.16",
+    "2.14": "2.17",
+    "2.15": "2.18",
+    "2.16": "2.19",
+    "2.17": "2.20",
+    "2.18": "2.21",
+    "2.19": "2.22"
+   }
+  },
+  {
+   "id": "fathers.sulpicius-severus-sacred-history",
+   "author": "Sulpicius Severus",
+   "title": "The Sacred History",
+   "file": "schaff/sulpicius-severus-sacred-history.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "ii.vi"
+     ]
+    ]
+   ],
+   "of": "Chronica"
+  },
+  {
+   "id": "fathers.vincent-commonitory",
+   "author": "Vincent of Lérins",
+   "title": "The Commonitory",
+   "file": "schaff/vincent-commonitory.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "iii"
+     ]
+    ]
+   ],
+   "of": "Commonitorium",
+   "as": [
+    [
+     "^(\\d+)\\.\\d+$",
+     "\\1"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.john-cassian-institutes-of-the-coenobia",
+   "author": "John Cassian",
+   "title": "The Institutes of the Cœnobia",
+   "file": "schaff/john-cassian-institutes-of-the-coenobia.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "De coenobiorum institutis"
+  },
+  {
+   "id": "fathers.john-cassian-conferences",
+   "author": "John Cassian",
+   "title": "The Conferences",
+   "file": "schaff/john-cassian-conferences.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "iv.iv",
+      "iv.v",
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "Collationes",
+   "join": true
+  },
+  {
+   "id": "fathers.john-cassian-the-incarnation-of-the-lord-against",
+   "author": "John Cassian",
+   "title": "On the Incarnation of the Lord, Against Nestorius",
+   "file": "schaff/john-cassian-the-incarnation-of-the-lord-against.xml",
+   "from": [
+    [
+     "NPNF2_11",
+     [
+      "iv.vii"
+     ]
+    ]
+   ],
+   "of": "De incarnatione Christi"
+  },
+  {
+   "id": "fathers.leo-the-great-letters",
+   "author": "Leo the Great",
+   "title": "Letters",
+   "file": "schaff/leo-the-great-letters.xml",
+   "from": [
+    [
+     "NPNF2_12",
+     [
+      "ii.iv"
+     ]
+    ]
+   ],
+   "of": "Epistulae",
+   "shift": {
+    "4": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -1
+     ]
+    ],
+    "14": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -1
+     ]
+    ],
+    "15": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -1
+     ]
+    ],
+    "16": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -1
+     ]
+    ],
+    "159": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fathers.leo-the-great-sermons",
+   "author": "Leo the Great",
+   "title": "Sermons",
+   "file": "schaff/leo-the-great-sermons.xml",
+   "from": [
+    [
+     "NPNF2_12",
+     [
+      "ii.v"
+     ]
+    ]
+   ],
+   "of": "Sermones"
+  },
+  {
+   "id": "fathers.gregory-the-great-book-of-pastoral-rule",
+   "author": "Gregory the Great",
+   "title": "The Book of Pastoral Rule",
+   "file": "schaff/gregory-the-great-book-of-pastoral-rule.xml",
+   "from": [
+    [
+     "NPNF2_12",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "Regula pastoralis",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.gregory-the-great-register-of-epistles",
+   "author": "Gregory the Great",
+   "title": "Register of Epistles",
+   "file": "schaff/gregory-the-great-register-of-epistles.xml",
+   "from": [
+    [
+     "NPNF2_12",
+     [
+      "iii.v"
+     ]
+    ],
+    [
+     "NPNF2_13",
+     [
+      "ii"
+     ]
+    ]
+   ],
+   "of": "Registri Epistolarum",
+   "join": true
+  },
+  {
+   "id": "fathers.ephrem-the-syrian-nisibene-hymns",
+   "author": "Ephrem the Syrian",
+   "title": "The Nisibene Hymns",
+   "file": "schaff/ephrem-the-syrian-nisibene-hymns.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "Nisibis"
+  },
+  {
+   "id": "fathers.ephrem-the-syrian-hymns-on-the-nativity",
+   "author": "Ephrem the Syrian",
+   "title": "Hymns on the Nativity",
+   "file": "schaff/ephrem-the-syrian-hymns-on-the-nativity.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.v"
+     ]
+    ]
+   ],
+   "of": "Nativity"
+  },
+  {
+   "id": "fathers.ephrem-the-syrian-hymns-for-the-feast-of-the",
+   "author": "Ephrem the Syrian",
+   "title": "Hymns for the Feast of the Epiphany",
+   "file": "schaff/ephrem-the-syrian-hymns-for-the-feast-of-the.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.ephrem-the-syrian-pearl-seven-hymns-on-the-faith",
+   "author": "Ephrem the Syrian",
+   "title": "The Pearl: Seven Hymns on the Faith",
+   "file": "schaff/ephrem-the-syrian-pearl-seven-hymns-on-the-faith.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.vii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.ephrem-the-syrian-three-homilies",
+   "author": "Ephrem the Syrian",
+   "title": "Three Homilies",
+   "file": "schaff/ephrem-the-syrian-three-homilies.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.viii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.aphrahat-letter-of-an-inquirer",
+   "author": "Aphrahat",
+   "title": "Letter of an Inquirer",
+   "file": "schaff/aphrahat-letter-of-an-inquirer.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-1-of-faith",
+   "author": "Aphrahat",
+   "title": "Demonstration 1, Of Faith",
+   "file": "schaff/aphrahat-demonstration-1-of-faith.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.iii"
+     ]
+    ]
+   ],
+   "of": "Demonstration 1: On Faith"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-5-of-wars",
+   "author": "Aphrahat",
+   "title": "Demonstration 5, Of Wars",
+   "file": "schaff/aphrahat-demonstration-5-of-wars.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.iv"
+     ]
+    ]
+   ],
+   "of": "Demonstration 5: On Wars"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-6-of-monks",
+   "author": "Aphrahat",
+   "title": "Demonstration 6, Of Monks",
+   "file": "schaff/aphrahat-demonstration-6-of-monks.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.v"
+     ]
+    ]
+   ],
+   "of": "Demonstration 6: On the Bnay Qyama"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-8-of-the-resurrection-of",
+   "author": "Aphrahat",
+   "title": "Demonstration 8, Of the Resurrection of the Dead",
+   "file": "schaff/aphrahat-demonstration-8-of-the-resurrection-of.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.vi"
+     ]
+    ]
+   ],
+   "of": "Demonstration 8: On the Resurrection of the Dead"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-10-of-pastors",
+   "author": "Aphrahat",
+   "title": "Demonstration 10, Of Pastors",
+   "file": "schaff/aphrahat-demonstration-10-of-pastors.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.vii"
+     ]
+    ]
+   ],
+   "of": "Demonstration 10: On Shepherds"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-17-of-christ-the-son",
+   "author": "Aphrahat",
+   "title": "Demonstration 17, Of Christ the Son of God",
+   "file": "schaff/aphrahat-demonstration-17-of-christ-the-son.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.viii"
+     ]
+    ]
+   ],
+   "of": "Demonstration 17: On the Messiah, that he is the Son of God"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-21-of-persecution",
+   "author": "Aphrahat",
+   "title": "Demonstration 21, Of Persecution",
+   "file": "schaff/aphrahat-demonstration-21-of-persecution.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.ix"
+     ]
+    ]
+   ],
+   "of": "Demonstration 21: On Persecution"
+  },
+  {
+   "id": "fathers.aphrahat-demonstration-22-of-death-and-the",
+   "author": "Aphrahat",
+   "title": "Demonstration 22, Of Death and the Latter Times",
+   "file": "schaff/aphrahat-demonstration-22-of-death-and-the.xml",
+   "from": [
+    [
+     "NPNF2_13",
+     [
+      "iii.ix.x"
+     ]
+    ]
+   ],
+   "of": "Demonstration 22: On Death and the Last Times"
+  },
+  {
+   "id": "fathers.clement-first-epistle-to-the-corinthians",
+   "author": "Clement of Rome",
+   "title": "First Epistle to the Corinthians",
+   "file": "schaff/clement-first-epistle-to-the-corinthians.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "ii.ii"
+     ]
+    ]
+   ],
+   "of": "The First Epistle of Clement to the Corinthians"
+  },
+  {
+   "id": "fathers.diognetus-epistle-to-diognetus",
+   "author": "Epistula Ad Diognetum",
+   "title": "Epistle to Diognetus",
+   "file": "schaff/diognetus-epistle-to-diognetus.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "iii.ii"
+     ]
+    ]
+   ],
+   "of": "Epistula ad Diognetum"
+  },
+  {
+   "id": "fathers.polycarp-epistle-to-the-philippians",
+   "author": "Polycarp",
+   "title": "Epistle to the Philippians",
+   "file": "schaff/polycarp-epistle-to-the-philippians.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "iv.ii"
+     ]
+    ]
+   ],
+   "of": "Epistula ad Philippenses"
+  },
+  {
+   "id": "fathers.martyrium-polycarpi-martyrdom-of-polycarp",
+   "author": "Martyrium Polycarpi",
+   "title": "The Martyrdom of Polycarp",
+   "file": "schaff/martyrium-polycarpi-martyrdom-of-polycarp.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "The Martyrdom of Polycarp"
+  },
+  {
+   "id": "fathers.ignatius-epistles-shorter-longer-and-syriac-versions",
+   "author": "Ignatius of Antioch",
+   "title": "Epistles, Shorter, Longer and Syriac Versions",
+   "file": "schaff/ignatius-epistles-shorter-longer-and-syriac-versions.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "v"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.barnabae-epistula-epistle-of-barnabas",
+   "author": "Barnabae Epistula",
+   "title": "The Epistle of Barnabas",
+   "file": "schaff/barnabae-epistula-epistle-of-barnabas.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "vi.ii"
+     ]
+    ]
+   ],
+   "of": "The Epistle of Barnabas"
+  },
+  {
+   "id": "fathers.papias-fragments",
+   "author": "Papias",
+   "title": "Fragments",
+   "file": "schaff/papias-fragments.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "vii.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.justin-martyr-first-apology",
+   "author": "Justin Martyr",
+   "title": "The First Apology",
+   "file": "schaff/justin-martyr-first-apology.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.ii"
+     ]
+    ]
+   ],
+   "of": "Apologia I"
+  },
+  {
+   "id": "fathers.justin-martyr-second-apology",
+   "author": "Justin Martyr",
+   "title": "The Second Apology",
+   "file": "schaff/justin-martyr-second-apology.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.iii"
+     ]
+    ]
+   ],
+   "of": "Apologia secunda"
+  },
+  {
+   "id": "fathers.justin-martyr-dialogue-with-trypho",
+   "author": "Justin Martyr",
+   "title": "Dialogue with Trypho",
+   "file": "schaff/justin-martyr-dialogue-with-trypho.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.iv"
+     ]
+    ]
+   ],
+   "of": "Dialogue with Trypho"
+  },
+  {
+   "id": "fathers.justin-martyr-discourse-to-the-greeks",
+   "author": "Justin Martyr",
+   "title": "The Discourse to the Greeks",
+   "file": "schaff/justin-martyr-discourse-to-the-greeks.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.v"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.justin-martyr-hortatory-address-to-the-greeks",
+   "author": "Justin Martyr",
+   "title": "Hortatory Address to the Greeks",
+   "file": "schaff/justin-martyr-hortatory-address-to-the-greeks.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.justin-martyr-the-sole-government-of-god",
+   "author": "Justin Martyr",
+   "title": "On the Sole Government of God",
+   "file": "schaff/justin-martyr-the-sole-government-of-god.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.vii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.justin-martyr-the-resurrection-fragments",
+   "author": "Justin Martyr",
+   "title": "On the Resurrection, Fragments",
+   "file": "schaff/justin-martyr-the-resurrection-fragments.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.viii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.irenaeus-against-heresies",
+   "author": "Irenaeus, Saint, Bishop of Lyon",
+   "title": "Against Heresies",
+   "file": "schaff/irenaeus-against-heresies.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "ix"
+     ]
+    ]
+   ],
+   "of": "Libros quinque adversus haereses"
+  },
+  {
+   "id": "fathers.hermas-pastor-of-hermas",
+   "author": "Hermas",
+   "title": "The Pastor of Hermas",
+   "file": "schaff/hermas-pastor-of-hermas.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "ii"
+     ]
+    ]
+   ],
+   "of": "The Shepherd of Hermas",
+   "add": {
+    "1": 0,
+    "2": 5,
+    "3": 17
+   }
+  },
+  {
+   "id": "fathers.tatian-address-to-the-greeks",
+   "author": "Tatianus",
+   "title": "Address to the Greeks",
+   "file": "schaff/tatian-address-to-the-greeks.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "iii.ii"
+     ]
+    ]
+   ],
+   "of": "Oratio ad Graecos"
+  },
+  {
+   "id": "fathers.tatian-fragments",
+   "author": "Tatianus",
+   "title": "Fragments",
+   "file": "schaff/tatian-fragments.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "iii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.theophilus-to-autolycus",
+   "author": "Theophilus Antiochenus",
+   "title": "To Autolycus",
+   "file": "schaff/theophilus-to-autolycus.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "iv.ii"
+     ]
+    ]
+   ],
+   "of": "Ad Autolycum libri III"
+  },
+  {
+   "id": "fathers.athenagoras-plea-for-the-christians",
+   "author": "Athenagoras",
+   "title": "A Plea for the Christians",
+   "file": "schaff/athenagoras-plea-for-the-christians.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "v.ii"
+     ]
+    ]
+   ],
+   "of": "Legatio sive Supplicatio pro Christianis"
+  },
+  {
+   "id": "fathers.athenagoras-resurrection-of-the-dead",
+   "author": "Athenagoras",
+   "title": "The Resurrection of the Dead",
+   "file": "schaff/athenagoras-resurrection-of-the-dead.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "v.iii"
+     ]
+    ]
+   ],
+   "of": "De Resurrectione"
+  },
+  {
+   "id": "fathers.clement-exhortation-to-the-heathen",
+   "author": "Clement of Alexandria",
+   "title": "Exhortation to the Heathen",
+   "file": "schaff/clement-exhortation-to-the-heathen.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "vi.ii"
+     ]
+    ]
+   ],
+   "of": "Protrepticus"
+  },
+  {
+   "id": "fathers.clement-instructor",
+   "author": "Clement of Alexandria",
+   "title": "The Instructor",
+   "file": "schaff/clement-instructor.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "vi.iii"
+     ]
+    ]
+   ],
+   "of": "Paedagogus",
+   "shift": {
+    "2": [
+     [
+      11,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fathers.clement-stromata-or-miscellanies",
+   "author": "Clement of Alexandria",
+   "title": "The Stromata, or Miscellanies",
+   "file": "schaff/clement-stromata-or-miscellanies.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "vi.iv"
+     ]
+    ]
+   ],
+   "of": "Stromata"
+  },
+  {
+   "id": "fathers.clement-who-is-the-rich-man-that",
+   "author": "Clement of Alexandria",
+   "title": "Who Is the Rich Man That Shall Be Saved?",
+   "file": "schaff/clement-who-is-the-rich-man-that.xml",
+   "from": [
+    [
+     "ANF02",
+     [
+      "vi.v"
+     ]
+    ]
+   ],
+   "of": "Quis Dis Salvetur"
+  },
+  {
+   "id": "fathers.tertullian-apology",
+   "author": "Tertullian",
+   "title": "Apology",
+   "file": "schaff/tertullian-apology.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "Apologeticum"
+  },
+  {
+   "id": "fathers.tertullian-idolatry",
+   "author": "Tertullian",
+   "title": "On Idolatry",
+   "file": "schaff/tertullian-idolatry.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "De Idololatria"
+  },
+  {
+   "id": "fathers.tertullian-shows",
+   "author": "Tertullian",
+   "title": "The Shows",
+   "file": "schaff/tertullian-shows.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.v"
+     ]
+    ]
+   ],
+   "of": "De Spectaculis"
+  },
+  {
+   "id": "fathers.tertullian-chaplet",
+   "author": "Tertullian",
+   "title": "The Chaplet",
+   "file": "schaff/tertullian-chaplet.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "De Corona"
+  },
+  {
+   "id": "fathers.tertullian-to-scapula",
+   "author": "Tertullian",
+   "title": "To Scapula",
+   "file": "schaff/tertullian-to-scapula.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.vii"
+     ]
+    ]
+   ],
+   "of": "Ad Scapulam"
+  },
+  {
+   "id": "fathers.tertullian-to-the-nations",
+   "author": "Tertullian",
+   "title": "To the Nations",
+   "file": "schaff/tertullian-to-the-nations.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.viii"
+     ]
+    ]
+   ],
+   "of": "Ad Nationes Libri Duo"
+  },
+  {
+   "id": "fathers.tertullian-answer-to-the-jews",
+   "author": "Tertullian",
+   "title": "An Answer to the Jews",
+   "file": "schaff/tertullian-answer-to-the-jews.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.ix"
+     ]
+    ]
+   ],
+   "of": "Adversus Judaeos Liber"
+  },
+  {
+   "id": "fathers.tertullian-souls-testimony",
+   "author": "Tertullian",
+   "title": "The Soul’s Testimony",
+   "file": "schaff/tertullian-souls-testimony.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.x"
+     ]
+    ]
+   ],
+   "of": "De Testimionio Animae"
+  },
+  {
+   "id": "fathers.tertullian-treatise-on-the-soul",
+   "author": "Tertullian",
+   "title": "A Treatise on the Soul",
+   "file": "schaff/tertullian-treatise-on-the-soul.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "iv.xi"
+     ]
+    ]
+   ],
+   "of": "De Anima"
+  },
+  {
+   "id": "fathers.tertullian-prescription-against-heretics",
+   "author": "Tertullian",
+   "title": "The Prescription Against Heretics",
+   "file": "schaff/tertullian-prescription-against-heretics.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.iii"
+     ]
+    ]
+   ],
+   "of": "De Praescriptionibus Hereticorum"
+  },
+  {
+   "id": "fathers.tertullian-five-books-against-marcion",
+   "author": "Tertullian",
+   "title": "The Five Books Against Marcion",
+   "file": "schaff/tertullian-five-books-against-marcion.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.iv"
+     ]
+    ]
+   ],
+   "of": "Adversus Marcionem",
+   "drop": [
+    "4\\.44.*"
+   ]
+  },
+  {
+   "id": "fathers.tertullian-against-hermogenes",
+   "author": "Tertullian",
+   "title": "Against Hermogenes",
+   "file": "schaff/tertullian-against-hermogenes.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.v"
+     ]
+    ]
+   ],
+   "of": "Adversus Hermogenem"
+  },
+  {
+   "id": "fathers.tertullian-against-the-valentinians",
+   "author": "Tertullian",
+   "title": "Against the Valentinians",
+   "file": "schaff/tertullian-against-the-valentinians.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.vi"
+     ]
+    ]
+   ],
+   "of": "Adversus Valentinianos"
+  },
+  {
+   "id": "fathers.tertullian-the-flesh-of-christ",
+   "author": "Tertullian",
+   "title": "On the Flesh of Christ",
+   "file": "schaff/tertullian-the-flesh-of-christ.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.vii"
+     ]
+    ]
+   ],
+   "of": "De Carne Christi"
+  },
+  {
+   "id": "fathers.tertullian-the-resurrection-of-the-flesh",
+   "author": "Tertullian",
+   "title": "On the Resurrection of the Flesh",
+   "file": "schaff/tertullian-the-resurrection-of-the-flesh.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.viii"
+     ]
+    ]
+   ],
+   "of": "De Carnis Resurrectione"
+  },
+  {
+   "id": "fathers.tertullian-against-praxeas",
+   "author": "Tertullian",
+   "title": "Against Praxeas",
+   "file": "schaff/tertullian-against-praxeas.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.ix"
+     ]
+    ]
+   ],
+   "of": "Adversus Praxean"
+  },
+  {
+   "id": "fathers.tertullian-scorpiace",
+   "author": "Tertullian",
+   "title": "Scorpiace",
+   "file": "schaff/tertullian-scorpiace.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.x"
+     ]
+    ]
+   ],
+   "of": "Scorpiace"
+  },
+  {
+   "id": "fathers.tertullian-against-all-heresies",
+   "author": "Tertullian",
+   "title": "Against All Heresies",
+   "file": "schaff/tertullian-against-all-heresies.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "v.xi"
+     ]
+    ]
+   ],
+   "of": "Adversus Omnes Haereses"
+  },
+  {
+   "id": "fathers.tertullian-repentance",
+   "author": "Tertullian",
+   "title": "On Repentance",
+   "file": "schaff/tertullian-repentance.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.ii"
+     ]
+    ]
+   ],
+   "of": "De Paenitentia"
+  },
+  {
+   "id": "fathers.tertullian-baptism",
+   "author": "Tertullian",
+   "title": "On Baptism",
+   "file": "schaff/tertullian-baptism.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.iii"
+     ]
+    ]
+   ],
+   "of": "De Baptismo"
+  },
+  {
+   "id": "fathers.tertullian-prayer",
+   "author": "Tertullian",
+   "title": "On Prayer",
+   "file": "schaff/tertullian-prayer.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.iv"
+     ]
+    ]
+   ],
+   "of": "De Oratione"
+  },
+  {
+   "id": "fathers.tertullian-to-the-martyrs",
+   "author": "Tertullian",
+   "title": "To the Martyrs",
+   "file": "schaff/tertullian-to-the-martyrs.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.v"
+     ]
+    ]
+   ],
+   "of": "Ad Martyras"
+  },
+  {
+   "id": "fathers.martyrium-perpetuae-et-felicitatis-passion-of-the-holy-martyrs-perpetua",
+   "author": "Martyrium Perpetuae et Felicitatis",
+   "title": "The Passion of the Holy Martyrs Perpetua and Felicitas",
+   "file": "schaff/martyrium-perpetuae-et-felicitatis-passion-of-the-holy-martyrs-perpetua.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.vi"
+     ]
+    ]
+   ],
+   "of": "Passio Perpetuae et Felicitatis",
+   "count": 2
+  },
+  {
+   "id": "fathers.tertullian-patience",
+   "author": "Tertullian",
+   "title": "On Patience",
+   "file": "schaff/tertullian-patience.xml",
+   "from": [
+    [
+     "ANF03",
+     [
+      "vi.vii"
+     ]
+    ]
+   ],
+   "of": "De Patientia"
+  },
+  {
+   "id": "fathers.tertullian-the-pallium",
+   "author": "Tertullian",
+   "title": "On the Pallium",
+   "file": "schaff/tertullian-the-pallium.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.ii"
+     ]
+    ]
+   ],
+   "of": "De Pallio"
+  },
+  {
+   "id": "fathers.tertullian-the-apparel-of-women",
+   "author": "Tertullian",
+   "title": "On the Apparel of Women",
+   "file": "schaff/tertullian-the-apparel-of-women.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.iii"
+     ]
+    ]
+   ],
+   "of": "De Cultu Feminarum"
+  },
+  {
+   "id": "fathers.tertullian-the-veiling-of-virgins",
+   "author": "Tertullian",
+   "title": "On the Veiling of Virgins",
+   "file": "schaff/tertullian-the-veiling-of-virgins.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "De Virginibus Velandis"
+  },
+  {
+   "id": "fathers.tertullian-to-his-wife",
+   "author": "Tertullian",
+   "title": "To His Wife",
+   "file": "schaff/tertullian-to-his-wife.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.v"
+     ]
+    ]
+   ],
+   "of": "ad Uxorem"
+  },
+  {
+   "id": "fathers.tertullian-exhortation-to-chastity",
+   "author": "Tertullian",
+   "title": "On Exhortation to Chastity",
+   "file": "schaff/tertullian-exhortation-to-chastity.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.vi"
+     ]
+    ]
+   ],
+   "of": "De Exhortatione Castitatis Liber"
+  },
+  {
+   "id": "fathers.tertullian-monogamy",
+   "author": "Tertullian",
+   "title": "On Monogamy",
+   "file": "schaff/tertullian-monogamy.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.vii"
+     ]
+    ]
+   ],
+   "of": "De Monogamia"
+  },
+  {
+   "id": "fathers.tertullian-modesty",
+   "author": "Tertullian",
+   "title": "On Modesty",
+   "file": "schaff/tertullian-modesty.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.viii"
+     ]
+    ]
+   ],
+   "of": "De Pudicitia"
+  },
+  {
+   "id": "fathers.tertullian-fasting",
+   "author": "Tertullian",
+   "title": "On Fasting",
+   "file": "schaff/tertullian-fasting.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.ix"
+     ]
+    ]
+   ],
+   "of": "De ieiunio adversus psychicos"
+  },
+  {
+   "id": "fathers.tertullian-flight-in-persecution",
+   "author": "Tertullian",
+   "title": "On Flight in Persecution",
+   "file": "schaff/tertullian-flight-in-persecution.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.x"
+     ]
+    ]
+   ],
+   "of": "De Fuga in Persecutione",
+   "as": [
+    [
+     "^1\\.(.+)$",
+     "\\1"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.minucius-felix-octavius",
+   "author": "Minucius Felix",
+   "title": "The Octavius",
+   "file": "schaff/minucius-felix-octavius.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "Octavius"
+  },
+  {
+   "id": "fathers.commodianus-instructions",
+   "author": "Commodianus",
+   "title": "The Instructions",
+   "file": "schaff/commodianus-instructions.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "v.ii"
+     ]
+    ]
+   ],
+   "of": "Instructiones",
+   "places": {
+    "1": "1.1",
+    "2": "1.2",
+    "3": "1.3",
+    "4": "1.4",
+    "5": "1.5",
+    "6": "1.6",
+    "7": "1.7",
+    "8": "1.8",
+    "9": "1.9",
+    "10": "1.10",
+    "11": "1.11",
+    "12": "1.12",
+    "13": "1.13",
+    "14": "1.14",
+    "15": "1.15",
+    "16": "1.16",
+    "17": "1.17",
+    "18": "1.18",
+    "19": "1.19",
+    "20": "1.20",
+    "21": "1.21",
+    "22": "1.22",
+    "23": "1.23",
+    "24": "1.24",
+    "25": "1.25",
+    "26": "1.26",
+    "27": "1.27",
+    "28": "1.28",
+    "29": "1.29",
+    "30": "1.30",
+    "31": "1.31",
+    "32": "1.32",
+    "33": "1.33",
+    "34": "1.34",
+    "35": "1.35",
+    "36": "1.36",
+    "37": "1.37",
+    "38": "1.38",
+    "39": "1.39",
+    "40": "1.40",
+    "41": "1.41",
+    "42": "2.1",
+    "43": "2.2",
+    "44": "2.3",
+    "45": "2.4",
+    "46": "2.5",
+    "47": "2.6",
+    "48": "2.7",
+    "49": "2.8",
+    "50": "2.9",
+    "51": "2.10",
+    "52": "2.11",
+    "53": "2.12",
+    "54": "2.13",
+    "55": "2.14",
+    "56": "2.15",
+    "57": "2.16",
+    "58": "2.17",
+    "59": "2.18",
+    "60": "2.19",
+    "61": "2.20",
+    "62": "2.21",
+    "63": "2.22",
+    "64": "2.23",
+    "65": "2.24",
+    "66": "2.25",
+    "67": "2.26",
+    "68": "2.27",
+    "69": "2.28",
+    "70": "2.29",
+    "71": "2.30",
+    "72": "2.31",
+    "73": "2.32",
+    "74": "2.33",
+    "75": "2.34",
+    "76": "2.35",
+    "77": "2.36",
+    "78": "2.37",
+    "79": "2.38",
+    "80": "2.39"
+   }
+  },
+  {
+   "id": "fathers.origen-first-principles",
+   "author": "Origen",
+   "title": "On First Principles",
+   "file": "schaff/origen-first-principles.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.v"
+     ]
+    ]
+   ],
+   "of": "De principiis"
+  },
+  {
+   "id": "fathers.julius-africanus-letter-to-origen-about-the-history",
+   "author": "Julius Africanus",
+   "title": "A Letter to Origen About the History of Susanna",
+   "file": "schaff/julius-africanus-letter-to-origen-about-the-history.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.rufinus-prologue-to-origens-first-principles",
+   "author": "Rufinus of Aquileia",
+   "title": "Prologue to Origen’s First Principles",
+   "file": "schaff/rufinus-prologue-to-origens-first-principles.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.origen-letter-to-africanus",
+   "author": "Origen",
+   "title": "A Letter to Africanus",
+   "file": "schaff/origen-letter-to-africanus.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.vii"
+     ]
+    ]
+   ],
+   "of": "Epistula ad Africanum"
+  },
+  {
+   "id": "fathers.origen-letter-to-gregory",
+   "author": "Origen",
+   "title": "A Letter to Gregory",
+   "file": "schaff/origen-letter-to-gregory.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.viii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.origen-letter-to-gregory-menzies",
+   "author": "Origen",
+   "title": "Letter to Gregory (Menzies)",
+   "file": "schaff/origen-letter-to-gregory-menzies.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xv.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.origen-against-celsus",
+   "author": "Origen",
+   "title": "Against Celsus",
+   "file": "schaff/origen-against-celsus.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "vi.ix"
+     ]
+    ]
+   ],
+   "of": "Contra Celsum"
+  },
+  {
+   "id": "fathers.hippolytus-refutation-of-all-heresies",
+   "author": "Hippolytus",
+   "title": "The Refutation of All Heresies",
+   "file": "schaff/hippolytus-refutation-of-all-heresies.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iii.iii"
+     ]
+    ]
+   ],
+   "of": "Refutatio Omnium Haeresium",
+   "shift": {
+    "1": [
+     [
+      5,
+      1
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "5": [
+     [
+      1,
+      5
+     ]
+    ],
+    "6": [
+     [
+      1,
+      5
+     ]
+    ],
+    "7": [
+     [
+      1,
+      12
+     ]
+    ],
+    "8": [
+     [
+      1,
+      7
+     ]
+    ],
+    "9": [
+     [
+      1,
+      5
+     ]
+    ],
+    "10": [
+     [
+      1,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fathers.hippolytus-extant-works-and-fragments",
+   "author": "Hippolytus",
+   "title": "Extant Works and Fragments",
+   "file": "schaff/hippolytus-extant-works-and-fragments.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.hippolytus-dubious-and-spurious-pieces",
+   "author": "Hippolytus",
+   "title": "Dubious and Spurious Pieces",
+   "file": "schaff/hippolytus-dubious-and-spurious-pieces.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iii.v"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.pontius-the-deacon-life-and-passion-of-cyprian",
+   "author": "Pontius the Deacon",
+   "title": "The Life and Passion of Cyprian",
+   "file": "schaff/pontius-the-deacon-life-and-passion-of-cyprian.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.cyprian-epistles",
+   "author": "Cyprian",
+   "title": "The Epistles",
+   "file": "schaff/cyprian-epistles.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.iv"
+     ]
+    ]
+   ],
+   "of": "Epistulae",
+   "number": "(?:Ep|Epistle)\\.? ([ivxlcIVXLC]+)\\b(?!\\. Ox)"
+  },
+  {
+   "id": "fathers.cyprian-the-unity-of-the-church",
+   "author": "Cyprian",
+   "title": "On the Unity of the Church",
+   "file": "schaff/cyprian-the-unity-of-the-church.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.i"
+     ]
+    ]
+   ],
+   "of": "De unitate ecclesiae"
+  },
+  {
+   "id": "fathers.cyprian-the-dress-of-virgins",
+   "author": "Cyprian",
+   "title": "On the Dress of Virgins",
+   "file": "schaff/cyprian-the-dress-of-virgins.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.ii"
+     ]
+    ]
+   ],
+   "of": "De habitu virginum"
+  },
+  {
+   "id": "fathers.cyprian-the-lapsed",
+   "author": "Cyprian",
+   "title": "On the Lapsed",
+   "file": "schaff/cyprian-the-lapsed.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.iii"
+     ]
+    ]
+   ],
+   "of": "De Lapsis"
+  },
+  {
+   "id": "fathers.cyprian-the-lords-prayer",
+   "author": "Cyprian",
+   "title": "On the Lord’s Prayer",
+   "file": "schaff/cyprian-the-lords-prayer.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.iv"
+     ]
+    ]
+   ],
+   "of": "De oratione dominica"
+  },
+  {
+   "id": "fathers.cyprian-address-to-demetrianus",
+   "author": "Cyprian",
+   "title": "An Address to Demetrianus",
+   "file": "schaff/cyprian-address-to-demetrianus.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.v"
+     ]
+    ]
+   ],
+   "of": "Ad Demetrianum"
+  },
+  {
+   "id": "fathers.cyprian-the-vanity-of-idols",
+   "author": "Cyprian",
+   "title": "On the Vanity of Idols",
+   "file": "schaff/cyprian-the-vanity-of-idols.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.vi"
+     ]
+    ]
+   ],
+   "of": "De idolorum vanitate"
+  },
+  {
+   "id": "fathers.cyprian-the-mortality",
+   "author": "Cyprian",
+   "title": "On the Mortality",
+   "file": "schaff/cyprian-the-mortality.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.vii"
+     ]
+    ]
+   ],
+   "of": "De mortalitate"
+  },
+  {
+   "id": "fathers.cyprian-works-and-alms",
+   "author": "Cyprian",
+   "title": "On Works and Alms",
+   "file": "schaff/cyprian-works-and-alms.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.viii"
+     ]
+    ]
+   ],
+   "of": "De Opere et Eleemosynis"
+  },
+  {
+   "id": "fathers.cyprian-the-advantage-of-patience",
+   "author": "Cyprian",
+   "title": "On the Advantage of Patience",
+   "file": "schaff/cyprian-the-advantage-of-patience.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.ix"
+     ]
+    ]
+   ],
+   "of": "De Bono Patientiae"
+  },
+  {
+   "id": "fathers.cyprian-jealousy-and-envy",
+   "author": "Cyprian",
+   "title": "On Jealousy and Envy",
+   "file": "schaff/cyprian-jealousy-and-envy.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.x"
+     ]
+    ]
+   ],
+   "of": "De Zelo et Livore"
+  },
+  {
+   "id": "fathers.cyprian-exhortation-to-martyrdom-addressed-to-fortunatus",
+   "author": "Cyprian",
+   "title": "Exhortation to Martyrdom, Addressed to Fortunatus",
+   "file": "schaff/cyprian-exhortation-to-martyrdom-addressed-to-fortunatus.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.xi"
+     ]
+    ]
+   ],
+   "of": "De exhortatione martyrii ad Fortunatum"
+  },
+  {
+   "id": "fathers.cyprian-testimonies-against-the-jews",
+   "author": "Cyprian",
+   "title": "Testimonies Against the Jews",
+   "file": "schaff/cyprian-testimonies-against-the-jews.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.v.xii"
+     ]
+    ]
+   ],
+   "of": "Testimonia adversus Iudaeos",
+   "as": [
+    [
+     "^([13])\\.a\\d+(\\..*)?$",
+     "\\1.toc\\2"
+    ],
+    [
+     "^2\\.1(\\..*)?$",
+     "2.toc\\1"
+    ]
+   ],
+   "shift": {
+    "2": [
+     [
+      2,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fathers.cyprian-seventh-council-of-carthage-concerning-the",
+   "author": "Cyprian",
+   "title": "The Seventh Council of Carthage, Concerning the Baptism of Heretics",
+   "file": "schaff/cyprian-seventh-council-of-carthage-concerning-the.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.vi"
+     ]
+    ]
+   ],
+   "of": "Sententiae Episcoporum"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-the-public-shows",
+   "author": "Pseudo-Cyprian",
+   "title": "On the Public Shows",
+   "file": "schaff/pseudo-cyprian-the-public-shows.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.vii.ii"
+     ]
+    ]
+   ],
+   "of": "De Spectaculis"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-the-glory-of-martyrdom",
+   "author": "Pseudo-Cyprian",
+   "title": "On the Glory of Martyrdom",
+   "file": "schaff/pseudo-cyprian-the-glory-of-martyrdom.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.vii.iii"
+     ]
+    ]
+   ],
+   "of": "De Laude Martyrii"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-discipline-and-advantage-of-chastity",
+   "author": "Pseudo-Cyprian",
+   "title": "Of the Discipline and Advantage of Chastity",
+   "file": "schaff/pseudo-cyprian-discipline-and-advantage-of-chastity.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.vii.iv"
+     ]
+    ]
+   ],
+   "of": "De Disciplina et bono pudicitiae"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-exhortation-to-repentance",
+   "author": "Pseudo-Cyprian",
+   "title": "Exhortation to Repentance",
+   "file": "schaff/pseudo-cyprian-exhortation-to-repentance.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "iv.vii.v"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.caius-fragments",
+   "author": "Caius",
+   "title": "Fragments",
+   "file": "schaff/caius-fragments.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "v.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.novatian-the-trinity",
+   "author": "Novatian",
+   "title": "Concerning the Trinity",
+   "file": "schaff/novatian-the-trinity.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "vi.iii"
+     ]
+    ]
+   ],
+   "of": "De Trinitate",
+   "drop": [
+    "pr"
+   ]
+  },
+  {
+   "id": "fathers.novatian-the-jewish-meats",
+   "author": "Novatian",
+   "title": "On the Jewish Meats",
+   "file": "schaff/novatian-the-jewish-meats.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "vi.iv"
+     ]
+    ]
+   ],
+   "of": "De cibis Iudaicis"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-treatise-against-the-heretic-novatian",
+   "author": "Pseudo-Cyprian",
+   "title": "A Treatise Against the Heretic Novatian",
+   "file": "schaff/pseudo-cyprian-treatise-against-the-heretic-novatian.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "vii.iii.ii"
+     ]
+    ]
+   ],
+   "of": "Ad Novatianum"
+  },
+  {
+   "id": "fathers.pseudo-cyprian-treatise-on-re-baptism",
+   "author": "Pseudo-Cyprian",
+   "title": "A Treatise on Re-Baptism",
+   "file": "schaff/pseudo-cyprian-treatise-on-re-baptism.xml",
+   "from": [
+    [
+     "ANF05",
+     [
+      "vii.iv.ii"
+     ]
+    ]
+   ],
+   "of": "De Rebaptismate"
+  },
+  {
+   "id": "fathers.gregory-thaumaturgus-works-acknowledged-and-dubious",
+   "author": "Gregory Thaumaturgus",
+   "title": "Works, Acknowledged and Dubious",
+   "file": "schaff/gregory-thaumaturgus-works-acknowledged-and-dubious.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "iii.iii",
+      "iii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.dionysius-of-alexandria-extant-and-exegetical-fragments",
+   "author": "Dionysius of Alexandria",
+   "title": "Extant and Exegetical Fragments",
+   "file": "schaff/dionysius-of-alexandria-extant-and-exegetical-fragments.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "iv.iii",
+      "iv.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.julius-africanus-extant-writings",
+   "author": "Julius Africanus",
+   "title": "Extant Writings",
+   "file": "schaff/julius-africanus-extant-writings.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "drop": [
+    "4\\.pr"
+   ]
+  },
+  {
+   "id": "fathers.archelaus-acts-of-the-disputation-with-the",
+   "author": "Archelaus of Carchar",
+   "title": "The Acts of the Disputation with the Heresiarch Manes",
+   "file": "schaff/archelaus-acts-of-the-disputation-with-the.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "vii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.archelaus-fragment-of-the-disputation-from-cyril",
+   "author": "Archelaus of Carchar",
+   "title": "A Fragment of the Disputation, from Cyril of Jerusalem",
+   "file": "schaff/archelaus-fragment-of-the-disputation-from-cyril.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "vii.iv"
+     ]
+    ]
+   ],
+   "as": [
+    [
+     "^(\\d+)\\.\\d+$",
+     "\\1"
+    ]
+   ]
+  },
+  {
+   "id": "fathers.alexander-of-lycopolis-manichaeans",
+   "author": "Alexander of Lycopolis",
+   "title": "Of the Manichæans",
+   "file": "schaff/alexander-of-lycopolis-manichaeans.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "viii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.peter-of-alexandria-genuine-acts-of-peter",
+   "author": "Peter of Alexandria",
+   "title": "The Genuine Acts of Peter",
+   "file": "schaff/peter-of-alexandria-genuine-acts-of-peter.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "ix.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.peter-of-alexandria-canonical-epistle",
+   "author": "Peter of Alexandria",
+   "title": "The Canonical Epistle",
+   "file": "schaff/peter-of-alexandria-canonical-epistle.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "ix.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.peter-of-alexandria-fragments",
+   "author": "Peter of Alexandria",
+   "title": "Fragments",
+   "file": "schaff/peter-of-alexandria-fragments.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "ix.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.alexander-of-alexandria-epistles-on-the-arian-heresy-and",
+   "author": "Alexander of Alexandria",
+   "title": "Epistles on the Arian Heresy and the Deposition of Arius",
+   "file": "schaff/alexander-of-alexandria-epistles-on-the-arian-heresy-and.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "x.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.methodius-banquet-of-the-ten-virgins",
+   "author": "Methodius",
+   "title": "The Banquet of the Ten Virgins",
+   "file": "schaff/methodius-banquet-of-the-ten-virgins.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.iii"
+     ]
+    ]
+   ],
+   "of": "Symposium Sive Convivium Decem Virginum"
+  },
+  {
+   "id": "fathers.methodius-free-will",
+   "author": "Methodius",
+   "title": "Concerning Free-Will",
+   "file": "schaff/methodius-free-will.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.iv"
+     ]
+    ]
+   ],
+   "of": "De Libero Arbitrio"
+  },
+  {
+   "id": "fathers.methodius-from-the-discourse-on-the-resurrection",
+   "author": "Methodius",
+   "title": "From the Discourse on the Resurrection",
+   "file": "schaff/methodius-from-the-discourse-on-the-resurrection.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.v"
+     ]
+    ]
+   ],
+   "of": "De Resurrectione"
+  },
+  {
+   "id": "fathers.methodius-fragments",
+   "author": "Methodius",
+   "title": "Fragments",
+   "file": "schaff/methodius-fragments.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.methodius-homily-on-the-cross-and-passion",
+   "author": "Methodius",
+   "title": "Homily on the Cross and Passion of Christ, Three Fragments",
+   "file": "schaff/methodius-homily-on-the-cross-and-passion.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.x"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.methodius-some-other-fragments",
+   "author": "Methodius",
+   "title": "Some Other Fragments",
+   "file": "schaff/methodius-some-other-fragments.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.xi",
+      "xi.xii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.methodius-oration-concerning-simeon-and-anna",
+   "author": "Methodius",
+   "title": "Oration Concerning Simeon and Anna",
+   "file": "schaff/methodius-oration-concerning-simeon-and-anna.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.viii"
+     ]
+    ]
+   ],
+   "of": "Sermo De Simeone Et Anna [Sp.]"
+  },
+  {
+   "id": "fathers.methodius-oration-on-the-palms",
+   "author": "Methodius",
+   "title": "Oration on the Palms",
+   "file": "schaff/methodius-oration-on-the-palms.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xi.ix"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.arnobius-against-the-heathen",
+   "author": "Arnobius",
+   "title": "Against the Heathen",
+   "file": "schaff/arnobius-against-the-heathen.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "xii.iii"
+     ]
+    ]
+   ],
+   "of": "Adversus Nationes"
+  },
+  {
+   "id": "fathers.lactantius-divine-institutes",
+   "author": "Lactantius",
+   "title": "The Divine Institutes",
+   "file": "schaff/lactantius-divine-institutes.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.ii.i",
+      "iii.ii.ii",
+      "iii.ii.iii",
+      "iii.ii.iv",
+      "iii.ii.v",
+      "iii.ii.vi",
+      "iii.ii.vii"
+     ]
+    ]
+   ],
+   "of": "Divinarum Institutionum"
+  },
+  {
+   "id": "fathers.lactantius-epitome-of-the-divine-institutes",
+   "author": "Lactantius",
+   "title": "The Epitome of the Divine Institutes",
+   "file": "schaff/lactantius-epitome-of-the-divine-institutes.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.ii.viii"
+     ]
+    ]
+   ],
+   "of": "Epitome Divinarum Institutionum"
+  },
+  {
+   "id": "fathers.lactantius-treatise-on-the-anger-of-god",
+   "author": "Lactantius",
+   "title": "A Treatise on the Anger of God",
+   "file": "schaff/lactantius-treatise-on-the-anger-of-god.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.iii"
+     ]
+    ]
+   ],
+   "of": "De Ira Dei"
+  },
+  {
+   "id": "fathers.lactantius-the-workmanship-of-god",
+   "author": "Lactantius",
+   "title": "On the Workmanship of God",
+   "file": "schaff/lactantius-the-workmanship-of-god.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.iv"
+     ]
+    ]
+   ],
+   "of": "De Opificio Dei"
+  },
+  {
+   "id": "fathers.lactantius-manner-in-which-the-persecutors-died",
+   "author": "Lactantius",
+   "title": "Of the Manner in Which the Persecutors Died",
+   "file": "schaff/lactantius-manner-in-which-the-persecutors-died.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.v"
+     ]
+    ]
+   ],
+   "of": "De Mortibus Persecutorum"
+  },
+  {
+   "id": "fathers.lactantius-phoenix",
+   "author": "Lactantius",
+   "title": "The Phœnix",
+   "file": "schaff/lactantius-phoenix.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.vi.i"
+     ]
+    ]
+   ],
+   "of": "De ave phoenice"
+  },
+  {
+   "id": "fathers.lactantius-poem-on-the-passion-of-the",
+   "author": "Lactantius",
+   "title": "A Poem on the Passion of the Lord",
+   "file": "schaff/lactantius-poem-on-the-passion-of-the.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.vi.ii"
+     ]
+    ]
+   ],
+   "of": "Carmen de Passione Domini"
+  },
+  {
+   "id": "fathers.lactantius-fragments",
+   "author": "Lactantius",
+   "title": "Fragments",
+   "file": "schaff/lactantius-fragments.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iii.vi"
+     ]
+    ]
+   ],
+   "of": "Fragmenta",
+   "drop": [
+    "[12](\\..*)?"
+   ],
+   "as": [
+    [
+     "^pr\\.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "fathers.victorinus-the-creation-of-the-world",
+   "author": "Victorinus of Pettau",
+   "title": "On the Creation of the World",
+   "file": "schaff/victorinus-the-creation-of-the-world.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "vi.i"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.victorinus-commentary-on-the-apocalypse",
+   "author": "Victorinus of Pettau",
+   "title": "Commentary on the Apocalypse",
+   "file": "schaff/victorinus-commentary-on-the-apocalypse.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "vi.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.didache-teaching-of-the-twelve-apostles",
+   "author": "Didache",
+   "title": "The Teaching of the Twelve Apostles",
+   "file": "schaff/didache-teaching-of-the-twelve-apostles.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "viii.iii"
+     ]
+    ]
+   ],
+   "of": "Didache"
+  },
+  {
+   "id": "fathers.constitutiones-apostolorum-constitutions-of-the-holy-apostles",
+   "author": "Constitutiones Apostolorum",
+   "title": "Constitutions of the Holy Apostles",
+   "file": "schaff/constitutiones-apostolorum-constitutions-of-the-holy-apostles.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "ix"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.clement-second-epistle-of-clement-an-ancient",
+   "author": "Clement of Rome",
+   "title": "The Second Epistle of Clement, an Ancient Homily",
+   "file": "schaff/clement-second-epistle-of-clement-an-ancient.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "x.iii"
+     ]
+    ]
+   ],
+   "of": "The Second Epistle of Clement to the Corinthians"
+  },
+  {
+   "id": "fathers.liturgies-divine-liturgy-of-james",
+   "author": "Liturgies",
+   "title": "The Divine Liturgy of James",
+   "file": "schaff/liturgies-divine-liturgy-of-james.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "xii.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.liturgies-divine-liturgy-of-mark",
+   "author": "Liturgies",
+   "title": "The Divine Liturgy of Mark",
+   "file": "schaff/liturgies-divine-liturgy-of-mark.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "xii.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.liturgies-liturgy-of-the-blessed-apostles",
+   "author": "Liturgies",
+   "title": "The Liturgy of the Blessed Apostles",
+   "file": "schaff/liturgies-liturgy-of-the-blessed-apostles.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "xii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.testamenta-xii-patriarcharum-testaments-of-the-twelve-patriarchs",
+   "author": "Testamenta XII Patriarcharum",
+   "title": "The Testaments of the Twelve Patriarchs",
+   "file": "schaff/testamenta-xii-patriarcharum-testaments-of-the-twelve-patriarchs.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.clement-excerpts-of-theodotus-or-selections-from",
+   "author": "Clement of Alexandria",
+   "title": "Excerpts of Theodotus, or Selections from the Prophetic Scriptures",
+   "file": "schaff/clement-excerpts-of-theodotus-or-selections-from.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "iv.iii"
+     ]
+    ]
+   ],
+   "of": "Eclogae propheticae"
+  },
+  {
+   "id": "fathers.clement-two-epistles-concerning-virginity",
+   "author": "Clement of Rome",
+   "title": "Two Epistles Concerning Virginity",
+   "file": "schaff/clement-two-epistles-concerning-virginity.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "v"
+     ]
+    ]
+   ],
+   "of": "Epistulae de virginitate [Sp.]"
+  },
+  {
+   "id": "fathers.clement-recognitions-of-clement",
+   "author": "Clement of Rome",
+   "title": "The Recognitions of Clement",
+   "file": "schaff/clement-recognitions-of-clement.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vi.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.clement-clementine-homilies",
+   "author": "Clement of Rome",
+   "title": "The Clementine Homilies",
+   "file": "schaff/clement-clementine-homilies.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vi.iv"
+     ]
+    ]
+   ],
+   "of": "Homiliae [Sp.]"
+  },
+  {
+   "id": "fathers.apocrypha-protevangelium-of-james",
+   "author": "New Testament Apocrypha",
+   "title": "The Protevangelium of James",
+   "file": "schaff/apocrypha-protevangelium-of-james.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-gospel-of-pseudo-matthew",
+   "author": "New Testament Apocrypha",
+   "title": "The Gospel of Pseudo-Matthew",
+   "file": "schaff/apocrypha-gospel-of-pseudo-matthew.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.v"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-gospel-of-the-nativity-of-mary",
+   "author": "New Testament Apocrypha",
+   "title": "The Gospel of the Nativity of Mary",
+   "file": "schaff/apocrypha-gospel-of-the-nativity-of-mary.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-history-of-joseph-the-carpenter",
+   "author": "New Testament Apocrypha",
+   "title": "The History of Joseph the Carpenter",
+   "file": "schaff/apocrypha-history-of-joseph-the-carpenter.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.vii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-infancy-gospel-of-thomas-two-greek",
+   "author": "New Testament Apocrypha",
+   "title": "The Infancy Gospel of Thomas, Two Greek Forms and the Latin",
+   "file": "schaff/apocrypha-infancy-gospel-of-thomas-two-greek.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.viii",
+      "vii.ix",
+      "vii.x"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-arabic-gospel-of-the-infancy",
+   "author": "New Testament Apocrypha",
+   "title": "The Arabic Gospel of the Infancy",
+   "file": "schaff/apocrypha-arabic-gospel-of-the-infancy.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-gospel-of-nicodemus-or-acts-of",
+   "author": "New Testament Apocrypha",
+   "title": "The Gospel of Nicodemus, or Acts of Pilate, in Six Versions",
+   "file": "schaff/apocrypha-gospel-of-nicodemus-or-acts-of.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xii",
+      "vii.xiii",
+      "vii.xiv",
+      "vii.xv",
+      "vii.xvi",
+      "vii.xvii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-letters-and-reports-of-pilate-and",
+   "author": "New Testament Apocrypha",
+   "title": "Letters and Reports of Pilate, and His Death",
+   "file": "schaff/apocrypha-letters-and-reports-of-pilate-and.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xviii",
+      "vii.xix",
+      "vii.xx",
+      "vii.xxi",
+      "vii.xxii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-narrative-of-joseph-of-arimathaea",
+   "author": "New Testament Apocrypha",
+   "title": "The Narrative of Joseph of Arimathæa",
+   "file": "schaff/apocrypha-narrative-of-joseph-of-arimathaea.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxiii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-avenging-of-the-saviour",
+   "author": "New Testament Apocrypha",
+   "title": "The Avenging of the Saviour",
+   "file": "schaff/apocrypha-avenging-of-the-saviour.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxiv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-the-holy-apostles-peter",
+   "author": "New Testament Apocrypha",
+   "title": "Acts of the Holy Apostles Peter and Paul",
+   "file": "schaff/apocrypha-acts-of-the-holy-apostles-peter.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-pauli-acts-of-paul-and-thecla",
+   "author": "Acta Pauli",
+   "title": "Acts of Paul and Thecla",
+   "file": "schaff/acta-pauli-acts-of-paul-and-thecla.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxvi"
+     ]
+    ]
+   ],
+   "of": "Acta Pauli et Theclae"
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-barnabas",
+   "author": "New Testament Apocrypha",
+   "title": "The Acts of Barnabas",
+   "file": "schaff/apocrypha-acts-of-barnabas.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxvii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-philippi-acts-of-philip",
+   "author": "Acta Philippi",
+   "title": "The Acts of Philip",
+   "file": "schaff/acta-philippi-acts-of-philip.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxviii"
+     ]
+    ]
+   ],
+   "of": "Acta Philippi"
+  },
+  {
+   "id": "fathers.apocrypha-acts-and-martyrdom-of-andrew",
+   "author": "New Testament Apocrypha",
+   "title": "Acts and Martyrdom of Andrew",
+   "file": "schaff/apocrypha-acts-and-martyrdom-of-andrew.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxix"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-andrew-and-matthias",
+   "author": "New Testament Apocrypha",
+   "title": "Acts of Andrew and Matthias",
+   "file": "schaff/apocrypha-acts-of-andrew-and-matthias.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxx"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-peter-and-andrew",
+   "author": "New Testament Apocrypha",
+   "title": "Acts of Peter and Andrew",
+   "file": "schaff/apocrypha-acts-of-peter-and-andrew.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-and-martyrdom-of-matthew",
+   "author": "New Testament Apocrypha",
+   "title": "Acts and Martyrdom of Matthew",
+   "file": "schaff/apocrypha-acts-and-martyrdom-of-matthew.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-thomae-acts-of-thomas",
+   "author": "Acta Thomae",
+   "title": "Acts of Thomas",
+   "file": "schaff/acta-thomae-acts-of-thomas.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxiii"
+     ]
+    ]
+   ],
+   "of": "Acta Thomae"
+  },
+  {
+   "id": "fathers.apocrypha-consummation-of-thomas",
+   "author": "New Testament Apocrypha",
+   "title": "Consummation of Thomas",
+   "file": "schaff/apocrypha-consummation-of-thomas.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxiv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-martyrdom-of-bartholomew",
+   "author": "New Testament Apocrypha",
+   "title": "Martyrdom of Bartholomew",
+   "file": "schaff/apocrypha-martyrdom-of-bartholomew.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-thaddaeus",
+   "author": "New Testament Apocrypha",
+   "title": "Acts of Thaddæus",
+   "file": "schaff/apocrypha-acts-of-thaddaeus.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxvi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-joannis-acts-of-john",
+   "author": "Acta Joannis",
+   "title": "Acts of John",
+   "file": "schaff/acta-joannis-acts-of-john.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxvii"
+     ]
+    ]
+   ],
+   "of": "Acta Joannis"
+  },
+  {
+   "id": "fathers.apocrypha-revelation-of-moses",
+   "author": "New Testament Apocrypha",
+   "title": "Revelation of Moses",
+   "file": "schaff/apocrypha-revelation-of-moses.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxviii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-revelation-of-esdras",
+   "author": "New Testament Apocrypha",
+   "title": "Revelation of Esdras",
+   "file": "schaff/apocrypha-revelation-of-esdras.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xxxix"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-revelation-of-paul",
+   "author": "New Testament Apocrypha",
+   "title": "Revelation of Paul",
+   "file": "schaff/apocrypha-revelation-of-paul.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xl"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-revelation-of-john",
+   "author": "New Testament Apocrypha",
+   "title": "Revelation of John",
+   "file": "schaff/apocrypha-revelation-of-john.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xli"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-falling-asleep-and-passing-of-mary",
+   "author": "New Testament Apocrypha",
+   "title": "The Falling Asleep and Passing of Mary",
+   "file": "schaff/apocrypha-falling-asleep-and-passing-of-mary.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "vii.xlii",
+      "vii.xliii",
+      "vii.xliv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.pseudo-isidore-decretals-epistles-ascribed-to-early-popes",
+   "author": "Pseudo-Isidore",
+   "title": "The Decretals: Epistles Ascribed to Early Popes",
+   "file": "schaff/pseudo-isidore-decretals-epistles-ascribed-to-early-popes.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "viii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.syriac-documents-memoirs-of-edessa-and-other-ancient",
+   "author": "Syriac Documents",
+   "title": "Memoirs of Edessa and Other Ancient Syriac Documents",
+   "file": "schaff/syriac-documents-memoirs-of-edessa-and-other-ancient.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "ix.iii",
+      "ix.iv",
+      "ix.v",
+      "ix.vi",
+      "ix.vii",
+      "ix.viii",
+      "ix.ix",
+      "ix.xi",
+      "ix.xii",
+      "ix.xiii",
+      "ix.xiv",
+      "ix.xvi",
+      "ix.xvii",
+      "ix.xviii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.second-century-fragments-remains-of-the-second-and-third",
+   "author": "Second-Century Fragments",
+   "title": "Remains of the Second and Third Centuries",
+   "file": "schaff/second-century-fragments-remains-of-the-second-and-third.xml",
+   "from": [
+    [
+     "ANF08",
+     [
+      "x"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-gospel-of-peter",
+   "author": "New Testament Apocrypha",
+   "title": "The Gospel of Peter",
+   "file": "schaff/apocrypha-gospel-of-peter.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "iii.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.tatian-diatessaron",
+   "author": "Tatianus",
+   "title": "The Diatessaron",
+   "file": "schaff/tatian-diatessaron.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "iv.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-apocalypse-of-peter",
+   "author": "New Testament Apocrypha",
+   "title": "The Apocalypse of Peter",
+   "file": "schaff/apocrypha-apocalypse-of-peter.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "v.ii",
+      "v.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-vision-of-paul",
+   "author": "New Testament Apocrypha",
+   "title": "The Vision of Paul",
+   "file": "schaff/apocrypha-vision-of-paul.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "vi.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-apocalypse-of-the-virgin",
+   "author": "New Testament Apocrypha",
+   "title": "The Apocalypse of the Virgin",
+   "file": "schaff/apocrypha-apocalypse-of-the-virgin.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "vii.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocalypsis-sedrach-apocalypse-of-sedrach",
+   "author": "Apocalypsis Sedrach",
+   "title": "The Apocalypse of Sedrach",
+   "file": "schaff/apocalypsis-sedrach-apocalypse-of-sedrach.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "viii.ii"
+     ]
+    ]
+   ],
+   "of": "Apocalypsis Sedrach"
+  },
+  {
+   "id": "fathers.testamentum-abrahae-testament-of-abraham",
+   "author": "Testamentum Abrahae",
+   "title": "The Testament of Abraham",
+   "file": "schaff/testamentum-abrahae-testament-of-abraham.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "ix.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-acts-of-xanthippe-and-polyxena",
+   "author": "New Testament Apocrypha",
+   "title": "The Acts of Xanthippe and Polyxena",
+   "file": "schaff/apocrypha-acts-of-xanthippe-and-polyxena.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "x.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.apocrypha-narrative-of-zosimus",
+   "author": "New Testament Apocrypha",
+   "title": "The Narrative of Zosimus",
+   "file": "schaff/apocrypha-narrative-of-zosimus.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xi.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.clement-first-epistle-to-the-corinthians-keith",
+   "author": "Clement of Rome",
+   "title": "First Epistle to the Corinthians (Keith)",
+   "file": "schaff/clement-first-epistle-to-the-corinthians-keith.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xii.iv"
+     ]
+    ]
+   ],
+   "of": "The First Epistle of Clement to the Corinthians"
+  },
+  {
+   "id": "fathers.clement-second-epistle-to-the-corinthians-keith",
+   "author": "Clement of Rome",
+   "title": "Second Epistle to the Corinthians (Keith)",
+   "file": "schaff/clement-second-epistle-to-the-corinthians-keith.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xii.vi"
+     ]
+    ]
+   ],
+   "of": "The Second Epistle of Clement to the Corinthians"
+  },
+  {
+   "id": "fathers.aristides-apology",
+   "author": "Aristides of Athens",
+   "title": "The Apology",
+   "file": "schaff/aristides-apology.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xiii.iii",
+      "xiii.iv"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-scillitanorum-martyrum-passion-of-the-scillitan-martyrs",
+   "author": "Acta Scillitanorum Martyrum",
+   "title": "The Passion of the Scillitan Martyrs",
+   "file": "schaff/acta-scillitanorum-martyrum-passion-of-the-scillitan-martyrs.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xiv.iii"
+     ]
+    ]
+   ],
+   "of": "Acta Scillitanorum martyrum sive passio Sperati et sociorum"
+  },
+  {
+   "id": "fathers.origen-commentary-on-the-gospel-of-john",
+   "author": "Origen",
+   "title": "Commentary on the Gospel of John",
+   "file": "schaff/origen-commentary-on-the-gospel-of-john.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xv.iii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.origen-commentary-on-the-gospel-of-matthew",
+   "author": "Origen",
+   "title": "Commentary on the Gospel of Matthew",
+   "file": "schaff/origen-commentary-on-the-gospel-of-matthew.xml",
+   "from": [
+    [
+     "ANF09",
+     [
+      "xvi.ii"
+     ]
+    ]
+   ],
+   "of": "Commentaria in Matthaeum"
+  },
+  {
+   "id": "fathers.pseudo-tertullian-poems-ascribed-to-tertullian",
+   "author": "Pseudo-Tertullian",
+   "title": "Poems Ascribed to Tertullian",
+   "file": "schaff/pseudo-tertullian-poems-ascribed-to-tertullian.xml",
+   "from": [
+    [
+     "ANF04",
+     [
+      "iii.xi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.minor-ante-nicene-writers-anatolius-alexander-of-cappadocia-theonas-phileas",
+   "author": "Minor Ante-Nicene Writers",
+   "title": "Anatolius, Alexander of Cappadocia, Theonas, Phileas, Pamphilus, Malchion and Others",
+   "file": "schaff/minor-ante-nicene-writers-anatolius-alexander-of-cappadocia-theonas-phileas.xml",
+   "from": [
+    [
+     "ANF06",
+     [
+      "vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.venantius-fortunatus-easter",
+   "author": "Venantius Fortunatus",
+   "title": "On Easter",
+   "file": "schaff/venantius-fortunatus-easter.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "iv.i"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.asterius-urbanus-extant-writings",
+   "author": "Asterius Urbanus",
+   "title": "Extant Writings",
+   "file": "schaff/asterius-urbanus-extant-writings.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "v.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.dionysius-of-rome-against-the-sabellians",
+   "author": "Dionysius of Rome",
+   "title": "Against the Sabellians",
+   "file": "schaff/dionysius-of-rome-against-the-sabellians.xml",
+   "from": [
+    [
+     "ANF07",
+     [
+      "vii.ii"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.justin-martyr-other-fragments",
+   "author": "Justin Martyr",
+   "title": "Other Fragments",
+   "file": "schaff/justin-martyr-other-fragments.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.ix"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fathers.acta-justini-et-septem-sodalium-martyrdom-of-justin-martyr",
+   "author": "Acta Justini Et Septem Sodalium",
+   "title": "The Martyrdom of Justin Martyr",
+   "file": "schaff/acta-justini-et-septem-sodalium-martyrdom-of-justin-martyr.xml",
+   "from": [
+    [
+     "ANF01",
+     [
+      "viii.xi"
+     ]
+    ]
+   ],
+   "of": "Acta Justini et septem sodalium"
+  }
+ ]
+}

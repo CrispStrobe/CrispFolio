@@ -290,6 +290,8 @@ const frenchMessages = {
   'Persian Digital Library': 'Bibliothèque numérique persane',
   'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
       'Poésie et prose persanes, de Roudaki et Ferdowsi à Hafez, Djami et Iqbal',
+  'Church Fathers in English': 'Pères de l’Église en anglais',
+  'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',
