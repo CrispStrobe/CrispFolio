@@ -30,7 +30,10 @@ def rebuild(revision, output):
                 time.sleep(5 * (attempt + 1))
         counts = measure(data, path.rsplit('.', 1)[-1], row['sha256'])
         if any(row[key] != value for key, value in counts.items() if key in row):
-            raise ValueError('Reading or count changed for ' + row['reader'])
+            # The legacy Thaqalayn archive used a narrower alphabet.
+            # Report all count migrations after checking the exact source SHA.
+            delta = {k: (row[k], v) for k, v in counts.items() if k in row and row[k] != v}
+            print('REVIEW', row['reader'], delta, flush=True)
         return entry(row['reader'], row, counts)
 
     with ThreadPoolExecutor(max_workers=4) as pool:

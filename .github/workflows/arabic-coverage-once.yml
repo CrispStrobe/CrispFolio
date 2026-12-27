@@ -18,5 +18,5 @@ jobs:
           import json
           for i,line in enumerate(open('result.jsonl')):
               row=json.loads(line)
-              print('AR_COUNTS',i,row['sha256'][:12],row['letters'],row['marked_letters'],row['final_mark_words'],row['every_letter_vowelled'])
+              print('AR_COUNTS',i,row['sha256'][:12],row['words'],row['marked_words'],row['letters'],row['marked_letters'],row['final_mark_words'],row['every_letter_vowelled'])
           PY
