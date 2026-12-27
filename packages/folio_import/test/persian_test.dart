@@ -32,7 +32,7 @@ Map<String, String> _texts(ImportResult r) {
 
 List<String> _heads(ImportResult r) => [
   for (final a in r.pack.annotations)
-    if (a.type == 'head') a.data['text']! as String,
+    if (a.type == 'head') a.data['text']!,
 ];
 
 void main() {
@@ -135,9 +135,10 @@ void main() {
   });
 
   test('The list of the works is that of the catalogue', () async {
-    final listed =
-        jsonDecode(File('../../tool/persian_works.json').readAsStringSync())
-            as Map<String, Object?>;
+    // CI runs the tests from the root, `dart test` in the package from there.
+    const path = 'tool/persian_works.json';
+    final list = File(path).existsSync() ? File(path) : File('../../$path');
+    final listed = jsonDecode(list.readAsStringSync()) as Map<String, Object?>;
     final works = await worksOf(collections.firstWhere((c) => c.id == 'persian'));
     final sources = (listed['works']! as List<Object?>).cast<Map<String, Object?>>();
     expect(works.map((w) => w.id), sources.map((w) => w['id']));

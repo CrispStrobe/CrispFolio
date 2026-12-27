@@ -550,7 +550,7 @@ def persian():
         assert not any('|' in c or c.count('=') != 2 for c in chapters), w['id']
         through = ['+'] if w.get('couplets') else []
         yield row(w['id'], 'fa', os.path.getsize(f"{SRC}PDL/data/{w['file']}"), w['author'], w['title'],
-                  f"{w['persian_title']}, {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
+                  f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
 
 
 def isicily():
