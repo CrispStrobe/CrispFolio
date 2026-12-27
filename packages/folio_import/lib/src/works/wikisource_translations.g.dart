@@ -68,4 +68,55 @@ wikisource.moses-maimonides-eight-chapters	en	105	Moses Maimonides	Eight Chapter
 wikisource.geoffrey-of-monmouth-historia-regum-britanniae	en	432	Geoffrey of Monmouth	Historia regum Britanniae	Six Old English Chronicles (London, 1848); tr. Aaron Thompson and John Allen Giles	wikisource/geoffrey-of-monmouth-historia-regum-britanniae.xml
 wikisource.nennius-historia-brittonum	en	82	Nennius	Historia Brittonum	Six Old English Chronicles (London, 1848); tr. John Allen Giles	wikisource/nennius-historia-brittonum.xml
 wikisource.gesta-romanorum	en	724	Gesta Romanorum	Gesta Romanorum	Gesta Romanorum, or Entertaining Moral Stories (London, 1871); tr. Charles Swan	wikisource/gesta-romanorum.xml
+wikisource.aristophanes-acharnians	en	73	Aristophanes	Acharnians	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-acharnians.xml
+wikisource.aristophanes-birds	en	107	Aristophanes	Birds	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-birds.xml
+wikisource.aristophanes-clouds	en	98	Aristophanes	Clouds	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-clouds.xml
+wikisource.aristophanes-ecclesiazusae	en	77	Aristophanes	Ecclesiazusae	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-ecclesiazusae.xml
+wikisource.aristophanes-frogs	en	96	Aristophanes	Frogs	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-frogs.xml
+wikisource.aristophanes-knights	en	87	Aristophanes	Knights	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-knights.xml
+wikisource.aristophanes-lysistrata	en	97	Aristophanes	Lysistrata	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-lysistrata.xml
+wikisource.aristophanes-peace	en	94	Aristophanes	Peace	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-peace.xml
+wikisource.aristophanes-thesmophoriazusae	en	76	Aristophanes	Thesmophoriazusae	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-thesmophoriazusae.xml
+wikisource.aristophanes-wasps	en	91	Aristophanes	Wasps	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-wasps.xml
+wikisource.aristophanes-wealth	en	79	Aristophanes	Wealth	Aristophanes: The Eleven Comedies (London, 1912); tr. The Athenian Society	wikisource/aristophanes-wealth.xml
+wikisource.sophocles-oedipus-tyrannus	en	100	Sophocles	Oedipus Tyrannus	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-oedipus-tyrannus.xml
+wikisource.sophocles-oedipus-at-colonus	en	119	Sophocles	Oedipus at Colonus	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-oedipus-at-colonus.xml
+wikisource.sophocles-antigone	en	85	Sophocles	Antigone	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-antigone.xml
+wikisource.sophocles-electra	en	100	Sophocles	Electra	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-electra.xml
+wikisource.sophocles-trachiniae	en	81	Sophocles	Trachiniae	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-trachiniae.xml
+wikisource.sophocles-ajax	en	89	Sophocles	Ajax	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-ajax.xml
+wikisource.sophocles-philoctetes	en	98	Sophocles	Philoctetes	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-philoctetes.xml
+wikisource.aeschylus-agamemnon-swanwick	en	97	Aeschylus	Agamemnon	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-agamemnon-swanwick.xml
+wikisource.aeschylus-libation-bearers-swanwick	en	68	Aeschylus	Libation Bearers	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-libation-bearers-swanwick.xml
+wikisource.aeschylus-eumenides-swanwick	en	64	Aeschylus	Eumenides	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-eumenides-swanwick.xml
+wikisource.aeschylus-persians-swanwick	en	63	Aeschylus	Persians	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-persians-swanwick.xml
+wikisource.aeschylus-seven-against-thebes-swanwick	en	66	Aeschylus	Seven Against Thebes	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-seven-against-thebes-swanwick.xml
+wikisource.aeschylus-prometheus-bound-swanwick	en	67	Aeschylus	Prometheus Bound	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-prometheus-bound-swanwick.xml
+wikisource.aeschylus-supplices-swanwick	en	63	Aeschylus	Supplices	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-supplices-swanwick.xml
+wikisource.aeschylus-seven-against-thebes-morshead	en	63	Aeschylus	Seven Against Thebes	Four Plays of Aeschylus (London, 1908); tr. Edmund Doidge Anderson Morshead	wikisource/aeschylus-seven-against-thebes-morshead.xml
+wikisource.aeschylus-supplices-morshead	en	66	Aeschylus	Supplices	Four Plays of Aeschylus (London, 1908); tr. Edmund Doidge Anderson Morshead	wikisource/aeschylus-supplices-morshead.xml
+wikisource.aeschylus-persians-morshead	en	64	Aeschylus	Persians	Four Plays of Aeschylus (London, 1908); tr. Edmund Doidge Anderson Morshead	wikisource/aeschylus-persians-morshead.xml
+wikisource.aeschylus-prometheus-bound-morshead	en	70	Aeschylus	Prometheus Bound	Four Plays of Aeschylus (London, 1908); tr. Edmund Doidge Anderson Morshead	wikisource/aeschylus-prometheus-bound-morshead.xml
+wikisource.euripides-alcestis	en	78	Euripides	Alcestis	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-alcestis.xml
+wikisource.euripides-medea	en	90	Euripides	Medea	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-medea.xml
+wikisource.euripides-hecuba	en	82	Euripides	Hecuba	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-hecuba.xml
+wikisource.euripides-heracleidae	en	67	Euripides	Heracleidae	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-heracleidae.xml
+wikisource.euripides-heracles	en	91	Euripides	Heracles	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-heracles.xml
+wikisource.euripides-iphigenia-in-tauris	en	97	Euripides	Iphigenia in Tauris	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-iphigenia-in-tauris.xml
+wikisource.euripides-the-trojan-women	en	82	Euripides	The Trojan Women	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-the-trojan-women.xml
+wikisource.euripides-helen	en	113	Euripides	Helen	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-helen.xml
+wikisource.euripides-phoenissae	en	116	Euripides	Phoenissae	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-phoenissae.xml
+wikisource.euripides-electra	en	89	Euripides	Electra	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-electra.xml
+wikisource.euripides-orestes	en	117	Euripides	Orestes	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-orestes.xml
+wikisource.euripides-iphigenia-in-aulis	en	107	Euripides	Iphigenia in Aulis	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-iphigenia-in-aulis.xml
+wikisource.euripides-bacchae	en	93	Euripides	Bacchae	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-bacchae.xml
+wikisource.euripides-andromache	en	79	Euripides	Andromache	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-andromache.xml
+wikisource.euripides-rhesus	en	65	Euripides	Rhesus	The Tragedies of Euripides (London, 1894–1898); tr. Arthur Sanders Way	wikisource/euripides-rhesus.xml
+wikisource.pseudo-arrianus-periplus-maris-erythraei	en	51	Pseudo-Arrianus	Periplus maris Erythraei	The Periplus of the Erythræan Sea (New York, 1912); tr. Wilfred Harvey Schoff	wikisource/pseudo-arrianus-periplus-maris-erythraei.xml
+wikisource.hanno-periplus-hannonis	en	7	Hanno	Periplus Hannonis	The Periplus of Hanno (Philadelphia, 1913); tr. Wilfred Harvey Schoff	wikisource/hanno-periplus-hannonis.xml
+wikisource.al-ghazali-confessions	en	75	Abū Ḥāmid al-Ghazālī	al-Munqidh min al-ḍalāl	The Confessions of Al Ghazzali (London, 1909); tr. Claud Field	wikisource/al-ghazali-confessions.xml
+wikisource.al-ghazali-alchemy-of-happiness-field	en	135	Abū Ḥāmid al-Ghazālī	The Alchemy of Happiness	The Alchemy of Happiness (London, 1910); tr. Claud Field	wikisource/al-ghazali-alchemy-of-happiness-field.xml
+wikisource.al-ghazali-alchemy-of-happiness-homes	en	209	Abū Ḥāmid al-Ghazālī	The Alchemy of Happiness	The Alchemy of Happiness (Albany, 1873), from the Turkish; tr. Henry Augustus Homes	wikisource/al-ghazali-alchemy-of-happiness-homes.xml
+wikisource.kalevala	en	1011	Kalevala	Kalevala	Kalevala: The Land of the Heroes (London, 1907); tr. William Forsell Kirby	wikisource/kalevala.xml
+wikisource.snorri-sturluson-heimskringla	en	2087	Snorri Sturluson	Heimskringla	The Heimskringla; or, Chronicle of the Kings of Norway (London, 1844); tr. Samuel Laing	wikisource/snorri-sturluson-heimskringla.xml
 ''';
