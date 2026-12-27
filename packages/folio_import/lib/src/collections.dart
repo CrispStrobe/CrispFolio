@@ -177,6 +177,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'wroot-bonaventure',
             'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
@@ -1467,6 +1468,21 @@ final List<Collection> collections = [
       }
       return importOcr(await fetch(_mirrored(work.place)), info);
     },
+  ),
+  Collection(
+    id: 'wroot-bonaventure',
+    title: 'Bonaventure: Wroot Latin and English working draft',
+    about:
+        'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus',
+    licence: 'CC-BY-NC-4.0',
+    credit: 'Wilson Pruitt (Wroot Press), CC BY-NC 4.0; Latin: Quaracchi Opera Omnia',
+    source: 'https://bonaventure.wrootpress.com/',
+    notes: const [
+      'Noncommercial only, excluded in store builds. Working draft, not a critical edition.',
+      'Matched source chunk references, not verified paragraph-level or word-level alignment.',
+      'Source page markers and linked apparatus notes are kept; consult the original Markdown for complete editorial material.',
+    ],
+    build: (info, work, fetch) async => importTei(await _verifiedWitness(work, fetch), info),
   ),
   Collection(
     id: 'public-domain',

@@ -153,6 +153,32 @@ void main() {
     expect(pack.passageText(1), 'الْعِلْمُ');
   });
 
+  test('Wroot reader holds matching chunk addresses and respects Tier B', () async {
+    final c = named('wroot-bonaventure');
+    final xml = utf8.encode(
+      '<TEI><text><body><ab n="bon-test-1"><pb n="12"/>A word '
+      '<note n="1" type="apparatus">A variant</note> here.</ab></body></text></TEI>',
+    );
+    final path = 'authors/bonaventure/works/wroot-test/wroot-test/en-tei.xml';
+    final revision = '1234567890' * 4;
+    final digest = sha256.convert(xml);
+    final work = Work(
+      'wroot-bonaventure.test-en\ten\t1\tBonaventure\tTest\tWorking draft\t$path|$revision|$digest\tCC-BY-NC-4.0',
+    );
+    final entry = c.entry(work);
+    expect(entry.info().licence.openCorpus, isTrue);
+    expect(entry.info().licence.storeSafe, isFalse);
+    expect(entry.info().translator, 'Wilson Pruitt');
+    final result = await entry.build((uri, {range}) async {
+      expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+      return xml;
+    });
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['bon-test-1']);
+    expect(pack.passageText(0), 'A word here.');
+    expect(pack.annotationsOf(0).any((a) => a.type == 'note'), isTrue);
+  });
+
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
