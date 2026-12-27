@@ -210,6 +210,7 @@ class _Renderings extends StatefulWidget {
 class _RenderingsState extends State<_Renderings> {
   Renderings? _found;
   bool _open = false, _busy = false;
+  double _part = 0;
 
   /// The rendering whose places are shown.
   String? _chosen;
@@ -218,15 +219,20 @@ class _RenderingsState extends State<_Renderings> {
 
   Future<void> _count() async {
     _busy = true;
-    // A frame between the steps, so that the page can be scrolled meanwhile.
-    final watch = Stopwatch()..start();
+    // Others get their turn between the steps, so that the page can be scrolled meanwhile. A bar that moves all the
+    // time would have it painted more than counted.
+    final watch = Stopwatch()..start(), shown = Stopwatch()..start();
     await Future<void>.delayed(Duration.zero);
     late Renderings last;
     for (final r in Renderings.count(widget.pack, widget.token, widget.other)) {
       last = r;
-      if (watch.elapsedMilliseconds < 10) continue;
+      if (watch.elapsedMilliseconds < 25) continue;
       await Future<void>.delayed(Duration.zero);
       if (!mounted) return;
+      if (shown.elapsedMilliseconds > 500) {
+        setState(() => _part = r.looked / r.occurrences);
+        shown.reset();
+      }
       watch.reset();
     }
     setState(() => _found = last);
@@ -250,7 +256,7 @@ class _RenderingsState extends State<_Renderings> {
         ),
         if (_open)
           if (found == null)
-            const LinearProgressIndicator()
+            LinearProgressIndicator(value: _part)
           else ...[
             Text(
               found.all

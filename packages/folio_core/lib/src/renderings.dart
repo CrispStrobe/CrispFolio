@@ -18,6 +18,9 @@ class Renderings {
   final int occurrences;
   final bool all;
 
+  /// At how many of these places it has been looked so far.
+  int looked = 0;
+
   /// How often it is linked to a word of the translation.
   int found = 0;
 
@@ -44,6 +47,7 @@ class Renderings {
     int? passage;
     for (final (i, t) in places.indexed) {
       if (source.passageOf(t) != passage) {
+        out.looked = i;
         if (i > 0) yield out;
         passage = source.passageOf(t);
         links = {};
@@ -68,6 +72,7 @@ class Renderings {
       );
       (at[key] ??= []).add(t);
     }
+    out.looked = places.length;
     out.list =
         [
           for (final MapEntry(:key, value: places) in at.entries)
