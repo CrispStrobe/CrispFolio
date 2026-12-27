@@ -157,7 +157,14 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
+      notes: const {
+        'medieval-ocr',
+        'medieval-tei',
+        'medieval-tei-research',
+        'scta',
+        'arabic-vocalized',
+        'historical-arabic-judaica',
+      }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -435,7 +442,7 @@ const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
-  if (work.id.startsWith('medieval-tei.leipzig-')) {
+  if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
   final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
@@ -1286,7 +1293,7 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei',
     title: 'Medieval editions and manuscript excerpts',
-    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
+    about: 'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts',
     licence: 'CC-BY-4.0',
     credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
     source: 'https://zenodo.org/records/18331542',
@@ -1653,7 +1660,9 @@ final List<Collection> collections = [
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async => importScta(
-      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+      work.place.startsWith('authors/')
+          ? await _verifiedWitness(work, fetch)
+          : await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
       info,
     ),
   ),

@@ -26,3 +26,26 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(berlin(meta,raw)[0][2],raw)
         with self.assertRaises(ValueError):
             berlin(dict(meta,placeholder=False),raw)
+
+    def test_receipt_requires_independent_verification(self):
+        from integrate_medieval_followup import verified_batches
+        rev = 'a'*40
+        receipt = 'audit/medieval_'+'b'*64+'.json'
+        log = f'Receipt: {receipt}\nVerified HF revision: {rev}\n'
+        self.assertEqual(list(verified_batches(log)), [])
+        self.assertEqual(list(verified_batches(log+f'Independent verification passed 2 {rev}')), [(rev,receipt,2)])
+        with self.assertRaises(ValueError):
+            list(verified_batches(log+'Independent verification passed 2 '+'c'*40))
+
+    def test_receipt_cannot_add_changed_berlin_data(self):
+        import json
+        from integrate_medieval_followup import checked_batch
+        registry = {'blb':{'candidates':[]},'scta':[], 'berlin':[dict(work='berlin-sbb-demo-excerpts',author='Anonymous',title='Title',edition='Shelf',url='https://labcontent.sbb.berlin/demo.xml',sha256='a'*64,bytes=100)]}
+        v = dict(author='anonymous',work='berlin-sbb-demo-excerpts',source='faithful-transcriptions',variant='la-tei',format='xml',path='authors/anonymous/works/berlin-sbb-demo-excerpts/faithful-transcriptions/la-tei.xml',language='la',licence='CC0-1.0',tier='A',sha256='a'*64,bytes=100,credit='CC0',notes='Partial')
+        def make():
+            data = json.dumps({'registry':registry,'published':[v]}).encode()
+            return checked_batch(registry,'b'*40,'audit/medieval_'+sha(data)+'.json',1,data)
+        self.assertEqual(make()['files'][0]['id'],'medieval-tei.berlin-demo')
+        v['sha256']='c'*64
+        with self.assertRaises(ValueError):
+            make()

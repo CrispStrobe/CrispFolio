@@ -25,8 +25,8 @@ const germanMessages = {
       'OCR früher Ausgaben, Predigten und Sentenzenkommentare',
   'Medieval editions and manuscript excerpts':
       'Mittelalterliche Editionen und Handschriftenauszüge',
-  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
-      'Proice omnia ista und Teiltranskriptionen Leipziger Handschriften',
+  'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts':
+      'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
   'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':

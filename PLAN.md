@@ -62,6 +62,8 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 
 ## Medieval Latin editions and manuscript witnesses (MED-24–33)
 
+**Active follow-up (2026-12-27).** MED-24/27/28: review of all 249 Reichenau records, the eight remaining Berlin manuscript excerpts, and ten SCTA works is registered in `tool/medieval_followup_acquisition.json`. Publication and immutable reader indexing are in progress on `med-followup-20261227`. MED-29–33 remain separate.
+
 Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](docs/MEDIEVAL_SOURCES.md). Prioritise edited Latin, then human transcriptions. Preserve each edition, shelfmark, folio range, language, attribution and revision status. Count excerpts separately from complete works. Keep raw recognition and scans in their own collections.
 
 ### Acquisition and verification
