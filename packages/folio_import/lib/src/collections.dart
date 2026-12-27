@@ -23,6 +23,7 @@ import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
+import 'persian.dart';
 import 'plato.dart';
 import 'report.dart';
 import 'scta.dart';
@@ -1257,6 +1258,33 @@ final List<Collection> collections = [
     source: 'https://papyri.info',
     notes: ['`supplied:yes` finds what the editor restored.'],
     build: _papyrusVolume,
+  ),
+  Collection(
+    id: 'persian',
+    title: 'Persian Digital Library',
+    about: 'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Persian Digital Library, Roshan Institute, University of Maryland, from texts of Ganjoor '
+        '(ganjoor.net), CC BY-SA 4.0',
+    source: 'https://github.com/PersDigUMD/PDL',
+    notes: const [
+      'The source does not say which printed editions the texts follow.',
+      'Sections and chapters are those of Ganjoor. The titles of single poems are not in the source.',
+    ],
+    build: (info, work, fetch) async {
+      final [file, ...rest] = work.place.split('|');
+      return importPersian(
+        await fetch(raw('PersDigUMD/PDL/1d9ec2450d62874f60dc5fd9e6c55c7048c5a36c/data/$file')),
+        info,
+        through: rest.contains('+'),
+        chapters: [
+          for (final c in rest)
+            if (c.split('=') case [final code, final number, final title])
+              (code: code, number: number, title: title),
+        ],
+      );
+    },
   ),
   Collection(
     id: 'isicily',
