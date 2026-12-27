@@ -159,9 +159,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Translations of the Church Fathers
 
-- **English translations beyond [Schaff's volumes](SOURCES.md#church-fathers-in-english)**: older ones, whose translators died before 1956, of the Syriac Fathers,
-  the pseudepigrapha, liturgies and lives of saints (Budge, Charles, Mingana, Rendel Harris, M. R. James, Connolly's Narsai, Feltoe's Dionysius). They
-  come to the same TEI by `tool/fathers_tei.py` or a sister of it.
+- **More English translations.** [Schaff's volumes](SOURCES.md#church-fathers-in-english) and [127 older ones](SOURCES.md#early-christian-and-jewish-writings-in-english)
+  are in. Next: what Wikisource has beyond both, proofread against the page, which would also replace texts here that only a program has read.
 - **German and French.** The *Bibliothek der Kirchenväter* in Fribourg has over a thousand works, under the numbers of the *Clavis*. Next step, for the owner:
   ask its editor for the files ([terms](SOURCES.md#worth-adding)). Greek originals beside translations of church histories and councils are also ECC-02.
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
