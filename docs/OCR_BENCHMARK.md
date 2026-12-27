@@ -54,3 +54,23 @@ python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" "$DREY/benchmark/initial" \
   "$DREY/benchmark/reviewed" build/panel/frk build/panel/Fraktur \
   --footnotes tool/drey_notes.json --output build/panel/benchmark.json
 ```
+
+## Browser and native replay on the same scans
+
+The local release-mode Wasm build imported the eight Bern PNGs through the normal file chooser in Chromium. With German Fraktur enabled it produced 259 lines in about 19 seconds from starting OCR to the proofreader. Exporting OCR JSON kept the scan digests, original geometry and both diplomatic and edited text. The native run reused these boxes with one persistent ARM64 CPU session. It tests line recognition only. The two paths use different weights, segmentation procedures and machine loads, so the timings are unsuitable for a direct speed comparison.
+
+| Engine | CER | WER | Punctuation error | Footnote CER |
+| --- | ---: | ---: | ---: | ---: |
+| Browser Tesseract.js 7.0.0, fast deu_latf | 3.19% | 16.37% | 37.59% | 3.36% |
+| CrispEmbed 2fb321e1, best deu_latf FP16 GGUF | 3.59% | 18.70% | 36.64% | 3.77% |
+
+The native file had SHA-256 `44286d49255fef5b5300a1b72ed4900b8ec5bebc511418511edf90da62975907`. See [model preparation](LOCAL_OCR.md). Use a new output folder and the original rendered images with filenames matching those in the export. Set `CRISPEMBED_LIBRARY` to the compiled library.
+
+```sh
+dart packages/folio_tools/tool/replay_ocr.dart export.ocr.json "$DREY/scans" \
+  /models/lines/deu_latf.gguf build/panel/native
+python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/native \
+  --footnotes tool/drey_notes.json --output build/panel/native-results.json
+```
+
+On an exploratory subset (96, 206, 216 and 226), browser upscaling before recognition increased CER from 2.85% to 3.05% at 1.5× and 3.09% at 2×. The default keeps original resolution for these scans.
