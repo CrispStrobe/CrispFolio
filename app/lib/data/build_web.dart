@@ -197,21 +197,25 @@ class _BrowserModels implements ModelStore {
   Future<Translator> open(String id) async => _DeskTranslator(this, id);
 
   @override
-  bool get supportsLocalOcr => false;
+  bool get supportsLocalOcr => true;
 
   @override
   Future<HtrPageResult> ocrImage(
     Uint8List imageBytes, {
     required String recognizerPath,
     String segmenterPath = '',
+    String layoutPath = '',
     HtrRecognizerKind kind = HtrRecognizerKind.auto,
     List<HtrLine>? lines,
-  }) => Future.error(
-    UserError(
-      'On-device CrispEmbed OCR requires the desktop or mobile app. '
-      'In the browser, use BYOK Vision OCR or an OCR server in Settings.',
-    ),
-  );
+  }) async {
+    const version = String.fromEnvironment('GIT_HASH');
+    final url = Uri.base.resolve('ocr_browser.mjs?v=$version');
+    final module = _BrowserOcr(await importModule(url.toString().toJS).toDart);
+    final raw = await module
+        .ocrImage(imageBytes.toJS, recognizerPath.toJS, jsonEncode(lines ?? const []).toJS)
+        .toDart;
+    return HtrPageResult.fromJson(jsonDecode(raw.toDart) as Map<String, Object?>);
+  }
 
   @override
   Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
@@ -442,4 +446,8 @@ class _DeskEncoder implements Encoder {
       }
     }
   }
+}
+
+extension type _BrowserOcr(JSObject _) implements JSObject {
+  external JSPromise<JSString> ocrImage(JSUint8Array bytes, JSString language, JSString lines);
 }

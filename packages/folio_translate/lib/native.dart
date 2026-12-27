@@ -708,6 +708,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   NativeHtrEngine(
     this.library, {
     this.segmenterModel = '',
+    this.layoutModel = '',
     required this.recognizerModel,
     this.recognizerKind = HtrRecognizerKind.auto,
     this.recognizerPrompt = '',
@@ -744,29 +745,51 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     });
   }
 
-  /// Whether [library] can read manuscripts (Kraken BLLA + PP-OCRv6). Older ones cannot.
-  static bool isIn(String library) => supports(library);
+  /// True for partial builds too, including a standalone full-page VLM.
+  static bool isIn(String library) => HtrRecognizerKind.values.any(
+    (kind) =>
+        kind != HtrRecognizerKind.auto && supports(library, recognizer: kind, needSegmenter: false),
+  );
 
-  /// Whether [library] exports the symbols needed for [recognizer] and, if
-  /// [needSegmenter] is true, Kraken BLLA line/region segmentation.
   static bool supports(
     String library, {
     HtrRecognizerKind recognizer = HtrRecognizerKind.ppocrv6,
     bool needSegmenter = true,
+    bool needLayout = false,
   }) {
     try {
       final code = DynamicLibrary.open(library);
-      if (needSegmenter && !code.providesSymbol('crispembed_blla_init')) return false;
-      final recSym = switch (recognizer) {
-        HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr_init',
-        HtrRecognizerKind.trocr => 'math_ocr_init',
+      bool has(String prefix, List<String> names) =>
+          names.every((name) => code.providesSymbol('${prefix}_$name'));
+      if (!has('stbi', ['load_from_memory', 'image_free'])) return false;
+      if (needSegmenter && !has('crispembed_blla', ['init', 'segment', 'free', 'last_error'])) {
+        return false;
+      }
+      if (needLayout && !has('crispembed_layout', ['init', 'detect', 'free'])) return false;
+      final prefix = switch (recognizer) {
+        HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr',
+        HtrRecognizerKind.trocr => 'math_ocr',
         HtrRecognizerKind.qwen35 ||
         HtrRecognizerKind.lighton4b ||
-        HtrRecognizerKind.lector2b => 'qwen35_ocr_init',
-        HtrRecognizerKind.qwen2vl => 'qwen2vl_ocr_init',
-        HtrRecognizerKind.tesseract => 'tesseract_lstm_init',
+        HtrRecognizerKind.lector2b => 'qwen35_ocr',
+        HtrRecognizerKind.qwen2vl => 'qwen2vl_ocr',
+        HtrRecognizerKind.minicpm => 'minicpm_ocr',
+        HtrRecognizerKind.tesseract => 'tesseract_lstm',
       };
-      return code.providesSymbol(recSym);
+      return has(prefix, ['init', 'free']) &&
+          has(prefix, switch (recognizer) {
+            HtrRecognizerKind.auto ||
+            HtrRecognizerKind.ppocrv6 => ['recognize_raw_with_confidence'],
+            HtrRecognizerKind.tesseract => ['recognize', 'mean_confidence'],
+            HtrRecognizerKind.minicpm => ['recognize_raw', 'confidences', 'last_error'],
+            HtrRecognizerKind.lighton4b || HtrRecognizerKind.lector2b => [
+              'recognize_raw',
+              'mean_confidence',
+              'lector_size',
+              'last_stop',
+            ],
+            _ => ['recognize_raw', 'mean_confidence'],
+          });
     } on ArgumentError {
       return false;
     }
@@ -777,6 +800,10 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
   /// Optional Kraken BLLA GGUF. Full-page models and [recognizeLines] can omit it.
   final String segmenterModel;
+
+  /// Optional Heron layout GGUF for annotating full-page VLM results.
+  /// Its regions are not line boxes and do not control recognition order.
+  final String layoutModel;
 
   /// Path to the recognizer GGUF (`ppocrv6`, `trocr`, or `qwen35_ocr`).
   final String recognizerModel;
@@ -797,6 +824,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   late final _worker = _NativeWorker(_work, (
     library,
     segmenterModel,
+    layoutModel,
     recognizerModel,
     recognizerKind.index,
     recognizerPrompt,
@@ -879,8 +907,8 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, segModel, recModel, kindIdx, recPrompt, threads, idle) =
-        config as (String, String, String, int, String, int, Duration);
+    final (library, segModel, layoutModel, recModel, kindIdx, recPrompt, threads, idle) =
+        config as (String, String, String, String, int, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -889,7 +917,28 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       return;
     }
 
-    final resolvedKind = resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
+    final HtrRecognizerKind resolvedKind;
+    try {
+      resolvedKind = resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
+    } on FormatException catch (error) {
+      handshake.send([error.message]);
+      return;
+    }
+
+    if (layoutModel.isNotEmpty && (segModel.isNotEmpty || !resolvedKind.isFullPageVlm)) {
+      handshake.send(['Heron requires a full-page recognizer without a line segmenter.']);
+      return;
+    }
+    if (!supports(
+      library,
+      recognizer: resolvedKind,
+      needSegmenter: segModel.isNotEmpty,
+      needLayout: layoutModel.isNotEmpty,
+    )) {
+      handshake.send(['Library $library lacks required OCR symbols for ${resolvedKind.name}.']);
+      return;
+    }
+    final layout = layoutModel.isEmpty ? null : _NativeLayout(code, layoutModel, threads);
 
     Pointer<Void> Function(Pointer<Utf8>, int)? bllaInit;
     void Function(Pointer<Void>)? bllaFree;
@@ -1054,7 +1103,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
             final outLen = arena<Int>()..value = 0;
             // Passing nullptr lets each qwen35_ocr profile (e.g. Medusa0.2Line-4B,
-            // LightOnOCR-3-4B, Lector-4B-v2, Lector-2B-v1) use its trained default
+            // Lector-4B-v2, Lector-2B-v1) use its trained default
             // prompt; only override when the caller explicitly passed a prompt.
             final promptPtr = recPrompt.isNotEmpty
                 ? recPrompt.toNativeUtf8(allocator: arena)
@@ -1076,44 +1125,68 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
             return (text, conf);
           };
 
-        case HtrRecognizerKind.qwen2vl:
+        case HtrRecognizerKind.minicpm || HtrRecognizerKind.qwen2vl:
+          final mini = resolvedKind == HtrRecognizerKind.minicpm;
+          final api = mini ? 'minicpm_ocr' : 'qwen2vl_ocr';
           recInit = code
               .lookupFunction<
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
-              >('qwen2vl_ocr_init');
+              >('${api}_init');
           recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-            'qwen2vl_ocr_free',
+            '${api}_free',
           );
-          final setPrompt = code.providesSymbol('qwen2vl_ocr_set_prompt')
+          final setPrompt = code.providesSymbol('${api}_set_prompt')
               ? code.lookupFunction<
                   Int Function(Pointer<Void>, Pointer<Utf8>),
                   int Function(Pointer<Void>, Pointer<Utf8>)
-                >('qwen2vl_ocr_set_prompt')
+                >('${api}_set_prompt')
               : null;
           final recRaw = code
               .lookupFunction<
                 Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Pointer<Int>),
                 Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, Pointer<Int>)
-              >('qwen2vl_ocr_recognize_raw');
-          final recMeanConf = code
-              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
-                'qwen2vl_ocr_mean_confidence',
-              );
+              >('${api}_recognize_raw');
+          final mean = mini
+              ? null
+              : code.lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                  '${api}_mean_confidence',
+                );
+          final tokens = !mini
+              ? null
+              : code.lookupFunction<
+                  Pointer<Float> Function(Pointer<Void>, Pointer<Int>),
+                  Pointer<Float> Function(Pointer<Void>, Pointer<Int>)
+                >('${api}_confidences');
+          final error = !mini
+              ? null
+              : code.lookupFunction<
+                  Pointer<Utf8> Function(Pointer<Void>),
+                  Pointer<Utf8> Function(Pointer<Void>)
+                >('${api}_last_error');
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
-            if (recPrompt.isNotEmpty && setPrompt != null) {
-              setPrompt(rec, recPrompt.toNativeUtf8(allocator: arena));
+            if (recPrompt.isNotEmpty &&
+                (setPrompt == null ||
+                    setPrompt(rec, recPrompt.toNativeUtf8(allocator: arena)) == 0)) {
+              throw StateError('$api rejected the OCR prompt');
             }
-            final outLen = arena<Int>()..value = 0;
+            final outLen = arena<Int>();
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen);
-            final text = txtPtr == nullptr
-                ? ''
-                : utf8.decode(
-                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
-                    allowMalformed: true,
-                  );
-            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
-            return (text, conf);
+            if (txtPtr == nullptr) {
+              final reason = error?.call(rec);
+              throw StateError(
+                reason == null || reason == nullptr
+                    ? '$api recognition failed'
+                    : reason.toDartString(),
+              );
+            }
+            final text = txtPtr.toDartString(length: outLen.value);
+            if (mean != null) return (text, mean(rec));
+            final count = arena<Int>();
+            final values = tokens!(rec, count);
+            if (values == nullptr || count.value <= 0) return (text, -1.0);
+            final total = values.asTypedList(count.value).fold<double>(0, (a, b) => a + b);
+            return (text, total / count.value);
           };
 
         case HtrRecognizerKind.tesseract:
@@ -1202,6 +1275,10 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
             rec = nullptr;
           }
         }
+        if (rec != nullptr && layout != null && !layout.open(arena)) {
+          recFree(rec);
+          rec = nullptr;
+        }
         if (rec == nullptr) {
           if (blla != nullptr && bllaFree != null) {
             bllaFree(blla);
@@ -1214,6 +1291,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     }
 
     void closeModels() {
+      layout?.close();
       if (rec != nullptr) {
         recFree(rec);
         rec = nullptr;
@@ -1225,7 +1303,6 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     }
 
     List<HtrLine> recognizeLineList(
-      Arena arena,
       Uint8List pagePixels,
       int w,
       int h,
@@ -1250,55 +1327,47 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
           continue;
         }
 
-        final cropPtr = arena<Uint8>(cw * ch * 3);
-        final cropView = cropPtr.asTypedList(cw * ch * 3);
-        final useMask = polyMask && parsed.boundary.length >= 3;
-        if (!useMask) {
-          for (var cy = 0; cy < ch; cy++) {
-            final srcRow = ((y0 + cy) * w + x0) * 3;
-            final dstRow = cy * cw * 3;
-            cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
-          }
-        } else {
-          cropView.fillRange(0, cw * ch * 3, 255);
-          for (var cy = 0; cy < ch; cy++) {
-            final py = y0 + cy + 0.5;
-            for (var cx = 0; cx < cw; cx++) {
-              if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
-                final si = ((y0 + cy) * w + (x0 + cx)) * 3;
-                final di = (cy * cw + cx) * 3;
-                cropView[di] = pagePixels[si];
-                cropView[di + 1] = pagePixels[si + 1];
-                cropView[di + 2] = pagePixels[si + 2];
+        // Release each crop before allocating the next. Overlapping lines on
+        // large scans otherwise retain several pages' worth of native pixels.
+        using((arena) {
+          final cropPtr = arena<Uint8>(cw * ch * 3);
+          final cropView = cropPtr.asTypedList(cw * ch * 3);
+          final useMask = polyMask && parsed.boundary.length >= 3;
+          if (!useMask) {
+            for (var cy = 0; cy < ch; cy++) {
+              final srcRow = ((y0 + cy) * w + x0) * 3;
+              final dstRow = cy * cw * 3;
+              cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
+            }
+          } else {
+            cropView.fillRange(0, cw * ch * 3, 255);
+            for (var cy = 0; cy < ch; cy++) {
+              final py = y0 + cy + 0.5;
+              for (var cx = 0; cx < cw; cx++) {
+                if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
+                  final si = ((y0 + cy) * w + (x0 + cx)) * 3;
+                  final di = (cy * cw + cx) * 3;
+                  cropView[di] = pagePixels[si];
+                  cropView[di + 1] = pagePixels[si + 1];
+                  cropView[di + 2] = pagePixels[si + 2];
+                }
               }
             }
           }
-        }
 
-        final (text, conf) = recognizeCrop(arena, rec, cropPtr, cw, ch);
-        out.add(parsed.withReading(text: text, confidence: conf));
+          final (text, conf) = recognizeCrop(arena, rec, cropPtr, cw, ch);
+          out.add(parsed.withReading(text: text, confidence: conf));
+        });
       }
       return out;
     }
 
-    final missingGates = <String>[
-      if (Platform.environment['CRISPEMBED_QWEN35_OCR'] != '1') 'CRISPEMBED_QWEN35_OCR=1',
-      if (resolvedKind.isFullPageVlm && Platform.environment['CRISPEMBED_LECTOR_OCR'] != '1')
-        'CRISPEMBED_LECTOR_OCR=1 (for Lector)',
-      if (!resolvedKind.isFullPageVlm && Platform.environment['CRISPEMBED_MEDUSA_HTR'] != '1')
-        'CRISPEMBED_MEDUSA_HTR=1 (for Medusa0.2Line-4B)',
-      if (Platform.environment['CRISPEMBED_QWEN35_QUANT'] != '1')
-        'CRISPEMBED_QWEN35_QUANT=1 (for Q4_K/Q8_0 weights)',
-    ];
-    const gatedKinds = {
-      HtrRecognizerKind.qwen35,
-      HtrRecognizerKind.lector2b,
-      HtrRecognizerKind.lighton4b,
-    };
-    final gateHint = gatedKinds.contains(resolvedKind) && missingGates.isNotEmpty
-        ? ' (check env gates: ${missingGates.join(', ')})'
-        : '';
-    final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)$gateHint';
+    final missingGates = missingOcrGates(resolvedKind, Platform.environment, model: recModel);
+    final gateHint = missingGates.isEmpty
+        ? ''
+        : ' Restart with ${missingGates.map((gate) => '$gate=1').join(' ')}.';
+    final unreadable =
+        'The library cannot read the HTR models ($segModel, $recModel, $layoutModel)$gateHint';
     if (!openModels()) {
       handshake.send([unreadable]);
       return;
@@ -1361,7 +1430,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                     HtrPageResult(
                       width: w,
                       height: h,
-                      regions: const [],
+                      regions: layout?.detect(arena, encoded, regThresh) ?? const [],
                       lines: [
                         HtrLine(
                           id: 'page',
@@ -1376,7 +1445,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                           confidence: conf,
                         ),
                       ],
-                      segmenter: '',
+                      segmenter: _basename(layoutModel),
                       recognizer: recName,
                     ).toJson(),
                   );
@@ -1399,7 +1468,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                     HtrLine.fromJson(rawLine),
                 ];
                 final pagePixels = rgb.asTypedList(w * h * 3);
-                final lines = recognizeLineList(arena, pagePixels, w, h, parsedLines, polyMask);
+                final lines = recognizeLineList(pagePixels, w, h, parsedLines, polyMask);
                 return jsonEncode(
                   HtrPageResult(
                     width: w,
@@ -1440,7 +1509,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 final w = pw.value;
                 final h = ph.value;
                 final pagePixels = rgb.asTypedList(w * h * 3);
-                final updated = recognizeLineList(arena, pagePixels, w, h, targets, polyMask);
+                final updated = recognizeLineList(pagePixels, w, h, targets, polyMask);
                 return jsonEncode([for (final l in updated) l.toJson()]);
               } finally {
                 stbiFree(rgb.cast<Void>());
@@ -1461,6 +1530,70 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       commands.close();
       closeModels();
       closeAck?.send(true);
+    }
+  }
+}
+
+final class _LayoutRegion extends Struct {
+  @Float()
+  external double x1, y1, x2, y2, score;
+  @Int()
+  external int label;
+  external Pointer<Utf8> name;
+}
+
+class _NativeLayout {
+  _NativeLayout(this.code, this.model, this.threads);
+
+  final DynamicLibrary code;
+  final String model;
+  final int threads;
+  Pointer<Void> context = nullptr;
+  late final _init = code
+      .lookupFunction<
+        Pointer<Void> Function(Pointer<Utf8>, Int),
+        Pointer<Void> Function(Pointer<Utf8>, int)
+      >('crispembed_layout_init');
+  late final _free = code
+      .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+        'crispembed_layout_free',
+      );
+  late final _detect = code
+      .lookupFunction<
+        Pointer<_LayoutRegion> Function(Pointer<Void>, Pointer<Utf8>, Float, Pointer<Int>),
+        Pointer<_LayoutRegion> Function(Pointer<Void>, Pointer<Utf8>, double, Pointer<Int>)
+      >('crispembed_layout_detect');
+
+  bool open(Arena arena) {
+    context = _init(model.toNativeUtf8(allocator: arena), threads);
+    return context != nullptr;
+  }
+
+  void close() {
+    if (context != nullptr) _free(context);
+    context = nullptr;
+  }
+
+  List<HtrRegion> detect(Arena arena, Uint8List image, double threshold) {
+    // The ABI takes a filename. Keep the temporary scan private and short-lived.
+    final dir = Directory.systemTemp.createTempSync('folio-layout-');
+    try {
+      final file = File('${dir.path}/page')..writeAsBytesSync(image);
+      final count = arena<Int>();
+      final ptr = _detect(context, file.path.toNativeUtf8(allocator: arena), threshold, count);
+      if (ptr == nullptr) return const [];
+      return List.generate(count.value, (i) {
+        final r = ptr[i];
+        return HtrRegion(
+          id: 'layout-$i',
+          type: r.name == nullptr ? '${r.label}' : r.name.toDartString(),
+          bbox: [r.x1, r.y1, r.x2, r.y2],
+          polygon: const [],
+          score: r.score,
+        );
+      });
+    } finally {
+      dir.deleteSync(recursive: true);
     }
   }
 }

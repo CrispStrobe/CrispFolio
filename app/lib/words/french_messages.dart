@@ -3,6 +3,14 @@
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
+  "Bonaventure: Wroot Latin and English working draft":
+      "Bonaventure : texte latin et traduction anglaise provisoire de Wroot",
+  "Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus": "Textes latins de Quaracchi et projet de traduction anglaise de Wilson Pruitt avec références aux segments sources et apparat",
+  "GGUF SHA-256": "Somme de contrôle SHA-256 du GGUF incorrecte",
+  "GGUF length": "Taille GGUF incorrecte",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Dimensions de page manquantes. Exportez en TEI ou JSON.",
+  "No OCR pages to export.": "Aucune page OCR à exporter.",
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",

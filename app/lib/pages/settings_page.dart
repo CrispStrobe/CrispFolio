@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_translate/folio_translate.dart' show HtrRecognizerKind;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
+import '../data/ocr_weights.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/language_menu.dart';
@@ -14,6 +16,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
 import 'marks_page.dart';
+import 'ocr_manager.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -208,6 +211,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   late final TextEditingController _rec = TextEditingController(
     text: widget.shelf.htrRecognizerPath,
   );
+  late final _layout = TextEditingController(text: widget.shelf.htrLayoutPath);
+  late final _compare = TextEditingController(text: widget.shelf.htrComparePath);
   late HtrRecognizerKind _htrKind = widget.shelf.htrKind;
 
   @override
@@ -217,6 +222,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     _iiif.dispose();
     _seg.dispose();
     _rec.dispose();
+    _layout.dispose();
+    _compare.dispose();
     super.dispose();
   }
 
@@ -227,6 +234,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
       ..iiifProxyEndpoint = _iiif.text.trim()
       ..htrSegmenterPath = _seg.text.trim()
       ..htrRecognizerPath = _rec.text.trim()
+      ..htrComparePath = _compare.text.trim()
+      ..htrLayoutPath = _layout.text.trim()
       ..htrKind = _htrKind;
     unawaited(widget.shelf.saveSettings(quiet: true));
   }
@@ -272,7 +281,50 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         ),
         onChanged: (_) => _save(),
       ),
-      if (widget.shelf.supportsLocalOcr) ...[
+      if (widget.shelf.supportsLocalOcr && !kIsWeb) ...[
+        if (widget.shelf.ocrFolder case final folder?)
+          OutlinedButton.icon(
+            icon: const Icon(Icons.download),
+            label: Text(tr('OCR models')),
+            onPressed: () async {
+              final choice = await Navigator.push<(OcrWeight, bool)>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      OcrManager(folder, {_rec.text, _compare.text, _layout.text, _seg.text}),
+                ),
+              );
+              if (!mounted || choice == null) return;
+              final (weight, compare) = choice;
+              setState(() {
+                if (compare) {
+                  _compare.text = weight.path(folder);
+                } else if (weight.kind == null) {
+                  _layout.text = weight.path(folder);
+                } else {
+                  _rec.text = weight.path(folder);
+                  _htrKind = weight.kind!;
+                }
+              });
+              _save();
+            },
+          ),
+        for (final (target, label) in [
+          (_layout, 'Heron GGUF'),
+          (_compare, tr('Second recognizer GGUF (optional)')),
+        ])
+          TextField(
+            controller: target,
+            decoration: InputDecoration(
+              labelText: label,
+              suffixIcon: IconButton(
+                tooltip: tr('Choose file'),
+                icon: const Icon(Icons.folder_open_outlined),
+                onPressed: () => _pickGguf(target),
+              ),
+            ),
+            onChanged: (_) => _save(),
+          ),
         const SizedBox(height: 14),
         Text(tr('On-device OCR (CrispEmbed GGUF)'), style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
@@ -303,6 +355,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         ),
         const SizedBox(height: 10),
         DropdownButtonFormField<HtrRecognizerKind>(
+          key: ValueKey(_htrKind),
           initialValue: _htrKind,
           isExpanded: true,
           decoration: InputDecoration(labelText: tr('CrispEmbed OCR engine')),
@@ -310,7 +363,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
             DropdownMenuItem(value: HtrRecognizerKind.auto, child: Text(tr('Automatic (GGUF)'))),
             const DropdownMenuItem(
               value: HtrRecognizerKind.lighton4b,
-              child: Text('Lector-4B-v2 / LightOnOCR-3-4B (Latin & print)'),
+              child: Text('Lector-4B-v2 (Latin & print)'),
             ),
             const DropdownMenuItem(
               value: HtrRecognizerKind.lector2b,
@@ -318,7 +371,11 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
             ),
             const DropdownMenuItem(
               value: HtrRecognizerKind.qwen2vl,
-              child: Text('Qari-OCR / Qwen2-VL (Arabic with diacritics)'),
+              child: Text('PaddleOCR-VL / Qari-OCR / Qwen2-VL'),
+            ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.minicpm,
+              child: Text('MiniCPM-OCR 1.0'),
             ),
             const DropdownMenuItem(
               value: HtrRecognizerKind.tesseract,

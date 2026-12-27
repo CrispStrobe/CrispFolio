@@ -412,11 +412,13 @@ Future<TranscriptionSummary> transcribeManuscript(
       if (engine case LlmHtrEngine e) e.cacheTag,
       if (engine case NativeHtrEngine(
         :final segmenterModel,
+        :final layoutModel,
         :final recognizerModel,
         :final recognizerKind,
         :final recognizerPrompt,
       )) ...[
         segmenterModel,
+        if (layoutModel.isNotEmpty) 'layout=$layoutModel',
         recognizerModel,
         recognizerKind.name,
         recognizerPrompt,
@@ -574,13 +576,9 @@ Future<String> resolveRecognizerFile(
         throw UserError('Wrong engine for $name. Use --engine=auto.');
       }
       if (prompt.isNotEmpty) throw UserError('Lector requires its built-in prompt.');
-      final gates = [
-        'CRISPEMBED_QWEN35_OCR',
-        'CRISPEMBED_LECTOR_OCR',
-        if (!name.endsWith('-f16')) 'CRISPEMBED_QWEN35_QUANT',
-      ];
-      for (final gate in gates) {
-        if (Platform.environment[gate] != '1') throw UserError('Set $gate=1 to use $name.');
+      final gates = missingOcrGates(model.kind, Platform.environment, model: name);
+      if (gates.isNotEmpty) {
+        throw UserError("Set ${gates.map((gate) => '$gate=1').join(' ')} to use $name.");
       }
       final lib = libraryPath ?? nativeLibrary('crispembed');
       if (lib == null || lib.isEmpty) throw UserError('Missing native CrispEmbed library.');
@@ -613,6 +611,7 @@ Future<String> resolveRecognizerFile(
 NativeHtrEngine openNativeHtrEngine({
   String? libraryPath,
   String segmenterModel = '',
+  String layoutModel = '',
   required String recognizerModel,
   HtrRecognizerKind recognizerKind = HtrRecognizerKind.auto,
   String recognizerPrompt = '',
@@ -632,15 +631,28 @@ NativeHtrEngine openNativeHtrEngine({
   }
   final resolved = NativeHtrEngine.resolveKind(recognizerKind, recognizerModel);
   final needSeg = segmenterModel.isNotEmpty;
-  if (!NativeHtrEngine.supports(lib, recognizer: resolved, needSegmenter: needSeg)) {
+  final needLayout = layoutModel.isNotEmpty;
+  if (needLayout && (!resolved.isFullPageVlm || needSeg)) {
+    throw UserError('Heron requires a full-page recognizer without a line segmenter.');
+  }
+  if (needLayout && !File(layoutModel).existsSync()) {
+    throw UserError('Layout model not found: $layoutModel');
+  }
+  if (!NativeHtrEngine.supports(
+    lib,
+    recognizer: resolved,
+    needSegmenter: needSeg,
+    needLayout: needLayout,
+  )) {
     throw UserError(
       'This CrispEmbed does not export ${resolved.name}'
-      '${needSeg ? ' + Kraken BLLA' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
+      '${needLayout ? ' + Heron' : ''}${needSeg ? ' + Kraken BLLA' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
     );
   }
   return NativeHtrEngine(
     lib,
     segmenterModel: segmenterModel,
+    layoutModel: layoutModel,
     recognizerModel: recognizerModel,
     recognizerKind: resolved,
     recognizerPrompt: recognizerPrompt,
