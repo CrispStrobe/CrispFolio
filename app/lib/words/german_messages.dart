@@ -660,6 +660,14 @@ const germanMessages = {
   'Unsupported OCP structure: {0}': 'Unbekannte OCP-Struktur: {0}',
   'Empty OCP witness': 'Leerer OCP-Textzeuge',
   'Unit not attested by selected witness': 'Einheit im gewählten Textzeugen nicht belegt',
+  "Church source digest mismatch: {0}":
+      "Prüfsumme der kirchengeschichtlichen Quelle stimmt nicht überein: {0}",
+  "Invalid church reference: {0}": "Ungültige Stellenangabe der kirchlichen Quelle: {0}",
+  "Invalid Moreau edition": "Ungültige Moreau-Ausgabe",
+  "Unverified Schaff edition": "Ungeprüfte Schaff-Ausgabe",
+  "Unsupported church edition: {0}": "Nicht unterstützte kirchliche Ausgabe: {0}",
+  "Empty church edition: {0}": "Leere kirchliche Ausgabe: {0}",
+  "Invalid LiLa terminal": "Ungültiges LiLa-Token",
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

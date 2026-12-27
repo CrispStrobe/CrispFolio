@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'church.dart';
 import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
@@ -24,6 +25,7 @@ import 'usfm.dart';
 import 'words_lexicon.dart';
 
 part 'catalogue/biblical.dart';
+part 'catalogue/church.dart';
 part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';

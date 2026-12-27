@@ -2,6 +2,9 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+GitHub gives this account few runners, and the queue is shared by all its repositories. So open a pull request as a
+draft while you still push to it: checks begin when it is marked as ready. `main` is checked once a day.
+
 ### Reader checks
 
 - Measure peak browser memory for a whole-book UGARIT alignment on desktop
