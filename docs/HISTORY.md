@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Who translated it.** Every translation in the catalogue is looked up for its translator, and between the language and the source stands
+  the name: *English*, *Benjamin Jowett*, *Perseus*. 2,082 texts name one of 393 people, each in one spelling. 74 are
+  old versions whose makers nobody knows, and 143 come from sources that do not say, which the app says as well. Search finds
+  translators, in the app and with `folio corpus` and `folio works`, and a pack made from now on has the field `translator`
+  ([how](DESIGN.md#who-translated-a-text)).
+- **The Latin of the Patrologia Graeca under the works that it translates.** 59 volumes were offered as volumes only. Now 338 works in them,
+  from Hippolytus to Bessarion, stand under their authors, and open where they begin; 123 name their translator, as the volume does. Single Greek
+  works (`patrologia-graeca-works`) can have the Latin columns beside them, as whole volumes could. The Greek files of
+  volume 87, part 2, count the columns from 22; now they have Migne's numbers, from 1545.
 - **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
   authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,

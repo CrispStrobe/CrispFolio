@@ -102,9 +102,48 @@ void main() {
   });
 
   test('volumes know each other by their ids', () {
-    expect(sameVolume('pg.124'), {'migne-graeca.124', 'migne-graeca.124.grc'});
+    expect(sameVolume('pg.124'), {
+      'migne-graeca.124',
+      'migne-graeca.124.grc',
+      'migne-graeca.124.la',
+    });
     expect(sameVolume('migne-graeca.16.3'), contains('pg.16.3'));
-    expect(sameVolume('migne-graeca.142.grc'), {'pg.142', 'migne-graeca.142'});
+    expect(sameVolume('migne-graeca.142.grc'), {
+      'pg.142',
+      'migne-graeca.142',
+      'migne-graeca.142.la',
+    });
     expect(sameVolume('migne-latina.124'), isEmpty);
+    // The Latin of a single work is in the volume that it was taken from.
+    expect(sameVolume('pg46.vita-macrinae'), {'migne-graeca.46.la'});
+    expect(sameVolume('pg87-2.in-isaiam'), {'migne-graeca.87.2.la'});
   });
+
+  test(
+    'a single work, whose passages have the numbers of the columns, has its Latin beside it',
+    () {
+      final pack = PackBuilder(
+        PackInfo(
+          id: 'pg124.epistola',
+          title: 'Epistola',
+          language: 'grc',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'nobody',
+          source: 'test',
+        ),
+      );
+      for (final place in ['501.1', '501.2', '503.1']) {
+        pack.passage(place);
+        for (var w = 0; w < 10; w++) {
+          pack.token('ᾶ$place$w');
+        }
+      }
+      final work = Pack.open(pack.build());
+      // Two columns are few, but they are all that it has.
+      expect(standTogether(work, latin), isTrue);
+      expect(shown(latin, partBeside(work, 0, latin)), startsWith('502A0'));
+      expect(shown(latin, partBeside(work, 1, latin)), endsWith('502D14.'));
+      expect(shown(latin, partBeside(work, 2, latin)), startsWith('504A0'));
+    },
+  );
 }

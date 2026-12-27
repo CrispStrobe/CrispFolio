@@ -777,7 +777,7 @@ reading order. A match suggests a passage to check and does not establish borrow
 
 In the library, **Browse by author and work** lists all texts and facsimiles across
 collections. Choose an initial or type a name, then open a work to compare its
-languages, sources and editions. The search recognizes alternate names such as
+languages, translators, sources and editions. The name of a translator finds what they translated. The search recognizes alternate names such as
 *Nicolaus Cusanus* and *Nicholas of Cusa*. A name can start at any word, so
 *Platon* finds Plato and skips *Neoplatonicus*. **By source** lists the collections one by one.
 In the reader, **Translations and other editions** in the menu lists related

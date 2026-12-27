@@ -656,19 +656,19 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (:language, :variants) in work.languagesFor(shelf, last: here))
+          for (final group in work.languagesFor(shelf, last: here))
             if ([
                   // From the same source it is divided in the same way.
-                  for (final t in variants)
+                  for (final t in group.variants)
                     if (wanted(t) && t.collection?.id == source) t,
-                  for (final t in variants)
+                  for (final t in group.variants)
                     if (wanted(t) && t.collection?.id != source) t,
                 ]
                 case final texts when texts.isNotEmpty && room > 0) ...[
               const PopupMenuDivider(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                child: Text(trLanguage(language), style: theme.textTheme.labelMedium),
+                child: Text(trLanguage(group.language), style: theme.textTheme.labelMedium),
               ),
               for (final t in texts.take(room))
                 () {
@@ -694,7 +694,12 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               Text(
-                                [t.shownSource, t.licence.name, decimal(t.entry.size)].join(' · '),
+                                [
+                                  if (group.translatorOf(t) case final name?) shownTranslator(name),
+                                  t.shownSource,
+                                  t.licence.name,
+                                  decimal(t.entry.size),
+                                ].join(' · '),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
@@ -809,7 +814,8 @@ class _BesideChoiceState extends State<_BesideChoice> {
     _facing ??= () async {
       return [
         for (final id in sameVolume(info.id))
-          if (await knownText(shelf, id) case (_, final text?) when text.language != info.language)
+          if (await knownText(shelf, id) case (_, final text?)
+              when text.language != info.language && text.hasColumns)
             text,
       ];
     }();
