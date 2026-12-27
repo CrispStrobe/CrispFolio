@@ -31,10 +31,17 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if name in HQ:
+            if key.startswith(("medieval-ocr.blb-", "medieval-tei.leipzig-")):
+                if len(extra) != 2:
+                    raise ValueError(f"missing witness revision or digest {key}")
+                rev, digest = extra
+                extra = [digest]
+            elif name in HQ:
                 rev = extra[1] if len(extra) == 2 else pins["hqRevision"]
             elif name in {"openmgh", "salamanca"}:
                 rev = pins["medievalCommit"]
+            elif name in {"medieval_tei", "medieval_tei_research"}:
+                rev = pins["medievalTeiCommit"]
             elif name == "medieval_ocr":
                 rev = ocr
             elif name in {"historical_arabic_judaica", "sefaria_vocalized"}:

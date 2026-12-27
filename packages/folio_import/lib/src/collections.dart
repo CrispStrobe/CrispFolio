@@ -432,14 +432,13 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
+const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   if (work.id.startsWith('medieval-tei.leipzig-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
-  final revision = work.id.startsWith('medieval-tei')
-      ? 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3'
-      : _medievalCommit;
+  final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
   var document = 0;
   return importTei(
     await fetch(
@@ -1299,9 +1298,7 @@ final List<Collection> collections = [
     about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
-    source:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/'
-        'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',

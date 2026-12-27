@@ -22,6 +22,14 @@ const frenchMessages = {
   'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR d’éditions anciennes, de sermons et de commentaires des Sentences',
+  'Medieval editions and manuscript excerpts':
+      'Éditions médiévales et extraits de manuscrits',
+  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
+      'Proice omnia ista et transcriptions partielles de manuscrits de Leipzig',
+  'Medieval Latin editions and manuscript transcriptions':
+      'Éditions latines médiévales et transcriptions de manuscrits',
+  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
+      'Éditions du Latin Text Archive et textes critiques et diplomatiques de Pierre Gracilis',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',
@@ -459,6 +467,8 @@ const frenchMessages = {
   'The model file is incomplete': 'Le fichier du modèle est incomplet',
 
   // Files that cannot be read
+  'No readable TEI text or sourceDoc lines':
+      'Aucun texte lisible ni aucune ligne sourceDoc dans le document TEI',
   'Malformed TEI XML: {0}': 'XML TEI invalide : {0}',
   'Malformed {0}: {1}': '{0} invalide : {1}',
   'Expected <alto> root, found <{0}>': 'Racine <alto> attendue, <{0}> trouvée',

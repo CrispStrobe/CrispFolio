@@ -100,6 +100,24 @@ examples and the JSON field `matching`.
 commentary and source credits. For a single verse it includes cross-reference
 previews. Private bookmarks and personal notes stay out of this export.
 
+### Biblical dictionaries and topics
+
+English Bibles offer six optional historical reference works in **Reading aids**.
+The CLI and MCP dictionary lookup use the same headword index.
+
+```sh
+./folio get bible-easton bible-smith bible-hitchcock bible-hastings bible-schaff bible-nave
+./folio define Aaron --dictionary=bible-smith
+./folio define Aaron --dictionary=bible-nave
+```
+
+The [coverage audit](docs/BIBLICAL_COVERAGE.md) lists the pinned sources
+and entry counts. All six downloads carry CC BY 4.0 attribution. Entries
+preserve the authors’ wording, including historical interpretations of names.
+Smith’s 73 empty records are counted and skipped. The shared verse lists
+for Easton and Smith cannot reliably identify which author cited a passage.
+The reader keeps citations found in the individual definitions.
+
 ### Historical editions and textual criticism
 
 In Reading aids, choose **Commentaries and apparatus**. For a comparison at
