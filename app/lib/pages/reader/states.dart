@@ -50,7 +50,7 @@ class _StateChoice extends StatelessWidget {
                 StateKind.stage => tr('Stage of the text'),
                 StateKind.editor => tr('Editor'),
               },
-              tr('{0} places', ['$places']),
+              tr('{0} places', [grouped(places)]),
             ].join(' · '),
           ),
           trailing: shown.contains(own) ? const Icon(Icons.check) : null,

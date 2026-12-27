@@ -316,7 +316,7 @@ final List<Command> _studyCommands = [
             '${s['base'] == null ? '' : ', changes ${s['base']}'}'
             '${s['name'] == null ? '' : '  ${s['name']}'}',
       for (final p in _list(r, 'passages')) ...[
-        '${p['ref']}  ${p['marked'] ?? ''}'.trimRight(),
+        '${p['ref']}  ${p['marked'] ?? p['edition']}',
         ..._versionLines(_list(p, 'versions')),
         for (final d in _list(p, 'differences'))
           '  ${(d['here'] as String).isEmpty ? '–' : d['here']}  ]  '

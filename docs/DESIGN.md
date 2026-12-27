@@ -90,7 +90,7 @@ grammar; its own have none. `state` marks say where it differs, where nobody kno
 that in colour, grey, and as `[…]`. For the whole New Testament this takes 0.8 s.
 
 **More than two at once.** `versionsOf` gives the texts that a passage has in all its states, each with those that have it. In the
-details they stand below one another, and what differs from the most frequent one is coloured. The answer from Münster for a
+details they stand below one another, and what is not as in the edition is coloured. The answer from Münster for a
 verse goes the same way (`manuscriptVerse`), so one sees the whole verse of each manuscript there and not only its readings. *All
 others* of its apparatus are Greek manuscripts, not Fathers and versions.
 

@@ -592,9 +592,10 @@ Future<Json> _manuscripts(Library _, Json a) async {
           ],
         },
     ],
-    if (whole != null)
-      if (TextStates.of(whole) case final all)
-        'versions': versionsJson(all, all.versionsOf(whole, 0)),
+    if (whole != null) ...{
+      'edition': whole.passageText(0).trim(),
+      'versions': versionsJson(TextStates.of(whole), TextStates.of(whole).versionsOf(whole, 0)),
+    },
   };
 }
 
@@ -769,7 +770,11 @@ Future<Json> _states(Library library, Json a) async {
       'source': _source(pack.info),
       'passages': [
         for (final p in found.take(limit))
-          {'ref': pack.refs[p], 'versions': versionsJson(all, all.versionsOf(pack, p))},
+          {
+            'ref': pack.refs[p],
+            'edition': pack.passageText(p).trim(),
+            'versions': versionsJson(all, all.versionsOf(pack, p)),
+          },
       ],
       if (found.length > limit) 'more_passages': found.length - limit,
     };

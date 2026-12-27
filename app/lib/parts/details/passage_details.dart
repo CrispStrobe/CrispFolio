@@ -341,6 +341,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   _pack.info.language,
                   _shelf.textSize,
                   rightToLeft: _pack.info.rightToLeft,
+                  edition: _pack.passageText(widget.detail.passage),
                 ),
               // There can be dozens of them, and few readers want to see them.
               if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
@@ -905,14 +906,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
   }
 }
 
-/// The whole text of a passage in all its versions, and who has which. The one that most have comes first, and in
-/// the others colour shows what is different there.
+/// The whole text of a passage in all its versions, and who has which. The one that most have comes first. Colour shows
+/// what is not as in the edition.
 class _Versions extends StatelessWidget {
-  const _Versions(this.versions, this.language, this.textSize, {this.rightToLeft = false});
+  const _Versions(
+    this.versions,
+    this.language,
+    this.textSize, {
+    required this.edition,
+    this.rightToLeft = false,
+  });
 
   /// What [versionsJson] gives.
   final List<Json> versions;
-  final String language;
+  final String edition, language;
   final bool rightToLeft;
   final double textSize;
 
@@ -920,7 +927,6 @@ class _Versions extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final witnesses = {for (final v in versions) ...(v['states'] as List).cast<String>()};
-    final first = versions.first['text'] as String;
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text(tr('{0} texts of the whole passage', ['${versions.length}'])),
@@ -933,7 +939,7 @@ class _Versions extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SelectableText.rich(
-                  TextSpan(children: _marked(theme.colorScheme, first, v['text'] as String)),
+                  TextSpan(children: _marked(theme.colorScheme, edition, v['text'] as String)),
                   textDirection: rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                   style: readingStyle(context, language, textSize * 0.92),
                 ),
@@ -946,11 +952,13 @@ class _Versions extends StatelessWidget {
     );
   }
 
-  /// [text] with the words coloured that [first] does not have at that place, and in grey what is not known.
-  static List<TextSpan> _marked(ColorScheme colors, String first, String text) {
-    final words = text.split(' '), others = first.split(' ');
+  /// [text] with the words coloured that [edition] does not have at that place, and in grey what is not known.
+  static List<TextSpan> _marked(ColorScheme colors, String edition, String text) {
+    final words = text.split(' '), others = edition.split(RegExp(r'\s+'));
     // Two long chapters would take too long.
-    final own = words.length * others.length > 250000 ? null : _inBoth(others, words);
+    final own = words.length * others.length > 250000
+        ? null
+        : _inBoth([...others.map(_bare)], [...words.map(_bare)]);
     var unknown = false;
     return [
       for (final (i, word) in words.indexed)
@@ -974,6 +982,10 @@ class _Versions extends StatelessWidget {
         }(),
     ];
   }
+
+  /// The word without marks around it, which may stand at another one.
+  static String _bare(String word) =>
+      word.replaceAll(RegExp(r'^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$', unicode: true), '');
 
   /// Which of [b] are in the longest row that it has in common with [a].
   static Set<int> _inBoth(List<String> a, List<String> b) {
@@ -1082,7 +1094,7 @@ class _ManuscriptsState extends State<_Manuscripts> {
         ],
         if (((widget.found['versions'] as List?) ?? const []).cast<Json>() case final versions
             when versions.length > 1)
-          _Versions(versions, 'grc', widget.textSize),
+          _Versions(versions, 'grc', widget.textSize, edition: widget.found['edition'] as String),
         if (witnesses.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(tr('Transcription of a manuscript'), style: small),
