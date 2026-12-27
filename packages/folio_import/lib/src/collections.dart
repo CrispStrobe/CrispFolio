@@ -530,7 +530,7 @@ const _allScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9e1e843ddd91cd813e6af82e83ec72d58999f4c4/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6118c4756587e6309e1eb046791b6cee7af2e9c3/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
