@@ -47,3 +47,15 @@ python3 tool/compare_nlp_reviews.py ar.review.json --compare first.json second.j
 The comparison validates IDs and complete text coverage. It computes micro F1 between readers for exact spans and for exact spans with matching tags. Every disagreement goes to adjudication. This measures reader agreement. A system evaluation requires a separate run against the frozen adjudicated data.
 
 A hosted extraction check found eight passages in each of the six panels using the corresponding distilled POS rows and external POS benchmark as exclusions. This covers only the specified files. Al-Kāfī I.3 also served as development data for the separate Arabic vowel model. Keep it out of independent vowel or joint evaluation.
+
+## Local annotation and model scoring
+
+Download [the offline reviewer](../tool/review_nlp.html) as an HTML file and open it locally in a modern browser. Choose a screened panel JSON file. The reviewer checks passage identifiers and shows edition credits. The highlighted chunk starts at the next non-space character. Shorten it to split off punctuation or another surface token, then select a POS tag. **Undo last** returns to the preceding token. **Save draft** downloads a partial sheet. To resume, open the same panel and use **Resume** with the draft. The reviewer blocks completed export until all passages have been covered. It sends no data and contains no predictions.
+
+Have each reader start with a blank sheet. Use the existing comparison tool and adjudicate disagreements before scoring the model. The [native scorer](../tool/score_nlp_review.py) checks complete text coverage and converts the helper’s UTF-8 byte offsets to character positions. Missed and extra tokens affect the denominator. The result contains aggregate span F1 and joint span-plus-POS F1 by genre, together with file hashes.
+
+```sh
+python3 tool/score_nlp_review.py ar.review.json ar.adjudicated.json /path/to/crisp-ar /path/to/ar.gguf
+```
+
+All six panels passed an offline Chromium workflow test with temporary placeholder tags. The five native scoring runs also used placeholder tags to check the file format and offsets. These checks yield no linguistic accuracy estimate. No placeholder sheet belongs in a training or evaluation set.
