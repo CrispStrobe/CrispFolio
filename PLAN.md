@@ -128,3 +128,24 @@ Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligati
 ND, research-only and unclear grants excluded. Publish only verified source packs,
 compare HF parent and verify resulting digests before pinning. Reuse existing CI,
 no duplicate jobs. Defer shared reader changes until coordination with #90.
+
+## Aristotle scholarly reader parity (ARI, claimed 2026-12-27)
+
+**Owner** — classical/medieval scholarly acquisition thread; branch
+`feature/aristotle-scholarly-parity-20261227`. Work independently of the medieval
+publication/PR #97, ALC and biblical evidence lanes; coordinate shared reader
+changes before merging. See [the comparison and acceptance criteria](docs/ARISTOTLE_PARITY.md).
+
+| ID | Status and scope | Acceptance checks |
+| --- | --- | --- |
+| ARI-01 | Implemented on feature branch · edition rights, provenance and existing metadata. | Keep old immutable URLs and payload hashes; De Plantis Tier B, Fuhrmann-derived Rhetorica ad Alexandrum Greek held until source-specific clearance. Correct four secondary translator edition labels. Reconcile HF catalogue rights metadata without duplicating text uploads. |
+| ARI-02 | Claimed · Acquire additional licensed English/German translations and corrected text rows. | Audit 18 absent public-registry translation entries against all installed collections and individual editions, then obtain independent rights to text and alignment. Preserve old versions, author-attribution and non-Bekker reference schemes. Publish only verified eligible files, with exact hashes and immutable revisions. |
+| ARI-03 | Initial implementation · Project Bekker anchors from word links and make source vs approximate visible. | Unicode-safe offsets, no clamped false positions, source milestones retained, uncertain projected captions labelled. Pilot CLI and reader; evaluate independently reviewed held-out hard cases against baseline and report exact, ±5 and ±10 words. |
+| ARI-04 | Claimed · Match precise chapter boundaries, paragraph-level and synchronized scrolling across differently sized translations. | Sample Ethics VI.2, Politics, Rhetoric, reversed/omitted clauses and chapter starts mid-column. Only reviewed chapter starts are exact; scroll lock must not skip passages and must work on phone. |
+| ARI-05 | Initial implementation · Lexicon by author, accent-sensitive queries and alphabet/frequency sorting; complete bilingual search. | Ensure author-scoped results count only that corpus and link to matching concordance. Greek lemma and English phrase AND/OR, proximity and exclusions across corresponding spans; compare per-chapter counts, measure paging latency. |
+| ARI-06 | Planned · Morphology, dictionaries, phrases and word-level links at corpus scale. | Keep separate data grants: CC BY-SA LSJ in Tier B, independently cleared morphology and local aligner; distinguish supplied translation words from no-link and ambiguity. Cross-language links reusable for Plato, Homer, Latin and Arabic texts. |
+| ARI-07 | Planned · Cross-reference and correction evidence. | Edition-aware citation export, source locations, report errors, show reviewed vs algorithmic placement and preserve corrections instead of overriding text. Support reception links to scholastic translations and commentaries under MED-32/33. |
+
+Use free tiers and consolidated CI; no new publication until edition-specific
+rights and hashes are checked, and no competing publication runs. Full parity
+requires independent validation, not just implementing the controls.

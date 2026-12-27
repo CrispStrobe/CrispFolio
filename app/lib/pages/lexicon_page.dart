@@ -24,6 +24,10 @@ class LexiconPage extends StatefulWidget {
 class _LexiconPageState extends State<LexiconPage> {
   final _find = TextEditingController();
   String? _language;
+  String? _author;
+  bool _alphabetical = false;
+  int _loadGeneration = 0;
+  List<String> _scopeIds = const [];
 
   /// Null until all texts are read.
   Lexicon? _lexicon;
@@ -65,11 +69,16 @@ class _LexiconPageState extends State<LexiconPage> {
   /// Reads one text after the other, so that not all are in memory at once and
   /// the page can show how far it is.
   Future<void> _load() async {
-    final shelf = ShelfScope.of(context), language = _language;
+    final shelf = ShelfScope.of(context), language = _language, author = _author;
+    final generation = ++_loadGeneration;
     final ids = [
       for (final i in shelf.items)
-        if (isText(i.info) && _short(i.info) == language) i.info.id,
+        if (isText(i.info) &&
+            _short(i.info) == language &&
+            (author == null || i.info.author == author))
+          i.info.id,
     ];
+    _scopeIds = ids;
     _lexicon = null;
     _error = null;
     _read = 0;
@@ -78,25 +87,25 @@ class _LexiconPageState extends State<LexiconPage> {
     try {
       for (final id in ids) {
         final pack = await shelf.openTransient(id);
-        if (!mounted || _language != language) return;
+        if (!mounted || _loadGeneration != generation) return;
         lexicon.add(pack);
         setState(() => _read++);
         // Lets the page be drawn.
         await Future<void>.delayed(Duration.zero);
-        if (!mounted || _language != language) return;
+        if (!mounted || _loadGeneration != generation) return;
       }
       setState(() {
         _lexicon = lexicon;
         _choose();
       });
     } catch (e) {
-      if (mounted && _language == language) setState(() => _error = e);
+      if (mounted && _loadGeneration == generation) setState(() => _error = e);
     }
   }
 
   void _choose() {
     _asked = _find.text;
-    _shown = _lexicon?.find(_asked, _language!).toList() ?? const [];
+    _shown = _lexicon?.find(_asked, _language!, alphabetical: _alphabetical).toList() ?? const [];
   }
 
   @override
@@ -106,6 +115,10 @@ class _LexiconPageState extends State<LexiconPage> {
       for (final i in ShelfScope.of(context).items)
         if (isText(i.info)) _short(i.info),
     }.toList()..sort((a, b) => trLanguage(a).compareTo(trLanguage(b)));
+    final authors = {
+      for (final i in ShelfScope.of(context).items)
+        if (isText(i.info) && _short(i.info) == _language && i.info.author != null) i.info.author!,
+    }.toList()..sort();
     final lexicon = _lexicon;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Lexicon'), overflow: TextOverflow.ellipsis)),
@@ -131,12 +144,46 @@ class _LexiconPageState extends State<LexiconPage> {
                         ],
                         onChanged: (language) {
                           if (language == null || language == _language) return;
-                          setState(() => _language = language);
+                          setState(() {
+                            _language = language;
+                            _author = null;
+                          });
                           unawaited(_load());
                         },
                       ),
                       const SizedBox(height: 12),
                     ],
+                    if (authors.length > 1) ...[
+                      DropdownButtonFormField<String>(
+                        key: ValueKey(_language),
+                        isExpanded: true,
+                        initialValue: _author ?? '',
+                        decoration: InputDecoration(labelText: tr('Author')),
+                        items: [
+                          DropdownMenuItem(value: '', child: Text(tr('All authors'))),
+                          for (final author in authors)
+                            DropdownMenuItem(value: author, child: Text(author)),
+                        ],
+                        onChanged: (author) {
+                          setState(() => _author = author == '' ? null : author);
+                          unawaited(_load());
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    DropdownButtonFormField<bool>(
+                      initialValue: _alphabetical,
+                      decoration: InputDecoration(labelText: tr('Sort by')),
+                      items: [
+                        DropdownMenuItem(value: false, child: Text(tr('Frequency'))),
+                        DropdownMenuItem(value: true, child: Text(tr('Alphabetical'))),
+                      ],
+                      onChanged: (value) => setState(() {
+                        _alphabetical = value ?? false;
+                        _choose();
+                      }),
+                    ),
+                    const SizedBox(height: 12),
                     Typed(
                       _find,
                       languages: [?_language],
@@ -194,7 +241,11 @@ class _LexiconPageState extends State<LexiconPage> {
                   sliver: SliverList.separated(
                     itemCount: _shown.length,
                     separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (_, i) => _LemmaTile(_shown[i], _language!),
+                    itemBuilder: (_, i) => _LemmaTile(
+                      _shown[i],
+                      _language!,
+                      books: _author == null ? null : (title: _author!, ids: _scopeIds),
+                    ),
                   ),
                 ),
             ],
@@ -213,7 +264,9 @@ class _LexiconPageState extends State<LexiconPage> {
 }
 
 class _LemmaTile extends StatelessWidget {
-  const _LemmaTile(this.entry, this.language);
+  const _LemmaTile(this.entry, this.language, {this.books});
+
+  final ({String title, List<String> ids})? books;
 
   final LexiconEntry entry;
   final String language;
@@ -227,9 +280,11 @@ class _LemmaTile extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     final words = FolioWords.of(context);
     return InkWell(
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => SearchAllPage(initialQuery: _query))),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SearchAllPage(initialQuery: _query, books: books),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
