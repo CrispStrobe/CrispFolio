@@ -110,3 +110,5 @@ The first test validates UTF-8 spans and exercises a CLI pipe. Run it again
 with `CRISPNLP_REFINED=1` after installing the two optional weights.
 The second checks native encoder selection, a temporary index and retrieval
 from a two-verse range. These checks do not download data or change books.
+
+See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.
