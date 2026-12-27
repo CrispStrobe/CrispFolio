@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
+  `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
+  57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where
+  `qͥbꝰ`, `ꝓpt̓` and `dn̄s` stand ([measurements](DESIGN.md)). `⁊` is a word now, and is found as *et*.
 - **What came in this week, beside what was there.** Galen, Aristotle, Alexander, Ptolemy and Archimedes have their Arabic
   and Latin versions from the Arabic and Latin Corpus in the same place as the Greek: 36 texts. The Latin *De accidenti et morbo* is
   four books of Galen in one, and stands under each. *De utilitate pulsus*, which the corpus calls *On the Use of Breathing*, is his

@@ -103,8 +103,8 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **What came in lately** is compared with what was there: MGH, the Arabic and Latin Corpus, OpenITI, the prints of the
   Badische Landesbibliothek. Each new collection needs the same look: authors under two names, and works that are here already.
   In four volumes of charters of the MGH, a bracket after a word is what openMGH left of the signs of notes, `a)`.
-- **Abbreviations in early prints**: the Reichenau prints have `quibꝰ`, `ꝑ` and `dn̄i` as printed, so that no search
-  finds *quibus*, *per* and *domini*.
+- **Abbreviations in early prints** are written out by hand so far, text by text, in the app or with `folio expand`. The prints from Reichenau
+  should be offered as finished packs with it, as the Cusanus is.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
