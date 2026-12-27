@@ -101,6 +101,38 @@ void main() {
     expect(places[1].rows.first, startsWith('xal thy rov'));
   });
 
+  test('a few lines in columns are found below a page of other text', () {
+    String numbers(int i) => line(150, 100, '${201 + 2 * i}') + line(1700, 100, '${202 + 2 * i}');
+    // The program that read the scan took what stands side by side for one line.
+    String both(int i, int y) =>
+        '${line(150, y, 'xal thy rov Oeov tH $i; Goa aut6v dt').replaceFirst('</LINE>', '')}'
+        '${line(1050, y, 'et primo quae Dominus locutus est nobis', tag: '')}';
+    String contents({required int columns}) => page([
+      numbers(3),
+      for (var k = 0; k < 24; k++)
+        line(
+          150,
+          300 + k * 60,
+          [for (var w = 0; w < 14; w++) 'imperator'.substring((k * 5 + w * w) % 7)].join(' '),
+        ),
+      for (var k = 0; k < columns; k++) both(3, 1900 + k * 60),
+    ]);
+    List<int> lines(String last) => [
+      for (final p in illegibleLines(
+        [
+          for (var i = 0; i < 3; i++)
+            page([numbers(i), for (var k = 0; k < 16; k++) both(i, 300 + k * 60)]),
+          last,
+          for (var i = 4; i < 7; i++)
+            page([numbers(i), for (var k = 0; k < 16; k++) both(i, 300 + k * 60)]),
+        ].join(),
+      ))
+        p.lines.where((l) => l.right < 1050).length,
+    ];
+    expect(lines(contents(columns: 5)), [16, 16, 16, 5, 16, 16, 16]);
+    expect(lines(contents(columns: 0)), [16, 16, 16, 0, 16, 16, 16]);
+  });
+
   test('Latin that was read with Greek letters is left out', () {
     const greek = [
       'καὶ θρασὺς ἄχνυτο Πέτρος ὅτι τρίτον εἶπεν Ἰησοῦς',

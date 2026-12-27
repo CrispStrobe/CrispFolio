@@ -576,11 +576,11 @@ def early_writings():
                   w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), 'fathers/' + w['file'])
 
 
-def wikisource_translations():
-    """English translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
-    for w in json.loads(read(HERE + '/tool/wikisource_works.json'))['works']:
-        yield row(w['id'], 'en', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + f"; tr. {' and '.join(w['translators'])}", w['file'])
+def wikisource_translations(file='wikisource_works.json', language='en'):
+    """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
+    for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
+        yield row(w['id'], language, os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'])
 
 
 def isicily():
@@ -1393,6 +1393,7 @@ COLLECTIONS = {
     'church-fathers': church_fathers,
     'early-writings': early_writings,
     'wikisource-translations': wikisource_translations,
+    'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

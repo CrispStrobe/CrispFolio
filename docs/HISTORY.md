@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
+  Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original
+  ([where they come from](SOURCES.md#ancient-and-medieval-works-in-french-wikisource)).
 - **Greek plays, Ghazali, the *Kalevala* and the *Heimskringla* in English.** 51 more works from Wikisource, 1 million words: Aristophanes' eleven comedies, all seven tragedies of
   Sophocles in Plumptre's verse and of Aeschylus in Swanwick's, four of Aeschylus in Morshead's, fifteen of Euripides in Way's, Hanno's voyage and the *Periplus of the Erythraean Sea*,
   al-Ghazali's *Confessions* beside the Arabic and his *Alchemy of Happiness* twice. 47 stand beside the original
@@ -22,6 +25,8 @@ Completed plan items and lanes, newest first.
 - **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
   the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
 - **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
+- **The beginnings of books in Migne.** Where a book begins below a page of contents, its first lines stand in two columns that nobody looked for, so
+  Greek and Latin ran into each other. 1,759 such lines are found now in 39 volumes, by the place of the columns on the pages around.
 - **Greek of six more volumes.** 10, 19, 40, 131, 142 and 143 are read, checked and offered, 1.1 million words. Apostrophes, words broken at the end of a
   line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million

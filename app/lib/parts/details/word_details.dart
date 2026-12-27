@@ -230,6 +230,22 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
+        if (info.id.startsWith('sefaria.bavli.'))
+          if (knownDafWord(shownHeadline) case (final language, final root))
+            Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}')
+          else if (!kIsWeb)
+            TextButton(
+              onPressed: () async {
+                final daf = Daf.parse(
+                  info.id.substring('sefaria.bavli.'.length),
+                  _pack.refs[widget.detail.passage].split('.').first,
+                );
+                if (daf != null) {
+                  await dafWord(context, daf, shownHeadline);
+                }
+              },
+              child: Text(tr('Send word to talmud.dev · Language and root')),
+            ),
         if (hasDiff)
           Padding(
             padding: const EdgeInsets.only(top: 2),

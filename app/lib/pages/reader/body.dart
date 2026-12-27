@@ -18,6 +18,17 @@ class _ReaderState extends State<_Reader> {
   PackInfo get _info => _pack.info;
   bool get _scripture => _info.references == 'bible' || isQuran(_pack);
 
+  Daf? get _currentDaf => Daf.parse(
+    _info.id.substring('sefaria.bavli.'.length),
+    _pack.refs[_controller!.current.value].split('.').first,
+  );
+
+  void _studyDaf() {
+    final daf = _currentDaf;
+    if (daf == null) return;
+    unawaited(openDaf(context, daf, [for (final i in _pack.find(daf.page)) _pack.passageText(i)]));
+  }
+
   void _study() {
     final controller = _controller!;
     if (_wide) {
@@ -1015,6 +1026,29 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        if (_info.id.startsWith('sefaria.bavli.'))
+          (
+            Icons.link,
+            tr('Copy daf link'),
+            () {
+              final daf = _currentDaf;
+              if (daf != null) {
+                unawaited(copyDafLink(context, daf));
+              }
+            },
+          ),
+        if (_info.id == 'wlc')
+          for (final israel in [false, true])
+            (
+              Icons.calendar_today,
+              israel ? tr('Weekly portion · Israel') : tr('Weekly portion · Diaspora'),
+              () {
+                final target = _pack
+                    .find(weeklyPortion(DateTime.now(), israel: israel))
+                    .firstOrNull;
+                if (target != null) _jump(target);
+              },
+            ),
         if (isTafsir(_pack) || isQuran(_pack))
           (
             Icons.menu_book,
@@ -1175,6 +1209,12 @@ class _ReaderState extends State<_Reader> {
               ),
               titleSpacing: 0,
               actions: [
+                if (_info.id.startsWith('sefaria.bavli.'))
+                  IconButton(
+                    tooltip: tr('Study daf online · talmud.dev'),
+                    icon: const Icon(Icons.account_tree_outlined),
+                    onPressed: _studyDaf,
+                  ),
                 if (_scripture)
                   IconButton(
                     tooltip: tr('Study current passage'),

@@ -306,6 +306,9 @@ const germanMessages = {
   'Ancient and Medieval Works in English (Wikisource)':
       'Antike und mittelalterliche Werke auf Englisch (Wikisource)',
   'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Cicero, Pindar, Arrian, den griechischen Dramatikern, Senecas Tragödien, Dionysius Areopagita, al-Ghazali, dem Kalevala und anderen',
+  'Ancient and Medieval Works in French (Wikisource)':
+      'Antike und mittelalterliche Werke auf Französisch (Wikisource)',
+  'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Ältere Übersetzungen von Platon, Aristoteles, Xenophon, Plutarchs Lebensbeschreibungen, Herodot, Homer, den griechischen Dramatikern, Plotin, Galen, Vergil, Ovid, Horaz, Lukrez, Tacitus, dem Koran, Ibn Battuta, dem Rigveda, der Edda und anderen',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Die Inschriften des antiken Sizilien in allen Sprachen, nach Orten',
   'Latin inscriptions': 'Lateinische Inschriften',

@@ -72,6 +72,7 @@ void main() {
     ('church-fathers', 'fathers_works.json', 'fathers.'),
     ('early-writings', 'early_works.json', 'early.'),
     ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
+    ('wikisource-french', 'wikisource_french_works.json', 'wikisource-fr.'),
   ]) {
     test('The list of $collection is that of the catalogue, and its originals are there', () async {
       // CI runs the tests from the root, `dart test` in the package from there.
