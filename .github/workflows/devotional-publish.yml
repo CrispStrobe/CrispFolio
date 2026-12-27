@@ -1,7 +1,6 @@
 name: Publish reviewed Arabic devotional readers
 on:
-  push:
-    branches: [corpus/ar-devotional-publish]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

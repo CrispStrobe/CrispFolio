@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Arabic–Latin parallel previews offer optional lexical cues at a selected
+  occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)
+  found the target in the first two results for all 17 Arabic queries.
+
 - MED-24, MED-27 and MED-28 added 121 verified Reichenau OCR and ALTO
   pairs, eight Berlin manuscript excerpts and eleven SCTA licence groups.
 
