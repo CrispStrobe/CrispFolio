@@ -1,0 +1,2656 @@
+{
+ "repository": "PersDigUMD/PDL",
+ "commit": "1d9ec2450d62874f60dc5fd9e6c55c7048c5a36c",
+ "licence": "CC-BY-SA-4.0",
+ "left_out": [
+  [
+   "attar/manteghotteyr",
+   "no file in the source"
+  ],
+  [
+   "jabali/divan",
+   "no file in the source"
+  ],
+  [
+   "kesayee/divan",
+   "no file in the source"
+  ],
+  [
+   "khalili/divan",
+   "the poet died in 1987"
+  ],
+  [
+   "khayyam/divan",
+   "no file in the source"
+  ],
+  [
+   "rahi/divan",
+   "the poet died in 1968"
+  ],
+  [
+   "saadi/divan",
+   "no file in the source"
+  ],
+  [
+   "shahriar/heydarbaba",
+   "the poet died in 1988"
+  ],
+  [
+   "shahriar/heydarbaba2",
+   "the poet died in 1988"
+  ]
+ ],
+ "works": [
+  {
+   "id": "pdl.abusaeed.divan",
+   "file": "abusaeed/divan/abusaid.divan.pdl.xml",
+   "author": "Abu Saʿid Abuʾl-Khayr",
+   "title": "Divan",
+   "persian_author": "ابوسعید ابوالخیر",
+   "persian_title": "دیوان اشعار",
+   "died": 1049
+  },
+  {
+   "id": "pdl.anvari.divan",
+   "file": "anvari/divan/anvari.divan.pdl.xml",
+   "author": "Anvari",
+   "title": "Divan",
+   "persian_author": "انوری",
+   "persian_title": "دیوان اشعار",
+   "died": 1189
+  },
+  {
+   "id": "pdl.attar.30fasl",
+   "file": "attar/30fasl/attar.sifasl.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Si Fasl",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "سی فصل",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.asrarname",
+   "file": "attar/asrarname/attar.asrarnameh.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Asrarnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "اسرارنامه",
+   "died": 1221,
+   "chapters": [
+    [
+     "abkhsh1",
+     "1",
+     "بخش اول"
+    ],
+    [
+     "abkhsh2",
+     "2",
+     "بخش دوم"
+    ],
+    [
+     "abkhsh3",
+     "3",
+     "بخش سوم"
+    ],
+    [
+     "abkhsh4",
+     "4",
+     "بخش چهارم"
+    ],
+    [
+     "abkhsh5",
+     "5",
+     "بخش پنجم"
+    ],
+    [
+     "abkhsh6",
+     "6",
+     "بخش ششم"
+    ],
+    [
+     "abkhsh7",
+     "7",
+     "بخش هفتم"
+    ],
+    [
+     "abkhsh8",
+     "8",
+     "بخش هشتم"
+    ],
+    [
+     "abkhsh9",
+     "9",
+     "بخش نهم"
+    ],
+    [
+     "abkhsh10",
+     "10",
+     "بخش دهم"
+    ],
+    [
+     "abkhsh11",
+     "11",
+     "بخش یازدهم"
+    ],
+    [
+     "abkhsh12",
+     "12",
+     "بخش دوازدهم"
+    ],
+    [
+     "abkhsh13",
+     "13",
+     "بخش سیزدهم"
+    ],
+    [
+     "abkhsh14",
+     "14",
+     "بخش چهاردهم"
+    ],
+    [
+     "abkhsh15",
+     "15",
+     "بخش پانزدهم"
+    ],
+    [
+     "abkhsh16",
+     "16",
+     "بخش شانزدهم"
+    ],
+    [
+     "abkhsh17",
+     "17",
+     "بخش هفدهم"
+    ],
+    [
+     "abkhsh18",
+     "18",
+     "بخش هجدهم"
+    ],
+    [
+     "abkhsh19",
+     "19",
+     "بخش نوزدهم"
+    ],
+    [
+     "abkhsh20",
+     "20",
+     "بخش بیستم"
+    ],
+    [
+     "abkhsh21",
+     "21",
+     "بخش بیست و یکم"
+    ],
+    [
+     "abkhsh22",
+     "22",
+     "بخش بیست و دوم"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.attar.bayanolershad",
+   "file": "attar/bayanolershad/attar.bayanolershad.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Bayan al-Ershad",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "بیان الارشاد",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.bisarname",
+   "file": "attar/bisarname/attar.bisarnameh.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Bisarnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "بی‌سرنامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.bolbolname",
+   "file": "attar/bolbolname/attar.bolbolnameh.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Bolbolnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "بلبل نامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.divan",
+   "file": "attar/divan/attar.divan.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Divan",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "دیوان اشعار",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.elahiname",
+   "file": "attar/elahiname/attar.elahinameh.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Elahinameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "الهی نامه",
+   "died": 1221,
+   "chapters": [
+    [
+     "ebkhsh0",
+     "0",
+     "آغاز کتاب"
+    ],
+    [
+     "ebkhsh1",
+     "1",
+     "بخش اول"
+    ],
+    [
+     "ebkhsh2",
+     "2",
+     "بخش دوم"
+    ],
+    [
+     "ebkhsh3",
+     "3",
+     "بخش سوم"
+    ],
+    [
+     "ebkhsh4",
+     "4",
+     "بخش چهارم"
+    ],
+    [
+     "ebkhsh5",
+     "5",
+     "بخش پنجم"
+    ],
+    [
+     "ebkhsh6",
+     "6",
+     "بخش ششم"
+    ],
+    [
+     "ebkhsh7",
+     "7",
+     "بخش هفتم"
+    ],
+    [
+     "ebkhsh8",
+     "8",
+     "بخش هشتم"
+    ],
+    [
+     "ebkhsh9",
+     "9",
+     "بخش نهم"
+    ],
+    [
+     "ebkhsh10",
+     "10",
+     "بخش دهم"
+    ],
+    [
+     "ebkhsh11",
+     "11",
+     "بخش یازدهم"
+    ],
+    [
+     "ebkhsh12",
+     "12",
+     "بخش دوازدهم"
+    ],
+    [
+     "ebkhsh13",
+     "13",
+     "بخش سیزدهم"
+    ],
+    [
+     "ebkhsh14",
+     "14",
+     "بخش چهاردهم"
+    ],
+    [
+     "ebkhsh15",
+     "15",
+     "بخش پانزدهم"
+    ],
+    [
+     "ebkhsh16",
+     "16",
+     "بخش شانزدهم"
+    ],
+    [
+     "ebkhsh17",
+     "17",
+     "بخش هفدهم"
+    ],
+    [
+     "ebkhsh18",
+     "18",
+     "بخش هجدهم"
+    ],
+    [
+     "ebkhsh19",
+     "19",
+     "بخش نوزدهم"
+    ],
+    [
+     "ebkhsh20",
+     "20",
+     "بخش بیستم"
+    ],
+    [
+     "ebkhsh21",
+     "21",
+     "بخش بیست و یکم"
+    ],
+    [
+     "ebkhsh22",
+     "22",
+     "بخش بیست و دوم"
+    ],
+    [
+     "ebkhsh23",
+     "23",
+     "بخش پایانی"
+    ],
+    [
+     "ebkhsh24",
+     "24",
+     "روایت دیگر دیباچۀ الهینامه"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.attar.fn",
+   "file": "attar/fn/attar.fotovvatnameh.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Fotovvatnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "فتوت نامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.hylajname",
+   "file": "attar/hylajname/attar.hylajname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Haylajnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "هیلاج نامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.jz",
+   "file": "attar/jz/attar.jz.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Jowhar al-Zat",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "جوهرالذات",
+   "died": 1221,
+   "chapters": [
+    [
+     "d1",
+     "1",
+     "دفتر اول"
+    ],
+    [
+     "d2",
+     "2",
+     "دفتر دوم"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.attar.khosroname",
+   "file": "attar/khosroname/attar.khosroname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Khosrownameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "خسرونامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.ma",
+   "file": "attar/ma/attar.ma.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Mazhar al-ʿAjayeb",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "مظهرالعجایب",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.mazhar",
+   "file": "attar/mazhar/attar.mazhar.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Mazhar",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "مظهر",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.mokhtarname",
+   "file": "attar/mokhtarname/attar.mokhtarname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Mokhtarnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "مختارنامه",
+   "died": 1221,
+   "chapters": [
+    [
+     "bb1",
+     "1",
+     "باب اول: در توحیدِ باری عزّ شأنه"
+    ],
+    [
+     "bb2",
+     "2",
+     "باب دوم: در نعت سیدالمرسلین صلّی اللّه علیه و سلّم"
+    ],
+    [
+     "bb3",
+     "3",
+     "باب سوم: در فضیلت صحابه رضی الله عنهم اجمعین"
+    ],
+    [
+     "bb4",
+     "4",
+     "باب چهارم: در معانی كه تعلّق به توحید دارد"
+    ],
+    [
+     "bb5",
+     "5",
+     "باب پنجم: در بیان توحید به زبان تفرید"
+    ],
+    [
+     "bb6",
+     "6",
+     "باب ششم: در بیان محو شدۀ توحید و فانی در تفرید"
+    ],
+    [
+     "bb7",
+     "7",
+     "باب هفتم: در بیان آنكه آنچه نه قدم است همه محو عدم است"
+    ],
+    [
+     "bb8",
+     "8",
+     "باب هشتم: در تحریض نمودن به فنا و گم بودن در بقا"
+    ],
+    [
+     "bb9",
+     "9",
+     "باب نهم: در مقام حیرت و سرگشتگی"
+    ],
+    [
+     "bb10",
+     "10",
+     "باب دهم: در معانی مختلف كه تعلّق به روح دارد"
+    ],
+    [
+     "bb11",
+     "11",
+     "باب یازدهم: در آنكه سرّ غیب و روح نه توان گفت و نه توان"
+    ],
+    [
+     "bb12",
+     "12",
+     "باب دوازدهم: در شكایت از نفس خود"
+    ],
+    [
+     "bb13",
+     "13",
+     "باب سیزدهم: در ذمِّ مردمِ ب‍یحوصله و معانی كه تعلّق به"
+    ],
+    [
+     "bb14",
+     "14",
+     "باب چهاردهم: در ذَمّ دنیا و شكایت از روزگار غدّار"
+    ],
+    [
+     "bb15",
+     "15",
+     "باب پانجدهم: در نیازمندی به ملاقات همدمی محرم"
+    ],
+    [
+     "bb16",
+     "16",
+     "باب شانزدهم: در عزلت و اندوه و درد وصبر گزیدن"
+    ],
+    [
+     "bb17",
+     "17",
+     "باب هفدهم: در بیان خاصیت خموشی گزیدن"
+    ],
+    [
+     "bb18",
+     "18",
+     "باب هشدهم: در همّت بلند داشتن و در كار تمام بودن"
+    ],
+    [
+     "bb19",
+     "19",
+     "باب نوزدهم: در ترك تفرقه گفتن و جمعیت جستن"
+    ],
+    [
+     "bb20",
+     "20",
+     "باب بیستم: در ذُلّ و بار كشیدن و یكرنگی گزیدن"
+    ],
+    [
+     "bb21",
+     "21",
+     "باب بیست و یكم: در كار با حق گذاشتن و همه از او دیدن"
+    ],
+    [
+     "bb22",
+     "22",
+     "باب بیست و دوم: در روی به آخرت آوردن و ترك دنیا كردن"
+    ],
+    [
+     "bb23",
+     "23",
+     "باب بیست و سوم: در خوف عاقبت و سیری نمودن از عمر"
+    ],
+    [
+     "bb24",
+     "24",
+     "باب بیست و چهارم:درآنكه مرگ لازم وروی زمین خاك رفتگانست"
+    ],
+    [
+     "bb25",
+     "25",
+     "باب بیست و پنجم: در مراثی رفتگان"
+    ],
+    [
+     "bb26",
+     "26",
+     "باب بیست و ششم: در صفت گریستن"
+    ],
+    [
+     "bb27",
+     "27",
+     "باب بیست و هفتم: در نومیدی و به عجز معترف شدن"
+    ],
+    [
+     "bb28",
+     "28",
+     "باب بیست و هشتم: در امیدواری نمودن"
+    ],
+    [
+     "bb29",
+     "29",
+     "باب بیست و نهم: در شوق نمودن معشوق"
+    ],
+    [
+     "bb30",
+     "30",
+     "باب سیام: در فراغت نمودن از معشوق"
+    ],
+    [
+     "bb31",
+     "31",
+     "باب سی و یكم: در آنكه وصل معشوق به كس نرسد"
+    ],
+    [
+     "bb32",
+     "32",
+     "باب سی و دوم: در شكایت كردن از معشوق"
+    ],
+    [
+     "bb33",
+     "33",
+     "باب سی و سوم: در شكر نمودن از معشوق"
+    ],
+    [
+     "bb34",
+     "34",
+     "باب سی و چهارم: در صفتِ آمدن معشوق"
+    ],
+    [
+     "bb35",
+     "35",
+     "باب سی و پنجم: در صفت روی و زلف معشوق"
+    ],
+    [
+     "bb36",
+     "36",
+     "باب سی و ششم: در صفت چشم و ابروی معشوق"
+    ],
+    [
+     "bb37",
+     "37",
+     "باب سی و هفتم: در صفت خط و خال معشوق"
+    ],
+    [
+     "bb38",
+     "38",
+     "باب سی و هشتم: در صفت لب و دهان معشوق"
+    ],
+    [
+     "bb39",
+     "39",
+     "باب سی و نهم: در صفتِ میان و قدِ معشوق"
+    ],
+    [
+     "bb40",
+     "40",
+     "باب چهلم: در ناز و بیوفائی معشوق"
+    ],
+    [
+     "bb41",
+     "41",
+     "باب چهل و یكم: در صفت بیچارگی عاشق"
+    ],
+    [
+     "bb42",
+     "42",
+     "باب چهل و دوم: در صفت دردمندی عاشق"
+    ],
+    [
+     "bb43",
+     "43",
+     "باب چهل و سوم: در صفت دردمندی عاشق"
+    ],
+    [
+     "bb44",
+     "44",
+     "باب چهل و چهارم: در قلندریات و خمریات"
+    ],
+    [
+     "bb45",
+     "45",
+     "باب چهل و پنجم: در معانیی كه تعلق به گل دارد"
+    ],
+    [
+     "bb46",
+     "46",
+     "باب چهل و ششم: در معانیی كه تعلّق به صبح دارد"
+    ],
+    [
+     "bb47",
+     "47",
+     "باب چهل و هفتم: در معانیی كه تعلق به شمع دارد"
+    ],
+    [
+     "bb48",
+     "48",
+     "باب چهل و هشتم: در سخن گفتن به زبان شمع"
+    ],
+    [
+     "bb49",
+     "49",
+     "باب چهل و نهم: در سخن گفتن به زبان پروانه"
+    ],
+    [
+     "bb50",
+     "50",
+     "باب پنجاهم: در ختم كتاب"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.attar.mosibatname",
+   "file": "attar/mosibatname/attar.mosibatname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Mosibatnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "مصیبت نامه",
+   "died": 1221,
+   "chapters": [
+    [
+     "mbkhsh0",
+     "0",
+     "آغاز کتاب"
+    ],
+    [
+     "mbkhsh1",
+     "1",
+     "بخش اول"
+    ],
+    [
+     "mbkhsh2",
+     "2",
+     "بخش دوم"
+    ],
+    [
+     "mbkhsh3",
+     "3",
+     "بخش سوم"
+    ],
+    [
+     "mbkhsh4",
+     "4",
+     "بخش چهارم"
+    ],
+    [
+     "mbkhsh5",
+     "5",
+     "بخش پنجم"
+    ],
+    [
+     "mbkhsh6",
+     "6",
+     "بخش ششم"
+    ],
+    [
+     "mbkhsh7",
+     "7",
+     "بخش هفتم"
+    ],
+    [
+     "mbkhsh8",
+     "8",
+     "بخش هشتم"
+    ],
+    [
+     "mbkhsh9",
+     "9",
+     "بخش نهم"
+    ],
+    [
+     "mbkhsh10",
+     "10",
+     "بخش دهم"
+    ],
+    [
+     "mbkhsh11",
+     "11",
+     "بخش یازدهم"
+    ],
+    [
+     "mbkhsh12",
+     "12",
+     "بخش دوازدهم"
+    ],
+    [
+     "mbkhsh13",
+     "13",
+     "بخش سیزدهم"
+    ],
+    [
+     "mbkhsh14",
+     "14",
+     "بخش چهاردهم"
+    ],
+    [
+     "mbkhsh15",
+     "15",
+     "بخش پانزدهم"
+    ],
+    [
+     "mbkhsh16",
+     "16",
+     "بخش شانزدهم"
+    ],
+    [
+     "mbkhsh17",
+     "17",
+     "بخش هفدهم"
+    ],
+    [
+     "mbkhsh18",
+     "18",
+     "بخش هجدهم"
+    ],
+    [
+     "mbkhsh19",
+     "19",
+     "بخش نوزدهم"
+    ],
+    [
+     "mbkhsh20",
+     "20",
+     "بخش بیستم"
+    ],
+    [
+     "mbkhsh21",
+     "21",
+     "بخش بیست و یکم"
+    ],
+    [
+     "mbkhsh22",
+     "22",
+     "بخش بیست و دوم"
+    ],
+    [
+     "mbkhsh23",
+     "23",
+     "بخش بیست و سوم"
+    ],
+    [
+     "mbkhsh24",
+     "24",
+     "بخش بیست و چهارم"
+    ],
+    [
+     "mbkhsh25",
+     "25",
+     "بخش بیست و پنجم"
+    ],
+    [
+     "mbkhsh26",
+     "26",
+     "بخش بیست و ششم"
+    ],
+    [
+     "mbkhsh27",
+     "27",
+     "بخش بیست و هفتم"
+    ],
+    [
+     "mbkhsh28",
+     "28",
+     "بخش بیست و هشتم"
+    ],
+    [
+     "mbkhsh29",
+     "29",
+     "بخش بیست و نهم"
+    ],
+    [
+     "mbkhsh30",
+     "30",
+     "بخش سیهم"
+    ],
+    [
+     "mbkhsh31",
+     "31",
+     "بخش سی و یکم"
+    ],
+    [
+     "mbkhsh32",
+     "32",
+     "بخش سی و دوم"
+    ],
+    [
+     "mbkhsh33",
+     "33",
+     "بخش سی و سوم"
+    ],
+    [
+     "mbkhsh34",
+     "34",
+     "بخش سی و چهارم"
+    ],
+    [
+     "mbkhsh35",
+     "35",
+     "بخش سی و پنجم"
+    ],
+    [
+     "mbkhsh36",
+     "36",
+     "بخش سی و ششم"
+    ],
+    [
+     "mbkhsh37",
+     "37",
+     "بخش سی و هفتم"
+    ],
+    [
+     "mbkhsh38",
+     "38",
+     "بخش سی و هشتم"
+    ],
+    [
+     "mbkhsh39",
+     "39",
+     "بخش سی و نهم"
+    ],
+    [
+     "mbkhsh40",
+     "40",
+     "بخش چهلم"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.attar.na",
+   "file": "attar/na/attar.na.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Nozhat al-Ahbab",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "نزهت الاحباب",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.oshtorname",
+   "file": "attar/oshtorname/attar.oshtorname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Oshtornameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "اشترنامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.pandname",
+   "file": "attar/pandname/attar.pandname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Pandnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "پندنامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.attar.vaslatname",
+   "file": "attar/vaslatname/attar.vaslatname.pdl.xml",
+   "author": "Attar of Nishapur",
+   "title": "Vaslatnameh",
+   "persian_author": "عطار نیشابوری",
+   "persian_title": "وصلت نامه",
+   "died": 1221
+  },
+  {
+   "id": "pdl.babaafzal.divan",
+   "file": "babaafzal/divan/babaafzal.divan.pdl.xml",
+   "author": "Baba Afzal Kashani",
+   "title": "Divan",
+   "persian_author": "باباافضل کاشانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1214
+  },
+  {
+   "id": "pdl.babataher.divan",
+   "file": "babataher/divan/babataher.divan.pdl.xml",
+   "author": "Baba Taher",
+   "title": "Divan",
+   "persian_author": "باباطاهر",
+   "persian_title": "دیوان اشعار",
+   "died": 1050
+  },
+  {
+   "id": "pdl.bahaee.divan",
+   "file": "bahaee/divan/bahaee.divan.pdl.xml",
+   "author": "Bahaʾ al-Din al-ʿAmili",
+   "title": "Divan",
+   "persian_author": "شیخ بهایی",
+   "persian_title": "دیوان اشعار",
+   "died": 1621
+  },
+  {
+   "id": "pdl.bahaee.nan-halva",
+   "file": "bahaee/nan-halva/bahaee.nan-halva.pdl.xml",
+   "author": "Bahaʾ al-Din al-ʿAmili",
+   "title": "Nan va Halva",
+   "persian_author": "شیخ بهایی",
+   "persian_title": "نان و حلوا",
+   "died": 1621
+  },
+  {
+   "id": "pdl.bahaee.nan-paneer",
+   "file": "bahaee/nan-paneer/bahaee.nan-paneer.pdl.xml",
+   "author": "Bahaʾ al-Din al-ʿAmili",
+   "title": "Nan va Panir",
+   "persian_author": "شیخ بهایی",
+   "persian_title": "نان و پنیر",
+   "died": 1621
+  },
+  {
+   "id": "pdl.bahaee.shir-shekar",
+   "file": "bahaee/shir-shekar/bahaee.shir-shekar.pdl.xml",
+   "author": "Bahaʾ al-Din al-ʿAmili",
+   "title": "Shir va Shekar",
+   "persian_author": "شیخ بهایی",
+   "persian_title": "شیر و شکر",
+   "died": 1621
+  },
+  {
+   "id": "pdl.bidel.divan",
+   "file": "bidel/divan/bidel.divan.pdl.xml",
+   "author": "Bidel Dehlavi",
+   "title": "Divan",
+   "persian_author": "بیدل دهلوی",
+   "persian_title": "دیوان اشعار",
+   "died": 1721
+  },
+  {
+   "id": "pdl.eraghi.divan",
+   "file": "eraghi/divan/eraghi.divan.pdl.xml",
+   "author": "Fakhr al-Din ʿEraqi",
+   "title": "Divan",
+   "persian_author": "فخرالدین عراقی",
+   "persian_title": "دیوان اشعار",
+   "died": 1289
+  },
+  {
+   "id": "pdl.eraghi.oshaghname",
+   "file": "eraghi/oshaghname/eraghi.oshaghname.pdl.xml",
+   "author": "Fakhr al-Din ʿEraqi",
+   "title": "ʿOshshaqnameh",
+   "persian_author": "فخرالدین عراقی",
+   "persian_title": "عشاق‌نامه",
+   "died": 1289,
+   "chapters": [
+    [
+     "aghazo",
+     "0",
+     "آغاز کتاب"
+    ],
+    [
+     "fasl1",
+     "1",
+     "فصل اول"
+    ],
+    [
+     "fasl2",
+     "2",
+     "فصل دوم"
+    ],
+    [
+     "fasl3-4",
+     "3",
+     "فصل سوم و چهارم"
+    ],
+    [
+     "fasl5",
+     "5",
+     "فصل پنجم"
+    ],
+    [
+     "fasl6",
+     "6",
+     "فصل ششم"
+    ],
+    [
+     "fasl7",
+     "7",
+     "فصل هفتم"
+    ],
+    [
+     "fasl8",
+     "8",
+     "فصل هشتم"
+    ],
+    [
+     "fasl9",
+     "9",
+     "فصل نهم"
+    ],
+    [
+     "fasl10",
+     "10",
+     "فصل دهم"
+    ],
+    [
+     "khatematolketab",
+     "11",
+     "خاتمة‌الکتاب"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.farrokhi.divan",
+   "file": "farrokhi/divan/farrokhi.divan.pdl.xml",
+   "author": "Farrokhi Sistani",
+   "title": "Divan",
+   "persian_author": "فرخی سیستانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1038
+  },
+  {
+   "id": "pdl.ferdousi.shahname",
+   "file": "ferdousi/shahname/ferdousi.shahname.pdl.xml",
+   "author": "Ferdowsi",
+   "title": "Shahnameh",
+   "persian_author": "فردوسی",
+   "persian_title": "شاهنامه",
+   "died": 1020,
+   "chapters": [
+    [
+     "1aghaz",
+     "1",
+     "آغاز کتاب"
+    ],
+    [
+     "2qmars",
+     "2",
+     "کیومرث"
+    ],
+    [
+     "3hushang",
+     "3",
+     "هوشنگ"
+    ],
+    [
+     "4tahmoores",
+     "4",
+     "طهمورث"
+    ],
+    [
+     "5jamshid",
+     "5",
+     "جمشید"
+    ],
+    [
+     "6zahak",
+     "6",
+     "ضحاک"
+    ],
+    [
+     "7fereydoon",
+     "7",
+     "فریدون"
+    ],
+    [
+     "8manoochehr",
+     "8",
+     "منوچهر"
+    ],
+    [
+     "9nozar",
+     "9",
+     "پادشاهی نوذر"
+    ],
+    [
+     "10zutahmasb",
+     "10",
+     "پادشاهی زوطهماسپ"
+    ],
+    [
+     "11garshasp",
+     "11",
+     "پادشاهی گرشاسپ"
+    ],
+    [
+     "12kqobad",
+     "12",
+     "کیقباد"
+    ],
+    [
+     "13kkavoos",
+     "13",
+     "پادشاهی کی‌کاووس و رفتن او به مازندران"
+    ],
+    [
+     "14hamavaran",
+     "14",
+     "رزم کاووس با شاه هاماوران"
+    ],
+    [
+     "15sohrab",
+     "15",
+     "سهراب"
+    ],
+    [
+     "16siavosh",
+     "16",
+     "داستان سیاوش"
+    ],
+    [
+     "17kkhosro",
+     "17",
+     "پادشاهی کیخسرو شصت سال بود"
+    ],
+    [
+     "18forood",
+     "18",
+     "گفتار اندر داستان فرود سیاوش"
+    ],
+    [
+     "19kamoos",
+     "19",
+     "داستان کاموس کشانی"
+    ],
+    [
+     "20khaghan",
+     "20",
+     "داستان خاقان چین"
+    ],
+    [
+     "21akvan",
+     "21",
+     "داستان اکوان دیو"
+    ],
+    [
+     "22bizhan",
+     "22",
+     "داستان بیژن و منیژه"
+    ],
+    [
+     "23rokh",
+     "23",
+     "داستان دوازده رخ"
+    ],
+    [
+     "24mahmood",
+     "24",
+     "جنگ بزرگ کیخسرو با افراسیاب"
+    ],
+    [
+     "25lohrasp",
+     "25",
+     "پادشاهی لهراسپ"
+    ],
+    [
+     "26goshtasp",
+     "26",
+     "پادشاهی گشتاسپ صد و بیست سال بود"
+    ],
+    [
+     "27esfandyar2",
+     "27",
+     "داستان هفتخوان اسفندیار"
+    ],
+    [
+     "28esfandyar",
+     "28",
+     "داستان رستم و اسفندیار"
+    ],
+    [
+     "29shqad",
+     "29",
+     "داستان رستم و شغاد"
+    ],
+    [
+     "30bahman",
+     "30",
+     "پادشاهی بهمن اسفندیار صد و دوازده سال بود"
+    ],
+    [
+     "31homa",
+     "31",
+     "پادشاهی همای چهرزاد سی و دو سال بود"
+    ],
+    [
+     "32darab",
+     "32",
+     "پادشاهی داراب دوازده سال بود"
+    ],
+    [
+     "33dara",
+     "33",
+     "پادشاهی دارای داراب چهارده سال بود"
+    ],
+    [
+     "34eskandar",
+     "34",
+     "پادشاهی اسکندر"
+    ],
+    [
+     "35ashkanian",
+     "35",
+     "پادشاهی اشکانیان"
+    ],
+    [
+     "36ardeshir",
+     "36",
+     "پادشاهی اردشیر"
+    ],
+    [
+     "37shapoor",
+     "37",
+     "پادشاهی شاپور پسر اردشیر سی و یک سال بود"
+    ],
+    [
+     "38oormazd",
+     "38",
+     "پادشاهی اورمزد"
+    ],
+    [
+     "39bahram",
+     "39",
+     "پادشاهی بهرام اورمزد"
+    ],
+    [
+     "40bahram19",
+     "40",
+     "پادشاهی بهرام نوزده سال بود"
+    ],
+    [
+     "41bahramian",
+     "41",
+     "پادشاهی بهرام بهرامیان"
+    ],
+    [
+     "42nrsi",
+     "42",
+     "پادشاهی نرسی بهرام"
+    ],
+    [
+     "43oorner",
+     "43",
+     "پادشاهی اورمزد نرسی"
+    ],
+    [
+     "44zolaktaf",
+     "44",
+     "پادشاهی شاپور ذوالاکتاف"
+    ],
+    [
+     "45nekookar",
+     "45",
+     "پادشاهی اردشیر نکوکار"
+    ],
+    [
+     "46shapoor3",
+     "46",
+     "پادشاهی شاپور سوم"
+    ],
+    [
+     "47bahpoor",
+     "47",
+     "پادشاهی بهرام شاپور"
+    ],
+    [
+     "48bezehgar",
+     "48",
+     "پادشاهی یزدگرد بزه‌گر"
+    ],
+    [
+     "49bahgoor",
+     "49",
+     "پادشاهی بهرام گور"
+    ],
+    [
+     "50yazdgerd",
+     "50",
+     "پادشاهی یزدگرد هجده سال بود"
+    ],
+    [
+     "51qobad",
+     "51",
+     "پادشاهی قباد چهل و سه سال بود"
+    ],
+    [
+     "52anooshirvan",
+     "52",
+     "پادشاهی کسری نوشین روان چهل و هشت سال بود"
+    ],
+    [
+     "53hormozd",
+     "53",
+     "پادشاهی هرمزد دوازده سال بود"
+    ],
+    [
+     "54parviz",
+     "54",
+     "پادشاهی خسرو پرویز"
+    ],
+    [
+     "55shirooye",
+     "55",
+     "پادشاهی شیرویه"
+    ],
+    [
+     "56ardeshiroo",
+     "56",
+     "پادشاهی اردشیر شیروی"
+    ],
+    [
+     "57farayeen",
+     "57",
+     "پادشاهی فرایین"
+    ],
+    [
+     "58pooran",
+     "58",
+     "پادشاهی پوران دخت"
+    ],
+    [
+     "59azarmdokht",
+     "59",
+     "پادشاهی آزرم دخت"
+    ],
+    [
+     "60farrokh",
+     "60",
+     "پادشاهی فرخ زاد"
+    ],
+    [
+     "61yazdgerd3",
+     "61",
+     "پادشاهی یزدگرد"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.feyz.divan",
+   "file": "feyz/divan/feyz.divan.pdl.xml",
+   "author": "Feyz Kashani",
+   "title": "Divan",
+   "persian_author": "فیض کاشانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1595
+  },
+  {
+   "id": "pdl.forooghi.divan",
+   "file": "forooghi/divan/forooghi.divan.pdl.xml",
+   "author": "Forughi Bastami",
+   "title": "Divan",
+   "persian_author": "فروغی بسطامی",
+   "persian_title": "دیوان اشعار",
+   "died": 1857
+  },
+  {
+   "id": "pdl.ghaani.divan",
+   "file": "ghaani/divan/ghaani.divan.pdl.xml",
+   "author": "Qaʾani",
+   "title": "Divan",
+   "persian_author": "قاآنی",
+   "persian_title": "دیوان اشعار",
+   "died": 1854
+  },
+  {
+   "id": "pdl.ghaani.masnavi",
+   "file": "ghaani/masnavi/ghaani.masnavi.pdl.xml",
+   "author": "Qaʾani",
+   "title": "Masnavi",
+   "persian_author": "قاآنی",
+   "persian_title": "مثنوی",
+   "died": 1854
+  },
+  {
+   "id": "pdl.gorgani.veysoramin",
+   "file": "gorgani/veysoramin/gorgani.veysoramin.pdl.xml",
+   "author": "Fakhr al-Din Asʿad Gorgani",
+   "title": "Vis o Ramin",
+   "persian_author": "فخرالدین اسعد گرگانی",
+   "persian_title": "ویس و رامین",
+   "died": 1065
+  },
+  {
+   "id": "pdl.hafez.divan",
+   "file": "hafez/divan/hafez.divan.pdl.xml",
+   "author": "Hafez",
+   "title": "Divan",
+   "persian_author": "حافظ شیرازی",
+   "persian_title": "دیوان اشعار",
+   "died": 1390
+  },
+  {
+   "id": "pdl.hafez.masnavi",
+   "file": "hafez/masnavi/hafez.masnavi.pdl.xml",
+   "author": "Hafez",
+   "title": "Masnavi: Ala ey ahu-ye vahshi",
+   "persian_author": "حافظ شیرازی",
+   "persian_title": "مثنوی",
+   "died": 1390
+  },
+  {
+   "id": "pdl.hafez.montasab",
+   "file": "hafez/montasab/hafez.montasab.pdl.xml",
+   "author": "Hafez",
+   "title": "Poems ascribed to Hafez",
+   "persian_author": "حافظ شیرازی",
+   "persian_title": "اشعار منتسب",
+   "died": 1390
+  },
+  {
+   "id": "pdl.hafez.saghiname",
+   "file": "hafez/saghiname/hafez.saqinameh.pdl.xml",
+   "author": "Hafez",
+   "title": "Saqinameh",
+   "persian_author": "حافظ شیرازی",
+   "persian_title": "ساقی نامه",
+   "died": 1390
+  },
+  {
+   "id": "pdl.hatef.divan",
+   "file": "hatef/divan/hatef.divan.pdl.xml",
+   "author": "Hatef Esfahani",
+   "title": "Divan",
+   "persian_author": "هاتف اصفهانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1783
+  },
+  {
+   "id": "pdl.helali.divan",
+   "file": "helali/divan/helali.divan.pdl.xml",
+   "author": "Helali Jaghataʾi",
+   "title": "Divan",
+   "persian_author": "هلالی جغتایی",
+   "persian_title": "دیوان اشعار",
+   "died": 1589
+  },
+  {
+   "id": "pdl.helali.shahodarvish",
+   "file": "helali/shahodarvish/helali.shahodarvish.pdl.xml",
+   "author": "Helali Jaghataʾi",
+   "title": "Shah o Darvish",
+   "persian_author": "هلالی جغتایی",
+   "persian_title": "شاه و درویش",
+   "died": 1589
+  },
+  {
+   "id": "pdl.hojviri.kashfol-mahjoob",
+   "file": "hojviri/kashfol-mahjoob/hojviri.kashfol-mahjoob.pdl.xml",
+   "author": "ʿAli Hojviri",
+   "title": "Kashf al-Mahjub",
+   "persian_author": "علی بن عثمان هجویری",
+   "persian_title": "کشف المحجوب",
+   "died": 1077,
+   "chapters": [
+    [
+     "kmbab01",
+     "1",
+     "مقدمات"
+    ],
+    [
+     "kmbab02",
+     "2",
+     "بابُ اثباتِ العلم"
+    ],
+    [
+     "kmbab03",
+     "3",
+     "باب الفقر"
+    ],
+    [
+     "kmbab04",
+     "4",
+     "باب التصوّف"
+    ],
+    [
+     "kmbab05",
+     "5",
+     "باب لُبس المرقعات"
+    ],
+    [
+     "kmbab06",
+     "6",
+     "باب اختلافهم فی الفقر و الصّفوة"
+    ],
+    [
+     "kmbab07",
+     "7",
+     "باب ذکر اهل الصّفّة"
+    ],
+    [
+     "kmbab08",
+     "8",
+     "باب الملامة"
+    ],
+    [
+     "kmbab09",
+     "9",
+     "بابٌ فی ذکر أئمَّتِهم من الصَّحابَةِ و التّابعینَ و مُتابِعیهم، رضی اللّه عنهم أجمعین"
+    ],
+    [
+     "kmbab10",
+     "10",
+     "بابٌ فی ذکر أئمَّتِهِم من اهل البیت"
+    ],
+    [
+     "kmbab11",
+     "11",
+     "بابٌ فی ذکر ائمّتهم من التّابعین، رضوان اللّه علیهم"
+    ],
+    [
+     "kmbab12",
+     "12",
+     "بابٌ ذکر ائمّتهم مِنْ أتباعِ التّابعین"
+    ],
+    [
+     "kmbab13",
+     "13",
+     "بابُ فی ذِکرِ أئمَّتِهم مِنَ المتأخّرین، رضوانُ اللّه علیهم اجمعین"
+    ],
+    [
+     "kmbab14",
+     "14",
+     "بابٌ فی ذکرِ رجالِ الصّوفیة منَ المتأخّرین علی الاختصار"
+    ],
+    [
+     "kmbab15",
+     "15",
+     "بابٌ فی فرقِ فِرَقهم و مذاهِبهم و آیاتِهم و مقاماتِهم و حکایاتِهم"
+    ],
+    [
+     "kmbab16",
+     "16",
+     "باب التّوبة و ما یتعلّق بها"
+    ],
+    [
+     "kmbab17",
+     "17",
+     "باب المحبّة و ما یتعلّق بها"
+    ],
+    [
+     "kmbab18",
+     "18",
+     "باب الجود و السّخاء"
+    ],
+    [
+     "kmbab19",
+     "19",
+     "باب الجوع"
+    ],
+    [
+     "kmbab20",
+     "20",
+     "باب المشاهدات"
+    ],
+    [
+     "kmbab21",
+     "21",
+     "باب الصّحبة و ما یتعلّق بها"
+    ],
+    [
+     "kmbab22",
+     "22",
+     "باب آدابهم فی الصّحبة"
+    ],
+    [
+     "kmbab23",
+     "23",
+     "بابُ آدابِ الإقامة فی الصّحبة"
+    ],
+    [
+     "kmbab24",
+     "24",
+     "بابُ الصّحبة فی السّفر و آدابه"
+    ],
+    [
+     "kmbab25",
+     "25",
+     "باب آدابهم فی الأکل"
+    ],
+    [
+     "kmbab26",
+     "26",
+     "بابُ آدابِهم فی المَشْیِ"
+    ],
+    [
+     "kmbab27",
+     "27",
+     "بابُ نومِهم فی السّفر و الحضر"
+    ],
+    [
+     "kmbab28",
+     "28",
+     "باب آدابهم فی الکلام و السّکوت"
+    ],
+    [
+     "kmbab29",
+     "29",
+     "بابُ ادابهم فی السّؤالِ وترکه"
+    ],
+    [
+     "kmbab30",
+     "30",
+     "باب آدابهم فی التّزویج و التّجرید"
+    ],
+    [
+     "kmbab31",
+     "31",
+     "بابُ سماعِ القرآن و ما یتعلّق به"
+    ],
+    [
+     "kmbab32",
+     "32",
+     "بابُ سماعِ الشّعر و ما یتعلّق به"
+    ],
+    [
+     "kmbab33",
+     "33",
+     "بابُ سماعِ الاصوات و الالحان"
+    ],
+    [
+     "kmbab34",
+     "34",
+     "بابُ أحکامِ السَّماعِ"
+    ],
+    [
+     "kmbab35",
+     "35",
+     "بابُ اختلافِهم فی السماع"
+    ],
+    [
+     "kmbab36",
+     "36",
+     "باب مراتبهم فی السّماع"
+    ],
+    [
+     "kmbab37",
+     "37",
+     "باب الوجد و الوجود و التّواجد ومراتبه"
+    ],
+    [
+     "kmbab38",
+     "38",
+     "باب الرّقص"
+    ],
+    [
+     "kmbab39",
+     "39",
+     "باب الخرق"
+    ],
+    [
+     "kmbab40",
+     "40",
+     "باب آداب السمّاع"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.iqbal.armaghan-hejaz",
+   "file": "iqbal/armaghan-hejaz/iqbal.armaghan-hejaz.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Armaghan-e Hejaz",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "ارمغان حجاز",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.asrar-khodi",
+   "file": "iqbal/asrar-khodi/iqbal.asrar-khodi.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Asrar-e Khodi",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "اسرار خودی",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.javidname",
+   "file": "iqbal/javidname/iqbal.javidname.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Javidnameh",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "جاویدنامه",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.pas-che-bayad-kard",
+   "file": "iqbal/pas-che-bayad-kard/iqbal.pas-che-bayad-kard.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Pas Cheh Bayad Kard",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "پس چه باید کرد؟",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.payam-mashregh",
+   "file": "iqbal/payam-mashregh/iqbal.payam-mashregh.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Payam-e Mashreq",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "پیام مشرق",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.romooz-bikhodi",
+   "file": "iqbal/romooz-bikhodi/iqbal.romooz-bikhodi.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Romuz-e Bikhodi",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "رموز بیخودی",
+   "died": 1938
+  },
+  {
+   "id": "pdl.iqbal.zaboor-ajam",
+   "file": "iqbal/zaboor-ajam/iqbal.zaboor-ajam.pdl.xml",
+   "author": "Muhammad Iqbal",
+   "title": "Zabur-e ʿAjam",
+   "persian_author": "اقبال لاهوری",
+   "persian_title": "زبور عجم",
+   "died": 1938
+  },
+  {
+   "id": "pdl.jami.7ourang",
+   "file": "jami/7ourang/jami.7ourang.pdl.xml",
+   "author": "Jami",
+   "title": "Haft Awrang",
+   "persian_author": "جامی",
+   "persian_title": "هفت اورنگ",
+   "died": 1492,
+   "chapters": [
+    [
+     "7-1",
+     "1",
+     "سلسلةالذهب"
+    ],
+    [
+     "7-2",
+     "2",
+     "سلامان و ابسال"
+    ],
+    [
+     "7-3",
+     "3",
+     "تحفة‌الاحرار"
+    ],
+    [
+     "7-4",
+     "4",
+     "سبحة‌الابرار"
+    ],
+    [
+     "7-5-yusof-zoleykha",
+     "5",
+     "یوسف و زلیخا"
+    ],
+    [
+     "7-6-leyli-majnoon",
+     "6",
+     "لیلی و مجنون"
+    ],
+    [
+     "7-7",
+     "7",
+     "خردنامه اسکندری"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.khaghani.divan",
+   "file": "khaghani/divan/khaghani.divan.pdl.xml",
+   "author": "Khaqani",
+   "title": "Divan",
+   "persian_author": "خاقانی شروانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1199
+  },
+  {
+   "id": "pdl.khajoo.divan",
+   "file": "khajoo/divan/khajoo.divan.pdl.xml",
+   "author": "Khwaju Kermani",
+   "title": "Divan",
+   "persian_author": "خواجوی کرمانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1349
+  },
+  {
+   "id": "pdl.khosro.8behesht",
+   "file": "khosro/8behesht/khosro.8behesht.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Hasht Behesht",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "هشت بهشت",
+   "died": 1325
+  },
+  {
+   "id": "pdl.khosro.ayeene-sekandari",
+   "file": "khosro/ayeene-sekandari/khosro.ayeene-sekandari.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Ayineh-ye Sekandari",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "آیینه سکندری",
+   "died": 1325
+  },
+  {
+   "id": "pdl.khosro.divan",
+   "file": "khosro/divan/khosro.divan.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Divan",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "دیوان اشعار",
+   "died": 1325
+  },
+  {
+   "id": "pdl.khosro.khosro-shirin2",
+   "file": "khosro/khosro-shirin2/khosro.khosro-shirin2.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Shirin o Khosrow",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "خسرو و شیرین",
+   "died": 1325
+  },
+  {
+   "id": "pdl.khosro.majnoon-leyli",
+   "file": "khosro/majnoon-leyli/khosro.majnoon-leyli.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Majnun o Leyli",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "مجنون و لیلی",
+   "died": 1325
+  },
+  {
+   "id": "pdl.khosro.matlaolanvar",
+   "file": "khosro/matlaolanvar/khosro.matlaolanvar.pdl.xml",
+   "author": "Amir Khusrow",
+   "title": "Matlaʿ al-Anvar",
+   "persian_author": "امیرخسرو دهلوی",
+   "persian_title": "مطلع‌الانوار",
+   "died": 1325
+  },
+  {
+   "id": "pdl.mahsati.divan",
+   "file": "mahsati/divan/mahsati.divan.pdl.xml",
+   "author": "Mahsati Ganjavi",
+   "title": "Divan",
+   "persian_author": "مهستی گنجوی",
+   "persian_title": "دیوان اشعار",
+   "died": 1160
+  },
+  {
+   "id": "pdl.manoochehri.divan",
+   "file": "manoochehri/divan/manoochehri.divan.pdl.xml",
+   "author": "Manuchehri",
+   "title": "Divan",
+   "persian_author": "منوچهری دامغانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1049
+  },
+  {
+   "id": "pdl.masood.divan",
+   "file": "masood/divan/masood.divan.pdl.xml",
+   "author": "Masʿud Saʿd Salman",
+   "title": "Divan",
+   "persian_author": "مسعود سعد سلمان",
+   "persian_title": "دیوان اشعار",
+   "died": 1121
+  },
+  {
+   "id": "pdl.masood.masnavi",
+   "file": "masood/masnavi/masood.masnavi.pdl.xml",
+   "author": "Masʿud Saʿd Salman",
+   "title": "Masnavis",
+   "persian_author": "مسعود سعد سلمان",
+   "persian_title": "مثنویات",
+   "died": 1121
+  },
+  {
+   "id": "pdl.mohtasham.divan",
+   "file": "mohtasham/divan/mohtasham.divan.pdl.xml",
+   "author": "Mohtasham Kashani",
+   "title": "Divan",
+   "persian_author": "محتشم کاشانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1588
+  },
+  {
+   "id": "pdl.monshi.kelile-demni",
+   "file": "monshi/kelile-demni/monshi.kelile-demni.pdl.xml",
+   "author": "Nasrollah Monshi",
+   "title": "Kalileh va Demneh",
+   "persian_author": "نصرالله منشی",
+   "persian_title": "کلیله و دمنه",
+   "died": 1187,
+   "chapters": [
+    [
+     "mghdme-nasr",
+     "1",
+     "مقدمهٔ نصرالله منشی"
+    ],
+    [
+     "moghaffa",
+     "2",
+     "مفتتح کتاب بر ترتیب ابن المقفع"
+    ],
+    [
+     "bozorgmehr",
+     "3",
+     "ابتدای کلیله و دمنه، و هو من کلام بزرجمهر البختکان"
+    ],
+    [
+     "borzooye",
+     "4",
+     "باب برزویه الطبیب"
+    ],
+    [
+     "shirogav",
+     "5",
+     "باب الاسد و الثور"
+    ],
+    [
+     "demne",
+     "6",
+     "باب الفحص عن امر دمنة"
+    ],
+    [
+     "kzmba",
+     "7",
+     "باب الحمامة المطوقة و الجرذ والغراب والسلحفاة والظبی"
+    ],
+    [
+     "boofozagh",
+     "8",
+     "باب البوم و الغراب"
+    ],
+    [
+     "boozineobakhe",
+     "9",
+     "باب القرد و السلحفاة"
+    ],
+    [
+     "zahedorasoo",
+     "10",
+     "باب الزاهد وابن عرس"
+    ],
+    [
+     "gorbeomoosh",
+     "11",
+     "باب السنور و الجرذ"
+    ],
+    [
+     "paadorpar",
+     "12",
+     "باب الملک والطائر فنزة"
+    ],
+    [
+     "shiroshoghal",
+     "13",
+     "باب الاسد و ابن آوی"
+    ],
+    [
+     "tirandaz",
+     "14",
+     "باب النابل و اللبوة"
+    ],
+    [
+     "zahedomehman",
+     "15",
+     "باب الزاهد والضیف"
+    ],
+    [
+     "shahobaraheme",
+     "16",
+     "باب الملک و البراهمة"
+    ],
+    [
+     "zargarosayyah",
+     "17",
+     "باب الصائغ و السیاح"
+    ],
+    [
+     "shahzade",
+     "18",
+     "باب ابن الملک و اصحابه"
+    ],
+    [
+     "khtmonshi",
+     "19",
+     "خاتمهٔ مترجم"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.naserkhosro.divan",
+   "file": "naserkhosro/divan/naserkhosro.divan.pdl.xml",
+   "author": "Naser Khosrow",
+   "title": "Divan",
+   "persian_author": "ناصرخسرو",
+   "persian_title": "دیوان اشعار",
+   "died": 1060
+  },
+  {
+   "id": "pdl.naserkhosro.safarname",
+   "file": "naserkhosro/safarname/naserkhosro.safarname.pdl.xml",
+   "author": "Naser Khosrow",
+   "title": "Safarnameh",
+   "persian_author": "ناصرخسرو",
+   "persian_title": "سفرنامه",
+   "died": 1060
+  },
+  {
+   "id": "pdl.nezami.7peykar",
+   "file": "nezami/7peykar/nezami.7peykar.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Haft Peykar",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "هفت پیکر",
+   "died": 1209
+  },
+  {
+   "id": "pdl.nezami.kheradname",
+   "file": "nezami/kheradname/nezami.kheradname.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Eskandarnameh, part 2: Kheradnameh",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "اسکندرنامه - بخش دوم: خردنامه",
+   "died": 1209
+  },
+  {
+   "id": "pdl.nezami.khosro-shirin",
+   "file": "nezami/khosro-shirin/nezami.khosro-shirin.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Khosrow o Shirin",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "خسرو و شیرین",
+   "died": 1209
+  },
+  {
+   "id": "pdl.nezami.leyli-majnoon",
+   "file": "nezami/leyli-majnoon/nezami.leyli-majnoon.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Leyli o Majnun",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "لیلی و مجنون",
+   "died": 1209
+  },
+  {
+   "id": "pdl.nezami.makhzanolasrar",
+   "file": "nezami/makhzanolasrar/nezami.makhzanolasrar.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Makhzan al-Asrar",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "مخزن الاسرار",
+   "died": 1209
+  },
+  {
+   "id": "pdl.nezami.sharafname",
+   "file": "nezami/sharafname/nezami.sharafname.pdl.xml",
+   "author": "Nezami Ganjavi",
+   "title": "Eskandarnameh, part 1: Sharafnameh",
+   "persian_author": "نظامی گنجوی",
+   "persian_title": "اسکندرنامه - بخش اول: شرف‌نامه",
+   "died": 1209
+  },
+  {
+   "id": "pdl.obeyd.divan",
+   "file": "obeyd/divan/obeyd.divan.pdl.xml",
+   "author": "ʿObeyd Zakani",
+   "title": "Divan",
+   "persian_author": "عبید زاکانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1370
+  },
+  {
+   "id": "pdl.obeyd.moosh-gorbe",
+   "file": "obeyd/moosh-gorbe/obeyd.moosh-gorbe.pdl.xml",
+   "author": "ʿObeyd Zakani",
+   "title": "Mush o Gorbeh",
+   "persian_author": "عبید زاکانی",
+   "persian_title": "موش و گربه",
+   "died": 1370
+  },
+  {
+   "id": "pdl.obeyd.oshaghname",
+   "file": "obeyd/oshaghname/obeyd.oshaghname.pdl.xml",
+   "author": "ʿObeyd Zakani",
+   "title": "ʿOshshaqnameh",
+   "persian_author": "عبید زاکانی",
+   "persian_title": "عشاق‌نامه",
+   "died": 1370
+  },
+  {
+   "id": "pdl.orfi.divan",
+   "file": "orfi/divan/orfi.divan.pdl.xml",
+   "author": "ʿOrfi Shirazi",
+   "title": "Divan",
+   "persian_author": "عرفی شیرازی",
+   "persian_title": "دیوان اشعار",
+   "died": 1591
+  },
+  {
+   "id": "pdl.ouhadi.divan",
+   "file": "ouhadi/divan/ouhadi.divan.pdl.xml",
+   "author": "Awhadi Maraghaʾi",
+   "title": "Divan",
+   "persian_author": "اوحدی مراغه‌ای",
+   "persian_title": "دیوان اشعار",
+   "died": 1338
+  },
+  {
+   "id": "pdl.ouhadi.jaamejam",
+   "file": "ouhadi/jaamejam/ouhadi.jaamejam.pdl.xml",
+   "author": "Awhadi Maraghaʾi",
+   "title": "Jam-e Jam",
+   "persian_author": "اوحدی مراغه‌ای",
+   "persian_title": "جام جم",
+   "died": 1338
+  },
+  {
+   "id": "pdl.ouhadi.mantegholoshagh",
+   "file": "ouhadi/mantegholoshagh/ouhadi.mantegholoshagh.pdl.xml",
+   "author": "Awhadi Maraghaʾi",
+   "title": "Manteq al-ʿOshshaq",
+   "persian_author": "اوحدی مراغه‌ای",
+   "persian_title": "منطق‌العشاق",
+   "died": 1338
+  },
+  {
+   "id": "pdl.parvin.divan",
+   "file": "parvin/divan/parvin.divan.pdl.xml",
+   "author": "Parvin Eʿtesami",
+   "title": "Divan",
+   "persian_author": "پروین اعتصامی",
+   "persian_title": "دیوان اشعار",
+   "died": 1941
+  },
+  {
+   "id": "pdl.razi.divan",
+   "file": "razi/divan/razi.divan.pdl.xml",
+   "author": "Razi al-Din Artimani",
+   "title": "Divan",
+   "persian_author": "رضی‌الدین آرتیمانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1627
+  },
+  {
+   "id": "pdl.razi.gouhar-e-eshgh",
+   "file": "razi/gouhar-e-eshgh/razi.gouhar-e-eshgh.pdl.xml",
+   "author": "Razi al-Din Artimani",
+   "title": "Gowhar-e ʿEshq",
+   "persian_author": "رضی‌الدین آرتیمانی",
+   "persian_title": "گوهر عشق",
+   "died": 1627
+  },
+  {
+   "id": "pdl.razi.mofrar",
+   "file": "razi/mofrar/razi.mofrar.pdl.xml",
+   "author": "Razi al-Din Artimani",
+   "title": "Mofradat",
+   "persian_author": "رضی‌الدین آرتیمانی",
+   "persian_title": "مفردات",
+   "died": 1627
+  },
+  {
+   "id": "pdl.razi.saghiname",
+   "file": "razi/saghiname/razi.saghiname.pdl.xml",
+   "author": "Razi al-Din Artimani",
+   "title": "Saqinameh",
+   "persian_author": "رضی‌الدین آرتیمانی",
+   "persian_title": "ساقی نامه",
+   "died": 1627
+  },
+  {
+   "id": "pdl.razi.sougandname",
+   "file": "razi/sougandname/razi.sougandname.pdl.xml",
+   "author": "Razi al-Din Artimani",
+   "title": "Sowgandnameh",
+   "persian_author": "رضی‌الدین آرتیمانی",
+   "persian_title": "سوگندنامه",
+   "died": 1627
+  },
+  {
+   "id": "pdl.roodaki.divan",
+   "file": "roodaki/divan/roodaki.divan.pdl.xml",
+   "author": "Rudaki",
+   "title": "Divan",
+   "persian_author": "رودکی",
+   "persian_title": "دیوان اشعار",
+   "died": 941
+  },
+  {
+   "id": "pdl.roodaki.masnavi",
+   "file": "roodaki/masnavi/roodaki.masnavi.pdl.xml",
+   "author": "Rudaki",
+   "title": "Remains of the masnavis",
+   "persian_author": "رودکی",
+   "persian_title": "مثنوی‌ها",
+   "died": 941,
+   "chapters": [
+    [
+     "1kalila-sand",
+     "1",
+     "ابیات به جا مانده از کلیله و دمنه و سندبادنامه"
+    ],
+    [
+     "2motaghareb",
+     "2",
+     "ابیات به جا مانده از مثنوی بحر متقارب"
+    ],
+    [
+     "3khafeef",
+     "3",
+     "ابیات به جا مانده از مثنوی بحر خفیف"
+    ],
+    [
+     "4hzj",
+     "4",
+     "ابیات به جا مانده از مثنوی بحر هزج"
+    ],
+    [
+     "5digar",
+     "5",
+     "ابیات به جا مانده از دیگر مثنویها"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.rumi.divan",
+   "file": "rumi_moulavi/divan/rumi.divan.pdl.xml",
+   "author": "Jalāl al-Dīn Rūmī",
+   "title": "Divan-e Shams",
+   "persian_author": "مولوی",
+   "persian_title": "دیوان شمس",
+   "died": 1273
+  },
+  {
+   "id": "pdl.rumi.masnavi",
+   "file": "rumi_moulavi/masnavi/moulavi.masnavi.pdl.xml",
+   "author": "Jalāl al-Dīn Rūmī",
+   "title": "Masnavi-ye Maʿnavi",
+   "persian_author": "مولوی",
+   "persian_title": "مثنوی معنوی",
+   "died": 1273,
+   "chapters": [
+    [
+     "daftar1",
+     "1",
+     "دفتر اول"
+    ],
+    [
+     "daftar2",
+     "2",
+     "دفتر دوم"
+    ],
+    [
+     "daftar3",
+     "3",
+     "دفتر سوم"
+    ],
+    [
+     "daftar4",
+     "4",
+     "دفتر چهارم"
+    ],
+    [
+     "daftar5",
+     "5",
+     "دفتر پنجم"
+    ],
+    [
+     "daftar6",
+     "6",
+     "دفتر ششم"
+    ]
+   ],
+   "couplets": "through the chapter"
+  },
+  {
+   "id": "pdl.saadi.boostan",
+   "file": "saadi/boostan/saadi.boostan.pdl.xml",
+   "author": "Saadi",
+   "title": "Bustan",
+   "persian_author": "سعدی شیرازی",
+   "persian_title": "بوستان",
+   "died": 1292,
+   "chapters": [
+    [
+     "1niyayesh",
+     "0",
+     "در نیایش خداوند"
+    ],
+    [
+     "bab1",
+     "1",
+     "باب اول در عدل و تدبیر و رای"
+    ],
+    [
+     "bab2",
+     "2",
+     "باب دوم در احسان"
+    ],
+    [
+     "bab3",
+     "3",
+     "باب سوم در عشق و مستی و شور"
+    ],
+    [
+     "bab4",
+     "4",
+     "باب چهارم در تواضع"
+    ],
+    [
+     "bab5",
+     "5",
+     "باب پنجم در رضا"
+    ],
+    [
+     "bab6",
+     "6",
+     "باب ششم در قناعت"
+    ],
+    [
+     "bab7",
+     "7",
+     "باب هفتم در عالم تربیت"
+    ],
+    [
+     "bab8",
+     "8",
+     "باب هشتم در شکر بر عافیت"
+    ],
+    [
+     "bab9",
+     "9",
+     "باب نهم در توبه و راه صواب"
+    ],
+    [
+     "bab10",
+     "10",
+     "باب دهم در مناجات و ختم کتاب"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.saadi.golestan",
+   "file": "saadi/golestan/saadi.golestan.pdl.xml",
+   "author": "Saadi",
+   "title": "Golestan, the verses",
+   "persian_author": "سعدی شیرازی",
+   "persian_title": "گلستان",
+   "died": 1292,
+   "chapters": [
+    [
+     "gbab1",
+     "1",
+     "باب اول در سیرت پادشاهان"
+    ],
+    [
+     "gbab2",
+     "2",
+     "باب دوم در اخلاق درویشان"
+    ],
+    [
+     "gbab3",
+     "3",
+     "باب سوم در فضیلت قناعت"
+    ],
+    [
+     "gbab4",
+     "4",
+     "باب چهارم در فواید خاموشی"
+    ],
+    [
+     "gbab5",
+     "5",
+     "باب پنجم در عشق و جوانی"
+    ],
+    [
+     "gbab6",
+     "6",
+     "باب ششم در ضعف و پیری"
+    ],
+    [
+     "gbab7",
+     "7",
+     "باب هفتم در تأثیر تربیت"
+    ],
+    [
+     "gbab8",
+     "8",
+     "باب هشتم در آداب صحبت"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.saeb.divan",
+   "file": "saeb/divan/saeb.divan.pdl.xml",
+   "author": "Saeb Tabrizi",
+   "title": "Divan",
+   "persian_author": "صائب تبریزی",
+   "persian_title": "دیوان اشعار",
+   "died": 1676
+  },
+  {
+   "id": "pdl.salman.divan",
+   "file": "salman/divan/salman.divan.pdl.xml",
+   "author": "Salman Savaji",
+   "title": "Divan",
+   "persian_author": "سلمان ساوجی",
+   "persian_title": "دیوان اشعار",
+   "died": 1376
+  },
+  {
+   "id": "pdl.salman.feraghname",
+   "file": "salman/feraghname/salman.feraghname.pdl.xml",
+   "author": "Salman Savaji",
+   "title": "Feraqnameh",
+   "persian_author": "سلمان ساوجی",
+   "persian_title": "فراق نامه",
+   "died": 1376
+  },
+  {
+   "id": "pdl.salman.jamkhor",
+   "file": "salman/jamkhor/salman.jamkhor.pdl.xml",
+   "author": "Salman Savaji",
+   "title": "Jamshid o Khorshid",
+   "persian_author": "سلمان ساوجی",
+   "persian_title": "جمشید و خورشید",
+   "died": 1376
+  },
+  {
+   "id": "pdl.sanaee.divan",
+   "file": "sanaee/divan/sanaee.divan.pdl.xml",
+   "author": "Sanaʾi",
+   "title": "Divan",
+   "persian_author": "سنایی غزنوی",
+   "persian_title": "دیوان اشعار",
+   "died": 1131
+  },
+  {
+   "id": "pdl.sanaee.hadighe",
+   "file": "sanaee/hadighe/sanaee.hadighe.pdl.xml",
+   "author": "Sanaʾi",
+   "title": "Hadiqat al-Haqiqeh",
+   "persian_author": "سنایی غزنوی",
+   "persian_title": "حدیقة الحقیقه و شریعة الطریقه",
+   "died": 1131,
+   "chapters": [
+    [
+     "hdgh01",
+     "1",
+     "الباب الاوّل: در توحید باری تعالی"
+    ],
+    [
+     "hdgh02",
+     "2",
+     "الباب الثانی:‌ فی الکلام ذکر کلام الملک العلّام یسهل المرام"
+    ],
+    [
+     "hdgh03",
+     "3",
+     "الباب الثّالث: اندر نعت پیامبر ما محمّد مصطفی علیه‌السّلام و فضیلت وی بر جمیع پیغمبران"
+    ],
+    [
+     "hdgh04",
+     "4",
+     "الباب الرّابع: فی صفة العقل و احواله وافعاله و غایة عنایته و سبب وجوده"
+    ],
+    [
+     "hdgh05",
+     "5",
+     "الباب الخامس فی فضیلة العلم، ذکر العلم اربح لانّ فضله ارجح"
+    ],
+    [
+     "hdgh06",
+     "6",
+     "الباب السّادس فی ذکر نفس الکلّی و احواله"
+    ],
+    [
+     "hdgh07",
+     "7",
+     "الباب السّابع فصل فی‌الغرور و الغفلة والنسیان و حبّ‌الامانی والتّهور فی امور الدّنیا و نسیان‌الموت والبعث والنشر"
+    ],
+    [
+     "hdgh08",
+     "8",
+     "الباب الثامن ذکرالسطان یستنزل‌الامان"
+    ],
+    [
+     "hdgh09",
+     "9",
+     "الباب التاسع فیالحکمة والامثال و مثالب شعراء‌المدّعین ومذّمة‌الاطباء والمنجّمین"
+    ],
+    [
+     "hdgh10",
+     "10",
+     "الباب العاشر فی سبب تصنیف الکتاب و بیان کتابة هذا الکتاب رعایة لذوی الالباب"
+    ]
+   ]
+  },
+  {
+   "id": "pdl.sanaee.tariq",
+   "file": "sanaee/tariq/sanaee.tariq.pdl.xml",
+   "author": "Sanaʾi",
+   "title": "Tariq al-Tahqiq",
+   "persian_author": "سنایی غزنوی",
+   "persian_title": "طریق التحقیق",
+   "died": 1131
+  },
+  {
+   "id": "pdl.seyf.divan",
+   "file": "seyf/divan/seyf.divan.pdl.xml",
+   "author": "Seyf Farghani",
+   "title": "Divan",
+   "persian_author": "سیف فرغانی",
+   "persian_title": "دیوان اشعار",
+   "died": 1348
+  },
+  {
+   "id": "pdl.shabestari.golshaneraz",
+   "file": "shabestari/golshaneraz/shabestari.golshaneraz.pdl.xml",
+   "author": "Mahmud Shabestari",
+   "title": "Golshan-e Raz",
+   "persian_author": "شیخ محمود شبستری",
+   "persian_title": "گلشن راز",
+   "died": 1340
+  },
+  {
+   "id": "pdl.shabestari.kanzolhaghayegh",
+   "file": "shabestari/kanzolhaghayegh/shabestari.kanzolhaghayegh.pdl.xml",
+   "author": "Mahmud Shabestari",
+   "title": "Kanz al-Haqayeq",
+   "persian_author": "شیخ محمود شبستری",
+   "persian_title": "کنز الحقایق",
+   "died": 1340
+  },
+  {
+   "id": "pdl.shahnematollah.divan",
+   "file": "shahnematollah/divan/shahnematollah.divan.pdl.xml",
+   "author": "Shah Nematollah Vali",
+   "title": "Divan",
+   "persian_author": "شاه نعمت‌الله ولی",
+   "persian_title": "دیوان اشعار",
+   "died": 1431
+  },
+  {
+   "id": "pdl.shater.divan",
+   "file": "shater/divan/shater.divan.pdl.xml",
+   "author": "Shater ʿAbbas Sabuhi",
+   "title": "Divan",
+   "persian_author": "شاطر عباس صبوحی",
+   "persian_title": "دیوان اشعار",
+   "died": 1937
+  },
+  {
+   "id": "pdl.vahshi.divan",
+   "file": "vahshi/divan/vahshi.divan.pdl.xml",
+   "author": "Vahshi Bafqi",
+   "title": "Divan",
+   "persian_author": "وحشی بافقی",
+   "persian_title": "دیوان اشعار",
+   "died": 1583
+  },
+  {
+   "id": "pdl.vahshi.farhad-shirin",
+   "file": "vahshi/farhad-shirin/vahshi.farhad-shirin.pdl.xml",
+   "author": "Vahshi Bafqi",
+   "title": "Farhad o Shirin",
+   "persian_author": "وحشی بافقی",
+   "persian_title": "فرهاد و شیرین",
+   "died": 1583
+  },
+  {
+   "id": "pdl.vahshi.khold-barin",
+   "file": "vahshi/khold-barin/vahshi.khold-barin.pdl.xml",
+   "author": "Vahshi Bafqi",
+   "title": "Khold-e Barin",
+   "persian_author": "وحشی بافقی",
+   "persian_title": "خلد برین",
+   "died": 1583
+  },
+  {
+   "id": "pdl.vahshi.nazer-manzoor",
+   "file": "vahshi/nazer-manzoor/vahshi.nazer-manzoor.pdl.xml",
+   "author": "Vahshi Bafqi",
+   "title": "Nazer o Manzur",
+   "persian_author": "وحشی بافقی",
+   "persian_title": "ناظر و منظور",
+   "died": 1583
+  }
+ ]
+}
