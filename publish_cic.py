@@ -26,7 +26,7 @@ www.internetsv.info, [Internet Archive](https://archive.org/details/cic-1917)
 (Public Domain Mark 1.0).
 CIC1917.pdf SHA-256 2718054267d61841cdae23830938ab4dd94db3f0cd8a4782f71491580ade01a8.
 
-Embedded text extracted using Poppler. Front matter, running matter and
+Embedded text extracted with Poppler from [CIC1917.pdf](https://archive.org/download/cic-1917/CIC1917.pdf). Front matter, running matter and
 page images omitted. Whitespace normalized. Each row gives the canon,
 book, starting PDF page, preceding heading if any, and Latin body.
 Check transcription against print. No translations or apparatus.
