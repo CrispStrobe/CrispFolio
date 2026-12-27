@@ -1,4 +1,4 @@
-"""Rebuild the four volumes from archived Arabic and validate a pinned HF snapshot."""
+"""Rebuild Thaqalayn readers from archived Arabic and validate a pinned HF snapshot."""
 import argparse
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 from licence_tiers import tier_index
 from mirror_arabic_vocalized import TARGET, load_jsonl, sha, stats
-from thaqalayn_volumes import BASE, INVENTORY, build, dump
+from thaqalayn_volumes import BASE, EARLY, INVENTORY, build, dump
 
 
 def require(condition, label):
@@ -19,9 +19,16 @@ def verify(read, audit_path):
     raw = read(audit_path)
     require(audit_path == f'audit/arabic-vocalized-{sha(raw)[:16]}.json', 'audit digest')
     audit = json.loads(raw)
-    pins = json.loads(Path(__file__).with_name('thaqalayn_volume_hashes.json').read_text())
-    require(set(pins) == {'42', '43', '44', '45'}, 'volume set')
-    require(audit['inventory'] == {b: INVENTORY[b] for b in pins}, 'chapter inventory')
+    if set(audit['inventory']) == set(EARLY):
+        registry = json.loads(Path(__file__).with_name('thaqalayn_early.json').read_text())
+        pins = registry['sha256']
+        inventory = registry['inventory']
+        require(set(pins) == set(EARLY), 'early books')
+    else:
+        pins = json.loads(Path(__file__).with_name('thaqalayn_volume_hashes.json').read_text())
+        inventory = INVENTORY
+        require(set(pins) == {'42', '43', '44', '45'}, 'volume set')
+    require(audit['inventory'] == {b: inventory[b] for b in pins}, 'chapter inventory')
     manifest = load_jsonl(read('manifest.jsonl'))
     tiers = tier_index(manifest)
     tier_path = f'audit/licence-tiers-{sha(tiers)[:16]}.jsonl'
@@ -31,12 +38,18 @@ def verify(read, audit_path):
     chapters = {}
     records = []
     for book, digest in pins.items():
-        root = f'authors/al-tusi/works/tahdhib-al-ahkam-vol-{int(book)-40}/thaqalayn/'
+        if book.startswith('1.'):
+            work = 'al-kulayni/works/al-kafi-vol-1-book-' + book.split('.')[1]
+        elif book in ('11', '12'):
+            work = f'al-saduq/works/uyun-akhbar-al-rida-vol-{int(book)-10}'
+        else:
+            work = f'al-tusi/works/tahdhib-al-ahkam-vol-{int(book)-40}'
+        root = f'authors/{work}/thaqalayn/'
         original = read(root + 'source-reports.json')
         require(sha(original) == digest, root)
         entries = json.loads(original)
         start = 0
-        for path, (count, _) in INVENTORY[book].items():
+        for path, (count, _) in inventory[book].items():
             section = entries[start:start+count]
             require(len(section) == count, path)
             for i, row in enumerate(section, 1):
