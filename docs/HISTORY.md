@@ -42,7 +42,10 @@ Completed plan items and lanes, newest first.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
   six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
-- **Greek of four more volumes.** 10, 19, 131 and 143 are read and checked, 609,000 words. Apostrophes, words broken at the end of a
+- **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
+  the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
+- **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
+- **Greek of four more volumes.** 10, 19, 131 and 143 are read, checked and offered, 609,000 words. Apostrophes, words broken at the end of a
   line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
   words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the
