@@ -100,3 +100,178 @@ Future<void> _showCounterpart(
   );
   if (ref != null && context.mounted) await openReader(context, id, ref: ref);
 }
+
+ParallelSuggestions _comparePacks((Pack, int, Pack) job) => suggestParallel(job.$1, job.$2, job.$3);
+
+/// Explicitly separate automatic guesses from reviewed edition links.
+Future<void> _chooseParallelText(
+  BuildContext context,
+  Shelf shelf,
+  Pack source,
+  int passage,
+) async {
+  final texts = [
+    for (final p in shelf.packs)
+      if (p.id != source.info.id) p,
+  ];
+  texts.sort((a, b) {
+    final x = sameWork(source.info, a), y = sameWork(source.info, b);
+    return x == y
+        ? a.shownTitle.compareTo(b.shownTitle)
+        : x
+        ? -1
+        : 1;
+  });
+  var filter = '';
+  final id = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) => StatefulBuilder(
+      builder: (context, update) {
+        final visible = [
+          for (final p in texts)
+            if ('${p.shownTitle} ${p.id} ${p.language}'.toLowerCase().contains(filter)) p,
+        ];
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+            child: FractionallySizedBox(
+              heightFactor: .7,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: TextField(
+                      decoration: InputDecoration(
+                        labelText: tr('Choose another edition or translation'),
+                      ),
+                      onChanged: (s) => update(() => filter = s.toLowerCase().trim()),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: visible.length,
+                      itemBuilder: (context, i) {
+                        final p = visible[i];
+                        return ListTile(
+                          title: Text(p.shownTitle),
+                          subtitle: Text('${p.language} · ${p.id}'),
+                          onTap: () => Navigator.pop(context, p.id),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+  if (id == null || !context.mounted) return;
+  final Pack target;
+  try {
+    target = await shelf.openTransient(id);
+  } catch (_) {
+    if (context.mounted) {
+      shelf.notices.say(tr('Could not open the parallel edition.'), kind: NoticeKind.warning);
+    }
+    return;
+  }
+  if (!context.mounted) return;
+  final ParallelSuggestions result;
+  try {
+    result = source.tokenCount + target.tokenCount < 2000
+        ? suggestParallel(source, passage, target)
+        : await shelf.notices.during(
+            tr('Comparing passages…'),
+            compute(_comparePacks, (source, passage, target)),
+          );
+  } catch (e) {
+    if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
+    return;
+  }
+  if (!context.mounted) return;
+  if (result.choices.isEmpty) {
+    shelf.notices.say(tr('No automatic match for this passage.'));
+    return;
+  }
+  final model = meaningModels
+      .where((m) => m.languages.isEmpty && shelf.installedModels.contains(m.id))
+      .firstOrNull;
+  List<ParallelPreview>? ranked;
+  var byMeaning = false, busy = false;
+  final ref = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => StatefulBuilder(
+      builder: (context, update) {
+        Future<void> toggle(MeaningSearchModel reader) async {
+          if (ranked != null) {
+            update(() => byMeaning = !byMeaning);
+            return;
+          }
+          update(() => busy = true);
+          try {
+            final encoder = await shelf.encoder(reader);
+            if (!context.mounted) return;
+            final hits = await rankParallel(source, passage, result.choices, encoder, reader);
+            if (context.mounted) {
+              update(() {
+                ranked = hits;
+                byMeaning = true;
+              });
+            }
+          } catch (e) {
+            if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
+          } finally {
+            if (context.mounted) update(() => busy = false);
+          }
+        }
+
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              ListTile(
+                title: Text(target.info.shownTitle),
+                subtitle: Text(switch (result.method) {
+                  'lexical' => tr(
+                    'Unverified suggestions from division lengths and recurring words.',
+                  ),
+                  'structure' => tr('Unverified suggestions from division lengths.'),
+                  _ => tr('Unverified suggestions by relative position in the whole text.'),
+                }),
+              ),
+              if (model != null && result.choices.length > 1)
+                ListTile(
+                  title: Text(
+                    byMeaning ? tr('Restore original order') : tr('Rank previews by meaning'),
+                  ),
+                  subtitle: Text(trMessage(model.title)),
+                  onTap: busy ? null : () => unawaited(toggle(model)),
+                ),
+              if (busy) const LinearProgressIndicator(),
+              for (final hit in byMeaning ? ranked! : result.choices)
+                ListTile(
+                  title: Text(
+                    '${target.refs[hit.passage]} · ${tr('Word {0}', [hit.token - target.start(hit.passage) + 1])}',
+                  ),
+                  subtitle: Text(
+                    hit.text,
+                    textDirection: target.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                    maxLines: 5,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: () => Navigator.pop(context, target.refs[hit.passage]),
+                ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+  if (ref != null && context.mounted) await openReader(context, id, ref: ref);
+}
