@@ -410,6 +410,7 @@ exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
 ./folio import corpus/ --language=la --licence=CC-BY-4.0 --prefix=thomas-
 ./folio import corpus.zip --manifest=titles.csv
 ./folio import pairs.csv                         # columns ref, la, de: a text and its translation
+./folio import collation.xlsx --base=M           # a column for each witness: a text with all their readings
 ```
 
 - Headings, paragraphs and verses become references. Footnotes, variants and page breaks are

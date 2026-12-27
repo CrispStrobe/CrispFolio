@@ -183,8 +183,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### States of a text
 
-1. Import complete collation tables from spreadsheets and CollateX.
-2. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
+1. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
    witnesses that agree with the base text in OCP files.
 
 ### Latin sources

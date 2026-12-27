@@ -737,6 +737,12 @@ const germanMessages = {
   "Empty church edition: {0}": "Leere kirchliche Ausgabe: {0}",
   "Invalid LiLa terminal": "Ungültiges LiLa-Token",
   'The changes of {0} do not fit its text': 'Die Änderungen von {0} passen nicht zu ihrem Text',
+  'Collation of witnesses (table, CollateX)': 'Kollation von Textzeugen (Tabelle, CollateX)',
+  'This spreadsheet is damaged': 'Diese Tabellendatei ist beschädigt',
+  'The table does not say which witness has which words':
+      'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
+  'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
+  'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
