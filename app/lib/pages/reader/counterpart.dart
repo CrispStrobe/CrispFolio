@@ -110,11 +110,29 @@ Future<void> _chooseParallelText(
   Pack source,
   int passage,
 ) async {
+  final history = shelf.parallelHistory;
+  final partners = history.partners(source.info.id);
+  Future<void> persist() async {
+    try {
+      await shelf.saveSettings(quiet: true);
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.warning);
+    }
+  }
+
   final texts = [
     for (final p in shelf.packs)
       if (p.id != source.info.id) p,
   ];
   texts.sort((a, b) {
+    final i = partners.indexOf(a.id), j = partners.indexOf(b.id);
+    if (i != j) {
+      return i < 0
+          ? 1
+          : j < 0
+          ? -1
+          : i.compareTo(j);
+    }
     final x = sameWork(source.info, a), y = sameWork(source.info, b);
     return x == y
         ? a.shownTitle.compareTo(b.shownTitle)
@@ -157,6 +175,17 @@ Future<void> _chooseParallelText(
                         return ListTile(
                           title: Text(p.shownTitle),
                           subtitle: Text('${p.language} · ${p.id}'),
+                          trailing: partners.contains(p.id)
+                              ? IconButton(
+                                  tooltip: tr('Remove from recent comparisons'),
+                                  icon: const Icon(Icons.history),
+                                  onPressed: () {
+                                    history.forget(source.info.id, p.id);
+                                    update(() => partners.remove(p.id));
+                                    unawaited(persist());
+                                  },
+                                )
+                              : null,
                           onTap: () => Navigator.pop(context, p.id),
                         );
                       },
@@ -194,10 +223,14 @@ Future<void> _chooseParallelText(
     return;
   }
   if (!context.mounted) return;
-  if (result.choices.isEmpty) {
+  final saved = history.saved(source, passage, target);
+  if (result.choices.isEmpty && saved.isEmpty) {
     shelf.notices.say(tr('No automatic match for this passage.'));
     return;
   }
+  history.remember(source.info.id, id);
+  await persist();
+  if (!context.mounted) return;
   final model = meaningModels
       .where((m) => m.languages.isEmpty && shelf.installedModels.contains(m.id))
       .firstOrNull;
@@ -231,6 +264,20 @@ Future<void> _chooseParallelText(
           }
         }
 
+        final options = byMeaning ? ranked! : result.choices;
+        final choices = <ParallelPreview>[
+          for (final p in saved)
+            if (!options.any((h) => h.passage == p))
+              (
+                passage: p,
+                token: target.start(p),
+                text: target.text(target.start(p), math.min(target.end(p), target.start(p) + 45)),
+              ),
+          for (final hit in options)
+            if (saved.contains(hit.passage)) hit,
+          for (final hit in options)
+            if (!saved.contains(hit.passage)) hit,
+        ];
         return SafeArea(
           child: ListView(
             shrinkWrap: true,
@@ -238,6 +285,9 @@ Future<void> _chooseParallelText(
               ListTile(
                 title: Text(target.info.shownTitle),
                 subtitle: Text(switch (result.method) {
+                  'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
+                  'reference' => tr('Matched by verse numbering.'),
+                  'none' => tr('Saved passage links'),
                   'lexical' => tr(
                     'Unverified suggestions from division lengths and recurring words.',
                   ),
@@ -254,7 +304,7 @@ Future<void> _chooseParallelText(
                   onTap: busy ? null : () => unawaited(toggle(model)),
                 ),
               if (busy) const LinearProgressIndicator(),
-              for (final hit in byMeaning ? ranked! : result.choices)
+              for (final hit in choices)
                 ListTile(
                   title: Text(
                     '${target.refs[hit.passage]} · ${tr('Word {0}', [hit.token - target.start(hit.passage) + 1])}',
@@ -264,6 +314,26 @@ Future<void> _chooseParallelText(
                     textDirection: target.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                     maxLines: 5,
                     overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: IconButton(
+                    tooltip: saved.contains(hit.passage)
+                        ? tr('Remove saved passage link')
+                        : tr('Save passage link'),
+                    icon: Icon(
+                      saved.contains(hit.passage) ? Icons.bookmark : Icons.bookmark_border,
+                    ),
+                    onPressed: () {
+                      final p = hit.passage, save = !saved.contains(p);
+                      history.setSaved(source, passage, target, p, save);
+                      update(() {
+                        if (save) {
+                          saved.add(p);
+                        } else {
+                          saved.remove(p);
+                        }
+                      });
+                      unawaited(persist());
+                    },
                   ),
                   onTap: () => Navigator.pop(context, target.refs[hit.passage]),
                 ),
