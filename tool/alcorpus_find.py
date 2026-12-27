@@ -25,14 +25,18 @@ def index():
     return data
 
 
-def edition(root, info):
+def verified_tei(root, info):
     path = (root / info["path"]).resolve()
     if not path.is_relative_to(root.resolve()):
         raise ValueError("invalid edition path")
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != info["sha256"]:
         raise ValueError(f"edition checksum mismatch for {path}")
-    return ET.fromstring(raw).findall("t:text/t:body/t:div", NS)
+    return ET.fromstring(raw)
+
+
+def edition(root, info):
+    return verified_tei(root, info).findall("t:text/t:body/t:div", NS)
 
 
 def paragraphs(books, anchor):
