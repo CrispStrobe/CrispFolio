@@ -36,11 +36,13 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 void main() {
   test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
     final ids = hadithEditions.map((e) => e.info().id).toSet();
-    expect(ids, hasLength(23));
-    expect(ids.where(isVocalizedHadith), hasLength(14));
+    expect(ids, hasLength(28));
+    expect(ids.where(isVocalizedHadith), hasLength(19));
     expect(hadithEditions.where((e) => !e.info().licence.storeSafe), hasLength(9));
     expect(ids.where((id) => id.contains('.hadith-api.')), hasLength(7));
     expect(ids.where((id) => id.contains('.al-tusi.')), hasLength(5));
+    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(4));
+    expect(ids.where((id) => id.contains('.uyun-akhbar-al-rida-')), hasLength(2));
     expect(ids.any((id) => id.contains('.nahj-al-balagha.')), isFalse);
     expect(isVocalizedHadith('other.al-tusi.tahdhib-al-ahkam.thaqalayn.ar'), isFalse);
     for (final e in hadithEditions) {

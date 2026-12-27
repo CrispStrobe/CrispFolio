@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Partly vocalized": "Teilweise vokalisiert",
+  "Apocrypha and pseudepigrapha": "Apokryphen und Pseudepigraphen",
   "Zoom in": "Vergrößern",
   "Zoom out": "Verkleinern",
   "Fit page": "Ganze Seite",

@@ -86,14 +86,10 @@ Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyle
 
 ### Apocrypha and scholarly concordances
 
-Coordinate acquisition and replay with the biblical study thread on
-`feature/biblical-apocrypha`. Coordinate shared reader changes with #90
-and keep Drey edition work in #91 separate.
-
 | ID | Status and scope | Acceptance checks |
 | --- | --- | --- |
-| BIB-06 | Claimed · Online Critical Pseudepigrapha TEI acquisition and apparatus evidence. | Pin each edition, audit per-file rights and source credits. preserve readings, witnesses, lacunae and recensions, reject uncertain reuse. Replay offline. |
-| BIB-07 | Claimed · Apocrypha catalogue and canon metadata. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions. deduplicate existing works while preserving distinct editions and reference schemes. |
+| BIB-06 | Review the remaining OCP editions and TEI apparatus. | Verify each witness and its licence before publishing. Retain lacunae and variant evidence and replay offline. |
+| BIB-07 | Add canon and tradition metadata to the apocrypha catalogue. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions. Link duplicate works while retaining edition and reference distinctions. |
 | BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately. no scan-only material without unique value. |
 | BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct. build on existing concordance after #90. |
 | BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment. count actual occurrences only. |

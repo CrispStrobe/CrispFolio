@@ -2,6 +2,25 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "OCP source digest mismatch: {0}": "Somme de contrôle de la source OCP incorrecte : {0}",
+  "Expected an OCP legacy book": "Un livre dans l’ancien format OCP est attendu",
+  "Unknown OCP version": "Version OCP inconnue",
+  "OCP version title changed": "Le titre de la version OCP a changé",
+  "Missing or duplicate OCP siglum": "Sigle OCP absent ou en double",
+  "Invalid OCP witness": "Témoin OCP invalide",
+  "OCP alternatives must be declared and same-language":
+      "Les variantes OCP doivent être déclarées et dans la même langue",
+  "No OCP text": "Aucun texte OCP",
+  "Unsupported inline OCP reading markup":
+      "Balisage en ligne non pris en charge pour une leçon OCP",
+  "Unnumbered OCP division": "Division OCP sans numéro",
+  "Unaddressable OCP unit": "Unité OCP sans référence",
+  "Duplicate OCP address: {0}": "Référence OCP en double : {0}",
+  "No readings: {0}": "Aucune leçon : {0}",
+  "Ambiguous witness: {0}": "Témoin ambigu : {0}",
+  "Ambiguous alternative: {0}": "Variante ambiguë : {0}",
+  "Unsupported OCP structure: {0}": "Structure OCP non prise en charge : {0}",
+  "Empty OCP witness": "Témoin OCP vide",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 distillé (arabe)",

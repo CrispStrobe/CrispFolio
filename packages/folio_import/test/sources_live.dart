@@ -37,6 +37,29 @@ void main() {
       expect(pack.passageText(0), matches(RegExp(r'[ً-ْ]')));
     });
   }
+  for (final (work, count, prefix) in const [
+    ('al-kafi-vol-1-book-1', 36, '1.1.'),
+    ('al-kafi-vol-1-book-2', 176, '1.2.'),
+    ('al-kafi-vol-1-book-3', 214, '1.3.'),
+    ('uyun-akhbar-al-rida-vol-1', 347, '11.'),
+    ('uyun-akhbar-al-rida-vol-2', 607, '12.'),
+  ]) {
+    test('early Hadith $work preserves $count reports and their references', () async {
+      final pack = await _open(hadithEditions.singleWhere((e) => e.info().id.contains(work)));
+      expect(pack.passageCount, count);
+      final marks = RegExp(r'[ً-ْ]');
+      final unmarked = <String>[];
+      for (var i = 0; i < count; i++) {
+        expect(pack.refs[i], startsWith(prefix));
+        if (!marks.hasMatch(pack.passageText(i))) unmarked.add(pack.refs[i]);
+      }
+      expect(unmarked, switch (prefix) {
+        '11.' => ['11.1.1.1'],
+        '12.' => ['12.1.21.1', '12.1.21.2'],
+        _ => <String>[],
+      });
+    });
+  }
   for (final ms in const {687: 5, 688: 26, 758: 15, 762: 5}.entries) {
     test('Leipzig ${ms.key} keeps folio references and source canvases', () async {
       final collection = collections.firstWhere((c) => c.id == 'medieval-tei');

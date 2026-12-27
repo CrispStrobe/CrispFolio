@@ -1,6 +1,45 @@
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  "Andronicus and Asaph (Zodiac of the Patriarchs)":
+      "Andronikus und Asaph (Tierkreis der Patriarchen)",
+  "Apocalypse of Sedrach": "Apokalypse des Sedrach",
+  "Assumption of Moses": "Himmelfahrt des Mose",
+  "Charles 1900 (includes contextual reading)": "Charles 1900 (mit Kontextlesart)",
+  "Greek Apocalypse of Ezra": "Griechische Esra-Apokalypse",
+  "History of the Repentance of Adam and Eve (Armenian)":
+      "Geschichte der Buße Adams und Evas (Armenisch)",
+  "James 1892 recension A": "James 1892, Rezension A",
+  "James 1892 recension B": "James 1892, Rezension B",
+  "James 1893 manuscript excerpt": "James 1893, Handschriftenauszug",
+  "James 1917 LAB parallel, not exact translation of excerpt":
+      "James 1917, LAB-Parallelstelle, keine genaue Übersetzung des Auszugs",
+  "Letter of Aristeas to Philocrates": "Brief des Aristeas an Philokrates",
+  "Life of Adam and Eve": "Leben Adams und Evas",
+  "Mingana 1917 English": "Mingana 1917, Englisch",
+  "Mingana 1917 Syriac": "Mingana 1917, Syrisch",
+  "Prayer of Manasseh": "Gebet des Manasse",
+  "Sentences of Pseudo-Phocylides": "Sprüche des Pseudo-Phokylides",
+  "Sibylline Oracles": "Sibyllinische Orakel",
+  "Testament of Abraham": "Testament Abrahams",
+  "Testament of Hezekiah (Ascension of Isaiah 3:13–4:18)":
+      "Testament Hiskijas (Himmelfahrt Jesajas 3,13–4,18)",
+  "Treatise of Shem": "Traktat des Sem",
+  "Vision of Elijah": "Vision des Elija",
+  "Bergk 1882": "Bergk 1882",
+  "Ceriani 1861": "Ceriani 1861",
+  "De Adami compositione et nomine": "De Adami compositione et nomine",
+  "De Bruyne 1925": "De Bruyne 1925",
+  "Förster 1908": "Förster 1908",
+  "Geffcken 1902": "Geffcken 1902",
+  "Issaverdens 1901": "Issaverdens 1901",
+  "James 1893": "James 1893",
+  "Narratio de Moyse et Josue": "Narratio de Moyse et Josue",
+  "Ryle in Charles 1913": "Ryle in Charles 1913",
+  "Thackeray in Swete 1914": "Thackeray in Swete 1914",
+  "Threnus Seilae filiae Iephte in monte Stelac": "Threnus Seilae filiae Iephte in monte Stelac",
+  "Tischendorf 1866": "Tischendorf 1866",
+  "Vassiliev 1893": "Vassiliev 1893",
   'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
       'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext',
   'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':

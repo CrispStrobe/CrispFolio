@@ -364,6 +364,23 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Apocrypha browse filters to the requested edition', (tester) async {
+    final shelf = await shelfWith([], forStore: false);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'ocp')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Adam Tischendorf');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id,
+      'ocp.adam-eve-tischendorf',
+    );
+  });
+
   testWidgets('Hadith variants respect the distribution and are separately searchable', (
     tester,
   ) async {
@@ -375,6 +392,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'uyun-akhbar');
+    await tester.pumpAndSettle();
+    expect(find.text('Arabic · Partly vocalized'), findsOneWidget);
+    expect(find.byType(OfferTile), findsNWidgets(2));
     await tester.enterText(find.byType(TextField), 'Bukhari');
     await tester.pumpAndSettle();
     expect(find.byType(OfferTile), findsNWidgets(storeBuild ? 1 : 2));

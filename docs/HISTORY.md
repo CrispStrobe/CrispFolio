@@ -30,9 +30,15 @@ Completed plan items and lanes, newest first.
 - [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
   covered 26 verses and 184 written words with three models. Optional analysis
   without vowel marks restores the original spelling and UTF-8 byte ranges.
-- The Hadith browser groups fourteen vocalized and nine unvocalized editions.
+- The Hadith browser groups 17 vocalized, two partly vocalized and nine
+  unvocalized editions.
   The store filter applies per edition. The first five volumes of
-  al-Ṭūsī’s *Tahḏīb al-aḥkām* contain 7,008 reports.
+  al-Ṭūsī’s *Tahḏīb al-aḥkām* contain 7,008 reports. The first three books of
+  *al-Kāfī* I and both volumes of *ʿUyūn aḫbār al-Riḍā* are also available.
+- BIB-06/07 added [21 historical witness selections](BIBLICAL_APOCRYPHA.md)
+  under Apocrypha and pseudepigrapha with German and French catalogue labels.
+- Drey’s 1819 edition is available as a reading text and diplomatic transcript.
+  The Arabic–Latin reader links open reviewed chapter ranges across editions.
 - MED-24 and MED-27 added 93 verified BLB OCR witnesses and the four
   Leipzig excerpts. Local import checks covered Bonaventure BLB 7621173
   and all 51 Leipzig surfaces. The [follow-up review](MEDIEVAL_ETEXTS.md)

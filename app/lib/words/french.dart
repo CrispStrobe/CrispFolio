@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Partly vocalized": "Partiellement vocalisé",
+  "Apocrypha and pseudepigrapha": "Apocryphes et pseudépigraphes",
   "Zoom in": "Agrandir",
   "Zoom out": "Réduire",
   "Fit page": "Ajuster à la page",

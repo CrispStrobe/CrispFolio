@@ -605,6 +605,7 @@ String? _category(PackInfo info) => switch (info.references) {
     bibleAuthor => 'bible',
     quranAuthor => 'quran',
     _ => switch (basePackId(info.id).split('.').first) {
+      'ocp' => 'ocp',
       'midrash' => 'midrash',
       'hadith' => 'hadith',
       'arabic-vocalized' when isVocalizedHadith(info.id) => 'hadith',
@@ -623,17 +624,27 @@ String? _category(PackInfo info) => switch (info.references) {
   },
 };
 
-String _hadithLabel(PackInfo info) {
-  if (isVocalizedHadith(info.id)) return tr('Vocalized');
-  if (basePackId(info.id).startsWith('hadith.')) return tr('Unvocalized');
-  return '';
+int _hadithOrder(PackInfo info) {
+  final id = basePackId(info.id);
+  if (id.startsWith('arabic-vocalized.al-saduq.uyun-akhbar-al-rida-vol-')) return 1;
+  if (isVocalizedHadith(id)) return 0;
+  if (id.startsWith('hadith.')) return 2;
+  return 3;
 }
+
+String _hadithLabel(PackInfo info) => switch (_hadithOrder(info)) {
+  0 => tr('Vocalized'),
+  1 => tr('Partly vocalized'),
+  2 => tr('Unvocalized'),
+  _ => '',
+};
 
 Map<String, (String, List<String>)> get _groups => {
   'bible': (tr('Bible'), ['greek-nt-editions', 'byzantine-nt']),
   'quran': (tr("Qur'an"), []),
   'hadith': (tr('Hadith'), []),
   'midrash': (tr('Midrash'), ['midrash']),
+  'ocp': (tr('Apocrypha and pseudepigrapha'), []),
   'mishnah': (
     tr('Mishnah and rabbinic literature'),
     [
@@ -693,8 +704,8 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
           final lang = trLanguage(a.language).compareTo(trLanguage(b.language));
           if (lang != 0) return lang;
           if (type == 'hadith') {
-            final vocalized = isVocalizedHadith(a.id);
-            if (vocalized != isVocalizedHadith(b.id)) return vocalized ? -1 : 1;
+            final order = _hadithOrder(a).compareTo(_hadithOrder(b));
+            if (order != 0) return order;
           }
           return a.shownTitle.compareTo(b.shownTitle);
         });
