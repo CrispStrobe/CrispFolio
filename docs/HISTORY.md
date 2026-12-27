@@ -101,6 +101,11 @@ Completed plan items and lanes, newest first.
   books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
   no more. Whoever has that keeps it; whoever has the second version keeps it until `folio get marks-rabbinic-hebrew`
   replaces it. [Measurements](DESIGN.md#points-and-accents).
+- **Councils and liturgy, after Migne** (`migne-councils`): 47 Latin works, 1.46 million words. The Spanish collection of 73 councils and 103 decretals, where each canon is
+  found by the number of its council; Quesnel's *Codex canonum*, Irish canons, the *Liber diurnus*, formularies and rules for monks; the Mozarabic missal and breviary by feasts, with
+  psalter and hymns; the *Ordines Romani*, the *Missa Illyrica* and the prayers of Grimald ([SOURCES.md](SOURCES.md#councils-and-liturgy-latin-wikisource)).
+- The importer knows headings that begin with a Roman number (`XLVI CONCILIUM TOLETANUM`, `CAP. II. De Dominica`), titles in any letters (`!lines Ymnus`), and headings
+  after the page of an old edition (`146 FERIA QUARTA`). The older works stay as they were.
 
 ## 2026-12-26
 
