@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'decretales.g.dart';
 import 'report.dart';
 import 'tokenise.dart';
 
@@ -64,12 +65,44 @@ ImportResult importChurch(
         final id = row['id'] as String;
         add(id.replaceFirst(' ', '.'), row['text'] as String, {
           'citation': id,
+          if (_decretal(id) case final String url) 'parallel': url,
           for (final key in ['rubrik', 'summarium', 'inscriptio', 'zaehlung'])
             if (row[key] case final String value when value.isNotEmpty) key: value,
           for (final key in ['umbrueche', 'korrekturen', 'unsicher', 'kursiv'])
             if ((row[key] as List).isNotEmpty) key: jsonEncode(row[key]),
         });
       }
+    case 'cic1917':
+      var n = 0;
+      var page = 3;
+      for (final line in const LineSplitter().convert(source)) {
+        final row = jsonDecode(line) as Map<String, dynamic>;
+        n++;
+        final book = switch (n) {
+          <= 86 => 1,
+          <= 725 => 2,
+          <= 1551 => 3,
+          <= 2194 => 4,
+          _ => 5,
+        };
+        final firstPage = row['page'] as int;
+        final body = row['text'] as String;
+        if (row['canon'] != n ||
+            row['book'] != book ||
+            firstPage < page ||
+            firstPage > 577 ||
+            body.trim().isEmpty) {
+          throw FormatException('Invalid church reference: $n');
+        }
+        page = firstPage;
+        add('$n', body, {
+          'canon': '$n',
+          'book': '$book',
+          'page': '$page',
+          if (row['heading'] case final String heading) 'heading': heading,
+        });
+      }
+      if (n != 2414) throw FormatException('Invalid church reference: $n');
     case 'canon':
       final body = XmlDocument.parse(source).findAllElements('body').single;
       for (final div in body.findElements('div')) {
@@ -352,4 +385,15 @@ void _confession(
     _ => 37,
   };
   if (count != expected) throw FormatException('Invalid church reference: $format');
+}
+
+/// Cross-reference the same chapter in Robinson without indexing its summary.
+String? _decretal(String id) {
+  final end = id.lastIndexOf('.');
+  if (end < 0) return null;
+  final lines = decretalesLines[id.substring(0, end)];
+  final chapter = int.tryParse(id.substring(end + 1));
+  if (lines == null || chapter == null || chapter < 1 || chapter > lines.length) return null;
+  return 'https://github.com/jonwrobinson/corpus-iuris/blob/$decretalesRevision/'
+      'canon-latin/decretales-0${id[2]}.txt#L${lines[chapter - 1]}';
 }

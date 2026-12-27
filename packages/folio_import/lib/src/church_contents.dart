@@ -3,6 +3,32 @@ import 'package:folio_core/folio_core.dart';
 /// Explicit work links for historical editions. A place is the start in
 /// this particular pack, never a claim of paragraph equivalence.
 const churchContents = <String, List<WorkWithin>>{
+  'church.trent': [
+    WorkWithin(
+      author: 'Council of Trent',
+      title: 'De invocatione, veneratione et reliquiis sanctorum et de sacris imaginibus',
+      language: 'la',
+      place: 'XXV.3',
+      translator: 'James Waterworth',
+    ),
+  ],
+  'church.trent-la': [
+    WorkWithin(
+      author: 'Council of Trent',
+      title: 'De invocatione, veneratione et reliquiis sanctorum et de sacris imaginibus',
+      language: 'la',
+      place: 'LA.XXV.2',
+    ),
+  ],
+  'church.trent-chanut-fr': [
+    WorkWithin(
+      author: 'Council of Trent',
+      title: 'De invocatione, veneratione et reliquiis sanctorum et de sacris imaginibus',
+      language: 'la',
+      place: 'FR.XXV.1',
+      translator: 'Martial Chanut',
+    ),
+  ],
   'church.eusebius-grc': [
     WorkWithin(work: 'tlg2018.tlg002.1st1k-grc1', language: 'grc', place: '1.1'),
   ],
