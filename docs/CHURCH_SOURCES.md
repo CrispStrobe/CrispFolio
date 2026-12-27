@@ -91,6 +91,25 @@ Sozomen, Theodoret and Augustine to available translations. Look up
 *Historia Ecclesiastica* under the author or *Confessiones* under Augustine.
 Translator credits belong to the relevant work within each volume.
 
+### Trent in Latin, English and French
+
+The [Latin and French transcriptions](https://github.com/CrispStrobe/CrispFolio/tree/e962045088a2b693118d76118833fe043eb572dd/corpus/trent)
+are optional Tier B downloads under CC BY-SA 4.0. The edition histories and
+changes are recorded with the data. The store build keeps Waterworth only.
+
+| Edition | Scope | Start of the decree on saints, relics and images |
+| --- | --- | --- |
+| `church.trent-la` | Padua 1738, sessions I–XXV, 496 passages | `LA.XXV.2` |
+| `church.trent` | Waterworth 1848, 766 passages including the bulls | `XXV.3` |
+| `church.trent-chanut-fr` | Chanut 1674, pp. 382–387, nine paragraphs of this decree only | `FR.XXV.1` |
+
+The work index links the three openings. Paragraph divisions are local to
+each witness. The Latin transcription omits the opening bull and marks
+four omissions after the last response, including the confirmation bull.
+Bracketed expansions remain in the text. The French transcription keeps
+the long s and joins two words split across printed pages. Other pages of
+the French scan still need transcription and review.
+
 ### Additional translations for consultation
 
 These links are for reading outside the app. No redistribution rights were
@@ -137,6 +156,8 @@ assumed for these editions.
 | `PervenutiallAnnoVigesimoquinto.1` | Review of His Pontificate |
 
 ## Canon law witnesses
+
+[Find a French parallel or English commentary by canon](cic1917/README.md).
 
 Use `./folio get church.cic1917` on desktop or the command line, then
 `./folio read church.cic1917 864`. The full pack uses one address per canon.

@@ -24,13 +24,17 @@ void main() {
   }
 
   test('church editions pin sources and keep NC-SA out of the store', () async {
-    expect(entries.length, storeBuild ? 24 : 27);
+    expect(entries.length, storeBuild ? 24 : 29);
     for (final entry in entries) {
       final i = entry.info();
       expect(i.source, contains('/${i.revision}/'));
       expect(i.revision, matches(r'^[0-9a-f]{40}$'));
       expect(i.licence.openCorpus, isTrue);
-      expect(i.licence.storeSafe, !i.id.startsWith('church.lila-'));
+      expect(
+        i.licence.storeSafe,
+        !i.id.startsWith('church.lila-') &&
+            !{'church.trent-la', 'church.trent-chanut-fr'}.contains(i.id),
+      );
       await expectLater(entry.build((url, {range}) async => Uint8List(0)), throwsFormatException);
     }
   });
@@ -206,6 +210,9 @@ void main() {
     expect(by('church.apology-de'), same(by('church.apology-en')));
     expect(by('church.heidelberg-de'), same(by('church.heidelberg-en')));
     expect(works.where((w) => w.placeIn('church.leo-xiii') != null), hasLength(30));
+    final decree = works.singleWhere((w) => w.placeIn('church.trent') == 'XXV.3');
+    expect(decree.placeIn('church.trent-la'), storeBuild ? isNull : 'LA.XXV.2');
+    expect(decree.placeIn('church.trent-chanut-fr'), storeBuild ? isNull : 'FR.XXV.1');
     final vatican = works.singleWhere((w) => w.placeIn('church.vatican-i') == 'PastorAeternus.1');
     expect(vatican.languages.single.translators.single.translator, 'Henry Edward Manning');
   });
