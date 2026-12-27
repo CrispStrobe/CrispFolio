@@ -145,10 +145,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Further texts after Migne from Wikisource: the lives of saints by Venantius and
+- Check and import the Wikisource lives of saints by Venantius and
   Jonas of Bobbio, the homilies through the year (volume 95), *De computo* (volume
-  129), and charters of the Merovingians and Carolingians. Councils, canon law and
-  liturgy are here (`migne-councils`).
+  129), and charters of the Merovingians and Carolingians.
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.
 
