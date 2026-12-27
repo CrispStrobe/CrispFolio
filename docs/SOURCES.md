@@ -105,6 +105,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
 | `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364) | 37 works | 31 CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
@@ -576,6 +577,26 @@ those of the poems of Ibn Gabirol and Judah Halevi: their points can be an edito
 The import takes each file from the pinned commit of the dump and checks its SHA-256 digest. Notes at the end of a
 file go to the word that has their number; all 25,429 have found theirs. To choose the works anew, run
 `python3 tool/pointed_ben_yehuda.py`, then `python3 tool/generate_works.py . ben-yehuda-pointed`.
+
+### Authors of Project Ben-Yehuda who died by 1925
+
+The **ben-yehuda-classics** collection has 1,281 further works, most without points: novels by Smolenskin and Braudes, histories by
+Schulman and Fuenn, Krochmal's *Guide of the Perplexed of the Time*, *Paradise Lost* and *Othello* in Salkinson's Hebrew,
+*Daniel Deronda*, *Uncle Tom's Cabin*, the *Life of Judah* by Leon Modena, and 50 poems by Abraham ibn Ezra. Works of less
+than 5,000 words stand together, a text for each author, with their titles above them.
+
+All authors and translators died by 1925, so that the reason in the section before holds for all: free in Israel before 1996, and
+therefore in the United States. Left out are
+
+- editions of our time, some 400 works. Many have notes or introductions by an editor whom the dump does not name. We found them by
+  the years they mention: an introduction to Berdyczewski of 1984, notes of the 1930s in the history of Yavetz;
+- works without a named edition, 1,676 of authors since 1740;
+- 11 works by Sholem Aleichem and a few by others who also wrote in Yiddish or German: the dump names no translator;
+- almost all medieval poets. The dump has their poems after editions by Habermann, Jarden, Schirmann, Levin and others, and for many
+  names none. Ibn Ezra's are after Kahana, Warsaw 1894.
+
+The import checks one digest for all files of a text. All 9,420,697 words of the files are in the texts and their notes. To choose the
+works anew, run `python3 tool/ben_yehuda_classics.py`, then `python3 tool/generate_works.py . ben-yehuda-classics`.
 
 ### Hadith (unvocalized Arabic)
 

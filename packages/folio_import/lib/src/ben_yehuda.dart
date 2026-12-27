@@ -4,7 +4,8 @@ import 'report.dart';
 import 'tokenise.dart';
 
 final _gap = RegExp(r'(?:\r?\n[ \t]*){2,}'), _wideGap = RegExp(r'(?:\r?\n[ \t]*){5,}');
-final _space = RegExp(r'\s+');
+final _space = RegExp(r'\s+'),
+    _letter = RegExp('[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7\u05d0-\u05ea]');
 
 /// Imports a Project Ben-Yehuda plain-text work, pointed or not.
 ///
@@ -18,6 +19,22 @@ final _space = RegExp(r'\s+');
 /// names the volunteers and the address of the work, is not part of the text.
 ImportResult importBenYehuda(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
+  _work(source, result, '');
+  return result;
+}
+
+/// Several works of Project Ben-Yehuda in one text, `3.1` the first passage of the third, each with
+/// its title above.
+ImportResult importBenYehudaWorks(List<String> sources, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  for (final (i, source) in sources.indexed) {
+    _work(source, result, '${i + 1}.');
+  }
+  return result;
+}
+
+void _work(String source, ImportResult result, String part) {
+  final first = result.pack.tokenCount;
   final lines = source.replaceAll('\uFEFF', '').trim().split(RegExp(r'\r?\n'));
   if (lines.length > 1 && lines.last.contains('https://benyehuda.org/read/')) lines.removeLast();
 
@@ -31,14 +48,25 @@ ImportResult importBenYehuda(String source, PackInfo info) {
         start--;
       }
     }
-    text = text.replaceRange(start, number.end, noteMark);
+    // Where the number is all that parts two words, a space takes its place.
+    final parts =
+        start > 0 &&
+        _letter.hasMatch(text[start - 1]) &&
+        _letter.matchAsPrefix(text, number.end) != null;
+    text = text.replaceRange(start, number.end, parts ? '$noteMark ' : noteMark);
   }
   final order = [for (final number in numbers) int.parse(number[0]!) - 1];
   final title = text.indexOf('\n');
   // Those of the title go to the first word.
   final titled = title < 0 ? 0 : noteMark.allMatches(text.substring(0, title)).length;
   for (final i in order.take(titled)) {
-    _note(result, 0, i, notes);
+    _note(result, first, i, notes);
+  }
+  if (part.isNotEmpty) {
+    final words = (title < 0 ? text : text.substring(0, title)).replaceAll(noteMark, '');
+    result.pack.annotations.add(
+      Annotation('head', first, first, {'text': words.replaceAll(_space, ' ').trim()}),
+    );
   }
   var n = 0, next = titled;
   for (final block in title < 0 ? const <String>[] : text.substring(title).split(_gap)) {
@@ -47,7 +75,7 @@ ImportResult importBenYehuda(String source, PackInfo info) {
     next += noteMark.allMatches(text).length;
     final here = [for (final i in order.sublist(from, next)) (n: '${i + 1}', text: notes[i])];
     if (wordPattern.hasMatch(plain) && RegExp(r'\p{L}', unicode: true).hasMatch(plain)) {
-      addNoted(result.pack, '${++n}', text, here);
+      addNoted(result.pack, '$part${++n}', text, here);
       continue;
     }
     if (plain.isNotEmpty) result.warn('part without words left out');
@@ -62,7 +90,6 @@ ImportResult importBenYehuda(String source, PackInfo info) {
     result.warn('note whose place in the text is not found');
     _note(result, result.pack.tokenCount, i, notes);
   }
-  return result;
 }
 
 void _note(ImportResult result, int token, int i, List<String> notes) => result.pack.annotations
