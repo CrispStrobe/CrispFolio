@@ -245,11 +245,15 @@ Completed plan items and lanes, newest first.
   the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
   `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
   [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
+- **Migne's Latin beside his Greek.** A volume of the Patrologia Graeca in Greek and the same one in Latin can be read
+  side by side or line by line at once, in the app (which offers the other volume for download), with
+  `folio read pg.124 "PG 124, 501 B" --with=migne-graeca.124` and in MCP. Possible for 17 volumes now, and for each whose Greek is read.
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds
   17,448 columns and 47,352 letters. In ten of them, 4,809 beginnings of columns could be compared with an independent
-  reading: 95 % are within eight words. `importCalfa` takes them as marks. The packs are still to be uploaded.
+  reading: 95 % are within eight words. `importCalfa` takes them as marks.
+  The 30 packs are in `cstr/crispfolio-sources`, volumes 42 and 107 among them for the first time.
 - **A program that reads the Greek of the scans** whose Greek is illegible in the Internet Archive’s text
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
   under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. It runs on Kaggle, Colab

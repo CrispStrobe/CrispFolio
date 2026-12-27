@@ -310,7 +310,8 @@ class ReaderController extends ChangeNotifier {
     return chosen ?? (roomy ? ReadingView.columns : ReadingView.lines);
   }
 
-  /// Texts of the same work (or Bibles for a Bible); derived texts come first.
+  /// Texts of the same work (or Bibles for a Bible); derived texts come first, and what Migne
+  /// printed beside this one.
   /// Unrelated authored works (e.g. Augustine vs Kant) are never offered as
   /// alignment candidates. For Bibles, original-language editions (`grc`, `hbo`,
   /// `la`) come first so scholars can directly compare a translation with its
@@ -328,14 +329,16 @@ class ReaderController extends ChangeNotifier {
       });
       return all;
     }
-    bool made(PackInfo p) => p.id.startsWith('${info.id}-') || p.id.endsWith('-as-${info.id}');
+    final volumes = sameVolume(info.id);
+    bool made(PackInfo p) =>
+        volumes.contains(p.id) || p.id.startsWith('${info.id}-') || p.id.endsWith('-as-${info.id}');
     return [...all.where(made), ...all.where((p) => !made(p))];
   }
 
   /// Whether [other] can stand beside this text as it is. A commentary has nothing on many lines,
   /// and much on others.
   bool _fitsBeside(Pack other) =>
-      explains(other.info, info) || explains(info, other.info) || dividedAlike(_pack, other);
+      explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
   /// The original texts and the great versions of the Bible that are not
   /// installed yet, for the menu of texts to compare with. Only those that have
