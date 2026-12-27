@@ -1,5 +1,40 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Copy daf link": "Link zum Daf kopieren",
+  "Weekly Torah portion": "Wochenabschnitt der Tora",
+  "Weekly portion · Israel": "Wochenabschnitt · Israel",
+  "Weekly portion · Diaspora": "Wochenabschnitt · Diaspora",
+  "Study daf online · talmud.dev": "Daf online lesen · talmud.dev",
+  "Send word to talmud.dev · Language and root": "Wort an talmud.dev senden · Sprache und Wurzel",
+  "Hebrew": "Hebräisch",
+  "Aramaic": "Aramäisch",
+  "No analysis available.": "Keine Analyse verfügbar.",
+  "AI suggestion from talmud.dev": "KI-Vorschlag von talmud.dev",
+  "Overview": "Überblick",
+  "Argument map": "Argumentationsgang",
+  "Background": "Hintergrund",
+  "Vilna page": "Wilnaer Seite",
+  "Vilna breaks · TorahApp via talmud.dev · HebrewBooks and Sefaria":
+      "Wilnaer Zeilenumbrüche · TorahApp über talmud.dev · HebrewBooks und Sefaria",
+  "Tap a word to send it and nearby words to talmud.dev for AI analysis.":
+      "Antippen sendet das Wort mit Nachbarwörtern zur KI-Analyse an talmud.dev.",
+  "Cached AI notes from talmud.dev · Check against the text.":
+      "KI-Notizen von talmud.dev · Am Text prüfen.",
+  "Unavailable for this page. Showing the installed text.":
+      "Für diese Seite nicht verfügbar. Der installierte Text wird angezeigt.",
+  "More concepts": "Weitere Begriffe",
+  "Context": "Kontext",
+  "Halacha": "Halacha",
+  "Period estimates use cited codes. They are not practical rulings.":
+      "Zeitliche Einordnung nach zitierten Kodizes. Keine verbindliche Rechtsauskunft.",
+  "Practice today": "Heutige Praxis",
+  "Sanhedrin era": "Zeit des Sanhedrins",
+  "Temple era": "Tempelzeit",
+  "Land of Israel": "Land Israel",
+  "Period uncertain": "Zeit ungewiss",
+  "Gemara": "Gemara",
+  "Rashi": "Raschi",
+  "Tosafot": "Tosafot",
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",

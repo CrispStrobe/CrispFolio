@@ -1,5 +1,40 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Copy daf link": "Copier le lien vers le daf",
+  "Weekly Torah portion": "Paracha de la semaine",
+  "Weekly portion · Israel": "Paracha · Israël",
+  "Weekly portion · Diaspora": "Paracha · Diaspora",
+  "Study daf online · talmud.dev": "Étudier le daf en ligne · talmud.dev",
+  "Send word to talmud.dev · Language and root": "Envoyer le mot à talmud.dev · Langue et racine",
+  "Hebrew": "Hébreu",
+  "Aramaic": "Araméen",
+  "No analysis available.": "Aucune analyse disponible.",
+  "AI suggestion from talmud.dev": "Suggestion de l’IA de talmud.dev",
+  "Overview": "Aperçu",
+  "Argument map": "Carte des arguments",
+  "Background": "Repères",
+  "Vilna page": "Page de Vilna",
+  "Vilna breaks · TorahApp via talmud.dev · HebrewBooks and Sefaria":
+      "Lignes de Vilna · TorahApp via talmud.dev · HebrewBooks et Sefaria",
+  "Tap a word to send it and nearby words to talmud.dev for AI analysis.":
+      "Touchez un mot pour l’envoyer avec les mots voisins à talmud.dev pour analyse par IA.",
+  "Cached AI notes from talmud.dev · Check against the text.":
+      "Notes IA de talmud.dev · À vérifier dans le texte.",
+  "Unavailable for this page. Showing the installed text.":
+      "Indisponible pour cette page. Affichage du texte installé.",
+  "More concepts": "Autres notions",
+  "Context": "Contexte",
+  "Halacha": "Halakha",
+  "Period estimates use cited codes. They are not practical rulings.":
+      "Époque estimée selon les codes cités. Aucune décision pratique.",
+  "Practice today": "Pratique actuelle",
+  "Sanhedrin era": "Époque du Sanhédrin",
+  "Temple era": "Époque du Temple",
+  "Land of Israel": "Terre d’Israël",
+  "Period uncertain": "Époque incertaine",
+  "Gemara": "Guemara",
+  "Rashi": "Rachi",
+  "Tosafot": "Tossafot",
   "Open local file": "Ouvrir un fichier local",
   "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",

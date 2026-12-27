@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/notices.dart';
+import '../data/parsha.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -403,7 +404,11 @@ class _TextTile extends StatelessWidget {
           child: Semantics(
             button: true,
             child: InkWell(
-              onTap: () => openReader(context, info.id),
+              onTap: () => openReader(
+                context,
+                info.id,
+                ref: info.id == 'wlc' && place == null ? weeklyPortion(DateTime.now()) : null,
+              ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Column(
@@ -419,6 +424,13 @@ class _TextTile extends StatelessWidget {
                     Text(info.shownTitle, style: theme.textTheme.titleMedium),
                     if (describe(info).isNotEmpty)
                       Text(describe(info), style: theme.textTheme.bodySmall),
+                    if (info.id == 'wlc')
+                      TextButton.icon(
+                        icon: const Icon(Icons.calendar_today),
+                        label: Text(tr('Weekly Torah portion')),
+                        onPressed: () =>
+                            openReader(context, info.id, ref: weeklyPortion(DateTime.now())),
+                      ),
                     if (place != null)
                       Text(
                         tr('Continue at {0}', [shownRef(place, info.references)]),
