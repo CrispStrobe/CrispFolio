@@ -215,6 +215,7 @@ const languageNames = {
   'got': 'Gothic',
   'cu': 'Old Church Slavonic',
   'sa': 'Sanskrit',
+  'mul': 'Several languages',
 };
 
 /// The English name of the language of a text.

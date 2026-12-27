@@ -1,6 +1,8 @@
 import 'fold.dart';
 import 'pack.dart';
 
+part 'tafsir.dart';
+
 /// A chapter of the Quran.
 class Sura {
   const Sura._(
@@ -185,6 +187,7 @@ final List<Sura> surasByRevelation = [...suras]..sort((a, b) => a.revealed.compa
 /// Whether [pack] is the Quran or a translation of it. The numbers of its
 /// chapters and verses tell.
 bool isQuran(Pack pack) => _quran[pack] ??=
+    !isTafsir(pack) &&
     pack.info.references == 'plain' &&
     pack.outline.length == suras.length &&
     pack.find('114.6').isNotEmpty &&
@@ -253,4 +256,48 @@ String _key(String name) {
   }
   s = s.replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!);
   return s.replaceFirst(RegExp(r'(?<=a)h$'), '');
+}
+
+/// Every requested ayah must have an exact match. A prefix can also resolve
+/// to a chapter or a subdivision and must never stand in for a missing verse.
+List<int>? matchingAyahs(Pack edition, Iterable<String> references) {
+  if (!isQuran(edition)) return null;
+  final places = <int>[];
+  for (final ref in references) {
+    final found = edition.find(ref);
+    if (found.length != 1 || edition.refs[found.single] != ref) return null;
+    places.add(found.single);
+  }
+  return places;
+}
+
+/// One tafsir entry covers one continuous passage within a sura.
+typedef AyahSpan = ({int sura, int first, int last});
+
+final _span = RegExp(r'^([1-9]\d{0,2})[:.]([1-9]\d{0,2})(?:[-–]([1-9]\d{0,2}))?$');
+
+AyahSpan? ayahSpan(String ref) {
+  final m = _span.firstMatch(ref.trim());
+  if (m == null) return null;
+  final s = int.parse(m[1]!), a = int.parse(m[2]!), b = int.parse(m[3] ?? m[2]!);
+  if (s > suras.length || b < a || b > suras[s - 1].verses) return null;
+  return (sura: s, first: a, last: b);
+}
+
+/// Visit each overlapping note once, even if it covers several requested ayahs.
+Iterable<int> tafsirPlaces(Pack notes, String from, String to) sync* {
+  if (!isTafsir(notes)) return;
+  final a = ayahSpan(from), b = ayahSpan(to);
+  if (a == null || b == null || (a.sura == b.sura && a.first > b.last)) return;
+  for (var s = a.sura; s <= b.sura; s++) {
+    for (final p in notes.find('$s')) {
+      final span = ayahSpan(notes.refs[p]);
+      if (span == null ||
+          s == a.sura && span.last < a.first ||
+          s == b.sura && span.first > b.last) {
+        continue;
+      }
+      yield p;
+    }
+  }
 }

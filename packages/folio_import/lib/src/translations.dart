@@ -195,3 +195,41 @@ ImportResult importQuran(String json, PackInfo info) {
   }
   return result;
 }
+
+/// A local commentary is independent of the Quran edition and its token offsets.
+ImportResult importTafsir(String source, PackInfo info) {
+  final Object? rows;
+  try {
+    rows = jsonDecode(source);
+  } on FormatException {
+    throw const FormatException('Expected a JSON list of tafsir entries');
+  }
+  if (rows is! List || rows.isEmpty) {
+    throw const FormatException('Expected a JSON list of tafsir entries');
+  }
+  final entries = <AyahSpan, String>{};
+  for (final (i, row) in rows.indexed) {
+    if (row case {'ref': final String ref, 'text': final String text}) {
+      final span = ayahSpan(ref);
+      if (span != null && text.trim().isNotEmpty && !entries.containsKey(span)) {
+        entries[span] = text.trim();
+        continue;
+      }
+    }
+    throw FormatException('Invalid or duplicate tafsir entry at row ${i + 1}');
+  }
+  final result = ImportResult(
+    PackBuilder(PackInfo.fromJson({...info.toJson(), 'references': 'tafsir'})),
+  );
+  final spans = entries.keys.toList()
+    ..sort((a, b) {
+      if (a.sura != b.sura) return a.sura.compareTo(b.sura);
+      if (a.first != b.first) return a.first.compareTo(b.first);
+      return a.last.compareTo(b.last);
+    });
+  for (final span in spans) {
+    final end = span.first == span.last ? '' : '-${span.last}';
+    addPassage(result.pack, '${span.sura}.${span.first}$end', entries[span]!);
+  }
+  return result;
+}

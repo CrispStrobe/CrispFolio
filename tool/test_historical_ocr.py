@@ -26,6 +26,16 @@ SAMPLE = {
 
 
 class HistoricalOcrTests(unittest.TestCase):
+    def test_continuous_reading(self):
+        def page(n, lines, kind="paragraph"):
+            return {"page": {"printed_page": str(n), "blocks": [{"type": kind, "lines": lines}]}}
+        a = page(1, ["Vor-", "und Nachteil. -", "Particular=", "Concilien. Ge⸗"])
+        self.assertEqual(ho.continuous_reading([a, page(2, ["ſchichte"])]),
+                         "Vor- und Nachteil. - Particular-Concilien. Geschichte")
+        self.assertTrue(ho.continuous_reading([a, page(3, ["ſchichte"])]).endswith("Ge⸗\n\nschichte"))
+        self.assertTrue(ho.continuous_reading([a, page(2, ["text"], "footnote")]).endswith("Ge⸗\n\ntext"))
+        self.assertTrue(ho.diplomatic_page_text(a).endswith("Concilien. Ge⸗"))
+
     def test_extract_json_object_from_fenced_response(self):
         raw = "Here is the result:\n```json\n{\"page\": {\"blocks\": []}}\n```\nDone."
         self.assertEqual({"page": {"blocks": []}}, ho.extract_json_object(raw))
@@ -34,6 +44,44 @@ class HistoricalOcrTests(unittest.TestCase):
         raw = '{"schema_version":1,"page":{"blocks":[{"type":"paragraph","lines":["x"]}]},"review":{"changes":[{"before":"x"'
         with self.assertRaises(ValueError):
             ho.extract_json_object(raw)
+
+    def test_signature_is_not_duplicated(self):
+        block = {"type": "other", "lines": ["13*"], "marker": "13*"}
+        self.assertEqual("13*", ho.reading_blocks({"page": {"blocks": [block]}})[0]["text"])
+
+    def test_fraktur_guard_is_explicit(self):
+        page = {"schema_version": 1, "page": {"printed_page": "1", "blocks": [
+            {"type": "paragraph", "lines": ["dieses Beispiel " * 50]}]}}
+        self.assertFalse(ho.validate_page(page)[0])
+        self.assertIn("long ſ", ho.validate_page(page, fraktur=True)[0][0])
+
+    def test_map_and_partial_long_s_loss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "pages.json"
+            row = dict(image="pages.json", printed_page=14, leaf="n1", witness="Bern", sha256="a"*64)
+            manifest.write_text(json.dumps([row]))
+            self.assertEqual(ho.collect_sources([], manifest)[0].witness, "Bern")
+            manifest.write_text(json.dumps([dict(row, image_sha256="b"*64)]))
+            with self.assertRaisesRegex(SystemExit, "checksum"):
+                ho.collect_sources([], manifest)
+        page = {"schema_version": 1, "page": {"printed_page":"14", "blocks":[
+            {"type":"paragraph", "lines":["ſein " + "es ist " * 90]}]}}
+        errors, warnings = ho.validate_page(page, expected_printed="14", fraktur=True)
+        self.assertFalse(errors)
+        self.assertTrue(any("few long" in w for w in warnings))
+
+    def test_manifest_rejects_output_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "pages.json"
+            manifest.write_text(json.dumps([{"id": "../escape", "image": "pages.json"}]))
+            with self.assertRaisesRegex(SystemExit, "unsafe page id"):
+                ho.collect_sources([], manifest)
+
+    def test_nested_review(self):
+        raw = {"page": {"review": {"confidence": "high", "changes": [], "notes": []}}}
+        self.assertEqual("high", ho.normalise_review(raw)["confidence"])
+        for bad in (None, {}, {"confidence": "maybe"}):
+            self.assertTrue(ho.validate_review(ho.normalise_review({**raw, "review": bad})))
 
     def test_validate_review_requires_known_confidence(self):
         self.assertEqual(["review object missing or confidence invalid"], ho.validate_review({"confidence": "unknown"}))
@@ -113,7 +161,10 @@ class HistoricalOcrTests(unittest.TestCase):
         alto = ho.build_alto([record], opts)
         alto_root = ET.fromstring(alto)
         self.assertTrue(alto_root.tag.endswith("alto"))
-        self.assertIn('TAGREFS="tag_footnote"', alto)
+        self.assertIn('TAGREFS="tag_footnote scan_1"', alto)
+        self.assertIn('TYPE="CrispFolioImage"', alto)
+        self.assertIn('<MeasurementUnit>pixel</MeasurementUnit>', alto)
+        self.assertNotIn('<fileName>', alto)
         self.assertIn('PRINTED_IMG_NR="121"', alto)
 
     def test_review_call_sends_reasoning_effort_none_and_image(self):
@@ -190,6 +241,23 @@ class HistoricalOcrTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / "out/pages/drey_p121.json").exists())
             self.assertTrue((Path(tmp) / "out/pages/drey_p121.reading.txt").exists())
             self.assertEqual("121", record["page"]["printed_page"])
+            opts.force = False
+            source = ho.PageSource("drey_p121", image, leaf="n130")
+            self.assertEqual("n130", ho.process_page(source, opts)["source"]["leaf"])
+            cache = opts.out / "pages/drey_p121.json"
+            saved = json.loads(cache.read_text())
+            saved["reading"] = {"blocks": []}
+            cache.write_text(json.dumps(saved))
+            opts.offline = True
+            self.assertEqual(ho.reading_blocks(saved), ho.process_page(source, opts)["reading"]["blocks"])
+            self.assertEqual([], json.loads(cache.read_text())["reading"]["blocks"])
+            with self.assertRaisesRegex(ValueError, "no cached page"):
+                ho.process_page(ho.PageSource("missing", image), opts)
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                ho.process_page(ho.PageSource("drey_p121", image, sha256="0" * 64), opts)
+            image.write_bytes(b"replacement")
+            with self.assertRaisesRegex(ValueError, "cached scan"):
+                ho.process_page(source, opts)
 
 
 if __name__ == "__main__":

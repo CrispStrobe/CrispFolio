@@ -155,7 +155,10 @@ class _BrowserModels implements ModelStore {
       model is! CrispNlpModel &&
       (!model.convert || model.convertsInPassing) &&
       model.native == null &&
-      model.kept < 200;
+      (model.kept < 200 ||
+          // The large word encoder runs in just one worker. Keep the smaller
+          // limit on phones and desktops with little parallel capacity.
+          model is WordLinkModel && model.kept < 300 && spareWorkers > 1);
 
   @override
   Future<Set<String>> installed() async {
@@ -335,7 +338,9 @@ class _BrowserModels implements ModelStore {
       );
       final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
       // Reading the model takes as long as some dozen sentences.
-      final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
+      // Each worker has its own encoder and weights.
+      final most = (all.length / 50).ceil(),
+          count = min(most, model.kept >= 150 ? 1 : spareWorkers);
       final judged = List<JSAny?>.filled(all.length, null);
       var done = 0;
       await Future.wait([
@@ -345,6 +350,7 @@ class _BrowserModels implements ModelStore {
               var at = i;
               await for (final j in helper.news('judge', [
                 model.id.toJS,
+                model.matching.name.toJS,
                 for (var p = i; p < all.length; p += count) all[p],
               ], cancel: cancel)) {
                 judged[at] = j;
@@ -360,7 +366,7 @@ class _BrowserModels implements ModelStore {
       cancel?.throwIfCancelled();
       final pack = await desk.run(
         'finish',
-        [model.id.toJS, ...judged],
+        [model.id.toJS, model.matching.name.toJS, ...judged],
         cancel: cancel,
         transfer: true,
       );

@@ -226,7 +226,7 @@ class _Migne {
         else if (w == '#')
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
-          '(?:^[ :*]*|(?<=[.?!»)]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s|--))'
+          '(?:^[ :*]*|(?<=[.?!»)\\]]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLCD]+-)?(?<n$i>[IVXLCD]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s|--))'
         else
           '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
@@ -243,13 +243,12 @@ class _Migne {
     _flush();
     _ref = '';
     _onPage.clear();
-    final (text, begin) = _withoutContents(
-      _plain(
-        withoutGreek ? _latinOf(page.text) : page.text,
-        headings: words.contains('=') || words.contains('=#'),
-        titled: words.first != '¶',
-      ),
+    final plain = _plain(
+      withoutGreek ? _latinOf(page.text) : page.text,
+      headings: words.contains('=') || words.contains('=#'),
+      titled: words.first != '¶',
     );
+    final (text, begin) = _withoutContents(words.contains('%') ? _withPoints(plain) : plain);
     if (_edition != null) _pages = _pageNumbers(text);
     _named = _volumeOf.firstMatch(page.text)?[1] ?? _named;
     if (page.part case final part?) {
@@ -310,6 +309,30 @@ class _Migne {
     }
     _add(text.substring(from), heading, deeper: false);
   }
+
+  /// Letters whose number has lost its point: `XVIII Privilegium`, where 17 and 19 have theirs.
+  static String _withPoints(String text) {
+    final all = _numbered.allMatches(text).toList();
+    final numbers = [for (final m in all) _roman(m[1]!)];
+    final lost = [
+      for (var i = 0; i < all.length; i++)
+        if (all[i][2]!.isEmpty && all[i][1]!.length > 1)
+          if ((i > 0 && numbers[i - 1] == numbers[i]! - 1 ? 1 : 0) +
+                  (i + 1 < all.length && numbers[i + 1] == numbers[i]! + 1 ? 1 : 0) >
+              (i == 0 || i + 1 == all.length ? 0 : 1))
+            all[i].start + all[i][0]!.length,
+    ];
+    for (final at in lost.reversed) {
+      text = text.replaceRange(at, at, '.');
+    }
+    return text;
+  }
+
+  static final _numbered = RegExp(
+    r'(?:^:?|(?<=^:?\(Anno \d+\.\) ?))([IVXLCD]+)(\.?)(?= +[\p{Lu}(«])',
+    multiLine: true,
+    unicode: true,
+  );
 
   /// Roman numbers may also be in a list of what the work contains. Without
   /// that list, or, if it is part of a preface, with the place where the numbers
@@ -489,7 +512,8 @@ class _Migne {
     if (!_isNumber(level)) return true;
     final last = numbers[level];
     if (n == last + 1 || n == 1 && _fresh && words[level] == '#') return true;
-    if (n <= last || n > last + 15) return false;
+    // A whole page of letters may be missing.
+    if (n <= last || n > last + (_right[level] ? 75 : 15)) return false;
     // Some are missing or misprinted. But if the one that is due still comes,
     // this is another number.
     final due = RegExp('(?:^|[\\s:—-])${last + 1}\\.\\s', multiLine: true);
@@ -503,12 +527,12 @@ class _Migne {
 
   /// Whether a sentence ends before the number: `plena. XL.`, not `Psal. XL.`
   static bool _afterWord(RegExpMatch m, String text) => RegExp(
-    r'\p{Ll}{5,}[.?!»)]+\s$',
+    r'(?:\p{Ll}{5,}[.?!»)]+|\])\s$',
     unicode: true,
   ).hasMatch(text.substring(max(0, m.start - 20), m.start));
 
   static bool _comes(int n, String text) => RegExp(
-    r'(?:^:?|[.?!»)]\s)([IVXLC]+)\.\s',
+    r'(?:^:?|[.?!»)\]]\s)([IVXLCD]+)\.\s',
     multiLine: true,
   ).allMatches(text).any((m) => _roman(m[1]!) == n);
 
@@ -931,6 +955,10 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
       .replaceAllMapped(RegExp(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]'), (m) => m[1]!)
       .replaceAll(RegExp(r'</?[A-Za-z][^<>]*>'), '')
       .replaceAll('&nbsp;', ' ')
+      .replaceAllMapped(
+        RegExp(r'^:?(\( ?Anno \d+\.\))(?=[IVXLCD]+\b)', multiLine: true),
+        (m) => '${m[1]} ',
+      )
       // `===Caput primum.===` is `CAPUT PRIMUM.`
       .replaceAllMapped(_division, (m) => m[0]!.toUpperCase())
       .replaceAll(RegExp('__[A-Z]+__'), '')
@@ -951,14 +979,14 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
 
 /// Lines that are not Migne's: contents with links, titles, notes on the file.
 final _added = RegExp(
-  r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +[A-Z]{2,}.*|"
+  r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +(?:[A-Z]{2}|[IVXLCD]\.? ).*|"
   r"[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\((?:[^()\n]|\([^()\n]*\))*\), J\. P\. Migne|J\. P\. Migne|'''[^'\n]*'*,'*|"
   r"\d{2,3}\.\d{4}[A-D]?|p\. \d{4}[A-D]?|Quotation analysis|[1c¶]|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
   multiLine: true,
 );
 
 int? _roman(String s) {
-  const values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100};
+  const values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500};
   var sum = 0;
   for (var i = 0; i < s.length; i++) {
     final v = values[s[i]];

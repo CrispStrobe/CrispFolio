@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:crispfolio/pages/about_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,8 +28,7 @@ void main() {
       expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
       expect(find.textContaining('origin, first cause'), findsOneWidget);
 
-      await tester.tap(find.text('Find all forms in this text'));
-      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Find all forms in this text'));
       expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
     });
   }
@@ -167,7 +167,7 @@ void main() {
           'camelCandidates': jsonEncode([
             {'lex': 'نُبُوَّة', 'diac': 'النُّبُوَّةُ', 'root': 'ن.ب.و', 'pos': 'noun'},
             for (var i = 1; i < 6; i++) {'lex': 'Reading $i'},
-            {'diac': 'النُّبُوَّةِ', 'cas': 'g'},
+            {'diac': 'النُّبُوَّةِ', 'cas': 'g', 'ca': true},
           ]),
         },
       )
@@ -208,6 +208,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('النُّبُوَّةِ'), findsOneWidget);
     expect(find.text('genitive'), findsOneWidget);
+    final contextual = find.text('CAMeLBERT-CA suggestion (experimental)');
+    await tester.ensureVisible(contextual);
+    await tester.pumpAndSettle();
+    await tester.tap(contextual);
+    await tester.pumpAndSettle();
+    expect(find.text('an-nubuwwati'), findsOneWidget);
+    expect(find.text('an-nubuwwatu'), findsNothing);
     await tester.ensureVisible(candidates);
     await tester.pumpAndSettle();
     await tester.tap(candidates);
@@ -338,6 +345,55 @@ void main() {
     expect(shelf.beside, {'gnt': 'vulgate'});
   });
 
+  testWidgets('a commentary on the Talmud stands beside the line and under it', (tester) async {
+    ImportResult text(String id, String title, String? author, Map<String, String> passages) {
+      final b = PackBuilder(
+        PackInfo(
+          id: id,
+          title: title,
+          author: author,
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Sefaria',
+          source: 'none',
+        ),
+      );
+      passages.forEach(
+        (ref, word) => b
+          ..passage(ref)
+          ..token(word),
+      );
+      return ImportResult(b);
+    }
+
+    final shelf = await shelfWith([
+      text('sefaria.bavli.berakhot', 'Berakhot', null, {
+        '2a.1': 'מאימתי',
+        for (var i = 2; i < 9; i++) '2a.$i': 'תנא',
+      }),
+      text('talmud-commentaries.rashi.berakhot', 'Rashi on Berakhot', 'Rashi', {'2a.1': 'קורין'}),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Berakhot'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is PopupMenuItem<String> && w.value == 'talmud-commentaries.rashi.berakhot',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('קורין', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Study notes'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(DetailView), matching: find.text('קורין')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a text without the same books is not put beside', (tester) async {
     final genesis = importMacula([
       head,
@@ -378,8 +434,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await show(tester, await shelfWith([greek(), lexicon()]), phone);
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    await tester.tap(find.text('Title of gnt'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Title of gnt'));
     tester
         .getSemantics(find.bySemanticsLabel('Details of John 1:1').first)
         .owner!
@@ -411,8 +466,7 @@ void main() {
         expect(find.text('υιου θεου'), findsOneWidget);
         expect(find.text('left out'), findsOneWidget);
         expect(find.textContaining('1020'), findsNothing);
-        await tester.tap(find.text('8 more'));
-        await tester.pumpAndSettle();
+        await tapVisible(tester, find.text('8 more'));
         expect(find.textContaining('1020'), findsOneWidget);
 
         // Selecting witness 01 fetches its single-manuscript transcription beside the text.

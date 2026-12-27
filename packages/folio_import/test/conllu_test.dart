@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -117,4 +119,74 @@ void main() {
     final r = importConllu(info(), ['1\tword\n']);
     expect(r.warnings, {'line with too few columns': 1});
   });
+
+  test('the Knesset catalogue entry pairs the pinned syntax and entity files by split', () async {
+    final entry = entryOf('iahlt-knesset');
+    final paths = <String>[];
+    final source = await entry.build((address, {range}) async {
+      expect(address.host, 'raw.githubusercontent.com');
+      paths.add(address.path);
+      return utf8.encode(address.path.endsWith('.biose') ? hebrewBiose : hebrewConllu);
+    });
+    const root = '/IAHLT/UD_Hebrew-IAHLTKnesset/604cb05eacc95e2fc83a5b7b888815f22953b829';
+    expect(
+      paths,
+      unorderedEquals([
+        for (final split in ['train', 'dev', 'test'])
+          for (final extension in ['conllu', 'biose'])
+            '$root/he_iahltknesset-ne-ud-$split.$extension',
+      ]),
+    );
+    expect(source.warnings, isEmpty);
+    final pack = Pack.open(source.pack.build());
+    expect(pack.info.language, 'he');
+    expect(pack.info.licence.id, 'CC-BY-4.0');
+    expect(pack.info.attribution, contains('Israeli Association of Human Language Technologies'));
+    expect(
+      [for (var i = 0; i < pack.passageCount; i++) pack.refs[i]],
+      ['train.Knesset:example:2:1:1', 'dev.Knesset:example:2:1:1', 'test.Knesset:example:2:1:1'],
+    );
+    expect(pack.passageText(0), 'חברת הכנסת.');
+    expect(pack.token(2), allOf(containsPair('lemma', 'כנסת'), containsPair('pos', 'PROPN')));
+    expect(pack.layer('relation')!.value(2), 'compound');
+    final tags = pack.layer('ner')!;
+    expect(
+      [for (var i = 0; i < 4; i++) tags.value(i)],
+      ['B-TTL', 'B-ORG|I-TTL', 'E-ORG|E-TTL', 'O'],
+    );
+  });
+
+  test('BIOSE companion records must match every CoNLL-U sentence and word', () {
+    for (final biose in [
+      '',
+      hebrewBiose.replaceFirst('ה\t', 'ו\t'),
+      '$hebrewBiose\n\n$hebrewBiose',
+    ]) {
+      expect(() => importConllu(info(), [hebrewConllu], biose: [biose]), throwsFormatException);
+    }
+  });
+
+  test('a sentence loses its NER labels if an annotated word must be collapsed', () {
+    final source = importConllu(
+      info(),
+      [hebrewConllu.replaceFirst('הכנסת\t', 'הכנסת׳\t')],
+      biose: [hebrewBiose],
+    );
+    final pack = Pack.open(source.pack.build());
+    expect(pack.passageText(0), 'חברת הכנסת׳.');
+    expect(source.warnings['sentence without exact named entity alignment'], 1);
+    final tags = pack.layer('ner')!;
+    expect([for (var i = 0; i < pack.tokenCount; i++) tags.value(i)], everyElement(isEmpty));
+  });
 }
+
+const hebrewConllu = '''
+# sent_id = Knesset:example:2:1:1
+1\tחברת\tחברה\tNOUN\t_\tGender=Fem\t0\troot\t_\t_
+2-3\tהכנסת\t_\t_\t_\t_\t_\t_\t_\tSpaceAfter=No
+2\tה\tה\tDET\t_\t_\t3\tdet\t_\t_
+3\tכנסת\tכנסת\tPROPN\t_\t_\t1\tcompound\t_\t_
+4\t.\t.\tPUNCT\t_\t_\t1\tpunct\t_\t_
+''';
+
+const hebrewBiose = 'חברת\tB-TTL\r\nה\tB-ORG|I-TTL\r\nכנסת\tE-ORG|E-TTL\r\n.\tO';

@@ -4,6 +4,28 @@ Open a passage and select **Predict word classes with CrispNLP** or use **Dictio
 
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
+## Choose a model and check a reading
+
+Open **Choose prediction model** beside the prediction button. The menu shows
+the model ID, size and download status. A choice applies to that language in the
+reader and pasted text and survives a restart. Changing it clears the current
+prediction. Download and removal apply only to the selected file.
+
+Arabic **Predict without vowel marks** runs on a temporary copy. It omits
+attached vowel signs, shadda, sukun and superscript alif, while retaining
+hamza, madda and the original letters. In the CLI, append `--without-vowels`
+to `folio nlp ar`. JSON records the model ID and, when changed, the input mode
+and each token’s `modelText`. The `text`, `start` and `end` fields always refer
+to the original UTF-8 bytes.
+
+Use **Compare with edition tags** when the edition supplies word classes or
+morphology. Each row covers one complete written word. A plus sign separates
+the edition’s segments. The two tag sets can use different conventions.
+Partial matches and incomplete segment labels are omitted. See the
+[Arabic sample](READING_BENCHMARKS.md#arabic-passage-predictions) for the limits of this comparison.
+
+Saved menu choices override the environment defaults for their language.
+
 ## Default models
 
 The CLI and desktop select the same five Q8 models by default. Existing installations may need a one-time download of the selected files. The new [Arabic file](https://huggingface.co/cstr/CrispNLP-GGUF/tree/534282385c96b41eda3925255e86c92f7f6634fc/followup) is a separate download from the previous distilled Arabic model. In a terminal with the standalone `crisp-ar` helper configured, install the five active models and analyze a short sentence.
@@ -74,3 +96,19 @@ python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio 
 The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
 
 See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.
+
+Run these tests explicitly from the repository root. Set `FOLIO_HOME` to
+the CLI library containing the five language models and `meaning`. Set
+`CRISPNLP_EXECUTABLE` to the absolute path of `crisp-ar` and
+`CRISPEMBED_LIBRARY` to the native shared library. Make sure its runtime
+dependencies are available to the loader.
+
+```sh
+dart test -j 1 packages/folio_tools/test/crisp_nlp_live.dart
+dart test -j 1 packages/folio_tools/test/crisp_embed_live.dart
+```
+
+The first test validates UTF-8 spans and exercises a CLI pipe. Run it again
+with `CRISPNLP_REFINED=1` after installing the two optional weights.
+The second checks native encoder selection, a temporary index and retrieval
+from a two-verse range. These checks do not download data or change books.

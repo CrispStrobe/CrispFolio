@@ -2,6 +2,7 @@
 /// on every platform, the web included.
 library;
 
+export 'package:folio_translate/folio_translate.dart' show WordMatching;
 export 'src/aids.dart';
 export 'src/align_benchmark.dart';
 export 'src/analysis.dart';

@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
+import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
@@ -18,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
@@ -30,6 +32,9 @@ import 'tei.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'works/arabic_vocalized.g.dart' as vocalized;
+import 'works/hadith.g.dart' as hadith;
+import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/works.dart' as index;
 
 /// A text of a collection, as a line of the index describes it.
@@ -157,7 +162,17 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
+      notes:
+          const {
+            'medieval-ocr',
+            'medieval-tei',
+            'medieval-tei-research',
+            'scta',
+            'arabic-vocalized',
+            'historical-arabic-judaica',
+            'tafsir',
+            'quran-studies',
+          }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -178,6 +193,55 @@ Future<List<Work>> worksOf(Collection collection) async => [
   for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
+
+/// Only report collections belong in the Hadith browser. Other texts from
+/// the same providers include sermons, letters, law and grammatical works.
+bool isVocalizedHadith(String id) {
+  final base = basePackId(id);
+  return base.startsWith('arabic-vocalized.') &&
+      (base.contains('.hadith-api.') ||
+          base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          RegExp(
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3])?\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-tusi\.tahdhib-al-ahkam(?:-vol-[2-5])?\.thaqalayn\.',
+          ).hasMatch(base));
+}
+
+Iterable<CatalogueEntry> _sourceEntries(
+  String id,
+  String rows, {
+  bool Function(String)? include,
+}) sync* {
+  final collection = collections.firstWhere((c) => c.id == id);
+  for (final row in const LineSplitter().convert(rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    if (include == null || include(work.id)) yield collection.entry(work);
+  }
+}
+
+/// Direct downloads use the same tickets as the collections. Callers must
+/// apply the licence filter to each edition before presenting any offers.
+final hadithEditions = List<CatalogueEntry>.unmodifiable([
+  ..._sourceEntries('arabic-vocalized', vocalized.rows, include: isVocalizedHadith),
+  ..._sourceEntries('hadith', hadith.rows),
+]);
+
+/// The commentaries of the collections that [explains] says are on [text].
+List<CatalogueEntry> commentariesOn(PackInfo text) {
+  if (!basePackId(text.id).startsWith('sefaria.bavli.')) return const [];
+  final collection = collections.firstWhere((c) => c.id == 'talmud-commentaries');
+  return [
+    for (final row in const LineSplitter().convert(on_talmud.rows))
+      if (row.isNotEmpty)
+        if (collection.entry(Work(row)) case final entry when explains(entry.info(), text)) entry,
+  ];
+}
 
 /// The entry that [CatalogueEntry.ticket] stands for.
 CatalogueEntry entryOf(String ticket) {
@@ -264,9 +328,82 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   return [for (final (w, c) in own.followedBy(others)) c.entry(w)];
 }
 
-/// The works that have all words of [query], or words that begin like them, in
-/// author, title, edition or id. Accents and capitals do not matter.
+// Reviewed work-level relationships in ALCorpus 0.4.0. A shared prefix is
+// insufficient: the Latin logic section of Maqasid is only a partial witness.
+// Preserve the separate IDs of translations and never infer passage numbers.
+const _arabicToLatin = <String, List<String>>{
+  'abeng-simplmed': ['abeng-simplmed'],
+  'albat-stellarum': ['albat-stellarum'],
+  'albu-abbr': ['albu-abbr'],
+  'albu-coni': ['albu-coni'],
+  'albu-intro': ['albu-intro-her', 'albu-intro-js'],
+  'albucasis-chirurgia': ['albucasis-chirurgia'],
+  'alcab-intro': ['alcab-intro'],
+  'alex-sens': ['alex-sens'],
+  'algorismi-algebra': ['algorismi-algebra-gc', 'algorismi-algebra-rc'],
+  'alhaz-conf': ['alhaz-conf'],
+  'alhaz-opt': ['alhaz-opt'],
+  'alpet-celorum': ['alpet-celorum'],
+  'aris-anpost': ['aris-anpost'],
+  'aris-anim2': ['aris-anim2'],
+  'aris-anim3': ['aris-anim3'],
+  'aris-meteora': ['aris-meteora'],
+  'averiunior-int': ['averiunior-int'],
+  'aver-colliget': ['aver-colliget'],
+  'aver-epparv': ['aver-epparv'],
+  'aver-mcanprio': ['aver-mcanprio'],
+  'aver-mcint': ['aver-mcint'],
+  'avic-an': ['avic-an'],
+  'avic-caelo': ['avic-caelo'],
+  'avic-canon': ['avic-canon'],
+  'avic-cantica': ['avic-cantica'],
+  'avic-gen': ['avic-gen'],
+  'avic-log': ['avic-log'],
+  'avic-met': ['avic-met'],
+  'avic-qual': ['avic-qual'],
+  'avic-vircord': ['avic-vircord'],
+  'fara-int': ['fara-int'],
+  'fara-scien': ['fara-scien-gc'],
+  'gazali-maqasid': ['gazali-maqasid'],
+  'ibntum-unione': ['ibntum-unione'],
+  'jazzar-obl': ['jazzar-obl'],
+  'juzjani-prol': ['juzjani-prol'],
+  'kindi-grad': ['kindi-grad'],
+  'kindi-int': ['kindi-int-dg', 'kindi-int-gc'],
+  'kindi-som': ['kindi-som'],
+  'mesue-aph': ['mesue-aph-a', 'mesue-aph-b'],
+  'nico-plan': ['nico-plan'],
+  'ps-aris-caus': ['ps-aris-caus'],
+  'ps-fara-flos': ['ps-fara-flos'],
+  'rhaz-alman': ['rhaz-alman-b'],
+  'rhaz-aph': ['rhaz-aph'],
+  'rhaz-intro': ['rhaz-intro'],
+  'saffar-astrolab': ['saffar-astrolab-js', 'saffar-astrolab-pt'],
+  'thab-almag': ['thab-almag'],
+  'thab-ann': ['thab-ann'],
+  'theod-habit': ['theod-habit'],
+  'zahel-elect': ['zahel-elect'],
+};
+
+final _relatedEditions = <String, List<String>>{
+  for (final entry in _arabicToLatin.entries)
+    for (final id in _editionIds(entry)) id: _editionIds(entry),
+};
+
+List<String> _editionIds(MapEntry<String, List<String>> entry) => [
+  'alcorpus-${entry.key}.ar',
+  for (final latin in entry.value) 'alcorpus-$latin.la',
+];
+
+/// Find works by author, title, edition or ID, ignoring case and accents.
+/// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
+/// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
+  final id = query.trim().toLowerCase();
+  if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+    final related = _relatedEditions[id] ?? [id];
+    return works.where((w) => related.contains(w.id));
+  }
   final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
   String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
   final words = [
@@ -275,7 +412,10 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   ];
   return works.where((w) {
     final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    return words.every(all.contains);
+    if (words.every(all.contains)) return true;
+    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
+    final credits = plain(w.credit!);
+    return words.every((word) => all.contains(word) || credits.contains(word));
   });
 }
 
@@ -291,6 +431,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
       return importTei(source, info, cited: true);
     };
 
@@ -346,7 +487,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
         work.id.endsWith('.la')
             ? Uri.https(
                 'huggingface.co',
-                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+                '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/${work.place}',
               )
             : _mirrored(work.place),
       ),
@@ -356,16 +497,24 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
+const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
-Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
-  var document = 0;
-  return importTei(
-    await fetch(
+Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medievalCommit]) =>
+    fetch(
       Uri.https(
         'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
       ),
-    ),
+    );
+
+Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
+    return importTei(await _verifiedWitness(work, fetch), info);
+  }
+  final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
+  var document = 0;
+  return importTei(
+    await _medievalSource(work, fetch, revision),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
@@ -396,11 +545,26 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+Future<String> _verifiedWitness(Work work, Loader fetch) {
+  final [path, revision, digest] = work.place.split('|');
+  return _checkedText(work, fetch, path, revision, digest);
+}
+
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) {
   final [path, digest, ...] = work.place.split('|');
+  return _checkedText(work, fetch, path, _historicalCorpusCommit, digest);
+}
+
+Future<String> _checkedText(
+  Work work,
+  Loader fetch,
+  String path,
+  String revision,
+  String digest,
+) async {
   final uri = Uri.https(
     'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
+    '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
@@ -423,7 +587,15 @@ Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async 
 );
 
 /// A file for each book of the Bible, `GEN=path`, or one for several, `=path`.
-Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async {
+Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async =>
+    importVerseCommentary(await _sefariaParts(work, fetch), info);
+
+/// A file for each treatise, `Repentance=path`.
+Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
+    importMishnah(await _sefariaParts(work, fetch), info);
+
+/// What the files of [work] have, by the names before their places.
+Future<Map<String, String>> _sefariaParts(Work work, Loader fetch) async {
   final files = {
     for (final file in work.place.split('|'))
       file.substring(0, file.indexOf('=')): file.substring(file.indexOf('=') + 1),
@@ -433,11 +605,9 @@ Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async
       // Many have the same name.
       Uri.parse(
         'https://storage.googleapis.com/sefaria-export/json/$path',
-      ).replace(fragment: '${work.id}-${code.toLowerCase()}.json'),
+      ).replace(fragment: '${work.id}-${code.toLowerCase().replaceAll(' ', '-')}.json'),
   ]);
-  return importVerseCommentary({
-    for (final (i, code) in files.keys.indexed) code: sources[i],
-  }, info);
+  return {for (final (i, code) in files.keys.indexed) code: sources[i]};
 }
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
@@ -817,7 +987,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -846,7 +1016,33 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-popes',
+    title: 'Popes and later writers, after Migne',
+    about:
+        'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with '
+        'the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of '
+        'Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and '
+        'Innocent III with his works on the misery of man and on the mass; and Eckbert of '
+        'Schönau’s sermons against the Cathars',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1162,17 +1358,18 @@ final List<Collection> collections = [
     title: 'Medieval historical prints',
     about: 'OCR of early editions, sermons and Sentences commentaries',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Internet Archive and contributing libraries',
+    credit: 'Internet Archive, Badische Landesbibliothek and contributing libraries',
     source: 'https://archive.org',
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      if (work.id.startsWith('medieval-ocr.blb-')) {
+        return importOcr(await _verifiedWitness(work, fetch), info);
+      }
+      final uri = Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
+      );
+      return importOcr(await fetch(uri), info);
+    },
   ),
   Collection(
     id: 'historical-arabic-judaica',
@@ -1187,6 +1384,28 @@ final List<Collection> collections = [
     build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
   ),
   Collection(
+    id: 'medieval-tei',
+    title: 'Medieval editions and manuscript excerpts',
+    about: 'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts',
+    licence: 'CC-BY-4.0',
+    credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
+    source: 'https://zenodo.org/records/18331542',
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'medieval-tei-research',
+    title: 'Medieval Latin editions and manuscript transcriptions',
+    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Latin Text Archive and Digital Latin Library',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
+    notes: const [
+      'Noncommercial use. See each edition for attribution, licence and revision status.',
+      'The original XML preserves the apparatus. Draft readings require verification.',
+    ],
+    build: _medievalEtext,
+  ),
+  Collection(
     id: 'openmgh',
     title: 'openMGH: medieval edition texts',
     about: 'Medieval theological, political and historical texts in scholarly TEI editions',
@@ -1197,7 +1416,7 @@ final List<Collection> collections = [
       'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
       'The original TEI retains the editorial structure, page markers and annotations.',
     ],
-    build: _medievalEtext,
+    build: (info, work, fetch) async => importMgh(await _medievalSource(work, fetch), info),
   ),
   Collection(
     id: 'salamanca',
@@ -1421,6 +1640,29 @@ final List<Collection> collections = [
     build: _sefariaFile,
   ),
   Collection(
+    id: 'talmud-commentaries',
+    title: 'Commentaries on the Babylonian Talmud',
+    about:
+        'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const ['Passages have the numbers of the lines of the Talmud that they explain.'],
+    closedToBrowsers: true,
+    build: _sefariaFile,
+  ),
+  Collection(
+    id: 'mishneh-torah',
+    title: 'Mishneh Torah',
+    about: 'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaTreatises,
+  ),
+  Collection(
     id: 'midrash',
     title: 'Midrash (Sefaria)',
     about:
@@ -1461,6 +1703,24 @@ final List<Collection> collections = [
       'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
       'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'tafsir',
+    title: 'Arabic tafsīr',
+    about: 'Verse commentaries, syntax, roots, readings and occasions of revelation',
+    licence: 'CC-BY-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'quran-studies',
+    title: 'Qurʾānic studies',
+    about: 'Arabic grammar, rhetoric, theology, lexicography and comparative religion',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     build: _hqEdition,
   ),
   Collection(
@@ -1534,7 +1794,11 @@ final List<Collection> collections = [
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async => importScta(
-      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+      work.place.startsWith('authors/')
+          ? await _verifiedWitness(work, fetch)
+          : await fetch(
+              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
+            ),
       info,
     ),
   ),

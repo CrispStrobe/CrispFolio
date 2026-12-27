@@ -4,15 +4,43 @@
 const frenchMessages = {
   'CrispTashkeel (experimental Arabic diacritization, Q8_0)': 'CrispTashkeel (voyelles arabes expérimentales, Q8_0)',
   'Choose an installed vowel model for this language.': 'Choisissez un modèle de vocalisation installé pour cette langue.',
+  "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
+  "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
+  "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 distillé (arabe)",
+  "CrispNLP v3 distilled (Hebrew)": "CrispNLP v3 distillé (hébreu)",
+  "CrispNLP v3 distilled (Latin)": "CrispNLP v3 distillé (latin)",
+  "CrispNLP v3 distilled (Persian)": "CrispNLP v3 distillé (persan)",
+  "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (morphologie 0.4)",
+  "Invalid Quran morphology row {0}": "Morphologie coranique invalide à la ligne {0}",
+  "Incomplete Quran morphology file": "Fichier de morphologie coranique incomplet",
+  "Expected Quranic Arabic Corpus morphology version 0.4":
+      "Version 0.4 de la morphologie du Quranic Arabic Corpus attendue",
+  "Missing source notices in Quran morphology file":
+      "Mentions de source absentes du fichier de morphologie coranique",
+  'Tafsir (JSON)': 'Commentaire coranique (JSON)',
+  'Expected a JSON list of tafsir entries': 'Liste JSON de commentaires coraniques attendue',
+  'Invalid or duplicate tafsir entry at row {0}':
+      'Commentaire invalide ou en double à la ligne {0}',
+  'Very few long ſ compared with round s. Compare the scan.':
+      'Très peu de ſ longs par rapport aux s ronds. Vérifiez le fac-similé.',
+  'Possible merged print lines. Compare the scan.':
+      'Des lignes imprimées semblent fusionnées. Vérifiez le fac-similé.',
+  'Select exactly the images named in the page map':
+      'Sélectionnez exactement les images de la correspondance des pages',
+  'Expected a page list': 'Une liste de pages est attendue',
+  'Invalid or conflicting image checksum for {0}':
+      'Somme de contrôle incorrecte ou contradictoire pour {0}',
+  'Image differs from manifest checksum for {0}':
+      'La somme de contrôle de {0} diffère de celle du manifeste',
+  'Expected a historical OCR page record, schema version 1':
+      'Une page OCR historique au format de schéma version 1 est attendue.',
+  'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
+  'Expected an object in {0}': 'Un objet est attendu dans {0}.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud ne peut pas analyser ces vers.',
-  'Crisp Arud returned an invalid verse report.': 'Crisp Arud a renvoyé une analyse de vers invalide.',
-  'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
-  'CrispNLP v3 distilled (Arabic)': 'CrispNLP v3 distillé (arabe)',
-  'CrispNLP v3 distilled (Hebrew)': 'CrispNLP v3 distillé (hébreu)',
-  'CrispNLP v3 distilled (Persian)': 'CrispNLP v3 distillé (persan)',
-  'CrispNLP v3 distilled (Latin)': 'CrispNLP v3 distillé (latin)',
-  'CrispNLP v3 continued training (Arabic)':
-      'CrispNLP v3 entraînement supplémentaire (arabe)',
+  'Crisp Arud returned an invalid verse report.':
+      'Crisp Arud a renvoyé une analyse de vers invalide.',
+  'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.':
+      'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (arabe)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
@@ -20,7 +48,8 @@ const frenchMessages = {
   'CrispNLP v3 (Latin)': 'CrispNLP v3 (latin)',
   'CrispNLP returned a different passage.': 'CrispNLP a renvoyé un autre passage.',
   'Invalid token in the CrispNLP analysis.': 'Mot non valide dans l’analyse de CrispNLP.',
-  'Choose a non-empty passage of at most 64 KiB.': 'Choisissez un passage non vide de 64 Kio au maximum.',
+  'Choose a non-empty passage of at most 64 KiB.':
+      'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
@@ -39,12 +68,20 @@ const frenchMessages = {
   'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR d’éditions anciennes, de sermons et de commentaires des Sentences',
+  'Medieval editions and manuscript excerpts': 'Éditions médiévales et extraits de manuscrits',
+  'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts':
+      'Proice omnia ista et transcriptions partielles de manuscrits de Berlin et de Leipzig',
+  'Medieval Latin editions and manuscript transcriptions':
+      'Éditions latines médiévales et transcriptions de manuscrits',
+  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
+      'Éditions du Latin Text Archive et textes critiques et diplomatiques de Pierre Gracilis',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',
   'Aramaic': 'Araméen',
   'Classical Syriac': 'Syriaque classique',
   'Syriac': 'Syriaque',
+  'Several languages': 'Plusieurs langues',
   'Coptic': 'Copte',
   'Ottoman Turkish': 'Turc ottoman',
   'Urdu': 'Ourdou',
@@ -75,6 +112,9 @@ const frenchMessages = {
   'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
+  'BIOSE has extra sentences in {0}': 'BIOSE contient des phrases supplémentaires dans {0}',
+  'BIOSE words do not match CoNLL-U in {0}':
+      'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
 
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',
@@ -87,8 +127,8 @@ const frenchMessages = {
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (voyelles arabes, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (niqqud hébreu moderne, F16)',
   'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (règles pour l’hébreu ancien)',
-  'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)':
-      'rabbinic-hebrew-points (niqqud talmudique/rabbinique, Q8_0)',
+  'rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)':
+      'rabbinic-hebrew-points (niqqud pour la Bible, la Mishna et le Talmud, Q8_0)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
@@ -271,6 +311,8 @@ const frenchMessages = {
   'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the Lives and Sayings of the desert fathers (Vitae patrum)': 'Œuvres de 109 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies, et les vies et sentences des Pères du désert (Vitae patrum)',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
   'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 116 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
+  'Popes and later writers, after Migne': 'Papes et auteurs postérieurs, d’après Migne',
+  'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Lettres et décrets de 57 papes du VIIe au début du XIIIe siècle en latin, avec les numéros des lettres : Martin Ier, Léon III, Nicolas Ier, Jean VIII, les conciles de Grégoire VII, Urbain II, Pascal II, Calixte II, Innocent II, Eugène III, Adrien IV et Innocent III avec ses œuvres sur la misère de l’homme et sur la messe ; ainsi que les sermons d’Ecbert de Schönau contre les Cathares',
   'openMGH: medieval edition texts': 'openMGH : éditions de textes médiévaux',
   'Medieval theological, political and historical texts in scholarly TEI editions':
       'Textes théologiques, politiques et historiques du Moyen Âge en éditions scientifiques TEI',
@@ -323,15 +365,29 @@ const frenchMessages = {
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
+  'Arabic tafsīr': 'Tafsīr arabe',
+  'Verse commentaries, syntax, roots, readings and occasions of revelation':
+      'Commentaires des versets, syntaxe, racines, lectures et circonstances de la révélation',
+  'Qurʾānic studies': 'Études coraniques',
+  'Arabic grammar, rhetoric, theology, lexicography and comparative religion':
+      'Grammaire arabe, rhétorique, théologie, lexicographie et comparaison des religions',
   'Vocalized Arabic texts': 'Textes arabes vocalisés',
   'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks':
       'Prose classique arabe, droit, hadiths, sermons et lettres avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
+  'Commentaries on the Babylonian Talmud': 'Commentaires du Talmud de Babylone',
+  'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Rachi, Rachbam, les Tossafot et d’autres, tels qu’imprimés autour du Talmud de Vilna, ligne par ligne, à lire à côté du traité',
+  'Mishneh Torah': 'Michné Torah',
+  'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
+      'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',
+  'Passages have the numbers of the lines of the Talmud that they explain.':
+      'Les passages portent les numéros des lignes du Talmud qu’ils expliquent.',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Yaakov, le Kouzari dans la traduction de Juda ibn Tibbon, Orhot Tsadikim, Kav HaYachar, contes de Nahman de Bratslav, prières et élégies, avec points-voyelles',
+  'Unexpected Sefaria edition for {0}': 'Édition Sefaria inattendue pour {0}',
   'Edition differs from the verified copy of {0}':
       'L’édition « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':
@@ -475,6 +531,8 @@ const frenchMessages = {
   'The model file is incomplete': 'Le fichier du modèle est incomplet',
 
   // Files that cannot be read
+  'No readable TEI text or sourceDoc lines':
+      'Aucun texte lisible ni aucune ligne sourceDoc dans le document TEI',
   'Malformed TEI XML: {0}': 'XML TEI invalide : {0}',
   'Malformed {0}: {1}': '{0} invalide : {1}',
   'Expected <alto> root, found <{0}>': 'Racine <alto> attendue, <{0}> trouvée',
@@ -556,6 +614,26 @@ const frenchMessages = {
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
   'A program corrected words that had been misread; what was read is kept beside them.':
       'Un programme a corrigé des mots mal lus ; ce qui avait été lu est conservé à côté.',
+  // Online Critical Pseudepigrapha
+  'OCP source digest mismatch: {0}': 'Somme de contrôle incorrecte pour la source OCP {0}',
+  'Expected an OCP legacy book': 'Un livre dans l’ancien format OCP est attendu.',
+  'Unknown OCP version': 'Version OCP inconnue',
+  'OCP version title changed': 'Le titre de la version OCP a changé.',
+  'Missing or duplicate OCP siglum': 'Sigle OCP absent ou répété',
+  'Invalid OCP witness': 'Témoin OCP invalide',
+  'OCP alternatives must be declared and same-language':
+      'Les variantes OCP doivent être déclarées et dans la même langue.',
+  'No OCP text': 'Aucun texte OCP',
+  'Unsupported inline OCP reading markup': 'Balisage non pris en charge dans la leçon OCP',
+  'Unnumbered OCP division': 'Division OCP sans numéro',
+  'Unaddressable OCP unit': 'Unité OCP sans référence',
+  'Duplicate OCP address: {0}': 'Référence OCP en double : {0}',
+  'No readings: {0}': 'Aucune leçon pour {0}',
+  'Ambiguous witness: {0}': 'Témoin ambigu : {0}',
+  'Ambiguous alternative: {0}': 'Variante ambiguë : {0}',
+  'Unsupported OCP structure: {0}': 'Structure OCP non prise en charge : {0}',
+  'Empty OCP witness': 'Témoin OCP vide',
+  'Unit not attested by selected witness': 'Unité absente du témoin sélectionné',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

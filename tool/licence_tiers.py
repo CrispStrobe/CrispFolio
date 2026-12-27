@@ -31,5 +31,6 @@ def tier_index(manifest):
         licence = variant.get("licence")
         t = tier(licence)
         rows.append(dict(id=key, licence=licence, licence_tier=t,
-                         store_eligible=t == "A", commercial_training_candidate=t == "A"))
+                         store_eligible=t == "A", commercial_training_candidate=t == "A" and
+                         variant.get("commercial_training_candidate", True) is True))
     return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode()

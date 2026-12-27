@@ -151,7 +151,8 @@ class WorkTexts extends StatelessWidget {
       for (final t in texts)
         if (t.collection?.id != same) t,
     ]) {
-      (sources[t.shownSource] ??= []).add(t);
+      final source = t.facsimile?.witness.shelfmark ?? t.shownSource;
+      (sources[source] ??= []).add(t);
     }
     return sources;
   }

@@ -1,0 +1,89 @@
+"""Audit generated HF work entries with pinned catalog/variants.jsonl snapshots.
+
+Run from repository root. Supply --cache DIR to reuse snapshots named by commit.
+"""
+import argparse
+import json
+import re
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+SRC = Path("packages/folio_import/lib/src")
+HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "alcorpus"}
+
+
+def entries():
+    source = (SRC / "collections.dart").read_text()
+    pins = dict(re.findall(r"const _(\w+) = '([0-9a-f]{40})';", source))
+    mirror = re.search(r"'([0-9a-f]{40})/\$place'", source)[1]
+    ocr = re.search(r"resolve/([0-9a-f]{40})/\$\{work.place\}", source)[1]
+    seen = set()
+    for file in sorted((SRC / "works").glob("*.g.dart")):
+        name = file.name.split(".")[0]
+        for line in file.read_text().splitlines():
+            cells = line.split("\t")
+            if len(cells) < 7 or not cells[6].startswith("authors/"):
+                continue
+            key = cells[0]
+            if key in seen:
+                raise ValueError(f"duplicate work {key}")
+            seen.add(key)
+            path, *extra = cells[6].split("|")
+            rev = pins["catalogCommit"]
+            if key.startswith(("medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.")):
+                if len(extra) != 2:
+                    raise ValueError(f"missing witness revision or digest {key}")
+                rev, digest = extra
+                extra = [digest]
+            elif name in HQ:
+                rev = extra[1] if len(extra) == 2 else pins["hqRevision"]
+            elif name in {"openmgh", "salamanca"}:
+                rev = pins["medievalCommit"]
+            elif name in {"medieval_tei", "medieval_tei_research"}:
+                rev = pins["medievalTeiCommit"]
+            elif name == "medieval_ocr":
+                rev = ocr
+            elif name in {"historical_arabic_judaica", "sefaria_vocalized"}:
+                rev = pins["historicalCorpusCommit"]
+            elif name in {"vetera_novis", "vetera_novis_sa", "bonaventure", "public_domain"}:
+                rev = pins["historicalCorpusCommit"] if key.endswith(".la") else mirror
+            if not re.fullmatch("[a-f0-9]{40}", rev) or ".." in path.split("/"):
+                raise ValueError(f"invalid source {key}")
+            if extra or name in HQ:
+                if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
+                    raise ValueError(f"invalid digest {key}")
+            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name == "scta" else None
+
+
+def audit(cache):
+    groups = defaultdict(list)
+    for rev, *record in entries():
+        groups[rev].append(record)
+    failures = []
+    for rev, records in groups.items():
+        local = cache / rev if cache else None
+        if local and local.exists():
+            data = local.read_bytes()
+        else:
+            url = f"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/{rev}/catalog/variants.jsonl"
+            data = subprocess.check_output(["curl", "-fsSL", "--retry", "2", "--max-time", "90", url])
+        variants = [json.loads(line) for line in data.splitlines()]
+        index = {v["path"]: v for row in variants
+                 for v in [row if "path" in row else row["variant"]]}
+        if local and not local.exists():
+            cache.mkdir(parents=True, exist_ok=True)
+            local.write_bytes(data)
+        for key, path, digest, licence in records:
+            item = index.get(path)
+            if not item or (digest and item["sha256"] != digest) or (licence and item["licence"] != licence):
+                failures.append(f"{key} differs from {rev}/{path}")
+    if failures:
+        raise SystemExit("\n".join(failures))
+    print(sum(map(len, groups.values())), "works checked against", len(groups), "snapshots")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path)
+    audit(parser.parse_args().cache)

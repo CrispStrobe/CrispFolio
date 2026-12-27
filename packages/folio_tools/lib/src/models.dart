@@ -204,8 +204,26 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    this.matching = WordMatching.softmax,
     super.sha256,
   });
+
+  final WordMatching matching;
+
+  WordLinkModel withMatching(WordMatching method) => WordLinkModel(
+    id: id,
+    title: title,
+    megabytes: megabytes,
+    from: from,
+    to: to,
+    licence: licence,
+    credit: credit,
+    address: address,
+    sha256: this.sha256,
+    matching: method,
+  );
+
+  bool supportsPair(PackInfo a, PackInfo b) => fits(a, b) || fits(b, a);
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;
@@ -229,6 +247,7 @@ class MarkModel extends LocalModel {
     this.surer = false,
     this.rules = false,
     this.mishnah = false,
+    this.outdated = false,
     this.overRules,
     this.measured = const [],
     this.experimental = false,
@@ -275,6 +294,10 @@ class MarkModel extends LocalModel {
 
   /// Use the optional Kaufmann Mishnah lookup in the Hebrew rules.
   final bool mishnah;
+
+  /// Whether another model is better for all that this one was made for. It is still used where
+  /// it is installed without that, but no longer offered.
+  final bool outdated;
 
   /// If rules for the same language are used, too: the share that the least
   /// certain letter of a word must have for this model to read it in their place.
@@ -330,7 +353,7 @@ const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
 class CrispNlpModel extends LocalModel {
-  const CrispNlpModel(this.language, String label, int size, String hash, {String? variant})
+  const CrispNlpModel(this.language, String label, int size, String hash, {this.variant})
     : super(
         id: variant == null ? 'nlp-$language-v3' : 'nlp-$language-v3-$variant',
         title: label,
@@ -338,13 +361,18 @@ class CrispNlpModel extends LocalModel {
         credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
+                  '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                '${variant == "continued" ? _continuedPath : variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
+                  '${variant == "continued"
+                      ? _continuedPath
+                      : variant == "distilled"
+                      ? _distilledPath
+                      : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
       );
   final String language;
+  final String? variant;
 }
 
 const _originalNlpModels = [
@@ -460,6 +488,17 @@ CrispNlpModel? crispNlpFor(String language) {
       }[base] ??
       base;
   return crispNlpModels.where((m) => m.language == code).firstOrNull;
+}
+
+/// Only usable taggers for this language, in stable order regardless of
+/// the environment default. Never substitute a different language.
+List<CrispNlpModel> crispNlpOptions(String language) {
+  final primary = crispNlpFor(language);
+  if (primary == null) return const [];
+  return [
+    for (final m in allModels.whereType<CrispNlpModel>())
+      if (m.language == primary.language) m,
+  ];
 }
 
 final allModels = List<LocalModel>.unmodifiable([

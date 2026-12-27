@@ -2,6 +2,7 @@
 library;
 
 export 'src/acai.dart';
+export 'src/alcorpus_links.dart';
 export 'src/anthology.dart';
 export 'src/aristotle.dart';
 export 'src/alto.dart';
@@ -34,6 +35,7 @@ export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
 export 'src/matched_pages.dart';
 export 'src/medieval_providers.dart';
+export 'src/mgh.dart' show importMgh;
 export 'src/migne.dart' show importMigne;
 export 'src/scanned_columns.dart'
     show
@@ -56,6 +58,7 @@ export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;
+export 'src/quran_morphology.dart';
 export 'src/translations.dart';
 export 'src/treebanks.dart';
 export 'src/tustep.dart';

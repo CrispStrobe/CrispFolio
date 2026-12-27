@@ -76,6 +76,49 @@ void main() {
     expect(read.show(found), isNot(contains('[milestone]')));
   });
 
+  test('commentaries on a line of the Talmud', () async {
+    Pack text(String id, Map<String, String> passages) {
+      final b = PackBuilder(info(id, 'he', 'plain'));
+      passages.forEach(
+        (ref, word) => b
+          ..passage(ref)
+          ..token(word),
+      );
+      return Pack.open(b.build());
+    }
+
+    final library = MemoryLibrary([
+      text('sefaria.bavli.berakhot', {'2a.1': 'מאימתי', '2a.2': 'תנא', '2b.1': 'דילמא'}),
+      text('sefaria.bavli.horayot', {'2a.1': 'הורו'}),
+      text('talmud-commentaries.rashi.berakhot', {'2a.1': 'קורין', '2b.1': 'קא'}),
+      text('talmud-commentaries.tosafot.berakhot', {'2a.1': 'פירש'}),
+      text('talmud-commentaries.rashi.horayot', {'2b.1': 'אחר'}),
+    ]);
+    final notes = commands.singleWhere((c) => c.name == 'notes');
+    Future<List<(Object?, Object?, Object?)>> on(String id, String ref) async => [
+      for (final n
+          in ((await notes(library, {'text': id, 'ref': ref}))['notes'] as List).cast<Json>())
+        (n['id'], n['ref'], n['text']),
+    ];
+    expect(await on('sefaria.bavli.berakhot', '2a.1-2b.1'), [
+      ('talmud-commentaries.rashi.berakhot', '2a.1', 'קורין'),
+      ('talmud-commentaries.rashi.berakhot', '2b.1', 'קא'),
+      ('talmud-commentaries.tosafot.berakhot', '2a.1', 'פירש'),
+    ]);
+    expect(await on('sefaria.bavli.berakhot', '2a.2'), isEmpty);
+    expect(await on('sefaria.bavli.horayot', '2a.1'), isEmpty);
+    expect(on('sefaria.bavli.berakhot', '9a'), throwsA(isA<UserError>()));
+    expect(on('talmud-commentaries.rashi.berakhot', '2a.1'), throwsA(isA<UserError>()));
+    final one = await notes(library, {
+      'text': 'sefaria.bavli.berakhot',
+      'ref': '2a.1',
+      'sources': 'talmud-commentaries.tosafot.berakhot',
+    });
+    expect([for (final n in (one['notes'] as List).cast<Json>()) n['text']], ['פירש']);
+    final shown = await notes(library, {'text': 'sefaria.bavli.berakhot', 'ref': '2b.1'});
+    expect(notes.show(shown), startsWith('2b.1  '));
+  });
+
   test('CAMeL lists round trip and a saved choice restores on the same word only', () {
     const raw =
         '[{"lex":"نُبُوَّة","diac":"النُّبُوَّةِ","root":"ن.ب.و","pos":"noun","cas":"g"},'
@@ -258,6 +301,38 @@ void main() {
     expect(back['incoming_total'], 1);
     expect(back['cited_by'], {'treatise': 1});
     expect(citCmd.show(back), contains('Cited by (1):'));
+  });
+
+  test('commentary lookup retains overlapping notes in print order across blocks', () async {
+    MemoryLibrary volume(List<String> refs) {
+      final builder = PackBuilder(info('same-id', 'en', 'commentary'));
+      for (final ref in refs) {
+        builder
+          ..passage(ref)
+          ..token('text');
+      }
+      return MemoryLibrary([Pack.open(builder.build())]);
+    }
+
+    final lookup = commands.singleWhere((c) => c.name == 'notes');
+    Future<List<String>> query(MemoryLibrary library, String ref) async {
+      final result = await lookup(library, {'ref': ref});
+      return [for (final row in (result['notes'] as List).cast<Json>()) row['ref'] as String];
+    }
+
+    final first = volume([
+      'JHN.1.1-JHN.3.2',
+      for (var i = 1; i <= 130; i++) 'PSA.119.$i',
+      'JHN.2.1~2',
+      'heading',
+      'JHN.2.1',
+      'JHN.3.2-JHN.3.5',
+    ]);
+    expect(await query(first, 'John 2:1'), ['JHN.1.1-JHN.3.2', 'JHN.2.1~2', 'JHN.2.1']);
+    expect(await query(first, 'John 3:2'), ['JHN.1.1-JHN.3.2', 'JHN.3.2-JHN.3.5']);
+    expect(await query(first, 'Psalms 119:63-65'), ['PSA.119.63', 'PSA.119.64', 'PSA.119.65']);
+    expect(await query(first, 'John 3:6'), isEmpty);
+    expect(await query(volume(['JHN.3.6']), 'John 3:6'), ['JHN.3.6']);
   });
 
   test('compare and notes recount cited ranges across mismatched verse numbering', () async {
@@ -1116,6 +1191,7 @@ void main() {
       'corpus': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
+      'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
@@ -1140,6 +1216,8 @@ void main() {
       'lexicon': {'language': 'grc'},
       'study': {'text': 'gnt', 'word': 'λόγος'},
       'paradigm': {'text': 'gnt', 'word': 'λόγος'},
+      'inspect': {'language': 'ar', 'words': 'الكتاب'},
+      'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
@@ -1867,6 +1945,7 @@ void main() {
 
   test('allModels have unique ids, valid licences, URLs, and native backends', () {
     const knownModelLicences = {
+      'BSD-3-Clause',
       'MIT',
       'Apache-2.0',
       'CC0-1.0',

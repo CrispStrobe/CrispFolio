@@ -25,6 +25,42 @@ Pack quran({String id = 'quran'}) {
 }
 
 void main() {
+  test('parallel ayahs require a full exact match, including across suras', () {
+    final edition = quran();
+    expect(matchingAyahs(edition, ['1.7', '2.1']), [6, 7]);
+    expect(matchingAyahs(edition, ['1.7', '1.8', '2.1']), isNull);
+    expect(matchingAyahs(edition, ['2']), isNull);
+    expect(matchingAyahs(edition, ['JHN.1.1']), isNull);
+  });
+
+  test('annotations retain all Arabic text and distinguish thematic links', () {
+    const body = 'حدثنا زيد {كتاب} ¬حاشية¥ ﴿قول﴾';
+    final parts = tafsirSegments(body);
+    expect(parts.map((x) => x.$2).join(), body);
+    expect(parts.map((x) => x.$1), containsAll(['report', 'quote', 'note']));
+    expect(bibleParallels('19.18'), 'LUK.1.26-38');
+    expect(bibleParallels('19.22'), isNull);
+  });
+
+  test('commentaries preserve overlapping groups and gaps', () {
+    final complete = quran(id: 'tafsir.example');
+    expect(isQuran(complete), isFalse);
+    final b = PackBuilder(complete.info);
+    for (final ref in ['2.1-4', '2.4-5', '2.7']) {
+      b
+        ..passage(ref)
+        ..token('شرح');
+    }
+    final p = Pack.open(b.build());
+    expect(p.resolve('Al-Baqara 3'), [0]);
+    expect(p.resolve('2:4'), [0, 1]);
+    expect(p.resolve('2.2-5'), [0, 1]);
+    expect(p.resolve('2.6'), isEmpty);
+    expect(p.resolve('2.7'), [2]);
+    expect(verseKeys('2.285-287'), isEmpty);
+    expect(verseKeys('2.5-2'), isEmpty);
+  });
+
   test('the numbers of chapters and verses are whole', () {
     expect([for (final s in suras) s.number], [for (var i = 1; i <= 114; i++) i]);
     expect(suras.fold(0, (n, s) => n + s.verses), 6236);

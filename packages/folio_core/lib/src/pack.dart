@@ -369,6 +369,10 @@ class Pack {
   /// place, as in `PG 3, 585 B`, the number alone leads to it. In the Quran, the
   /// names of chapters and `Juz 30` do, too.
   List<int> resolve(String ref) {
+    if (isTafsir(this)) {
+      final hits = resolveTafsir(this, ref);
+      if (hits != null) return hits;
+    }
     final found = _resolve(ref);
     if (found.isNotEmpty || info.references == 'bible') return found;
     if (headingOf(ref) case final part?) {
@@ -690,7 +694,8 @@ class Pack {
   /// Every layer value of [token], for word analysis.
   Map<String, String> token(int token) => {
     for (final name in searchLayers)
-      if (layer(name)!.value(token) case final v when v.isNotEmpty) name: v,
+      // Elided segments can have a grammatical role with no printed letters.
+      if (layer(name)!.value(token) case final v when name == 'text' || v.isNotEmpty) name: v,
     if (layer('camelCandidates')?.value(token) case final String raw when raw.isNotEmpty)
       'camelCandidates': raw,
   };

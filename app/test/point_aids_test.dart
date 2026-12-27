@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 const _add = 'Add the vowel points that this text leaves out';
-const _added = 'Points and accents were added to this text by a program';
+const _added = 'Vowel marks via ';
 
 void main() {
   Future<void> pump(WidgetTester tester, Shelf shelf) async {
@@ -39,9 +39,19 @@ void main() {
     await pump(tester, shelf);
     expect(find.text(_add), findsOneWidget);
     // A further text; the rules and the model.
-    for (final (right, times) in [(76, 1), (80, 2)]) {
+    final buttons = find.byTooltip('Technical metadata');
+    final results = <String>[];
+    for (var i = 0; i < buttons.evaluate().length; i++) {
+      await tapVisible(tester, buttons.at(i));
+      final scores = find.textContaining('In a test,');
+      if (scores.evaluate().isNotEmpty) results.add(tester.widget<Text>(scores).data!);
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+    }
+    for (final right in [76, 80, 81]) {
       final gain = 'In a test, $right of 100 words were right with it, 69 without';
-      expect(find.text(gain), findsNWidgets(times));
+      expect(find.text(gain), findsNothing);
+      expect(results.where((s) => s == gain), hasLength(1));
     }
     // Nothing of this is here yet.
     expect(find.byIcon(Icons.check), findsNothing);
@@ -50,7 +60,7 @@ void main() {
 
     await shelf.addPoints('bare');
     await pump(tester, shelf);
-    expect(find.text(_added), findsOneWidget);
+    expect(find.textContaining(_added), findsOneWidget);
     expect(find.byIcon(Icons.check), findsOneWidget);
     expect(find.byTooltip('Download ${more.title}'), findsOneWidget);
 
@@ -67,7 +77,7 @@ void main() {
     expect(find.byTooltip('Download ${more.title}'), findsNothing);
     await shelf.addPoints('bare');
     await pump(tester, shelf);
-    expect(find.text(_added), findsOneWidget);
+    expect(find.textContaining(_added), findsOneWidget);
     expect(markedText(await shelf.open('bare'), 0, 2), 'אָמַר לוֹ');
 
     // The same for a model.

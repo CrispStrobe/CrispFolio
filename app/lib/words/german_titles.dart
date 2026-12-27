@@ -1,6 +1,12 @@
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
+      'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext',
+  'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':
+      'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch',
+  'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern':
+      'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern',
   'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
   'Alpheios TEI edition, articles by headword':
       'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
@@ -119,6 +125,9 @@ const germanTitles = {
       'Westminster Leningrad Codex, mit Formen von Open Scriptures aus MACULA Hebrew',
   'H. B. Swete, The Old Testament in Greek, with Morpheus morphology':
       'H. B. Swete, The Old Testament in Greek, mit Formen von Morpheus',
+  'IAHLT Knesset Hebrew treebank': 'IAHLT-Baumbank für Hebräisch aus der Knesset',
+  'Knesset protocols with syntax and named entities':
+      'Knesset-Protokolle mit Syntax und benannten Entitäten',
   'Tatoeba English and German': 'Tatoeba, Englisch und Deutsch',
   'Tatoeba: linked English and German sentences':
       'Tatoeba: verknüpfte englische und deutsche Sätze',
@@ -154,4 +163,45 @@ const germanTitles = {
   'For finding dictionary forms': 'Zum Auffinden der Grundformen',
   'More word forms for finding dictionary forms, as of December 2026':
       'Weitere Wortformen zum Auffinden der Grundformen, Stand Dezember 2026',
+  // Online Critical Pseudepigrapha
+  'Life of Adam and Eve': 'Leben Adams und Evas',
+  'Andronicus and Asaph (Zodiac of the Patriarchs)':
+      'Andronikus und Asaph (Tierkreis der Patriarchen)',
+  'Mingana 1917 Syriac': 'Mingana 1917, syrisch',
+  'Mingana 1917 English': 'Mingana 1917, englisch',
+  'Greek Apocalypse of Ezra': 'Griechische Esra-Apokalypse',
+  'De Adami compositione et nomine': 'Über Adams Erschaffung und Namen',
+  'Letter of Aristeas to Philocrates': 'Brief des Aristeas an Philokrates',
+  'Thackeray in Swete 1914': 'Thackeray bei Swete 1914',
+  'Assumption of Moses': 'Himmelfahrt des Mose',
+  'Narratio de Moyse et Josue': 'Erzählung von Mose und Josua',
+  'Prayer of Manasseh': 'Gebet des Manasse',
+  'Ryle in Charles 1913': 'Ryle bei Charles 1913',
+  'History of the Repentance of Adam and Eve (Armenian)':
+      'Geschichte der Buße Adams und Evas (armenische Fassung)',
+  'Sentences of Pseudo-Phocylides': 'Sentenzen des Pseudo-Phokylides',
+  'Apocalypse of Sedrach': 'Apokalypse des Sedrach',
+  'Sibylline Oracles': 'Sibyllinische Orakel',
+  'Testament of Abraham': 'Testament Abrahams',
+  'James 1892 recension A': 'James 1892, Rezension A',
+  'James 1892 recension B': 'James 1892, Rezension B',
+  'Testament of Hezekiah (Ascension of Isaiah 3:13–4:18)':
+      'Testament Hiskijas (Himmelfahrt Jesajas 3,13–4,18)',
+  'Charles 1900 (includes contextual reading)': 'Charles 1900 (mit einleitendem Kontext)',
+  'Threnus Seilae filiae Iephte in monte Stelac':
+      'Klage der Seila, Tochter Jiftachs, auf dem Berg Stelac',
+  'James 1893 manuscript excerpt': 'James 1893, Handschriftenauszug',
+  'James 1917 LAB parallel, not exact translation of excerpt':
+      'James 1917, LAB-Paralleltext mit Abweichungen vom Auszug',
+  'Treatise of Shem': 'Traktat des Sem',
+  'Vision of Elijah': 'Vision des Elija',
+  'Tischendorf 1866': 'Tischendorf 1866',
+  'Förster 1908': 'Förster 1908',
+  'Ceriani 1861': 'Ceriani 1861',
+  'Vassiliev 1893': 'Vassiliev 1893',
+  'Issaverdens 1901': 'Issaverdens 1901',
+  'Bergk 1882': 'Bergk 1882',
+  'James 1893': 'James 1893',
+  'Geffcken 1902': 'Geffcken 1902',
+  'De Bruyne 1925': 'De Bruyne 1925',
 };

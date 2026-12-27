@@ -1,4 +1,4 @@
-import 'package:file_selector/file_selector.dart' show openFile;
+import 'package:file_selector/file_selector.dart' show XFile, openFile;
 import 'package:url_launcher/url_launcher.dart' show launchUrl;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -12,6 +12,8 @@ import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
+import 'model_offer.dart';
+import 'study_sections.dart';
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
 Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
@@ -103,6 +105,7 @@ class OfferTile extends StatelessWidget {
     this.inWork,
     this.onRead,
     this.onGet,
+    this.pickArchive,
   });
 
   final CatalogueEntry entry;
@@ -126,11 +129,60 @@ class OfferTile extends StatelessWidget {
   /// Downloads it, if more is to be done than that.
   final VoidCallback? onGet;
 
+  Future<void> _openQuranFile(BuildContext context, Shelf shelf, PackInfo info, Uri source) async {
+    final choose = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(info.shownTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tr('Choose an unchanged quran.json file from this source for private reading.')),
+              ModelSource(source.toString()),
+              Credit('${info.licence.name} · ${info.attribution}'),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr('Choose file')),
+          ),
+        ],
+      ),
+    );
+    if (choose != true || !context.mounted) return;
+    try {
+      final file = await (pickArchive?.call() ?? openFile());
+      if (file == null || !context.mounted) return;
+      if (await file.length() > 8 * 1024 * 1024) {
+        throw FormatException('The text differs from the verified copy of ${info.title}');
+      }
+      final bytes = await file.readAsBytes();
+      if (!context.mounted || shelf.has(info.id)) return;
+      await _tell(
+        shelf,
+        tr('Preparing for reading and search'),
+        Future<void>(() => shelf.add(importLocalQuran(info.id, bytes).pack.build())),
+        done: tr('{0} is ready', [info.shownTitle]),
+      );
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
+  /// A host can supply a file picker instead of the platform default.
+  final Future<XFile?> Function()? pickArchive;
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final info = entry.info();
     final received = shelf.downloads[info.id];
+    final local = localQuranSource(info.id);
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: () => showAbout(context, info),
@@ -150,7 +202,7 @@ class OfferTile extends StatelessWidget {
               if (language) trLanguage(info.language),
               ?from,
               info.licence.name,
-              decimal(entry.size),
+              if (local == null) decimal(entry.size) else tr('Open local file'),
             ].join(' · '),
           ),
           if (entry.verifiedArchive case final url? when received == null && !shelf.has(info.id))
@@ -167,7 +219,7 @@ class OfferTile extends StatelessWidget {
                 TextButton(
                   onPressed: () async {
                     try {
-                      final file = await openFile();
+                      final file = await (pickArchive?.call() ?? openFile());
                       if (file == null || !context.mounted) return;
                       if (await file.length() > 64 * 1024 * 1024) {
                         throw FormatException(
@@ -239,6 +291,12 @@ class OfferTile extends StatelessWidget {
               tooltip: tr('Read {0}', [info.shownTitle]),
               icon: const Icon(Icons.menu_book_outlined),
               onPressed: onRead ?? () => openReader(context, info.id),
+            )
+          else if (local != null)
+            IconButton.filledTonal(
+              tooltip: tr('Open local file'),
+              icon: const Icon(Icons.file_open_outlined),
+              onPressed: () => _openQuranFile(context, shelf, info, local),
             )
           else
             IconButton.filledTonal(
@@ -354,9 +412,13 @@ class ReadingAids extends StatefulWidget {
     this.missing = false,
     this.onBeside,
     this.onTranslate,
+    this.chapterNotes,
   });
 
   final Pack pack;
+
+  /// Installed and embedded notes belong with the commentary sources.
+  final Widget? chapterNotes;
 
   /// Only these. Without them, everything.
   final Set<AidKind>? kinds;
@@ -409,16 +471,38 @@ class _ReadingAidsState extends State<ReadingAids> {
             isOffered(a, widget.pack))
           a,
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final kind in AidKind.values)
-          if ([
-                for (final a in aids)
-                  if (a.kind == kind) a,
-              ]
-              case final some when some.isNotEmpty) ...[
+    List<Aid> choices(AidKind kind) {
+      final rows = aids.where((a) => a.kind == kind).toList();
+      if (kind != AidKind.translation && kind != AidKind.commentary) return rows;
+      // Preserve catalogue relevance among sources of equal priority.
+      int priority(Aid a) => shelf.preferredSources.contains(a.id)
+          ? 0
+          : shelf.has(a.id)
+          ? 1
+          : 2;
+      return [for (var i = 0; i < 3; i++) ...rows.where((a) => priority(a) == i)];
+    }
+
+    return StudySections('aids', [
+      for (final kind in <AidKind>{
+        // For a text missing its marks, restoration directly affects the
+        // displayed words. Keep it ahead of optional external resources.
+        AidKind.points,
+        if (info.references == 'bible' || isQuran(widget.pack)) ...[
+          AidKind.translation,
+          AidKind.crossReferences,
+          AidKind.commentary,
+          AidKind.dictionary,
+          AidKind.edition,
+          AidKind.analysis,
+        ],
+        ...AidKind.values,
+      })
+        if (choices(kind) case final some
+            when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
+          StudySection(kind.name, trMessage(kind.title), [
             SectionTitle(trMessage(kind.title)),
+            if (kind == AidKind.commentary) ?widget.chapterNotes,
             if (kind == AidKind.analysis && some.length > 1)
               _analysis(shelf, some)
             else
@@ -438,9 +522,8 @@ class _ReadingAidsState extends State<ReadingAids> {
                   child: Text(tr('{0} more', [some.length - 4])),
                 ),
               ),
-          ],
-      ],
-    );
+          ]),
+    ], focused: widget.kinds != null);
   }
 
   /// Several programs do the same for a language, some of them larger.
@@ -495,6 +578,21 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
+    final recorded = aid.kind == AidKind.points && model == null && !aid.more
+        ? marksNotes(pack.info).join('\n')
+        : '';
+    final usedModels = [
+      if (recorded.isNotEmpty)
+        for (final m in markModelsFor(pack.info.language))
+          if (recorded.contains('read by ${m.credit}') || recorded.contains(', and ${m.credit}')) m,
+    ];
+    final sources = [
+      if (recorded.isNotEmpty)
+        for (final p in shelf.packs)
+          if (p.id != id &&
+              (recorded.contains('learnt from ${p.title}') || recorded.contains('; ${p.title}')))
+            p,
+    ];
     final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
@@ -586,7 +684,13 @@ class _AidTile extends StatelessWidget {
         null,
       ),
       AidKind.points when hasAddedMarks(pack.info) && !_couldBeBetter(shelf) => (
-        tr('Points and accents were added to this text by a program'),
+        tr('Vowel marks via {0}', [
+          usedModels.isNotEmpty
+              ? usedModels.map((m) => trMessage(m.title)).join(' + ')
+              : sources.isNotEmpty
+              ? sources.first.shownTitle
+              : 'CrispFolio',
+        ]),
         null,
         null,
       ),
@@ -639,6 +743,48 @@ class _AidTile extends StatelessWidget {
     final gain = aid.kind == AidKind.points && !here
         ? marksGain(pack.info, aid.id, (id) => shelf.has(id) || shelf.installedModels.contains(id))
         : null;
+    final benchmark = gain == null
+        ? null
+        : tr('In a test, {0} of 100 words were right with it, {1} without', [
+            '${gain.withIt}',
+            '${gain.without}',
+          ]);
+    void about() {
+      if (model != null) {
+        showModelAbout(context, model, details: benchmark);
+        return;
+      }
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(title),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (benchmark != null) Text(benchmark),
+                if (recorded.isNotEmpty) SelectableText(recorded),
+                for (final m in usedModels) ...[
+                  Credit('${m.id} · ${m.licence} · ${m.credit}'),
+                  ModelSource(m.address),
+                  if (m.sha256 case final sha?) SelectableText('SHA-256 · $sha'),
+                ],
+                for (final p in [
+                  if (entry != null && recorded.isEmpty) entry.info(),
+                  ...sources,
+                ]) ...[
+                  Credit('${p.id} · ${p.licence.name} · ${p.attribution}'),
+                  ModelSource(p.source),
+                ],
+              ],
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        ),
+      );
+    }
+
     // Models and further texts for the points add nothing by themselves.
     final helps = aid.kind == AidKind.points && (model != null || aid.more);
     final done = action == null && (here || act == null && _isAddition && !helps);
@@ -696,14 +842,7 @@ class _AidTile extends StatelessWidget {
                           ),
                     child: Text(tr('Kaufmann Mishnah readings')),
                   ),
-                if (gain != null)
-                  Text(
-                    tr('In a test, {0} of 100 words were right with it, {1} without', [
-                      '${gain.withIt}',
-                      '${gain.without}',
-                    ]),
-                    style: theme.bodySmall,
-                  ),
+
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),
@@ -713,6 +852,12 @@ class _AidTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
+          if (aid.kind == AidKind.points && (model != null || entry != null || recorded.isNotEmpty))
+            IconButton(
+              tooltip: tr('Technical metadata'),
+              icon: const Icon(Icons.info_outline, size: 18),
+              onPressed: about,
+            ),
           if (loading || adding)
             Row(
               mainAxisSize: MainAxisSize.min,

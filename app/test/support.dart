@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
@@ -164,7 +165,15 @@ class FakeModels implements ModelStore, Translator, Encoder {
     return {
       'text': text,
       'tokens': [
-        {'text': text, 'pos': 'NOUN', 'dep': 'root', 'head': 0, 'segments': <String>[]},
+        {
+          'start': 0,
+          'end': utf8.encode(text).length,
+          'text': text,
+          'pos': 'NOUN',
+          'dep': 'root',
+          'head': 0,
+          'segments': <String>[],
+        },
       ],
     };
   }
@@ -252,6 +261,14 @@ Future<void> show(WidgetTester tester, Shelf shelf, Size size, {String? route}) 
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: route));
+  await tester.pumpAndSettle();
+}
+
+/// Scroll before tapping controls that can fall below the fold on a phone.
+Future<void> tapVisible(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
 

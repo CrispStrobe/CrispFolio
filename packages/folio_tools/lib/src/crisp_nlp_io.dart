@@ -47,9 +47,7 @@ Future<Json> predictCrispNlp(
     binary,
     ['--language', model.language, '--model', weights.absolute.path],
     // Older helpers require a positive flag. Preserve the operator's opt-out.
-    environment: {
-      'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1',
-    },
+    environment: {'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1'},
   );
   void stop() {
     child.kill(ProcessSignal.sigkill);

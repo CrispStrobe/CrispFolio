@@ -90,18 +90,19 @@ const markModels = [
   ),
   MarkModel(
     id: _rabbinicId,
-    title: 'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)',
+    title: 'rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)',
     megabytes: 12,
     language: 'he',
     licence: 'CC-BY-4.0',
     credit:
         'Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the '
         'Mishnah after the Kaufmann manuscript, Rashi, the Jerusalem Talmud edited by Heinrich W. '
-        'Guggenheimer (CC BY) and legends from Project Ben-Yehuda',
+        'Guggenheimer (CC BY), editions of Metsudah Publications (CC BY) and works from Project '
+        'Ben-Yehuda',
     address:
         'https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/'
-        '961937add961b9058ac112dac48b1d6d73b493e6/rabbinic-hebrew-points-q8_0.gguf',
-    sha256: 'f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f',
+        '97ed83be54c3f01ae33c7033c04687f899fcc6aa/rabbinic-hebrew-points-q8_0.gguf',
+    sha256: '924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5',
     surer: true,
     overRules: 0.8,
   ),
@@ -119,6 +120,7 @@ const markModels = [
         'f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf',
     sha256: 'd97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b',
     surer: true,
+    outdated: true,
   ),
   MarkModel(
     id: 'marks-greek',
@@ -205,9 +207,13 @@ void takeSure(List<List<Reading>> read, List<List<Reading>> others, double sure)
 
 /// The installed model that knows some words of [language] better than [model],
 /// if that has rules. Both together are right more often than either. Kaufmann
-/// readings are asked for as they are.
+/// readings are asked for as they are. The rules contain the Bible, and need no help with it.
 MarkModel? helperOf(Library library, MarkModel? model, String language) =>
-    model == null || !model.rules || model.mishnah || library is! MarkingLibrary
+    model == null ||
+        !model.rules ||
+        model.mishnah ||
+        language.split('-').first == 'hbo' ||
+        library is! MarkingLibrary
     ? null
     : markModelsFor(
         language,
@@ -215,7 +221,8 @@ MarkModel? helperOf(Library library, MarkModel? model, String language) =>
 
 /// The models for [language], the likeliest first, see docs/DESIGN.md. For Hebrew
 /// the rules come first, and the model for rabbinic Hebrew helps them ([helperOf]).
-/// For the Aramaic of the Talmuds it is better without them. That for modern Hebrew
+/// For the Aramaic of the Talmuds it is better without them. It is also better for the
+/// Bible than the older model, which is used where that alone is here. That for modern Hebrew
 /// is not used for the Bible, where it makes more mistakes than the texts alone. The
 /// texts in `he` that folio offers are rabbinic, so it comes last for them.
 Iterable<MarkModel> markModelsFor(String language) {
@@ -227,13 +234,13 @@ Iterable<MarkModel> markModelsFor(String language) {
   final rules = markModels.where((m) => m.language == 'hbo' && m.rules);
   final rabbinic = markModels.where((m) => m.overRules != null);
   return [
-    if (wanted == 'he') ...[...rules, ...rabbinic],
+    if (wanted == 'he' || wanted == 'hbo') ...[...rules, ...rabbinic],
     if (wanted == 'arc') ...[...rabbinic, ...rules],
-    if (wanted == 'he' || wanted == 'arc')
+    if (const {'he', 'arc', 'hbo'}.contains(wanted))
       for (final m in markModels)
         if (m.language == 'hbo' && !m.rules) m,
     for (final m in markModels)
-      if (m.language == wanted && m.overRules == null) m,
+      if (m.language == wanted && wanted != 'hbo' && m.overRules == null) m,
   ];
 }
 
@@ -487,23 +494,23 @@ const _measured = {
   'he': {
     '': 69,
     _rulesId: 80,
-    _rabbinicId: 80,
-    '$_rulesId $_rabbinicId': 82,
+    _rabbinicId: 81,
+    '$_rulesId $_rabbinicId': 83,
     _proseId: 76,
-    '$_rulesId $_proseId': 82,
+    '$_rulesId $_proseId': 81,
     '$_rabbinicId $_proseId': 82,
     '$_rulesId $_rabbinicId $_proseId': 83,
     _commentaryId: 78,
-    '$_rulesId $_commentaryId': 82,
+    '$_rulesId $_commentaryId': 81,
     '$_rabbinicId $_commentaryId': 83,
     '$_rulesId $_rabbinicId $_commentaryId': 83,
-    '$_proseId $_commentaryId': 80,
-    '$_rulesId $_proseId $_commentaryId': 83,
+    '$_proseId $_commentaryId': 79,
+    '$_rulesId $_proseId $_commentaryId': 82,
     '$_rabbinicId $_proseId $_commentaryId': 83,
     '$_rulesId $_rabbinicId $_proseId $_commentaryId': 84,
   },
   'arc': {'': 75, _rulesId: 76, _rabbinicId: 82, '$_rulesId $_rabbinicId': 82},
-  'hbo': {'': 72, 'marks-older-hebrew': 76},
+  'hbo': {'': 73, _rabbinicId: 78, 'marks-older-hebrew': 77, '$_rabbinicId marks-older-hebrew': 78},
   'ar': {'': 84, 'marks-arabic': 91},
   'grc': {'': 88, 'marks-greek': 98},
 };

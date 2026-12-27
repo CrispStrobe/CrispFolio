@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
@@ -12,7 +13,8 @@ import 'package:folio_import/folio_import.dart'
         manuscriptDocId,
         manuscriptsAddress,
         noteOf,
-        noteSourceOf;
+        noteSourceOf,
+        quranMorphologyEdition;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -21,6 +23,8 @@ import '../data/arabic_letters.dart' show isArabic;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
+import '../pages/import_page.dart';
+import '../pages/library_page.dart' show ScriptureSources;
 import '../pages/lookup_page.dart';
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
@@ -38,8 +42,10 @@ import 'paradigm_view.dart';
 import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
+import 'study_sections.dart';
 import 'typed.dart' show directionOf;
 
+part 'details/chapter.dart';
 part 'details/citations.dart';
 part 'details/concordance.dart';
 part 'details/citing_articles.dart';
@@ -48,6 +54,7 @@ part 'details/cross_references.dart';
 part 'details/passage_details.dart';
 part 'details/sentence.dart';
 part 'details/similar.dart';
+part 'details/study_export.dart';
 part 'details/word_details.dart';
 
 /// What the reader selected: a word, a single passage, or a cited range.
@@ -85,8 +92,13 @@ class DetailView extends StatefulWidget {
     super.key,
     required this.detail,
     required this.onSearch,
+    this.following = false,
+    this.rememberTask = false,
+    this.onFollow,
+    this.onClose,
     this.controller,
     this.onWord,
+    this.onPassage,
     this.onCopyLink,
     this.onVisit,
     this.beside,
@@ -94,14 +106,17 @@ class DetailView extends StatefulWidget {
   });
 
   final Detail detail;
+  final bool following, rememberTask;
+  final VoidCallback? onFollow, onClose;
   final void Function(String query) onSearch;
   final ScrollController? controller;
 
   /// Called to explain another word. Without it, this view changes itself.
   final void Function(int token)? onWord;
+  final ValueChanged<Detail>? onPassage;
 
   /// Copies a shareable link for the currently selected passage or cited range.
-  final VoidCallback? onCopyLink;
+  final ValueChanged<Detail>? onCopyLink;
 
   /// Called to show a passage in the text, too.
   final void Function(int passage)? onVisit;
@@ -118,29 +133,111 @@ class DetailView extends StatefulWidget {
 
 class _DetailViewState extends State<DetailView> {
   late Detail _detail = widget.detail;
+  late _StudyTask _task = widget.rememberTask && _detail.commentaryIds == null
+      ? _StudyTask.values.asNameMap()[ShelfScope.read(context).studyTasks[_detail.pack.info.id]] ??
+            _StudyTask.all
+      : _StudyTask.all;
 
-  void _word(int token) => widget.onWord != null
-      ? widget.onWord!(token)
-      : setState(() => _detail = Detail.word(_detail.pack, token));
+  void _selectTask(_StudyTask task) {
+    setState(() => _task = task);
+    if (widget.rememberTask) {
+      ShelfScope.read(context).rememberStudyTask(_detail.pack.info.id, task.name);
+    }
+  }
+
+  Detail? _origin;
+  int? _resumeWordPassage;
+
+  void _word(int token) {
+    if (_detail.token == null) _origin = _detail;
+    if (widget.onWord != null) {
+      widget.onWord!(token);
+    } else {
+      setState(() => _detail = Detail.word(_detail.pack, token));
+    }
+  }
+
+  void _back() {
+    _resumeWordPassage = _origin?.isRange == true ? _detail.passage : null;
+    final passage = _origin ?? Detail.passage(_detail.pack, _detail.passage);
+    if (widget.onPassage != null) {
+      widget.onPassage!(passage);
+    } else {
+      setState(() => _detail = passage);
+    }
+  }
 
   @override
   void didUpdateWidget(DetailView old) {
     super.didUpdateWidget(old);
-    if (!identical(old.detail, widget.detail)) _detail = widget.detail;
+    if (!identical(old.detail, widget.detail)) {
+      _detail = widget.detail;
+      if (_detail != _origin) _resumeWordPassage = null;
+      if (_origin == null ||
+          _detail.token == null ||
+          _detail.pack != _origin?.pack ||
+          _detail.passage < _origin!.passage ||
+          _detail.passage > _origin!.lastPassage) {
+        _origin = null;
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) => ListView(
-    key: ValueKey((_detail.passage, _detail.endPassage, _detail.token)),
+    key: ValueKey((
+      _detail.pack,
+      _detail.passage,
+      _detail.endPassage,
+      _detail.token,
+      _detail.commentaryIds?.join(','),
+    )),
     controller: widget.controller,
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
     children: [
+      if (widget.onClose != null)
+        Row(
+          children: [
+            if (widget.onFollow != null)
+              Flexible(
+                child: TextButton.icon(
+                  onPressed: widget.onFollow,
+                  icon: Icon(widget.following ? Icons.push_pin_outlined : Icons.sync),
+                  label: Text(widget.following ? tr('Pin passage') : tr('Follow reading')),
+                ),
+              ),
+            const Spacer(),
+            IconButton(
+              tooltip: tr('Close'),
+              onPressed: widget.onClose,
+              icon: const Icon(Icons.close),
+            ),
+          ],
+        ),
+      if (_detail.token != null &&
+          (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack)))
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: _back,
+            icon: const Icon(Icons.arrow_back),
+            label: Text(_origin == null ? tr('Study current passage') : tr('Back to passage')),
+          ),
+        ),
       if (_detail.token == null)
-        _PassageDetails(_detail, onWord: _word, onCopyLink: widget.onCopyLink)
+        _PassageDetails(
+          _detail,
+          key: ObjectKey(ShelfScope.of(context).items),
+          resumeWordPassage: _resumeWordPassage,
+          onWord: _word,
+          onCopyLink: widget.onCopyLink == null ? null : () => widget.onCopyLink!(_detail),
+          task: _task,
+          onTask: _selectTask,
+        )
       else
         _WordDetails(
           _detail,
-          key: ObjectKey(_detail.pack),
+          key: ValueKey((_detail.pack, _detail.token)),
           beside: widget.beside,
           onLinked: widget.onLinked,
           onSearch: widget.onSearch,

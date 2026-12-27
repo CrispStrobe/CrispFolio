@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 
 import 'arud_io.dart';
 import 'cancel.dart';
+import 'crisp_nlp.dart';
 import 'crisp_nlp_io.dart';
 import 'commands.dart';
 import 'corpus.dart';
@@ -21,6 +22,7 @@ import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
 import 'folder.dart';
+import 'historical_batch_io.dart';
 import 'historical_ocr.dart';
 import 'import_text.dart';
 import 'library.dart';
@@ -100,19 +102,39 @@ Future<int> runCli(
           }
           return 0;
         case 'nlp':
-          final model = rest.length == 1 ? crispNlpFor(rest.single) : null;
-          if (model == null) throw UserError(_help('nlp'));
-          final text = await utf8.decoder.bind(token.bind(stdin)).join();
-          final result = await predictCrispNlp(
-            model,
-            shelf.modelFile(model.id),
-            text,
-            cancel: token,
-          );
-          stdout.writeln(jsonEncode(result));
+          final unpointed = rest.length == 2 && rest.last == '--without-vowels';
+          final model = rest.length == 1 || unpointed ? crispNlpFor(rest.first) : null;
+          if (model == null || unpointed && model.language != 'ar') throw UserError(_help('nlp'));
+          final input = BytesBuilder(copy: false);
+          await for (final chunk in token.bind(stdin)) {
+            if (input.length + chunk.length > 65536) {
+              throw UserError('Choose a non-empty passage of at most 64 KiB.');
+            }
+            input.add(chunk);
+          }
+          // Dart can release fd 0 at EOF on macOS. If Process.start then
+          // reuses it for the child's pipe, the child sees a closed stdin.
+          final guardFd = Platform.isMacOS ? await File('/dev/null').open() : null;
+          try {
+            final source = utf8.decode(input.takeBytes());
+            final reading = unpointed ? ArabicNlpInput(source) : null;
+            final result = await predictCrispNlp(
+              model,
+              shelf.modelFile(model.id),
+              reading?.input ?? source,
+              cancel: token,
+            );
+            stdout.writeln(
+              jsonEncode({...(reading?.restore(result) ?? result), 'model': model.id}),
+            );
+          } finally {
+            await guardFd?.close();
+          }
           return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);
+        case 'historical-ocr':
+          return await historicalBatchCli(shelf, rest, token, client);
         case 'transcribe':
           return await _transcribe(
             shelf,
@@ -173,7 +195,8 @@ final _own = {
   ),
   'nlp': (
     'Reads one UTF-8 passage from stdin and writes local CrispNLP predictions as JSON',
-    'folio nlp <ar|grc|he|fa|la>\nInstall weights with folio get nlp-<language>-v3. '
+    'folio nlp <ar|grc|he|fa|la> [--without-vowels]\n'
+        'For Arabic, --without-vowels keeps original UTF-8 token offsets.\nInstall the selected weights with folio get ${crispNlpModels.map((m) => m.id).join(' ')}. '
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'import': (
@@ -191,6 +214,10 @@ final _own = {
         '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
+  ),
+  'historical-ocr': (
+    'Exports historical scans or saved OCR to ALTO, TEI and a diplomatic pack',
+    historicalBatchHelp,
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',

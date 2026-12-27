@@ -16,6 +16,16 @@ class _Reader extends StatefulWidget {
 class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
+  bool get _scripture => _info.references == 'bible' || isQuran(_pack);
+
+  void _study() {
+    final controller = _controller!;
+    if (_wide) {
+      controller.followStudy();
+    } else {
+      _show(controller.currentStudy);
+    }
+  }
 
   final _scroll = ScrollController();
   final _anchorKey = GlobalKey();
@@ -28,6 +38,7 @@ class _ReaderState extends State<_Reader> {
   Shelf? _shelf;
   late List<FolioPage> _folios = folioPagesOf(widget.pack);
   bool? _showScan;
+  bool _scanOnly = false;
   final _folioImages = <String, Uint8List>{};
   final _citationsCache = <int, List<ResolvedCitation>>{};
   final _citationsPending = <int>{};
@@ -111,6 +122,9 @@ class _ReaderState extends State<_Reader> {
       endRef: widget.endRef,
       query: widget.query,
     )..addListener(_onControllerChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) shelf.recordReading(controller.info.id);
+    });
     if (controller.isMachine) _warn();
     if (controller.missingRef case final badRef?) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -289,6 +303,19 @@ class _ReaderState extends State<_Reader> {
     return readerRouteName(_info.id, compared: _routeComparedIds(), ref: ref, endRef: endRef);
   }
 
+  Future<void> _copyStudyLink(Detail detail) async {
+    if (detail.pack.info.id == _info.id) {
+      return _copyShareLink(passage: detail.passage, endPassage: detail.endPassage);
+    }
+    final route = readerRouteName(
+      detail.pack.info.id,
+      ref: detail.pack.refs[detail.passage],
+      endRef: detail.isRange ? detail.pack.refs[detail.lastPassage] : null,
+    );
+    await Clipboard.setData(ClipboardData(text: route));
+    _shelf!.notices.say(tr('Link copied'));
+  }
+
   Future<void> _copyShareLink({int? passage, int? endPassage}) async {
     final route = _shareableRoute(passage: passage, endPassage: endPassage);
     await Clipboard.setData(ClipboardData(text: route));
@@ -317,7 +344,11 @@ class _ReaderState extends State<_Reader> {
     final shelf = _shelf!;
     await getEntry(shelf, entry);
     if (!mounted || !shelf.has(entry.info().id)) return;
-    await _toggleBibleColumn(entry.info().id);
+    if (_view == ReadingView.words) {
+      await _showBeside(entry.info().id);
+    } else {
+      await _toggleBibleColumn(entry.info().id);
+    }
   }
 
   /// Fetches another text of the same work and shows it beside this one.
@@ -409,9 +440,24 @@ class _ReaderState extends State<_Reader> {
   Future<void> _offerMatching(PackInfo other) async {
     final shelf = _shelf!, id = matchedId(_info.id, other.id);
     if (shelf.has(id)) return _showBeside(id);
-    final model = _modelToMatch(await shelf.openTransient(other.id));
+    final candidate = await shelf.openTransient(other.id);
+    final choices = [
+      for (final m in meaningModels)
+        if (shelf.canHold(m) &&
+            m.fits(_info.language) &&
+            m.fits(other.language) &&
+            !dividedAlike(_pack, candidate))
+          m,
+    ]..sort((a, b) => a.megabytes.compareTo(b.megabytes));
+    final installed = alignmentModel(
+      shelf.installedModels,
+      _pack,
+      candidate,
+      fast: shelf.linksFast,
+    );
+    var selected = installed ?? choices.firstOrNull;
     if (!mounted) return;
-    var withModel = false;
+    var withModel = installed != null;
     final match = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -429,19 +475,55 @@ class _ReaderState extends State<_Reader> {
                   [_info.shownTitle],
                 ),
               ),
-              if (model != null)
+              if (choices.isNotEmpty)
                 StatefulBuilder(
-                  builder: (context, setState) => CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    value: withModel,
-                    onChanged: (v) => setState(() => withModel = v!),
-                    title: Text(tr('Compare the meaning too')),
-                    subtitle: Text(
-                      '${tr('This finds more where one of the texts has gaps, but takes longer.')} '
-                      '${tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [model.megabytes, model.credit])}',
-                    ),
-                  ),
+                  builder: (context, refresh) {
+                    final model = selected!;
+                    return Column(
+                      children: [
+                        CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: withModel,
+                          onChanged: (v) => refresh(() => withModel = v!),
+                          title: Text(tr('Compare the meaning too')),
+                          subtitle: Text(
+                            tr(
+                              'This finds more where one of the texts has gaps, but takes longer.',
+                            ),
+                          ),
+                        ),
+                        if (withModel)
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ChoiceMenu<MeaningSearchModel>(
+                                  label: tr('Model'),
+                                  value: model,
+                                  options: [
+                                    for (final m in choices)
+                                      (m, '${trMessage(m.title)} · ${m.megabytes} MB'),
+                                  ],
+                                  onChanged: (m) => refresh(() => selected = m),
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: tr('Technical metadata'),
+                                icon: const Icon(Icons.info_outline),
+                                onPressed: () => showModelAbout(context, model),
+                              ),
+                            ],
+                          ),
+                        if (withModel && !shelf.installedModels.contains(model.id))
+                          Text(
+                            tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [
+                              model.megabytes,
+                              model.credit,
+                            ]),
+                          ),
+                      ],
+                    );
+                  },
                 ),
             ],
           ),
@@ -457,10 +539,11 @@ class _ReaderState extends State<_Reader> {
     );
     if (match != true || !mounted) return;
     try {
-      if (model != null && withModel) await _download(model);
+      final model = withModel ? selected : null;
+      if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
       final made = await shelf.notices.during(
         tr('Matching {0}. You can go on reading.', [other.shownTitle]),
-        shelf.linkWords(_info.id, other.id),
+        shelf.linkWords(_info.id, other.id, semantic: model, autoSemantic: false),
         progress: () => shelf.linking[(_info.id, other.id)],
         onCancel: () => shelf.cancelLinking(_info.id, other.id),
       );
@@ -476,20 +559,6 @@ class _ReaderState extends State<_Reader> {
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
-  }
-
-  /// The smallest model that would help to match the sentences of [other], if
-  /// none is here yet.
-  MeaningSearchModel? _modelToMatch(Pack other) {
-    final shelf = _shelf!;
-    MeaningSearchModel? best(Set<String> models) =>
-        alignmentModel(models, _pack, other, fast: shelf.linksFast);
-    if (best(shelf.installedModels) != null) return null;
-    final fitting = [
-      for (final m in meaningModels)
-        if (shelf.canHold(m) && best({m.id}) != null) m,
-    ]..sort((a, b) => a.megabytes - b.megabytes);
-    return fitting.firstOrNull;
   }
 
   Future<void> _download(LocalModel model) => _shelf!.notices.during(
@@ -535,60 +604,105 @@ class _ReaderState extends State<_Reader> {
     final beside = _controller!.beside;
     if (beside == null) return;
     final shelf = _shelf!;
-    final fitting = linkModelsFor(_pack, beside).where(shelf.canHold).toList();
+    final shared = [_pack, beside].every((p) => p.layerNames.contains('strong'));
+    final previous = beside.info.notes.where((n) => n.startsWith(linkNote(_info.id))).firstOrNull;
+    var method =
+        WordMatching.values.where((m) => previous?.endsWith(' · ${m.name}') ?? false).firstOrNull ??
+        WordMatching.softmax;
     final choice = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(tr('Choose word aligner')),
-        content: SizedBox(
-          width: 480,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.link),
-                  title: Text(tr('Statistical (built-in, offline)')),
-                  subtitle: Text(
-                    isArabic(_info.language)
-                        ? tr('Co-occurrence alignment with Arabic clitic stemming')
-                        : tr('Co-occurrence alignment from the texts alone'),
-                  ),
-                  onTap: () => Navigator.pop(context, 'statistical'),
-                ),
-                for (final m in fitting)
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: Text(tr('Choose word aligner')),
+          content: SizedBox(
+            width: 480,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('${_info.shownTitle} → ${beside.info.shownTitle}'),
+                  if (previous != null) Credit(previous.substring(linkNote(_info.id).length)),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.auto_awesome),
-                    title: Text(trMessage(m.title)),
+                    title: Text(tr('Statistical (built-in, offline)')),
                     subtitle: Text(
-                      shelf.installedModels.contains(m.id)
-                          ? '${tr('Installed')} · ${m.licence}'
-                          : '${m.megabytes} MB · ${m.licence}',
+                      shared
+                          ? tr('Uses shared Strong’s numbers')
+                          : isArabic(_info.language)
+                          ? tr('Co-occurrence alignment with Arabic clitic stemming')
+                          : tr('Co-occurrence alignment from the texts alone'),
                     ),
-                    trailing: IconButton(
-                      tooltip: tr('Technical metadata'),
-                      icon: const Icon(Icons.info_outline, size: 18),
-                      onPressed: () => showModelAbout(context, m),
-                    ),
-                    onTap: () => Navigator.pop(context, m.id),
+                    onTap: () => Navigator.pop(context, 'statistical'),
                   ),
-              ],
+                  ChoiceMenu<WordMatching>(
+                    label: tr('Matching method'),
+                    value: method,
+                    options: [
+                      for (final option in WordMatching.values)
+                        (
+                          option,
+                          '${option.index < 2 ? "awesome-align" : "SimAlign"} · ${option.name}',
+                        ),
+                    ],
+                    onChanged: (v) => refresh(() => method = v),
+                  ),
+                  Text(switch (method) {
+                    WordMatching.softmax ||
+                    WordMatching.entmax15 => tr('Keep links supported in both directions.'),
+                    WordMatching.inter => tr('Mutual best matches'),
+                    WordMatching.itermax => tr('Mutual best matches with a second pass'),
+                    WordMatching.mwmf => tr('One-to-one assignment'),
+                    WordMatching.fwd => tr('Best match for each source word'),
+                    WordMatching.rev => tr('Best match for each translated word'),
+                  }, style: Theme.of(context).textTheme.bodySmall),
+                  for (final m in [
+                    ...linkModels,
+                  ]..sort((a, b) => _alignRank(a, beside).compareTo(_alignRank(b, beside))))
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(trMessage(m.title)),
+                      subtitle: Text(
+                        [
+                          if (!shelf.canHold(m))
+                            tr('Models unavailable on this device')
+                          else if (m.id != 'links-awesome' && !m.supportsPair(_info, beside.info))
+                            tr('Unsupported language pair')
+                          else if (!m.supportsPair(_info, beside.info))
+                            tr('Experimental for this language pair'),
+                          shelf.installedModels.contains(m.id)
+                              ? tr('Installed')
+                              : '${m.megabytes} MB',
+                          m.licence,
+                        ].join(' · '),
+                      ),
+                      trailing: IconButton(
+                        tooltip: tr('Technical metadata'),
+                        icon: const Icon(Icons.info_outline, size: 18),
+                        onPressed: () => showModelAbout(context, m),
+                      ),
+                      onTap: _alignRank(m, beside) > 1 ? null : () => Navigator.pop(context, m.id),
+                    ),
+                ],
+              ),
             ),
           ),
+          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel')))],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel')))],
       ),
     );
-    if (choice == null || !mounted) return;
-    if (choice == 'statistical') {
-      await _linkWords();
-    } else {
-      final model = fitting.where((m) => m.id == choice).firstOrNull;
-      if (model != null) await _linkWords(model);
-    }
+    if (choice == null || !mounted || _controller!.beside != beside) return;
+    await _linkWords(
+      choice == 'statistical'
+          ? null
+          : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
+    );
+  }
+
+  int _alignRank(WordLinkModel m, Pack beside) {
+    if (!_shelf!.canHold(m)) return 3;
+    if (m.supportsPair(_info, beside.info)) return 0;
+    return m.id == 'links-awesome' ? 1 : 2;
   }
 
   /// Links the words of the translation beside, better with a [model].
@@ -597,9 +711,9 @@ class _ReaderState extends State<_Reader> {
     if (model != null && await _wantsBetterLinks(model) != true || !mounted) return;
     try {
       if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
-      await shelf.linkWords(_info.id, other.id, model: model);
+      final linkedId = await shelf.linkWords(_info.id, other.id, model: model);
       if (mounted && _controller!.beside?.info.id == other.id) {
-        await _showBeside(other.id, save: false);
+        await _showBeside(linkedId, save: linkedId != other.id);
       }
     } on CancelledException {
       return;
@@ -614,11 +728,10 @@ class _ReaderState extends State<_Reader> {
       title: Text(tr('Link the words better')),
       content: Text(
         [
-          tr(
-            'A language model compares each sentence with its translation and finds far more of the '
-            'right words. Here this takes {0} min or more. You can go on reading.',
-            [minutesToLink(_pack, _controller!.beside!, fast: _shelf!.linksFast)],
-          ),
+          tr('{0} compares words in context. Allow at least {1} min. You can keep reading.', [
+            '${trMessage(model.title)} · ${model.matching.name}',
+            minutesToLink(_pack, _controller!.beside!, fast: _shelf!.linksFast),
+          ]),
           if (!_shelf!.installedModels.contains(model.id))
             tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [
               model.megabytes,
@@ -672,11 +785,11 @@ class _ReaderState extends State<_Reader> {
         minChildSize: 0.25,
         maxChildSize: 0.92,
         builder: (_, controller) => DetailView(
+          rememberTask: _scripture,
           detail: detail,
           controller: controller,
           onSearch: _search,
-          onCopyLink: () =>
-              unawaited(_copyShareLink(passage: detail.passage, endPassage: detail.endPassage)),
+          onCopyLink: _copyStudyLink,
           onVisit: _reveal,
           beside: _besideOf,
           onLinked: () => unawaited(_controller!.renewBeside()),
@@ -768,6 +881,7 @@ class _ReaderState extends State<_Reader> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
           _track();
+          controller.settleStudy();
           _savePlace();
         });
         return false;
@@ -845,7 +959,8 @@ class _ReaderState extends State<_Reader> {
     );
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
-    final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
+    final scanOpen =
+        _folios.isNotEmpty && (_showScan ?? (_wide && !_folios.any((f) => f.imageUrl != null)));
     Widget viewBar(double? linkingProgress) => _ViewBar(
       pack: _pack,
       view: view,
@@ -877,6 +992,21 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        if (isTafsir(_pack) || isQuran(_pack))
+          (
+            Icons.menu_book,
+            tr('Compare tafsīr'),
+            () {
+              final keys = verseKeys(_pack.refs[controller.current.value]);
+              if (keys.isEmpty) return;
+              unawaited(
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => _TafsirPage(keys, _pack)),
+                ),
+              );
+            },
+          ),
         if (!Shelf.isMachine(_info.id))
           (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
         // Beside the text they are there already, unless something hides them.
@@ -891,6 +1021,12 @@ class _ReaderState extends State<_Reader> {
           tr('Translations and other editions'),
           () => unawaited(openWork(context, _info)),
         ),
+        if (counterpartEdition(_pack) case final id? when shelf.has(id))
+          (
+            Icons.compare_arrows,
+            tr('Find a parallel passage'),
+            () => unawaited(_showCounterpart(context, shelf, _pack, controller.current.value, id)),
+          ),
         for (final f in _facsimiles)
           (
             Icons.photo_library_outlined,
@@ -1010,6 +1146,12 @@ class _ReaderState extends State<_Reader> {
               ),
               titleSpacing: 0,
               actions: [
+                if (_scripture)
+                  IconButton(
+                    tooltip: tr('Study current passage'),
+                    icon: const Icon(Icons.manage_search),
+                    onPressed: _study,
+                  ),
                 if (_folios.isNotEmpty)
                   IconButton(
                     tooltip: tr('Folio scan'),
@@ -1050,10 +1192,16 @@ class _ReaderState extends State<_Reader> {
                         localImages: _folioImages,
                         onAttachImage: _attachFolioImage,
                         onSelectPassage: _selectFromScan,
-                        onClose: () => setState(() => _showScan = false),
+                        expanded: _scanOnly,
+                        onExpand: () => setState(() => _scanOnly = !_scanOnly),
+                        onClose: () => setState(() {
+                          _showScan = false;
+                          _scanOnly = false;
+                        }),
                       ),
                     )
                   : null;
+              if (scan != null && _scanOnly) return scan;
               if (_wide) {
                 final showRight =
                     !scanOpen || detail != null || MediaQuery.sizeOf(context).width >= 1200;
@@ -1068,16 +1216,20 @@ class _ReaderState extends State<_Reader> {
                         child: detail == null
                             ? _aids()
                             : DetailView(
-                                key: ValueKey((detail.passage, detail.endPassage, detail.token)),
+                                key: ObjectKey(detail.pack),
+                                rememberTask: _scripture,
+                                following: controller.following,
+                                onFollow: _scripture && detail.token == null && !detail.isRange
+                                    ? controller.following
+                                          ? () => controller.selectDetail(detail)
+                                          : controller.followStudy
+                                    : null,
+                                onClose: _scripture ? controller.clearDetail : null,
                                 detail: detail,
                                 onSearch: _search,
-                                onWord: (token) => _show(Detail.word(_pack, token)),
-                                onCopyLink: () => unawaited(
-                                  _copyShareLink(
-                                    passage: detail.passage,
-                                    endPassage: detail.endPassage,
-                                  ),
-                                ),
+                                onWord: (token) => _show(Detail.word(detail.pack, token)),
+                                onPassage: _show,
+                                onCopyLink: _copyStudyLink,
                                 onVisit: _reveal,
                                 beside: _besideOf,
                                 onLinked: () => unawaited(_controller!.renewBeside()),
@@ -1106,6 +1258,18 @@ class _ReaderState extends State<_Reader> {
     controller: controller,
     padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
     children: [
+      if (_wide && _scripture)
+        ValueListenableBuilder<int>(
+          valueListenable: _controller!.current,
+          builder: (_, at, _) => ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.manage_search),
+            title: Text(tr('Study {0}', [shownRef(_pack.refs[at], _info.references)])),
+            subtitle: Text(tr('Words, parallel editions and notes')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _study,
+          ),
+        ),
       if (_wide)
         Padding(
           padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -1147,7 +1311,17 @@ class _ReaderState extends State<_Reader> {
             ],
           ),
         ),
-      ReadingAids(_pack, onBeside: _showBeside, onTranslate: _translate),
+      ReadingAids(
+        _pack,
+        onBeside: _showBeside,
+        onTranslate: _translate,
+        chapterNotes: _scripture && ChapterNotes.available(_shelf!, _pack)
+            ? ValueListenableBuilder<int>(
+                valueListenable: _controller!.current,
+                builder: (_, at, _) => ChapterNotes(_pack, at),
+              )
+            : null,
+      ),
     ],
   );
 
@@ -1196,16 +1370,7 @@ class _ReaderState extends State<_Reader> {
     return const [];
   }
 
-  String _formatRange(int start, int end) {
-    final system = _info.references;
-    final from = _pack.refs[start];
-    if (end <= start) return shownRef(from, system);
-    final to = _pack.refs[end];
-    if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
-      return shownRef('$from-$to', system);
-    }
-    return '${shownRef(from, system)}–${shownRef(to, system)}';
-  }
+  String _formatRange(int start, int end) => shownRange(_pack, start, end);
 
   Widget _linkNoticesBanner(ReaderController controller) {
     final theme = Theme.of(context);

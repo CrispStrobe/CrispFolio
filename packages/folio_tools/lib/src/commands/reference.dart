@@ -360,7 +360,83 @@ Future<Json> _crossReferences(Library library, Json a) async {
   };
 }
 
+// Retain the index only while this particular pack is alive. Reinstalling
+// a commentary with the same id must never reuse the previous references.
+final _commentaryIndexes = Expando<_CommentaryIndex>();
+
+/// Blocks preserve the printed order, including overlapping notes, without
+/// sorting or making a copy for every verse in a long range.
+class _CommentaryIndex {
+  static const _size = 64;
+  final Int32List _bounds;
+  final _blocks = <(int, int)>[];
+
+  _CommentaryIndex(Pack pack) : _bounds = Int32List(pack.passageCount * 2) {
+    for (var base = 0; base < pack.passageCount; base += _size) {
+      var low = 0x7fffffff, high = 0;
+      final end = math.min(pack.passageCount, base + _size);
+      for (var p = base; p < end; p++) {
+        final range = pack.refs[p].split('~').first.split('-');
+        final from = verseCode(range.first), to = verseCode(range.last);
+        if (from == null || to == null || from <= 0 || from > to || to > 0x7fffffff) continue;
+        _bounds[2 * p] = from;
+        _bounds[2 * p + 1] = to;
+        low = math.min(low, from);
+        high = math.max(high, to);
+      }
+      _blocks.add((low, high));
+    }
+  }
+
+  Iterable<int> overlapping(int start, int end) sync* {
+    for (final (block, (low, high)) in _blocks.indexed) {
+      if (low > end || high < start) continue;
+      final base = block * _size;
+      final stop = math.min(base + _size, _bounds.length ~/ 2);
+      for (var p = base; p < stop; p++) {
+        if (_bounds[2 * p] <= end && _bounds[2 * p + 1] >= start) yield p;
+      }
+    }
+  }
+}
+
+/// What the installed commentaries say on passages of a text that is not a Bible.
+Future<Json> _comments(Library library, Pack text, String ref, Set<String> sources) async {
+  final passages = text.resolve(ref);
+  if (passages.isEmpty) throw UserError('${text.info.id} has no passage "$ref"');
+  final commentaries = library.packs.where((p) => explains(p, text.info)).toList();
+  if (commentaries.isEmpty) throw UserError('No commentary on ${text.info.id} installed');
+  return {
+    'notes': [
+      for (final info in commentaries)
+        if (sources.isEmpty || sources.contains(info.id))
+          if (await openOnce(library, info.id) case final pack)
+            for (final p in passages)
+              for (final q in pack.find(text.refs[p]))
+                {
+                  'id': info.id,
+                  'title': info.title,
+                  'language': info.language,
+                  'ref': pack.refs[q],
+                  'text': pack.passageText(q),
+                  'licence': info.licence.id,
+                  'attribution': info.attribution,
+                },
+    ],
+  };
+}
+
 Future<Json> _notes(Library library, Json a) async {
+  final sources = {
+    for (final s in (a['sources'] as String? ?? '').split(','))
+      if (s.trim() case final id when id.isNotEmpty) id,
+  };
+  if (a['text'] case final String id) {
+    final text = await openOnce(library, id);
+    if (text.info.references != 'bible') {
+      return _comments(library, text, a['ref'] as String, sources);
+    }
+  }
   final numbering = _numbering(a);
   final ends = _bibleRangeEnds(a['ref'] as String);
   if (ends == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
@@ -368,13 +444,8 @@ Future<Json> _notes(Library library, Json a) async {
   final commentaries = library.packs.where((p) => p.references == 'commentary');
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
-  final sources = (a['sources'] as String?)
-      ?.split(',')
-      .map((s) => s.trim())
-      .where((s) => s.isNotEmpty)
-      .toSet();
   for (final info in commentaries) {
-    if (sources != null && sources.isNotEmpty && !sources.contains(info.id)) continue;
+    if (sources.isNotEmpty && !sources.contains(info.id)) continue;
     final bounds = _recountedRangeCodes(start, end, numbering, info);
     if (bounds == null) continue;
     final (minCode, maxCode) = bounds;
@@ -390,10 +461,8 @@ Future<Json> _notes(Library library, Json a) async {
       }
     }
     final pack = await openOnce(library, info.id);
-    for (var i = 0; i < pack.passageCount; i++) {
-      final range = pack.refs[i].split('~').first.split('-');
-      final from = verseCode(range.first), to = verseCode(range.last);
-      if (from == null || to == null || from > maxCode || to < minCode) continue;
+    final index = _commentaryIndexes[pack] ??= _CommentaryIndex(pack);
+    for (final i in index.overlapping(minCode, maxCode)) {
       notes.add({
         'id': info.id,
         'title': info.title,
@@ -685,7 +754,18 @@ Future<Json> _variants(Library library, Json a) async {
   final hits = <Json>[], counts = <String, int>{};
   var total = 0;
   for (final p in places) {
-    for (final note in pack.annotationsOf(p)) {
+    final notes = pack.annotationsOf(p);
+    if (notes.isEmpty) continue;
+    // Several insertions can share a token anchor. Only the exact STEP row
+    // identifies a counterpart. Never infer a base word from proximity.
+    final bases = <String, Map<String, String>>{};
+    for (final note in notes) {
+      final row = note.data['position'];
+      if (note.type == 'reading' && note.data['kind'] == 'base' && row != null) {
+        bases[row] = note.data;
+      }
+    }
+    for (final note in notes) {
       if (note.type != 'reading') continue;
       final d = note.data;
       final type = d['kind'] ?? (d.containsKey('shown') ? 'base' : 'alternative');
@@ -705,8 +785,11 @@ Future<Json> _variants(Library library, Json a) async {
         'from': note.start - pack.start(p),
         'to': note.end - pack.start(p),
         'data': d,
+        if (type != 'base' && bases[d['position']] != null) 'base': bases[d['position']],
       });
     }
   }
-  return {'source': _source(pack.info), 'total': total, 'counts': counts, 'readings': hits};
+  final info = pack.info;
+  final source = {..._source(info), 'url': info.source, 'revision': ?info.revision};
+  return {'source': source, 'total': total, 'counts': counts, 'readings': hits};
 }

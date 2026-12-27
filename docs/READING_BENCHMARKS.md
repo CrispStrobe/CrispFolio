@@ -182,6 +182,76 @@ flutter test -j 1 test/dictionary_columns_test.dart test/parallel_words_test.dar
 
 These simulated layouts do not measure physical device performance.
 
+## Quran root estimates
+
+On 26 December 2026 the offline estimator recovered 28,040 of 49,968
+annotated word–root pairs (56.1%). An estimate can help locate candidates.
+It is unreliable as evidence for the derivation of an individual word.
+
+| Subset | Words | Supplied pairs | Matched | Missed | Conflicting guesses | Guesses without a root annotation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full text | 77,429 | 49,968 | 28,040 | 21,928 | 21,100 | 13,466 |
+| Root with wāw or yāʾ | 18,211 | 18,212 | 7,799 | 10,413 | 10,246 | 0 |
+| Attached prefix other than the article | 19,311 | 10,586 | 3,771 | 6,815 | 6,808 | 7,948 |
+| Opening at 1:1 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Normalized spelling قل | 298 | 298 | 297 | 1 | 1 | 0 |
+
+The [evaluation](../packages/folio_tools/tool/evaluate_quran_roots.dart)
+reassembles each written word from its segments. It passes only that spelling
+to the same estimator used for **Possible root matches**. It compares a
+single normalized prediction with the set of normalized roots supplied for
+that word. A wrong root both misses a supplied pair and contributes a
+conflict. A missing prediction contributes only misses. An unannotated
+word gives no basis to count a guess as right or wrong. Subsets overlap.
+
+A separate check matched the normalized four-word opening of 1:1 at the
+start of 113 suras in the simple Arabic edition. The estimates matched all
+452 repeated pairs. These are repetitions of one formula and are excluded
+from the table totals.
+
+To repeat the check, supply the original [morphology 0.4 file](https://corpus.quran.com/download/)
+by Kais Dukes with the Tanzil text and the
+[simple Arabic edition](https://quran-json.risanb.com/text/simple/quran.json).
+The morphology file used here had SHA-256
+`a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46`.
+Run from the repository root with resolved packages. The command writes
+aggregate counts to standard output and keeps the inputs local.
+
+```sh
+nice -n 10 dart packages/folio_tools/tool/evaluate_quran_roots.dart /path/to/morph.txt /path/to/simple.json
+```
+
+## Arabic passage predictions
+
+On 27 December 2026 the native helper processed the same 26 verses from the
+morphology 0.4 file above in six configurations. The sample includes 1:1,
+2:255, 114:1 and verse 1 of every fifth sura starting at 2 through 112.
+All six runs matched all 184 written words at their original UTF-8 offsets.
+
+| Model | Input | Unclassified (X) out of 184 | Same class out of 62 |
+| --- | --- | ---: | ---: |
+| `nlp-ar-v3` | Original | 156 | 5 |
+| `nlp-ar-v3` | Without vowel marks | 64 | 43 |
+| `nlp-ar-v3-distilled` | Original | 156 | 6 |
+| `nlp-ar-v3-distilled` | Without vowel marks | 68 | 42 |
+| `nlp-ar-v3-continued` | Original | 130 | 9 |
+| `nlp-ar-v3-continued` | Without vowel marks | 50 | 39 |
+
+Only 62 words had one segment and a mapped tag. The comparison pairs V, N,
+PN, PRON, P, ADJ and CONJ with VERB, NOUN, PROPN, PRON, ADP, ADJ and CCONJ,
+respectively. An X counts as a disagreement on those words. Differences
+in annotation conventions remain. The fixed sample overrepresents opening
+verses and cannot establish general accuracy or rank the models. Keep the
+edition’s morphology available even when a prediction looks plausible.
+
+The continued model left fewer words unclassified while agreeing on fewer
+of the 62 comparable tags without vowel marks. To reproduce the check,
+install the helper and all three pinned Arabic models, then run
+
+```sh
+nice -n 19 dart packages/folio_tools/tool/check_arabic_tags.dart /path/to/morph.txt
+```
+
 ## Reproduce
 
 From the repository root with resolved Dart packages, Python 3 and curl,

@@ -39,7 +39,12 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
                 children: [
                   line(tr('Identifier'), c.id),
                   if (workCount != null) line(tr('Size'), grouped(workCount)),
-                  line(tr('Licence'), c.licence),
+                  line(
+                    tr('Licence'),
+                    const {'tafsir', 'quran-studies'}.contains(c.id)
+                        ? 'Tafsir Center · CC-BY-4.0\nOpenITI · CC-BY-NC-SA-4.0'
+                        : c.licence,
+                  ),
                   line(tr('Credit'), c.credit),
                   line(tr('Source'), c.source),
                   for (final n in c.notes) line(tr('Please note'), n),
@@ -51,34 +56,6 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
         );
       },
     );
-
-/// Leads from the library to the collections.
-class CollectionsTile extends StatelessWidget {
-  const CollectionsTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    FolioWords.of(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.search),
-      title: Text(tr('Find a work in the collections')),
-      subtitle: Text(
-        [
-          tr('By source'),
-          tr(
-            'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-            'thousands of works, each to be downloaded alone',
-          ),
-        ].join(' · '),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
-    );
-  }
-}
 
 enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
@@ -523,7 +500,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
             ? names(w.shownTitle)
             : names('$known ${w.title} ${w.shownTitle}') ||
                   w.variants.any(
-                    (t) => ids.contains(t.id) || t.isScan && _matchesQueryInfo(t.info, _query),
+                    (t) =>
+                        ids.contains(t.id) ||
+                        t.isScan &&
+                            (_matchesQueryInfo(t.info, _query) ||
+                                (t.facsimile?.witness.matches(_query) ?? false)),
                   )) {
           works.add(w);
           if (!names('$known ${w.title} ${w.shownTitle}')) {

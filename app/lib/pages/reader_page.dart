@@ -4,7 +4,8 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, CorpusText;
+import 'package:folio_import/folio_import.dart'
+    show CatalogueEntry, CorpusText, counterpartCues, counterpartEdition, counterpartPassages;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,7 @@ import '../words/words.dart';
 import 'authors_page.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
+import 'collections_page.dart';
 import 'contribute_page.dart';
 import 'export_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
@@ -46,10 +48,12 @@ import 'statistics_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
+part 'reader/counterpart.dart';
 part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
 part 'reader/row.dart';
+part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
 
 /// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the

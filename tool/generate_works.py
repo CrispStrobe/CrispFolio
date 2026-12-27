@@ -723,11 +723,17 @@ def public_domain():
 
 def scta():
     data = json.loads(read(HERE + '/tool/scta_works.json'))
+    pins = {r[0]:r for r in medieval_witnesses('scta')}
     for work in data['works']:
         if work.get('excluded_reason'):
             continue
-        yield row('scta.' + work['id'], work.get('language', 'la'), work['kilobytes'] * 1000,
-                  work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+        key = 'scta.' + work['id'].lower()
+        if key in pins:
+            yield pins.pop(key)
+        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio'}:
+            yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
+                      work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+    yield from pins.values()
 
 
 def patrologia_latina_migne():
@@ -870,6 +876,17 @@ def vetera_novis(collection):
                   *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
+# What the text of these editions is in that the mirror has as `mul`, because their editor, some lines or
+# the margin have another language. Counted by common words: of the charters, 14 to 18 of 100 words are such
+# Latin ones and less than 1 German. Of those, only Alexander of Roes (bsb00000646) is in two languages.
+# Without a language there are no dictionaries and no forms of words.
+MAIN_LANGUAGE = {
+    **{f'bsb{n:08d}': 'la' for n in (356, 359, 361, 435, 457, 458, 459, 461, 463, 464, 617, 628, 634,
+                                     695, 723, 2026, 2027, 66349)},
+    'W0005': 'es', 'W0029': 'la', 'W0053': 'es', 'W0112': 'es',
+}
+
+
 def medieval_etexts(provider):
     data = json.loads(read(HERE + '/tool/medieval_etexts.json'))
     for w in data['editions']:
@@ -882,7 +899,10 @@ def medieval_etexts(provider):
             suffix = ('-v' + v['variant'].rsplit('-v', 1)[1]) if volume else ''
             title = w['title'] + (f' (vol. {volume})' if volume else '')
             label = w['edition'] + ((' · ' + w['year']) if w['year'] else '')
-            yield row(provider + '.' + w['id'].lower() + suffix, v['language'], v['bytes'],
+            language = v['language']
+            if language == 'mul':
+                language = MAIN_LANGUAGE.get(w['id'], language)
+            yield row(provider + '.' + w['id'].lower() + suffix, language, v['bytes'],
                       w['author'], title, label, v['path'], w['licence'], w['credit'],
                       group=w['title'] if volume else '', description=w['quality'],
                       source_url=w['source_url'])
@@ -893,6 +913,40 @@ def vetera_novis_safe():
     for w in json.loads(read(HERE + '/tool/medieval_latin.json')):
         yield row('vetera-novis.' + w['slug'] + '.la', 'la', w['bytes'], w['author'],
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
+
+
+def medieval_witnesses(collection):
+    batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
+    for batch in batches:
+        revision = batch['revision']
+        if not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Unpinned witness batch')
+        for w in batch['files']:
+            if w['id'].split('.')[0] != collection:
+                continue
+            ocr = collection == 'medieval-ocr'
+            expected = ({'LicenseRef-Public-Domain'} if ocr else
+                        {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
+            if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
+                    or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
+                raise ValueError('Unverified witness ' + w['id'])
+            place = '|'.join((w['path'], revision, w['sha256']))
+            yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
+                      place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+
+
+def medieval_priority(collection):
+    receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
+    for w in receipt['files']:
+        if w['id'].split('.')[0] != collection:
+            continue
+        expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
+        if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
+            raise ValueError('Unverified medieval edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei':
+        yield from medieval_witnesses(collection)
 
 
 def medieval_ocr():
@@ -921,6 +975,8 @@ def medieval_ocr():
                                 'Repeated leaves retained. '
                                 'Printed collection attribution only. Individual texts may have other authors.')
                 yield reviewed
+
+    yield from medieval_witnesses('medieval-ocr')
 
 
 def vetera_novis_sa():
@@ -995,6 +1051,18 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def tafsir_rows(collection):
+    index = json.loads(read(HERE + '/tool/tafsir_index.json'))
+    for item in index:
+        if item['collection'] != collection:
+            continue
+        place = '|'.join([item['path'], item['sha256'], item['revision']])
+        yield row(collection + '.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
+                  item['author'], item['title'], item['edition'], place, item['licence'],
+                  item['credit'], 'plain', group=item['source'], description=item['notes'],
+                  source_url=item['source_url'])
+
+
 def arabic_vocalized():
     for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
         source = item['source']
@@ -1047,19 +1115,20 @@ def sefaria_vocalized():
                   w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
 
 
-def sefaria_bible(collection):
-    data = json.loads(read(HERE + '/tool/sefaria_bible_works.json'))
+def sefaria_files(collection, snapshot='sefaria_bible_works'):
+    data = json.loads(read(f'{HERE}/tool/{snapshot}.json'))
     for w in data['works']:
         if w['collection'] != collection:
             continue
         files = w['files']
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
         few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
+        after = ([' Metsudah Publications and others'] if any('Metsudah' in v for v in versions) else []) + (
+            [' Hebrew Wikisource'] if any('wikisource' in f['source'].lower() for f in files.values()) else [])
         yield row(f"{collection}.{w['id']}", 'arc' if collection == 'targums' else 'he',
                   sum(f['bytes'] for f in files.values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
                   '|'.join(f"{code}={f['path']}" for code, f in files.items()), w['licence'],
-                  'Sefaria, https://www.sefaria.org' + (', after Metsudah Publications and others'
-                                                        if any('Metsudah' in v for v in versions) else ''),
+                  'Sefaria, https://www.sefaria.org' + (', after' + ' and'.join(after) if after else ''),
                   {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
 
@@ -1161,6 +1230,8 @@ def hq_editions(name):
 
 COLLECTIONS = {
     'arabic-vocalized': arabic_vocalized,
+    'tafsir': lambda: tafsir_rows('tafsir'),
+    'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
@@ -1179,10 +1250,13 @@ COLLECTIONS = {
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
     'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
+    'migne-popes': lambda: migne('migne_popes', 'migne-popes.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'medieval-tei': lambda: medieval_priority('medieval-tei'),
+    'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),
@@ -1198,9 +1272,11 @@ COLLECTIONS = {
     'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
-    'targums': lambda: sefaria_bible('targums'),
-    'bible-commentaries': lambda: sefaria_bible('bible-commentaries'),
-    'sefaria-pointed': lambda: sefaria_bible('sefaria-pointed'),
+    'targums': lambda: sefaria_files('targums'),
+    'bible-commentaries': lambda: sefaria_files('bible-commentaries'),
+    'sefaria-pointed': lambda: sefaria_files('sefaria-pointed'),
+    'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
+    'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

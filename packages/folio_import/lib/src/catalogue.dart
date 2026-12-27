@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
 import 'forms.dart';
@@ -12,6 +13,7 @@ import 'inscriptions.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
+import 'ocp.dart';
 import 'report.dart';
 import 'sefaria.dart';
 import 'sword.dart';
@@ -26,6 +28,9 @@ part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
+part 'catalogue/transmission.dart';
+part 'catalogue/ocp.dart';
+part 'catalogue/ocp.g.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -49,8 +54,9 @@ class CatalogueEntry {
       'b19dc9ccff504b28c79f89829f382187a2774fc9';
   static const ourPacks = '$ourFiles/packs';
 
-  /// Optional, versioned Arabic data files served separately from the app.
-  static const arabicPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  /// Optional, versioned downloads served separately from the app.
+  static const readingPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  static const arabicPacks = readingPacks;
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
@@ -126,13 +132,17 @@ final List<CatalogueEntry> catalogue = [
   _wlc,
   _mishnah,
   _rashi,
+  _iahltKnesset,
   _tatoebaEnDe,
+  _drey1819(true),
+  _drey1819(false),
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
   _masnavi1,
   _munqidh,
   ..._openItiReadings,
+  ..._transmission,
   _edh,
   _bsb,
   ..._bibles,

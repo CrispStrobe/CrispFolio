@@ -41,17 +41,13 @@ void main() {
     );
   });
 
-  test(
-    'real scanner reads both separators and keeps blank lines',
-    () async {
-      const text = 'كتب # قلم\r\n\nقَلَمٌ   كَتَبَ\nقَلَمٌ # كَتَبَ\n';
-      final rows = await scanArud(text, CancellationToken());
-      expect(rows, hasLength(4));
-      expect(rows.first['status'], 'needs_vowels');
-      expect(rows[1]['status'], 'separator');
-      expect(rows[2]['first'], isNotEmpty);
-      expect(rows[2], rows[3]);
-    },
-    skip: arudExecutable == null ? 'Set CRISP_ARUD_EXECUTABLE for integration' : false,
-  );
+  test('real scanner reads both separators and keeps blank lines', () async {
+    const text = 'كتب # قلم\r\n\nقَلَمٌ   كَتَبَ\nقَلَمٌ # كَتَبَ\n';
+    final rows = await scanArud(text, CancellationToken());
+    expect(rows, hasLength(4));
+    expect(rows.first['status'], 'needs_vowels');
+    expect(rows[1]['status'], 'separator');
+    expect(rows[2]['first'], isNotEmpty);
+    expect(rows[2], rows[3]);
+  }, skip: arudExecutable == null ? 'Set CRISP_ARUD_EXECUTABLE for integration' : false);
 }

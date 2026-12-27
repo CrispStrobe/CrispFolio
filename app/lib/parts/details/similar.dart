@@ -2,10 +2,10 @@ part of '../details.dart';
 
 /// Looks for places that share words with a passage, when asked.
 class _Similar extends StatefulWidget {
-  const _Similar(this.pack, this.passage);
+  const _Similar(this.pack, this.passage, this.last);
 
   final Pack pack;
-  final int passage;
+  final int passage, last;
 
   @override
   State<_Similar> createState() => _SimilarState();
@@ -24,7 +24,7 @@ class _SimilarState extends State<_Similar> {
         shelf,
         widget.pack,
         from: widget.pack.start(widget.passage),
-        to: widget.pack.end(widget.passage),
+        to: widget.pack.end(widget.last),
         mode: mode,
       );
     });
@@ -48,7 +48,11 @@ class _SimilarState extends State<_Similar> {
               OutlinedButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => MeaningPage(pack: widget.pack, passage: widget.passage),
+                    builder: (_) => MeaningPage(
+                      pack: widget.pack,
+                      passage: widget.passage,
+                      endPassage: widget.last,
+                    ),
                   ),
                 ),
                 child: Text(tr('Search by meaning')),
