@@ -327,7 +327,8 @@ const french = {
   'Position only': 'Position seule',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Choisissez un mot pour affiner les suggestions ou un passage pour l’ouvrir. Les nombres indiquent la position des unités du texte.',
   'Remove from recent comparisons': 'Retirer des comparaisons récentes',
-  'Unverified suggestions from nearby passage lengths.': 'Suggestions non vérifiées selon la longueur des passages voisins.',
+  'Unverified suggestions from nearby passage lengths.':
+      'Suggestions non vérifiées selon la longueur des passages voisins.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
   'Saved passage links': 'Passages parallèles enregistrés',
   'Remove saved passage link': 'Supprimer le lien enregistré',

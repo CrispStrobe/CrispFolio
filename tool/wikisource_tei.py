@@ -157,7 +157,7 @@ class Wiki:
 def plain(s):
     """Wikitext as text: \\n\\n between paragraphs, LINE between verses, MARK for the numbers of lines."""
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
-    s = s.replace('{{ls}ame', 'same').replace('{{sc|At]}', 'At').replace('</br>', '<br/>')
+    s = s.replace('{{ls}ame', 'same').replace('{{sc|At]}', 'At').replace('</br>', '<br/>').replace('{{pline|490|r}<br', '{{pline|490|r}}<br').replace("{{sic||'lt", "'lt")
     s = re.sub(r'(?i)<ref\b[^>]*/>', '', s)
     s = re.sub(r'(?i)<ref\b[^>]*>.*?</ref>', '', s, flags=re.S)
     s = re.sub(r'\[\[(?:File|Image):(?:[^\[\]]|\[[^\[\]]*\])*\]\]', '', s)
@@ -245,6 +245,39 @@ def shorter(s):
     return '\n'.join(out)
 
 
+def gathered(s, words):
+    """Paragraphs that follow each other, as the speeches of a play, together until they have so many words. A heading begins anew."""
+    out = []
+    for p in s.split('\n'):
+        if out and len(re.findall(r'\w+', out[-1])) < words and not p.startswith('\x04'):
+            out[-1] += '\x0b' + p
+        else:
+            out.append(p)
+    return out
+
+
+def spoken(texts):
+    """The paragraphs of a play, each speech with the name of its speaker above it, as other prints have it."""
+    out, begun = [], False
+    for t in texts:
+        heads, t = re.findall('\x04([^\x05]*)\x05', t), re.sub('\x04[^\x05]*\x05', '', t).strip('\n')
+        if not begun:
+            # The title stands on several pages of the print.
+            title = [h for h in heads if not re.search('[a-z]', h)]
+            heads, begun = [h for h in heads if h not in title], True
+            if title:
+                out.append(HEAD % title[-1])
+        for i, h in enumerate(heads):
+            if i + 1 < len(heads) or len(h.split()) > 6:
+                out.append(f'\x02{h}\x03')
+            else:
+                t = f'\x02{h}\x03{LINE}{t}'
+        out.append(t)
+    if len(out) > 1 and out[0].startswith('\x04'):
+        out[:2] = [out[0] + '\n' + out[1]]
+    return out
+
+
 def marked(s, step):
     """The text divided where the edition prints the numbers of the lines of the original."""
     out, last, at = [], 0, 0
@@ -295,7 +328,7 @@ def passages(work, title, found):
     for unit, texts in units:
         if not texts:
             continue
-        s = shorter('\n'.join(texts))
+        s = shorter('\n'.join(spoken(texts) if work.get('speakers') else texts))
         if way == 'marks':
             got = marked(s, work.get('step', 1))
         else:
@@ -303,9 +336,11 @@ def passages(work, title, found):
             if way == 'whole':
                 got = [('', s)]
             else:
+                if 'gather' in work:
+                    s = '\n'.join(gathered(s.replace('\x05\n', '\x05'), work['gather']))
                 c = Chapter()
                 c.blocks = [('p', s if way else s.replace('\x05\n', '\x05'))]
-                got = sections(work, c)
+                got = [(n, t.replace('\x0b', '\n')) for n, t in sections(work, c)]
                 if way and got[0][0] == '0' and len(got) > 1 and not re.search(r'\w', re.sub('\x04[^\x05]*\x05', '', got[0][1])):
                     got[:2] = [(got[1][0], got[0][1].strip() + got[1][1])]
                 if way and got[0][0] == '0':
