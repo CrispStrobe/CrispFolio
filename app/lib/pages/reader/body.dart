@@ -407,7 +407,7 @@ class _ReaderState extends State<_Reader> {
           if (of(p) == language && of(_info) != language) p,
     ];
     for (final p in fitting) {
-      if (dividedAlike(_pack, await shelf.open(p.id))) return p.id;
+      if (standTogether(_pack, await shelf.open(p.id))) return p.id;
     }
     return null;
   }
@@ -584,7 +584,7 @@ class _ReaderState extends State<_Reader> {
   /// soon done: with the best model that is here, or by what the texts teach.
   Future<void> _linkAlone(Pack other) async {
     final shelf = _shelf!, pack = _pack;
-    if (!shelf.linkAlone || linked(pack, other)) return;
+    if (!shelf.linkAlone || linked(pack, other) || FacingColumns.of(pack, other) != null) return;
     final model = linkModelsFor(
       pack,
       other,
