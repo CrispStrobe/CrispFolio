@@ -71,6 +71,7 @@ void main() {
   for (final (collection, file, prefix) in [
     ('church-fathers', 'fathers_works.json', 'fathers.'),
     ('early-writings', 'early_works.json', 'early.'),
+    ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
   ]) {
     test('The list of $collection is that of the catalogue, and its originals are there', () async {
       // CI runs the tests from the root, `dart test` in the package from there.
@@ -87,7 +88,7 @@ void main() {
             if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
       };
       for (final (i, w) in sources.indexed) {
-        expect(works[i].place, 'fathers/${w['file']}');
+        expect(works[i].place, endsWith(w['file']! as String));
         if (w.containsKey('of')) {
           expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
         }

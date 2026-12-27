@@ -72,6 +72,7 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 
 /// The index of a collection, a work on each line, loaded on demand.
@@ -272,6 +273,9 @@ Future<String> rowsOf(String collection) async {
     case 'early-writings':
       await early_writings.loadLibrary();
       return early_writings.rows;
+    case 'wikisource-translations':
+      await wikisource_translations.loadLibrary();
+      return wikisource_translations.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;
