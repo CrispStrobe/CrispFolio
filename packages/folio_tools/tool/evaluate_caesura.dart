@@ -160,21 +160,32 @@ Map<String, int> scoreCuts(
 }
 
 void main(List<String> args) {
+  final evidence =
+      args.length == 3 &&
+      args.last == '--evidence' &&
+      const ['la', 'la-mixed'].contains(args.first);
   final audit = args.length == 3 && args.last == '--boundary-misses';
-  if ((!audit && args.length != 2) ||
+  if ((!evidence && !audit && args.length != 2) ||
       !const ['la', 'la-mixed', 'grc', 'grc-mixed'].contains(args.first)) {
     stderr.writeln(
-      'Usage: dart run tool/evaluate_caesura.dart la|la-mixed|grc|grc-mixed FILE.jsonl [--boundary-misses]',
+      'Usage: dart run tool/evaluate_caesura.dart la|la-mixed|grc|grc-mixed FILE.jsonl [--boundary-misses|--evidence (Latin only)]',
     );
     exitCode = 64;
     return;
   }
-  final rows = File(args[1]).readAsLinesSync();
+  final file = File(args[1]);
+  final rows = file.readAsLinesSync();
+  final hints = evidence
+      ? (jsonDecode(File('${file.parent.path}/hints.json').readAsStringSync())['hints'] as Map)
+            .cast<String, String>()
+      : null;
   final mixed = args.first.endsWith('-mixed');
   final scan = args.first.startsWith('grc') ? scanGreekHexameter : scanLatinHexameter;
   final result = scoreCuts(
     rows,
-    (line) => scan(line, mixedText: mixed),
+    (line) => evidence
+        ? scanLatinHexameter(line, mixedText: mixed, quantityHints: hints)
+        : scan(line, mixedText: mixed),
     onBoundaryMiss: audit ? stderr.writeln : null,
   );
   stdout.writeln(const JsonEncoder.withIndent('  ').convert(result));

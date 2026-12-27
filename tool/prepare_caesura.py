@@ -15,6 +15,34 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_guard": {
+        "grattius": "0988ba9c7e94efe98dec5adcbbffcf45d1b4daf9d5e39e5b570d4ceb5cab3d89",
+        "lauspisonis": "b0cfa605d38ebdfa2040edafa265be0a3bc82b2d6aa7b2273c4ff7601893ecf4",
+        "ilias": "160d2662d4b48c7d62815ec1420d656c5d9bb0827da55378c2c7b2c0f40cd2c6",
+        "catodisticha": "6af9efe2619c95611156b0000073e1bc3061e277dc59cb79838c5d0253af8bf5",
+        "petroniusbc": "3b77b2304d07aa2537c7320a5b5db14539eeb80853ebd87a4cd446f4f3930e4d",
+        "messala": "845e82f5eb4bef18cd19061d8a42381d92b98db7558d251b729ab1b502aa635a",
+        "halieutica": "adb87aae28c083c6a9aadbe18817ba3593b4bae67be0864347eb6948dbbb41ab",
+        "arspoetica": "538d5c685aa3f79fb9c9efd9f91a347bf606d6604bb97d9087f2ddcf13c7a2d9",
+        "achilleid1": "ab31a9e1dade246dd71127621d842e976c0bdc672be253ef52f1476499472550",
+        "achilleid2": "a43702d6c12a012323ad8f5c74ece40a13ba3f58bc6f08e32fa55cc963c5fbe0",
+        "ennius": "cc3707da832b73bccfc72adc38d3be360394f47edb3b063d731726afa5349879",
+    },
+    "latin_blind": {
+        "manilius1": "76dd0dba3a653a24ffcb0da99c05738de6a32db07e41d0da1aeee312b65bf46b",
+        "manilius2": "c3b9e065fc7ed92b2bf7bd5c658eb5854d6a17c24ea82e72d4e4dd3afbb6f268",
+        "manilius3": "bda0f9adbc20f67a3cfc02c7196aebb397d7e2fca8933110228a8a48a04d3020",
+        "manilius4": "366e9434ffd0589239b2bcbba19a363eccd5eb2844f69a45aae99122fa94a04f",
+        "manilius5": "5299e395898060425a6fd97ae28751acc8d1d148117c83587f732ed848bb3aac",
+        "sermones1": "afe6885ca00b81f58edae634d690b9a062ce4c64741a8bd6c99ffb4124c54bd9",
+        "sermones2": "cf0722d505a1942f000b551ba31594e1f54278a1a595d420d2f7f95113070dd9",
+        "epistulae1": "d514a4d2ce80113b91b32c990af3165968e4f83d14f493938a9289a88f32d6f3",
+        "epistulae2": "9b85f9f13c2204272bd558f2caafc733a0ba1f5fc27e60eec7c906b511869b1b",
+        "persius": "7173e609f0c7c219c113844682e850ddf5daf25f5eb662a9f5ee15d934dcab5a",
+        "ciceroaratea": "a70dbfe01aaea9d83da52aab5fbf0d0bd3f77d38b4f41ae619fae016dd03105a",
+        "germanicus": "b2588e1655d33d2a38b84e0dbd9bd1a0e07d4016818d6e0c8e123e4f390e83ed",
+        "columella10": "323c00a935d7c33f19ce0e7cd2ac192645348f956acfcfc41c29353fad82de47",
+    },
     "latin_evidence": {
         "silius3": "a3d0b651caf0c4665770c8cd3d72ce173b2ec1fdf96a4178cb65fdb1877af925",
         "thebaid3": "ae2fd5ceb76f802b6a60c9cde0e7dd9bd591ae6e908152d4eed5615c9d7a17e3",
@@ -213,7 +241,7 @@ def reference(line, language):
 GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors", "greek_ranking")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
          "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary",
-         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking", "latin_quantity", "latin_evidence")
+         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking", "latin_quantity", "latin_evidence", "latin_blind", "latin_guard")
 
 
 def prepare(folder, split):

@@ -46,6 +46,14 @@ Completed plan items and lanes, newest first.
 - **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
   protects the nine earlier ties. Compared 38,305 verses and 133,797
   prose windows in both modes. Frequency ranking remains opt-in.
+- **DID-05**. [Guarded mixed scanning](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  gained 55 exact schemes on 4,560 new lines. Sharing the search preserved
+  the full output across 22,990 verses and all earlier prose counts.
+
+- **DID-05**. [Editorial quantity hints](HEXAMETER.md#latin-quantity-review)
+  protect nine earlier ties. [Optional learned votes](HEXAMETER.md#latin-author-holdout-and-mixed-screening)
+  recovered 133 ordinary and 126 mixed exact scans on 10,459 Latin lines.
+  Mixed screening removed 98 matches and added none on 155,761 prose windows.
 
 - **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
   Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original

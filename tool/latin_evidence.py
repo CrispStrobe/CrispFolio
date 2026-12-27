@@ -67,11 +67,13 @@ def consensus(records):
     return {'hints': {w: ''.join(v) for w, v in hints.items()}, 'evidence': evidence}
 
 
-def training(folder):
+def training(folder, *, without_vergil=False):
     seen = set()
     for split in LATIN[:LATIN.index('latin_authors')]:
         for book, digest in BOOKS[split].items():
             author = AUTHORS[book.rstrip('0123456789')]
+            if without_vergil and author == 'Vergil':
+                continue
             data = (folder / (book + '.html')).read_bytes()
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f'Unexpected edition: {book}')
@@ -93,6 +95,11 @@ def training(folder):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
-    result = consensus(training(parser.parse_args().folder))
+    parser.add_argument('--without-vergil', action='store_true',
+                        help='Hold out the author of the explicitly marked Latin pauses')
+    args = parser.parse_args()
+    result = consensus(training(args.folder, without_vergil=args.without_vergil))
+    if args.without_vergil:
+        result['excluded'] = ['Vergil']
     result['source'] = 'David Chamberlain, https://hypotactic.com/latin/ (CC BY 4.0)'
     print(json.dumps(result, ensure_ascii=False))

@@ -111,10 +111,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Next verification
 
-- **DID-05A–C**. Freeze the [learned Latin votes](HEXAMETER.md#learned-latin-quantities)
-  and compare exact schemes, pauses and paired prose changes on unseen
-  authors before shipping any dictionary. Review seven frequency losses
-  separately. Check real quotation boundaries before enabling passage filters.
+- **DID-05A–C**. Run the [guard benchmark](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  on a tablet and check dictionary memory before enabling learned votes.
+  Seek independently marked pauses outside Vergil. Review the seven
+  frequency losses and test real quotation boundaries. Keep frequency
+  ranking opt-in while its errors remain unresolved.
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
