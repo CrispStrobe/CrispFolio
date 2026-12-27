@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'citations.dart';
 import 'word_score.dart';
+import 'token_reveal.dart';
 
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
 /// inline citations can be tapped.
@@ -19,6 +20,7 @@ class PassageText extends StatefulWidget {
     required this.style,
     this.lead = '',
     this.marked = const [],
+    this.reveal,
     this.selected,
     this.counterparts = const {},
     this.scoreSource,
@@ -44,6 +46,7 @@ class PassageText extends StatefulWidget {
 
   /// Search matches.
   final List<Span> marked;
+  final TokenReveal? reveal;
 
   /// The word whose explanation is open.
   final (int, int)? selected;
@@ -442,6 +445,27 @@ class _PassageTextState extends State<PassageText> {
           : DefaultSelectionStyle.of(context).selectionColor ??
                 colors.primary.withValues(alpha: 0.3),
     );
+    if (widget.reveal case final request?
+        when request.pending && request.token >= widget.from && request.token < widget.to) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !identical(widget.reveal, request) || !request.pending) return;
+        final box = _key.currentContext?.findRenderObject();
+        final index = request.token - widget.from;
+        if (box is! RenderParagraph ||
+            index < 0 ||
+            index >= _offsets.length ||
+            _wordLengths[index] == 0) {
+          return;
+        }
+        final boxes = box.getBoxesForSelection(
+          TextSelection(
+            baseOffset: _offsets[index],
+            extentOffset: _offsets[index] + _wordLengths[index],
+          ),
+        );
+        if (boxes.isNotEmpty) request.show(context, box, boxes.first.toRect());
+      });
+    }
     final content = ranges.isEmpty ? paragraph : ScoreHints(ranges: ranges, child: paragraph);
     if (widget.onWord == null && widget.onCitation == null) return content;
     return MouseRegion(

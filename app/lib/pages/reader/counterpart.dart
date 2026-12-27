@@ -236,7 +236,7 @@ Future<void> _chooseParallelText(
       .firstOrNull;
   List<ParallelPreview>? ranked;
   var byMeaning = false, busy = false;
-  final ref = await showModalBottomSheet<String>(
+  final hit = await showModalBottomSheet<ParallelPreview>(
     context: context,
     showDragHandle: true,
     builder: (context) => StatefulBuilder(
@@ -337,7 +337,7 @@ Future<void> _chooseParallelText(
                       unawaited(persist());
                     },
                   ),
-                  onTap: () => Navigator.pop(context, target.refs[hit.passage]),
+                  onTap: () => Navigator.pop(context, hit),
                 ),
             ],
           ),
@@ -345,5 +345,12 @@ Future<void> _chooseParallelText(
       },
     ),
   );
-  if (ref != null && context.mounted) await openReader(context, id, ref: ref);
+  if (hit != null && context.mounted) {
+    await openReader(
+      context,
+      id,
+      ref: target.refs[hit.passage],
+      word: PassageTokenAnchor.capture(target, hit.token),
+    );
+  }
 }

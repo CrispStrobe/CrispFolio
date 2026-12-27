@@ -11,6 +11,7 @@ class _Row extends StatefulWidget {
     required this.beside,
     this.extraColumns = const [],
     required this.marked,
+    this.reveal,
     required this.selected,
     required this.counterparts,
     required this.active,
@@ -28,6 +29,7 @@ class _Row extends StatefulWidget {
   final Pack? beside;
   final List<Pack> extraColumns;
   final List<Span> marked;
+  final TokenReveal? reveal;
   final (Pack, int, int)? selected;
   final (Pack, Set<int>)? counterparts;
   final bool active;
@@ -146,6 +148,7 @@ class _RowState extends State<_Row> {
           points: shelf.showPoints,
           caseEndings: shelf.showCaseEndings,
           marked: widget.marked,
+          reveal: widget.reveal,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
           onWord: (token) => widget.onWord(pack, token),
@@ -204,6 +207,7 @@ class _RowState extends State<_Row> {
       lead: part.from == pack.start(passage) ? pack.lead(passage) : leadBefore(pack, part.from),
       style: _isHeading(pack, passage) ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
       marked: marked,
+      reveal: identical(pack, widget.pack) ? widget.reveal : null,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
       points: shelf.showPoints,

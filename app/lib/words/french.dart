@@ -82,7 +82,8 @@ const french = {
   "Source backlinks ({0})": "Renvois entrants ({0})",
   "Show more": "Afficher davantage",
   "No source index rows for this chunk.": "Aucune entrée de l’index pour ce passage.",
-  "Chapters — jump to the containing column": "Chapitres — aller à la colonne contenant leur début",
+  "Chapters — jump to the marked line when available":
+      "Chapitres — aller à la ligne indiquée si elle est disponible",
   "Book {0}": "Livre {0}",
   "Chapter {0} · {1}": "Chapitre {0} · {1}",
   "Ch. {0} · {1}": "Chap. {0} · {1}",
@@ -836,6 +837,8 @@ const french = {
   'Details of {0}': 'Détails de {0}',
   'Details of {0}, marked': 'Détails de {0}, marqué',
   ', doubtful': ', incertain',
+  'The selected word no longer matches this edition.':
+      'Le mot sélectionné ne correspond plus à cette édition.',
   '"{0}" is not in this text': '« {0} » ne figure pas dans ce texte',
   'All books': 'Tous les livres',
   'All parts': 'Toutes les parties',

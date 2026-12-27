@@ -83,7 +83,8 @@ const german = {
   "Source backlinks ({0})": "Eingehende Quellenverweise ({0})",
   "Show more": "Mehr anzeigen",
   "No source index rows for this chunk.": "Keine Einträge im Quellenregister für diesen Abschnitt.",
-  "Chapters — jump to the containing column": "Kapitel – zur Spalte mit dem Kapitelanfang springen",
+  "Chapters — jump to the marked line when available":
+      "Kapitel – wenn möglich zur markierten Zeile springen",
   "Book {0}": "Buch {0}",
   "Chapter {0} · {1}": "Kapitel {0} · {1}",
   "Ch. {0} · {1}": "Kap. {0} · {1}",
@@ -832,6 +833,8 @@ const german = {
   'Details of {0}': 'Einzelheiten zu {0}',
   'Details of {0}, marked': 'Einzelheiten zu {0}, gemerkt',
   ', doubtful': ', zweifelhaft',
+  'The selected word no longer matches this edition.':
+      'Das ausgewählte Wort stimmt nicht mehr mit dieser Ausgabe überein.',
   '"{0}" is not in this text': '„{0}“ steht nicht in diesem Text',
   'All books': 'Alle Bücher',
   'All parts': 'Alle Teile',
