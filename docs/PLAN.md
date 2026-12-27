@@ -171,8 +171,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: upload the 30 packs of `patrologia-graeca` with the columns of Migne, which `tool/corrected.dart` makes, and
-   offer them (`claude/sweet-newton-v8q165`; waits for the owner's yes).
+11. **Collections**
    - **LAT-3**. Check the divisions and Latin of each additional Wikisource work
      in `tool/migne_carolingian.json` before importing it with `importMigne`.
      Publish cleared packs to `cstr/crispfolio-sources`.

@@ -135,7 +135,7 @@ class Collection {
           work.kilobytes / 1000,
           () => _info(
             work,
-            source: 'https://archive.org/details/${work.place.substring(5)}',
+            source: work.sourceUrl ?? 'https://archive.org/details/${work.place.substring(5)}',
             notes: packs!.notes,
           ),
           madeAt: packs!.at,
@@ -474,7 +474,7 @@ const _lettersNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f221e8c988932f618e8820e6ca4b84c5d6f8bfaf/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8eb88d7a171e58c1f71bb6d37c94bfcaab49b877/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -910,6 +910,14 @@ final List<Collection> collections = [
       'Recognised and analysed by a program, without correction.',
       'The numbers are the page of the scan and the line, not the columns of Migne.',
     ],
+    packs: (
+      at: _scannedPacks,
+      notes: const [
+        'Recognised and analysed by a program, without correction.',
+        'The numbers are the page of the scan and the line. The columns of Migne are marks beside them, so that “PG 124, 501 B” can be found.',
+        'We found the columns by another scan of the same volume, in which the lengths of the words are the same. The beginning of a column or of a part A to D can be off by a line or two, and a few pages have none.',
+      ],
+    ),
     build: (info, work, fetch) async => importCalfa(
       const LineSplitter().convert(
         await fetch.unzipped(
