@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from pathlib import Path
 import subprocess
+import tempfile
 
 from web_scan_codecs import files
 
@@ -27,17 +28,36 @@ DATA = {
 }
 
 
-def trained_data(name, digest):
-    cache = Path('build/ocr-browser/cache') / name
-    data = cache.read_bytes() if cache.is_file() else b''
-    if hashlib.sha256(data).hexdigest() != digest:
-        url = f'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/{REVISION}/{name}'
-        data = subprocess.check_output(['curl', '-fsS', '--retry', '3', '--max-time', '120', url])
+def trained_data(name, digest, cache_dir=Path('build/ocr-browser/cache')):
+    cache = cache_dir / name
+    if cache.is_file():
+        data = cache.read_bytes()
+        if hashlib.sha256(data).hexdigest() == digest:
+            return data
+    # Raw GitHub can return sustained 503s during parallel release builds.
+    # Both origins must return identical bytes from the same commit.
+    urls = [
+        f'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@{REVISION}/{name}',
+        f'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/{REVISION}/{name}',
+    ]
+    for url in urls:
+        try:
+            data = subprocess.check_output([
+                'curl', '-fsSL', '--retry', '2', '--connect-timeout', '15',
+                '--max-time', '90', '--max-filesize', '16777216', url,
+            ])
+        except subprocess.CalledProcessError:
+            if url == urls[-1]:
+                raise
+            continue
         if hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError(f'Unexpected digest for {name}')
+            continue
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_bytes(data)
-    return data
+        with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as f:
+            f.write(data)
+        Path(f.name).replace(cache)
+        return data
+    raise ValueError(f'Unexpected digest for {name}')
 
 
 def stage(target):
