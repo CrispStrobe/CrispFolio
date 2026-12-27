@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -103,6 +104,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   late bool _byAuthor = widget.byAuthor;
   String? _collectionId;
   String? _language;
+  ArabicCoverageFilter? _coverage;
   _LicenceFilter _licence = _LicenceFilter.all;
 
   /// The first letter of the authors to show.
@@ -147,6 +149,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _query.trim().isNotEmpty ||
       _collectionId != null ||
       _language != null ||
+      _coverage != null ||
       _letter != null ||
       _licence != _LicenceFilter.all;
 
@@ -414,6 +417,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
               active: _licence != _LicenceFilter.all,
             ),
           ),
+          if (langCounts.containsKey('ar') || _coverage != null)
+            ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
           if (_hasFilters)
             TextButton(
               onPressed: () {
@@ -423,6 +428,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   _query = '';
                   _collectionId = null;
                   _language = null;
+                  _coverage = null;
                   _letter = null;
                   _licence = _LicenceFilter.all;
                 });
@@ -447,6 +453,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       (_collectionId == null ||
           !t.isScan && _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
       (_language == null || t.language.split('-').first == _language) &&
+      (_coverage?.matches(t.language, t.id) ?? true) &&
       _matchesLicence(t.licence, _licence);
 
   /// Authors, and works if somebody looks for one: each leads one level down.
@@ -474,7 +481,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
             for (final (_, works) in all)
               for (final w in worksWith(works, _query)) w.id,
           };
-    final filtered = _collectionId != null || _language != null || _licence != _LicenceFilter.all;
+    final filtered =
+        _coverage != null ||
+        _collectionId != null ||
+        _language != null ||
+        _licence != _LicenceFilter.all;
     final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
     // Books and volumes that somebody looks for by their number: `Patrologia Latina, vol. 199`.
     final parts = <CorpusText>[];
@@ -600,9 +611,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
       for (final e in catEntries) {
         final info = e.info();
         if (_language != null && info.language.split('-').first != _language) continue;
+        if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
-        found.add((e, tr('Catalogue'), null, null));
+        found.add((e, tr('Catalogue'), arabicMarkLabel(info.language, info.id), null));
       }
     }
     if (_collectionId != _catalogueFilterId) {
@@ -610,12 +622,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (_collectionId != null && c.id != _collectionId) continue;
         for (final w in worksWith(works, _query)) {
           if (_language != null && w.language.split('-').first != _language) continue;
+          if (!(_coverage?.matches(w.language, w.id) ?? true)) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
           found.add((
             c.entry(w),
             widget.collection == null ? trMessage(c.title) : null,
-            w.description,
+            [?arabicMarkLabel(w.language, w.id), ?w.description].join(' · '),
             w.group,
           ));
         }

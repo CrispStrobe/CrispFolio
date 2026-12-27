@@ -78,7 +78,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 96 offered variants (46 Greek, 47 English, 3 German); one Greek variant held | Greek line corpus CC0 1.0, De Plantis CC BY-SA 4.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); all 47 works have English (Reader primaries where worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other non-PD primaries, and the Reader’s column-aligned public-domain secondaries: Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). Individual licence determines availability; De Plantis Tier B, Rhetorica ad Alexandrum Greek held. Snapshot `tool/aristotle_works.json` |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 30 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan. Finished packs with Migne's columns and letters as marks, which we found by another scan of each volume ([how](DESIGN.md)) |
-| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
+| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d`; the Greek of volumes 10, 19, 40, 131, 142 and 143 read from the pictures of the scans ([how](GREEK_OCR.md)) | 268 works, covering all 161 volumes; the Latin is there of all but 17, 41–44, 86.2, 87.1 and 88, and only in part of 50, 52, 55, 58 and 62–64 | Public domain; clement315 texts CC BY 4.0; Greek read with the [CLLG Polytonic Greek Model](https://doi.org/10.5281/zenodo.23999544), CC BY 4.0, which has to be named | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
 | `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
 | `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
@@ -89,7 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
-| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `ce6de20` | 67 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
+| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
+| `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -175,7 +176,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 | Source | Licence | State |
 |---|---|---|
-| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So ask the editor, Gregor Emmenegger, for the files of the whole. The date of death of each translator has to be checked, as for the three that are here |
+| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So we read the texts one after the other at that pace; the first German ones are on their way. The date of death of each translator has to be checked, as for the three that are here |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
@@ -246,18 +247,34 @@ passages are numbered.
 
 ### Ancient and Medieval Works in English (Wikisource)
 
-`tool/wikisource_tei.py` makes a TEI file for each of 67 works from the wikitext of en.wikisource.org and the scanned pages it includes;
+`tool/wikisource_tei.py` makes a TEI file for each of 118 works from the wikitext of en.wikisource.org and the scanned pages it includes;
 `tool/wikisource_works.json` says from which pages and how its passages are numbered.
 
 - **Terms.** Only translators who are known to have died before 1956, so that the texts are in the public domain in Europe as well as in the United States.
   Left out for that reason: the *Sixth Ennead* in MacKenna's Plotinus, translated with B. S. Page (died 1993), Mozley's Statius (1928), Jamil-ur-Rehman's
   Averroes (1921) and Cardew's *Eclogues* (1908), the years of whose deaths we did not find.
-- **How exact.** The volunteers of Wikisource compared 39 works with the printed pages, but of Chinnock's *Anabasis* only half. 28 stand there without scans:
-  Julian, Dionysius the Areopagite, Williams's *Aeneid*, Longus, most of Proclus, Sallustius, Demophilus, Geoffrey and Nennius. The notes of the collection tell the reader so.
-- **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius and
-  Seneca's tragedies by lines of the Latin, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
-  count the paragraphs. A program compared 28 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
-- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus.
+  Procopius waits until 2027, because H. B. Dewing died in 1956. The Aristophanes of 1912 names no translator, only the Athenian Society that printed it.
+- **How exact.** The volunteers of Wikisource compared 80 works with the printed pages, but of Chinnock's *Anabasis* only half. 38 stand there wholly or in part without scans:
+  nine comedies of Aristophanes, most of the *Heimskringla*, Julian, Dionysius the Areopagite, Williams's *Aeneid*, Longus, most of Proclus, Sallustius, Demophilus, Geoffrey and Nennius. The notes of the collection tell the reader so.
+- **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius,
+  Seneca, Sophocles, Euripides and Swanwick's Aeschylus by lines of the originals, every tenth, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
+  count the paragraphs. A program compared 74 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
+- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus, and of Way's Euripides the *Ion*, the *Suppliants* and *Hippolytus*.
+
+### Ancient and Medieval Works in French (Wikisource)
+
+`python3 tool/wikisource_tei.py --french` does the same with fr.wikisource.org, whose templates `tool/wikisource_french.py` knows;
+[`tool/wikisource_french_works.json`](../tool/wikisource_french_works.json) lists the 226 works, 6 million words.
+
+- **What is there.** Cousin's Plato (25 dialogues), Talbot's Xenophon, Aristophanes and Lucian, Pierron's *Lives* of Plutarch and *Metaphysics*, Ruelle's *Rhetoric* and *Poetics*, Larcher's Herodotus,
+  Leconte de Lisle's Homer, Aeschylus, Hesiod, Theocritus and Horace, Artaud's Sophocles and Euripides, Bouillet's Plotinus, Daremberg's Galen, Burnouf's Tacitus, Virgil and Ovid of Nisard's collection,
+  Lefèvre's Lucretius, Savary's Qur'an, Defrémery and Sanguinetti's Ibn Battuta beside the Arabic, Guizot's Gregory of Tours, Langlois's *Rigveda*, Senart's *Bhagavadgītā*, Julien's Laozi, the *Edda* and the *Nibelungenlied*.
+- **Terms.** Printed before 1931, by translators who died before 1956. Who of the four translators named in Nisard's Ovid did which book, and who translated two of the speeches of Cicero, the prints of 1850 do not say.
+- **How exact.** Only works whose pages the volunteers compared with the print. Not taken for that reason: most of Genoud's Tertullian, Gréard's Abelard, the last two books of Couat's Marcus Aurelius, de Sacy's Pliny, which has only the first books.
+- **Places** are those of the originals where the print has them: Stephanus' pages for eleven dialogues of Plato, chapters for Herodotus, Tacitus, Aristotle, Plotinus, Marcus Aurelius and Lucian, verses for the Qur'an, every
+  tenth line for the *Aeneid*. The others are divided at their paragraphs and stand beside the original by their sentences. A program compared 145 with originals of the catalogue.
+- **The Qur'an** counts its verses as Savary did, in some suras a few more or fewer than the edition of Cairo.
+- **Left out**: introductions, summaries of the plays and notes.
 
 ### Vetera Novis mirror
 

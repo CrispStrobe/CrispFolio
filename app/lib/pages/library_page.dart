@@ -7,7 +7,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/notices.dart';
+import '../data/parsha.dart';
 import '../data/shelf.dart';
+import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/language_menu.dart';
@@ -34,6 +36,7 @@ class LibraryPage extends StatefulWidget {
 class _LibraryPageState extends State<LibraryPage> {
   final _field = TextEditingController();
   String _query = '';
+  ArabicCoverageFilter? _coverage;
 
   @override
   void dispose() {
@@ -85,15 +88,18 @@ class _LibraryPageState extends State<LibraryPage> {
     ];
     final texts = [
       for (final i in allTexts)
-        if (_matches(i.info, q)) i,
+        if (_matches(i.info, q) &&
+            (_coverage?.matches(i.info.language, basePackId(i.info.id)) ?? true))
+          i,
     ];
     final aids = [
       for (final i in shelf.items)
-        if (!isText(i.info) && _matches(i.info, q)) i,
+        if (_coverage == null && !isText(i.info) && _matches(i.info, q)) i,
     ];
     final offered = [
       for (final e in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions))
-        if (!shelf.has(e.info().id) &&
+        if ((_coverage?.matches(e.info().language, e.info().id) ?? true) &&
+            !shelf.has(e.info().id) &&
             (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) &&
             (q.isNotEmpty ||
                 {
@@ -230,6 +236,11 @@ class _LibraryPageState extends State<LibraryPage> {
             ),
           ),
         ),
+        if (_coverage != null || allTexts.any((i) => i.info.language == 'ar'))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
+          ),
         if (q.isNotEmpty) ...[
           for (final group in _groups.entries)
             if (_containsWords('${group.key} ${group.value.$1}', q))
@@ -403,7 +414,11 @@ class _TextTile extends StatelessWidget {
           child: Semantics(
             button: true,
             child: InkWell(
-              onTap: () => openReader(context, info.id),
+              onTap: () => openReader(
+                context,
+                info.id,
+                ref: info.id == 'wlc' && place == null ? weeklyPortion(DateTime.now()) : null,
+              ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Column(
@@ -417,8 +432,17 @@ class _TextTile extends StatelessWidget {
                       style: readingStyle(context, info.language, 25),
                     ),
                     Text(info.shownTitle, style: theme.textTheme.titleMedium),
+                    if (arabicMarkLabel(info.language, basePackId(info.id)) case final coverage?)
+                      Text(coverage, style: theme.textTheme.bodySmall),
                     if (describe(info).isNotEmpty)
                       Text(describe(info), style: theme.textTheme.bodySmall),
+                    if (info.id == 'wlc')
+                      TextButton.icon(
+                        icon: const Icon(Icons.calendar_today),
+                        label: Text(tr('Weekly Torah portion')),
+                        onPressed: () =>
+                            openReader(context, info.id, ref: weeklyPortion(DateTime.now())),
+                      ),
                     if (place != null)
                       Text(
                         tr('Continue at {0}', [shownRef(place, info.references)]),
@@ -680,6 +704,7 @@ class ScriptureSources extends StatefulWidget {
 
 class _ScriptureSourcesState extends State<ScriptureSources> {
   String _query = '';
+  ArabicCoverageFilter? _coverage;
   bool _installed = false;
 
   @override
@@ -697,6 +722,7 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
     }..remove(widget.exclude);
     final grouped = <String, List<PackInfo>>{};
     for (final info in sources.values) {
+      if (!(_coverage?.matches(info.language, basePackId(info.id)) ?? true)) continue;
       final type = _category(info);
       if (type == null || !_LibraryPageState._matches(info, q)) continue;
       (grouped[type] ??= []).add(info);
@@ -727,10 +753,12 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         if (item != null) {
           rows.add(isText(info) ? _TextTile(item) : _AidTile(info));
         } else {
-          rows.add(OfferTile(entries[info.id]!));
+          rows.add(
+            OfferTile(entries[info.id]!, note: arabicMarkLabel(info.language, basePackId(info.id))),
+          );
         }
       }
-      if (!_installed) {
+      if (!_installed && _coverage == null) {
         for (final id in collections) {
           final c = collectionsHere.where((c) => c.id == id).firstOrNull;
           if (c == null ||
@@ -811,6 +839,11 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
             onSelected: (v) => setState(() => _installed = v),
           ),
         ),
+        if (widget.type == null || widget.type == 'hadith')
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
+          ),
         if (groups.isEmpty) Message(tr('No matching sources.')),
         ...groups,
       ],
