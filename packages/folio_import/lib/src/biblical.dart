@@ -334,14 +334,14 @@ void addSblApparatus(ImportResult result, Iterable<String> files) {
   final verses = pack.places;
   for (final file in files) {
     String? ref;
-    var from = 0;
+    var from = 0, next = 0;
     for (final line in file.split('\n')) {
       final text = line.replaceAll('\u00A0', ' ').trim();
       if (!text.contains(' ] ')) {
         final heading = RegExp(r'^\d?\s?[A-Za-z]+ \d+:\d+$').hasMatch(text);
         if (heading) {
           ref = normaliseRef(text, 'bible');
-          from = verses[ref]?.$1 ?? 0;
+          from = next = verses[ref]?.$1 ?? 0;
         }
         continue;
       }
@@ -353,6 +353,8 @@ void addSblApparatus(ImportResult result, Iterable<String> files) {
       final [ours, others] = text.replaceFirst(RegExp(r'^(•|[\d:–]+)\s*'), '').split(' ] ');
       final (lemma, support) = _reading(ours);
       final (start, end) =
+          // They come in the order of the text: in Romans 5:6 the second is about the second ἔτι.
+          _place(lemma, words, next, verse.$2) ??
           _place(lemma, words, from, verse.$2) ??
           _place(lemma, words, verse.$1, verse.$2) ??
           // Some go on in the next verses.
@@ -363,9 +365,15 @@ void addSblApparatus(ImportResult result, Iterable<String> files) {
       } else {
         // Two remarks can be about the same words, so look there again.
         from = start;
+        next = end;
       }
       pack.annotations.add(
-        Annotation('reading', start, end, {'text': lemma, 'wit': support, 'shown': 'yes'}),
+        Annotation('reading', start, end, {
+          'text': lemma,
+          'wit': support,
+          'shown': 'yes',
+          if (start == end) 'loose': 'yes',
+        }),
       );
       for (final other in others.split(_nextReading)) {
         if (other.trim().isEmpty) continue;

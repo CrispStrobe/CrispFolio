@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:flutter/services.dart';
@@ -14,7 +15,9 @@ import 'package:folio_import/folio_import.dart'
         manuscriptsAddress,
         noteOf,
         noteSourceOf,
-        quranMorphologyEdition;
+        stateMark,
+        quranMorphologyEdition,
+        wrootEvidenceId;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,6 +37,7 @@ import '../pages/search_page.dart';
 import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
+import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';
 import 'crisp_nlp.dart';
@@ -58,6 +62,7 @@ part 'details/sentence.dart';
 part 'details/similar.dart';
 part 'details/study_export.dart';
 part 'details/word_details.dart';
+part 'details/wroot_sources.dart';
 
 /// What the reader selected: a word, a single passage, or a cited range.
 class Detail {

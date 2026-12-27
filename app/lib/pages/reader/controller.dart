@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
-import 'package:folio_tools/folio_tools.dart' show TextTranslation, machineId;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, stateOfId;
+import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
 import '../../data/reading_view.dart';
 import '../../data/shelf.dart';
@@ -239,9 +239,44 @@ class ReaderController extends ChangeNotifier {
     if (_following) {
       _detail = currentStudy;
     } else if (d != null) {
-      _detail = d.token == null || !identical(d.pack, previous)
-          ? null
-          : Detail.word(_pack, d.token!);
+      bool stays(int passage) =>
+          passage < next.passageCount && next.refs[passage] == previous.refs[passage];
+      _detail = switch (d) {
+        _ when !identical(d.pack, previous) => null,
+        Detail(:final token?) => Detail.word(next, token),
+        // Whoever changes a reading there goes on reading about the passage.
+        Detail(:final passage, :final lastPassage) when stays(passage) && stays(lastPassage) =>
+          Detail.range(next, passage, lastPassage, commentaryIds: d.commentaryIds),
+        _ => null,
+      };
+    }
+    notifyListeners();
+  }
+
+  var _closed = false;
+
+  /// Makes the texts of manuscripts that stand beside this edition anew after its readings were changed.
+  Future<void> refreshStates() async {
+    final fresh = <String, Pack?>{};
+    for (final Pack(info: PackInfo(:id)) in compared) {
+      if (stateOfId(id)?.$1 != info.id) continue;
+      try {
+        fresh[id] = await shelf.open(id);
+      } on UserError {
+        // Its last reading was taken out.
+        fresh[id] = null;
+      }
+    }
+    if (fresh.isEmpty || _closed) return;
+    final now = [for (final p in compared) fresh.containsKey(p.info.id) ? fresh[p.info.id] : p]
+        .nonNulls
+        .toList();
+    _beside = now.firstOrNull;
+    _extraColumns
+      ..clear()
+      ..addAll(now.skip(1));
+    if (fresh[shelf.beside[info.id]] == null && fresh.containsKey(shelf.beside[info.id])) {
+      shelf.beside.remove(info.id);
     }
     notifyListeners();
   }
@@ -554,6 +589,7 @@ class ReaderController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _closed = true;
     current.dispose();
     super.dispose();
   }

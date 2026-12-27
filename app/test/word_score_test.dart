@@ -1,10 +1,35 @@
 import 'package:crispfolio/parts/word_score.dart';
 import 'package:flutter/gestures.dart';
-import 'package:folio_core/folio_core.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support.dart';
+
 void main() {
+  test('scores follow the selected text and yield to manual corrections', () {
+    final b = PackBuilder(info('translation', 'en', 'plain'))
+      ..passage('1')
+      ..token('one', after: ' ')
+      ..token('two', after: ' ')
+      ..token('three', after: '')
+      ..layer('mt-score', ['0.71', 'NaN', '1.1'])
+      ..layer(linkLayer('source'), ['1?', '2', '3?'])
+      ..layer('alignment-score:source', ['0.03', '-1', '0.42'])
+      ..layer(correctedLinkLayer('source'), ['2', '', '']);
+    final pack = Pack.open(b.build());
+    final corrected = WordScore.read(pack, 0, 'source')!;
+    expect(corrected.translation, .71);
+    expect(corrected.alignment, isNull);
+    expect(corrected.doubtful, isFalse);
+    expect(WordScore.read(pack, 1, 'source'), isNull);
+    expect(WordScore.read(pack, 2, 'other'), isNull);
+    expect(WordScore.read(pack, 2, null), isNull);
+    final automatic = WordScore.read(pack, 2, 'source')!;
+    expect(automatic.translation, isNull);
+    expect(automatic.alignment, .42);
+    expect(automatic.doubtful, isTrue);
+  });
   test('review thresholds apply independently and preserve doubtful flags', () {
     const limits = (mt: .7, al: .2);
     expect(const WordScore(.7, .2, false).needsReview(limits), isFalse);

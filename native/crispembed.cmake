@@ -15,6 +15,7 @@ if(NOT MSVC)
     src/math_ocr.cpp
     src/qwen35_ocr.cpp
     src/qwen2vl_ocr.cpp
+    src/minicpm_ocr.cpp
     src/tesseract_lstm.cpp
     src/image_preprocess.cpp
     PROPERTIES COMPILE_OPTIONS -fvisibility=default
@@ -84,6 +85,15 @@ function(add_folio)
     )
   endif()
   # Tesseract 5 LSTM GGUF (Fraktur frk/GT4HistOCR, Arabic ara, Greek grc, Hebrew heb).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/minicpm_ocr.cpp)
+    list(APPEND functions
+      minicpm_ocr_init minicpm_ocr_free minicpm_ocr_set_prompt
+      minicpm_ocr_recognize_raw minicpm_ocr_confidences minicpm_ocr_last_error
+    )
+  endif()
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/layout_detect.cpp)
+    list(APPEND functions crispembed_layout_init crispembed_layout_free crispembed_layout_detect)
+  endif()
   if(EXISTS ${CMAKE_SOURCE_DIR}/src/tesseract_lstm.cpp)
     list(APPEND functions
       tesseract_lstm_init tesseract_lstm_recognize tesseract_lstm_mean_confidence

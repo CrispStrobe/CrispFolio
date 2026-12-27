@@ -108,6 +108,12 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-commentaries` | Sefaria-Export | 77 works | Public domain; Rashi and Tosafot on Sanhedrin CC BY-SA 4.0 | Rashi, Rashbam, Tosafot, Ran and Mefaresh on the Babylonian Talmud, 4.9 million words, unpointed. [Files and versions](../tool/sefaria_talmud_works.json), see below |
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
+| `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
+| `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
+| `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
+| `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
+| `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
+| `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -310,7 +316,7 @@ regular numbers. The collections `csel` and `patrologia-latina` have most of the
 
 ### Latin church fathers (Latin Wikisource)
 
-The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 20 of Boethius, 16 of
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 21 of Boethius, 16 of
 Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 each of Hilary of Poitiers and Rufinus of
 Aquileia, 6 of Gregory the
 Great and 3 of Leo the Great, only from
@@ -324,15 +330,15 @@ commentary before it in the longer ones. In most of Bede, and in Ambrose's *De I
 Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the paragraphs, and divide those
 of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
 
-Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
+Left out: Bede's *Martyrologium* (two editions mixed), *De
 orthographia* (another source); his *Historia ecclesiastica* is not Migne's text
 there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
 the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
 repeats the 20th.
 
-Of the later five: Boethius' *In Categorias* (its Latin has been through an Italian translator: *nei suoi
-studiis*), his *De consolatione* and *Geometria* and the works not his; Gregory's *Moralia*, *Registrum* and *In I
+Boethius' *In Categorias* is not from the page "(Migne)", [whose Latin is damaged](#mended-pages), but from an older one with
+Migne's columns (`[159A]`); the second number is Aristotle's chapter, which counts through the four books. Of the later five are left out: Boethius' *De consolatione* and *Geometria* and the works not his; Gregory's *Moralia*, *Registrum* and *In I
 Regum* and Hilary's *De Trinitate* (only tables of contents there; Hilary's is in `patrologia-latina`), and
 Gregory's liturgical books; the second book of Gregory's *Dialogi*, which Migne prints in another volume;
 Isidore's *Sententiae* (empty; in the collection of The Latin Library) and *Historia Gothorum* (no source named).
@@ -391,7 +397,10 @@ heavens, on Genesis to Kings, Matthew and John, his hymns, prayers and *De die i
 dubius*; *De elementis philosophiae* has its author, William of Conches. Then Turgot's life of Bede and an anonymous one, Paul the Deacon's letters and poems, and the homilies for the
 church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
 (`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
-Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, from their first version on, and his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
+Bede's *Homiliae* came later, from [mended pages](#mended-pages): 49 genuine ones (`1.5.3`: book, homily, paragraph), and the 109 *subdititiae*, which are not his.
+So did the commentary *De libro Psalmorum* (volume 93, 16 subpages; not by Bede either): `118.5.2` is the second paragraph in the fifth part of Psalm 118. A psalm's parts are
+argument, explanation and commentary; Psalms 94 to 100, 118 and 122 to 150 have no commentary.
+Left out: his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
 chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
@@ -406,7 +415,7 @@ too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
-Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 each of Florus of Lyon and John Scotus Eriugena, 7 of Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
 Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Since 26 December 2026 also 79 works of 33 other writers up to
 the early 11th century: 8 each of Walafrid Strabo and Ratherius of Verona, 6 of Atto of Vercelli, 5 of Flodoard, 4 of Amalarius, 3 each of
@@ -428,14 +437,15 @@ paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by ch
 (1777), Sirmond's Paschasius (1618) and Hincmar (1645) and Baluze's Lupus (1664) are marks. The packs for browsers are in our mirror too, and are made
 again like those of the church fathers after a change of the importer.
 
-Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
-*tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
-disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
-ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Rabanus' *Epistolae* and Hilduin have the same faults (*Giovanna*). Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
+From [mended pages](#mended-pages): Jonas of Orléans *De institutione laicali*, *De institutione regia*, *De cultu imaginum* and the translation of
+St Hubert; Hilduin's *Passio S. Dionysii*; Rabanus' *De ecclesiastica disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Liber poenitentium*, letters and the
+*Vita* of Mary Magdalene ascribed to him; Agobard's *De correctione antiphonarii*; Eriugena's *Expositiones* on the
+*Celestial Hierarchy*, cited by chapter and section of Dionysius (chapters 4 to 6 are not in Migne); the poems of Theodulf, by book, poem and verse; and Candidus *De passione* and Dhuoda, which were here
+with those faults before.
+
+Left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
 *Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
-and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
-*LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
+and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus' *Summarium* is the same text as his
 *Collectiones*. Since 27 December 2026 also 15 smaller works from volumes 99 to 140: Alcuin's *Officia per ferias*, *Liber sacramentorum*, *De incarnatione* and *De cursu et saltu lunae*,
 Adso on the Antichrist, Theodore's penitential, the hymns of Paulinus of Aquileia, both lives of Eigil by Candidus, Eriugena's translation of the *Ambigua* of Maximus, a *Liber de computo* in 155 chapters,
 the martyrology of Auxerre, Abbo on King Edmund, Adalbold on Henry II, and the second text of Atto's *Polypticum*. The commentaries that Migne prints under the name of Haymo of
@@ -443,6 +453,34 @@ Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
 goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
+
+### Mended pages
+
+An automatic translation into Italian has gone over some pages of Wikisource before they were first saved there. It
+turned words into Italian (*resurrezione*, *CAPITOLO*, *Giovanna* for *Joan.*) or into another word that is Latin too
+(*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*.
+
+**No earlier version is better.** Wikimedia's [full history](https://dumps.wikimedia.org/other/mediawiki_content_history/lawikisource/)
+of 1 December 2026 has 181 versions of these pages. In each page the first version with the text already has the faults,
+and so has the older page of all of Bede's homilies, before they were divided. None of the places that we mended was right in a version before.
+We also looked for other copies under any title, by eight phrases from each work. Two were found and helped. Boethius' *In Categorias* stands
+undamaged on a page of 2007, *In categorias Aristotelis commentaria*, from which we now have it. And the *Vita secunda sancti Huberti* contains Jonas'
+translation of St Hubert after another edition. Compared with it, two errors were left in the 1,174 words of our mended text; they are corrected.
+
+Nineteen pages, 595,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
+`"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
+volume (94, 104, 105, 106, 112, 122), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
+pages, or is what a translator makes of it, and where that of the scan is known from them. Doubtful places
+were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 8,784 places
+changed, about 11,000 words, and some 80 lost sentences came back. Each change is listed there beside the text, with the programs, and
+our texts have them too: *Readings* below a passage shows what stood there, and `folio states` the whole page as it was.
+Only 226 changes in headings and titles are in the list alone. Nobody has compared the pages with the
+print word for word: some errors remain, and a note in the texts says so. Two lost sentences are illegible in the scan.
+
+In Theodulf's poems the translator took Latin for English: *eat* had become *mangia*, *famine* had become *carestia*. From the end of the first book on, the page also
+had up to a dozen verses on one line. A program divided these 237 lines into 2,649 verses, by the number of their syllables and by the capitals. On the 1,516 verses
+that the page had kept, it made some six mistakes. In Eriugena the Greek words are those of the page, since the scan cannot be read there, and two short passages (in 10.3 and around the
+beginning of 12) could not be compared.
 
 **What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
 begins with the first words to the next one with the others (Liutprand, Widukind, John the Deacon; Pertz on Einhard). `!heads A|B` makes headings of
@@ -599,10 +637,35 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   tractate, too, and finds the line that each comment quotes ([how, and how often it is right](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
   All 43,928 places exist in the tractates. Left out are commentaries on Rashi and Tosafot (Maharsha's *Chidushei Halachot*, Maharam)
   and on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
-  Rosh, which have chapters, not pages; and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
+  Rosh, which have chapters, not pages (they are in `hebrew-law`); and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
   gives as in the public domain without a reason.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
+
+### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
+
+`python3 tool/sefaria_library_works.py` chooses the files of `mishnah-commentaries`, `hebrew-law`, `hebrew-responsa`, `hebrew-thought`
+and `hebrew-mysticism`, 448 texts with 102 million words, and writes `tool/sefaria_library_works.json`. Then run
+`python3 tool/generate_works.py . mishnah-commentaries hebrew-law hebrew-responsa hebrew-thought hebrew-mysticism`.
+
+The rules, by the years in Sefaria's catalogue and a few that the script adds:
+
+- The licence of the file is public domain, CC0, CC BY or CC BY-SA. It is not after Torat Emet, Oraita, or an edition with notes of
+  our time, such as those of the Maharal.
+- All authors died by 1955. The edition is of 1930 or earlier; where the file names none, the authors died by 1925, or the
+  work was out by 1910, as *Mishnah Berurah* was. Philo, Amiel, Rav Kook's *Orot* and *Kaf HaChayim* are left out by this.
+- A file for each volume makes a text of its own, `hebrew-law.tur-orach-chayim`; one for each tractate or book, a text together,
+  `hebrew-law.rosh` with `Berakhot.1.1.1`, `hebrew-thought.etz-yosef-on-midrash-rabbah`.
+
+A comment on the Mishnah has the place that it explains, `Berakhot.1.1`, so that it can stand beside the pointed Mishnah (`mishnah`).
+*Yachin* and *Boaz* have numbers of their own. The commentaries on the Rif only say the page, so they are texts to read by themselves.
+
+`yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot
+HaRid*, and glosses of the Vilna Gaon, Azulai, Lonzano, David Oppenheim, Moses Sofer, Elijah Guttmacher and Mordechai Yafeh Margaliyot.
+The script writes them to `tool/sefaria_yerushalmi_works.json`. `1.1.1` is the place in `sefaria.yerushalmi.berakhot`; ten of the 31,666
+places are not in the tractates. Sefaria does not know the licence of *Noam Yerushalmi* and Sirilio, so they are left out.
+
+Every Hebrew letter of the files is in the texts or their notes, but for 219 that number things. The import warns of 238 pictures.
 
 ### Pointed Hebrew from Project Ben-Yehuda
 

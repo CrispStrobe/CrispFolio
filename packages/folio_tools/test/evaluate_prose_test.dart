@@ -4,6 +4,30 @@ import 'package:test/test.dart';
 import '../tool/evaluate_prose.dart';
 
 void main() {
+  test('paired windows expose churn even when the totals are unchanged', () {
+    const row = {
+      'windows': 10,
+      'ordinary': 5,
+      'mixed': 2,
+      'ordinaryAdded': 2,
+      'ordinaryRemoved': 2,
+      'mixedAdded': 1,
+      'mixedRemoved': 1,
+    };
+    final summary = proseSummary([row, row]);
+    expect(summary['mixedAdded'], 2);
+    expect(summary['mixedRemoved'], 2);
+    expect(summary['ordinaryAdded'], 4);
+    expect(summary['ordinaryRemoved'], 4);
+    expect(
+      () => proseSummary([
+        row,
+        {'windows': 1, 'ordinary': 0, 'mixed': 0},
+      ]),
+      throwsArgumentError,
+    );
+  });
+
   test('summary weights counts by window and distinguishes zero from missing', () {
     final summary = proseSummary([
       {'windows': 1, 'ordinary': 1, 'mixed': 1},

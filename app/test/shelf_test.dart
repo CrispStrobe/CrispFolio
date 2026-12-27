@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart' show Closeable;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -35,9 +36,47 @@ class SlowStorage extends MemoryStorage {
   }
 }
 
+class _TrackedModels extends FakeModels implements Closeable {
+  int closed = 0;
+
+  @override
+  Future<void> close() async {
+    closed++;
+  }
+}
+
 void main() {
+  test('disposing an unused shelf never opens native models', () {
+    final shelf = Shelf(MemoryStorage(), openModels: (_) => fail('unused model store opened'));
+    shelf.dispose();
+  });
+
   // These are plain tests, but the shelf uses the widgets binding.
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('disposing a shelf closes only a model store it has opened', () {
+    final models = _TrackedModels();
+    var opened = 0;
+    Shelf shelf() => Shelf(
+      MemoryStorage(),
+      openModels: (_) {
+        opened++;
+        return models;
+      },
+    );
+
+    shelf().dispose();
+    expect(opened, 0);
+    expect(models.closed, 0);
+
+    final used = shelf();
+    expect(used.linksFast, isFalse);
+    expect(used.linksFast, isFalse);
+    expect(opened, 1);
+    used.dispose();
+    expect(opened, 1);
+    expect(models.closed, 1);
+  });
 
   test('the shelf keeps texts, places and settings', () async {
     final storage = MemoryStorage();
@@ -72,6 +111,37 @@ void main() {
     expect([shelf.items.length, shelf.downloads.length], [0, 0]);
     await shelf.install(catalogue.first);
     expect(shelf.items, hasLength(1));
+  });
+
+  test('a new version of a text keeps the readings that the reader added', () async {
+    final shelf = Shelf(
+      MemoryStorage(),
+      downloader: (id, onBytes, {cancel}) async =>
+          (bytes: greek().pack.build(), warnings: const <String, int>{}),
+    );
+    addTearDown(shelf.dispose);
+    await shelf.install(catalogue.first);
+    await shelf.changeReadings(
+      await shelf.open('gnt'),
+      (text) => withReadings(text, [
+        const OwnReading(ReadingPlace.of(0, 1), 'εκ', ['P66']),
+      ]),
+    );
+    await shelf.install(catalogue.first);
+    final pack = await shelf.open('gnt');
+    expect(markedStateText(TextStates.of(pack).textOf(pack, 0, 'P66')), startsWith('εκ '));
+
+    // Words are counted, so a text that became another one is left as it is.
+    await shelf.add(
+      importMacula([
+        head,
+        'JHN 1:1!1\tἘν\t \tἐν\t1722\tPREP\tIn',
+      ], info('gnt', 'grc', 'bible')).pack.build(),
+    );
+    await expectLater(
+      shelf.changeReadings(pack, (_) => fail('The places are not the same')),
+      throwsA(isA<UserError>()),
+    );
   });
 
   test('a text that is replaced while the old one is read stays replaced', () async {

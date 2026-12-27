@@ -6,7 +6,14 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
-    show CatalogueEntry, CorpusText, counterpartCues, counterpartEdition, counterpartPassages;
+    show
+        CatalogueEntry,
+        CorpusText,
+        counterpartCues,
+        counterpartEdition,
+        counterpartPassages,
+        stateId,
+        stateOfId;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +39,7 @@ import '../parts/mark_note.dart';
 import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
+import '../parts/token_reveal.dart';
 import '../parts/reader_bar.dart';
 import '../parts/work_texts.dart';
 import '../theme.dart';
@@ -58,6 +66,7 @@ part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
 part 'reader/row.dart';
+part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
 
@@ -71,6 +80,7 @@ Future<void> openReader(
   String? ref,
   String? endRef,
   Query? query,
+  PassageTokenAnchor? word,
 }) async {
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
@@ -78,8 +88,14 @@ Future<void> openReader(
       settings: RouteSettings(
         name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
       ),
-      builder: (_) =>
-          ReaderPage(id: id, compared: compared, ref: ref, endRef: endRef, query: query),
+      builder: (_) => ReaderPage(
+        id: id,
+        compared: compared,
+        ref: ref,
+        endRef: endRef,
+        query: query,
+        word: word,
+      ),
     ),
   );
   // The library shows the place that was reached.
@@ -94,6 +110,7 @@ class ReaderPage extends StatefulWidget {
     this.ref,
     this.endRef,
     this.query,
+    this.word,
   });
 
   final String id;
@@ -101,6 +118,7 @@ class ReaderPage extends StatefulWidget {
   final String? ref;
   final String? endRef;
   final Query? query;
+  final PassageTokenAnchor? word;
 
   @override
   State<ReaderPage> createState() => _ReaderPageState();
@@ -133,6 +151,7 @@ class _ReaderPageState extends State<ReaderPage> {
             ref: widget.ref,
             endRef: widget.endRef,
             query: widget.query,
+            word: widget.word,
           )
         : !ShelfScope.of(context).has(widget.id)
         ? _MissingText(widget.id, ref: widget.ref)
@@ -153,3 +172,6 @@ const _machine = '\x00machine';
 
 /// The entry that offers what can be downloaded.
 const _more = '\x00more';
+
+/// Choice in the menu of texts to compare with: the manuscripts and stages of this one.
+const _states = '\x00states';

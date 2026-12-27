@@ -144,7 +144,19 @@
         "chapters": 116,
         "peters_milestones": 1205,
         "licence": "LicenseRef-Public-Domain (historical text; exclude modern branding and publisher pages)",
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "conversion": {
+          "script": "tool/prepare_peters_ethics.py",
+          "bytes": 657155,
+          "sha256": "ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef",
+          "passages": 1205,
+          "tokens": 91676,
+          "footnotes": 261,
+          "marginalia": 4,
+          "page_markers": 353,
+          "omitted_figures": 1,
+          "status": "locally converted and verified; HF connector denied direct and PR commit; not published or pinned"
+        }
       }
     },
     {

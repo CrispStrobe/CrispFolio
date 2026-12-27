@@ -1,0 +1,20 @@
+name: Publish the reviewed Latin CIC 1917
+on:
+  push:
+    branches: [corpus/cic1917-publish-d029f98a]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Publish two verified files and check pinned readback
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python3 publish_cic.py

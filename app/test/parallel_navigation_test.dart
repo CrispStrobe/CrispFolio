@@ -1,3 +1,4 @@
+import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
 
@@ -25,6 +26,11 @@ void main() {
     expect(shelf.parallelHistory.partners('translation'), ['original']);
     await tapVisible(tester, find.text('Le soleil brille.'));
     expect(find.byTooltip('Menu'), findsOneWidget);
+    final targetText = tester
+        .widgetList<PassageText>(find.byType(PassageText))
+        .firstWhere((w) => w.pack.info.id == 'translation' && w.reveal != null);
+    final token = targetText.reveal!.token;
+    expect(targetText.marked, contains((start: token, end: token + 1)));
     expect(tester.takeException(), isNull);
   });
 }

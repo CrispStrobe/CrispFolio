@@ -581,7 +581,14 @@ class VowelProvenance {
         : 'CrispFolio',
   ]);
 
-  void show(BuildContext context, {required String title, String? details, PackInfo? offered}) {
+  void show(
+    BuildContext context, {
+    required String title,
+    String? details,
+    PackInfo? offered,
+    List<(String, double)> scores = const [],
+  }) {
+    final theme = Theme.of(context).textTheme;
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -592,6 +599,35 @@ class VowelProvenance {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (details != null) Text(details),
+              if (scores.isNotEmpty) ...[
+                Text(tr('Model scores for added marks, grouped by letter'), style: theme.bodySmall),
+                Wrap(
+                  textDirection: TextDirection.rtl,
+                  spacing: 10,
+                  runSpacing: 4,
+                  children: [
+                    for (final (letter, score) in scores)
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            letter,
+                            style: theme.titleLarge?.copyWith(
+                              color: shelf.scoreColors
+                                  ? Color.lerp(
+                                      Theme.of(context).colorScheme.error,
+                                      Theme.of(context).colorScheme.primary,
+                                      score,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                          Text(score.toStringAsFixed(3), style: theme.labelSmall),
+                        ],
+                      ),
+                  ],
+                ),
+              ],
               if (recorded.isNotEmpty) SelectableText(recorded),
               for (final m in usedModels) ...[
                 Credit('${trMessage(m.title)} · ${m.id} · ${m.licence} · ${m.credit}'),

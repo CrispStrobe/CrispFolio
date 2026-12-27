@@ -97,20 +97,24 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
-- **GRC-OCR-4**. For each batch, after the owner's yes: upload, catalogue, notes and SOURCES.md, deploy. The scan of 15 cannot be read.
-- **GRC-OCR-5**. The words of the Greek and Latin columns are linked ([how](DESIGN.md#collections)). Next: learn the words again when
-  more volumes are read (`word_pairs.dart`), and try whether lemmas instead of the first six letters link more than a third
-  of them. Compare with the figures there.
-  With lemmas, a tap on a Greek word could also show how Migne's translators mostly render it (`λόγος`: verbum, sermo, ratio).
-- **GRC-OCR-6**. Make the Latin packs of the Patrologia Graeca again: like the Greek ones before, they mix the first lines of books that begin
-  below a page of contents. Best with the next change to them, for they are several hundred MB.
+- **GRC-OCR-4**. Find a legible scan of volume 15. After approval of each batch,
+  upload the files, update the catalogue and source notes, and deploy.
+- **GRC-OCR-5**. Retrain the [Greek and Latin word links](DESIGN.md#collections)
+  with `word_pairs.dart` as volumes arrive. Compare lemma matching with the
+  six-letter baseline and measure whether coverage exceeds one third.
+  On word selection, show Migne’s most frequent equivalents, such as
+  *verbum*, *sermo* and *ratio* for λόγος.
+- **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
+  with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
+  against the scans in both languages.
 
 ### Next verification
 
-- **DID-05A–C**. Review the [nine lost Latin ties](HEXAMETER.md#competing-readings-and-quotation-checks)
-  for independent quantity evidence. Test real quotations with source
-  boundaries before considering any passage filter in the reader.
-  Keep both experimental rankings off by default.
+- **DID-05A–C**. Run the [guard benchmark](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  on a tablet and check dictionary memory before enabling learned votes.
+  Seek independently marked pauses outside Vergil. Review the seven
+  frequency losses and test real quotation boundaries. Keep frequency
+  ranking opt-in while its errors remain unresolved.
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
@@ -141,8 +145,12 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **FD-32** Compare sentence-level context with the third Hebrew model on
   held-out works. Measure errors in choosing between known vocalizations.
-- **Sefaria** Review the *Halachot* of the Rosh and commentaries on the Rif
-  as standalone texts. Check the rights for Rashba and test linking quotes
+- **Sefaria** Preserve the Lemberg edition’s numbered `data-commentator`
+  markers and use them to link Shulchan Arukh passages to the corresponding
+  chapters and comments in `hebrew-law`. Verify links for *Mishnah Berurah*,
+  *Magen Avraham*, Shakh and Taz.
+- Review later Babylonian Talmud commentaries by Penei Yehoshua, Akiva Eiger
+  and Chatam Sofer. Check Rashba’s edition rights and test matching quotes
   introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
   the vocalized and biblical commentary collections.
 - **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
@@ -158,26 +166,31 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Translations of the Church Fathers
 
-- **More English translations.** [Schaff's volumes](SOURCES.md#church-fathers-in-english) and [127 older ones](SOURCES.md#early-christian-and-jewish-writings-in-english)
-  and [118 ancient and medieval works from Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource) are in, and [226 in French](SOURCES.md#ancient-and-medieval-works-in-french-wikisource). Next from Wikisource: Arrian's *Periplus* and *Indica*, Theophrastus
-  *On the Senses*, Procopius from 2027 on, and texts proofread against the page that could replace ours that only a program has read, such as Terry's *Sibylline Oracles*. Booth's Diodorus
-  is there only in part. Statius and Averroes wait until we know when their translators died.
-- **German.** The *Bibliothek der Kirchenväter* in Fribourg has over a thousand works, under the numbers of the *Clavis*. We read its text pages as slowly as its
-  `robots.txt` asks, ten seconds a page, and make TEI of them. Only translations whose translators died before 1956 ([terms](SOURCES.md#worth-adding)). Afterwards the German Wikisource.
-  Greek originals beside translations of church histories and councils are also ECC-02.
+- **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
+  for Arrian's *Periplus* and *Indica*, Theophrastus' *On the Senses* and,
+  from 2027, Procopius. Look for proofread replacements for raw OCR such as
+  Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
+  establish the translators' death dates for Statius and Averroes.
+- **German.** Convert eligible Fribourg *Bibliothek der Kirchenväter*
+  translations to TEI. Check [terms](SOURCES.md#worth-adding) and translator
+  dates individually, keep Clavis numbers and leave ten seconds between page
+  requests. Pair church histories and councils with their Greek texts (ECC-02).
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
-- **Lines beside groups of lines.** The Greek plays are divided by single lines, the translations of Swanwick, Plumptre and Way by tens. Line 37 belongs
-  to the passage 30, but `alongside` finds only equal numbers, so the texts are matched by sentences. The numbers would be surer, for Homer and Seneca too.
+- **Lines beside groups of lines.** Teach `alongside` to match single lines to
+  numbered ranges in translations. Test line 37 against the group starting
+  at 30 in Greek plays, then check Homer and Seneca. Preserve sentence
+  matching where the ranges are ambiguous.
+
+### States of a text
+
+1. Reconstruct witness relationships and show the supporting readings.
+2. Import complete collation tables from spreadsheets and CollateX.
+3. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
+   witnesses that agree with the base text in OCP files.
 
 ### Latin sources
 
-- Find reliable transcriptions or check the scans for [works affected by automatic
-  translation](SOURCES.md#carolingian-writers-latin-wikisource), including Bede's
-  homilies, Jonas of Orléans, six works by Rabanus, Theodulf's poems and
-  Eriugena on the *Celestial Hierarchy*.
-- Retrieve and verify the missing commentary subpages of Bede's
-  *De libro Psalmorum* (volume 93).
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.
 

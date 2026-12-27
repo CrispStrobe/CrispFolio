@@ -571,6 +571,7 @@ Future<Json> _manuscripts(Library _, Json a) async {
   }
   final body = await _fetchMuenster(address);
   final most = a['witnesses'] as int;
+  final whole = a['whole'] == 'yes' ? manuscriptVerse(ref, body) : null;
   return {
     'source': manuscriptCredit,
     'ref': ref,
@@ -591,6 +592,10 @@ Future<Json> _manuscripts(Library _, Json a) async {
           ],
         },
     ],
+    if (whole != null) ...{
+      'edition': whole.passageText(0).trim(),
+      'versions': versionsJson(TextStates.of(whole), TextStates.of(whole).versionsOf(whole, 0)),
+    },
   };
 }
 
@@ -741,6 +746,84 @@ Iterable<String> readingSigla(String? support) => (support ?? '')
     .map((s) => s.replaceFirst(_displacement, ''));
 
 final _siglaSplit = RegExp(r'[+,;\s]+'), _displacement = RegExp(r'[«»]\d+$');
+
+/// Texts of a passage, each with the signs of those that have it.
+List<Json> versionsJson(TextStates all, List<TextVersion> versions) => [
+  for (final v in versions)
+    {
+      'text': markedStateText(v.runs),
+      'states': [for (final id in v.states) all.states[id]!.sign],
+    },
+];
+
+/// The states of a text, or the text of one of them, or all texts of a passage.
+Future<Json> _states(Library library, Json a) async {
+  final pack = await openOnce(library, a['text'] as String);
+  final all = TextStates.of(pack);
+  if (all.states.isEmpty) {
+    throw UserError('This edition tells of no other state of its text: ${pack.info.id}');
+  }
+  final wanted = (a['state'] as String?)?.trim(), ref = a['ref'] as String?;
+  if (wanted == null && ref != null) {
+    final found = _find(pack, ref), limit = a['limit'] as int;
+    return {
+      'source': _source(pack.info),
+      'passages': [
+        for (final p in found.take(limit))
+          {
+            'ref': pack.refs[p],
+            'edition': pack.passageText(p).trim(),
+            'versions': versionsJson(all, all.versionsOf(pack, p)),
+          },
+      ],
+      if (found.length > limit) 'more_passages': found.length - limit,
+    };
+  }
+  if (wanted == null || ref == null) {
+    final mentions = all.mentions;
+    return {
+      'source': _source(pack.info),
+      'states': [
+        for (final MapEntry(key: id, value: places) in mentions.entries)
+          if (all.states[id]! case final s
+              when wanted == null || s.id == wanted || s.sign == wanted)
+            {
+              'id': id,
+              'sign': s.sign,
+              'kind': s.kind.name,
+              'places': places,
+              'base': ?s.base,
+              'name': ?s.name,
+            },
+      ],
+    };
+  }
+  final state = all.states[wanted] ?? all.states.values.where((s) => s.sign == wanted).firstOrNull;
+  if (state == null) throw UserError('No state "$wanted" in ${pack.info.id}');
+  final found = _find(pack, ref), limit = a['limit'] as int;
+  return {
+    'source': _source(pack.info),
+    'state': state.toJson(),
+    'passages': [
+      for (final p in found.take(limit))
+        if (all.textOf(pack, p, state.id) case final runs)
+          {
+            'ref': pack.refs[p],
+            'text': stateText(runs),
+            'marked': markedStateText(runs),
+            'differences': [
+              for (final r in runs)
+                if (r.place case final place?)
+                  if (place.readings.where((o) => o.shown).firstOrNull?.text ?? place.wordsOf(pack)
+                      case final edition
+                      when r.basis != StateBasis.unrecorded && r.text.trim() != edition)
+                    {'here': r.text.trim(), 'edition': edition, 'basis': r.basis.name},
+            ],
+          },
+    ],
+    if (found.length > limit) 'more_passages': found.length - limit,
+  };
+}
 
 /// Concordance of explicitly attested readings. An edition's absence from
 /// the support list never implies a positive reading or a manuscript vote.

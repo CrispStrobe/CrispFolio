@@ -4,7 +4,6 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show lector2bV1Prompt, lector4bV2Prompt;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -41,7 +40,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) =>
 
 ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
 
-class _FolderModels implements ModelStore {
+class _FolderModels implements ModelStore, Closeable {
   _FolderModels(this._folder);
 
   final String _folder;
@@ -83,9 +82,40 @@ class _FolderModels implements ModelStore {
   bool get linksFast => matchingLibrary != null;
 
   @override
-  bool get supportsLocalOcr {
-    final lib = nativeLibrary('crispembed');
-    return lib != null && NativeHtrEngine.isIn(lib);
+  late final bool supportsLocalOcr = switch (nativeLibrary('crispembed')) {
+    final lib? => NativeHtrEngine.isIn(lib),
+    null => false,
+  };
+
+  // Serialize configuration changes too. Otherwise one job can close the
+  // worker while another is still loading a model or transcribing a page.
+  Future<void> _pending = Future.value();
+  NativeHtrEngine? _ocr;
+  Record? _ocrKey;
+  Record? _detectedFile;
+  HtrRecognizerKind? _detectedKind;
+
+  Future<T> _serialized<T>(Future<T> Function() work) {
+    final result = _pending.then((_) => work());
+    _pending = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  Future<void> _release() async {
+    final engine = _ocr;
+    _ocr = null;
+    _ocrKey = null;
+    await engine?.close();
+  }
+
+  @override
+  Future<void> close() => _serialized(_release);
+
+  static Record? _stamp(String path) {
+    if (path.isEmpty) return null;
+    final stat = FileStat.statSync(path);
+    if (stat.type != FileSystemEntityType.file) throw UserError('Missing OCR model at $path');
+    return (path, stat.size, stat.modified, stat.changed);
   }
 
   @override
@@ -93,54 +123,60 @@ class _FolderModels implements ModelStore {
     Uint8List imageBytes, {
     required String recognizerPath,
     String segmenterPath = '',
+    String layoutPath = '',
     HtrRecognizerKind kind = HtrRecognizerKind.auto,
     List<HtrLine>? lines,
-  }) async {
+  }) => _serialized(() async {
     final lib = nativeLibrary('crispembed');
-    if (lib == null) {
-      throw UserError('Native CrispEmbed library is not installed on this device.');
-    }
-    if (recognizerPath.trim().isEmpty) {
+    if (lib == null) throw UserError('Native CrispEmbed library is not installed on this device.');
+    final rec = recognizerPath.trim();
+    if (rec.isEmpty) {
       throw UserError('Configure a CrispEmbed recognizer GGUF model path in Settings first.');
     }
-    final resolvedKind = NativeHtrEngine.resolveKind(kind, recognizerPath.trim());
-    final prompt = switch (resolvedKind) {
-      HtrRecognizerKind.lighton4b => lector4bV2Prompt,
-      HtrRecognizerKind.lector2b => lector2bV1Prompt,
-      _ => '',
-    };
-    final threads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);
-    final engine = NativeHtrEngine(
-      lib,
-      segmenterModel: segmenterPath.trim(),
-      recognizerModel: recognizerPath.trim(),
-      recognizerKind: resolvedKind,
-      recognizerPrompt: prompt,
-      threads: threads,
-    );
-    try {
-      if (lines != null && lines.isNotEmpty) {
-        final recognized = await engine.recognizeLines(imageBytes, lines);
-        return HtrPageResult(
-          width: 0,
-          height: 0,
-          regions: const [],
-          lines: recognized,
-          recognizer: engine.recognizerName,
-        );
-      }
-      if (segmenterPath.trim().isEmpty && !resolvedKind.isFullPageVlm) {
-        throw UserError(
-          'Full-page on-device OCR needs a Kraken BLLA segmenter GGUF path in Settings, '
-          'a folio scan with pre-segmented line boxes, or a full-page VLM (Lector-4B-v2, '
-          'Lector-2B-v1, LightOnOCR-3-4B, or Qari-OCR).',
-        );
-      }
-      return await engine.transcribeImage(imageBytes);
-    } finally {
-      await engine.close();
+    final crops = lines != null && lines.isNotEmpty;
+    final recStamp = _stamp(rec);
+    if (kind == HtrRecognizerKind.auto && _detectedFile != recStamp) {
+      _detectedKind = NativeHtrEngine.resolveKind(kind, rec);
+      _detectedFile = recStamp;
     }
-  }
+    final resolved = kind == HtrRecognizerKind.auto ? _detectedKind! : kind;
+    final segmenter = crops || resolved.isFullPageVlm ? '' : segmenterPath.trim();
+    final layout = crops || !resolved.isFullPageVlm ? '' : layoutPath.trim();
+    if (!crops && segmenter.isEmpty && !resolved.isFullPageVlm) {
+      throw UserError(
+        'Configure a Kraken BLLA segmenter, supply line boxes or use a full-page OCR model.',
+      );
+    }
+    final key = (lib, recStamp, resolved, _stamp(segmenter), _stamp(layout));
+    if (_ocrKey != key) {
+      await _release();
+      // Leave the prompt unset. Native Lector profiles require their trained
+      // image-first template and explicitly reject application overrides.
+      _ocr = NativeHtrEngine(
+        lib,
+        segmenterModel: segmenter,
+        layoutModel: layout,
+        recognizerModel: rec,
+        recognizerKind: resolved,
+        threads: (Platform.numberOfProcessors ~/ 2).clamp(1, 8),
+      );
+      _ocrKey = key;
+    }
+    final engine = _ocr!;
+    try {
+      if (!crops) return await engine.transcribeImage(imageBytes);
+      return HtrPageResult(
+        width: 0,
+        height: 0,
+        regions: const [],
+        lines: await engine.recognizeLines(imageBytes, lines),
+        recognizer: engine.recognizerName,
+      );
+    } catch (_) {
+      await _release();
+      rethrow;
+    }
+  });
 
   /// Each worker of the engine in Dart holds the model in memory once.
   @override

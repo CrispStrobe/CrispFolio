@@ -60,7 +60,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Check existing mirror paths before publishing the remaining 23 [Reichenau pairs](tool/medieval_followup_acquisition.json). Recheck the 12 unpaired records for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
+| MED-24 | Recheck the 12 unpaired [Reichenau records](tool/medieval_followup_acquisition.json) for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
 | MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
@@ -72,9 +72,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
-- **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
-  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Paragraph correspondence and citation and authority navigation remain MED-34 follow-up.
-  - **MED-35 (done)**: verified four recovered BLB pairs and all 19 remaining eligible pairs. The reader now pins 237 of 249 candidate records as raw OCR, with separate ALTO archive references. The other 12 catalogue records lack paired downloads.
+- **MED-34** Check paragraph correspondence, source identifications and disputed attributions in the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working drafts against Quaracchi and SCTA. Preserve apparatus and edition differences. Verify the auxiliary index against the pinned archive before publication. Keep the structured corpus in Tier B and investigate separate permission for a store edition.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
 
@@ -108,28 +106,30 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| ARI-02 | Review the 18 candidate translations and corrected text rows. | Deduplicate against existing editions and verify licence, source and digest. |
-| ARI-03 | Evaluate projected Bekker positions on an independent sample. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Match chapter boundaries and synchronize scrolling between translations. | Test unequal paragraph counts and missing passages. |
+| ARI-02 | Finish the source review and publish Peters 1893 when write access is available. Verify the remote digest before pinning. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
+| ARI-04 | Reconcile Isagoge coordinates and improve scrolling and alignment within columns. | Reopen pinned packs and test unequal paragraph counts, missing passages and approximate projection labels. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Export edition-aware citations and review corrections. | Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-07 | Validate text and JSON exports in the reader and add a review step for corrections. | Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
-- [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Trent, Vatican I and Leo XIII in English, German–English confessional texts and work-level links to the Fathers. Remaining work includes French transcriptions, independent checks of the corrected OCR and Latin counterparts.
+- [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Acquire French transcriptions, independently check the corrected OCR and link each translation to its Latin counterpart.
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
-- [ECC-03 — Canon law](docs/CHURCH_SOURCES.md#canon-law-witnesses) · All 2,414 Latin canons of 1917 and 1,971 Liber extra chapter links. Remaining work includes translation rights and print collation.
+- [ECC-03 — Canon law](docs/CHURCH_SOURCES.md#canon-law-witnesses) · Review translation rights and collate the 1917 canons and Liber extra chapter links against print.
 - ECC-03 follow-up — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
-- **ECC-04 verified** · Offline replay checked citations and concordance hits in 29 packs. The store build includes 24 and excludes the three LiLa texts and two Wikisource transcriptions. Both web builds passed in [CI](https://github.com/CrispStrobe/CrispFolio/actions/runs/52127532492).
-
-#### Church sources and next checks
-
-- **ECC-05 delivered** in [#111](https://github.com/CrispStrobe/CrispFolio/pull/111). Ten new Tier A packs include Trent, Vatican I, Leo XIII and confessional texts. The Augsburg Confession and Heidelberg Catechism have 157 German–English pairs. Keep independent references where editions divide the text differently.
-- **ECC-03 publication verified.** [The Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917) has 2,414 canons in five books. Its 2007 transcription has no apparatus. [#118](https://github.com/CrispStrobe/CrispFolio/pull/118) merged the reader and 1,971 chapter links to Robinson’s *Liber extra*.
-- **ECC-06 delivered** · [The canon-by-canon index](docs/cic1917/README.md) links 1,839 Latin quotations in Bachofen and 1,188 English summary sections in Woywod. Keep uncertain OCR outside both tiers. Review the unlinked headings and multi-canon sections against print.
-- **ECC-07 in progress** · The same index maps all 2,414 Latin–French headings, including the displaced 867–869. The French edition remains external. The [Trent catalogue](docs/CHURCH_SOURCES.md#trent-in-latin-english-and-french) links the decree on saints, relics and images across the Latin sessions, Waterworth’s English and Chanut’s French excerpt. The two Tier B additions cover 496 Latin passages and nine French paragraphs. Next check Chanut’s untranscribed pages and the omitted Latin closing documents against print. Review German and English translations by edition.
+- **ECC-06** · Review unlinked headings and multi-canon sections in the
+  [commentary index](docs/cic1917/README.md) against print. Compare
+  [Bachofen](https://archive.org/details/1917CodeOfCanonLawCommentary) with
+  [Toronto](https://archive.org/details/newcanonlaw00woywuoft) and
+  [California](https://archive.org/details/newcanonlawcomme00woywiala)
+  copies of Woywod. Keep uncertain OCR out of both tiers.
+- **ECC-07** · Check Chanut’s untranscribed pages and omitted Latin closing
+  documents against print. Preserve session and decree divisions.
+  Review German and English translation rights by edition. Keep German
+  interface labels distinct from translated canon text.
 
 ## Translation evidence, reusable alignments and Arabic editions
 
@@ -140,31 +140,21 @@ edition identities and review records. Keep OCR acquisition separate.
 
 ### Implementation order and acceptance checks
 
-1. **EVD-01 · Word evidence.** Keep MT decoder evidence separate from AL
-   link strength. Add continuous colour scales, adjustable thresholds,
-   accessible text labels and navigation to uncertain passages. Highlight
-   corresponding words on both sides, including multiword links. Preserve
-   hover, long press, compact uppercase labels and independent switches.
-   Distinguish missing scores, doubtful links and reviewed corrections.
-   Provide alternative translations with their own model scores where
-   decoding permits. Identify candidate omissions, additions and untranslated
-   spans for review. Never infer an omission from a missing link alone.
-2. **EVD-02 · Reuse.** Persist paragraph, sentence and word alignments,
-   including many-to-many spans, unaligned spans and direction. Key them by
-   both content hashes, segmentation, engine, model revision and settings.
-   Reopen offline without inference. Keep human link and translation edits
-   in a separate layer across rebuilds. Flag stale anchors after source
-   changes. Test restart, invalidation, deterministic export/import, conflicts,
-   malformed input and preservation of corrections. Publish reviewed pairs
-   on HF only with redistributable rights on both sides and the annotations.
-3. **EVD-03 · Edition metadata.** Keep measured zero separate from unknown.
-   Extend the marked-word filter with letter coverage, complete pointing
-   under an explicit orthographic rule, and case-ending coverage on eligible
-   tokens. Report denominators and exclusions. Do not equate any final mark
-   with a grammatical case ending. Distinguish original, supplied editorial,
-   automatic and reviewed marks. Record transcription method, OCR status,
-   editorial evidence, century, genre, author and licence tier. Combine
-   filters. Rebuild the index from hash-verified reading text.
+1. **EVD-01 · Word evidence.** Test multiword highlighting in both directions
+   with screen readers, large type and mixed scripts. Check the alternative
+   translation against its own decoder score. Flag candidate omissions,
+   additions and untranslated spans for review only with independent evidence.
+2. **EVD-02 · Reuse.** Extend alignment exchange to many-to-many and
+   unaligned spans at paragraph, sentence and word level. Preserve the
+   direction, model revision, segmentation, settings and reader corrections.
+   Test round trips, conflicts and stale anchors after editing or reinstalling
+   either edition. Publish reviewed pairs only when redistribution rights
+   cover both texts and the annotations.
+3. **EVD-03 · Edition metadata.** Measure grammatical case endings on eligible
+   tokens and report denominators and exclusions separately from the visible
+   final-mark count. Distinguish editorial, generated and reviewed marks.
+   Combine century, genre, author and transcription method with the coverage,
+   OCR and licence filters. Verify each new index against its reader packs.
 4. **EVD-04 · Acquisition.** Prioritize edited 10th–19th-century prose with
    independent Latin, English, German or French parallels. Include unpointed
    editions. Check for duplicate editions and record gaps and source quality.
@@ -181,8 +171,9 @@ edition identities and review records. Keep OCR acquisition separate.
      Preserve sources, attribution and notices. Verify immutable HF readback
      by SHA-256, audit, tier snapshot and real reader import before pinning.
 5. **EVD-05 · Vocalization review.** Reuse the Arabic review tools. Keep
-   original code points immutable. Add optional generated readings, per-mark
-   uncertainty, scored alternatives and corrections. Export reviewed layers
+   original code points immutable. Distinguish individual signs within a
+   scored letter cluster where the model supports it. Compare alternatives
+   and preserve corrections. Export reviewed layers
    for training only where rights and contributor consent allow it.
 6. **EVD-06 · Comparison.** Synchronize independently switchable, searchable
    original, vocalized, DIN 31635, historical Latin, published modern and

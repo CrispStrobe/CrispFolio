@@ -1,22 +1,24 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show unloopLectorOutput, entryOf;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart' show HtrLine, HtrPoint, HtrRecognizerKind;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
-
 import 'package:url_launcher/url_launcher.dart' show launchUrl, LaunchMode;
 
-import '../data/scan_proof.dart';
 import '../data/notices.dart';
+import '../data/scan_proof.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/folio_scan.dart';
+import '../parts/ocr_exports.dart';
 import '../parts/offers.dart' show getEntry;
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -380,7 +382,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   OcrBackendChoice? _resolveOcrBackend(Shelf shelf) {
-    final canLocal = shelf.supportsLocalOcr && shelf.htrRecognizerPath.trim().isNotEmpty;
+    final canLocal =
+        shelf.supportsLocalOcr && (kIsWeb || shelf.htrRecognizerPath.trim().isNotEmpty);
     final canLlm = shelf.service?.supportsLlmOcr ?? false;
     final canByok = shelf.service != null && shelf.service!.kind.listens;
     final canServer = shelf.ocrEndpoint.trim().isNotEmpty;
@@ -436,8 +439,18 @@ class _ProofreadPageState extends State<ProofreadPage> {
       };
       switch (chosen) {
         case OcrBackendChoice.crispEmbed:
-          run['model'] = shelf.htrKind.name;
-          final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
+          final currentLine = _pack
+              .annotationsOf(_passage)
+              .where((a) => a.type == 'line')
+              .firstOrNull;
+          final fraktur = kIsWeb && (currentLine?.data['model']?.endsWith('/deu_latf') ?? false);
+          final result = await shelf.ocrImage(
+            bytes,
+            language: fraktur ? 'deu_latf' : _pack.info.language,
+            lines: _activeHtrLines(),
+          );
+          run['model'] = result.recognizer;
+          run['geometry'] = jsonEncode(result.toJson());
           final rawText = [for (final l in result.lines) l.text.trim()]
               .where((t) => t.isNotEmpty)
               .join('\n')
@@ -490,8 +503,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!current()) return;
       if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
-      } else if (_selected != null && !_proof!.wholePage) {
-        // Paired editions have page images but no coordinates for the current line.
+      } else if (_selected != null &&
+          !_proof!.wholePage &&
+          !(kIsWeb && chosen == OcrBackendChoice.crispEmbed && _activeHtrLines() != null)) {
+        // For an unlocated reading the engine may have transcribed the entire page.
         // Never replace a single passage with the output of a full-page pass.
         if (!mounted) return;
         await showDialog<void>(
@@ -664,6 +679,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   Set<String> _collectVocabulary() {
     final counts = <String, int>{};
     final trusted = <String>{};
+    final lemma = _pack.layer('lemma');
     final textLayer = _pack.layer('text');
     if (textLayer == null) return const {};
     for (var p = 0; p < _pack.passageCount; p++) {
@@ -674,7 +690,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
         final w = textLayer.value(t).trim();
         if (w.length < 3 || w.contains('ſ')) continue;
         counts[w] = (counts[w] ?? 0) + 1;
-        if (isProof) trusted.add(w);
+        if (isProof || (lemma?.value(t).trim().isNotEmpty ?? false)) trusted.add(w);
       }
     }
     return {
@@ -756,7 +772,28 @@ class _ProofreadPageState extends State<ProofreadPage> {
         ? proofreadDiff(rawOcr, _editor.text.trim())
         : const <DiffSegment>[];
 
-    final scanPane = proof != null && selected != null
+    final evidence = _pack
+        .annotationsOf(_passage)
+        .where((a) => a.type == 'line' && a.data.containsKey('model'))
+        .firstOrNull
+        ?.data;
+    final scanPane =
+        proof?.localId != null && selected != null && evidence != null && _folios.isNotEmpty
+        ? _StoredPage(
+            key: ValueKey((proof!.localId, selected.page)),
+            proof: proof,
+            label: selected.page,
+            viewer: (bytes) => FolioScanView(
+              pack: _pack,
+              pages: _folios,
+              currentPassage: _passage,
+              selectedPassage: _passage,
+              localImages: {selected.page: bytes, ..._localImages},
+              onAttachImage: _attachFolioImage,
+              onSelectPassage: (p) => unawaited(_selectPassage(p)),
+            ),
+          )
+        : proof != null && selected != null
         ? _ProofScan(
             proof: proof,
             spans: proof.at(_plain, _passage),
@@ -968,7 +1005,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
               _menu(Icons.arrow_drop_down, tr('What reads the scan'), [
                 for (final (backend, name) in [
                   (OcrBackendChoice.auto, tr('OCR: On device only')),
-                  if (shelf.supportsLocalOcr) (OcrBackendChoice.crispEmbed, tr('OCR: CrispEmbed')),
+                  if (shelf.supportsLocalOcr)
+                    (
+                      OcrBackendChoice.crispEmbed,
+                      kIsWeb ? 'Tesseract.js (Wasm)' : tr('OCR: CrispEmbed'),
+                    ),
                   (OcrBackendChoice.llm, tr('OCR: Qwen + DeepSeek')),
                   (OcrBackendChoice.byokVision, tr('OCR: BYOK Vision')),
                   (OcrBackendChoice.server, tr('OCR: Server')),
@@ -1028,6 +1069,59 @@ class _ProofreadPageState extends State<ProofreadPage> {
         ),
         const SizedBox(height: 8),
 
+        if (evidence != null && evidence.containsKey('original')) ...[
+          OcrExports(pack: _pack),
+          ExpansionTile(
+            title: Text(
+              [
+                evidence['model'],
+                if (double.tryParse(evidence['conf'] ?? '') case final conf? when conf.isFinite)
+                  '${(conf * 100).round()} %',
+                evidence['reason'],
+              ].nonNulls.join(' · '),
+            ),
+            initiallyExpanded: evidence.containsKey('reason'),
+            key: ValueKey((_pack.info.id, _passage)),
+            children: [
+              SelectableText(evidence['original']!),
+              if (evidence['comparison'] case final model?
+                  when evidence.containsKey('alternative')) ...[
+                Text(model),
+                SelectableText(evidence['alternative']!),
+                if (evidence['alternative']!.trim().isNotEmpty &&
+                    evidence['alternative'] != _editor.text)
+                  TextButton(
+                    onPressed: _dirty || _saving || _runningOcr
+                        ? null
+                        : () => setState(() {
+                            _editor.text = evidence['alternative']!;
+                            _status = ProofreadStatus.unproofread;
+                            _pendingRuns.add({
+                              'model': model,
+                              'text': _editor.text,
+                              'backend': 'comparison',
+                              'utc': DateTime.now().toUtc().toIso8601String(),
+                            });
+                            _dirty = true;
+                          }),
+                    child: Text(tr('Use as draft')),
+                  ),
+              ],
+              if (_pack.info.language == 'ar' && evidence.containsKey('reason'))
+                for (final word
+                    in _ocrWordRe.allMatches(_editor.text).map((m) => m[0]!).toSet().take(12))
+                  if (analyzeArabicWord(word) case final m?)
+                    SelectableText(
+                      [
+                        word,
+                        m.segmentation,
+                        if (m.root.length >= 3) '≈ ${m.root}',
+                        ?m.pos,
+                      ].join(' · '),
+                    ),
+            ],
+          ),
+        ],
         if (selected != null && proof != null) ...[
           if (!proof.wholePage && (proof.localId == null || shelf.has(_other)))
             Align(
