@@ -318,6 +318,10 @@ const germanMessages = {
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
   'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions': 'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventura: Arbeitsfassung von Wroot, lateinisch und englisch',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Lateinische Lesetexte nach der Ausgabe von Quaracchi und Wilson Pruitts englische Rohübersetzung; mit den Abschnittsnummern der Quelle und dem Apparat',
+  'Invalid embedding batch': 'Das Modell erhielt unbrauchbare Eingaben',
   'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',

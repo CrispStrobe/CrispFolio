@@ -316,6 +316,10 @@ const frenchMessages = {
   'Bonaventure in four languages': 'Bonaventure en quatre langues',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventure : version de travail de Wroot, latin et anglais',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de l’édition de Quaracchi et traduction anglaise provisoire de Wilson Pruitt ; numéros des sections de la source et apparat',
+  'Invalid embedding batch': 'Le modèle a reçu des données inutilisables',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
