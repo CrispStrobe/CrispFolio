@@ -2,8 +2,22 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-27
+
+- **FD-30, FD-32: one better model for all older Hebrew.** `marks-rabbinic-hebrew` is now its third version. On six works that
+  it has not learnt from, 80.5 instead of 79.3 % of the words come out right, and 82.5 instead of 82.1 % with the rules. On five
+  books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
+  no more. Whoever has that keeps it; whoever has the second version keeps it until `folio get marks-rabbinic-hebrew`
+  replaces it. [Measurements](DESIGN.md#points-and-accents).
+
 ## 2026-12-26
 
+- **Rashi, the Tosafists and Rashbam beside the Talmud, and the Mishneh Torah.** Two collections from Sefaria:
+  `talmud-commentaries` has 77 texts with 4.9 million words, `mishneh-torah` fifteen with 770,000 ([which files](SOURCES.md)).
+  What a commentary says on a line has the number of the line. So the app shows it under the line, puts it beside
+  the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
+  `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
+  [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
 - **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
   Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
   word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.

@@ -38,10 +38,10 @@ void main() {
     final model = markModelsFor('he').first;
     await pump(tester, shelf);
     expect(find.text(_add), findsOneWidget);
-    // A further text; the rules and the model.
-    for (final (right, times) in [(76, 1), (80, 2)]) {
+    // A further text, the rules and the model.
+    for (final right in [76, 80, 81]) {
       final gain = 'In a test, $right of 100 words were right with it, 69 without';
-      expect(find.text(gain), findsNWidgets(times));
+      expect(find.text(gain), findsOneWidget);
     }
     // Nothing of this is here yet.
     expect(find.byIcon(Icons.check), findsNothing);

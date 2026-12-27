@@ -36,12 +36,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final Json _counted = {'numbering': _pack.info.numbering ?? 'original'};
 
   late final Future<List<Json>> _notes = () async {
-    if (!_bible || verseCode(_ref) == null) return const <Json>[];
-    if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
+    if (_bible && verseCode(_ref) == null) return const <Json>[];
+    final info = _pack.info;
+    if (!_shelf.packs.any((p) => _bible ? p.references == 'commentary' : explains(p, info))) {
+      return const <Json>[];
+    }
     final only = widget.detail.commentaryIds;
     return ((await runCommand(_shelf, 'notes', {
               'ref': _rangeRef,
-              ..._counted,
+              if (_bible) ..._counted else 'text': info.id,
               if (only != null && only.isNotEmpty) 'sources': only.join(','),
             }))['notes']
             as List)
@@ -233,7 +236,10 @@ class _PassageDetailsState extends State<_PassageDetails> {
                     child: Text(
                       [
                         if (n['title'] case final String t when t.isNotEmpty) t,
-                        shownRef((n['ref'] as String).split('~').first, 'commentary'),
+                        shownRef(
+                          (n['ref'] as String).split('~').first,
+                          _bible ? 'commentary' : _pack.info.references,
+                        ),
                       ].join(' · '),
                       style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
                     ),
