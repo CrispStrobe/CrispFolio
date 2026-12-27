@@ -78,6 +78,45 @@ void main() {
     expect(block.fullLines, ['13*']);
   });
 
+  test('partial long s loss and merged lines remain available for review', () {
+    final page = HistoricalOcrRecord.fromJson(
+      capture(line: 'ſein ${'es ist ' * 90}'),
+      fraktur: true,
+    );
+    expect(page.warnings, hasLength(2));
+    expect((page.toJson()['validation'] as Map<String, Object?>)['warnings'], page.warnings);
+  });
+
+  test('page maps preserve witnesses and verify the actual input bytes', () {
+    final row = {
+      'image': 'n1.png',
+      'printed_page': 14,
+      'leaf': 'n1',
+      'witness': 'Bern',
+      'sha256': 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    };
+    final scan = historicalOcrPageMap({
+      'pages': [row],
+    }).single;
+    expect(scan.witness, 'Bern');
+    expect(scan.checkImage(utf8.encode('abc')), row['sha256']);
+    expect(() => scan.checkImage(utf8.encode('abd')), throwsA(isA<UserError>()));
+    for (final invalid in [
+      [row, row],
+      [
+        {...row, 'image': '../a.jpg'},
+      ],
+      [
+        {...row, 'sha256': 'bad'},
+      ],
+      [
+        {...row, 'image_sha256': '0' * 64},
+      ],
+    ]) {
+      expect(() => historicalOcrPageMap(invalid), throwsA(isA<UserError>()));
+    }
+  });
+
   test('map images to physical leaves and printed pages independently', () {
     final scan = historicalOcrScans(['drey_p100.jpg'], firstLeaf: 109).single;
     expect(scan.printedPage, '100');

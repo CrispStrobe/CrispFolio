@@ -115,6 +115,8 @@ const german = {
   'Scan {0} of {1} · pass {2}': 'Scan {0} von {1} · Durchgang {2}',
   'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
       'Für die zweistufige OCR in den Einstellungen einen OpenAI-kompatiblen Dienst wählen.',
+  'Load page map (JSON)': 'Seitenzuordnung laden (JSON)',
+  'Remove page map': 'Seitenzuordnung entfernen',
   'Choose scans': 'Scans auswählen',
   'Check the page order before sending.': 'Vor dem Senden die Seitenreihenfolge prüfen.',
   'Move scan up': 'Scan nach oben',

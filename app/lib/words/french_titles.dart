@@ -1,6 +1,12 @@
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
+      'Brève introduction à l’étude de la théologie · 1819 · Texte de lecture',
+  'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':
+      'Brève introduction à l’étude de la théologie · 1819 · Transcription diplomatique',
+  'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern':
+      'Tübingen, Heinrich Laupp, 1819 · Harvard et Berne',
   'Lane’s Arabic–English Lexicon': 'Dictionnaire arabe-anglais de Lane',
   'Alpheios TEI edition, articles by headword': 'Édition TEI d’Alpheios, articles par entrée',
   'Lisān al-ʿArab': 'Lisān al-ʿArab',

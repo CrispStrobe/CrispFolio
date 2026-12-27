@@ -49,7 +49,12 @@ Future<HistoricalOcrRecord> _raw(Directory dir, HistoricalOcrScan s, bool fraktu
     'schema_version': 1,
     'id': s.id,
     'draft': draft,
-    'source': {'image_name': s.imageName, 'printed_page': s.printedPage, 'leaf': s.leaf},
+    'source': {
+      'image_name': s.imageName,
+      'printed_page': s.printedPage,
+      'leaf': s.leaf,
+      'witness': ?s.witness,
+    },
     'provenance': {
       'ocr_model': await model(1),
       'review_model': await model(pass),
@@ -141,19 +146,8 @@ Future<int> historicalBatchCli(
         options.option('first-leaf') != null) {
       throw UserError('Give a nonempty manifest instead of first-page or first-leaf');
     }
-    for (final item in mapping) {
-      if (item is! Map<String, dynamic> ||
-          item['image'] is! String ||
-          item['printed_page'] == null) {
-        throw UserError('Missing manifest image or printed_page');
-      }
-      final image = item['image'] as String;
-      final scan = HistoricalOcrScan(
-        id: item['id']?.toString() ?? historicalOcrScans([image]).single.id,
-        printedPage: item['printed_page'].toString(),
-        imageName: image,
-        leaf: item['leaf']?.toString(),
-      );
+    for (final scan in historicalOcrPageMap(mapping)) {
+      final image = scan.imageName;
       if (!names.contains(
         raw
             ? '${scan.id}.pass1.txt'
@@ -215,7 +209,9 @@ Future<int> historicalBatchCli(
         if (s.id != p.scan.id ||
             s.imageName != p.scan.imageName ||
             s.printedPage != p.scan.printedPage ||
-            s.leaf != null && s.leaf != p.scan.leaf) {
+            s.leaf != null && s.leaf != p.scan.leaf ||
+            s.witness != null && s.witness != p.scan.witness ||
+            !raw && s.expectedSha256 != null && s.expectedSha256 != p.imageSha256?.toLowerCase()) {
           throw UserError('Manifest mismatch for ${s.id}');
         }
         records.add(p);
