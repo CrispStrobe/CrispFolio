@@ -161,8 +161,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   and [118 ancient and medieval works from Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource) are in, and [226 in French](SOURCES.md#ancient-and-medieval-works-in-french-wikisource). Next from Wikisource: Arrian's *Periplus* and *Indica*, Theophrastus
   *On the Senses*, Procopius from 2027 on, and texts proofread against the page that could replace ours that only a program has read, such as Terry's *Sibylline Oracles*. Booth's Diodorus
   is there only in part. Statius and Averroes wait until we know when their translators died.
-- **German.** The *Bibliothek der Kirchenväter* in Fribourg has over a thousand works, under the numbers of the *Clavis*. We read its text pages as slowly as its
-  `robots.txt` asks, ten seconds a page, and make TEI of them. Only translations whose translators died before 1956 ([terms](SOURCES.md#worth-adding)). Afterwards the German Wikisource.
+- **German.** The *Bibliothek der Kirchenväter* of 1869–1888 from the scans of the Internet Archive, read again with a model for old German type
+  ([how well](SOURCES.md#worth-adding)), marked as read by machine. Next: words that the model misreads, such as `mebr` for `mehr`, notes and running heads, TEI by chapters.
   Greek originals beside translations of church histories and councils are also ECC-02.
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
