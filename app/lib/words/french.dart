@@ -733,6 +733,11 @@ const french = {
   'Find all forms in this text': 'Chercher toutes les formes dans ce texte',
 
   // Translation
+  'Compare tafsīr': 'Comparer les tafsīrs',
+  'Browse tafsīr': 'Parcourir les tafsīrs',
+  'Author, century or tradition': 'Auteur, siècle ou tradition',
+  'Related passage': 'Passage apparenté',
+  'No passage for this verse': 'Aucun passage pour ce verset',
   'Machine translation': 'Traduction automatique',
   'One passage could not be translated: {1}': 'Un passage n’a pas pu être traduit : {1}',
   '{0} passages could not be translated: {1}': '{0} passages n’ont pas pu être traduits : {1}',

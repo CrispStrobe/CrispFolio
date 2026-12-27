@@ -45,6 +45,7 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
+import 'quran_studies.g.dart' deferred as quran_studies;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
@@ -52,6 +53,7 @@ import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
+import 'tafsir.g.dart' deferred as tafsir;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
@@ -63,6 +65,12 @@ Future<String> rowsOf(String collection) async {
     case 'arabic-vocalized':
       await arabic_vocalized.loadLibrary();
       return arabic_vocalized.rows;
+    case 'tafsir':
+      await tafsir.loadLibrary();
+      return tafsir.rows;
+    case 'quran-studies':
+      await quran_studies.loadLibrary();
+      return quran_studies.rows;
     case 'hq-arabic':
       await hq_arabic.loadLibrary();
       return hq_arabic.rows;
