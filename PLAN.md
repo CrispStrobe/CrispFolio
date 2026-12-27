@@ -140,31 +140,21 @@ edition identities and review records. Keep OCR acquisition separate.
 
 ### Implementation order and acceptance checks
 
-1. **EVD-01 · Word evidence.** Keep MT decoder evidence separate from AL
-   link strength. Add continuous colour scales, adjustable thresholds,
-   accessible text labels and navigation to uncertain passages. Highlight
-   corresponding words on both sides, including multiword links. Preserve
-   hover, long press, compact uppercase labels and independent switches.
-   Distinguish missing scores, doubtful links and reviewed corrections.
-   Provide alternative translations with their own model scores where
-   decoding permits. Identify candidate omissions, additions and untranslated
-   spans for review. Never infer an omission from a missing link alone.
-2. **EVD-02 · Reuse.** Persist paragraph, sentence and word alignments,
-   including many-to-many spans, unaligned spans and direction. Key them by
-   both content hashes, segmentation, engine, model revision and settings.
-   Reopen offline without inference. Keep human link and translation edits
-   in a separate layer across rebuilds. Flag stale anchors after source
-   changes. Test restart, invalidation, deterministic export/import, conflicts,
-   malformed input and preservation of corrections. Publish reviewed pairs
-   on HF only with redistributable rights on both sides and the annotations.
-3. **EVD-03 · Edition metadata.** Keep measured zero separate from unknown.
-   Extend the marked-word filter with letter coverage, complete pointing
-   under an explicit orthographic rule, and case-ending coverage on eligible
-   tokens. Report denominators and exclusions. Do not equate any final mark
-   with a grammatical case ending. Distinguish original, supplied editorial,
-   automatic and reviewed marks. Record transcription method, OCR status,
-   editorial evidence, century, genre, author and licence tier. Combine
-   filters. Rebuild the index from hash-verified reading text.
+1. **EVD-01 · Word evidence.** Test multiword highlighting in both directions
+   with screen readers, large type and mixed scripts. Check the alternative
+   translation against its own decoder score. Flag candidate omissions,
+   additions and untranslated spans for review only with independent evidence.
+2. **EVD-02 · Reuse.** Extend alignment exchange to many-to-many and
+   unaligned spans at paragraph, sentence and word level. Preserve the
+   direction, model revision, segmentation, settings and reader corrections.
+   Test round trips, conflicts and stale anchors after editing or reinstalling
+   either edition. Publish reviewed pairs only when redistribution rights
+   cover both texts and the annotations.
+3. **EVD-03 · Edition metadata.** Measure grammatical case endings on eligible
+   tokens and report denominators and exclusions separately from the visible
+   final-mark count. Distinguish editorial, generated and reviewed marks.
+   Combine century, genre, author and transcription method with the coverage,
+   OCR and licence filters. Verify each new index against its reader packs.
 4. **EVD-04 · Acquisition.** Prioritize edited 10th–19th-century prose with
    independent Latin, English, German or French parallels. Include unpointed
    editions. Check for duplicate editions and record gaps and source quality.
@@ -181,8 +171,9 @@ edition identities and review records. Keep OCR acquisition separate.
      Preserve sources, attribution and notices. Verify immutable HF readback
      by SHA-256, audit, tier snapshot and real reader import before pinning.
 5. **EVD-05 · Vocalization review.** Reuse the Arabic review tools. Keep
-   original code points immutable. Add optional generated readings, per-mark
-   uncertainty, scored alternatives and corrections. Export reviewed layers
+   original code points immutable. Distinguish individual signs within a
+   scored letter cluster where the model supports it. Compare alternatives
+   and preserve corrections. Export reviewed layers
    for training only where rights and contributor consent allow it.
 6. **EVD-06 · Comparison.** Synchronize independently switchable, searchable
    original, vocalized, DIN 31635, historical Latin, published modern and

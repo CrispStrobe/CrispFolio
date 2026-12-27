@@ -4,9 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Arabic word review.** [Coverage filters](ARABIC-COVERAGE.md) include
+  letters, word endings, OCR and licence tier. Translation and alignment
+  have separate thresholds and a command to find the next passage for review.
+  The information button beside the vowel source shows letter scores on demand.
+- **Alignment reuse.** The reader can reopen unchanged word links after a
+  restart, exchange saved passage references and flag stale links. A selected
+  word in a parallel text can be brought into view at its verified position.
 - **Study pane and parallel reading.** Bavli roots follow the Word study
   setting. Native online lookup requires an explicit action under More
-  dictionaries. Arabic coverage filters distinguish 385 editions. Word
+  dictionaries. Arabic coverage filters distinguish 410 editions. Word
   scores distinguish translation from alignment and respect manual links.
 - **Scans.** [Browser OCR](WEB_OCR.md) loads recognition data on demand.
   Local OCR supports comparing recognizers and exporting saved transcriptions.
