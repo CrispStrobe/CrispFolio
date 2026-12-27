@@ -198,6 +198,7 @@ void takeSure(List<List<Reading>> read, List<List<Reading>> others, double sure)
         r.text,
         r.share,
         weakest: r.weakest,
+        letterScores: r.letterScores,
         others: r.others,
         agreed: compose(r.text) == compose(read[i][k].text),
       );
@@ -591,11 +592,13 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
   // What a reader chose here serves the other places, too.
   teachChosen(marker, pack);
   final quoted = <Pack>{};
+  final scores = List.filled(pack.tokenCount, '');
   final found = markWords(
     pack,
     marker,
     sources,
     onQuoted: quoted.add,
+    onScored: (t, value) => scores[t] = value,
     model: model?.passages,
     surer: model?.surer ?? false,
     rules: model?.rules ?? false,
@@ -606,6 +609,7 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     final shown = pack.layer(markedLayer)!;
     for (var t = 0; t < pack.tokenCount; t++) {
       if (!before.value(t).startsWith('!')) continue;
+      scores[t] = '';
       found.marks[t] = before.value(t);
       found.marked[t] = shown.value(t);
     }
@@ -619,7 +623,8 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     }
   }
   final titles = [for (final u in used) u.edition == null ? u.title : '${u.title}, ${u.edition}'];
-  return (PackBuilder.from(
+  final builder =
+      PackBuilder.from(
           pack,
           info: PackInfo.fromJson({
             ...info.toJson(),
@@ -640,6 +645,9 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
           }),
         )
         ..layer(markedLayer, found.marked)
-        ..layer(marksLayer, found.marks))
-      .build();
+        ..layer(marksLayer, found.marks);
+  if (scores.any((s) => s.isNotEmpty) || pack.layer(markScoreLayer) != null) {
+    builder.layer(markScoreLayer, scores);
+  }
+  return builder.build();
 }

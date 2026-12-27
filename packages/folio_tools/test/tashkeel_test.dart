@@ -31,6 +31,35 @@ void main() {
   final pilot = markModels.singleWhere((m) => m.id == _id);
   Command command(String name) => commands.singleWhere((c) => c.name == name);
 
+  test('model letter scores survive the pack only for supported new signs', () {
+    final book = PackBuilder(info)
+      ..passage('1')
+      ..token('كتب');
+    Pack read(List<double> values) => Pack.open(
+      addMarks(
+        Pack.open(book.build()),
+        [],
+        model: (
+          readBy: 'test',
+          surer: false,
+          rules: false,
+          overrules: false,
+          passages: [
+            [Reading('كَتَبَ', .7, letterScores: values)],
+          ],
+        ),
+      ),
+    );
+    final p = read([.99, .65, .86]);
+    expect(p.layer('text')!.value(0), 'كتب');
+    expect(p.searchLayers, isNot(contains(markScoreLayer)));
+    expect(addedLetterScores(p, 0), [('كَ', .99), ('تَ', .65), ('بَ', .86)]);
+    expect(addedLetterScores(p, 0, caseEndings: false), [('كَ', .99), ('تَ', .65)]);
+    expect(addedLetterScores(read([.4]), 0), isEmpty);
+    final corrected = Pack.open((PackBuilder.from(p)..layer(marksLayer, ['!0'])).build());
+    expect(addedLetterScores(corrected, 0), isEmpty);
+  });
+
   test('experimental Arabic marker is offered but never selected by default', () {
     final library = _Library();
     expect(pilot.licence, 'CC-BY-4.0');

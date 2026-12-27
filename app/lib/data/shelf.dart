@@ -247,6 +247,8 @@ class Shelf extends ChangeNotifier
   /// The text shown beside another one.
   Map<String, String> beside = {};
   final parallelHistory = ParallelHistory();
+  // Only hashes live here. The actual links are layers on installed packs.
+  final _alignmentCache = <(String, String), (String, String, String)>{};
 
   /// How each text is shown, where the reader has chosen.
   Map<String, ReadingView> views = {};
@@ -423,6 +425,7 @@ class Shelf extends ChangeNotifier
   bool showPoints = true;
 
   /// Whether Arabic words are shown with their final case and mood vowels.
+  ({double mt, double al}) scoreLimits = (mt: .5, al: .5);
   bool scoreColors = false;
   bool scoreLabels = false;
   bool showCaseEndings = true;
@@ -666,6 +669,20 @@ class Shelf extends ChangeNotifier
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
       parallelHistory.restore(s['parallelHistory']);
+      _alignmentCache.clear();
+      if (s['alignmentCache'] case final List<Object?> entries) {
+        for (final entry in entries.take(128)) {
+          if (entry case [
+            final String a,
+            final String b,
+            final String key,
+            final String id,
+            final String digest,
+          ]) {
+            if (id == b || id == matchedId(a, b)) _alignmentCache[(a, b)] = (key, id, digest);
+          }
+        }
+      }
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
@@ -682,6 +699,12 @@ class Shelf extends ChangeNotifier
         ..clear()
         ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
       showPoints = s['points'] as bool? ?? true;
+      double limit(String key) {
+        final n = s[key];
+        return n is num && n >= 0.05 && n <= 0.95 ? n.toDouble() : .5;
+      }
+
+      scoreLimits = (mt: limit('mtLimit'), al: limit('alLimit'));
       scoreColors = s['scoreColors'] == true;
       scoreLabels = s['scoreLabels'] == true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
@@ -1148,12 +1171,18 @@ class Shelf extends ChangeNotifier
       'nlpSelections': _nlpSelections,
       'beside': beside,
       'parallelHistory': parallelHistory.toJson(),
+      'alignmentCache': [
+        for (final e in _alignmentCache.entries)
+          [e.key.$1, e.key.$2, e.value.$1, e.value.$2, e.value.$3],
+      ],
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
+      'mtLimit': scoreLimits.mt,
+      'alLimit': scoreLimits.al,
       'scoreColors': scoreColors,
       'scoreLabels': scoreLabels,
       'caseEndings': showCaseEndings,
@@ -1343,6 +1372,7 @@ class Shelf extends ChangeNotifier
     WordLinkModel? model,
     MeaningSearchModel? semantic,
     bool autoSemantic = true,
+    bool reuse = true,
   }) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
@@ -1354,7 +1384,7 @@ class Shelf extends ChangeNotifier
       final texts = (await open(source), await open(translation));
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
-      final version = _versions[translation];
+      final version = _versions[translation], sourceVersion = _versions[source];
       final reader =
           semantic ??
           (autoSemantic
@@ -1370,6 +1400,27 @@ class Shelf extends ChangeNotifier
         ],
       );
       token.throwIfCancelled();
+      final signature = alignmentFingerprint(
+        job.source,
+        job.translation,
+        job.helpers,
+        model,
+        reader,
+      );
+      final cached = _alignmentCache[key];
+      if (reuse &&
+          signature != null &&
+          cached != null &&
+          cached.$1 == signature &&
+          has(cached.$2)) {
+        final output = cached.$2 == translation ? job.translation : await _bytes(cached.$2);
+        token.throwIfCancelled();
+        if (alignmentOutputHash(output) == cached.$3 &&
+            _versions[source] == sourceVersion &&
+            _versions[translation] == version) {
+          return cached.$2;
+        }
+      }
       final read = reader == null ? 0.0 : build.readingShare;
       void show(double done) {
         linking[key] = done;
@@ -1403,11 +1454,34 @@ class Shelf extends ChangeNotifier
       final id = PackInfo.peek(bytes)!.id;
       await _inTurn(translation, token, () async {
         // It may have been removed meanwhile, or something was added to it.
-        if (!has(translation)) return;
-        final done = id != translation || _versions[id] == version
-            ? bytes
-            : withLinksOf(await _bytes(id), bytes, source);
-        if (done != null) await add(done);
+        if (!has(translation) || !has(source) || _versions[source] != sourceVersion) return;
+        if (id != translation && _versions[translation] != version) return;
+        final unchanged = _versions[translation] == version;
+        Uint8List? done = bytes;
+        if (id == translation && !unchanged) {
+          done = withLinksOf(await _bytes(id), bytes, source);
+        } else if (id != translation && has(id)) {
+          final existing = await _bytes(id);
+          if (Pack.open(existing).layerNames.any((n) => n.startsWith('link:='))) {
+            // Reviewed positions are valid only on the same segmentation.
+            done = withLinksOf(existing, bytes, source);
+            if (done == null) {
+              throw UserError(tr('Saved word corrections use different passage boundaries.'));
+            }
+          }
+        }
+        if (done == null) return;
+        await add(done);
+        _alignmentCache.remove(key);
+        if (signature != null && unchanged) {
+          // For equal divisions the newly linked edition replaces the input.
+          final next = id == translation
+              ? alignmentFingerprint(job.source, done, job.helpers, model, reader)!
+              : signature;
+          _alignmentCache[key] = (next, id, alignmentOutputHash(done));
+          if (_alignmentCache.length > 128) _alignmentCache.remove(_alignmentCache.keys.first);
+          await saveSettings(quiet: true);
+        }
       });
       return id;
     } finally {
@@ -1895,6 +1969,7 @@ class Shelf extends ChangeNotifier
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
     parallelHistory.removeEdition(id);
+    _alignmentCache.removeWhere((k, v) => k.$1 == id || k.$2 == id || v.$2 == id);
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');

@@ -29,6 +29,7 @@ import '../data/diacritics_fonts.dart';
 import '../data/shelf.dart';
 import '../parts/citations.dart';
 import '../parts/common.dart';
+import '../parts/word_score.dart';
 import '../parts/details.dart';
 import '../parts/folio_scan.dart';
 import '../parts/goto.dart';

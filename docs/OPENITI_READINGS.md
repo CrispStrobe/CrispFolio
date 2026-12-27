@@ -1,6 +1,6 @@
 # Optional Arabic readings from OpenITI
 
-These twenty texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
+These twenty-five texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
 
 We apply the [OpenITI corpus licence](https://doi.org/10.5281/zenodo.10007820), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as for al-Ġazālī in this catalogue. These are repository witnesses. The DOI identifies the corpus and licence, not a byte-identical archive. Keep the edition identifier, attribution, noncommercial and share-alike terms with any adapted reading pack. Store builds exclude these entries.
 
@@ -43,3 +43,24 @@ These nine files add 12,311,471 bytes. Each source was checked for the OpenITI h
 The *Fihrist* is the Flügel edition (Leipzig, 1871–72). The *Asfār* file has nine numbered volume groups. Preserve their supplied sequence for citation. The *Ǧawhar* has only eleven large structural passages. Counts reflect source paragraphs and headings, not chapters or independent samples.
 
 We selected existing digital library texts and omitted explicit OCR series. OpenITI cautions that [transcription quality varies](https://openiti.org/projects/OpenITI%20Corpus.html). The digitization history of individual files may be incomplete. These texts have not been collated against print. Modern notes and prefatory matter can occur. The reader joins continuation lines, maps page markers to annotations and removes the OpenITI AUTO prefix from heading labels.
+
+## Logic and philosophy
+
+The five additional Tier B witnesses were checked against Git blob IDs and
+SHA-256, imported and reopened. Each passage reference is unique in its pack.
+The metaphysics witness is a separate transcription from the Arabic and
+Latin Corpus edition. Do not silently substitute one for the other.
+
+| Reading | OpenITI witness | Passages | Reader tokens |
+|---|---|---:|---:|
+| Ibn Sīnā, al-Siyāsa | JK001313 | 133 | 4,611 |
+| Ibn Sīnā, al-Taʿlīqāt | Rafed0001723 | 1,178 | 63,892 |
+| Ibn Sīnā, al-Šifāʾ, al-Ilāhiyyāt | MP001 | 375 | 90,789 |
+| Ibn Sīnā, al-Šifāʾ, al-Manṭiq | JK010704 | 3,546 | 442,945 |
+| al-Ġazālī, Miʿyār al-ʿilm | JK010716 | 615 | 48,601 |
+
+The [logic witness notes](https://github.com/OpenITI/0450AH/blob/00b7d8db5f29520b8041900c25daa218cd48b8bd/data/0428IbnSina/0428IbnSina.ShifaMantiq/0428IbnSina.ShifaMantiq.JK010704-ara1.yml)
+flag possible omissions around V01P239 and V01P322, repetition at V01P454–464
+and uncertain page placement. The catalogue warns of gaps and repetition.
+Keep this witness out of blind alignment evaluation. The EScr transcription
+of Miḥakk al-naẓar is uncorrected OCR and was excluded.
