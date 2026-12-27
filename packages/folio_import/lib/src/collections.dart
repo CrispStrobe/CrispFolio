@@ -432,14 +432,19 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
+const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei.leipzig-')) {
+    return importTei(await _verifiedWitness(work, fetch), info);
+  }
+  final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
   var document = 0;
   return importTei(
     await fetch(
       Uri.https(
         'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
       ),
     ),
     info,
@@ -472,11 +477,26 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+Future<String> _verifiedWitness(Work work, Loader fetch) {
+  final [path, revision, digest] = work.place.split('|');
+  return _checkedText(work, fetch, path, revision, digest);
+}
+
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) {
   final [path, digest, ...] = work.place.split('|');
+  return _checkedText(work, fetch, path, _historicalCorpusCommit, digest);
+}
+
+Future<String> _checkedText(
+  Work work,
+  Loader fetch,
+  String path,
+  String revision,
+  String digest,
+) async {
   final uri = Uri.https(
     'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
+    '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
@@ -1238,17 +1258,18 @@ final List<Collection> collections = [
     title: 'Medieval historical prints',
     about: 'OCR of early editions, sermons and Sentences commentaries',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Internet Archive and contributing libraries',
+    credit: 'Internet Archive, Badische Landesbibliothek and contributing libraries',
     source: 'https://archive.org',
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      if (work.id.startsWith('medieval-ocr.blb-')) {
+        return importOcr(await _verifiedWitness(work, fetch), info);
+      }
+      final uri = Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
+      );
+      return importOcr(await fetch(uri), info);
+    },
   ),
   Collection(
     id: 'historical-arabic-judaica',
@@ -1261,6 +1282,28 @@ final List<Collection> collections = [
         'd11db1a9ffda71abe68f26daa5afb88e03022364',
     notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
     build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
+    id: 'medieval-tei',
+    title: 'Medieval editions and manuscript excerpts',
+    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
+    licence: 'CC-BY-4.0',
+    credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
+    source: 'https://zenodo.org/records/18331542',
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'medieval-tei-research',
+    title: 'Medieval Latin editions and manuscript transcriptions',
+    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Latin Text Archive and Digital Latin Library',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
+    notes: const [
+      'Noncommercial use. See each edition for attribution, licence and revision status.',
+      'The original XML preserves the apparatus. Draft readings require verification.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'openmgh',
