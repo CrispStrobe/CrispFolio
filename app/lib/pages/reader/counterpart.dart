@@ -292,6 +292,8 @@ Future<void> _chooseParallelText(
                     'Unverified suggestions from division lengths and recurring words.',
                   ),
                   'structure' => tr('Unverified suggestions from division lengths.'),
+                  'address' => tr('Same editorial address; estimated position within it.'),
+                  'sentence' => tr('Same editorial address; approximate sentence match.'),
                   _ => tr('Unverified suggestions by relative position in the whole text.'),
                 }),
               ),

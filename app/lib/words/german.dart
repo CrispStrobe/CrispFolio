@@ -1,5 +1,14 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Same editorial address; approximate sentence match.":
+      "Gleiche Editionsstelle; ungefähre Satzzuordnung.",
+  "Same editorial address; estimated position within it.":
+      "Gleiche Editionsstelle; geschätzte Position darin.",
+  "Next results": "Nächste Treffer",
+  "Previous results": "Vorherige Treffer",
+  "{0} source index matches": "{0} Treffer im Quellenregister",
+  "Authorities": "Autoritäten",
+  "Search source index": "Quellenregister durchsuchen",
   'Model evidence only. These scores do not measure correctness.':
       'Modellwerte. Sie geben keine Wahrscheinlichkeit für die Richtigkeit an.',
   'Doubtful alignment': 'Unsichere Zuordnung',

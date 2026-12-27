@@ -146,3 +146,12 @@ withheld on rights grounds. Coordinate agreement is not an independent
 semantic review of chapter boundaries. Exact scroll synchronization, more
 independent translation-placement gold and the remaining lexicon features
 are still open.
+
+Parallel suggestions now reuse the shared reader's division/lexical plan and
+existing `TextMatcher`, rather than a separate Aristotle matching algorithm.
+When both editions are known to share the same work and column coordinate
+system, previews stay within that exact column. The local sentence matcher
+can refine their position, subject to its own evidence checks; otherwise a
+clearly labelled position estimate is shown. Missing columns cause
+abstention. Sentence suggestions do not establish an exact chapter word
+boundary, and opening a preview still opens its containing passage.

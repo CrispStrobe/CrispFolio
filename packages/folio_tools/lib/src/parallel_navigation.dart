@@ -5,9 +5,11 @@ import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
+
 import '../division_alignment.dart';
 import 'meaning.dart';
 import 'models.dart';
+import 'translation.dart';
 
 typedef ParallelPreview = ({int passage, int token, String text});
 typedef ParallelSuggestions = ({String method, List<ParallelPreview> choices});
@@ -68,6 +70,37 @@ Plan? _chaptersPlan(Pack a, Pack b) {
 String _preview(Pack p, int passage, int token) {
   final start = math.max(p.start(passage), token - 22), end = math.min(p.end(passage), token + 23);
   return p.text(start, end).trim();
+}
+
+/// Reuse the sentence matcher within one known corresponding address.
+Pack _singlePassage(Pack p, int passage) {
+  final b = PackBuilder(p.info);
+  b.passage(p.refs[passage], lead: p.lead(passage));
+  final text = p.layer('text')!, after = p.layer('after')!;
+  for (var t = p.start(passage); t < p.end(passage); t++) {
+    b.token(text.value(t), after: after.value(t));
+  }
+  return Pack.open(b.build());
+}
+
+int? _sentencePosition(Pack source, int passage, Pack target, int other, int token) {
+  final from = source.start(passage), to = source.end(passage);
+  final start = target.start(other), end = target.end(other);
+  // Whole works can be large; keep the local matcher bounded, and do not
+  // force a potentially omitted source sentence into a translation.
+  if (math.min(to - from, end - start) < 80 || math.max(to - from, end - start) > 4000) return null;
+  final matcher = TextMatcher(_singlePassage(source, passage), _singlePassage(target, other));
+  for (final _ in matcher.run()) {}
+  final local = token - from;
+  if (matcher.trust == MatchTrust.doubtful ||
+      matcher.doubtful.any((d) => local >= d.from && local < d.to)) {
+    return null;
+  }
+  final matches = matcher.sentences.where((s) => local >= s.from && local < s.to);
+  if (matches.length != 1) return null;
+  final s = matches.single;
+  // A matched span is not a word link. Preview the containing target span.
+  return start + (s.start + s.end - 1) ~/ 2;
 }
 
 /// Infer a local offset from the pattern of short and long passages, without
@@ -160,6 +193,28 @@ class ParallelIndex {
         choices.add((passage: i, token: at, text: _preview(target, i, at)));
       }
       return (method: 'reference', choices: choices);
+    }
+    final shared =
+        sharesWrootChunks(source.info, target.info) ||
+        hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
+    if (shared) {
+      final ref = source.refs[passage];
+      final exact = target.find(ref).where((p) => target.refs[p] == ref).toList();
+      if (exact.length != 1) return none;
+      final p = exact.single, a = target.start(exact.single), b = target.end(exact.single);
+      if (b <= a) return none;
+      final sentence = _sentencePosition(source, passage, target, p, token.floor());
+      final estimate = sentence ?? (a + b - 1) ~/ 2;
+      final points = <int>{estimate};
+      if (b - a > 90) {
+        for (final d in [-45, 45, -90, 90]) {
+          if (estimate + d >= a && estimate + d < b) points.add(estimate + d);
+        }
+      }
+      return (
+        method: sentence == null ? 'address' : 'sentence',
+        choices: [for (final at in points) (passage: p, token: at, text: _preview(target, p, at))],
+      );
     }
     final plan = _plan;
     var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;

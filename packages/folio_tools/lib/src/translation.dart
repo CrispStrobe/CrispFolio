@@ -96,7 +96,10 @@ String _workOf(String id) =>
 /// Whether the same references name the same places in both texts.
 bool sameWork(PackInfo a, PackInfo b) =>
     a.references == b.references &&
-    (a.references == 'bible' || _isQuran(a) && _isQuran(b) || _workOf(a.id) == _workOf(b.id));
+    (a.references == 'bible' ||
+        sharesWrootChunks(a, b) ||
+        _isQuran(a) && _isQuran(b) ||
+        _workOf(a.id) == _workOf(b.id));
 
 bool _isQuran(PackInfo i) =>
     i.references == 'plain' && (i.source.contains('quran') || i.source.contains('tanzil'));

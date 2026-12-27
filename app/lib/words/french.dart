@@ -1,5 +1,14 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Same editorial address; approximate sentence match.":
+      "Même référence éditoriale ; correspondance de phrases approximative.",
+  "Same editorial address; estimated position within it.":
+      "Même référence éditoriale ; position estimée dans le passage.",
+  "Next results": "Résultats suivants",
+  "Previous results": "Résultats précédents",
+  "{0} source index matches": "{0} résultats dans l’index des sources",
+  "Authorities": "Autorités",
+  "Search source index": "Rechercher dans l’index des sources",
   'Model evidence only. These scores do not measure correctness.':
       'Scores du modèle. Ils ne mesurent pas la justesse du résultat.',
   'Doubtful alignment': 'Alignement incertain',
