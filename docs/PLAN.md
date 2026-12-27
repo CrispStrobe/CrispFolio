@@ -145,9 +145,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
   those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
-- **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
-  Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
-  them to one text for each author, after checking the rights of the editions.
+- **Medieval Hebrew poets**: Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and Moses ibn Ezra from editions of their own time or before
+  1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
+  they need another source or scans. Hebrew OCR in CrispEmbed could read them.
 
 ### Persian texts
 

@@ -379,6 +379,13 @@ const germanMessages = {
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
   'Commentaries on the Babylonian Talmud': 'Kommentare zum Babylonischen Talmud',
   'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Raschi, Raschbam, die Tosafot und andere, wie sie der Wilnaer Talmud am Rand druckt, Zeile für Zeile, zum Lesen neben dem Traktat',
+  'Project Ben-Yehuda: authors who died by 1925':
+      'Projekt Ben-Yehuda: bis 1925 verstorbene Autoren',
+  'Novels, histories, essays and poems from the Haskalah to Brenner, Milton, Shakespeare and George Eliot in Hebrew, and poems by Abraham ibn Ezra': 'Romane, Geschichtswerke, Aufsätze und Gedichte von der Haskala bis Brenner, Milton, Shakespeare und George Eliot auf Hebräisch und Gedichte von Abraham ibn Esra',
+  'Text and points are those of the printed edition, as typed by the volunteers. Most works have points on a few words only.': 'Text und Punkte sind die der gedruckten Ausgabe, wie die Freiwilligen sie abgetippt haben. Die meisten Werke haben nur an wenigen Wörtern Punkte.',
+  'All authors and translators died by 1925; public domain in Israel since before 1996, and therefore in the United States.': 'Alle Autoren und Übersetzer sind bis 1925 gestorben; in Israel schon vor 1996 gemeinfrei und deshalb auch in den Vereinigten Staaten.',
+  'The shorter works of an author stand together in one text.':
+      'Die kürzeren Werke eines Autors stehen zusammen in einem Text.',
   'Novellae and further commentaries on the Talmud': 'Novellen und weitere Kommentare zum Talmud',
   'Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, to read beside the tractate': 'Rabbenu Chananel, Ramban, Ritva, Tosafot Rid, der Maharscha zu den Legenden und andere, zum Lesen neben dem Traktat',
   'Where the edition only gives the page of the Talmud, a program found the line, by the words that a comment begins with. In a test with Rashi and the Tosafists, 95 of 100 were right. A comment whose words were not found stands with the one before it.': 'Wo die Ausgabe nur die Seite des Talmuds nennt, hat ein Programm die Zeile gefunden, nach den Wörtern, mit denen ein Kommentar beginnt. In einem Test mit Raschi und den Tosafisten waren 95 von 100 richtig. Ein Kommentar, dessen Wörter nicht gefunden wurden, steht beim vorigen.',
