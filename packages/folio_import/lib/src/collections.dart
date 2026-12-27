@@ -551,7 +551,7 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
-const _fathersCommit = 'main';
+const _fathersCommit = '54f9ef1d4410336d5a52874c01447dd499309f1e';
 
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
