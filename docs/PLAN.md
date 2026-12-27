@@ -177,16 +177,14 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### States of a text
 
-The model and the import are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
-
-1. The history of our own texts: record the 8,497 changes to the mended pages of Migne as a state, so that everyone can see
-   what we changed and why.
-2. The app: read a text as any witness has it, and compare more than two. The live apparatus from Münster as test.
-3. Edit readings, and write them out as TEI.
-4. Family trees of witnesses, with open-cbgm (MIT) as model.
-
-The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not
-record which witnesses agree with the text.
+1. Record the 8,497 corrections to Migne as a [text state](DESIGN.md#states-of-a-text).
+   Make the reason for each correction available alongside the earlier reading.
+2. Let readers select a witness and compare three or more witnesses in the
+   app. Check the results against the live Münster apparatus.
+3. Support editing readings and exporting the changes as TEI.
+4. Reconstruct witness relationships and show the supporting readings.
+5. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
+   witnesses that agree with the base text in OCP files.
 
 ### Latin sources
 
