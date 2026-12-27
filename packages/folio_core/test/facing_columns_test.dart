@@ -92,6 +92,110 @@ void main() {
     expect(shown(latin, partBeside(greek, 1, latin)), startsWith('502A8'));
   });
 
+  group('with words that are known to render each other', () {
+    // Each letter of the Greek has thirty words that stand nowhere else, the Latin the same in another order after a
+    // remark of twenty words, so that what stands at the same height is wrong.
+    String invented(int n, String letters) =>
+        '$n'.padLeft(3, '0').split('').map((d) => letters[int.parse(d)]).join();
+    String inGreek(int n) => invented(n, 'αβγδεθκλμν');
+    String inLatin(int n) => invented(n, 'abcdefghil');
+    const order = [1, 0, 2, 4, 3, 5, 6, 8, 7, 9];
+    Pack told(String id, String language, int odd, List<String> words) {
+      final all = [...words];
+      final pack = volume(id, language, odd, words: words.length ~/ 16, line: words.length ~/ 16);
+      return Pack.open(
+        (PackBuilder.from(pack)
+              ..layer('text', all)
+              ..layer('form', all))
+            .build(),
+      );
+    }
+
+    Pack greek() => told('g', 'grc', 501, [for (var n = 0; n < 480; n++) inGreek(n)]);
+    Pack latin() => told('l', 'la', 502, [
+      for (var k = 0; k < 480; k += 10) ...[
+        if (k % 30 == 0)
+          for (var i = 0; i < 20; i++) 'nota',
+        for (final i in order) inLatin(k + i),
+      ],
+    ]);
+    String word(Pack pack, int t) => pack.layer('text')!.value(t);
+    setUp(
+      () => WordPairs.greekLatin = WordPairs.parse(
+        [for (var n = 0; n < 480; n++) '${inGreek(n)} ${inLatin(n)}6070', ''].join('\n'),
+      ),
+    );
+    tearDown(() => WordPairs.greekLatin = null);
+
+    test('these are linked, in both directions', () {
+      final a = greek(), b = latin();
+      expect(linked(a, b), isTrue);
+      expect(hasLinks(a, b), isFalse);
+      final there = linksOf(a, 8, b).take(10).toList(), back = linksOf(b, 8, a);
+      expect([for (final l in there) word(b, l.word)], [for (final i in order) inLatin(240 + i)]);
+      expect([for (final l in there) word(a, l.source)], [for (final i in order) inGreek(240 + i)]);
+      expect(
+        [for (final l in back) word(b, l.source)],
+        [for (var i = 0; i < 30; i++) inLatin(240 + i)],
+      );
+      expect(there.every((l) => l.sure), isTrue);
+      expect(word(b, interlinear(a, 8, b)[1].words.single), inLatin(241));
+    });
+
+    test('they say where the translation stands', () {
+      // How many words the places are off, all in all.
+      double off() {
+        final a = greek(), b = latin(), facing = FacingColumns.of(a, b)!;
+        final where = {for (var t = 0; t < b.tokenCount; t++) word(b, t): t};
+        var sum = 0.0;
+        for (var n = 0; n < 480; n++) {
+          final s = facing.beside(n == 0 ? 0 : n - 1, n + 2);
+          sum += ((s.first.from + s.last.to - 1) / 2 - where[inLatin(n)]!).abs();
+        }
+        return sum / 480;
+      }
+
+      final better = off();
+      WordPairs.greekLatin = null;
+      expect(better, lessThan(off() * .6));
+    });
+
+    test('what stands beside one part ends where that of the next begins', () {
+      final a = greek(), b = latin(), facing = FacingColumns.of(a, b)!;
+      var end = 0;
+      for (var t = 0; t < a.tokenCount; t += 5) {
+        final beside = facing.beside(t, t + 5);
+        expect(beside.first.from, end);
+        end = beside.last.to;
+      }
+      expect(end, b.tokenCount);
+    });
+
+    test('other languages have no use for them', () {
+      final a = greek(), german = volume('l', 'de', 502);
+      expect(FacingColumns.of(a, german), isNotNull);
+      expect(linked(a, german), isFalse);
+    });
+  });
+
+  test('the words of Greek and Latin that come with the program are there', () async {
+    await WordPairs.load();
+    final pairs = WordPairs.greekLatin!;
+    WordPairs.greekLatin = null;
+    int greek(String word) => pairs.number(fold(word, 'grc'), first: true);
+    int latin(String word) => pairs.number(fold(word, 'la'), first: false);
+    for (final (g, l) in [
+      ('θεός', 'Deus'),
+      ('ἐκκλησία', 'Ecclesia'),
+      ('ψυχή', 'anima'),
+      ('εἰρήνη', 'pax'),
+    ]) {
+      expect(pairs.partners(greek(g), first: true)[latin(l)], isNotNull, reason: '$g $l');
+      expect(pairs.partners(latin(l), first: false)[greek(g)], isNotNull, reason: '$l $g');
+    }
+    expect(pairs.partners(-1, first: true), isEmpty);
+  });
+
   test('only columns of one opening face each other', () {
     // 501 and 502 stand on one page, 502 and 503 do not.
     expect(FacingColumns.of(greek, volume('l', 'la', 500, pages: 1)), isNull);

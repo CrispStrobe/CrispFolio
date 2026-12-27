@@ -14,6 +14,7 @@ import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
+import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
@@ -66,6 +67,7 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -244,6 +246,12 @@ Future<String> rowsOf(String collection) async {
     case 'church-fathers':
       await church_fathers.loadLibrary();
       return church_fathers.rows;
+    case 'early-writings':
+      await early_writings.loadLibrary();
+      return early_writings.rows;
+    case 'wikisource-translations':
+      await wikisource_translations.loadLibrary();
+      return wikisource_translations.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;

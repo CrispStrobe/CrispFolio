@@ -85,8 +85,8 @@ void main() {
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 43),
-      ('tafsir', 61),
-      ('quran-studies', 21),
+      ('tafsir', 70),
+      ('quran-studies', 50),
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);

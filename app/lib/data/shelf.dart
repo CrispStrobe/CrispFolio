@@ -1178,7 +1178,12 @@ class Shelf extends ChangeNotifier
   }
 
   @override
-  Future<Pack> open(String id) {
+  Future<Pack> open(String id) => WordPairs.greekLatin == null && sameVolume(id).isNotEmpty
+      // Its other language may come to stand beside it.
+      ? WordPairs.load().then((_) => _opened(id))
+      : _opened(id);
+
+  Future<Pack> _opened(String id) {
     if (_open.get(id) case final cached?) return cached;
     if (_opening[id] case final opening?) return opening;
     // The text may be replaced or removed while the old file is still read.

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'facing_columns.dart';
 import 'fold.dart';
 import 'numbering.dart';
 import 'pack.dart';
@@ -47,14 +48,17 @@ bool linkedByPeople(Pack source, Pack translation) =>
     };
 
 /// Whether words of these two texts can be shown side by side.
-bool linked(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
+bool linked(Pack a, Pack b) => hasLinks(a, b) || (FacingColumns.of(a, b)?.linksWords ?? false);
+
+/// Whether one of these texts has links to the other in it, which can be corrected.
+bool hasLinks(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
 
 /// Links between the words of [passage] of [source] and those of
 /// [translation], in the order of the translation.
 List<TextLink> linksOf(Pack source, int passage, Pack translation) {
   final name = linkLayerBetween(source, translation);
   if (name == null) {
-    if (linkLayerBetween(translation, source) == null) return const [];
+    if (linkLayerBetween(translation, source) == null) return _facing(source, passage, translation);
     return [
       for (final l in _stored(translation, source, passage))
         (source: l.word, word: l.source, sure: l.sure),
@@ -67,6 +71,14 @@ List<TextLink> linksOf(Pack source, int passage, Pack translation) {
         if (l.source >= from && l.source < to) l,
   ];
 }
+
+/// The links between columns that face each other, which nobody has to prepare.
+List<TextLink> _facing(Pack source, int passage, Pack translation) => [
+  for (final l
+      in FacingColumns.of(source, translation)?.links(source.start(passage), source.end(passage)) ??
+          const <Never>[])
+    (source: l.here, word: l.there, sure: l.sure > .8),
+]..sort((a, b) => a.word.compareTo(b.word));
 
 /// The links stored with [passage] of [translation], as a reader corrected them.
 List<TextLink> _stored(Pack source, Pack translation, int passage) {

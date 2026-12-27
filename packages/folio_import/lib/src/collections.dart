@@ -569,6 +569,12 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
 const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 
+/// Where the older translations are, as tool/early_tei.py makes them.
+const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
+
+/// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
+const _wikisourceCommit = 'ce6de2048e8de10af44d83d26fedeea30f8842c4';
+
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
@@ -1348,6 +1354,63 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_fathersCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'early-writings',
+    title: 'Early Christian and Jewish Writings in English',
+    about:
+        'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, '
+        'many from Syriac, Coptic and Ethiopic',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'SermonIndex (Early Church Fathers), Roger Pearse (tertullian.org), Project Gutenberg and others; divided and '
+        'numbered for this program',
+    source: 'https://sermonindex.net',
+    notes: const [
+      'Most were read from the printed pages by a program and not compared with them again: letters and numbers of verses '
+          'can be wrong or missing.',
+      'Introductions and notes of the editors are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_earlyCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'wikisource-translations',
+    title: 'Ancient and Medieval Works in English (Wikisource)',
+    about:
+        'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, '
+        'Dionysius the Areopagite and others',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of Wikisource; divided and numbered for this program',
+    source: 'https://en.wikisource.org',
+    notes: const [
+      'The volunteers compared 39 of the 67 works with the printed pages, but only half of the Anabasis. The others can '
+          'have more mistakes.',
+      'Introductions and notes of the editors are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
+          'the translation where the original is cited by other numbers.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceCommit/${work.place}',
         ),
       ),
       info,

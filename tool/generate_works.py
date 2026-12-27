@@ -569,6 +569,20 @@ def church_fathers():
                   'fathers/' + w['file'])
 
 
+def early_writings():
+    """Older English translations of early Christian and Jewish writings, made into TEI by tool/early_tei.py."""
+    for w in json.loads(read(HERE + '/tool/early_works.json'))['works']:
+        yield row(w['id'], 'en', os.path.getsize(f"{SRC}crispfolio-sources/fathers/{w['file']}"), w['author'], w['title'],
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), 'fathers/' + w['file'])
+
+
+def wikisource_translations():
+    """English translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
+    for w in json.loads(read(HERE + '/tool/wikisource_works.json'))['works']:
+        yield row(w['id'], 'en', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  w['source'] + f"; tr. {' and '.join(w['translators'])}", w['file'])
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1360,6 +1374,8 @@ COLLECTIONS = {
     'papyri': papyri,
     'persian': persian,
     'church-fathers': church_fathers,
+    'early-writings': early_writings,
+    'wikisource-translations': wikisource_translations,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,
