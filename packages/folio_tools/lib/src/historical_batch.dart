@@ -9,7 +9,13 @@ class HistoricalOcrScan {
     this.leaf,
     this.witness,
     this.expectedSha256,
+    this.pageOrder = false,
   });
+
+  /// When true, the reference is an assigned sequence number. The number
+  /// actually observed in print (possibly absent) stays in the OCR result.
+  final bool pageOrder;
+  String? get expectedPage => pageOrder ? null : printedPage;
   final String id, imageName, printedPage;
   final String? leaf, witness, expectedSha256;
 
@@ -45,6 +51,7 @@ List<HistoricalOcrScan> historicalOcrPageMap(Object? doc) {
         id: item['id']?.toString() ?? historicalOcrScans([image]).single.id,
         printedPage: item['printed_page'].toString().trim(),
         imageName: image,
+        pageOrder: item['page_order'] == true,
         leaf: item['leaf']?.toString(),
         witness: item['witness']?.toString(),
         expectedSha256: hash?.toString().toLowerCase(),
@@ -60,16 +67,27 @@ List<HistoricalOcrScan> historicalOcrScans(
   List<String> imageNames, {
   int? firstPage,
   int? firstLeaf,
+  bool pageOrder = false,
 }) {
   final scans = <HistoricalOcrScan>[];
+  final used = <String>{};
   for (final (i, name) in imageNames.indexed) {
     final stem = name.replaceFirst(RegExp(r'\.[^.]+$'), '');
     final digits = RegExp(r'\d+$').firstMatch(stem)?.group(0);
     final id = stem.replaceAll(RegExp(r'[^a-zA-Z0-9._-]+'), '_');
+    var key = RegExp('^[A-Za-z_]').hasMatch(id) ? id : 'p$id';
+    // Transliteration is lossy for non-Latin names. Assigned page references
+    // allow disambiguation without changing strict legacy manifest validation.
+    if (pageOrder) {
+      while (!used.add(key.toLowerCase())) {
+        key = '$key-${i + 1}';
+      }
+    }
     scans.add(
       HistoricalOcrScan(
-        id: RegExp('^[A-Za-z_]').hasMatch(id) ? id : 'p$id',
+        id: key,
         imageName: name,
+        pageOrder: pageOrder,
         printedPage: '${firstPage == null ? int.tryParse(digits ?? '') ?? i + 1 : firstPage + i}',
         leaf: firstLeaf == null ? null : 'n${firstLeaf + i}',
       ),
@@ -146,13 +164,14 @@ class HistoricalOcrRecord {
     final scan = HistoricalOcrScan(
       id: json['id'] as String,
       imageName: source['image_name'] as String,
+      pageOrder: source['page_order'] == true,
       printedPage: '${source['printed_page'] ?? page.printedPage ?? ''}',
       leaf: source['leaf']?.toString(),
       witness: source['witness']?.toString(),
     );
     final review = _normaliseReview(json);
     final errors = [
-      ..._validatePage(page, expectedPrintedPage: scan.printedPage, fraktur: fraktur),
+      ..._validatePage(page, expectedPrintedPage: scan.expectedPage, fraktur: fraktur),
       ..._validateReview(review),
     ];
     if (errors.isNotEmpty || _asMap(json['validation'])?['ok'] == false) {
@@ -184,6 +203,7 @@ class HistoricalOcrRecord {
       'leaf': scan.leaf,
       'witness': ?scan.witness,
       'printed_page': scan.printedPage,
+      if (scan.pageOrder) 'page_order': true,
       'image_sha256': imageSha256,
     },
     'provenance': {
@@ -239,9 +259,10 @@ Future<HistoricalOcrBook> runHistoricalOcrBatch({
       language: language,
       title: title,
       ref: scan.printedPage,
-      context:
-          'Printed page ${scan.printedPage}. ${fraktur ? "German Fraktur. Preserve every printed long ſ." : ""}',
-      expectedPrintedPage: scan.printedPage,
+      context: scan.pageOrder
+          ? 'Use only a visible page number, or null if absent.'
+          : 'Printed page ${scan.printedPage}. ${fraktur ? "German Fraktur. Preserve every printed long ſ." : ""}',
+      expectedPrintedPage: scan.expectedPage,
       fraktur: fraktur,
       ocrModel: ocrModel,
       reviewModel: reviewModel,
@@ -290,7 +311,7 @@ class HistoricalOcrBook {
     _checkBook(id, title, language, licence);
     _checkScans(pages.map((p) => p.scan));
     for (final p in pages) {
-      final errors = _validatePage(p.result.page, expectedPrintedPage: p.scan.printedPage);
+      final errors = _validatePage(p.result.page, expectedPrintedPage: p.scan.expectedPage);
       if (errors.isNotEmpty) throw UserError('${p.scan.id}: ${errors.join(", ")}');
     }
   }
@@ -314,6 +335,7 @@ class HistoricalOcrBook {
           'id': p.scan.id,
           'image': p.scan.imageName,
           'printed_page': p.scan.printedPage,
+          if (p.scan.pageOrder) 'page_order': true,
           'leaf': p.scan.leaf,
           'witness': ?p.scan.witness,
           'image_sha256': p.imageSha256,

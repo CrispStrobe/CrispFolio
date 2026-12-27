@@ -169,7 +169,8 @@ const _withCaseEndings = Param(
 const _markModelParam = Param(
   'model',
   'no: only from texts, without a model; or the id of a model, such as marks-hebrew for modern '
-      'Hebrew. Use mishnah for Kaufmann readings with marks-older-hebrew-rules.',
+      'Hebrew. Use mishnah for Kaufmann readings with marks-older-hebrew-rules. '
+      'Use marks-tashkeel for experimental Arabic vowel signs without confidence estimates.',
   fallback: 'yes',
 );
 

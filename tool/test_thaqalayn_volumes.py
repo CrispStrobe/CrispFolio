@@ -87,3 +87,29 @@ class VolumeTests(unittest.TestCase):
             self.assertEqual(list(chapters), expected)
             self.assertEqual(sum(n for n, _ in chapters.values()), DEVOTIONAL[key][0])
             self.assertRegex(registry['sha256'][key], r'^[0-9a-f]{64}$')
+
+    def test_law_inventory(self):
+        import json
+        from pathlib import Path
+        from thaqalayn_volumes import LAW
+
+        registry = json.loads(Path(__file__).with_name('thaqalayn_law.json').read_text())
+        self.assertEqual(set(registry['sha256']), set(LAW))
+        self.assertEqual(set(registry['inventory']), set(LAW))
+        for part, size in {1: 39, 2: 66, 5: 23, 6: 19, 7: 18}.items():
+            key = f'7.{part}'
+            chapters = registry['inventory'][key]
+            self.assertEqual(list(chapters), [f'/chapter/7/{part}/{i}' for i in range(1, size + 1)])
+            self.assertEqual(sum(n for n, _ in chapters.values()), LAW[key][0])
+            self.assertRegex(registry['sha256'][key], r'^[0-9a-f]{64}$')
+
+    def test_only_documented_empty_arabic_is_archived(self):
+        path = '/chapter/7/2/20'
+        body = '<div lang="ar" class="hadith-body-ar"></div>'
+        links = [f'<a href="/hadith/7/2/20/{i}"><h2>Report</h2></a>' for i in range(1, 11)]
+        html = ''.join(link + BODY for link in links[:-1]) + links[-1] + body
+        self.assertEqual(extract(html, path, [10, 0])[-1]['arabic'], '')
+        with self.assertRaises(ValueError):
+            extract(html.replace(BODY, body, 1), path, [10, 0])
+        with self.assertRaises(ValueError):
+            extract(html[:-len(body)], path, [10, 0])

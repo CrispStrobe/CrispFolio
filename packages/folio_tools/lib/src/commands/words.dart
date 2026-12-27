@@ -118,7 +118,10 @@ Future<Json> _marks(Library library, Json a) async {
                     if (r.word.quoted case final q?) 'edition': quoted.indexOf(q),
                     // There is no doubt about what stands there already.
                     if (marking != Marking.kept && r.readings.isNotEmpty) ...{
-                      'share': (r.readings.first.share * 1000).round() / 1000,
+                      if (marking == Marking.modelled && model?.uncalibrated == true)
+                        'uncalibrated': true
+                      else
+                        'share': (r.readings.first.share * 1000).round() / 1000,
                       if (r.readings.first.share < sureShare) 'doubtful': true,
                       'other': ?_others(r.readings),
                     },
@@ -235,7 +238,7 @@ Future<Json> _chooseReading(Library library, Json a) async {
   if (wanted == null) {
     Json said(int t, AddedMarks m) => {
       'text': shownWholeWord(pack, t),
-      'share': ?m.share,
+      if (isUncalibratedMark(info, m)) 'uncalibrated': true else 'share': ?m.share,
       if (m.chosen) 'chosen': true,
       'other': [
         for (final (text, share) in m.others)
@@ -298,6 +301,7 @@ String _showChosen(Json r) {
     if (w['share'] case final num s) '(${(s * 100).round()} %)',
     if (w['by'] == 'model') '(by the model)',
     if (w['chosen'] == true) '(chosen)',
+    if (w['uncalibrated'] == true) '(uncalibrated)',
   ].join(' ');
   if (r['reading'] == null) {
     final lines = [
@@ -332,7 +336,7 @@ String showMarks(Json r) {
     final doubtful = [
       for (final w in words)
         if (w['doubtful'] == true)
-          '  ${w['text']} (${_percent(w)})'
+          '  ${w['text']} (${w['uncalibrated'] == true ? 'uncalibrated' : _percent(w)})'
               '${w['other'] == null ? '' : ', or ${[for (final o in _list(w, 'other')) '${o['text']} (${o['share'] == null ? 'by the model' : _percent(o)})'].join(', ')}'}',
     ];
     if (doubtful.isNotEmpty) out.addAll(['Doubtful:', ...doubtful]);

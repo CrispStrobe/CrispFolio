@@ -129,25 +129,22 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - Identify the remaining anonymous quotations in Athenaeus and extend
   speaker attribution to Gellius, Macrobius, Plato and GLAUx.
-- **What came in lately** is compared with what was there: MGH, the Arabic and Latin Corpus, OpenITI, the prints of the
-  Badische Landesbibliothek. Each new collection needs the same look: authors under two names, and works that are here already.
-  In four volumes of charters of the MGH, a bracket after a word is what openMGH left of the signs of notes, `a)`.
-- **Abbreviations in early prints** are written out by hand so far, text by text, in the app or with `folio expand`. The prints from Reichenau
-  should be offered as finished packs with it, as the Cusanus is.
+- Match new Arabic, Hebrew and early modern works to existing editions.
+  Check the four charter volumes for remnants of inline note markers.
+
+- Prepare reviewed expansion layers for early prints, keeping the diplomatic text and linking each expansion to its source.
 
 ### Hebrew and Arabic pointing
 
-- **FD-32**: a better model for older Hebrew. The third version has 80.5 % of the words of six works right that it has not learnt
-  from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
-  what is there already differently [does not help](DESIGN.md). Further texts
-  gain less each time, so a fourth version needs another architecture, or whole sentences as context.
-- **More Hebrew from Sefaria**: the *Halachot* of the Rosh and the commentaries on the Rif, as texts to read by themselves; Rashba,
-  once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
-  those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
-  `bible-commentaries` as a whole; its owner may want to drop them.
-- **Medieval Hebrew poets**: Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and Moses ibn Ezra from editions of their own time or before
-  1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
-  they need another source or scans. Hebrew OCR in CrispEmbed could read them.
+- **FD-32** Compare sentence-level context with the third Hebrew model on
+  held-out works. Measure errors in choosing between known vocalizations.
+- **Sefaria** Review the *Halachot* of the Rosh and commentaries on the Rif
+  as standalone texts. Check the rights for Rashba and test linking quotes
+  introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
+  the vocalized and biblical commentary collections.
+- **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
+  Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,
+  Harkavy, Geiger and Luzzatto and evaluate Hebrew OCR on the scans.
 
 ### Persian texts
 
@@ -165,10 +162,14 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Check the Spanish councils and later Latin writers against the existing
-  Migne volumes before importing additional Wikisource texts. Seek editions
-  with usable licences for Peter Damian, Rupert of Deutz, Honorius, Hildegard,
-  John of Salisbury and William of Saint-Thierry.
+- Find reliable transcriptions or check the scans for [works affected by automatic
+  translation](SOURCES.md#carolingian-writers-latin-wikisource), including Bede's
+  homilies, Jonas of Orléans, six works by Rabanus, Theodulf's poems and
+  Eriugena on the *Celestial Hierarchy*.
+- Retrieve and verify the missing commentary subpages of Bede's
+  *De libro Psalmorum* (volume 93).
+- Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
+  Hildegard, John of Salisbury and William of Saint-Thierry.
 
 ### Backlog
 

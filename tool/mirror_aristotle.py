@@ -4,7 +4,8 @@ by Bekker column, paragraphs and canonical lines.
 
     python3 tool/mirror_aristotle.py --output build/hf-crispfolio-sources
 
-Greek: The Aristotle Reader's 47-work corpus (CC0 1.0).  The Reader's deployed
+Greek: The Aristotle Reader's line corpus (CC0 1.0), except De Plantis
+(CC BY-SA 4.0); hold Rhetorica ad Alexandrum pending clearance. The Reader's deployed
 book files carry one segment per Bekker column (or synthetic chapter column),
 with printed line numbers and a table of contents.  English: the Reader's
 primary facing translations, except that translations whose rights were not
@@ -727,15 +728,20 @@ def main() -> int:
         author_id = "porphyry" if wid == "Isa" else "aristotle"
         work_dir = f"authors/{author_id}/works/{w['slug']}"
         gpath = f"{work_dir}/aristotle-reader/grc.json"
-        gbytes, gsha = write_json(os.path.join(args.output, gpath), extracted["grc"])
-        variants["grc"] = {
-            "variant_id": "grc", "pack_suffix": "reader-grc", "language": "grc",
-            "licence": GREEK_LICENCE, "credit": GREEK_CREDIT,
-            "edition": w.get("greek_edition") or "",
-            "translator": None, "source": "The Aristotle Reader (line corpus)",
-            "file": gpath, "rows": len(extracted["grc"]), "bytes": len(gbytes), "sha256": gsha,
-            "source_books": extracted["source_books"],
-        }
+        # The CC0 corpus README explicitly excludes Plant and RhetAl.
+        # Plant comes from First1KGreek (CC BY-SA 4.0); the 1966 Fuhrmann/TLG
+        # derivation for RhetAl requires a separate redistribution grant.
+        if wid != "RhetAl":
+            gbytes, gsha = write_json(os.path.join(args.output, gpath), extracted["grc"])
+            variants["grc"] = {
+                "variant_id": "grc", "pack_suffix": "reader-grc", "language": "grc",
+                "licence": ("CC-BY-SA-4.0" if wid == "Plant" else GREEK_LICENCE),
+                "credit": ("Open Greek and Latin First1KGreek, Bekker (Oxford, 1837), lineation by John H. Boyer; CC BY-SA 4.0." if wid == "Plant" else GREEK_CREDIT),
+                "edition": w.get("greek_edition") or "",
+                "translator": None, "source": "The Aristotle Reader (line corpus)",
+                "file": gpath, "rows": len(extracted["grc"]), "bytes": len(gbytes), "sha256": gsha,
+                "source_books": extracted["source_books"],
+            }
 
         # English
         if wid not in SKIP_ENGLISH:
@@ -745,7 +751,7 @@ def main() -> int:
             if wid in SECONDARY_ENGLISH:
                 skey, is_overlay, person, dates, year, basis = SECONDARY_ENGLISH[wid]
                 rows = extract_secondary_rows(data, skey, overlay=is_overlay)
-                vedition = f"{translation_label}"
+                vedition = f"{person} ({year})"
                 vcredit = f"{person} ({dates}) translation, public domain; column rows from The Aristotle Reader, John H. Boyer"
                 vlicence = PD_LICENCE
                 translator = person
@@ -841,7 +847,7 @@ def main() -> int:
         "checked": CHECKED,
         "note": (
             "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, "
-            "with Greek released CC0 1.0. English translations are the Reader's primary facing "
+            "with Greek line corpus CC0 1.0, De Plantis CC BY-SA 4.0 and Rhetorica ad Alexandrum Greek held pending clearance. English translations are the Reader's primary facing "
             "translations where worldwide public-domain clearance was verified, or Perseus TEI "
             "translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). "
             "Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the "

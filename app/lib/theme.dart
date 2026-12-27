@@ -10,6 +10,7 @@ const _fallback = [
   'Scheherazade New',
   'Noto Sans Syriac',
   'Noto Sans Coptic',
+  'Noto Sans Thai',
 ];
 
 /// Ink on white paper with one other colour: the red in which scribes wrote
@@ -115,6 +116,7 @@ TextStyle readingStyle(
     'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
     'syc' || 'syr' => ('Noto Sans Syriac', 1.15, 1.75),
     'cop' => ('Noto Sans Coptic', 1.0, 1.6),
+    'th' || 'tha' => ('Noto Sans Thai', 1.0, 1.6),
     'grc' => (greek.family, 1.0, 1.55),
     _ => ('Gentium Plus', 1.0, 1.55),
   };

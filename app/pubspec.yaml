@@ -54,6 +54,7 @@ flutter:
     - assets/fonts/OFL-alegreyasans.txt
     - assets/fonts/OFL-gentiumplus.txt
     - assets/fonts/OFL-notosanscoptic.txt
+    - assets/fonts/OFL-notosansthai.txt
     - assets/fonts/OFL-notosanssyriac.txt
     - assets/fonts/OFL-notoserifhebrew.txt
     - assets/fonts/OFL-scheherazadenew.txt
@@ -89,6 +90,9 @@ flutter:
     - family: Noto Sans Syriac
       fonts:
         - asset: assets/fonts/NotoSansSyriac.ttf
+    - family: Noto Sans Thai
+      fonts:
+        - asset: assets/fonts/NotoSansThai.ttf
     - family: Noto Sans Coptic
       fonts:
         - asset: assets/fonts/NotoSansCoptic-Regular.ttf

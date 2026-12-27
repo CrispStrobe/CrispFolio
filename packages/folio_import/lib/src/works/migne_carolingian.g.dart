@@ -396,4 +396,19 @@ migne-carolingian.gesta-aldrici	la	220	Auctor incertus	Gesta Aldrici	Migne, Patr
 migne-carolingian.gerardus-vita-romani	la	27	Gerardus S. Medardi	Vita S. Romani	Migne, Patrologia Latina 138	¶;230883
 migne-carolingian.glossa-in-psalmos-xx	la	120	Walafridus Strabo	Expositio in viginti primos psalmos	Migne, Patrologia Latina 114	PSALMUM,¶;264027
 migne-carolingian.glossa-in-quatuor-evangelia	la	157	Walafridus Strabo	Expositio in quatuor evangelia	Migne, Patrologia Latina 114	¶;264025
+migne-carolingian.alcuinus-de-cursu-lunae	la	58	Alcuinus	De cursu et saltu lunae ac bissexto	Migne, Patrologia Latina 101	=,¶,!heads RATIO|DE CURSU|DE SALTU|ARGUMENTUM|ITEM|CALCULATIO,!skip 355 MONITUM>RATIO DE LUNA;228170
+migne-carolingian.alcuinus-de-incarnatione	la	82	Alcuinus	De incarnatione Christi	Migne, Patrologia Latina 101	LIBER,%,¶;228143
+migne-carolingian.alcuinus-liber-sacramentorum	la	51	Alcuinus	Liber sacramentorum	Migne, Patrologia Latina 101	CAPUT,¶;228148
+migne-carolingian.alcuinus-officia-per-ferias	la	271	Alcuinus	Officia per ferias	Migne, Patrologia Latina 101	=,¶,!heads FERIA;228155
+migne-carolingian.adso-de-antichristo	la	24	Adso Dervensis	De Antichristo	Migne, Patrologia Latina 101	¶,!skip 526 MONITUM>ADSONIS ABBATIS;261123
+migne-carolingian.theodorus-poenitentiale	la	20	Theodorus Cantuariensis	Poenitentiale	Migne, Patrologia Latina 99	CAPUT,¶;228120
+migne-carolingian.paulinus-hymni	la	18	Paulinus Aquileiensis	Hymni et rhythmi	Migne, Patrologia Latina 99	=,¶;253112
+migne-carolingian.candidus-vita-eigilis	la	48	Candidus Fuldensis	Vita S. Eigilis	Migne, Patrologia Latina 105	=,¶;252242
+migne-carolingian.candidus-vita-eigilis-metrica	la	39	Candidus Fuldensis	Vita S. Eigilis metrica	Migne, Patrologia Latina 105	=,¶;252243
+migne-carolingian.eriugena-versio-ambiguorum	la	74	Iohannes Scotus Eriugena	Versio Ambiguorum S. Maximi	Migne, Patrologia Latina 122	CAPITULUM,¶;264836
+migne-carolingian.de-computo-pl129	la	264	Auctor incertus	Liber de computo	Migne, Patrologia Latina 129	=#,¶,!lines [IVXLC]+\.(?=$),!skip IN NOMINE DOMINI NOSTRI JESU CHRISTI INCIPIUNT CAPITULA>LIBER DE COMPUTO,!from * MONITUM;228434
+migne-carolingian.martyrologium-autissiodorense	la	128	Auctor incertus	Martyrologium ecclesiae Autissiodorensis	Migne, Patrologia Latina 138	=,¶,!heads JANUARIUS|FEBRUARIUS|MARTIUS|MARS|APRILIS|MAIUS|JUNIUS|JULIUS|AUGUSTUS|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER;229032
+migne-carolingian.abbo-vita-eadmundi	la	36	Abbo Floriacensis	Vita S. Eadmundi	Migne, Patrologia Latina 139	%,¶;230863
+migne-carolingian.adelboldus-vita-henrici	la	55	Adelboldus Traiectensis	Vita Henrici II imperatoris	Migne, Patrologia Latina 140	#;229295
+migne-carolingian.atto-polypticum-textus-alter	la	37	Atto Vercellensis	Polypticum: textus alter	Migne, Patrologia Latina 134	¶,!skip Textus alter>INCIPIT EPISTOLA;228756
 ''';

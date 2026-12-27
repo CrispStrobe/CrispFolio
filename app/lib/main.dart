@@ -23,6 +23,7 @@ Future<void> main() async {
       'Scheherazade New': 'scheherazadenew',
       'Noto Sans Syriac': 'notosanssyriac',
       'Noto Sans Coptic': 'notosanscoptic',
+      'Noto Sans Thai': 'notosansthai',
     };
     for (final MapEntry(key: name, value: file) in fonts.entries) {
       yield LicenseEntryWithLineBreaks([
