@@ -220,3 +220,22 @@
 7670878	la	Justinian I	Codex Iustinianus (with the gloss of Accursius)
 7670911	la	Accursius Guilelmus (catalogue attribution)	Casus longi super Institutis
 7670912	la	Vivianus Tuscus (catalogue attribution)	Casus in terminis super Codice
+7471750	la	Baldus de Ubaldis	Lectura super prima parte Digesti veteris
+7471751	la	Albericus de Rosate	Lectura super secunda parte Digesti veteris
+7534849	la	Baldus de Ubaldis	Lectura super secunda parte Digesti veteris
+7694152	la	Bartolus of Saxoferrato	Lectura super prima parte Digesti veteris
+7694153	la	Bartolus of Saxoferrato	Lectura super secunda parte Digesti veteris
+7645869	de	Anonymous	Schwabenspiegel (Landrechtsbuch)
+7645712	la	Anonymous	Vocabularius iuris utriusque
+7645713	la	Anonymous	Vocabularius iuris utriusque
+7670913	la	Bernard of Parma	Casus longi super quinque libros Decretalium
+7727776	la	Boniface VIII and Clement V	Liber sextus et Constitutiones Clementinae
+7727778	la	Dinus de Mugello	De regulis iuris
+7670904	la	Anonymous	Compendium iuris canonici
+7670905	la	Martin of Opava	Margarita decreti seu Tabula Martiniana
+7726661	la	Gratian	Decretum (with the gloss of Johannes Teutonicus and Bartholomaeus Brixiensis)
+7670880	la	Nicolaus de Tudeschis (catalogue attribution)	Lectura super quinque libros Decretalium (volume I)
+7670881	la	Nicolaus de Tudeschis (catalogue attribution)	Lectura super quinque libros Decretalium (volume II)
+7670929	la	Johannes de Vanckel (catalogue attribution)	Summarium textuale et conclusiones super Sextum
+7670877	la	Simon of Genoa	Synonyma medicinae sive clavis sanationis
+7670930	la	Matthaeus Silvaticus (catalogue attribution)	Liber pandectarum medicinae

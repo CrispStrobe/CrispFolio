@@ -407,6 +407,12 @@ void main() {
     });
   });
 
+  test('signs that are written as numbers are read', () {
+    final xml = page([line(150, 300, 'ἀλλ&#x27; ἐπ&#39; &quot;ἐμὲ&quot; &#xFFFFFFF;')]);
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['160']).pack.build());
+    expect(texts(pack).join(), "ἀλλ' ἐπ' \"ἐμὲ\" &#xFFFFFFF;");
+  });
+
   test(r'a 5 of old type is read as $ and £', () {
     final xml = [
       for (var n = 501; n < 520; n += 2)

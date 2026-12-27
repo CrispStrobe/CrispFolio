@@ -59,6 +59,7 @@ export 'src/syntax.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/universal.dart';
+export 'src/word_pairs.dart';
 export 'src/word_study.dart';
 export 'src/word_usage.dart';
 export 'src/words.dart';

@@ -297,6 +297,11 @@ const frenchMessages = {
       'Poésie et prose persanes, de Roudaki et Ferdowsi à Hafez, Djami et Iqbal',
   'Church Fathers in English': 'Pères de l’Église en anglais',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
+  'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
+  'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
+  'Ancient and Medieval Works in English (Wikisource)':
+      'Œuvres antiques et médiévales en anglais (Wikisource)',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, des tragédies de Sénèque, de Cicéron, Pindare, Arrien, Denys l’Aréopagite et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',

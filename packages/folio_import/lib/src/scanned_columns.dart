@@ -592,7 +592,13 @@ String _plain(String text) => !text.contains('&')
           .replaceAll('&gt;', '>')
           .replaceAll('&quot;', '"')
           .replaceAll('&apos;', "'")
-          .replaceAllMapped(RegExp(r'&#(\d+);'), (m) => String.fromCharCode(int.parse(m[1]!)))
+          .replaceAllMapped(
+            RegExp(r'&#(?:x([0-9a-fA-F]+)|(\d+));'),
+            (m) => switch (int.tryParse(m[1] ?? m[2]!, radix: m[1] == null ? 10 : 16)) {
+              final code? when code <= 0x10ffff => String.fromCharCode(code),
+              _ => m[0]!,
+            },
+          )
           .replaceAll('&amp;', '&');
 
 int _middle(List<int> values) => (values..sort())[values.length ~/ 2];

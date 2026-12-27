@@ -212,7 +212,7 @@ class _ViewBar extends StatelessWidget {
     final needsLink = primary != null && !isLinked && progress == null;
     final canLinkBetter =
         primary != null &&
-        isLinked &&
+        hasLinks(pack, primary) &&
         progress == null &&
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);

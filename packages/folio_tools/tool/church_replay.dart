@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_import/src/church_contents.dart';
 
 /// Offline only. Keep the unmodified source bytes in `<directory>/<id>.source`.
 Future<void> main(List<String> args) async {
@@ -24,7 +25,18 @@ Future<void> main(List<String> args) async {
     'church.lila-2013': (13767, 815),
     'church.lila-2015': (29477, 1609),
     'church.lila-2020': (29727, 1976),
+    'church.trent': (89609, 766),
+    'church.trent-history': (82718, 905),
+    'church.vatican-i': (11743, 180),
+    'church.leo-xiii': (189611, 1111),
+    'church.augsburg-de': (11669, 28),
+    'church.augsburg-en': (12581, 28),
+    'church.apology-de': (92194, 633),
+    'church.apology-en': (110432, 37),
+    'church.heidelberg-de': (20271, 129),
+    'church.heidelberg-en': (21900, 129),
   };
+  final german = <String, Pack>{};
   final kwic = commands.singleWhere((c) => c.name == 'kwic');
   for (final id in expected.keys) {
     final entry = await findEntry(id);
@@ -42,6 +54,22 @@ Future<void> main(List<String> args) async {
     final pack = Pack.open(result.pack.build());
     if (pack.info.id != id || (pack.tokenCount, pack.passageCount) != expected[id]) {
       throw StateError('Unexpected coverage for $id');
+    }
+    for (final work in churchContents[id] ?? const <WorkWithin>[]) {
+      if (pack.find(work.place!).length != 1) throw StateError('Missing $id ${work.place}');
+    }
+    final pair = id.split('-').first;
+    if (pair == 'church.augsburg' || pair == 'church.heidelberg') {
+      if (id.endsWith('-de')) {
+        german[pair] = pack;
+      } else {
+        final other = german[pair]!;
+        for (var i = 0; i < pack.passageCount; i++) {
+          if (alongside(pack, i, other).single != i || alongside(other, i, pack).single != i) {
+            throw StateError('Unexpected correspondence at $id ${pack.refs[i]}');
+          }
+        }
+      }
     }
     if (id == 'church.friedberg-ii') {
       for (final ref in ['X.pr', 'VI.pr', 'Clem.pr', 'X.3.5.12', 'VI.5.13.88']) {

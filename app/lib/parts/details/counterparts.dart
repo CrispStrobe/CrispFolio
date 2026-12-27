@@ -98,7 +98,9 @@ class _CounterpartsState extends State<_Counterparts> {
     final theme = Theme.of(context), info = _other.info;
     final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
     final now = linkedTo(_pack, widget.from, widget.to, _other), marked = _marked;
-    final undo = marked == null ? linkUndo(_pack, widget.from, widget.to, _other) : null;
+    final undo = marked == null && hasLinks(_pack, _other)
+        ? linkUndo(_pack, widget.from, widget.to, _other)
+        : null;
     final words = marked == null ? const <(int, int)>[] : _candidates(now);
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -121,11 +123,12 @@ class _CounterpartsState extends State<_Counterparts> {
             Wrap(
               spacing: 8,
               children: [
-                TextButton.icon(
-                  onPressed: _busy ? null : () => setState(() => _marked = {...now}),
-                  icon: const Icon(Icons.link, size: 20),
-                  label: Text(tr('Correct the link')),
-                ),
+                if (hasLinks(_pack, _other))
+                  TextButton.icon(
+                    onPressed: _busy ? null : () => setState(() => _marked = {...now}),
+                    icon: const Icon(Icons.link, size: 20),
+                    label: Text(tr('Correct the link')),
+                  ),
                 if (undo != null)
                   TextButton.icon(
                     onPressed: _busy ? null : () => _store(undo),

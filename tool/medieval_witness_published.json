@@ -4589,5 +4589,414 @@
       }
     ],
     "verification": "Independent full SHA-256 and exact byte read-back, 2026-12-27; original publisher timed out after commit."
+  },
+  {
+    "revision": "4463399bc07da0df20b397439e1a4c8f61df4d48",
+    "receipt": "audit/medieval_08aee69ba7f1721341bafcea2dbb7a07b671ec5551289ae036bc2aba42795fa6.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7471750",
+        "language": "und",
+        "author": "Baldus <de Ubaldis>",
+        "title": "Super prima parte Digesti veteris",
+        "edition": "Baldus <de Ubaldis>: Super prima parte Digesti veteris. [Mailand] : [Leonhard Pachel und Ulrich Scinzenzeller], 17. Nov. 1488 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-298565",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7471750",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 591 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-baldus-de-ubaldis/works/print-7471750/blb-7471750/und-ocr.txt",
+        "bytes": 5072343,
+        "sha256": "e70a41af93ba71fe4c43294166c50444840db50ad68a3e9fec58b7c270537b7f",
+        "alto": {
+          "path": "authors/blb-baldus-de-ubaldis/works/print-7471750/blb-7471750/und-alto.xml",
+          "bytes": 102807186,
+          "sha256": "cf237605a088a79ad1347e00b220642c9fbe312c3d2bfa8e0cb20bc302d02832"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7471751",
+        "language": "und",
+        "author": "Albericus <de Rosate>",
+        "title": "Super secunda parte Digesti veteris",
+        "edition": "Albericus <de Rosate>: Super secunda parte Digesti veteris. [Pavia] : [Franciscus de Guaschis für Johannes de Legnano (???)], 18. März 1499 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-298570",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7471751",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 321 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-albericus-de-rosate/works/print-7471751/blb-7471751/und-ocr.txt",
+        "bytes": 3093386,
+        "sha256": "766819e852af8180d5bf3eacb0102bb1f6563ab7aefc3bd57e5ca18c16e41c6b",
+        "alto": {
+          "path": "authors/blb-albericus-de-rosate/works/print-7471751/blb-7471751/und-alto.xml",
+          "bytes": 64885691,
+          "sha256": "1c68777a8f84785e1b1ba03a1148142daed88f2c370f49efb82d72a8b3217e52"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "8debd5f583deaf11df03cbaad182c61801c605c2",
+    "receipt": "audit/medieval_bb979d5352e35d6635d6f49fa9c1048aaedbe8aadb6a7cd8219300c28650e998.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7534849",
+        "language": "und",
+        "author": "Baldus <de Ubaldis>",
+        "title": "Baldus super .ij. parte digesti veteris : cum eiusdem supra quingentis nouis additionibus / [Baldus de Ubaldis]",
+        "edition": "Baldus super .ij. parte digesti veteris : cum eiusdem supra quingentis nouis additionibus / [Baldus de Ubaldis]. Venetijs : in edibus Georgij Ariuabeni, M.CCCCC.VII · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-303829",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7534849",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 505 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-baldus-de-ubaldis/works/print-7534849/blb-7534849/und-ocr.txt",
+        "bytes": 4405017,
+        "sha256": "6afe9b3ede64240e4ef01458b9fb62f782957f728663e3fe199b829f91d20cfe",
+        "alto": {
+          "path": "authors/blb-baldus-de-ubaldis/works/print-7534849/blb-7534849/und-alto.xml",
+          "bytes": 95747837,
+          "sha256": "006eeb4cbdc7a3e24f9108b7be76a8ff31148e02cc3bcc3e6ac8b787a5560163"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7694152",
+        "language": "und",
+        "author": "Bartolus <de Saxoferrato>",
+        "title": "[Super Digesto veteri 1] : Lectura super prima parte Digesti veteris. Mit Apostillae von Alexander <de Imola> und Bernardinus Capitaneus de Landriano",
+        "edition": "Bartolus <de Saxoferrato>: [Super Digesto veteri 1] : Lectura super prima parte Digesti veteris. Mit Apostillae von Alexander <de Imola> und Bernardinus Capitaneus de Landriano. [Venedig] : [Baptista de Tortis], 12. Apr. 1494 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-318389",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7694152",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 453 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-bartolus-de-saxoferrato/works/print-7694152/blb-7694152/und-ocr.txt",
+        "bytes": 4102953,
+        "sha256": "76cc81bad6de607d7b26621ecb7aa5e607d56db71ea806b2a3ff106eb3f73454",
+        "alto": {
+          "path": "authors/blb-bartolus-de-saxoferrato/works/print-7694152/blb-7694152/und-alto.xml",
+          "bytes": 92625053,
+          "sha256": "92ebd392dfd1c51a6748ec0a6fe0176aed0f859409eb502aea681ff73dadee37"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "ab21ce2e45d971217a48147a50fcd4fe2ab87139",
+    "receipt": "audit/medieval_222ac1c9b851ad793744da06ebd810bf18a89d8e27916865ffe01b8d303b84ed.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7694153",
+        "language": "und",
+        "author": "Bartolus <de Saxoferrato>",
+        "title": "[Super Digesto veteri. 2]Lectura super secunda parte Digesti veteris / Mit Apostillae von Alexander <de Imola> und Bernardinus Capitaneus de Landriano",
+        "edition": "[Super Digesto veteri. 2]Lectura super secunda parte Digesti veteris / Mit Apostillae von Alexander <de Imola> und Bernardinus Capitaneus de Landriano. [Venedig] : [Baptista de Tortis], 6. Feb. 1492/93 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-318397",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7694153",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 328 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-bartolus-de-saxoferrato/works/print-7694153/blb-7694153/und-ocr.txt",
+        "bytes": 2983455,
+        "sha256": "47494bf9dc97ba61eb530c2c38d1f0052b8b50645b7ef4abaa1194c361cffaba",
+        "alto": {
+          "path": "authors/blb-bartolus-de-saxoferrato/works/print-7694153/blb-7694153/und-alto.xml",
+          "bytes": 68634650,
+          "sha256": "e7ecbcd5fa3ed40ccfb1868c48ad6a8cf652284f4a52d46d51f69e68b1ee9f9c"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7645869",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Landrechtsbuch (Schwabenspiegel)",
+        "edition": "Landrechtsbuch (Schwabenspiegel). [Augsburg] : [Günther Zainer], um 1475 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-313565",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7645869",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 230 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7645869/blb-7645869/und-ocr.txt",
+        "bytes": 583331,
+        "sha256": "3af02435a3fd8771cb99f7853542d8047394df38cfc358f6077b739455f3c456",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7645869/blb-7645869/und-alto.xml",
+          "bytes": 12343719,
+          "sha256": "7116ce354844a766257e42dfe121863f992c5872fce2a99697b1e0e566839ca3"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7645712",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Vocabularius iuris utriusque",
+        "edition": "Vocabularius iuris utriusque. [Speyer] : [Peter Drach], Sept. 1478 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-313403",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7645712",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 473 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7645712/blb-7645712/und-ocr.txt",
+        "bytes": 1290677,
+        "sha256": "07242b7ae5a22f5abc3bd81e52bd12993b02f0d5636c605b56d9189fbebf6f37",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7645712/blb-7645712/und-alto.xml",
+          "bytes": 24651378,
+          "sha256": "a9614c7130c84dce4c79d5a802f791970d5549c74fb49bfb02a09c30077b96c5"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7645713",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Vocabularius iuris utriusque",
+        "edition": "Vocabularius iuris utriusque. [Basel] : [Nikolaus Kessler], 17. Aug. 1488 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-313416",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7645713",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 291 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7645713/blb-7645713/und-ocr.txt",
+        "bytes": 1318624,
+        "sha256": "e8f4c181d1d48043b7870a8c0ad3c0ec7b68e573b27c84ac87fa11fcfb5464a9",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7645713/blb-7645713/und-alto.xml",
+          "bytes": 27297722,
+          "sha256": "aae1ca0aaabf604427d4dcc0ab3262a3b4ed9777ac1f2dac096fb8f39967d321"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670913",
+        "language": "und",
+        "author": "Bernardus <Bottonius>",
+        "title": "Casus longi super quinque libros Decretalium",
+        "edition": "Bernardus <Bottonius>: Casus longi super quinque libros Decretalium. [Basel] : [Michael Wenssler], nicht nach 1479 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-316015",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670913",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 619 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-bernardus-bottonius/works/print-7670913/blb-7670913/und-ocr.txt",
+        "bytes": 2006826,
+        "sha256": "2ce6f7c857203494c9b35316a300dc8ba66e9919559ad46f44faa3f394efaa35",
+        "alto": {
+          "path": "authors/blb-bernardus-bottonius/works/print-7670913/blb-7670913/und-alto.xml",
+          "bytes": 35853381,
+          "sha256": "a9e00bb38c765946d20f79aaeb0e1424c240c8dbfe861cd09554d83f7c185ac0"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "13d95079b945a178eb62d94977df03ece5e0ca1d",
+    "receipt": "audit/medieval_02b2602751395d16a03642d15e32a9831455ef9437252373fa2d25fa7f2de362.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7727776",
+        "language": "und",
+        "author": "Klemens <V., Papst>",
+        "title": "Sextus et Clementine de Tortis",
+        "edition": "Bonifatius <VIII., Papst>; Klemens <V., Papst>: Sextus et Clementine de Tortis. Uenetijs : per Baptistam de Tortis, 17.XI.1497 und 20.XII.1496 [vielmehr um 1498] · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-322820",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7727776",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 329 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-klemens-v-papst/works/print-7727776/blb-7727776/und-ocr.txt",
+        "bytes": 3658039,
+        "sha256": "43f326e2df1a6d6fdc8b4dac095cdd0fde270f158411bfff70cba119bd068da6",
+        "alto": {
+          "path": "authors/blb-klemens-v-papst/works/print-7727776/blb-7727776/und-alto.xml",
+          "bytes": 74444720,
+          "sha256": "b9a9f647ed01a4572d2507075cbc3d7deb0851d6f7ca7c61d71206d710a34375"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7727778",
+        "language": "und",
+        "author": "Dinus <Mugellanus>",
+        "title": "De regulis iuris",
+        "edition": "Dinus <Mugellanus>: De regulis iuris. [Venedig] : [Baptista de Tortis], 10. März 1498 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-322846",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7727778",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 53 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-dinus-mugellanus/works/print-7727778/blb-7727778/und-ocr.txt",
+        "bytes": 464659,
+        "sha256": "8c32b1d4d14d3e487c461686790d5344fb05e22909a72db940da4022325f0dd2",
+        "alto": {
+          "path": "authors/blb-dinus-mugellanus/works/print-7727778/blb-7727778/und-alto.xml",
+          "bytes": 9468188,
+          "sha256": "6ed52f15cc63daa7e59ce787c80925ec65b1ef33cc60d0aba7e5a9a6e297b554"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670904",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Compendium iuris canonici",
+        "edition": "Compendium iuris canonici. [Straßburg] : [Drucker des Jordanus (=Georg Husner)], 9. Feb. 1499 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315971",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670904",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 319 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7670904/blb-7670904/und-ocr.txt",
+        "bytes": 1239940,
+        "sha256": "ec4753a3ba7e8add4f152b7a712cab1a1c06085622cfb39b9d5fe4a957aa3fd2",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7670904/blb-7670904/und-alto.xml",
+          "bytes": 25652322,
+          "sha256": "5e52703b8cd244a4ea95dcc85621a55757474309a60cd8e7b36184a230227bb8"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670905",
+        "language": "und",
+        "author": "Martin <Gnesen, Erzbischof>",
+        "title": "Margarita decreti seu Tabula Martiniana",
+        "edition": "Martin <Gnesen, Erzbischof>: Margarita decreti seu Tabula Martiniana. [Straßburg] : [Georg Husner], 24. Dez. 1499 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315982",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670905",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 217 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-martin-gnesen-erzbischof/works/print-7670905/blb-7670905/und-ocr.txt",
+        "bytes": 873157,
+        "sha256": "a564d32c1b2ac3fffc82485a6229ef79c3da1dca456ac0909fc15f230cd308e4",
+        "alto": {
+          "path": "authors/blb-martin-gnesen-erzbischof/works/print-7670905/blb-7670905/und-alto.xml",
+          "bytes": 18807603,
+          "sha256": "432b116bfa85ef18bfe126e0d05ffc927693a2d7d011b4f116d4652dc7ac9df3"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "f834cc2dea08b43c60098c823b6ec648e5ac78b5",
+    "receipt": "audit/medieval_622b19ee9c0e628dee3c1967c9528990c47bf73f04f7a4a4261825ad980df568.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7726661",
+        "language": "und",
+        "author": "Gratianus <de Clusio>",
+        "title": "Decretum / Gratianus <de Clusio>. Mit Komm. von Johannes Teutonicus u. Bartholomaeus Brixiensis",
+        "edition": "Decretum / Gratianus <de Clusio>. Mit Komm. von Johannes Teutonicus u. Bartholomaeus Brixiensis. [Basel] : [Michael Wenssler], 5. Sept. 1482 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-322748",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7726661",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 767 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-gratianus-de-clusio/works/print-7726661/blb-7726661/und-ocr.txt",
+        "bytes": 6681425,
+        "sha256": "15f4f158b828b467def19911f950a189da0f8cc8663dc4bbba68ffa8610a6caf",
+        "alto": {
+          "path": "authors/blb-gratianus-de-clusio/works/print-7726661/blb-7726661/und-alto.xml",
+          "bytes": 135961998,
+          "sha256": "569de00384b85be1db85a087a099cfbba0e3df3b3cba2db408e06d4cfc278ad2"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "d2f559865816c22ab06a9580d086cb37e86e821f",
+    "receipt": "audit/medieval_34aa89b0e5035530a61b76aaf715c8d7afbe56173380735e5b2509ec9a6f4a79.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7670880",
+        "language": "und",
+        "author": "Nicolaus <de Tudeschis>",
+        "title": "Nicolaus <de Tudeschis>: Lectura super quinque libros Decretalium. [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81 : 1(1480). [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1481",
+        "edition": "Nicolaus <de Tudeschis>: Lectura super quinque libros Decretalium. [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81 : 1(1480). [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1481 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315896",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670880",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 637 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-nicolaus-de-tudeschis/works/print-7670880/blb-7670880/und-ocr.txt",
+        "bytes": 4010699,
+        "sha256": "cf0c4a9ec03f5ecb53fb8f0dc9cf3d898c6aa383129b4717e3b4ecbeadc621a6",
+        "alto": {
+          "path": "authors/blb-nicolaus-de-tudeschis/works/print-7670880/blb-7670880/und-alto.xml",
+          "bytes": 77944882,
+          "sha256": "687bc69a710d648ea69f4faac2757cefbcb38d2242b658fc83215ff5700ebddb"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "dcbb2cda31823bc7e0540dd3a5aa2eacfe80e8c8",
+    "receipt": "audit/medieval_af40ba6bfdc29b5b5706bfd5f1fe9c995eefa5616c246bd8c34bb277802fa6be.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7670881",
+        "language": "und",
+        "author": "Nicolaus <de Tudeschis>",
+        "title": "Nicolaus <de Tudeschis>: Lectura super quinque libros Decretalium. [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81 : 2(1480). [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81",
+        "edition": "Nicolaus <de Tudeschis>: Lectura super quinque libros Decretalium. [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81 : 2(1480). [Basel] : [Johann Besicken oder Bernhard Richel Johann Amerbach], 1480-81 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315909",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670881",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 1037 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-nicolaus-de-tudeschis/works/print-7670881/blb-7670881/und-ocr.txt",
+        "bytes": 6658895,
+        "sha256": "3aa952dffb6df40f82084143cc65fe8805c55b106ad86673a56a1ffc66a04152",
+        "alto": {
+          "path": "authors/blb-nicolaus-de-tudeschis/works/print-7670881/blb-7670881/und-alto.xml",
+          "bytes": 133557885,
+          "sha256": "5e32b1e1cf1cdd3d674ce3e674e4627f92867dc9b20e67996cf89a411d3bd746"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670929",
+        "language": "und",
+        "author": "Johannes <de Vanckel>",
+        "title": "Summarium textuale et conclusiones super Sextum",
+        "edition": "Johannes <de Vanckel>: Summarium textuale et conclusiones super Sextum. [Köln] : [Johann Koelhoff d. Ä.], [1. Feb. 1465 vielmehr 1485] · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-316114",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670929",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 518 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-johannes-de-vanckel/works/print-7670929/blb-7670929/und-ocr.txt",
+        "bytes": 1684377,
+        "sha256": "3390ff64f137ef34ec717761e0fb0a92c416a94bed4c192e4edfbaca544f85d5",
+        "alto": {
+          "path": "authors/blb-johannes-de-vanckel/works/print-7670929/blb-7670929/und-alto.xml",
+          "bytes": 34924509,
+          "sha256": "87db9914f71fa7291a3aecd3f342db6616f69ac7c40d02168233f0a9f65176b7"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670877",
+        "language": "und",
+        "author": "Simon <Ianuensis>",
+        "title": "Synonyma medicinae sive clavis sanationis",
+        "edition": "Simon <Ianuensis>: Synonyma medicinae sive clavis sanationis. [Venedig] : [Guglielmo Anima Mia], 13. Nov. 1486 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315861",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670877",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 203 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-simon-ianuensis/works/print-7670877/blb-7670877/und-ocr.txt",
+        "bytes": 1047577,
+        "sha256": "47c77b5365fafad229aa410cd48ec094050996a1d2e6fbf21ab305234374b8d7",
+        "alto": {
+          "path": "authors/blb-simon-ianuensis/works/print-7670877/blb-7670877/und-alto.xml",
+          "bytes": 19175600,
+          "sha256": "f5c92e801f8c66a15cffe24ec23ca9f40cfe6baa4caa5be5b130639f2827b3a5"
+        }
+      }
+    ]
+  },
+  {
+    "revision": "1caf34d27fbebc7d73e9f9e50e661636247f029e",
+    "receipt": "audit/medieval_04013cefbb5b4d1535bd93141e778e94ad8ac4734a139b76eaade87cbc9d97e3.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7670930",
+        "language": "und",
+        "author": "Matthaeus <Silvaticus>",
+        "title": "Liber pandectarum medicinae / Matthaeus <Silvaticus>. Hrsg.: Matthaeus Moretus",
+        "edition": "Liber pandectarum medicinae / Matthaeus <Silvaticus>. Hrsg.: Matthaeus Moretus. [Venedig] : [Johann von Köln und Johann Manthen], 10. Okt. 1480 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-316129",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670930",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 489 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-matthaeus-silvaticus/works/print-7670930/blb-7670930/und-ocr.txt",
+        "bytes": 2642755,
+        "sha256": "1a85664463f6bb4b844017acf6e58b37f85561c3e557198305b07f4a648b2c27",
+        "alto": {
+          "path": "authors/blb-matthaeus-silvaticus/works/print-7670930/blb-7670930/und-alto.xml",
+          "bytes": 50412884,
+          "sha256": "82f54dd1cdbb38e40466e95dbd6993e5feb70d00c38f77d2e65b43085de1f2af"
+        }
+      }
+    ]
   }
 ]

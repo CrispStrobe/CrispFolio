@@ -85,8 +85,8 @@ void main() {
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 43),
-      ('tafsir', 61),
-      ('quran-studies', 21),
+      ('tafsir', 70),
+      ('quran-studies', 50),
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);
@@ -153,6 +153,28 @@ void main() {
     expect(pack.passageText(1), 'الْعِلْمُ');
   });
 
+  test('published Wroot collection has 57 bilingual TEI pairs outside store builds', () async {
+    final collection = named('wroot-bonaventure');
+    final works = await worksOf(collection);
+    expect(works, hasLength(114));
+    expect(works.where((work) => work.language == 'la'), hasLength(57));
+    expect(works.where((work) => work.language == 'en'), hasLength(57));
+    expect(
+      works.map((work) => work.id.replaceFirst(RegExp(r'-(en|la)$'), '')).toSet(),
+      hasLength(57),
+    );
+    for (final work in works) {
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/${work.language}-tei.xml'));
+      expect(revision, 'dc2ae49383a88bda77b5db70f6cead340bc9e7cd');
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      final licence = collection.entry(work).info().licence;
+      expect(licence.id, 'CC-BY-NC-4.0');
+      expect(licence.availableInCorpus(forStore: false), isTrue);
+      expect(licence.availableInCorpus(forStore: true), isFalse);
+    }
+  });
+
   test('Wroot reader holds matching chunk addresses and respects Tier B', () async {
     final c = named('wroot-bonaventure');
     final xml = utf8.encode(
@@ -182,10 +204,10 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(280));
-    expect(works.map((w) => w.place).toSet(), hasLength(278));
+    expect(works, hasLength(299));
+    expect(works.map((w) => w.place).toSet(), hasLength(297));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(218));
+    expect(prints, hasLength(237));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
