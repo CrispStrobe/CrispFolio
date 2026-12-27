@@ -72,3 +72,5 @@ python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio 
 ## Verification
 
 The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
+
+See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.
