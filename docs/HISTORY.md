@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Tertullian, Irenaeus, Ambrose and Leo in German.** 26 works, 675,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+  read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume

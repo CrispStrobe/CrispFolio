@@ -92,6 +92,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
+| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `f6e24aef` | 26 | Public domain | [below](#church-fathers-in-german-from-scans) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -184,7 +185,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Source | Licence | State |
 |---|---|---|
 | Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. Not taken page by page. The printed volumes come from the Internet Archive instead (next row). The date of death of each translator has to be checked, as for the three that are here |
-| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. To be marked as read by machine |
+| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. [Seven volumes are in](#church-fathers-in-german-from-scans); next Athanasius, Gregory of Nyssa, Basil, Jerome, the Apostolic Fathers, Hilary, Clement and Cyril |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
@@ -292,6 +293,18 @@ etgladium.de offers the files whole; its editor, Sachariy Mark, revised the text
 `python3 tool/german_fathers_tei.py FOLDER OUT` makes TEI of them. The numbers are those of the Greek texts, checked against First1KGreek: seven verses of First Clement
 (16.3, 26.3, 35.12, 36.3, 38.2 and chapter 65, which the file lacks) and one each of Second Clement (2.5) and Hermas (3.3.5) have no number of their own.
 Justin's *Dialogue with Trypho* and Eusebius are there too, but their translator Philipp Haeuser died in 1960, so they stay out until 2031.
+
+### Church Fathers in German, from scans
+
+675,000 words from seven volumes, printed 1871–1877: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
+ten works of Ambrose (Franz Xaver Schulte) and Leo's 96 sermons (M. M. Wilden). The text of the Internet Archive was not good enough, so the page images were read again:
+see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and numbers](../tool/german_scans_works.json).
+
+- **Not proofread.** 98.8 % of the words of *De fuga saeculi* were right against a proofread text. Some notes, or parts of them, still stand in the text.
+- **Numbers** were checked against the English and Latin editions: all chapters are there. Sections without a number of their own: ten in Irenaeus, five in Ambrose's
+  *De officiis*, thirteen in his two funeral speeches, four in Leo. They stand with the section before.
+- **Leo.** The volume prints the first two sermons as one; here they are two, as in Migne. The headings of the sermons are shortened.
+- **Left out**: introductions, notes, and for now Ambrose's *De excessu fratris*, which has no numbers in this print.
 
 ### Vetera Novis mirror
 

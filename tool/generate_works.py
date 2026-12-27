@@ -591,6 +591,16 @@ def german_fathers():
         yield row(w['id'], 'de', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'], f'{book}; tr. {translator}', w['file'])
 
 
+def german_scans():
+    """German translations of the Church Fathers, read from scans and made into TEI by tool/fraktur_scans."""
+    d = json.loads(read(f'{HERE}/tool/german_scans_works.json'))
+    sys.path.insert(0, f'{HERE}/tool/fraktur_scans')
+    from tei import source
+    for w in d['works']:
+        book, translator = source(w, d['volumes'])
+        yield row(w['id'], 'de', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'], f'{book}; tr. {translator}', w['file'])
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1411,6 +1421,7 @@ COLLECTIONS = {
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
     'german-fathers': german_fathers,
+    'german-fathers-scans': german_scans,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

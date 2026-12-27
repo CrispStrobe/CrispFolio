@@ -1,0 +1,50 @@
+"""The misread words: {word: right word}, from the words of all volumes together. And the words that are known, to part joined ones."""
+
+import re, subprocess, collections, json
+from hocr import WORK
+
+c, good = map(collections.Counter, json.load(open(WORK + '/words.json', encoding='utf8')))
+P = [
+    x.split('/')
+    for x in 'b/h h/b f/s s/f n/u u/n v/p p/v d/b b/d i/j t/k k/t B/V V/B R/N N/R S/G G/S C/E E/C c/e e/c x/r r/x x/k l/t U/A A/U K/R R/K J/I i/l l/i r/t t/r A/U ce/c ci/e u/ü ü/u a/ä o/ö ss/s sss/ss m/in in/m ni/m m/ni ei/e ie/e tt/t ll/l nn/n rr/r ee/e ff/f st/ft ft/st G/E E/G S/E T/E T/C C/T F/J J/F D/O O/D H/S M/W W/M R/B B/R ck/k k/ck gg/g ö/o ä/a'.split()
+]
+
+
+def alike(w):
+    for a, b in P:
+        for m in re.finditer(a, w):
+            v = w[: m.start()] + b + w[m.end() :]
+            if v != w:
+                yield v
+
+
+bad = set(
+    subprocess.run(
+        ['hunspell', '-d', 'de_DE', '-i', 'utf-8', '-l'], input='\n'.join(w for w in c if len(w) > 2) + '\n', capture_output=True, text=True
+    ).stdout.split()
+)
+fix = {}
+for w in bad:
+    k = c[w]
+    if good[w] > 0 or k > 60:
+        continue
+    L = [v for v in alike(w) if c[v] >= max(12 if len(w) < 8 else 5, 12 * k)]
+    if not L and len(w) > 5:
+        L = [v for x in alike(w) for v in alike(x) if c[v] >= max(20, 20 * k)]
+    # a capital before the word: AUnd
+    if not L and re.match('[A-ZÄÖÜ]{2}[a-z]', w):
+        L = [v for v in (w[1:], w[1:].lower()) if c[v] >= 20]
+    if L:
+        fix[w] = max(L, key=lambda v: c[v])
+NOT = set(
+    '''Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott'''.split()
+)
+fix = {w: v for w, v in fix.items() if w not in NOT and (len(w) > 3 or c[v] > 400)}
+for _ in range(3):
+    fix = {w: fix.get(v, v) for w, v in fix.items()}
+fix = {w: v for w, v in fix.items() if w != v and (v not in bad or c[v] >= 60)}
+known = sorted(w for w in c if len(w) > 1 and (c[w] >= 25 and w not in bad or good[w] > 1))
+json.dump(fix, open(WORK + '/fix.json', 'w'), ensure_ascii=False)
+json.dump({w: c[w] for w in known}, open(WORK + '/known.json', 'w'), ensure_ascii=False)
+json.dump(sorted(bad), open(WORK + '/bad.json', 'w'), ensure_ascii=False)
+print(len(bad), 'unknown to the dictionary,', len(fix), 'put right,', len(known), 'known')
