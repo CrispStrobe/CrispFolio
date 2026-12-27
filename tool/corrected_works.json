@@ -2616,6 +2616,276 @@
     "43"
    ],
    "legible": "grc"
+  },
+  "pg.3": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_3",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_3/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_3_djvu.xml",
+   "analysed": "PG/PG003_tagged_text.vert",
+   "columns": [
+    "3"
+   ],
+   "bytes": 2954118
+  },
+  "pg.5": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_5",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_5/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_5_djvu.xml",
+   "analysed": "PG/PG005_tagged_text.vert",
+   "columns": [
+    "5"
+   ],
+   "bytes": 1019090
+  },
+  "pg.6": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_6",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_6/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_6_djvu.xml",
+   "analysed": "PG/PG006_tagged_text.vert",
+   "columns": [
+    "6"
+   ],
+   "bytes": 3961508
+  },
+  "pg.9": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_9",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_9/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_9_djvu.xml",
+   "analysed": "PG/PG009_tagged_text.vert",
+   "columns": [
+    "9"
+   ],
+   "bytes": 2266291
+  },
+  "pg.16.3": {
+   "scan": "patrologiae_cursus_completus_gr_vol_016c",
+   "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_016c/patrologiae_cursus_completus_gr_vol_016c_djvu.xml",
+   "analysed": "PG/PG016_3_tagged_text.vert",
+   "columns": [
+    "16"
+   ],
+   "bytes": 1617514
+  },
+  "pg.42": {
+   "scan": "patrologiae_cursus_completus_gr_vol_042",
+   "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_042/patrologiae_cursus_completus_gr_vol_042_djvu.xml",
+   "analysed": "PG/PG042_tagged_text.txt",
+   "columns": [
+    "42"
+   ],
+   "bytes": 3040454
+  },
+  "pg.71": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_71",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_71/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_71_djvu.xml",
+   "analysed": "PG/PG071_tagged_text.vert",
+   "columns": [
+    "71"
+   ],
+   "bytes": 4086787
+  },
+  "pg.73": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_73",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_73/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_73_djvu.xml",
+   "analysed": "PG/PG073_tagged_text.vert",
+   "columns": [
+    "73"
+   ],
+   "bytes": 4174693
+  },
+  "pg.87.1": {
+   "scan": "patrologiae_cursus_completus_gr_vol_087_1",
+   "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_087_1/patrologiae_cursus_completus_gr_vol_087_1_djvu.xml",
+   "analysed": "PG/PG087_1_tagged_text.vert",
+   "columns": [
+    "87"
+   ],
+   "bytes": 4258528
+  },
+  "pg.101": {
+   "scan": "bim_early-english-books-1641-1700_1860_101",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1860_101/bim_early-english-books-1641-1700_1860_101_djvu.xml",
+   "analysed": "PG/PG101_tagged_text.vert",
+   "columns": [
+    "101"
+   ],
+   "bytes": 4643760
+  },
+  "pg.107": {
+   "scan": "bim_early-english-books-1641-1700_1863_107",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1863_107/bim_early-english-books-1641-1700_1863_107_djvu.xml",
+   "analysed": "PG/PG107_tagged_text.txt",
+   "columns": [
+    "107"
+   ],
+   "bytes": 4283515
+  },
+  "pg.109": {
+   "scan": "bim_early-english-books-1641-1700_1863_109",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1863_109/bim_early-english-books-1641-1700_1863_109_djvu.xml",
+   "analysed": "PG/PG109_tagged_text.vert",
+   "columns": [
+    "109"
+   ],
+   "bytes": 4572547
+  },
+  "pg.112": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_112",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_112/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_112_djvu.xml",
+   "analysed": "PG/PG112_tagged_text.vert",
+   "columns": [
+    "112"
+   ],
+   "bytes": 2569543
+  },
+  "pg.113": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_113",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_113/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_113_djvu.xml",
+   "analysed": "PG/PG113_tagged_text.vert",
+   "columns": [
+    "113"
+   ],
+   "bytes": 3221631
+  },
+  "pg.118": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_118",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_118/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_118_djvu.xml",
+   "analysed": "PG/PG118_tagged_text.vert",
+   "columns": [
+    "118"
+   ],
+   "bytes": 4946735
+  },
+  "pg.121": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_121",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_121/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_121_djvu.xml",
+   "analysed": "PG/PG121_tagged_text.vert",
+   "columns": [
+    "121"
+   ],
+   "bytes": 4547175
+  },
+  "pg.122": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_122",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_122/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_122_djvu.xml",
+   "analysed": "PG/PG122_tagged_text.vert",
+   "columns": [
+    "122"
+   ],
+   "bytes": 4784332
+  },
+  "pg.123": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_123",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_123/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_123_djvu.xml",
+   "analysed": "PG/PG123_tagged_text.vert",
+   "columns": [
+    "123"
+   ],
+   "bytes": 4783742
+  },
+  "pg.124": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_124",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_124/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_124_djvu.xml",
+   "analysed": "PG/PG124_tagged_text.vert",
+   "columns": [
+    "124"
+   ],
+   "bytes": 4848311
+  },
+  "pg.125": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_125",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_125/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_125_djvu.xml",
+   "analysed": "PG/PG125_tagged_text.vert",
+   "columns": [
+    "125"
+   ],
+   "bytes": 4990141
+  },
+  "pg.126": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_126",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_126/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_126_djvu.xml",
+   "analysed": "PG/PG126_tagged_text.vert",
+   "columns": [
+    "126"
+   ],
+   "bytes": 4753976
+  },
+  "pg.134": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_134",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_134/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_134_djvu.xml",
+   "analysed": "PG/PG134_tagged_text.vert",
+   "columns": [
+    "134"
+   ],
+   "bytes": 6066790
+  },
+  "pg.139": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_139",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_139/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_139_djvu.xml",
+   "analysed": "PG/PG139_tagged_text.vert",
+   "columns": [
+    "139"
+   ],
+   "bytes": 4619237
+  },
+  "pg.146": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_146",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_146/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_146_djvu.xml",
+   "analysed": "PG/PG146_tagged_text.vert",
+   "columns": [
+    "146"
+   ],
+   "bytes": 5034268
+  },
+  "pg.148": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_148",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_148/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_148_djvu.xml",
+   "analysed": "PG/PG148_tagged_text.vert",
+   "columns": [
+    "148"
+   ],
+   "bytes": 4862155
+  },
+  "pg.151": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_151",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_151/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_151_djvu.xml",
+   "analysed": "PG/PG151_tagged_text.vert",
+   "columns": [
+    "151"
+   ],
+   "bytes": 7007879
+  },
+  "pg.153": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_153",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_153/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_153_djvu.xml",
+   "analysed": "PG/PG153_tagged_text.vert",
+   "columns": [
+    "153"
+   ],
+   "bytes": 4360780
+  },
+  "pg.155": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_155",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_155/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_155_djvu.xml",
+   "analysed": "PG/PG155_tagged_text.vert",
+   "columns": [
+    "155"
+   ],
+   "bytes": 3744722
+  },
+  "pg.157": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_157",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_157/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_157_djvu.xml",
+   "analysed": "PG/PG157_tagged_text.vert",
+   "columns": [
+    "157"
+   ],
+   "bytes": 2658386
+  },
+  "pg.158": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_158",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_158/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_158_djvu.xml",
+   "analysed": "PG/PG158_tagged_text.vert",
+   "columns": [
+    "158"
+   ],
+   "bytes": 3999146
   }
  }
 }
