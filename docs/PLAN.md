@@ -145,8 +145,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Medieval Hebrew poets**: Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and Moses ibn Ezra from editions of their own time or before
   1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
   they need another source or scans. Hebrew OCR in CrispEmbed could read them.
-- **Pointing whole books**: try the model for older Hebrew on the prose of `ben-yehuda-classics`, which is of the Haskalah and has points
-  on a few words. Those are a test that costs nothing: how many does the model get right?
 
 ### Latin sources
 
