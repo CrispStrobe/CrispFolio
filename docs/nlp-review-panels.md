@@ -59,3 +59,11 @@ python3 tool/score_nlp_review.py ar.review.json ar.adjudicated.json /path/to/cri
 ```
 
 All six panels passed an offline Chromium workflow test with temporary placeholder tags. The five native scoring runs also used placeholder tags to check the file format and offsets. These checks yield no linguistic accuracy estimate. No placeholder sheet belongs in a training or evaluation set.
+
+## Persian cross-checks outside the six panels
+
+The [Persian Digital Library manifest](../tool/persian_works.json) adds 110 works from the Roshan Institute at the University of Maryland. The [edition notes](SOURCES.md) describe their Ganjoor origin, the parallel files and missing edition information. The snapshot at [1d9ec24](https://github.com/PersDigUMD/PDL/tree/1d9ec2450d62874f60dc5fd9e6c55c7048c5a36c) is CC BY-SA 4.0. Reserve this source for evaluation. Exclude it from training, distillation, vocabulary construction, threshold tuning and checkpoint selection.
+
+For a future blind review, compare Nāṣir-i Khusraw’s travel prose (`pdl.naserkhosro.safarname`) with Hujvīrī’s Sufi prose (`pdl.hojviri.kashfol-mahjoob`). Use the verse selection `pdl.saadi.golestan` as a separate poetry sample. It cannot measure performance on the prose of the *Golestan*.
+
+Retain the source path, revision, passage ID, attribution and original spelling. Group parallel spellings of a passage together and check for overlap with Ganjoor, pesOPV and the existing evaluation panel. Freeze passage IDs before prediction. Have two readers annotate and adjudicate each sample. Report prose and verse separately, including raw span F1 and POS on agreed boundaries. These works have no new scores or labels here.
