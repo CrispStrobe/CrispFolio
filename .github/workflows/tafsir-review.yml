@@ -1,7 +1,6 @@
 name: Inspect pinned Tafsir Center database
 on:
-  push:
-    branches: [screen/tafsir-center]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

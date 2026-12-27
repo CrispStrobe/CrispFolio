@@ -1,12 +1,6 @@
 name: Publish reviewed medieval follow-up
 on:
   workflow_dispatch:
-  push:
-    branches: [med-followup-20261227]
-    paths:
-      - tool/medieval_followup_acquisition.json
-      - tool/mirror_medieval_followup.py
-      - .github/workflows/medieval-followup-publish.yml
 permissions:
   contents: read
 concurrency:

@@ -1,7 +1,6 @@
 name: Prepare pinned Arabic tafsir and studies for review
 on:
-  push:
-    branches: [screen/tafsir-witnesses]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

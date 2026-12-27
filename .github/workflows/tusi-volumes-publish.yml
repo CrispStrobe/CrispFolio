@@ -1,7 +1,6 @@
 name: Publish reviewed Arabic volumes 2-5
 on:
-  push:
-    branches: [corpus/ar-volumes-2-5-publish]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -9,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/corpus/ar-volumes-2-5-publish'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
