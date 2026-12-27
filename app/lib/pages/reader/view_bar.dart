@@ -798,10 +798,21 @@ class _BesideChoice extends StatefulWidget {
 class _BesideChoiceState extends State<_BesideChoice> {
   Future<CorpusWork?>? _work;
 
+  /// The volumes of Migne with the columns beside those of this text.
+  Future<List<CorpusText>>? _facing;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _work ??= workWith(ShelfScope.of(context), widget.pack.info);
+    final shelf = ShelfScope.of(context), info = widget.pack.info;
+    _work ??= workWith(shelf, info);
+    _facing ??= () async {
+      return [
+        for (final id in sameVolume(info.id))
+          if (await knownText(shelf, id) case (_, final text?) when text.language != info.language)
+            text,
+      ];
+    }();
   }
 
   @override
@@ -820,6 +831,27 @@ class _BesideChoiceState extends State<_BesideChoice> {
             subtitle: o.shownEdition == null ? null : Text(o.shownEdition!),
             onTap: () => Navigator.pop(context, o.id),
           ),
+        FutureBuilder(
+          future: _facing,
+          builder: (context, found) {
+            final facing = [
+              for (final t in found.data ?? const <CorpusText>[])
+                if (others.every((o) => o.id != t.id)) t,
+            ];
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (facing.isNotEmpty) SectionTitle(tr('The columns beside it in Migne')),
+                for (final t in facing)
+                  OfferTile(
+                    t.entry,
+                    onRead: () => Navigator.pop(context, t.id),
+                    onGet: () => Navigator.pop(context, '$_downloadPrefix${t.id}'),
+                  ),
+              ],
+            );
+          },
+        ),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.translate),

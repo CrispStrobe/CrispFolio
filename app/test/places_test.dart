@@ -142,4 +142,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(copied, contains('1, Title of metalogicon, PL 199, 823 A–B)'));
   });
+
+  testWidgets('a volume of Migne has the columns beside it', (tester) async {
+    ImportResult volume(String id, String language, int column) {
+      final pack = PackBuilder(info(id, language, 'plain'));
+      var at = 0;
+      for (var page = 0; page < 3; page++) {
+        for (final letter in ['', 'B', 'C', 'D']) {
+          final n = '${column + 2 * page}$letter';
+          pack
+            ..annotations.add(Annotation('milestone', at, at, {'unit': 'PG', 'n': '124.$n'}))
+            ..passage('$id${at ~/ 5}');
+          for (var w = 0; w < 5; w++, at++) {
+            pack.token('$language$n$w');
+          }
+        }
+      }
+      return ImportResult(pack);
+    }
+
+    tester.view
+      ..physicalSize = const Size(1280, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shelf = await shelfWith([volume('pg.124', 'grc', 501)]);
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/pg.124'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Side by side'));
+    await tester.pumpAndSettle();
+    expect(find.text('The columns beside it in Migne'), findsOneWidget);
+    expect(find.text('Patrologia Graeca, vol. 124'), findsWidgets);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    // Once it is here, it needs no matching.
+    await shelf.add((volume('migne-graeca.124', 'la', 502).pack).build());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Side by side'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of migne-graeca.124'));
+    await tester.pumpAndSettle();
+    expect(_shown('la502B0'), findsOneWidget);
+    expect(find.textContaining('divided differently'), findsNothing);
+  });
 }
