@@ -92,6 +92,11 @@ Completed plan items and lanes, newest first.
 - **69 more works after Migne**, 1.05 million words. Under Bede's name the works on time, numbers, music and the heavens, the commentaries on Genesis to Kings, Matthew and John, his
   hymns and prayers; the homilies through the year of Paul the Deacon, with his letters and poems; Festus; Alcuin on the liturgy, Adso on the Antichrist, Theodore's penitential and Eriugena's *Ambigua*
   ([SOURCES.md](SOURCES.md#latin-church-fathers-latin-wikisource)). Doubtful works say so in the title. One page had nonsense words in its newest versions; we take an earlier one.
+- **Bede's homilies and 12 more works after Migne from mended pages**, 498,000 words. An automatic translation had turned part of their Latin on Wikisource into
+  Italian and dropped sentences. We compared the pages with scans of the volumes and restored about 9,000 words and 73 sentences
+  ([SOURCES.md](SOURCES.md#mended-pages)): Bede, Jonas of Orléans, Hilduin on St Dionysius, six works of Rabanus Maurus and one of Agobard.
+- **Candidus *De passione* and Dhuoda's *Liber manualis* had the same faults here**, unnoticed. They are replaced. Whoever has them keeps
+  the damaged text until `folio get` replaces it.
 
 ## 2026-12-26
 

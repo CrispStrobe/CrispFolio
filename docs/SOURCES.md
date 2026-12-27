@@ -224,7 +224,7 @@ commentary before it in the longer ones. In most of Bede, and in Ambrose's *De I
 Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the paragraphs, and divide those
 of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
 
-Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
+Left out: Bede's *Martyrologium* (two editions mixed), *De
 orthographia* (another source); his *Historia ecclesiastica* is not Migne's text
 there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
 the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
@@ -291,7 +291,8 @@ heavens, on Genesis to Kings, Matthew and John, his hymns, prayers and *De die i
 dubius*; *De elementis philosophiae* has its author, William of Conches. Then Turgot's life of Bede and an anonymous one, Paul the Deacon's letters and poems, and the homilies for the
 church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
 (`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
-Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, from their first version on, and his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
+Bede's *Homiliae* came later, from [mended pages](#mended-pages): 49 genuine ones (`1.5.3`: book, homily, paragraph), and the 109 *subdititiae*, which are not his.
+Left out: his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
 chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
@@ -328,14 +329,15 @@ paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by ch
 (1777), Sirmond's Paschasius (1618) and Hincmar (1645) and Baluze's Lupus (1664) are marks. The packs for browsers are in our mirror too, and are made
 again like those of the church fathers after a change of the importer.
 
-Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
-*tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
-disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
-ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Rabanus' *Epistolae* and Hilduin have the same faults (*Giovanna*). Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
+From [mended pages](#mended-pages): Jonas of Orléans *De institutione laicali*, *De institutione regia*, *De cultu imaginum* and the translation of
+St Hubert; Hilduin's *Passio S. Dionysii*; Rabanus' *De ecclesiastica disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Liber poenitentium*, letters and the
+*Vita* of Mary Magdalene ascribed to him; Agobard's *De correctione antiphonarii*; and Candidus *De passione* and Dhuoda, which were here
+with those faults before.
+
+Left out, since their pages are spoiled in the same way: Eriugena's *Expositiones super Ierarchiam caelestem*, and Theodulf's poems, where a verse ends with
+*questo riferimento???*. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
 *Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
-and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
-*LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
+and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus' *Summarium* is the same text as his
 *Collectiones*. Since 27 December 2026 also 15 smaller works from volumes 99 to 140: Alcuin's *Officia per ferias*, *Liber sacramentorum*, *De incarnatione* and *De cursu et saltu lunae*,
 Adso on the Antichrist, Theodore's penitential, the hymns of Paulinus of Aquileia, both lives of Eigil by Candidus, Eriugena's translation of the *Ambigua* of Maximus, a *Liber de computo* in 155 chapters,
 the martyrology of Auxerre, Abbo on King Edmund, Adalbold on Henry II, and the second text of Atto's *Polypticum*. The commentaries that Migne prints under the name of Haymo of
@@ -343,6 +345,20 @@ Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
 goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
+
+### Mended pages
+
+An automatic translation into Italian has gone over some pages of Wikisource before they were first saved there. It
+turned words into Italian (*resurrezione*, *CAPITOLO*, *Giovanna* for *Joan.*) or into another word that is Latin too
+(*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*. No earlier version is better.
+
+Seventeen pages, 519,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
+`"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
+volume (94, 104, 106, 112), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
+pages, or is what a translator makes of it, and where that of the scan is known from them. Doubtful places
+were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 6,818 places
+changed, about 9,000 words, and 73 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
+print word for word: some errors remain, and a note in the texts says so. Two lost sentences are illegible in the scan.
 
 **What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
 begins with the first words to the next one with the others (Liutprand, Widukind, John the Deacon; Pertz on Einhard). `!heads A|B` makes headings of

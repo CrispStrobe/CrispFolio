@@ -148,9 +148,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Texts after Migne whose pages on Wikisource an automatic translation has spoiled since their first version
-  ([list](SOURCES.md#carolingian-writers-latin-wikisource)): Bede's homilies, Jonas of Orléans, six works of Rabanus, Theodulf's
-  poems, Eriugena on the *Celestial Hierarchy*. Find another transcription, or read the scans of the volumes again.
+- Two works after Migne whose pages on Wikisource an automatic translation has spoiled are still missing: Theodulf's poems (volume 105) and
+  Eriugena on the *Celestial Hierarchy* (122). [Seventeen pages are mended](SOURCES.md#mended-pages) after the scans; for these two it
+  is harder, since verse and Greek words are read badly there.
 - Bede's *De libro Psalmorum* (volume 93), whose commentary is on subpages that the file of the whole site lacks.
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.

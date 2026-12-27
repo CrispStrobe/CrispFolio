@@ -426,4 +426,6 @@ migne-fathers.homiliarius-de-sanctis	la	316	Paulus Vinfridus	Homiliarius: homili
 migne-fathers.paulus-diaconus-carmina	la	39	Paulus Vinfridus	Epistolae et carmina	Migne, Patrologia Latina 95	SECTIO,EPISTOLA|CARMEN,¶;256330
 migne-fathers.festus-schedae	la	48	Sextus Pompeius Festus	Schedae apud Pomponium Laetum	Migne, Patrologia Latina 95	Pag\.,¶;264095
 migne-fathers.festus-fragmentum	la	246	Sextus Pompeius Festus	Fragmentum de significatione verborum	Migne, Patrologia Latina 95	Pag\.,¶;264097
+migne-fathers.beda-homiliae	la	760	Beda Venerabilis	Homiliae	Migne, Patrologia Latina 94	LIBER,HOMILIA,¶;m227785=1|m227786=2
+migne-fathers.beda-homiliae-subdititiae	la	936	Beda Venerabilis	Homiliae subdititiae (auctor dubius)	Migne, Patrologia Latina 94	HOMILIA,¶;m227787
 ''';

@@ -640,7 +640,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(425));
+    expect(works, hasLength(427));
     expect(
       {for (final w in works) w.author},
       {
@@ -771,7 +771,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(410));
+    expect(works, hasLength(422));
     expect(
       {for (final w in works) w.author},
       {
@@ -895,10 +895,30 @@ void main() {
         'Gerardus S. Medardi',
         'Adelboldus Traiectensis',
         'Theodorus Cantuariensis',
+        'Jonas Aurelianensis',
+        'Hilduinus Sandionysianus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
     expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));
+  });
+
+  test('damaged pages come mended from our mirror, and say so', () async {
+    final collection = named('migne-fathers'), works = await worksOf(collection);
+    final homilies = works.firstWhere((w) => w.id.endsWith('beda-homiliae'));
+    expect(homilies.place, 'LIBER,HOMILIA,¶;m227785=1|m227786=2');
+    final entry = collection.entry(homilies);
+    final files = Files({
+      '/mended/227785.txt': 'HOMILIA PRIMA. 94.0009A| Unum.',
+      '/mended/227786.txt': 'HOMILIA PRIMA. Duo.\n\nHOMILIA II. Tria.',
+    });
+    final pack = Pack.open((await entry.build(files.call)).pack.build());
+    expect(files.asked.first, matches(r'crispfolio-sources/resolve/[0-9a-f]{40}/mended/227785'));
+    expect(refsOf(pack), ['1.1.1', '2.1.1', '2.2.1']);
+    expect(entry.info().notes.last, contains('damaged by an automatic translation'));
+    // The others do not.
+    final other = works.firstWhere((w) => w.id.endsWith('beda-de-templo'));
+    expect(collection.entry(other).info().notes, isNot(contains(contains('automatic'))));
   });
 
   test('the letters of the popes have their packs in our mirror', () async {
