@@ -398,6 +398,11 @@ cannot establish that every intervening verse has a commentary.
 The search by meaning gives hints, not evidence. Its results are never mixed with those of an
 exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
 
+## Transcribe scans
+
+[Local OCR and proofreading](docs/LOCAL_OCR.md) covers importing scans, installing native models, resuming a batch, comparing two readings and exporting saved corrections.
+[Browser OCR](docs/WEB_OCR.md) uses a local Wasm worker. See [the Drey benchmark](docs/OCR_BENCHMARK.md) for measurements and limitations.
+
 ## Import a corpus
 
 ```sh
@@ -964,9 +969,18 @@ checks continuous verse and isolated quotations separately. The offline
 model recovered 24 correct scans but added seven wrong suggestions when
 allowed only to supplement mixed mode. Reader defaults are unchanged.
 
-On [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
+In the earlier experiment on [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
 breaking ties by frequency lost seven exact Latin readings overall
 and gained one Greek reading. The reader keeps the original ranking.
+[Updated Latin quantity hints](docs/HEXAMETER.md#latin-quantity-review)
+recovered 27 exact ordinary scans and 29 mixed scans across 38,305
+verses without losing any previously correct pattern.
+An [optional learned dictionary](docs/HEXAMETER.md#latin-author-holdout-and-mixed-screening)
+raised exact mixed scans from 9,903 to 10,029 on 10,459 further verses.
+The experimental mixed screen removed 98 of 3,320 prose matches and
+introduced none across 155,761 windows.
+On [4,560 further verses](docs/HEXAMETER.md#guarded-latin-holdout-and-runtime)
+the guarded dictionary gained 55 exact mixed readings and lost none.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

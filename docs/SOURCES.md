@@ -108,6 +108,12 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-commentaries` | Sefaria-Export | 77 works | Public domain; Rashi and Tosafot on Sanhedrin CC BY-SA 4.0 | Rashi, Rashbam, Tosafot, Ran and Mefaresh on the Babylonian Talmud, 4.9 million words, unpointed. [Files and versions](../tool/sefaria_talmud_works.json), see below |
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
+| `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
+| `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
+| `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
+| `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
+| `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
+| `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -631,10 +637,35 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   tractate, too, and finds the line that each comment quotes ([how, and how often it is right](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
   All 43,928 places exist in the tractates. Left out are commentaries on Rashi and Tosafot (Maharsha's *Chidushei Halachot*, Maharam)
   and on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
-  Rosh, which have chapters, not pages; and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
+  Rosh, which have chapters, not pages (they are in `hebrew-law`); and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
   gives as in the public domain without a reason.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
+
+### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
+
+`python3 tool/sefaria_library_works.py` chooses the files of `mishnah-commentaries`, `hebrew-law`, `hebrew-responsa`, `hebrew-thought`
+and `hebrew-mysticism`, 448 texts with 102 million words, and writes `tool/sefaria_library_works.json`. Then run
+`python3 tool/generate_works.py . mishnah-commentaries hebrew-law hebrew-responsa hebrew-thought hebrew-mysticism`.
+
+The rules, by the years in Sefaria's catalogue and a few that the script adds:
+
+- The licence of the file is public domain, CC0, CC BY or CC BY-SA. It is not after Torat Emet, Oraita, or an edition with notes of
+  our time, such as those of the Maharal.
+- All authors died by 1955. The edition is of 1930 or earlier; where the file names none, the authors died by 1925, or the
+  work was out by 1910, as *Mishnah Berurah* was. Philo, Amiel, Rav Kook's *Orot* and *Kaf HaChayim* are left out by this.
+- A file for each volume makes a text of its own, `hebrew-law.tur-orach-chayim`; one for each tractate or book, a text together,
+  `hebrew-law.rosh` with `Berakhot.1.1.1`, `hebrew-thought.etz-yosef-on-midrash-rabbah`.
+
+A comment on the Mishnah has the place that it explains, `Berakhot.1.1`, so that it can stand beside the pointed Mishnah (`mishnah`).
+*Yachin* and *Boaz* have numbers of their own. The commentaries on the Rif only say the page, so they are texts to read by themselves.
+
+`yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot
+HaRid*, and glosses of the Vilna Gaon, Azulai, Lonzano, David Oppenheim, Moses Sofer, Elijah Guttmacher and Mordechai Yafeh Margaliyot.
+The script writes them to `tool/sefaria_yerushalmi_works.json`. `1.1.1` is the place in `sefaria.yerushalmi.berakhot`; ten of the 31,666
+places are not in the tractates. Sefaria does not know the licence of *Noam Yerushalmi* and Sirilio, so they are left out.
+
+Every Hebrew letter of the files is in the texts or their notes, but for 219 that number things. The import warns of 238 pictures.
 
 ### Pointed Hebrew from Project Ben-Yehuda
 

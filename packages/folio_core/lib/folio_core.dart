@@ -37,6 +37,7 @@ export 'src/numbering.dart';
 export 'src/ocr_quality.dart';
 export 'src/own_readings.dart';
 export 'src/pack.dart';
+export 'src/passage_token_anchor.dart';
 export 'src/query.dart';
 export 'src/paradigm.dart';
 export 'src/parallels.dart';
@@ -68,3 +69,7 @@ export 'src/words.dart';
 export 'src/work_identity.dart';
 export 'src/work_parts.dart';
 export 'src/work_titles.dart';
+export 'src/wroot_evidence.dart';
+
+export 'src/edition_citation.dart';
+export 'src/aristotle_chapters.dart';

@@ -116,6 +116,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
   String get _shownRange => shownRange(_pack, widget.detail.passage, widget.detail.lastPassage);
 
   String get _quotation {
+    if (hasBekkerColumns(_pack) || isWrootReading(_pack.info)) {
+      return EditionCitation.passages(
+        _pack,
+        widget.detail.passage,
+        widget.detail.lastPassage,
+      ).quotation;
+    }
     final text = [
       for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++) _pack.passageText(p),
     ].join('\n');
@@ -205,6 +212,23 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ),
           ],
         ),
+        if (hasBekkerColumns(_pack) || isWrootReading(info))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.data_object, size: 18),
+              label: Text(tr('Copy edition citation (JSON)')),
+              onPressed: () async {
+                final citation = EditionCitation.passages(_pack, passage, lastPassage);
+                await Clipboard.setData(
+                  ClipboardData(
+                    text: const JsonEncoder.withIndent('  ').convert(citation.toJson()),
+                  ),
+                );
+                shelf.notices.say(tr('Copied with its reference'));
+              },
+            ),
+          ),
         if (scripture)
           Wrap(
             spacing: 6,
@@ -331,6 +355,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   _parsedWord(context, _pack, t, widget.onWord),
             ],
           ]),
+          if (!_isRange && info.id == wrootEvidenceId && !shelf.forStore && !storeBuild)
+            StudySection('wroot-index-source', tr('Read the source chunk'), [
+              for (final language in const ['la', 'en'])
+                if (WrootEvidence.of(_pack).source(_ref, language) case final source?)
+                  TextButton(
+                    onPressed: () => openReader(context, source.id, ref: source.ref),
+                    child: Text(trLanguage(language)),
+                  ),
+            ]),
+          if (!_isRange && isWrootReading(info))
+            StudySection('wroot-source-index', tr('Source citation and authority index'), [
+              _WrootSources(key: ValueKey(_ref), chunk: _ref, language: info.language),
+            ]),
           StudySection('readings', tr('Readings'), [
             if (show(_StudyTask.readings)) ...[
               for (final a in annotations)

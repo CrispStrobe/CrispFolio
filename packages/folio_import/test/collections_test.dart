@@ -474,6 +474,87 @@ void main() {
     expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
   });
 
+  test('the texts of Sefaria have their headings, footnotes and words in small letters', () {
+    PackInfo info() => named('sefaria').entry(at('', language: 'he')).info();
+    final result = importSefaria(
+      '{"text":{"Introduction":["אמר <small>שם</small> <sup class=\\"footnote-marker\\">1</sup>'
+      '<i class=\\"footnote\\">עיין <i>שם</i> היטב<sup class=\\"footnote-marker\\">2</sup><i class=\\"footnote\\">כן</i></i> המחבר\u200f<br>ועוד"],'
+      '"":[["אור"]],"Part":{"One":["סוף"],"Two":[]}},'
+      '"schema":{"nodes":[{"enTitle":"Introduction","heTitle":"הקדמה"},{"enTitle":"","heTitle":""},'
+      '{"enTitle":"Part","heTitle":"חלק","nodes":[{"enTitle":"One","heTitle":"שער א"},'
+      '{"enTitle":"Two","heTitle":"שער ב"}]}]}}',
+      info(),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['Introduction.1', '1.1', 'Part.One.1']);
+    expect(pack.passageText(0), 'אמר שם המחבר\nועוד');
+    expect(result.warnings, isEmpty);
+    expect(
+      [for (final a in result.pack.annotations) (a.type, a.start, a.data['text'])],
+      [
+        ('head', 0, 'הקדמה'),
+        ('note', 2, 'עיין שם היטב [2 כן]'),
+        ('head', 5, 'חלק'),
+        ('head', 5, 'שער א'),
+      ],
+    );
+    final comments = importMishnah(
+      {'Peah': '{"heTitle":"על פאה","text":{"":[[],[["אלו","דברים"],["הפאה"]]]}}'},
+      info(),
+      comments: 2,
+    );
+    final mishnah = Pack.open(comments.pack.build());
+    expect(refsOf(mishnah), ['Peah.2.1', 'Peah.2.2']);
+    expect(mishnah.passageText(0), 'אלו\nדברים');
+    expect(comments.pack.annotations.single.data, {'text': 'על פאה'});
+  });
+
+  test('the library of Sefaria has works of one file or of many', () async {
+    final law = await worksOf(named('hebrew-law'));
+    expect(law, hasLength(184));
+    final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
+    final one = await named('hebrew-law').entry(tur).build((uri, {range}) async {
+      expect(uri.path, contains('/Tur/Hebrew/Orach%20Chaim'));
+      return utf8.encode('{"text":{"Orach Chayim":{"":[["יהודה"]]}}}');
+    });
+    expect(refsOf(Pack.open(one.pack.build())), ['Orach Chayim.1.1']);
+    final rosh = law.singleWhere((w) => w.id == 'hebrew-law.rosh');
+    final many = await named(
+      'hebrew-law',
+    ).entry(rosh).build((uri, {range}) async => utf8.encode('{"text":[[["מאימתי"]]]}'));
+    final refs = refsOf(Pack.open(many.pack.build()));
+    expect(refs, hasLength(27));
+    expect(refs.take(2), ['Berakhot.1.1.1', 'Shabbat.1.1.1']);
+
+    final mishnah = catalogue.singleWhere((e) => e.info().id == 'mishnah').info();
+    final comments = commentariesOn(mishnah);
+    expect(comments, hasLength(18));
+    final avot = comments.singleWhere((e) => e.info().id == 'mishnah-commentaries.gra-on-avot');
+    final gra = await avot.build((uri, {range}) async => utf8.encode('{"text":[[["משה","קבל"]]]}'));
+    final pack = Pack.open(gra.pack.build());
+    final jerusalem = commentariesOn(
+      [
+        for (final w in await worksOf(named('sefaria')))
+          if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
+      ].single,
+    );
+    expect(jerusalem, hasLength(10));
+    final moshe = jerusalem.singleWhere(
+      (e) => e.info().id == 'yerushalmi-commentaries.penei-moshe.berakhot',
+    );
+    final lines = await moshe.build(
+      (uri, {range}) async => utf8.encode('{"text":[[[["מאימתי","קורין"],["תני"]]]]}'),
+    );
+    expect(refsOf(Pack.open(lines.pack.build())), ['1.1.1', '1.1.2']);
+    expect(
+      [refsOf(pack), pack.passageText(0)],
+      [
+        ['Avot.1.1'],
+        'משה\nקבל',
+      ],
+    );
+  });
+
   test('a commentary has a passage for each verse, and a line for each comment', () {
     final pack = Pack.open(
       importVerseCommentary({

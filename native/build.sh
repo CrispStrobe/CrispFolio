@@ -86,7 +86,7 @@ if [ "$platform" = nlp ]; then
 fi
 
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed 3ab2ee0e7564c458fb1b38dcf171792e8b579608 "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 2fb321e189f07139d11f9dfdfe395d0f2b249f83 "${CRISPEMBED_SOURCE:-}")
 # The App Store takes libraries only as frameworks, not as single files.
 framework() { # engine, SDK, folder of the library
   name=folio_$1

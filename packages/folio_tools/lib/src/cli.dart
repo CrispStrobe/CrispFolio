@@ -232,12 +232,13 @@ final _own = {
         '  followed by DeepSeek V4.1 Flash page-grounded LLM review. No human review step.\n\n'
         '  --id         pack id for the transcribed manuscript (required)\n'
         '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
+        '  --layout-model  Heron GGUF path for full-page region annotations (no --segmenter)\n'
         '  --recognizer GGUF path or cached Lector alias (or \$FOLIO_HTR_RECOGNIZER)\n'
         '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
         '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
         '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
         '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, lector2b,\n'
-        '               lector4b, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
+        '               lector4b, paddleocr-vl, minicpm, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
         '  --service    configured service to use with --engine=llm (default: service)\n'
         '  --ocr-model  OCR model for --engine=llm (qwen/qwen3-vl-235b-a22b-instruct)\n'
         '  --review-model review model for --engine=llm (deepseek/deepseek-v4.1-flash-1214)\n'
@@ -809,12 +810,17 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
   'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
   'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
-  'qwen2vl' || 'qari' || 'qari-ocr' => HtrRecognizerKind.qwen2vl,
+  'minicpm' || 'minicpm-ocr' || 'minicpm_ocr' => HtrRecognizerKind.minicpm,
+  'paddleocr-vl' ||
+  'paddleocr-vl-1.8' ||
+  'qwen2vl' ||
+  'qari' ||
+  'qari-ocr' => HtrRecognizerKind.qwen2vl,
   'tesseract' || 'fraktur' || 'frk' => HtrRecognizerKind.tesseract,
   'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
   'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
   _ => throw UserError(
-    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, tesseract, lighton4b, or lector2b)',
+    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, lighton4b, or lector2b)',
   ),
 };
 
@@ -839,6 +845,7 @@ Future<int> _transcribe(
     'language',
     'licence',
     'segmenter',
+    'layout-model',
     'recognizer',
     'engine',
     'service',
@@ -891,6 +898,10 @@ Future<int> _transcribe(
   final llmEngine = const {'llm', 'llm-2pass', 'two-pass', 'qwen-deepseek'}.contains(engineArg);
   final recognizerKind = llmEngine ? HtrRecognizerKind.auto : _parseRecognizerKind(engineArg);
   final recognizerPrompt = parsed.option('prompt') ?? '';
+  final layout = parsed.option('layout-model')?.trim() ?? '';
+  if (layout.isNotEmpty && (llmEngine || redoMode == HtrRedoMode.doubtful)) {
+    throw UserError('--layout-model requires full-page native recognition.');
+  }
 
   final resolved = await resolveFolioSources(
     parsed.rest,
@@ -979,6 +990,7 @@ Future<int> _transcribe(
     engine = openNativeHtrEngine(
       libraryPath: parsed.option('library'),
       segmenterModel: seg,
+      layoutModel: layout,
       recognizerModel: path,
       recognizerKind: kind,
       recognizerPrompt: recognizerPrompt,

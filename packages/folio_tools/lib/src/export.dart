@@ -11,6 +11,7 @@ import 'library.dart';
 import 'marks.dart';
 
 part 'export/docx.dart';
+part 'export/ocr.dart';
 part 'export/tei.dart';
 part 'export/tei_apparatus.dart';
 part 'export/text_formats.dart';

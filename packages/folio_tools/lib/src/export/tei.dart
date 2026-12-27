@@ -595,7 +595,10 @@ String _xmlId(String raw, Set<String> used, String prefix) {
 
 ({int ulx, int uly, int lrx, int lry})? _parseBbox(String? raw) {
   if (raw == null || raw.trim().isEmpty) return null;
-  final parts = raw.split(',').map((s) => int.tryParse(s.trim())).toList();
+  final parts = raw.split(',').map((s) {
+    final v = double.tryParse(s.trim());
+    return v == null || !v.isFinite ? null : v.round();
+  }).toList();
   if (parts.length != 4 || parts.any((v) => v == null)) return null;
   final x = parts[0]!, y = parts[1]!, w = parts[2]!, h = parts[3]!;
   if (w <= 0 || h <= 0) return null;

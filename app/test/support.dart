@@ -46,6 +46,7 @@ ImportResult lexicon() => importStepLexicon(
 
 Future<Shelf> shelfWith(
   List<ImportResult> texts, {
+  FakeModels? models,
   bool forStore = storeBuild,
   Storage? storage,
   SecretStore? secrets,
@@ -57,7 +58,7 @@ Future<Shelf> shelfWith(
     secrets: secrets ?? MemorySecretStore(),
     arabicReader: arabicReader,
     // The clock of a widget test does not reach into an isolate.
-    openModels: (_) => FakeModels(),
+    openModels: (_) => models ?? FakeModels(),
     addTo: (job, {cancel}) async {
       cancel?.throwIfCancelled();
       return addNow(job);
@@ -191,6 +192,7 @@ class FakeModels implements ModelStore, Translator, Encoder {
     Uint8List imageBytes, {
     required String recognizerPath,
     String segmenterPath = '',
+    String layoutPath = '',
     HtrRecognizerKind kind = HtrRecognizerKind.auto,
     List<HtrLine>? lines,
   }) async {

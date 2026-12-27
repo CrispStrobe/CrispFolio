@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -143,7 +144,8 @@ class Shelf extends ChangeNotifier
   final AddTo _addTo;
   final build.OpenModels _openModels;
   final Future<LatinToArabic> Function() _loadArabicReader;
-  late final _models = _openModels(_storage);
+  build.ModelStore? _openedModels;
+  build.ModelStore get _models => _openedModels ??= _openModels(_storage);
   final PackCache<Future<Pack>> _open;
   final _opening = <String, Future<Pack>>{};
 
@@ -577,6 +579,8 @@ class Shelf extends ChangeNotifier
   String hubEndpoint = '', ocrEndpoint = '', iiifProxyEndpoint = '';
 
   /// Local CrispEmbed GGUF paths for on-device OCR/HTR (desktop & mobile).
+  String htrLayoutPath = '', htrComparePath = '';
+  String? get ocrFolder => _storage.folder;
   String htrSegmenterPath = '', htrRecognizerPath = '';
   HtrRecognizerKind htrKind = HtrRecognizerKind.auto;
 
@@ -588,11 +592,21 @@ class Shelf extends ChangeNotifier
   bool get supportsLocalOcr => _models.supportsLocalOcr;
 
   /// Runs on-device CrispEmbed OCR on [imageBytes] using the configured GGUF models.
-  Future<HtrPageResult> ocrImage(Uint8List imageBytes, {List<HtrLine>? lines}) => _models.ocrImage(
+  Future<HtrPageResult> ocrImage(
+    Uint8List imageBytes, {
+    List<HtrLine>? lines,
+    String language = 'und',
+    bool compare = false,
+  }) => _models.ocrImage(
     imageBytes,
-    recognizerPath: htrRecognizerPath,
+    recognizerPath: kIsWeb
+        ? language
+        : compare
+        ? htrComparePath
+        : htrRecognizerPath,
+    layoutPath: htrLayoutPath,
     segmenterPath: htrSegmenterPath,
-    kind: htrKind,
+    kind: compare ? HtrRecognizerKind.auto : htrKind,
     lines: lines,
   );
 
@@ -729,6 +743,8 @@ class Shelf extends ChangeNotifier
       iiifProxyEndpoint = s['iiifProxyEndpoint'] as String? ?? '';
       htrSegmenterPath = s['htrSegmenterPath'] as String? ?? '';
       htrRecognizerPath = s['htrRecognizerPath'] as String? ?? '';
+      htrLayoutPath = s['htrLayoutPath'] as String? ?? '';
+      htrComparePath = s['htrComparePath'] as String? ?? '';
       htrKind = HtrRecognizerKind.values.asNameMap()[s['htrKind']] ?? HtrRecognizerKind.auto;
       llmOcrModel = s['llmOcrModel'] as String? ?? defaultLlmOcrModel;
       llmReviewModel = s['llmReviewModel'] as String? ?? defaultLlmReviewModel;
@@ -1208,6 +1224,8 @@ class Shelf extends ChangeNotifier
       'htrSegmenterPath': htrSegmenterPath,
       'htrRecognizerPath': htrRecognizerPath,
       'htrKind': htrKind.name,
+      'htrComparePath': htrComparePath,
+      'htrLayoutPath': htrLayoutPath,
       'llmOcrModel': llmOcrModel,
       'llmReviewModel': llmReviewModel,
       'readers': readers,
@@ -1982,6 +2000,8 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    // Disposing a shelf must never open a model store just to close it.
+    if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [
       ..._downloadCancels.values,
       ..._modelCancels.values,

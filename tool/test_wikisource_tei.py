@@ -95,7 +95,12 @@ class WikisourceTei(unittest.TestCase):
     def test_speeches_have_their_speakers_and_stand_together(self):
         play = '{{c|THE PLAY.}}\n\n{{c|Chorus.}}\n\nWoe, woe is me for all the ships of the great king!\n\n{{c|Xerxes.}}\n\nThe ships are lost.\n\n{{c|Chorus.}}\n\n' + LONG
         self.assertEqual(list(passages(play, speakers=1)), ['p1', 'p2', 'p3'])
-        together = passages(play, speakers=1, gather=20)
+        # The heading, speaker and first speech reach exactly 15 words.
+        # Check both sides of that boundary without changing published divisions.
+        separate = passages(play, speakers=1, gather=15)
+        self.assertNotIn('Xerxes.', separate['p1'])
+        self.assertTrue(separate['p2'].startswith('Xerxes. / The ships are lost.'))
+        together = passages(play, speakers=1, gather=16)
         self.assertEqual(list(together), ['p1', 'p2'])
         self.assertIn('Chorus. / Woe, woe is me for all the ships of the great king!', together['p1'])
         self.assertIn('Xerxes. / The ships are lost.', together['p1'])

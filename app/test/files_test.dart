@@ -15,11 +15,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrPageResult, HtrLine;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'support.dart' show choose, greek, info, shelfWith, show;
+import 'support.dart' show FakeModels, choose, greek, info, shelfWith, show;
 
 class _Files extends FileSelectorPlatform {
   List<XFile> picked = const [];
@@ -97,6 +98,67 @@ void main() {
     expect(await reopened.scans.read(index!, '2'), bytes);
     await reopened.remove(id);
     expect(storage.files.keys.where((k) => k.startsWith('$id.')), isEmpty);
+  });
+
+  testWidgets('local OCR opens the scan with line evidence and a reviewable second reading', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    var calls = 0;
+    final models = FakeModels()
+      ..onLocalOcr = (bytes, lines) async {
+        final model = ++calls;
+        return HtrPageResult(
+          width: 100,
+          height: 100,
+          regions: const [],
+          recognizer: 'model$model',
+          lines: [
+            HtrLine(
+              id: 'one',
+              type: 'text',
+              regionId: 'a',
+              column: 1,
+              baseline: const [],
+              boundary: const [],
+              bbox: const [1, 1, 80, 40],
+              score: 1,
+              text: model == 1 ? 'ſein' : 'sein',
+              confidence: 0.91,
+            ),
+          ],
+        );
+      };
+    final shelf = await shelfWith([], storage: storage, models: models);
+    shelf.htrRecognizerPath = 'first.gguf';
+    shelf.htrComparePath = 'second.gguf';
+    final bytes = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC',
+    );
+    await show(tester, shelf, const Size(1150, 1500));
+    await open(
+      tester,
+      BatchOcrPage(
+        language: 'de',
+        initialFiles: [XFile.fromData(bytes, name: 'sheet.png', path: 'sheet.png')],
+      ),
+    );
+    await tap(tester, 'Compare two recognizers');
+    await tap(tester, 'Run local OCR');
+    expect(calls, 2);
+    expect(shelf.packs.length, 2);
+    expect(find.byTooltip('Export saved transcription'), findsOneWidget);
+    expect(storage.files.keys.where((k) => k.startsWith('ocr-resume')), isEmpty);
+    await tap(tester, 'Use as draft');
+    expect(
+      tester
+          .widget<TextField>(find.widgetWithText(TextField, 'Transcription (1.1)'))
+          .controller!
+          .text,
+      'sein',
+    );
+    final pack = await shelf.open(shelf.packs.firstWhere((p) => !p.id.endsWith('-reading')).id);
+    expect(pack.passageText(0).trim(), 'ſein');
   });
 
   testWidgets('batch OCR maps by filename and rejects a different selection', (tester) async {

@@ -23,6 +23,7 @@ import 'translations.dart';
 import 'ubs.dart';
 import 'usfm.dart';
 import 'words_lexicon.dart';
+import 'wroot_evidence.dart';
 
 part 'catalogue/biblical.dart';
 part 'catalogue/church.dart';
@@ -150,7 +151,32 @@ final List<CatalogueEntry> catalogue = [
   ..._bibles,
   for (final entry in _critical)
     if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
+  if (!storeBuild) _wrootEvidence,
   _quranEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
 ];
+
+// Derived on demand from the already published source archive. The archive
+// itself is not a reading edition and never receives a work catalogue row.
+final _wrootEvidence = CatalogueEntry(
+  wrootEvidenceBytes / 1000000,
+  () => PackInfo(
+    id: wrootEvidenceId,
+    title: 'Bonaventure: Wroot citation and authority index',
+    author: 'Bonaventure',
+    edition: 'Wroot source ledger (unverified editorial evidence)',
+    language: 'mul',
+    licence: Licence.parse('CC-BY-NC-4.0'),
+    attribution: 'Wilson Pruitt (Wroot Press), CC BY-NC 4.0',
+    source: wrootEvidenceArchive.toString(),
+    revision: wrootEvidenceRevision,
+    references: 'index',
+    notes: const [
+      'Source index, not verified historical citations or a reading edition.',
+      'Exact admitted chunk destinations are source suggestions; all unresolved rows are retained.',
+    ],
+  ),
+  (info, fetch) async => importVerifiedWrootEvidence(await fetch.bytes(wrootEvidenceArchive), info),
+  verifiedArchive: wrootEvidenceArchive,
+);
