@@ -54,19 +54,17 @@ Preserve [edition IDs, translator credits and Tier B restrictions](docs/ALCORPUS
 
 ## Medieval Latin editions and manuscript witnesses (MED-24–33)
 
-**Active follow-up (2026-12-27).** MED-24/27/28: review of all 249 Reichenau records, the eight remaining Berlin manuscript excerpts, and ten SCTA works is registered in `tool/medieval_followup_acquisition.json`. Publication and immutable reader indexing are in progress on `med-followup-20261227`. MED-29–33 remain separate.
-
 Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](docs/MEDIEVAL_SOURCES.md). Prioritise edited Latin, then human transcriptions. Preserve each edition, shelfmark, folio range, language, attribution and revision status. Count excerpts separately from complete works. Keep raw recognition and scans in their own collections.
 
 ### Acquisition and verification
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Verify BLB Karlsruhe D̄ḡ 212 before publication. | Require item-level rights and identity and both pinned hashes. Expose Bonaventure plain OCR only and retain ALTO coordinates in the archive. |
+| MED-24 | Verify the remaining [Reichenau candidates](tool/medieval_followup_acquisition.json) against publication receipts. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
 | MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
-| MED-27 | Import [Faithful Transcriptions](https://lab.sbb.berlin/datensets-transkribathon/) CC0 excerpts, starting with Leipzig 687, 688, 758 and 762. | Validate XML, manuscript, languages and transcribed pages. Test folio links. Check image rights separately. |
-| MED-28 | Audit existing [SCTA](https://scta.info/) offline-enabled works for immutable mirrors. Prioritise Plaoul, Auriol and Durandus. | Match work, redaction and witness IDs. Preserve paragraph IDs and source credit. Exclude download-disabled works, ND and unresolved grants. |
+| MED-27 | Check the eight Berlin [manuscript excerpts](https://lab.sbb.berlin/datensets-transkribathon/) against published XML before indexing them. | Validate manuscript, languages, transcribed surfaces, empty surfaces and folio links. Check image rights separately. |
+| MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
 | MED-29 | Cross-reference [DRCS](https://drcs.zahnd.be/) with SCTA, library shelfmarks and IIIF. Prioritise Hugh of Saint-Cher, Klapwell, Arnold of Seehusen, Marchia, Meyronnes and Ripa. | Track lost, anonymous, unedited, partially edited and published works separately. Verify uncertain matches by incipit and folios. |
 | MED-30 | Trace Eckhart, Tauler and Cusanus through [PiK](https://pik.ku.de/), Cod. Cus. 21 and 96, Aldobrandinus, Proclus, Eriugena and the Dionysian tradition. Locate Paris 1514 vol. II and sermon witnesses. | Separate authentic, attributed and reported readings. Cite marginalia by folio. Link only to ND Acta Cusana. |
 | MED-31 | Build an article and edition register for SIEPM and AHDLMA, starting with Eckhart trial documents, Wisdom commentary, Klapwell and Hugh. Evaluate Richard Rufus, Gloss-e and the Index Thomisticus Treebank. | Record editor, publication, pages, original witness, grant and decision per item. Keep restricted resources as references. |

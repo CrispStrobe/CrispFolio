@@ -2,6 +2,27 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-27
+
+- The desktop reader and pasted-text inspector remember a separate
+  [CrispNLP model](crispnlp.md) per language. The eleven choices across five
+  languages include four distilled taggers. Downloads require a separate
+  action. Edition tags are shown only for complete matching word spans.
+- [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
+  covered 26 verses and 184 written words with two models. Optional analysis
+  without vowel marks restores the original spelling and UTF-8 byte ranges.
+- The Hadith browser groups ten vocalized and nine unvocalized editions.
+  The store filter applies per edition. The published first volume of
+  al-Ṭūsī’s *Tahḏīb al-aḥkām* imported with 1,541 reports.
+- MED-24 and MED-27 added 93 verified BLB OCR witnesses and the four
+  Leipzig excerpts. Local import checks covered Bonaventure BLB 7621173
+  and all 51 Leipzig surfaces. The [follow-up review](MEDIEVAL_ETEXTS.md)
+  covers 249 Reichenau records, eight Berlin excerpts and ten SCTA works.
+  The reader excludes the two full Plaoul texts with mixed permissions.
+- The [offline Latin passage finder](alcorpus-chapters.md) checks four
+  pinned XML files and accounts for merged and reordered chapters of Ibn
+  Sīnā. The ten retrieval checks passed on the actual source editions.
+
 ## 2026-12-26
 
 - Documentary TEI imports retain folio and line references, both pages of a
