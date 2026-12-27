@@ -15,6 +15,12 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_quantity": {
+        "silius2": "9f211700907221a36299994f4ed203aadf40067ae3a7c331abebba273320723f",
+        "thebaid2": "1efbef5f0d6d6f5bf80822f4759f967a749682b6717fae8866ff1231038baf20",
+        "juvenal2": "ee723b7fafc30d6ebc999ce2494dfaad762d608c4d92d69caf892bf40a59a113",
+        "vflaccus2": "23084bc054ed6cd23448d62a9d066adb7aab872c271d94523f8b2df0bde6cfcf",
+    },
     "greek_ranking": {
         "nicander": "17435520781a851ddf2474b1f6cf13bd39454cc91392324ab08f26c9fe8827bb",
         "HHDemeter": "5b77490ed705a016c7d238bce36207f5edd5a136dd73c96935302bfbc76686a7",
@@ -201,7 +207,7 @@ def reference(line, language):
 GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors", "greek_ranking")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
          "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary",
-         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking")
+         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking", "latin_quantity")
 
 
 def prepare(folder, split):

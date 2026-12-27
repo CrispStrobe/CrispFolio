@@ -106,8 +106,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Next verification
 
-- **DID-05A–C**. Review the [nine lost Latin ties](HEXAMETER.md#competing-readings-and-quotation-checks)
-  for independent quantity evidence. Test real quotations with source
+- **DID-05A–C**. Check the seven [additional frequency losses](HEXAMETER.md#latin-quantity-review)
+  on fresh Latin authors. Test real quotations with source
   boundaries before considering any passage filter in the reader.
   Keep both experimental rankings off by default.
 

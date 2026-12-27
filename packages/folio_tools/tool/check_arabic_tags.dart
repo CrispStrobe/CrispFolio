@@ -1,5 +1,7 @@
 /// An explicit, local evaluation. No source text is printed or uploaded.
 /// Usage: dart packages/folio_tools/tool/check_arabic_tags.dart morphology.txt
+library;
+
 import 'dart:convert';
 import 'dart:io';
 import 'package:folio_core/folio_core.dart';

@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1 silius2 thebaid2 juvenal2 vflaccus2; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking latin_quantity; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -557,9 +557,60 @@ reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
 
+## Latin quantity review
+
+The nine losses below were caused by the **optional** frequency
+tie-break. The standard scanner already had those nine readings right.
+New soft quantity hints distinguish the alternatives even when a rival
+scheme receives a very high count. Examples include *Bēlō*, *mūtābilis*,
+*sūcōs* and *frēnōs*. Earlier annotated books independently attest those
+lengths. The hints are editorial choices informed by the errors, so
+these nine rows now belong to development. We leave the first vowel of
+*late* unspecified. Forcing it long lost two mixed readings, Lucan
+5.756 and Metamorphoses 13.79, in the development comparison.
+
+Compare the scanner at `883dc95` to the new hints on identical rows.
+Neither ordinary nor mixed mode lost a previously correct pattern.
+The additional split uses David Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+annotations (CC BY 4.0) for Punica 2, Thebaid 2, Juvenal 2 and Valerius
+Flaccus 2. All 2,285 lines passed validation and overlap checks. These
+are further books of known authors. The candidate hints were compared
+on these rows during development, so reserve new books for future tests.
+
+| Metric | Ordinary before | Ordinary now | Mixed before | Mixed now |
+| --- | ---: | ---: | ---: | ---: |
+| Exact schemes ↑ / 36,020 earlier lines | 34,308 | 34,329 | 33,893 | 33,916 |
+| Exact schemes ↑ / 2,285 additional lines | 2,171 | 2,177 | 2,156 | 2,162 |
+| Prose accepted ↓ / 116,283 earlier windows | 9,551 | 9,536 | 2,440 | 2,436 |
+| Prose accepted ↓ / 17,514 Chronicles windows | 1,446 | 1,446 | 422 | 422 |
+
+The optional frequency tie-break now gains two and loses none on the
+original 1,452 Latin lines. On the additional books it gains two and
+loses seven in each mode. Keep it off by default. These frequency
+results compare the same updated scanner with and without a prior.
+
+From `packages/folio_tools`, after preparing all the splits above:
+
+```sh
+dart run tool/evaluate_ranking.dart la "$work"
+dart run tool/evaluate_ranking.dart la "$work" --quantity
+for split in la confirm latin_next latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors latin_ranking; do
+  cat "$work/$split.jsonl"
+done > "$work/previous-la.jsonl"
+for mode in la la-mixed; do
+  dart run tool/evaluate_caesura.dart "$mode" "$work/previous-la.jsonl"
+  dart run tool/evaluate_caesura.dart "$mode" "$work/latin_quantity.jsonl"
+done
+```
+
+For prose use the twelve-book Clementina command below with
+`vulgata:1KI vulgata:2KI vulgata:1CH vulgata:2CH` appended. Sum
+Chronicles separately after seeding deduplication with the first
+fourteen books. Counts measure acceptance, including possible quotations.
+
 ## Competing readings and quotation checks
 
-The second holdout uses five more SHA-256 pinned files from David
+The earlier PR #62 holdout uses five more SHA-256 pinned files from David
 Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
 (CC BY 4.0). Of 2,922 Greek rows, six failed validation and seven
 duplicated earlier text. All 1,452 Latin rows passed. The converter

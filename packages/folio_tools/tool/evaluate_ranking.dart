@@ -19,17 +19,24 @@ Map<String, int> frequencies(Iterable<String> rows) {
 }
 
 void main(List<String> args) {
-  if (args.length != 2 || !['la', 'grc'].contains(args.first)) {
-    stderr.writeln('Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER');
+  final quantity = args.length == 3 && args.first == 'la' && args.last == '--quantity';
+  if ((!quantity && args.length != 2) || !['la', 'grc'].contains(args.first)) {
+    stderr.writeln('Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity (Latin only)]');
     exitCode = 2;
     return;
   }
   final lang = args.first;
   final latin = lang == 'la';
   final scan = latin ? scanLatinHexameter : scanGreekHexameter;
-  List<String> rows(String split) => File('${args.last}/$split.jsonl').readAsLinesSync();
+  List<String> rows(String split) => File('${args[1]}/$split.jsonl').readAsLinesSync();
   final prior = frequencies(rows(lang));
-  final test = rows(latin ? 'latin_ranking' : 'greek_ranking');
+  final test = rows(
+    quantity
+        ? 'latin_quantity'
+        : latin
+        ? 'latin_ranking'
+        : 'greek_ranking',
+  );
   if (test.isEmpty) throw const FormatException('Empty holdout');
   for (final mixed in [false, true]) {
     final byBook = <String, Map<String, int>>{};
