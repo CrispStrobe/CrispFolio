@@ -262,6 +262,7 @@ class Pack {
   final int byteLength;
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
+  late final Set<String> _layerNameSet = layerNames.toSet();
 
   Uint8List _require(String name) =>
       _section(name) ?? (throw const FormatException('Truncated pack'));
@@ -304,8 +305,10 @@ class Pack {
 
   /// The layer called [name], or null if this pack has none.
   Layer? layer(String name) {
-    if (!layerNames.contains(name)) return null;
-    return _layers[name] ??= () {
+    final cached = _layers[name];
+    if (cached != null) return cached;
+    if (!_layerNameSet.contains(name)) return null;
+    return _layers[name] = () {
       final column = _require('$name.c');
       final indexed = _section('$name.d') != null;
       final terms = _table(name);

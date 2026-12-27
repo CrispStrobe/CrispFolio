@@ -62,11 +62,22 @@ class Numbering {
       _mixes ? _for(ref)?.fromOriginal(ref) ?? [ref] : _here[ref] ?? [ref];
 }
 
+final _alongsideCache = Expando<Expando<Map<int, List<int>>>>();
+
 /// The passages of [other] that hold the same text as [passage] of [pack].
 /// Differences in counting biblical verses are allowed for, and titles of
 /// psalms that an edition prints within the first verse. If [other] is divided
 /// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2.
 List<int> alongside(Pack pack, int passage, Pack other) {
+  final byOther = _alongsideCache[pack] ??= Expando<Map<int, List<int>>>();
+  final cache = byOther[other] ??= <int, List<int>>{};
+  final cached = cache[passage];
+  if (cached != null) return cached;
+  final result = _computeAlongside(pack, passage, other);
+  return cache[passage] = result.isEmpty ? const [] : List.unmodifiable(result);
+}
+
+List<int> _computeAlongside(Pack pack, int passage, Pack other) {
   final ref = pack.refs[passage];
   if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
     final found = other.find(ref);

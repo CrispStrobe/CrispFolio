@@ -56,8 +56,23 @@ class _ReaderBarState extends State<ReaderBar> {
   /// While the slider is held.
   double? _held;
 
-  int? _before(int passage) => _starts.where((s) => s < passage).lastOrNull;
-  int? _after(int passage) => _starts.where((s) => s > passage).firstOrNull;
+  int? _before(int passage) {
+    var low = 0, high = _starts.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      _starts[mid] < passage ? low = mid + 1 : high = mid;
+    }
+    return low == 0 ? null : _starts[low - 1];
+  }
+
+  int? _after(int passage) {
+    var low = 0, high = _starts.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      _starts[mid] <= passage ? low = mid + 1 : high = mid;
+    }
+    return low == _starts.length ? null : _starts[low];
+  }
 
   @override
   Widget build(BuildContext context) {
