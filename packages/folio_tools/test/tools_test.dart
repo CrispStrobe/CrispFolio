@@ -1208,6 +1208,7 @@ void main() {
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
+      'states': {'text': 'apparatus', 'state': 'B', 'ref': '1'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
@@ -1235,6 +1236,12 @@ void main() {
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
+      open(
+        importTei(
+          '<TEI><text><body><p n="1">a <app><lem wit="#A">b</lem><rdg wit="#B">c</rdg></app></p></body></text></TEI>',
+          info('apparatus', 'la', 'numbers'),
+        ),
+      ),
       open(
         importConllu(info('tree', 'la', 'numbers'), [
           '1\tArma\tarma\tNOUN\t_\t_\t2\tobj\t_\t_\n2\tcano\tcano\tVERB\t_\t_\t0\troot\t_\t_\n',
@@ -1266,6 +1273,32 @@ void main() {
       expect(jsonEncode(result), isNotEmpty);
       expect(c.show(result), isNotEmpty, reason: c.name);
     }
+  });
+
+  test('the text of a manuscript can be read from the apparatus', () async {
+    final library = MemoryLibrary([
+      open(
+        importTei(
+          '<TEI><teiHeader><listWit><witness xml:id="s"><abbr type="siglum">ϛ</abbr> later books'
+          '</witness></listWit></teiHeader><text><body><p n="1">Arma <app><lem wit="#A #B">virum</lem>'
+          '<rdg wit="#s">viros</rdg></app> <app><lem wit="#A">cano</lem><rdg wit="#s"/><rdg wit="#B" '
+          'type="lac"/></app>.</p></body></text></TEI>',
+          info('aen', 'la', 'numbers'),
+        ),
+      ),
+    ]);
+    final command = commands.singleWhere((c) => c.name == 'states');
+    final all = await command(library, {'text': 'aen'});
+    expect(command.show(all), contains('ϛ  witness  2 places  later books'));
+    final one = await command(library, {'text': 'aen', 'state': 'ϛ', 'ref': '1'});
+    expect(((one['passages'] as List).single as Json)['text'], 'Arma viros .');
+    expect(command.show(one), contains('viros  ]  virum  (attested)'));
+    final lost = await command(library, {'text': 'aen', 'state': 'B', 'ref': '1'});
+    expect(command.show(lost), contains('Arma virum ⟨…⟩ .'));
+    expect(
+      () => command(library, {'text': 'aen', 'state': 'Z', 'ref': '1'}),
+      throwsA(isA<UserError>()),
+    );
   });
 
   test('names are listed by their dictionary forms', () async {

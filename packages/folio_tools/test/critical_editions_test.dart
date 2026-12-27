@@ -91,6 +91,29 @@ void main() {
       expect(((notes['notes'] as List).single as Json)['text'], contains('ἄγγελος'));
     },
   );
+  test('an edition of the table of STEP has its own words where the table gives them', () {
+    final rows = [
+      'Mat.1.7#01=NKO\tκαὶ (kai)\tand\tG2532=CONJ\tκαί=and\tNA28+TR+Byz\t\t\t\t\t\tG2532',
+      'Mat.1.7#02=N(k)O\tἈσάφ (Asaph)\tAsa\tG0760=N-ASM-P\tἈσά=Asa\tNA28+TR+Byz\t\tTR+Byz: Ἀσά ;\t\t\t\tG0760',
+      'Mat.1.7#03=NKO\tἦν (ēn)\twas\tG1510=V-IAI-3S\tεἰμί=be\tNA28+TR»01+Byz\t\t\t\t\t\tG1510',
+      'Mat.1.7#04=K\tὁ (ho)\tthe\tG3588=T-NSM\tὁ=the\tTR\t\t\t\t\t\tG3588',
+    ];
+    final p = Pack.open(importTagnt(rows, entry('tagnt').info()).pack.build());
+    final states = TextStates.of(p);
+    String of(String id) => stateText(states.textOf(p, 0, id));
+    expect(p.passageText(0), 'καὶ Ἀσάφ ἦν');
+    expect([of('NA28'), of('TR')], ['καὶ Ἀσάφ ἦν', 'καὶ Ἀσά ἦν ὁ']);
+    // TR has the third word elsewhere, and the table does not say that the others leave the fourth out.
+    expect(
+      [
+        for (final r in states.textOf(p, 0, 'TR'))
+          if (r.basis != StateBasis.common) r.basis.name,
+      ],
+      ['attested', 'unrecorded', 'attested'],
+    );
+    final notes = importTagnt(rows, entry('tagnt-notes').info(), apparatus: true).pack.build();
+    expect(TextStates.of(Pack.open(notes)).states, isEmpty);
+  });
   test('variant sigla, grammar and spelling stay on their own source rows', () async {
     final rows = [
       'Mat.13.4#13=N(k)(o)\tἐλθόντα (elthonta)\thaving come\tG2064=V-2AAP-NPN\tἔρχομαι=come\tNA28\tἦλθεν (t=ēlthen) it came - G2064=V-2AAI-3S in: TR+Byz ¦ ἦλθον (o=ēlthon) they came - G2064=V-2AAI-3P in: Treg\tWH: spelling1 ; +TR»2: spelling2 ;\t\t\t\tG2064',

@@ -485,6 +485,18 @@ bool _goesOn(XmlElement word) => const {'M', 'F'}.contains(word.getAttribute('pa
 /// Takes away the blanks before a break within a word. I.Sicily writes `Γλυκέρ`, a new line of the
 /// file, and `<lb break="no"/>α`.
 void _closeWords(XmlElement text) {
+  // The rest of a word on a new page begins where the first part ended.
+  for (final word in text.descendantElements.where((e) => e.localName == 'w' && _goesOn(e))) {
+    for (var n = word.previousSibling; n != null; n = n.previousSibling) {
+      if (n is XmlElement && _breaks.contains(n.localName)) {
+        n.setAttribute('break', 'no');
+      } else if (n is XmlText && n.value.trim().isEmpty) {
+        n.value = '';
+      } else {
+        break;
+      }
+    }
+  }
   // The text since the last end of a word, and whether a break within the word has come.
   final since = <XmlNode>[];
   var broken = false;
@@ -505,8 +517,7 @@ void _closeWords(XmlElement text) {
       }
       since.add(node);
     } else if (node is XmlElement) {
-      if (_breaks.contains(node.localName) && node.getAttribute('break') == 'no' ||
-          node.localName == 'w' && _goesOn(node)) {
+      if (_breaks.contains(node.localName) && node.getAttribute('break') == 'no') {
         broken = true;
       } else if (_breaks.contains(node.localName) ||
           // Nobody knows how a word goes on in a gap.

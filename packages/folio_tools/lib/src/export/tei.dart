@@ -228,8 +228,9 @@ String _teiPassage(
         final text = a.data['text'] ?? '';
         points.add((
           pos: pointPos(a),
-          xml:
-              '<del${_teiAttrs(a.data, const ['reason', 'hand', 'resp', 'place'])}>${_x(text)}</del>',
+          xml: a.data['kind'] == surplus
+              ? '<surplus>${_x(text)}</surplus>'
+              : '<del${_teiAttrs(a.data, const ['reason', 'hand', 'resp', 'place'])}>${_x(text)}</del>',
           order: order,
         ));
       case 'note':

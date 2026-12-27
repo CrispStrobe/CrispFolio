@@ -165,7 +165,10 @@ class TextStates {
   final _changed = <String, List<TextState>>{};
 
   /// Reads the states and places of [pack].
-  factory TextStates.of(Pack pack) => _statesOf(pack);
+  ///
+  /// In an apparatus without its text, the readings stand at the entries. So there are no states.
+  factory TextStates.of(Pack pack) =>
+      pack.info.references == 'commentary' ? TextStates(const [], const []) : _statesOf(pack);
 
   /// What [state] has at [place], and how we know it.
   (VariantReading?, StateBasis) readingOf(String state, VariationPlace place) {
@@ -273,7 +276,12 @@ class TextStates {
       if (own == null) {
         // The text of the edition, in which there may be other places.
         final inner = here.any(
-          (o) => o.place != place && o.at.$1 >= from && o.at.$2 <= to && to > from,
+          (o) =>
+              o.place != place &&
+              o.at.$1 >= from &&
+              o.at.$2 <= to &&
+              // What is added at its edge does not cut it.
+              !(isPoint(o.at) && (o.at.$1 == from || o.at.$1 == to)),
         );
         if (inner || to == from) continue;
         common(from);
@@ -497,9 +505,11 @@ final _between = RegExp('…'), _noLetters = RegExp(r'[^\p{L}\p{N}]+', unicode: 
 /// The kind of a deletion that is that of an editor: the witnesses have the words.
 const surplus = 'surplus';
 
-/// The words of a reading. STEP has their meaning and analysis after them.
+/// The words of a reading. STEP has their meaning and analysis after them, and the SBL edition a
+/// dash where there are none.
 String _wordsOf(Annotation a) {
   final text = a.data['text'] ?? '';
+  if (text == '–') return '';
   return a.data['position'] == null ? text : text.split(_afterWords).first.trim();
 }
 
@@ -526,6 +536,18 @@ Iterable<String> _sigla(String? support) => [
 ];
 
 final _betweenSigla = RegExp(r'[+,;⟦⟧\s]+'), _elsewhere = RegExp('[«»]');
+
+/// What a mark says for programs only: where exactly it stands, and what belongs together.
+const placementKeys = {
+  'app', 'key', 'at', 'from', 'to', 'joins', 'in', 'since', 'before', 'loose', 'targets', 'seq', //
+  'requires', 'excludes', 'parent',
+};
+
+/// The names in [ids] as the edition prints them: `ϛ` for `stigma`.
+String signsOf(Pack pack, String ids) {
+  final signs = {for (final s in pack.states) s.id: ?s.siglum};
+  return signs.isEmpty ? ids : ids.split(' ').map((id) => signs[id] ?? id).join(' ');
+}
 
 /// Makes places of the deletions and additions in a manuscript, and the states of its text: before
 /// all changes, after those of each stage or hand, and after all.
