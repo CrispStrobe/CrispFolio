@@ -23,7 +23,10 @@ void main() {
       expect(pack.tokenCount, reading ? 50010 : 51812);
       if (reading) {
         expect(pack.annotations.where((a) => a.type == 'note'), hasLength(153));
-        expect(pack.refs, containsAll(['title.1', '14.1', '216.1']));
+        expect(
+          List.generate(pack.passageCount, (i) => pack.refs[i]),
+          containsAll(['title.1', '14.1', '216.1']),
+        );
       }
     }
   });

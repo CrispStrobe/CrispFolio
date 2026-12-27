@@ -41,7 +41,7 @@ void main(List<String> args) {
         pack.annotations.add(
           Annotation('line', anchor, pack.tokenCount, {
             'id': (item['blocks'] as List<Object?>).join(' '),
-            'region': item['type'],
+            'region': item['type'] as String,
           }),
         );
       }
