@@ -709,8 +709,25 @@ is right if all its marks are:
   | and six parts of Sefer HaAggadah | 83.2 % | 84.2 % | 84.7 % | 84.7 % |
 
   So Or HaChaim is the second further text that the app offers (`moreMarksFor`), except in browsers, which may not download it.
-  It was the best of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim. `marksGain` has the figures of this table for `he`.
+  It was the best of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim.
   To learn from all six took 8 seconds and 370 MB in all; those left to the guide gain less than a point beside the models.
+- All these figures are for the second version of the model. The third (27 December 2026) has also learnt from *Kav HaYashar*,
+  other editions of Metsudah Publications and more prose of Project Ben-Yehuda. So it is measured without *Kav HaYashar*: two
+  samples of each of the other six works (18,999 words; for Or HaChaim alone the same samples), means of words right,
+  second version → third. `marksGain` has these figures for `he`:
+
+  | Learnt from as well | texts | rules | model | both |
+  | --- | --- | --- | --- | --- |
+  | nothing | 68.9 % | 79.8 % | 79.3 → 80.5 % | 82.1 → 82.5 % |
+  | Sefer HaChinukh | 76.1 % | 81.2 % | 81.7 → 82.5 % | 82.9 → 83.3 % |
+  | Or HaChaim | 77.6 % | 81.1 % | 82.8 % (third) | 83.2 % (third) |
+  | Sefer HaChinukh and Or HaChaim | 79.3 % | 81.7 % | 82.8 → 83.4 % | 83.1 → 83.5 % |
+
+  Berakhot and Peah of the Jerusalem Talmud, after Shabbat as well (15,684 words): 81.8 → 82.3 % for the model alone.
+- One model is enough for all older Hebrew. On Ruth, Jonah, Malachi, Ecclesiastes and Isaiah (22,950 words), which no model
+  has learnt from, after the rest of `wlc` and `mishnah`: 72.5 % from the texts, 76.5 % with `marks-older-hebrew` and
+  77.8 % with the third version of `marks-rabbinic-hebrew`. So that is offered for the Bible, too, and the older one no more
+  (`MarkModel.outdated`). Where the older one is here alone, it is used as before.
 - More texts will hardly help. Of 1,877 words that are wrong with Sefer HaChinukh and all six (rules and model), the texts know
   the right form of 1,032, such as `לְךָ` for `לָךְ`; of 450 they know only other forms, and 395 are not in them. A better choice
   between known forms could thus bring up to 8.5 points. In 177 words only the dagesh of the first letter is wrong, as some

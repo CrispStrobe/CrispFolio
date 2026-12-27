@@ -102,11 +102,10 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
-  76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
-- **FD-32**: a better model for rabbinic Hebrew. Of the wrong words, 55 % need a better choice between known forms, and to weigh
-  what is there already differently [does not help](DESIGN.md). The model reads 76 % of the seven samples right, the
-  rules 81 %. Train it on all pointed works of Project Ben-Yehuda (DIA-06 in CrispEmbed), without those samples.
+- **FD-32**: a better model for older Hebrew. The third version has 80.5 % of the words of six works right that it has not learnt
+  from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
+  what is there already differently [does not help](DESIGN.md). Further texts
+  gain less each time, so a fourth version needs another architecture, or whole sentences as context.
 - **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
   Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
   comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in

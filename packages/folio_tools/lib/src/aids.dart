@@ -129,7 +129,7 @@ List<Aid> aidsFor(
   ];
   final pointModels = [
     for (final m in markModelsFor(text.language))
-      if (fitsHere(m)) Aid._(AidKind.points, model: m),
+      if (!m.outdated && fitsHere(m)) Aid._(AidKind.points, model: m),
   ];
   return [
     if (marksFor(text) case final entry? when entry.info().id != text.id)
