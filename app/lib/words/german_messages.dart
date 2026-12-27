@@ -5,6 +5,12 @@ const germanMessages = {
   'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
   'Crisp Arud returned an invalid verse report.': 'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
   'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',
+  'CrispNLP v3 distilled (Arabic)': 'CrispNLP v3 destilliert (Arabisch)',
+  'CrispNLP v3 distilled (Hebrew)': 'CrispNLP v3 destilliert (Hebräisch)',
+  'CrispNLP v3 distilled (Persian)': 'CrispNLP v3 destilliert (Persisch)',
+  'CrispNLP v3 distilled (Latin)': 'CrispNLP v3 destilliert (Latein)',
+  'CrispNLP v3 continued training (Arabic)':
+      'CrispNLP v3 weitertrainiert (Arabisch)',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
