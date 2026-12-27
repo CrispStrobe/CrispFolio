@@ -1,5 +1,16 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.': 'Pour la métrique, saisir un vers vocalisé par ligne. Séparer les hémistiches par # ou trois espaces.',
+  'Scan Arabic metre': 'Analyser le mètre arabe',
+  'Exact metre match': 'Correspondance métrique exacte',
+  'Check the first half': 'Vérifier le premier hémistiche',
+  'Check the second half': 'Vérifier le second hémistiche',
+  'Check both halves': 'Vérifier les deux hémistiches',
+  'The halves fit different metres': 'Les hémistiches suivent des mètres différents',
+  'Separate the halves with # or three spaces': 'Séparer les hémistiches par # ou trois espaces',
+  'Add vowels to both halves': 'Vocaliser les deux hémistiches',
+  'Invalid UTF-8': 'UTF-8 invalide',
+  'Review {0}, half {1}, position {2} · {3}': 'Vérifier {0}, hémistiche {1}, position {2} · {3}',
   'Analyse text without a book': 'Analyser un texte sans livre',
   'Analysis as JSON': 'Analyse au format JSON',
   'Word and search form': 'Mot et forme de recherche',

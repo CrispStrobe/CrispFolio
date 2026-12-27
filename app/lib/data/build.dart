@@ -11,7 +11,9 @@ import 'storage.dart';
 
 export 'build_io.dart'
     if (dart.library.js_interop) 'build_web.dart'
-    show addTo, downloadPack, linkWords, openModels;
+    show addTo, arabicVerseScanner, downloadPack, linkWords, openModels;
+
+typedef VerseScanner = Future<List<Json>> Function(String text, CancellationToken cancel);
 
 /// Models on this device.
 abstract interface class ModelStore {

@@ -14,6 +14,8 @@ import 'package:http/http.dart' as http;
 import 'build.dart';
 import 'storage.dart';
 
+VerseScanner? get arabicVerseScanner => arudExecutable == null ? null : scanArud;
+
 /// Downloads and builds a pack beside the app, so that it stays responsive.
 Future<Download> downloadPack(
   String id,

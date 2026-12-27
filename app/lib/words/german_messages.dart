@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
+  'Crisp Arud returned an invalid verse report.': 'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
+  'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',

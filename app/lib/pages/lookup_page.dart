@@ -2,6 +2,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/build.dart' show arabicVerseScanner;
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/crisp_nlp.dart';
@@ -89,7 +90,11 @@ class _LookupPageState extends State<LookupPage> {
           }),
         ),
         const SizedBox(height: 16),
-        if (!_isOnline) const InspectText(),
+        Visibility(
+          visible: !_isOnline,
+          maintainState: true,
+          child: InspectText(arud: arabicVerseScanner),
+        ),
         if (_isOnline) ...[
           DropdownButtonFormField<String>(
             initialValue: _dictionary,

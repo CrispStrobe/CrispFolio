@@ -366,6 +366,42 @@ editions without ranking scores retain their saved order. Omitting
 `--readings` preserves the original serialized candidate field.
 The MCP tools are `inspect_words`, `scan_metre` and `analyse_word`.
 
+### Scan Arabic verse with Crisp Arud
+
+The optional C++ scanner works offline without model weights. In a checkout of
+[crisp-diacritics](https://github.com/CrispStrobe/crisp-diacritics) containing
+`arud/scan.cpp`, build it with Python 3 and a C++17 compiler.
+
+```sh
+bash arud/build.sh
+export CRISP_ARUD_EXECUTABLE="$PWD/build/arud/crisp-arud"
+```
+
+Launch CrispFolio from that environment. Alternatively, place `crisp-arud`
+(`crisp-arud.exe` on Windows) in an absolute directory on `PATH`. An explicit
+`CRISP_ARUD_EXECUTABLE` takes precedence and must be an absolute path.
+Without the helper, and on mobile or web, the reader hides the scan button.
+
+Open **Dictionaries → On this device → Analyse text without a book**, select
+Arabic, and enter one vowelled verse per line. Separate the two halves with
+`#` or three spaces. Choose **Scan Arabic metre**. Editing a draft cancels
+the previous scan. The scanner never rewrites the draft or changes a book.
+Expand **Analysis as JSON** to see the transcription and the ending.
+
+The CLI accepts up to 64 KiB of UTF-8 input per call and returns one JSON
+object per line, including separator diagnostics for blank lines.
+
+```sh
+printf '%s\n' 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ # بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ' | ./folio arud
+./folio arud < verses.txt > scans.jsonl
+```
+
+Only `exact` means both halves fit the same metrical form. Compare the feet
+in `matches` against your reading. Entries in `review` flag a possible
+one-edit discrepancy in the rhythm, with a one-based half and position.
+They are suggestions for inspection. `needs_vowels` asks for vowel signs
+on each half and `separator` asks for a clear division.
+
 ### CrispNLP passage predictions
 
 The desktop reader can predict Universal POS tags, grammatical splits and dependencies

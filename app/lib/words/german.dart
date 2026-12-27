@@ -1,5 +1,16 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.': 'Für das Versmaß einen vokalisierten Vers pro Zeile eingeben. Die Halbverse durch # oder drei Leerzeichen trennen.',
+  'Scan Arabic metre': 'Arabisches Versmaß bestimmen',
+  'Exact metre match': 'Versmaß genau getroffen',
+  'Check the first half': 'Ersten Halbvers prüfen',
+  'Check the second half': 'Zweiten Halbvers prüfen',
+  'Check both halves': 'Beide Halbverse prüfen',
+  'The halves fit different metres': 'Die Halbverse passen zu unterschiedlichen Versmaßen',
+  'Separate the halves with # or three spaces': 'Die Halbverse durch # oder drei Leerzeichen trennen',
+  'Add vowels to both halves': 'Beide Halbverse vokalisieren',
+  'Invalid UTF-8': 'Ungültiges UTF-8',
+  'Review {0}, half {1}, position {2} · {3}': '{0} prüfen, Halbvers {1}, Stelle {2} · {3}',
   'Analyse text without a book': 'Text ohne Buch untersuchen',
   'Analysis as JSON': 'Analyse als JSON',
   'Word and search form': 'Wort und Suchform',

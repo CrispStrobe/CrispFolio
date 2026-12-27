@@ -4,6 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/build.dart' show VerseScanner;
 import '../data/shelf.dart';
 import '../words/words.dart';
 import 'common.dart';
@@ -157,7 +158,9 @@ class _AnalysisJson extends StatelessWidget {
 
 /// Inspect a pasted passage locally, independently of dictionary installation.
 class InspectText extends StatefulWidget {
-  const InspectText({super.key});
+  const InspectText({this.arud, super.key});
+
+  final VerseScanner? arud;
 
   @override
   State<InspectText> createState() => _InspectTextState();
@@ -169,14 +172,38 @@ class _InspectTextState extends State<InspectText> {
   bool _mixed = false;
   Json? _result;
   bool _empty = false;
+  CancellationToken? _scanning;
+  List<Json>? _verses;
+  Object? _scanError;
+
+  Future<void> _scan() async {
+    final task = CancellationToken();
+    setState(() {
+      _clear();
+      _scanning = task;
+    });
+    try {
+      final rows = await widget.arud!(_field.text, task);
+      if (mounted && !task.isCancelled) setState(() => _verses = rows);
+    } on Object catch (error) {
+      if (mounted && !task.isCancelled) setState(() => _scanError = error);
+    } finally {
+      if (mounted && _scanning == task) setState(() => _scanning = null);
+    }
+  }
 
   @override
   void dispose() {
+    _scanning?.cancel();
     _field.dispose();
     super.dispose();
   }
 
   void _clear() {
+    _scanning?.cancel();
+    _scanning = null;
+    _verses = null;
+    _scanError = null;
     _result = null;
     _empty = false;
   }
@@ -220,16 +247,33 @@ class _InspectTextState extends State<InspectText> {
         maxLength: 4096,
         decoration: InputDecoration(
           labelText: tr('Text'),
+          helperText: _language == 'ar' && widget.arud != null
+              ? tr(
+                  'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.',
+                )
+              : null,
+          helperMaxLines: 3,
           errorText: _empty ? tr('Enter one or more words.') : null,
         ),
         onChanged: (_) {
-          if (_result != null || _empty) setState(_clear);
+          if (_result != null ||
+              _empty ||
+              _verses != null ||
+              _scanning != null ||
+              _scanError != null) {
+            setState(_clear);
+          }
         },
       ),
       Wrap(
         spacing: 10,
         children: [
           FilledButton(onPressed: _inspect, child: Text(tr('Analyse'))),
+          if (_language == 'ar' && widget.arud != null)
+            if (_scanning == null)
+              OutlinedButton(onPressed: _scan, child: Text(tr('Scan Arabic metre')))
+            else
+              TextButton(onPressed: () => setState(_clear), child: Text(tr('Cancel'))),
           if (_language == 'grc' || _language == 'la')
             FilterChip(
               label: Text(tr('Stricter prose filter')),
@@ -241,6 +285,12 @@ class _InspectTextState extends State<InspectText> {
             ),
         ],
       ),
+      if (_scanError case final error?) Message(explain(error), icon: Icons.error_outline),
+      if (_verses case final rows?) ...[
+        for (final (index, row) in rows.indexed)
+          SelectableText('${index + 1}. ${_describeVerse(row)}'),
+        _AnalysisJson({'verses': rows}),
+      ],
       if (_result case final data?) ...[
         if (data['transliteration'] case final String latin)
           SelectableText("${tr('Transliteration')} · $latin", textDirection: TextDirection.ltr),
@@ -271,4 +321,29 @@ class _InspectTextState extends State<InspectText> {
       ],
     ],
   );
+}
+
+String _describeVerse(Json row) {
+  final status = switch (row['status']) {
+    'exact' => tr('Exact metre match'),
+    'first' => tr('Check the first half'),
+    'second' => tr('Check the second half'),
+    'both' => tr('Check both halves'),
+    'incompatible' => tr('The halves fit different metres'),
+    'separator' => tr('Separate the halves with # or three spaces'),
+    'needs_vowels' => tr('Add vowels to both halves'),
+    _ => tr('Invalid UTF-8'),
+  };
+  return [
+    status,
+    for (final match in (row['matches'] as List<Object?>? ?? const <Object?>[]).cast<Json>())
+      "${match['name']} · ${match['form']}\n${match['first']}  #  ${match['second']}",
+    for (final edit in (row['review'] as List<Object?>? ?? const <Object?>[]).cast<Json>())
+      tr('Review {0}, half {1}, position {2} · {3}', [
+        edit['name']!,
+        edit['half']!,
+        edit['position']!,
+        edit['pattern']!,
+      ]),
+  ].join('\n');
 }
