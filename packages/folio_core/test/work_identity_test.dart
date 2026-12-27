@@ -336,6 +336,10 @@ void main() {
     );
     expect(isParallelCandidate(text, bartenura), isTrue);
     expect(isParallelCandidate(text, yachin), isFalse);
+
+    final moshe = _info('yerushalmi-commentaries.penei-moshe.peah', 'Penei Moshe', author: 'M');
+    expect(explains(moshe, _info('sefaria.yerushalmi.peah', 'Jerusalem Talmud, Peah')), isTrue);
+    expect(explains(moshe, _info('sefaria.yerushalmi.demai', 'Jerusalem Talmud, Demai')), isFalse);
   });
 
   test('anonymous works and ambiguous unnumbered titles stay distinct', () {

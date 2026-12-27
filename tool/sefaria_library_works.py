@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Choose the works of Jewish law, thought and mysticism, and commentaries on the Mishnah, to offer from Sefaria.
+"""Choose the works of Jewish law, thought and mysticism, and commentaries on the Mishnah and the
+Jerusalem Talmud, to offer from Sefaria.
 
     python3 tool/sefaria_library_works.py
 
@@ -26,11 +27,14 @@ import urllib.request
 from sefaria_bible_works import FILES, INDEX, LICENCES, NAMES, start, value
 
 SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sefaria_library_works.json")
+# Apart, since a longer file would not count as one that people read.
+ON_JERUSALEM_SNAPSHOT = SNAPSHOT.replace("library", "yerushalmi")
 WORKS = os.path.join(os.path.dirname(SNAPSHOT), "..", "packages", "folio_import", "lib", "src", "works")
 API = "https://www.sefaria.org/api/v2/"
 
-LAW, RESPONSA, THOUGHT, MYSTICISM, MISHNAH = (
-    "hebrew-law", "hebrew-responsa", "hebrew-thought", "hebrew-mysticism", "mishnah-commentaries")
+LAW, RESPONSA, THOUGHT, MYSTICISM, MISHNAH, JERUSALEM = (
+    "hebrew-law", "hebrew-responsa", "hebrew-thought", "hebrew-mysticism", "mishnah-commentaries",
+    "yerushalmi-commentaries")
 SHELVES = {
     "Halakhah": LAW, "Responsa": RESPONSA, "Jewish Thought": THOUGHT, "Musar": THOUGHT, "Reference": THOUGHT,
     "Second Temple": THOUGHT, "Midrash": THOUGHT, "Liturgy": THOUGHT, "Kabbalah": MYSTICISM, "Chasidut": MYSTICISM,
@@ -209,6 +213,22 @@ GROUPS = [
         ("pilpula-charifta", "Yom Tov Lipmann Heller", "Pilpula Charifta"),
         ("tiferet-shmuel", "Aaron Samuel Kaidanover", "Tiferet Shmuel"))),
 ]
+# On the Jerusalem Talmud, with a text for each tractate: id, author, title and name at Sefaria.
+ON_JERUSALEM = {
+    "Penei Moshe": ("penei-moshe", "Moses Margolies", "Penei Moshe"),
+    "Mareh HaPanim": ("mareh-hapanim", "Moses Margolies", "Mareh HaPanim"),
+    "Korban HaEdah": ("korban-haedah", "David Fraenkel", "Korban HaEdah"),
+    "Sheyarei Korban": ("sheyarei-korban", "David Fraenkel", "Sheyarei Korban"),
+    "Chiddushei Ridbaz": ("ridbaz", "Jacob David Willowski (Ridbaz)", "Ridbaz"),
+    "Tosafot HaRid": ("tosafot-harid", "Jacob David Willowski (Ridbaz)", "Tosafot HaRid"),
+    "Beur HaGra": ("gra", "Vilna Gaon", "Vilna Gaon"),
+    "Kikar LaAden": ("kikar-laaden", "Hayyim Joseph David Azulai (Chida)", "Kikar LaAden"),
+    "Chidushei Chatam Sofer": ("chatam-sofer", "Moses Sofer (Chatam Sofer)", "Chatam Sofer"),
+    "Chidushei Rabbi Eliyahu of Greiditz": ("eliyahu-of-greiditz", "Elijah Guttmacher", "Eliyahu of Greiditz"),
+    "Haggahot Rabbi Menachem di Lonzano": ("lonzano", "Menahem di Lonzano", "Menachem di Lonzano"),
+    "Haggahot RaDO": ("rado", "David Oppenheim", "Haggahot RaDO"),
+    "Haggahot YaFeM": ("yafem", "Mordechai Yafeh Margaliyot", "Haggahot YaFeM"),
+}
 ONE_TRACTATE = [
     ("rashi-on-avot", "Rashi", "Rashi on Avot", "Rashi on Avot"),
     ("shemaiah-on-middot", "Shemaiah of Troyes", "Rabbi Shemaiah on Middot", "R' Shemaiah on Mishnah Middot"),
@@ -250,7 +270,7 @@ def offered() -> tuple[set[str], str]:
     """The titles of the works in Hebrew that CrispFolio has already, and their places."""
     titles, places = set(), []
     for name in os.listdir(WORKS):
-        if name.startswith(("hebrew_", "mishnah_commentaries")):
+        if name.startswith(("hebrew_", "mishnah_commentaries", "yerushalmi_")):
             continue
         with open(os.path.join(WORKS, name), encoding="utf-8") as f:
             for line in f:
@@ -271,6 +291,7 @@ def main() -> None:
         return b["language"] == "Hebrew" and b["versionTitle"] != "merged" and not re.search(UNCERTAIN, b["versionTitle"]) and (
             shelf in SHELVES and below[:1] != ["Mishneh Torah"]
             or shelf == "Mishnah" and below[0] in ("Rishonim on Mishnah", "Acharonim on Mishnah")
+            or below[:2] == ["Yerushalmi", "Commentary"]
             or below[0] == "Bavli" and below[2:] in (["Rif"], ["Rosh"]))
 
     found = [b for b in index if wanted(b)]
@@ -319,6 +340,12 @@ def main() -> None:
             continue
         add(MISHNAH, work, author, title, {"Middot" if "Middot" in name else "Avot": max(versions[name], key=lambda f: f["bytes"])})
 
+    for name in versions:
+        if (m := re.fullmatch(r"(.*) on Jerusalem Talmud (.*)", name)) and m[1] in ON_JERUSALEM:
+            work, author, title = ON_JERUSALEM[m[1]]
+            add(JERUSALEM, f"{work}.{slug(m[2])}", author, f"{title} on Jerusalem Talmud, {m[2]}",
+                {"": max(versions[name], key=lambda f: f["bytes"])})
+
     single = [t for t in versions if versions[t][0]["shelf"] in SHELVES and t not in grouped | titles | set(LEFT_OUT)
               and f"/{t}/Hebrew/" not in places and max(f["bytes"] for f in versions[t]) >= FEWEST]
     catalogue = every(lambda t: api("raw/index/" + t.replace(" ", "_")), single)
@@ -357,15 +384,17 @@ def main() -> None:
     ids = collections.Counter((w["collection"], w["id"]) for w in out)
     if twice := [i for i, n in ids.items() if n > 1]:
         raise SystemExit(f"Two works with one id: {twice}")
-    out.sort(key=lambda w: ([LAW, RESPONSA, THOUGHT, MYSTICISM, MISHNAH].index(w["collection"]), w["title"]))
+    out.sort(key=lambda w: ([LAW, RESPONSA, THOUGHT, MYSTICISM, MISHNAH, JERUSALEM].index(w["collection"]), w["title"]))
     for collection in dict.fromkeys(w["collection"] for w in out):
         of = [w for w in out if w["collection"] == collection]
         print(f"{collection}: {len(of)} works, {sum(f['bytes'] for w in of for f in w['files'].values()) / 1e6:.0f} MB")
     print(dict(refused))
-    with open(SNAPSHOT, "w", encoding="utf-8") as f:
-        # A work on each line keeps the file short.
-        works = ",\n".join(json.dumps(w, ensure_ascii=False, separators=(",", ":")) for w in out)
-        f.write(f'{{"index": "{INDEX}",\n"files": "{FILES}",\n"works": [\n{works}\n]}}\n')
+    for snapshot, some in ((SNAPSHOT, [w for w in out if w["collection"] != JERUSALEM]),
+                           (ON_JERUSALEM_SNAPSHOT, [w for w in out if w["collection"] == JERUSALEM])):
+        with open(snapshot, "w", encoding="utf-8") as f:
+            # A work on each line keeps the file short.
+            works = ",\n".join(json.dumps(w, ensure_ascii=False, separators=(",", ":")) for w in some)
+            f.write(f'{{"index": "{INDEX}",\n"files": "{FILES}",\n"works": [\n{works}\n]}}\n')
 
 
 if __name__ == "__main__":

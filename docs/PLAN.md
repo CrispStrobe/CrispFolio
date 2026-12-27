@@ -141,8 +141,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
   what is there already differently [does not help](DESIGN.md). Further texts
   gain less each time, so a fourth version needs another architecture, or whole sentences as context.
-- **More Hebrew from Sefaria**: commentaries on the Jerusalem Talmud (*Penei Moshe*, *Korban HaEdah*) beside it; later commentaries on
-  the Babylonian Talmud (*Penei Yehoshua*, Akiva Eiger, Chatam Sofer); Rashba,
+- **More Hebrew from Sefaria**: later commentaries on the
+  Babylonian Talmud (*Penei Yehoshua*, Akiva Eiger, Chatam Sofer); Rashba,
   once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
   those: they quote them after ד״ה. Those on the Shulchan Arukh could stand beside it, by the marks `data-commentator` in its files. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.

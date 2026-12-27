@@ -37,6 +37,7 @@ import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/mishnah_commentaries.g.dart' as on_mishnah;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
+import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
 import 'works/talmud_novellae.g.dart' as more_on_talmud;
 import 'works/works.dart' as index;
 
@@ -241,6 +242,7 @@ List<CatalogueEntry> commentariesOn(PackInfo text) {
   return [
     for (final (id, rows) in [
       if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
+      if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
       if (base.startsWith('sefaria.bavli.')) ...const [
         ('talmud-commentaries', on_talmud.rows),
         ('talmud-novellae', more_on_talmud.rows),
@@ -620,8 +622,11 @@ Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) asy
       final parts => importMishnah(parts, info),
     };
 
+Future<ImportResult> _jerusalemComments(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria((await _sefariaParts(work, fetch))['']!, info, comments: 3);
+
 Future<ImportResult> _mishnahComments(PackInfo info, Work work, Loader fetch) async =>
-    importMishnah(await _sefariaParts(work, fetch), info, comments: true);
+    importMishnah(await _sefariaParts(work, fetch), info, comments: 2);
 
 /// What the files of [work] have, by the names before their places.
 Future<Map<String, String>> _sefariaParts(Work work, Loader fetch) async {
@@ -1768,6 +1773,18 @@ final List<Collection> collections = [
     ],
     closedToBrowsers: true,
     build: _sefariaNovellae,
+  ),
+  Collection(
+    id: 'yerushalmi-commentaries',
+    title: 'Commentaries on the Jerusalem Talmud',
+    about:
+        'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _jerusalemComments,
   ),
   Collection(
     id: 'mishneh-torah',

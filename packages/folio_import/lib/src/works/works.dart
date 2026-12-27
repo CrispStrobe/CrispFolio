@@ -69,6 +69,7 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -235,6 +236,9 @@ Future<String> rowsOf(String collection) async {
     case 'mishnah-commentaries':
       await mishnah_commentaries.loadLibrary();
       return mishnah_commentaries.rows;
+    case 'yerushalmi-commentaries':
+      await yerushalmi_commentaries.loadLibrary();
+      return yerushalmi_commentaries.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

@@ -11,10 +11,11 @@ import 'tokenise.dart';
 /// sides and lines, `2a.3`; the Jerusalem Talmud has chapters, halakhot and
 /// parts, `1.1.3`. The comments on a line of the Babylonian Talmud are the lines
 /// of one passage with its number. Parts with names have their Hebrew headings, and
-/// footnotes go to the words that they follow.
-ImportResult importSefaria(String source, PackInfo info) {
+/// footnotes go to the words that they follow. If these are [comments] on places with so many
+/// numbers, those on one place are the lines of its passage.
+ImportResult importSefaria(String source, PackInfo info, {int? comments}) {
   final result = ImportResult(PackBuilder(info));
-  _import(source, result, const []);
+  _import(source, result, const [], comments: comments);
   return result;
 }
 
@@ -56,9 +57,8 @@ ImportResult importTalmudCommentary(String source, String talmud, PackInfo info)
 }
 
 /// The Mishnah in one text, `Berakhot.1.4`, from a JSON file for each tractate, or
-/// another work with a file for each part. If these are [comments] on the Mishnah, those
-/// on one paragraph are the lines of a passage with its number.
-ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {bool comments = false}) {
+/// another work with a file for each part, with [comments] as in [importSefaria].
+ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {int? comments}) {
   final result = ImportResult(PackBuilder(info));
   tractates.forEach(
     (name, source) =>
@@ -157,7 +157,7 @@ void _import(
   String source,
   ImportResult result,
   List<String> above, {
-  bool comments = false,
+  int? comments,
   bool headed = false,
 }) => _read(
   jsonDecode(source) as Map<String, Object?>,
@@ -172,7 +172,7 @@ void _read(
   Map<String, Object?> json,
   ImportResult result,
   List<String> above, {
-  bool comments = false,
+  int? comments,
   bool headed = false,
 }) {
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
@@ -199,7 +199,7 @@ void _read(
     switch (node) {
       case final List<Object?> comments when leaves && numbers == 2:
         add(place, _strings(comments), ' ');
-      case final List<Object?> on when comments && numbers == 2:
+      case final List<Object?> on when numbers == comments:
         add(place, _strings(on), '\n');
       case final Map<Object?, Object?> sections:
         final parts = {

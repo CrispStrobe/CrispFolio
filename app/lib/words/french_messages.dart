@@ -402,6 +402,8 @@ const frenchMessages = {
   'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, éthique, commentaires du Midrash et de la Haggada, grammaire et prières, du Moyen Âge au début du XXe siècle',
   'Kabbalah and Hasidism': 'Kabbale et hassidisme',
   'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Yetsira, Gikatilla, Cordovero, les écrits de Haïm Vital, des commentaires du Zohar et les maîtres du hassidisme',
+  'Commentaries on the Jerusalem Talmud': 'Commentaires du Talmud de Jérusalem',
+  'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Moché, Korban HaEda, le Ridbaz, le Gaon de Vilna et d’autres d’après l’édition de Piotrków, à lire à côté du traité',
   'Mishneh Torah': 'Michné Torah',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
       'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',

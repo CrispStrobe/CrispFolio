@@ -611,7 +611,9 @@ String? _category(PackInfo info) => switch (info.references) {
       'hadith' => 'hadith',
       'arabic-vocalized' when isVocalizedHadith(info.id) => 'hadith',
       'targums' => 'targums',
-      'talmud-commentaries' || 'talmud-novellae' => 'talmud-commentaries',
+      'talmud-commentaries' ||
+      'talmud-novellae' ||
+      'yerushalmi-commentaries' => 'talmud-commentaries',
       'mishneh-torah' ||
       'mishnah' ||
       'mishnah-commentaries' ||
@@ -664,7 +666,10 @@ Map<String, (String, List<String>)> get _groups => {
       'sefaria-pointed',
     ],
   ),
-  'talmud-commentaries': (tr('Talmud commentaries'), ['talmud-commentaries', 'talmud-novellae']),
+  'talmud-commentaries': (
+    tr('Talmud commentaries'),
+    ['talmud-commentaries', 'talmud-novellae', 'yerushalmi-commentaries'],
+  ),
   'bible-dictionaries': (tr('Bible dictionaries'), []),
   'targums': (tr('Targums'), ['targums']),
   'commentaries': (tr('Biblical commentaries'), ['bible-commentaries']),

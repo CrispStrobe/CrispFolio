@@ -441,7 +441,7 @@ void main() {
     final comments = importMishnah(
       {'Peah': '{"heTitle":"על פאה","text":{"":[[],[["אלו","דברים"],["הפאה"]]]}}'},
       info(),
-      comments: true,
+      comments: 2,
     );
     final mishnah = Pack.open(comments.pack.build());
     expect(refsOf(mishnah), ['Peah.2.1', 'Peah.2.2']);
@@ -472,6 +472,20 @@ void main() {
     final avot = comments.singleWhere((e) => e.info().id == 'mishnah-commentaries.gra-on-avot');
     final gra = await avot.build((uri, {range}) async => utf8.encode('{"text":[[["משה","קבל"]]]}'));
     final pack = Pack.open(gra.pack.build());
+    final jerusalem = commentariesOn(
+      [
+        for (final w in await worksOf(named('sefaria')))
+          if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
+      ].single,
+    );
+    expect(jerusalem, hasLength(11));
+    final moshe = jerusalem.singleWhere(
+      (e) => e.info().id == 'yerushalmi-commentaries.penei-moshe.berakhot',
+    );
+    final lines = await moshe.build(
+      (uri, {range}) async => utf8.encode('{"text":[[[["מאימתי","קורין"],["תני"]]]]}'),
+    );
+    expect(refsOf(Pack.open(lines.pack.build())), ['1.1.1', '1.1.2']);
     expect(
       [refsOf(pack), pack.passageText(0)],
       [
