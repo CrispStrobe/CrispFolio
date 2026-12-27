@@ -317,9 +317,12 @@ const french = {
   'Compare with an installed text': 'Comparer avec un texte installé',
   'Choose another edition or translation': 'Choisir une autre édition ou traduction',
   'No automatic match for this passage.': 'Aucune correspondance automatique pour ce passage.',
-  'Unverified suggestions from division lengths and recurring words.': 'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
-  'Unverified suggestions from division lengths.': 'Suggestions non vérifiées selon la longueur des sections.',
-  'Unverified suggestions by relative position in the whole text.': 'Suggestions non vérifiées selon la position relative dans le texte entier.',
+  'Unverified suggestions from division lengths and recurring words.':
+      'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
+  'Unverified suggestions from division lengths.':
+      'Suggestions non vérifiées selon la longueur des sections.',
+  'Unverified suggestions by relative position in the whole text.':
+      'Suggestions non vérifiées selon la position relative dans le texte entier.',
   'Restore original order': 'Rétablir l’ordre initial',
   'Rank previews by meaning': 'Classer les extraits par proximité de sens',
   'Word {0}': 'Mot {0}',

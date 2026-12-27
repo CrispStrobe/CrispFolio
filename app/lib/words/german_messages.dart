@@ -693,6 +693,10 @@ const germanMessages = {
   "Unsupported church edition: {0}": "Nicht unterstützte kirchliche Ausgabe: {0}",
   "Empty church edition: {0}": "Leere kirchliche Ausgabe: {0}",
   "Invalid LiLa terminal": "Ungültiges LiLa-Token",
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventura: Arbeitsfassung von Wroot, lateinisch und englisch',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Lateinische Lesetexte nach Quaracchi und die englische Übersetzung von Wilson Pruitt im Entwurf; mit den Abschnitten der Quelle und dem Apparat',
+  'Invalid embedding batch': 'Ungültige Vektoren vom Sprachmodell',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
