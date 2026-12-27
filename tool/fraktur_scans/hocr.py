@@ -56,7 +56,11 @@ def volume(d):
     with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json', encoding='utf8') as f:
         for n, L in json.load(f).get(vol, {}).items():
             for read, right in L.items():
-                next(l for l in out[n][1] if l['t'].startswith(read))['t'] = right
+                l = next(l for l in out[n][1] if l['t'].startswith(read))
+                l['t'] = right.removeprefix('# ')  # empty: a note or a stain
+                if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
+                    l['w'] *= 1.3
+            out[n][1] = [l for l in out[n][1] if l['t']]
     return out
 
 

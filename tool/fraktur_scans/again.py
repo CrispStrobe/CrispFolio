@@ -103,6 +103,10 @@ def main():
         vol, page = f.split('/')[-2], os.path.basename(f)[:-4]
         if n >= 80 and (b / n >= least or cut(parse(f[:-4] + '.hocr.gz')[1]) > 1) and not os.path.exists(f'{WORK}/again/{vol}_{page}.txt'):
             todo.append((vol, page, s))
+    # not where a line has been copied by hand
+    with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json', encoding='utf8') as g:
+        lines = json.load(g)
+    todo = [x for x in todo if x[1] not in lines.get(x[0], {})]
     print(len(todo), 'pages', flush=True)
     with concurrent.futures.ThreadPoolExecutor(2) as e:
         for r in e.map(lambda x: read(*x), todo):

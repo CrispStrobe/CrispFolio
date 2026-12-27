@@ -41,6 +41,7 @@ LIST = os.path.join(HERE, '..', 'german_scans_works.json')
 def heading(t):
     """Without the words `Frage` and `Antwort`, which stand in every heading of a catechism."""
     t = re.sub(r'^\W*F\w{0,2}rage\. ', '', re.sub(r'(?:^|(?<=[.?!“]))\s*A\w{0,2}ntwort\.$', '', clean(t)))
+    t = re.sub(r'\bMartyr er', 'Martyrer', t)
     return t if re.search('[a-zäöü]{2}', t) else ''
 
 
@@ -333,6 +334,8 @@ def book(v, b, mark, run):
     for c in C:
         if c[0] and c[0] != 'pr':
             c[0] += b.get('shift', 0)
+            # chapters that newer editions number otherwise: {printed: usual}; two of them may be one
+            c[0] = b.get('numbers', {}).get(str(c[0]), c[0])
     if mark and run:  # numbers that go on through the chapters
         L = [(i, t) for i, c in enumerate(C) for _, t in c[3]]
         S = sections([t for _, t in L], mark)
@@ -396,6 +399,8 @@ def speeches(v, w):
         if w.get('summaries'):
             a, start = after_summary(v, a, *top)
             part[a] = (start, 9**9)
+        elif top:  # its title and its text begin within a page
+            part[a] = (top[1], 9**9)
         if nx[3:]:  # the next one begins on the same page
             part[nx[1]] = (part.get(nx[1], (0,))[0], nx[3])
         P, _ = stream(v, a, nx[1] if nx[3:] else nx[1] - 1, begin=part)
@@ -529,9 +534,13 @@ def tei(w, books):
     for n, B in whole.items():
         if many:
             s += f'<div type="textpart" subtype="book" n="{n}">\n'
+        used = {}
         for c, pg, h, S in B:
+            before = used.get(c, 0)
             if c is not None:
-                s += f'<div type="textpart" subtype="chapter" n="{c}">\n' + (f'<head>{escape(heading(h))}</head>\n' if heading(h) else '')
+                s += f'<div type="textpart" subtype="chapter" n="{c}{LETTERS[before]}">\n' + (
+                    f'<head>{escape(heading(h))}</head>\n' if heading(h) else ''
+                )
             for k, T, *title in S:
                 T = [t for t in map(clean, shorter(joined(T))) if t]
                 parts = [T]
@@ -547,8 +556,9 @@ def tei(w, books):
                     if p and k:
                         p = f'<div type="textpart" subtype="section" n="{f"p{i + 1}" if k == "p" else f"{k}{LETTERS[i]}"}">\n{p}</div>\n'
                     elif p and i:
-                        p = f'</div>\n<div type="textpart" subtype="chapter" n="{c}{LETTERS[i]}">\n{p}'
+                        p = f'</div>\n<div type="textpart" subtype="chapter" n="{c}{LETTERS[before + i]}">\n{p}'
                     s += p
+                used[c] = used.get(c, 0) + len(parts)
             if c is not None:
                 s += '</div>\n'
         if many:
@@ -560,7 +570,7 @@ def report(w, B):
     """What is missing: chapters, and steps in the numbers of the sections."""
     for (_, C), b in zip(B, w.get('books', [{}])):
         have = [c[0] for c in C]
-        miss = [i for i in range(b.get('from', 1), b.get('chapters', 0) + 1) if i not in have]
+        miss = [i for i in range(b.get('from', 1), b.get('chapters', 0) + 1) if b.get('numbers', {}).get(str(i), i) not in have]
         gaps = []
         last = 0
         for c in C:
