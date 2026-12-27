@@ -124,6 +124,8 @@ class _PassageTextState extends State<PassageText> {
 
   List<TextSpan> _spans = const [];
   List<(int, int, WordScore)> _ranges = const [];
+  TextSpan? _rootSpan;
+  TextStyle? _rootStyle;
 
   // Cached inputs for [_spans] so unrelated parent rebuilds avoid re-building
   // spans and re-shaping paragraphs.
@@ -335,7 +337,7 @@ class _PassageTextState extends State<PassageText> {
     Color? scoreColor;
     final run = StringBuffer();
     var length = 0;
-    final doubted = widget.points && pack.layer(marksLayer) != null;
+    final doubted = widget.points && pack.hasLayer(marksLayer);
     final hasUnrecorded = unrecorded.isNotEmpty;
     bool isDoubtful(int token) =>
         (hasUnrecorded && unrecorded.contains(token)) ||
@@ -513,6 +515,8 @@ class _PassageTextState extends State<PassageText> {
 
     _spans = spans;
     _ranges = ranges;
+    _rootSpan = null;
+    _rootStyle = null;
     _builtPack = pack;
     _builtFrom = widget.from;
     _builtTo = widget.to;
@@ -575,12 +579,19 @@ class _PassageTextState extends State<PassageText> {
       _rebuildSpans(context, colors, markedColor, effectiveSelected, effectiveCounterparts);
     }
 
+    if (_rootSpan == null || _rootStyle != widget.style) {
+      _rootStyle = widget.style;
+      _rootSpan = _spans.length == 1 && _spans.single.style == null
+          ? TextSpan(text: _spans.single.text, style: widget.style)
+          : TextSpan(style: widget.style, children: _spans);
+    }
+
     final registrar = SelectionContainer.maybeOf(context);
     final paragraph = Builder(
       builder: (paragraphContext) {
         _paragraphContext = paragraphContext;
         return RichText(
-          text: TextSpan(style: widget.style, children: _spans),
+          text: _rootSpan!,
           textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           textScaler: MediaQuery.textScalerOf(context),
           selectionRegistrar: registrar,

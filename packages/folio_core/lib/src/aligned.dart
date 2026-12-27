@@ -134,8 +134,11 @@ List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<Stretc
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
   final a = [for (final s in mine) ..._sentences(pack, s, verse: verse)];
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
+  if (a.length == 1) {
+    return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
+  }
   final b = [for (final s in whole) ..._sentences(other, s, verse: verse)];
-  if (a.length == 1 || b.length == 1 || a.length * b.length > 400000) {
+  if (b.length == 1 || a.length * b.length > 400000) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
 
@@ -412,7 +415,26 @@ Map<String, Set<int>> _keys(Pack pack, List<Stretch> pieces) {
   return out;
 }
 
-const _most = 8;
+const _kinds = <(int, int, double)>[
+  (1, 1, 0.0),
+  (2, 2, 4.0),
+  (1, 2, 2.0),
+  (2, 1, 2.0),
+  (1, 3, 4.0),
+  (3, 1, 4.0),
+  (1, 4, 6.0),
+  (4, 1, 6.0),
+  (1, 5, 8.0),
+  (5, 1, 8.0),
+  (1, 6, 10.0),
+  (6, 1, 10.0),
+  (1, 7, 12.0),
+  (7, 1, 12.0),
+  (1, 8, 14.0),
+  (8, 1, 14.0),
+  (1, 0, 5.0),
+  (0, 1, 5.0),
+];
 
 /// The best way through both lists of sentences: one renders one, or one renders
 /// several, or two render two.
@@ -425,13 +447,7 @@ List<({int a, int b, int c, int d})> _match(
   required bool told,
 }) {
   final n = a.length, m = b.length, width = m + 1;
-  final kinds = [
-    (1, 1, 0.0),
-    (2, 2, 4.0),
-    for (var k = 2; k <= _most; k++) ...[(1, k, 2.0 * (k - 1)), (k, 1, 2.0 * (k - 1))],
-    (1, 0, 5.0),
-    (0, 1, 5.0),
-  ];
+  const kinds = _kinds;
   final ratio = lettersB.fold(0, (s, l) => s + l) / math.max(1, lettersA.fold(0, (s, l) => s + l));
   final inA = List.filled(n, false), inB = List.filled(m, false);
   for (final cell in shared.keys) {

@@ -72,6 +72,9 @@ class _ReaderState extends State<_Reader> {
   /// Rows on screen, to find out which passage is at the top.
   final _rows = <int, BuildContext>{};
   final _layoutCache = _RowLayoutCache();
+  late final _selectionDelegate = _ReaderSelectionDelegate(
+    () => _listKey.currentContext?.findRenderObject(),
+  );
 
   ReaderController? _controller;
   Shelf? _shelf;
@@ -278,6 +281,7 @@ class _ReaderState extends State<_Reader> {
     _saveTimer?.cancel();
     if (_placeDirty) unawaited(_shelf?.saveSettings(quiet: true));
     _layoutCache.clear();
+    _selectionDelegate.dispose();
     _scroll.dispose();
     _updates.dispose();
     _controller
@@ -1035,42 +1039,51 @@ class _ReaderState extends State<_Reader> {
       beside: beside,
       extraColumns: extraColumns,
     );
-    final list = NotificationListener<ScrollEndNotification>(
-      onNotification: (_) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          _track();
-          controller.settleStudy();
-          _savePlaceDebounced();
-        });
+    final list = NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification.depth != 0) return false;
+        if (notification is ScrollStartNotification) {
+          _selectionDelegate.setScrolling(true);
+        } else if (notification is ScrollEndNotification) {
+          _selectionDelegate.setScrolling(false);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _track();
+            controller.settleStudy();
+            _savePlaceDebounced();
+          });
+        }
         return false;
       },
       child: SelectionArea(
-        child: CustomScrollView(
-          key: _listKey,
-          controller: _scroll,
-          center: _anchorKey,
-          scrollCacheExtent: const ScrollCacheExtent.pixels(600),
-          slivers: [
-            SliverList.builder(
-              addAutomaticKeepAlives: false,
-              itemCount: anchor,
-              itemBuilder: (_, i) => _row(anchor - 1 - i, view, counterparts, rowStyle),
-            ),
-            SliverList.builder(
-              key: _anchorKey,
-              addAutomaticKeepAlives: false,
-              itemCount: _pack.passageCount - anchor,
-              itemBuilder: (_, i) => _row(anchor + i, view, counterparts, rowStyle),
-            ),
-            // Made only when somebody comes near the end.
-            SliverList.builder(
-              addAutomaticKeepAlives: false,
-              itemCount: 1,
-              itemBuilder: (_, _) => _NextBook(_info),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 80)),
-          ],
+        child: SelectionContainer(
+          delegate: _selectionDelegate,
+          child: CustomScrollView(
+            key: _listKey,
+            controller: _scroll,
+            center: _anchorKey,
+            scrollCacheExtent: const ScrollCacheExtent.pixels(600),
+            slivers: [
+              SliverList.builder(
+                addAutomaticKeepAlives: false,
+                itemCount: anchor,
+                itemBuilder: (_, i) => _row(anchor - 1 - i, view, counterparts, rowStyle),
+              ),
+              SliverList.builder(
+                key: _anchorKey,
+                addAutomaticKeepAlives: false,
+                itemCount: _pack.passageCount - anchor,
+                itemBuilder: (_, i) => _row(anchor + i, view, counterparts, rowStyle),
+              ),
+              // Made only when somebody comes near the end.
+              SliverList.builder(
+                addAutomaticKeepAlives: false,
+                itemCount: 1,
+                itemBuilder: (_, _) => _NextBook(_info),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 80)),
+            ],
+          ),
         ),
       ),
     );
@@ -1789,5 +1802,94 @@ class _CloseDetailAction extends Action<_CloseDetailIntent> {
   Object? invoke(_CloseDetailIntent intent) {
     close();
     return null;
+  }
+}
+
+/// Defers registering scrolling rows with [SelectionArea] while scrolling with
+/// no active selection, and caches per-flush bounding rects relative to the
+/// scroll view so [compareOrder] avoids repeated root transform walks.
+class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
+  _ReaderSelectionDelegate(this._ancestor);
+
+  final RenderObject? Function() _ancestor;
+  final _pendingAdd = <Selectable>{};
+  final _rectCache = <Selectable, Rect>{};
+  bool _scrolling = false;
+
+  void setScrolling(bool scrolling) {
+    if (_scrolling == scrolling) return;
+    _scrolling = scrolling;
+    if (!scrolling) _flushPending();
+  }
+
+  void _flushPending() {
+    if (_pendingAdd.isEmpty) return;
+    final pending = _pendingAdd.toList(growable: false);
+    _pendingAdd.clear();
+    for (final s in pending) {
+      super.add(s);
+    }
+  }
+
+  @override
+  void add(Selectable selectable) {
+    if (_scrolling && value.status == SelectionStatus.none) {
+      _pendingAdd.add(selectable);
+      return;
+    }
+    super.add(selectable);
+  }
+
+  @override
+  void remove(Selectable selectable) {
+    if (_pendingAdd.remove(selectable)) return;
+    _rectCache.remove(selectable);
+    super.remove(selectable);
+  }
+
+  @override
+  SelectionResult dispatchSelectionEvent(SelectionEvent event) {
+    if (_pendingAdd.isNotEmpty) _flushPending();
+    return super.dispatchSelectionEvent(event);
+  }
+
+  @override
+  void didChangeSelectables() {
+    _rectCache.clear();
+    super.didChangeSelectables();
+  }
+
+  Rect _rectOf(Selectable s) => _rectCache.putIfAbsent(s, () {
+    final boxes = s.boundingBoxes;
+    var rect = boxes.first;
+    for (var i = 1; i < boxes.length; i++) {
+      rect = rect.expandToInclude(boxes[i]);
+    }
+    final root = _ancestor();
+    final ancestor = root != null && root.attached ? root : null;
+    return MatrixUtils.transformRect(s.getTransformTo(ancestor), rect);
+  });
+
+  static const _verticalThreshold = 0.01;
+
+  @override
+  Comparator<Selectable> get compareOrder => (a, b) {
+    final ra = _rectOf(a), rb = _rectOf(b);
+    if (!((ra.top - rb.top < _verticalThreshold && ra.bottom - rb.bottom > -_verticalThreshold) ||
+        (rb.top - ra.top < _verticalThreshold && rb.bottom - ra.bottom > -_verticalThreshold))) {
+      return ra.top < rb.top ? -1 : 1;
+    }
+    return ra.left < rb.left
+        ? -1
+        : ra.left > rb.left
+        ? 1
+        : 0;
+  };
+
+  @override
+  void dispose() {
+    _pendingAdd.clear();
+    _rectCache.clear();
+    super.dispose();
   }
 }

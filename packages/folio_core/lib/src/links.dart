@@ -32,11 +32,9 @@ String correctedLinkLayer(String id) => 'link:=$id';
 /// because the same number stands for the same word of the source.
 String? linkLayerBetween(Pack source, Pack translation) {
   for (final name in [linkLayer(source.info.id), wordLinkLayer(source.info.language)]) {
-    if (translation.layerNames.contains(name)) return name;
+    if (translation.hasLayer(name)) return name;
   }
-  return source.layerNames.contains('strong') && translation.layerNames.contains('strong')
-      ? 'strong'
-      : null;
+  return source.hasLayer('strong') && translation.hasLayer('strong') ? 'strong' : null;
 }
 
 /// Whether people linked the words of [translation] to those of [source], and

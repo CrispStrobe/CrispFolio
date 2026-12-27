@@ -355,7 +355,7 @@ class _RowState extends State<_Row> {
       scoreLabels: rs.scoreLabels,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
       caseEndings: verse || rs.showCaseEndings,
-      edition: rs.showEdition && pack.layer(editionLayer) != null,
+      edition: rs.showEdition && pack.hasLayer(editionLayer),
       diplomatic: !rs.showEdition && hasDiplomaticAnnotations(pack),
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
@@ -366,33 +366,47 @@ class _RowState extends State<_Row> {
   }
 
   /// A stretch of a parallel edition, with its number if that differs from the base.
-  Widget _otherOf(BuildContext context, Pack otherPack, Stretch part, {bool alone = false}) {
+  Widget _otherOf(
+    BuildContext context,
+    Pack otherPack,
+    Stretch part, {
+    required TextDirection parentDirection,
+    bool alone = false,
+  }) {
     final passage = otherPack.passageOf(part.from);
     final ref = otherPack.refs[passage], theme = widget.rowStyle.theme;
-    return Directionality(
-      textDirection: otherPack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (part.from == otherPack.start(passage) &&
-              (alone ||
-                  otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]))
-            SelectionContainer.disabled(
-              child: Text(
-                shownRef(ref, otherPack.info.references),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
-              ),
-            ),
-          _words(context, otherPack, part, isSource: false),
-          if (part.to == otherPack.end(passage)) ?_doubt(theme, otherPack, passage),
-        ],
-      ),
-    );
+    final showRef =
+        part.from == otherPack.start(passage) &&
+        (alone || otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
+    final doubt = part.to == otherPack.end(passage) ? _doubt(theme, otherPack, passage) : null;
+    final words = _words(context, otherPack, part, isSource: false);
+    final Widget body = !showRef && doubt == null
+        ? words
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (showRef)
+                SelectionContainer.disabled(
+                  child: Text(
+                    shownRef(ref, otherPack.info.references),
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
+                  ),
+                ),
+              words,
+              ?doubt,
+            ],
+          );
+    final dir = otherPack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    return dir == parentDirection ? body : Directionality(textDirection: dir, child: body);
   }
 
   /// A stretch of the primary text beside this one, with its number if that is another.
-  Widget _other(BuildContext context, Stretch part, {bool alone = false}) =>
-      _otherOf(context, widget.beside!, part, alone: alone);
+  Widget _other(
+    BuildContext context,
+    Stretch part, {
+    required TextDirection parentDirection,
+    bool alone = false,
+  }) => _otherOf(context, widget.beside!, part, parentDirection: parentDirection, alone: alone);
 
   /// Why a machine translation or diplomatic transcription may be wrong here.
   static Widget? _doubt(ThemeData theme, Pack pack, int passage) {
@@ -433,6 +447,13 @@ class _RowState extends State<_Row> {
     final line = rs.line;
 
     final marked = shelf.markAt(pack.info.id, ref);
+    final numLabel = Text(
+      '${ref.split('.').last.replaceFirst(_headRef, '¶')}${marks ? ' †' : ''}',
+      maxLines: 1,
+      overflow: TextOverflow.fade,
+      softWrap: false,
+      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
+    );
     final number = SelectionContainer.disabled(
       child: Semantics(
         // Its own stop for screen readers, apart from the verse.
@@ -459,29 +480,26 @@ class _RowState extends State<_Row> {
                       borderRadius: BorderRadius.circular(6),
                     )
                   : null,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${ref.split('.').last.replaceFirst(_headRef, '¶')}${marks ? ' †' : ''}',
-                    maxLines: 1,
-                    overflow: TextOverflow.fade,
-                    softWrap: false,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
-                  ),
-                  if (marked != null)
-                    Icon(
-                      marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
-                      size: 16,
-                      color: theme.colorScheme.primary,
+              child: marked == null
+                  ? numLabel
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        numLabel,
+                        Icon(
+                          marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
+                          size: 16,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ],
                     ),
-                ],
-              ),
             ),
           ),
         ),
       ),
     );
+
+    final direct = columns ? TextDirection.ltr : direction;
 
     // What belongs together: on one line in two columns, or one below the other.
     Widget pair(Widget? first, List<Widget> second) => columns
@@ -491,10 +509,14 @@ class _RowState extends State<_Row> {
               Expanded(child: first ?? const SizedBox.shrink()),
               SizedBox(width: narrow ? 12 : 32),
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: second),
+                child: second.length == 1
+                    ? second.single
+                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: second),
               ),
             ],
           )
+        : second.isEmpty && first != null
+        ? first
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -506,128 +528,148 @@ class _RowState extends State<_Row> {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: pair(null, [
         for (final t in _titles(beside!, q)) _title(context, beside, t),
-        _other(context, (from: beside.start(q), to: beside.end(q)), alone: true),
+        _other(
+          context,
+          (from: beside.start(q), to: beside.end(q)),
+          parentDirection: direct,
+          alone: true,
+        ),
       ]),
     );
     final titles = _titles(pack, widget.passage);
     final otherTitles = _arranged.otherTitles;
-    final direct = columns ? TextDirection.ltr : direction;
     final gap = beside == null || columns && lines.length == 1 ? 0.0 : 8.0;
     Widget inset(Widget child) => Padding(
       padding: EdgeInsetsDirectional.only(start: gutter, end: narrow ? 10 : 0),
       child: child,
     );
 
+    final sourceDoubt = _doubt(theme, pack, widget.passage);
+    Widget lineRow(AlignedLine l) {
+      final child = pair(l.source == null ? null : _text(context, l.source!), [
+        for (final s in l.other) _other(context, s, parentDirection: direct),
+      ]);
+      return gap == 0.0
+          ? child
+          : Padding(
+              padding: EdgeInsets.only(bottom: gap),
+              child: child,
+            );
+    }
+
+    final Widget content = columns && widget.extraColumns.isNotEmpty
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: sourceDoubt == null
+                    ? _text(context, (
+                        from: pack.start(widget.passage),
+                        to: pack.end(widget.passage),
+                      ))
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _text(context, (
+                            from: pack.start(widget.passage),
+                            to: pack.end(widget.passage),
+                          )),
+                          sourceDoubt,
+                        ],
+                      ),
+              ),
+              for (final otherPack in [?beside, ...widget.extraColumns]) ...[
+                SizedBox(width: narrow ? 12 : 24),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final s in partBeside(pack, widget.passage, otherPack))
+                        _otherOf(context, otherPack, s, parentDirection: direct),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          )
+        : lines.length == 1 && sourceDoubt == null
+        ? lineRow(lines.single)
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final l in lines) lineRow(l), ?sourceDoubt],
+          );
+
+    final Widget verseRow = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        number,
+        const SizedBox(width: 8),
+        Expanded(child: content),
+        if (narrow) const SizedBox(width: 10),
+      ],
+    );
+    final Widget mainRow = widget.inRange
+        ? Container(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.22),
+              border: BorderDirectional(
+                start: BorderSide(color: theme.colorScheme.primary, width: 3),
+              ),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: verseRow,
+          )
+        : verseRow;
+
+    final hasExtras =
+        startsSection ||
+        onlyPassages.before.isNotEmpty ||
+        onlyPassages.after.isNotEmpty ||
+        titles.isNotEmpty ||
+        otherTitles.isNotEmpty;
+    final Widget body = !hasExtras
+        ? mainRow
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (startsSection)
+                SelectionContainer.disabled(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(gutter, 28, gutter, 8),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        shownRef(parent, pack.info.references),
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                  ),
+                ),
+              for (final q in onlyPassages.before) inset(only(q)),
+              if (titles.isNotEmpty || otherTitles.isNotEmpty)
+                inset(
+                  pair(
+                    titles.isEmpty
+                        ? null
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [for (final t in titles) _title(context, pack, t)],
+                          ),
+                    [for (final t in otherTitles) _title(context, beside!, t)],
+                  ),
+                ),
+              mainRow,
+              for (final q in onlyPassages.after) inset(only(q)),
+            ],
+          );
+
     return Center(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3),
-          child: Directionality(
-            textDirection: direct,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (startsSection)
-                  SelectionContainer.disabled(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(gutter, 28, gutter, 8),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          shownRef(parent, pack.info.references),
-                          style: theme.textTheme.titleLarge,
-                        ),
-                      ),
-                    ),
-                  ),
-                for (final q in onlyPassages.before) inset(only(q)),
-                if (titles.isNotEmpty || otherTitles.isNotEmpty)
-                  inset(
-                    pair(
-                      titles.isEmpty
-                          ? null
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [for (final t in titles) _title(context, pack, t)],
-                            ),
-                      [for (final t in otherTitles) _title(context, beside!, t)],
-                    ),
-                  ),
-                Container(
-                  decoration: widget.inRange
-                      ? BoxDecoration(
-                          color: theme.colorScheme.primaryContainer.withValues(alpha: 0.22),
-                          border: BorderDirectional(
-                            start: BorderSide(color: theme.colorScheme.primary, width: 3),
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                        )
-                      : null,
-                  padding: widget.inRange ? const EdgeInsets.symmetric(vertical: 4) : null,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      number,
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: columns && widget.extraColumns.isNotEmpty
-                            ? Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                                      children: [
-                                        _text(context, (
-                                          from: pack.start(widget.passage),
-                                          to: pack.end(widget.passage),
-                                        )),
-                                        ?_doubt(theme, pack, widget.passage),
-                                      ],
-                                    ),
-                                  ),
-                                  for (final otherPack in [?beside, ...widget.extraColumns]) ...[
-                                    SizedBox(width: narrow ? 12 : 24),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                                        children: [
-                                          for (final s in partBeside(
-                                            pack,
-                                            widget.passage,
-                                            otherPack,
-                                          ))
-                                            _otherOf(context, otherPack, s),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              )
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (final l in lines)
-                                    Padding(
-                                      padding: EdgeInsets.only(bottom: gap),
-                                      child: pair(
-                                        l.source == null ? null : _text(context, l.source!),
-                                        [for (final s in l.other) _other(context, s)],
-                                      ),
-                                    ),
-                                  ?_doubt(theme, pack, widget.passage),
-                                ],
-                              ),
-                      ),
-                      SizedBox(width: narrow ? 10 : 0),
-                    ],
-                  ),
-                ),
-                for (final q in onlyPassages.after) inset(only(q)),
-              ],
-            ),
-          ),
+          child: Directionality(textDirection: direct, child: body),
         ),
       ),
     );
