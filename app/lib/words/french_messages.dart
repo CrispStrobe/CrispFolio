@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Very few long ſ compared with round s. Compare the scan.':
+      'Très peu de ſ longs par rapport aux s ronds. Vérifiez le fac-similé.',
+  'Possible merged print lines. Compare the scan.':
+      'Des lignes imprimées semblent fusionnées. Vérifiez le fac-similé.',
+  'Select exactly the images named in the page map':
+      'Sélectionnez exactement les images de la correspondance des pages',
+  'Expected a page list': 'Une liste de pages est attendue',
+  'Invalid or conflicting image checksum for {0}':
+      'Somme de contrôle incorrecte ou contradictoire pour {0}',
+  'Image differs from manifest checksum for {0}':
+      'La somme de contrôle de {0} diffère de celle du manifeste',
   'Expected a historical OCR page record, schema version 1':
       'Une page OCR historique au format de schéma version 1 est attendue.',
   'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',

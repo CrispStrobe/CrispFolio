@@ -152,6 +152,7 @@ class PageSource:
     printed_page: str | None = None
     leaf: str | None = None
     sha256: str | None = None
+    witness: str | None = None
 
     @property
     def expected_printed(self) -> str | None:
@@ -577,6 +578,10 @@ def validate_page(
         errors.append("page contains no text")
     if fraktur and len(total_text) >= 500 and total_text.count("s") >= 10 and "ſ" not in total_text:
         errors.append("No long ſ in a full Fraktur page. Check all medial s against the scan and restore printed ſ.")
+    if fraktur and len(total_text) >= 500 and total_text.count("s") >= 40 and 0 < total_text.count("ſ") * 10 < total_text.count("s"):
+        warnings.append("Very few long ſ compared with round s. Compare the scan.")
+    if any(len(line) > 95 for line in total_text.splitlines()):
+        warnings.append("Possible merged print lines. Compare the scan.")
     if len(total_text) > 30000:
         warnings.append("page transcription is unusually long")
     return errors, warnings
@@ -807,6 +812,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
                 or original.get("image_name") != source.image.name
                 or (source.expected_printed and source.expected_printed != original.get("printed_page"))
                 or (source.leaf and original.get("leaf") not in (None, source.leaf))
+                or (source.witness and original.get("witness") not in (None, source.witness))
                 or provenance.get("ocr_model") != opts.ocr_model
                 or provenance.get("review_model") != opts.review_model):
             raise ValueError(f"{source.id}: cached scan or models differ. Use a new output directory or --force.")
@@ -814,6 +820,8 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
             log(f"WARNING {source.id}: legacy cached scan has no image hash")
         if source.leaf and not original.get("leaf"):
             original["leaf"] = source.leaf
+        if source.witness:
+            original["witness"] = source.witness
         errors, warnings = validate_page(cached, expected_printed=source.expected_printed, fraktur=opts.fraktur)
         errors.extend(validate_review(cached["review"]))
         cached["validation"] = {"ok": not errors, "errors": errors, "warnings": warnings}
@@ -922,6 +930,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
             "image_name": source.image.name,
             "image_sha256": image_sha,
             "leaf": source.leaf,
+            "witness": source.witness,
             "printed_page": final_page["page"].get("printed_page"),
         },
         "page": final_page["page"],
@@ -1160,6 +1169,7 @@ def build_manifest(records: list[dict[str, Any]], opts: Options) -> dict[str, An
                 "id": record["id"],
                 "image": record["source"].get("image_name", ""),
                 "leaf": record["source"].get("leaf"),
+                "witness": record["source"].get("witness"),
                 "image_sha256": record["source"].get("image_sha256"),
                 "printed_page": record["page"].get("printed_page"),
                 "validation_ok": record["validation"]["ok"],
@@ -1297,6 +1307,10 @@ def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSourc
                 entry = {"image": entry}
             if not isinstance(entry, dict) or not entry.get("image"):
                 raise SystemExit("manifest entries need an 'image' field")
+            hashes = [entry[k] for k in ("sha256", "image_sha256") if entry.get(k) is not None]
+            if (any(not isinstance(h, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", h) for h in hashes)
+                    or len({h.lower() for h in hashes}) > 1):
+                raise SystemExit(f"Invalid or conflicting image checksum for {entry['image']}")
             image = Path(entry["image"])
             if not image.is_absolute():
                 image = base / image
@@ -1310,6 +1324,7 @@ def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSourc
                 PageSource(
                     id=page_id,
                     image=image,
+                    witness=str(entry["witness"]) if entry.get("witness") is not None else None,
                     sha256=entry.get("sha256") or entry.get("image_sha256"),
                     printed_page=str(entry["printed_page"]) if entry.get("printed_page") is not None else None,
                     leaf=str(entry["leaf"]) if entry.get("leaf") is not None else None,

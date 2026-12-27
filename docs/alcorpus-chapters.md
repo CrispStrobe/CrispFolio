@@ -1,8 +1,8 @@
 # Arabic–Latin chapter concordance pilot
 
-The [machine-readable concordance](alcorpus-chapters.json) covers the five chapters of al-Fārābī’s *Enumeration of the Sciences* and the 22 chapters of books I–III of Ibn Sīnā’s *Metaphysics*. It records the original edition IDs, SHA-256 digests and credits from the [pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). These are optional Tier B sources under CC BY-SA 4.0.
+The [machine-readable concordance](alcorpus-chapters.json) covers the five chapters of al-Fārābī’s *Enumeration of the Sciences* and the 34 Arabic chapters of books I–V of Ibn Sīnā’s *Metaphysics*. It records the original edition IDs, SHA-256 digests and credits from the [pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). These are optional Tier B sources under CC BY-SA 4.0.
 
-Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries an explicit Arabic page and line milestone. For Ibn Sīnā, the evidence is the chapter order and subject of each heading in both editions. The numbers below refer to printed pages, following the primary TEI page breaks. The last column counts TEI paragraphs in each chapter, Arabic first.
+Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries an explicit Arabic page and line milestone. For Ibn Sīnā, the evidence is the heading topics in books I–III and the opening and closing passages in IV–V. The numbers below refer to printed pages, following the primary TEI page breaks. The last column counts TEI paragraphs in each linked range, Arabic first.
 
 | Work | Chapter | Topic | Arabic pages | Latin pages | Paragraph counts |
 | --- | ---: | --- | --- | --- | ---: |
@@ -33,9 +33,52 @@ Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries a
 | Ibn Sīnā III | 8 | Knowledge as an accident | 107–110 | 157–163 | 9 / 4 |
 | Ibn Sīnā III | 9 | Qualities in quantities | 111–116 | 163–172 | 21 / 9 |
 | Ibn Sīnā III | 10 | Relation | 116–123 | 173–183 | 23 / 10 |
+| Ibn Sīnā IV | 1 | Priority, posteriority and inception | 124–130 | 184–193 | 20 / 14 |
+| Ibn Sīnā IV | 2 | Potentiality and actuality | 130–143 | 193–213 | 34 / 17 |
+| Ibn Sīnā IV | 3 | Perfection, imperfection and the whole | 143–147 | 213–219 | 16 / 6 |
+| Ibn Sīnā V | 1 | Universals and particulars (Latin V.1, ¶1–13) | 148–157 | 227–238 | 30 / 13 |
+| Ibn Sīnā V | 2 | Universality and the whole (Latin V.2, ¶1–6) | 157–162 | 239–245 | 10 / 6 |
+| Ibn Sīnā V | 3 | Genus and matter (Latin V.3, ¶1–9) | 162–168 | 246–254 | 14 / 9 |
+| Ibn Sīnā V | 4 | Predication of genus (Latin V.4, ¶1–10) | 168–174 | 255–265 | 14 / 10 |
+| Ibn Sīnā V | 5 | Species (Latin V.4, ¶11–12) | 174–175 | 255–265 | 2 / 2 |
+| Ibn Sīnā V | 6 | Differentia (Latin V.6, ¶1–8) | 175–180 | 278–285 | 14 / 8 |
+| Ibn Sīnā V | 7 | Definition and the defined (Latin V.5, ¶1–10) | 180–185 | 265–278 | 12 / 10 |
+| Ibn Sīnā V | 8 | How things are defined (Latin V.5, ¶11–17) | 186–189 | 265–278 | 10 / 7 |
+| Ibn Sīnā V | 9 | Parts of a definition (Latin V.7, ¶1–6) | 190–193 | 285–290 | 11 / 6 |
 
 ## How to use the evidence
 
-Resolve the edition ID in the JSON file, verify its digest and open the indicated book or tractatus (`division`) in the TEI body. Count chapter divisions from one. The paragraph ranges are local to each chapter. Counts differ in all 27 pairs, so jumping to the same paragraph number would give unreliable results. Keep synchronized navigation at chapter level until finer anchors have been checked.
+Resolve the edition ID in the JSON file, verify its digest and open the indicated book or tractatus (`division`) in the TEI body. Count chapter divisions from one. The paragraph ranges are local to each chapter. Counts often differ, so jumping to the same paragraph number would give unreliable results. Keep synchronized navigation at chapter level until finer anchors have been checked.
 
 The [terminology index](alcorpus-terms.md) compares twelve heading phrases with passages from both chapter bodies. Each candidate in the JSON file includes an editorial transliteration and a `body` record with a note and two excerpts. Each excerpt has its own starting page, line and chapter-local paragraph. These examples support contextual review. The [held-out chapter screen](alcorpus-evaluation.md) records ten checks in books II and III. A second reader still needs to assess the proposed senses.
+
+## Find a parallel passage offline
+
+Use a local snapshot with the four XML files at their recorded paths. Only the two relevant files are read for a search. The finder checks both SHA-256 digests before showing text.
+
+```sh
+python3 tool/alcorpus_find.py /path/to/snapshot alcorpus-avic-met.ar 5 5 النوع
+python3 tool/alcorpus_find.py /path/to/snapshot alcorpus-avic-met.ar 3 2 الموجود
+```
+
+The first query searches Latin V.4, paragraphs 11–12, where the discussion of species begins. The second searches III.2 for passages near the same relative word position. Each JSON line gives one Arabic occurrence and up to three candidate paragraphs per linked range. The paragraph numbers are local to the original TEI chapter. Page spans cover the entire chapter even for partial links. An unlinked chapter returns an error. A query with no occurrences emits no lines.
+
+Latin V.4 joins Arabic V.4 and V.5 at the transition to species. Latin V.5 joins Arabic V.7 and V.8 after the discussion of parts and wholes. The discussion of differentia follows these in Latin V.6. Arabic V.9 corresponds to Latin V.7. These boundaries apply to the pinned editions only.
+
+Arabic matching ignores common vowel marks and allows a prefixed wāw or fāʾ. A Latin heading cue can promote a nearby paragraph by up to 25 words, fading to zero at 50 words. Three cues have hand-written variants for *entis*, *veritas* and *subiectum huius scientiae*. Use `--latin` to supply a cue or `--position-only` to disable the bonus. The output is a reading aid. A nearby form may belong to another argument.
+
+### Reproduce the passage check
+
+```sh
+ALCORPUS_SNAPSHOT=/path/to/snapshot PYTHONPATH=tool python3 -m unittest test_alcorpus_find
+```
+
+On the ten [previously cited occurrences](alcorpus-evaluation.md), position alone put the reference paragraph first 7 times. With cues it came first 9 times and second once. This measures paragraph retrieval, including the two passages with uncertain word correspondences. The examples informed the rules. A fresh evaluation is still needed before treating these results as predictive.
+
+## Open a parallel passage in the reader
+
+Install both editions of the same pair first. In a linked paragraph open the reader menu and choose **Find a parallel passage**. Select a preview to open the other edition at that reference. Back returns to the original. This works in either direction with the four optional Tier B editions above.
+
+The reader compares the token midpoint of the current paragraph with the corresponding range in the other edition. It offers up to three nearby paragraphs. The CLI additionally supports word queries and lexical cues. The app uses only the installed packs and numeric coordinates. A heading, gap or missing range gives no suggestion.
+
+To check both directions against real imports, set `ALCORPUS_SNAPSHOT` to an absolute snapshot path and run `dart test packages/folio_import/test/alcorpus_links_test.dart` from the repository root.

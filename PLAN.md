@@ -60,9 +60,9 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 | P1 | ALC-04 · SCH-10 | Pilot chapter correspondence in Ibn Sīnā’s metaphysics and al-Fārābī’s enumeration of sciences. Cite edition IDs, printed pages and passage spans on both sides. Test gaps, reordered sections and one-to-many mappings before offering synchronized navigation. |
 | P2 | ALC-05 · SCH-03 | Build a reviewed bilingual terminology index from those anchors. Include Arabic-script, transliterated and Latin forms, source contexts and attribution. Measure precision on held-out chapters before expanding. |
 
-## Medieval Latin editions and manuscript witnesses (MED-24–33)
+## Medieval Latin editions and manuscript witnesses (MED-24–34)
 
-**Active follow-up (2026-12-27).** MED-24/27/28: review of all 249 Reichenau records, the eight remaining Berlin manuscript excerpts, and ten SCTA works is registered in `tool/medieval_followup_acquisition.json`. Publication and immutable reader indexing are in progress on `med-followup-20261227`. MED-29–33 remain separate.
+**Follow-up (2026-12-27).** MED-24/27/28: 121 additional BLB OCR/ALTO pairs (214 total), all eight Berlin excerpts and eleven SCTA licence groups were verified and pinned, adding 140 reader entries. Publication reached its runner time limit; 23 further BLB pairs remain pending and 12 records lack paired downloads. Continue only the missing records after checking existing HF paths. MED-29–33 remain separate.
 
 Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](docs/MEDIEVAL_SOURCES.md). Prioritise edited Latin, then human transcriptions. Preserve each edition, shelfmark, folio range, language, attribution and revision status. Count excerpts separately from complete works. Keep raw recognition and scans in their own collections.
 
@@ -83,6 +83,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
+- **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
 
@@ -109,3 +110,24 @@ Coordinate shared reader changes with those owners. Leave general SCH-09
 classification, OCR, diacritics training and corpus publication to their
 respective threads. Preserve both licence tiers. Keep tests offline by
 default and use existing CI.
+
+### Apocrypha and scholarly concordances (follow-up, 2026-12-27)
+
+**Owner** — biblical study thread; branch `feature/biblical-apocrypha`.
+BIB-01–04 merged in #81 and BIB-05 in #84; local offline replay verified both.
+#90 owns the shared reader integration and #91 the Drey editions; keep their
+files and branches intact. Start with independent acquisition/replay tooling.
+
+| ID | Status and scope | Acceptance checks |
+| --- | --- | --- |
+| BIB-06 | Claimed · Online Critical Pseudepigrapha TEI acquisition and apparatus evidence. | Pin each edition, audit per-file rights and source credits; preserve readings, witnesses, lacunae and recensions, reject uncertain reuse. Replay offline. |
+| BIB-07 | Claimed · Apocrypha catalogue and canon metadata. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions; deduplicate existing works while preserving distinct editions and reference schemes. |
+| BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately; no scan-only material without unique value. |
+| BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct; build on existing concordance after #90. |
+| BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment; count actual occurrences only. |
+| BIB-11–15 | Planned · Manuscript transcriptions, ancient versions, syntax, lexica/commentaries, reception, historical concordances. | Prefer open structured e-texts; record exact licences and evidence, no speculative reconstructions as attested text. |
+
+Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligations);
+ND, research-only and unclear grants excluded. Publish only verified source packs,
+compare HF parent and verify resulting digests before pinning. Reuse existing CI,
+no duplicate jobs. Defer shared reader changes until coordination with #90.

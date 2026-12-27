@@ -47,6 +47,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   final _id = 'ocr-${DateTime.now().millisecondsSinceEpoch}';
   String _licence = 'LicenseRef-Unknown';
   List<XFile> _files = [];
+  List<HistoricalOcrScan>? _map;
   final _pages = <HistoricalOcrRecord>[];
   int _preview = 0;
   bool _fraktur = false, _running = false, _stop = false, _saving = false;
@@ -76,6 +77,33 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       if (!mounted || picked.isEmpty || _locked) return;
       setState(() {
         _files = picked.toList();
+        _map = null;
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = explain(e));
+    }
+  }
+
+  Future<void> _chooseMap() async {
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(label: 'JSON', extensions: ['json'], uniformTypeIdentifiers: ['public.json']),
+        ],
+      );
+      if (file == null) return;
+      final scans = historicalOcrPageMap(jsonDecode(await file.readAsString()));
+      if (!mounted || _locked) return;
+      final files = {for (final f in _files) f.name: f};
+      if (files.length != _files.length ||
+          scans.length != files.length ||
+          scans.any((s) => !files.containsKey(s.imageName))) {
+        throw UserError('Select exactly the images named in the page map');
+      }
+      setState(() {
+        _map = scans;
+        _files = [for (final s in scans) files[s.imageName]!];
         _error = null;
       });
     } catch (e) {
@@ -99,7 +127,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     final service = shelf.service;
     if (service == null || !service.supportsLlmOcr) return;
     final ocr = shelf.llmOcrModel, review = shelf.llmReviewModel;
-    final first = int.tryParse(_first.text.trim());
+    final first = _map != null ? 1 : int.tryParse(_first.text.trim());
     if (_title.text.trim().isEmpty || _language.text.trim().isEmpty || first == null || first < 1) {
       setState(
         () => _error = tr('Enter a title, a language code and a positive first page number.'),
@@ -107,7 +135,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       return;
     }
     final leaf = int.tryParse(_leaf.text.trim());
-    if (_leaf.text.trim().isNotEmpty && (leaf == null || leaf < 0)) {
+    if (_map == null && _leaf.text.trim().isNotEmpty && (leaf == null || leaf < 0)) {
       setState(() => _error = tr('Enter a nonnegative leaf number or leave it empty.'));
       return;
     }
@@ -115,11 +143,9 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     http.Client? owned;
     bool cancelled() => _stop || !mounted;
     try {
-      final scans = historicalOcrScans(
-        _files.map((f) => f.name).toList(),
-        firstPage: first,
-        firstLeaf: leaf,
-      );
+      final scans =
+          _map ??
+          historicalOcrScans(_files.map((f) => f.name).toList(), firstPage: first, firstLeaf: leaf);
       final files = {for (final (i, scan) in scans.indexed) scan.id: _files[i]};
       final remaining = scans.skip(start).toList();
       final destination = Uri.parse(service.address).origin;
@@ -266,6 +292,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             ),
             if (_files.isNotEmpty) ...[
               gap,
+              TextButton(
+                onPressed: _map == null ? _chooseMap : () => setState(() => _map = null),
+                child: Text(_map == null ? tr('Load page map (JSON)') : tr('Remove page map')),
+              ),
               Text(tr('Check the page order before sending.')),
               SizedBox(
                 height: _files.length.clamp(1, 4) * 48.0,
@@ -275,27 +305,39 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
                   itemBuilder: (context, i) => Row(
                     children: [
                       Expanded(
-                        child: Text('${i + 1}. ${_files[i].name}', overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          _map == null
+                              ? '${i + 1}. ${_files[i].name}'
+                              : [
+                                  _map![i].printedPage,
+                                  ?_map![i].witness,
+                                  ?_map![i].leaf,
+                                  _files[i].name,
+                                ].join(' · '),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      IconButton(
-                        tooltip: tr('Move scan up'),
-                        icon: const Icon(Icons.arrow_upward),
-                        onPressed: i == 0
-                            ? null
-                            : () => setState(() => _files.insert(i - 1, _files.removeAt(i))),
-                      ),
-                      IconButton(
-                        tooltip: tr('Move scan down'),
-                        icon: const Icon(Icons.arrow_downward),
-                        onPressed: i + 1 == _files.length
-                            ? null
-                            : () => setState(() => _files.insert(i + 1, _files.removeAt(i))),
-                      ),
-                      IconButton(
-                        tooltip: tr('Remove'),
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(() => _files.removeAt(i)),
-                      ),
+                      if (_map == null) ...[
+                        IconButton(
+                          tooltip: tr('Move scan up'),
+                          icon: const Icon(Icons.arrow_upward),
+                          onPressed: i == 0
+                              ? null
+                              : () => setState(() => _files.insert(i - 1, _files.removeAt(i))),
+                        ),
+                        IconButton(
+                          tooltip: tr('Move scan down'),
+                          icon: const Icon(Icons.arrow_downward),
+                          onPressed: i + 1 == _files.length
+                              ? null
+                              : () => setState(() => _files.insert(i + 1, _files.removeAt(i))),
+                        ),
+                        IconButton(
+                          tooltip: tr('Remove'),
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _files.removeAt(i)),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -306,9 +348,11 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               gap,
               field(_language, tr('Language code'), hint: 'ar, la, de, …'),
               gap,
-              field(_first, tr('First printed page')),
-              gap,
-              field(_leaf, tr('First scan leaf (optional)')),
+              if (_map == null) ...[
+                field(_first, tr('First printed page')),
+                gap,
+                field(_leaf, tr('First scan leaf (optional)')),
+              ],
               gap,
               CheckboxListTile(
                 value: _fraktur,
@@ -392,6 +436,8 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
                 ),
               ],
             ),
+            for (final warning in _pages[_preview].warnings)
+              Message(trMessage(warning), icon: Icons.warning_amber_outlined),
             SelectableText(_pages[_preview].result.diplomaticText),
           ],
         ],

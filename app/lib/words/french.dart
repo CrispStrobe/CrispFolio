@@ -9,6 +9,8 @@ const french = {
   'Scan {0} of {1} · pass {2}': 'Image {0} sur {1} · passe {2}',
   'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
       'Choisissez un service compatible avec OpenAI dans les réglages pour l’OCR en deux passes.',
+  'Load page map (JSON)': 'Charger la correspondance des pages (JSON)',
+  'Remove page map': 'Supprimer la correspondance des pages',
   'Choose scans': 'Choisir les images',
   'Check the page order before sending.': 'Vérifiez l’ordre des pages avant l’envoi.',
   'Move scan up': 'Monter l’image',
@@ -137,6 +139,11 @@ const french = {
   'Menu': 'Menu',
   'Nobody offers the text "{0}" for download.':
       'Personne ne propose le texte « {0} » au téléchargement.',
+  'Find a parallel passage': 'Chercher un passage parallèle',
+  'Could not open the parallel edition.': 'Impossible d’ouvrir l’édition parallèle.',
+  'No reviewed chapter link for this passage.':
+      'Aucune correspondance de chapitre vérifiée pour ce passage.',
+  'Possible matches by position in the linked chapter. Select a passage to open it.': 'Suggestions selon la position dans le chapitre correspondant. Sélectionnez un passage pour l’ouvrir.',
   'Translations and other editions': 'Traductions et autres éditions',
   'Download': 'Télécharger',
   'All translations and editions…': 'Toutes les traductions et éditions…',

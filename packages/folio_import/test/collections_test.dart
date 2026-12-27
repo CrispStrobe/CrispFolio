@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 25)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 34)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -49,6 +49,13 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (path.startsWith('authors/al-tusi/works/') ||
+            path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+            path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-')) {
+          expect(fields, hasLength(3));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(entry.info().licence.corpusTier, CorpusTier.a);
+        }
         if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
           expect(fields, hasLength(3));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
@@ -91,10 +98,10 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(155));
-    expect(works.map((w) => w.place).toSet(), hasLength(153));
+    expect(works, hasLength(276));
+    expect(works.map((w) => w.place).toSet(), hasLength(274));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(93));
+    expect(prints, hasLength(214));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
@@ -732,7 +739,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(208));
+      expect(scta, hasLength(211));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -834,7 +841,7 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 5 : 49));
+      expect(works, hasLength(store ? 13 : 49));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);

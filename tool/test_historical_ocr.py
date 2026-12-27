@@ -55,6 +55,21 @@ class HistoricalOcrTests(unittest.TestCase):
         self.assertFalse(ho.validate_page(page)[0])
         self.assertIn("long ſ", ho.validate_page(page, fraktur=True)[0][0])
 
+    def test_map_and_partial_long_s_loss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "pages.json"
+            row = dict(image="pages.json", printed_page=14, leaf="n1", witness="Bern", sha256="a"*64)
+            manifest.write_text(json.dumps([row]))
+            self.assertEqual(ho.collect_sources([], manifest)[0].witness, "Bern")
+            manifest.write_text(json.dumps([dict(row, image_sha256="b"*64)]))
+            with self.assertRaisesRegex(SystemExit, "checksum"):
+                ho.collect_sources([], manifest)
+        page = {"schema_version": 1, "page": {"printed_page":"14", "blocks":[
+            {"type":"paragraph", "lines":["ſein " + "es ist " * 90]}]}}
+        errors, warnings = ho.validate_page(page, expected_printed="14", fraktur=True)
+        self.assertFalse(errors)
+        self.assertTrue(any("few long" in w for w in warnings))
+
     def test_manifest_rejects_output_traversal(self):
         with tempfile.TemporaryDirectory() as tmp:
             manifest = Path(tmp) / "pages.json"
