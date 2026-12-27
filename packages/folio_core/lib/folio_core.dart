@@ -66,3 +66,7 @@ export 'src/words.dart';
 export 'src/work_identity.dart';
 export 'src/work_parts.dart';
 export 'src/work_titles.dart';
+export 'src/wroot_evidence.dart';
+
+export 'src/edition_citation.dart';
+export 'src/aristotle_chapters.dart';

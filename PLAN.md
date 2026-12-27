@@ -73,7 +73,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
 - **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
-  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Paragraph correspondence and citation and authority navigation remain MED-34 follow-up.
+  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Chunk-level citation/authority navigation and exact admitted-ID backlinks implemented in the follow-up auxiliary index, locally reopened from the existing ZIP. Paragraph-level correspondence and independent historical source adjudication remain open.
   - **MED-35 (done)**: verified four recovered BLB pairs and all 19 remaining eligible pairs. The reader now pins 237 of 249 candidate records as raw OCR, with separate ALTO archive references. The other 12 catalogue records lack paired downloads.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
@@ -108,12 +108,12 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| ARI-02 | Review the 18 candidate translations and corrected text rows. | Deduplicate against existing editions and verify licence, source and digest. |
-| ARI-03 | Evaluate projected Bekker positions on an independent sample. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Match chapter boundaries and synchronize scrolling between translations. | Test unequal paragraph counts and missing passages. |
+| ARI-02 | Peters 1893 converted and pack verified locally; HF credential denied writes, so remain unpinned. Continue source review. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-03 | First agent-reviewed Categories pilot complete (10/24 exact); expand to independent human-reviewed samples across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
+| ARI-04 | Categories and De Interpretatione column-level chapter navigation implemented; expand coverage and exact within-column scroll synchronization. | Test unequal paragraph counts and missing passages. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Export edition-aware citations and review corrections. | Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-07 | Edition-aware text and JSON exports implemented; validate UI and add reviewed correction workflow. | Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 

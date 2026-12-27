@@ -433,3 +433,17 @@ real Dart TEI packs were built and reopened (6,096 nonempty passages, 142,330
 annotations, all 57 Latin/English pairs have identical ordered chunk IDs).
 This verifies importability and chunk correspondence, not correctness of the
 translation, source apparatus assignments or unreviewed citation targets.
+
+### Wroot source index reader (27 December 2026)
+
+The optional Tier B auxiliary index derives locally from the existing verified
+43,753,447-byte Wroot archival ZIP at HF revision
+`dc2ae49383a88bda77b5db70f6cead340bc9e7cd`; no additional upload. It checks
+the archive SHA-256 before parsing. The actual pack reopened with 3,048 chunk
+references, 69,490 citation rows and 22,863 authority rows (92,353 total,
+1,017,506 tokens; 41,877,180-byte pack). All 11,473 candidate chunk-to-chunk
+links and backlinks have exact admitted reading-chunk IDs; they are source
+suggestions, not independently verified citations or claims of dependence.
+Ambiguous and unresolved source rows remain searchable. The index is separate
+from the 114 bilingual reading TEIs, excluded from store builds, and does not
+claim paragraph-level alignment or critical-edition status.

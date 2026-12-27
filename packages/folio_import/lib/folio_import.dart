@@ -74,3 +74,4 @@ export 'src/wordnet.dart';
 export 'src/work_corpus.dart';
 export 'src/words_lexicon.dart';
 export 'src/vetera_novis.dart' show importVeteraNovis;
+export 'src/wroot_evidence.dart';

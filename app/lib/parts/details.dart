@@ -14,7 +14,8 @@ import 'package:folio_import/folio_import.dart'
         manuscriptsAddress,
         noteOf,
         noteSourceOf,
-        quranMorphologyEdition;
+        quranMorphologyEdition,
+        wrootEvidenceId;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -56,6 +57,7 @@ part 'details/sentence.dart';
 part 'details/similar.dart';
 part 'details/study_export.dart';
 part 'details/word_details.dart';
+part 'details/wroot_sources.dart';
 
 /// What the reader selected: a word, a single passage, or a cited range.
 class Detail {

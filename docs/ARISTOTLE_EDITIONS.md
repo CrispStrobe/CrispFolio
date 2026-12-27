@@ -83,3 +83,42 @@ The candidate register records source-level evidence and the two existing
 translations to avoid new payload duplication. Bekker placement accuracy,
 chapter synchronization and edition-aware citation exports still require
 independent validation. No new Aristotle publication workflow was launched.
+
+## Reader parity follow-up (27 December 2026)
+
+* Edition-citation export records the source revision, licence, credit,
+  edition/translator, passage range, printed page markers and line placement
+  evidence. The JSON export retains individual marker evidence; it does not
+  present a projected word boundary as a printed location. Non-Bekker
+  synthetic columns use the generic edition-line label.
+* A first chapter-navigation pilot covers the 15 Categories and 14 De
+  Interpretatione standard chapter starts (factual line references documented
+  in the Cat and Int manifests at upstream revision `7de1a855bf1b`). The
+  same chapter choices jump to the containing column in each edition,
+  independent of token/paragraph counts. Missing columns are disabled, not
+  guessed. Exact within-column chapter scroll placement, broader work coverage
+  and separately numbered editions remain open.
+* An independent-of-the-algorithm agent-reviewed pilot sampled every fifth
+  line in five fixed Categories columns (1a, 4b, 7a, 10b, 14a), using the
+  actual pinned Greek and Owen English reading texts. The 33 anchors include
+  24 clear semantic targets and 9 ambiguous, omitted or absent targets.
+  The local aligner learned from the full texts, not the reference answers.
+  On the 24 clear anchors, projected boundaries covered 24: 10 exact,
+  18 within five tokens, 22 within ten, mean absolute token error 3.875.
+  Proportional baseline: 0 exact, 1 within five, 8 within ten, MAE 18.875.
+  No stored English marker covered these 24 targets. Seven of the nine
+  unclear anchors also received proposals, so coverage is not reliability.
+  This is a small agent-reviewed one-work pilot, not independent human gold.
+  Reproduce with `packages/folio_tools/tool/evaluate_line_projection.dart`
+  and its checked-in fixture. Expand to new works before tuning thresholds.
+* Peters 1893 was converted with `tool/prepare_peters_ethics.py` from the
+  verified EPUB and XHTML above. Normalized reading prose compares equal to
+  the historical source; the converted XML is 657,155 bytes, SHA-256
+  `ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef`.
+  The Dart TEI importer reopened all 1,205 unique Peters addresses (91,676
+  tokens), 132 headings, 353 printed-page markers, 261 footnotes and four
+  marginalia; one historical figure is explicitly omitted, as are front/back
+  matter and images. No fabricated missing paragraph numbers or Bekker
+  alignment. **Not published or pinned:** both direct dataset write and HF
+  pull-request write were denied by the connected credential. No GH
+  publication job was launched. Retry only with an authorized dataset writer.
