@@ -128,8 +128,9 @@ Future<int> _run(
   }
   final fileInput = File(options.rest.single);
   final single = await fileInput.exists();
-  if ((single || options.flag('documents')) && (raw || replay))
+  if ((single || options.flag('documents')) && (raw || replay)) {
     throw UserError(historicalBatchHelp);
+  }
   final dir = single ? fileInput.parent : Directory(options.rest.single);
   if (!await dir.exists()) throw UserError('Cannot find input folder ${dir.path}');
   final out = Directory(dest);

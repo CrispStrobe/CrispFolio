@@ -89,7 +89,7 @@ void main() {
             },
           ],
         },
-        'review': {'confidence': 'high', 'changes': [], 'notes': []},
+        'review': {'confidence': 'high', 'changes': <String>[], 'notes': <String>[]},
       };
       return http.Response(
         jsonEncode({
