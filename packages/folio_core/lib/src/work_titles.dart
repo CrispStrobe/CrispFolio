@@ -1612,6 +1612,9 @@ const textAuthors = <String, String>{
   'syriac.183': 'Odes of Solomon',
   'syriac.184': 'Odes of Solomon',
   'syriac.185': 'Odes of Solomon',
+  // The same songs in two languages.
+  'wikisource-de.edda': 'Edda',
+  'wikisource-fr.edda': 'Edda',
 };
 
 /// Texts that have the number of another work, or the title of another one or of a

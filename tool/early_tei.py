@@ -30,7 +30,9 @@ SUMMARY = re.compile(r'(?:\b[IVXLC]+\.?(?:\s?\d+)?(?:[-–,.\s]+))+(?:[A-Z][^.]*
 VERSES = {'dot': re.compile(BEFORE + r'\(?(\d{1,3})\s?(?:[ab]\s?)?\.\)?\s+(?=[\[(“‘"\'A-Za-zÀ-ÖØ-öø-ÿŒœ«*…<\d])'),
           'bare': re.compile(r'(?:^|(?<=[.?!;:,”’"\'\])—/*\n]\s)|(?<=\n))(\d{1,3})\s?[ab]?\s+(?=[\[(“‘"\'A-Za-z*…<])'),
           'round': re.compile(BEFORE + r'\((\d{1,3})\)\s+(?=\S)'),
-          'raised': re.compile(r'(?:^|(?<=\s))(\d{1,2})(?=[A-Z“‘"\[(])')}
+          'raised': re.compile(r'(?:^|(?<=\s))(\d{1,2})(?=[A-Z“‘"\[(])'),
+          # Only at the beginning of a paragraph.
+          'beginning': re.compile(r'(?:^|(?<=\n))(\d{1,3})\s?\.\s+(?=\S)')}
 
 
 def roman(s):

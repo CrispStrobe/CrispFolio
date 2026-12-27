@@ -1,0 +1,2476 @@
+{
+"works": [
+{
+"id": "wikisource-de.lucian-of-samosata-muscae-encomium",
+"author": "Lucian of Samosata",
+"title": "Muscae Encomium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-muscae-encomium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Fliege",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Fliege"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-vitarum-auctio",
+"author": "Lucian of Samosata",
+"title": "Vitarum auctio",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-vitarum-auctio.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Versteigerung der philosophischen Orden",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Versteigerung der philosophischen Orden"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-astrologia",
+"author": "Lucian of Samosata",
+"title": "De astrologia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-astrologia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Von der Astrologie",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Von der Astrologie"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-somnium-sive-vita-luciani",
+"author": "Lucian of Samosata",
+"title": "Somnium sive vita Luciani",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-somnium-sive-vita-luciani.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Traum (Lukian)",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Traum (Lukian)"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-prometheus-es-in-verbis",
+"author": "Lucian of Samosata",
+"title": "Prometheus es in verbis",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-prometheus-es-in-verbis.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Prometheus (Lukian)",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Prometheus (Lukian)"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-prometheus",
+"author": "Lucian of Samosata",
+"title": "Prometheus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-prometheus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Prometheus oder der Caucasus",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Prometheus oder der Caucasus"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-piscator",
+"author": "Lucian of Samosata",
+"title": "Piscator",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-piscator.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Fischer oder die Auferstandenen",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Fischer oder die Auferstandenen"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-icaromenippus",
+"author": "Lucian of Samosata",
+"title": "Icaromenippus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-icaromenippus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Icaromenippus oder die Luftreise",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Icaromenippus oder die Luftreise"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-symposium",
+"author": "Lucian of Samosata",
+"title": "Symposium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-symposium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Das Gastmahl oder die Lapithen",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Das Gastmahl oder die Lapithen"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-syria-dea",
+"author": "Lucian of Samosata",
+"title": "De Syria dea",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-syria-dea.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Syrische Göttin",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Syrische Göttin"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-deorum-concilium",
+"author": "Lucian of Samosata",
+"title": "Deorum concilium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-deorum-concilium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Götterversammlung",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Götterversammlung"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-fugitivi",
+"author": "Lucian of Samosata",
+"title": "Fugitivi",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-fugitivi.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Entlaufenen",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Entlaufenen"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-morte-peregrini",
+"author": "Lucian of Samosata",
+"title": "De Morte Peregrini",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-morte-peregrini.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Tod des Peregrinus",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Tod des Peregrinus"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-nigrinus",
+"author": "Lucian of Samosata",
+"title": "Nigrinus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-nigrinus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Nigrinus",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Nigrinus"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-timon",
+"author": "Lucian of Samosata",
+"title": "Timon",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-timon.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Timon",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Timon"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-sacrificiis",
+"author": "Lucian of Samosata",
+"title": "De Sacrificiis",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-sacrificiis.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Opfer",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Opfer"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-contemplantes",
+"author": "Lucian of Samosata",
+"title": "Contemplantes",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-contemplantes.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Charon oder die Weltbeschauer",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Charon oder die Weltbeschauer"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-necyomantia",
+"author": "Lucian of Samosata",
+"title": "Necyomantia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-necyomantia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Menippus oder das Todtenorakel",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Menippus oder das Todtenorakel"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-cataplus",
+"author": "Lucian of Samosata",
+"title": "Cataplus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-cataplus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Ueberfahrt oder der Tyrann",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Ueberfahrt oder der Tyrann"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-mercede",
+"author": "Lucian of Samosata",
+"title": "De mercede",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-mercede.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die gedungenen Gelehrten",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die gedungenen Gelehrten"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-apologia",
+"author": "Lucian of Samosata",
+"title": "Apologia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-apologia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Schutzschrift für den Aufsatz „die gedungenen Gelehrten“",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Schutzschrift für den Aufsatz „die gedungenen Gelehrten“"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-pro-lapsu-inter-salutandum",
+"author": "Lucian of Samosata",
+"title": "Pro lapsu inter salutandum",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-pro-lapsu-inter-salutandum.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Ueber ein Versehen in der Begrüßung",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Ueber ein Versehen in der Begrüßung"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-hermotimus",
+"author": "Lucian of Samosata",
+"title": "Hermotimus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-hermotimus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Hermotimus oder von den philosophischen Sekten",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Hermotimus oder von den philosophischen Sekten"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-herodotus",
+"author": "Lucian of Samosata",
+"title": "Herodotus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-herodotus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Herodot und Aëtion",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Herodot und Aëtion"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-zeuxis",
+"author": "Lucian of Samosata",
+"title": "Zeuxis",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-zeuxis.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Zeuxis und Antiochus",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Zeuxis und Antiochus"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-harmonides",
+"author": "Lucian of Samosata",
+"title": "Harmonides",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-harmonides.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Harmonides",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Harmonides"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-scytha",
+"author": "Lucian of Samosata",
+"title": "Scytha",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-scytha.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Scythe oder der Fremdling",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Scythe oder der Fremdling"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-quomodo-historia-conscribenda-sit",
+"author": "Lucian of Samosata",
+"title": "Quomodo historia conscribenda sit",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-quomodo-historia-conscribenda-sit.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Wie soll man Geschichte schreiben?",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Wie soll man Geschichte schreiben?"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-tyrannicida",
+"author": "Lucian of Samosata",
+"title": "Tyrannicida",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-tyrannicida.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Tyrannenmörder",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Tyrannenmörder"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-abdicatus",
+"author": "Lucian of Samosata",
+"title": "Abdicatus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-abdicatus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der verstoßene Sohn",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der verstoßene Sohn"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-alexander",
+"author": "Lucian of Samosata",
+"title": "Alexander",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-alexander.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Alexander oder der Lügenprophet",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Alexander oder der Lügenprophet"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-saltatione",
+"author": "Lucian of Samosata",
+"title": "De saltatione",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-saltatione.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Ueber den mimischen Tanz",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Ueber den mimischen Tanz"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-eunuchus",
+"author": "Lucian of Samosata",
+"title": "Eunuchus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-eunuchus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Eunuch",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Eunuch"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-demonax",
+"author": "Lucian of Samosata",
+"title": "Demonax",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-demonax.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Demonax",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Demonax"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-imagines",
+"author": "Lucian of Samosata",
+"title": "Imagines",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-imagines.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Bilder",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Bilder"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-pro-imaginibus",
+"author": "Lucian of Samosata",
+"title": "Pro imaginibus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-pro-imaginibus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Rechtfertigung des Aufsatzes: „die Bilder“",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Rechtfertigung des Aufsatzes: „die Bilder“"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-toxaris-vel-amicitia",
+"author": "Lucian of Samosata",
+"title": "Toxaris vel amicitia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-toxaris-vel-amicitia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Toxaris oder die Freundschaft",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Toxaris oder die Freundschaft"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-juppiter-confutatus",
+"author": "Lucian of Samosata",
+"title": "Juppiter Confutatus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-juppiter-confutatus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der überwiesene Jupiter",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der überwiesene Jupiter"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-juppiter-tragoedus",
+"author": "Lucian of Samosata",
+"title": "Juppiter Tragoedus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-juppiter-tragoedus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der tragische Jupiter",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der tragische Jupiter"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-anacharsis",
+"author": "Lucian of Samosata",
+"title": "Anacharsis",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-anacharsis.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Anacharsis oder von der Gymnastik",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Anacharsis oder von der Gymnastik"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-gallus",
+"author": "Lucian of Samosata",
+"title": "Gallus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-gallus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Traum oder der Haushahn",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Traum oder der Haushahn"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-bis-accusatus-sive-tribunalia",
+"author": "Lucian of Samosata",
+"title": "Bis accusatus sive tribunalia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-bis-accusatus-sive-tribunalia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der doppelt Angeklagte",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der doppelt Angeklagte"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-parasito-sive-artem-esse-parasiticam",
+"author": "Lucian of Samosata",
+"title": "De parasito sive artem esse parasiticam",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-parasito-sive-artem-esse-parasiticam.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Parasit, oder Beweis, daß Schmarotzen eine Kunst sey",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Parasit, oder Beweis, daß Schmarotzen eine Kunst sey"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-luctu",
+"author": "Lucian of Samosata",
+"title": "De luctu",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-luctu.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Ueber das Trauern um die Verstorbenen",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Ueber das Trauern um die Verstorbenen"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-rhetorum-praeceptor",
+"author": "Lucian of Samosata",
+"title": "Rhetorum praeceptor",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-rhetorum-praeceptor.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Rednerschule",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Rednerschule"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-philopseudes-sive-incredulus",
+"author": "Lucian of Samosata",
+"title": "Philopseudes sive incredulus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-philopseudes-sive-incredulus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Lügenfreund oder der Ungläubige",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Lügenfreund oder der Ungläubige"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-hippias",
+"author": "Lucian of Samosata",
+"title": "Hippias",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-hippias.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Hippias oder das Bad",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Hippias oder das Bad"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-bacchus",
+"author": "Lucian of Samosata",
+"title": "Bacchus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-bacchus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Bacchus (Lukian)",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Bacchus (Lukian)"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-hercules",
+"author": "Lucian of Samosata",
+"title": "Hercules",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-hercules.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Herkules (Lukian)",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Herkules (Lukian)"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-electrum",
+"author": "Lucian of Samosata",
+"title": "Electrum",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-electrum.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Bernstein und die Schwäne am Po",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Bernstein und die Schwäne am Po"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-adversus-indoctum-et-libros-multos-ementem",
+"author": "Lucian of Samosata",
+"title": "Adversus indoctum et libros multos ementem",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-adversus-indoctum-et-libros-multos-ementem.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "An einen Ignoranten, der sich viele Bücher kaufte",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"An einen Ignoranten, der sich viele Bücher kaufte"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-calumniae-non-temere-credundum",
+"author": "Lucian of Samosata",
+"title": "Calumniae non temere credundum",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-calumniae-non-temere-credundum.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Verläumdung",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Verläumdung"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-pseudologista",
+"author": "Lucian of Samosata",
+"title": "Pseudologista",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-pseudologista.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Apophras",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Apophras"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-de-domo",
+"author": "Lucian of Samosata",
+"title": "De Domo",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-de-domo.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Saal",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Saal"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-macrobii",
+"author": "Lucian of Samosata",
+"title": "Macrobii",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-macrobii.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Altgewordenen",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Altgewordenen"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-patriae-encomium",
+"author": "Lucian of Samosata",
+"title": "Patriae encomium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-patriae-encomium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Lob der Vaterstadt",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Lob der Vaterstadt"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dipsades",
+"author": "Lucian of Samosata",
+"title": "Dipsades",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dipsades.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Dipsaden",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Dipsaden"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-hesiod",
+"author": "Lucian of Samosata",
+"title": "Hesiod",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-hesiod.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Ein kleiner Streit mit Hesiod",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Ein kleiner Streit mit Hesiod"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-navigium",
+"author": "Lucian of Samosata",
+"title": "Navigium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-navigium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Das Schiff oder die Wünsche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Das Schiff oder die Wünsche"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-halcyon",
+"author": "Lucian of Samosata",
+"title": "Halcyon",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-halcyon.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Eisvogel oder die Verwandlung",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Eisvogel oder die Verwandlung"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-demosthenis-encomium",
+"author": "Lucian of Samosata",
+"title": "Demosthenis encomium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-demosthenis-encomium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Lob des Demosthenes",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Lob des Demosthenes"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-cynicus",
+"author": "Lucian of Samosata",
+"title": "Cynicus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-cynicus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der Cyniker",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Der Cyniker"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-philopatris",
+"author": "Lucian of Samosata",
+"title": "Philopatris",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-philopatris.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Philopatris",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Philopatris"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-charidemus",
+"author": "Lucian of Samosata",
+"title": "Charidemus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-charidemus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Charidemus oder über die Schönheit",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Charidemus oder über die Schönheit"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-nero",
+"author": "Lucian of Samosata",
+"title": "Nero",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-nero.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Nero oder der Isthmus-Kanal",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Nero oder der Isthmus-Kanal"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-asinus",
+"author": "Lucian of Samosata",
+"title": "Asinus",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-asinus.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Lucius oder der Esel",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Lucius oder der Esel"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-verae-historiae",
+"author": "Lucian of Samosata",
+"title": "Verae historiae",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-verae-historiae.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Wahre Geschichten",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Wahre Geschichten"
+]
+],
+"numbers": "beginning",
+"level": "(?i)(erstes|zweites) buch"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-saturnalia",
+"author": "Lucian of Samosata",
+"title": "Saturnalia",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-saturnalia.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Die Saturnalien",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Die Saturnalien + Cronosolon + Saturnalische Briefe"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-phalaris",
+"author": "Lucian of Samosata",
+"title": "Phalaris",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-phalaris.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Der erste Phalaris",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"1",
+"Der erste Phalaris"
+],
+[
+"2",
+"Der zweite Phalaris"
+]
+],
+"numbers": "beginning"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dialogi-mortuorum",
+"author": "Lucian of Samosata",
+"title": "Dialogi mortuorum",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dialogi-mortuorum.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Todtengespräche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Todtengespräche"
+]
+],
+"numbers": "beginning",
+"level": "^([IVXL]+)\\.",
+"without": "^(?:\\w+-?gespräche|Schluß)\\.$"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dialogi-deorum",
+"author": "Lucian of Samosata",
+"title": "Dialogi deorum",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dialogi-deorum.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Göttergespräche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Göttergespräche"
+]
+],
+"numbers": "beginning",
+"level": "^([IVXL]+)\\.",
+"without": "^(?:\\w+-?gespräche|Schluß)\\.$"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dialogi-marini",
+"author": "Lucian of Samosata",
+"title": "Dialogi Marini",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dialogi-marini.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Meergöttergespräche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Meergöttergespräche"
+]
+],
+"numbers": "beginning",
+"level": "^([IVXL]+)\\.",
+"without": "^(?:\\w+-?gespräche|Schluß)\\.$"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dialogi-meretricii",
+"author": "Lucian of Samosata",
+"title": "Dialogi meretricii",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dialogi-meretricii.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Hetärengespräche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Hetärengespräche"
+]
+],
+"numbers": "beginning",
+"level": "^(?:\\d+\\. \\()?(\\d+)\\.?\\)?\\.?",
+"without": "^(?:\\w+-?gespräche|Schluß)\\.$"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-epigrammata",
+"author": "Lucian of Samosata",
+"title": "Epigrammata",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-epigrammata.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Sinngedichte (Lukian)",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Sinngedichte (Lukian)"
+]
+],
+"numbers": "whole",
+"level": "^([IVXLl]+)\\.",
+"without": "^Sinngedichte"
+},
+{
+"id": "wikisource-de.lucian-of-samosata-dearum-judicium",
+"author": "Lucian of Samosata",
+"title": "Dearum judicium",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-dearum-judicium.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Göttergespräche",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Göttergespräche"
+]
+],
+"numbers": "beginning",
+"from": "^XX\\.",
+"to": "^XXI\\.",
+"replace": []
+},
+{
+"id": "wikisource-de.lucian-of-samosata-podagra",
+"author": "Lucian of Samosata",
+"title": "Podagra",
+"language": "de",
+"file": "wikisource-de/lucian-of-samosata-podagra.xml",
+"source": "Lucian’s Werke (Stuttgart: Metzler, 1827–1832)",
+"wikisource": "Tragopodagra",
+"translators": [
+"August Friedrich Pauly"
+],
+"pages": [
+[
+"",
+"Tragopodagra"
+]
+],
+"speakers": 1,
+"gather": 60,
+"without": "^Tragopodagra"
+},
+{
+"id": "wikisource-de.dante-divina-commedia",
+"author": "Dante",
+"title": "Divina Commedia",
+"language": "de",
+"file": "wikisource-de/dante-divina-commedia.xml",
+"source": "Göttliche Komödie (Leipzig: Reclam, 1876)",
+"wikisource": "Göttliche Komödie (Streckfuß 1876)",
+"translators": [
+"Karl Streckfuß"
+],
+"pages": [
+[
+"1",
+"Göttliche Komödie (Streckfuß 1876)/Inferno"
+],
+[
+"2",
+"Göttliche Komödie (Streckfuß 1876)/Purgatorio"
+],
+[
+"3",
+"Göttliche Komödie (Streckfuß 1876)/Paradiso"
+]
+],
+"numbers": "marks",
+"step": 12,
+"first": 1,
+"unbroken": 1,
+"level": "(\\w+) Gesang\\.",
+"without": "^Ende"
+},
+{
+"id": "wikisource-de.dante-monarchia",
+"author": "Dante",
+"title": "Monarchia",
+"language": "de",
+"file": "wikisource-de/dante-monarchia.xml",
+"source": "Dante Alighieri’s prosaische Schriften mit Ausnahme der Vita nuova (Leipzig: Brockhaus, 1845)",
+"wikisource": "Monarchia (Erstes Buch)",
+"translators": [
+"Karl Ludwig Kannegießer"
+],
+"pages": [
+[
+"1",
+"Monarchia (Erstes Buch)"
+],
+[
+"2",
+"Monarchia (Zweites Buch)"
+],
+[
+"3",
+"Monarchia (Drittes Buch)"
+]
+],
+"numbers": "marks",
+"begins": {
+"1": [
+"Alle Menschen, denen",
+"Zuerst also ist zu",
+"Nun ist aber zu betrachten, was",
+"Sattsam ist also erklärt",
+"Um nun auf Das, was",
+"Wie sich der Theil zum",
+"Ferner, die menschliche Gesammtheit",
+"Und alles Das verhält",
+"Desgleichen verhält sich jeder",
+"Und wo immer ein Rechtshandel",
+"Ueberdies ist die Welt am",
+"Und das menschliche Geschlecht findet",
+"Ferner, wer am besten",
+"Und was durch Eins geschehen",
+"Desgleichen sage ich, daß ein",
+"Alle obigen Gründe"
+],
+"2": [
+"Warum toben die Völker",
+"Und so ist es denn, nachdem die Wahrheit",
+"Die Behauptung nun, daß das römische",
+"Auch daß zu seiner Vollendung",
+"Jeder, der überdies das Wohl",
+"Und Das, was die Natur anordnete",
+"Zur richtigen Auffindung",
+"Jenes Volk also, welches",
+"Auch was durch einen Zweikampf",
+"Bis hieher ist der Satz klar",
+"Und wenn die römische Herrschaft nicht"
+],
+"3": [
+"Verschlossen hat er",
+"Zur Untersuchung der gegenwärtigen",
+"Gleich dem Eingang",
+"Diejenigen aber, an welche",
+"Sie nehmen auch einen Beweis",
+"Auch nach dem Buchstaben des ersten",
+"Sie führen auch nach dem Buchstaben",
+"Desgleichen führen sie nach",
+"Sie greifen auch",
+"Einige sagen überdies",
+"Noch führen sie an, daß der Papst",
+"Vernunftgemäß aber schließen",
+"Nach Beseitigung",
+"Ferner, wenn die Kirche die Kraft",
+"Desgleichen: Das, was gegen",
+"Obgleich in dem vorhergehenden"
+]
+}
+},
+{
+"id": "wikisource-de.dante-de-vulgari-eloquentia",
+"author": "Dante",
+"title": "De Vulgari Eloquentia",
+"language": "de",
+"file": "wikisource-de/dante-de-vulgari-eloquentia.xml",
+"source": "Dante Alighieri’s prosaische Schriften mit Ausnahme der Vita nuova (Leipzig: Brockhaus, 1845)",
+"wikisource": "De vulgari eloquentia",
+"translators": [
+"Karl Ludwig Kannegießer"
+],
+"pages": [
+[
+"1",
+"Seite:Dante Prosa %03d.gif:95-127"
+],
+[
+"2",
+"Seite:Dante Prosa %03d.gif:128-158"
+]
+],
+"numbers": "whole",
+"level": "(\\w+) Kapitel",
+"without": " Buch\\.$"
+},
+{
+"id": "wikisource-de.dante-vita-nuova",
+"author": "Dante",
+"title": "Vita nuova",
+"language": "de",
+"file": "wikisource-de/dante-vita-nuova.xml",
+"source": "Dantes Werke (Die unbekannten Meister, 1922)",
+"wikisource": "Das Neue Leben (Dante)",
+"translators": [
+"Karl Förster",
+"Albert Ritter"
+],
+"pages": [
+[
+"",
+"Das Neue Leben (Dante)"
+]
+],
+"numbers": "whole",
+"level": "Kapitel (\\d+)",
+"without": "^Das neue"
+},
+{
+"id": "wikisource-de.dante-epistolae",
+"author": "Dante",
+"title": "Epistolae",
+"language": "de",
+"file": "wikisource-de/dante-epistolae.xml",
+"source": "Dante Alighieri’s prosaische Schriften mit Ausnahme der Vita nuova (Leipzig: Brockhaus, 1845)",
+"wikisource": "Epistolae (Dante)",
+"translators": [
+"Karl Ludwig Kannegießer",
+"Albert Ritter"
+],
+"pages": [
+[
+"1",
+"An den Kardinal von Prato"
+],
+[
+"2",
+"An die Neffen des Grafen Alessandro von Romena"
+],
+[
+"3",
+"An Cino von Pistoja"
+],
+[
+"4",
+"An Marcello Malaspina"
+],
+[
+"5",
+"An die Fürsten und Herren Italiens"
+],
+[
+"6",
+"An die Florentiner"
+],
+[
+"7",
+"An den Kaiser Heinrich VII."
+],
+[
+"8",
+"An Margaretha von Brabant"
+],
+[
+"11",
+"An die italienischen Kardinäle"
+],
+[
+"12",
+"An einen florentinischen Freund"
+],
+[
+"13",
+"An Can Grande Scaliger"
+]
+],
+"numbers": "whole",
+"leave": "^(Dieser dem Dante nicht|Dieser Brief ist, wie|Ueber diese drei kürzesten|Die Anmerkung|K\\. L\\. Kanne|Dante Alighieri.s prosaische|Leipzig)"
+},
+{
+"id": "wikisource-de.dante-quaestio-de-aqua-et-terra",
+"author": "Dante",
+"title": "Quaestio de aqua et terra",
+"language": "de",
+"file": "wikisource-de/dante-quaestio-de-aqua-et-terra.xml",
+"source": "Quaestio de aqua et terra (Florenz: Olschki, 1905)",
+"wikisource": "Quaestio de Aqua et Terra",
+"translators": [
+"Alphons Viktor Müller"
+],
+"pages": [
+[
+"",
+"Quaestio de Aqua et Terra"
+]
+],
+"numbers": "marks",
+"places": "§ (\\d+)\\."
+},
+{
+"id": "wikisource-de.einhard-vita-caroli-magni",
+"author": "Einhard",
+"title": "Life of Charlemagne",
+"language": "de",
+"file": "wikisource-de/einhard-vita-caroli-magni.xml",
+"source": "Kaiser Karls Leben (Berlin: Besser, 1850)",
+"wikisource": "Vita Karoli Magni",
+"translators": [
+"Otto Abel"
+],
+"pages": [
+[
+"pr",
+"Vita Karoli Magni"
+],
+[
+"",
+"Vita Karoli Magni"
+]
+],
+"per": {
+"pr": {
+"numbers": "whole",
+"to": "^\\[1\\.\\]"
+},
+"": {
+"from": "^\\[1\\.\\]",
+"to": "^Anhang",
+"level": "^\\[(\\d+)\\.\\]",
+"numbers": "whole"
+}
+},
+"leave": "^\\d+\\) ",
+"replace": [
+[
+"(?<=[a-zäöü])I(?=I*[a-zäöü]|\\b)",
+"l"
+],
+[
+"(?<=[A-ZÄÖÜa-zl])I(?=[a-zäöü])",
+"l"
+],
+[
+"(?<=[a-zäöü]l)I",
+"l"
+]
+],
+"remove": "\\s*<sup>\\d+</sup>"
+},
+{
+"id": "wikisource-de.edda",
+"author": "Anonymous",
+"title": "Edda",
+"language": "de",
+"file": "wikisource-de/edda.xml",
+"source": "Die Edda, die ältere und jüngere, nebst den mythischen Erzählungen der Skalda (Stuttgart: Cotta, 1876)",
+"wikisource": "Die Edda (Simrock 1876)",
+"translators": [
+"Karl Simrock"
+],
+"pages": [
+[
+"1",
+"Die Edda (Simrock 1876)/Ältere Edda/Völuspâ"
+],
+[
+"2",
+"Die Edda (Simrock 1876)/Ältere Edda/Hâvamâl"
+],
+[
+"3",
+"Die Edda (Simrock 1876)/Ältere Edda/Vafthrûdhnismâl"
+],
+[
+"4",
+"Die Edda (Simrock 1876)/Ältere Edda/Grimnismâl"
+],
+[
+"5",
+"Die Edda (Simrock 1876)/Ältere Edda/Alvîssmâl"
+],
+[
+"6",
+"Die Edda (Simrock 1876)/Ältere Edda/Hŷmiskvidha"
+],
+[
+"7",
+"Die Edda (Simrock 1876)/Ältere Edda/Ögisdrecka"
+],
+[
+"8",
+"Die Edda (Simrock 1876)/Ältere Edda/Thrymskvidha oder Hamarsheimt"
+],
+[
+"9",
+"Die Edda (Simrock 1876)/Ältere Edda/Harbardhsliodh"
+],
+[
+"10",
+"Die Edda (Simrock 1876)/Ältere Edda/Skîrnisför"
+],
+[
+"11",
+"Die Edda (Simrock 1876)/Ältere Edda/Hrafnagaldr Ôdhins"
+],
+[
+"12",
+"Die Edda (Simrock 1876)/Ältere Edda/Vegtamskvidha"
+],
+[
+"13",
+"Die Edda (Simrock 1876)/Ältere Edda/Grôgaldr"
+],
+[
+"14",
+"Die Edda (Simrock 1876)/Ältere Edda/Fiölsvinnsmâl"
+],
+[
+"15",
+"Die Edda (Simrock 1876)/Ältere Edda/Hyndluliod"
+],
+[
+"16",
+"Die Edda (Simrock 1876)/Ältere Edda/Rîgsmâl"
+],
+[
+"17",
+"Die Edda (Simrock 1876)/Snorra-Edda/Sôlarliôth"
+],
+[
+"18",
+"Die Edda (Simrock 1876)/Ältere Edda/Völundarkvidha"
+],
+[
+"19",
+"Die Edda (Simrock 1876)/Ältere Edda/Helgakvidha Hjörvardhssonar"
+],
+[
+"20",
+"Die Edda (Simrock 1876)/Ältere Edda/Helgakvidha Hundingsbana fyrri"
+],
+[
+"21",
+"Die Edda (Simrock 1876)/Ältere Edda/Helgakvidha Hundingsbana önnur"
+],
+[
+"23",
+"Die Edda (Simrock 1876)/Ältere Edda/Sinfiötlalok"
+],
+[
+"24",
+"Die Edda (Simrock 1876)/Ältere Edda/Sigurdharkvidha Fafnisbana fyrsta edha Grîpisspâ"
+],
+[
+"25",
+"Die Edda (Simrock 1876)/Ältere Edda/Sigurdharkvidha Fafnisbana önnur"
+],
+[
+"26",
+"Die Edda (Simrock 1876)/Ältere Edda/Fafnismâl"
+],
+[
+"27",
+"Die Edda (Simrock 1876)/Ältere Edda/Sigrdrîfumâl"
+],
+[
+"28",
+"Die Edda (Simrock 1876)/Ältere Edda/Brot af Brynhildarkvidhu"
+],
+[
+"29",
+"Die Edda (Simrock 1876)/Ältere Edda/Gudhrûnarkvidha fyrsta"
+],
+[
+"30",
+"Die Edda (Simrock 1876)/Ältere Edda/Sigurdharkvidha Fafnisbana thridhja"
+],
+[
+"31",
+"Die Edda (Simrock 1876)/Ältere Edda/Helreidh Brynhildar"
+],
+[
+"32",
+"Die Edda (Simrock 1876)/Ältere Edda/Gudhrûnarkvidha önnur"
+],
+[
+"33",
+"Die Edda (Simrock 1876)/Ältere Edda/Oddrûnargrâtr"
+],
+[
+"34",
+"Die Edda (Simrock 1876)/Ältere Edda/Atlakvidha"
+],
+[
+"35",
+"Die Edda (Simrock 1876)/Ältere Edda/Atlamâl"
+],
+[
+"36",
+"Die Edda (Simrock 1876)/Ältere Edda/Gudhrûnarhvöt"
+],
+[
+"37",
+"Die Edda (Simrock 1876)/Ältere Edda/Hamdismâl"
+],
+[
+"38",
+"Die Edda (Simrock 1876)/Ältere Edda/Drâp Niflunga"
+],
+[
+"39",
+"Die Edda (Simrock 1876)/Ältere Edda/Gudhrûnarkvidha thridhja"
+]
+],
+"numbers": "marks",
+"unbroken": 1,
+"remove": "\\s*<sup>\\[\\[[^\\]]*\\]\\]</sup>|(?<=-) &nbsp;|(?<=''')\\d+\\. |{{LineCenterSize\\|[^{}]*Anhang[^{}]*}}"
+},
+{
+"id": "wikisource-de.snorri-sturluson-prose-edda",
+"author": "Snorri Sturluson",
+"title": "Prose Edda",
+"language": "de",
+"file": "wikisource-de/snorri-sturluson-prose-edda.xml",
+"source": "Die Edda, die ältere und jüngere, nebst den mythischen Erzählungen der Skalda (Stuttgart: Cotta, 1876)",
+"wikisource": "Die Edda (Simrock 1876)",
+"translators": [
+"Karl Simrock"
+],
+"pages": [
+[
+"",
+"Die Edda (Simrock 1876)/Snorra-Edda/Gylfaginnîng + Die Edda (Simrock 1876)/Snorra-Edda/Bragarœdhur + Die Edda (Simrock 1876)/Snorra-Edda/Aus der Skalda"
+]
+],
+"numbers": "beginning",
+"remove": "\\s*<sup>\\[\\[[^\\]]*\\]\\]</sup>|(?<=''')\\d+\\. |{{LineCenterSize\\|[^{}]*Sk\\. c\\.[^{}]*}}"
+},
+{
+"id": "wikisource-de.virgil-aeneid-2-4",
+"author": "P. Vergilius Maro (Virgil)",
+"title": "Aeneid",
+"language": "de",
+"file": "wikisource-de/virgil-aeneid-2-4.xml",
+"source": "Neue Thalia (Leipzig: Göschen, 1792–1793)",
+"wikisource": "Die Zerstörung von Troja",
+"translators": [
+"Friedrich Schiller"
+],
+"pages": [
+[
+"2",
+"Die Zerstörung von Troja"
+],
+[
+"4",
+"Dido + Didos Tod"
+]
+],
+"numbers": "whole",
+"level": "^(\\d+)\\.$",
+"unit": "s",
+"without": "\\.$|^nach|Troja",
+"from": "^1\\.$",
+"unbroken": 1
+},
+{
+"id": "wikisource-de.euripides-iphigenia-in-aulis",
+"author": "Euripides",
+"title": "Iphigenia in Aulis",
+"language": "de",
+"file": "wikisource-de/euripides-iphigenia-in-aulis.xml",
+"source": "Thalia (Leipzig: Göschen, 1789)",
+"wikisource": "Iphigenie in Aulis – Teil 1",
+"translators": [
+"Friedrich Schiller"
+],
+"pages": [
+[
+"",
+"Iphigenie in Aulis – Teil 1 + Iphigenie in Aulis – Teil 2"
+]
+],
+"speakers": 1,
+"gather": 100,
+"without": "^(I|Thalia|Siebentes Heft|Iphigenie in Aulis|Fortsetzung|Die Fortsetzung.*)\\.$",
+"from": "^Erster Akt",
+"to": "^Anmerkungen"
+},
+{
+"id": "wikisource-de.euripides-phoenissae",
+"author": "Euripides",
+"title": "Phoenissae",
+"language": "de",
+"file": "wikisource-de/euripides-phoenissae.xml",
+"source": "Thalia (Leipzig: Göschen, 1789)",
+"wikisource": "Die Phönizierinnen",
+"translators": [
+"Friedrich Schiller"
+],
+"pages": [
+[
+"",
+"Die Phönizierinnen"
+]
+],
+"speakers": 1,
+"gather": 100,
+"from": "^Erster Akt",
+"to": "^Anmerkungen"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-1-on-faith",
+"author": "Aphrahat",
+"title": "Demonstration 1: On Faith",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-1-on-faith.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über den Glauben",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über den Glauben"
+]
+],
+"gather": 100,
+"of": "syriac.1"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-2-on-love",
+"author": "Aphrahat",
+"title": "Demonstration 2: On Love",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-2-on-love.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Liebe",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Liebe"
+]
+],
+"gather": 100,
+"of": "syriac.2"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-3-on-fasting",
+"author": "Aphrahat",
+"title": "Demonstration 3: On Fasting",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-3-on-fasting.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Fasten",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Fasten"
+]
+],
+"gather": 100,
+"of": "syriac.3"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-4-on-prayer",
+"author": "Aphrahat",
+"title": "Demonstration 4: On Prayer",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-4-on-prayer.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Gebet",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Gebet"
+]
+],
+"gather": 100,
+"of": "syriac.4"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-7-on-penitents",
+"author": "Aphrahat",
+"title": "Demonstration 7: On Penitents",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-7-on-penitents.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Buße",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Buße"
+]
+],
+"gather": 100,
+"of": "syriac.7"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-12-on-passover",
+"author": "Aphrahat",
+"title": "Demonstration 12: On Passover",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-12-on-passover.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Pascha",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über das Pascha"
+]
+],
+"gather": 100,
+"of": "syriac.12"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-18-against-the-jews-on-virginity-and-holiness",
+"author": "Aphrahat",
+"title": "Demonstration 18: Against the Jews, On Virginity and Holiness",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-18-against-the-jews-on-virginity-and-holiness.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Jungfräulichkeit und Heiligkeit gegen die Juden",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über die Jungfräulichkeit und Heiligkeit gegen die Juden"
+]
+],
+"gather": 100,
+"of": "syriac.18"
+},
+{
+"id": "wikisource-de.aphrahat-demonstration-22-on-death-and-the-last-times",
+"author": "Aphrahat",
+"title": "Demonstration 22: On Death and the Last Times",
+"language": "de",
+"file": "wikisource-de/aphrahat-demonstration-22-on-death-and-the-last-times.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über den Tod und die letzten Zeiten",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Ausgewählte Abhandlungen des Bischofs Aphraates/Abhandlung über den Tod und die letzten Zeiten"
+]
+],
+"gather": 100,
+"of": "syriac.22"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-1",
+"author": "Isaac of Nineveh",
+"title": "Discourse 1",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-1.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Erste Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Erste Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.392"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-2",
+"author": "Isaac of Nineveh",
+"title": "Discourse 2",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-2.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Zweite Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Zweite Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.393"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-3",
+"author": "Isaac of Nineveh",
+"title": "Discourse 3",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-3.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Dritte Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Dritte Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.394"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-4",
+"author": "Isaac of Nineveh",
+"title": "Discourse 4",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-4.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Vierte Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Vierte Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.395"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-5",
+"author": "Isaac of Nineveh",
+"title": "Discourse 5",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-5.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Fünfte Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Fünfte Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.396"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-discourse-6",
+"author": "Isaac of Nineveh",
+"title": "Discourse 6",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-discourse-6.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Sechste Abhandlung (Über das tugendhafte Leben)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Sechste Abhandlung (Über das tugendhafte Leben)"
+]
+],
+"gather": 100,
+"of": "syriac.397"
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-on-the-essential-properties-of-the-virtues",
+"author": "Isaac of Nineveh",
+"title": "On the Essential Properties of the Virtues",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-on-the-essential-properties-of-the-virtues.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Über die wesentlichen Eigenschaften der Tugenden",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Über die wesentlichen Eigenschaften der Tugenden"
+]
+],
+"gather": 100
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-hymn-of-the-monks-for-the-night-vigils",
+"author": "Isaac of Nineveh",
+"title": "Hymn of the Monks for the Night Vigils",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-hymn-of-the-monks-for-the-night-vigils.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Hymnus der Mönche während der Nachtwachen",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Hymnus der Mönche während der Nachtwachen"
+]
+],
+"gather": 100
+},
+{
+"id": "wikisource-de.isaac-of-nineveh-on-the-degrees-of-knowledge-and-faith",
+"author": "Isaac of Nineveh",
+"title": "On the Degrees of Knowledge and Faith",
+"language": "de",
+"file": "wikisource-de/isaac-of-nineveh-on-the-degrees-of-knowledge-and-faith.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Über die verschiedenen Stufen der Erkenntniß und des Glaubens",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Über die verschiedenen Stufen der Erkenntniß und des Glaubens"
+]
+],
+"gather": 100
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-advice-to-solitaries",
+"author": "Rabbula of Edessa",
+"title": "Advice to Solitaries",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-advice-to-solitaries.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Canones für Mönche",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Canones für Mönche"
+]
+],
+"gather": 100,
+"of": "syriac.492",
+"numbers": "paragraphs"
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-precepts-and-advice-to-priests-and-sons-of-the-covenant",
+"author": "Rabbula of Edessa",
+"title": "Precepts and Advice to Priests and Sons of the Covenant",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-precepts-and-advice-to-priests-and-sons-of-the-covenant.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Canones für Priester und Kleriker",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Canones für Priester und Kleriker"
+]
+],
+"gather": 100,
+"of": "syriac.493",
+"numbers": "paragraphs"
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-part-of-a-letter-from-rabbula-to-cyril",
+"author": "Rabbula of Edessa",
+"title": "Part of a Letter from Rabbula to Cyril",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-part-of-a-letter-from-rabbula-to-cyril.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Fragment eines Briefes des Rabulas an den hl. Cyrillus",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Fragment eines Briefes des Rabulas an den hl. Cyrillus"
+]
+],
+"gather": 100,
+"of": "syriac.496"
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-from-the-letter-of-rabbula-to-gamalinus",
+"author": "Rabbula of Edessa",
+"title": "From the Letter of Rabbula to Gamalinus",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-from-the-letter-of-rabbula-to-gamalinus.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Brief des Rabulas an den Bischof Gemellinus von Perrha",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Brief des Rabulas an den Bischof Gemellinus von Perrha"
+]
+],
+"gather": 100,
+"of": "syriac.498"
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-homily-of-rabbula-delivered-in-constantinople",
+"author": "Rabbula of Edessa",
+"title": "Homily of Rabbula delivered in Constantinople",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-homily-of-rabbula-delivered-in-constantinople.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Predigt gegen den Nestorianismus, gehalten zu Konstantinopel",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Predigt gegen den Nestorianismus, gehalten zu Konstantinopel"
+]
+],
+"gather": 100,
+"of": "syriac.499"
+},
+{
+"id": "wikisource-de.rabbula-of-edessa-liturgical-hymns",
+"author": "Rabbula of Edessa",
+"title": "Liturgical Hymns",
+"language": "de",
+"file": "wikisource-de/rabbula-of-edessa-liturgical-hymns.xml",
+"source": "Ausgewählte Schriften der syrischen Kirchenväter (Bibliothek der Kirchenväter 38, Kempten: Kösel, 1874)",
+"wikisource": "Liturgische Hymnen (Rabulas)",
+"translators": [
+"Gustav Bickell"
+],
+"pages": [
+[
+"",
+"Liturgische Hymnen (Rabulas)"
+]
+],
+"gather": 1
+}
+]
+}
