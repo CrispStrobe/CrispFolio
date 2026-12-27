@@ -34,6 +34,7 @@ export 'src/morphology.dart';
 export 'src/names.dart';
 export 'src/numbering.dart';
 export 'src/ocr_quality.dart';
+export 'src/own_readings.dart';
 export 'src/pack.dart';
 export 'src/passage_token_anchor.dart';
 export 'src/query.dart';

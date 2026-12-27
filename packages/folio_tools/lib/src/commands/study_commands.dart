@@ -575,6 +575,61 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'witness',
+    'add_witness',
+    'Makes a transcript that is installed as a text of its own a witness of an edition: compares them '
+        'word by word, and writes into the edition where the transcript differs. Several transcripts '
+        'one after the other make a critical apparatus, which export --format=tei writes out. What the '
+        'edition says itself stays as it is. Passages before the first and after the last word of the '
+        'transcript count as lost.',
+    const [
+      _text,
+      Param('sign', 'Sign of the witness, without spaces, such as M or P66', required: true),
+      Param('transcript', 'Id of the text that is the transcript'),
+      Param('name', 'What the witness is; without it, the title of the transcript'),
+      Param('spelling', 'Also differences that are only spelling: yes or no', fallback: 'yes'),
+      Param('remove', 'yes: take out what was added about this witness', fallback: 'no'),
+    ],
+    _witness,
+    (r) => r['removed'] == true
+        ? 'Nothing is added about ${r['sign']} any more in ${r['stored']}'
+        : [
+            '${r['sign']} differs at ${r['readings']} places, ${r['spelling']} of them only in spelling. '
+                'It leaves something out at ${r['left_out']}, and has ${r['gaps']} gaps.',
+            'Try: folio states ${r['stored']} --ref=…, or folio export ${r['stored']} --format=tei',
+          ].join('\n'),
+    stores: true,
+  ),
+  Command(
+    'reading',
+    'set_reading',
+    'Writes into an edition what witnesses have at one place: other words, more words, nothing, or a '
+        'gap. A witness has one reading at a place, so a new one replaces what was added before. What '
+        'the edition says itself stays, but the added reading counts.',
+    const [
+      _text,
+      Param('ref', 'The passage', required: true),
+      Param('witnesses', 'Signs of the witnesses, with spaces between them', required: true),
+      Param('words', 'Words of the edition for which the reading stands'),
+      Param('after', 'Instead: words of the edition after which it stands'),
+      Param('before', 'Instead: words of the edition before which it stands'),
+      Param('nth', 'Which of them, if the passage has these words more than once', type: 'integer'),
+      Param('reading', 'What the witnesses have; empty if they leave the words out'),
+      Param('lost', 'yes: the words are lost or illegible in them', fallback: 'no'),
+      Param('kind', 'Kind of the reading, such as spelling or conjecture'),
+      Param('note', 'Remark, such as the folio'),
+      Param('by', 'Who says so'),
+      Param('remove', 'yes: take the added reading out again', fallback: 'no'),
+    ],
+    _reading,
+    (r) => [
+      '${r['ref']}  ${r['edition']}',
+      ..._versionLines(_list(r, 'versions')),
+      'Stored in ${r['stored']}',
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
     'manuscripts',
     'manuscript_readings',
     'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '

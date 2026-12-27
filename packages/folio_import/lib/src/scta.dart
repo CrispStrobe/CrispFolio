@@ -144,7 +144,7 @@ ImportResult importScta(String source, PackInfo info) {
         }
         // The text the editors chose, or the first reading if they chose none.
         if (name == 'app') {
-          final (shown: _, readings: all, :notes) = states.readings(node);
+          final (shown: _, readings: all, apart: _, :notes) = states.readings(node);
           variants.add((readings: all, notes: notes));
           out.write(_from);
           final readings = node.childElements;

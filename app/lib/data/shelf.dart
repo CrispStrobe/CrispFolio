@@ -1369,7 +1369,7 @@ class Shelf extends ChangeNotifier
           );
         });
       } else {
-        await add(built.bytes);
+        await add(await _withOwnReadings(built.bytes));
       }
       return built.warnings;
     } finally {
@@ -1575,6 +1575,52 @@ class Shelf extends ChangeNotifier
       done.complete();
     }
   }
+
+  /// The new version [bytes] of a text with the readings that the reader added to the one that is here.
+  Future<Uint8List> _withOwnReadings(Uint8List bytes) async {
+    final id = PackInfo.peek(bytes)?.id;
+    if (id == null || !has(id)) return bytes;
+    final Pack old;
+    try {
+      old = await openTransient(id);
+    } catch (_) {
+      // A file that cannot be read is about to be replaced by one that can.
+      return bytes;
+    }
+    final own = keepOwnReadings(old, Pack.open(bytes));
+    if (own == null) return bytes;
+    if (own.lost > 0) {
+      notices.say(
+        tr(
+          '{0} of the readings you added to "{1}" are gone, since their passages are different now.',
+          ['${own.lost}', old.info.shownTitle],
+        ),
+        kind: NoticeKind.warning,
+      );
+    }
+    return own.bytes;
+  }
+
+  /// Stores what [change] makes of [pack], a text whose readings the reader edits.
+  Future<void> changeReadings(Pack pack, Uint8List Function(Pack text) change) async {
+    final id = pack.info.id, cancel = CancellationToken();
+    await _inTurn(id, cancel, () async {
+      if (!has(id)) throw UserError(tr('The text "{0}" is not installed', [id]));
+      await _change(id, cancel, (bytes) async {
+        final now = Pack.open(bytes);
+        // The places of the readings are counted in words.
+        if (!_sameWords(now, pack)) {
+          throw UserError(tr('The text has changed meanwhile. Open it again.'));
+        }
+        return change(now);
+      });
+    });
+  }
+
+  static bool _sameWords(Pack a, Pack b) =>
+      a.tokenCount == b.tokenCount &&
+      a.passageCount == b.passageCount &&
+      [for (var p = 0; p < a.passageCount; p++) a.start(p) == b.start(p)].every((same) => same);
 
   /// How often each text was stored.
   final _versions = <String, int>{};

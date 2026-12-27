@@ -305,6 +305,15 @@ class _WordDetailsState extends State<_WordDetails> {
             ],
             for (final (i, part) in _parts.indexed)
               _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
+            if (canEditReadings(_shelf, _pack))
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: Text(tr('Add a reading of a witness…')),
+                  onPressed: () => editReading(context, _pack, words: (word.$2, word.$3)),
+                ),
+              ),
           ]),
           StudySection('sentence', tr('Translation'), [
             _Sentence(_pack, word.$2, onWord: widget.onWord),

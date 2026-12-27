@@ -184,8 +184,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### States of a text
 
-1. Support editing readings and exporting the changes as TEI.
-2. Reconstruct witness relationships and show the supporting readings.
+1. Reconstruct witness relationships and show the supporting readings.
+2. Import complete collation tables from spreadsheets and CollateX.
 3. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
    witnesses that agree with the base text in OCP files.
 

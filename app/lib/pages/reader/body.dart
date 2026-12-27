@@ -107,6 +107,7 @@ class _ReaderState extends State<_Reader> {
         if (mounted) unawaited(_openCompared(widget.compared));
       });
     }
+    unawaited(_controller?.refreshStates());
     _folios = folioPagesOf(widget.pack);
     _citationsCache.clear();
     _citationsPending.clear();

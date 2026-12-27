@@ -271,6 +271,11 @@ Completed plan items and lanes, newest first.
   it as a text of its own, several in columns, and be collated. Colour shows where it differs, grey where the edition does not say what it has. Below a passage stand
   all its texts, each with those that have it, and the readings from Münster are put together to whole verses in the same way
   ([how](DESIGN.md#states-of-a-text)). Tested against 52 transcripts from Münster: 48 agree as far as the apparatus tells.
+- **Make an apparatus.** *Add a reading of a witness…* below a word writes down what manuscripts have there. On the page that compares two texts, *Take over as a
+  witness…* makes one of a whole transcript, with all its differences. `folio reading` and `folio witness` do the same. What the edition says
+  stays as it is, and a new download of the text keeps what the reader added ([how](DESIGN.md#states-of-a-text)).
+- **The TEI export has the whole apparatus**: witnesses with their hands, stages, readings, gaps, remarks, and which reading arose from which. Read in again, every witness
+  has the same text in every passage. Before, the export had left out all variant readings.
 
 ## 2026-12-26
 

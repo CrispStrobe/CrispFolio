@@ -1218,6 +1218,14 @@ void main() {
       'screen': {'text': 'gnt'},
       'expand': {'text': 'gnt'},
       'collate': {'text': 'gnt', 'witness': 'gnt'},
+      'witness': {'text': 'apparatus', 'transcript': 'apparatus', 'sign': 'C'},
+      'reading': {
+        'text': 'apparatus',
+        'ref': '1',
+        'words': 'b',
+        'reading': 'd',
+        'witnesses': 'D E',
+      },
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'marks': {'words': 'εν αρχη'},
       'syntax': {'text': 'tree', 'ref': '1'},
@@ -1305,6 +1313,67 @@ void main() {
       () => command(library, {'text': 'aen', 'state': 'Z', 'ref': '1'}),
       throwsA(isA<UserError>()),
     );
+  });
+
+  test('transcripts and readings make an apparatus, which goes to TEI', () async {
+    Uint8List text(String id, String words) => importTei(
+      '<TEI><text><body><p n="1">$words</p></body></text></TEI>',
+      info(id, 'la', 'numbers'),
+    ).pack.build();
+    final library = MemoryLibrary([
+      Pack.open(text('aen', 'Arma virumque cano, Troiae qui primus ab oris')),
+      Pack.open(text('codex', 'Arma virumque cano, Troie qui ab oris Italiam')),
+    ]);
+    Future<Json> run(String name, Json a) =>
+        commands.singleWhere((c) => c.name == name)(library, {'text': 'aen', ...a});
+    Future<String> of(String state) async =>
+        (((await run('states', {'state': state, 'ref': '1'}))['passages'] as List).single
+                as Json)['marked']
+            as String;
+
+    final compared = await run('witness', {'transcript': 'codex', 'sign': 'M', 'name': 'Mediceus'});
+    expect(compared, allOf(containsPair('readings', 3), containsPair('spelling', 1)));
+    expect(await of('M'), 'Arma virumque cano, Troie qui ab oris Italiam');
+    await run('reading', {
+      'ref': '1',
+      'words': 'cano',
+      'reading': 'canto',
+      'witnesses': 'P, R',
+      'note': 'fol. 1',
+    });
+    await run('reading', {'ref': '1', 'after': 'cano', 'reading': 'bene', 'witnesses': 'P'});
+    await run('reading', {'ref': '1', 'words': 'arma', 'lost': 'yes', 'witnesses': 'R'});
+    expect(await of('P'), 'Arma virumque canto bene, ⟨?Troiae⟩ qui ⟨?primus⟩ ab oris');
+    expect(await of('R'), '⟨…⟩ virumque canto, ⟨?Troiae⟩ qui ⟨?primus⟩ ab oris');
+    // It was compared as a whole, so it has the words of the edition here.
+    expect(await of('M'), 'Arma virumque cano, Troie qui ab oris Italiam');
+
+    final xml = utf8.decode(exportText(await library.open('aen'), 'tei'));
+    expect(xml, contains('<lem wit="#M">cano</lem><rdg xml:id="'));
+    final again = Pack.open(importTei(xml, info('again', 'la', 'numbers')).pack.build());
+    final states = TextStates.of(again);
+    expect(
+      markedStateText(states.textOf(again, 0, 'M')),
+      'Arma virumque cano, Troie qui ab oris Italiam',
+    );
+    expect(states.states['M']!.name, 'Mediceus');
+    expect([states.states['M']!.collated, states.states['P']!.collated], [true, false]);
+
+    await run('reading', {'ref': '1', 'words': 'cano', 'witnesses': 'P', 'remove': 'yes'});
+    expect(await of('P'), startsWith('Arma virumque ⟨?cano⟩ bene'));
+    await run('witness', {'sign': 'M', 'remove': 'yes'});
+    expect(() => of('M'), throwsA(isA<UserError>()));
+    for (final wrong in [
+      {'words': 'dux', 'reading': 'rex'},
+      {'reading': 'rex'},
+      {'words': 'cano', 'after': 'arma', 'reading': 'rex'},
+      {'words': 'cano'},
+    ]) {
+      expect(
+        () => run('reading', {'ref': '1', 'witnesses': 'P', ...wrong}),
+        throwsA(isA<UserError>()),
+      );
+    }
   });
 
   test('names are listed by their dictionary forms', () async {
