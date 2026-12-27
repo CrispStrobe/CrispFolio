@@ -219,6 +219,25 @@ Smith’s 73 empty records are counted and skipped. The shared verse lists
 for Easton and Smith cannot reliably identify which author cited a passage.
 The reader keeps citations found in the individual definitions.
 
+### Cross-edition concordance
+
+The CLI command `kwic` (MCP `corpus_concordance`) compares
+installed texts without downloading anything. For example:
+
+```sh
+./folio kwic all θεος --language=grc --limit=3
+./folio kwic tagnt G3056 --mode=strong --section=JHN
+```
+
+Choose `all` or comma-separated IDs. The default folds spelling as in word
+study. Use `--mode=exact` for literal spelling, `--mode=lemma` for an indexed
+lemma, or `--mode=strong` with an H or G number. Add `--morph` for an exact tag.
+The rate per 10,000 uses tokens with the requested layers in the selected
+section, before filtering by tag. Missing layers are listed as skipped.
+Each edition counts independently, even for parallel passages. Examples
+stay within the passage and exclude apparatus alternatives. Offset and
+limit apply per edition and leave counts intact. Use `--limit=0` for counts alone.
+
 ### Historical editions and textual criticism
 
 In Reading aids, choose **Commentaries and apparatus**. For a comparison at
