@@ -246,6 +246,7 @@ class Shelf extends ChangeNotifier
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
+  final parallelHistory = ParallelHistory();
 
   /// How each text is shown, where the reader has chosen.
   Map<String, ReadingView> views = {};
@@ -658,6 +659,7 @@ class Shelf extends ChangeNotifier
       };
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
+      parallelHistory.restore(s['parallelHistory']);
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
@@ -1139,6 +1141,7 @@ class Shelf extends ChangeNotifier
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
+      'parallelHistory': parallelHistory.toJson(),
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
@@ -1826,6 +1829,7 @@ class Shelf extends ChangeNotifier
     studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
+    parallelHistory.removeEdition(id);
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
