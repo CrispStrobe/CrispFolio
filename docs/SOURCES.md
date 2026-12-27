@@ -88,6 +88,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
+| `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -173,7 +174,6 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 | Source | Licence | State |
 |---|---|---|
-| English Church Fathers (*Ante-Nicene*, *Nicene and Post-Nicene Fathers*, 37 volumes) | Public domain. tertullian.org says "Copy freely"; CCEL wants to be asked before its files are published again | The greatest gap: hardly any Father has a translation here. tertullian.org shows programs a page to wait on for many volumes, so its owner should be asked, or Wikisource be used |
 | Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So ask the editor, Gregor Emmenegger, for the files of the whole. The date of death of each translator has to be checked, as for the three that are here |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
@@ -225,6 +225,23 @@ for each work out of them; `tool/fathers_works.json` says which divisions of whi
 - `p1`, `p2` are paragraphs of long chapters without sections. The program counts them, and nobody cites them.
 - **277 works have a Greek, Latin or Syriac original in the catalogue** and stand beside it. The others have none there, or are collections of
   fragments of many authors.
+
+### Early Christian and Jewish Writings in English
+
+[SermonIndex](https://sermonindex.net) publishes 117 volumes of early Christian writings as EPUB, with a note on where each text comes from and under which terms.
+Of what Schaff's volumes do not have, `tool/early_tei.py` makes a TEI file for each of 127 works; `tool/early_works.json` says from which volume and how its
+passages are numbered.
+
+- **Terms.** Books printed from 1711 to 1928, public domain in the United States by date, and Easton's *Apostolic Tradition* of 1934, which Project Gutenberg
+  has as public domain there. Eleven translations are from after 2000, by Roger Pearse, Andrew Eastbourne, Mark DelCogliano and one without a name. The volumes say of
+  each that it was given to the public domain.
+- **How exact.** Three in five were read from the printed pages by a program, and nobody has compared them with the pages again. So a letter or the number of a verse
+  can be wrong or missing, and the notes of the collection tell the reader so. The others come from Roger Pearse's collection (46), Project Gutenberg (4) and the Christian Classics Ethereal Library (1).
+- **Places** are the chapters and verses of the print, where the program found them in an unbroken order; otherwise `p1`, `p2` count the paragraphs. A
+  passage of more than 600 words is divided at its paragraphs: 38, 38b, 38c.
+- **Left out**: introductions and notes of the editors; books where text and notes could not be told apart, as in James's fragments of gospels and
+  acts, Morris's rhythms of Ephrem and the *Cave of Treasures*; and what is in the catalogue already.
+- **23 works have an original or another translation in the catalogue** and stand beside it, among them Enoch, the *Odes of Solomon* in Syriac, Gildas, Bede and Patrick.
 
 ### Vetera Novis mirror
 
