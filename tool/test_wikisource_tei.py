@@ -1,8 +1,10 @@
+import types
 import unittest
 import xml.etree.ElementTree as ET
 
 import wikisource_tei
 from wikisource_french import french
+import wikisource_german
 
 N = '{http://www.tei-c.org/ns/1.0}'
 
@@ -136,6 +138,70 @@ class French(unittest.TestCase):
 
     def test_the_book_says_when_it_ends(self):
         self.assertEqual(passages(f'{LONG}\n\n<div class="center">___________</div>\n\n{{{{centré|FIN D’ANTIGONE.}}}}'), {'p1': LONG})
+
+
+class German(unittest.TestCase):
+    def setUp(self):
+        wikisource_tei.LOCAL = wikisource_german.german
+        self.addCleanup(setattr, wikisource_tei, 'LOCAL', None)
+
+    def text(self, main, **scans):
+        wiki = types.SimpleNamespace(main={'M': main}, scans={f'Seite:{k}.jpg': v for k, v in scans.items()}, missing=[])
+        return wikisource_german.text(wiki, 'M'), wiki.missing
+
+    def test_pages_of_the_print_go_on_unless_a_number_follows(self):
+        pages = '{{SeitePR|1|a.jpg}}\n{{SeitePR|2|b.jpg|2}}\n{{PoemPR|3|c.jpg}}\n{{SeitePR|4|d.jpg}}'
+        head = '<noinclude><pagequality level="4" />Kopf</noinclude>'
+        text, missing = self.text(
+            pages,
+            a=head + '1. Der Weg ist<noinclude>Fuß</noinclude>',
+            b=head + '<section begin=1 />Anderes<section end=1 /><section begin=2 />lang.',
+            c='2. Und schmal.',
+        )
+        self.assertEqual(text.strip(), '1. Der Weg ist lang.\n\n2. Und schmal.')
+        self.assertEqual(missing, ['d.jpg'])
+
+    def test_verses_go_on_over_the_page_without_their_page_numbers(self):
+        text, _ = self.text(
+            '{{PoemPR|1|a.jpg}}{{PoemPR|2|b.jpg}}',
+            a='<section begin=text /><poem>{{Zeile|1}}Auf halbem Weg</poem><section end=text />',
+            b='''<poem>{{Zeile|2}}<span style="color:#1E90FF;"> [''' + "'''9'''" + '''] </span>Fand ich mich</poem>''',
+        )
+        self.assertEqual(passages(text, numbers='marks'), {'1': 'Auf halbem Weg', '2': 'Fand ich mich'})
+
+    def test_a_line_in_the_middle_is_a_heading_even_within_a_poem(self):
+        verse = '{{Zeile|%d}}Zur Fahrt durch bessre Fluren aufgezogen'
+        song = '<div align="center"><div style="font-size:110%%">\'\'\'%s Gesang.\'\'\'</div><div>Eingang.</div></div>\n'
+        text, _ = self.text('<poem>' + song % 'Erster' + verse % 1 + '\n' + song % 'Einundzwanzigster' + verse % 1 + '</poem>')
+        self.assertEqual(list(passages(text, numbers='marks', level=r'(\w+) Gesang\.')), ['1.1', '2.1'])
+        self.assertEqual([wikisource_german.ORDINALS[w] for w in ('erster', 'eilfter', 'einundzwanzigster', 'dreiunddreißigster')], [1, 11, 21, 33])
+
+    def test_what_the_volunteers_say_is_left_out(self):
+        text, _ = self.text(
+            'Es gelten die [[Editionsrichtlinien]].\n\n{{SeitePR|1|a.jpg}}\n[[Kategorie:Drama]]\n== Anmerkungen ==\nX', a='O ich Arme!'
+        )
+        self.assertEqual(text.strip(), 'O ich Arme!')
+
+    def test_a_number_begins_a_paragraph_and_never_a_sentence(self):
+        self.assertEqual(list(passages(f'1. Siehe Herodot I, 1. 2. Buch. {LONG}\n\n2. „So sprach er.“', numbers='beginning')), ['1', '2'])
+        self.assertEqual(list(passages(f'Kein Mönch gehe allein. {LONG}\n\nKein Mönch trinke Wein. {LONG}', numbers='paragraphs')), ['1', '2'])
+
+    def test_chapters_begin_with_given_words(self):
+        wiki = types.SimpleNamespace(text=lambda title: 'Alle Menschen lieben. Ferner lieben sie.\n\nUnd ferner lieben sie wieder.')
+        work = {
+            'id': 'x',
+            'author': 'Dante',
+            'title': 'Monarchia',
+            'language': 'de',
+            'source': '',
+            'wikisource': '',
+            'numbers': 'marks',
+            'pages': [['1', 'M']],
+            'begins': {'1': ['Alle', 'Ferner', 'Und ferner']},
+        }
+        tei, count = wikisource_tei.convert(work, wiki)
+        self.assertEqual(count, 3)
+        self.assertIn('n="3">\n<p>Und ferner', tei)
 
 
 if __name__ == '__main__':

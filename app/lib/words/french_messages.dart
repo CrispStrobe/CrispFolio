@@ -337,6 +337,9 @@ const frenchMessages = {
   'Ancient and Medieval Works in French (Wikisource)':
       'Œuvres antiques et médiévales en français (Wikisource)',
   'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres',
+  'Ancient and Medieval Works in German (Wikisource)':
+      'Œuvres antiques et médiévales en allemand (Wikisource)',
+  'Older translations: all of Lucian, Dante’s Divine Comedy and Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Schiller’s Virgil and Euripides': 'Traductions allemandes anciennes : tout Lucien, la Divine Comédie et les œuvres latines de Dante, les deux Edda, Éginhard, Aphraate, Isaac de Ninive, Virgile et Euripide par Schiller',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',

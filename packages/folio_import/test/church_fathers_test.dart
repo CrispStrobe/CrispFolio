@@ -73,6 +73,7 @@ void main() {
     ('early-writings', 'early_works.json', 'early.'),
     ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
     ('wikisource-french', 'wikisource_french_works.json', 'wikisource-fr.'),
+    ('wikisource-german', 'wikisource_german_works.json', 'wikisource-de.'),
     ('german-fathers', 'german_fathers_works.json', 'bkv.'),
     ('german-fathers-scans', 'german_scans_works.json', 'bkv-scan.'),
   ]) {
