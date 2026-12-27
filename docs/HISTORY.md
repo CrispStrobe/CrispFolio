@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
+  10, 19, 131 and 143 with corrected opening lines.
+
 - **Arabic word review.** [Coverage filters](ARABIC-COVERAGE.md) include
   letters, word endings, OCR and licence tier. Translation and alignment
   have separate thresholds and a command to find the next passage for review.

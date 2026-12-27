@@ -56,7 +56,7 @@ The result is one `<volume>.rows.jsonl.gz` for each volume, about 3.5 MB: per pa
    words broken at the end of a line their accent again on a vowel of its own (`λέ-` `έγομεν`); and lines that two strips hold. So nothing
    has to be read again for this.
    Where a book begins below a page of contents, its first lines are found by the place of the columns on the pages around.
-   Volumes 10, 19, 131 and 143 are checked: 145,210, 153,289, 161,809 and 149,023 words, 94, 87, 84 and 84 % of the long ones known. So are 40 and 142: 162,116 and 322,676 words, 92 and 91 %.
+   Volumes 10, 19, 131 and 143 are checked: 145,658, 153,792, 162,033 and 149,122 words, 94, 87, 84 and 84 % of the long ones known. So are 40 and 142: 162,116 and 324,312 words, 92 and 91 %.
 5. Ask the owner, then upload the packs to `cstr/crispfolio-sources`, where they stay for good, and only then land steps 2 and 3: the app
    offers what the catalogue lists. Name the model and its licence (CC BY 4.0) in the notes of the collection and in SOURCES.md.
 
