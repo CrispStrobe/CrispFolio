@@ -292,6 +292,9 @@ const frenchMessages = {
   'Papyri and ostraca': 'Papyrus et ostraca',
   'The documents and literary papyri of papyri.info, by volume, with place and date':
       'Papyrus documentaires et littéraires de papyri.info, par volume, avec lieu et date',
+  'Persian Digital Library': 'Bibliothèque numérique persane',
+  'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
+      'Poésie et prose persanes, de Roudaki et Ferdowsi à Hafez, Djami et Iqbal',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',

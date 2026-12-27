@@ -20,6 +20,12 @@ Completed plan items and lanes, newest first.
 - Desktop and CLI users can scan vocalized Arabic verse with Crisp Arud.
   [Blind review sheets](nlp-review-panels.md) support independent POS checks.
 
+- **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
+  authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
+  *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
+  in prose, sections in the order 1, 10, 11, 2. Here they have titles, their own order and places as readers cite them, such as
+  `ghazal.22.3`. The authors are found under their Persian names and the usual English ones.
+
 - Arabic–Latin parallel previews offer optional lexical cues at a selected
   occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)
   found the target in the first two results for all 17 Arabic queries.
