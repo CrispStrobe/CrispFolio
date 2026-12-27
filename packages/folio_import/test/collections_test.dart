@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 25)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 29)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -49,6 +49,11 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (path.startsWith('authors/al-tusi/works/')) {
+          expect(fields, hasLength(3));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(entry.info().licence.corpusTier, CorpusTier.a);
+        }
         if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
           expect(fields, hasLength(3));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
