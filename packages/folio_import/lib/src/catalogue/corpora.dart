@@ -1,5 +1,44 @@
 part of '../catalogue.dart';
 
+const _iahltKnessetRepo = 'IAHLT/UD_Hebrew-IAHLTKnesset';
+const _iahltKnessetRevision = '604cb05eacc95e2fc83a5b7b888815f22953b829';
+
+final CatalogueEntry _iahltKnesset = CatalogueEntry(
+  3.3,
+  () => PackInfo(
+    id: 'iahlt-knesset',
+    title: 'IAHLT Knesset Hebrew treebank',
+    edition: 'Knesset protocols with syntax and named entities',
+    language: 'he',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'The Israeli Association of Human Language Technologies (IAHLT), Emmanuelle Ko, '
+        'Israel Landau, Nick Howell, Noam Ordan, Omer Strass, Shira Wigderson and '
+        'Yifat Ben Moshe, CC BY 4.0',
+    source: 'https://github.com/$_iahltKnessetRepo/tree/$_iahltKnessetRevision',
+    notes: const [
+      'Converted from the upstream CoNLL-U and BIOSE files to CrispFolio tokens.',
+      'References start with the upstream train, dev or test split and keep the sentence ID.',
+      'Use the upstream files for training. In the pack, a written word whose parts spell it '
+          'differently is kept whole, and entity labels are left out where a span could change.',
+      'Licence: https://creativecommons.org/licenses/by/4.0/',
+    ],
+  ),
+  (info, fetch) async {
+    const splits = ['train', 'dev', 'test'];
+    final [conllu, biose] = await Future.wait([
+      for (final extension in ['conllu', 'biose'])
+        fetch.all([
+          for (final split in splits)
+            raw(
+              '$_iahltKnessetRepo/$_iahltKnessetRevision/he_iahltknesset-ne-ud-$split.$extension',
+            ),
+        ]),
+    ]);
+    return importConllu(info, conllu, names: splits, preserveSentIds: true, biose: biose);
+  },
+);
+
 final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
   40,
   () => PackInfo(
@@ -118,6 +157,39 @@ final CatalogueEntry _edh = CatalogueEntry(
   },
   alsoMade: true,
 );
+
+/// Restricted editions stay outside corpus downloads. A reader can open a
+/// matching local file with the publisher's credits and numbering intact.
+final _localQuranFiles = {
+  'quran': (
+    _quran('text/simple'),
+    '077f4c7deca5ddc07d93981a97ace763c2548025a1cab1284ddd6055d9e886cf',
+  ),
+  'bubenheim': (
+    _quran('translations/de-bubenheim'),
+    'd7c09e9aa42fe1d8b579c419972add2c0a368995f6ab3120d1eceaf86a4c6368',
+  ),
+};
+
+Uri? localQuranSource(String id) => _localQuranFiles[id]?.$1;
+
+ImportResult importLocalQuran(String id, List<int> bytes) {
+  final info = catalogue.singleWhere((e) => e.info().id == id).info();
+  final file = _localQuranFiles[id];
+  if (file == null || sha256.convert(bytes).toString() != file.$2) {
+    throw FormatException('The text differs from the verified copy of ${info.title}');
+  }
+  final json = utf8.decode(bytes);
+  final notice = (jsonDecode(json) as List).first['notice'] as String?;
+  return importQuran(
+    json,
+    PackInfo.fromJson({
+      ...info.toJson(),
+      'revision': file.$2,
+      'notes': [...info.notes, ?notice],
+    }),
+  );
+}
 
 final CatalogueEntry _quranEntry = CatalogueEntry(
   2,

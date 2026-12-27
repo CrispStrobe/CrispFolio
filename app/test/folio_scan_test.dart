@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import 'package:material_ui/material_ui.dart';
+
 import 'support.dart';
 
 ImportResult _manuscript() {
@@ -116,6 +118,19 @@ void main() {
       find.descendant(of: find.byType(FolioScanView), matching: find.text('12r.1')),
       findsOneWidget,
     );
+
+    await tester.tap(find.byTooltip('Full screen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Zoom in'));
+    await tester.pumpAndSettle();
+    final controller = tester
+        .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+        .transformationController!;
+    expect(controller.value.getMaxScaleOnAxis(), 1.5);
+    await tester.tap(find.byTooltip('Fit page'));
+    expect(controller.value.getMaxScaleOnAxis(), 1);
+    await tester.tap(find.byTooltip('Exit full screen'));
+    await tester.pumpAndSettle();
 
     // Step to next folio.
     await tester.tap(find.byTooltip('Next folio'));

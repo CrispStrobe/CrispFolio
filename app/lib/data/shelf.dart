@@ -194,6 +194,53 @@ class Shelf extends ChangeNotifier
 
   /// Last place read, by text.
   Map<String, String> places = {};
+  List<String> recentTexts = [];
+
+  Set<String> preferredSources = {};
+  Map<String, String> studyTasks = {};
+
+  final studyLayouts = <String, Map<String, String>>{};
+  final _nlpSelections = <String, String>{};
+
+  CrispNlpModel? passageModel(String language) {
+    final fallback = crispNlpFor(language);
+    final choice = _nlpSelections[fallback?.language];
+    if (choice == null) return fallback;
+    return crispNlpOptions(language).where((m) => m.id == choice).firstOrNull ?? fallback;
+  }
+
+  Future<void> selectPassageModel(CrispNlpModel model) async {
+    if (!crispNlpOptions(model.language).contains(model)) return;
+    _nlpSelections[model.language] = model.id;
+    await saveSettings();
+  }
+
+  Future<void> rememberStudyTask(String id, String task) async {
+    if (!has(id) || studyTasks[id] == task) return;
+    if (task == 'all') {
+      studyTasks.remove(id);
+    } else {
+      studyTasks[id] = task;
+    }
+    await saveSettings(quiet: true);
+  }
+
+  Future<void> togglePreferred(String id) async {
+    if (!has(id)) return;
+    if (!preferredSources.remove(id)) preferredSources.add(id);
+    await saveSettings();
+  }
+
+  void recordReading(String id) {
+    if (recentTexts.firstOrNull == id ||
+        !items.any(
+          (i) => i.info.id == id && const {'plain', 'bible'}.contains(i.info.references),
+        )) {
+      return;
+    }
+    recentTexts = [id, ...recentTexts.where((other) => other != id && has(other)).take(4)];
+    unawaited(saveSettings());
+  }
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
@@ -366,7 +413,8 @@ class Shelf extends ChangeNotifier
   final adding = <(String, AidKind), double?>{};
 
   /// What stands below each word there, besides the translation.
-  bool showTransliteration = true, showGlosses = true;
+  bool showTransliteration = true;
+  final glossEditions = <String>{};
 
   /// Whether words are shown with the points or accents that were added.
   bool showPoints = true;
@@ -574,6 +622,36 @@ class Shelf extends ChangeNotifier
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
+      Set<String> installed(String key) =>
+          (s[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
+      final readable = {
+        for (final p in packs)
+          if (const {'plain', 'bible'}.contains(p.references)) p.id,
+      };
+      recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
+      preferredSources = installed('preferredSources');
+      studyLayouts.clear();
+      if (s['studyLayouts'] case final Json layouts) {
+        for (final entry in layouts.entries) {
+          if (entry.value case final Json rows) {
+            studyLayouts[entry.key] = {
+              for (final row in rows.entries)
+                if (const {'open', 'closed', 'hidden'}.contains(row.value))
+                  row.key: row.value as String,
+            };
+          }
+        }
+      }
+      _nlpSelections.clear();
+      if (s['nlpSelections'] case final Json choices) {
+        for (final m in allModels.whereType<CrispNlpModel>()) {
+          if (choices[m.language] == m.id) _nlpSelections[m.language] = m.id;
+        }
+      }
+      studyTasks = {
+        for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
+          if (has(e.key) && e.value is String) e.key: e.value as String,
+      };
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
       final byName = ReadingView.values.asNameMap();
@@ -588,7 +666,9 @@ class Shelf extends ChangeNotifier
       bySentence = s['bySentence'] as bool? ?? true;
       linkAlone = s['linkAlone'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
-      showGlosses = s['glosses'] as bool? ?? true;
+      glossEditions
+        ..clear()
+        ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
       arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
@@ -673,10 +753,17 @@ class Shelf extends ChangeNotifier
     'items': [for (final i in items) i.toJson()],
   });
 
+  bool _modelsKnown = false;
+
+  Future<void> ensureModelsLoaded() async {
+    if (!_modelsKnown) await loadModels();
+  }
+
   /// Finds out which models there are. Opening the folder can wait until
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    _modelsKnown = true;
     await _loadPrepared();
     library.notify();
     notifyListeners();
@@ -692,6 +779,9 @@ class Shelf extends ChangeNotifier
   }
 
   bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
+
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      _models.predictPassage(model, text, cancel);
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
@@ -1037,12 +1127,17 @@ class Shelf extends ChangeNotifier
       'theme': theme.name,
       'textSize': textSize,
       'places': places,
+      'recentTexts': recentTexts,
+      'preferredSources': preferredSources.toList(),
+      'studyTasks': studyTasks,
+      'studyLayouts': studyLayouts,
+      'nlpSelections': _nlpSelections,
       'beside': beside,
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
-      'glosses': showGlosses,
+      'glossEditions': glossEditions.toList(),
       'points': showPoints,
       'caseEndings': showCaseEndings,
       'arabicLetters': arabicLetters.name,
@@ -1207,7 +1302,13 @@ class Shelf extends ChangeNotifier
   /// the id of the linked text: a new one if the two were divided differently.
   /// An installed [model] does it better but more slowly. If the texts are divided
   /// differently, an installed model for meaning helps to match the sentences.
-  Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
+  Future<String> linkWords(
+    String source,
+    String translation, {
+    WordLinkModel? model,
+    MeaningSearchModel? semantic,
+    bool autoSemantic = true,
+  }) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
     final token = _linkCancels[key] = CancellationToken();
@@ -1219,7 +1320,11 @@ class Shelf extends ChangeNotifier
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation];
-      final reader = alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast);
+      final reader =
+          semantic ??
+          (autoSemantic
+              ? alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast)
+              : null);
       var job = (
         directions: null as SentenceDirections?,
         source: await _bytes(source),
@@ -1689,9 +1794,13 @@ class Shelf extends ChangeNotifier
         if (i.info.id != id) i,
     ];
     _forget(id);
+    recentTexts.remove(id);
+    preferredSources.remove(id);
+    studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
+    await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
     await _dropPrepared(id);
     library.notify();

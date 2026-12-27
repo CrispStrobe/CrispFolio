@@ -72,7 +72,13 @@ void main() {
     expect(work('latin-library.sen-sen-hercules').title, 'Hercules Oetaeus');
     // By Ambrosiaster, though they stand among the works of Ambrose.
     for (final id in textAuthors.keys) {
-      expect(work(id).author, textAuthors[id], reason: id);
+      // A volume stands under each work in it, all by the same author.
+      final authors = {
+        for (final a in corpus.authors)
+          for (final w in a.works)
+            if (w.variants.any((t) => t.id == id)) w.author,
+      };
+      expect(authors, {textAuthors[id]}, reason: id);
     }
     expect(work('stoa0022.stoa055a.opp-lat1'), same(work('migne-fathers.ambrosiaster-ad-romanos')));
     expect(work('tmp1272.tmp1272.opp-lat1').variants, hasLength(2));
@@ -145,6 +151,39 @@ void main() {
     );
   });
 
+  test('the volumes of the MGH stand with the other editions of what is in them', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String author, String title) => corpus.authors
+        .singleWhere((a) => a.author == author)
+        .works
+        .singleWhere((w) => w.title == title);
+    List<String> ids(String author, String title) => [
+      for (final t in work(author, title).variants) t.id,
+    ];
+    expect(
+      ids('Einhard', 'Vita Caroli Magni'),
+      containsAll(['openmgh.bsb00000728', 'latin-library.ein']),
+    );
+    expect(
+      ids('Victor of Vita', 'Historia persecutionis Africanae provinciae'),
+      containsAll(['openmgh.bsb00000788', 'stoa0292d.stoa001.opp-lat1']),
+    );
+    // The *Scriptores rerum Langobardicarum* have it, from page 47.
+    final langobards = work('Paul the Deacon', 'Historia Langobardorum');
+    expect(langobards.placeIn('openmgh.bsb00000858'), '47.2');
+    expect(langobards.holdsMore('openmgh.bsb00000858'), isTrue);
+    // Two lives of one emperor, by two authors.
+    expect(ids('Thegan', 'Vita Hludowici Imperatoris'), contains('openmgh.bsb00000712'));
+    expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
+    expect(
+      corpus.authors.map((a) => a.author).toSet().intersection({
+        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Theganus', 'Victor Vitensis',
+      }),
+      isEmpty,
+    );
+  });
+
   test('the places of works in volumes lead to these works', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     final works = [for (final a in corpus.authors) ...a.works];
@@ -197,11 +236,12 @@ void main() {
         );
       });
     });
-    final cratinus = authors['Cratinus']!.works.single;
-    expect(cratinus.title, 'Fragmenta');
+    final cratinus = authors['Cratinus']!.works.singleWhere((w) => w.title == 'Fragmenta');
+    expect(authors['Cratinus']!.works.map((w) => w.title), ['Apud Athenaeum', 'Fragmenta']);
     expect(cratinus.variants.map((t) => t.id), ['ogl.comicorumatticorum-1', 'ogl.meineke-fcg2']);
     // As historian, poet and philosopher.
-    expect(authors['Ion Chius']!.works.single.variants, hasLength(5));
+    final ion = authors['Ion Chius']!.works.singleWhere((w) => w.title == 'Fragmenta');
+    expect(ion.variants, hasLength(5));
   });
 
   test('a Father stands with his extracts, and a poet with his epigrams', () async {
@@ -211,10 +251,23 @@ void main() {
       places.forEach((name, place) {
         final works = authors[knownAuthor(name)]?.works.where((w) => w.placeIn(id) == place);
         expect(works, hasLength(1), reason: '$name in $id');
-        final title = id.startsWith('tlg7000.') ? 'Epigram' : 'Fragmenta in catenis';
+        final title = switch (id.split('.').first) {
+          'tlg7000' => 'Epigram',
+          'tlg0008' => 'Apud Athenaeum',
+          _ => 'Fragmenta in catenis',
+        };
         expect(works!.single.title, startsWith(title), reason: name);
       });
     });
+    // His poem is known from Athenaeus alone.
+    expect(authors['Archestratus']!.works.single.variants.map((t) => t.id), [
+      'tlg0008.tlg001.perseus-grc3',
+      'tlg0008.tlg001.perseus-grc4',
+    ]);
+    expect(
+      authors['Athenaeus of Naucratis']!.works.map((w) => w.title),
+      contains('Deipnosophistae'),
+    );
     // He has no other text here. The catenae stay with the rest of their own, too.
     expect(authors['Severian of Gabala']!.works.single.variants, hasLength(greaterThan(15)));
     expect(authors['Catenae (Novum Testamentum)']!.works, hasLength(greaterThan(25)));
@@ -223,7 +276,10 @@ void main() {
       for (var n = 6; n <= 10; n++) 'tlg7000.tlg001.perseus-grc$n',
     ]);
     // With the epigrams that are here on their own.
-    final theodoridas = authors['Theodoridas']!.works.single.variants.map((t) => t.id);
+    final theodoridas = authors['Theodoridas']!.works
+        .singleWhere((w) => w.title.startsWith('Epigram'))
+        .variants
+        .map((t) => t.id);
     expect(theodoridas, contains('glaux.1715-001'));
     expect(theodoridas.length, greaterThan(1));
     // Two poets have this name, and a historian.

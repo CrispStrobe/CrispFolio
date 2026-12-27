@@ -723,11 +723,17 @@ def public_domain():
 
 def scta():
     data = json.loads(read(HERE + '/tool/scta_works.json'))
+    pins = {r[0]:r for r in medieval_witnesses('scta')}
     for work in data['works']:
         if work.get('excluded_reason'):
             continue
-        yield row('scta.' + work['id'], work.get('language', 'la'), work['kilobytes'] * 1000,
-                  work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+        key = 'scta.' + work['id'].lower()
+        if key in pins:
+            yield pins.pop(key)
+        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio'}:
+            yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
+                      work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+    yield from pins.values()
 
 
 def patrologia_latina_migne():
@@ -870,6 +876,17 @@ def vetera_novis(collection):
                   *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
+# What the text of these editions is in that the mirror has as `mul`, because their editor, some lines or
+# the margin have another language. Counted by common words: of the charters, 14 to 18 of 100 words are such
+# Latin ones and less than 1 German. Of those, only Alexander of Roes (bsb00000646) is in two languages.
+# Without a language there are no dictionaries and no forms of words.
+MAIN_LANGUAGE = {
+    **{f'bsb{n:08d}': 'la' for n in (356, 359, 361, 435, 457, 458, 459, 461, 463, 464, 617, 628, 634,
+                                     695, 723, 2026, 2027, 66349)},
+    'W0005': 'es', 'W0029': 'la', 'W0053': 'es', 'W0112': 'es',
+}
+
+
 def medieval_etexts(provider):
     data = json.loads(read(HERE + '/tool/medieval_etexts.json'))
     for w in data['editions']:
@@ -882,7 +899,10 @@ def medieval_etexts(provider):
             suffix = ('-v' + v['variant'].rsplit('-v', 1)[1]) if volume else ''
             title = w['title'] + (f' (vol. {volume})' if volume else '')
             label = w['edition'] + ((' · ' + w['year']) if w['year'] else '')
-            yield row(provider + '.' + w['id'].lower() + suffix, v['language'], v['bytes'],
+            language = v['language']
+            if language == 'mul':
+                language = MAIN_LANGUAGE.get(w['id'], language)
+            yield row(provider + '.' + w['id'].lower() + suffix, language, v['bytes'],
                       w['author'], title, label, v['path'], w['licence'], w['credit'],
                       group=w['title'] if volume else '', description=w['quality'],
                       source_url=w['source_url'])
@@ -905,13 +925,14 @@ def medieval_witnesses(collection):
             if w['id'].split('.')[0] != collection:
                 continue
             ocr = collection == 'medieval-ocr'
-            expected = 'LicenseRef-Public-Domain' if ocr else 'CC0-1.0'
-            if (w['licence'] != expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
+            expected = ({'LicenseRef-Public-Domain'} if ocr else
+                        {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
+            if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
             place = '|'.join((w['path'], revision, w['sha256']))
             yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
-                      place, expected, w['credit'], description=w['notes'], source_url=w['url'])
+                      place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
 def medieval_priority(collection):
@@ -1229,6 +1250,7 @@ COLLECTIONS = {
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
     'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
+    'migne-popes': lambda: migne('migne_popes', 'migne-popes.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,

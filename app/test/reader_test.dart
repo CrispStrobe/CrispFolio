@@ -28,8 +28,7 @@ void main() {
       expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
       expect(find.textContaining('origin, first cause'), findsOneWidget);
 
-      await tester.tap(find.text('Find all forms in this text'));
-      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Find all forms in this text'));
       expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
     });
   }
@@ -435,8 +434,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await show(tester, await shelfWith([greek(), lexicon()]), phone);
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    await tester.tap(find.text('Title of gnt'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Title of gnt'));
     tester
         .getSemantics(find.bySemanticsLabel('Details of John 1:1').first)
         .owner!
@@ -468,8 +466,7 @@ void main() {
         expect(find.text('υιου θεου'), findsOneWidget);
         expect(find.text('left out'), findsOneWidget);
         expect(find.textContaining('1020'), findsNothing);
-        await tester.tap(find.text('8 more'));
-        await tester.pumpAndSettle();
+        await tapVisible(tester, find.text('8 more'));
         expect(find.textContaining('1020'), findsOneWidget);
 
         // Selecting witness 01 fetches its single-manuscript transcription beside the text.

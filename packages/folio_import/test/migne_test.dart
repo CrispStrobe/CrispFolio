@@ -470,6 +470,49 @@ void main() {
     ]);
   });
 
+  test('letters are found by their numbers up to several hundred', () {
+    // Pages of the wiki may be missing between them.
+    const numbers = {
+      ...{'LX': 60, 'CXX': 120, 'CLXXX': 180, 'CCXL': 240, 'CCC': 300, 'CCCLX': 360},
+      ...{'CDXX': 420, 'CDLXXX': 480, 'D': 500, 'DI': 501, 'DLXXV': 575},
+    };
+    final text = [for (final n in numbers.keys) '$n. Ad Hugonem.\n\nUnum.'].join('\n\n');
+    final all = read([page(text)], '^%,¶').keys;
+    expect(all, containsAll(['60.1', '420.2', '500.1', '501.2', '575.2']));
+  });
+
+  test('a letter whose number has lost its point, between two that have theirs', () {
+    const text =
+        'I. Ad Hugonem.\n\nUnum.\n\nII Privilegium pro Cluniaco.\n\nDuo.\n\n'
+        'III. Ad Paulum.\n\nTria.\n\nCI Ad nihil.';
+    expect(read([page(text)], '^%,¶').keys, ['1.1', '1.2', '2.1', '2.2', '3.1', '3.2', '3.3']);
+  });
+
+  test('a letter may begin in the line of the last, after the source of that one', () {
+    const text =
+        'I. Ad Hugonem.\n\nUnum.\n\nII. Bullam tribuit. (Anno 1089.)[MABILLON, III, 51.] '
+        'III. Ad Gaufridum.\n\nTria.\n\nIV. Ad Annam.\n\nQuattuor.';
+    expect(read([page(text)], '^%,¶').keys, ['1.1', '1.2', '2.1', '3.1', '3.2', '4.1', '4.2']);
+  });
+
+  test('the year may stand before the number of a letter', () {
+    const text =
+        '(Anno 863.) I. AD CAROLUM.\n\nUnum.\n\n(Anno 863.)II. AD HILDUINUM.\n\nDuo.\n\n'
+        '( Anno 864.) III. AD LOTHARIUM.\n\nTria.';
+    expect(read([page(text)], '^%,¶').keys.where((k) => k.endsWith('.2')).toList(), [
+      '1.2',
+      '2.2',
+      '3.2',
+    ]);
+  });
+
+  test('the list of contents of the wiki is not part of the text', () {
+    const text =
+        '- I. Ad Hugonem. (Anno 1099...\n\n- II. Ad Petrum...\n\n- V. Ad Annam...\n\n'
+        'I. Ad Hugonem.\n\nUnum.\n\nII. Ad Petrum.\n\nDuo.';
+    expect(read([page(text)], '%,¶').keys, ['1.1', '1.2', '2.1', '2.2']);
+  });
+
   test('headings of the wiki with only a number are smaller parts', () {
     const text =
         "===EPISTOLA AD ROMANOS.===\n\n====1.====\nUnum.\n\n====<span id='2_Rom'></span>2.====\nDuo.\n\n"

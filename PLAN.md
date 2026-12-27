@@ -1,13 +1,6 @@
 # Historical texts and scholarly reading
 
-The first milestone is a reader who can move from Maimonides’ *Guide* to its five Hebrew commentaries, identify each edition, and check the evidence behind a proposed parallel. Build on the existing [historical corpus](docs/historical-arabic-hebrew-sources.md), [Arabic](docs/hq-arabic-etexts.md) and [Hebrew](docs/hq-hebrew-etexts.md) editions and the reader’s existing OCR and parallel-passage tools.
-
-## Implementation checkpoint
-
-- [OpenITI readings](docs/OPENITI_READINGS.md) already cover the *Fihrist*, *Bidāya*, *Muḫtaṣar*, *ʿUmda*, *Minhāǧ*, three works by Mullā Ṣadrā and three by al-Nābulusī in Tier B. Continue with distinct editions and missing traditions. The first extension adds nine law and philosophy downloads, including two Ǧaʿfarī texts.
-- [Transmission](docs/TRANSMISSION.md) records seven direct Sefaria downloads and four groups of work-level commentary links. The seven Sefaria files use a verified HF mirror. OpenITI remains on demand at pinned upstream revisions. [Chapter coverage](docs/GUIDE_CHAPTERS.md) provides 726 candidates for review. Passage-level alignment remains open.
-- The [inventory check](tool/test_historical_inventory.py) covers the original 147 records and reader indexes. Live catalog reconciliation and completeness checks across other collections remain open.
-- The [offline research tools](tool/historical_reading.mjs) provide an experimental script view, Steinschneider OCR anchors and a holdout candidate list. Outstanding work includes scan checks, linguistic review, passage deduplication and benchmark scoring.
+See [reader tasks](docs/PLAN.md) and [completed work](docs/HISTORY.md).
 
 ## First sprint
 
@@ -16,7 +9,7 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 | COR-01 | Generate inventory counts, distinguish editions from works and volumes, and flag drift between registries, documentation, reader pins and HF. | Detect a changed digest, a stale pin, a missing volume, a duplicate ID and an incorrect rights label. Retain the first 21 of 37 pointed Hebrew records. |
 | COR-02 | Acquire edited Judaeo-Arabic originals and Hebrew translations. Start with Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi and the Ibn Tibbon family. | Match version, language, script, translator, rights and source bytes. Check chapter navigation on real payloads. |
 | COR-03 | Acquire structured fiqh across five schools and philosophical prose. | Track uncovered schools and volumes. Verify imports, variant identities and work-specific redistribution rights before release. |
-| SCH-01 | Link the *Guide* to Efodi, Asher Crescas, Abarbanel, Shem Tov and Moses Narboni in both directions. | Check all six catalog IDs. Distinguish work-level links from verified chapter or passage anchors. Test introductions, gaps and differing chapter numbers. |
+| SCH-01 | Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for the *Guide* and its five commentaries. | Check both directions against the edition. Show gaps and leave unreviewed candidates labelled. |
 | SCH-02 | Add a reversible Judaeo-Arabic script view and search aids. | Preserve source code points, final forms, marks and mixed text. Expose ambiguous conversions and test exact round trips. |
 | STEIN-01 | Index Steinschneider’s *Die hebräischen Übersetzungen des Mittelalters* by numbered entry and page. | Sample German, Hebrew and Arabic text against scans. Record printed page and scan leaf separately. Retain original OCR, corrections and evidence for each identified work, translation, manuscript and shelfmark. |
 | DIA-01 | Build independent Arabic and Hebrew evaluation sets. | Hold out authors and editions, flag near duplicates, separate sources and genres. Exclude OCR, predictions, modern introductions and Aramaic from Hebrew gold evaluation. |
@@ -50,17 +43,16 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 
 ## Arabic and Latin Corpus follow-up
 
-[PR #75](https://github.com/CrispStrobe/CrispFolio/pull/75) supplies 53 Arabic and 156 Latin TEI editions at the [verified HF revision](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). Prioritize the following work on those existing downloads. Keep their edition IDs, original wording, translator credits and Tier B restrictions intact.
+Preserve [edition IDs, translator credits and Tier B restrictions](docs/ALCORPUS.md).
 
 | Priority | ID | Deliverable and acceptance criteria |
 | --- | --- | --- |
-| P0 | ALC-01 · SCH-04 | Group Arabic and Latin witnesses in the corpus browser and installed library. Check all 44 shared upstream stems, review translator-specific IDs individually and preserve distinct Latin translations. Test Ibn al-Hayṯam, al-Kindī, al-Ḫwārizmī and negative examples. A common work does not establish passage alignment. |
-| P0 | ALC-02 · COR-01 | Make the published audit reproducible offline. Compare every reader field with the pinned audit, validate edition, language, licence, digest and path together, and test tampering and missing witnesses. Use the existing HF snapshot without republishing. |
-| P1 | ALC-03 · DIA-01 | Report supplied Arabic marks by edition and by category, with explicit denominators. Review prose, verse and paratext separately. Preserve all original marks and exclude sparsely marked passages from fully vocalized evaluation. |
-| P1 | ALC-04 · SCH-10 | Pilot chapter correspondence in Ibn Sīnā’s metaphysics and al-Fārābī’s enumeration of sciences. Cite edition IDs, printed pages and passage spans on both sides. Test gaps, reordered sections and one-to-many mappings before offering synchronized navigation. |
-| P2 | ALC-05 · SCH-03 | Build a reviewed bilingual terminology index from those anchors. Include Arabic-script, transliterated and Latin forms, source contexts and attribution. Measure precision on held-out chapters before expanding. |
+| P0 | ALC-01 · SCH-04 | Check the work groupings in the installed library with partial downloads. Keep narrow excerpts distinct and review the two unmatched Arabic works against new Latin witnesses. |
+| P1 | ALC-03 · DIA-01 | Extend the marks audit to the remaining 32 Arabic editions. Report prose, verse and paratext separately with explicit denominators. |
+| P1 | ALC-04 · SCH-10 | Verify [chapter correspondences](docs/alcorpus-chapters.md) against the cited passages. Record ambiguous boundaries and missing sections in the mapping. |
+| P2 | ALC-05 · SCH-03 | Review the [twelve heading pairs](docs/alcorpus-terms.md) in both cited passages. Flag omissions, paraphrases and shifts of meaning before expanding the lexical cues. |
 
-## Medieval Latin editions and manuscript witnesses (MED-24–33)
+## Medieval Latin editions and manuscript witnesses (MED-24–34)
 
 Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](docs/MEDIEVAL_SOURCES.md). Prioritise edited Latin, then human transcriptions. Preserve each edition, shelfmark, folio range, language, attribution and revision status. Count excerpts separately from complete works. Keep raw recognition and scans in their own collections.
 
@@ -68,11 +60,10 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Repair BLB Karlsruhe D̄ḡ 212 publication. Isolate optional Hus *Proice omnia ista* from BLB failures. | Require item-level rights and identity and both pinned hashes. Expose Bonaventure plain OCR only, retain ALTO coordinates in HF. Require the exact Zenodo grant, checksums and witnesses before adding Hus as critical TEI. |
-| MED-25 | Recheck [16 LTA TEI files](tool/medieval_lta_rights_audit.json) for Tier B, beginning with Cusanus, Lombard, Abelard and Albert. Expand to the catalogue after the pilot. | Compare file licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude every NC file from store exports. |
-| MED-26 | Preserve [LDLT](tool/medieval_priority_rights_audit.json) Gracilis I lectures 1–20 and eligible London diplomatic witnesses separately. | Verify each TEI header against repository terms. Show draft and review status per file. Hold conflicts, including Hedon, and avoid counting SCTA parallels twice. |
-| MED-27 | Import [Faithful Transcriptions](https://lab.sbb.berlin/datensets-transkribathon/) CC0 excerpts, starting with Leipzig 687, 688, 758 and 762. | Validate XML, manuscript, languages and transcribed pages. Test folio links. Check image rights separately. |
-| MED-28 | Audit existing [SCTA](https://scta.info/) offline-enabled works for immutable mirrors. Prioritise Plaoul, Auriol and Durandus. | Match work, redaction and witness IDs. Preserve paragraph IDs and source credit. Exclude download-disabled works, ND and unresolved grants. |
+| MED-24 | Check existing mirror paths before publishing the remaining 23 [Reichenau pairs](tool/medieval_followup_acquisition.json). Recheck the 12 unpaired records for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
+| MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
+| MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
+| MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
 | MED-29 | Cross-reference [DRCS](https://drcs.zahnd.be/) with SCTA, library shelfmarks and IIIF. Prioritise Hugh of Saint-Cher, Klapwell, Arnold of Seehusen, Marchia, Meyronnes and Ripa. | Track lost, anonymous, unedited, partially edited and published works separately. Verify uncertain matches by incipit and folios. |
 | MED-30 | Trace Eckhart, Tauler and Cusanus through [PiK](https://pik.ku.de/), Cod. Cus. 21 and 96, Aldobrandinus, Proclus, Eriugena and the Dionysian tradition. Locate Paris 1514 vol. II and sermon witnesses. | Separate authentic, attributed and reported readings. Cite marginalia by folio. Link only to ND Acta Cusana. |
 | MED-31 | Build an article and edition register for SIEPM and AHDLMA, starting with Eckhart trial documents, Wisdom commentary, Klapwell and Hugh. Evaluate Richard Rufus, Gloss-e and the Index Thomisticus Treebank. | Record editor, publication, pages, original witness, grant and decision per item. Keep restricted resources as references. |
@@ -81,48 +72,28 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
+- **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
 
-## Biblical editions and textual criticism (BIB, claimed 2026-12-26)
+## Biblical coverage and verification
 
-**Owner** — CrispFolio biblical study thread (Emmaus comparison), branch
-`feature/biblical-evidence`. Coordinate overlapping changes here before
-starting a second implementation. Baseline on main includes #70, #72 and #77.
+- Check publisher archive installation in a browser with a locally held ZIP.
+  Verify cancellation, replacement protection and the store distribution rules.
+- Follow the [coverage audit](docs/BIBLICAL_COVERAGE.md) to fill book and
+  numbering gaps. Revisit Turkish and Burmese editions when edition-specific
+  rights evidence becomes available.
 
-| ID | Status and scope | Acceptance checks |
-| --- | --- | --- |
-| BIB-01 | Claimed · Link Greek variant hits to their source row and base reading. | Preserve source revision, STEP position, form, Strong number, morphology and explicit support in CLI/MCP evidence. Keep multiple alternatives apart and handle verses absent from the base. |
-| BIB-02 | Claimed · Review TAGNT support and provide reproducible full-source checks. | Verify the two pinned files, reconcile variant counts and displaced sigla, test John 1.18 and Matthew 13.4, and keep alternative words out of base concordance counts. |
-| BIB-03 | Claimed · Test verified publisher ZIP installation through the web reader. | Exercise picker cancellation, wrong edition, replacement protection and store-tier gating. Reuse the catalogue digest and attribution checks. |
-| BIB-04 | Claimed · Audit missing biblical witnesses and commentary coverage. | Record rights per edition, actual book coverage, numbering and gaps. Revisit Turkish and Burmese only with new rights evidence. |
-| BIB-05 | Claimed · Biblical reference dictionaries and topical lookup, branch `feature/biblical-dictionaries`. | Import Easton, Smith, Hitchcock, Hastings, Schaff and Nave separately. Check definition counts, credit and multiline subjects. Keep unassigned verse lists out of author evidence. |
-
-[Biblical coverage audit](docs/BIBLICAL_COVERAGE.md) records the independent BIB-02 recount, BIB-04 apparatus-only passages and BIB-05 source checks.
-
-This scope is limited to biblical packs and their study tools. SCH-01/02
-and #79 own Guide links and Judaeo-Arabic, ALC and #80 own Arabic–Latin
-relationships, MED-32/33 own medieval TEI and scholastic references.
-Coordinate shared reader changes with those owners. Leave general SCH-09
-classification, OCR, diacritics training and corpus publication to their
-respective threads. Preserve both licence tiers. Keep tests offline by
-default and use existing CI.
-
-### Apocrypha and scholarly concordances (follow-up, 2026-12-27)
-
-**Owner** — biblical study thread; branch `feature/biblical-apocrypha`.
-BIB-01–04 merged in #81 and BIB-05 in #84; local offline replay verified both.
-#90 owns the shared reader integration and #91 the Drey editions; keep their
-files and branches intact. Start with independent acquisition/replay tooling.
+### Apocrypha and scholarly concordances
 
 | ID | Status and scope | Acceptance checks |
 | --- | --- | --- |
-| BIB-06 | Claimed · Online Critical Pseudepigrapha TEI acquisition and apparatus evidence. | Pin each edition, audit per-file rights and source credits; preserve readings, witnesses, lacunae and recensions, reject uncertain reuse. Replay offline. |
-| BIB-07 | Claimed · Apocrypha catalogue and canon metadata. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions; deduplicate existing works while preserving distinct editions and reference schemes. |
-| BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately; no scan-only material without unique value. |
-| BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct; build on existing concordance after #90. |
-| BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment; count actual occurrences only. |
-| BIB-11–15 | Planned · Manuscript transcriptions, ancient versions, syntax, lexica/commentaries, reception, historical concordances. | Prefer open structured e-texts; record exact licences and evidence, no speculative reconstructions as attested text. |
+| BIB-06 | Review the remaining OCP editions and TEI apparatus. | Verify each witness and its licence before publishing. Retain lacunae and variant evidence and replay offline. |
+| BIB-07 | Add canon and tradition metadata to the apocrypha catalogue. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions. Link duplicate works while retaining edition and reference distinctions. |
+| BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately. no scan-only material without unique value. |
+| BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct. build on existing concordance after #90. |
+| BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment. count actual occurrences only. |
+| BIB-11–15 | Planned · Manuscript transcriptions, ancient versions, syntax, lexica/commentaries, reception, historical concordances. | Prefer open structured e-texts. record exact licences and evidence, no speculative reconstructions as attested text. |
 
 Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligations);
 ND, research-only and unclear grants excluded. Publish only verified source packs,

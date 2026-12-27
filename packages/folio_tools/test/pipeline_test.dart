@@ -43,6 +43,70 @@ class _Shelf extends MemoryLibrary implements ServiceLibrary {
 }
 
 void main() {
+  test('Quran morphology keeps the source address and silent suffixes', () {
+    final parts = quranSegments([
+      '(1:1:1:1)\twa\tCONJ\tPREFIX|w:CONJ+',
+      '(1:1:1:2)\tkaAtibi\tN\tSTEM|POS:N|LEM:kaAtib|ROOT:ktb|MS|GEN',
+      '(1:1:1:3)\t\tPRON\tSUFFIX|PRON:1S',
+      '(1:1:2:1)\tqulo\tV\tSTEM|POS:V|IMPV|LEM:qaAla|ROOT:qwl|2MS',
+    ]).toList();
+    expect(parts.map((p) => p.form), ['وَ', 'كَاتِبِ', '', 'قُلْ']);
+    expect(parts[1].layers['root'], 'كتب');
+    expect(parts[1].layers['lemma'], 'كَاتِب');
+    expect(parts[1].layers['morph'], contains('Case=Gen'));
+    expect(parts[2].layers['morph'], 'Person=1|Number=Sing');
+    expect(parts[2].layers['location'], '1:1:1:3');
+    expect(parts.last.layers['analysis'], contains('IMPV'));
+    expect(parts.last.layers['morph'], contains('Mood=Imp'));
+    const stem = '(1:1:1:1)\tkataba\tV\tSTEM|POS:V|ROOT:ktb';
+    final jussive = quranSegments(['$stem|IMPF|MOOD:JUS']).single;
+    expect(explainMorphology(jussive.layers['morph']!, 'ar'), 'imperfective, jussive');
+    for (final broken in [
+      [stem, stem],
+      [stem, stem.replaceFirst('1:1:1:1', '1:3:1:1')],
+      [stem, stem.replaceFirst('1:1:1:1', '1:1:3:1')],
+      [stem.replaceFirst('kataba', '')],
+      [stem.replaceFirst('kataba', '?')],
+      [stem.replaceFirst('STEM', 'PREFIX')],
+    ]) {
+      expect(() => quranSegments(broken).toList(), throwsFormatException);
+    }
+    const header =
+        '# Quranic Arabic Corpus (morphology, version 0.4)\nLOCATION\tFORM\tTAG\tFEATURES\n';
+    final file = (name: 'reading.tsv', bytes: utf8.encode('$header$stem'));
+    expect(formatOf(file), 'qac');
+    expect(CorpusImport(MemoryLibrary([])).add(file).problem, contains('source notices'));
+  });
+
+  test('tafsir imports in numeric order and finds overlaps across suras', () {
+    Imported read(String text) => CorpusImport(
+      MemoryLibrary(const []),
+      facts: const {'language': 'en'},
+    ).add((name: 'Notes.tafsir.json', bytes: utf8.encode(text)));
+    final pack = Pack.open(
+      read("""[
+      {"ref":"2:11","text":"Later"},
+      {"ref":"1:7","text":"End"},
+      {"ref":"2:1-3","text":"Opening"},
+      {"ref":"2:2","text":"Specific"}
+    ]""").packs.single,
+    );
+    expect(pack.info.references, 'tafsir');
+    expect(List.generate(pack.passageCount, (i) => pack.refs[i]), ['1.7', '2.1-3', '2.2', '2.11']);
+    expect(tafsirPlaces(pack, '1.7', '2.2'), [0, 1, 2]);
+    expect(tafsirPlaces(pack, '2.3', '2.4'), [1]);
+    expect(tafsirPlaces(pack, '2.4', '2.10'), isEmpty);
+    expect(tafsirPlaces(pack, '2.11', '2.2'), isEmpty);
+    for (final ref in ['2:0', '2:287', '1:7-8', '2:2-1', '115:1', '3:2-3:4', '2.1-3']) {
+      final bad = read('[{"ref":"2:1-3","text":"A"},{"ref":"$ref","text":"B"}]');
+      expect(bad.problem, contains('row 2'), reason: ref);
+      expect(bad.packs, isEmpty);
+    }
+    for (final bad in ['[]', '{}', '[{}]', '[{"ref":"1:1","text":" "}]', 'bad']) {
+      expect(read(bad).problem, isNotNull);
+    }
+  });
+
   Future<Json> call(Library library, String name, Json values) async {
     final command = commands.singleWhere((c) => c.name == name);
     final result = await command(library, values);

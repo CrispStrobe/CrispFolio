@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
@@ -7,17 +9,26 @@ import 'report.dart';
 ///
 /// Every sentence is a passage, named by its `sent_id`, numbered by file so
 /// that names stay unique, or by its place. If the files have [names], each
-/// sentence is numbered below the name of its file instead: `Ruth_1.4`. Tokens keep their written form,
-/// lemma, word class, morphology and dependency; the parts of a written word
-/// stay together. An English translation in `# text_en` becomes a note.
-ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? names}) {
+/// sentence is numbered below the name of its file instead, like `Ruth_1.4`.
+/// Set [preserveSentIds] to use the original sentence IDs below those names.
+/// Tokens keep their written form, lemma, word class, morphology and dependency.
+/// An English translation in `# text_en` becomes a note. Paired [biose] files
+/// add a `ner` token layer after checking the sentence and word alignment.
+ImportResult importConllu(
+  PackInfo info,
+  Iterable<String> files, {
+  List<String>? names,
+  bool preserveSentIds = false,
+  List<String>? biose,
+}) {
   final pack = PackBuilder(info);
   final warnings = <String, int>{};
-  final heads = <String>[], relations = <String>[];
+  final heads = <String>[], relations = <String>[], entities = <String>[];
 
   void warn(String problem) => warnings.update(problem, (n) => n + 1, ifAbsent: () => 1);
 
   for (final (index, file) in files.indexed) {
+    final labels = biose == null ? null : _bioseSentences(biose[index]).iterator;
     var rows = <List<String>>[];
     var sentId = '';
     var sentence = 0;
@@ -25,9 +36,13 @@ ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? 
 
     void flush() {
       if (rows.isEmpty) return;
-      final ref = names == null
-          ? '${index + 1}.${sentId.isEmpty ? sentence + 1 : sentId}'
-          : [if (names[index].isNotEmpty) names[index], sentence + 1].join('.');
+      final prefix = names?[index] ?? '${index + 1}';
+      final identifier = (names == null || preserveSentIds) && sentId.isNotEmpty
+          ? sentId
+          : '${sentence + 1}';
+      final ref = [if (prefix.isNotEmpty) prefix, identifier].join('.');
+      final tags = labels == null ? null : _alignBiose(labels, rows, ref);
+      var lostEntityParts = false;
       final first = pack.tokenCount;
       final at = <int, int>{}; // word number -> index of its first token
       final ownHeads = <int, int>{}, ownRelations = <int, String>{};
@@ -91,6 +106,9 @@ ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? 
           }
         } else {
           warn('parts of a written word spell it differently, so they are one word');
+          if (tags != null && parts.any((part) => tags[int.parse(part[0])] != 'O')) {
+            lostEntityParts = true;
+          }
           emit([parts.first[0], c[1], ...parts.first.skip(2)], after: gap);
           for (final part in parts) {
             if (int.tryParse(part[0]) case final id? when at.isNotEmpty) {
@@ -108,6 +126,18 @@ ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? 
       }
       if (translation case final text? when text.isNotEmpty && pack.tokenCount > first) {
         pack.annotations.add(Annotation('note', first, pack.tokenCount, {'text': text}));
+      }
+      if (tags != null) {
+        // A collapsed word can remove a boundary anywhere in a tagged span.
+        if (lostEntityParts || tags.length != at.length) {
+          warn('sentence without exact named entity alignment');
+          entities.addAll(List.filled(pack.tokenCount - first, ''));
+        } else {
+          final byToken = {for (final MapEntry(key: id, value: t) in at.entries) t: tags[id]!};
+          for (var t = first; t < pack.tokenCount; t++) {
+            entities.add(byToken[t]!);
+          }
+        }
       }
       rows = [];
       translation = null;
@@ -129,8 +159,48 @@ ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? 
       }
     }
     flush();
+    if (labels?.moveNext() ?? false) {
+      throw FormatException('BIOSE has extra sentences in ${names?[index] ?? index + 1}');
+    }
   }
   if (heads.any((h) => h.isNotEmpty)) pack.layer('head', heads);
   if (relations.any((r) => r.isNotEmpty)) pack.layer('relation', relations);
+  if (biose != null) pack.layer('ner', entities);
   return ImportResult(pack, warnings);
+}
+
+Iterable<List<List<String>>> _bioseSentences(String file) sync* {
+  var rows = <List<String>>[];
+  for (final line in const LineSplitter().convert(file)) {
+    if (line.trim().isNotEmpty) {
+      rows.add(line.split('\t'));
+    } else if (rows.isNotEmpty) {
+      yield rows;
+      rows = [];
+    }
+  }
+  if (rows.isNotEmpty) yield rows;
+}
+
+Map<int, String> _alignBiose(
+  Iterator<List<List<String>>> labels,
+  List<List<String>> rows,
+  String ref,
+) {
+  final words = [
+    for (final row in rows)
+      if (int.tryParse(row[0]) != null) row,
+  ];
+  if (labels.moveNext() && labels.current.length == words.length) {
+    final tags = <int, String>{};
+    for (final (index, word) in words.indexed) {
+      final label = labels.current[index];
+      if (word.length < 2 || label.length != 2 || label[0] != word[1] || label[1].isEmpty) {
+        break;
+      }
+      tags[int.parse(word[0])] = label[1];
+    }
+    if (tags.length == words.length) return tags;
+  }
+  throw FormatException('BIOSE words do not match CoNLL-U in $ref');
 }

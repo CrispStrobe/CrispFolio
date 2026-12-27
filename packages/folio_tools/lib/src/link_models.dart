@@ -44,6 +44,18 @@ const linkModels = [
         'ugarit-grc-alignment-q8_0.gguf',
     sha256: '021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d',
   ),
+  WordLinkModel(
+    id: 'links-awesome',
+    title: 'awesome-align-co (mBERT)',
+    from: {'de', 'fr', 'ro', 'zh'},
+    to: {'en'},
+    megabytes: 161,
+    licence: 'BSD-3-Clause',
+    credit: 'awesome-align with CO by aneuraz, multilingual BERT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf',
+    sha256: '865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109',
+  ),
 ];
 
 /// The models that can link the words of [translation] to [text], the best
@@ -51,7 +63,7 @@ const linkModels = [
 Iterable<WordLinkModel> linkModelsFor(Pack text, Pack translation) =>
     [text, translation].every((p) => p.layerNames.contains('strong'))
     ? const []
-    : linkModels.where((m) => m.fits(text.info, translation.info));
+    : linkModels.where((m) => m.supportsPair(text.info, translation.info));
 
 /// How many minutes a model takes for the words of both, more or less. The
 /// native library is about [_faster] times as [fast] as the engine in Dart.

@@ -11,6 +11,41 @@ class BertEncoder {
     if (file.values['general.architecture'] != 'bert') {
       throw const FormatException('This model is not of the kind "bert"');
     }
+    // CrispEmbed's converted BERTs use the encoder tensor names. Bind
+    // aliases without copying a second set of weights into browser memory.
+    if (file.values.containsKey('bert.num_hidden_layers')) {
+      for (final pair in const {
+        'embedding_length': 'hidden_size',
+        'attention.head_count': 'num_attention_heads',
+        'attention.layer_norm_epsilon': 'layer_norm_eps',
+        'block_count': 'num_hidden_layers',
+      }.entries) {
+        file.values['bert.${pair.key}'] = file.values['bert.${pair.value}']!;
+      }
+      final names = {
+        'token_types': 'token_type_embd',
+        'token_embd_norm': 'embd_ln',
+        for (var i = 0; i < (file.values['bert.block_count'] as int); i++)
+          for (final pair in const {
+            'attn_q': 'attn.q',
+            'attn_k': 'attn.k',
+            'attn_v': 'attn.v',
+            'attn_output': 'attn.o',
+            'attn_output_norm': 'ln1',
+            'layer_output_norm': 'ln2',
+            'ffn_up': 'ffn.fc1',
+            'ffn_down': 'ffn.fc2',
+          }.entries)
+            'blk.$i.${pair.key}': 'enc.$i.${pair.value}',
+      };
+      for (final name in names.entries) {
+        for (final end in ['weight', 'bias']) {
+          if (file.matrices['${name.value}.$end'] case final matrix?) {
+            file.matrices['${name.key}.$end'] = matrix;
+          }
+        }
+      }
+    }
     int number(String key) => file.values['bert.$key'] as int;
     size = number('embedding_length');
     _heads = number('attention.head_count');

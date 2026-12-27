@@ -1,0 +1,441 @@
+import 'dart:convert';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/build.dart' show VerseScanner;
+import '../data/shelf.dart';
+import '../words/words.dart';
+import 'common.dart';
+
+/// A temporary reading aid. Native offsets refer to the displayed passage,
+/// while the edition's checked word layers keep their own tokenization.
+class PassageNlp extends StatelessWidget {
+  PassageNlp(Pack book, int at, {super.key})
+    : pack = book,
+      passage = at,
+      language = book.info.language,
+      read = (() => book.passageText(at));
+
+  const PassageNlp.text(this.language, this.read, {super.key}) : pack = null, passage = null;
+
+  final String language;
+  final String Function() read;
+  final Pack? pack;
+  final int? passage;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final model = shelf.passageModel(language);
+    if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
+    return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
+  }
+}
+
+class _Prediction extends StatefulWidget {
+  const _Prediction(this.source, this.model, {super.key});
+  final PassageNlp source;
+  final CrispNlpModel model;
+
+  @override
+  State<_Prediction> createState() => _PredictionState();
+}
+
+class _PredictionState extends State<_Prediction> {
+  bool _withoutVowels = false;
+  Map<int, List<String>> _tags = const {};
+  CancellationToken? _active;
+  Object? _error;
+  Json? _document;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ShelfScope.read(context).ensureModelsLoaded().ignore();
+    });
+  }
+
+  @override
+  void dispose() {
+    _active?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _run(Shelf shelf, CrispNlpModel model, {bool remove = false}) async {
+    final cancel = CancellationToken();
+    setState(() {
+      _error = null;
+      _document = null;
+      _active = cancel;
+    });
+    try {
+      if (remove) {
+        await shelf.removeModel(model.id);
+        return;
+      }
+      final text = widget.source.read();
+      final input = _withoutVowels ? ArabicNlpInput(text) : null;
+      await shelf.ensureModelsLoaded();
+      cancel.throwIfCancelled();
+      if (!shelf.installedModels.contains(model.id)) {
+        await shelf.getModel(model, cancel: cancel);
+      }
+      cancel.throwIfCancelled();
+      final result = await shelf.predictPassage(model, input?.input ?? text, cancel);
+      cancel.throwIfCancelled();
+      final document = {...(input?.restore(result) ?? result), 'model': model.id};
+      if (widget.source.pack case final book?) {
+        _tags = matchingEditionTags(book, widget.source.passage!, document);
+      }
+      _document = document;
+    } on CancelledException {
+      // The reader moved to a different passage or cancelled the action.
+    } on Object catch (error) {
+      _error = error;
+    } finally {
+      if (mounted) setState(() => _active = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final model = widget.model;
+    final options = crispNlpOptions(model.language).where(shelf.canHold).toList();
+    final ready = shelf.installedModels.contains(model.id);
+    final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (_active case final task?) ...[
+              const SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              TextButton(onPressed: task.cancel, child: Text(tr('Cancel'))),
+            ] else ...[
+              if (options.length > 1)
+                PopupMenuButton<CrispNlpModel>(
+                  tooltip: tr('Choose prediction model'),
+                  icon: const Icon(Icons.tune),
+                  initialValue: model,
+                  onSelected: shelf.selectPassageModel,
+                  itemBuilder: (_) => [
+                    for (final option in options)
+                      CheckedPopupMenuItem(
+                        value: option,
+                        checked: option == model,
+                        child: Text(
+                          [
+                            trMessage(option.title),
+                            '${option.id} · ${option.megabytes} MB',
+                            if (shelf.installedModels.contains(option.id)) tr('Downloaded'),
+                          ].join('\n'),
+                        ),
+                      ),
+                  ],
+                ),
+              if (model.language == 'ar')
+                FilterChip(
+                  label: Text(tr('Predict without vowel marks')),
+                  selected: _withoutVowels,
+                  onSelected: (value) => setState(() {
+                    _withoutVowels = value;
+                    _document = null;
+                    _error = null;
+                  }),
+                ),
+              TextButton.icon(
+                icon: const Icon(Icons.account_tree_outlined, size: 18),
+                label: Text(
+                  tokens != null
+                      ? tr('Hide word classes')
+                      : ready
+                      ? tr('Predict word classes with CrispNLP')
+                      : tr('Download {0} ({1} MB) and predict word classes', [
+                          trMessage(model.title),
+                          model.megabytes,
+                        ]),
+                ),
+                onPressed: tokens == null
+                    ? () => _run(shelf, model)
+                    : () => setState(() => _document = null),
+              ),
+              if (ready)
+                TextButton(
+                  onPressed: () => _run(shelf, model, remove: true),
+                  child: Text(tr('Remove {0}', [trMessage(model.title)])),
+                ),
+            ],
+          ],
+        ),
+        if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
+        if (tokens != null) ...[
+          SelectableText('${trMessage(model.title)} · ${model.id}'),
+          if (tokens.any((word) => word['pos'] == 'X'))
+            Text(tr('X marks a word without a specific predicted class.')),
+          Text(
+            tr('Experimental predictions for this passage. The edition stays unchanged.'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 6),
+          SelectableText(
+            [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
+                .join('\n'),
+          ),
+          if (_tags.isNotEmpty)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(tr('Compare with edition tags')),
+              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (isGuessed(widget.source.pack!.info))
+                  Text(tr('Found by a program, not checked')),
+                SelectableText(
+                  [
+                    for (final MapEntry(key: i, value: labels) in _tags.entries)
+                      [
+                        '${i + 1}. ${tokens[i]['text']}',
+                        "${tr('Edition')} · ${labels.join(' + ')}",
+                        "${tr('Prediction')} · ${tokens[i]['pos']}",
+                      ].join('   '),
+                  ].join('\n'),
+                ),
+              ],
+            ),
+          _AnalysisJson(_document!),
+        ],
+      ],
+    );
+  }
+
+  String _describe(int index, Json token, List<Json> tokens) {
+    final parts = (token['segments']! as List<Object?>).cast<String>();
+    final head = token['head']! as int;
+    return [
+      '${index + 1}. ${token['text']}',
+      if (parts.length > 1) parts.join(' + '),
+      '${token['pos']}',
+      '${token['dep']}',
+      if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
+    ].join('   ');
+  }
+}
+
+class _AnalysisJson extends StatelessWidget {
+  const _AnalysisJson(this.result);
+  final Json result;
+
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    title: Text(tr('Analysis as JSON')),
+    children: [
+      SelectableText(
+        const JsonEncoder.withIndent('  ').convert(result),
+        textDirection: TextDirection.ltr,
+      ),
+    ],
+  );
+}
+
+/// Inspect a pasted passage locally, independently of dictionary installation.
+class InspectText extends StatefulWidget {
+  const InspectText({this.arud, super.key});
+
+  final VerseScanner? arud;
+
+  @override
+  State<InspectText> createState() => _InspectTextState();
+}
+
+class _InspectTextState extends State<InspectText> {
+  final _field = TextEditingController();
+  String _language = 'ar';
+  bool _mixed = false;
+  Json? _result;
+  bool _empty = false;
+  CancellationToken? _scanning;
+  List<Json>? _verses;
+  Object? _scanError;
+
+  Future<void> _scan() async {
+    final task = CancellationToken();
+    setState(() {
+      _clear();
+      _scanning = task;
+    });
+    try {
+      final rows = await widget.arud!(_field.text, task);
+      if (mounted && !task.isCancelled) setState(() => _verses = rows);
+    } on Object catch (error) {
+      if (mounted && !task.isCancelled) setState(() => _scanError = error);
+    } finally {
+      if (mounted && _scanning == task) setState(() => _scanning = null);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scanning?.cancel();
+    _field.dispose();
+    super.dispose();
+  }
+
+  void _clear() {
+    _scanning?.cancel();
+    _scanning = null;
+    _verses = null;
+    _scanError = null;
+    _result = null;
+    _empty = false;
+  }
+
+  void _inspect() {
+    setState(() {
+      _clear();
+      try {
+        _result = inspectWords(_language, _field.text, mixedText: _mixed);
+      } on UserError {
+        _empty = true;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return ExpansionTile(
+      title: Text(tr('Analyse text without a book')),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DropdownButtonFormField<String>(
+          initialValue: _language,
+          decoration: InputDecoration(labelText: tr('Language')),
+          items: [
+            for (final m in crispNlpModels)
+              DropdownMenuItem(value: m.language, child: Text(trLanguage(m.language))),
+          ],
+          onChanged: (value) => setState(() {
+            _language = value!;
+            _clear();
+          }),
+        ),
+        TextField(
+          controller: _field,
+          textDirection: const {'ar', 'fa', 'he'}.contains(_language)
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+          minLines: 2,
+          maxLines: 5,
+          maxLength: 4096,
+          decoration: InputDecoration(
+            labelText: tr('Text'),
+            helperText: _language == 'ar' && widget.arud != null
+                ? tr(
+                    'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.',
+                  )
+                : null,
+            helperMaxLines: 3,
+            errorText: _empty ? tr('Enter one or more words.') : null,
+          ),
+          onChanged: (_) {
+            if (_result != null ||
+                _empty ||
+                _verses != null ||
+                _scanning != null ||
+                _scanError != null) {
+              setState(_clear);
+            }
+          },
+        ),
+        Wrap(
+          spacing: 10,
+          children: [
+            FilledButton(onPressed: _inspect, child: Text(tr('Analyse'))),
+            if (_language == 'ar' && widget.arud != null)
+              if (_scanning == null)
+                OutlinedButton(onPressed: _scan, child: Text(tr('Scan Arabic metre')))
+              else
+                TextButton(onPressed: () => setState(_clear), child: Text(tr('Cancel'))),
+            if (_language == 'grc' || _language == 'la')
+              FilterChip(
+                label: Text(tr('Stricter prose filter')),
+                selected: _mixed,
+                onSelected: (value) => setState(() {
+                  _mixed = value;
+                  _clear();
+                }),
+              ),
+          ],
+        ),
+        if (_scanError case final error?) Message(explain(error), icon: Icons.error_outline),
+        if (_verses case final rows?) ...[
+          for (final (index, row) in rows.indexed)
+            SelectableText('${index + 1}. ${_describeVerse(row)}'),
+          _AnalysisJson({'verses': rows}),
+        ],
+        if (_result case final data?) ...[
+          if (data['transliteration'] case final String latin)
+            SelectableText("${tr('Transliteration')} · $latin", textDirection: TextDirection.ltr),
+          Text(tr('Word and search form'), style: Theme.of(context).textTheme.labelLarge),
+          SelectableText(
+            [
+              for (final row in (data['words']! as List<Object?>).cast<Json>())
+                [
+                  row['text'],
+                  row['folded'],
+                  if (row['suggestion'] case final Json m) ...[
+                    m['segmentation'],
+                    ?m['pos'],
+                    ...(m['features']! as List<String>),
+                    if (m['root'] != null) "${tr('Possible root')} · ${m['root']}",
+                  ],
+                ].join('   '),
+            ].join('\n'),
+          ),
+          if (data['metre'] case final Json metre)
+            if (metre['patternWithCaesura'] case final String pattern) ...[
+              Text(tr('Suggested scansion')),
+              SelectableText(pattern, textDirection: TextDirection.ltr),
+            ] else
+              Text(tr('No reliable scansion for this line')),
+          _AnalysisJson(data),
+          PassageNlp.text(_language, () => data['text']! as String, key: ObjectKey(data)),
+        ],
+      ],
+    );
+  }
+}
+
+String _describeVerse(Json row) {
+  final status = switch (row['status']) {
+    'exact' => tr('Exact metre match'),
+    'first' => tr('Check the first half'),
+    'second' => tr('Check the second half'),
+    'both' => tr('Check both halves'),
+    'incompatible' => tr('The halves fit different metres'),
+    'separator' => tr('Separate the halves with # or three spaces'),
+    'needs_vowels' => tr('Add vowels to both halves'),
+    _ => tr('Invalid UTF-8'),
+  };
+  return [
+    status,
+    for (final match in (row['matches'] as List<Object?>? ?? const <Object?>[]).cast<Json>())
+      "${match['name']} · ${match['form']}\n${match['first']}  #  ${match['second']}",
+    for (final edit in (row['review'] as List<Object?>? ?? const <Object?>[]).cast<Json>())
+      tr('Review {0}, half {1}, position {2} · {3}', [
+        edit['name']!,
+        edit['half']!,
+        edit['position']!,
+        edit['pattern']!,
+      ]),
+  ].join('\n');
+}

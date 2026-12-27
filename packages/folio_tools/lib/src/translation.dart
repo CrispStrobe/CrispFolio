@@ -146,6 +146,9 @@ class TranslationLinks {
   /// sentences mean the same.
   bool? tryNumbers;
 
+  /// A requested model can align even editions sharing Strong's numbers.
+  bool useNumbers = true;
+
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
     yield* learn();
@@ -172,7 +175,10 @@ class TranslationLinks {
     final others = [...info.notes.where((n) => !n.startsWith(note))];
     pack = (PackBuilder.from(
       _translation,
-      info: info.withNotes([...others, if (judged.isNotEmpty) '$note${model!.credit}']),
+      info: info.withNotes([
+        ...others,
+        if (judged.isNotEmpty) '$note${model!.credit} · ${model.matching.name}',
+      ]),
     )..layer(linkLayer(_source.info.id), _aligner.links)).build();
   }
 
@@ -201,7 +207,7 @@ class TranslationLinks {
       }
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
-    _aligner = TextAligner(_source, _translation, helpers: _helpers);
+    _aligner = TextAligner(_source, _translation, helpers: _helpers, useNumbers: useNumbers);
   }
 
   /// The translation with the links, once all is done.

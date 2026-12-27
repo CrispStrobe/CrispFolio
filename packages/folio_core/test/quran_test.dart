@@ -25,6 +25,14 @@ Pack quran({String id = 'quran'}) {
 }
 
 void main() {
+  test('parallel ayahs require a full exact match, including across suras', () {
+    final edition = quran();
+    expect(matchingAyahs(edition, ['1.7', '2.1']), [6, 7]);
+    expect(matchingAyahs(edition, ['1.7', '1.8', '2.1']), isNull);
+    expect(matchingAyahs(edition, ['2']), isNull);
+    expect(matchingAyahs(edition, ['JHN.1.1']), isNull);
+  });
+
   test('annotations retain all Arabic text and distinguish thematic links', () {
     const body = 'حدثنا زيد {كتاب} ¬حاشية¥ ﴿قول﴾';
     final parts = tafsirSegments(body);

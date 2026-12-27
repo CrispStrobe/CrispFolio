@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
 import 'cancel.dart';
+import 'crisp_nlp_io.dart';
 import 'download.dart';
 import 'font_rules/rule_marker.dart';
 import 'library.dart';
@@ -197,7 +198,9 @@ class FolderLibrary
   };
 
   /// Whether the native library that [model] needs, if any, is here.
-  static bool canRun(LocalModel model) => model.native == null || nativeLibrary('crispasr') != null;
+  static bool canRun(LocalModel model) => model is CrispNlpModel
+      ? crispNlpExecutable != null
+      : model.native == null || nativeLibrary('crispasr') != null;
 
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model, {CancellationToken? cancel}) =>
