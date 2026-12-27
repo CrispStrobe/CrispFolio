@@ -70,65 +70,159 @@ String _preview(Pack p, int passage, int token) {
   return p.text(start, end).trim();
 }
 
-/// No reference equality is assumed. The preview points into the original pack.
-ParallelSuggestions suggestParallel(Pack source, int passage, Pack target) {
-  const none = (method: 'none', choices: <ParallelPreview>[]);
-  if (passage < 0 ||
-      passage >= source.passageCount ||
-      source.end(passage) <= source.start(passage) ||
-      target.tokenCount == 0) {
-    return none;
-  }
-  final token = (source.start(passage) + source.end(passage)) / 2;
-  final plan =
-      divisionPlan(passageSizes(source), passageSizes(target)) ?? _chaptersPlan(source, target);
-  var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;
-  var first = 0, last = target.passageCount;
-  var method = 'position';
-  if (plan != null) {
-    final index = plan.blocks.indexWhere((p) => p.a <= passage && passage < p.b);
-    if (index < 0) return none;
-    final p = plan.blocks[index];
-    first = p.c;
-    last = p.d;
-    x = source.start(p.a);
-    y = target.start(p.c);
-    end = source.end(p.b - 1);
-    stop = target.end(p.d - 1);
-    method = 'structure';
-    if (source.tokenCount <= 150000 && target.tokenCount <= 150000) {
-      for (final (u, v) in landmarks(source, target, plan)[index]) {
-        if (u <= x || v <= y) continue;
-        method = 'lexical';
-        if (u > token) {
-          end = u;
-          stop = v;
-          break;
-        }
-        x = u;
-        y = v;
+/// Infer a local offset from the pattern of short and long passages, without
+/// reading their labels. Only use it when the two editions have similar counts.
+int? sequenceMatch(List<int> a, int passage, List<int> b) {
+  final n = a.length, m = b.length;
+  if (n < 24 || m < 24 || (n - m).abs() > n * .1 || passage < 0 || passage >= n) return null;
+  int? search(int width, double minScore) {
+    final center = ((passage + .5) * m / n).floor();
+    final radius = math.min(40, 8 + (n - m).abs());
+    final from = math.max(0, math.min(passage - width ~/ 2, n - width));
+    final end = math.min(n, from + width);
+    var top = -1.0, second = -1.0;
+    int? best;
+    for (var j = math.max(0, center - radius); j <= math.min(m - 1, center + radius); j++) {
+      var x = 0.0, y = 0.0, xx = 0.0, yy = 0.0, xy = 0.0, count = 0;
+      for (var i = from; i < end; i++) {
+        final k = i + j - passage;
+        if (k < 0 || k >= m || a[i] <= 0 || b[k] <= 0) continue;
+        final u = math.log(a[i]), v = math.log(b[k]);
+        x += u;
+        y += v;
+        xx += u * u;
+        yy += v * v;
+        xy += u * v;
+        count++;
+      }
+      if (count < width * .7) continue;
+      final vx = xx - x * x / count, vy = yy - y * y / count;
+      if (vx < .02 * count || vy < .02 * count) continue;
+      final r = (xy - x * y / count) / math.sqrt(vx * vy);
+      if (r > top) {
+        second = top;
+        top = r;
+        best = j;
+      } else {
+        second = math.max(second, r);
       }
     }
+    return top >= minScore && top - second >= .12 ? best : null;
   }
-  final estimate = math.min(stop - 1, y + ((token - x) * (stop - y) / (end - x)).round());
-  final center = target.passageOf(estimate);
-  final choices = <ParallelPreview>[];
-  for (final delta in [0, -1, 1, -2, 2]) {
-    final i = center + delta;
-    if (i < first || i >= last || target.end(i) <= target.start(i)) continue;
-    if (i != center && target.refs[i].contains('.head')) continue;
-    final at = i == center ? estimate : (target.start(i) + target.end(i)) ~/ 2;
-    choices.add((passage: i, token: at, text: _preview(target, i, at)));
-  }
-  if (choices.length == 1 && target.end(center) - target.start(center) > 90) {
-    for (final delta in [-45, 45, -90, 90]) {
-      final at = estimate + delta;
-      if (at < target.start(center) || at >= target.end(center)) continue;
-      choices.add((passage: center, token: at, text: _preview(target, center, at)));
-    }
-  }
-  return (method: method, choices: choices);
+
+  return search(25, .7) ?? (n >= 51 && m >= 51 ? search(51, .6) : null);
 }
+
+/// Reuse profiles and learned landmarks for repeated lookups in a pair.
+class ParallelIndex {
+  ParallelIndex(this.source, this.target);
+  final Pack source, target;
+  late final _left = passageSizes(source), _right = passageSizes(target);
+  late final _plan = divisionPlan(_left, _right) ?? _chaptersPlan(source, target);
+  late final _points = landmarks(source, target, _plan!);
+
+  final _offsets = <int, int?>{};
+  int? _offset(int p) => _offsets.putIfAbsent(p, () {
+    final j = sequenceMatch(_left, p, _right);
+    return j == null ? null : j - p;
+  });
+
+  // Short or unusual passages can spoil a whole local window. Only bridge
+  // a weak interval when strong windows on both sides agree on its offset.
+  int? _sequence(int p) {
+    final direct = _offset(p);
+    if (direct != null) return p + direct;
+    for (final step in [12, 25, 40]) {
+      if (p < step || p + step >= _left.length) break;
+      final before = _offset(p - step), after = _offset(p + step);
+      if (before == null || after == null) continue;
+      if (before != after) return null;
+      final j = p + before;
+      return j >= 0 && j < _right.length ? j : null;
+    }
+    return null;
+  }
+
+  ParallelSuggestions at(int passage) {
+    const none = (method: 'none', choices: <ParallelPreview>[]);
+    if (passage < 0 ||
+        passage >= source.passageCount ||
+        source.end(passage) <= source.start(passage) ||
+        target.tokenCount == 0) {
+      return none;
+    }
+    final token = (source.start(passage) + source.end(passage)) / 2;
+    if (source.info.references == 'bible' && target.info.references == 'bible') {
+      final choices = <ParallelPreview>[];
+      for (final i in alongside(source, passage, target)) {
+        if (target.end(i) <= target.start(i)) continue;
+        final at = (target.start(i) + target.end(i)) ~/ 2;
+        choices.add((passage: i, token: at, text: _preview(target, i, at)));
+      }
+      return (method: 'reference', choices: choices);
+    }
+    final plan = _plan;
+    var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;
+    var first = 0, last = target.passageCount;
+    var method = 'position';
+    if (plan != null) {
+      final index = plan.blocks.indexWhere((p) => p.a <= passage && passage < p.b);
+      if (index < 0) return none;
+      final p = plan.blocks[index];
+      first = p.c;
+      last = p.d;
+      x = source.start(p.a);
+      y = target.start(p.c);
+      end = source.end(p.b - 1);
+      stop = target.end(p.d - 1);
+      method = 'structure';
+      if (source.tokenCount <= 150000 && target.tokenCount <= 150000) {
+        for (final (u, v) in _points[index]) {
+          if (u <= x || v <= y) continue;
+          method = 'lexical';
+          if (u > token) {
+            end = u;
+            stop = v;
+            break;
+          }
+          x = u;
+          y = v;
+        }
+      }
+    }
+    if (plan == null) {
+      final candidate = _sequence(passage);
+      if (candidate != null && target.end(candidate) > target.start(candidate)) {
+        method = 'sequence';
+        x = source.start(passage);
+        end = source.end(passage);
+        y = target.start(candidate);
+        stop = target.end(candidate);
+      }
+    }
+    final estimate = math.min(stop - 1, y + ((token - x) * (stop - y) / (end - x)).round());
+    final center = target.passageOf(estimate);
+    final choices = <ParallelPreview>[];
+    for (final delta in [0, -1, 1, -2, 2]) {
+      final i = center + delta;
+      if (i < first || i >= last || target.end(i) <= target.start(i)) continue;
+      if (i != center && target.refs[i].contains('.head')) continue;
+      final at = i == center ? estimate : (target.start(i) + target.end(i)) ~/ 2;
+      choices.add((passage: i, token: at, text: _preview(target, i, at)));
+    }
+    if (choices.length == 1 && target.end(center) - target.start(center) > 90) {
+      for (final delta in [-45, 45, -90, 90]) {
+        final at = estimate + delta;
+        if (at < target.start(center) || at >= target.end(center)) continue;
+        choices.add((passage: center, token: at, text: _preview(target, center, at)));
+      }
+    }
+    return (method: method, choices: choices);
+  }
+}
+
+ParallelSuggestions suggestParallel(Pack source, int passage, Pack target) =>
+    ParallelIndex(source, target).at(passage);
 
 /// Rerank only the small preview set, keeping the positional result available.
 Future<List<ParallelPreview>> rankParallel(

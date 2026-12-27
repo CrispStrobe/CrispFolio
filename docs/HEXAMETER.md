@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1 silius2 thebaid2 juvenal2 vflaccus2; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1 silius2 thebaid2 juvenal2 vflaccus2 silius3 thebaid3 juvenal3 vflaccus3; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking latin_quantity; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking latin_quantity latin_evidence; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -607,6 +607,59 @@ For prose use the twelve-book Clementina command below with
 `vulgata:1KI vulgata:2KI vulgata:1CH vulgata:2CH` appended. Sum
 Chronicles separately after seeding deduplication with the first
 fourteen books. Counts measure acceptance, including possible quotations.
+
+## Learned Latin quantities
+
+The optional `quantityHints` map adds a soft vote of four points for a
+long vowel or minus four for a short one during foot selection. Written
+quantities and built-in entries take precedence. The reader does not load a
+map. No corpus or generated dictionary ships with the app.
+
+The local generator transforms David Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+annotations (CC BY 4.0). It reads the pinned Latin books before
+`latin_authors` in split order, by Vergil, Ovid, Lucan and Lucretius.
+Across 32,963 distinct valid lines, it retains only unanimous observations
+at a spelling and letter offset supported by three or more lines from
+at least two authors. It counts explicit macrons on long syllables and
+single vowels in nonfinal short syllables. It skips elision and ambiguous
+nuclei. A heavy syllable alone cannot establish vowel length. The resulting
+9,077 forms have 17,573 supported positions. Homographs remain a risk.
+
+No normalized training line occurred among the 7,971 comparison lines.
+The four new files cover Punica 3, Thebaid 3, Juvenal 3 and Valerius
+Flaccus 3. Three of 2,496 rows failed validation. Earlier books by these
+authors informed manual scanner development. All sets share an annotation
+source. Exact means the first five feet match, counting abstentions as misses.
+
+| Paired sample | Mode | Default | With votes | Gained | Lost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2,493 new | Ordinary | 2,388 | 2,429 | 41 | 0 |
+| 2,493 new | Mixed | 2,370 | 2,407 | 37 | 0 |
+| 5,478 earlier | Ordinary | 5,231 | 5,321 | 90 | 0 |
+| 5,478 earlier | Mixed | 5,197 | 5,280 | 83 | 0 |
+
+Initially the votes also affected prose confidence. On the new books this
+gained 39 mixed readings but lost one. The table shows the revision after
+that inspection, so it needs another blind check. Only the chosen feet
+can now indirectly affect prose screening. On the same 133,797 Clementina
+windows, ordinary acceptances fell from 10,982 to 10,852 and mixed from
+2,858 to 2,786. These are aggregate counts, including possible quotations.
+
+After preparing the splits above, run from the repository root with
+the same Vulgata pack in the temporary folder.
+
+```sh
+python3 tool/latin_evidence.py "$work" > "$work/hints.json" || exit 1
+cd packages/folio_tools
+dart run tool/evaluate_ranking.dart la "$work" --evidence-review
+dart run tool/evaluate_ranking.dart la "$work" --evidence
+for flag in '' --evidence; do
+  dart run tool/evaluate_prose.dart $flag --summary "$work" --unique \
+    vulgata:ACT vulgata:LUK vulgata:JHN vulgata:MAT vulgata:MRK vulgata:GEN \
+    vulgata:EXO vulgata:JOS vulgata:JDG vulgata:RUT vulgata:1SA vulgata:2SA \
+    vulgata:1KI vulgata:2KI vulgata:1CH vulgata:2CH
+done
+```
 
 ## Competing readings and quotation checks
 

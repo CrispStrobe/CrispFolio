@@ -122,3 +122,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
 - ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
 - ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
+
+#### Church sources and next checks
+
+- **ECC-05 delivered** in [#111](https://github.com/CrispStrobe/CrispFolio/pull/111). Ten new Tier A packs include Trent, Vatican I, Leo XIII and confessional texts. The Augsburg Confession and Heidelberg Catechism have 157 German–English pairs. Keep independent references where editions divide the text differently.
+- **ECC-03 publication verified.** [The Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917) has 2,414 canons in five books. Its 2007 transcription has no apparatus. [#118](https://github.com/CrispStrobe/CrispFolio/pull/118) adds the reader and 1,971 chapter links to Robinson’s *Liber extra*. Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-06 delivered** · [The canon-by-canon index](docs/cic1917/README.md) links 1,839 Latin quotations in Bachofen and 1,188 English summary sections in Woywod. Keep uncertain OCR outside both tiers. Review the unlinked headings and multi-canon sections against print.
+- **ECC-07 in progress** · The same index maps all 2,414 Latin–French headings, including the displaced 867–869. The French edition remains external. Next check French Trent against the Latin sessions and decrees, then review German and English translation rights by edition.

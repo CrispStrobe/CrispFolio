@@ -1,4 +1,4 @@
-/// Compare a frequency tie-break against the unchanged default on paired rows.
+/// Compare optional ranking signals against the unchanged default on paired rows.
 library;
 
 import 'dart:convert';
@@ -20,8 +20,14 @@ Map<String, int> frequencies(Iterable<String> rows) {
 
 void main(List<String> args) {
   final quantity = args.length == 3 && args.first == 'la' && args.last == '--quantity';
-  if ((!quantity && args.length != 2) || !['la', 'grc'].contains(args.first)) {
-    stderr.writeln('Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity (Latin only)]');
+  final evidence =
+      args.length == 3 &&
+      args.first == 'la' &&
+      const ['--evidence', '--evidence-review'].contains(args.last);
+  if ((!evidence && !quantity && args.length != 2) || !['la', 'grc'].contains(args.first)) {
+    stderr.writeln(
+      'Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity|--evidence|--evidence-review (Latin only)]',
+    );
     exitCode = 2;
     return;
   }
@@ -29,14 +35,22 @@ void main(List<String> args) {
   final latin = lang == 'la';
   final scan = latin ? scanLatinHexameter : scanGreekHexameter;
   List<String> rows(String split) => File('${args[1]}/$split.jsonl').readAsLinesSync();
-  final prior = frequencies(rows(lang));
-  final test = rows(
-    quantity
-        ? 'latin_quantity'
-        : latin
-        ? 'latin_ranking'
-        : 'greek_ranking',
-  );
+  final hints = evidence
+      ? (jsonDecode(File('${args[1]}/hints.json').readAsStringSync())['hints'] as Map)
+            .cast<String, String>()
+      : null;
+  final prior = evidence ? null : frequencies(rows(lang));
+  final test = evidence
+      ? (args.last == '--evidence'
+            ? rows('latin_evidence')
+            : ['latin_authors', 'latin_ranking', 'latin_quantity'].expand(rows).toList())
+      : rows(
+          quantity
+              ? 'latin_quantity'
+              : latin
+              ? 'latin_ranking'
+              : 'greek_ranking',
+        );
   if (test.isEmpty) throw const FormatException('Empty holdout');
   for (final mixed in [false, true]) {
     final byBook = <String, Map<String, int>>{};
@@ -46,7 +60,11 @@ void main(List<String> args) {
       final book = (row['ref'] as String).split('.').first;
       final gold = row['scheme'];
       final before = scheme(scan(text, mixedText: mixed));
-      final after = scheme(scan(text, mixedText: mixed, schemePrior: prior));
+      final after = scheme(
+        evidence
+            ? scanLatinHexameter(text, mixedText: mixed, quantityHints: hints)
+            : scan(text, mixedText: mixed, schemePrior: prior),
+      );
       final counts = byBook.putIfAbsent(
         book,
         () => {'total': 0, 'baseline': 0, 'ranked': 0, 'gained': 0, 'lost': 0, 'changed': 0},

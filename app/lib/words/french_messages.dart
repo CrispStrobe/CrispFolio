@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
@@ -279,7 +280,7 @@ const frenchMessages = {
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), œuvre par œuvre',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Œuvres des Pères grecs et d’auteurs byzantins tirées de 102 volumes et parties, en grec, citées par les colonnes de Migne',
-  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315, avec le latin de la plupart des volumes',
   'Further editions': 'Autres éditions',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Commentaires sur Aristote, fragments de poètes et de philosophes, Philon, Libanios, chaînes exégétiques',
   'Fragments of the Greek historians': 'Fragments des historiens grecs',
@@ -301,7 +302,7 @@ const frenchMessages = {
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
-  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, des tragédies de Sénèque, de Cicéron, Pindare, Arrien, Denys l’Aréopagite et d’autres',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',
@@ -316,6 +317,10 @@ const frenchMessages = {
   'Bonaventure in four languages': 'Bonaventure en quatre langues',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventure : version de travail de Wroot, latin et anglais',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de l’édition de Quaracchi et traduction anglaise provisoire de Wilson Pruitt ; numéros des sections de la source et apparat',
+  'Invalid embedding batch': 'Le modèle a reçu des données inutilisables',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
@@ -376,7 +381,6 @@ const frenchMessages = {
   '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
       '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',

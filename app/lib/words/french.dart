@@ -1,5 +1,18 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Model evidence only. These scores do not measure correctness.':
+      'Scores du modèle. Ils ne mesurent pas la justesse du résultat.',
+  'Doubtful alignment': 'Alignement incertain',
+  'Weakest alignment score {0}': 'Score d’alignement minimal {0}',
+  'Decoder score (geometric mean) {0}': 'Score du décodeur (moyenne géométrique) {0}',
+  'Show word scores inline': 'Afficher les scores dans le texte',
+  'Color words by model confidence': 'Colorer les mots selon la confiance du modèle',
+  'Share of Arabic words with at least one diacritic. This does not measure accuracy.': 'Proportion de mots arabes portant au moins un diacritique. Cette mesure ne vérifie pas leur exactitude.',
+  'Apply range': 'Appliquer la plage',
+  'Maximum': 'Maximum',
+  'Minimum': 'Minimum',
+  'Not measured': 'Non mesuré',
+  'Marked Arabic words': 'Mots arabes avec diacritiques',
   "Open local file": "Ouvrir un fichier local",
   "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",
@@ -313,13 +326,23 @@ const french = {
       'Personne ne propose le texte « {0} » au téléchargement.',
   'Position only': 'Position seule',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Choisissez un mot pour affiner les suggestions ou un passage pour l’ouvrir. Les nombres indiquent la position des unités du texte.',
+  'Remove from recent comparisons': 'Retirer des comparaisons récentes',
+  'Unverified suggestions from nearby passage lengths.':
+      'Suggestions non vérifiées selon la longueur des passages voisins.',
+  'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
+  'Saved passage links': 'Passages parallèles enregistrés',
+  'Remove saved passage link': 'Supprimer le lien enregistré',
+  'Save passage link': 'Enregistrer le lien entre les passages',
   'Comparing passages…': 'Comparaison des passages…',
   'Compare with an installed text': 'Comparer avec un texte installé',
   'Choose another edition or translation': 'Choisir une autre édition ou traduction',
   'No automatic match for this passage.': 'Aucune correspondance automatique pour ce passage.',
-  'Unverified suggestions from division lengths and recurring words.': 'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
-  'Unverified suggestions from division lengths.': 'Suggestions non vérifiées selon la longueur des sections.',
-  'Unverified suggestions by relative position in the whole text.': 'Suggestions non vérifiées selon la position relative dans le texte entier.',
+  'Unverified suggestions from division lengths and recurring words.':
+      'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
+  'Unverified suggestions from division lengths.':
+      'Suggestions non vérifiées selon la longueur des sections.',
+  'Unverified suggestions by relative position in the whole text.':
+      'Suggestions non vérifiées selon la position relative dans le texte entier.',
   'Restore original order': 'Rétablir l’ordre initial',
   'Rank previews by meaning': 'Classer les extraits par proximité de sens',
   'Word {0}': 'Mot {0}',

@@ -4,10 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
-- **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
-  protects the nine earlier ties. Compared 38,305 verses and 133,797
-  prose windows in both modes. Frequency ranking remains opt-in.
+- **DID-05**. [Editorial quantity hints](HEXAMETER.md#latin-quantity-review)
+  protect nine earlier ties. [Optional learned votes](HEXAMETER.md#learned-latin-quantities)
+  recovered 41 ordinary and 37 mixed readings on 2,493 additional Latin
+  verses. Mixed acceptance fell by 72 on 133,797 prose windows.
 
+- **Greek plays, Ghazali, the *Kalevala* and the *Heimskringla* in English.** 51 more works from Wikisource, 1 million words: Aristophanes' eleven comedies, all seven tragedies of
+  Sophocles in Plumptre's verse and of Aeschylus in Swanwick's, four of Aeschylus in Morshead's, fifteen of Euripides in Way's, Hanno's voyage and the *Periplus of the Erythraean Sea*,
+  al-Ghazali's *Confessions* beside the Arabic and his *Alchemy of Happiness* twice. 47 stand beside the original
+  ([where they come from](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)).
 - **Ancient and medieval works in English from Wikisource.** 67 older translations, 1.8 million words: MacKenna's Plotinus (*Enneads* I–V), Taylor's Proclus and Iamblichus,
   Julian's speeches and letters, Dryden's and Conington's Virgil, Horace's *Satires* and *Epistles*, Juvenal, Seneca's ten tragedies, Yonge's Cicero, Myers's Pindar,
   Arrian's *Anabasis*, Dionysius the Areopagite, Geoffrey of Monmouth, the *Gesta Romanorum*. 57 of them stand beside the original
@@ -19,7 +24,10 @@ Completed plan items and lanes, newest first.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
   six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
-- **Greek of four more volumes.** 10, 19, 131 and 143 are read and checked, 609,000 words. Apostrophes, words broken at the end of a
+- **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
+  the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
+- **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
+- **Greek of six more volumes.** 10, 19, 40, 131, 142 and 143 are read, checked and offered, 1.1 million words. Apostrophes, words broken at the end of a
   line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
   words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "al-saduq/al-tawhid/thaqalayn/ar-text",
+    "author": "Ibn Bābawayh al-Ṣadūq",
+    "title": "Kitāb al-tawḥīd",
+    "source": "thaqalayn",
+    "variant": "ar-text",
+    "path": "authors/al-saduq/works/al-tawhid/thaqalayn/ar-text.csv",
+    "sha256": "68b1e5870fef270660d8c8cecabe3bb6092edea7b13023c2fbc2f2b580131990",
+    "bytes": 925949,
+    "credit": "Ibn Bābawayh al-Ṣadūq, Kitāb al-tawḥīd. Stichting Thaqalayn, https://thaqalayn.com/book/14, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Sayed Ali Raza Rizvi excluded along with commentary and grades.",
+    "source_url": "https://thaqalayn.com/book/14",
+    "notes": "Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report.",
+    "licence": "CC-BY-4.0",
+    "passages": 575,
+    "revision": "5ec2388aa6409b00ce03a2cde7f2efefbbe386d6"
+  }
+]
