@@ -301,8 +301,8 @@ ten works of Ambrose (Franz Xaver Schulte) and Leo's 96 sermons (M. M. Wilden). 
 see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and numbers](../tool/german_scans_works.json).
 
 - **Not proofread.** 98.8 % of the words of *De fuga saeculi* were right against a proofread text. Some notes, or parts of them, still stand in the text.
-- **Numbers** were checked against the English and Latin editions: all chapters are there. Sections without a number of their own: ten in Irenaeus, five in Ambrose's
-  *De officiis*, thirteen in his two funeral speeches, four in Leo. They stand with the section before.
+- **Numbers** were checked against the English and Latin editions: all chapters are there. Sections without a number of their own: six in Irenaeus, four in Ambrose's
+  *De officiis*, ten in his two funeral speeches, four in Leo. They stand with the section before.
 - **Leo.** The volume prints the first two sermons as one; here they are two, as in Migne. The headings of the sermons are shortened.
 - **Left out**: introductions, notes, and for now Ambrose's *De excessu fratris*, which has no numbers in this print.
 
