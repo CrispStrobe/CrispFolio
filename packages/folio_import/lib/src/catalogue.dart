@@ -128,6 +128,8 @@ final List<CatalogueEntry> catalogue = [
   _mishnah,
   _rashi,
   _tatoebaEnDe,
+  _drey1819(true),
+  _drey1819(false),
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,

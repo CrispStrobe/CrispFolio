@@ -171,3 +171,25 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
 );
 
 Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Object?>;
+
+CatalogueEntry _drey1819(bool reading) => CatalogueEntry.made(
+  reading ? 0.466 : 0.617,
+  () => PackInfo(
+    id: 'drey-1819-unified-${reading ? "reading" : "diplomatic"}',
+    title:
+        'Kurze Einleitung in das Studium der Theologie · 1819 · ${reading ? "Lesetext" : "Diplomatisch"}',
+    author: 'Johann Sebastian Drey',
+    language: 'de',
+    edition: 'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    source: 'https://archive.org/details/kurzeeinleitung00dreygoog',
+    attribution: 'Harvard Divinity School Library und Universitätsbibliothek Bern',
+    notes: [
+      'KI-gestützte Transkription ohne menschliche Schlusskorrektur. Zitate am Druck prüfen.',
+      'S. 14–15, 18–19, 96, 99, 206–207, 216–217 und 226–227 aus Bern (https://books.google.com/books?id=akhIz-PHtqwC).',
+      '§ 264 ist zweimal gedruckt (S. 175 und 177).',
+      if (reading) 'Langes ſ als s. Anmerkungen sind dem vorangehenden Absatz zugeordnet.',
+    ],
+  ),
+  madeAt: 'https://crispstrobe.github.io/CrispFolio/editions/drey/v1',
+);

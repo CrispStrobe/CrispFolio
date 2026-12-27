@@ -128,3 +128,58 @@ Some providers return a valid review inside `page.review`. Both parsers accept
 this only when the root review is absent. An explicit invalid root review still
 fails validation. Offline Python replay rebuilds the reading layer from the
 diplomatic blocks in memory, leaving saved page captures untouched.
+
+## Replacing missing leaves from another copy
+
+Keep one row per page in reading order. Give each image a distinct basename.
+The optional `witness` identifies the library copy. Two libraries can use the
+same physical leaf number. Supply `image_sha256` (or `sha256`) for the exact
+image that will be sent to OCR. A preview and a full scan have different hashes.
+
+```json
+{"pages":[
+  {"id":"p13","image":"harvard-26.png","printed_page":"13","leaf":"n26","witness":"Harvard"},
+  {"id":"p14","image":"bern-14.png","printed_page":"14","leaf":"PA14","witness":"Bern"}
+]}
+```
+
+In Batch OCR choose the images, then **Load page map (JSON)**. The filenames
+must match the selection exactly. The preview follows map order. Remove the map
+to resume manual ordering. Check the source copy, page numbers and transitions
+before authorizing the batch. The Python and Dart live pipelines check each
+supplied digest before sending that image. Previous pages may already have been
+processed when a mismatch is encountered. Dart JSON replay compares the saved
+image hash. Raw response replay has no image bytes to authenticate.
+
+Run `python3 tool/historical_audit.py pages.json --map` for repeated leaves,
+duplicate hashes and jumps in printed numbers. This also accepts the reviewed
+edition's `source-map.json` for inventory checks. It does not read image bytes.
+The live input format requires `printed_page` in Dart. Keep unnumbered leaves
+separate when their logical labels are editorial additions.
+
+For long pages with at least 40 round s characters, Fraktur mode flags a
+nonzero count of long ſ below one tenth of the round s count. It also remains
+an error to lose every long ſ on a full page with at least ten round s.
+Lines longer than 95 characters are flagged in all scripts. These are review
+prompts. Inspect the printed lines and typeface before editing. A Latin
+bibliography can legitimately have few long ſ characters.
+
+## Drey 1819 catalog build
+
+The Harvard and Bern transcription has two German downloads. The Lesetext
+joins divided words and carries notes on preceding passages. The diplomatic
+pack follows the ALTO import. Both retain separate occurrences of § 264.
+See the local edition's REPORT.md for witness boundaries, independent sample
+scores and limitations. Rebuild from its verified reviewed files at the
+repository root with the following commands.
+
+```sh
+(cd "$EDITION" && python3 verify.py)
+dart packages/folio_tools/tool/drey_packs.dart "$EDITION"
+dart test packages/folio_import/test/drey_test.dart
+```
+
+The versioned downloads live in `app/web/editions/drey/v1/`. The edition
+directory, scans and raw captures stay outside the web build. When revising
+the edition, review the expected passage and token totals and publish in a
+new version directory so older clients keep stable downloads.

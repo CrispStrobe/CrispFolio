@@ -26,6 +26,12 @@ class AuditTest(unittest.TestCase):
         self.assertEqual([x["reason"] for x in flags(records)],
                          ["split across blocks", "possible continuing note"])
 
+    def test_multiple_copies_share_leaf_numbers_and_not_checksums(self):
+        rows = [dict(image="a.png", page=13, leaf="n5", witness="A", image_sha256="ABC"),
+                dict(image="b.png", page=14, leaf="n5", witness="B", image_sha256="abc")]
+        self.assertEqual(list(sequence_flags(rows)), [
+            dict(id="b.png", printed_page="14", reason="repeated image", first_id="a.png")])
+
     def test_map_flags_discontinuities_and_repeats(self):
         rows = [
             dict(id="a", printed_page="205", leaf="n214", sha256="abc"),
