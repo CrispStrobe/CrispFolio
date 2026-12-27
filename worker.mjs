@@ -89,22 +89,22 @@ class CompiledApp {
     // Imports
     const dart2wasm = {
             AB: (t, s) => t.set(s),
-      AC: Date.now,
+      AC: s => new Date(s * 1000).getTimezoneOffset() * 60,
       AD: x0 => x0.status,
       AE: (o, p) => p in o,
       B: s => printToConsole(s),
       BB: (o) => new DataView(o.buffer, o.byteOffset, o.byteLength),
-      BC: s => s.toUpperCase(),
+      BC: Date.now,
       BD: x0 => x0.getReader(),
       BE: x0 => x0.groups,
       C: Function.prototype.call.bind(Number.prototype.toString),
       CB: Function.prototype.call.bind(Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength').get),
-      CC: (map, o, v) => map.set(o, v),
+      CC: s => s.toUpperCase(),
       CD: x0 => x0.read(),
       CE: (x0,x1,x2) => x0.postMessage(x1,x2),
       D: Function.prototype.call.bind(BigInt.prototype.toString),
       DB: Function.prototype.call.bind(DataView.prototype.setUint8),
-      DC: (map, o) => map.get(o),
+      DC: (map, o, v) => map.set(o, v),
       DD: x0 => x0.value,
       DE: (o) => Array.isArray(o) || o instanceof Array,
       E: (exn) => {
@@ -117,29 +117,29 @@ class CompiledApp {
         return frames.slice(drop).join('\n');
       },
       EB: o => o.byteOffset,
-      EC: () => new WeakMap(),
+      EC: (map, o) => map.get(o),
       ED: x0 => x0.done,
       EE: (o) => {
         return o instanceof Object.getPrototypeOf(Int8Array);
       },
       F: () => new Error().stack,
       FB: o => o.buffer,
-      FC: s => s.trimRight(),
+      FC: () => new WeakMap(),
       FD: x0 => x0.cancel(),
       FE: a => a.length,
       G: s => JSON.stringify(s),
       GB: (b, o) => new DataView(b, o),
-      GC: s => {
+      GC: s => s.trimRight(),
+      GD: x0 => x0.body,
+      GE: o => o instanceof Array,
+      H: Function.prototype.call.bind(Number.prototype.toString),
+      HB: (b, o, l) => new DataView(b, o, l),
+      HC: s => {
         if (!/^\s*[+-]?(?:Infinity|NaN|(?:\.\d+|\d+(?:\.\d*)?)(?:[eE][+-]?\d+)?)\s*$/.test(s)) {
           return NaN;
         }
         return parseFloat(s);
       },
-      GD: x0 => x0.body,
-      GE: o => o instanceof Array,
-      H: Function.prototype.call.bind(Number.prototype.toString),
-      HB: (b, o, l) => new DataView(b, o, l),
-      HC: (d, digits) => d.toFixed(digits),
       HD: o => typeof o === 'function' && o[jsWrappedDartFunctionSymbol] === true,
       HE: (a, i) => a.splice(i, 1)[0],
       I: Function.prototype.call.bind(String.prototype.indexOf),
@@ -421,7 +421,7 @@ class CompiledApp {
         return 2;
       },
       s: x0 => x0.pop(),
-      sB: s => s.trim(),
+      sB: (d, digits) => d.toFixed(digits),
       sC: (x0,x1,x2,x3,x4,x5) => ({method: x0,headers: x1,body: x2,credentials: x3,redirect: x4,signal: x5}),
       sD: o => {
         if (o === null || o === undefined) return 0;
@@ -429,7 +429,7 @@ class CompiledApp {
         return 2;
       },
       t: x0 => x0.flags,
-      tB: (x0,x1,x2) => x0.share(x1,x2),
+      tB: s => s.trim(),
       tC: (x0,x1) => globalThis.fetch(x0,x1),
       tD: o => {
         if (o === null || o === undefined) return 0;
@@ -437,19 +437,19 @@ class CompiledApp {
         return 2;
       },
       u: (x0,x1,x2,x3) => x0.activate(x1,x2,x3),
-      uB: (x0,x1) => x0.test(x1),
+      uB: (x0,x1,x2) => x0.share(x1,x2),
       uC: (x0,x1) => x0.get(x1),
       uD: o => o instanceof Uint16Array,
       v: x0 => new WebAssembly.Instance(x0),
-      vB: Function.prototype.call.bind(DataView.prototype.setUint16),
+      vB: (x0,x1) => x0.test(x1),
       vC: (wasmFunction,f) => finalizeWrapper(f, function(x0,x1,x2) { return wasmFunction(f,arguments.length,x0,x1,x2) }),
       vD: o => o instanceof Int16Array,
       w: x0 => x0.exports,
-      wB: (o, start, length) => new Uint16Array(o.buffer, o.byteOffset + start, length),
+      wB: Function.prototype.call.bind(DataView.prototype.setUint16),
       wC: (x0,x1) => x0.forEach(x1),
       wD: o => o instanceof Uint8ClampedArray,
       x: x0 => new WebAssembly.Module(x0),
-      xB: Function.prototype.call.bind(DataView.prototype.setUint32),
+      xB: (o, start, length) => new Uint16Array(o.buffer, o.byteOffset + start, length),
       xC: x0 => x0.name,
       xD: o => {
         if (o === null || o === undefined) return 0;
@@ -457,7 +457,7 @@ class CompiledApp {
         return 2;
       },
       y: x0 => new Uint8Array(x0),
-      yB: (o, start, length) => new Uint32Array(o.buffer, o.byteOffset + start, length),
+      yB: Function.prototype.call.bind(DataView.prototype.setUint32),
       yC: x0 => x0.statusText,
       yD: () => {
         // On browsers return `globalThis.location.href`
@@ -472,7 +472,7 @@ class CompiledApp {
           jsArray[jsArrayOffset + i] = getValue(wasmArray, wasmArrayOffset + i);
         }
       },
-      zB: s => new Date(s * 1000).getTimezoneOffset() * 60,
+      zB: (o, start, length) => new Uint32Array(o.buffer, o.byteOffset + start, length),
       zC: x0 => x0.url,
       zD: s => s.trimLeft(),
 
