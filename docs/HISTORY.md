@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Bundled Noto Sans Thai for Thai Bible titles and reading, including offline.
+
 - Added optional CrispTashkeel for Arabic vowel marks. Its output has
   no calibrated percentage. Reading aids and selected words name the
   source inline and put technical details behind the information button.
