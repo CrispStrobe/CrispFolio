@@ -583,6 +583,14 @@ def wikisource_translations(file='wikisource_works.json', language='en'):
                   w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'])
 
 
+def german_fathers():
+    """German translations of the Church Fathers, made into TEI by tool/german_fathers_tei.py."""
+    from german_fathers_tei import source
+    for w in json.loads(read(f'{HERE}/tool/german_fathers_works.json'))['works']:
+        book, translator = source(w)
+        yield row(w['id'], 'de', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'], f'{book}; tr. {translator}', w['file'])
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1397,6 +1405,7 @@ COLLECTIONS = {
     'early-writings': early_writings,
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
+    'german-fathers': german_fathers,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

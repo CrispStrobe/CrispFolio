@@ -18,6 +18,7 @@ import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'german_fathers.g.dart' deferred as german_fathers;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
@@ -281,6 +282,9 @@ Future<String> rowsOf(String collection) async {
     case 'wikisource-french':
       await wikisource_french.loadLibrary();
       return wikisource_french.rows;
+    case 'german-fathers':
+      await german_fathers.loadLibrary();
+      return german_fathers.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;
