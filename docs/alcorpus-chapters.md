@@ -74,3 +74,11 @@ ALCORPUS_SNAPSHOT=/path/to/snapshot PYTHONPATH=tool python3 -m unittest test_alc
 ```
 
 On the ten [previously cited occurrences](alcorpus-evaluation.md), position alone put the reference paragraph first 7 times. With cues it came first 9 times and second once. This measures paragraph retrieval, including the two passages with uncertain word correspondences. The examples informed the rules. A fresh evaluation is still needed before treating these results as predictive.
+
+## Open a parallel passage in the reader
+
+Install both editions of the same pair first. In a linked paragraph open the reader menu and choose **Find a parallel passage**. Select a preview to open the other edition at that reference. Back returns to the original. This works in either direction with the four optional Tier B editions above.
+
+The reader compares the token midpoint of the current paragraph with the corresponding range in the other edition. It offers up to three nearby paragraphs. The CLI additionally supports word queries and lexical cues. The app uses only the installed packs and numeric coordinates. A heading, gap or missing range gives no suggestion.
+
+To check both directions against real imports, set `ALCORPUS_SNAPSHOT` to an absolute snapshot path and run `dart test packages/folio_import/test/alcorpus_links_test.dart` from the repository root.

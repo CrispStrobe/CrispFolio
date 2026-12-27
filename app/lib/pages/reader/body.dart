@@ -1006,6 +1006,12 @@ class _ReaderState extends State<_Reader> {
           tr('Translations and other editions'),
           () => unawaited(openWork(context, _info)),
         ),
+        if (counterpartEdition(_pack) case final id? when shelf.has(id))
+          (
+            Icons.compare_arrows,
+            tr('Find a parallel passage'),
+            () => unawaited(_showCounterpart(context, shelf, _pack, controller.current.value, id)),
+          ),
         for (final f in _facsimiles)
           (
             Icons.photo_library_outlined,
