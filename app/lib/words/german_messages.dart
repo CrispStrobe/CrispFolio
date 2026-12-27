@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Aristotle edition rights unresolved":
+      "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 weitertrainiert (Arabisch)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",
@@ -33,6 +35,10 @@ const germanMessages = {
       'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
   'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
   'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)':
+      'CrispTashkeel (experimentelle arabische Vokalisierung, Q8_0)',
+  'Choose an installed vowel model for this language.':
+      'Ein installiertes Vokalisierungsmodell für diese Sprache wählen.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
   'Crisp Arud returned an invalid verse report.':
       'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
@@ -309,11 +315,13 @@ const germanMessages = {
   'Augustine, after Migne': 'Augustinus nach Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
   'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
-  'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the Lives and Sayings of the desert fathers (Vitae patrum)': 'Werke von 109 Autoren auf Latein, von Cyprian, Minucius Felix und Laktanz bis Beda: Ambrosius, Hieronymus, Rufinus, Hilarius, Leo und Gregor der Große zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Johannes Cassian über die Mönche, Prosper und Fulgentius über die Gnade, Sulpicius Severus und Gregor von Tours zur Geschichte, Gedichte von Sidonius und Venantius Fortunatus, Boethius zu Logik, Musik und Arithmetik, Cassiodor mit seinen Staatsbriefen, Isidor von Sevilla mit seinen Etymologien, dazu die Leben und Sprüche der Wüstenväter (Vitae patrum)',
+  'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words': 'Werke von 112 Autoren auf Latein, von Cyprian, Minucius Felix und Laktanz bis Beda: Ambrosius, Hieronymus, Rufinus, Hilarius, Leo und Gregor der Große zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Johannes Cassian über die Mönche, Prosper und Fulgentius über die Gnade, Sulpicius Severus und Gregor von Tours zur Geschichte, Gedichte von Sidonius und Venantius Fortunatus, Boethius zu Logik, Musik und Arithmetik, Cassiodor mit seinen Staatsbriefen, Isidor von Sevilla mit seinen Etymologien, die Leben und Sprüche der Wüstenväter (Vitae patrum), die Homilien zum Kirchenjahr unter dem Namen des Paulus Diaconus und Festus über die Wörter',
   'Carolingian writers, after Migne': 'Karolingische Autoren nach Migne',
-  'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Werke von 116 Autoren des 8. bis frühen 11. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Walahfrid Strabo, Paschasius Radbertus, Ratramnus, Haimo, Remigius von Auxerre, Smaragdus, Amalar und Sedulius Scotus, die Geschichtsschreiber Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind und Thietmar, Hrotsvits Dramen, Notkers Sequenzen, Odo von Cluny, Gerbert, die Libri Carolini, Dhuoda, Eulogius und Alvarus von Córdoba, die Konzilien von Nizäa (787) und Konstantinopel (869) im Latein des Anastasius sowie viele Heiligenleben',
+  'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Werke von 118 Autoren des 8. bis frühen 11. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Walahfrid Strabo, Paschasius Radbertus, Ratramnus, Haimo, Remigius von Auxerre, Smaragdus, Amalar und Sedulius Scotus, die Geschichtsschreiber Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind und Thietmar, Hrotsvits Dramen, Notkers Sequenzen, Odo von Cluny, Gerbert, die Libri Carolini, Dhuoda, Eulogius und Alvarus von Córdoba, die Konzilien von Nizäa (787) und Konstantinopel (869) im Latein des Anastasius sowie viele Heiligenleben',
   'Popes and later writers, after Migne': 'Päpste und spätere Autoren nach Migne',
   'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Briefe und Dekrete von 57 Päpsten des 7. bis frühen 13. Jahrhunderts auf Latein, mit den Nummern der Briefe: Martin I., Leo III., Nikolaus I., Johannes VIII., die Konzilien Gregors VII., Urban II., Paschalis II., Calixt II., Innozenz II., Eugen III., Hadrian IV. und Innozenz III. mit seinen Werken über das Elend des Menschen und über die Messe; dazu die Predigten Ekberts von Schönau gegen die Katharer',
+  'Councils and liturgy, after Migne': 'Konzilien und Liturgie nach Migne',
+  'Canon law and liturgy of the early Middle Ages in Latin: the Spanish collection of 73 councils and 103 decretals with their canons, the Codex canonum of Quesnel, Irish canons, the Liber diurnus and formularies, monastic rules, the Mozarabic missal and breviary with its psalter and hymns, the Ordines Romani and the prayers of Grimald': 'Kirchenrecht und Liturgie des frühen Mittelalters auf Latein: die spanische Sammlung von 73 Konzilien und 103 Dekretalen mit ihren Kanones, der Codex canonum Quesnels, irische Kanones, der Liber diurnus und Formelsammlungen, Mönchsregeln, das mozarabische Missale und Brevier mit Psalter und Hymnen, die Ordines Romani und die Gebete Grimalds',
   'openMGH: medieval edition texts': 'openMGH: mittelalterliche Editionen',
   'Medieval theological, political and historical texts in scholarly TEI editions': 'Mittelalterliche theologische, politische und historische Texte in wissenschaftlichen TEI-Editionen',
   'School of Salamanca': 'Schule von Salamanca',
@@ -448,8 +456,27 @@ const germanMessages = {
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
-  '{0} is a PDF, which has no paragraphs. Convert it to Word or text first':
-      '{0} ist ein PDF und hat keine Absätze. Wandeln Sie es zuerst in Word oder Text um',
+  "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
+  "Too many pages": "Zu viele Seiten",
+  "Invalid page count: {0}": "Ungültige Seitenzahl: {0}",
+  "Invalid TIFF": "Ungültige TIFF-Datei",
+  "Cannot decode TIFF page {0}": "TIFF-Seite {0} kann nicht gelesen werden",
+  "Image changed: {0}": "Bild geändert: {0}",
+  "No lines on page {0}": "Keine Zeilen auf Seite {0}",
+  "Select a bundled DjVu file instead of an indirect index.":
+      "Wählen Sie eine gebündelte DjVu-Datei statt einer Indexdatei.",
+  "Install {0} on this computer to open the document.":
+      "Installieren Sie {0} auf diesem Computer, um das Dokument zu öffnen.",
+  "Use CrispFolio in a web browser on this device to import PDF or DjVu files.":
+      "Zum Import von PDF und DjVu öffnen Sie CrispFolio auf diesem Gerät im Browser.",
+  "{0} could not read this document. Check for damage or password protection.":
+      "{0} konnte das Dokument nicht lesen. Prüfen Sie es auf Schäden oder Passwortschutz.",
+  "Could not decode the DjVu page.": "Die DjVu-Seite konnte nicht gelesen werden.",
+  "Select a document with 1 to 10000 pages.": "Wählen Sie ein Dokument mit 1 bis 10000 Seiten.",
+  "Select a nonempty document of at most 512 MiB.":
+      "Wählen Sie ein nicht leeres Dokument mit höchstens 512 MiB.",
+  '{0} is a PDF. Import it separately with Batch OCR or historical-ocr':
+      '{0} ist ein PDF. Importieren Sie es getrennt mit Stapel-OCR oder historical-ocr',
   'Choose all files of {0} together': 'Wählen Sie alle Dateien von {0} zusammen aus',
   'Say which language {0} is in, such as --language=la':
       'Wählen Sie, in welcher Sprache {0} geschrieben ist',

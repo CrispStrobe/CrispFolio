@@ -203,8 +203,9 @@ bool isVocalizedHadith(String id) {
   return base.startsWith('arabic-vocalized.') &&
       (base.contains('.hadith-api.') ||
           base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          base.startsWith('arabic-vocalized.ibn-qulawayh.kamil-al-ziyarat.thaqalayn.') ||
           RegExp(
-            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3])?\.thaqalayn\.',
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4])?\.thaqalayn\.',
           ).hasMatch(base) ||
           RegExp(
             r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
@@ -676,8 +677,10 @@ Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
 
-Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async =>
-    importAristotle(await fetch(_catalog(work.place)), info);
+Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async {
+  if (!info.licence.openCorpus) throw const FormatException('Aristotle edition rights unresolved');
+  return importAristotle(await fetch(_catalog(work.place)), info);
+}
 
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
     importPlato(await fetch(_catalog(work.place)), info);
@@ -844,20 +847,21 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit:
         'The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; '
-        'Greek text released CC0 1.0; English translations public domain or Perseus TEI CC BY-SA 4.0; '
+        'Greek line corpus CC0 1.0 with separately licensed exceptions; English translations public domain or Perseus TEI CC BY-SA 4.0; '
         'German translations from Project Gutenberg, public domain',
     source: 'https://aristotle.johnhboyer.com',
     notes: const [
-      'Greek: The Aristotle Reader’s line corpus (CC0 1.0), following editions named per work; '
-          'one passage per Bekker column (for example 1094a), with milestone annotations for the '
+      'Greek: The Aristotle Reader’s line corpus (CC0 1.0), except De Plantis (CC BY-SA 4.0); '
+          'Rhetorica ad Alexandrum Greek redistribution is held pending clearance. '
+          'One passage per Bekker column (for example 1094a), with milestone annotations for the '
           'printed Bekker lines (1094a1, 1094a2, …). The synthetic columns of the Athenian '
           'Constitution (chapter 1a, 1b, …) and other non-Bekker works follow the Reader’s scheme.',
       'English: all 47 works have an English facing translation: the Reader’s primary translations '
           'where worldwide public-domain clearance was verified; Perseus TEI translations under '
           'CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the '
           'Reader’s column-aligned public-domain secondary translations (Owen for Categories, De '
-          'Interpretatione and Posterior Analytics; Wallace for De Anima). English rows are '
-          'download-only and omitted from store builds.',
+          'Interpretatione and Posterior Analytics; Wallace for De Anima). Each licence governs '
+          'its own edition; share-alike editions are Tier B.',
       'German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste '
           'Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and '
           'aligned to the Greek by Bekker column. These are store-safe.',
@@ -1007,13 +1011,14 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
         'Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, '
-        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the '
-        'Lives and Sayings of the desert fathers (Vitae patrum)',
+        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the '
+        'Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year '
+        'under the name of Paul the Deacon, and Festus on words',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -1028,14 +1033,14 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
@@ -1057,7 +1062,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1083,7 +1088,32 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-councils',
+    title: 'Councils and liturgy, after Migne',
+    about:
+        'Canon law and liturgy of the early Middle Ages in Latin: the Spanish collection of 73 '
+        'councils and 103 decretals with their canons, the Codex canonum of Quesnel, Irish canons, '
+        'the Liber diurnus and formularies, monastic rules, the Mozarabic missal and breviary with '
+        'its psalter and hymns, the Ordines Romani and the prayers of Grimald',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(

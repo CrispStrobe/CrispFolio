@@ -62,14 +62,71 @@ dart run packages/folio_tools/bin/folio.dart historical-ocr run/raw \
 Use `run/pages` with `--from-json` for saved page records. Compare line contents, page
 annotations and notes across the exports. The XML serialization and pack revision may differ.
 
-### GUI
+## Importing local scans
 
-In Open files or the proofreading menu choose **Batch OCR**. Configure the service in
-Settings. Select images, check their order and enter the title, author, language,
-first printed page, optional first scan leaf, source and licence. Select the Fraktur
-check for this edition. Review destination, models and count before sending. Stop
-and resume while the screen stays open. Export completed pages before leaving.
-Use a page map with the CLI for discontinuous sequences.
+In **Open files → Choose files**, select a PDF, bundled DjVu, single or multipage
+TIFF, JPEG, PNG or WebP. The same formats work in **Batch OCR**. For a selection
+containing both text and scans, use **Import scans separately from text files**.
+Preview a page with the eye icon and check the order. The first page may be a cover.
+Leave **Use page order without requiring printed numbers** on for covers, unnumbered
+leaves and irregular pagination. Turn it off to check consecutive printed numbers
+against the OCR, or provide a JSON map. Only enable the Fraktur check for Fraktur.
+
+- **Import and transcribe locally** saves one blank, editable passage per page.
+  No service is required. Type the transcription or use the proofreader's OCR menu.
+- **Run OCR** asks for confirmation before sending pages to the configured service.
+  After the whole batch completes, **Save scans and proofread** creates a diplomatic
+  edition with one passage per line and a reading edition with one per paragraph.
+  The two editions have independent correction histories. A paragraph split across
+  consecutive numbered pages can link to both scans.
+- In the reader, **Menu → Proofread & OCR correction** reopens the scans.
+  **Go to scan** in the navigation menu jumps to a page. **Next editorial question**
+  visits pages with review notes, warnings or lower confidence. The model's
+  assessment is a suggestion for inspection. No line coordinates are inferred.
+
+The library stores individual page images locally, shared between both editions.
+Removing the last edition removes its scans. Keep the original file and export
+your text before clearing browser data. Text exports do not include page images.
+Available device or browser storage limits the size of a project.
+
+### Decoders and limits
+
+The release build stages pinned PDF.js and djvu-rs assets and their notices on
+the app's own origin. Only the required decoder loads when a document is selected.
+For a development browser run, first run
+`python3 tool/web_scan_codecs.py app/web/scan-codecs`. A web connection to the
+app may be needed on first use. Document parsing runs in the browser.
+
+On desktop, PDF needs Poppler (`pdfinfo`, `pdftoppm`) and DjVu needs DjVuLibre
+(`djvused`, `ddjvu`). On macOS these are available via
+`brew install poppler djvulibre`. A sandboxed app may lack permission to run
+the tools. Use the web app for PDF and DjVu on native mobile platforms.
+The Dart TIFF decoder needs no external programs. Python uses Pillow for TIFF
+and DjVu. Password-protected PDFs and indirect DjVu indexes are unsupported.
+
+The app accepts up to 10,000 pages and 512 MiB per input file. Multipage
+documents render one page at a time with a maximum long edge of 2,560 pixels.
+TIFF frames are limited to 48 megapixels. These are working images for review.
+Keep the originals for detailed collation.
+
+### Single-document batch examples
+
+These commands submit pages to an OCR service. Replace the example language
+and service as appropriate. For a folder, pass `--documents` to include PDF,
+DjVu and TIFF in addition to standalone images. The document name
+`book.pdf` produces `book-0001.png`, `book-0002.png` and so on in `scans/`.
+Use these expanded names in page maps. Keep page names distinct across inputs.
+
+```sh
+dart packages/folio_tools/bin/folio.dart historical-ocr book.pdf --id=book \
+  --language=la --service=openrouter --page-order --out=dart-book
+python3 tool/historical_ocr.py book.djvu --id book --language la --out python-book
+```
+
+The Python tool now defaults to neutral metadata. Use `--drey` for the
+Drey 1819 defaults. The Dart CLI retains strict printed-page validation
+unless `--page-order` is set. A supplied manifest takes precedence and may
+use `"page_order": true` for an assigned reference in the Dart workflow.
 
 ## Interpreting results
 

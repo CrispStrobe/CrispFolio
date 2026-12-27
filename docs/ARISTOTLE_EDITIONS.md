@@ -1,0 +1,57 @@
+# Aristotle editions and citation evidence
+
+## Rights
+
+The upstream MIT licence covers the software. Each edition has its own terms. The
+[Greek corpus README](https://github.com/johnhboyer-sys/aristotle-reader/blob/7de1a855bf1b08f298d9b4f1084b3c7176f3e016/corpus/greek/README.md)
+explicitly releases those TSV line files under CC0, but excludes two separate
+Greek XML sources. [De Plantis manifest](https://github.com/johnhboyer-sys/aristotle-reader/blob/7de1a855bf1b08f298d9b4f1084b3c7176f3e016/manifests/Plant.yaml)
+identifies its First1KGreek text as CC BY-SA 4.0. The catalogue classifies this edition as Tier B. [Rhetorica ad Alexandrum manifest](https://github.com/johnhboyer-sys/aristotle-reader/blob/7de1a855bf1b08f298d9b4f1084b3c7176f3e016/manifests/RhetAl.yaml)
+identifies the modern Fuhrmann/TLG-derived words relined to Bekker 1831; its
+file is outside the CC0 corpus, so hold redistribution until source-specific
+permission is confirmed despite the site's broad public-domain statement.
+The existing historic HF snapshot is immutable: its original receipt and file
+hash remain historical evidence, not a new rights grant. Do not fetch or
+republish the held Greek edition; correct HF catalogue metadata and adjudicate
+the older file separately. No new HF uploads in this branch.
+
+[Candidate register](../tool/aristotle_candidates.json) records the 18
+public translations absent from the Aristotle collection. High-return first
+targets include Taylor, additional Owen, Roberts, Butcher, Peters and Ellis,
+subject to exact edition/encoding clearance. Some may already exist in other
+collections. Hold modern editions and revisions unless an explicit
+redistribution grant or independent lawful edition is verified. Public US
+availability alone is insufficient for the requested worldwide tiers. Never
+import private-only translations, the TLG raw export, ND or research-only
+data. LSJ's XML derivative remains CC BY-SA; verify morphology and word-link
+layer terms independently. Native local alignment on cleared texts does not
+require redistributing upstream alignment-results files.
+
+Four existing translations had primary-edition labels on secondary text
+payloads: Categories, De Interpretatione and Posterior Analytics are Owen 1853;
+De Anima is Wallace 1882. Correct labels without replacing bytes or pins.
+
+## Initial reader implementation and pilot
+
+* Line offsets in the mirror are Unicode scalar positions; the Dart importer
+  now maps these through whitespace normalization to UTF-16 token positions.
+  Out-of-text marks are reported, not clamped onto the wrong word. Older
+  translation markers without explicit placement evidence are approximate.
+* `projectLineMarkers` uses existing word links, treats contradictory reordered
+  words as evidence, and proposes nondecreasing cuts only with links on both
+  sides. It does not annotate a translation as exact or mutate its bytes.
+  `packages/folio_tools/tool/project_lines.dart [--learn] source.folio translation.folio`
+  emits reviewable JSON; the optional existing local aligner learns from those
+  packs without paid models. The reader can display suggestions beside existing
+  links; stored source marks take precedence.
+* The existing HF Categories Greek and Owen English payloads at
+  `f6bef505cf1e977965a31dbbe545a1c726bb13e1` were independently downloaded and
+  checked against registry byte counts and SHA-256. Greek: 146797 bytes,
+  `4a389875999391722f9526bf4c149b5bc5f825586f8b0ccf9189421894a107e1`;
+  English: 75692 bytes,
+  `c2ab546bfb1a5255d63aa974c0398962b404eb57cce34691ebbf3cece2b5c5ee`.
+  Both packs reopened (30 columns each, 10209 Greek and 13036 English tokens).
+  Greek imported 1104 markers with one terminal/out-of-token mark reported.
+  The CPU-only aligner produced 1029 line suggestions across 30 columns, 621
+  with no weighted crossing links. This measures coverage, not correctness;
+  none is claimed to be a manually verified exact English citation.

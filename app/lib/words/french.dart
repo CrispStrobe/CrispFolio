@@ -112,6 +112,21 @@ const french = {
   'Words, parallel editions and notes': 'Mots, éditions parallèles et notes',
   'Included with this edition': 'Inclus dans cette édition',
   'Batch OCR': 'OCR par lot',
+  "Reading text": "Texte de lecture",
+  "Check the scan against the transcription.": "Comparer la transcription au fac-similé.",
+  "Import scans separately from text files.": "Importer les scans séparément des fichiers texte.",
+  "Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP": "OCR par lot · PDF, DjVu, TIFF, PNG, JPEG, WebP",
+  "File exceeds 512 MiB.": "Le fichier dépasse 512 Mio.",
+  "Check the title and page numbers.": "Vérifier le titre et les numéros de page.",
+  "Saving scan {0} of {1}": "Enregistrement du scan {0} sur {1}",
+  "Import and transcribe locally": "Importer et transcrire localement",
+  "Save scans and proofread": "Enregistrer les scans et relire",
+  'Use page order without requiring printed numbers':
+      'Suivre l’ordre des pages sans exiger de numéro imprimé',
+  'First page number': 'Numéro de la première page',
+  "Go to scan": "Aller au scan",
+  "Preview scan": "Aperçu du scan",
+  "Page images stay on this device unless you send them for OCR. Exported texts exclude the images.": "Les images restent sur cet appareil sauf en cas d’envoi pour OCR. Les textes exportés ne contiennent pas les images.",
   'Previous scan': 'Image précédente',
   'Next scan': 'Image suivante',
   'Open library copy': 'Ouvrir l’exemplaire de la bibliothèque',
@@ -158,6 +173,11 @@ const french = {
   'Stop prevents further passes. A request already sent may finish.':
       'L’arrêt empêche de nouvelles passes. Une requête déjà envoyée peut se terminer.',
   'Save the completed pages before leaving.': 'Enregistrez les pages terminées avant de quitter.',
+  'Use this experimental model': 'Utiliser ce modèle expérimental',
+  'Experimental vowel signs added. Check each suggestion.':
+      'Voyelles expérimentales ajoutées. Vérifiez chaque proposition.',
+  'Experimental vowel signs. No confidence estimate is available.':
+      'Voyelles expérimentales. Aucune estimation de confiance disponible.',
   'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.': 'Pour la métrique, saisir un vers vocalisé par ligne. Séparer les hémistiches par # ou trois espaces.',
   'Scan Arabic metre': 'Analyser le mètre arabe',
   'Exact metre match': 'Correspondance métrique exacte',
@@ -830,6 +850,7 @@ const french = {
   'No citations found between this text and the other texts in your library.':
       'Aucune référence trouvée entre ce texte et les autres textes de votre bibliothèque.',
   'Edition text': 'Texte édité',
+  'Citation marks': 'Repères de citation',
   'Columns and leaves': 'Colonnes et feuillets',
   'Diplomatic text: {0}': 'Texte diplomatique : {0}',
   'Edition text: {0}': 'Texte édité : {0}',

@@ -45,12 +45,12 @@ void main() {
 
   test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
     final ids = hadithEditions.map((e) => e.info().id).toSet();
-    expect(ids, hasLength(28));
-    expect(ids.where(isVocalizedHadith), hasLength(19));
+    expect(ids, hasLength(32));
+    expect(ids.where(isVocalizedHadith), hasLength(23));
     expect(hadithEditions.where((e) => !e.info().licence.storeSafe), hasLength(9));
     expect(ids.where((id) => id.contains('.hadith-api.')), hasLength(7));
     expect(ids.where((id) => id.contains('.al-tusi.')), hasLength(5));
-    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(4));
+    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(7));
     expect(ids.where((id) => id.contains('.uyun-akhbar-al-rida-')), hasLength(2));
     expect(ids.any((id) => id.contains('.nahj-al-balagha.')), isFalse);
     expect(isVocalizedHadith('other.al-tusi.tahdhib-al-ahkam.thaqalayn.ar'), isFalse);
@@ -84,7 +84,7 @@ void main() {
     for (final (name, count) in [
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 38),
+      ('arabic-vocalized', 43),
       ('tafsir', 61),
       ('quran-studies', 21),
     ]) {
@@ -105,6 +105,7 @@ void main() {
             (path.startsWith('authors/al-tusi/works/') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-2-book-') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-7-book-') ||
                 path.startsWith('authors/ibn-qulawayh/works/kamil-al-ziyarat/thaqalayn/') ||
                 path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
           expect(fields, hasLength(3));
@@ -210,7 +211,13 @@ void main() {
   });
 
   test('web pages offer closed collections that have packs', () {
-    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian', 'migne-popes']) {
+    for (final id in [
+      'migne-latin',
+      'migne-fathers',
+      'migne-carolingian',
+      'migne-popes',
+      'migne-councils',
+    ]) {
       expect(named(id).closedToBrowsers, isTrue);
       expect(named(id).inBrowsers, isTrue);
     }
@@ -634,7 +641,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(371));
+    expect(works, hasLength(425));
     expect(
       {for (final w in works) w.author},
       {
@@ -748,6 +755,9 @@ void main() {
         'Desiderius Cadurcensis',
         'Petrus archidiaconus',
         'Orsiesius',
+        'Guillelmus de Conchis',
+        'Sextus Pompeius Festus',
+        'Turgotus Dunelmensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -762,7 +772,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(395));
+    expect(works, hasLength(410));
     expect(
       {for (final w in works) w.author},
       {
@@ -884,6 +894,8 @@ void main() {
         'Notgerus Leodiensis',
         'Bridfertus Ramesiensis',
         'Gerardus S. Medardi',
+        'Adelboldus Traiectensis',
+        'Theodorus Cantuariensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -904,6 +916,20 @@ void main() {
     expect(
       '${collection.entry(letters).made}',
       endsWith('/packs/migne-popes.nicolaus-i-epistolae.folio.gz'),
+    );
+  });
+
+  test('councils and liturgy have their packs in our mirror', () async {
+    final collection = named('migne-councils'), works = await worksOf(collection);
+    expect(works, hasLength(47));
+    expect(
+      works.map((w) => w.id.split('.').last),
+      containsAll(['hispana-concilia', 'missale-mixtum', 'breviarium-gothicum', 'ordines-romani']),
+    );
+    final councils = works.firstWhere((w) => w.id.endsWith('hispana-concilia'));
+    expect(
+      '${collection.entry(councils).made}',
+      endsWith('/packs/migne-councils.hispana-concilia.folio.gz'),
     );
   });
 

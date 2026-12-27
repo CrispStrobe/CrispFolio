@@ -1,0 +1,154 @@
+{
+  "checked": "2026-12-27",
+  "source": "https://github.com/johnhboyer-sys/aristotle-reader/blob/7de1a855bf1b08f298d9b4f1084b3c7176f3e016/shared/lib/works.ts",
+  "source_sha256": "47b13362a5ffe1b16a03bbe48db774813a3de4039661cbda6a1636df508e16af",
+  "scope": "Public registry entries absent from the existing Aristotle collection (not yet deduplicated against other collections); candidates only, no redistribution authorisation. No private entries or alignment data copied.",
+  "public_translation_entries": 63,
+  "matching_current_collection_entries": 45,
+  "candidates": [
+    {
+      "work": "Cat",
+      "translation": "edghill",
+      "edition": "E. M. Edghill (Oxford, 1928)",
+      "slot": "english",
+      "status": "held",
+      "reason": "Prior worldwide clearance unresolved: verify death date and exact edition before acquisition."
+    },
+    {
+      "work": "Cat",
+      "translation": "taylor",
+      "edition": "Thomas Taylor (1812)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1812 translation; verify exact source, transcription and alignment grant."
+    },
+    {
+      "work": "Int",
+      "translation": "edghill",
+      "edition": "E. M. Edghill (Oxford, 1928)",
+      "slot": "english",
+      "status": "held",
+      "reason": "Prior worldwide clearance unresolved: verify death date and exact edition before acquisition."
+    },
+    {
+      "work": "Int",
+      "translation": "taylor",
+      "edition": "Thomas Taylor (1812)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1812 translation; verify exact source, transcription and alignment grant."
+    },
+    {
+      "work": "DA",
+      "translation": "smith",
+      "edition": "J. A. Smith (Oxford, 1931)",
+      "slot": "english",
+      "status": "held",
+      "reason": "1931 edition; confirm applicable jurisdiction and actual grant before acquisition."
+    },
+    {
+      "work": "Meta",
+      "translation": "ross",
+      "edition": "W. D. Ross (Oxford, 1928)",
+      "slot": "english",
+      "status": "held",
+      "reason": "W. D. Ross translation, rights unresolved internationally; do not confuse with G. R. T. Ross."
+    },
+    {
+      "work": "APr",
+      "translation": "owen",
+      "edition": "O. F. Owen (Bohn, 1853)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+    },
+    {
+      "work": "APo",
+      "translation": "mure",
+      "edition": "G. R. G. Mure (Oxford, 1928)",
+      "slot": "english",
+      "status": "held",
+      "reason": "Prior worldwide clearance unresolved; no unlicensed reproduction."
+    },
+    {
+      "work": "APo",
+      "translation": "bouchier",
+      "edition": "E. S. Bouchier (Blackwell, 1901)",
+      "slot": "secondary",
+      "status": "review",
+      "reason": "1901 edition; verify translator death date and transcription grant."
+    },
+    {
+      "work": "Top",
+      "translation": "owen",
+      "edition": "O. F. Owen (Bohn, 1853)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+    },
+    {
+      "work": "SE",
+      "translation": "owen",
+      "edition": "O. F. Owen (Bohn, 1853)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+    },
+    {
+      "work": "EN",
+      "translation": "ross",
+      "edition": "W. D. Ross (Oxford, 1925)",
+      "slot": "secondary",
+      "status": "held",
+      "reason": "W. D. Ross translation, rights unresolved internationally; do not confuse with G. R. T. Ross."
+    },
+    {
+      "work": "EN",
+      "translation": "ostwald",
+      "edition": "Martin Ostwald (Bobbs-Merrill, 1962)",
+      "slot": "third",
+      "status": "held",
+      "reason": "1962 translation; claimed US nonrenewal is not a worldwide redistribution grant."
+    },
+    {
+      "work": "EN",
+      "translation": "peters",
+      "edition": "F. H. Peters (Kegan Paul, rev. ed. 1893)",
+      "slot": "overlay",
+      "status": "priority",
+      "reason": "Historical revised translation; verify exact revision and encoding grant."
+    },
+    {
+      "work": "Pol",
+      "translation": "jowett",
+      "edition": "Benjamin Jowett, rev. W. D. Ross (Oxford, 1921)",
+      "slot": "english",
+      "status": "held",
+      "reason": "1921 revision by W. D. Ross; seek independently cleared original Jowett or explicit grant for the revision."
+    },
+    {
+      "work": "Pol",
+      "translation": "ellis",
+      "edition": "William Ellis (1776; repr. 1912)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical translation, verify the 1912 reprint contributions and encoding."
+    },
+    {
+      "work": "Rhet",
+      "translation": "roberts",
+      "edition": "W. Rhys Roberts (Oxford, 1924)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1924 translation, verify edition/encoding and prefer a licensed independent source."
+    },
+    {
+      "work": "Poet",
+      "translation": "butcher",
+      "edition": "S. H. Butcher (Macmillan, 4th ed. 1907)",
+      "slot": "secondary",
+      "status": "priority",
+      "reason": "Historical 1907 fourth edition, verify edition/encoding and prefer a licensed independent source."
+    }
+  ]
+}

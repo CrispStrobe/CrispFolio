@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:crispfolio/data/drey_proof.dart';
+import 'package:crispfolio/data/scan_proof.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/contribute_page.dart';
 import 'package:crispfolio/pages/proofread_page.dart';
@@ -38,14 +38,14 @@ void main() {
   if (folder != null) {
     testWidgets('a page break survives switching between Drey release packs', (tester) async {
       // Decoding this asset uses a real isolate outside the widget test clock.
-      final proof = await tester.runAsync(DreyProof.load);
+      final proof = await tester.runAsync(ScanProof.load);
       final shelf = await shelfWith([]);
-      for (final id in [DreyProof.reading, DreyProof.diplomatic]) {
+      for (final id in [ScanProof.reading, ScanProof.diplomatic]) {
         final file = File('$folder/$id.folio.gz');
         await shelf.add(Uint8List.fromList(gzip.decode(file.readAsBytesSync())));
         expect(proof!.matches(await shelf.open(id)), isTrue);
       }
-      final pack = await shelf.open(DreyProof.reading);
+      final pack = await shelf.open(ScanProof.reading);
       await show(tester, shelf, const Size(1250, 1000));
       final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
       nav
@@ -68,7 +68,7 @@ void main() {
   }
 
   test('Drey printed lines and reading paragraphs share the same leaves', () async {
-    final proof = await DreyProof.load();
+    final proof = await ScanProof.load();
     expect(proof.spans.map((s) => s.page).toSet(), hasLength(262));
     for (var i = 0; i < 816; i++) {
       final spans = proof.at(true, i);

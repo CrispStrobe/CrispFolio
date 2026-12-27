@@ -12,7 +12,8 @@ import 'models.dart';
 /// The most words to learn from. More hardly helps, and takes time and memory.
 const _enough = 3000000;
 
-/// Models that add marks. Measured in CrispEmbed: docs/diacritics.md there.
+/// Models that add marks. Calibration data, where available, comes from
+/// CrispEmbed (docs/diacritics.md). Experimental models require explicit use.
 const markModels = [
   MarkModel(
     id: 'marks-arabic',
@@ -36,6 +37,20 @@ const markModels = [
       (0.904, 0.97),
       (0.906, 0.99),
     ],
+  ),
+  MarkModel(
+    id: 'marks-tashkeel',
+    title: 'CrispTashkeel (experimental Arabic diacritization, Q8_0)',
+    megabytes: 3, // 3,081,536 bytes.
+    language: 'ar',
+    experimental: true,
+    licence: 'CC-BY-4.0',
+    credit:
+        'CrispTashkeel by CrispStrobe, CC BY 4.0, using al-Mawardi (ClArTTS) and '
+        'al-Kulayni (Thaqalayn), experimental, uncalibrated',
+    address:
+        'https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/arabic-q8_0.gguf',
+    sha256: '9f4d5564611149d8f062fb1580c5e6bda22ef7e105ae34f1e5c9408c1c4b73ae',
   ),
   MarkModel(
     id: 'marks-hebrew',
@@ -230,10 +245,12 @@ Iterable<MarkModel> markModelsFor(String language) {
   ];
 }
 
-/// The installed model for [language], if there is one.
+/// The preferred installed, non-experimental model for [language], if any.
 MarkModel? markModelFor(Library library, String language) => library is! MarkingLibrary
     ? null
-    : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
+    : markModelsFor(
+        language,
+      ).where((m) => !m.experimental && library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
 typedef ModelReadings = ({
@@ -438,6 +455,15 @@ bool isMarkedWithout(PackInfo text, MarkModel model, {MarkModel? helper}) =>
 
 String _readBy(MarkModel model, MarkModel? helper) =>
     'read by ${model.credit}${helper == null ? '' : ', and ${helper.credit}'}${model.measured.isEmpty ? '' : ', with measured certainty'}.';
+
+/// The score of a model suggestion without calibration is stored as zero
+/// for compatibility with the marks layer. Suppress the percentage in readers.
+bool isUncalibratedMark(PackInfo text, AddedMarks mark) =>
+    mark.byModel &&
+    mark.share == 0 &&
+    markModelsFor(
+      text.language,
+    ).any((m) => m.uncalibrated && !isMarkedWithout(text, m) && hasAddedMarks(text));
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {

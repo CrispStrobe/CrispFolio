@@ -4,6 +4,12 @@ Open a passage and select **Predict word classes with CrispNLP** or use **Dictio
 
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
+## Linux preview
+
+The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) includes the command line, graphical app, neural parser and Arabic verse scanner. Use a recent Linux x86-64 system with AVX2, GTK 3 and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
+
+The [new dependency decoder](https://github.com/CrispStrobe/CrispEmbed/blob/639e6d40d/docs/validation/nlp/trees/README.md) picks a complete tree for the predicted root. Hebrew name suggestions recover more named tokens, with more false positives. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` before launch to reproduce the previous decoder. The POS models are unchanged. Keep suggestions separate from the source text.
+
 ## Choose a model and check a reading
 
 Open **Choose prediction model** beside the prediction button. The menu shows
@@ -110,3 +116,5 @@ The first test validates UTF-8 spans and exercises a CLI pipe. Run it again
 with `CRISPNLP_REFINED=1` after installing the two optional weights.
 The second checks native encoder selection, a temporary index and retrieval
 from a two-verse range. These checks do not download data or change books.
+
+See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.

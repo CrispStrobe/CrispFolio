@@ -617,6 +617,8 @@ def main() -> int:
         c.add_author(aid, w["author"])
         c.add_work(aid, wid, w["title"])
         for vid, v in w["variants"].items():
+            if v["licence"] == "LicenseRef-Unknown":
+                continue  # audit-only; never publish or advertise as cleared
             path = v["file"]
             parts = path.split("/")
             sid = parts[4] if len(parts) > 5 else "aristotle-reader"
@@ -628,8 +630,8 @@ def main() -> int:
                     "year": "2026",
                     "editor": w.get("greek_edition") if v["language"] == "grc" else v.get("translator"),
                     "translator": v.get("translator") or None,
-                    "licence": "Mixed: Greek CC0 1.0; English public domain or CC BY-SA 4.0",
-                    "credit": "The Aristotle Reader, John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; Greek CC0 1.0; English per variant (public domain or Perseus CC BY-SA 4.0)",
+                    "licence": "Mixed: per-variant CC0, public domain or CC BY-SA 4.0",
+                    "credit": "The Aristotle Reader, John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; see each variant for its rights and attribution",
                     "url": arist.get("site"),
                     "source_commit": arist.get("commit"),
                     "works_ts_url": arist.get("works_ts_url"),
@@ -839,13 +841,14 @@ tables under `catalog/` are the same data split by level.
   Rows follow Stephanus sections with speaker sigla; only text rows are mirrored,
   not the reader's morphology/LSJ data. Snapshot: `audit/plato_works.json`.
 
-- **Aristotle:** {len(arist['works'])} works in {sum(len(w['variants']) for w in arist['works'])}
-  variants — Greek text from The Aristotle Reader (CC0 1.0), English translations for all works
+- **Aristotle:** {len(arist['works'])} works in {sum(v['licence'] != 'LicenseRef-Unknown' for w in arist['works'] for v in w['variants'].values())}
+  cleared variants — Greek line corpus (CC0 1.0), De Plantis (CC BY-SA 4.0), Greek Rhetorica
+  ad Alexandrum held pending clearance; English translations for all works
   (public domain, or Perseus TEI under CC BY-SA 4.0), and German public-domain translations from
   Project Gutenberg (Rolfes, Gudemann). Rows are aligned by Bekker column (e.g. 1094a) with
   canonical line milestone annotations (1094a1, …); non-Bekker works follow the Reader's synthetic
-  columns. Only text rows are mirrored, not the reader's morphology/LSJ data. English rows are
-  download-only and omitted from store builds. Snapshot: `audit/aristotle_works.json`.
+  columns. Only text rows are mirrored, not the reader's morphology/LSJ data. Tier B applies
+  to individual CC BY-SA editions; their original grants are retained. Snapshot: `audit/aristotle_works.json`.
 
 - **Philosophy in translation:** {len(phil['works'])} public-domain translations — Project Gutenberg
   e-texts of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant,
