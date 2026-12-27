@@ -28,6 +28,13 @@ Completed plan items and lanes, newest first.
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
   in prose, sections in the order 1, 10, 11, 2. Here they have titles, their own order and places as readers cite them, such as
   `ghazal.22.3`. The authors are found under their Persian names and the usual English ones.
+- **1,281 more Hebrew works of Project Ben-Yehuda, 9.4 million words.** The collection `ben-yehuda-classics` has authors who
+  died by 1925: Smolenskin, Krochmal, Schulman, Fuenn, Milton and Shakespeare in Hebrew, Leon Modena, and poems by Abraham ibn Ezra.
+  Short works stand together, a text for each author. [Which, and what is left out](SOURCES.md#authors-of-project-ben-yehuda-who-died-by-1925):
+  of the medieval poets almost all, since the dump has them after modern editions. A note number between two words no longer joins them.
+- **Points for the Hebrew of the Haskalah: the rules stay first.** On 20 pointed works of Project Ben-Yehuda the rules with the
+  rabbinic model have 78 to 81 % of the words right, the model for modern Hebrew 64 to 66 %, fewer than no model
+  ([measurements](DESIGN.md#points-for-the-hebrew-of-the-haskalah)).
 
 - Arabic–Latin parallel previews offer optional lexical cues at a selected
   occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)

@@ -647,6 +647,24 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
   return importBenYehuda(utf8.decode(bytes), info);
 }
 
+/// One work or several, `p23/m10,p23/m11`, and the digest of all of them.
+Future<ImportResult> _benYehudaClassics(PackInfo info, Work work, Loader fetch) async {
+  final [paths, digest] = work.place.split('|');
+  final texts = await fetch.all([
+    for (final path in paths.split(','))
+      raw(
+        'projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/'
+        'txt/$path.txt',
+      ),
+  ]);
+  if (sha256.convert(utf8.encode(texts.join())).toString() != digest) {
+    throw FormatException('The text differs from the verified copy of ${work.title}');
+  }
+  return texts.length == 1
+      ? importBenYehuda(texts.single, info)
+      : importBenYehudaWorks(texts, info);
+}
+
 const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
 Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
@@ -1616,6 +1634,24 @@ final List<Collection> collections = [
       'Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points.',
     ],
     build: _benYehudaPointed,
+  ),
+  Collection(
+    id: 'ben-yehuda-classics',
+    title: 'Project Ben-Yehuda: authors who died by 1925',
+    about:
+        'Novels, histories, essays and poems from the Haskalah to Brenner, Milton, Shakespeare and '
+        'George Eliot in Hebrew, and poems by Abraham ibn Ezra',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Text and points are those of the printed edition, as typed by the volunteers. Most works '
+          'have points on a few words only.',
+      'All authors and translators died by 1925; public domain in Israel since before 1996, and '
+          'therefore in the United States.',
+      'The shorter works of an author stand together in one text.',
+    ],
+    build: _benYehudaClassics,
   ),
   Collection(
     id: 'greek-nt-editions',

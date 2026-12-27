@@ -224,7 +224,8 @@ MarkModel? helperOf(Library library, MarkModel? model, String language) =>
 /// For the Aramaic of the Talmuds it is better without them. It is also better for the
 /// Bible than the older model, which is used where that alone is here. That for modern Hebrew
 /// is not used for the Bible, where it makes more mistakes than the texts alone. The
-/// texts in `he` that folio offers are rabbinic, so it comes last for them.
+/// texts in `he` that folio offers are rabbinic or of the Haskalah, and it is the worst for
+/// both, so it comes last for them.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',

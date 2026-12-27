@@ -1057,6 +1057,19 @@ def ben_yehuda_pointed():
                   w['title'], edition, f"{w['path']}|{w['sha256']}")
 
 
+def ben_yehuda_classics():
+    data = json.loads(read(HERE + '/tool/ben_yehuda_classics.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']) or max(w['deaths']) > 1925:
+            raise ValueError(f"Unexpected work: {w['title']}")
+        editions = w['editions']
+        edition = '; '.join(editions[:3]) + (f'; {len(editions) - 3} more' if len(editions) > 3 else '')
+        if w['translators']:
+            edition = f"Hebrew by {', '.join(w['translators'])} · {edition}"
+        yield row(f"ben-yehuda-classics.{w['id']}", 'he', w['bytes'], ', '.join(w['authors']), w['title'],
+                  edition, f"{','.join(w['paths'])}|{w['sha256']}")
+
+
 def greek_nt_editions():
     data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
     editions = data['editions']
@@ -1296,6 +1309,7 @@ COLLECTIONS = {
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,
+    'ben-yehuda-classics': ben_yehuda_classics,
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),

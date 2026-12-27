@@ -139,9 +139,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   as standalone texts. Check the rights for Rashba and test linking quotes
   introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
   the vocalized and biblical commentary collections.
-- **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
-  Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
-  them to one text for each author, after checking the rights of the editions.
+- **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
+  Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,
+  Harkavy, Geiger and Luzzatto and evaluate Hebrew OCR on the scans.
 
 ### Persian texts
 
