@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
+  program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
 - **Greek of more volumes of Migne.** 34, 127, 132, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
