@@ -1,0 +1,25 @@
+name: Inspect pinned Tafsir Center database
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -fsSL --retry 2 -o quran.db https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/resolve/dbbfa77518a724a10e72d8d7fd48d2d36a50fa9e/quran.db
+          echo '10e61f615ab5e6a3440e8ecc8ba1dc2273d12cd9048752760fe53a44d191cc27  quran.db' | sha256sum -c
+          python3 - <<'PY'
+          import sqlite3,re,collections
+          db=sqlite3.connect('file:quran.db?mode=ro&immutable=1',uri=True)
+          print(db.execute("select name from sqlite_master where type='table'").fetchall())
+          for src in ['tabary','katheer','baghawy','saadi','moyassar','mukhtasar']:
+              q='select surahNo,ayahNo,Mukhtasarar from QuranTafseer' if src=='mukhtasar' else 'select sura,aya,tafsir from tafsir_'+src
+              rows=db.execute(q+' order by 1,2').fetchall()
+              print(src,len(rows),len(set((s,a) for s,a,t in rows)),len(set(t for s,a,t in rows if t)),sum(not (t or '').strip() for s,a,t in rows),max(len(t or '') for s,a,t in rows))
+              print('tags',collections.Counter(tag for s,a,t in rows for tag in re.findall(r'<[/]?([a-zA-Z]+)',t or '')).most_common(10))
+              for s,a,t in rows:
+                  if (s,a) in [(1,1),(2,1),(2,255),(114,6)]: print(s,a,repr((t or '')[:60]),repr((t or '')[-30:]))
+          PY

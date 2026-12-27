@@ -3,7 +3,8 @@
 Lane **GRC-OCR** of [PLAN.md](PLAN.md). Of 41 volumes of the Patrologia Graeca we found no Greek text to download: the Internet
 Archive read them with Latin letters only. `tool/read_greek.py` reads their Greek columns from the pictures of the pages
 ([how it works and how good it is](DESIGN.md#greek-that-the-archive-could-not-read)). It costs nothing but computing time,
-which Kaggle, Colab and a Mac can give. Volume 142 is read; the other 40, with 1,276,554 lines, are in `tool/greek/volumes.json`,
+which Kaggle, Colab and a Mac can give. Volume 142 is read. Volume 15 was read, too, and is
+given up: Origen's Hexapla stands there in up to nine narrow columns, whose lines get mixed. The other 39, with 1,255,047 lines, are in `tool/greek/volumes.json`,
 the longest first.
 
 ## Running it
@@ -50,9 +51,8 @@ The result is one `<volume>.rows.jsonl.gz` for each volume, about 3.5 MB: per pa
    `SOURCES=…/sources dart run tool/corrected.dart …/packs $(ls …/sources | sed 's/.txt.gz//')`, then the first command again for the sizes. For volume 142 it
    takes under a minute and makes 330,362 words, 3.2 MB. The Greek texts named under `reference` have to be in the library.
 4. Check each volume: the columns are in order, and of the words of four letters or more about as many are in the other Greek texts as
-   for volume 142 (88 %; Calfa's volumes have 77 to 90 %). Compare a page with its picture. Look at volumes 15 and 39 closely: Hebrew
-   in the Hexapla, and many notes.
+   for volume 142 (88 %; Calfa's volumes have 77 to 90 %). Compare a page with its picture. Look at volume 39 closely: it has many notes.
 5. Ask the owner, then upload the packs to `cstr/crispfolio-sources`, where they stay for good, and only then land steps 2 and 3: the app
    offers what the catalogue lists. Name the model and its licence (CC BY 4.0) in the notes of the collection and in SOURCES.md.
 
-Later: lay the Latin column beside the Greek one as its translation, and offer the model in the app through CrispEmbed.
+Later: the Latin column as the translation of the Greek one (GRC-OCR-5), and the model in the app through CrispEmbed.

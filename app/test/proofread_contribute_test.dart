@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:crispfolio/data/drey_proof.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/contribute_page.dart';
 import 'package:crispfolio/pages/proofread_page.dart';
@@ -29,6 +32,59 @@ ImportResult _ocrText() => importPlain(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  // Exercise the real release artefacts when building a Drey edition locally.
+  final folder = Platform.environment['DREY_PACKS'];
+  if (folder != null) {
+    testWidgets('a page break survives switching between Drey release packs', (tester) async {
+      // Decoding this asset uses a real isolate outside the widget test clock.
+      final proof = await tester.runAsync(DreyProof.load);
+      final shelf = await shelfWith([]);
+      for (final id in [DreyProof.reading, DreyProof.diplomatic]) {
+        final file = File('$folder/$id.folio.gz');
+        await shelf.add(Uint8List.fromList(gzip.decode(file.readAsBytesSync())));
+        expect(proof!.matches(await shelf.open(id)), isTrue);
+      }
+      final pack = await shelf.open(DreyProof.reading);
+      await show(tester, shelf, const Size(1250, 1000));
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+      nav
+          .push(
+            MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack, initialPassage: 65)),
+          )
+          .ignore();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('13 · '), findsWidgets);
+      await tester.tap(find.byTooltip('Next scan'));
+      await tester.pumpAndSettle();
+      for (final label in ['Show diplomatic lines', 'Show reading paragraph']) {
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('14 · '), findsWidgets);
+      }
+      expect(find.text('Show diplomatic lines'), findsOneWidget);
+      expect(find.byTooltip('Previous scan'), findsOneWidget);
+    });
+  }
+
+  test('Drey printed lines and reading paragraphs share the same leaves', () async {
+    final proof = await DreyProof.load();
+    expect(proof.spans.map((s) => s.page).toSet(), hasLength(262));
+    for (var i = 0; i < 816; i++) {
+      final spans = proof.at(true, i);
+      expect(spans, isNotEmpty);
+      for (final span in spans) {
+        expect(proof.at(false, span.line).single, span);
+        expect(proof.page(span.page)['url'], startsWith('https://'));
+      }
+    }
+    expect(proof.at(true, 65).map((s) => s.page), ['13', '14']);
+    expect(proof.at(false, 527).single.page, '13');
+    expect(proof.at(false, 528).single.page, '14');
+    expect(proof.at(false, 6791).single.page, '255');
+    expect(proof.nextQuestion('253').page, '6');
+  });
+
   testWidgets('ProofreadPage fixes OCR, shows word diff, saves, and updates status', (
     tester,
   ) async {
@@ -67,6 +123,23 @@ void main() {
     expect(updated.passageText(0).trim(), 'In principio sapientia.');
     expect(proofreadStateOf(updated, 0).status, ProofreadStatus.proofread);
     expect(proofreadStateOf(updated, 0).rawOcr, 'In principio ſapientia.');
+    await tester.tap(find.byTooltip('Previous passage'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Correction history'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restore previous text as draft'));
+    await tester.pumpAndSettle();
+    expect((await shelf.open('cusanus-ocr')).passageText(0).trim(), 'In principio sapientia.');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Save this draft before leaving?'), findsOneWidget);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    final restored = await shelf.open('cusanus-ocr');
+    expect(restored.passageText(0).trim(), 'In principio ſapientia.');
+    expect(proofreadHistoryOf(restored, 0), hasLength(2));
+    expect(proofreadStateOf(restored, 0).status, ProofreadStatus.unproofread);
+    expect(find.byType(ProofreadPage), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

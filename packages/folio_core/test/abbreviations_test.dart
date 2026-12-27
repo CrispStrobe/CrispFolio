@@ -15,7 +15,7 @@ Pack text(String id, Iterable<String> passages) {
   );
   for (final (i, p) in passages.indexed) {
     builder.passage('${i + 1}');
-    for (final m in RegExp(r'([\p{L}\p{M}]+)([^\p{L}\p{M}]*)', unicode: true).allMatches(p)) {
+    for (final m in RegExp(r'([\p{L}\p{M}⁊]+)([^\p{L}\p{M}⁊]*)', unicode: true).allMatches(p)) {
       builder.token(m[1]!, after: m[2]!);
     }
   }
@@ -67,6 +67,35 @@ void main() {
     // Neither of them follows a word that the other texts have.
     expect(edition('Xerxes formã Zacharias'), isNot(contains('materia')));
     expect(edition('Bãbalus xõrt'), 'Bãbalus xõrt');
+  });
+
+  test('the signs of prints before 1500', () {
+    const heard = [
+      'Et dicitur quod eius omnibus rebus per semper et propter eorum, sed quia dominus.',
+      'Quoque dicit enim autem quae homines hominibus, et ecclesia saeculi praeter episcopum et dominum.',
+      'Qui prima quam sunt itaque deus et quando contra tenetur, scilicet quasi primo.',
+    ];
+    final others = text('others', [for (var i = 0; i < 40; i++) ...heard]);
+    String read(String printed) {
+      final pack = Pack.open(writeOutAbbreviations(text('print', [printed]), [others]));
+      final words = pack.layer(editionLayer)!;
+      return [for (var t = 0; t < pack.tokenCount; t++) words.value(t)].join(' ');
+    }
+
+    expect(read('⁊ dicit̉ ꝙ eiꝰ oībꝰ reb\uA770'), 'et dicitur quod eius omnibus rebus');
+    expect(read('ꝑ ſemꝑ ⁊ ꝓpt̓ eoꝝ ſꝫ qꝛ dn̄s'), 'per ſemper et propter eorum ſed quia dominus');
+    expect(read('Quoqꝫ dicit em̄ aūt q̄ hoīes ⁊c̄.'), 'Quoque dicit enim autem que homines etc');
+    expect(
+      read('qͥ pͥma ꝙͣ ſūt itaqꝫ ꝯͣ tenet̉ ſcꝫ'),
+      'qui prima quam ſunt itaque contra tenetur ſcilicet',
+    );
+    // The stems of names and titles, whatever ending they have. This print has no `ae`.
+    expect(read('ſcl̓i p̄ter ep̄m ⁊ dn̄m'), 'ſeculi preter episcopum et dominum');
+    // Words that no other text has, by the rules alone, for a stroke is never a misread letter here.
+    expect(
+      read('ꝑſuaſionē ⁊ predicantiū celoꝝ gehēne'),
+      'perſuaſionem et predicantium celorum gehenne',
+    );
   });
 
   test('capitals and joined letters stay as printed', () {

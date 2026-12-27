@@ -1,0 +1,42 @@
+name: Publish pinned Arabic grammar
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-arabic-vocalized-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/corpus/ar-grammar-1324-publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: tool
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_wikisource_ajurrumiyya test_arabic_vocalized
+      - run: python3 tool/mirror_wikisource_ajurrumiyya.py --output review
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Publish verified pages and check remote bytes
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: |
+          python3 tool/mirror_wikisource_ajurrumiyya.py --snapshot review/api-snapshot.json --output review --publish
+          sha256sum review/audit/*.json review/authors/*/works/*/*/*
+          cat review/audit/arabic-vocalized.json
+      - name: Inspect missing commentary and report boundaries
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from screen_tusi import fetch
+          from collections import Counter
+          page, digest = fetch('/chapter/41/1/4')
+          for role in ['hadith', 'commentary']:
+              rows = {k:v for k,v in page.items.items() if k.startswith('/'+role+'/')}
+              print(role, len(rows), Counter(map(len,rows.values())), 'empty', [k for k,v in rows.items() if not v])
+          print('chapter digest', digest)
+          PY

@@ -24,6 +24,15 @@ EARLY = {
 }
 
 
+DEVOTIONAL = {
+    '24': (752, 'Kāmil al-ziyārāt'),
+    '2.2': (409, 'Kitāb al-duʿāʾ'),
+    '2.3': (124, 'Kitāb faḍl al-Qurʾān'),
+    '2.4': (204, 'Kitāb al-ʿišra'),
+}
+BOOKS = {**EARLY, **DEVOTIONAL}
+
+
 class Reports(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -111,14 +120,18 @@ def fetch(path, cache):
 
 
 def build(book, entries):
-    total = EARLY[book][0] if book in EARLY else TOTALS[book]
+    total = BOOKS[book][0] if book in BOOKS else TOTALS[book]
     if len(entries) != total:
         raise ValueError('incomplete volume')
-    if book.startswith('1.'):
-        part = book.split('.')[1]
+    if book == '24':
+        work = dict(author_id='ibn-qulawayh', author='Ǧaʿfar ibn Muḥammad Ibn Qūlawayh al-Qummī',
+                    work_id='kamil-al-ziyarat', title=BOOKS[book][1])
+        translator = 'Sayyid Mohsen Al-Husayni Al-Milani'
+    elif '.' in book:
+        volume, part = book.split('.')
         work = dict(author_id='al-kulayni', author='Muḥammad ibn Yaʿqūb al-Kulaynī',
-                    work_id=f'al-kafi-vol-1-book-{part}',
-                    title=f'al-Kāfī, vol. 1, book {part} — {EARLY[book][1]}')
+                    work_id=f'al-kafi-vol-{volume}-book-{part}',
+                    title=f'al-Kāfī, vol. {volume}, book {part} — {BOOKS[book][1]}')
         translator = 'Muhammad Sarwar'
     elif book in ('11', '12'):
         vol = int(book)-10
@@ -159,14 +172,17 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--screen', action='store_true', help='measure every candidate without publishing')
-    parser.add_argument('--early', action='store_true', help='al-Kāfī I.1–3 and ʿUyūn I–II')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--devotional', action='store_true', help='Kāmil al-ziyārāt and al-Kāfī II.2–4')
+    group.add_argument('--early', action='store_true', help='al-Kāfī I.1–3 and ʿUyūn I–II')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    if args.early:
-        registry = json.loads(Path(__file__).with_name('thaqalayn_early.json').read_text())
+    if args.early or args.devotional:
+        batch = 'early' if args.early else 'devotional'
+        registry = json.loads(Path(__file__).with_name(f'thaqalayn_{batch}.json').read_text())
         inventory = registry['inventory']
         expected = registry['sha256']
-        required = set(EARLY)
+        required = set(EARLY if args.early else DEVOTIONAL)
     else:
         inventory = INVENTORY
         pins = Path(__file__).with_name('thaqalayn_volume_hashes.json')

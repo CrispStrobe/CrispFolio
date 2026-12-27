@@ -12,6 +12,8 @@ import 'build.dart';
 import 'office_web.dart';
 import 'storage.dart';
 
+VerseScanner? get arabicVerseScanner => null;
+
 // Reuse at most one worker between successive reading choices. Check it out
 // exclusively so that cancelling one edit cannot stop a different edit.
 Desk? _idleReader;
@@ -150,7 +152,13 @@ class _BrowserModels implements ModelStore {
   /// page, and so do large models.
   @override
   bool canHold(LocalModel model) =>
-      (!model.convert || model.convertsInPassing) && model.native == null && model.kept < 200;
+      model is! CrispNlpModel &&
+      (!model.convert || model.convertsInPassing) &&
+      model.native == null &&
+      (model.kept < 200 ||
+          // The large word encoder runs in just one worker. Keep the smaller
+          // limit on phones and desktops with little parallel capacity.
+          model is WordLinkModel && model.kept < 300 && spareWorkers > 1);
 
   @override
   Future<Set<String>> installed() async {
@@ -297,6 +305,10 @@ class _BrowserModels implements ModelStore {
   );
 
   @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      throw UserError('CrispNLP requires the desktop app.');
+
+  @override
   bool get linksFast => false;
 
   @override
@@ -326,7 +338,9 @@ class _BrowserModels implements ModelStore {
       );
       final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
       // Reading the model takes as long as some dozen sentences.
-      final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
+      // Each worker has its own encoder and weights.
+      final most = (all.length / 50).ceil(),
+          count = min(most, model.kept >= 150 ? 1 : spareWorkers);
       final judged = List<JSAny?>.filled(all.length, null);
       var done = 0;
       await Future.wait([
@@ -336,6 +350,7 @@ class _BrowserModels implements ModelStore {
               var at = i;
               await for (final j in helper.news('judge', [
                 model.id.toJS,
+                model.matching.name.toJS,
                 for (var p = i; p < all.length; p += count) all[p],
               ], cancel: cancel)) {
                 judged[at] = j;
@@ -351,7 +366,7 @@ class _BrowserModels implements ModelStore {
       cancel?.throwIfCancelled();
       final pack = await desk.run(
         'finish',
-        [model.id.toJS, ...judged],
+        [model.id.toJS, model.matching.name.toJS, ...judged],
         cancel: cancel,
         transfer: true,
       );

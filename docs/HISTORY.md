@@ -8,6 +8,77 @@ Completed plan items and lanes, newest first.
   `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
   the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
   known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
+- **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
+  `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
+  57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where
+  `qͥbꝰ`, `ꝓpt̓` and `dn̄s` stand ([measurements](DESIGN.md)). `⁊` is a word now, and is found as *et*.
+- **What came in this week, beside what was there.** Galen, Aristotle, Alexander, Ptolemy and Archimedes have their Arabic
+  and Latin versions from the Arabic and Latin Corpus in the same place as the Greek: 36 texts. The Latin *De accidenti et morbo* is
+  four books of Galen in one, and stands under each. *De utilitate pulsus*, which the corpus calls *On the Use of Breathing*, is his
+  book on the pulse. The Reichenau prints stood under "Reichenau (collection)", with titles such as *Hec est noua queda[m]*. The
+  first pages say who wrote them and what they are (`tool/blb_prints.txt`): Ulrich Molitor on witches, Vespucci's *Mundus novus* in Latin and German,
+  Trithemius, Tortelli, Gregory the Great. They have a language now, too, and with it dictionaries. Sixteen authors who had two names have one,
+  among them al-Ghazali, Peter Lombard and Innocent III, but not Gaudentius of Brescia and Gaudenzio da Brescia, who are two.
+  Thirty commentaries and studies whose title names the Qur'an stood among its editions. They stand under their authors now, and seven
+  Greek pseudepigrapha, such as the *Letter of Aristeas* and the *Testament of Abraham*, stand with their other editions.
+- Arabic–Latin parallel previews offer optional lexical cues at a selected
+  occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)
+  found the target in the first two results for all 17 Arabic queries.
+
+- MED-24, MED-27 and MED-28 added 121 verified Reichenau OCR and ALTO
+  pairs, eight Berlin manuscript excerpts and eleven SCTA licence groups.
+
+- Restricted Tanzil and Bubenheim editions offer a verified local JSON import.
+  Corpus downloads remain disabled. All 6,236 verses in each file were compared
+  with the imported passages and the Tanzil source notice was retained.
+
+- [Arabic tafsīr](tafsir.md) groups 29 indexed commentaries and 21 studies.
+  Readers can compare overlapping passages at a verse and open the sources
+  in context. The store edition filters each download by licence.
+
+- Reading aids, passage details and word details each remember section order,
+  visibility and default expansion. Suggested Arabic analyses start collapsed.
+  Installing or replacing a dictionary refreshes the selected word. Lane’s
+  opening form stays with the first sentence and Lisān articles can be
+  translated on request without saving a second dictionary.
+- Vocalization labels name the source. The information button opens source
+  details, license, model identifiers and the applicable benchmark. Translation
+  choices expose download URLs and distinguish device limitations.
+- Word-by-word reading uses the selected parallel edition. Embedded glosses
+  require a separate choice per edition. The alignment dialog offers statistical
+  links, two awesome-align extractions and five SimAlign methods. Added a
+  SHA-256-pinned multilingual BERT encoder and a sentence model selector for
+  texts with different divisions. Tested all seven neural settings on the
+  same five-word German–English example. Other language pairs using this
+  encoder remain experimental outside its training pairs.
+- Documentary TEI imports keep the facsimile and line coordinates. The scan
+  viewer has zoom, fit, full-screen and source controls. Remote scans open
+  on request. Checked all four Leipzig witnesses against the pinned files.
+
+- The desktop reader and pasted-text inspector remember a separate
+  [CrispNLP model](crispnlp.md) per language. The twelve choices across five
+  languages include four distilled taggers and the continued Arabic model. Downloads require a separate
+  action. Edition tags are shown only for complete matching word spans.
+- [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
+  covered 26 verses and 184 written words with three models. Optional analysis
+  without vowel marks restores the original spelling and UTF-8 byte ranges.
+- The Hadith browser groups 17 vocalized, two partly vocalized and nine
+  unvocalized editions.
+  The store filter applies per edition. The first five volumes of
+  al-Ṭūsī’s *Tahḏīb al-aḥkām* contain 7,008 reports. The first three books of
+  *al-Kāfī* I and both volumes of *ʿUyūn aḫbār al-Riḍā* are also available.
+- BIB-06/07 added [21 historical witness selections](BIBLICAL_APOCRYPHA.md)
+  under Apocrypha and pseudepigrapha with German and French catalogue labels.
+- Drey’s 1819 edition is available as a reading text and diplomatic transcript.
+  The Arabic–Latin reader links open reviewed chapter ranges across editions.
+- MED-24 and MED-27 added 93 verified BLB OCR witnesses and the four
+  Leipzig excerpts. Local import checks covered Bonaventure BLB 7621173
+  and all 51 Leipzig surfaces. The [follow-up review](MEDIEVAL_ETEXTS.md)
+  covers 249 Reichenau records, eight Berlin excerpts and ten SCTA works.
+  The reader excludes the two full Plaoul texts with mixed permissions.
+- The [offline Latin passage finder](alcorpus-chapters.md) checks four
+  pinned XML files and accounts for merged and reordered chapters of Ibn
+  Sīnā. The ten retrieval checks passed on the actual source editions.
 - **FD-30, FD-32: one better model for all older Hebrew.** `marks-rabbinic-hebrew` is now its third version. On six works that
   it has not learnt from, 80.5 instead of 79.3 % of the words come out right, and 82.5 instead of 82.1 % with the rules. On five
   books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
@@ -16,18 +87,157 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
-- **Rashi, the Tosafists and Rashbam beside the Talmud, and the Mishneh Torah.** Two collections from Sefaria:
-  `talmud-commentaries` has 77 texts with 4.9 million words, `mishneh-torah` fifteen with 770,000 ([which files](SOURCES.md)).
-  What a commentary says on a line has the number of the line. So the app shows it under the line, puts it beside
-  the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
-  `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
-  [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
+- Documentary TEI imports retain folio and line references, both pages of a
+  spread and the source canvas. The [terminology pilot](alcorpus-terms.md)
+  links twelve Arabic–Latin heading pairs to 24 passages.
+- [Historical OCR checks](HISTORICAL_OCR_BATCH.md) flag pagination gaps,
+  compare draft and reviewed stages and verify long s on Fraktur pages.
+  A nested review is accepted only when the root review field is absent.
+- The [Arabic grammar witness](ARABIC_WIKISOURCE_AJURRUMIYYA.md) has
+  per-page token digests and an explicit flag for the uncorrected page.
+  The chapter audit retains partial results and reports incomplete coverage.
+
+- Integrated the reader with the catalogue, import, OCR and language tools.
+  Publication and screening jobs added in this integration run manually.
+- **Study across editions.** Words offers matching editions with supplied
+  lemmas or a supported local model. The selected edition keeps its own
+  references and credits. Bible dictionaries open directly to a scoped lookup.
+  The source browser includes the Talmud commentaries and Mishneh Torah.
+- **Local study tools.** The desktop reader identifies the prediction model and
+  explains unclassified words. Fixed the macOS CLI pipe at end of input.
+  An optional desktop build stages the helper next to the executable.
+  On macOS an ad hoc signed sandboxed test host launched the signed helper
+  and received Latin tags through a pipe.
+  Tested Arabic, Ancient Greek, Hebrew, Latin and Persian with real weights,
+  including the optional Greek and Hebrew variants. On a vocalized Arabic
+  sample all four words received X. Supplied morphology remains separate.
+- **Range search.** Shared-word and semantic searches use the selected span.
+  A native CrispEmbed check on macOS indexed five passages and retrieved a
+  related third passage from a two-passage query. The [live tests](crispnlp.md#verification)
+  run explicitly outside routine CI.
+- **Biblical sources.** Added row-level Greek variant evidence, checked the
+  source counts and coverage, and exercised archive installation safeguards.
+  The [coverage audit](BIBLICAL_COVERAGE.md) records the six historical
+  dictionaries and their source restrictions.
+- **Historical works.** The [OpenITI readings](OPENITI_READINGS.md) and
+  [transmission records](TRANSMISSION.md) extend the historical inventory.
+  The latter includes seven editions, work links and 726 candidate chapter
+  links. The offline research tools provide script display, OCR anchors and
+  proposed evaluation holdouts. The inventory test covers 147 original records.
+- The [Arabic and Latin Corpus](ALCORPUS.md) includes 53 Arabic and 156
+  Latin editions, reviewed work groupings, an offline audit and a pilot
+  count of supplied marks in 21 Arabic editions. The first [vocalized
+  Arabic release](ARABIC_VOCALIZED.md) includes the Hadith API and ClArTTS.
+- The [medieval TEI revision](MEDIEVAL_ETEXTS.md#med-2427-publication-and-reader)
+  includes Hus, 16 Latin Text Archive editions and 33 critical and diplomatic
+  Gracilis texts. The reader retains the distribution tier of each source.
+- **Historical OCR.** Added two-pass OCR and review to Proofread, the
+  `transcribe` command and the batch tool, with resumable results, TEI and
+  ALTO export. Drey 1819 printed pages 100–149 correspond to scan leaves
+  109–158. The initial run identified 15 pages with normalized long s and
+  two incomplete reviews. After parser and prompt fixes, all 50 pages passed
+  validation, with 1,541 lines, 3,053 occurrences of ſ and 9,716 words.
+
+- **Word search.** Readers build a query from the selected word’s available
+  layers. Conditions can apply to one token or anywhere in the passage.
+  The book or sura filter applies to the results, counts and statistics.
+- **Reading across verses.** The study pane remembers a task per edition.
+  In a range, Words moves one verse at a time and returns to the inspected
+  verse after a lookup. Notes shows editable personal notes for the range.
+  The chapter browser follows one source across chapters. Its reference
+  filter can use reader or source numbering while preserving source links.
+- **Export from Words.** The Markdown study can include one row per token
+  with lemma, root, parsing, source tags, segment addresses and uncertainty
+  markers where available. Personal annotations stay out of both exports.
+- **Quran morphology.** The [local importer](../README.md#local-quran-morphology)
+  checks both source notices, verse and segment sequences and totals. The
+  separate edition retains raw analysis, silent suffixes and original
+  addresses for 128,219 segments in 77,429 words across 6,236 ayahs. A
+  shortcut opens the same ayah in parallel without assuming word alignment.
+  Native single-file imports of at least 1 MiB and explicit morphology
+  imports run in a worker isolate using only shelf metadata and file inputs.
+- **Root estimates.** The [evaluation](READING_BENCHMARKS.md#quran-root-estimates)
+  counted 28,040 matches and 21,928 misses among 49,968 supplied word–root
+  pairs. It reports conflicting predictions separately from predictions on
+  unannotated words. The reader identifies estimates and warns about weak
+  roots and attached particles.
+
+- **Source selection.** The scripture browser groups editions by language and
+  filters by source, language and download status. Installed commentaries open
+  directly. Starred editions and commentaries come first within their groups,
+  followed by sources in the text and reader languages. Preferences survive a
+  restart. Removing a work clears its preference and recent entry.
+- **Reading workflow.** Compare opens a parallel reader at the current reference.
+  Find editions and Find commentaries open the relevant library group. Adding
+  or removing a source refreshes the study pane. Back to passage restores the
+  previous study task after word analysis. Concordances now show counts by book
+  or sura and let readers switch directly between sections.
+- **Chapter notes.** Reading aids group embedded notes with commentaries.
+  A chapter browser combines installed sources and edition notes, retains
+  source numbering, filters by text or reference and opens the cited text.
+  Bible commentary lookups reuse reference bounds for the lifetime of a pack.
+- **Local tafsir.** The [file importer](../README.md#local-quran-commentary)
+  validates single ayahs and inclusive ranges within a sura. Overlapping
+  entries appear once per passage. Shared links can name a commentary.
+  Markdown study exports cover both scriptures and credit embedded notes
+  such as the Glossa ordinaria. Personal marks stay private.
+
+- **Quran concordance.** Arabic word details link to matching roots and lemmas
+  where the edition supplies them. Lemma matches preserve vowels. Editions
+  without root data offer a separate estimate. Recognized dictionary headwords
+  have their own results. Readers can filter by sura, form and available parsing,
+  open an occurrence and export the match method with its context.
+
+- **Texts and downloads.** Browse opens scriptures by type, then collections and
+  other sources. The library lists up to five recent texts ahead of the remaining
+  downloads and groups dictionaries and notes by language or reference system.
+  Browse folds on screens under 720 logical pixels tall.
+- **Bible and Quran study.** The side pane follows settled scroll positions and
+  navigation. Pinning a passage or choosing a word or range holds the selection.
+  Readers can focus on words, comparisons, notes, readings or related passages.
+  The phone sheet uses the same task choices. Parallel editions support inspection
+  and search. Quran comparison checks each reference and rejects incomplete ranges.
+  Chapter notes expose the Vulgate’s embedded Glossa before verse selection.
+  Study notes identify the edition and keep personal notes separate.
+- **Reader verification.** Controller, reference, localization and widget checks
+  covered pinning, scrolling, phone layouts, Hebrew numbering and commentary links.
+  [Full-text tests](../app/test/study_live.dart) matched all 6,236 references
+  in the Arabic text and Pickthall translation, opened Quran 2:255 and John 3:16,
+  and checked the same Genesis gloss in chapter and verse views. With the local
+  files listed in the test, run from `app/` using
+  `flutter test --no-pub -j 1 --dart-define=STUDY_FIXTURES=/path/to/files test/study_live.dart`.
+- **Local language analysis.** The desktop reader and `folio nlp` can analyze Arabic, Ancient Greek, Hebrew, Persian and Latin. Pasted text also works without a book. The reader keeps predictions separate from edited readings. The CLI exposes the reader's word inspection, verse scanning and CAMeL ranking through `inspect`, `metre` and `word --readings`. See [model setup and limitations](crispnlp.md).
+
+- **The MGH beside the other editions.** 33 volumes of openMGH now stand under each of the 155 works that they hold, too, 136 of them with the
+  page where it begins: Paul the Deacon's *Historia Langobardorum* and Erchempert in the *Scriptores rerum Langobardicarum*, the lives by
+  Alcuin and Walahfrid in the *Passiones*, all of Claudian, Ausonius and Ennodius. Found by comparing the words of all volumes with those of 3,700
+  Latin texts, not by their titles. 20 volumes with one main work are editions of it, such as Einhard's *Vita Caroli Magni*, and eleven authors who stood there
+  under two names, `Hincmarus Remensis` and `Hincmar of Reims`, have one.
+- **The volumes of the MGH can be cited.** All 153 of openMGH were divided only by their books, so that Thietmar's chronicle was one
+  passage of 140,000 words. Now each page is one, as everybody cites them: `55`, and `55.2` where a second part begins on it, with
+  the works in a volume as headings. The 13 volumes of charters go by the numbers of these, `5` or `Lo_II.5`, with the date in the
+  heading, which was left out before. Where the edition only records a lost charter, the import says so. Words divided at the end
+  of a line were two in 180,000 places (`quo- modo`), and no search found them. They are one now, but for 59 that the source has wrong.
+  18 volumes, all charters among them, and six of the School of Salamanca counted as texts in several languages, and so had no dictionary
+  and no forms of words. They are Latin or Spanish texts now.
+- **Whom Athenaeus quotes.** In the *Deipnosophistae*, 2,635 of the 3,107 set-off quotations in Kaibel's edition, and 2,507 of 3,053 in
+  Gulick's, now know who wrote them (`athenaeus_quotes.dart`): 195 authors. `speaker:Alexis ιχθυς` finds only verses of Alexis, and
+  about thirty poets who had no text here, such as Archestratus, Hermesianax and Strattis, stand among the authors with the
+  place of their first verses (*Apud Athenaeum*). The names are those that Athenaeus gives before a quotation. Where Kaibel refers to a page of
+  Kock's comic fragments, the name was right in 96 of 100, and there the page decides; the others were read through where no
+  reference confirms them, and wherever a second name stands near. Where he doubts, `Antiphanes or Alexis`, nobody is named, and the words count as those of Athenaeus.
 - **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
   Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
   word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.
   One person has one spelling (`PSEVDOLVS`, `Psevdolvs`), and `Clyt.` is Clytemestra if no other name begins so. Where Seneca's scenes
   begin with all who are in them, nobody is named for the first speech; and if only one speaks, as in the *Republic*, there is
   no layer. Text, references and notes of 587 files are the same as before. Texts that are here already have it once they are fetched again.
+- **Rashi, the Tosafists and Rashbam beside the Talmud, and the Mishneh Torah.** Two collections from Sefaria:
+  `talmud-commentaries` has 77 texts with 4.9 million words, `mishneh-torah` fifteen with 770,000 ([which files](SOURCES.md)).
+  What a commentary says on a line has the number of the line. So the app shows it under the line, puts it beside
+  the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
+  `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
+  [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds
@@ -37,7 +247,7 @@ Completed plan items and lanes, newest first.
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
   under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. It runs on Kaggle, Colab
   and a Mac as well ([how](GREEK_OCR.md)), goes on after a stop, and first checks on a known page whether the machine reads right.
-  Volume 142 is read: 330,362 words with columns and letters. The other 40 are open.
+  Volume 142 is read: 330,362 words with columns and letters. The Hexapla in volume 15 cannot be read this way. The other 39 are open.
 - **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
   title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
   a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:
@@ -379,6 +589,12 @@ Completed plan items and lanes, newest first.
   Rule, the Mozarabic Chronicle, Gerbert's synod of Reims, and some fifty lives and miracles of saints. The two collections have 764 works now. Bede's homilies, Rabanus'
   letters and Hilduin are left out: the correction that made Latin Italian has spoiled them.
 - Links to other versions (`cf. hanc versionem`) and the last remains of cut-off notes no longer stand in six older works after Migne.
+- **The popes after Migne**, a collection of its own with 79 works, 2.3 million words: letters and decrees of 57 popes from Martin I to Innocent III, 4,200 letters
+  that are found by their usual numbers (*Nicolaus I, Epistolae* 99), the councils of Gregory VII, and Innocent III on the misery of man and on the mass. With
+  them Eckbert of Schönau against the Cathars and Bernard of Cluny on the unjust steward. For the Carolingians, the commentaries on twenty psalms and on the
+  gospels under the name of Walafrid.
+- The importer knows Roman numbers above 500, numbers that have lost their point, letters that begin in the line of the last, and a year before the
+  number. Six older works have chapters that were missing, or no longer have a number in the text.
 
 ## 2026-12-25
 
@@ -764,7 +980,7 @@ Completed plan items and lanes, newest first.
   Arabic morphological segmenter & root extractor (`arabic_morph.dart`), wired into `DetailView`,
   dictionary stem/root fallback, and Arabic statistical word alignment (`wordStem`); fixed
   `_WordDetails` so morphological analysis aids and additional dictionaries are always available
-  even when Wiktionary is installed; added Perseus/BibleWorks-style `WordStudy` (`word_study.dart`,
+  even when Wiktionary is installed; added `WordStudy` (`word_study.dart`,
   `folio study` / MCP `word_study`, and `DetailView` dialog); added selectable word aligners
   (`Choose word aligner…`) and per-language Precision/Recall/F1/AER benchmark harness
   (`align_benchmark.dart`, `tool/benchmark_aligners.dart`); updated `PLAN.md`, `README.md`,
@@ -1465,3 +1681,50 @@ Completed plan items and lanes, newest first.
 - **Translations in Word layout and coarser divisions** (`7f7b779`, `8ea2545`, `2449849`):
   translations divided less finely than their source align sentence-by-sentence in the reader,
   CLI, MCP and Word exports, preserving formatting and layout.
+
+## Earlier work consolidated from the plan
+
+- **Releases and sources.** Tagged builds cover the web app, CLI and platform
+  apps. Apple store builds filter share-alike and noncommercial resources.
+  The catalogue includes 210 SCTA texts, Cusanus’s 1514 *Opera* volumes 1 and 3,
+  221 Latin and 161 Greek Migne volumes, and the two Vetera Novis collections
+  (238 permissive and 80 share-alike works). The mirror tools use the catalogue
+  paths maintained by `tool/build_hf_catalog.py`.
+- **Texts by tradition.** The catalogue added `byzantine-nt` (27),
+  `greek-nt-editions` (135), `ben-yehuda` (715), `tosefta` (33),
+  `sefaria-classics` (10), `midrash` (21), `minor-tractates` (13) and
+  nine unvocalized Arabic hadith books under ODbL 1.0 outside store builds.
+  Aristotle’s 47 Greek works have facing English translations. Three German
+  translations use Bekker columns and line milestones.
+- **Hebrew readings.** On five Bible books held out from training on the rest
+  of `wlc` and `mishnah`, the rabbinic model scored 77.0% and `marks-older-hebrew`
+  scored 76.7%. On seven rabbinic samples the model scored 76% and the rules
+  scored 81%. Choosing among known forms accounted for 55% of errors.
+  [Reweighting the candidates](DESIGN.md) did not improve the result.
+- **Morphology.** The store review covered LatinCy, the small Greek odyCy model,
+  MACULA Hebrew and both DictaBERT joint models. Converted greCy models remain
+  non-store downloads. In the [Arabic pilot](../tool/arabic_camelbert/README.md),
+  retaining candidate lists helped coverage more than the encoder improved
+  first choices. Marked case forms of `النبوة` became unknown tokens. The
+  part-of-speech model suggested a tag for `من` absent from the candidate list.
+- **Scholarly tools.** The shared work hierarchy connects the catalogue, installed
+  texts and facsimiles. The reader gained multi-column links, dictionary citations,
+  independent morphology suggestions, offline Arabic root search, aligner selection,
+  on-device translation, edition expansion and phrase statistics.
+  [Reader benchmarks](READING_BENCHMARKS.md) cover parallel search and word usage.
+  Cited ranges and EpiDoc gained round-trip tests. The
+  [metre checks](HEXAMETER.md#plato-and-printed-pauses) include suggested and
+  alternative pauses.
+- **Medieval witnesses.** The [acquisition inventory](MEDIEVAL_ACQUISITION.md),
+  [publication log](MEDIEVAL_TEXTS.md) and [Munich audit](MED_MUNICH.md) record
+  four codices, 1,344 scans and 34 fragment images. Clm 26897 has anchors at
+  scans 92–93. MED-13/14 added 60 historical OCR files at revision
+  `66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579` and verified three Latin Dionysius
+  variants. [Albert XIII and XIV](MED_ALBERT.md) have 63 outline entries and
+  17 reversible heading corrections. Sentences I has 46 checked openings and
+  two entries after gaps. [MED-17–23](MEDIEVAL_ETEXTS.md) records edition-level
+  evidence and pinned TEI for four additional sources.
+- **OCR and contributions, phases 1 and 2a.** On-device and provider OCR,
+  proofreading with protected bulk changes, contribution archives, the companion
+  service and [OCR model integration](LECTOR_CRISPEMBED.md) are detailed in
+  the dated entries above.

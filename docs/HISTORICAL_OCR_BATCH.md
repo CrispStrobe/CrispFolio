@@ -184,3 +184,39 @@ The deploy script preserves this directory. Keep both files out of main. The edi
 directory, scans and raw captures stay outside the web build. When revising
 the edition, review the expected passage and token totals and publish in a
 new version directory so older clients keep stable downloads.
+
+## Proofreading Drey (1819)
+
+Open either unified edition and choose Proofread. A reading paragraph may
+cross a page break. Select the scan with the arrows before switching to
+diplomatic lines. The editor opens the first matching printed line on that
+leaf. Switching back opens the corresponding paragraph. Each edition keeps
+its own corrections. The source link identifies the library copy for that
+leaf. The previews have no line coordinates, so page OCR opens for copying
+a selection. Check it against the scan before saving.
+
+Next editorial question cycles through the pages selected from the editorial
+apparatus. These prompts are independent of passage review status. Mark
+specific readings problematic and record the reason in the note. Correction
+history restores previous text into an unchecked draft. Saving creates a
+new revision. A shared pack can contain earlier readings, reviewer names
+and notes even after you clear the current fields.
+
+Regenerate the index from the unified edition directory and both release
+packs from the repository root with these commands.
+
+```sh
+dart packages/folio_tools/tool/drey_packs.dart "$EDITION"
+python3 tool/drey_proof.py "$EDITION"
+```
+
+Check the changes in app/assets/drey_proof.json against the apparatus.
+Publish only the verified PNG files from build/drey-scans under
+readings/drey-1819/v1/ on gh-pages. Use a new version directory and update
+DreyProof.image if any image changes. Keep the packs, working files and local
+review data out of the application bundle.
+
+When both packs are staged, run the release smoke test from app with
+`DREY_PACKS="$PWD/../build/drey" flutter test test/proofread_contribute_test.dart`.
+It checks that the paragraph spanning pages 13 and 14 stays on page 14
+when you switch to diplomatic lines and back.

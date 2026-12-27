@@ -34,6 +34,31 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('private Quran files are checked and stay outside corpus downloads', () {
+    for (final id in ['quran', 'bubenheim']) {
+      expect(localQuranSource(id)?.path, endsWith('/quran.json'));
+      expect(catalogue.singleWhere((e) => e.info().id == id).info().licence.openCorpus, isFalse);
+      expect(() => importLocalQuran(id, utf8.encode('[]')), throwsFormatException);
+    }
+    expect(localQuranSource('pickthall'), isNull);
+  });
+
+  test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
+    final ids = hadithEditions.map((e) => e.info().id).toSet();
+    expect(ids, hasLength(28));
+    expect(ids.where(isVocalizedHadith), hasLength(19));
+    expect(hadithEditions.where((e) => !e.info().licence.storeSafe), hasLength(9));
+    expect(ids.where((id) => id.contains('.hadith-api.')), hasLength(7));
+    expect(ids.where((id) => id.contains('.al-tusi.')), hasLength(5));
+    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(4));
+    expect(ids.where((id) => id.contains('.uyun-akhbar-al-rida-')), hasLength(2));
+    expect(ids.any((id) => id.contains('.nahj-al-balagha.')), isFalse);
+    expect(isVocalizedHadith('other.al-tusi.tahdhib-al-ahkam.thaqalayn.ar'), isFalse);
+    for (final e in hadithEditions) {
+      expect(entryOf(e.ticket).info().id, e.info().id);
+    }
+  });
+
   test('tafsīr and studies preserve references and restrict every OpenITI download', () async {
     for (final (id, safe) in [('tafsir', 14), ('quran-studies', 2)]) {
       final c = named(id);
@@ -59,7 +84,7 @@ void main() {
     for (final (name, count) in [
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 34),
+      ('arabic-vocalized', 38),
       ('tafsir', 29),
       ('quran-studies', 21),
     ]) {
@@ -79,6 +104,8 @@ void main() {
         if (name == 'arabic-vocalized' &&
             (path.startsWith('authors/al-tusi/works/') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-2-book-') ||
+                path.startsWith('authors/ibn-qulawayh/works/kamil-al-ziyarat/thaqalayn/') ||
                 path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
           expect(fields, hasLength(3));
           expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
@@ -128,10 +155,10 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(155));
-    expect(works.map((w) => w.place).toSet(), hasLength(153));
+    expect(works, hasLength(276));
+    expect(works.map((w) => w.place).toSet(), hasLength(274));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(93));
+    expect(prints, hasLength(214));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
@@ -183,7 +210,7 @@ void main() {
   });
 
   test('web pages offer closed collections that have packs', () {
-    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian']) {
+    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian', 'migne-popes']) {
       expect(named(id).closedToBrowsers, isTrue);
       expect(named(id).inBrowsers, isTrue);
     }
@@ -735,7 +762,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(393));
+    expect(works, hasLength(395));
     expect(
       {for (final w in works) w.author},
       {
@@ -863,6 +890,23 @@ void main() {
     expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));
   });
 
+  test('the letters of the popes have their packs in our mirror', () async {
+    final collection = named('migne-popes'), works = await worksOf(collection);
+    expect(works, hasLength(79));
+    final authors = {for (final w in works) w.author};
+    expect(authors.where((a) => RegExp(r' (?:anti)?papa$').hasMatch('$a')), hasLength(56));
+    expect(authors.where((a) => !RegExp(r' (?:anti)?papa$').hasMatch('$a')), {
+      'Gerbertus Aureliacensis (Silvester II)',
+      'Eckbertus Schonaugiensis',
+      'Bernardus Cluniacensis',
+    });
+    final letters = works.firstWhere((w) => w.id.endsWith('nicolaus-i-epistolae'));
+    expect(
+      '${collection.entry(letters).made}',
+      endsWith('/packs/migne-popes.nicolaus-i-epistolae.folio.gz'),
+    );
+  });
+
   test('sizes are for people', () {
     expect(
       [
@@ -883,7 +927,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(210));
+      expect(scta, hasLength(211));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -953,19 +997,49 @@ void main() {
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
   });
+  test('SCTA verified reading texts preserve grants and pinned URLs', () async {
+    final collection = named('scta');
+    final works = await worksOf(collection);
+    for (final work in works) {
+      final entry = collection.entry(work);
+      expect(entry.info().licence.openCorpus, isTrue);
+      expect(entry.info().licence.storeSafe, isFalse);
+      if (!work.place.startsWith('authors/')) {
+        expect(work.id, isNot(anyOf('scta.plaoulcommentary', 'scta.plaoulreportatio')));
+        continue;
+      }
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/la-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, hasLength(64));
+      expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different TEI');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
   test('priority TEI preserves the published revision and distribution tiers', () async {
     for (final id in ['medieval-tei', 'medieval-tei-research']) {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 5 : 49));
+      expect(works, hasLength(store ? 13 : 49));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
-        if (work.id.startsWith('medieval-tei.leipzig-')) {
+        if (work.place.contains('|')) {
           final [path, revision, digest] = work.place.split('|');
-          expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          if (work.id.startsWith('medieval-tei.leipzig-')) {
+            expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          }
+          expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
           expect(path, endsWith('-tei.xml'));
           expect(entry.info().licence.id, 'CC0-1.0');
@@ -1006,7 +1080,7 @@ void main() {
         });
         expect(newUrl?.pathSegments[4], 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3');
         expect(newUrl?.path, endsWith(newWork.place));
-        expect(newWork.language, id == 'openmgh' ? 'mul' : 'es');
+        expect(newWork.language, id == 'openmgh' ? 'la' : 'es');
       }
       final w = works.first;
       final entry = collection.entry(w);

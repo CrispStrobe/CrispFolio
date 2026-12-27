@@ -32,6 +32,51 @@ class ProofreadState {
   bool get edited => rawOcr != null;
 }
 
+/// A saved change, including the review state immediately after that change.
+class ProofreadRevision {
+  const ProofreadRevision({
+    required this.before,
+    required this.after,
+    required this.status,
+    required this.reviewer,
+    required this.note,
+    required this.timestamp,
+  });
+
+  final String before;
+  final String after;
+  final ProofreadStatus status;
+  final String reviewer;
+  final String note;
+
+  /// ISO 8601 UTC time of the edit.
+  final String timestamp;
+}
+
+/// Passage revisions in save order, oldest first. Pack annotations retain
+/// insertion order even when two edits have the same timestamp.
+List<ProofreadRevision> proofreadHistoryOf(Pack pack, int passage) {
+  final revisions = <ProofreadRevision>[];
+  for (final a in pack.annotationsOf(passage)) {
+    if (a.type != 'proofread-revision') continue;
+    final data = a.data;
+    final status = ProofreadStatus.values.asNameMap()[data['status']];
+    final before = data['before'], after = data['after'], timestamp = data['timestamp'];
+    if (status == null || before == null || after == null || timestamp == null) continue;
+    revisions.add(
+      ProofreadRevision(
+        before: before,
+        after: after,
+        status: status,
+        reviewer: data['reviewer'] ?? '',
+        note: data['note'] ?? '',
+        timestamp: timestamp,
+      ),
+    );
+  }
+  return revisions;
+}
+
 /// Aggregate proofreading progress across all passages of a [Pack].
 class ProofreadSummary {
   const ProofreadSummary({
@@ -160,6 +205,7 @@ ProofreadEditResult editPassage(
   ProofreadStatus? status,
   String reviewer = '',
   String note = '',
+  bool replaceMetadata = false,
   List<Map<String, String>> ocrRuns = const [],
 }) {
   if (passage < 0 || passage >= pack.passageCount) {
@@ -171,6 +217,24 @@ ProofreadEditResult editPassage(
   final originalRaw = existingState.rawOcr ?? currentText;
   final changed = cleaned != currentText;
   final effectiveStatus = status ?? existingState.status;
+
+  final effectiveReviewer = replaceMetadata || reviewer.isNotEmpty
+      ? reviewer
+      : existingState.reviewer;
+  final effectiveNote = replaceMetadata || note.isNotEmpty ? note : existingState.note;
+  final revised =
+      changed ||
+      effectiveStatus != existingState.status ||
+      effectiveReviewer != existingState.reviewer ||
+      effectiveNote != existingState.note;
+  if (!revised && ocrRuns.isEmpty) {
+    return ProofreadEditResult(
+      bytes: PackBuilder.from(pack).build(),
+      originalText: originalRaw,
+      newText: cleaned,
+      changed: false,
+    );
+  }
 
   // Preserve non-derived layer names (PackBuilder.from drops fold/word caches).
   final extraLayers = [
@@ -193,13 +257,16 @@ ProofreadEditResult editPassage(
   final newEnds = List<int>.filled(pack.passageCount, 0);
 
   for (var p = 0; p < pack.passageCount; p++) {
-    if (p == passage && changed) {
+    if (p == passage && (changed || oldStarts[p] == oldEnds[p])) {
       final (:lead, :tokens) = _tokenisePassage(cleaned);
       builder.passage(pack.refs[p], lead: lead);
       newStarts[p] = builder.tokenCount;
       for (final (:word, :after) in tokens) {
         builder.token(word, after: after);
       }
+      // An empty correction still needs a span. A point between passages
+      // would attach the line, OCR and history to the preceding passage.
+      if (tokens.isEmpty) builder.token('', after: '');
       newEnds[p] = builder.tokenCount;
     } else {
       builder.passage(pack.refs[p], lead: pack.lead(p));
@@ -224,13 +291,17 @@ ProofreadEditResult editPassage(
   final targetNewEnd = newEnds[passage];
   final delta = (targetNewEnd - targetNewStart) - (targetOldEnd - targetOldStart);
 
+  final reanchor = changed || delta != 0;
+
   int remapStart(int index) {
+    if (!reanchor) return index;
     if (index < targetOldStart) return index;
     if (index >= targetOldEnd) return index + delta;
     return targetNewStart;
   }
 
   int remapEnd(int index) {
+    if (!reanchor) return index;
     if (index <= targetOldStart) return index;
     if (index >= targetOldEnd) return index + delta;
     return targetNewEnd;
@@ -248,9 +319,9 @@ ProofreadEditResult editPassage(
     if (inTarget && a.type == 'ocr') continue;
     if (inTarget && clearDoubt && a.type == 'doubt') continue;
 
-    final mappedStart = inTarget && changed ? targetNewStart : remapStart(a.start);
-    final mappedEnd = inTarget && changed
-        ? (a.start == a.end ? targetNewStart : targetNewEnd)
+    final mappedStart = inTarget && reanchor ? targetNewStart : remapStart(a.start);
+    final mappedEnd = inTarget && reanchor
+        ? (a.start == a.end && a.type != 'line' ? targetNewStart : targetNewEnd)
         : remapEnd(a.end);
     builder.annotations.add(Annotation(a.type, mappedStart, mappedEnd, a.data));
   }
@@ -265,10 +336,9 @@ ProofreadEditResult editPassage(
     builder.annotations.add(Annotation('ocr', targetNewStart, targetNewEnd, {'raw': originalRaw}));
   }
 
-  // Record proofread status annotation when non-default or metadata is attached.
-  final effectiveReviewer = reviewer.isNotEmpty ? reviewer : existingState.reviewer;
-  final effectiveNote = note.isNotEmpty ? note : existingState.note;
+  // Explicitly resetting a problematic passage must override inferred doubt.
   if (effectiveStatus != ProofreadStatus.unproofread ||
+      pack.annotationsOf(passage).any((a) => a.type == 'doubt') ||
       effectiveReviewer.isNotEmpty ||
       effectiveNote.isNotEmpty) {
     builder.annotations.add(
@@ -276,6 +346,19 @@ ProofreadEditResult editPassage(
         'status': effectiveStatus.name,
         if (effectiveReviewer.isNotEmpty) 'reviewer': effectiveReviewer,
         if (effectiveNote.isNotEmpty) 'note': effectiveNote,
+      }),
+    );
+  }
+
+  if (revised) {
+    builder.annotations.add(
+      Annotation('proofread-revision', targetNewStart, targetNewEnd, {
+        'before': currentText,
+        'after': cleaned,
+        'status': effectiveStatus.name,
+        if (effectiveReviewer.isNotEmpty) 'reviewer': effectiveReviewer,
+        if (effectiveNote.isNotEmpty) 'note': effectiveNote,
+        'timestamp': DateTime.now().toUtc().toIso8601String(),
       }),
     );
   }
@@ -506,9 +589,9 @@ BulkCorrectionPreview previewBulkCorrection(
     }
     if (!passageChanged) continue;
     buf.write(text.substring(cursor));
-    matches.add(
-      BulkCorrectionMatch(passage: p, ref: pack.refs[p], before: text, after: buf.toString()),
-    );
+    final after = buf.toString();
+    if (after.trim() == text) continue;
+    matches.add(BulkCorrectionMatch(passage: p, ref: pack.refs[p], before: text, after: after));
   }
 
   return BulkCorrectionPreview(
@@ -526,6 +609,7 @@ Uint8List applyBulkCorrection(Pack pack, BulkCorrectionPreview preview, {String 
   var current = pack;
   Uint8List? latest;
   for (final match in preview.matches) {
+    if (match.after.trim() == current.passageText(match.passage).trim()) continue;
     final result = editPassage(current, match.passage, match.after, reviewer: reviewer);
     latest = result.bytes;
     current = Pack.open(latest);

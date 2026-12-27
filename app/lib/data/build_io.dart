@@ -14,6 +14,8 @@ import 'package:http/http.dart' as http;
 import 'build.dart';
 import 'storage.dart';
 
+VerseScanner? get arabicVerseScanner => arudExecutable == null ? null : scanArud;
+
 /// Downloads and builds a pack beside the app, so that it stays responsive.
 Future<Download> downloadPack(
   String id,
@@ -72,6 +74,10 @@ class _FolderModels implements ModelStore {
     final file = _library.modelFile(id);
     if (file.existsSync()) await file.delete();
   }
+
+  @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      predictCrispNlp(model, _library.modelFile(model.id), text, cancel: cancel);
 
   @override
   bool get linksFast => matchingLibrary != null;
@@ -187,7 +193,7 @@ class _FolderModels implements ModelStore {
     final workers = _onPhone ? 1 : threads.clamp(1, 4);
     return _runIsolate<Uint8List, double>(
       _linkBetterEntry,
-      (job, linkModels.indexOf(model), _library.modelFile(model.id).path, workers, threads),
+      (job, model, _library.modelFile(model.id).path, workers, threads),
       onProgress: onProgress,
       cancel: cancel,
       cooperative: true,
@@ -397,9 +403,9 @@ void _addEntry((SendPort, Object?) args) {
 
 Future<void> _linkBetterEntry((SendPort, Object?) args) {
   final (reply, raw) = args;
-  final (job, model, path, workers, threads) = raw! as (LinkJob, int, String, int, int);
+  final (job, model, path, workers, threads) = raw! as (LinkJob, WordLinkModel, String, int, int);
   return _cooperativeBody<Uint8List>(reply, (cancel, progress) async {
-    final links = startLinking(job);
+    final links = startLinking(job)..useNumbers = false;
     var told = 0.0;
     void tell(double done) {
       if (done - told >= 0.005) progress(told = done);
@@ -413,10 +419,12 @@ Future<void> _linkBetterEntry((SendPort, Object?) args) {
     final pairs = links.sentences, judged = <Float32List>[];
     final native = switch (matchingLibrary) {
       null => null,
-      final library => NativeMatcher(library, path, threads: threads),
+      final library => NativeMatcher(library, path, threads: threads, matching: model.matching),
     };
     try {
-      final answers = native?.judge(pairs) ?? matchWords(path, pairs, workers: workers);
+      final answers =
+          native?.judge(pairs) ??
+          matchWords(path, pairs, workers: workers, matching: model.matching);
       await for (final j in cancel.bind(answers)) {
         judged.add(j);
         tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
@@ -425,7 +433,7 @@ Future<void> _linkBetterEntry((SendPort, Object?) args) {
       await native?.close();
     }
     cancel.throwIfCancelled();
-    links.finish(linkModels[model], judged);
+    links.finish(model, judged);
     return links.pack;
   });
 }

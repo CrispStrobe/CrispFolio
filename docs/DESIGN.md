@@ -32,6 +32,7 @@ are in English and indexed only folded. `refers`, `subject`, `frame` and `head` 
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
 `speaker` names the author of an extract, at the words that name them in the text, and in plays and
 dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
+In Athenaeus it names whom he quotes, and `Athenaeus` at everything else, quotations without a certain author included.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
@@ -233,6 +234,20 @@ for passages like one in such a text, no model is needed then; for words of one'
 
   Where the scan is worse, fewer can be written out: 67 % of all. Of all words of the two works, 45 and 51 %
   are found in the right order instead of 34 and 42 %; the others are misread otherwise, or cut apart (`reperíun tur`).
+  Prints before 1500 that a better program read, such as those from Reichenau, have the signs themselves: `ꝑ`, `ꝓ`, `ꝰ`, `ꝫ`, `ꝝ`,
+  `ꝯ`, `ꝙ`, `⁊`, a hook for `ur` (`dicit̉`), letters over letters (`qͥ`). Where at least one word in 500 has one of these, a stroke is
+  never a misread letter, words that no other text has are written out by the rules of the signs, and stems such as `ep̄` and `xp̄` take any
+  ending. If the print has `que` for `quae`, so do the words written out. Measured on four prints with 96,000 such words, against the editions in Migne:
+
+  | | words with a sign compared | written out | right of these | pairs of neighbouring words that a search finds |
+  | --- | --- | --- | --- | --- |
+  | Gregory, *In Ezechielem* | 16,953 | 100 % | 94 % | 40 → 79 % |
+  | Gregory, *Dialogi* | 8,589 | 100 % | 90 % | 38 → 77 % |
+  | Cassiodorus, *Historia tripartita* | 17,222 | 99 % | 85 % | 37 → 63 % |
+  | Gregory, *Regula pastoralis* | 6,869 | 100 % | 92 % | 39 → 74 % |
+
+  Many of the others are only spelled otherwise (`nanque`, `eundem` for `eumdem`), or the edition itself is misread, as is that of Cassiodorus.
+  The Cusanus stays as it was.
 - `folio_tools/tool/corrected.dart` makes finished packs of scans corrected so, as `tool/corrected_works.json`
   lists them with the texts whose words it goes by; `generate_works.py` then offers them in place of the raw scan.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,

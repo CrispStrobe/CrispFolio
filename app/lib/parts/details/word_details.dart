@@ -34,22 +34,24 @@ class _WordDetailsState extends State<_WordDetails> {
   late final List<Map<String, String>> _parts = [
     for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
   ];
-  late Future<List<Json>> _entries = _lookUp();
-  late int _dictionaries = _shelf.packs.length;
+  late Future<List<Json>> _entries;
+  List<PackInfo>? _dictionaries;
 
-  /// Whether a dictionary for this language is installed.
-  int get _dictionaryCount => _shelf.packs
-      .where((p) => p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language))
-      .length;
-
-  bool get _served => _dictionaryCount > 0;
+  bool get _served => _dictionaries!.isNotEmpty;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final now = ShelfScope.of(context).packs.length;
-    if (now != _dictionaries) _entries = _lookUp();
-    _dictionaries = now;
+    final now = [
+      for (final p in ShelfScope.of(context).packs)
+        if (p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language)) p,
+    ];
+    // Replacing a dictionary must refresh an open word even if its ID stays
+    // the same. Saving a translation should leave the rest of the pane alone.
+    if (!listEquals(_dictionaries, now)) {
+      _dictionaries = now;
+      _entries = _lookUp();
+    }
   }
 
   bool get _arabic => isArabic(_pack.info.language);
@@ -60,14 +62,14 @@ class _WordDetailsState extends State<_WordDetails> {
       if (part['camelCandidates'] case final String raw when _arabic)
         arabicCandidateEvidence(
           part['text']!,
-          _decoded.putIfAbsent(raw, () => _decodeReadings(raw)),
+          _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw)),
         )
       else
         null,
   ];
   late final _morphs = [
     for (final part in _parts)
-      _arabic && (_guessed(part) || part['lemma'] == null)
+      _arabic && part['segment'] == null && (_guessed(part) || part['lemma'] == null)
           ? analyzeArabicWord(part['text']!)
           : null,
   ];
@@ -77,6 +79,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final found = <Json>[];
     for (final (i, part) in _parts.indexed) {
       final strong = part['strong'], lemma = part['lemma'], surface = part['text']!;
+      if (surface.isEmpty) continue;
       final morph = _morphs[i];
       final language = _pack.info.language;
       final seen = <String>{};
@@ -126,6 +129,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 e['tokenPart'] == i && e['dictionary'] == 'lisan-ar' && e['possibleMatch'] != true,
           )) {
         final roots = {
+          ?part['root'],
           ?_lexemes[i]?.root,
           for (final entry in found)
             if (entry['tokenPart'] == i && entry['possibleMatch'] != true)
@@ -157,16 +161,18 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 
   List<Widget> _arabicDictionaries() {
-    final entry = _lexemes.firstOrNull;
-    final morph = _morphs.firstOrNull;
-    final part = _parts.first;
+    final stem = _parts.indexWhere((p) => p['root'] != null);
+    final index = stem >= 0 ? stem : 0;
+    final entry = _lexemes[index];
+    final morph = _morphs[index];
+    final part = _parts[index];
     final word =
         entry?.laneHeadword ??
         (morph == null ? part['lemma'] : null) ??
         _evidence.firstOrNull?.lemma ??
         morph?.stem ??
         part['text']!;
-    final root = entry?.root ?? _evidence.firstOrNull?.root ?? morph?.root;
+    final root = part['root'] ?? entry?.root ?? _evidence.firstOrNull?.root ?? morph?.root;
     return [
       _dictionaryLink(
         "Lane’s Arabic–English Lexicon",
@@ -234,67 +240,90 @@ class _WordDetailsState extends State<_WordDetails> {
               style: theme.textTheme.bodySmall,
             ),
           ),
-        ?_points(context, word.$2),
-        if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
-          OutlinedButton.icon(
-            icon: const Icon(Icons.download),
-            label: Text(tr('Download CAMeL Morph readings')),
-            onPressed: _shelf.downloads.containsKey(info.id)
-                ? null
-                : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
-          ),
-        if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
-          _Counterparts(
-            _pack,
-            word.$2,
-            word.$3,
-            other,
-            key: ValueKey((word.$2, other.info.id)),
-            onChanged: widget.onLinked,
-          ),
-        for (final (i, part) in _parts.indexed)
-          _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
-        _Sentence(_pack, word.$2, onWord: widget.onWord),
-        QuickTranslation(_pack, widget.detail.passage),
-        Later<List<Json>>(
-          _entries,
-          explain: explain,
-          (entries) => entries.isNotEmpty
-              ? Entries(entries)
-              : _served && _lexemes.every((entry) => entry == null)
-              ? Message(tr('No dictionary article found for this form.'))
-              : const SizedBox.shrink(),
-        ),
-        if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
-          ReadingAids(
-            _pack,
-            kinds: {
-              if (!_served && !_arabic) AidKind.dictionary,
-              if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
-            },
-          ),
-        if (_served || _arabic)
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
-            children: [
-              if (_arabic) ..._arabicDictionaries(),
-              ReadingAids(_pack, kinds: const {AidKind.dictionary}),
+        StudySections('word', [
+          if (_served)
+            StudySection('articles', tr('Dictionary articles'), [
+              Later<List<Json>>(
+                _entries,
+                key: ObjectKey(_entries),
+                explain: explain,
+                (entries) => entries.isNotEmpty
+                    ? Entries([
+                        if (_arabic) ...entries.where((e) => e['dictionary'] == 'lane-ar'),
+                        ...entries.where((e) => !_arabic || e['dictionary'] != 'lane-ar'),
+                      ])
+                    : Message(tr('No dictionary article found for this form.')),
+              ),
+            ]),
+          StudySection('word', tr('Word study'), [
+            ?_points(context, word.$2),
+            if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
+            if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
+              OutlinedButton.icon(
+                icon: const Icon(Icons.download),
+                label: Text(tr('Download CAMeL Morph readings')),
+                onPressed: _shelf.downloads.containsKey(info.id)
+                    ? null
+                    : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
+              ),
+            if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
+              _Counterparts(
+                _pack,
+                word.$2,
+                word.$3,
+                other,
+                key: ValueKey((word.$2, other.info.id)),
+                onChanged: widget.onLinked,
+              ),
+            if (_pack.layerNames.contains('segment')) ...[
+              SourceCredit(info),
+              Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
             ],
-          ),
-        if (info.language.startsWith('de'))
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(Icons.travel_explore),
-              label: Text(tr('Look up in Grimm and other dictionaries')),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+            for (final (i, part) in _parts.indexed)
+              _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
+          ]),
+          StudySection('sentence', tr('Translation'), [
+            _Sentence(_pack, word.$2, onWord: widget.onWord),
+            if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
+          ]),
+          StudySection('sources', tr('More dictionaries'), [
+            if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
+              ReadingAids(
+                _pack,
+                kinds: {
+                  if (!_served && !_arabic) AidKind.dictionary,
+                  if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
+                },
+              ),
+            if (_served || _arabic)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
+                children: [
+                  if (_arabic) ..._arabicDictionaries(),
+                  ReadingAids(_pack, kinds: const {AidKind.dictionary}),
+                ],
+              ),
+            if (info.language.startsWith('de'))
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.travel_explore),
+                  label: Text(tr('Look up in Grimm and other dictionaries')),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
+          ]),
+          if (_arabic && (_morphs.any((m) => m != null) || _evidence.any((e) => e != null)))
+            StudySection('guesses', tr('Suggested analyses'), [
+              for (final (i, part) in _parts.indexed)
+                _part(context, part, i, word.$2 + i, alone: _parts.length == 1, suggestions: true),
+            ], collapsed: true),
+        ]),
         const SizedBox(height: 12),
         Text(
           '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.shownTitle}',
@@ -342,6 +371,31 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
       ),
     );
+  }
+
+  // Only the ayah is shared. Scripts, word boundaries and even the
+  // presence of the opening formula may differ between editions.
+  Iterable<Widget> _annotatedAyah() sync* {
+    final ref = _pack.refs[widget.detail.passage];
+    final installed = _shelf.packs.where((p) => p.edition == quranMorphologyEdition);
+    if (installed.isEmpty) {
+      yield TextButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ImportPage(format: 'qac', ayah: ref, parallel: _pack.info.id),
+          ),
+        ),
+        icon: const Icon(Icons.file_open_outlined),
+        label: Text(tr('Import Quran morphology')),
+      );
+    }
+    for (final other in installed) {
+      yield TextButton.icon(
+        onPressed: () => openReader(context, other.id, ref: ref, compared: [_pack.info.id]),
+        icon: const Icon(Icons.view_column_outlined),
+        label: Text(tr('Study this ayah · {0}', [other.shownTitle])),
+      );
+    }
   }
 
   /// Where the points or accents come from that this text does not have itself.
@@ -460,33 +514,19 @@ class _WordDetailsState extends State<_WordDetails> {
 
   // The pane rebuilds when definitions arrive or a display setting changes.
   // Cache only this selection and keep the original classical ordering intact.
-  final _decoded = <String, List<Map<String, dynamic>>>{};
-
-  List<Map<String, dynamic>> _decodeReadings(String raw) {
-    try {
-      final value = jsonDecode(raw);
-      if (value is List) return value.whereType<Map<String, dynamic>>().toList();
-    } on FormatException {
-      return const [];
-    }
-    return const [];
-  }
+  final _decoded = <String, List<Json>>{};
 
   Widget? _camelCandidates(BuildContext context, int token, String? raw) {
     if (raw == null) return null;
-    final candidates = _decoded.putIfAbsent(raw, () => _decodeReadings(raw)).toList();
-    if (candidates.isEmpty) return null;
+    final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
+    if (stored.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21);
-    final canRank = candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
-    if (canRank && !_classical) {
-      candidates.sort((a, b) {
-        final rank = (a['nativeRank'] as int).compareTo(b['nativeRank'] as int);
-        return rank == 0 ? (a['modernOrder'] as int).compareTo(b['modernOrder'] as int) : rank;
-      });
-    }
-    final chosen = AddedMarks.of(_pack, token)?.chosen == true
-        ? shownWholeWord(_pack, token)
-        : null;
+    final (:candidates, :canRank, :chosen) = arabicCandidates(
+      _pack,
+      token,
+      stored,
+      modern: !_classical,
+    );
     final source = _pack.layer('text')!.value(token);
     final contextual = candidates.indexWhere(
       (c) =>
@@ -494,15 +534,13 @@ class _WordDetailsState extends State<_WordDetails> {
     );
     final useContext = _contextual && contextual >= 0 && chosen == null;
     if (useContext) candidates.insert(0, candidates.removeAt(contextual));
-    final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
-    if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
     final preview = candidates
         .map((c) => c['diac'])
         .whereType<String>()
         .where((form) => form != source && sameArabicLetters(source, form))
         .firstOrNull;
     const previewCount = 6;
-    Widget reading(Map<String, dynamic> candidate) => ListTile(
+    Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
       trailing: switch (candidate['diac']) {
@@ -612,6 +650,7 @@ class _WordDetailsState extends State<_WordDetails> {
     int index,
     int token, {
     required bool alone,
+    bool suggestions = false,
   }) {
     final theme = Theme.of(context);
     final info = _pack.info;
@@ -619,9 +658,15 @@ class _WordDetailsState extends State<_WordDetails> {
     final possibleRoot = _evidence[index]?.root ?? arabicMorph?.root;
     final guessed = _guessed(part);
     final byForm = _arabic && (guessed || part['lemma'] == null);
-    final code = byForm ? null : part['morph'];
+    final annotated = part.containsKey('segment');
+    final silent = part['text']!.isEmpty;
+    final code = byForm && !annotated ? null : part['morph'];
     final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
-    final query = byForm ? '"${part['text']}"' : _formsQuery(part);
+    final query = silent
+        ? null
+        : byForm
+        ? '"${part['text']}"'
+        : _formsQuery(part);
     final strong = part['strong'];
     final studyTarget = byForm
         ? part['text']
@@ -633,6 +678,62 @@ class _WordDetailsState extends State<_WordDetails> {
       textDirection: TextDirection.rtl,
       style: readingStyle(context, info.language, 24),
     );
+    if (suggestions) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_evidence[index]?.lemma case final lemma?)
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [Text(tr('Possible lemma (CAMeL Morph)')), arabic(lemma)],
+            ),
+          if (arabicMorph != null) ...[
+            Text(
+              [
+                if (arabicMorph.pos case final pos?) trGrammar(explainWordClass(pos)),
+                for (final feature in arabicMorph.features)
+                  if (explainMorphology(feature, info.language) case final meaning?)
+                    trGrammar(meaning),
+              ].join(' · '),
+              style: theme.textTheme.bodyMedium,
+            ),
+            if (arabicMorph.proclitics.isNotEmpty || arabicMorph.enclitics.isNotEmpty)
+              arabic(
+                [
+                  ...arabicMorph.proclitics,
+                  entry?.headword ?? arabicMorph.stem,
+                  ...arabicMorph.enclitics,
+                ].join(' + '),
+              ),
+            if (entry == null &&
+                !isQuran(_pack) &&
+                possibleRoot != null &&
+                possibleRoot.length >= 3)
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [Text(tr('Possible root')), arabic(possibleRoot.split('').join(' '))],
+              ),
+          ],
+          if (isQuran(_pack) && _pack.layer('root') == null)
+            if (ArabicKey.possibleRoot.at(_pack, token) case final value?)
+              _arabicLink(token, ArabicKey.possibleRoot, value, true),
+          if (possibleRoot case final root?
+              when part['root'] == null &&
+                  entry == null &&
+                  root.length >= 3 &&
+                  _shelf.has('arabic-verb-tables'))
+            TextButton.icon(
+              icon: const Icon(Icons.menu_book_outlined, size: 20),
+              label: Text(tr('Look up verb patterns for {0}', [root])),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
+            ),
+        ],
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -643,7 +744,7 @@ class _WordDetailsState extends State<_WordDetails> {
               children: [
                 if (!alone)
                   TextSpan(
-                    text: '${part['text']}  ',
+                    text: silent ? tr('Unwritten suffix') : '${part['text']}  ',
                     style: readingStyle(context, info.language, 20),
                   ),
                 if (!_arabic)
@@ -659,15 +760,29 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
             ),
           ),
+          if (annotated) ...[
+            Text(
+              [
+                ?part['location'],
+                switch (part['segment']) {
+                  'PREFIX' => tr('Prefix'),
+                  'SUFFIX' => tr('Suffix'),
+                  _ => tr('Stem'),
+                },
+                ?part['tag'],
+              ].join(' · '),
+              textDirection: TextDirection.ltr,
+            ),
+            if (part['analysis'] case final raw?)
+              SelectableText(
+                raw,
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.bodySmall,
+              ),
+          ],
           if (_arabic) ...[
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
-              arabic(headword)
-            else if (_evidence[index]?.lemma case final lemma?)
-              Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [Text(tr('Possible lemma (CAMeL Morph)')), arabic(lemma)],
-              ),
+              arabic(headword),
             if (entry != null) ...[
               Text(tr(entry.gloss), style: theme.textTheme.bodyLarge),
               Wrap(
@@ -680,10 +795,11 @@ class _WordDetailsState extends State<_WordDetails> {
                 ],
               ),
               Text(tr(entry.rootGloss), style: theme.textTheme.bodyMedium),
-              _dictionaryLink(
-                "Lane’s Arabic–English Lexicon",
-                Uri.https('www.laneslexicon.com', '/word/${entry.laneHeadword}'),
-              ),
+              if (!_shelf.has('lane-ar'))
+                _dictionaryLink(
+                  "Lane’s Arabic–English Lexicon",
+                  Uri.https('www.laneslexicon.com', '/word/${entry.laneHeadword}'),
+                ),
             ],
             FutureBuilder<List<Json>>(
               future: _entries,
@@ -747,35 +863,23 @@ class _WordDetailsState extends State<_WordDetails> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             )
-          else if (!byForm)
+          else if (!byForm || annotated)
             if (part['pos'] case final pos?)
               Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
-          if (arabicMorph != null) ...[
-            Text(
-              [
-                if (arabicMorph.pos case final pos?) trGrammar(explainWordClass(pos)),
-                for (final feature in arabicMorph.features)
-                  if (explainMorphology(feature, info.language) case final meaning?)
-                    trGrammar(meaning),
-              ].join(' · '),
-              style: theme.textTheme.bodyMedium,
+          if (_arabic && isQuran(_pack))
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final key in [
+                  if (!silent && !annotated) ArabicKey.spelling,
+                  if (_pack.layer('root') != null) ArabicKey.root,
+                  if (part['lemma']?.isNotEmpty ?? false) ArabicKey.lemma else ArabicKey.headword,
+                ])
+                  if (key.at(_pack, token) case final value?)
+                    _arabicLink(token, key, value, guessed),
+              ],
             ),
-            if (arabicMorph.proclitics.isNotEmpty || arabicMorph.enclitics.isNotEmpty)
-              arabic(
-                [
-                  ...arabicMorph.proclitics,
-                  entry?.headword ?? arabicMorph.stem,
-                  ...arabicMorph.enclitics,
-                ].join(' + '),
-              ),
-            if (entry == null && possibleRoot != null && possibleRoot.length >= 3)
-              Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [Text(tr('Possible root')), arabic(possibleRoot.split('').join(' '))],
-              ),
-          ],
-          if (entry?.root ?? possibleRoot case final root?
+          if (part['root'] ?? entry?.root case final root?
               when root.length >= 3 && _shelf.has('arabic-verb-tables'))
             TextButton.icon(
               icon: const Icon(Icons.menu_book_outlined, size: 20),
@@ -785,7 +889,8 @@ class _WordDetailsState extends State<_WordDetails> {
                       .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
           ?_camelCandidates(context, token, part['camelCandidates']),
-          _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
+          if (!silent)
+            _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
             Text(
@@ -810,6 +915,16 @@ class _WordDetailsState extends State<_WordDetails> {
             Text(
               tr('Supplied by the editor, in whole or in part'),
               style: theme.textTheme.bodySmall,
+            ),
+          if (!silent && (isQuran(_pack) || info.references == 'bible'))
+            TextButton.icon(
+              icon: const Icon(Icons.tune, size: 18),
+              label: Text(tr('Build word search')),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => WordSearchPage(pack: _pack, token: token),
+                ),
+              ),
             ),
           if (query != null)
             Wrap(
@@ -840,6 +955,60 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _arabicLink(int token, ArabicKey key, String value, bool guessed) {
+    final label = switch (key) {
+      ArabicKey.spelling => tr('Exact spelling · {0}', [value]),
+      ArabicKey.lemma => tr('Lemma concordance · {0}', [value]),
+      ArabicKey.headword => tr('Headword concordance · {0}', [value]),
+      ArabicKey.root => tr('Root concordance · {0}', [value]),
+      ArabicKey.possibleRoot => tr('Possible root matches · {0}', [value]),
+    };
+    return TextButton.icon(
+      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      icon: const Icon(Icons.manage_search, size: 20),
+      label: Text(label),
+      onPressed: () async {
+        final other = widget.beside?.call(_pack);
+        final matches = key.occurrences(_pack, token);
+        final selected = await Navigator.of(context).push<int>(
+          MaterialPageRoute(
+            builder: (_) => FutureBuilder(
+              future: matches,
+              builder: (context, result) {
+                if (!result.hasData) {
+                  return Scaffold(
+                    appBar: AppBar(title: Text(label)),
+                    body: Center(
+                      child: result.hasError
+                          ? Message(explain(result.error!))
+                          : const CircularProgressIndicator(),
+                    ),
+                  );
+                }
+                return _Concordance(
+                  _pack,
+                  value,
+                  false,
+                  token,
+                  (t) => other == null ? null : _studyParallel(t, other),
+                  arabic: (
+                    key: key,
+                    label: label,
+                    estimated:
+                        key == ArabicKey.possibleRoot ||
+                        (guessed && (key == ArabicKey.lemma || key == ArabicKey.root)),
+                    hits: result.requireData,
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        if (selected != null && mounted) widget.onVisit(selected);
+      },
     );
   }
 

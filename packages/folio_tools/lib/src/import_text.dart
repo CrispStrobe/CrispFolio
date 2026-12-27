@@ -21,6 +21,8 @@ const importFormats = {
   'stardict': 'Dictionary (StarDict)',
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
+  'qac': 'Quranic Arabic Corpus (morphology 0.4)',
+  'tafsir': 'Tafsir (JSON)',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
   'text': 'Plain text',
@@ -64,6 +66,8 @@ ImportResult importText(
       codes: codes == null ? null : TustepCodes.parse(codes),
       footnotes: footnotes,
     ),
+    'qac' => importQuranMorphology(source, info),
+    'tafsir' => importTafsir(source, info),
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
     'text' => importPlain(source, info),
@@ -78,6 +82,7 @@ ImportResult importText(
 /// The format a file most likely has. XML from TUSTEP looks like TEI and is told
 /// apart by its codes.
 String guessFormat(String source) {
+  if (isQuranMorphology(source)) return 'qac';
   if (source.startsWith('######OpenITI#')) return 'openiti';
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';

@@ -7,6 +7,9 @@ import 'bert.dart';
 import 'gguf.dart';
 import 'word_cutter.dart';
 
+/// Extraction methods shared with the desktop word alignment library.
+enum WordMatching { softmax, entmax15, inter, itermax, mwmf, fwd, rev }
+
 /// A sentence as a model has read it: the vectors of its pieces, one after the
 /// other, the word that each piece belongs to or -1 for marks, how many words
 /// found a place, and how many there are.
@@ -23,8 +26,12 @@ class WordMatcher {
   WordMatcher(GgufFile file)
     : _encoder = BertEncoder(file),
       _cut = wordCutter(file),
-      _start = file.values['tokenizer.ggml.bos_token_id'] as int,
-      _end = file.values['tokenizer.ggml.eos_token_id'] as int;
+      _start =
+          (file.values['tokenizer.ggml.bos_token_id'] ?? file.values['tokenizer.ggml.cls_token_id'])
+              as int,
+      _end =
+          (file.values['tokenizer.ggml.eos_token_id'] ?? file.values['tokenizer.ggml.sep_token_id'])
+              as int;
 
   factory WordMatcher.ofFile(Uint8List bytes) => WordMatcher(GgufFile(bytes));
 
@@ -36,7 +43,11 @@ class WordMatcher {
   /// `[i * target + j]`, or not a number for words beyond what the model can
   /// read. That is the last thing given. The others are null, so that a page can
   /// stay responsive.
-  Iterable<Float32List?> judge(Sentence source, Sentence target) sync* {
+  Iterable<Float32List?> judge(
+    Sentence source,
+    Sentence target, {
+    WordMatching matching = WordMatching.softmax,
+  }) sync* {
     final a = _divide(source), b = _divide(target);
     if (a.ids.isEmpty || b.ids.isEmpty) {
       yield Float32List(source.words.length * target.words.length);
@@ -63,6 +74,7 @@ class WordMatcher {
     yield compareWords(
       read(vectors.first, a, source.words.length),
       read(vectors.last, b, target.words.length),
+      matching: matching,
     );
   }
 
@@ -79,17 +91,30 @@ class WordMatcher {
 
   /// How surely each word of [b] renders each of [a]: see [judge]. For engines
   /// that find the vectors of the pieces themselves.
-  static Float32List compareWords(ReadSentence a, ReadSentence b) {
+  static Float32List compareWords(
+    ReadSentence a,
+    ReadSentence b, {
+    WordMatching matching = WordMatching.softmax,
+  }) {
     final rows = a.words.length, columns = b.words.length, n = b.count;
     final out = Float32List(a.count * n);
     if (rows == 0 || columns == 0) return out;
     final alike = _products(a.vectors, b.vectors, rows, columns);
-    final byRow = Float64List(rows * columns), byColumn = Float64List(rows * columns);
-    for (var i = 0; i < rows; i++) {
-      _shares(alike, byRow, i * columns, 1, columns);
-    }
-    for (var j = 0; j < columns; j++) {
-      _shares(alike, byColumn, j, columns, rows);
+    if (matching == WordMatching.softmax || matching == WordMatching.entmax15) {
+      final byRow = Float64List(rows * columns), byColumn = Float64List(rows * columns);
+      final normalize = matching == WordMatching.softmax ? _shares : _entmax;
+      for (var i = 0; i < rows; i++) {
+        normalize(alike, byRow, i * columns, 1, columns);
+      }
+      for (var j = 0; j < columns; j++) {
+        normalize(alike, byColumn, j, columns, rows);
+      }
+      for (var i = 0; i < alike.length; i++) {
+        final prob = min(byRow[i], byColumn[i]);
+        alike[i] = matching == WordMatching.entmax15 && prob > 0 ? max(0.00101, prob) : prob;
+      }
+    } else {
+      _simAlign(a.vectors, b.vectors, alike, rows, columns, matching);
     }
     // A word is as sure as its best piece.
     for (var i = 0; i < rows; i++) {
@@ -97,8 +122,7 @@ class WordMatcher {
       if (word < 0) continue;
       for (var j = 0; j < columns; j++) {
         if (b.words[j] < 0) continue;
-        final at = word * n + b.words[j],
-            both = min(byRow[i * columns + j], byColumn[i * columns + j]);
+        final at = word * n + b.words[j], both = alike[i * columns + j];
         if (both > out[at]) out[at] = both;
       }
     }
@@ -144,6 +168,137 @@ class WordMatcher {
       }
     }
     return out;
+  }
+
+  static void _entmax(Float64List from, Float64List to, int start, int step, int count) {
+    final ordered = [for (var i = 0; i < count; i++) from[start + i * step] / 2]
+      ..sort((a, b) => b.compareTo(a));
+    var sum = 0.0, squares = 0.0, threshold = ordered.first - 1;
+    for (final (i, value) in ordered.indexed) {
+      final n = i + 1, x = value - ordered.first;
+      sum += x;
+      squares += x * x;
+      final t = sum / n - sqrt(max(0, (1 - squares + sum * sum / n) / n));
+      if (x < t) break;
+      threshold = t + ordered.first;
+    }
+    for (var i = 0; i < count; i++) {
+      final at = start + i * step;
+      final d = max(0.0, from[at] / 2 - threshold);
+      to[at] = d * d;
+    }
+  }
+
+  /// Cosine similarity on subwords. Convert to word positions only after
+  /// choosing the links, so one word can have more than one rendering.
+  static void _simAlign(
+    Float32List x,
+    Float32List y,
+    Float64List scores,
+    int rows,
+    int cols,
+    WordMatching method,
+  ) {
+    List<double> norms(Float32List vectors, int count) {
+      final size = vectors.length ~/ count;
+      return List.generate(count, (i) {
+        var sum = 0.0;
+        for (var k = i * size; k < (i + 1) * size; k++) {
+          sum += vectors[k] * vectors[k];
+        }
+        return sqrt(sum);
+      });
+    }
+
+    final nx = norms(x, rows), ny = norms(y, cols);
+    for (var at = 0; at < scores.length; at++) {
+      final scale = nx[at ~/ cols] * ny[at % cols];
+      scores[at] = scale == 0 ? 0 : ((scores[at] / scale + 1) / 2).clamp(0, 1);
+    }
+    Set<int> best(Float64List values) {
+      final forward = List.generate(rows, (i) => i * cols), reverse = List.generate(cols, (i) => i);
+      for (var at = 0; at < values.length; at++) {
+        final i = at ~/ cols, j = at % cols;
+        if (values[at] > values[forward[i]]) forward[i] = at;
+        if (values[at] > values[reverse[j]]) reverse[j] = at;
+      }
+      return switch (method) {
+        WordMatching.fwd => forward.toSet(),
+        WordMatching.rev => reverse.toSet(),
+        _ => forward.toSet().intersection(reverse.toSet()),
+      };
+    }
+
+    final chosen = method == WordMatching.mwmf ? _assignment(scores, rows, cols) : best(scores);
+    if (method == WordMatching.itermax && min(rows, cols) > 2 && chosen.length < min(rows, cols)) {
+      final takenRows = {for (final at in chosen) at ~/ cols},
+          takenCols = {for (final at in chosen) at % cols};
+      final adjusted = Float64List(scores.length);
+      for (var at = 0; at < scores.length; at++) {
+        final r = takenRows.contains(at ~/ cols), c = takenCols.contains(at % cols);
+        adjusted[at] =
+            scores[at] *
+            (r && c
+                ? 0
+                : r || c
+                ? 0.9
+                : 1);
+      }
+      chosen.addAll(best(adjusted).where((at) => adjusted[at] > 0));
+    }
+    for (var at = 0; at < scores.length; at++) {
+      if (!chosen.contains(at)) scores[at] = 0;
+    }
+  }
+
+  /// Rectangular Hungarian assignment, with the smaller side as rows.
+  static Set<int> _assignment(Float64List scores, int rows, int cols) {
+    final n = min(rows, cols), m = max(rows, cols);
+    int index(int i, int j) => rows <= cols ? (i - 1) * cols + j - 1 : (j - 1) * cols + i - 1;
+    final u = Float64List(n + 1),
+        v = Float64List(m + 1),
+        pair = Int32List(m + 1),
+        back = Int32List(m + 1);
+    for (var i = 1; i <= n; i++) {
+      pair[0] = i;
+      var j = 0;
+      final used = List.filled(m + 1, false), gap = List.filled(m + 1, double.infinity);
+      do {
+        used[j] = true;
+        final row = pair[j];
+        var step = double.infinity, next = 0;
+        for (var k = 1; k <= m; k++) {
+          if (used[k]) continue;
+          final value = scores[index(row, k)];
+          final cost = (value == 0 ? n + 1.0 : 1 - value) - u[row] - v[k];
+          if (cost < gap[k]) {
+            gap[k] = cost;
+            back[k] = j;
+          }
+          if (gap[k] < step) {
+            step = gap[k];
+            next = k;
+          }
+        }
+        for (var k = 0; k <= m; k++) {
+          if (used[k]) {
+            u[pair[k]] += step;
+            v[k] -= step;
+          } else {
+            gap[k] -= step;
+          }
+        }
+        j = next;
+      } while (pair[j] != 0);
+      do {
+        pair[j] = pair[back[j]];
+        j = back[j];
+      } while (j != 0);
+    }
+    return {
+      for (var j = 1; j <= m; j++)
+        if (pair[j] != 0) index(pair[j], j),
+    };
   }
 
   /// Turns [count] numbers into shares of 1, larger ones much more.

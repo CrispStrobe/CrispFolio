@@ -139,7 +139,7 @@ class _RowState extends State<_Row> {
           translation: beside != null && linked(pack, beside) ? beside : null,
           originals: _originals,
           transliteration: shelf.showTransliteration,
-          glosses: shelf.showGlosses,
+          glosses: shelf.glossEditions.contains(pack.info.id),
           points: shelf.showPoints,
           caseEndings: shelf.showCaseEndings,
           marked: widget.marked,

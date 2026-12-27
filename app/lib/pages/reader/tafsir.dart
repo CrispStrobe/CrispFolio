@@ -19,7 +19,7 @@ class _TafsirState extends State<_TafsirPage> {
     final available = shelf.packs.where(
       (p) => p.licence.availableInCorpus(forStore: shelf.forStore || storeBuild),
     );
-    final books = available.where((p) => p.id.startsWith('tafsir.'));
+    final books = available.where(isTafsirInfo);
     final related = bibleParallels(verse);
     return Scaffold(
       appBar: AppBar(title: Text('${tr('Compare tafsīr')} · $verse')),

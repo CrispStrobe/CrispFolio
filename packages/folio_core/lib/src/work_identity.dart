@@ -345,7 +345,11 @@ class Corpus<T> {
       for (final MapEntry(key: name, value: place) in (speakersWithin[id] ?? const {}).entries) {
         final author = known(name), titles = titled[author] ??= {};
         final epigrams = id.startsWith('tlg7000.');
-        final title = epigrams ? 'Epigrammata' : 'Fragmenta in catenis';
+        final title = switch (id.split('.').first) {
+          'tlg7000' => 'Epigrammata',
+          'tlg0008' => 'Apud Athenaeum',
+          _ => 'Fragmenta in catenis',
+        };
         final key =
             titles.entries
                 .where((t) => epigrams ? _epigrams.hasMatch(t.value) : t.value == title)
@@ -588,7 +592,8 @@ String? _scripture(WorkFacts f) {
   if (f.references != 'plain') return null;
   if (const {'tlg0031', 'tlg0527'}.contains(_authorNumber(f.id))) return bibleAuthor;
   final id = basePackId(f.id).toLowerCase();
-  if (id == 'quran' || id.startsWith('quran-')) return quranAuthor;
+  // The collection `quran-studies.` has books about it.
+  if (id == 'quran' || id.startsWith('quran-') && !id.contains('.')) return quranAuthor;
   if (_quranTitle.hasMatch(plainName(f.title))) return quranAuthor;
   // Some publishers name those who wrote the books, `Matthew the Evangelist`, or nobody.
   final written =
@@ -601,7 +606,11 @@ String? _scripture(WorkFacts f) {
 final _apostle = RegExp(r' the (?:euangelist|apostle)$');
 final _testament = RegExp(r'^(?:Old|New) Testament(?:,|$)');
 
-final _quranTitle = RegExp(r'(?<!\S)(?:qur ?an|koran|alcoran(?:us)?|القران)(?!\S)');
+/// The Qur'an itself, `Der edle Qurʾān`, and not a book about it, `al-Itqān fī ʿulūm al-Qurʾān`.
+final _quranTitle = RegExp(
+  r'^(?:(?:the|holy|noble|glorious|meanings?|of|translation|der|die|das|des|edle|edlen|heilige|heiligen|bedeutung|'
+  r'le|saint|noble|el|il|sagrado|al) )*(?:al)?(?:qur ?an|koran|coran|alcoran(?:us)?|القران)(?!\S)',
+);
 
 /// The book of the Bible that a text holds, or null for a whole Bible.
 String? _bookOf(WorkFacts f) {
