@@ -541,7 +541,7 @@ def header(work, sources):
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
 <teiHeader><fileDesc>
 <titleStmt><title>{escape(work['title'])}</title><author>{escape(work['author'])}</author>{
-        f"<editor role='translator'>{escape(work['translator'])}</editor>" if work.get('translator') else ''}</titleStmt>
+        ''.join(f'<editor role="translator">{escape(name)}</editor>' for name in work.get('translators', []))}</titleStmt>
 <publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
 <sourceDesc><bibl>{escape(published)}</bibl></sourceDesc>
 </fileDesc>

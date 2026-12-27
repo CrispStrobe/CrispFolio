@@ -566,10 +566,10 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
 
-// Pointed Sefaria editions and historical witnesses share a verified snapshot.
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
-const _fathersCommit = '54f9ef1d4410336d5a52874c01447dd499309f1e';
+const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 
+// Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
 Future<String> _verifiedWitness(Work work, Loader fetch) {

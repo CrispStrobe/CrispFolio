@@ -9,7 +9,8 @@ Completed plan items and lanes, newest first.
   *Confessions* to the sermons on the Psalms, Chrysostom's homilies, Jerome's letters, Tertullian, Origen, Ephrem and Aphrahat. 277 of them stand beside the Greek, Latin or
   Syriac by the same numbers, for `tool/fathers_tei.py` gives them the sections of the originals where the translators count otherwise
   ([what it leaves out](SOURCES.md#church-fathers-in-english)). Works that Migne prints without an author, such as the *Apostolic Constitutions* and the
-  *Testaments of the Twelve Patriarchs*, stand with their other editions now.
+  *Testaments of the Twelve Patriarchs*, stand with their other editions now. 364 works name their translators, 93 people from
+  Marcus Dods to William Whiston, as the volumes do.
 - **Who translated it.** Every translation in the catalogue is looked up for its translator, and between the language and the source stands
   the name: *English*, *Benjamin Jowett*, *Perseus*. 2,082 texts name one of 393 people, each in one spelling. 74 are
   old versions whose makers nobody knows, and 143 come from sources that do not say, which the app says as well. Search finds
