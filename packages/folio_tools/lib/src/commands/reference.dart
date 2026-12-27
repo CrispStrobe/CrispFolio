@@ -360,6 +360,46 @@ Future<Json> _crossReferences(Library library, Json a) async {
   };
 }
 
+// Retain the index only while this particular pack is alive. Reinstalling
+// a commentary with the same id must never reuse the previous references.
+final _commentaryIndexes = Expando<_CommentaryIndex>();
+
+/// Blocks preserve the printed order, including overlapping notes, without
+/// sorting or making a copy for every verse in a long range.
+class _CommentaryIndex {
+  static const _size = 64;
+  final Int32List _bounds;
+  final _blocks = <(int, int)>[];
+
+  _CommentaryIndex(Pack pack) : _bounds = Int32List(pack.passageCount * 2) {
+    for (var base = 0; base < pack.passageCount; base += _size) {
+      var low = 0x7fffffff, high = 0;
+      final end = math.min(pack.passageCount, base + _size);
+      for (var p = base; p < end; p++) {
+        final range = pack.refs[p].split('~').first.split('-');
+        final from = verseCode(range.first), to = verseCode(range.last);
+        if (from == null || to == null || from <= 0 || from > to || to > 0x7fffffff) continue;
+        _bounds[2 * p] = from;
+        _bounds[2 * p + 1] = to;
+        low = math.min(low, from);
+        high = math.max(high, to);
+      }
+      _blocks.add((low, high));
+    }
+  }
+
+  Iterable<int> overlapping(int start, int end) sync* {
+    for (final (block, (low, high)) in _blocks.indexed) {
+      if (low > end || high < start) continue;
+      final base = block * _size;
+      final stop = math.min(base + _size, _bounds.length ~/ 2);
+      for (var p = base; p < stop; p++) {
+        if (_bounds[2 * p] <= end && _bounds[2 * p + 1] >= start) yield p;
+      }
+    }
+  }
+}
+
 /// What the installed commentaries say on passages of a text that is not a Bible.
 Future<Json> _comments(Library library, Pack text, String ref, Set<String> sources) async {
   final passages = text.resolve(ref);
@@ -421,10 +461,8 @@ Future<Json> _notes(Library library, Json a) async {
       }
     }
     final pack = await openOnce(library, info.id);
-    for (var i = 0; i < pack.passageCount; i++) {
-      final range = pack.refs[i].split('~').first.split('-');
-      final from = verseCode(range.first), to = verseCode(range.last);
-      if (from == null || to == null || from > maxCode || to < minCode) continue;
+    final index = _commentaryIndexes[pack] ??= _CommentaryIndex(pack);
+    for (final i in index.overlapping(minCode, maxCode)) {
       notes.add({
         'id': info.id,
         'title': info.title,

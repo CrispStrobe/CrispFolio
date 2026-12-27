@@ -25,7 +25,7 @@ and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfo
 |---|---|
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
 | **Search** | Spellings, dictionary forms, grammar, Strong’s numbers, distances, OCR errors, recurrent phrases (`PhraseStatistics`/`PhraseCorpus`), corpus lexicon, semantic search |
-| **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, Perseus/BibleWorks-style word-study breakdown (`folio study`) |
+| **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, word frequencies by form, parsing and book (`folio study`) |
 | **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
 | **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
@@ -68,22 +68,65 @@ Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in f
 and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`
 lists what fits a text.
 
-The app speaks English and German, as the device does or as chosen in the settings. It needs
+The app speaks English, French and German, as the device does or as chosen in the settings. It needs
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
 
 ## From a passage to its evidence
 
-In the details of a Bible verse or range, **Inspect words** opens an installed
-parallel edition at its own verse numbers. Select a word for its lexical entry.
-**Word by word** gives the analysis in the current text. Lemmas, glosses,
-Strong’s numbers and parsing depend on the edition. A passage correspondence
-does not by itself establish a word alignment.
+Open **Texts → Browse → Religious scriptures and sources**. Expand a source
+type or filter by language and title. **Downloaded only** limits the list
+to works on this device. The home shelf keeps the last five texts at hand.
+Dictionaries and notes are grouped by language or reference system.
+Under **Hadith**, choose **Vocalized** or **Unvocalized** editions. Filter
+by author, title or spelling type, for example `vocalized Bukhari`.
+Store builds offer only editions with compatible licences.
+
+In a Bible or Quran, select **Study current passage**. On a wide screen the
+pane follows the reading position. **Pin passage** holds it in place.
+On a phone, the sheet stays with the passage where you opened it.
+The reader remembers the last study task for each edition.
+
+- **Words** opens the analysis in the current edition. Select a word for
+  its lexical entry and use **Back to passage** to resume study. Within a
+  range, the arrows move one verse at a time and preserve your place.
+  **Inspect words in another edition** opens an available analysis at the
+  corresponding reference. **Bible dictionaries** opens the catalogue.
+  Choose an installed dictionary to look up a headword in that work or
+  switch to **All dictionaries** to compare entries.
+- **Compare** shows matching passages in other editions. **Inspect words**
+  uses the parallel edition’s own verse numbers. **Side by side** opens a
+  parallel reader. **Find editions** lets you add a translation and return.
+- **Notes** separates personal notes, installed commentaries and material
+  included with an edition. The star on a source gives it priority within its
+  group. **Browse chapter notes** also opens from reading aids before you
+  choose a verse. Filter by reference or text. With several sources, select
+  one to follow it across chapters. Bible references use each source’s own
+  numbering by default. When numbering differs, you can switch to the
+  reader’s verse numbers for the filter. Links retain the source numbers.
+- **Readings** appears where the edition has textual evidence. Some Greek
+  manuscript readings require an explicit online request.
+
+- **Related passages** searches the selected verse or range. Choose
+  **Find similar passages** to compare shared words or **Search by meaning**
+  to search prepared texts. The latter excludes every selected verse from
+  results in the same edition.
+
+Lemmas, glosses, Strong’s numbers and parsing depend on the edition.
+A passage correspondence does not by itself establish a word alignment.
+
+Choose **Build word search** on a word. Select the properties to match,
+such as lemma, Strong’s number, root or parsing. Keep **Match on one token**
+on to require all conditions together. Turn it off to allow different words
+in the same passage. Limit results to the current book or sura if needed.
+Open a result to see it in context.
 
 **Word study → Full concordance** lists every matching token in this edition.
-Select the book, written form or parsing chip to restrict results to that
-attribute of the selected word. Exact morphology ranks first, then exact
-spelling within each group. Turn ranking off for text order. The JSON export
+Choose a book or sura from the occurrence counts, or use the chips to
+restrict results to the selected word’s section, written form or parsing.
+Arabic root and lemma searches use supplied data where available. Possible
+root matches are estimates. Those results remain separate from lexical
+entries. Exact morphology ranks first, then exact spelling within each group. Turn ranking off for text order. The JSON export
 preserves the query, filters, source, zero-based token indices, one-based
 positions in each passage and up to five context tokens on each side.
 
@@ -96,9 +139,49 @@ Use a bracketed token index from the output as `--anchor` for ranking.
 `word_study`. The breakdown covers the whole edition. Filters affect the
 examples and the JSON field `matching`.
 
-**Export passage study (Markdown)** collects the displayed editions,
-commentary and source credits. For a single verse it includes cross-reference
-previews. Private bookmarks and personal notes stay out of this export.
+**Export passage study (Markdown)** collects matching editions, commentary,
+readings and source credits. For a single Bible verse it includes available
+cross-reference previews. Private bookmarks and personal notes stay out of
+this export. Export from **Words** to include a table of the edition’s
+analysis for the selected passage or range. Column names match search layers.
+
+### Local Quran morphology
+
+Choose **Import Quran morphology** from the Quran section of Texts or from
+a word in a translation or plain Arabic edition. Select the original
+[Quranic Arabic Corpus morphology 0.4 file](https://corpus.quran.com/download/)
+with both source notices. The reader indexes the file on this device for
+private study. The file and the index are excluded from the catalogue.
+
+From a word, **Study this ayah** opens the indexed edition alongside the
+one you were reading. Only the ayah reference carries over. Choose a word
+in the annotated text to see its prefixes, stems, suffixes and original
+analysis. An address such as `112:1:1:1` identifies sura, ayah, written word
+and segment, all counted from one. The concordance preserves these addresses.
+Search `root:قول&morph:Mood=Imp` to find imperatives with the supplied root.
+
+Where an edition lacks supplied roots, check suggestions against a lexical
+source. The [root benchmark](docs/READING_BENCHMARKS.md#quran-root-estimates)
+shows how frequently weak letters and attached particles cause errors.
+
+### Local Quran commentary
+
+Choose **Notes → Find commentaries → Import tafsir** or open a UTF-8 file
+named `*.tafsir.json` in Texts. Give the work a title, language and credit.
+A file holds one commentary. Each entry covers one ayah or an inclusive
+range in the same sura. For example, your own notes might look like this.
+
+```json
+[
+  {"ref":"2:1-3","text":"Compare the opening of this sura with 3:1–3."},
+  {"ref":"2:2","text":"Check the translation of the demonstrative."}
+]
+```
+
+Entries can overlap. An identical range twice, a blank entry or an invalid
+ayah number stops the import and identifies the row. The reader shows each
+matching entry once and retains its full reference. This file stays on the
+device. Its excerpts can appear in passage exports.
 
 ### Biblical dictionaries and topics
 
@@ -117,6 +200,43 @@ preserve the authors’ wording, including historical interpretations of names.
 Smith’s 73 empty records are counted and skipped. The shared verse lists
 for Easton and Smith cannot reliably identify which author cited a passage.
 The reader keeps citations found in the individual definitions.
+
+### Biblical dictionaries and topics
+
+English Bibles offer six optional historical reference works in **Reading aids**.
+The CLI and MCP dictionary lookup use the same headword index.
+
+```sh
+./folio get bible-easton bible-smith bible-hitchcock bible-hastings bible-schaff bible-nave
+./folio define Aaron --dictionary=bible-smith
+./folio define Aaron --dictionary=bible-nave
+```
+
+The [coverage audit](docs/BIBLICAL_COVERAGE.md) lists the pinned sources
+and entry counts. All six downloads carry CC BY 4.0 attribution. Entries
+preserve the authors’ wording, including historical interpretations of names.
+Smith’s 73 empty records are counted and skipped. The shared verse lists
+for Easton and Smith cannot reliably identify which author cited a passage.
+The reader keeps citations found in the individual definitions.
+
+### Cross-edition concordance
+
+The CLI command `kwic` (MCP `corpus_concordance`) compares
+installed texts without downloading anything. For example:
+
+```sh
+./folio kwic all θεος --language=grc --limit=3
+./folio kwic tagnt G3056 --mode=strong --section=JHN
+```
+
+Choose `all` or comma-separated IDs. The default folds spelling as in word
+study. Use `--mode=exact` for literal spelling, `--mode=lemma` for an indexed
+lemma, or `--mode=strong` with an H or G number. Add `--morph` for an exact tag.
+The rate per 10,000 uses tokens with the requested layers in the selected
+section, before filtering by tag. Missing layers are listed as skipped.
+Each edition counts independently, even for parallel passages. Examples
+stay within the passage and exclude apparatus alternatives. Offset and
+limit apply per edition and leave counts intact. Use `--limit=0` for counts alone.
 
 ### Historical editions and textual criticism
 
@@ -374,6 +494,144 @@ without a server. For Greek there are odyCy (small) and
 [greCy](https://github.com/CrispStrobe/greCy) (small, and the transformers for classical and
 biblical Greek). Nobody has checked the results. How good they are, by language and kind of
 text, is in [docs/DESIGN.md](docs/DESIGN.md#analysis).
+
+### Inspect pasted text or a passage in a book
+
+Open **Dictionaries → On this device → Analyse text without a book**, choose
+the language and paste up to 4,096 characters. **Analyse** works offline, even
+with an empty library. Each row gives the word and its search form. Arabic
+also shows possible clitics, stems, roots and grammatical features. Treat these
+rule-based suggestions as hypotheses. Arabic, Ancient Greek and Persian have
+transliteration. Greek and Latin have suggested hexameter for single lines of
+up to 300 characters. **Analysis as JSON** shows the structured result.
+On desktop you can run CrispNLP separately below the result and expand its own
+JSON for the complete native output.
+
+The corresponding commands work without installed books or weights.
+
+```sh
+./folio inspect ar 'وَالْكِتَابُ' --json
+./folio inspect grc 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος'
+./folio inspect he 'שָׁלוֹם'
+./folio inspect fa 'او کتاب خواند.'
+./folio inspect la 'Arma virumque cano Troiae qui primus ab oris' --mixed=yes
+```
+
+For installed editions, replace `BOOK` and `REF` with the text ID and reference.
+Use `--json` for structured output. These views leave the edition unchanged.
+
+| Reader action | Command |
+| --- | --- |
+| Open **Latin hexameter** or **Experimental Greek hexameter** with the stricter prose filter | `./folio metre BOOK REF --mixed=yes` |
+| Open **CAMeL Morph readings** in the word pane | `./folio word BOOK REF --readings=classical` |
+| Switch CAMeL to modern ranking | `./folio word BOOK REF --readings=modern` |
+| Read stored grammatical analysis | `./folio word BOOK REF` |
+| Inspect sentence dependencies | `./folio syntax BOOK REF` |
+| Read the interlinear view | `./folio interlinear BOOK REF` |
+
+Metre prefers an existing scan for the same text and reference. CAMeL needs
+an edition with stored candidates. Any chosen reading stays first. Older
+editions without ranking scores retain their saved order. Omitting
+`--readings` preserves the original serialized candidate field.
+The MCP tools are `inspect_words`, `scan_metre` and `analyse_word`.
+
+### Scan Arabic verse with Crisp Arud
+
+The optional C++ scanner works offline without model weights. In a checkout of
+[crisp-diacritics](https://github.com/CrispStrobe/crisp-diacritics) containing
+`arud/scan.cpp`, build it with Python 3 and a C++17 compiler.
+
+```sh
+bash arud/build.sh
+export CRISP_ARUD_EXECUTABLE="$PWD/build/arud/crisp-arud"
+```
+
+Launch CrispFolio from that environment. Alternatively, place `crisp-arud`
+(`crisp-arud.exe` on Windows) in an absolute directory on `PATH`. An explicit
+`CRISP_ARUD_EXECUTABLE` takes precedence and must be an absolute path.
+Without the helper, and on mobile or web, the reader hides the scan button.
+
+Open **Dictionaries → On this device → Analyse text without a book**, select
+Arabic, and enter one vowelled verse per line. Separate the two halves with
+`#` or three spaces. Choose **Scan Arabic metre**. Editing a draft cancels
+the previous scan. The scanner never rewrites the draft or changes a book.
+Expand **Analysis as JSON** to see the transcription and the ending.
+
+The CLI accepts up to 64 KiB of UTF-8 input per call and returns one JSON
+object per line, including separator diagnostics for blank lines.
+
+```sh
+printf '%s\n' 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ # بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ' | ./folio arud
+./folio arud < verses.txt > scans.jsonl
+```
+
+Only `exact` means both halves fit the same metrical form. Compare the feet
+in `matches` against your reading. Entries in `review` flag a possible
+one-edit discrepancy in the rhythm, with a one-based half and position.
+They are suggestions for inspection. `needs_vowels` asks for vowel signs
+on each half and `separator` asks for a clear division.
+
+### CrispNLP passage predictions
+
+The desktop reader can predict Universal POS tags, grammatical splits and dependencies
+for one passage on demand. This is an experimental second reading. The edition,
+including existing morphology and lemmas, stays unchanged. See the
+[accuracy table, reading guidance and source priorities](docs/crispnlp.md).
+
+To bundle the helper, run one command from this repository before building
+the desktop app. Substitute `linux` or `windows` for `macos` on those hosts.
+
+```sh
+JOBS=1 nice -n 19 sh native/build.sh nlp macos
+```
+
+This stages the helper under the desktop platform’s ignored `engines`
+directory. The app build copies it beside the executable. On macOS it
+inherits the app sandbox. For a universal Mac release append
+`'-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0`.
+Set `CRISPNLP_SOURCE` to reuse an existing checkout with ggml initialized.
+
+For a standalone helper, build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic/tools/nlp).
+The standalone build requires ggml. These commands start in that checkout.
+
+```sh
+git submodule update --init ggml
+cmake -S tools/arabic_nlp -B build-nlp -DCMAKE_BUILD_TYPE=Release
+cmake --build build-nlp --target crisp-ar
+export CRISPNLP_EXECUTABLE="$PWD/build-nlp/crisp-ar"
+```
+
+Launch the desktop app from the same environment or put `crisp-ar` beside its executable
+(`crisp-ar.exe` on Windows). Open a passage reference and choose the CrispNLP download
+action. **Choose prediction model** lists compatible variants, sizes and installed
+files. The app remembers the selection per language. See the [default models](docs/crispnlp.md#default-models). The reader downloads your choice only after you ask and checks its SHA-256. Subsequent predictions work offline. The
+number after the arrow identifies the predicted head word in this passage. The button
+to remove the selected model appears once it is installed. Web and mobile builds hide this
+desktop-only action. Results identify the model variant. An `X` indicates
+that the model supplied no specific word class. This can affect an entire
+vocalized Arabic passage. Try **Predict without vowel marks** to analyze a copy
+while retaining the original spelling. **Compare with edition tags** shows the
+edition’s own tags beside predictions for exactly aligned words.
+
+The command line can also use its own local model folder under `FOLIO_HOME`.
+
+```sh
+folio get nlp-ar-v3-continued nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled
+echo 'وكتب علي' | folio nlp ar
+echo 'قُلْ هُوَ اللَّهُ أَحَدٌ' | folio nlp ar --without-vowels
+echo 'Ἐν ἀρχῇ ἦν ὁ λόγος.' | folio nlp grc
+echo 'בְּרֵאשִׁית' | folio nlp he
+echo 'او کتاب خواند.' | folio nlp fa
+echo 'Arma virumque cano.' | folio nlp la
+```
+
+Give one passage of at most 64 KiB on standard input. The output is UTF-8 JSON.
+Offsets are half-open byte ranges in the exact input, including intervening whitespace.
+Head indices start at zero in JSON. A root points to itself. For the reader, displayed
+indices start at one. Only the local `crisp-ar` process receives the passage. The default models are continued Arabic, expanded Greek
+and distilled Hebrew, Persian and Latin. Use `CRISPNLP_REFINED=0` for the original models.
+The models have different training coverage. Verify predictions on historical texts
+against the edition or a lexicon, particularly Hebrew outside parliamentary language.
 
 ## Points and accents
 

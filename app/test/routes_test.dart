@@ -360,6 +360,28 @@ void main() {
       expect(reparsed.compared, ['eng', 'comm']);
       expect(reparsed.ref, 'PSA.51.3');
       expect(reparsed.endRef, 'PSA.51.5');
+
+      // Chapter browsing should include the rest of the chapter, preserving
+      // the commentary's own numbering on its links.
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Browse chapter notes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Plea for mercy and cleansing'), findsOneWidget);
+      expect(find.text('Outside the Hebrew 51:3-5 range'), findsOneWidget);
+      expect(find.text('Psalms 51:1–2'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'Ps 51:2');
+      await tester.pumpAndSettle();
+      expect(find.text('Plea for mercy and cleansing'), findsOneWidget);
+      expect(find.text('Outside the Hebrew 51:3-5 range'), findsNothing);
+      await tester.enterText(find.byType(TextField).first, 'Ps 51:5');
+      await tester.pumpAndSettle();
+      expect(find.text('Outside the Hebrew 51:3-5 range'), findsOneWidget);
+      await tester.tap(find.text('Use verse numbers from Hebrew Bible'));
+      await tester.pumpAndSettle();
+      expect(find.text('Confession of sin'), findsOneWidget);
+      expect(find.text('Psalms 51:3'), findsOneWidget);
+      expect(find.text('Outside the Hebrew 51:3-5 range'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

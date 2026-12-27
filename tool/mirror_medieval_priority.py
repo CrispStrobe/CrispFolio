@@ -154,7 +154,7 @@ GRANTS = {NC: "CC-BY-NC-4.0", NCSA: "CC-BY-NC-SA-4.0", ZERO: "CC0-1.0"}
 HELD = (OSError, ValueError, ET.ParseError, urllib.error.URLError)
 
 
-def checked_tei(raw, grant, pin=None):
+def checked_tei(raw, grant, pin=None, *, allow_terminal_placeholder=False):
     if pin and (len(raw) != pin["bytes"] or sha(raw) != pin["sha256"]):
         raise ValueError("reviewed TEI changed")
     root = xml(raw)
@@ -163,6 +163,9 @@ def checked_tei(raw, grant, pin=None):
     headers = root.findall(".//"+NS+"teiHeader")
     if grant == ZERO:
         surfaces = root.findall(".//"+NS+"sourceDoc/"+NS+"surface")
+        if (allow_terminal_placeholder and surfaces and not surfaces[-1].attrib
+                and not len(surfaces[-1]) and not (surfaces[-1].text or "").strip()):
+            surfaces = surfaces[:-1]
         if not surfaces or not all(any("".join(w.itertext()).strip()
                 for line in page.iter(NS+"line") for w in line.iter(NS+"w")) for page in surfaces):
             raise ValueError("missing sourceDoc page or empty transcription")
@@ -291,7 +294,7 @@ def acquire(output, cached=None, include_hus=False, include_editions=False):
     return rows
 
 
-def publish(rows):
+def publish(rows, registry=REGISTRY):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     api=HfApi(token=os.environ["HF_TOKEN"])
     rev=api.repo_info(REPO,repo_type="dataset").sha
@@ -302,7 +305,7 @@ def publish(rows):
     manifest=load_jsonl(remote("manifest.jsonl"))
     merge(tables,manifest,rows)
     files={v["path"]:raw for _,v,raw in rows}
-    receipt=json.dumps({"registry":json.loads(REGISTRY.read_text()),"published":[v for _,v,_ in rows]},
+    receipt=json.dumps({"registry":json.loads(registry.read_text()),"published":[v for _,v,_ in rows]},
                        indent=2,ensure_ascii=False).encode()
     print("Receipt:", "audit/"+snapshot(receipt), flush=True)
     files["audit/"+snapshot(receipt)]=receipt

@@ -181,6 +181,29 @@ class ReaderController extends ChangeNotifier {
   Detail? _detail;
   Detail? get detail => _detail;
 
+  bool _following = false;
+  bool get following => _following;
+
+  Detail get currentStudy => Detail.passage(
+    _pack,
+    current.value,
+    commentaryIds: requestedCommentaries.isEmpty
+        ? null
+        : [for (final p in requestedCommentaries) p.id],
+  );
+
+  void followStudy() {
+    _following = true;
+    _detail = currentStudy;
+    notifyListeners();
+  }
+
+  /// Update after scrolling settles so that intermediate verses do not start
+  /// new lookups while the text is moving.
+  void settleStudy() {
+    if (_following && _detail?.passage != current.value) followStudy();
+  }
+
   Pack? _beside;
   Pack? get beside => _beside;
 
@@ -213,7 +236,9 @@ class ReaderController extends ChangeNotifier {
     final previous = _pack;
     _pack = next;
     final d = _detail;
-    if (d != null) {
+    if (_following) {
+      _detail = currentStudy;
+    } else if (d != null) {
       _detail = d.token == null || !identical(d.pack, previous)
           ? null
           : Detail.word(_pack, d.token!);
@@ -254,6 +279,7 @@ class ReaderController extends ChangeNotifier {
   void _moveTo(int passage) {
     _anchor = passage;
     current.value = passage;
+    if (_following) _detail = currentStudy;
     savePlace();
     notifyListeners();
   }
@@ -267,7 +293,8 @@ class ReaderController extends ChangeNotifier {
   }
 
   void selectDetail(Detail? detail) {
-    if (identical(_detail, detail)) return;
+    if (!_following && identical(_detail, detail)) return;
+    _following = false;
     _detail = detail;
     notifyListeners();
   }
@@ -418,7 +445,8 @@ class ReaderController extends ChangeNotifier {
         }
         other = Pack.open(supplied.build(id));
       }
-      if (other.info.references == 'commentary' && info.references == 'bible') {
+      if ((other.info.references == 'commentary' && info.references == 'bible') ||
+          (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
       } else if (_fitsBeside(other)) {
         others.add(other);

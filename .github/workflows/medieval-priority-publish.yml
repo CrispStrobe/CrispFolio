@@ -1,13 +1,6 @@
 name: Publish incremental priority medieval witnesses
 on:
   workflow_dispatch:
-  push:
-    branches: [med-priority-20261226]
-    paths:
-      - tool/medieval_priority_acquisition.json
-      - tool/mirror_medieval_priority.py
-      - tool/mirror_reichenau.py
-      - .github/workflows/medieval-priority-publish.yml
 permissions:
   contents: read
 concurrency:

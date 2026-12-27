@@ -1,5 +1,7 @@
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show quranMorphologyEdition;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,9 +27,23 @@ Map<String, String> get _languages => {
 
 const _ownUse = 'LicenseRef-Unknown';
 
+/// Just the metadata needed to resolve duplicate names in a worker isolate.
+/// No shelf listeners, storage handles or open texts travel with the job.
+class ImportSnapshot implements Library {
+  ImportSnapshot(Library shelf) : packs = List.of(shelf.packs);
+
+  @override
+  final List<PackInfo> packs;
+
+  @override
+  Future<Pack> open(String id) => throw UnsupportedError('Metadata only');
+}
+
 /// Turns files of the user into texts on the shelf.
 class ImportPage extends StatefulWidget {
-  const ImportPage({super.key});
+  const ImportPage({super.key, this.format = 'auto', this.ayah, this.parallel});
+  final String format;
+  final String? ayah, parallel;
 
   @override
   State<ImportPage> createState() => _ImportPageState();
@@ -41,7 +57,8 @@ class _ImportPageState extends State<ImportPage> {
   List<UserFile> _files = const [];
   Map<String, Map<String, String>>? _manifest;
   String? _error, _entities, _codes, _footnotes;
-  String _format = 'auto', _language = '', _licence = '';
+  late String _format = widget.format;
+  String _language = '', _licence = '';
 
   /// How many files are done, while the work goes on.
   int? _done;
@@ -74,7 +91,7 @@ class _ImportPageState extends State<ImportPage> {
     if (!mounted) return;
     setState(() {
       _files = files;
-      _format = 'auto';
+      _format = widget.format;
       if (files.isEmpty) _error = tr('There are no files in it');
     });
   });
@@ -87,8 +104,9 @@ class _ImportPageState extends State<ImportPage> {
   });
 
   Future<void> _import() => _try(() async {
+    final snapshot = ImportSnapshot(_shelf);
     CorpusImport make({required bool replace}) => CorpusImport(
-      _shelf,
+      snapshot,
       format: _format,
       manifest: _manifest ?? const {},
       facts: {
@@ -124,7 +142,11 @@ class _ImportPageState extends State<ImportPage> {
         setState(() => _done = results.length);
         // Lets the page show how far it is.
         await Future<void>.delayed(const Duration(milliseconds: 1));
-        final result = work.add(f);
+        // A batch shares the importer's reserved ids. Only send a standalone
+        // job to another isolate so subsequent files cannot reuse those ids.
+        final result = _single && (_format == 'qac' || f.bytes.length >= 1024 * 1024)
+            ? await compute(work.add, f)
+            : work.add(f);
         results.add(result);
         for (final bytes in result.packs) {
           await _shelf.add(bytes);
@@ -142,7 +164,16 @@ class _ImportPageState extends State<ImportPage> {
     }
     if (!mounted || ids.isEmpty) return;
     navigator.pop();
-    if (results.length == 1) await openReader(navigator.context, ids.first);
+    if (results.length == 1) {
+      final annotated =
+          Pack.open(results.single.packs.first).info.edition == quranMorphologyEdition;
+      await openReader(
+        navigator.context,
+        ids.first,
+        ref: annotated ? widget.ayah : null,
+        compared: [if (annotated) ?widget.parallel],
+      );
+    }
   });
 
   /// Whether to replace texts that are there, or null to do nothing.
@@ -247,13 +278,21 @@ class _ImportPageState extends State<ImportPage> {
     return PageFrame(
       title: tr('Open files'),
       children: [
-        Text(
-          tr(
-            'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
-            'tables (CSV, JSON lines) and translation memories (TMX) with a text and its '
-            'translations. One file, several, or a ZIP. They stay on this device.',
+        if (_format == 'qac') ...[
+          Text(
+            tr(
+              'Choose the original morphology 0.4 file with both source notices. It opens as a separate Arabic edition for private study.',
+            ),
           ),
-        ),
+          const SelectableText('https://corpus.quran.com/download/'),
+        ] else
+          Text(
+            tr(
+              'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
+              'tables (CSV, JSON lines) and translation memories (TMX) with a text and its '
+              'translations. One file, several, or a ZIP. They stay on this device.',
+            ),
+          ),
         gap,
         Align(
           alignment: Alignment.centerLeft,
@@ -285,6 +324,12 @@ class _ImportPageState extends State<ImportPage> {
             'auto': _single ? tr('As the file shows') : tr('As the files show'),
             for (final MapEntry(:key, :value) in importFormats.entries) key: trMessage(value),
           }, (v) => _format = v),
+          if (_format == 'tafsir' ||
+              _format == 'auto' &&
+                  _files.any((f) => f.name.toLowerCase().endsWith('.tafsir.json'))) ...[
+            Text(tr('Use one entry per ayah or range within a sura.')),
+            const SelectableText('[{"ref":"2:1-3","text":"…"}]'),
+          ],
           gap,
           if (_single) ...[
             line(_title, tr('Title'), help: tr('Empty: as the file says, or its name')),

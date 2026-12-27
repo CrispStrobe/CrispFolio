@@ -12,7 +12,10 @@ import 'package:folio_translate/folio_translate.dart'
 import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
+import 'arud_io.dart';
 import 'cancel.dart';
+import 'crisp_nlp.dart';
+import 'crisp_nlp_io.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
@@ -85,6 +88,49 @@ Future<int> runCli(
           return await _serve(shelf);
         case 'get':
           return await _get(shelf, rest, cancel: token, client: client);
+        case 'arud':
+          if (rest.isNotEmpty) throw UserError(_help('arud'));
+          final input = BytesBuilder(copy: false);
+          await for (final chunk in token.bind(stdin)) {
+            if (input.length + chunk.length > 65536) {
+              throw UserError('Choose a non-empty passage of at most 64 KiB.');
+            }
+            input.add(chunk);
+          }
+          for (final report in await scanArud(utf8.decode(input.takeBytes()), token)) {
+            stdout.writeln(jsonEncode(report));
+          }
+          return 0;
+        case 'nlp':
+          final unpointed = rest.length == 2 && rest.last == '--without-vowels';
+          final model = rest.length == 1 || unpointed ? crispNlpFor(rest.first) : null;
+          if (model == null || unpointed && model.language != 'ar') throw UserError(_help('nlp'));
+          final input = BytesBuilder(copy: false);
+          await for (final chunk in token.bind(stdin)) {
+            if (input.length + chunk.length > 65536) {
+              throw UserError('Choose a non-empty passage of at most 64 KiB.');
+            }
+            input.add(chunk);
+          }
+          // Dart can release fd 0 at EOF on macOS. If Process.start then
+          // reuses it for the child's pipe, the child sees a closed stdin.
+          final guardFd = Platform.isMacOS ? await File('/dev/null').open() : null;
+          try {
+            final source = utf8.decode(input.takeBytes());
+            final reading = unpointed ? ArabicNlpInput(source) : null;
+            final result = await predictCrispNlp(
+              model,
+              shelf.modelFile(model.id),
+              reading?.input ?? source,
+              cancel: token,
+            );
+            stdout.writeln(
+              jsonEncode({...(reading?.restore(result) ?? result), 'model': model.id}),
+            );
+          } finally {
+            await guardFd?.close();
+          }
+          return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);
         case 'historical-ocr':
@@ -141,6 +187,17 @@ final _own = {
         '  --books  not only this text, but all books of its edition, where they are texts of\n'
         '           their own\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'
         'folio works finds their ids.',
+  ),
+  'arud': (
+    'Reads vowelled Arabic verses from stdin and writes one local metre report per line as JSON',
+    'folio arud < verses.txt\nSeparate the halves with # or three spaces. '
+        'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.',
+  ),
+  'nlp': (
+    'Reads one UTF-8 passage from stdin and writes local CrispNLP predictions as JSON',
+    'folio nlp <ar|grc|he|fa|la> [--without-vowels]\n'
+        'For Arabic, --without-vowels keeps original UTF-8 token offsets.\nInstall the selected weights with folio get ${crispNlpModels.map((m) => m.id).join(' ')}. '
+        'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -352,7 +409,7 @@ Future<int> _get(
     for (final c in collections) {
       stdout.writeln('${c.id.padRight(20)}${c.title}: ${c.about}');
     }
-    stdout.writeln('\nModels for machine translation:');
+    stdout.writeln('\nLocal models:');
     for (final m in allModels) {
       stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
     }

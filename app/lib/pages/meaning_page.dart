@@ -16,11 +16,13 @@ typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
 
 /// Finds passages that mean something similar, in whichever language.
 class MeaningPage extends StatefulWidget {
-  const MeaningPage({super.key, this.pack, this.passage = 0, this.model});
+  const MeaningPage({super.key, this.pack, this.passage = 0, this.endPassage, this.model});
 
   /// The passage to start from, if any.
   final Pack? pack;
   final int passage;
+  final int? endPassage;
+  int get last => endPassage ?? passage;
 
   /// A model for certain languages, if it is to be used.
   final String? model;
@@ -70,7 +72,7 @@ class _MeaningPageState extends State<MeaningPage> {
     if (pack == null && words.isEmpty || _shelf.prepared.isEmpty) return;
     final what = pack == null
         ? Meaning.words(words)
-        : Meaning.place(pack, pack.start(widget.passage), pack.end(widget.passage));
+        : Meaning.place(pack, pack.start(widget.passage), pack.end(widget.last));
     setState(() {
       _error = null;
       _found = _look(what);
@@ -95,7 +97,7 @@ class _MeaningPageState extends State<MeaningPage> {
       final hits = index.nearest(
         await what.directionIn(_shelf, index),
         limit: 5,
-        where: own ? (p) => p != widget.passage : null,
+        where: own ? (p) => p < widget.passage || p > widget.last : null,
       );
       out.add((pack: pack, hits: hits));
     }
@@ -145,14 +147,14 @@ class _MeaningPageState extends State<MeaningPage> {
       children: [
         if (pack != null) ...[
           Text(
-            '${shownRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.shownTitle}',
+            '${shownRange(pack, widget.passage, widget.last)} · ${pack.info.shownTitle}',
             style: theme.bodySmall,
           ),
           const SizedBox(height: 4),
           PassageText(
             pack: pack,
             from: pack.start(widget.passage),
-            to: pack.end(widget.passage),
+            to: pack.end(widget.last),
             lead: '',
             style: readingStyle(context, pack.info.language, _shelf.textSize),
           ),

@@ -17,7 +17,8 @@ import '../parts/typed.dart';
 
 /// Searches one text.
 class SearchPage extends StatefulWidget {
-  const SearchPage({super.key, required this.pack, this.query});
+  const SearchPage({super.key, required this.pack, this.query, this.section});
+  final String? section;
 
   final Pack pack;
   final String? query;
@@ -42,7 +43,10 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.query != null) _run();
+    if (widget.query != null) {
+      _run();
+      if (_hits != null) _within = widget.section;
+    }
   }
 
   /// Whose words the text has, if it says so.
@@ -81,9 +85,9 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  void _showStatistics() => Navigator.of(context).push(
+  void _showStatistics(List<Hit> shown) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => StatisticsPage(pack: widget.pack, query: _field.text, hits: _hits),
+      builder: (_) => StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
     ),
   );
 
@@ -212,23 +216,23 @@ class _SearchPageState extends State<SearchPage> {
                               Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 6),
                                 child: Text(
-                                  hits.isEmpty
+                                  shown.isEmpty
                                       ? tr('Nothing found')
                                       : tr(
-                                          hits.length == 1
+                                          shown.length == 1
                                               ? 'Found in 1 passage, {1} times in all'
                                               : 'Found in {0} passages, {1} times in all',
                                           [
-                                            grouped(hits.length),
+                                            grouped(shown.length),
                                             grouped(
-                                              hits.fold<int>(0, (n, h) => n + h.spans.length),
+                                              shown.fold<int>(0, (n, h) => n + h.spans.length),
                                             ),
                                           ],
                                         ),
                                   style: Theme.of(context).textTheme.bodyMedium,
                                 ),
                               ),
-                              if (hits.length > 1)
+                              if (hits.length > 1 || _within != null)
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 4),
                                   child: Wrap(
@@ -236,7 +240,7 @@ class _SearchPageState extends State<SearchPage> {
                                     runSpacing: 4,
                                     crossAxisAlignment: WrapCrossAlignment.center,
                                     children: [
-                                      if (parts.length > 1)
+                                      if (parts.length > 1 || _within != null)
                                         ChoiceMenu<String?>(
                                           label: tr('Parts of the text'),
                                           icon: Icons.filter_list,
@@ -244,9 +248,14 @@ class _SearchPageState extends State<SearchPage> {
                                           onChanged: (part) => setState(() => _within = part),
                                           options: [
                                             (null, tr('The whole text')),
+                                            if (_within != null && !parts.containsKey(_within))
+                                              (
+                                                _within,
+                                                '${_sectionName(widget.pack, _within!)} (0)',
+                                              ),
                                             for (final MapEntry(key: part, value: n)
                                                 in parts.entries)
-                                              (part, '${shownRef(part, info.references)} ($n)'),
+                                              (part, '${_sectionName(widget.pack, part)} ($n)'),
                                           ],
                                         ),
                                       FilterChip(
@@ -255,7 +264,9 @@ class _SearchPageState extends State<SearchPage> {
                                         onSelected: (on) => setState(() => _byRelevance = on),
                                       ),
                                       TextButton(
-                                        onPressed: _showStatistics,
+                                        onPressed: shown.isEmpty
+                                            ? null
+                                            : () => _showStatistics(shown),
                                         child: Text(tr('Statistics')),
                                       ),
                                     ],
@@ -370,5 +381,116 @@ class _Help extends StatelessWidget {
       t = to;
     }
     return words.length == 2 ? (words[0], words[1]) : ('a', 'b');
+  }
+}
+
+String _sectionName(Pack pack, String part) {
+  final n = int.tryParse(part);
+  if (isQuran(pack) && n != null && n > 0 && n <= suras.length) {
+    return '$n ${suras[n - 1].name}';
+  }
+  return shownRef(part, pack.info.references);
+}
+
+/// A reproducible search built from the layers on a selected word or segment.
+/// Conditions joined by & must describe one token, even in a mixed passage.
+class WordSearchPage extends StatefulWidget {
+  const WordSearchPage({super.key, required this.pack, required this.token});
+  final Pack pack;
+  final int token;
+  @override
+  State<WordSearchPage> createState() => _WordSearchPageState();
+}
+
+class _WordSearchPageState extends State<WordSearchPage> {
+  late final pack = widget.pack;
+  late final part = pack.token(widget.token);
+  late final section = pack.partOf(pack.passageOf(widget.token));
+  late final filters = _choices();
+  late final selected = <String>{if (filters.isNotEmpty) filters.keys.first};
+  bool same = true, local = false;
+  Map<String, String> _choices() {
+    final options = <String, String>{};
+    void add(String layer, String title, {bool exact = false}) {
+      final value = part[layer];
+      if (value == null || value.isEmpty || !pack.queryLayers.contains(layer)) return;
+      for (final v in layer == 'morph' ? value.split('|') : [value]) {
+        if (v.isEmpty || v.contains(RegExp(r'[\s&|*"~?]'))) continue;
+        final described = layer == 'morph' ? explainMorphology(v, pack.info.language) : null;
+        final display = described == null || described.isEmpty ? v : '${trGrammar(described)} ($v)';
+        options['$layer${exact ? '=' : ':'}$v'] = '$title · $display';
+      }
+    }
+
+    add('lemma', tr('Lemma'), exact: true);
+    add('root', tr('Root'));
+    add('strong', tr('Strong’s number'));
+    add('text', tr('Exact spelling'), exact: true);
+    add('pos', tr('Word class'));
+    add('tag', tr('Source tag'));
+    add('morph', tr('Parsing'));
+    return options;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = filters.keys.where(selected.contains).join(same ? '&' : ' ');
+    return PageFrame(
+      title: tr('Build word search'),
+      children: [
+        SectionTitle(pack.info.shownTitle),
+        Text(part['text']!, style: readingStyle(context, pack.info.language, 26)),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final e in filters.entries)
+              FilterChip(
+                label: Text(e.value),
+                selected: selected.contains(e.key),
+                onSelected: (on) => setState(() {
+                  if (on) {
+                    selected.add(e.key);
+                  } else {
+                    selected.remove(e.key);
+                  }
+                }),
+              ),
+          ],
+        ),
+        if (selected.length > 1)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('Match on one token')),
+            subtitle: Text(
+              same
+                  ? tr('One token must meet all conditions.')
+                  : tr('Different words in the passage may match.'),
+            ),
+            value: same,
+            onChanged: (v) => setState(() => same = v),
+          ),
+        if (pack.parts.length > 1)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr('Only in {0}', [_sectionName(pack, section)])),
+            value: local,
+            onChanged: (v) => setState(() => local = v),
+          ),
+        if (query.isNotEmpty) SelectableText(query, textDirection: TextDirection.ltr),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          icon: const Icon(Icons.search),
+          label: Text(tr('Search')),
+          onPressed: query.isEmpty
+              ? null
+              : () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        SearchPage(pack: pack, query: query, section: local ? section : null),
+                  ),
+                ),
+        ),
+      ],
+    );
   }
 }

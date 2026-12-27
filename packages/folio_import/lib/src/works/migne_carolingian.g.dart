@@ -394,4 +394,6 @@ migne-carolingian.aimoinus-sermo-de-benedicto	la	48	Aimoinus Floriacensis	Sermo 
 migne-carolingian.gesta-episcoporum-autissiodorensium	la	506	Auctor incertus	De gestis episcoporum Autissiodorensium	Migne, Patrologia Latina 138	CAPUT|CAP,¶;228902
 migne-carolingian.gesta-aldrici	la	220	Auctor incertus	Gesta Aldrici	Migne, Patrologia Latina 115	^%,¶;205524
 migne-carolingian.gerardus-vita-romani	la	27	Gerardus S. Medardi	Vita S. Romani	Migne, Patrologia Latina 138	¶;230883
+migne-carolingian.glossa-in-psalmos-xx	la	120	Walafridus Strabo	Expositio in viginti primos psalmos	Migne, Patrologia Latina 114	PSALMUM,¶;264027
+migne-carolingian.glossa-in-quatuor-evangelia	la	157	Walafridus Strabo	Expositio in quatuor evangelia	Migne, Patrologia Latina 114	¶;264025
 ''';

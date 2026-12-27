@@ -208,6 +208,17 @@ String trGrammar(String english) => FolioWords(appLanguage).grammar(english);
 /// A reference as readers of the app's language write it.
 String shownRef(String ref, String system) => FolioWords(appLanguage).ref(ref, system);
 
+/// Use the same numbering and punctuation in the reader, study pane and search.
+String shownRange(core.Pack pack, int start, int end) {
+  final system = pack.info.references, from = pack.refs[start];
+  if (end <= start) return shownRef(from, system);
+  final to = pack.refs[end];
+  if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
+    return shownRef('$from-$to', system);
+  }
+  return '${shownRef(from, system)}–${shownRef(to, system)}';
+}
+
 /// [n] with its thousands set apart.
 String grouped(int n) => FolioWords(appLanguage).grouped(n);
 

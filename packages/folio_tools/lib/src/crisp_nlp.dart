@@ -1,0 +1,159 @@
+import 'dart:convert';
+
+import 'package:folio_core/folio_core.dart';
+
+import 'commands.dart' show Json;
+import 'library.dart';
+
+/// Validate native byte ranges against the exact passage, without normalization.
+Json parseCrispNlp(String source, String output) {
+  return _validate(source, jsonDecode(output));
+}
+
+Json _validate(String source, Object? doc) {
+  final utf = utf8.encode(source);
+  if (doc is! Json || doc['text'] != source || doc['tokens'] is! List<Object?>) {
+    throw UserError('CrispNLP returned a different passage.');
+  }
+  final tokens = doc['tokens']! as List<Object?>;
+  var previous = 0;
+  for (final item in tokens) {
+    if (item case {
+      'start': final int start,
+      'end': final int end,
+      'text': final String word,
+      'head': final int head,
+      'dep': final String relation,
+      'pos': final String pos,
+      'segments': final List<Object?> parts,
+    }) {
+      if (start >= previous &&
+          end > start &&
+          end <= utf.length &&
+          head >= 0 &&
+          head < tokens.length &&
+          relation.isNotEmpty &&
+          pos.isNotEmpty &&
+          parts.every((p) => p is String) &&
+          utf8.decode(utf.sublist(start, end)) == word &&
+          utf8.decode(utf.sublist(previous, start)).trim().isEmpty) {
+        previous = end;
+        continue;
+      }
+    }
+    throw UserError('Invalid token in the CrispNLP analysis.');
+  }
+  if (utf8.decode(utf.sublist(previous)).trim().isNotEmpty) {
+    throw UserError('CrispNLP returned a different passage.');
+  }
+  return doc;
+}
+
+/// A second reading of vocalized Arabic. Skip only vowel signs, shadda,
+/// sukun and superscript alif attached to Arabic letters. Do not fold letters,
+/// remove hamza or rewrite the edition. Native offsets are UTF-8 bytes.
+class ArabicNlpInput {
+  ArabicNlpInput(this.source) {
+    final buffer = StringBuffer();
+    var before = 0, after = 0, attached = false;
+    for (final rune in source.runes) {
+      final size = rune < 128
+          ? 1
+          : rune < 2048
+          ? 2
+          : rune < 65536
+          ? 3
+          : 4;
+      before += size;
+      if (attached && (rune >= 0x64b && rune <= 0x652 || rune == 0x670)) {
+        // A removed sign belongs to the preceding letter, including when
+        // the next retained character starts another token.
+        _original[after] = before;
+        continue;
+      }
+      attached =
+          rune >= 0x621 && rune <= 0x64a ||
+          rune == 0x671 ||
+          attached && rune >= 0x653 && rune <= 0x655;
+      buffer.writeCharCode(rune);
+      after += size;
+      _original[after] = before;
+    }
+    input = buffer.toString();
+  }
+
+  final String source;
+  late final String input;
+  final _original = <int, int>{0: 0};
+
+  /// Keep model spelling explicit and revalidate the complete source ranges.
+  Json restore(Json document) {
+    _validate(input, document);
+    if (input == source) return document;
+    final bytes = utf8.encode(source);
+    final words = <Json>[];
+    for (final word in (document['tokens']! as List<Object?>).cast<Json>()) {
+      final start = _original[word['start']], end = _original[word['end']];
+      if (start == null || end == null || start >= end) {
+        throw UserError('Invalid token in the CrispNLP analysis.');
+      }
+      words.add({
+        ...word,
+        'modelText': word['text'],
+        'start': start,
+        'end': end,
+        'text': utf8.decode(bytes.sublist(start, end)),
+      });
+    }
+    return _validate(source, {
+      ...document,
+      'inputMode': 'arabic-without-vowel-marks',
+      'text': source,
+      'tokens': words,
+    });
+  }
+}
+
+/// UTF-8 ranges in the edition's own passage text, excluding gaps and
+/// punctuation. A written word can consist of several morphological tokens.
+Iterable<({int start, int end, int from, int to})> editionWordSpans(Pack pack, int passage) sync* {
+  final text = pack.layer('text')!, gap = pack.layer('after')!;
+  var byte = utf8.encode(pack.lead(passage)).length;
+  for (var t = pack.start(passage); t < pack.end(passage);) {
+    final from = t, start = byte;
+    final (_, to) = pack.writtenWord(t);
+    for (; t < to; t++) {
+      byte += utf8.encode(text.value(t)).length;
+    }
+    if (byte > start) yield (start: start, end: byte, from: from, to: to);
+    byte += utf8.encode(gap.value(to - 1)).length;
+  }
+}
+
+/// Never transfer a token's analysis to a different edition, a partial
+/// segment, or a token with just the same spelling elsewhere in the verse.
+Map<int, List<String>> matchingEditionTags(Pack pack, int passage, Json document) {
+  if (document['text'] != pack.passageText(passage)) return const {};
+  final tag = pack.layer('tag'), pos = pack.layer('pos'), morph = pack.layer('morph');
+  if (tag == null && pos == null && morph == null) return const {};
+  final index = {
+    for (final (i, token) in (document['tokens']! as List<Object?>).cast<Json>().indexed)
+      if (token['start'] is int && token['end'] is int) (token['start'], token['end']): i,
+  };
+  final matches = <int, List<String>>{};
+  for (final span in editionWordSpans(pack, passage)) {
+    final i = index[(span.start, span.end)];
+    if (i == null) continue;
+    final labels = <String>[];
+    for (var t = span.from; t < span.to; t++) {
+      final label = [
+        tag?.value(t),
+        pos?.value(t),
+        morph?.value(t),
+      ].whereType<String>().where((s) => s.isNotEmpty).firstOrNull;
+      if (label != null) labels.add(label);
+    }
+    if (labels.length == span.to - span.from) matches[i] = labels;
+  }
+  return matches;
+}

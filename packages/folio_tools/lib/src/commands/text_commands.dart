@@ -120,7 +120,12 @@ final List<Command> _textCommands = [
     'Gives lemma, morphology, Strong number and gloss of the words of a passage. Where the text '
         'has them, also the meaning at this place with its semantic domain, whom a pronoun '
         'refers to, and who does what to whom.',
-    const [_text, _ref, Param('word', 'Only this word, by its form')],
+    const [
+      _text,
+      _ref,
+      Param('word', 'Only this word, by its form'),
+      Param('readings', 'Show stored CAMeL candidates in classical or modern order'),
+    ],
     _word,
     (r) => [
       for (final w in _list(r, 'words'))

@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'cited_place.dart';
 import 'offers.dart';
+import 'quick_translation.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
 Future<Json> runCommand(Shelf shelf, String name, Json arguments) =>
@@ -93,7 +94,9 @@ class _EntryState extends State<_Entry> {
   void _scrollTo(int at) {
     void look(Element e) {
       if (e case StatefulElement(state: final EditableTextState field)) {
-        final line = field.renderEditable.getLocalRectForCaret(TextPosition(offset: at));
+        final line = field.renderEditable.getLocalRectForCaret(
+          TextPosition(offset: at + _prefix.length),
+        );
         // The lines before it say what the citation is for.
         field.renderEditable.showOnScreen(rect: line.inflate(line.height * 4));
       } else {
@@ -119,6 +122,15 @@ class _EntryState extends State<_Entry> {
         ),
   ];
 
+  // The importer stores the opening form separately. Keep citation offsets
+  // relative to the body and isolate the Arabic form in Lane's English prose.
+  String get _prefix {
+    final head = widget.entry['headword'] as String;
+    return widget.entry['dictionary'] == 'lane-ar' && !_text.startsWith(head)
+        ? '\u2067$head\u2069 '
+        : '';
+  }
+
   String get _text => widget.entry['text'] as String;
   List<Json> get _places => (widget.entry['places'] as List? ?? const []).cast();
 
@@ -133,7 +145,13 @@ class _EntryState extends State<_Entry> {
   /// The text up to [end], with links to the places that it cites.
   TextSpan _linked(int end, TextStyle style) {
     final color = Theme.of(context).colorScheme.primary;
-    final spans = <TextSpan>[];
+    final spans = <TextSpan>[
+      if (_prefix.isNotEmpty)
+        TextSpan(
+          text: _prefix,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+    ];
     var at = 0;
     for (final (i, p) in _places.indexed) {
       final from = p['start'] as int, to = p['end'] as int;
@@ -195,8 +213,22 @@ class _EntryState extends State<_Entry> {
           SelectableText.rich(
             key: _article,
             _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-            textDirection: arabicBody ? TextDirection.rtl : null,
+            textDirection: arabicBody
+                ? TextDirection.rtl
+                : id == 'lane-ar'
+                ? TextDirection.ltr
+                : null,
           ),
+          if (arabicBody)
+            FutureBuilder(
+              future: shelf.open(id),
+              builder: (context, state) {
+                final pack = state.data;
+                final at = pack?.find(e['ref'] as String).firstOrNull;
+                if (pack == null || at == null) return const SizedBox.shrink();
+                return QuickTranslation(pack, at);
+              },
+            ),
           if (long)
             TextButton(
               onPressed: () => setState(() => _open = !_open),

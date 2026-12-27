@@ -32,6 +32,8 @@ import 'tei.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'works/arabic_vocalized.g.dart' as vocalized;
+import 'works/hadith.g.dart' as hadith;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/works.dart' as index;
 
@@ -163,6 +165,9 @@ class Collection {
       notes:
           const {
             'medieval-ocr',
+            'medieval-tei',
+            'medieval-tei-research',
+            'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
             'tafsir',
@@ -188,6 +193,44 @@ Future<List<Work>> worksOf(Collection collection) async => [
   for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
+
+/// Only report collections belong in the Hadith browser. Other texts from
+/// the same providers include sermons, letters, law and grammatical works.
+bool isVocalizedHadith(String id) {
+  final base = basePackId(id);
+  return base.startsWith('arabic-vocalized.') &&
+      (base.contains('.hadith-api.') ||
+          base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          RegExp(
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3])?\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-tusi\.tahdhib-al-ahkam(?:-vol-[2-5])?\.thaqalayn\.',
+          ).hasMatch(base));
+}
+
+Iterable<CatalogueEntry> _sourceEntries(
+  String id,
+  String rows, {
+  bool Function(String)? include,
+}) sync* {
+  final collection = collections.firstWhere((c) => c.id == id);
+  for (final row in const LineSplitter().convert(rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    if (include == null || include(work.id)) yield collection.entry(work);
+  }
+}
+
+/// Direct downloads use the same tickets as the collections. Callers must
+/// apply the licence filter to each edition before presenting any offers.
+final hadithEditions = List<CatalogueEntry>.unmodifiable([
+  ..._sourceEntries('arabic-vocalized', vocalized.rows, include: isVocalizedHadith),
+  ..._sourceEntries('hadith', hadith.rows),
+]);
 
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
@@ -465,7 +508,7 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
-  if (work.id.startsWith('medieval-tei.leipzig-')) {
+  if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
   final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
@@ -944,7 +987,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -973,7 +1016,33 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-popes',
+    title: 'Popes and later writers, after Migne',
+    about:
+        'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with '
+        'the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of '
+        'Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and '
+        'Innocent III with his works on the misery of man and on the mass; and Eckbert of '
+        'Schönau’s sermons against the Cathars',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1317,7 +1386,7 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei',
     title: 'Medieval editions and manuscript excerpts',
-    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
+    about: 'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts',
     licence: 'CC-BY-4.0',
     credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
     source: 'https://zenodo.org/records/18331542',
@@ -1725,7 +1794,11 @@ final List<Collection> collections = [
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async => importScta(
-      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+      work.place.startsWith('authors/')
+          ? await _verifiedWitness(work, fetch)
+          : await fetch(
+              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
+            ),
       info,
     ),
   ),

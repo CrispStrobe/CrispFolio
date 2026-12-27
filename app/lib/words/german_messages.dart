@@ -2,6 +2,22 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
+  "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 weitertrainiert (Arabisch)",
+  "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",
+  "CrispNLP v3 distilled (Hebrew)": "CrispNLP v3 destilliert (Hebräisch)",
+  "CrispNLP v3 distilled (Latin)": "CrispNLP v3 destilliert (Latein)",
+  "CrispNLP v3 distilled (Persian)": "CrispNLP v3 destilliert (Persisch)",
+  "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (Morphologie 0.4)",
+  "Invalid Quran morphology row {0}": "Ungültige Morphologie in Datenzeile {0}",
+  "Incomplete Quran morphology file": "Unvollständige Datei zur Koranmorphologie",
+  "Expected Quranic Arabic Corpus morphology version 0.4":
+      "Erwartet wird die Morphologie des Quranic Arabic Corpus 0.4",
+  "Missing source notices in Quran morphology file": "Quellenhinweise zur Koranmorphologie fehlen",
+  'Tafsir (JSON)': 'Korankommentar (JSON)',
+  'Expected a JSON list of tafsir entries': 'Eine JSON-Liste mit Koran-Kommentaren wird erwartet',
+  'Invalid or duplicate tafsir entry at row {0}':
+      'Ungültiger oder doppelter Kommentar in Eintrag {0}',
   'Very few long ſ compared with round s. Compare the scan.':
       'Sehr wenige lange ſ im Verhältnis zu runden s. Bitte mit dem Scan vergleichen.',
   'Possible merged print lines. Compare the scan.':
@@ -17,6 +33,21 @@ const germanMessages = {
       'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
   'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
   'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
+  'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
+  'Crisp Arud returned an invalid verse report.':
+      'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
+  'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',
+  'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
+  'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
+  'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
+  'CrispNLP v3 (Persian)': 'CrispNLP v3 (Persisch)',
+  'CrispNLP v3 (Latin)': 'CrispNLP v3 (Latein)',
+  'CrispNLP returned a different passage.': 'CrispNLP hat eine andere Stelle zurückgegeben.',
+  'Invalid token in the CrispNLP analysis.': 'Ungültiges Wort in der CrispNLP-Analyse.',
+  'Choose a non-empty passage of at most 64 KiB.':
+      'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
+  'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
+  'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -36,8 +67,8 @@ const germanMessages = {
       'OCR früher Ausgaben, Predigten und Sentenzenkommentare',
   'Medieval editions and manuscript excerpts':
       'Mittelalterliche Editionen und Handschriftenauszüge',
-  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
-      'Proice omnia ista und Teiltranskriptionen Leipziger Handschriften',
+  'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts':
+      'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
   'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
@@ -79,6 +110,9 @@ const germanMessages = {
   'unjoined line/page-break hyphen': 'Trennstrich am Zeilen- oder Seitenende, nicht zusammengefügt',
   'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Schrift ({0}) konnte nicht geladen werden: HTTP {1}',
+  'BIOSE has extra sentences in {0}': 'BIOSE enthält zusätzliche Sätze in {0}',
+  'BIOSE words do not match CoNLL-U in {0}':
+      'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',
 
   // Kinds of aids
   'Dictionaries': 'Wörterbücher',
@@ -275,6 +309,8 @@ const germanMessages = {
   'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the Lives and Sayings of the desert fathers (Vitae patrum)': 'Werke von 109 Autoren auf Latein, von Cyprian, Minucius Felix und Laktanz bis Beda: Ambrosius, Hieronymus, Rufinus, Hilarius, Leo und Gregor der Große zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Johannes Cassian über die Mönche, Prosper und Fulgentius über die Gnade, Sulpicius Severus und Gregor von Tours zur Geschichte, Gedichte von Sidonius und Venantius Fortunatus, Boethius zu Logik, Musik und Arithmetik, Cassiodor mit seinen Staatsbriefen, Isidor von Sevilla mit seinen Etymologien, dazu die Leben und Sprüche der Wüstenväter (Vitae patrum)',
   'Carolingian writers, after Migne': 'Karolingische Autoren nach Migne',
   'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Werke von 116 Autoren des 8. bis frühen 11. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Walahfrid Strabo, Paschasius Radbertus, Ratramnus, Haimo, Remigius von Auxerre, Smaragdus, Amalar und Sedulius Scotus, die Geschichtsschreiber Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind und Thietmar, Hrotsvits Dramen, Notkers Sequenzen, Odo von Cluny, Gerbert, die Libri Carolini, Dhuoda, Eulogius und Alvarus von Córdoba, die Konzilien von Nizäa (787) und Konstantinopel (869) im Latein des Anastasius sowie viele Heiligenleben',
+  'Popes and later writers, after Migne': 'Päpste und spätere Autoren nach Migne',
+  'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Briefe und Dekrete von 57 Päpsten des 7. bis frühen 13. Jahrhunderts auf Latein, mit den Nummern der Briefe: Martin I., Leo III., Nikolaus I., Johannes VIII., die Konzilien Gregors VII., Urban II., Paschalis II., Calixt II., Innozenz II., Eugen III., Hadrian IV. und Innozenz III. mit seinen Werken über das Elend des Menschen und über die Messe; dazu die Predigten Ekberts von Schönau gegen die Katharer',
   'openMGH: medieval edition texts': 'openMGH: mittelalterliche Editionen',
   'Medieval theological, political and historical texts in scholarly TEI editions': 'Mittelalterliche theologische, politische und historische Texte in wissenschaftlichen TEI-Editionen',
   'School of Salamanca': 'Schule von Salamanca',

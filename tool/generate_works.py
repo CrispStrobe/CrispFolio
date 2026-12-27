@@ -723,11 +723,17 @@ def public_domain():
 
 def scta():
     data = json.loads(read(HERE + '/tool/scta_works.json'))
+    pins = {r[0]:r for r in medieval_witnesses('scta')}
     for work in data['works']:
         if work.get('excluded_reason'):
             continue
-        yield row('scta.' + work['id'], work.get('language', 'la'), work['kilobytes'] * 1000,
-                  work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+        key = 'scta.' + work['id'].lower()
+        if key in pins:
+            yield pins.pop(key)
+        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio'}:
+            yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
+                      work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+    yield from pins.values()
 
 
 def patrologia_latina_migne():
@@ -928,8 +934,9 @@ def medieval_witnesses(collection):
             if w['id'].split('.')[0] != collection:
                 continue
             ocr = collection == 'medieval-ocr'
-            expected = 'LicenseRef-Public-Domain' if ocr else 'CC0-1.0'
-            if (w['licence'] != expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
+            expected = ({'LicenseRef-Public-Domain'} if ocr else
+                        {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
+            if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
             place = '|'.join((w['path'], revision, w['sha256']))
@@ -941,7 +948,7 @@ def medieval_witnesses(collection):
             if ocr and re.sub(r' \(.*', '', title) not in w['title'] and w['title'][:40] not in edition:
                 edition = w['title'].replace('||', ' ').replace('//', '') + ' · ' + edition
             yield row(w['id'], language, w['bytes'], author, title, edition,
-                      place, expected, w['credit'], description=w['notes'], source_url=w['url'])
+                      place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
 def medieval_priority(collection):
@@ -1259,6 +1266,7 @@ COLLECTIONS = {
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
     'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
+    'migne-popes': lambda: migne('migne_popes', 'migne-popes.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,

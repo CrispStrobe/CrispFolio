@@ -33,6 +33,12 @@ void main() {
     await tester.tap(find.text('Word by word').last);
     await tester.pumpAndSettle();
     expect(find.text('ektisen'), findsNWidgets(2));
+    await tapVisible(tester, find.byTooltip('Choose word aligner'));
+    expect(find.text('awesome-align-co (mBERT)'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Matching method'));
+    await tapVisible(tester, find.text('SimAlign · itermax').last);
+    expect(find.text('Mutual best matches with a second pass'), findsOneWidget);
+    await tapVisible(tester, find.text('Cancel'));
 
     await tester.tap(find.byTooltip('Options'));
     await tester.pumpAndSettle();
@@ -125,7 +131,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Link the words better').last);
     await tester.pumpAndSettle();
-    expect(find.textContaining('takes 1 min or more'), findsOneWidget);
+    expect(find.textContaining('Allow at least 1 min'), findsOneWidget);
     expect(find.textContaining('116 MB'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -203,11 +209,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('can be wrong in any place'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Download the model'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Download the model'));
     expect(shelf.installedModels, {'many-languages'});
-    await tester.tap(find.text('Translate on this device'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Translate on this device'));
     // Back in the text, with the translation of chapter 1 beside it.
     final id = machineId('gnt', 'de');
     final made = await shelf.open(id);
@@ -257,6 +261,8 @@ void main() {
     expect(made.annotations.where((a) => a.type == 'note').single.data['text'], contains('Wort'));
     await tester.tap(find.bySemanticsLabel(RegExp('^Details of')).first);
     await tester.pumpAndSettle();
+    expect(find.text('ὅρα τὸν νόμον'), findsNothing);
+    await tapVisible(tester, find.text('Included with this edition'));
     expect(find.text('ὅρα τὸν νόμον'), findsOneWidget);
     expect(find.text('Translated by a machine'), findsOneWidget);
     expect(tester.takeException(), isNull);
