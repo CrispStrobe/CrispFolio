@@ -1,28 +1,124 @@
-"""Chapters: headings that begin with a number, in their order; a misread number is taken when it fits."""
+"""Chapters: headings that begin with a number. The best rising row of all candidates is taken, so a misread number is taken when it fits between its neighbours."""
+
 import re
-R=dict(I=1,V=5,X=10,L=50,C=100)
+
+R = dict(I=1, V=5, X=10, L=50, C=100)
+
+
 def roman(s):
-    v=[R[c] for c in s]; return sum(-a if a<max(v[i:]) else a for i,a in enumerate(v))
-def num(t):
-    m=re.match(r'\W{0,2}(\d{1,3})[.,]\s*(?=\S)',t)
-    if m: return int(m[1]),t[m.end():]
-    m=re.match(r'\W{0,2}([IVXLC]{1,8})[.,]\s*(?=\S)',t)
-    if m: return roman(m[1]),t[m.end():]
-    m=re.match(r'\W{0,2}[A-Za-z]?(\S{1,4})[.,]\s*(?=\S)',t)
-    if m and (d:=re.sub(r'\D','',m[1].replace('I','1').replace('l','1').replace('O','0').replace('o','0'))): return int(d),t[m.end():]
-    return None,t
-def chapters(P):
-    out=[]; n=0
-    for pg,k,t in P:
-        if k=='head':
-            x,rest=num(t); y=None
-            if re.match(r'\W?II[.,]',t) and n==10: x=11
-            if x is not None and n<x<=n+3: y=x
-            elif x is not None and x<=n and out and n+1<200 and str(n+1)[-1]==str(x)[-1]: y=n+1
-            if y: n=y; out.append([y,pg,rest,[]]); continue
-        if out: out[-1][3].append((k,t))
+    v = [R[c] for c in s]
+    return sum(-a if a < max(v[i:]) else a for i, a in enumerate(v))
+
+
+SAME = [
+    ('1', '7'),
+    ('1', '4'),
+    ('3', '8'),
+    ('3', '5'),
+    ('5', '6'),
+    ('0', '6'),
+    ('0', '9'),
+    ('2', '7'),
+    ('8', '6'),
+    ('0', '8'),
+    ('2', '3'),
+    ('3', '9'),
+    ('1', '2'),
+]
+TOKEN = re.compile(r"\W{0,3}(\w{1,8}(?: ?[\d¹²³⁴⁵⁶⁷⁸⁹⁰]{1,2})?)\s?[.,)]\s*(?=\S)")
+
+
+def readings(tok):
+    """{number: how sure}"""
+    t = tok.replace(' ', '').translate(str.maketrans('¹²³⁴⁵⁶⁷⁸⁹⁰', '1234567890'))
+    out = {}
+    if t.isdigit():
+        out[int(t)] = 3
+    if re.fullmatch('[IVXLC]+', t):
+        out[roman(t)] = 2.5
+    if m := re.fullmatch(r'(\d{1,2})[A-Za-z]{1,2}', t):
+        out.setdefault(int(m[1]), 1.8)
+    d = t.translate(str.maketrans('IlJjiLOoSsBZzGbg', '1111110055822669'))
+    for a in re.findall(r'\d+', d)[:1]:
+        if len(a) < 4 and len(t) <= len(a) + 1:
+            out.setdefault(int(a), 2)
+        for i, c in enumerate(a):
+            for x, y in SAME:
+                if c in (x, y):
+                    out.setdefault(int(a[:i] + (y if c == x else x) + a[i + 1 :]), 1)
+        if len(a) == 1:
+            for k in range(1, 10):
+                out.setdefault(int(f'{k}{a}'), 0.6)
     return out
-if __name__=='__main__':
-    import sys,scan
-    P,H=scan.stream(sys.argv[1],int(sys.argv[2]),int(sys.argv[3])); C=chapters(P); have=[c[0] for c in C]; print(have,'missing',[i for i in range(1,max(have or [0])+1) if i not in have])
-    for c in C: print(c[0],c[1],c[2][:90],'|',len(c[3]),sum(len(t.split()) for _,t in c[3]),[t[:40] for k,t in c[3] if k!='p'])
+
+
+def pick(P, last, wild=True, first=1, text=0.45):
+    """[(position in P, number, rest of the text)]"""
+    C = []
+    for i, (pg, k, t) in enumerate(P):
+        if k == 'x':
+            continue
+        m = k != 'any' and TOKEN.match(t)
+        if m:
+            r = readings(m[1])
+            rest = t[m.end() :]
+            free = wild and k == 'head' and (len(m[1]) <= 3 or rest == 'Kap') or re.search(r'\d', m[1])
+        elif k == 'any':
+            m = None
+            r = {}
+            rest = t
+            free = True
+        elif k == 'head':
+            r = {}
+            rest = re.sub(r'^\W+', '', t)
+            free = wild
+        else:
+            continue
+        if not r and not free:
+            continue
+        w = 1 if k == 'head' else text
+        if not rest or not re.match(r'[\W]*[A-ZÄÖÜ]', rest):
+            w *= 0.4
+        C.append(
+            (
+                i,
+                {n: s * w for n, s in r.items() if n <= last},
+                (0.35 if m else 0.8 if re.match(r'\W{0,2}[.,] ?[A-ZÄÖÜ]', t) else 0.1) * w if free else 0,
+                rest,
+            )
+        )
+    best = {first - 1: (0, None)}  # number -> (score, chain)
+    for c in C:
+        i, r, any_, rest = c
+        new = {}
+        for n in range(first, last + 1):
+            s = r.get(n, any_)
+            if s <= 0:
+                continue
+            b = max(((sc - 1.2 * (n - p - 1), p) for p, (sc, _) in best.items() if p < n), default=None)
+            if b and (n not in best or b[0] + s > best[n][0]):
+                new[n] = (b[0] + s, (i, n, rest, best[b[1]][1]))
+        best.update(new)
+    e = max(best, key=lambda n: best[n][0] - 1.2 * (last - n))
+    out = []
+    ch = best[e][1]
+    while ch:
+        out.append(ch[:3])
+        ch = ch[3]
+    return out[::-1]
+
+
+def chapters(P, last, first=1, mark=None):
+    """[[number, page, heading, [(kind, text)]]]"""
+    at = {
+        i: (n, rest)
+        for i, n, rest in pick([(a, 'x', t) if k == 'p' and mark == ')' else (a, k, t) for a, k, t in P], last, True, first, 0.2 if mark else 0.45)
+    }
+    out = []
+    for i, (pg, k, t) in enumerate(P):
+        if i in at:
+            out.append([at[i][0], pg, at[i][1] if k == 'head' else '', [] if k == 'head' else [(k, at[i][1])]])
+            continue
+        if out:
+            out[-1][3].append((k, t))
+    return out

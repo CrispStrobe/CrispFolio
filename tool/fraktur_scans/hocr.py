@@ -1,17 +1,55 @@
-import re,gzip,html,statistics as st
+"""The lines of the pages, from tesseract's hOCR. A volume is parsed once and kept in pages/ of the working folder."""
+
+import re, gzip, html, json, os, glob, functools, statistics as st
+
+WORK = os.environ.get('SCANS', '.')
+WORD = re.compile(r"<span class='ocrx_word'[^>]*?bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)[^>]*>(.*?)</span>", re.S)
+
+
+def parse(f):
+    s = gzip.open(f, 'rt', encoding='utf8').read()
+    out = []
+    pw = re.search(r"class='ocr_page'[^>]*bbox 0 0 (\d+) (\d+)", s)
+    # a line runs to the next line
+    P = [(m.start(), m) for m in re.finditer(r"<span class='ocr_(line|header|textfloat|caption)' id='[^']*' title=\"bbox (\d+) (\d+) (\d+) (\d+)", s)]
+    for (a, m), (b, _) in zip(P, P[1:] + [(len(s), None)]):
+        W = [(int(w[1]), int(w[3]), int(w[5]), html.unescape(re.sub('<[^>]+>', '', w[6])).strip()) for w in WORD.finditer(s, a, b)]
+        t = ' '.join(w[3] for w in W)
+        if t.strip():
+            out.append(
+                dict(
+                    top=int(m[3]),
+                    bot=int(m[5]),
+                    left=int(m[2]),
+                    right=int(m[4]),
+                    w=sum(w[1] - w[0] for w in W) / max(sum(len(w[3]) for w in W), 1),
+                    conf=st.mean(w[2] for w in W),
+                    t=t,
+                )
+            )
+    return [int(pw[1]), int(pw[2])], out
+
+
+@functools.lru_cache(4)
+def volume(d):
+    k = WORK + '/pages/' + os.path.basename(d.rstrip('/')) + '.json'
+    F = sorted(glob.glob(d + '/*.hocr.gz'))
+    os.makedirs(WORK + '/pages', exist_ok=True)
+    if not os.path.exists(k) or len(json.load(open(k))) < len(F):
+        json.dump({os.path.basename(f)[:4]: parse(f) for f in F}, open(k, 'w'), ensure_ascii=False)
+    return json.load(open(k))
+
+
 def page(f):
-    """[(top, left, right, height of the small letters' line, gap words, text)] of a page."""
-    s=gzip.open(f,'rt',encoding='utf8').read(); out=[]; pw=re.search(r"class='ocr_page'[^>]*bbox 0 0 (\d+) (\d+)",s); 
-    for m in re.finditer(r"<span class='(ocr_\w+)' id='[^']*' title=\"bbox (\d+) (\d+) (\d+) (\d+);(.*?)\">(.*?)(?=<span class='ocr_(?:line|header|textfloat|caption)|</p>)",s,re.S):
-        W=re.findall(r"title='bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)'[^>]*>(.*?)</span>",m[7],re.S)
-        t=' '.join(html.unescape(re.sub('<[^>]+>','',w[5])).strip() for w in W); xs=re.search(r'x_size ([\d.]+)',m[6]); 
-        if t.strip(): 
-            # width of a letter: the best sign of the size
-            n=sum(len(html.unescape(re.sub('<[^>]+>','',w[5])).strip()) for w in W); b=sum(int(w[2])-int(w[0]) for w in W)
-            out.append(dict(kind=m[1],top=int(m[3]),bot=int(m[5]),left=int(m[2]),right=int(m[4]),x=float(xs[1]) if xs else 0,w=b/max(n,1),conf=st.mean(int(w[4]) for w in W),t=t))
-    return (int(pw[1]),int(pw[2])),out
-if __name__=='__main__':
-    import sys
-    for f in sys.argv[1:]:
-        z,L=page(f); print('##',f,z)
-        for l in L: print(l['kind'][4:8],l['top'],l['left'],l['right'],l['x'],round(l['w'],1),round(l['conf']),l['t'][:90])
+    size, L = volume(os.path.dirname(f))[os.path.basename(f)[:4]]
+    return size, [dict(l) for l in L]
+
+
+def place(v, n):
+    return f'{WORK}/ocr/{v}/{n:04}.hocr.gz'
+
+
+def data(name, empty):
+    """A word list that lex.py and fix.py have made."""
+    f = f'{WORK}/{name}.json'
+    return json.load(open(f, encoding='utf8')) if os.path.exists(f) else empty
