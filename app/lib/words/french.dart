@@ -321,6 +321,7 @@ const french = {
       'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
+  'Words in another order': 'Mots dans un autre ordre',
   'Additional word': 'Mot supplémentaire',
   'Publisher ZIP': 'ZIP de l’éditeur',
   'Verify and install ZIP': 'Vérifier et installer le ZIP',

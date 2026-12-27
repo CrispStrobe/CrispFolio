@@ -247,7 +247,11 @@ class TextStates {
   static bool mayBeIn(Pack pack) =>
       pack.info.references != 'commentary' &&
       (pack.states.isNotEmpty ||
-          pack.annotations.any((a) => const {'reading', 'deleted', 'added'}.contains(a.type)));
+          pack.annotations.any(
+            (a) =>
+                const {'reading', 'added'}.contains(a.type) ||
+                a.type == 'deleted' && !isStruckOut(a),
+          ));
 
   /// It takes a moment to find them in a long text, and a page may ask often.
   static final _known = Expando<TextStates>();
@@ -546,6 +550,8 @@ TextStates _statesOf(Pack pack) {
     } else if (a.type == 'deleted' && a.data['kind'] == surplus) {
       // In a place with readings, those say who has the words.
       if (a.data['app'] != null) continue;
+      // An editor holds these to be spurious, but they are in the text of all.
+      if (isStruckOut(a)) continue;
       places.add(
         _place(pack, a, [
           const VariantReading('', {}, shown: true),
@@ -702,6 +708,10 @@ final _between = RegExp('…'), _noLetters = RegExp(r'[^\p{L}\p{N}]+', unicode: 
 
 /// The kind of a deletion that is that of an editor: the witnesses have the words.
 const surplus = 'surplus';
+
+/// Whether [a] marks words that the editor holds to be spurious but leaves in the text.
+bool isStruckOut(Annotation a) =>
+    a.type == 'deleted' && a.data['kind'] == surplus && a.end > a.start;
 
 /// The kind of a reading that is damage: an error of the digital text that we took, which is mended here.
 const damaged = 'damaged';
