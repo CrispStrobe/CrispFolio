@@ -281,7 +281,11 @@ const germanMessages = {
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
-  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0), mit dem Latein der meisten Bände',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventura: lateinisch-englischer Arbeitsentwurf der Wroot Press',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Lateinische Lesetexte nach Quaracchi und Wilson Pruitts englischer Übersetzungsentwurf; mit den Abschnittsnummern der Quelle und Apparat',
+  'Invalid embedding batch': 'Das Sinnmodell hat unbrauchbare Werte geliefert',
   'Further editions': 'Weitere Ausgaben',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
   'Fragments of the Greek historians': 'Fragmente der griechischen Historiker',
