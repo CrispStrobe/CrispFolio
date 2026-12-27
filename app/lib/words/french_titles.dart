@@ -206,4 +206,38 @@ const frenchTitles = {
   'James 1893': 'James 1893',
   'Geffcken 1902': 'Geffcken 1902',
   'De Bruyne 1925': 'De Bruyne 1925',
+  "Corpus iuris canonici II · Decretals": "Corpus iuris canonici II · Décrétales",
+  "Friedberg 1881 · Schonhardt": "Friedberg 1881 · Schonhardt",
+  "1917 Codex iuris canonici · Canons 864–865": "Code de droit canonique de 1917 · Canons 864–865",
+  "Fontes · Nicaea I, canon 13": "Fontes · Nicée I, canon 13",
+  "Gratian · C.26 q.6 c.9": "Gratien · C.26 q.6 c.9",
+  "Eusebius · Church History (Greek)": "Eusèbe · Histoire ecclésiastique (grec)",
+  "GermanSwordModules · 1.2": "GermanSwordModules · 1.2",
+  "Eusebius · Life of Constantine and Oration": "Eusèbe · Vie de Constantin et discours",
+  "Eusebius · Church History (German)": "Eusèbe · Histoire ecclésiastique (allemand)",
+  "GermanSwordModules · 1.0": "GermanSwordModules · 1.0",
+  "Augustine · Confessions (German)": "Augustin · Confessions (allemand)",
+  "Possidius · Life of Augustine and Augustine · Confessions":
+      "Possidius · Vie de saint Augustin et Augustin · Confessions",
+  "L. Moreau · Flammarion": "L. Moreau · Flammarion",
+  "Eusebius · Church History and Life of Constantine":
+      "Eusèbe · Histoire ecclésiastique et Vie de Constantin",
+  "Schaff & Wace · NPNF II.1": "Schaff & Wace · NPNF II.1",
+  "Socrates and Sozomen · Ecclesiastical Histories":
+      "Socrate et Sozomène · Histoires ecclésiastiques",
+  "Schaff & Wace · NPNF II.2": "Schaff & Wace · NPNF II.2",
+  "Theodoret, Jerome, Gennadius and Rufinus · Historical writings":
+      "Théodoret, Jérôme, Gennade et Rufin · Écrits historiques",
+  "Schaff & Wace · NPNF II.3": "Schaff & Wace · NPNF II.3",
+  "Athanasius · Selected works and letters": "Athanase · Œuvres et lettres choisies",
+  "Schaff & Wace · NPNF II.4": "Schaff & Wace · NPNF II.4",
+  "The seven ecumenical councils and related canons":
+      "Les sept conciles œcuméniques et canons connexes",
+  "Schaff & Wace · NPNF II.14": "Schaff & Wace · NPNF II.14",
+  "Lumen fidei": "Lumen fidei",
+  "Francis · LiLa 2013": "François · LiLa 2013",
+  "Laudato si’": "Laudato si’",
+  "Francis · LiLa 2015": "François · LiLa 2015",
+  "Fratres omnes": "Fratres omnes",
+  "Francis · LiLa 2020": "François · LiLa 2020",
 };
