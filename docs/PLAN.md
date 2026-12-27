@@ -98,9 +98,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. After the owner's yes: upload, catalogue, notes and SOURCES.md, deploy.
-- **GRC-OCR-5**. The Latin columns stand beside the Greek ones ([how](DESIGN.md#collections)), to 4 to 8 words in the
-  middle. Next: give `TextMatcher` the letters of the columns as anchors, so that sentences and words can be linked, and
-  keep footnotes out of the last letter of a column. Compare with the figures there.
+- **GRC-OCR-5**. The words of the Greek and Latin columns are linked ([how](DESIGN.md#collections)). Next: learn the words again when
+  more volumes are read (`word_pairs.dart`), and try whether lemmas instead of the first six letters link more than a third
+  of them. Compare with the figures there.
+  With lemmas, a tap on a Greek word could also show how Migne's translators mostly render it (`λόγος`: verbum, sermo, ratio).
+- **GRC-OCR-6**. Find the few Greek lines of pages that are mostly other text, such as the beginning of a book ([where](GREEK_OCR.md#what-becomes-of-it)).
 
 ### Next verification
 
