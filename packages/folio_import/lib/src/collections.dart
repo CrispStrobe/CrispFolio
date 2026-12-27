@@ -557,6 +557,9 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
     importSefaria(await fetch(_catalog(work.place)), info);
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
+/// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
+const _fathersCommit = 'main';
+
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
 Future<String> _verifiedWitness(Work work, Loader fetch) {
@@ -1326,6 +1329,34 @@ final List<Collection> collections = [
         ],
       );
     },
+  ),
+  Collection(
+    id: 'church-fathers',
+    title: 'Church Fathers in English',
+    about:
+        'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Christian Classics Ethereal Library, by way of Kyle Mirich’s copy; divided and numbered for this program',
+    source: 'https://ccel.org/fathers',
+    notes: const [
+      'Introductions, essays and indexes of the editors are left out, and letters of Jerome of which they only '
+          'give a summary.',
+      'Where the translators count chapters differently, the numbers are those of the Latin or Greek text, as in '
+          'Augustine on the Psalms.',
+      'p1, p2 are paragraphs of chapters without sections, counted by the program.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_fathersCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
   ),
   Collection(
     id: 'isicily',

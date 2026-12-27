@@ -9,6 +9,7 @@ import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
 import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
+import 'church_fathers.g.dart' deferred as church_fathers;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
@@ -264,6 +265,9 @@ Future<String> rowsOf(String collection) async {
     case 'persian':
       await persian.loadLibrary();
       return persian.rows;
+    case 'church-fathers':
+      await church_fathers.loadLibrary();
+      return church_fathers.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;
