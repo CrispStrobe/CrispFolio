@@ -287,8 +287,9 @@ def diorisis():
 MIGNE = {
     '3': 'Dionysius the Areopagite', '5': 'Ignatius, Polycarp and other fathers of the second century',
     '6': 'Justin and other apologists', '9': 'Clement of Alexandria', '16_3': 'Origen, Hexapla and Philosophumena',
+    '42': 'Epiphanius of Salamis',
     '71': 'Cyril of Alexandria', '73': 'Cyril of Alexandria, On John', '87_1': 'Procopius of Gaza',
-    '101': 'Photius', '109': 'Historians after Theophanes', '112': 'Constantine Porphyrogenitus, On ceremonies',
+    '101': 'Photius', '107': 'Leo VI and others', '109': 'Historians after Theophanes', '112': 'Constantine Porphyrogenitus, On ceremonies',
     '113': 'Constantine Porphyrogenitus', '118': 'Oecumenius', '121': 'George Cedrenus',
     '122': 'George Cedrenus, Michael Psellus and others', '123': 'Theophylact of Ohrid',
     '124': 'Theophylact of Ohrid', '125': 'Theophylact of Ohrid', '126': 'Theophylact of Ohrid',
@@ -299,13 +300,10 @@ MIGNE = {
 
 
 def patrologia_graeca():
-    with zipfile.ZipFile(SRC + 'PG.zip') as z:
-        for i in sorted(z.infolist(), key=lambda i: i.filename):
-            m = re.search(r'PG0*(\d+(?:_\d)?)_tagged_text\.vert$', i.filename)
-            if m:
-                yield row(f'pg.{m[1].replace("_", ".")}', 'grc', i.compress_size, '',
-                          f'Patrologia Graeca {m[1].replace("_", ", ")}', MIGNE.get(m[1], ''),
-                          f'{data_start(z, i)}+{i.compress_size}')
+    for id in sorted((id for id in CORRECTED if id.startswith('pg.')), key=lambda id: float(id[3:])):
+        volume = id[3:]
+        yield row(id, 'grc', 0, '', f'Patrologia Graeca {volume.replace(".", ", ")}', MIGNE[volume.replace('.', '_')],
+                  source_url='https://doi.org/10.5281/zenodo.19915273')
 
 
 DFHG = {'volume_1': 'dea88ec3fc690f812ee9c0079ea3d8b95bc64145', 'volume_2': '6e7bec658b5c42621005242d4393166813ec6b07',

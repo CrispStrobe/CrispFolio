@@ -670,6 +670,7 @@ const french = {
   'Translation': 'Traduction',
   'Line by line': 'Ligne par ligne',
   'Side by side': 'Côte à côte',
+  'The columns beside it in Migne': 'Les colonnes en regard chez Migne',
   'Which text shall stand beside it?': 'Quel texte afficher en regard ?',
   'Sentence by sentence': 'Phrase par phrase',
   'Keep the layout of the original': 'Conserver la mise en page d’origine',

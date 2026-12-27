@@ -31,7 +31,7 @@ Future<Json> _read(Library library, Json a) async {
     final String id => await library.open(id),
     _ => null,
   };
-  if (other != null && found.every((p) => alongside(pack, p, other).isEmpty)) {
+  if (other != null && found.every((p) => partBeside(pack, p, other).isEmpty)) {
     throw UserError(
       '"${other.info.id}" has nothing that corresponds to this place. If it is a translation that '
       'is divided differently, try: folio align ${pack.info.id} ${other.info.id}',
