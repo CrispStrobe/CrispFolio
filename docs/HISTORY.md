@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Greek plays, Ghazali, the *Kalevala* and the *Heimskringla* in English.** 51 more works from Wikisource, 1 million words: Aristophanes' eleven comedies, all seven tragedies of
+  Sophocles in Plumptre's verse and of Aeschylus in Swanwick's, four of Aeschylus in Morshead's, fifteen of Euripides in Way's, Hanno's voyage and the *Periplus of the Erythraean Sea*,
+  al-Ghazali's *Confessions* beside the Arabic and his *Alchemy of Happiness* twice. 47 stand beside the original
+  ([where they come from](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)).
 - **Ancient and medieval works in English from Wikisource.** 67 older translations, 1.8 million words: MacKenna's Plotinus (*Enneads* I–V), Taylor's Proclus and Iamblichus,
   Julian's speeches and letters, Dryden's and Conington's Virgil, Horace's *Satires* and *Epistles*, Juvenal, Seneca's ten tragedies, Yonge's Cicero, Myers's Pindar,
   Arrian's *Anabasis*, Dionysius the Areopagite, Geoffrey of Monmouth, the *Gesta Romanorum*. 57 of them stand beside the original

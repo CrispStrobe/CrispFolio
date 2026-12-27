@@ -1278,6 +1278,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Pseudo-Aristotle': {
     'Liber de causis': ['Discourse on the Pure Good'],
   },
+  'Pseudo-Arrianus': {
+    'Periplus maris Erythraei': ['Anonymi (Arriani, ut fertur) periplus maris Erythraei'],
+  },
   'Pseudo-Boethius': {
     'De disciplina scholarium': ['De Disciplina Scholarum'],
   },
@@ -1531,6 +1534,7 @@ const workTitles = <String, Map<String, List<String>>>{
 /// them. Found by comparing the texts themselves; what is only doubtful is not here.
 const textAuthors = <String, String>{
   'coptic.ap': 'Apophthegmata Patrum',
+  'glaux.0071-001': 'Pseudo-Arrianus',
   'latin-library.gestarom': 'Gesta Romanorum',
   'latin-library.histbrit': 'Nennius',
   // The pseudepigrapha of OCP name nobody. Here are those that stand elsewhere, too.
