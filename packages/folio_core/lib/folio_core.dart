@@ -17,6 +17,7 @@ export 'src/collate.dart';
 export 'src/cross_references.dart';
 export 'src/edition.dart';
 export 'src/edition_gap.dart';
+export 'src/facing_columns.dart';
 export 'src/fold.dart';
 export 'src/incunabula.dart';
 export 'src/interlinear.dart';

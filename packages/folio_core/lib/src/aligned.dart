@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'facing_columns.dart';
 import 'interlinear.dart';
 import 'links.dart';
 import 'match_texts.dart';
@@ -29,14 +30,25 @@ class AlignedLine {
 /// and long sentences are taken to have long translations (Gale and Church
 /// 1993). The order must be the
 /// same in both. Without [other], every sentence stands alone.
+///
+/// Of the columns of Migne, those that face each other belong together, whatever the passages are.
 List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
+  if (other != null) {
+    if (FacingColumns.of(pack, other) case final facing?) {
+      final from = pack.start(passage), to = pack.end(passage), there = facing.beside(from, to);
+      // The line of a scan is short enough.
+      return to > from && to - from < 15
+          ? [AlignedLine((from: from, to: to), there)]
+          : _align(pack, [passage], other, there);
+    }
+  }
   final parts = other == null ? null : partsBeside(pack, passage, other);
   if (parts == null) {
     return _align(
       pack,
       [passage],
       other,
-      other == null ? const [] : alongside(pack, passage, other),
+      other == null ? const [] : _whole(other, alongside(pack, passage, other)),
     );
   }
   // The other text has all of these as one passage. They are divided together,
@@ -46,7 +58,11 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   if (known != null && identical(known.pack, pack) && known.first == parts.first) {
     lines = known.lines;
   } else {
-    lines = _byPassage(pack, parts, _align(pack, parts, other, alongside(pack, passage, other)));
+    lines = _byPassage(
+      pack,
+      parts,
+      _align(pack, parts, other, _whole(other, alongside(pack, passage, other))),
+    );
     _divided[other] = (pack: pack, first: parts.first, lines: lines);
   }
   return lines[passage] ?? const [];
@@ -85,28 +101,31 @@ Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<Align
 
 /// The part of [other] that renders [passage] as a whole.
 List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
-    partsBeside(pack, passage, other) == null
-    ? [
-        for (final q in alongside(pack, passage, other))
-          if (other.end(q) > other.start(q)) (from: other.start(q), to: other.end(q)),
-      ]
-    : _joined([for (final l in alignedLines(pack, passage, other)) ...l.other]);
+    FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
+    (partsBeside(pack, passage, other) == null
+        ? _whole(other, alongside(pack, passage, other))
+        : _joined([for (final l in alignedLines(pack, passage, other)) ...l.other]));
+
+List<Stretch> _whole(Pack pack, List<int> passages) => [
+  for (final p in passages)
+    if (pack.end(p) > pack.start(p)) (from: pack.start(p), to: pack.end(p)),
+];
 
 /// The passages of [other] that begin with [passage], for their headings.
 List<int> beginningBeside(Pack pack, int passage, Pack other) {
+  if (FacingColumns.of(pack, other) case final facing?) {
+    return [
+      for (final s in facing.beside(pack.start(passage), pack.end(passage)))
+        for (var q = other.passageOf(s.from); q < other.passageCount && other.start(q) < s.to; q++)
+          if (other.start(q) >= s.from) q,
+    ];
+  }
   final parts = partsBeside(pack, passage, other);
   return parts == null || parts.first == passage ? alongside(pack, passage, other) : const [];
 }
 
-List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<int> there) {
-  final whole = [
-    for (final q in there)
-      if (other!.end(q) > other.start(q)) (from: other.start(q), to: other.end(q)),
-  ];
-  final mine = [
-    for (final p in passages)
-      if (pack.end(p) > pack.start(p)) (from: pack.start(p), to: pack.end(p)),
-  ];
+List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<Stretch> whole) {
+  final mine = _whole(pack, passages);
   if (mine.isEmpty) return [if (whole.isNotEmpty) AlignedLine(null, whole)];
 
   // Verses are lines only if both editions print them.
@@ -170,6 +189,7 @@ List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<int> t
 /// before it, and those that follow it. Sections that [pack] lacks as a whole
 /// are not among them.
 ({List<int> before, List<int> after}) onlyBeside(Pack pack, int passage, Pack other) {
+  if (FacingColumns.of(pack, other) != null) return const (before: [], after: []);
   final here = alongside(pack, passage, other);
   if (here.isEmpty) return const (before: [], after: []);
   bool missing(int q) => alongside(other, q, pack).isEmpty;
