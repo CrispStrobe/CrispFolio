@@ -681,6 +681,7 @@ const german = {
   'Translation': 'Übersetzung',
   'Line by line': 'Zeile für Zeile',
   'Side by side': 'Nebeneinander',
+  'The columns beside it in Migne': 'Die Spalten daneben bei Migne',
   'Which text shall stand beside it?': 'Welcher Text soll danebenstehen?',
   'Sentence by sentence': 'Satz für Satz',
   'Keep the layout of the original': 'Layout des Originals behalten',
