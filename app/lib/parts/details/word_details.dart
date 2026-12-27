@@ -222,6 +222,14 @@ class _WordDetailsState extends State<_WordDetails> {
           ].join().trim().replaceAll(RegExp(r'[,.;·:]+$'), '');
     final hasDiff = editionText != null && editionText.isNotEmpty && editionText != diplomatic;
     final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
+    const bavli = 'sefaria.bavli.';
+    final daf = info.id.startsWith(bavli)
+        ? Daf.parse(
+            info.id.substring(bavli.length),
+            _pack.refs[widget.detail.passage].split('.').first,
+          )
+        : null;
+    final dafReading = daf == null ? null : knownDafWord(shownHeadline);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -230,22 +238,6 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
-        if (info.id.startsWith('sefaria.bavli.'))
-          if (knownDafWord(shownHeadline) case (final language, final root))
-            Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}')
-          else if (!kIsWeb)
-            TextButton(
-              onPressed: () async {
-                final daf = Daf.parse(
-                  info.id.substring('sefaria.bavli.'.length),
-                  _pack.refs[widget.detail.passage].split('.').first,
-                );
-                if (daf != null) {
-                  await dafWord(context, daf, shownHeadline);
-                }
-              },
-              child: Text(tr('Send word to talmud.dev · Language and root')),
-            ),
         if (hasDiff)
           Padding(
             padding: const EdgeInsets.only(top: 2),
@@ -273,6 +265,8 @@ class _WordDetailsState extends State<_WordDetails> {
             ]),
           StudySection('word', tr('Word study'), [
             ?_points(context, word.$2),
+            if (dafReading case (final language, final root))
+              Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
             if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
             if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
               OutlinedButton.icon(
@@ -303,6 +297,11 @@ class _WordDetailsState extends State<_WordDetails> {
             if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
           ]),
           StudySection('sources', tr('More dictionaries'), [
+            if (!kIsWeb && daf != null && dafReading == null)
+              TextButton(
+                onPressed: () => dafWord(context, daf, shownHeadline),
+                child: Text(tr('Send word to talmud.dev · Language and root')),
+              ),
             if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
               ReadingAids(
                 _pack,

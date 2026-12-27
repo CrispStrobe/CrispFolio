@@ -60,7 +60,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Check existing mirror paths before publishing the remaining 23 [Reichenau pairs](tool/medieval_followup_acquisition.json). Recheck the 12 unpaired records for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
+| MED-24 | Recheck the 12 unpaired [Reichenau records](tool/medieval_followup_acquisition.json) for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
 | MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
@@ -72,9 +72,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
-- **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
-  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Chunk-level citation/authority navigation and exact admitted-ID backlinks implemented in the follow-up auxiliary index, locally reopened from the existing ZIP. Paragraph-level correspondence and independent historical source adjudication remain open.
-  - **MED-35 (done)**: verified four recovered BLB pairs and all 19 remaining eligible pairs. The reader now pins 237 of 249 candidate records as raw OCR, with separate ALTO archive references. The other 12 catalogue records lack paired downloads.
+- **MED-34** Check paragraph correspondence, source identifications and disputed attributions in the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working drafts against Quaracchi and SCTA. Preserve apparatus and edition differences. Verify the auxiliary index against the pinned archive before publication. Keep the structured corpus in Tier B and investigate separate permission for a store edition.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
 
@@ -108,17 +106,17 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| ARI-02 | Peters 1893 converted and pack verified locally; HF credential denied writes, so remain unpinned. Continue source review. | Deduplicate against existing editions and verify licence, source and digest. |
-| ARI-03 | First agent-reviewed Categories pilot complete (10/24 exact); expand to independent human-reviewed samples across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Categories and De Interpretatione column-level chapter navigation implemented; expand coverage and exact within-column scroll synchronization. | Test unequal paragraph counts and missing passages. |
+| ARI-02 | Finish the source review and publish Peters 1893 when write access is available. Verify the remote digest before pinning. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
+| ARI-04 | Extend chapter navigation beyond Categories and De Interpretatione and synchronize scrolling within columns. | Test unequal paragraph counts and missing passages. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Edition-aware text and JSON exports implemented; validate UI and add reviewed correction workflow. | Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-07 | Validate text and JSON exports in the reader and add a review step for corrections. | Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
-- [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Trent, Vatican I and Leo XIII in English, German–English confessional texts and work-level links to the Fathers. Remaining work includes French transcriptions, independent checks of the corrected OCR and Latin counterparts.
+- [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Acquire French transcriptions, independently check the corrected OCR and link each translation to its Latin counterpart.
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
 - ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
 - ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.

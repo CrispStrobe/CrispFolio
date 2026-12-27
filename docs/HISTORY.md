@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Study pane and parallel reading.** Bavli roots follow the Word study
+  setting. Native online lookup requires an explicit action under More
+  dictionaries. Arabic coverage filters distinguish 385 editions. Word
+  scores distinguish translation from alignment and respect manual links.
+- **Scans.** [Browser OCR](WEB_OCR.md) loads recognition data on demand.
+  Local OCR supports comparing recognizers and exporting saved transcriptions.
+- **MED-34a and MED-35.** Verified 114 Wroot TEIs for 57 bilingual works
+  and 3,048 matching chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`
+  under CC BY-NC 4.0. Reopened the archived index locally and added chunk
+  citations, authorities and backlinks. Verified 23 additional BLB pairs,
+  bringing the reader to 237 of 249 candidate records with raw OCR and
+  separate ALTO archive references.
+- **ARI-02–04 and ARI-07.** Verified a local pack of Peters 1893. The first
+  Categories pilot matched 10 of 24 positions exactly. Added chapter
+  navigation by column for Categories and De Interpretatione and
+  edition-aware text and JSON exports.
+
 - **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
   protects the nine earlier ties. Compared 38,305 verses and 133,797
   prose windows in both modes. Frequency ranking remains opt-in.
