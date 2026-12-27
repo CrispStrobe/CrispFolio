@@ -14,6 +14,14 @@ class CatalogAudit(unittest.TestCase):
         self.assertTrue(any(key.startswith("vetera-novis.") and key.endswith(".la")
                             for _, key, *_ in rows))
 
+    def test_medieval_witness_pins_agree_with_receipt(self):
+        rows = {key: (rev, path, digest) for rev, key, path, digest, _ in verify_catalog.entries()}
+        batches = json.loads(Path("tool/medieval_witness_published.json").read_text())
+        for batch in batches:
+            for file in batch["files"]:
+                with self.subTest(work=file["id"]):
+                    self.assertEqual(rows[file["id"]], (batch["revision"], file["path"], file["sha256"]))
+
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"
         with tempfile.TemporaryDirectory() as d:
