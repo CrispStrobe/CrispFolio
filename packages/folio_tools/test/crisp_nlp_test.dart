@@ -17,9 +17,15 @@ void main() {
     for (final m in crispNlpModels) {
       expect(allModels.singleWhere((other) => m.id == other.id), same(m));
       final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
-        '2' => const {'grc': 'expanded', 'he': 'distilled', 'fa': 'distilled', 'la': 'distilled', 'ar': 'distilled'}[m.language],
+        '0' => null,
         '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
-        _ => null,
+        _ => const {
+          'grc': 'expanded',
+          'he': 'distilled',
+          'fa': 'distilled',
+          'la': 'distilled',
+          'ar': 'distilled',
+        }[m.language],
       };
       expect(m.address, endsWith('/${m.language}_v3_${suffix ?? "md"}-q8_0.gguf'));
       expect(m.id, 'nlp-${m.language}-v3${suffix == null ? "" : "-$suffix"}');

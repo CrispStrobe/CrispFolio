@@ -46,7 +46,10 @@ Future<Json> predictCrispNlp(
   final child = await Process.start(
     binary,
     ['--language', model.language, '--model', weights.absolute.path],
-    environment: {'CRISPEMBED_ARABIC_NLP': '1'},
+    // Older helpers require a positive flag. Preserve the operator's opt-out.
+    environment: {
+      'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1',
+    },
   );
   void stop() {
     child.kill(ProcessSignal.sigkill);

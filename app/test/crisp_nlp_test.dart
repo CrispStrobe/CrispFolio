@@ -22,9 +22,10 @@ void main() {
     expect(shelf.installedModels, isEmpty);
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
-    final expected = Platform.environment['CRISPNLP_REFINED'] == '2'
-        ? 'nlp-la-v3-distilled'
-        : 'nlp-la-v3';
+    final expected = switch (Platform.environment['CRISPNLP_REFINED']) {
+      '0' || '1' => 'nlp-la-v3',
+      _ => 'nlp-la-v3-distilled',
+    };
     expect(shelf.installedModels, equals({expected}));
     expect(find.textContaining('NOUN'), findsOneWidget);
     expect((await shelf.open('vulgate')).layer('lemma')!.value(0), lemma);

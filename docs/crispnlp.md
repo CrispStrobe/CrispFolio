@@ -2,9 +2,38 @@
 
 Open a passage and select **Predict word classes with CrispNLP** or use **Dictionaries → On this device → Analyse text without a book**. Choose the appropriate language and approve the model download. Predictions belong to the passage you supplied. The reader keeps the edition, its vowel marks and its existing annotations intact.
 
-For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
+For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-distilled` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
-## How much to trust a tag
+## Default models
+
+The CLI and desktop use the distilled models and expanded Greek by default. Existing installations may need a one-time download of the selected files. The desktop model download action uses the same [pinned files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled). In a terminal with the standalone `crisp-ar` helper configured, install the five active models and analyze a short sentence.
+
+```sh
+folio get nlp-ar-v3-distilled nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled nlp-grc-v3-expanded
+printf 'وقال الفيلسوف إن العقل جوهر.' | folio nlp ar
+```
+
+| Language | Default file | Supplied-token POS | Raw span and POS F1 |
+| --- | --- | ---: | ---: |
+| Arabic | `ar_v3_distilled-q8_0.gguf` | 93.97% | 93.93% |
+| Ancient Greek | `grc_v3_expanded-q8_0.gguf` | 87.50% | 87.44% |
+| Hebrew | `he_v3_distilled-q8_0.gguf` | 91.81% | 90.82% |
+| Persian | `fa_v3_distilled-q8_0.gguf` | 93.10% | 93.04% |
+| Latin | `la_v3_distilled-q8_0.gguf` | 96.07% | 95.50% |
+
+Greek keeps the expanded model because the new candidate regressed. The improvement over the previous Hebrew variant is uncertain. Only Latin clears 95% here. Review unfamiliar genres separately. See the [paired measurements](https://github.com/CrispStrobe/CrispEmbed/blob/crispnlp-v3-distilled/docs/validation/nlp/distilled/README.md) for test coverage and the Arabic overlap check. Run CrispEmbed's `check_apps.py` with the selected files to compare desktop CLI output against native inference.
+
+Model selection is shared by the desktop and CLI. Restart after changing the setting. Older downloads remain available and no analysis starts a download.
+
+| `CRISPNLP_REFINED` | Selection |
+| --- | --- |
+| Unset or `2` | Distilled Arabic, Hebrew, Persian and Latin with expanded Greek |
+| `1` | Expanded Greek, component Hebrew and the original Arabic, Persian and Latin |
+| `0` | Original compact models for all five languages |
+
+Set `CRISPEMBED_ARABIC_NLP=0` to disable the local document pipeline entirely.
+
+## Original compact comparison (setting 0)
 
 | Model | Held-out test | POS | Exact span and POS F1 |
 | --- | --- | ---: | ---: |
@@ -20,31 +49,9 @@ These [Q8 results](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs
 
 Keep source readings separate from predictions. Review disagreements in Quranic and hadith passages, Arabic philosophy and theology, Greek particles, Hebrew affixes and Persian names. Group parallel editions, quotations and repeated narrations before splitting works. Keep less permissive material for allowed independent cross-checks. The [source plan](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs/nlp-source-priorities.md) records specific candidate editions and exclusions.
 
-## Trying the distilled taggers
-
-Set `CRISPNLP_REFINED=2` before starting the CLI or desktop app. The desktop model download action uses the same [pinned files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled). In a terminal with the standalone `crisp-ar` helper configured, install the five active models and analyze a short sentence.
-
-```sh
-export CRISPNLP_REFINED=2
-folio get nlp-ar-v3-distilled nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled nlp-grc-v3-expanded
-printf 'وقال الفيلسوف إن العقل جوهر.' | folio nlp ar
-```
-
-| Language | Active file with setting 2 | Supplied-token POS | Raw span and POS F1 |
-| --- | --- | ---: | ---: |
-| Arabic | `ar_v3_distilled-q8_0.gguf` | 93.97% | 93.93% |
-| Ancient Greek | `grc_v3_expanded-q8_0.gguf` | 87.50% | 87.44% |
-| Hebrew | `he_v3_distilled-q8_0.gguf` | 91.81% | 90.82% |
-| Persian | `fa_v3_distilled-q8_0.gguf` | 93.10% | 93.04% |
-| Latin | `la_v3_distilled-q8_0.gguf` | 96.07% | 95.50% |
-
-Greek keeps the expanded model because the new candidate regressed. The improvement over the previous Hebrew variant is uncertain. Only Latin clears 95% here. Review unfamiliar genres separately. See the [paired measurements](https://github.com/CrispStrobe/CrispEmbed/blob/crispnlp-v3-distilled/docs/validation/nlp/distilled/README.md) for test coverage and the Arabic overlap check. Use `--distilled` with CrispEmbed's `check_apps.py` and the selected files to compare desktop CLI output against native inference.
-
-The settings use separate downloads. Restart with `CRISPNLP_REFINED=1` for the previous Greek and Hebrew variants or unset it for the original five models.
-
 ## Earlier Greek and Hebrew variants
 
-Set `CRISPNLP_REFINED=1` before starting the desktop app or CLI. Then use the usual model download action. The [separate files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement) preserve the original downloads. Unset the variable and restart to return to the original models. Arabic, Persian and Latin are unchanged.
+Set `CRISPNLP_REFINED=1` before starting the desktop app or CLI. Then use the usual model download action. The [separate files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement) preserve the original downloads. Set `CRISPNLP_REFINED=0` to return to the original models. Arabic, Persian and Latin are unchanged.
 
 Expanded Greek Q8 scored 87.50% POS on Perseus, up from 85.25%. Hebrew with component supervision scored 91.27% on Knesset, up from 90.62%. The Hebrew improvement remains uncertain. Both are below 95%. See [the paired comparison](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/docs/validation/nlp/refinement/README.md).
 
@@ -55,7 +62,7 @@ printf 'Ὁ παῖς γράφει.' | folio nlp grc
 printf 'הכנסת דנה בהצעה.' | folio nlp he
 ```
 
-On hosted Linux the compiled commands matched standalone C++ on all 37 sample tokens across five languages with each setting. To repeat the [comparison](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py), put the five original Q8 files and both experimental Q8 files in the same model directory. Run the following from the CrispEmbed feature checkout, then repeat without `--refined`.
+On hosted Linux the compiled commands matched standalone C++ on all 37 sample tokens across five languages with each setting. To repeat the [comparison](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py), put the five original Q8 files and both experimental Q8 files in the same model directory. Run the following from the CrispEmbed feature checkout, then repeat with `--original`.
 
 ```sh
 python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio /path/to/crispoffice --refined
@@ -63,4 +70,4 @@ python tools/nlp/check_apps.py /path/to/crisp-ar /path/to/models /path/to/folio 
 
 ## Verification
 
-The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
+The hosted Linux checks passed six Dart tests and thirteen Flutter tests including localization. [Desktop replay](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/check_apps.py) compared all five languages against CrispEmbed and CrispOffice. Folio uses UTF-8 byte ranges and the Office editor uses UTF-16 code units. All 37 sample tokens agreed after conversion. This checks integration independently of the accuracy table.
