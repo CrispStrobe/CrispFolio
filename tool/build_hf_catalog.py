@@ -198,6 +198,22 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "source_url": w["source_url"],
         })
 
+def add_tafsir(c: Catalog) -> int:
+    """Rebuild from the same audited payloads used for the pinned reader."""
+    from pathlib import Path
+    from mirror_arabic_vocalized import TABLES, merge, sha
+    from publish_tafsir import checked
+    root = Path(c.out)
+    tables = {name: getattr(c, name) for name in TABLES}
+    records = {}
+    for audit in sorted((root / "audit").glob("tafsir-*.json")):
+        raw = audit.read_bytes()
+        if audit.name != f"tafsir-{sha(raw)[:16]}.json":
+            raise ValueError(f"invalid tafsir audit {audit}")
+        merge(tables, records, checked(raw, lambda path: (root / path).read_bytes()))
+    return len(records)
+
+
 def add_arabic_vocalized(c: Catalog) -> int:
     """Retain previously staged AR-VOC releases when rebuilding the catalog."""
     from pathlib import Path
@@ -667,6 +683,7 @@ def main() -> int:
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
     ar_voc_count = add_arabic_vocalized(c)
+    tafsir_count = add_tafsir(c)
     add_hq_editions(c)
     tei_count = add_medieval_editions(c)
     from pathlib import Path
@@ -847,6 +864,7 @@ tables under `catalog/` are the same data split by level.
   not proofread or critical editions. Corresponding audit records also identify
   nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
 
+- **Arabic tafsīr and studies:** {tafsir_count} variants. See `audit/tafsir-*.json` for gaps and licences.
 - **Vocalized classical Arabic:** {ar_voc_count} source-vocalized CSV variants
   from reviewed AR-VOC releases (where staged); see `audit/arabic-vocalized*.json`.
 

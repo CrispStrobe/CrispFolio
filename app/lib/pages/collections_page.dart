@@ -39,7 +39,12 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
                 children: [
                   line(tr('Identifier'), c.id),
                   if (workCount != null) line(tr('Size'), grouped(workCount)),
-                  line(tr('Licence'), c.licence),
+                  line(
+                    tr('Licence'),
+                    const {'tafsir', 'quran-studies'}.contains(c.id)
+                        ? 'Tafsir Center · CC-BY-4.0\nOpenITI · CC-BY-NC-SA-4.0'
+                        : c.licence,
+                  ),
                   line(tr('Credit'), c.credit),
                   line(tr('Source'), c.source),
                   for (final n in c.notes) line(tr('Please note'), n),

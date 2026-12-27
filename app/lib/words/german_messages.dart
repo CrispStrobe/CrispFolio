@@ -360,6 +360,12 @@ const germanMessages = {
   'Medieval Hebrew and Aramaic e-texts': 'Mittelalterliche hebräische und aramäische Texte',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Kommentare zum Führer der Unschlüssigen, Sefer Jezira, jüdisches Recht und Mystik',
+  'Arabic tafsīr': 'Arabische Korankommentare',
+  'Verse commentaries, syntax, roots, readings and occasions of revelation':
+      'Verskommentare, Syntax, Wurzeln, Lesarten und Offenbarungsanlässe',
+  'Qurʾānic studies': 'Koranwissenschaften',
+  'Arabic grammar, rhetoric, theology, lexicography and comparative religion':
+      'Arabische Grammatik, Rhetorik, Theologie, Lexikografie und Religionsvergleich',
   'Vocalized Arabic texts': 'Vokalisierte arabische Texte',
   'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks': 'Klassische arabische Prosa, Rechtstexte, Hadithe, Predigten und Briefe mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',

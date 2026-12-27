@@ -369,6 +369,10 @@ class Pack {
   /// place, as in `PG 3, 585 B`, the number alone leads to it. In the Quran, the
   /// names of chapters and `Juz 30` do, too.
   List<int> resolve(String ref) {
+    if (isTafsir(this)) {
+      final hits = resolveTafsir(this, ref);
+      if (hits != null) return hits;
+    }
     final found = _resolve(ref);
     if (found.isNotEmpty || info.references == 'bible') return found;
     if (headingOf(ref) case final part?) {

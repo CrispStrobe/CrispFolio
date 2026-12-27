@@ -1,6 +1,8 @@
 import 'fold.dart';
 import 'pack.dart';
 
+part 'tafsir.dart';
+
 /// A chapter of the Quran.
 class Sura {
   const Sura._(
@@ -185,6 +187,7 @@ final List<Sura> surasByRevelation = [...suras]..sort((a, b) => a.revealed.compa
 /// Whether [pack] is the Quran or a translation of it. The numbers of its
 /// chapters and verses tell.
 bool isQuran(Pack pack) => _quran[pack] ??=
+    !isTafsir(pack) &&
     pack.info.references == 'plain' &&
     pack.outline.length == suras.length &&
     pack.find('114.6').isNotEmpty &&
@@ -283,7 +286,7 @@ AyahSpan? ayahSpan(String ref) {
 
 /// Visit each overlapping note once, even if it covers several requested ayahs.
 Iterable<int> tafsirPlaces(Pack notes, String from, String to) sync* {
-  if (notes.info.references != 'tafsir') return;
+  if (!isTafsir(notes)) return;
   final a = ayahSpan(from), b = ayahSpan(to);
   if (a == null || b == null || (a.sura == b.sura && a.first > b.last)) return;
   for (var s = a.sura; s <= b.sura; s++) {

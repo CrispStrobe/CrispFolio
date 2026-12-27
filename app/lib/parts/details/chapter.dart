@@ -13,8 +13,7 @@ Future<List<Json>> _studyNotes(
   if (isQuran(pack)) {
     final rows = <Json>[];
     for (final info in shelf.packs) {
-      if (info.references != 'tafsir' ||
-          (only != null && only.isNotEmpty && !only.contains(info.id))) {
+      if (!isTafsirInfo(info) || (only != null && only.isNotEmpty && !only.contains(info.id))) {
         continue;
       }
       final source = await shelf.openTransient(info.id);
@@ -114,9 +113,9 @@ class ChapterNotes extends StatelessWidget {
   final int passage;
 
   static bool available(Shelf shelf, Pack pack) {
-    final kind = isQuran(pack) ? 'tafsir' : 'commentary';
+    final quran = isQuran(pack);
     return shelf.marks.any((m) => m.text == pack.info.id && m.note.isNotEmpty) ||
-        shelf.items.any((i) => i.info.references == kind) ||
+        shelf.items.any((i) => quran ? isTafsirInfo(i.info) : i.info.references == 'commentary') ||
         (_hasNotes[pack] ??= pack.annotations.any((a) => a.type == 'note'));
   }
 

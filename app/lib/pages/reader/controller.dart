@@ -446,7 +446,7 @@ class ReaderController extends ChangeNotifier {
         other = Pack.open(supplied.build(id));
       }
       if ((other.info.references == 'commentary' && info.references == 'bible') ||
-          (other.info.references == 'tafsir' && isQuran(_pack))) {
+          (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
       } else if (_fitsBeside(other)) {
         others.add(other);

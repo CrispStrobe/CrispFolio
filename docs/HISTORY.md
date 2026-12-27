@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- [Arabic tafsīr](tafsir.md) groups 29 indexed commentaries and 21 studies.
+  Readers can compare overlapping passages at a verse and open the sources
+  in context. The store edition filters each download by licence.
+
 - Reading aids, passage details and word details each remember section order,
   visibility and default expansion. Suggested Arabic analyses start collapsed.
   Installing or replacing a dictionary refreshes the selected word. Lane’s

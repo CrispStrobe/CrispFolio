@@ -39,3 +39,35 @@ class TafsirTests(unittest.TestCase):
         self.assertEqual(openiti_rows(sample('# أول\n# ثان'),False)[0], [('1','أول'),('2','ثان')])
         with self.assertRaises(ValueError):
             openiti_rows(b'bad',False)
+
+    def test_supplement(self):
+        import sqlite3
+        from mirror_tafsir import supplement
+        db = sqlite3.connect(':memory:')
+        db.executescript("""
+        create table ayah_content_tajweed(surahNo,ayahNo,tajweed);
+        insert into ayah_content_tajweed values(1,1,'حرف<br>مد'),(1,2,null),(1,3,'-');
+        create table word_content_rasm(id,surahNo,ayahNo,word,rasm);
+        insert into word_content_rasm values(1,1,1,'بسم','-'),(2,1,1,'الله','رسم');
+        create table mokhtasar_fawaed(page,content);
+        create table surah_content(surahNo,info);
+        """)
+        db.executemany("insert into surah_content values(?,'شرح')", [(i,) for i in range(1,115)])
+        db.executemany("insert into mokhtasar_fawaed values(?,'قول')", [(i,) for i in range(1,605)])
+        db.execute("insert into mokhtasar_fawaed values(1,'آخر')")
+        results = {}
+        def save(meta,rows,*rest):
+            results[meta[2]] = rows
+        supplement(db,save)
+        db.close()
+        self.assertEqual(results['rasm'], [('1.1','2. الله — رسم')])
+        self.assertEqual(results['tajwid'], [('1.1','حرف مد')])
+        self.assertEqual(results['fawaid'][0], ('1','قول • آخر'))
+
+    def test_snapshot_respects_opt_out(self):
+        from licence_tiers import tier_index
+        import json
+        entry = {'variant':{'licence':'CC-BY-4.0','commercial_training_candidate':False}}
+        info = json.loads(tier_index({'a':entry}))
+        self.assertTrue(info['store_eligible'])
+        self.assertFalse(info['commercial_training_candidate'])

@@ -606,6 +606,7 @@ String? _category(PackInfo info) => switch (info.references) {
     quranAuthor => 'quran',
     _ => switch (basePackId(info.id).split('.').first) {
       'ocp' => 'ocp',
+      'tafsir' || 'quran-studies' => 'tafsir',
       'midrash' => 'midrash',
       'hadith' => 'hadith',
       'arabic-vocalized' when isVocalizedHadith(info.id) => 'hadith',
@@ -661,7 +662,7 @@ Map<String, (String, List<String>)> get _groups => {
   'bible-dictionaries': (tr('Bible dictionaries'), []),
   'targums': (tr('Targums'), ['targums']),
   'commentaries': (tr('Biblical commentaries'), ['bible-commentaries']),
-  'tafsir': (tr('Tafsir'), []),
+  'tafsir': (tr('Tafsir'), ['tafsir', 'quran-studies']),
 };
 
 /// The reader can open one group directly and return after installing a source.

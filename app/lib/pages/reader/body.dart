@@ -992,6 +992,21 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        if (isTafsir(_pack) || isQuran(_pack))
+          (
+            Icons.menu_book,
+            tr('Compare tafsīr'),
+            () {
+              final keys = verseKeys(_pack.refs[controller.current.value]);
+              if (keys.isEmpty) return;
+              unawaited(
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => _TafsirPage(keys, _pack)),
+                ),
+              );
+            },
+          ),
         if (!Shelf.isMachine(_info.id))
           (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
         // Beside the text they are there already, unless something hides them.

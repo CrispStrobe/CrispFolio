@@ -50,8 +50,35 @@ void main() {
     }
   });
 
+  test('tafsīr and studies preserve references and restrict every OpenITI download', () async {
+    for (final (id, safe) in [('tafsir', 14), ('quran-studies', 2)]) {
+      final c = named(id);
+      final works = await worksOf(c);
+      expect(works.where((w) => c.entry(w).info().licence.storeSafe), hasLength(safe));
+      for (final w in works) {
+        expect(w.place.split('|').last, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(c.entry(w).info().licence.storeSafe, w.group == 'tafsir-center');
+      }
+    }
+    final data = utf8.encode('"2.1-3","قَالَ, نَعَمْ"\n"2.5","تفسير"\n');
+    final work = Work(
+      'tafsir.test\tar\t1\tA\tB\tC\tauthors/a/works/b/c/ar.csv|${sha256.convert(data)}',
+    );
+    final result = await named('tafsir').entry(work).build((uri, {range}) async => data);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.resolve('2:2'), [0]);
+    expect(pack.resolve('2:4'), isEmpty);
+    expect(pack.passageText(0), 'قَالَ, نَعَمْ');
+  });
+
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 34)]) {
+    for (final (name, count) in [
+      ('hq-arabic', 127),
+      ('hq-hebrew', 14),
+      ('arabic-vocalized', 34),
+      ('tafsir', 29),
+      ('quran-studies', 21),
+    ]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -65,14 +92,17 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
-        if (path.startsWith('authors/al-tusi/works/') ||
-            path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
-            path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-')) {
+        if (name == 'arabic-vocalized' &&
+            (path.startsWith('authors/al-tusi/works/') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+                path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
           expect(fields, hasLength(3));
           expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
           expect(entry.info().licence.corpusTier, CorpusTier.a);
         }
-        if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
+        if (work.group == 'openiti-tafsir' ||
+            work.group == 'tashkeela' ||
+            work.group == 'arabic-wikisource') {
           expect(fields, hasLength(3));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
           expect(entry.info().licence.storeSafe, isFalse);
