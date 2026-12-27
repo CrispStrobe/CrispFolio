@@ -400,6 +400,18 @@ const germanMessages = {
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
       'Kommentar ohne gefundene Zeile zum vorigen gestellt',
+  'Commentaries on the Mishnah': 'Kommentare zur Mischna',
+  'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, to read beside the Mishnah': 'Maimonides, Bartenura, Tosafot Jom Tow, Melechet Schlomo, Tiferet Jisrael und andere, zum Lesen neben der Mischna',
+  'Jewish law': 'Jüdisches Recht',
+  'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot Gedolot to Mishnah Berurah': 'Der Rif und der Rosch, der Tur, Kommentare zum Schulchan Aruch und Gesetzbücher von den Halachot Gedolot bis zur Mischna Berura',
+  'Responsa': 'Responsen',
+  'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century': 'Antworten von Rabbinern auf Rechtsfragen, von den Geonim und Maimonides bis ins 19. Jahrhundert',
+  'Jewish thought and learning': 'Jüdisches Denken und Lernen',
+  'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, Ethik, Kommentare zum Midrasch und zur Haggada, Grammatik und Gebete, vom Mittelalter bis ins frühe 20. Jahrhundert',
+  'Kabbalah and Hasidism': 'Kabbala und Chassidismus',
+  'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Jezira, Gikatilla, Cordovero, die Schriften von Chaim Vital, Kommentare zum Sohar und die Meister des Chassidismus',
+  'Commentaries on the Jerusalem Talmud': 'Kommentare zum Jerusalemer Talmud',
+  'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Mosche, Korban HaEda, der Ridbas, der Gaon von Wilna und andere aus der Ausgabe von Piotrków, zum Lesen neben dem Traktat',
   'Mishneh Torah': 'Mischne Tora',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew': 'Das Gesetzbuch des Maimonides in seinen vierzehn Büchern, mit der Einleitung, unpunktiertes Hebräisch',
   'Passages have the numbers of the lines of the Talmud that they explain.':

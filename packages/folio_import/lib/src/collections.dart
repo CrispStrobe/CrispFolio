@@ -35,7 +35,9 @@ import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
+import 'works/mishnah_commentaries.g.dart' as on_mishnah;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
+import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
 import 'works/talmud_novellae.g.dart' as more_on_talmud;
 import 'works/works.dart' as index;
 
@@ -237,11 +239,15 @@ final hadithEditions = List<CatalogueEntry>.unmodifiable([
 
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
-  if (!basePackId(text.id).startsWith('sefaria.bavli.')) return const [];
+  final base = basePackId(text.id);
   return [
-    for (final (id, rows) in const [
-      ('talmud-commentaries', on_talmud.rows),
-      ('talmud-novellae', more_on_talmud.rows),
+    for (final (id, rows) in [
+      if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
+      if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
+      if (base.startsWith('sefaria.bavli.')) ...const [
+        ('talmud-commentaries', on_talmud.rows),
+        ('talmud-novellae', more_on_talmud.rows),
+      ],
     ])
       if (collections.firstWhere((c) => c.id == id) case final collection)
         for (final row in const LineSplitter().convert(rows))
@@ -609,6 +615,19 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 /// A file for each treatise, `Repentance=path`.
 Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
     importMishnah(await _sefariaParts(work, fetch), info);
+
+/// One file, `=path`, or one for each part, `Berakhot=path`.
+Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) async =>
+    switch (await _sefariaParts(work, fetch)) {
+      {'': final source} => importSefaria(source, info),
+      final parts => importMishnah(parts, info),
+    };
+
+Future<ImportResult> _jerusalemComments(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria((await _sefariaParts(work, fetch))['']!, info, comments: 3);
+
+Future<ImportResult> _mishnahComments(PackInfo info, Work work, Loader fetch) async =>
+    importMishnah(await _sefariaParts(work, fetch), info, comments: 2);
 
 /// What the files of [work] have, by the names before their places.
 Future<Map<String, String>> _sefariaParts(Work work, Loader fetch) async {
@@ -1802,6 +1821,18 @@ final List<Collection> collections = [
     build: _sefariaNovellae,
   ),
   Collection(
+    id: 'yerushalmi-commentaries',
+    title: 'Commentaries on the Jerusalem Talmud',
+    about:
+        'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _jerusalemComments,
+  ),
+  Collection(
     id: 'mishneh-torah',
     title: 'Mishneh Torah',
     about: 'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew',
@@ -1810,6 +1841,65 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: _sefariaTreatises,
+  ),
+  Collection(
+    id: 'mishnah-commentaries',
+    title: 'Commentaries on the Mishnah',
+    about:
+        'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, '
+        'to read beside the Mishnah',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _mishnahComments,
+  ),
+  Collection(
+    id: 'hebrew-law',
+    title: 'Jewish law',
+    about:
+        'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot '
+        'Gedolot to Mishnah Berurah',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-responsa',
+    title: 'Responsa',
+    about:
+        'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-thought',
+    title: 'Jewish thought and learning',
+    about:
+        'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, '
+        'from the Middle Ages to the early 20th century',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-mysticism',
+    title: 'Kabbalah and Hasidism',
+    about:
+        'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the '
+        'Zohar, and the masters of Hasidism',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaLibrary,
   ),
   Collection(
     id: 'midrash',

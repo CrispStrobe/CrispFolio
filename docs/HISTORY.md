@@ -23,6 +23,16 @@ Completed plan items and lanes, newest first.
 - Desktop and CLI users can scan vocalized Arabic verse with Crisp Arud.
   [Blind review sheets](nlp-review-panels.md) support independent POS checks.
 
+- **Jewish law, responsa, thought and mysticism, and commentaries on the Mishnah: 448 texts, 102 million words.** Five collections
+  from Sefaria: the Rif and the Rosh, the Tur with *Beit Yosef*, the commentaries on the Shulchan Arukh, responsa from the
+  Geonim to the Chatam Sofer, *Sefer HaIkkarim*, the *Shelah*, Vital, Cordovero, and the masters of Hasidism
+  ([which, and by what rules](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)). Eighteen commentaries,
+  from Maimonides and Bartenura on, stand beside the Mishnah.
+- **Commentaries beside the Jerusalem Talmud: *Penei Moshe*, *Korban HaEdah*, Ridbaz, the Vilna Gaon and nine more.** 308 texts, 5.7
+  million words, from the edition of Piotrków. Each comment stands at the line that it explains.
+- **Texts of Sefaria keep their footnotes.** The import dropped them without a word: in *Akeidat Yitzchak*
+  230,000 of 1.2 million words. Now they are notes at their words. Words in small letters stay, too, where they are no numbers; lines begin
+  where the edition begins them, and parts with names have their Hebrew headings.
 - **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
   authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,

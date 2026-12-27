@@ -19,6 +19,10 @@ import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
+import 'hebrew_law.g.dart' deferred as hebrew_law;
+import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
+import 'hebrew_responsa.g.dart' deferred as hebrew_responsa;
+import 'hebrew_thought.g.dart' deferred as hebrew_thought;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
@@ -36,6 +40,7 @@ import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'migne_popes.g.dart' deferred as migne_popes;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
+import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'papyri.g.dart' deferred as papyri;
@@ -65,6 +70,7 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -219,6 +225,24 @@ Future<String> rowsOf(String collection) async {
     case 'mishneh-torah':
       await mishneh_torah.loadLibrary();
       return mishneh_torah.rows;
+    case 'hebrew-law':
+      await hebrew_law.loadLibrary();
+      return hebrew_law.rows;
+    case 'hebrew-responsa':
+      await hebrew_responsa.loadLibrary();
+      return hebrew_responsa.rows;
+    case 'hebrew-thought':
+      await hebrew_thought.loadLibrary();
+      return hebrew_thought.rows;
+    case 'hebrew-mysticism':
+      await hebrew_mysticism.loadLibrary();
+      return hebrew_mysticism.rows;
+    case 'mishnah-commentaries':
+      await mishnah_commentaries.loadLibrary();
+      return mishnah_commentaries.rows;
+    case 'yerushalmi-commentaries':
+      await yerushalmi_commentaries.loadLibrary();
+      return yerushalmi_commentaries.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

@@ -814,12 +814,21 @@ bool isSameWork(PackInfo a, PackInfo b) {
 }
 
 /// Whether [commentary] explains [text] and counts as it does. What a commentary on a tractate
-/// of the Babylonian Talmud says on a line has the number of the line. (A commentary on the Bible
-/// has [PackInfo.references] of its own, and explains every Bible.)
+/// of the Babylonian Talmud says on a line has the number of the line, and what one on the Mishnah
+/// or the Jerusalem Talmud says on a paragraph has the number of that. (A commentary on the Bible has [PackInfo.references]
+/// of its own, and explains every Bible.)
 bool explains(PackInfo commentary, PackInfo text) {
+  if (basePackId(text.id) == 'mishnah') return _onMishnah.hasMatch(basePackId(commentary.id));
+  final other = _onJerusalem.firstMatch(basePackId(commentary.id))?[1];
+  if (other != null) return basePackId(text.id) == 'sefaria.yerushalmi.$other';
   final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
   return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
 }
+
+// Yachin and Boaz have numbers of their own.
+final _onMishnah = RegExp(r'^mishnah-commentaries\.(?!yachin$|boaz$)');
+
+final _onJerusalem = RegExp(r'^yerushalmi-commentaries\.[a-z-]+\.(.+)$');
 
 final _onTalmud = RegExp(
   r'^talmud-(?:commentaries|novellae)\.[a-z]+\.(.+?)(?:-(?:first|second|third)-recension)?$',

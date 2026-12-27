@@ -398,6 +398,19 @@ const frenchMessages = {
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
       'commentaire sans ligne trouvée placé avec le précédent',
+  'Commentaries on the Mishnah': 'Commentaires de la Mishna',
+  'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, to read beside the Mishnah': 'Maïmonide, Bartenoura, Tossafot Yom Tov, Melekhet Chelomo, Tiferet Israël et d’autres, à lire à côté de la Mishna',
+  'Jewish law': 'Droit juif',
+  'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot Gedolot to Mishnah Berurah': 'Le Rif et le Roch, le Tour, des commentaires du Choulhan Aroukh et des codes, des Halakhot Guedolot à la Michna Beroura',
+  'Responsa': 'Responsa',
+  'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century':
+      'Réponses de rabbins à des questions de droit, des Gueonim et de Maïmonide au XIXe siècle',
+  'Jewish thought and learning': 'Pensée et savoir juifs',
+  'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, éthique, commentaires du Midrash et de la Haggada, grammaire et prières, du Moyen Âge au début du XXe siècle',
+  'Kabbalah and Hasidism': 'Kabbale et hassidisme',
+  'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Yetsira, Gikatilla, Cordovero, les écrits de Haïm Vital, des commentaires du Zohar et les maîtres du hassidisme',
+  'Commentaries on the Jerusalem Talmud': 'Commentaires du Talmud de Jérusalem',
+  'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Moché, Korban HaEda, le Ridbaz, le Gaon de Vilna et d’autres d’après l’édition de Piotrków, à lire à côté du traité',
   'Mishneh Torah': 'Michné Torah',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
       'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',
