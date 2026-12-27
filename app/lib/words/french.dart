@@ -139,6 +139,8 @@ const french = {
   'Menu': 'Menu',
   'Nobody offers the text "{0}" for download.':
       'Personne ne propose le texte « {0} » au téléchargement.',
+  'Position only': 'Position seule',
+  'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Choisissez un mot pour affiner les suggestions ou un passage pour l’ouvrir. Les nombres indiquent la position des unités du texte.',
   'Find a parallel passage': 'Chercher un passage parallèle',
   'Could not open the parallel edition.': 'Impossible d’ouvrir l’édition parallèle.',
   'No reviewed chapter link for this passage.':

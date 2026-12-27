@@ -138,6 +138,8 @@ const german = {
   'Menu': 'Menü',
   'Nobody offers the text "{0}" for download.':
       'Den Text „{0}“ bietet niemand zum Herunterladen an.',
+  'Position only': 'Nur Position',
+  'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Ein Wort verfeinert die Vorschläge. Eine Textstelle öffnet den Text. Die Zahlen geben die Tokenpositionen an.',
   'Find a parallel passage': 'Parallelstelle suchen',
   'Could not open the parallel edition.': 'Die Parallelausgabe konnte nicht geöffnet werden.',
   'No reviewed chapter link for this passage.':

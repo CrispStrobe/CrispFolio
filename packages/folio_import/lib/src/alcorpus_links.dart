@@ -71,15 +71,72 @@ const _links = <(String, _Span, _Span)>[
   return (start.single, end);
 }
 
-/// Nearest paragraphs to the midpoint of the current passage, measured in
+/// Token offsets distinguish repeated words in a paragraph. These families
+/// are retrieval hints only. Never infer a translation from a shared family.
+typedef CounterpartCue = ({int token, String text, int family});
+
+final _marks = RegExp(r'[\u064b-\u0652\u0670]');
+final _being = RegExp(r'^(?:ens|entis|enti|ente|entia|entium|entibus|esse)$');
+final _truth = RegExp(
+  r'^(?:veritas|veritat(?:is|i|em|e|es|um|ibus)|ver(?:us|a|um|i|ae|am|o|is|os|as))$',
+);
+
+List<CounterpartCue> counterpartCues(Pack pack, int passage) {
+  if (passage < 0 || passage >= pack.passageCount || counterpartEdition(pack) == null) {
+    return const [];
+  }
+  final arabic = pack.info.language == 'ar';
+  final layer = pack.layer('text')!;
+  final end = pack.end(passage);
+  String word(int i) => layer.value(i).toLowerCase().replaceAll(_marks, '');
+  final result = <CounterpartCue>[];
+  for (var i = pack.start(passage); i < end; i++) {
+    final w = word(i);
+    final key = arabic && (w.startsWith('و') || w.startsWith('ف')) ? w.substring(1) : w;
+    int? family;
+    if (arabic ? key == 'الموجود' : _being.hasMatch(key)) {
+      family = 1;
+    } else if (arabic ? key == 'الحق' : _truth.hasMatch(key)) {
+      family = 2;
+    } else if (i + 2 < end &&
+        (arabic
+            ? key == 'موضوع' && word(i + 1) == 'هذا' && word(i + 2) == 'العلم'
+            : const {'subiectum', 'subiecti', 'subiecto'}.contains(key) &&
+                  const {'huius', 'istius'}.contains(word(i + 1)) &&
+                  word(i + 2) == 'scientiae')) {
+      family = 3;
+    }
+    if (family != null) {
+      result.add((
+        token: i,
+        text: [for (var j = i; j < i + (family == 3 ? 3 : 1); j++) layer.value(j)].join(' '),
+        family: family,
+      ));
+    }
+  }
+  return result;
+}
+
+/// Nearest paragraphs to the midpoint or selected cue, measured in
 /// tokens within the reviewed range. No ordinal fallback across gaps.
-List<int> counterpartPassages(Pack source, int passage, Pack target) {
+/// [cueHits] receives the nearby token that contributed to each suggestion.
+List<int> counterpartPassages(
+  Pack source,
+  int passage,
+  Pack target, {
+  int? cueToken,
+  Map<int, int>? cueHits,
+}) {
+  cueHits?.clear();
   if (passage < 0 ||
       passage >= source.passageCount ||
       counterpartEdition(source) != target.info.id ||
       counterpartEdition(target) != source.info.id) {
     return const [];
   }
+  final cue = cueToken == null
+      ? null
+      : counterpartCues(source, passage).where((c) => c.token == cueToken).firstOrNull;
   final forward = source.info.language == 'ar';
   final matches = <int>[];
   for (final (id, ar, la) in _links) {
@@ -90,7 +147,8 @@ List<int> counterpartPassages(Pack source, int passage, Pack target) {
     if (a == null || b == null || passage < a.$1 || passage > a.$2) continue;
     final start = source.start(a.$1), size = source.end(a.$2) - start;
     if (size <= 0) continue;
-    final fraction = ((source.start(passage) + source.end(passage)) / 2 - start) / size;
+    final focus = cue == null ? (source.start(passage) + source.end(passage)) / 2 : cue.token + .5;
+    final fraction = (focus - start) / size;
     final pos = target.start(b.$1) + fraction * (target.end(b.$2) - target.start(b.$1));
     double distance(int i) => pos < target.start(i)
         ? target.start(i) - pos
@@ -101,11 +159,29 @@ List<int> counterpartPassages(Pack source, int passage, Pack target) {
       for (var i = b.$1; i <= b.$2; i++)
         if (target.start(i) < target.end(i)) i,
     ];
+    // Bound the cue bonus to 25 tokens and ignore distant matches.
+    final scores = <int, double>{};
+    for (final i in choices) {
+      final gap = distance(i);
+      var bonus = 0.0;
+      if (cue != null && gap < 50) {
+        for (final hit in counterpartCues(target, i)) {
+          if (hit.family != cue.family) continue;
+          final value = 25 - (hit.token + .5 - pos).abs() / 2;
+          if (value > bonus) {
+            bonus = value;
+            cueHits?[i] = hit.token;
+          }
+        }
+      }
+      scores[i] = gap - bonus;
+    }
     choices.sort((x, y) {
-      final order = distance(x).compareTo(distance(y));
+      final order = scores[x]!.compareTo(scores[y]!);
       return order == 0 ? x.compareTo(y) : order;
     });
     matches.addAll(choices.take(3));
   }
+  cueHits?.removeWhere((p, _) => !matches.contains(p));
   return matches;
 }
