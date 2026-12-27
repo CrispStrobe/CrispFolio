@@ -1,5 +1,7 @@
 # Arabic–Latin chapter concordance pilot
 
+See [automated proposals and additional reader pairs](alcorpus-linking.md) for al-Ġazālī and Ibn Rušd.
+
 The [machine-readable concordance](alcorpus-chapters.json) covers the five chapters of al-Fārābī’s *Enumeration of the Sciences* and the 61 Arabic chapters of books I–X of Ibn Sīnā’s *Metaphysics*. It records the original edition IDs, SHA-256 digests and credits from the [pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). These are optional Tier B sources under CC BY-SA 4.0.
 
 Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries an explicit Arabic page and line milestone. For Ibn Sīnā, the evidence is the heading topics in books I–III and the headings and boundary passages in IV–X. The numbers below refer to printed pages, following the primary TEI page breaks. The last column counts TEI paragraphs in each linked range, Arabic first.

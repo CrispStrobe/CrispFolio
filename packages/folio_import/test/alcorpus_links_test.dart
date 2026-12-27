@@ -144,4 +144,64 @@ void main() {
       }
     }
   }, skip: snapshot == null);
+  test('commentary numbering skips the inserted Latin material', () {
+    final ar = _sample('alcorpus-aver-mcint.ar', '1.6', 1, 24);
+    final la = _sample('alcorpus-aver-mcint.la', '1.3', 1, 26);
+    expect(counterpartPassages(ar, 2, la), [2]);
+    expect(counterpartPassages(ar, 3, la), [5]);
+    expect(counterpartPassages(la, 3, ar), isEmpty);
+    expect(counterpartPassages(la, 4, ar), isEmpty);
+    expect(counterpartPassages(la, 5, ar), [3]);
+  });
+
+  test('partial Logic edition never covers the later Arabic books', () {
+    final a = _sample('alcorpus-gazali-maqasid.ar', '1.2.1', 1, 3);
+    expect(counterpartEdition(a), 'alcorpus-gazali-maqasid-log.la');
+    expect(counterpartPassages(a, 0, _sample('alcorpus-gazali-maqasid.la', '1.1', 1, 3)), isEmpty);
+  });
+
+  final extended = Platform.environment['ALCORPUS_LINK_SNAPSHOT'];
+  test('pinned Logic and commentary packs map both ways', () {
+    final registry = File('../../tool/alcorpus_works.json');
+    final data =
+        jsonDecode(
+              (registry.existsSync() ? registry : File('tool/alcorpus_works.json'))
+                  .readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    Pack read(String id) {
+      final work = (data['works'] as List<dynamic>).cast<Map<String, dynamic>>().singleWhere(
+        (w) => w['id'] == id,
+      );
+      final xml = File('$extended/${work["path"]}').readAsStringSync();
+      return Pack.open(importTei(xml, _info(id), paragraphs: true).pack.build());
+    }
+
+    for (final (arId, laId, n, m) in [
+      ('alcorpus-gazali-maqasid.ar', 'alcorpus-gazali-maqasid-log.la', 84, 219),
+      ('alcorpus-aver-mcint.ar', 'alcorpus-aver-mcint.la', 96, 96),
+    ]) {
+      final a = read(arId), b = read(laId);
+      for (final (source, target, count) in [(a, b, n), (b, a, m)]) {
+        var linked = 0;
+        for (var i = 0; i < source.passageCount; i++) {
+          final matches = counterpartPassages(source, i, target);
+          if (matches.isEmpty) continue;
+          linked++;
+          expect(source.refs[i], isNot(contains('.head')));
+          for (final j in matches) {
+            expect(target.refs[j], isNot(contains('.head')));
+            if (n == 96) {
+              expect(counterpartPassages(target, j, source), [i]);
+            } else {
+              final ar = source == a ? source.refs[i] : target.refs[j];
+              final la = source == b ? source.refs[i] : target.refs[j];
+              expect(ar, startsWith('1.1.${la.split(".")[1]}.'));
+            }
+          }
+        }
+        expect(linked, count, reason: source.info.id);
+      }
+    }
+  }, skip: extended == null);
 }
