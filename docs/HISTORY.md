@@ -7,7 +7,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **Tertullian, Irenaeus, Athanasius, Basil, Ambrose and Leo in German.** 44 works, 1,173,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **Tertullian, Irenaeus, Athanasius, Basil, Gregory of Nyssa, Ambrose and Leo in German.** 90 works, 1,539,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

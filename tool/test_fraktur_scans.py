@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import unittest
 
@@ -51,6 +52,36 @@ class FrakturScans(unittest.TestCase):
     def test_sections_also_within_a_paragraph(self):
         S = tei.sections(['1. Eins ist der Anfang.', '2. Zwei folgt darauf. 3. Drei steht im Absatz.', 'Noch ein Absatz.', '4. Vier.'], '.')
         self.assertEqual([(n, len(T)) for n, T in S], [(1, 1), (2, 1), (3, 2), (4, 1)])
+
+    def test_the_only_missing_number_may_be_misread(self):
+        S = tei.sections(['1. Eins ist der Anfang.', 'Zwei folgt darauf. I2. Drei steht im Absatz.', '3. Drei.'], '.')
+        self.assertEqual([n for n, _ in S], [1, 2, 3])
+        self.assertTrue(tei.fits('442', 42) and tei.fits('9 6 4', 4) and tei.fits('1', 41) and tei.fits('I4', 14))
+        self.assertFalse(tei.fits('3', 41) or tei.fits('4', 5))
+
+    def test_a_stain_after_the_hyphen_and_a_note_with_a_misread_mark(self):
+        self.assertEqual([scan.norm(t) for t in ('das geheimniß⸗—', 'un-—', 'er kam—', 'er kam —')], ['das geheimniß¬', 'un¬', 'er kam—', 'er kam —'])
+        self.assertEqual(tei.clean('von Ewigkeit zu Ewigkeit. men.'), 'von Ewigkeit zu Ewigkeit. Amen.')
+
+    def test_a_verse_after_the_heading_is_text(self):
+        C = tei.parted(
+            [
+                [1, 5, 'Vom Himmel. „Im Anfange schuf Gott', [('p', 'den Himmel.“ So spricht er.')]],
+                [2, 6, 'Von den Stern-', [('p', 'deutern. Worin bestehen sie?')]],
+                [3, 7, 'Die Sonne ist groß. Wegen', [('p', 'dieser Größe scheint sie.')]],
+                [4, 8, 'Vom Meere.', [('p', 'Es ist weit.')]],
+            ]
+        )
+        self.assertEqual([c[2] for c in C], ['Vom Himmel.', 'Von den Sterndeutern.', 'Die Sonne ist groß.', 'Vom Meere.'])
+        self.assertEqual([tei.joined([t for _, t in c[3]])[0][:12] for c in C], ['„Im Anfange ', 'Worin besteh', 'Wegen dieser', 'Es ist weit.'])
+
+    def test_long_passages_are_divided(self):
+        long = ' '.join(['So viel davon.'] * 150)
+        books = [(None, [(1, 5, 'Eins', [(None, [long, long, 'Ende.'])]), (2, 6, 'Zwei', [(None, ['Kurz.'])])])]
+        found = lambda w, B: re.findall(' n="(.*?)"', tei.tei(w, B))
+        self.assertEqual(found({}, books), ['1', '1b', '2'])
+        self.assertEqual(found({'starts': 1}, books), ['1', 'p1', 'p2', 'p3', '2'])
+        self.assertEqual([len(t.split()) for t in tei.shorter([long + ' ' + long])], [402, 402, 96])
 
     def test_cut_paragraphs_are_joined(self):
         self.assertEqual(

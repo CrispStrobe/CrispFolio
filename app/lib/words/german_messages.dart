@@ -335,7 +335,7 @@ const germanMessages = {
   'Church Fathers in German': 'Kirchenväter auf Deutsch',
   'Translations of the earliest Fathers from the Bibliothek der Kirchenväter: Clement of Rome, Ignatius, Hermas, Justin and other apologists': 'Übersetzungen der frühesten Kirchenväter aus der Bibliothek der Kirchenväter: Clemens von Rom, Ignatius, Hermas, Justin und andere Apologeten',
   'Church Fathers in German, from Scans': 'Kirchenväter auf Deutsch, aus Scans',
-  'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Ambrose, Leo the Great and others': 'Übersetzungen aus der ersten Bibliothek der Kirchenväter (1869–1888), maschinell gelesen: Tertullian, Irenäus, Athanasius, Basilius, Ambrosius, Leo der Große und andere',
+  'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Gregory of Nyssa, Ambrose, Leo the Great': 'Übersetzungen aus der ersten Bibliothek der Kirchenväter (1869–1888), maschinell gelesen: Tertullian, Irenäus, Athanasius, Basilius, Gregor von Nyssa, Ambrosius, Leo der Große',
   'Ancient and Medieval Works in French (Wikisource)':
       'Antike und mittelalterliche Werke auf Französisch (Wikisource)',
   'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Ältere Übersetzungen von Platon, Aristoteles, Xenophon, Plutarchs Lebensbeschreibungen, Herodot, Homer, den griechischen Dramatikern, Plotin, Galen, Vergil, Ovid, Horaz, Lukrez, Tacitus, dem Koran, Ibn Battuta, dem Rigveda, der Edda und anderen',
