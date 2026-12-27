@@ -391,7 +391,8 @@ const german = {
   'Position only': 'Nur Position',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Ein Wort verfeinert die Vorschläge. Eine Textstelle öffnet den Text. Die Zahlen geben die Tokenpositionen an.',
   'Remove from recent comparisons': 'Aus letzten Vergleichen entfernen',
-  'Unverified suggestions from nearby passage lengths.': 'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
+  'Unverified suggestions from nearby passage lengths.':
+      'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
   'Saved passage links': 'Gespeicherte Parallelstellen',
   'Remove saved passage link': 'Gespeicherte Verknüpfung entfernen',
