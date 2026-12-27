@@ -966,13 +966,14 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
         'Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, '
-        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the '
-        'Lives and Sayings of the desert fathers (Vitae patrum)',
+        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the '
+        'Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year '
+        'under the name of Paul the Deacon, and Festus on words',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -987,14 +988,14 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/daa163cb740320cc65e2cdbbb3b357b8b2ccfd13/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
@@ -1016,7 +1017,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/daa163cb740320cc65e2cdbbb3b357b8b2ccfd13/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1042,7 +1043,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/daa163cb740320cc65e2cdbbb3b357b8b2ccfd13/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1067,7 +1068,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/daa163cb740320cc65e2cdbbb3b357b8b2ccfd13/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
     build: _migneLatin,
   ),
   Collection(
