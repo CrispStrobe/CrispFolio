@@ -11,6 +11,7 @@ Completed plan items and lanes, newest first.
   letters, word endings, OCR and licence tier. Translation and alignment
   have separate thresholds and a command to find the next passage for review.
   The information button beside the vowel source shows letter scores on demand.
+  The browser preserves these values when workers add readings to a text.
 - **Alignment reuse.** The reader can reopen unchanged word links after a
   restart, exchange saved passage references and flag stale links. A selected
   word in a parallel text can be brought into view at its verified position.

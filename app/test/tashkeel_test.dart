@@ -1,3 +1,4 @@
+import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:crispfolio/parts/passage_text.dart';
@@ -19,16 +20,18 @@ void main() {
       addMarks(
         Pack.open(b.build()),
         [],
-        model: (
-          readBy: 'test',
-          surer: false,
-          rules: false,
-          overrules: false,
-          passages: [
-            [
-              Reading('كَتَبَ', .7, letterScores: [.99, .65, .86]),
+        model: readingsFromJson(
+          readingsToJson((
+            readBy: 'test',
+            surer: false,
+            rules: false,
+            overrules: false,
+            passages: [
+              [
+                Reading('كَتَبَ', .7, letterScores: [.99, .65, .86]),
+              ],
             ],
-          ],
+          )),
         ),
       ),
     );
