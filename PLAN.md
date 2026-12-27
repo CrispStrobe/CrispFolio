@@ -107,3 +107,24 @@ Coordinate shared reader changes with those owners. Leave general SCH-09
 classification, OCR, diacritics training and corpus publication to their
 respective threads. Preserve both licence tiers. Keep tests offline by
 default and use existing CI.
+
+### Apocrypha and scholarly concordances (follow-up, 2026-12-27)
+
+**Owner** — biblical study thread; branch `feature/biblical-apocrypha`.
+BIB-01–04 merged in #81 and BIB-05 in #84; local offline replay verified both.
+#90 owns the shared reader integration and #91 the Drey editions; keep their
+files and branches intact. Start with independent acquisition/replay tooling.
+
+| ID | Status and scope | Acceptance checks |
+| --- | --- | --- |
+| BIB-06 | Claimed · Online Critical Pseudepigrapha TEI acquisition and apparatus evidence. | Pin each edition, audit per-file rights and source credits; preserve readings, witnesses, lacunae and recensions, reject uncertain reuse. Replay offline. |
+| BIB-07 | Claimed · Apocrypha catalogue and canon metadata. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions; deduplicate existing works while preserving distinct editions and reference schemes. |
+| BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately; no scan-only material without unique value. |
+| BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct; build on existing concordance after #90. |
+| BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment; count actual occurrences only. |
+| BIB-11–15 | Planned · Manuscript transcriptions, ancient versions, syntax, lexica/commentaries, reception, historical concordances. | Prefer open structured e-texts; record exact licences and evidence, no speculative reconstructions as attested text. |
+
+Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligations);
+ND, research-only and unclear grants excluded. Publish only verified source packs,
+compare HF parent and verify resulting digests before pinning. Reuse existing CI,
+no duplicate jobs. Defer shared reader changes until coordination with #90.
