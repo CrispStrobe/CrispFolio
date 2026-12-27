@@ -44,6 +44,8 @@ String? translatorOf({
     case 'syriac' when says.contains('Peshitta') || (title ?? '').contains('Peshitta'):
     case 'coptic' when RegExp(r'\.(?:bohairic|sahidica?)-').hasMatch(id):
       return unknownTranslator;
+    case 'wroot-bonaventure' when lang == 'en':
+      return 'Wilson Pruitt';
     case 'aristotle' when lang != 'grc':
       return _names(says.split(RegExp(r' \((?:[A-Z][a-z]+, )?\d{4}\)')).first);
     case 'plato' when says.endsWith('; Benjamin Jowett'):
@@ -92,6 +94,7 @@ final _origins = {
   RegExp(r'\.(?:plato|schleiermacher)-[a-z]+$'): 'plato',
   RegExp(r'^public-domain\.'): 'public-domain',
   RegExp(r'^bonaventure\.'): 'bonaventure',
+  RegExp(r'^wroot-bonaventure\.'): 'wroot-bonaventure',
   RegExp(r'^vetera-novis\.'): 'vetera-novis',
   RegExp(r'^philosophy-translations\.'): 'philosophy-translations',
   RegExp(r'\.(?:perseus|1st1k|opp)-[a-z]+\d*[a-z]?$'): 'perseus',
