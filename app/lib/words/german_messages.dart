@@ -282,7 +282,7 @@ const germanMessages = {
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
-  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0), mit dem Latein der meisten Bände',
   'Further editions': 'Weitere Ausgaben',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
   'Fragments of the Greek historians': 'Fragmente der griechischen Historiker',
@@ -305,7 +305,7 @@ const germanMessages = {
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Ältere Übersetzungen von Pseudepigraphen, apokryphen Apostelakten, Heiligenleben, Chroniken, Kirchenordnungen und Liturgien, viele aus dem Syrischen, Koptischen und Äthiopischen',
   'Ancient and Medieval Works in English (Wikisource)':
       'Antike und mittelalterliche Werke auf Englisch (Wikisource)',
-  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Senecas Tragödien, Cicero, Pindar, Arrian, Dionysius Areopagita und anderen',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Cicero, Pindar, Arrian, den griechischen Dramatikern, Senecas Tragödien, Dionysius Areopagita, al-Ghazali, dem Kalevala und anderen',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Die Inschriften des antiken Sizilien in allen Sprachen, nach Orten',
   'Latin inscriptions': 'Lateinische Inschriften',
@@ -319,6 +319,10 @@ const germanMessages = {
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
   'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions': 'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventura: Arbeitsfassung von Wroot, lateinisch und englisch',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Lateinische Lesetexte nach der Ausgabe von Quaracchi und Wilson Pruitts englische Rohübersetzung; mit den Abschnittsnummern der Quelle und dem Apparat',
+  'Invalid embedding batch': 'Das Modell erhielt unbrauchbare Eingaben',
   'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',
