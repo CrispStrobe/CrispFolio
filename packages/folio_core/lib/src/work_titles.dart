@@ -132,11 +132,17 @@ const workTitles = <String, Map<String, List<String>>>{
   'Apocalypsis Sedrach': {
     'Apocalypsis Sedrach': ['The Apocalypse of Sedrach'],
   },
+  'Apophthegmata Patrum': {
+    'Apophthegmata Patrum': ['The Sayings of the Fathers'],
+  },
   'Apuleius': {
     'Apologia': ['Apology'],
   },
   'Archimedes': {
     'Dimensio circuli': ['On the Measurement of the Circle'],
+  },
+  'Aristeae Epistula': {
+    'Aristeae epistula ad Philocratem': ['The Letter of Aristeas'],
   },
   'Aristotle': {
     'Athenian Constitution': ['The Athenian Constitution'],
@@ -166,6 +172,7 @@ const workTitles = <String, Map<String, List<String>>>{
   'Athanasius of Alexandria': {
     'De Incarnatione Verbi': ['Oratio de incarnatione Verbi'],
     'Oratio quarta contra Arianos [Sp.]': ['Oratio IV contra Arianos'],
+    'Vita S. Antonii': ['The Life of Anthony'],
   },
   'Athenaeus of Naucratis': {
     'Deipnosophistae': ['Lib. I-VI', 'Lib. VII-XII', 'Lib. XIII-XV. Summaria et Indices'],
@@ -315,6 +322,11 @@ const workTitles = <String, Map<String, List<String>>>{
   'Ausonius, Decimus Magnus': {
     'D. Magni Ausonii Opuscula': ['Opera quae exstant praefatunculae'],
   },
+  'Bardaisan': {
+    'Book of the Laws of the Countries: Dialogue on Fate of Bardaisan of Edessa': [
+      'The Book of the Laws of the Countries',
+    ],
+  },
   'Barnabae Epistula': {
     'The Epistle of Barnabas': ['Epistola catholica S. Barnabae'],
   },
@@ -325,7 +337,10 @@ const workTitles = <String, Map<String, List<String>>>{
     'Homiliae IX in Hexaemeron': ['The Hexæmeron'],
   },
   'Bede': {
-    'Ecclesiastical History of the English Nation': ['Historia ecclesiastica gentis Anglorum'],
+    'Ecclesiastical History of the English Nation': [
+      'Historia ecclesiastica gentis Anglorum',
+      'Ecclesiastical History of England',
+    ],
   },
   'Benedict of Nursia': {
     'Regula': ['Die Regel des hl. Benedikt'],
@@ -555,7 +570,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De natura et gratia': ['De natura et gratia libri III, cum Apologia contra Catharinum'],
   },
   'Egeria': {
-    'S. Silviae Peregrinatio': ['Itinerarium'],
+    'S. Silviae Peregrinatio': ['Itinerarium', 'The Pilgrimage of Etheria'],
   },
   'Einhard': {
     'Vita Caroli Magni': ['Life of Charlemagne', 'Einhardi Vita Karoli Magni'],
@@ -585,7 +600,11 @@ const workTitles = <String, Map<String, List<String>>>{
       'Eugippii Vita Severini',
     ],
   },
+  'Eunomius': {
+    'Liber apologeticus': ['The First Apology'],
+  },
   'Eusebius of Caesarea': {
+    'Epistola ad Carpianum and the Canones evangeliorum': ['To Carpianus, on the Gospel Canons'],
     'Generalis elementaria introductio': ['Eclogae propheticae'],
     'Historia Ecclesiastica': ['Ecclesiastical History'],
     'Vita Constantini': ['De vita Constantini'],
@@ -659,6 +678,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Gellius, Aulus': {
     'Noctes Atticae, Capitula': ['Capitula'],
+  },
+  'Gildas': {
+    'De Excidio Britanniae Liber Querolus': ['On the Ruin of Britain'],
   },
   'Gorgias': {
     'Defense of Palamedes': ['Testimonia'],
@@ -806,6 +828,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Tyranni Triginta': ['The Thirty Tyrants', 'Tyranni XXX'],
     'Valeriani Duo': ['The Two Valerians'],
     'Verus': ['L. Verus', 'Lucius Verus'],
+  },
+  'Historia monachorum': {
+    'Historia monachorum in Aegypto': ['The Histories of the Monks of Egypt'],
   },
   'Horace': {
     'Carmina': ['Odes'],
@@ -957,6 +982,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Jonas of Bobbio': {
     'Vita Columbani': ['Ionae Vitae sanctorum Columbani, Vedastis, Iohannis'],
   },
+  'Joshua the Stylite': {
+    'Chronicle of Ps.-Joshua the Stylite': ['The Chronicle'],
+  },
   'Juan de Torquemada': {
     'Summa de Ecclesia': ['Svmmae Ecclesiasticae'],
   },
@@ -1018,8 +1046,15 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae': ['Epistulae 1-839'],
     'Orationes': ['Oratio', 'Orationes I-V', 'Orationes XXVI-L', 'Orationes LI-LXIV'],
   },
+  'Liber Enoch': {
+    'Apocalypsis Enochi': ['The Book of Enoch'],
+  },
   'Liberatus of Carthage': {
     'Breviarium causae Nestorianorum et Eutychianorum': ['Breviarium'],
+  },
+  'Liturgies': {
+    'The Divine Liturgy of James': ['The Divine Liturgy of Saint James'],
+    'The Divine Liturgy of Mark': ['The Divine Liturgy of Saint Mark'],
   },
   'Livy': {
     'Periochae': ['Periocha'],
@@ -1124,6 +1159,12 @@ const workTitles = <String, Map<String, List<String>>>{
   'Optatus of Milevis': {
     'De schismate Donatistarum': ['S. Optati Milevitani libri VII'],
   },
+  'Odes of Solomon': {
+    'Odes of Solomon': ['The Odes of Solomon'],
+  },
+  'Oracula Sibyllina': {
+    'Oracula': ['The Sibylline Oracles'],
+  },
   'Origen': {
     'Commentarii In Evangelium Joannis': ['Commentaria in Joannem'],
     'Contra Celsum': ['Contra Celsum, libri I–VIII', 'Against Celsus'],
@@ -1150,6 +1191,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Pacian of Barcelona': {
     'Epistolae Tres Ad Sympronianum Novantianum': ['Epistolae'],
     'Paraenesis, sive Exhortatorius Libellus, ad Poenitentiam': ['Paraenesis ad poenitentiam'],
+  },
+  'Palladius of Helenopolis': {
+    'Historia Lausiaca': ['The Lausiac History', 'Lausiac history'],
   },
   'Paul the Deacon': {
     'Historia Langobardorum': ['De gestis Langobardorum'],
@@ -1255,7 +1299,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De caelesti hierarchia': ['The Celestial Hierarchy', 'De angelica hierarchia'],
     'De divinis nominibus': ['On the Divine Names'],
     'De mystica theologia': ['The Mystical Theology'],
-    'Epistolae X': ['Epistolas'],
+    'Epistolae X': ['Epistolas', 'Epistulae'],
   },
   'Ptolemy': {
     'Tetrabiblos': ['The Four Books'],
@@ -1314,6 +1358,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Vita Beata': ['On the Good Life'],
     'Epistulae': ['Epistulae Morales', 'Letters'],
     'Hercules Oetaeus': ['Hercules'],
+    'Troades': ['Troades Furens'],
   },
   'Simplicius': {
     'In Aristotelis Physicorum Libros Commentaria': ['In Physicorum Libros Quattuor Priores'],
@@ -1485,6 +1530,9 @@ const workTitles = <String, Map<String, List<String>>>{
 /// Texts that stand under the name of someone else in their source, by their ids: who wrote
 /// them. Found by comparing the texts themselves; what is only doubtful is not here.
 const textAuthors = <String, String>{
+  'coptic.ap': 'Apophthegmata Patrum',
+  'latin-library.gestarom': 'Gesta Romanorum',
+  'latin-library.histbrit': 'Nennius',
   // The pseudepigrapha of OCP name nobody. Here are those that stand elsewhere, too.
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
@@ -1519,6 +1567,47 @@ const textAuthors = <String, String>{
   'tmp1272.tmp1272.opp-lat1': 'John the Deacon', // his life of Gregory the Great
   'openiti-nihaya': 'Abū Ǧaʿfar al-Ṭūsī', // not Naṣīr al-Dīn
   'tmp1040.tmp1040.opp-lat1': 'Pseudo-Boethius',
+  // The Digital Syriac Corpus has each ode by itself.
+  'syriac.146': 'Odes of Solomon',
+  'syriac.147': 'Odes of Solomon',
+  'syriac.148': 'Odes of Solomon',
+  'syriac.149': 'Odes of Solomon',
+  'syriac.150': 'Odes of Solomon',
+  'syriac.151': 'Odes of Solomon',
+  'syriac.152': 'Odes of Solomon',
+  'syriac.153': 'Odes of Solomon',
+  'syriac.154': 'Odes of Solomon',
+  'syriac.155': 'Odes of Solomon',
+  'syriac.156': 'Odes of Solomon',
+  'syriac.157': 'Odes of Solomon',
+  'syriac.158': 'Odes of Solomon',
+  'syriac.159': 'Odes of Solomon',
+  'syriac.160': 'Odes of Solomon',
+  'syriac.161': 'Odes of Solomon',
+  'syriac.162': 'Odes of Solomon',
+  'syriac.163': 'Odes of Solomon',
+  'syriac.164': 'Odes of Solomon',
+  'syriac.165': 'Odes of Solomon',
+  'syriac.166': 'Odes of Solomon',
+  'syriac.167': 'Odes of Solomon',
+  'syriac.168': 'Odes of Solomon',
+  'syriac.169': 'Odes of Solomon',
+  'syriac.170': 'Odes of Solomon',
+  'syriac.171': 'Odes of Solomon',
+  'syriac.172': 'Odes of Solomon',
+  'syriac.173': 'Odes of Solomon',
+  'syriac.174': 'Odes of Solomon',
+  'syriac.175': 'Odes of Solomon',
+  'syriac.176': 'Odes of Solomon',
+  'syriac.177': 'Odes of Solomon',
+  'syriac.178': 'Odes of Solomon',
+  'syriac.179': 'Odes of Solomon',
+  'syriac.180': 'Odes of Solomon',
+  'syriac.181': 'Odes of Solomon',
+  'syriac.182': 'Odes of Solomon',
+  'syriac.183': 'Odes of Solomon',
+  'syriac.184': 'Odes of Solomon',
+  'syriac.185': 'Odes of Solomon',
 };
 
 /// Texts that have the number of another work, or the title of another one or of a
@@ -1579,6 +1668,15 @@ const worksWithin = <String, List<String>>{
     'vetera-novis.bonaventure-de-reductione-artium-ad-theologiam',
   ],
   'diorisis.0086-001': ['vetera-novis.aristotelis-analytica-posteriora'],
+  'early.pacian-of-barcelona-the-extant-works': [
+    'tmp217.tmp217.opp-lat1',
+    'tmp218.tmp218.opp-lat1',
+    'tmp219.tmp219.opp-lat1',
+  ],
+  'early.patricius-the-confession-and-the-letter-to-coroticus': [
+    'tmp872.tmp872.opp-lat1',
+    'tmp873.tmp873.opp-lat1',
+  ],
   'glaux.0086-001': ['vetera-novis.aristotelis-analytica-posteriora'],
   'lacus-curtius.suetonius-12caesars': [
     'phi1348.abo011',
@@ -2134,6 +2232,15 @@ const placesWithin = <String, Map<String, String>>{
     'vetera-novis.bonaventure-de-reductione-artium-ad-theologiam': '2196',
   },
   'diorisis.0086-001': {'vetera-novis.aristotelis-analytica-posteriora': 'AHys.Α'},
+  'early.pacian-of-barcelona-the-extant-works': {
+    'tmp217.tmp217.opp-lat1': '1.0',
+    'tmp218.tmp218.opp-lat1': '4.0',
+    'tmp219.tmp219.opp-lat1': '5.0',
+  },
+  'early.patricius-the-confession-and-the-letter-to-coroticus': {
+    'tmp872.tmp872.opp-lat1': '1.1',
+    'tmp873.tmp873.opp-lat1': '2.1',
+  },
   'glaux.0086-001': {'vetera-novis.aristotelis-analytica-posteriora': 'posteriora.1.1'},
   'lacus-curtius.suetonius-12caesars': {
     'phi1348.abo011': 'Julius.1.1',
@@ -2740,6 +2847,8 @@ const alsoWorks = <String, List<String>>{
 /// Of both, those that have the name of an editor instead of the author in our sources,
 /// or none, or the title of a series. They stand under the works alone.
 const underWorksAlone = <String>{
+  'early.pacian-of-barcelona-the-extant-works',
+  'early.patricius-the-confession-and-the-letter-to-coroticus',
   'fathers.acta-pauli-acts-of-paul-and-thecla',
   'fathers.gregory-of-nazianzus-oration-29-the-third-theological-oration',
   'fathers.gregory-of-nazianzus-oration-30-the-fourth-theological-oration',

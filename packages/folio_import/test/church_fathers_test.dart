@@ -68,23 +68,31 @@ void main() {
     );
   });
 
-  test('The list of the works is that of the catalogue, and its originals are there', () async {
-    // CI runs the tests from the root, `dart test` in the package from there.
-    const path = 'tool/fathers_works.json';
-    final list = File(path).existsSync() ? File(path) : File('../../$path');
-    final listed = (jsonDecode(list.readAsStringSync()) as Map<String, Object?>)['works']!;
-    final sources = (listed as List<Object?>).cast<Map<String, Object?>>();
-    final works = await worksOf(collections.firstWhere((c) => c.id == 'church-fathers'));
-    expect(works.map((w) => w.id), sources.map((w) => w['id']));
-    final corpus = corpusOf(await corpusTexts(collections));
-    final beside = <String>{
-      for (final a in corpus.authors)
-        for (final w in a.works)
-          if (w.variants.any((t) => !t.id.startsWith('fathers.'))) ...w.variants.map((t) => t.id),
-    };
-    for (final (i, w) in sources.indexed) {
-      expect(works[i].place, 'fathers/${w['file']}');
-      if (w.containsKey('of')) expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
-    }
-  });
+  for (final (collection, file, prefix) in [
+    ('church-fathers', 'fathers_works.json', 'fathers.'),
+    ('early-writings', 'early_works.json', 'early.'),
+    ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
+  ]) {
+    test('The list of $collection is that of the catalogue, and its originals are there', () async {
+      // CI runs the tests from the root, `dart test` in the package from there.
+      final path = 'tool/$file';
+      final list = File(path).existsSync() ? File(path) : File('../../$path');
+      final listed = (jsonDecode(list.readAsStringSync()) as Map<String, Object?>)['works']!;
+      final sources = (listed as List<Object?>).cast<Map<String, Object?>>();
+      final works = await worksOf(collections.firstWhere((c) => c.id == collection));
+      expect(works.map((w) => w.id), sources.map((w) => w['id']));
+      final corpus = corpusOf(await corpusTexts(collections));
+      final beside = <String>{
+        for (final a in corpus.authors)
+          for (final w in a.works)
+            if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
+      };
+      for (final (i, w) in sources.indexed) {
+        expect(works[i].place, endsWith(w['file']! as String));
+        if (w.containsKey('of')) {
+          expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
+        }
+      }
+    });
+  }
 }

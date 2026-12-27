@@ -156,6 +156,8 @@ class FolderLibrary
         'No text "$id". Installed: ${packs.isEmpty ? 'none' : packs.map((p) => p.id).join(', ')}',
       );
     }
+    // Its other language may come to stand beside it.
+    if (sameVolume(id).isNotEmpty) await WordPairs.load();
     return Pack.open(await file.readAsBytes());
   }
 

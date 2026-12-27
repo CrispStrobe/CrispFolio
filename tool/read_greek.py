@@ -24,6 +24,7 @@ onnx make it faster. The places of the lines are found by `folio_tools/tool/gree
 """
 import argparse
 import concurrent.futures
+import difflib
 import glob
 import gzip
 import hashlib
@@ -49,6 +50,8 @@ MODEL_MD5 = '71908e318598a1112eee8084f08e379c'
 DART = 'https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.5/sdk/dartsdk-{}-release.zip'
 PICTURE = 'https://archive.org/download/{}/page/n{}_w2400.jpg'
 HEIGHT, PAD, CONTEXT, STEP = 96, 16, 56, 8
+# Accents, breathings and the other signs that stand on a letter.
+MARKS = ''.join(map(chr, range(0x300, 0x370)))
 
 
 def middle(values):
@@ -271,6 +274,39 @@ def greek(words):
     return len(re.findall('[\u0370-\u03ff\u1f00-\u1fff]', text)) > len(re.findall('[A-Za-z]', text))
 
 
+def accented(word):
+    return any(c in '\u0300\u0301\u0342' for c in unicodedata.normalize('NFD', word))
+
+
+def cleaned(rows):
+    """The [rows] of a page without what the reading adds. Where a broken word goes on, that is often its accent again, by
+    itself or on a vowel: `λέ-` `έγομεν` for λέγομεν. And a line is there twice if two strips hold it."""
+    out = []
+    for box, words in rows:
+        words = [[bare, l, r] for w, l, r in words if (bare := w.lstrip(MARKS))]
+        if not words:
+            continue
+        if out and out[-1][1][-1][0].endswith('-') and accented(out[-1][1][-1][0]):
+            first = unicodedata.normalize('NFD', words[0][0])
+            rest = first[1:].lstrip(MARKS)
+            if first[0] in 'αεηιουω' and rest and accented(first[:len(first) - len(rest)]):
+                words[0][0] = unicodedata.normalize('NFC', rest)
+        text = ' '.join(w[0] for w in words)
+        for k in range(len(out) - 1, max(-1, len(out) - 40), -1):
+            other, there = out[k]
+            wide = min(box[2], other[2]) - max(box[0], other[0])
+            apart = abs(box[1] + box[3] - other[1] - other[3]) / (box[3] - box[1])
+            if apart < 1 and wide > .5 * min(box[2] - box[0], other[2] - other[0]):
+                twin = ' '.join(w[0] for w in there)
+                if difflib.SequenceMatcher(None, text, twin, autojunk=False).ratio() > .6:
+                    if len(text) > len(twin):
+                        out[k] = [box, words]
+                    break
+        else:
+            out.append([box, words])
+    return out
+
+
 def replace(xml, pages):
     """The word file with the rows of [pages] in the place of the words that stand there in it."""
     starts = [m.start() for m in re.finditer('<OBJECT ', xml)] + [len(xml)]
@@ -288,7 +324,7 @@ def replace(xml, pages):
 
             part = word.sub(keep, part)
             lines = []
-            for (left, top, right, bottom), words in rows:
+            for (left, top, right, bottom), words in cleaned(rows):
                 y, half = (top + bottom) / 2, (bottom - top) * .36
                 lines.append('<LINE>' + ''.join(
                     f'<WORD coords="{l},{round(y + half)},{r},{round(y - half)}">{html.escape(w)}</WORD>'
