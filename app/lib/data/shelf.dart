@@ -422,6 +422,8 @@ class Shelf extends ChangeNotifier
   bool showPoints = true;
 
   /// Whether Arabic words are shown with their final case and mood vowels.
+  bool scoreColors = false;
+  bool scoreLabels = false;
   bool showCaseEndings = true;
 
   /// The letters in which Arabic is shown.
@@ -672,6 +674,8 @@ class Shelf extends ChangeNotifier
         ..clear()
         ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
       showPoints = s['points'] as bool? ?? true;
+      scoreColors = s['scoreColors'] == true;
+      scoreLabels = s['scoreLabels'] == true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
       arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
       hebrewLetters = HebrewLetters.values.asNameMap()[s['hebrewLetters']] ?? hebrewLetters;
@@ -1141,6 +1145,8 @@ class Shelf extends ChangeNotifier
       'transliteration': showTransliteration,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
+      'scoreColors': scoreColors,
+      'scoreLabels': scoreLabels,
       'caseEndings': showCaseEndings,
       'arabicLetters': arabicLetters.name,
       'hebrewLetters': hebrewLetters.name,

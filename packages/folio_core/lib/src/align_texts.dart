@@ -58,6 +58,10 @@ class TextAligner {
   /// translation. Complete when [run] has come to its end.
   late List<String> links;
 
+  /// Weakest retained model link per target token. No score for human links
+  /// or function words attached by a rule.
+  late List<String> scores;
+
   /// Helpers without lemmas take over those of [source].
   late final _lemmas = hasLemmas(source);
   late final _known = lemmasByForm(source);
@@ -220,11 +224,14 @@ class TextAligner {
   static const _likely = 1e-3, _certain = 0.1, _possible = 1e-8;
 
   /// The links of part [i], and whether they are sure.
-  Iterable<(int source, int target, bool sure)> _linksOf(int i, Float32List? judged) sync* {
+  Iterable<(int source, int target, bool sure, double score)> _linksOf(
+    int i,
+    Float32List? judged,
+  ) sync* {
     final learnt = _learnt[i];
     if (judged == null) {
       for (final l in learnt) {
-        yield (l.source, l.target, l.score >= 0.5);
+        yield (l.source, l.target, l.score >= 0.5, l.score);
       }
       return;
     }
@@ -235,14 +242,14 @@ class TextAligner {
       if (share > _likely) {
         both.add(at);
       } else if (share.isNaN) {
-        yield (l.source, l.target, l.score >= 0.5);
+        yield (l.source, l.target, l.score >= 0.5, l.score);
       } else if (share > _possible) {
-        yield (l.source, l.target, false);
+        yield (l.source, l.target, false, share);
       }
     }
     for (var at = 0; at < judged.length; at++) {
       if (judged[at] > _likely) {
-        yield (at ~/ width, at % width, judged[at] >= _certain || both.contains(at));
+        yield (at ~/ width, at % width, judged[at] >= _certain || both.contains(at), judged[at]);
       }
     }
   }
@@ -253,10 +260,11 @@ class TextAligner {
   /// where nothing is known.
   void link([List<Float32List> judged = const []]) {
     // For each word of the translation, tokens of the source.
-    final found = List.generate(translation.tokenCount, (_) => <(int, bool)>[]);
+    final found = List.generate(translation.tokenCount, (_) => <(int, bool, double)>[]);
+    scores = List.filled(translation.tokenCount, '');
     for (final (i, (tokens, start)) in _parts.indexed) {
-      for (final (s, t, sure) in _linksOf(i, judged.isEmpty ? null : judged[i])) {
-        found[start + t].add((tokens[s], sure));
+      for (final (s, t, sure, score) in _linksOf(i, judged.isEmpty ? null : judged[i])) {
+        found[start + t].add((tokens[s], sure, score));
       }
     }
 
@@ -275,10 +283,14 @@ class TextAligner {
       }
       for (var j = 0; j < length; j++) {
         if (given != null && given[j].isNotEmpty) continue;
-        for (final (token, sure) in found[start + j]) {
+        double? weakest;
+        for (final (token, sure, score) in found[start + j]) {
           final at = place[token];
-          if (at != null && !taken.contains(at)) links[j].add((at + 1, sure));
+          if (at == null || taken.contains(at)) continue;
+          links[j].add((at + 1, sure));
+          if (weakest == null || score < weakest) weakest = score;
         }
+        if (weakest != null && weakest.isFinite) scores[start + j] = weakest.toStringAsFixed(6);
       }
       attachSmallWords(translation, start, links, common);
       for (var j = 0; j < length; j++) {

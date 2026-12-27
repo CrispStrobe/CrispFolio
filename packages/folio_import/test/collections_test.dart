@@ -45,12 +45,12 @@ void main() {
 
   test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
     final ids = hadithEditions.map((e) => e.info().id).toSet();
-    expect(ids, hasLength(32));
-    expect(ids.where(isVocalizedHadith), hasLength(23));
+    expect(ids, hasLength(39));
+    expect(ids.where(isVocalizedHadith), hasLength(30));
     expect(hadithEditions.where((e) => !e.info().licence.storeSafe), hasLength(9));
     expect(ids.where((id) => id.contains('.hadith-api.')), hasLength(7));
     expect(ids.where((id) => id.contains('.al-tusi.')), hasLength(5));
-    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(7));
+    expect(ids.where((id) => id.contains('.al-kulayni.')), hasLength(14));
     expect(ids.where((id) => id.contains('.uyun-akhbar-al-rida-')), hasLength(2));
     expect(ids.any((id) => id.contains('.nahj-al-balagha.')), isFalse);
     expect(isVocalizedHadith('other.al-tusi.tahdhib-al-ahkam.thaqalayn.ar'), isFalse);
@@ -82,9 +82,9 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 127),
+      ('hq-arabic', 128),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 43),
+      ('arabic-vocalized', 45),
       ('tafsir', 70),
       ('quran-studies', 50),
     ]) {
@@ -105,6 +105,7 @@ void main() {
             (path.startsWith('authors/al-tusi/works/') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-2-book-') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-5-book-') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-7-book-') ||
                 path.startsWith('authors/ibn-qulawayh/works/kamil-al-ziyarat/thaqalayn/') ||
                 path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
