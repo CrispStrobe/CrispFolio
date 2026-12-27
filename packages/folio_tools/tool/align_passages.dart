@@ -9,6 +9,8 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import 'division_alignment.dart';
+
 Pack readEdition(String path, String language, Uint8List bytes) {
   final ext = path.split('.').last.toLowerCase();
   if (ext == 'pack' || ext == 'folio') {
@@ -63,6 +65,7 @@ Pack readEdition(String path, String language, Uint8List bytes) {
 Map<String, Object> alignPassages(
   Pack source,
   Pack target, {
+  bool structure = false,
   (String, String)? sourceRange,
   (String, String)? targetRange,
 }) {
@@ -71,8 +74,6 @@ Map<String, Object> alignPassages(
   }
   final (left, x) = _select(source, sourceRange);
   final (right, y) = _select(target, targetRange);
-  final matcher = TextMatcher(left, right);
-  for (final _ in matcher.run()) {}
   final rows = <Map<String, Object>>[];
   // Keep the original token coordinates, even for many-to-one matches.
   List<int> span(Pack p, int start, int end) => [
@@ -81,6 +82,39 @@ Map<String, Object> alignPassages(
     p.passageOf(start),
     p.passageOf(end - 1),
   ];
+  Map<String, Object> describe(Pack p, double? coverage) => {
+    'language': p.info.language,
+    'tokens': p.tokenCount,
+    'refs': [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
+    'pieceCoverage': ?coverage,
+  };
+  final plan = structure ? divisionPlan(passageSizes(left), passageSizes(right)) : null;
+  if (plan != null) {
+    final points = landmarks(left, right, plan);
+    for (final (index, p) in plan.blocks.indexed) {
+      rows.add({
+        'source': span(source, x + left.start(p.a), x + left.end(p.b - 1)),
+        'target': span(target, y + right.start(p.c), y + right.end(p.d - 1)),
+        'kind': 'division',
+        'landmarks': [
+          for (final (i, j) in points[index]) [x + i, y + j],
+        ],
+      });
+    }
+    return {
+      'status': 'candidates-only',
+      'method': plan.method,
+      'distance': plan.distance,
+      'sourceWindow': [x, x + left.tokenCount],
+      'targetWindow': [y, y + right.tokenCount],
+      'trust': 'unverified',
+      'source': describe(source, null),
+      'target': describe(target, null),
+      'rows': rows,
+    };
+  }
+  final matcher = TextMatcher(left, right);
+  for (final _ in matcher.run()) {}
   var a = 0, b = 0;
   void gaps(int nextA, int nextB) {
     if (nextA > a) rows.add({'source': span(source, x + a, x + nextA), 'kind': 'gap'});
@@ -100,14 +134,9 @@ Map<String, Object> alignPassages(
     b = s.end;
   }
   gaps(left.tokenCount, right.tokenCount);
-  Map<String, Object> describe(Pack p, double coverage) => {
-    'language': p.info.language,
-    'tokens': p.tokenCount,
-    'refs': [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
-    'pieceCoverage': coverage,
-  };
   return {
     'status': 'candidates-only',
+    'method': 'sentences',
     'sourceWindow': [x, x + left.tokenCount],
     'targetWindow': [y, y + right.tokenCount],
     'trust': matcher.trust.name,
@@ -119,10 +148,12 @@ Map<String, Object> alignPassages(
 }
 
 void main(List<String> args) {
+  final structure = args.lastOrNull == '--structure';
+  if (structure) args = args.sublist(0, args.length - 1);
   if (args.length != 4 && !(args.length == 9 && args[4] == '--within')) {
     stderr.writeln(
       'Usage: dart run packages/folio_tools/tool/align_passages.dart LANG FILE LANG FILE '
-      '[--within FROM TO FROM TO]',
+      '[--within FROM TO FROM TO] [--structure]',
     );
     exitCode = 64;
     return;
@@ -132,6 +163,7 @@ void main(List<String> args) {
     final result = alignPassages(
       readEdition(args[1], args[0], a),
       readEdition(args[3], args[2], b),
+      structure: structure,
       sourceRange: args.length == 9 ? (args[5], args[6]) : null,
       targetRange: args.length == 9 ? (args[7], args[8]) : null,
     );
