@@ -807,6 +807,16 @@ bool isSameWork(PackInfo a, PackInfo b) {
       _otherwiseTitled(author, a.title) == _otherwiseTitled(author, b.title);
 }
 
+/// Whether [commentary] explains [text] and counts as it does. What a commentary on a tractate
+/// of the Babylonian Talmud says on a line has the number of the line. (A commentary on the Bible
+/// has [PackInfo.references] of its own, and explains every Bible.)
+bool explains(PackInfo commentary, PackInfo text) {
+  final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
+  return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
+}
+
+final _onTalmud = RegExp(r'^talmud-commentaries\.[a-z]+\.(.+)$');
+
 /// Whether [candidate] may be offered as a parallel text for [base] in the
 /// reader's Compare menu.
 ///
@@ -814,9 +824,10 @@ bool isSameWork(PackInfo a, PackInfo b) {
 /// allows two unattributed plain-text imports (`author == null` on both) when
 /// neither has a CTS identifier, so ad-hoc user imports of a text and its
 /// translation can still be aligned without metadata. Never offers a work by a
-/// different named author.
+/// different named author, but for a commentary that [explains] the text.
 bool isParallelCandidate(PackInfo base, PackInfo candidate) {
   if (base.id == candidate.id) return false;
+  if (explains(candidate, base) || explains(base, candidate)) return true;
   if (base.references != candidate.references) return false;
   if (isSameWork(base, candidate)) return true;
   final baseAuthor = authorGroupOf(base);

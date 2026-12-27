@@ -91,8 +91,8 @@ const germanMessages = {
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (Arabische Vokalisierung, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (Modernhebräischer Niqqud, F16)',
   'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (Regeln für älteres Hebräisch)',
-  'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)':
-      'rabbinic-hebrew-points (Talmud-/rabbinische Niqqud, Q8_0)',
+  'rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)':
+      'rabbinic-hebrew-points (Niqqud für Bibel, Mischna und Talmud, Q8_0)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (Bibel-/Mischna-Niqqud, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
@@ -338,6 +338,12 @@ const germanMessages = {
   'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks': 'Klassische arabische Prosa, Rechtstexte, Hadithe, Predigten und Briefe mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
+  'Commentaries on the Babylonian Talmud': 'Kommentare zum Babylonischen Talmud',
+  'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Raschi, Raschbam, die Tosafot und andere, wie sie der Wilnaer Talmud am Rand druckt, Zeile für Zeile, zum Lesen neben dem Traktat',
+  'Mishneh Torah': 'Mischne Tora',
+  'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew': 'Das Gesetzbuch des Maimonides in seinen vierzehn Büchern, mit der Einleitung, unpunktiertes Hebräisch',
+  'Passages have the numbers of the lines of the Talmud that they explain.':
+      'Die Abschnitte tragen die Nummern der Zeilen des Talmuds, die sie erklären.',
   'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
   'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',

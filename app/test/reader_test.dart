@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:crispfolio/pages/about_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -343,6 +344,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('principio.', findRichText: true), findsOneWidget);
     expect(shelf.beside, {'gnt': 'vulgate'});
+  });
+
+  testWidgets('a commentary on the Talmud stands beside the line and under it', (tester) async {
+    ImportResult text(String id, String title, String? author, Map<String, String> passages) {
+      final b = PackBuilder(
+        PackInfo(
+          id: id,
+          title: title,
+          author: author,
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Sefaria',
+          source: 'none',
+        ),
+      );
+      passages.forEach(
+        (ref, word) => b
+          ..passage(ref)
+          ..token(word),
+      );
+      return ImportResult(b);
+    }
+
+    final shelf = await shelfWith([
+      text('sefaria.bavli.berakhot', 'Berakhot', null, {
+        '2a.1': 'מאימתי',
+        for (var i = 2; i < 9; i++) '2a.$i': 'תנא',
+      }),
+      text('talmud-commentaries.rashi.berakhot', 'Rashi on Berakhot', 'Rashi', {'2a.1': 'קורין'}),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Berakhot'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is PopupMenuItem<String> && w.value == 'talmud-commentaries.rashi.berakhot',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('קורין', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Study notes'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(DetailView), matching: find.text('קורין')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a text without the same books is not put beside', (tester) async {
