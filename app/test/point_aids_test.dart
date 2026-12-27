@@ -48,7 +48,7 @@ void main() {
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
     }
-    for (final (right, times) in [(76, 1), (80, 2)]) {
+    for (final (right, times) in [(76, 1), (80, 1), (81, 1)]) {
       final gain = 'In a test, $right of 100 words were right with it, 69 without';
       expect(find.text(gain), findsNothing);
       expect(results.where((s) => s == gain).length, times);

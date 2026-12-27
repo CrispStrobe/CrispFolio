@@ -643,8 +643,7 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
 ./folio get marks-older-hebrew-rules   # Crisp Diacritics, for older Hebrew: rules, no model
-./folio get marks-rabbinic-hebrew      # our own, for the Talmud and rabbinic Hebrew
-./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
+./folio get marks-rabbinic-hebrew      # our own, for the Bible, the Mishnah, the Talmud and rabbinic Hebrew
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 

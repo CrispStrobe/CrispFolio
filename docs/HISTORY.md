@@ -62,6 +62,11 @@ Completed plan items and lanes, newest first.
 - The [offline Latin passage finder](alcorpus-chapters.md) checks four
   pinned XML files and accounts for merged and reordered chapters of Ibn
   Sīnā. The ten retrieval checks passed on the actual source editions.
+- **FD-30, FD-32: one better model for all older Hebrew.** `marks-rabbinic-hebrew` is now its third version. On six works that
+  it has not learnt from, 80.5 instead of 79.3 % of the words come out right, and 82.5 instead of 82.1 % with the rules. On five
+  books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
+  no more. Whoever has that keeps it; whoever has the second version keeps it until `folio get marks-rabbinic-hebrew`
+  replaces it. [Measurements](DESIGN.md#points-and-accents).
 
 ## 2026-12-26
 

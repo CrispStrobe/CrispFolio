@@ -87,23 +87,30 @@ void main() {
     }
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic']);
     // The model for modern Hebrew makes the Bible worse.
-    const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];
-    expect(ids(_info('hbo'), AidKind.points), ['wlc', ...older]);
-    // The Bible is not what the model for rabbinic Hebrew is for.
+    expect(ids(_info('hbo'), AidKind.points), [
+      'wlc',
+      'marks-older-hebrew-rules',
+      'marks-rabbinic-hebrew',
+    ]);
+    // The older model is no longer offered, but used where it is here alone.
+    expect(markModelsFor('hbo').map((m) => m.id), [
+      'marks-older-hebrew-rules',
+      'marks-rabbinic-hebrew',
+      'marks-older-hebrew',
+    ]);
     expect(ids(_info('he'), AidKind.points), [
       'mishnah',
       'sefaria-vocalized.sefer-hachinukh',
       'marks-older-hebrew-rules',
       'marks-rabbinic-hebrew',
       'bible-commentaries.or-hachaim',
-      'marks-older-hebrew',
       'marks-hebrew',
     ]);
     // For Aramaic it is better without the rules.
     expect(ids(_info('arc'), AidKind.points), [
       'sefaria.yerushalmi.shabbat',
       'marks-rabbinic-hebrew',
-      ...older,
+      'marks-older-hebrew-rules',
     ]);
     expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
@@ -141,10 +148,11 @@ void main() {
     }
 
     expect(gain('he', rules), (69, 80));
-    expect(gain('he', model, {rules}), (80, 82));
-    expect(gain('he', model, {rules, prose}), (82, 83));
+    expect(gain('he', model, {rules}), (80, 83));
+    expect(gain('he', model, {rules, prose}), (81, 83));
     expect(gain('he', rules, {model, commentary}), isNull, reason: 'no difference');
-    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (82, 83));
+    expect(gain('he', prose, {rules, 'wlc', 'mishnah'}), (80, 81));
+    expect(gain('hbo', model), (73, 78));
     expect(gain('he', commentary, {rules, model, prose}), (83, 84));
     expect(gain('arc', model, {rules, prose}), (76, 82));
     expect(gain('arc', prose), isNull);

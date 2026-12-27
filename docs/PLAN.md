@@ -128,11 +128,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Hebrew and Arabic pointing
 
-- **FD-30**. Decide whether to retain both Hebrew models for the Bible using
-  the five-book comparison in [history](HISTORY.md).
-- **FD-32**. Train on the pointed works of Project Ben-Yehuda (DIA-06 in
-  CrispEmbed). Hold out the seven sample texts and compare first-choice accuracy
-  against the 81% rules baseline. Focus on choosing between known forms.
+- **FD-32** Compare sentence-level context with the third Hebrew model on
+  held-out works. Measure errors in choosing between known vocalizations.
 - **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
   Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
   comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
