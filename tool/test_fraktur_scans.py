@@ -173,6 +173,10 @@ class FrakturScans(unittest.TestCase):
         t = tei.tei({'books': [{}]}, [(None, [(18, 1, 'Schriften', part), (18, 2, 'Vertreibung', part), (19, 3, 'Unglück', part)])])
         self.assertEqual(re.findall('n="(.*?)"', t), ['18', '18b', '19'])
 
+    def test_square_brackets_read_as_letters(self):
+        with mock.patch.multiple(scan, KNOWN={'und': 9, 'Vater': 9, 'leben': 9, 'eben': 9}, BAD={'lund', 'laß'}):
+            self.assertEqual(scan.mend('der Sohn lund Vater! ist, leben! und laß ihn!'), 'der Sohn [und Vater] ist, leben! und laß ihn!')
+
     def test_the_works_name_their_volumes(self):
         d = tei.listed()
         for w in d['works']:

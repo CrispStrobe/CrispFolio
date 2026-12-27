@@ -210,10 +210,17 @@ def part(w, spaced):
     return best[1] if best else w
 
 
+def bracket(m):
+    word = m[1] == 'l' and (m[2] not in KNOWN or 'l' + m[2] in KNOWN or 'l' + m[2] not in BAD or m[2] in ('aß', 'ehret'))
+    return m[0] if word else f'[{m[2]}{m[3]}]'
+
+
 def mend(t, spaced=False, sect=False):
     # a number after the end of a sentence may begin a section
     if sect:
         t = re.sub(r'(?<=[.!?“”’)—]) (\d{1,2})\s?\)\s?(?=[„(\[]?[A-ZÄÖÜ])', r' ⟦\1⟧ ', t)
+    # brackets that were read as letters and signs, `lund Vater!` for `[und Vater]`
+    t = re.sub(r'(?<![\w\[(„])([l\[])([A-Za-zÄÖÜäöüß]+)((?: [A-Za-zÄÖÜäöüß]+,?){0,6})[!l]?[!\]](?=[ ,;:.“]|$)', bracket, t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
     # `ꝰ` is a question mark, or after the end of a sentence the mark of a note, and `.?` before that a quotation mark
     t = re.sub(r'\.\?ꝰ[?)]*', '.“', t)
