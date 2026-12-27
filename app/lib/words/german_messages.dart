@@ -35,6 +35,10 @@ const germanMessages = {
       'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
   'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
   'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)':
+      'CrispTashkeel (experimentelle arabische Vokalisierung, Q8_0)',
+  'Choose an installed vowel model for this language.':
+      'Ein installiertes Vokalisierungsmodell für diese Sprache wählen.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
   'Crisp Arud returned an invalid verse report.':
       'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',

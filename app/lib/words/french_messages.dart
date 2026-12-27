@@ -35,6 +35,10 @@ const frenchMessages = {
       'Une page OCR historique au format de schéma version 1 est attendue.',
   'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
   'Expected an object in {0}': 'Un objet est attendu dans {0}.',
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)':
+      'CrispTashkeel (voyelles arabes expérimentales, Q8_0)',
+  'Choose an installed vowel model for this language.':
+      'Choisissez un modèle de vocalisation installé pour cette langue.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud ne peut pas analyser ces vers.',
   'Crisp Arud returned an invalid verse report.':
       'Crisp Arud a renvoyé une analyse de vers invalide.',

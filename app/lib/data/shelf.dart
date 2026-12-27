@@ -1564,19 +1564,33 @@ class Shelf extends ChangeNotifier
   /// Adds the vowel points or accents that the writing of a text leaves out.
   /// Downloads a text that has them if there is none to learn from. A model that
   /// is installed reads the words that such texts leave in doubt.
-  Future<void> addPoints(String id, {bool mishnah = false}) =>
-      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel, mishnah));
+  /// An explicitly selected model can also run without downloading a source.
+  Future<void> addPoints(String id, {bool mishnah = false, MarkModel? selected}) =>
+      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel, mishnah, selected));
 
-  Future<void> _addPoints(String id, CancellationToken cancel, bool mishnah) async {
+  Future<void> _addPoints(
+    String id,
+    CancellationToken cancel,
+    bool mishnah,
+    MarkModel? selected,
+  ) async {
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
-    if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
-    final normal = markModelFor(this, info.language);
+    if (selected != null) {
+      if (mishnah ||
+          !markModelsFor(info.language).contains(selected) ||
+          !installedModels.contains(selected.id)) {
+        throw StateError('Choose an installed vowel model for this language.');
+      }
+    } else if (markSources(this, info.language, but: id).isEmpty) {
+      await install(entry, cancel: cancel);
+    }
+    final normal = selected ?? markModelFor(this, info.language);
     if (mishnah && normal?.id != mishnahRules.id) {
       throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
     }
     final model = mishnah ? mishnahRules : normal;
     // Who chooses the readings of Kaufmann wants those, not what the model makes of them.
-    final helper = mishnah ? null : helperOf(this, model, info.language);
+    final helper = mishnah || selected != null ? null : helperOf(this, model, info.language);
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null
@@ -1606,7 +1620,7 @@ class Shelf extends ChangeNotifier
         marked = await learn(text);
       } on UserError {
         // What is installed may be written without them, too.
-        if (has(entry.info().id)) rethrow;
+        if (selected != null || has(entry.info().id)) rethrow;
         await install(entry, cancel: cancel);
         // In browsers, the first attempt has given its bytes away.
         marked = await learn(await _bytes(id));

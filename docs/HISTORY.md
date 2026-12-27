@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Added optional CrispTashkeel for Arabic vowel marks. Its output has
+  no calibrated percentage. Reading aids and selected words name the
+  source inline and put technical details behind the information button.
+
 - Drey proofreading connects scan pages, the diplomatic transcription
   and reading paragraphs. Restoring a correction creates a new draft.
 

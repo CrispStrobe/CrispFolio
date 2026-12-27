@@ -158,6 +158,11 @@ const french = {
   'Stop prevents further passes. A request already sent may finish.':
       'L’arrêt empêche de nouvelles passes. Une requête déjà envoyée peut se terminer.',
   'Save the completed pages before leaving.': 'Enregistrez les pages terminées avant de quitter.',
+  'Use this experimental model': 'Utiliser ce modèle expérimental',
+  'Experimental vowel signs added. Check each suggestion.':
+      'Voyelles expérimentales ajoutées. Vérifiez chaque proposition.',
+  'Experimental vowel signs. No confidence estimate is available.':
+      'Voyelles expérimentales. Aucune estimation de confiance disponible.',
   'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.': 'Pour la métrique, saisir un vers vocalisé par ligne. Séparer les hémistiches par # ou trois espaces.',
   'Scan Arabic metre': 'Analyser le mètre arabe',
   'Exact metre match': 'Correspondance métrique exacte',

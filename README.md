@@ -666,6 +666,27 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 
+For Arabic, Ichkil remains the default. **CrispTashkeel** is a separate
+experimental Q8_0 model (3,081,536 bytes) by CrispStrobe, released under
+CC BY 4.0 using al-Mawardi (ClArTTS) and al-Kulayni (Thaqalayn). Installing
+it leaves automatic selection unchanged. Request it explicitly for each run.
+
+```sh
+./folio get marks-tashkeel
+./folio marks --model=marks-tashkeel 'ذهب الرجل إلى السوق'
+./folio marks --model=marks-tashkeel --json 'ذهب الرجل إلى السوق'
+./folio add-marks BOOK --model=marks-tashkeel
+```
+
+Replace `BOOK` with an installed Arabic text ID. In the reader, open **Points
+and accents** for an unvowelled Arabic text, download **CrispTashkeel**, then
+choose **Use this experimental model**. This works even when Ichkil is installed.
+The reader keeps the original text and any readings you chose. Installed editions
+still supply quotations and confident readings. Check all remaining pilot
+suggestions against the source. They appear as doubtful because word accuracy
+has not been calibrated. The `marks` JSON flags these suggestions with
+`uncalibrated: true` and omits the `share` percentage.
+
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
