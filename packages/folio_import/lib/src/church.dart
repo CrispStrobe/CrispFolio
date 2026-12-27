@@ -33,6 +33,31 @@ ImportResult importChurch(
   }
 
   switch (format) {
+    case 'council':
+      final chapters = (jsonDecode(source) as Map)['chapters'] as List;
+      if (chapters.length != divisions.length) {
+        throw FormatException('Invalid church reference: ${info.id}');
+      }
+      for (final (i, chapter) in chapters.cast<Map<String, dynamic>>().indexed) {
+        final evidence = {
+          'title': chapter['title'] as String,
+          if (chapter['subtitle'] case final String label) 'subtitle': label,
+          if (chapter['part'] case final String part) 'part': part,
+        };
+        var paragraph = 0;
+        for (final text in (chapter['paragraphs'] as List).cast<String>()) {
+          if (text.startsWith('## ')) {
+            evidence['heading'] = text.substring(3);
+          } else if (text.trim().isNotEmpty) {
+            add('${divisions[i]}.${++paragraph}', text, {...evidence});
+          }
+        }
+        if (paragraph == 0) throw FormatException('Invalid church reference: ${divisions[i]}');
+      }
+    case 'augsburg':
+    case 'heidelberg':
+    case 'apology':
+      _confession(source, info.language, format, add);
     case 'friedberg':
       for (final line in const LineSplitter().convert(source)) {
         final row = jsonDecode(line) as Map<String, dynamic>;
@@ -66,7 +91,7 @@ ImportResult importChurch(
         for (final (j, p) in group.findAllElements('p').indexed) {
           final parent = p.parentElement!;
           add(
-            '${i + 1}.${j + 1}',
+            '${info.id == 'church.apology-de' ? 'ApDE.' : ''}${i + 1}.${j + 1}',
             p.innerText.replaceAllMapped(RegExp(r'\s+([.,;·:])'), (m) => m[1]!),
             {
               'osisID': parent.getAttribute('osisID')!,
@@ -212,4 +237,119 @@ void _encyclical(String source, PackBuilder pack) {
     }
   }
   if (components.isNotEmpty) throw const FormatException('Invalid LiLa terminal');
+}
+
+/// Only attested article and question numbers are common to these editions.
+/// The German and English Apologies use different divisions.
+void _confession(
+  String source,
+  String language,
+  String format,
+  void Function(String, String, Map<String, String>) add,
+) {
+  final german = language == 'de';
+  final items = german
+      ? XmlDocument.parse(source)
+            .findAllElements('div')
+            .expand(
+              (div) => div.childElements
+                  .where((e) => e.localName == 'p' || e.localName == 'title')
+                  .map((e) => (heading: e.localName == 'title', text: e.innerText.trim())),
+            )
+      : const LineSplitter().convert(source).map((text) => (heading: false, text: text.trim()));
+  const articles = [
+    'I',
+    'II',
+    'III',
+    'IV',
+    'V',
+    'VI',
+    'VII',
+    'VIII',
+    'IX',
+    'X',
+    'XI',
+    'XII',
+    'XIII',
+    'XIV',
+    'XV',
+    'XVI',
+    'XVII',
+    'XVIII',
+    'XIX',
+    'XX',
+    'XXI',
+    'XXII',
+    'XXIII',
+    'XXIV',
+    'XXV',
+    'XXVI',
+    'XXVII',
+    'XXVIII',
+  ];
+  final article = RegExp(german ? r'^Der ([IVX]+)\. Artikel:' : r'^Article ([IVX]+):');
+  final question = RegExp(r'^(?:\*\s*)?(?:Question\s+)?(\d+)(?:\.|  ).*\?');
+  final part = RegExp(r'^Part (\d+)$', caseSensitive: false);
+  var count = 0;
+  String? ref;
+  var body = <String>[];
+  var evidence = <String, String>{};
+  void flush() {
+    if (ref != null) {
+      if (body.isEmpty) throw FormatException('Invalid church reference: $ref');
+      add(ref!, body.join(' '), evidence);
+    }
+    body = [];
+    evidence = {};
+    ref = null;
+  }
+
+  for (final (:heading, :text) in items) {
+    if (text.isEmpty) continue;
+    if (format == 'augsburg') {
+      if (text == 'Conclusion.' || text == 'Beschluß') break;
+      if (text.startsWith('ARTICLES IN WHICH ARE REVIEWED')) {
+        flush();
+        continue;
+      }
+      if (article.firstMatch(text) case final match?) {
+        flush();
+        if (count >= articles.length || match[1] != articles[count]) {
+          throw FormatException('Invalid church reference: $text');
+        }
+        ref = 'CA.${articles[count++]}';
+        evidence['heading'] = text;
+        continue;
+      }
+    } else if (format == 'heidelberg') {
+      if (question.firstMatch(text) case final match?) {
+        final printed = int.parse(match[1]!);
+        // Good (1879) repeats 73 at the question on infant baptism.
+        final repeated =
+            !german &&
+            count == 73 &&
+            printed == 73 &&
+            text.contains('Are infants also to be baptized?');
+        if (printed == count + 1 || repeated) {
+          flush();
+          ref = 'HC.${++count}';
+          evidence['printed'] = match[1]!;
+        }
+      }
+      if (heading || text.endsWith('LORD’S DAY.')) continue;
+    } else if (part.firstMatch(text) case final match?) {
+      flush();
+      if (int.parse(match[1]!) != ++count) throw FormatException('Invalid church reference: $text');
+      ref = 'ApEN.$count';
+      continue;
+    }
+    if (ref != null) body.add(text);
+  }
+  flush();
+  final expected = switch (format) {
+    'augsburg' => 28,
+    'heidelberg' => 129,
+    _ => 37,
+  };
+  if (count != expected) throw FormatException('Invalid church reference: $format');
 }
