@@ -352,12 +352,12 @@ An automatic translation into Italian has gone over some pages of Wikisource bef
 turned words into Italian (*resurrezione*, *CAPITOLO*, *Giovanna* for *Joan.*) or into another word that is Latin too
 (*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*. No earlier version is better.
 
-Seventeen pages, 519,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
+Seventeen pages, 521,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
 `"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
 volume (94, 104, 106, 112), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
 pages, or is what a translator makes of it, and where that of the scan is known from them. Doubtful places
-were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 6,818 places
-changed, about 9,000 words, and 73 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
+were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 6,846 places
+changed, about 9,100 words, and 78 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
 print word for word: some errors remain, and a note in the texts says so. Two lost sentences are illegible in the scan.
 
 **What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
