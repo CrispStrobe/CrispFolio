@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
+import 'tei.dart';
 import 'tokenise.dart';
 
 /// Imports the Aristotle Reader aligned rows: a JSON list of objects with
@@ -102,3 +103,8 @@ ImportResult importAristotle(String source, PackInfo info) {
   offsets.add(out.length);
   return (out.toString(), offsets);
 }
+
+/// The historical Peters fifth edition has its own book/chapter/paragraph
+/// coordinates. Do not map these to Greek columns or reinterpret as Bekker.
+ImportResult importPetersEthics(String source, PackInfo info) =>
+    importTei(source, info, starts: const {'peters'}, headingsAbove: true);

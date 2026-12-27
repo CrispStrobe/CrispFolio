@@ -65,6 +65,7 @@ class _GoToState extends State<_GoTo> {
     final outline = widget.pack.outline;
     final open = _open;
     final sections = open?.sections ?? outline;
+    final aristotle = aristotleChapters(widget.pack);
     return AlertDialog(
       title: open == null
           ? Text(info.shownTitle)
@@ -116,6 +117,21 @@ class _GoToState extends State<_GoTo> {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
+                      if (aristotle.isNotEmpty && open == null) ...[
+                        SizedBox(
+                          width: double.infinity,
+                          child: Text(tr('Chapters — jump to the containing column')),
+                        ),
+                        for (final c in aristotle)
+                          ActionChip(
+                            label: Text(tr('Chapter {0} · {1}', [c.chapter, c.line])),
+                            onPressed: c.passage == null
+                                ? null
+                                : () =>
+                                      Navigator.pop(context, (start: c.passage!, end: c.passage!)),
+                          ),
+                        const SizedBox(width: double.infinity, height: 8),
+                      ],
                       for (final s in sections)
                         ActionChip(
                           label: Text(open == null ? shownRef(s.name, info.references) : s.name),

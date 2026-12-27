@@ -724,7 +724,9 @@ Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async {
   if (!info.licence.openCorpus) throw const FormatException('Aristotle edition rights unresolved');
-  return importAristotle(await fetch(_catalog(work.place)), info);
+  final source = await fetch(_catalog(work.place));
+  info.revision = _catalogCommit;
+  return importAristotle(source, info);
 }
 
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
@@ -1580,7 +1582,11 @@ final List<Collection> collections = [
       'Matched source chunk references, not verified paragraph-level or word-level alignment.',
       'Source page markers and linked apparatus notes are kept; consult the original Markdown for complete editorial material.',
     ],
-    build: (info, work, fetch) async => importTei(await _verifiedWitness(work, fetch), info),
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info);
+    },
   ),
   Collection(
     id: 'public-domain',
