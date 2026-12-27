@@ -242,7 +242,9 @@ in annotation conventions remain. The fixed sample overrepresents opening
 verses and cannot establish general accuracy or rank the models. Keep the
 edition’s morphology available even when a prediction looks plausible.
 
-With the desktop helper and both pinned Arabic models installed, run
+The continued Arabic model was added after this measurement. The script
+checks all registered Arabic variants. With the helper and all three models
+installed, run
 
 ```sh
 nice -n 19 dart packages/folio_tools/tool/check_arabic_tags.dart /path/to/morph.txt

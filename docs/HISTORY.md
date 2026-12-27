@@ -5,8 +5,8 @@ Completed plan items and lanes, newest first.
 ## 2026-12-27
 
 - The desktop reader and pasted-text inspector remember a separate
-  [CrispNLP model](crispnlp.md) per language. The eleven choices across five
-  languages include four distilled taggers. Downloads require a separate
+  [CrispNLP model](crispnlp.md) per language. The twelve choices across five
+  languages include four distilled taggers and the continued Arabic model. Downloads require a separate
   action. Edition tags are shown only for complete matching word spans.
 - [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
   covered 26 verses and 184 written words with two models. Optional analysis

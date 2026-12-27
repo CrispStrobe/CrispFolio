@@ -561,7 +561,7 @@ edition’s own tags beside predictions for exactly aligned words.
 The command line can also use its own local model folder under `FOLIO_HOME`.
 
 ```sh
-folio get nlp-ar-v3-distilled nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled
+folio get nlp-ar-v3-continued nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled
 echo 'وكتب علي' | folio nlp ar
 echo 'قُلْ هُوَ اللَّهُ أَحَدٌ' | folio nlp ar --without-vowels
 echo 'Ἐν ἀρχῇ ἦν ὁ λόγος.' | folio nlp grc
@@ -573,8 +573,8 @@ echo 'Arma virumque cano.' | folio nlp la
 Give one passage of at most 64 KiB on standard input. The output is UTF-8 JSON.
 Offsets are half-open byte ranges in the exact input, including intervening whitespace.
 Head indices start at zero in JSON. A root points to itself. For the reader, displayed
-indices start at one. Only the local `crisp-ar` process receives the passage. The distilled
-models and expanded Greek are selected by default. Use `CRISPNLP_REFINED=0` for the original models.
+indices start at one. Only the local `crisp-ar` process receives the passage. The default models are continued Arabic, expanded Greek
+and distilled Hebrew, Persian and Latin. Use `CRISPNLP_REFINED=0` for the original models.
 The models have different training coverage. Verify predictions on historical texts
 against the edition or a lexicon, particularly Hebrew outside parliamentary language.
 

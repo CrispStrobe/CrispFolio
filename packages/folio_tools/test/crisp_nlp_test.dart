@@ -11,7 +11,7 @@ import 'package:test/test.dart';
 void main() {
   test('variants follow language aliases independently of the default', () {
     expect(crispNlpOptions('hbo').map((m) => m.variant), [null, 'components', 'distilled']);
-    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled']);
+    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled', 'continued']);
     expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
     expect(crispNlpOptions('el'), isEmpty);
   });
@@ -101,12 +101,19 @@ void main() {
       final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
         '0' => null,
         '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
-        _ => const {
+        '2' => const {
           'grc': 'expanded',
           'he': 'distilled',
           'fa': 'distilled',
           'la': 'distilled',
           'ar': 'distilled',
+        }[m.language],
+        _ => const {
+          'grc': 'expanded',
+          'he': 'distilled',
+          'fa': 'distilled',
+          'la': 'distilled',
+          'ar': 'continued',
         }[m.language],
       };
       expect(m.address, endsWith('/${m.language}_v3_${suffix ?? "md"}-q8_0.gguf'));

@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 weitertrainiert (Arabisch)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",
   "CrispNLP v3 distilled (Hebrew)": "CrispNLP v3 destilliert (Hebräisch)",
   "CrispNLP v3 distilled (Latin)": "CrispNLP v3 destilliert (Latein)",
