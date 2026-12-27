@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
+  protects the nine earlier ties. Compared 38,305 verses and 133,797
+  prose windows in both modes. Frequency ranking remains opt-in.
+
 - **Ancient and medieval works in English from Wikisource.** 67 older translations, 1.8 million words: MacKenna's Plotinus (*Enneads* I–V), Taylor's Proclus and Iamblichus,
   Julian's speeches and letters, Dryden's and Conington's Virgil, Horace's *Satires* and *Epistles*, Juvenal, Seneca's ten tragedies, Yonge's Cicero, Myers's Pindar,
   Arrian's *Anabasis*, Dionysius the Areopagite, Geoffrey of Monmouth, the *Gesta Romanorum*. 57 of them stand beside the original

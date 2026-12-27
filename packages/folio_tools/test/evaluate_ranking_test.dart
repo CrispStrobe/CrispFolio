@@ -11,11 +11,11 @@ void main() {
     expect(() => frequencies(['{"scheme":"DSXDD"}']), throwsFormatException);
   });
 
-  // Hypotactic, Posthomerica 1.36 and Punica 1.73. See docs/HEXAMETER.md.
+  // Hypotactic, Posthomerica 1.36 and Eclogues row 665. See docs/HEXAMETER.md.
   test('frequency can resolve an exact tie in either direction', () {
     for (final mixed in [false, true]) {
       const greek = 'ἀλλ ἄρα πασάων μέγ ὑπείρεχε Πενθεσίλεια';
-      const latin = 'a Belo numerabat avos namque orba marito';
+      const latin = 'Me puto vicinus Stimichon me proximus Aegon';
       expect(scheme(scanGreekHexameter(greek, mixedText: mixed)), 'SDDDD');
       expect(
         scheme(scanGreekHexameter(greek, mixedText: mixed, schemePrior: {'DSDDD': 1})),
@@ -23,13 +23,42 @@ void main() {
       );
       expect(scheme(scanLatinHexameter(latin, mixedText: mixed)), 'SDDSD');
       expect(
-        scheme(scanLatinHexameter(latin, mixedText: mixed, schemePrior: {'DDSSD': 1})),
-        'DDSSD',
+        scheme(scanLatinHexameter(latin, mixedText: mixed, schemePrior: {'DSDSD': 1})),
+        'DSDSD',
       );
       expect(
-        scheme(scanLatinHexameter(latin, mixedText: mixed, schemePrior: {'DDSSD': 1, 'SDDSD': 1})),
+        scheme(scanLatinHexameter(latin, mixedText: mixed, schemePrior: {'DSDSD': 1, 'SDDSD': 1})),
         'SDDSD',
       );
+    }
+  });
+
+  test('independent quantity evidence outranks frequent schemes', () {
+    // Hypotactic, Punica 1 and Calpurnius. See docs/HEXAMETER.md.
+    for (final (text, gold, rival) in [
+      ('a Belo numerabat avos namque orba marito', 'SDDSD', 'DDSSD'),
+      ('tertia qui tulerit sublimis opima Tonanti', 'DDSDD', 'DDDSD'),
+      ('frangere equum et famam letalis amare lacerti', 'DSSDD', 'DSDSD'),
+      ('Non minus arte mea mutabilis induit arbos', 'DDSDD', 'DDDSD'),
+      ('tu quoque mutata seu Iuppiter ipse figura', 'DSSDD', 'DDSSD'),
+      ('et sucos adhibere novos ne torrida nimbis', 'SDDSD', 'DDSSD'),
+      ('scit frenos et ferre iugum sequiturque vocantem', 'SSDDD', 'DSSDD'),
+      ('adspicis ut fruticat late caput utque sub ipsis', 'DDSDD', 'DDDSD'),
+      ('spectavi vitulos et equorum nomine dictum', 'SDDSD', 'DSDSD'),
+    ]) {
+      for (final mixed in [false, true]) {
+        final reading = scanLatinHexameter(text, mixedText: mixed, schemePrior: {rival: 10000});
+        expect(scheme(reading), gold, reason: text);
+      }
+    }
+  });
+
+  test('late permits both an adverb and a verb', () {
+    for (final (text, gold) in [
+      ('rege late positamque procul fortuna mariti', 'DDDSD'),
+      ('post clipeumque late et mecum contende sub illo', 'DDSSD'),
+    ]) {
+      expect(scheme(scanLatinHexameter(text, mixedText: true)), gold);
     }
   });
 
