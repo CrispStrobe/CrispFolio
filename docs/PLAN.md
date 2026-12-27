@@ -141,10 +141,14 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
   what is there already differently [does not help](DESIGN.md). Further texts
   gain less each time, so a fourth version needs another architecture, or whole sentences as context.
+- **The commentaries on the Shulchan Arukh beside it.** Its Lemberg edition, `sefaria-classics.orach-chayim` and the three others,
+  has about 150,000 marks, `data-commentator` with a number, where a comment of *Mishnah Berurah*, *Magen Avraham*, Shakh, Taz, *Be'er
+  HaGolah* and twenty others belongs. The import drops them now. They could show, for a passage, the comments in `hebrew-law`,
+  which count by chapter and comment.
 - **More Hebrew from Sefaria**: later commentaries on the
   Babylonian Talmud (*Penei Yehoshua*, Akiva Eiger, Chatam Sofer); Rashba,
   once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
-  those: they quote them after ד״ה. Those on the Shulchan Arukh could stand beside it, by the marks `data-commentator` in its files. `sefaria-vocalized` has eight single books of commentaries that are now in
+  those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
 - **Medieval Hebrew poets**: Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and Moses ibn Ezra from editions of their own time or before
   1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
