@@ -26,6 +26,10 @@ packages/folio_core/lib/src/numbering.g.dart is generated from the versification
 tables of sillsdev/machine.py, Copyright (c) SIL Global, under the MIT licence
 in packages/folio_core/lib/LICENSE-SIL.txt.
 
+packages/folio_core/lib/src/genealogy.dart follows the rules of open-cbgm by Joey McCollum (MIT,
+https://github.com/jjmccollum/open-cbgm) for the Coherence-Based Genealogical Method of Gerd Mink. The code
+is our own; its test uses the small example of that project and the numbers its tests expect.
+
 The tokenizer and the model converter in packages/folio_translate follow
 CrispASR, and its matrix kernel onnx_runtime_dart, by the owner of this project,
 who has licensed these parts under the licence of this repository.

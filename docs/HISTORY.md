@@ -197,6 +197,9 @@ Completed plan items and lanes, newest first.
   stays as it is, and a new download of the text keeps what the reader added ([how](DESIGN.md#states-of-a-text)).
 - **The TEI export has the whole apparatus**: witnesses with their hands, stages, readings, gaps, remarks, and which reading arose from which. Read in again, every witness
   has the same text in every passage. Before, the export had left out all variant readings.
+- **How the witnesses are related.** *Manuscripts, hands and stages…* → *How they are related…* shows a family tree of the witnesses of an edition, the nearest kin of each, and
+  the changes that were made more than once. `folio family` does the same. It follows the method of the great edition of the New Testament, which allows for scribes
+  who mixed their copies. In 3 John, 1739 stands with 1881, 2298 and 323, and the Byzantine manuscripts stand together ([how](DESIGN.md#states-of-a-text)).
 
 ## 2026-12-26
 

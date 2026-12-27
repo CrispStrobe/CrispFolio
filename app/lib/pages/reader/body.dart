@@ -467,7 +467,14 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
-    if (id != null && mounted) await _toggleBibleColumn(id);
+    if (id == null || !mounted) return;
+    if (id != _StateChoice.family) return _toggleBibleColumn(id);
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => FamilyPage(pack: _pack, onJump: _jump),
+      ),
+    );
   }
 
   /// Two editions of one work can be divided in different ways.

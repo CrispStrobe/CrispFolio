@@ -1315,6 +1315,53 @@ void main() {
     );
   });
 
+  test('the witnesses of a text are put in a family', () async {
+    String app(String first, String second, {bool arrow = true}) =>
+        '<app><rdg n="a" wit="$first">unus</rdg><rdg n="b" wit="$second">duo</rdg>'
+        '${arrow ? '<note><graph><arc from="a" to="b"/></graph></note>' : ''}</app>';
+    Pack text(String id, {required bool arrow}) => Pack.open(
+      importTei(
+        '<TEI><teiHeader><listWit>${[for (final w in 'ABCDEF'.split('')) '<witness n="$w"/>'].join()}</listWit>'
+        '</teiHeader><text><body><p n="1">${[for (var i = 0; i < 6; i++) app('A B C', 'D E', arrow: arrow), app('A C D E', 'B', arrow: arrow)].join(' ')}</p><p n="2">${app('A B D', 'C E', arrow: arrow)}</p></body></text></TEI>',
+        info(id, 'la', 'numbers'),
+      ).pack.build(),
+    );
+    final library = MemoryLibrary([text('stated', arrow: true), text('open', arrow: false)]);
+    final command = commands.singleWhere((c) => c.name == 'family');
+    Future<Json> run(String id, [Json a = const {}]) => command(library, {'text': id, ...a});
+
+    final all = await run('stated');
+    expect(all, allOf(containsPair('order', 'edition'), containsPair('places', 8)));
+    expect(all['left_out'], ['F']);
+    expect(
+      [
+        for (final b in (all['tree'] as List).cast<Json>())
+          '${b['depth']}${b['witness']}${b['from']}',
+      ],
+      ['0A[]', '1B[A]', '1C[A]', '1D[A]', '2E[D]'],
+    );
+    expect(command.show(all), contains('\n    E  1 changes'));
+    // The numbers tell of the other one: A has the older reading at seven places.
+    final e = await run('stated', {'witness': 'E'});
+    expect(e, allOf(containsPair('changes', 1), containsPair('from', ['D'])));
+    expect(
+      (e['kin'] as List).cast<Json>().singleWhere((k) => k['witness'] == 'A'),
+      allOf(containsPair('older', 7), containsPair('younger', 0), containsPair('agreement', 12.5)),
+    );
+    final place = await run('stated', {'ref': '2'});
+    expect((place['readings'] as List).last, containsPair('first', ['C', 'E']));
+    expect(await run('stated', {'within': '2'}), containsPair('places', 1));
+    await expectLater(run('stated', {'witness': 'F'}), throwsA(isA<UserError>()));
+
+    final open = await run('open');
+    expect(open, allOf(containsPair('order', 'unknown'), isNot(contains('tree'))));
+    expect((open['nearest'] as List).cast<Json>().last, containsPair('to', 'D'));
+    await expectLater(run('open', {'ref': '2'}), throwsA(isA<UserError>()));
+    final supposed = await run('open', {'original': 'yes'});
+    expect(supposed, containsPair('order', 'supposed'));
+    expect(supposed['tree'], all['tree']);
+  });
+
   test('transcripts and readings make an apparatus, which goes to TEI', () async {
     Uint8List text(String id, String words) => importTei(
       '<TEI><text><body><p n="1">$words</p></body></text></TEI>',

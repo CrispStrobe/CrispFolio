@@ -174,7 +174,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 The model, the import and the reading of each state are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
 
-1. Family trees of witnesses, with open-cbgm (MIT) as model.
+1. Let readers say which reading arose from which, in the app and with `folio reading`, so that the family of the witnesses follows from their own judgement.
 2. Read the readings of a whole table (collations in spreadsheets, CollateX) into a text.
 
 The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not

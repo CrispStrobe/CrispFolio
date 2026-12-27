@@ -121,6 +121,28 @@ The live apparatus from Münster was tested against Münster's own transcripts, 
 Acts and Jude. 48 are equal as far as the apparatus tells, apart from spelling. One more has οὐκ for οὐχ. In Acts 2:38 the
 apparatus and the transcripts of 33 and P74 contradict each other, and in Mark 2:5 the apparatus does not mention a slip of the pen in 02.
 
+**How the witnesses are related** (`genealogy.dart`). Scribes used several copies, so a tree with lost ancestors rarely fits. The Coherence-Based
+Genealogical Method of Münster asks for each text which other ones explain it:
+
+- At each place the edition says which reading arose from which (`graph` and `arc` in TEI). Slips and spelling count as agreement. Where an editor left the order
+  open, it stays open.
+- `kinOf`: two witnesses agree at so many places, and at others one of them has the older reading. Who has more older ones has the older *text*. That
+  says nothing about the age of the manuscript.
+- `descentOf`: the fewest changes from older texts by which every reading of a witness is explained. The search is exact, but stops after 400,000 steps
+  and then says so. The tree puts each witness below the one of them with which it agrees most, and names the others.
+- `originsAt`: who has a reading though the nearest ancestors have another one. Three such witnesses mean that the change was made three times, or that
+  copies were mixed, or that the order of the readings is wrong.
+
+Witnesses with words at less than a third of the places are left out and named, since a small fragment agrees with everybody. A witness that is named for two readings of a
+place does not count there. Most editions do not say in which order the readings arose. Then we only count agreements, unless the reader decides that the text of the edition
+is the oldest. We never decide that ourselves: for a printed manuscript it would be wrong.
+
+`folio family <text>` shows the tree, `--witness=` one of them, `--ref=` a passage, and `--within=` counts one book only. In the app it is behind
+*Manuscripts, hands and stages…*. The numbers were tested in three ways: with the example of open-cbgm and what its tests expect; with a second program, written from the
+rules in another language, on 3 John (137 witnesses, 95 places, all pairs, ancestors and smallest explanations equal, but for 1505, which that
+edition names for two readings of one place); and with random families, in which all possible explanations were tried. We have not compared our numbers with those that open-cbgm
+itself gives for 3 John.
+
 ## Search
 
 The rarest part of a query is read first, and the others are tested only where
