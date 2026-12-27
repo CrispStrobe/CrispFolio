@@ -649,6 +649,14 @@ const frenchMessages = {
   'Unsupported OCP structure: {0}': 'Structure OCP non prise en charge : {0}',
   'Empty OCP witness': 'Témoin OCP vide',
   'Unit not attested by selected witness': 'Unité absente du témoin sélectionné',
+  "Church source digest mismatch: {0}":
+      "Somme de contrôle incorrecte pour la source ecclésiastique : {0}",
+  "Invalid church reference: {0}": "Référence ecclésiastique incorrecte : {0}",
+  "Invalid Moreau edition": "Édition Moreau incorrecte",
+  "Unverified Schaff edition": "Édition Schaff non vérifiée",
+  "Unsupported church edition: {0}": "Édition ecclésiastique non prise en charge : {0}",
+  "Empty church edition: {0}": "Édition ecclésiastique vide : {0}",
+  "Invalid LiLa terminal": "Jeton LiLa incorrect",
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.
