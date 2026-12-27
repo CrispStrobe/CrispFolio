@@ -30,6 +30,7 @@ import 'scta.dart';
 import 'paged_tei.dart';
 import 'sefaria.dart';
 import 'tei.dart';
+import 'translators.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
@@ -150,6 +151,13 @@ class Collection {
     title: work.title,
     author: work.author,
     edition: work.edition,
+    translator: translatorOf(
+      id: work.id,
+      language: work.language,
+      title: work.title,
+      edition: work.edition,
+      credit: work.credit,
+    ),
     language: work.language,
     licence: Licence.parse(work.licence ?? licence),
     attribution: work.credit ?? credit,
@@ -403,7 +411,7 @@ List<String> _editionIds(MapEntry<String, List<String>> entry) => [
   for (final latin in entry.value) 'alcorpus-$latin.la',
 ];
 
-/// Find works by author, title, edition or ID, ignoring case and accents.
+/// Find works by author, title, translator, edition or ID, ignoring case and accents.
 /// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
 /// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
@@ -421,6 +429,14 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   return works.where((w) {
     final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
     if (words.every(all.contains)) return true;
+    final translator = translatorOf(
+      id: w.id,
+      language: w.language,
+      title: w.title,
+      edition: w.edition,
+      credit: w.credit,
+    );
+    if (translator != null && words.every('$all${plain(translator)}'.contains)) return true;
     if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
     final credits = plain(w.credit!);
     return words.every((word) => all.contains(word) || credits.contains(word));

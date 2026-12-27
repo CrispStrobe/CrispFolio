@@ -111,6 +111,15 @@ extension ShownWork on CorpusWork {
   }
 }
 
+/// `Bernadotte Perrin`, `Gerard of Cremona (attributed)`, `Translator unknown`.
+String shownTranslator(String? translator) => translator == null
+    ? tr('No translator named')
+    : translator == unknownTranslator
+    ? tr('Translator unknown')
+    : translator
+          .replaceAll(attributedTranslator, ' (${tr('attributed')})')
+          .replaceAll(' and others', ' ${tr('and others')}');
+
 /// `Bible` and `Qur'an` have names of their own in each language; the names of
 /// authors stay. Texts of unknown authors have an empty one.
 String shownAuthor(String author) => switch (author) {
@@ -123,6 +132,9 @@ String shownAuthor(String author) => switch (author) {
 };
 
 extension ShownText on CorpusText {
+  /// Whether a volume of Migne has the numbers of its columns. The whole Greek volumes of clement315 have none.
+  bool get hasColumns => work?.place.startsWith('gh:') != true;
+
   /// The facsimile, for a text that [isScan].
   MedievalReading? get facsimile => _scans[id];
 

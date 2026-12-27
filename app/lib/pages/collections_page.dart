@@ -180,7 +180,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
       for (final w in plain(q).split(' '))
         if (w.isNotEmpty) ' $w',
     ];
-    final hay = plain('${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id}');
+    final hay = plain(
+      '${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.translator ?? ''} ${info.id}',
+    );
     return words.every(hay.contains);
   }
 
@@ -499,6 +501,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (itself
             ? names(w.shownTitle)
             : names('$known ${w.title} ${w.shownTitle}') ||
+                  w.translators.any(names) ||
                   w.variants.any(
                     (t) =>
                         ids.contains(t.id) ||

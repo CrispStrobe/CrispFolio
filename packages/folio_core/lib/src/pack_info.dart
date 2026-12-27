@@ -1,5 +1,11 @@
 part of 'pack.dart';
 
+/// The translator of texts that are old translations by people whose names nobody knows, as the Peshitta.
+const unknownTranslator = 'Anonymous';
+
+/// After the name of a translator that is only probable or a tradition.
+const attributedTranslator = ' (attributed)';
+
 /// What a pack is, where it came from and on what terms.
 class PackInfo {
   PackInfo({
@@ -11,6 +17,7 @@ class PackInfo {
     required this.source,
     this.author,
     this.edition,
+    this.translator,
     this.references = 'plain',
     this.numbering,
     this.revision,
@@ -24,6 +31,10 @@ class PackInfo {
 
   /// The edition the text represents, as a reader would cite it.
   final String? edition;
+
+  /// Who translated the text, if it is a translation and its source says so. Several names have commas
+  /// between them, and [attributedTranslator] follows one that is not certain.
+  final String? translator;
 
   /// BCP 47 or ISO 639 code of the main language.
   final String language;
@@ -72,6 +83,7 @@ class PackInfo {
     'title': title,
     'author': ?author,
     'edition': ?edition,
+    'translator': ?translator,
     'language': language,
     'licence': licence.id,
     'attribution': attribution,
@@ -118,6 +130,7 @@ class PackInfo {
       title: title,
       author: j['author'] as String?,
       edition: j['edition'] as String?,
+      translator: j['translator'] as String?,
       language: language,
       licence: Licence.parse(licence),
       attribution: attribution,

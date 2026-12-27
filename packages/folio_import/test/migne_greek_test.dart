@@ -56,6 +56,15 @@ $about### [beginning]  (PDF p. 104)
     expect(p.resolve('811'), isEmpty);
   });
 
+  test('volume 87, part 2, has the numbers of Migne, not those of the files', () {
+    final source = '$about### [beginning]  (PDF p. 104)\n\n[col. 22] Γρηγορίου. [col. 25] Νύσσης.';
+    final info = PackInfo.fromJson({...read('').info.toJson(), 'id': 'pg87-2.in-canticum'});
+    expect(passages(Pack.open(importMigneGreek(source, info).pack.build())).keys, [
+      '1545.1',
+      '1548.1',
+    ]);
+  });
+
   test('lines and columns can break words', () {
     final p = read('''
 # Quis dives salvetur
