@@ -9,7 +9,7 @@ export 'src/gguf.dart' show GgufFile;
 export 'src/hebrew.dart';
 export 'src/htr.dart';
 export 'src/meaning.dart';
-export 'src/marian.dart' show MarianModel, Rendering;
+export 'src/marian.dart' show MarianModel, Rendering, ScoredLinks;
 export 'src/marker.dart';
 export 'src/name_tagger.dart';
 export 'src/translator.dart';

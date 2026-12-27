@@ -214,7 +214,7 @@ bool isVocalizedHadith(String id) {
           base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
           base.startsWith('arabic-vocalized.ibn-qulawayh.kamil-al-ziyarat.thaqalayn.') ||
           RegExp(
-            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4])?\.thaqalayn\.',
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4]|-vol-5-book-[23]|-vol-7-book-[12567])?\.thaqalayn\.',
           ).hasMatch(base) ||
           RegExp(
             r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
@@ -2002,10 +2002,10 @@ final List<Collection> collections = [
     id: 'hq-arabic',
     title: 'Edited Arabic e-texts',
     about:
-        'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates',
+        'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies',
     licence: 'CC-BY-4.0',
     credit:
-        'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
+        'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
     build: _hqEdition,

@@ -1,5 +1,18 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Model evidence only. These scores do not measure correctness.':
+      'Scores du modèle. Ils ne mesurent pas la justesse du résultat.',
+  'Doubtful alignment': 'Alignement incertain',
+  'Weakest alignment score {0}': 'Score d’alignement minimal {0}',
+  'Decoder score (geometric mean) {0}': 'Score du décodeur (moyenne géométrique) {0}',
+  'Show word scores inline': 'Afficher les scores dans le texte',
+  'Color words by model confidence': 'Colorer les mots selon la confiance du modèle',
+  'Share of Arabic words with at least one diacritic. This does not measure accuracy.': 'Proportion de mots arabes portant au moins un diacritique. Cette mesure ne vérifie pas leur exactitude.',
+  'Apply range': 'Appliquer la plage',
+  'Maximum': 'Maximum',
+  'Minimum': 'Minimum',
+  'Not measured': 'Non mesuré',
+  'Marked Arabic words': 'Mots arabes avec diacritiques',
   "Open local file": "Ouvrir un fichier local",
   "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",
