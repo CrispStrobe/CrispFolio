@@ -396,10 +396,16 @@ class _DeskTranslator implements Translator {
         final [text, ...links] = jsonDecode((news as JSString).toDart) as List;
         return (
           text: text as String,
-          links: [
-            for (final [source, weight] in links.cast<List<dynamic>>())
-              (source: source as int, weight: (weight as num).toDouble()),
-          ],
+          links: ScoredLinks(
+            [
+              for (final row in links.cast<List<dynamic>>())
+                (source: row[0] as int, weight: (row[1] as num).toDouble()),
+            ],
+            [
+              for (final row in links.cast<List<dynamic>>())
+                (row.elementAtOrNull(2) as num?)?.toDouble(),
+            ],
+          ),
         );
       });
 }

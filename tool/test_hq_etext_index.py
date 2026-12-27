@@ -10,14 +10,15 @@ class HQReaderIndexTests(unittest.TestCase):
         ar=json.loads((index.ROOT/"tool/hq_etext_works.json").read_text())
         he=json.loads((index.ROOT/"tool/hq_hebrew_works.json").read_text())
         extra=json.loads((index.ROOT/"tool/hq_arabic_prose_supplement.json").read_text())
+        plain=json.loads((index.ROOT/"tool/arabic_plain_index.json").read_text())
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"],127),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+plain,128),
             ("hq-hebrew",he["works"],14),
         ):
             rows=list(index.rows(name))
             self.assertEqual(len(rows),expected)
             self.assertEqual(len({r[0] for r in rows}),expected)
-            self.assertEqual({r[6] for r in rows},{x["path"]+"|"+x["sha256"] for x in sources})
+            self.assertEqual({r[6] for r in rows},{x["path"]+"|"+x["sha256"]+("|"+x["revision"] if x in plain else "") for x in sources})
             self.assertTrue(all(r[7] in ("CC-BY-4.0","LicenseRef-Public-Domain") and r[8] for r in rows))
             self.assertEqual(sum(r[1]=="arc" for r in rows),2 if name=="hq-hebrew" else 0)
 
