@@ -176,7 +176,7 @@ class Collection {
             'quran-studies',
           }.contains(id)
           ? [...notes, ?work.description]
-          : notes,
+          : [...notes, if (_isMended(work)) _mendedNote],
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -690,14 +690,29 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
+/// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
+/// sentences restored after the scan of the volume. The README there says how.
+const _mendedPages =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/55598cb27fb8398c40c382b5eec000b081c72840/mended';
+
+/// What a reader of such a page should know.
+const _mendedNote =
+    'The text on Wikisource was damaged by an automatic translation. Its words and lost sentences '
+    'were restored with the help of a scan of the edition, read by a program; some errors remain.';
+
+bool _isMended(Work work) =>
+    work.id.startsWith('migne-') && work.place.contains(RegExp(r'[;|]m\d'));
+
 /// The place is the division of the work, a semicolon, and the versions of its
-/// pages as in [_pages].
+/// pages as in [_pages], with `m` before those that are [_mendedPages].
 Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
   final [division, versions] = work.place.split(';');
   final pages = [for (final v in versions.split('|')) v.split('=')];
   final texts = await fetch.all([
     for (final p in pages)
-      Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
+      p.first.startsWith('m')
+          ? Uri.parse('$_mendedPages/${p.first.substring(1)}.txt')
+          : Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
   ]);
   return importMigne(
     [for (final (i, p) in pages.indexed) (part: p.elementAtOrNull(1), text: texts[i])],
@@ -1033,16 +1048,17 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de62333529ad1aefb847c5b967c85deacb600c40/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
+        'Jonas of Orléans on lay life, kings and images, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
         'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
@@ -1062,7 +1078,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de62333529ad1aefb847c5b967c85deacb600c40/packs',
     build: _migneLatin,
   ),
   Collection(

@@ -264,9 +264,9 @@ migne-carolingian.alcuinus-confessio-fidei	la	204	Pseudo-Alcuinus	Confessio fide
 migne-carolingian.ardo-vita-benedicti-anianensis	la	82	Ardo	Vita S. Benedicti Anianensis	Migne, Patrologia Latina 103	#;228208
 migne-carolingian.claudius-in-galatas	la	203	Claudius Taurinensis	Enarratio in Epistolam ad Galatas	Migne, Patrologia Latina 104	CAPUT,¶,+CAPUT IV:Dico autem quanto tempore haeres parvulus est nihil,+CAPUT V:State et nolite iterum jugo servitutis contineri Quando;178189
 migne-carolingian.claudius-in-libros-regum	la	487	Claudius Taurinensis	Quaestiones XXX super libros Regum	Migne, Patrologia Latina 104	LIBER,¶,+LIBER I:Compellit et constringit me frater;188504
-migne-carolingian.candidus-de-passione	la	132	Candidus Fuldensis	Opusculum de passione Domini	Migne, Patrologia Latina 106	=,¶;252246
+migne-carolingian.candidus-de-passione	la	132	Candidus Fuldensis	Opusculum de passione Domini	Migne, Patrologia Latina 106	=,¶;m252246
 migne-carolingian.eigil-vita-sturmii	la	49	Eigil Fuldensis	Vita S. Sturmii	Migne, Patrologia Latina 105	#;196403
-migne-carolingian.dhuoda-liber-manualis	la	23	Dhuoda	Liber manualis	Migne, Patrologia Latina 106	=,%,¶;267490
+migne-carolingian.dhuoda-liber-manualis	la	23	Dhuoda	Liber manualis	Migne, Patrologia Latina 106	=,%,¶;m267490
 migne-carolingian.rudolfus-vita-rabani	la	68	Rudolfus Fuldensis	Vita Rabani Mauri	Migne, Patrologia Latina 107	#,!skip OBSERVATIONES PRAEVIAE>PRAEFATIO AUCTORIS;256412
 migne-carolingian.rabanus-carmina	la	100	Rabanus Maurus	Carmina de diversis	Migne, Patrologia Latina 112	=,/;256977
 migne-carolingian.eulogius-memoriale-sanctorum	la	226	Eulogius Cordubensis	Memorialis sanctorum	Migne, Patrologia Latina 115	LIBER,CAPUT,#,¶;205534
@@ -411,4 +411,16 @@ migne-carolingian.martyrologium-autissiodorense	la	128	Auctor incertus	Martyrolo
 migne-carolingian.abbo-vita-eadmundi	la	36	Abbo Floriacensis	Vita S. Eadmundi	Migne, Patrologia Latina 139	%,¶;230863
 migne-carolingian.adelboldus-vita-henrici	la	55	Adelboldus Traiectensis	Vita Henrici II imperatoris	Migne, Patrologia Latina 140	#;229295
 migne-carolingian.atto-polypticum-textus-alter	la	37	Atto Vercellensis	Polypticum: textus alter	Migne, Patrologia Latina 134	¶,!skip Textus alter>INCIPIT EPISTOLA;228756
+migne-carolingian.agobardus-de-correctione-antiphonarii	la	26	Agobardus Lugdunensis	Liber de correctione antiphonarii	Migne, Patrologia Latina 104	%,¶;m178155
+migne-carolingian.jonas-aurelianensis-de-institutione-regia	la	69	Jonas Aurelianensis	De institutione regia	Migne, Patrologia Latina 106	CAPUT,¶;m205819
+migne-carolingian.jonas-aurelianensis-de-institutione-laicali	la	437	Jonas Aurelianensis	De institutione laicali	Migne, Patrologia Latina 106	LIBER,CAPUT,¶;m211293
+migne-carolingian.jonas-aurelianensis-de-cultu-imaginum	la	235	Jonas Aurelianensis	De cultu imaginum	Migne, Patrologia Latina 106	LIBER,¶;m215229
+migne-carolingian.jonas-aurelianensis-translatio-hucberti	la	10	Jonas Aurelianensis	Historia translationis S. Hucberti	Migne, Patrologia Latina 106	#,¶;m257673
+migne-carolingian.hilduinus-passio-dionysii	la	74	Hilduinus Sandionysianus	Passio S. Dionysii	Migne, Patrologia Latina 106	CAPUT,¶;m258346
+migne-carolingian.rabanus-de-ecclesiastica-disciplina	la	206	Rabanus Maurus	De ecclesiastica disciplina	Migne, Patrologia Latina 112	LIBER,¶;m210122
+migne-carolingian.rabanus-de-videndo-deum	la	209	Rabanus Maurus	De videndo Deum, de puritate cordis et modo poenitentiae	Migne, Patrologia Latina 112	LIBER,CAP\.,¶;m210126
+migne-carolingian.rabanus-de-vitiis-et-virtutibus	la	179	Rabanus Maurus	De vitiis et virtutibus	Migne, Patrologia Latina 112	LIBER,CAP\.,¶;m210127
+migne-carolingian.rabanus-liber-poenitentium	la	75	Rabanus Maurus	Liber poenitentium	Migne, Patrologia Latina 112	CAP\.,¶;m210128
+migne-carolingian.rabanus-vita-mariae-magdalenae	la	147	Rabanus Maurus	De vita B. Mariae Magdalenae et Marthae (auctor dubius)	Migne, Patrologia Latina 112	CAP\.,¶;m239532
+migne-carolingian.rabanus-epistolae	la	189	Rabanus Maurus	Epistolae	Migne, Patrologia Latina 112	EPISTOLA,¶;m256318
 ''';

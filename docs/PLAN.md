@@ -162,10 +162,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Find reliable transcriptions or check the scans for [works affected by automatic
-  translation](SOURCES.md#carolingian-writers-latin-wikisource), including Bede's
-  homilies, Jonas of Orléans, six works by Rabanus, Theodulf's poems and
-  Eriugena on the *Celestial Hierarchy*.
+- Check the scans for Theodulf's poems (volume 105) and Eriugena on the
+  *Celestial Hierarchy* (122). Follow the [correction procedure](SOURCES.md#mended-pages)
+  and review verse breaks and Greek words by hand.
 - Retrieve and verify the missing commentary subpages of Bede's
   *De libro Psalmorum* (volume 93).
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,

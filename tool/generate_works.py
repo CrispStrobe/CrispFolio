@@ -1010,9 +1010,11 @@ def vetera_novis_sa():
 
 
 def migne(file, prefix):
-    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart.
+    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart. `mended` pages
+    # come from our dataset, see `_mendedPages` in lib/src/collections.dart.
     for w in json.loads(read(f'{HERE}/tool/{file}.json')):
-        pages = '|'.join(f"{p['revision']}={p['part']}" if 'part' in p else str(p['revision']) for p in w['pages'])
+        pages = '|'.join(('m' if p.get('mended') else '') + str(p['revision'])
+                         + (f"={p['part']}" if 'part' in p else '') for p in w['pages'])
         yield row(prefix + w['id'], 'la', w['kilobytes'] * 1000, w.get('author', 'Augustinus Hipponensis'),
                   w['title'], 'Migne, Patrologia Latina ' + '–'.join(w['volumes']), w['division'] + ';' + pages)
 

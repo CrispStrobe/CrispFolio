@@ -522,6 +522,16 @@ void main() {
     expect(all['2.1'], contains('Tria.'));
   });
 
+  test('a page with other signs for columns and chapters, and lost characters', () {
+    const text =
+        '== LIBER PRIMUS ==\n\n=== INTRODUCTIO ===\n[159A] Unum\nquae\uFFFD est.\n\n=== [01] ===\n'
+        '[159B] Duo (anno 159).\n\n== LIBER SECUNDUS ==\n\n=== [02] ===\n[160A] Tria.';
+    final all = read([page(text)], 'LIBER,=#,¶');
+    expect(all.keys, ['1.0.1', '1.1.1', '2.2.1']);
+    expect(all['1.0.1'], '[LIBER PRIMUS] INTRODUCTIO Unum quae est.');
+    expect(all['1.1.1'], '[1] Duo (anno 159).');
+  });
+
   test('pages that go back to what others have too are read up to there', () {
     String homily(String n, String w) => 'HOMILIA $n. DOMINICA.\n\n$w ${words * 12}\n\n';
     final one = homily('PRIMA', 'Unum'), two = homily('II', 'Duo'), three = homily('III', 'Tria');
