@@ -59,7 +59,7 @@ void main() {
     for (final (name, count) in [
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 29),
+      ('arabic-vocalized', 34),
       ('tafsir', 29),
       ('quran-studies', 21),
     ]) {
@@ -76,7 +76,10 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
-        if (name == 'arabic-vocalized' && path.startsWith('authors/al-tusi/works/')) {
+        if (name == 'arabic-vocalized' &&
+            (path.startsWith('authors/al-tusi/works/') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+                path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
           expect(fields, hasLength(3));
           expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
           expect(entry.info().licence.corpusTier, CorpusTier.a);
