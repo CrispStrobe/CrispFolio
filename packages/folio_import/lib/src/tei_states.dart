@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
@@ -16,7 +18,7 @@ class TeiStates {
         case 'witness':
           _witness(e);
         case 'handNote' when _id(e) != null:
-          _add(TextState(_id(e)!, kind: StateKind.hand, name: _name(e)));
+          _add(_described(e, StateKind.hand));
         case 'listChange' when !_isRevision(e):
           _stages(e);
         case 'variantEncoding':
@@ -36,14 +38,14 @@ class TeiStates {
       final id = _id(e);
       if (id != null &&
           const {'person', 'bibl', 'biblStruct', 'editor', 'org'}.contains(e.localName)) {
-        _people[id] = _name(e);
+        _people[id] = _described(e, StateKind.editor);
       }
     }
   }
 
   final ImportResult _result;
   final _states = <String, TextState>{};
-  final _people = <String, String?>{};
+  final _people = <String, TextState>{};
   final _apart = <XmlElement>{};
   final _used = <String>{};
   String? _method;
@@ -110,22 +112,33 @@ class TeiStates {
               .where((s) => s.localName == 'witness')
               .lastOrNull
         : null;
-    final siglum = e.childElements
-        .where((c) => c.localName == 'abbr' && c.getAttribute('type') == 'siglum')
-        .map((c) => c.innerText.replaceAll(_spaces, ' ').trim())
-        .firstOrNull;
     _add(
-      TextState(
-        id,
-        kind: hand || ofHand ? StateKind.hand : StateKind.witness,
-        name: _name(e, siglum: siglum),
-        siglum: siglum == null || siglum == id || siglum.isEmpty ? null : siglum,
+      _described(
+        e,
+        hand || ofHand ? StateKind.hand : StateKind.witness,
+        id: id,
         base: hand
             ? above
             : before == null
             ? null
             : _id(before) ?? before.getAttribute('n'),
       ),
+    );
+  }
+
+  /// The state that [e] tells about.
+  static TextState _described(XmlElement e, StateKind kind, {String? id, String? base}) {
+    final own = id ?? _id(e)!;
+    final siglum = e.childElements
+        .where((c) => c.localName == 'abbr' && c.getAttribute('type') == 'siglum')
+        .map((c) => c.innerText.replaceAll(_spaces, ' ').trim())
+        .firstOrNull;
+    return TextState(
+      own,
+      kind: kind,
+      name: _name(e),
+      siglum: siglum == null || siglum == own || siglum.isEmpty ? null : siglum,
+      base: base,
     );
   }
 
@@ -136,7 +149,7 @@ class TeiStates {
     for (final c in list.childElements.where((c) => c.localName == 'change')) {
       final id = _id(c);
       if (id == null) continue;
-      _add(TextState(id, kind: StateKind.stage, name: _name(c), base: ordered ? before : null));
+      _add(_described(c, StateKind.stage, base: ordered ? before : null));
       before = id;
     }
   }
@@ -144,7 +157,7 @@ class TeiStates {
   static final _spaces = RegExp(r'\s+');
 
   /// What an entry says, without the lists in it.
-  static String? _name(XmlElement e, {String? siglum}) {
+  static String? _name(XmlElement e) {
     final out = StringBuffer();
     void read(XmlNode node) {
       if (node is XmlText || node is XmlCDATA) {
@@ -171,9 +184,13 @@ class TeiStates {
 
   /// What an [app] says: the element whose words stand in the text, the data of each reading, and
   /// remarks on the place as a whole.
-  ({XmlElement? shown, List<Map<String, String>> readings, List<String> notes}) readings(
-    XmlElement app,
-  ) {
+  ({
+    XmlElement? shown,
+    List<Map<String, String>> readings,
+    List<(bool, bool)> apart,
+    List<String> notes,
+  })
+  readings(XmlElement app) {
     final found = <({XmlElement e, Map<String, String> data})>[];
     void collect(XmlElement parent, Map<String, String> given) {
       for (final e in parent.childElements) {
@@ -257,11 +274,16 @@ class TeiStates {
       _used.addAll(pointers(r.data['wit']));
       for (final s in pointers(r.data['source'])) {
         if (_people.containsKey(s) || !_states.containsKey(s)) {
-          _add(TextState(s, kind: StateKind.editor, name: _people[s]));
+          _add(_people[s] ?? TextState(s, kind: StateKind.editor));
         }
       }
     }
-    return (shown: shown, readings: [for (final r in found) r.data], notes: notes);
+    return (
+      shown: shown,
+      readings: [for (final r in found) r.data],
+      apart: [for (final r in found) apartOf(r.e)],
+      notes: notes,
+    );
   }
 
   static String _sigla(String? wit) => pointers(wit).join(' ');
@@ -302,7 +324,8 @@ class TeiStates {
     for (final arc in note.descendantElements.where((d) => d.localName == 'arc')) {
       final from = _pointer(arc.getAttribute('from')), to = _pointer(arc.getAttribute('to'));
       if (from == null || to == null) continue;
-      byName[to]?.update('parent', (p) => '$p $from', ifAbsent: () => from);
+      final parent = byName[from]?['key'] ?? from;
+      byName[to]?.update('parent', (p) => '$p $parent', ifAbsent: () => parent);
     }
   }
 
@@ -320,7 +343,8 @@ class TeiStates {
           'text': '',
           'wit': wit,
           'kind': _lost.contains(type) ? NoReading.missing : NoReading.unclear,
-          if (targets.isNotEmpty) 'targets': targets.join(' '),
+          if (targets.isNotEmpty)
+            'targets': targets.map((id) => byName[id]?['key'] ?? id).join(' '),
           if (text.isNotEmpty) 'note': text,
           'cause': ?e.getAttribute('cause'),
         },
@@ -338,6 +362,27 @@ class TeiStates {
   /// The words that a reading, a note or a deletion puts into the text: of an apparatus within it
   /// the reading of the edition, and nothing that is deleted there.
   static String wordsOf(
+    XmlElement e, {
+    bool notes = false,
+    bool additions = true,
+    bool deletions = false,
+    bool surplus = false,
+  }) {
+    final (:words, apart: _) = _read(
+      e,
+      notes: notes,
+      additions: additions,
+      deletions: deletions,
+      surplus: surplus,
+    );
+    return words;
+  }
+
+  /// Whether the words of a reading or a deletion begin and end with a space: then they do not go on
+  /// in the letters beside them.
+  static (bool, bool) apartOf(XmlElement e) => _read(e, deletions: e.localName == 'del').apart;
+
+  static ({String words, (bool, bool) apart}) _read(
     XmlElement e, {
     bool notes = false,
     bool additions = true,
@@ -385,7 +430,8 @@ class TeiStates {
     }
 
     e.children.forEach(read);
-    return out.toString().replaceAll(_spaces, ' ').trim();
+    final written = out.toString().replaceAll(_spaces, ' ');
+    return (words: written.trim(), apart: (written.startsWith(' '), written.endsWith(' ')));
   }
 
   /// Gives the pack the states, and the variants that are not within its text. [placeOf] says where
@@ -405,14 +451,42 @@ class TeiStates {
   void _addApart(PackBuilder pack, XmlElement app, Map<String, Annotation> placeOf) {
     final from = placeOf[_pointer(app.getAttribute('from'))];
     final to = placeOf[_pointer(app.getAttribute('to'))] ?? from;
-    final (:shown, readings: all, :notes) = readings(app);
+    final (:shown, readings: all, apart: _, :notes) = readings(app);
     if (all.isEmpty) return;
-    int start, end;
-    var loose = false;
     final lemma = shown?.localName == 'lem' ? all.firstWhere((r) => r.containsKey('shown')) : null;
+    // Without a lemma the words between the two places are the reading of the edition.
+    if (lemma == null) {
+      for (final r in all) {
+        r.remove('shown');
+      }
+    }
+    void add(String own, Annotation Function(Map<String, String> data) mark) {
+      for (final r in [
+        if (lemma == null) {'text': own, 'shown': 'yes', 'app': all.first['app']!},
+        ...all,
+      ]) {
+        pack.annotations.add(mark(r));
+      }
+    }
+
+    int start, end;
     if (from != null && to != null) {
       start = from.start;
-      end = to.end;
+      end = max(start, to.end);
+      if (_exactly(pack, from, to) case (
+        :final text,
+        :final spans,
+        :final first,
+        at: (final a, final z),
+      )) {
+        add(
+          text.substring(a, z).trim(),
+          (data) =>
+              exactMark((start: a, end: z, type: 'reading', data: data), first, spans, text, ''),
+        );
+      } else {
+        add(_wordsIn(pack, start, end), (data) => Annotation('reading', start, end, data));
+      }
     } else {
       final loc = app.getAttribute('loc') ?? app.getAttribute('n');
       final passage = loc == null ? null : _passages(pack)[_plainRef(loc)];
@@ -424,35 +498,53 @@ class TeiStates {
         for (final m in wordPattern.allMatches(lemma?['text'] ?? ''))
           fold(m[0]!, pack.info.language),
       ];
-      final places = _find(pack, words, passage);
+      final places = _find(pack, words, passage), loose = places.isEmpty;
       if (places.length > 1) _result.warn('variant put at the first of several equal places');
       start = places.firstOrNull ?? passage.$1;
-      end = start + (places.isEmpty ? 0 : words.length);
-      loose = places.isEmpty;
+      end = start + (loose ? 0 : words.length);
       if (loose) _result.warn('variant whose words are not known kept as a remark on the passage');
-    }
-    if (end < start) end = start;
-    // Without a lemma the words between the two places are the reading of the edition.
-    if (lemma == null) {
-      for (final r in all) {
-        r.remove('shown');
-      }
-    }
-    final own = [
-      for (var t = start; t < end; t++) ...[
-        (_words ??= pack.words)[t],
-        if (t + 1 < end) pack.after(t).contains(RegExp(r'\S')) ? pack.after(t) : ' ',
-      ],
-    ].join();
-    for (final r in [
-      if (lemma == null) {'text': own, 'shown': 'yes', 'app': all.first['app']!},
-      ...all,
-    ]) {
-      pack.annotations.add(Annotation('reading', start, end, {...r, if (loose) 'loose': 'yes'}));
+      add(
+        _wordsIn(pack, start, end),
+        (data) => Annotation('reading', start, end, {...data, if (loose) 'loose': 'yes'}),
+      );
     }
     for (final n in notes) {
       pack.annotations.add(Annotation('note', end, end, {'text': n, 'kind': 'apparatus'}));
     }
+  }
+
+  String _wordsIn(PackBuilder pack, int start, int end) => [
+    for (var t = start; t < end; t++) ...[
+      (_words ??= pack.words)[t],
+      if (t + 1 < end) pack.after(t).contains(RegExp(r'\S')) ? pack.after(t) : ' ',
+    ],
+  ].join();
+
+  /// The characters from [from] to [to], which can be within a word or behind a stop, if both are in one
+  /// passage.
+  ({String text, List<FixedToken> spans, int first, (int, int) at})? _exactly(
+    PackBuilder pack,
+    Annotation from,
+    Annotation to,
+  ) {
+    int? number(Annotation a, String key) => int.tryParse(a.data[key] ?? '');
+    final first = number(from, 'first');
+    if (first == null || first != number(to, 'first')) return null;
+    final a = number(from, 'begins')!, z = max(a, number(to, 'ends')!);
+    final words = _words ??= pack.words, spans = <FixedToken>[];
+    final text = StringBuffer(' ' * number(from, 'lead')!);
+    for (var t = first; t < number(from, 'behind')! && text.length <= z; t++) {
+      final start = text.length;
+      text.write(words[t]);
+      spans.add((start: start, end: text.length, layers: const {}));
+      text.write(pack.after(t));
+    }
+    return (
+      text: '$text',
+      spans: spans,
+      first: first,
+      at: (min(a, text.length), min(z, text.length)),
+    );
   }
 
   static String _plainRef(String ref) =>

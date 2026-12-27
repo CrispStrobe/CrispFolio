@@ -1132,18 +1132,18 @@ class _TeiWalker {
           'since': ?_additions.lastOrNull,
           ..._attributes(e),
         });
-        _joinable();
+        _joinable(TeiStates.apartOf(e));
       case 'app':
         // Its words stand in the text already, and it says itself where.
         if (states.isApart(e)) return;
-        final (:shown, :readings, :notes) = states.readings(e);
+        final (:shown, :readings, :apart, :notes) = states.readings(e);
         if (shown == null) return;
         _children(shown);
         // Those that are marked as words do not go on in what stands beside them.
         final words = e.descendantElements.any((d) => d.localName == 'w');
-        for (final r in readings) {
+        for (final (i, r) in readings.indexed) {
           _mark('reading', start, r);
-          if (_text.length == start && !words) _joinable();
+          if (_text.length == start && !words) _joinable(apart[i]);
         }
         for (final note in notes) {
           _mark('note', _text.length, {'text': note, 'kind': 'apparatus'});
@@ -1195,11 +1195,12 @@ class _TeiWalker {
   /// Marks at one point whose words may belong to the word before or after.
   final _joining = <int>{};
 
-  /// Says of the last mark whether it follows a letter directly.
-  void _joinable() {
+  /// Says of the last mark whether it follows a letter directly. [apart] says whether there are spaces
+  /// at the edges of its own words.
+  void _joinable((bool, bool) apart) {
     if (_marks.last.start != _text.length) return;
-    if (!_space && _text.isNotEmpty) _marks.last.data['joins'] = '<';
-    _joining.add(_marks.length - 1);
+    if (!_space && _text.isNotEmpty && !apart.$1) _marks.last.data['joins'] = '<';
+    if (!apart.$2) _joining.add(_marks.length - 1);
   }
 
   /// The words of [e] in one line. Lines and paragraphs end words, unless the
@@ -1318,10 +1319,26 @@ class _TeiWalker {
           }
         }
       }
-      for (final m in _marks) {
+      for (var m in _marks) {
         if (_exact.contains(m.type)) {
           pack.annotations.add(exactMark(m, first, spans, text, pack.lastRef));
           continue;
+        }
+        if (m.type == _namedPlace && spans.isNotEmpty) {
+          // Variants that point to it need its place among the characters.
+          m = (
+            start: m.start,
+            end: m.end,
+            type: m.type,
+            data: {
+              ...m.data,
+              'first': '$first',
+              'behind': '${first + spans.length}',
+              'lead': '${spans.first.start}',
+              'begins': '${m.start}',
+              'ends': '${m.end}',
+            },
+          );
         }
         if (m.end > m.start) {
           var firstIdx = -1, lastIdx = -1;

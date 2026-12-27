@@ -107,6 +107,7 @@ class VariationPlace {
     this.to,
     this.passage,
     this.loose = false,
+    this.marked = false,
   });
 
   /// Token positions; both are the same where the text has nothing and others have something.
@@ -120,6 +121,9 @@ class VariationPlace {
 
   /// Whether the edition does not say which of its words the readings replace.
   final bool loose;
+
+  /// Whether deletions and additions in the text say it, and not an apparatus.
+  final bool marked;
   final List<VariantReading> readings;
 
   /// The words of [pack] that stand here.
@@ -443,7 +447,7 @@ TextStates _statesOf(Pack pack) {
         _place(pack, a, [
           const VariantReading('', {}, shown: true),
           VariantReading(a.data['text'] ?? '', const {TextStates.rest}, data: a.data),
-        ]),
+        ], marked: true),
       );
     } else if (a.type == 'deleted' || a.type == 'added') {
       changes.add(a);
@@ -588,7 +592,12 @@ String _wordsOf(Annotation a) {
 
 final _afterWords = RegExp(r' \(| - G\d');
 
-VariationPlace _place(Pack pack, Annotation a, List<VariantReading> readings) {
+VariationPlace _place(
+  Pack pack,
+  Annotation a,
+  List<VariantReading> readings, {
+  bool marked = false,
+}) {
   int? number(String key) => int.tryParse(a.data[key] ?? '');
   return VariationPlace(
     a.start,
@@ -598,6 +607,7 @@ VariationPlace _place(Pack pack, Annotation a, List<VariantReading> readings) {
     to: number('to'),
     passage: a.end > a.start ? null : pack.emptyPassage(a.data['in'] ?? a.data['sourceRef']),
     loose: a.data['loose'] != null,
+    marked: marked,
   );
 }
 
@@ -682,7 +692,7 @@ void _addChanges(
           VariantReading(words, before.intersection(within), data: a.data),
           VariantReading('', before.difference(within), data: a.data),
         ],
-      ]),
+      ], marked: true),
     );
   }
 }
