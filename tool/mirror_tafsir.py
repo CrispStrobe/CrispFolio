@@ -45,13 +45,15 @@ def fold(text):
     return ' '.join(text.replace('\ufeff', '').split())
 
 
-def center_rows(entries):
+def center_rows(entries, *, omit=()):
     if [(s, a) for s, a, _ in entries] != KEYS:
         raise ValueError('incorrect verse inventory')
     result = []
     for s, a, text in entries:
         body = fold(html.unescape(re.sub(r'</?(?:br|div|p)\b[^>]*>', ' ', text, flags=re.I)))
-        if not body or re.search(r'</?[A-Za-z]', body):
+        if (s, a) in omit:
+            continue
+        if not WORD.search(body) or re.search(r'</?[A-Za-z]', body):
             raise ValueError(f'empty or unknown markup at {s}.{a}')
         result.append((f'{s}.{a}', body))
     return result
@@ -121,8 +123,50 @@ def measure(rows, aligned, fingerprints):
                 missing=[f'{s}.{a}' for s, a in KEYS if (s, a) not in covered] if aligned else [])
 
 
-def prepare(out):
-    source = fetch(f'{URL}/resolve/{CENTER}/quran.db')
+def study_tables(db, add):
+    author = 'Tafsir Center for Quranic Studies'
+    for table, field, title, wid in [
+        ('ayah_content_irab', 'irabAyah1', 'Iʿrāb · Verse syntax', 'verse-syntax'),
+        ('ayah_content_nozool', 'nozoolInfo', 'Asbāb al-nuzūl · Occasions of revelation', 'occasions'),
+    ]:
+        query = f'select surahNo,ayahNo,{field} from {table} order by 1,2'
+        entries = db.execute(query).fetchall()
+        if len(entries) != (201 if wid == 'occasions' else 6236):
+            raise ValueError(table)
+        rows = [(f'{s}.{a}', fold(re.sub(r'<br *?/?>', ' ', t, flags=re.I))) for s,a,t in entries
+                if (s,a) in VALID and WORD.search(t)]
+        if len(rows) != len(entries):
+            raise ValueError('bad study reference')
+        add(['tafsir-center', author, wid, title, 21, 'Verse study'], rows, dump(entries),
+            'original.json', URL, CENTER, A, True, dict(database_sha256=DB, query=query))
+    for table, field, wid, title in [
+        ('word_content_meaning','meaning','lexicon','Glosses and roots'),
+        ('word_content_sarf','sarf','morphology','Ṣarf · Morphology and roots'),
+        ('word_content_irab','irabMushakkal','word-syntax','Iʿrāb · Word syntax and roots'),
+        ('qeraat_info','content','readings','Qirāʾāt · Variant readings'),
+    ]:
+        note = ', t.note' if wid == 'readings' else ', NULL'
+        query = (f'select w.surahNo,w.ayahNo,w.wordNoInAyah,w.wordText,w.root,t.{field}{note} '
+                 f'from word_statistics w join {table} t using(surahNo,ayahNo,wordNo) order by 1,2,3,6')
+        entries = db.execute(query).fetchall()
+        groups = collections.defaultdict(list)
+        gaps = {(43,20),(50,35)} if wid == 'readings' else set()
+        for s,a,n,word,root,body,remark in entries:
+            if (s,a) in gaps:
+                continue
+            group = groups[s,a]
+            if n != len(group)+1:
+                raise ValueError(f'word ordering {s}.{a}.{n}')
+            group.append(f'{n}. {word} [{root}] ' + fold(body) + (' '+fold(remark) if remark else ''))
+        if list(groups) != [k for k in KEYS if k not in gaps] or len(entries) != 77432:
+            raise ValueError('incomplete word join')
+        rows = [(f'{s}.{a}', ' • '.join(parts)) for (s,a),parts in groups.items()]
+        add(['tafsir-center', author, wid, title, 21, 'Word study'], rows, dump(entries),
+            'original.json', URL, CENTER, A, True, dict(database_sha256=DB, query=query))
+
+
+def prepare(out, cache=None):
+    source = (cache / 'local.db').read_bytes() if cache else fetch(f'{URL}/resolve/{CENTER}/quran.db')
     if sha(source) != DB:
         raise ValueError('database hash mismatch')
     out.mkdir(exist_ok=True, parents=True)
@@ -151,7 +195,13 @@ def prepare(out):
             if aligned:
                 notes += 'Partial OpenITI witness. Print pagination unavailable. '
         else:
-            notes += 'Source includes editorial notes. '
+            notes += 'Source may include editorial notes. '
+            if work == 'readings':
+                notes += 'Q 43:20 and 50:35 omitted for missing and duplicate word keys. '
+            if work == 'maalim':
+                notes += 'Four apparently truncated passages omitted. '
+            if work == 'jami-al-bayan':
+                notes += 'Seven markup-only entries omitted. '
         notes += 'Vocalization unverified.'
         source_row = dict(id=key, author=author_id, work=work, source=sid, title=title,
                           licence=licence, credit=credit, url=url, notes=notes,
@@ -184,14 +234,20 @@ def prepare(out):
         query = ('select surahNo,ayahNo,Mukhtasarar from QuranTafseer' if src == 'mukhtasar'
                  else f'select sura,aya,tafsir from tafsir_{src}')
         entries = db.execute(query+' order by 1,2').fetchall()
-        add(meta, center_rows(entries), dump(entries), 'original.json', URL, CENTER, A, True,
+        gaps = {(s,a) for s,a,t in entries if t == '<br>' or len(t) == 32767}
+        known = {'tabary': {(4,168),(26,16),(26,205),(37,25),(37,62),(37,103),(50,13)},
+                 'baghawy': {(4,43),(17,4),(18,10),(33,9)}}
+        if gaps != known.get(src, set()):
+            raise ValueError('unexpected gaps')
+        add(meta, center_rows(entries, omit=gaps), dump(entries), 'original.json', URL, CENTER, A, True,
             dict(database_sha256=DB, query=query+' order by 1,2',
                  possible_truncation=[f'{s}.{a}' for s,a,t in entries if len(t)==32767]))
+    study_tables(db, add)
     db.close()
     for x in json.loads((HERE/'tafsir_openiti.json').read_text()):
         url = f"https://github.com/{x['repo']}/blob/{x['revision']}/{x['path']}"
         try:
-            raw = fetch(url.replace('github.com/', 'raw.githubusercontent.com/').replace('/blob/', '/'))
+            raw = (cache / 'raw' / Path(x['path']).name).read_bytes() if cache else fetch(url.replace('github.com/', 'raw.githubusercontent.com/').replace('/blob/', '/'))
             if len(raw) != x['bytes'] or git_blob(raw) != x['blob']:
                 raise ValueError('wrong source bytes')
             rows, extra = openiti_rows(raw, x['aligned'])
@@ -206,4 +262,6 @@ def prepare(out):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
-    prepare(parser.parse_args().folder)
+    parser.add_argument('--cache', type=Path)
+    args = parser.parse_args()
+    prepare(args.folder, args.cache)
