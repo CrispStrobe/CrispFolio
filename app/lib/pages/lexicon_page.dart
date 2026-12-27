@@ -172,6 +172,7 @@ class _LexiconPageState extends State<LexiconPage> {
                       const SizedBox(height: 12),
                     ],
                     DropdownButtonFormField<bool>(
+                      isExpanded: true,
                       initialValue: _alphabetical,
                       decoration: InputDecoration(labelText: tr('Sort by')),
                       items: [
