@@ -1209,6 +1209,8 @@ void main() {
       'define': {'word': 'ἀρχή'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'states': {'text': 'apparatus', 'state': 'B', 'ref': '1'},
+      'arose': {'text': 'apparatus', 'ref': '1', 'reading': 'c', 'from': 'b'},
+      'family': {'text': 'apparatus'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
