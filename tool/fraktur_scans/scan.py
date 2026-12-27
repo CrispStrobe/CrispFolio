@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hocr import page, place, data
 
 FIX, KNOWN, BAD, SEEN = data('fix', {}), data('known', {}), set(data('bad', [])), set(data('seen', []))
+OFTEN = data('words', [{}])[0]
 SMALL = set(
     'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr da wo'.split()
 )
@@ -171,12 +172,18 @@ BEFORE = set('aus auf ein mit nach über unter vor durch nicht bei bis wider hin
 
 def part(w, spaced):
     """Joined words, parted: `undoft` -> `und oft`. In spaced type any two or three known words, else only beside a small word."""
-    if w in KNOWN or w not in BAD or len(w) < 5:
+    if w in KNOWN or w not in BAD or len(w) < 5 or w == 'fürder':
+        return w
+    # what the volumes have often is a word: `Martyrer` is not `Martyr er`; but `ander` is `an der`
+    if OFTEN.get(w, 0) >= 20 and not any({w[:i], w[i:]} <= SMALL for i in range(2, len(w) - 1)):
         return w
     best = None
     for i in range(2, len(w) - 1):
         a, b = w[:i], w[i:]
         lim = 10 if spaced else 30
+        # `anhangenden`, `Wirthe`
+        if b == 'the' or b == 'den' and a.endswith('en'):
+            continue
         if spaced and KNOWN.get(a, 0) >= 30 and len(a) > 1 and a.lower() in SMALL and b not in KNOWN and (p := part(b, True)) != b and not best:
             best = (0, a + ' ' + p)
             continue

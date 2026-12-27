@@ -7,6 +7,7 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fraktur_scans'))
 import chap  # noqa: E402
 import hocr  # noqa: E402
+import roman  # noqa: E402
 import scan  # noqa: E402
 import tei  # noqa: E402
 
@@ -158,6 +159,19 @@ class FrakturScans(unittest.TestCase):
     def test_running_heads_limit_the_numbers(self):
         limits = tei.between({10: 5, 12: 6, 14: 99, 16: 8}, 20)
         self.assertEqual([limits(11), limits(14), limits(18)], [(5, 6), (6, 8), (8, 20)])
+
+    def test_roman_type(self):
+        text = '(ihre Briefe) „an Seufzen?).“ (den Vorgesetzten) Seufzer) (wer?) sagt‘, d,. allezeit,.. Weib®;'.split()
+        right = '(ihre Briefe) „an Seufzen.“ (den Vorgesetzten) Seufzer (wer?) sagt“, d. allezeit... Weib;'.split()
+        self.assertEqual([roman.marks(w, x) for w, x in zip(text, roman.bracketed(text))], right)
+        # the other reading has a full stop at the same place
+        words = [(10, 10, 90, 40, 'Gut,'), (100, 10, 190, 40, 'Gott'), (200, 10, 290, 40, 'gibt,'), (300, 10, 390, 40, 'Brot')]
+        self.assertEqual(roman.commas(words, [(11, 9, 91, 41, 'Gut.'), (200, 10, 290, 40, 'gibt,')]), ['Gut.', 'Gott', 'gibt,', 'Brot'])
+
+    def test_chapters_get_their_usual_numbers(self):
+        part = [(None, ['Ein Satz.'])]
+        t = tei.tei({'books': [{}]}, [(None, [(18, 1, 'Schriften', part), (18, 2, 'Vertreibung', part), (19, 3, 'Unglück', part)])])
+        self.assertEqual(re.findall('n="(.*?)"', t), ['18', '18b', '19'])
 
     def test_the_works_name_their_volumes(self):
         d = tei.listed()

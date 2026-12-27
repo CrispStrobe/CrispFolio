@@ -11,7 +11,12 @@ def words(s):
 def main():
     read, good = collections.Counter(), collections.Counter()
     # ocr_txt/ holds volumes that were read without the places of their letters; they only count words
-    pages = {f.split('ocr_txt/')[-1].split('ocr/')[-1]: f for d in ('ocr_txt', 'ocr') for f in glob.glob(f'{WORK}/{d}/*/*.txt')}
+    pages = {
+        f.split('ocr_txt/')[-1].split('ocr/')[-1]: f
+        for d in ('ocr_txt', 'ocr')
+        for f in glob.glob(f'{WORK}/{d}/*/*.txt')
+        if not f.endswith('.part.txt')
+    }
     for f in pages.values():
         s = open(f, encoding='utf8').read().replace('ſ', 's')
         read.update(words(re.sub(r'[⸗¬=\-—]\s*\n(?=[a-zäöüß])', '', s)))

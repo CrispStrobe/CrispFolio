@@ -6,6 +6,7 @@ from hocr import WORK
 
 os.chdir(WORK)
 END = time.time() + float(sys.argv[1])
+MODEL = os.environ.get('MODEL', 'frak2021')  # `deu` of tessdata_best for books in roman type
 
 
 def page(z, name, p):
@@ -22,7 +23,7 @@ def page(z, name, p):
             '--tessdata-dir',
             'tess',
             '-l',
-            'frak2021',
+            MODEL,
             '--psm',
             '3',
             '-c',
@@ -40,7 +41,7 @@ def page(z, name, p):
         os.rename(p + '.part.txt', p + '.txt')
 
 
-for v in open('order.txt').read().split():
+for v in sys.argv[2:] or open('order.txt').read().split():
     o = f'ocr/{v}'
     z = f'zip/{v}.zip'
     if os.path.exists(o + '/done'):
