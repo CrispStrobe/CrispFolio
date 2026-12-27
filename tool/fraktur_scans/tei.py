@@ -9,10 +9,15 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     mark      what follows the number of a section: `.` or `)`
     run       the sections are counted through the whole work
     starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page
+    opening   of a speech: how the text below the title begins, where it is in the same type
+    letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
+    until     [page, top] where the text ends, if it ends within a page
+    shift     added to the numbers of the chapters, for one that the print counts otherwise
     summaries a summary stands between the heading and the text and is left out
     psalms    a commentary on the psalms: chapters are psalms and sections verses
+    translator  if the work has another than its volume
     spelled   the chapters are counted in words, before this noun: `Vierte Frage`
 """
 
@@ -35,7 +40,7 @@ LIST = os.path.join(HERE, '..', 'german_scans_works.json')
 
 def heading(t):
     """Without the words `Frage` and `Antwort`, which stand in every heading of a catechism."""
-    t = re.sub(r'^\W*F\w{0,2}rage\. ', '', re.sub(r'\s*\bA\w{0,2}ntwort\.$', '', clean(t)))
+    t = re.sub(r'^\W*F\w{0,2}rage\. ', '', re.sub(r'(?:^|(?<=[.?!“]))\s*A\w{0,2}ntwort\.$', '', clean(t)))
     return t if re.search('[a-zäöü]{2}', t) else ''
 
 
@@ -51,10 +56,12 @@ def listed():
 def source(w, volumes):
     """(printed volumes, translator)"""
     V = [volumes[v] for v in used(w)]
-    return '; '.join(v['title'] for v in V), V[0]['translator']
+    return '; '.join(v['title'] for v in V), w.get('translator') or V[0]['translator']
 
 
 def used(w):
+    if 'letters' in w:
+        return list(w['letters'])
     return list(dict.fromkeys([b.get('volume', w.get('volume')) for b in w.get('books', [{}])]))
 
 
@@ -81,7 +88,11 @@ FOOT = '</div>\n</body></text>\n</TEI>\n'
 def fits(said, want):
     """Whether these digits can be a misreading of the number, with one too many or without the first."""
     said, want = said.translate(str.maketrans('Il', '11', ' ')), str(want)
-    return said.endswith(want) or len(want) == 2 and said == want[1]
+    if said[1:] == 'Z':
+        return len(want) == 1
+    said = re.sub(r'\D', '', said)
+    within = len(said) <= len(want) + 2 and re.search('.*'.join(want), said)
+    return said.endswith(want) or len(want) == 2 and said == want[1] or bool(within)
 
 
 def sections(paras, mark, last=None):
@@ -128,15 +139,19 @@ def sections(paras, mark, last=None):
                     break
             else:
                 # the only one that is missing may be misread: `I4.`, `442.`, `6 4.`, `1.` for 41
-                for j, (i, t) in enumerate(res[-1][1] if nxt - prev == 2 else []):
+                for j, (i, t) in enumerate(res[-1][1] if nxt - (res[-1][0] or prev) == 2 else []):
                     m = next(
                         (
                             m
-                            for m in re.finditer(r'(?:^|(?<=[.!?“”’)—\]W]) )\W?((?:\d ){0,2}[\dIl]{1,4})\. ?(?=[„(\[]?[A-ZÄÖÜ])', t)
+                            for m in re.finditer(
+                                r'(?:^|(?<=[.!?“”’)—\]W]) )\W?((?:\d ){0,2}[\dIl]{1,4}|\d[„»]{1,2}\d{1,2}|\dZ)\. ?(?=[„(\[]?[A-ZÄÖÜ])', t
+                            )
                             if fits(m[1], want)
                         ),
                         None,
                     )
+                    # `A.` for 4 and `S.` for 8 at the beginning of a paragraph
+                    m = m or j and re.match({4: r'A\. ?(?=[„(\[]?[A-ZÄÖÜ])', 8: r'S\. ?(?=[„(\[]?[A-ZÄÖÜ])'}.get(want, r'(?!)'), t)
                     if m and (j or m.start()):
                         rest = res[-1][1][j + 1 :]
                         res[-1] = (res[-1][0], res[-1][1][:j] + ([(i, t[: m.start()])] if m.start() else []))
@@ -240,7 +255,17 @@ def parted(C):
     """Chapters whose headings hold a verse with which the text begins, `Von der Welt. „Im Anfange schuf Gott …“`, or lack their last words."""
     for c in C:
         h, T = c[2], c[3]
-        m = re.search(r'(?<=[.!?])“? (?=„|Und Gott sprach)', h) or T and re.match('[a-zäöü]', T[0][1]) and re.search(r'(?<=[.!?]) (?=\w+$)', h)
+        m = re.search(r'(?<=[.!?])“? (?=„|Und Gott sprach)', h)
+        # the first line of the text, read with the heading
+        if not m and T and (re.match('[a-zäöü]', T[0][1]) or len(T[0][1]) > 100):
+            m = re.search(
+                (
+                    r'(?<=[a-zäöüß][.!?-]) (?=[^a-z].*[^.!?“]$)'
+                    if re.match('[a-zäöü]', T[0][1])
+                    else r'(?<=[a-zäöüß][.!?]) (?=[A-ZÄÖÜ](?:\S* ){4,}\S*[^.!?“]$)'
+                ),
+                h,
+            )
         if m:
             c[2], c[3] = h[: m.end()].strip(), [('p', h[m.end() :])] + T
         elif T and h and not re.search(r'[.!?]\W{0,4}$', h):
@@ -258,6 +283,9 @@ def book(v, b, mark, run):
     if b.get('summary'):
         a, start = after_summary(v, a) if b['summary'] is True else b['summary']
         part[a] = (start, 9**9)
+    if b.get('until'):
+        z, end = b['until']
+        part[z] = (part.get(z, (0,))[0], end)
     P, H = stream(v, a, z, mark == ')', begin=part)
     limits = None
     first = b.get('from', 1)
@@ -298,9 +326,13 @@ def book(v, b, mark, run):
         C = parted(C)
     if b.get('preface'):
         i = next((i for i, x in enumerate(P) if C and x[0] == C[0][1] and C[0][2] and C[0][2][:25] in x[2]), 0)
-        pre = [(k, t) for _, k, t in P[:i] if k == 'p']
+        # the greeting of a letter may be in spaced type
+        pre = [('p', t) for _, k, t in P[:i] if k == 'p' or b['preface'] == 'all']
         if pre:
             C.insert(0, ['pr', a, 'Vorwort', pre])
+    for c in C:
+        if c[0] and c[0] != 'pr':
+            c[0] += b.get('shift', 0)
     if mark and run:  # numbers that go on through the chapters
         L = [(i, t) for i, c in enumerate(C) for _, t in c[3]]
         S = sections([t for _, t in L], mark)
@@ -370,6 +402,8 @@ def speeches(v, w):
         T = []
         begun = False
         for pg, k, t in P:
+            if not begun and pg == a and w.get('opening') and (m := re.search(w['opening'], t)):
+                t, k, begun = t[m.start() :], 'p', True
             # the title: large type of the first page
             if not begun and not part and (k != 'p' or pg == a and len(t) < 130 and not re.match(r'\W?[1I]{1,2}\. |Geliebteste', t)) and pg == a:
                 continue
@@ -382,6 +416,25 @@ def speeches(v, w):
             out.append((n, a, title, [(None, T[:i] + [T[i][:at]])]))
             n, T = m, [T[i][at:]] + T[i + 1 :]
         out.append((n, a, title, [(m, [t for _, t in x]) for m, x in sections(T, w['mark'])] if w.get('mark') else [(None, T)]))
+    return out
+
+
+def letters(w):
+    """Letters whose sections have headings of their own, `2. Von der Demuth.`; the introductions above them are left out."""
+    out = []
+    for (n, title, a, top, z, end, last), v in sorted(((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: x[0][0]):
+        P, _ = stream(v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)})
+        # the title of the next letter
+        while P[-1][1] != 'p':
+            P.pop()
+        # a note whose first mark is misread
+        P = [x for x in P if x[1] != 'title' and not re.match(r'[2-9]\) ', x[2])]
+        S = []
+        if last:
+            C = parted(chapters(P, last, 1, '.'))
+            i = P.index(next(x for x in P if C[0][2][:20] in x[2] or C[0][3] and C[0][3][0][1][:20] in x[2]))
+            S = [(None, [t for _, _, t in P[:i]])] + [(m, [t for _, t in T], re.sub(r'(?<=[a-zäöüß][.!?]) \d+$', '', h)) for m, _, h, T in C]
+        out.append((n, a, title, [s for s in S if s[1]] or [(None, [t for _, _, t in P])]))
     return out
 
 
@@ -407,7 +460,7 @@ def clean(t):
     # marks of notes that have lost their bracket, and stains
     t = re.sub(r'(?<=[a-zäöüß,“] )(?:\d|½\d?|\d{0,2}[²³]) (?=(?!und|oder|bis|selbst|mal)[a-zäöüß])', '', t)
     t = re.sub(r'\s?[*＋◻˙%ᷣ]|(?<!\w)ů(?!\w)', '', t)
-    t = re.sub(r'(Ewigkeit|Ewigkeiten|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
+    t = re.sub(r'(Ewig\w{2,6}|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
     return re.sub(r'\s+', ' ', t).strip()
 
 
@@ -426,6 +479,8 @@ def joined(T):
 
 
 def build(w):
+    if 'letters' in w:
+        return [(None, letters(w))]
     if 'starts' in w:
         return [(None, speeches(w['volume'], w))]
     books = [(b.get('n'), book(b.get('volume', w.get('volume')), b, w.get('mark'), w.get('run'))) for b in w['books']]
@@ -466,7 +521,7 @@ def divided(T):
 
 def tei(w, books):
     s = ''
-    many = len(books) > 1 or books[0][0]
+    many = any(n for n, _ in books)
     # a book that runs through two volumes stands in the list twice
     whole = {}
     for n, B in books:
@@ -477,16 +532,18 @@ def tei(w, books):
         for c, pg, h, S in B:
             if c is not None:
                 s += f'<div type="textpart" subtype="chapter" n="{c}">\n' + (f'<head>{escape(heading(h))}</head>\n' if heading(h) else '')
-            for k, T in S:
+            for k, T, *title in S:
                 T = [t for t in map(clean, shorter(joined(T))) if t]
                 parts = [T]
                 if k or c is not None and len(S) == 1:
                     parts = divided(T)
                     # a speech without numbers, by its paragraphs
-                    if not k and 'starts' in w and len(parts) > 1:
+                    if not k and ('starts' in w or 'letters' in w) and len(parts) > 1:
                         k, parts = 'p', [[t] for t in T]
                 for i, part in enumerate(parts):
                     p = ''.join(f'<p>{escape(t)}</p>\n' for t in part)
+                    if p and not i and title and heading(title[0]):
+                        p = f'<head>{escape(heading(title[0]))}</head>\n{p}'
                     if p and k:
                         p = f'<div type="textpart" subtype="section" n="{f"p{i + 1}" if k == "p" else f"{k}{LETTERS[i]}"}">\n{p}</div>\n'
                     elif p and i:
@@ -509,7 +566,7 @@ def report(w, B):
         for c in C:
             if not w.get('run'):
                 last = 0
-            for k, _ in c[3]:
+            for k, *_ in c[3]:
                 if w.get('mark') and k:
                     if k > last + 1:
                         gaps.append(f'{c[0]}:{last}>{k}')

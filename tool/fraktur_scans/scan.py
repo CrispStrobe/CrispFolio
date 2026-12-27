@@ -7,7 +7,7 @@ from hocr import page, place, data
 
 FIX, KNOWN, BAD, SEEN = data('fix', {}), data('known', {}), set(data('bad', [])), set(data('seen', []))
 SMALL = set(
-    'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr'.split()
+    'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr da wo'.split()
 )
 CITE = re.compile(
     r"(?:\W|\d|[öJY½]){0,7}(?:[IVJ1l]{1,3}\. ?)?(?:Vgl\. ?|Vergl\. ?|S\. ?)?(?:Matth?|Mtth|Lu[ck]|Mar[ck]|Joh|Apostelg|Apg|Röm|Rom|[KC]or|Gal|Eph|Ephes|Phil|Philipp|[KC]ol|[KC]oloss|Thess|Tim|Tit|Hebr|Petr|Jak|Jac|Jud|Offenb|Apok|Mos|Gen|Exod|Exodus|Levit|Num|Deut|Pf?s|Ps|Is|Isai|Jes|Jer|Jerem|Ezech|Dan|Os|Amos|Mich|Zach|Mal|Sprüch|Sprichw|Spr|Weish|Sir|Eccl|Ekkli|Pred|Hohel|Job|Hiob|Kön|Sam|Reg|Ebend|Ebendas|Ebd)[a-z]{0,2}[.,]? ?(?:\d|[IVXLC]+[.,]|c\.)"
@@ -165,6 +165,10 @@ def norm(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+# `ausdauert` and `Nichtseienden` are words; `ausder` is two
+BEFORE = set('aus auf ein mit nach über unter vor durch nicht bei bis wider hin her ab an um zu'.split())
+
+
 def part(w, spaced):
     """Joined words, parted: `undoft` -> `und oft`. In spaced type any two or three known words, else only beside a small word."""
     if w in KNOWN or w not in BAD or len(w) < 5:
@@ -182,6 +186,9 @@ def part(w, spaced):
             a.lower() in SMALL and len(a) > 2 or b in SMALL and len(b) > 2 or spaced and min(len(a), len(b)) > 2 or spaced and {a.lower(), b} & SMALL
         ):
             continue
+        # `feist` is not `fe ist`
+        if a.lower() in BEFORE and b.lower() not in SMALL and not spaced or len(a) < 3 and a.lower() not in SMALL:
+            continue
         s = min(KNOWN[a], KNOWN[b]) * min(len(a), len(b))
         if not best or s > best[0]:
             best = (s, a + ' ' + b)
@@ -193,6 +200,9 @@ def mend(t, spaced=False, sect=False):
     if sect:
         t = re.sub(r'(?<=[.!?“”’)—]) (\d{1,2})\s?\)\s?(?=[„(\[]?[A-ZÄÖÜ])', r' ⟦\1⟧ ', t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
+    # `ꝰ` is a question mark, or after the end of a sentence the mark of a note, and `.?` before that a quotation mark
+    t = re.sub(r'\.\?ꝰ[?)]*', '.“', t)
+    t = re.sub(r'(?<=[.,;:!?“”])ꝰ[?)]*|ꝰ\?*\)', '', t).replace('ꝰ', '?')
     # marks of the notes: 1) ) ?) “) 2)
     t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", "", t)
     t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", "", t)
@@ -265,15 +275,18 @@ def stream(v, a, b, sect=False, begin=None):
             short = right - l['right']
             spaced = l['w'] > 1.14 * wide
             centred = ind > 60 and short > 60 and abs(ind - short) < 0.35 * (ind + short)
-            kind = 'head' if not re.match(r'\W?\d+\)', t) and (spaced and (len(t) > 12 or centred)) or (centred and short > 90) else 'p'
+            # `2) Eine Note`, but `2). Ueberschrift`
+            kind = 'head' if not re.match(r'\W?\d+\)(?!\.)', t) and (spaced and (len(t) > 12 or centred)) or (centred and short > 90) else 'p'
             prev = out[-1] if out else None
             new = (
                 not prev
                 or prev[1] != kind
                 or (kind == 'p' and 45 < ind < 260 and (prev[3] or True))
-                or (kind == 'head' and re.match(r'\d+\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t))
+                # a number at the top of a page, after the end of a sentence
+                or (kind == 'p' and i == 0 and re.match(r'\d{1,2}\)?\. [A-ZÄÖÜ„]', t) and re.search(r'[a-zäöüß]{5}[.!?]\W{0,3}$', prev[2]))
+                or (kind == 'head' and re.match(r'\d+\)?\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t))
             )
-            if kind == 'head' and prev and prev[1] == 'head' and not re.match(r'\d+\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t):
+            if kind == 'head' and prev and prev[1] == 'head' and not re.match(r'\d+\)?\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t):
                 new = False
             if new:
                 out.append([n, kind, t, False])

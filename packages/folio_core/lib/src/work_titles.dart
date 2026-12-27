@@ -1094,6 +1094,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Martyrium Perpetuae et Felicitatis': {
     'Passio Perpetuae et Felicitatis': ['The Passion of the Holy Martyrs Perpetua and Felicitas'],
   },
+  'Martyrium Ignatii': {
+    'The Martyrdom of Ignatius': ['Martyrium S. Ignatii'],
+  },
   'Martyrium Polycarpi': {
     'The Martyrdom of Polycarp': ['Ecclesiae Smyrnensis epistola de martyrio S. Polycarpi'],
   },
@@ -1552,6 +1555,7 @@ const textAuthors = <String, String>{
   'pg2.clementina-homiliae-xi-xx': 'Clement of Rome',
   'pg2.epistola-ad-diognetum': 'Epistula Ad Diognetum',
   'pg2.testamenta-xii-patriarcharum': 'Testamenta XII Patriarcharum',
+  'pg5.martyrium-ignatii': 'Martyrium Ignatii',
   'pg5.martyrium-polycarpi': 'Martyrium Polycarpi',
   'openmgh.bsb00000794': 'Aurelius Symmachus', // not the translator, nor the pope
   // Once ascribed to Ambrose, and printed with his works.
