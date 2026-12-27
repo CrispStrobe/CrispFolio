@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
@@ -236,7 +237,7 @@ class _DetailViewState extends State<DetailView> {
       else
         _WordDetails(
           _detail,
-          key: ValueKey((_detail.pack, _detail.token, ShelfScope.of(context).items)),
+          key: ValueKey((_detail.pack, _detail.token)),
           beside: widget.beside,
           onLinked: widget.onLinked,
           onSearch: widget.onSearch,

@@ -131,7 +131,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Link the words better').last);
     await tester.pumpAndSettle();
-    expect(find.textContaining('takes 1 min or more'), findsOneWidget);
+    expect(find.textContaining('Allow at least 1 min'), findsOneWidget);
     expect(find.textContaining('116 MB'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();

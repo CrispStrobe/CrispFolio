@@ -466,8 +466,7 @@ void main() {
         expect(find.text('υιου θεου'), findsOneWidget);
         expect(find.text('left out'), findsOneWidget);
         expect(find.textContaining('1020'), findsNothing);
-        await tester.tap(find.text('8 more'));
-        await tester.pumpAndSettle();
+        await tapVisible(tester, find.text('8 more'));
         expect(find.textContaining('1020'), findsOneWidget);
 
         // Selecting witness 01 fetches its single-manuscript transcription beside the text.

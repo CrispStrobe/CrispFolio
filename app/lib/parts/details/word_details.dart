@@ -34,14 +34,25 @@ class _WordDetailsState extends State<_WordDetails> {
   late final List<Map<String, String>> _parts = [
     for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
   ];
-  late final Future<List<Json>> _entries = _lookUp();
+  late Future<List<Json>> _entries;
+  List<PackInfo>? _dictionaries;
 
-  /// Whether a dictionary for this language is installed.
-  int get _dictionaryCount => _shelf.packs
-      .where((p) => p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language))
-      .length;
+  bool get _served => _dictionaries!.isNotEmpty;
 
-  bool get _served => _dictionaryCount > 0;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final now = [
+      for (final p in ShelfScope.of(context).packs)
+        if (p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language)) p,
+    ];
+    // Replacing a dictionary must refresh an open word even if its ID stays
+    // the same. Saving a translation should leave the rest of the pane alone.
+    if (!listEquals(_dictionaries, now)) {
+      _dictionaries = now;
+      _entries = _lookUp();
+    }
+  }
 
   bool get _arabic => isArabic(_pack.info.language);
   bool _guessed(Map<String, String> part) => part['guess'] != null || isGuessed(_pack.info);
@@ -234,6 +245,7 @@ class _WordDetailsState extends State<_WordDetails> {
             StudySection('articles', tr('Dictionary articles'), [
               Later<List<Json>>(
                 _entries,
+                key: ObjectKey(_entries),
                 explain: explain,
                 (entries) => entries.isNotEmpty
                     ? Entries([
