@@ -2,6 +2,17 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### Passage analysis and source discovery
+
+- Integrate the new source registries and optional distilled models.
+- Offer a persistent language-specific model choice with explicit downloads.
+  Keep predictions attached to the original input and compare edition tags
+  only at exact written-word boundaries.
+- Measure Arabic predictions with and without vocalization against supplied
+  word classes. Keep the display and original byte offsets unchanged.
+- Group vocalized and unvocalized editions under Hadith. Test the
+  store restrictions, source search and installed editions.
+
 ### Desktop study verification
 
 - Check the signed desktop package with a missing helper, a missing model,
