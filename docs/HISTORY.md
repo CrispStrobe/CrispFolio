@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Volumes sharing a commentary archive use the same mirror worker, so one
+  volume cannot interrupt another volume’s checksum verification.
+
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
   words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the
   *Confessions* to the sermons on the Psalms, Chrysostom's homilies, Jerome's letters, Tertullian, Origen, Ephrem and Aphrahat. 277 of them stand beside the Greek, Latin or
