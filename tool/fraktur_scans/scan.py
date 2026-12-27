@@ -5,7 +5,7 @@ import re, statistics as st, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hocr import page, place, data
 
-FIX, KNOWN, BAD = data('fix', {}), data('known', {}), set(data('bad', []))
+FIX, KNOWN, BAD, SEEN = data('fix', {}), data('known', {}), set(data('bad', [])), set(data('seen', []))
 SMALL = set(
     'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr'.split()
 )
@@ -36,6 +36,10 @@ def split(L, size, norms=None, sect=False):
     h, b, n = _split(L, size, norms, sect)
     if b and SIGN.match(norm(b[-1]['t'])) and b[-1]['top'] > 0.8 * size[1]:
         b = b[:-1]
+    # a line of places far below the text
+    for i in range(max(1, len(b) - 3), len(b)):
+        if b[i]['top'] - b[i - 1]['top'] > 2.2 * (norms[1] if norms else 69) and CITE.match(norm(b[i]['t'])):
+            return h, b[:i], b[i:] + n
     if not n and len(b) > 6:
         for i in range(len(b) * 3 // 5, len(b)):
             t = norm(b[i]['t'])
@@ -194,9 +198,10 @@ def mend(t, spaced=False, sect=False):
     if spaced:
 
         def join(m):
-            return m[1] + m[2] if m[1] + m[2] in KNOWN and (m[1] not in KNOWN or m[2] not in KNOWN or len(m[2]) == 1) else m[0]
+            whole, odd = m[1] + m[2], m[1] not in KNOWN or m[2] not in KNOWN
+            return whole if whole in KNOWN and (odd or len(m[2]) == 1) or whole in SEEN and odd else m[0]
 
-        t = re.sub(r"\b([A-Za-zÄÖÜäöüß]+) ([a-zäöüß]{1,5})\b(?!\.)", join, t)
+        t = re.sub(r"\b([A-Za-zÄÖÜäöüß]+) ([a-zäöüß]{1,8})\b(?!\.)", join, t)
 
     def shift(m):
         a, b = m[1], m[2]
@@ -215,8 +220,8 @@ def mend(t, spaced=False, sect=False):
     return re.sub(r'\s+', ' ', re.sub(r'\s+([.,;:!?])', r'\1', t)).strip()
 
 
-def stream(v, a, b, sect=False):
-    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph."""
+def stream(v, a, b, sect=False, begin=None):
+    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph. `begin`: {page: (top, bottom)} of pages of which only a part is wanted."""
     out = []
     heads = []
     N = norms(v, a, b)
@@ -228,6 +233,8 @@ def stream(v, a, b, sect=False):
         L = trim(L, size)
         head, body, notes = split(L, size, N, sect)
         heads.append(head and head['t'])
+        if begin and n in begin:
+            body = [l for l in body if begin[n][0] <= l['top'] < begin[n][1]]
         if not body:
             continue
         full = [l for l in body if l['right'] - l['left'] > size[0] * 0.68]

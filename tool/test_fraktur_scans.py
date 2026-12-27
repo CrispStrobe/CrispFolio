@@ -38,7 +38,14 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual(max(chap.readings('I2').items(), key=lambda r: r[1])[0], 12)
 
     def test_a_misread_chapter_is_found_between_its_neighbours(self):
-        rows = [(1, 'head', '1. Vom Anfang.'), (1, 'p', 'Eins.'), (2, 'head', 'Z. Vom Fortgang.'), (2, 'p', 'Zwei.'), (3, 'head', '3. Vom Ende.'), (3, 'p', 'Drei.')]
+        rows = [
+            (1, 'head', '1. Vom Anfang.'),
+            (1, 'p', 'Eins.'),
+            (2, 'head', 'Z. Vom Fortgang.'),
+            (2, 'p', 'Zwei.'),
+            (3, 'head', '3. Vom Ende.'),
+            (3, 'p', 'Drei.'),
+        ]
         self.assertEqual([(c[0], c[2]) for c in chap.chapters(rows, 3)], [(1, 'Vom Anfang.'), (2, 'Vom Fortgang.'), (3, 'Vom Ende.')])
 
     def test_sections_also_within_a_paragraph(self):
@@ -46,7 +53,9 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual([(n, len(T)) for n, T in S], [(1, 1), (2, 1), (3, 2), (4, 1)])
 
     def test_cut_paragraphs_are_joined(self):
-        self.assertEqual(tei.joined(['Er sah den Men-', 'schen und ging.', '421', 'Darauf kam er.']), ['Er sah den Menschen und ging.', 'Darauf kam er.'])
+        self.assertEqual(
+            tei.joined(['Er sah den Men-', 'schen und ging.', '421', 'Darauf kam er.']), ['Er sah den Menschen und ging.', 'Darauf kam er.']
+        )
 
     def test_what_is_left_of_marks(self):
         self.assertEqual(tei.clean('· Einige) von ihnen (nicht alle) kamen. ö'), 'Einige von ihnen (nicht alle) kamen.')
