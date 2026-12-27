@@ -102,7 +102,7 @@ class FathersTei(unittest.TestCase):
             works = fathers_tei.json.load(f)['works']
         self.assertEqual(len({w['id'] for w in works}), len(works))
         self.assertEqual(len({w['file'] for w in works}), len(works))
-        known = {'id', 'author', 'title', 'file', 'from', 'of', 'join', 'plain', 'number', 'psalms', 'summaries', 'translator',
+        known = {'id', 'author', 'title', 'file', 'from', 'of', 'join', 'plain', 'number', 'psalms', 'summaries', 'translators',
                  'begin', 'count', 'add', 'chapters', 'shift', 'places', 'drop', 'as'}
         self.assertEqual(set().union(*works) - known, set())
 

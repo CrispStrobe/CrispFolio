@@ -13,7 +13,10 @@
      ]
     ]
    ],
-   "of": "Confessiones"
+   "of": "Confessiones",
+   "translators": [
+    "J. G. Pilkington"
+   ]
   },
   {
    "id": "fathers.augustine-letters",
@@ -28,7 +31,10 @@
      ]
     ]
    ],
-   "of": "Epistulae"
+   "of": "Epistulae",
+   "translators": [
+    "J. G. Cunningham"
+   ]
   },
   {
    "id": "fathers.augustine-city-of-god",
@@ -43,7 +49,12 @@
      ]
     ]
    ],
-   "of": "De civitate dei"
+   "of": "De civitate dei",
+   "translators": [
+    "Marcus Dods",
+    "George Wilson",
+    "J. J. Smith"
+   ]
   },
   {
    "id": "fathers.augustine-christian-doctrine",
@@ -58,7 +69,10 @@
      ]
     ]
    ],
-   "of": "De Doctrina Christiana Libri Quatuor"
+   "of": "De Doctrina Christiana Libri Quatuor",
+   "translators": [
+    "J. F. Shaw"
+   ]
   },
   {
    "id": "fathers.augustine-the-holy-trinity",
@@ -73,7 +87,10 @@
      ]
     ]
    ],
-   "of": "De Trinitate"
+   "of": "De Trinitate",
+   "translators": [
+    "Arthur West Haddan"
+   ]
   },
   {
    "id": "fathers.augustine-enchiridion",
@@ -88,7 +105,10 @@
      ]
     ]
    ],
-   "of": "Enchiridion"
+   "of": "Enchiridion",
+   "translators": [
+    "J. F. Shaw"
+   ]
   },
   {
    "id": "fathers.augustine-the-catechising-of-the-uninstructed",
@@ -103,7 +123,10 @@
      ]
     ]
    ],
-   "of": "De Catechizandis Rudibus"
+   "of": "De Catechizandis Rudibus",
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
+   ]
   },
   {
    "id": "fathers.augustine-treatise-on-faith-and-the-creed",
@@ -118,7 +141,10 @@
      ]
     ]
    ],
-   "of": "De Fide et Symbolo"
+   "of": "De Fide et Symbolo",
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
+   ]
   },
   {
    "id": "fathers.augustine-faith-of-things-not-seen",
@@ -145,7 +171,10 @@
      10,
      11
     ]
-   }
+   },
+   "translators": [
+    "C. L. Cornish"
+   ]
   },
   {
    "id": "fathers.augustine-the-profit-of-believing",
@@ -182,7 +211,10 @@
      35,
      36
     ]
-   }
+   },
+   "translators": [
+    "C. L. Cornish"
+   ]
   },
   {
    "id": "fathers.augustine-the-creed-a-sermon-to-the",
@@ -228,6 +260,9 @@
    "of": "De Continentia",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "C. L. Cornish"
    ]
   },
   {
@@ -273,7 +308,10 @@
      33,
      34
     ]
-   }
+   },
+   "translators": [
+    "C. L. Cornish"
+   ]
   },
   {
    "id": "fathers.augustine-holy-virginity",
@@ -348,7 +386,10 @@
      56,
      57
     ]
-   }
+   },
+   "translators": [
+    "C. L. Cornish"
+   ]
   },
   {
    "id": "fathers.augustine-the-good-of-widowhood",
@@ -390,7 +431,10 @@
      27,
      28
     ]
-   }
+   },
+   "translators": [
+    "C. L. Cornish"
+   ]
   },
   {
    "id": "fathers.augustine-lying",
@@ -430,7 +474,10 @@
      41,
      42
     ]
-   }
+   },
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-against-lying",
@@ -470,7 +517,10 @@
      40,
      41
     ]
-   }
+   },
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-work-of-monks",
@@ -522,7 +572,10 @@
      40,
      41
     ]
-   }
+   },
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-patience",
@@ -570,7 +623,10 @@
      26,
      26
     ]
-   }
+   },
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-care-to-be-had-for-the",
@@ -607,7 +663,10 @@
      21,
      22
     ]
-   }
+   },
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-the-morals-of-the-catholic-church",
@@ -628,6 +687,9 @@
      "^",
      "1."
     ]
+   ],
+   "translators": [
+    "Richard Stothert"
    ]
   },
   {
@@ -649,6 +711,9 @@
      "^",
      "2."
     ]
+   ],
+   "translators": [
+    "Richard Stothert"
    ]
   },
   {
@@ -664,7 +729,10 @@
      ]
     ]
    ],
-   "of": "Du Duabus Animabus"
+   "of": "Du Duabus Animabus",
+   "translators": [
+    "Albert Henry Newman"
+   ]
   },
   {
    "id": "fathers.augustine-acts-or-disputation-against-fortunatus-the",
@@ -685,6 +753,9 @@
      "^[12]\\.(.+)$",
      "\\1"
     ]
+   ],
+   "translators": [
+    "Albert Henry Newman"
    ]
   },
   {
@@ -700,7 +771,10 @@
      ]
     ]
    ],
-   "of": "Contra epistulam fundamenti"
+   "of": "Contra epistulam fundamenti",
+   "translators": [
+    "Richard Stothert"
+   ]
   },
   {
    "id": "fathers.augustine-reply-to-faustus-the-manichaean",
@@ -718,6 +792,9 @@
    "of": "Contra Faustum",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Richard Stothert"
    ]
   },
   {
@@ -736,6 +813,9 @@
    "of": "De Natura Boni",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Albert Henry Newman"
    ]
   },
   {
@@ -754,6 +834,9 @@
    "of": "De Baptismo",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "J. R. King"
    ]
   },
   {
@@ -780,6 +863,9 @@
    },
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "J. R. King"
    ]
   },
   {
@@ -797,6 +883,9 @@
    ],
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "J. R. King"
    ]
   },
   {
@@ -908,7 +997,10 @@
      21,
      22
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-the-spirit-and-the-letter",
@@ -963,7 +1055,10 @@
      61,
      64
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-nature-and-grace",
@@ -1055,7 +1150,10 @@
      83,
      84
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-mans-perfection-in-righteousness",
@@ -1095,7 +1193,10 @@
      43,
      44
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-the-proceedings-of-pelagius",
@@ -1149,7 +1250,10 @@
      59,
      60
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-the-grace-of-christ",
@@ -1224,6 +1328,9 @@
      "^",
      "1."
     ]
+   ],
+   "translators": [
+    "Peter Holmes"
    ]
   },
   {
@@ -1290,6 +1397,9 @@
      "^",
      "2."
     ]
+   ],
+   "translators": [
+    "Peter Holmes"
    ]
   },
   {
@@ -1381,7 +1491,10 @@
      57,
      59
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-the-soul-and-its-origin",
@@ -1482,7 +1595,10 @@
      37,
      38
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-against-two-letters-of-the-pelagians",
@@ -1563,7 +1679,10 @@
      29,
      32
     ]
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.augustine-grace-and-free-will",
@@ -1606,7 +1725,10 @@
      45,
      46
     ]
-   }
+   },
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.augustine-two-letters-to-valentinus-and-the",
@@ -1631,6 +1753,9 @@
      "^2\\b",
      "215"
     ]
+   ],
+   "translators": [
+    "Peter Holmes"
    ]
   },
   {
@@ -1666,7 +1791,10 @@
      46,
      49
     ]
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.augustine-the-predestination-of-the-saints",
@@ -1706,7 +1834,10 @@
      40,
      43
     ]
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.augustine-the-gift-of-perseverance",
@@ -1749,7 +1880,10 @@
      63,
      66
     ]
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.augustine-our-lords-sermon-on-the-mount",
@@ -1764,7 +1898,10 @@
      ]
     ]
    ],
-   "of": "De Sermone Domini In Monte Secundum Matthaeum"
+   "of": "De Sermone Domini In Monte Secundum Matthaeum",
+   "translators": [
+    "William Findlay"
+   ]
   },
   {
    "id": "fathers.augustine-harmony-of-the-gospels",
@@ -1785,6 +1922,9 @@
      "^(\\d+)\\.[^.]+\\.(\\d+)$",
      "\\1.\\2"
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -1800,7 +1940,10 @@
      ]
     ]
    ],
-   "number": "\\[([IVXLC]+)\\. ?Ben"
+   "number": "\\[([IVXLC]+)\\. ?Ben",
+   "translators": [
+    "R. G. MacMullen"
+   ]
   },
   {
    "id": "fathers.augustine-tractates-on-the-gospel-according-to",
@@ -1815,7 +1958,11 @@
      ]
     ]
    ],
-   "of": "In Evangelium Joannis Tractatus CXXIV"
+   "of": "In Evangelium Joannis Tractatus CXXIV",
+   "translators": [
+    "John Gibb",
+    "James Innes"
+   ]
   },
   {
    "id": "fathers.augustine-ten-homilies-on-the-first-epistle",
@@ -1830,7 +1977,10 @@
      ]
     ]
    ],
-   "of": "In Epistolam Joannis Ad Parthos Tractatus Decem"
+   "of": "In Epistolam Joannis Ad Parthos Tractatus Decem",
+   "translators": [
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.augustine-two-books-of-soliloquies",
@@ -1848,6 +1998,9 @@
    "of": "Soliloquiorum Libri Duo",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles C. Starbuck"
    ]
   },
   {
@@ -3597,7 +3750,11 @@
     "149.11": "149.15",
     "150.5": "150.6",
     "150.6": "150.8"
-   }
+   },
+   "translators": [
+    "J. E. Tweed",
+    "others"
+   ]
   },
   {
    "id": "fathers.chrysostom-the-priesthood",
@@ -3612,7 +3769,10 @@
      ]
     ]
    ],
-   "of": "De sacerdotio"
+   "of": "De sacerdotio",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-exhortation-to-theodore-after-his-fall",
@@ -3627,7 +3787,10 @@
      ]
     ]
    ],
-   "of": "Ad Theodorum lapsum"
+   "of": "Ad Theodorum lapsum",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-letter-to-a-young-widow",
@@ -3642,7 +3805,10 @@
      ]
     ]
    ],
-   "of": "Ad viduam juniorem"
+   "of": "Ad viduam juniorem",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-homily-on-st-ignatius",
@@ -3656,6 +3822,10 @@
       "vii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "William Richard Wood Stephens",
+    "T. P. Brandram"
    ]
   },
   {
@@ -3670,6 +3840,10 @@
       "vii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "William Richard Wood Stephens",
+    "T. P. Brandram"
    ]
   },
   {
@@ -3684,6 +3858,9 @@
       "viii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "R. Blackburn"
    ]
   },
   {
@@ -3699,7 +3876,11 @@
      ]
     ]
    ],
-   "of": "Catechesis ad illuminandos"
+   "of": "Catechesis ad illuminandos",
+   "translators": [
+    "William Richard Wood Stephens",
+    "T. P. Brandram"
+   ]
   },
   {
    "id": "fathers.chrysostom-three-homilies-concerning-the-power-of",
@@ -3714,7 +3895,10 @@
      ]
     ]
    ],
-   "of": "De diabolo tentatore homiliae III"
+   "of": "De diabolo tentatore homiliae III",
+   "translators": [
+    "T. P. Brandram"
+   ]
   },
   {
    "id": "fathers.chrysostom-against-marcionists-and-manichaeans-on-father",
@@ -3728,6 +3912,9 @@
       "xi.ii"
      ]
     ]
+   ],
+   "translators": [
+    "William Richard Wood Stephens"
    ]
   },
   {
@@ -3743,7 +3930,10 @@
      ]
     ]
    ],
-   "of": "In paralyticum demissum per tectum"
+   "of": "In paralyticum demissum per tectum",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-to-those-who-had-not-attended",
@@ -3758,7 +3948,10 @@
      ]
     ]
    ],
-   "of": "In illud: Si esurierit inimicus tuus"
+   "of": "In illud: Si esurierit inimicus tuus",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-against-publishing-the-errors-of-the",
@@ -3772,6 +3965,9 @@
       "xiv.ii"
      ]
     ]
+   ],
+   "translators": [
+    "R. Blackburn"
    ]
   },
   {
@@ -3787,7 +3983,10 @@
      ]
     ]
    ],
-   "of": "Homilia in Eutropium eunuchum"
+   "of": "Homilia in Eutropium eunuchum",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-homily-after-eutropius-had-been-found",
@@ -3802,7 +4001,10 @@
      ]
     ]
    ],
-   "of": "De capto Eutropio et de divitiarum vanitate"
+   "of": "De capto Eutropio et de divitiarum vanitate",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-no-one-can-harm-the-man",
@@ -3816,6 +4018,9 @@
       "xvi.iii"
      ]
     ]
+   ],
+   "translators": [
+    "William Richard Wood Stephens"
    ]
   },
   {
@@ -3830,6 +4035,9 @@
       "xvii"
      ]
     ]
+   ],
+   "translators": [
+    "William Richard Wood Stephens"
    ]
   },
   {
@@ -3845,7 +4053,10 @@
      ]
     ]
    ],
-   "of": "Epistolae ad Innocentium papam, with Innocent's letters"
+   "of": "Epistolae ad Innocentium papam, with Innocent's letters",
+   "translators": [
+    "William Richard Wood Stephens"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-the-statues-to-the",
@@ -3875,7 +4086,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Matthaeum"
+   "of": "Homiliae in Matthaeum",
+   "translators": [
+    "George Prevost"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-the-acts-of-the",
@@ -3890,7 +4104,12 @@
      ]
     ]
    ],
-   "of": "Homiliae in Acta Apostolorum"
+   "of": "Homiliae in Acta Apostolorum",
+   "translators": [
+    "J. Walker",
+    "J. Sheppard",
+    "H. Browne"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-the-epistle-to-the",
@@ -3908,6 +4127,10 @@
    "of": "Homiliae in Epistolam ad Romanos",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "John Brande Morris",
+    "William Henry Simcox"
    ]
   },
   {
@@ -3923,7 +4146,11 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam I ad Corinthios"
+   "of": "Homiliae in Epistolam I ad Corinthios",
+   "translators": [
+    "Hubert Kestell Cornish",
+    "John Medley"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-second-corinthians",
@@ -3938,7 +4165,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam II ad Corinthios"
+   "of": "Homiliae in Epistolam II ad Corinthios",
+   "translators": [
+    "J. Ashworth"
+   ]
   },
   {
    "id": "fathers.chrysostom-commentary-on-galatians",
@@ -3968,7 +4198,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam ad Ephesios"
+   "of": "Homiliae in Epistolam ad Ephesios",
+   "translators": [
+    "William John Copeland"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-philippians",
@@ -3983,7 +4216,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam ad Philippenses"
+   "of": "Homiliae in Epistolam ad Philippenses",
+   "translators": [
+    "William Charles Cotton"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-colossians",
@@ -3998,7 +4234,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam ad Colossenses"
+   "of": "Homiliae in Epistolam ad Colossenses",
+   "translators": [
+    "J. Ashworth"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-first-thessalonians",
@@ -4013,7 +4252,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam I ad Thessalonicenses"
+   "of": "Homiliae in Epistolam I ad Thessalonicenses",
+   "translators": [
+    "James Tweed"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-second-thessalonians",
@@ -4028,7 +4270,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam II ad Thessalonicenses"
+   "of": "Homiliae in Epistolam II ad Thessalonicenses",
+   "translators": [
+    "James Tweed"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-first-timothy",
@@ -4043,7 +4288,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam I ad Timotheum"
+   "of": "Homiliae in Epistolam I ad Timotheum",
+   "translators": [
+    "James Tweed"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-second-timothy",
@@ -4058,7 +4306,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam II ad Timotheum"
+   "of": "Homiliae in Epistolam II ad Timotheum",
+   "translators": [
+    "James Tweed"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-titus",
@@ -4073,7 +4324,10 @@
      ]
     ]
    ],
-   "of": "Homiliae in Epistolam ad Titum"
+   "of": "Homiliae in Epistolam ad Titum",
+   "translators": [
+    "James Tweed"
+   ]
   },
   {
    "id": "fathers.chrysostom-homilies-on-philemon",
@@ -4091,6 +4345,9 @@
    "of": "Homiliae in Epistolam ad Philemonem",
    "drop": [
     "pr\\.p10"
+   ],
+   "translators": [
+    "James Tweed"
    ]
   },
   {
@@ -4109,6 +4366,9 @@
    "of": "Homiliae in Joannem",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "G. T. Stupart"
    ]
   },
   {
@@ -4127,6 +4387,9 @@
    "of": "Homiliae in Epistolam ad Hebraeos",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Thomas Keble"
    ]
   },
   {
@@ -4143,7 +4406,11 @@
      ]
     ]
    ],
-   "of": "Contra Eunomium: Gregory's letter to Peter of Sebaste and Peter's reply"
+   "of": "Contra Eunomium: Gregory's letter to Peter of Sebaste and Peter's reply",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-against-eunomius",
@@ -4169,7 +4436,11 @@
      ]
     ]
    ],
-   "of": "Contra Eunomium"
+   "of": "Contra Eunomium",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-answer-to-eunomius-second-book",
@@ -4184,7 +4455,11 @@
      ]
     ]
    ],
-   "of": "Contra Eunomium, liber XIIb: In secundum Eunomii librum"
+   "of": "Contra Eunomium, liber XIIb: In secundum Eunomii librum",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-the-holy-spirit-against-the-followers",
@@ -4199,7 +4474,11 @@
      ]
     ]
    ],
-   "of": "Adversus Macedonianos, de Spiritu sancto"
+   "of": "Adversus Macedonianos, de Spiritu sancto",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-the-holy-trinity-and-of-the",
@@ -4213,6 +4492,10 @@
       "viii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
    ]
   },
   {
@@ -4228,7 +4511,11 @@
      ]
     ]
    ],
-   "of": "Ad Ablabium, quod non sint tres dii"
+   "of": "Ad Ablabium, quod non sint tres dii",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-the-faith",
@@ -4243,7 +4530,11 @@
      ]
     ]
    ],
-   "of": "Ad Simplicium, de fide"
+   "of": "Ad Simplicium, de fide",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-virginity",
@@ -4258,7 +4549,11 @@
      ]
     ]
    ],
-   "of": "De virginitate"
+   "of": "De virginitate",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-infants-early-deaths",
@@ -4273,7 +4568,11 @@
      ]
     ]
    ],
-   "of": "De infantibus praemature abreptis"
+   "of": "De infantibus praemature abreptis",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-pilgrimages",
@@ -4287,6 +4586,10 @@
       "ix.iv"
      ]
     ]
+   ],
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
    ]
   },
   {
@@ -4302,7 +4605,11 @@
      ]
     ]
    ],
-   "of": "De hominis opificio"
+   "of": "De hominis opificio",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-the-soul-and-the-resurrection",
@@ -4317,7 +4624,11 @@
      ]
     ]
    ],
-   "of": "De anima et resurrectione"
+   "of": "De anima et resurrectione",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-great-catechism",
@@ -4335,6 +4646,10 @@
    "of": "Oratio catechetica magna",
    "drop": [
     "a1.*"
+   ],
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
    ]
   },
   {
@@ -4350,7 +4665,11 @@
      ]
     ]
    ],
-   "of": "Oratio funebris in Meletium episcopum"
+   "of": "Oratio funebris in Meletium episcopum",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-the-baptism-of-christ",
@@ -4365,7 +4684,11 @@
      ]
     ]
    ],
-   "of": "In diem luminum"
+   "of": "In diem luminum",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.gregory-of-nyssa-letters",
@@ -4380,7 +4703,11 @@
      ]
     ]
    ],
-   "of": "Epistolae"
+   "of": "Epistolae",
+   "translators": [
+    "William Moore",
+    "Henry Austin Wilson"
+   ]
   },
   {
    "id": "fathers.jerome-letters",
@@ -4419,6 +4746,11 @@
    },
    "drop": [
     "(1|14|47|117)\\.pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4437,6 +4769,11 @@
    "of": "Vita Sancti Pauli Eremitae",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4455,6 +4792,11 @@
    "of": "Vita Sancti Hilarionis",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4473,6 +4815,11 @@
    "of": "Vita Malchi monachi",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4491,6 +4838,11 @@
    "of": "Dialogus contra Luciferianos",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4521,6 +4873,11 @@
    },
    "begin": [
     "1. I was requested by certain"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4540,6 +4897,11 @@
    "begin": [
     "1. Very few days have elapsed",
     "1. The second proposition of Jovinianus"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4558,6 +4920,11 @@
    "of": "Contra Vigilantium",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4576,6 +4943,11 @@
    "of": "Contra Iohannem Hierosolymitanum",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4594,6 +4966,11 @@
    "of": "Dialogus adversus Pelagianos",
    "drop": [
     "pr\\.pr"
+   ],
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
    ]
   },
   {
@@ -4609,7 +4986,12 @@
      ]
     ]
    ],
-   "plain": true
+   "plain": true,
+   "translators": [
+    "William Henry Fremantle",
+    "G. Lewis",
+    "W. G. Martley"
+   ]
   },
   {
    "id": "fathers.cyril-procatechesis-or-prologue-to-the-catechetical",
@@ -4624,7 +5006,10 @@
      ]
     ]
    ],
-   "of": "Procatechesis"
+   "of": "Procatechesis",
+   "translators": [
+    "Edwin Hamilton Gifford"
+   ]
   },
   {
    "id": "fathers.cyril-catechetical-lectures",
@@ -4656,7 +5041,10 @@
      ]
     ]
    ],
-   "of": "Catecheses illuminandorum I-XVIII"
+   "of": "Catecheses illuminandorum I-XVIII",
+   "translators": [
+    "Edwin Hamilton Gifford"
+   ]
   },
   {
    "id": "fathers.cyril-five-lectures-on-the-mysteries",
@@ -4675,7 +5063,10 @@
      ]
     ]
    ],
-   "of": "Catecheses mystagogicae I-V"
+   "of": "Catecheses mystagogicae I-V",
+   "translators": [
+    "Edwin Hamilton Gifford"
+   ]
   },
   {
    "id": "fathers.gregory-of-nazianzus-oration-1-on-easter-and-his",
@@ -4693,6 +5084,10 @@
    "of": "Oratio I: In sanctum Pascha et in tarditatem",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4711,6 +5106,10 @@
    "of": "Oratio II: Apologetica",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4729,6 +5128,10 @@
    "of": "Oratio III: Ad eos qui ipsum acciverant nec occurrerant",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4747,6 +5150,10 @@
    "of": "Oratio VII: In laudem Caesarii fratris",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4765,6 +5172,10 @@
    "of": "Oratio VIII: In laudem sororis Gorgoniae",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4783,6 +5194,10 @@
    "of": "Oratio XII: Ad patrem, cum ei curam ecclesiae commisisset",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4801,6 +5216,10 @@
    "of": "Oratio XVI: In patrem tacentem propter plagam grandinis",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4819,6 +5238,10 @@
    "of": "Oratio XVIII: Funebris in patrem",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4837,6 +5260,10 @@
    "of": "Oratio XXI: In laudem Athanasii",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4855,6 +5282,10 @@
    "of": "Adversus Eunomianos",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4873,6 +5304,10 @@
    "of": "De Theologia",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4891,6 +5326,10 @@
    "of": "De Filio (Orat. 29)",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4909,6 +5348,10 @@
    "of": "De Filio (Orat. 30)",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4927,6 +5370,10 @@
    "of": "De Spiritu Sancto",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4945,6 +5392,10 @@
    "of": "Oratio XXXIII: Contra Arianos et de seipso",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4963,6 +5414,10 @@
    "of": "Oratio XXXIV: In Aegyptiorum adventum",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4981,6 +5436,10 @@
    "of": "Oratio XXXVII: In dictum Evangelii: Cum consummasset Jesus hos sermones",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -4999,6 +5458,10 @@
    "of": "Oratio XXXVIII: In Theophania",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5017,6 +5480,10 @@
    "of": "Oratio XXXIX: In sancta Lumina",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5035,6 +5502,10 @@
    "of": "Oratio XL: In sanctum Baptisma",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5053,6 +5524,10 @@
    "of": "Oratio XLI: In Pentecosten",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5071,6 +5546,10 @@
    "of": "Oratio XLII: Supremum vale",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5089,6 +5568,10 @@
    "of": "Oratio XLIII: Funebris in laudem Basilii Magni",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5107,6 +5590,10 @@
    "of": "Oratio XLV: In sanctum Pascha",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5135,6 +5622,10 @@
      "^\\d+b?\\.(\\d+)\\.(p\\d+)$",
      "\\1.\\2"
     ]
+   ],
+   "translators": [
+    "Charles Gordon Browne",
+    "James Edward Swallow"
    ]
   },
   {
@@ -5153,6 +5644,9 @@
    "of": "De Spiritu sancto",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Blomfield Jackson"
    ]
   },
   {
@@ -5168,7 +5662,10 @@
      ]
     ]
    ],
-   "of": "Homiliae IX in Hexaemeron"
+   "of": "Homiliae IX in Hexaemeron",
+   "translators": [
+    "Blomfield Jackson"
+   ]
   },
   {
    "id": "fathers.basil-letters",
@@ -5183,7 +5680,10 @@
      ]
     ]
    ],
-   "of": "Epistulae"
+   "of": "Epistulae",
+   "translators": [
+    "Blomfield Jackson"
+   ]
   },
   {
    "id": "fathers.hilary-the-councils",
@@ -5198,7 +5698,10 @@
      ]
     ]
    ],
-   "of": "Liber de Synodis seu Fide Orientalium"
+   "of": "Liber de Synodis seu Fide Orientalium",
+   "translators": [
+    "Leighton Pullan"
+   ]
   },
   {
    "id": "fathers.hilary-the-trinity",
@@ -5213,7 +5716,12 @@
      ]
     ]
    ],
-   "of": "De Trinitate libri duodecim"
+   "of": "De Trinitate libri duodecim",
+   "translators": [
+    "Edward William Watson",
+    "E. N. Bennett",
+    "S. C. Gayford"
+   ]
   },
   {
    "id": "fathers.hilary-homilies-on-psalms-1-53-and",
@@ -5227,6 +5735,9 @@
       "ii.vi.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Hugh Fraser Stewart"
    ]
   },
   {
@@ -5242,7 +5753,10 @@
      ]
     ]
    ],
-   "of": "Fons scientiae (Pege gnoseos), pars III: Expositio fidei"
+   "of": "Fons scientiae (Pege gnoseos), pars III: Expositio fidei",
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
+   ]
   },
   {
    "id": "fathers.ambrose-the-duties-of-the-clergy",
@@ -5257,7 +5771,12 @@
      ]
     ]
    ],
-   "of": "De Officiis Ministrorum Libri Tres"
+   "of": "De Officiis Ministrorum Libri Tres",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-the-holy-spirit",
@@ -5272,7 +5791,12 @@
      ]
     ]
    ],
-   "of": "De Spiritu sancto"
+   "of": "De Spiritu sancto",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-the-decease-of-his-brother-satyrus",
@@ -5287,7 +5811,12 @@
      ]
     ]
    ],
-   "of": "De Excessu Fratris Sui Satyri Libri Duo"
+   "of": "De Excessu Fratris Sui Satyri Libri Duo",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-exposition-of-the-christian-faith",
@@ -5674,7 +6203,12 @@
     "5.19.232": "5.19.233",
     "5.19.233": "5.19.234",
     "5.19.234": "5.19.235"
-   }
+   },
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-the-mysteries",
@@ -5689,7 +6223,12 @@
      ]
     ]
    ],
-   "of": "De Mysteriis Liber Unus"
+   "of": "De Mysteriis Liber Unus",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-repentance",
@@ -5704,7 +6243,12 @@
      ]
     ]
    ],
-   "of": "De paenitentia"
+   "of": "De paenitentia",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-virgins",
@@ -5745,7 +6289,12 @@
     "1.12.64": "1.11.64",
     "1.12.65": "1.11.65",
     "1.12.66": "1.11.66"
-   }
+   },
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-widows",
@@ -5760,7 +6309,12 @@
      ]
     ]
    ],
-   "of": "De Viduis Liber Unus"
+   "of": "De Viduis Liber Unus",
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
+   ]
   },
   {
    "id": "fathers.ambrose-selections-from-the-letters",
@@ -5777,6 +6331,11 @@
    ],
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "H. de Romestin",
+    "E. de Romestin",
+    "H. T. F. Duckworth"
    ]
   },
   {
@@ -5792,7 +6351,10 @@
      ]
     ]
    ],
-   "of": "Vita Sancti Martini"
+   "of": "Vita Sancti Martini",
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.sulpicius-severus-letters",
@@ -5807,7 +6369,10 @@
      ]
     ]
    ],
-   "of": "Epistolae"
+   "of": "Epistolae",
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.sulpicius-severus-dialogues",
@@ -5822,7 +6387,10 @@
      ]
     ]
    ],
-   "of": "Dialogi"
+   "of": "Dialogi",
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.sulpicius-severus-doubtful-letters",
@@ -5869,7 +6437,10 @@
     "2.17": "2.20",
     "2.18": "2.21",
     "2.19": "2.22"
-   }
+   },
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.sulpicius-severus-sacred-history",
@@ -5884,7 +6455,10 @@
      ]
     ]
    ],
-   "of": "Chronica"
+   "of": "Chronica",
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.vincent-commonitory",
@@ -5905,6 +6479,9 @@
      "^(\\d+)\\.\\d+$",
      "\\1"
     ]
+   ],
+   "translators": [
+    "Charles Abel Heurtley"
    ]
   },
   {
@@ -5920,7 +6497,10 @@
      ]
     ]
    ],
-   "of": "De coenobiorum institutis"
+   "of": "De coenobiorum institutis",
+   "translators": [
+    "Edgar C. S. Gibson"
+   ]
   },
   {
    "id": "fathers.john-cassian-conferences",
@@ -5938,7 +6518,10 @@
     ]
    ],
    "of": "Collationes",
-   "join": true
+   "join": true,
+   "translators": [
+    "Edgar C. S. Gibson"
+   ]
   },
   {
    "id": "fathers.john-cassian-the-incarnation-of-the-lord-against",
@@ -5953,7 +6536,10 @@
      ]
     ]
    ],
-   "of": "De incarnatione Christi"
+   "of": "De incarnatione Christi",
+   "translators": [
+    "Edgar C. S. Gibson"
+   ]
   },
   {
    "id": "fathers.leo-the-great-letters",
@@ -6040,7 +6626,10 @@
       -1
      ]
     ]
-   }
+   },
+   "translators": [
+    "Charles Lett Feltoe"
+   ]
   },
   {
    "id": "fathers.leo-the-great-sermons",
@@ -6055,7 +6644,10 @@
      ]
     ]
    ],
-   "of": "Sermones"
+   "of": "Sermones",
+   "translators": [
+    "Charles Lett Feltoe"
+   ]
   },
   {
    "id": "fathers.gregory-the-great-book-of-pastoral-rule",
@@ -6073,6 +6665,9 @@
    "of": "Regula pastoralis",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "James Barmby"
    ]
   },
   {
@@ -6095,7 +6690,10 @@
     ]
    ],
    "of": "Registri Epistolarum",
-   "join": true
+   "join": true,
+   "translators": [
+    "James Barmby"
+   ]
   },
   {
    "id": "fathers.ephrem-the-syrian-nisibene-hymns",
@@ -6110,7 +6708,10 @@
      ]
     ]
    ],
-   "of": "Nisibis"
+   "of": "Nisibis",
+   "translators": [
+    "Joseph T. Sarsfield Stopford"
+   ]
   },
   {
    "id": "fathers.ephrem-the-syrian-hymns-on-the-nativity",
@@ -6125,7 +6726,11 @@
      ]
     ]
    ],
-   "of": "Nativity"
+   "of": "Nativity",
+   "translators": [
+    "John Brande Morris",
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.ephrem-the-syrian-hymns-for-the-feast-of-the",
@@ -6139,6 +6744,9 @@
       "iii.vi"
      ]
     ]
+   ],
+   "translators": [
+    "Albert Edward Johnston"
    ]
   },
   {
@@ -6153,6 +6761,9 @@
       "iii.vii"
      ]
     ]
+   ],
+   "translators": [
+    "John Brande Morris"
    ]
   },
   {
@@ -6167,6 +6778,9 @@
       "iii.viii"
      ]
     ]
+   ],
+   "translators": [
+    "Albert Edward Johnston"
    ]
   },
   {
@@ -6181,6 +6795,9 @@
       "iii.ix.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Albert Edward Johnston"
    ]
   },
   {
@@ -6196,7 +6813,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 1: On Faith"
+   "of": "Demonstration 1: On Faith",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-5-of-wars",
@@ -6211,7 +6831,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 5: On Wars"
+   "of": "Demonstration 5: On Wars",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-6-of-monks",
@@ -6226,7 +6849,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 6: On the Bnay Qyama"
+   "of": "Demonstration 6: On the Bnay Qyama",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-8-of-the-resurrection-of",
@@ -6241,7 +6867,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 8: On the Resurrection of the Dead"
+   "of": "Demonstration 8: On the Resurrection of the Dead",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-10-of-pastors",
@@ -6256,7 +6885,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 10: On Shepherds"
+   "of": "Demonstration 10: On Shepherds",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-17-of-christ-the-son",
@@ -6271,7 +6903,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 17: On the Messiah, that he is the Son of God"
+   "of": "Demonstration 17: On the Messiah, that he is the Son of God",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-21-of-persecution",
@@ -6286,7 +6921,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 21: On Persecution"
+   "of": "Demonstration 21: On Persecution",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.aphrahat-demonstration-22-of-death-and-the",
@@ -6301,7 +6939,10 @@
      ]
     ]
    ],
-   "of": "Demonstration 22: On Death and the Last Times"
+   "of": "Demonstration 22: On Death and the Last Times",
+   "translators": [
+    "Albert Edward Johnston"
+   ]
   },
   {
    "id": "fathers.clement-first-epistle-to-the-corinthians",
@@ -6316,7 +6957,11 @@
      ]
     ]
    ],
-   "of": "The First Epistle of Clement to the Corinthians"
+   "of": "The First Epistle of Clement to the Corinthians",
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.diognetus-epistle-to-diognetus",
@@ -6331,7 +6976,11 @@
      ]
     ]
    ],
-   "of": "Epistula ad Diognetum"
+   "of": "Epistula ad Diognetum",
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.polycarp-epistle-to-the-philippians",
@@ -6346,7 +6995,11 @@
      ]
     ]
    ],
-   "of": "Epistula ad Philippenses"
+   "of": "Epistula ad Philippenses",
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.martyrium-polycarpi-martyrdom-of-polycarp",
@@ -6361,7 +7014,11 @@
      ]
     ]
    ],
-   "of": "The Martyrdom of Polycarp"
+   "of": "The Martyrdom of Polycarp",
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.ignatius-epistles-shorter-longer-and-syriac-versions",
@@ -6375,6 +7032,10 @@
       "v"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
    ]
   },
   {
@@ -6390,7 +7051,11 @@
      ]
     ]
    ],
-   "of": "The Epistle of Barnabas"
+   "of": "The Epistle of Barnabas",
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.papias-fragments",
@@ -6404,6 +7069,10 @@
       "vii.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Roberts",
+    "James Donaldson"
    ]
   },
   {
@@ -6419,7 +7088,10 @@
      ]
     ]
    ],
-   "of": "Apologia I"
+   "of": "Apologia I",
+   "translators": [
+    "Marcus Dods"
+   ]
   },
   {
    "id": "fathers.justin-martyr-second-apology",
@@ -6434,7 +7106,10 @@
      ]
     ]
    ],
-   "of": "Apologia secunda"
+   "of": "Apologia secunda",
+   "translators": [
+    "Marcus Dods"
+   ]
   },
   {
    "id": "fathers.justin-martyr-dialogue-with-trypho",
@@ -6449,7 +7124,10 @@
      ]
     ]
    ],
-   "of": "Dialogue with Trypho"
+   "of": "Dialogue with Trypho",
+   "translators": [
+    "George Reith"
+   ]
   },
   {
    "id": "fathers.justin-martyr-discourse-to-the-greeks",
@@ -6463,6 +7141,9 @@
       "viii.v"
      ]
     ]
+   ],
+   "translators": [
+    "Marcus Dods"
    ]
   },
   {
@@ -6477,6 +7158,9 @@
       "viii.vi"
      ]
     ]
+   ],
+   "translators": [
+    "Marcus Dods"
    ]
   },
   {
@@ -6491,6 +7175,9 @@
       "viii.vii"
      ]
     ]
+   ],
+   "translators": [
+    "George Reith"
    ]
   },
   {
@@ -6505,6 +7192,9 @@
       "viii.viii"
      ]
     ]
+   ],
+   "translators": [
+    "Marcus Dods"
    ]
   },
   {
@@ -6520,7 +7210,11 @@
      ]
     ]
    ],
-   "of": "Libros quinque adversus haereses"
+   "of": "Libros quinque adversus haereses",
+   "translators": [
+    "Alexander Roberts",
+    "W. H. Rambaut"
+   ]
   },
   {
    "id": "fathers.hermas-pastor-of-hermas",
@@ -6540,7 +7234,10 @@
     "1": 0,
     "2": 5,
     "3": 17
-   }
+   },
+   "translators": [
+    "Frederick Crombie"
+   ]
   },
   {
    "id": "fathers.tatian-address-to-the-greeks",
@@ -6555,7 +7252,10 @@
      ]
     ]
    ],
-   "of": "Oratio ad Graecos"
+   "of": "Oratio ad Graecos",
+   "translators": [
+    "J. E. Ryland"
+   ]
   },
   {
    "id": "fathers.tatian-fragments",
@@ -6569,6 +7269,9 @@
       "iii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "J. E. Ryland"
    ]
   },
   {
@@ -6584,7 +7287,10 @@
      ]
     ]
    ],
-   "of": "Ad Autolycum libri III"
+   "of": "Ad Autolycum libri III",
+   "translators": [
+    "Marcus Dods"
+   ]
   },
   {
    "id": "fathers.athenagoras-plea-for-the-christians",
@@ -6599,7 +7305,10 @@
      ]
     ]
    ],
-   "of": "Legatio sive Supplicatio pro Christianis"
+   "of": "Legatio sive Supplicatio pro Christianis",
+   "translators": [
+    "Benjamin Plummer Pratten"
+   ]
   },
   {
    "id": "fathers.athenagoras-resurrection-of-the-dead",
@@ -6614,7 +7323,10 @@
      ]
     ]
    ],
-   "of": "De Resurrectione"
+   "of": "De Resurrectione",
+   "translators": [
+    "Benjamin Plummer Pratten"
+   ]
   },
   {
    "id": "fathers.clement-exhortation-to-the-heathen",
@@ -6629,7 +7341,10 @@
      ]
     ]
    ],
-   "of": "Protrepticus"
+   "of": "Protrepticus",
+   "translators": [
+    "William Wilson"
+   ]
   },
   {
    "id": "fathers.clement-instructor",
@@ -6652,7 +7367,10 @@
       -1
      ]
     ]
-   }
+   },
+   "translators": [
+    "William Wilson"
+   ]
   },
   {
    "id": "fathers.clement-stromata-or-miscellanies",
@@ -6667,7 +7385,10 @@
      ]
     ]
    ],
-   "of": "Stromata"
+   "of": "Stromata",
+   "translators": [
+    "William Wilson"
+   ]
   },
   {
    "id": "fathers.clement-who-is-the-rich-man-that",
@@ -6682,7 +7403,10 @@
      ]
     ]
    ],
-   "of": "Quis Dis Salvetur"
+   "of": "Quis Dis Salvetur",
+   "translators": [
+    "William Wilson"
+   ]
   },
   {
    "id": "fathers.tertullian-apology",
@@ -6697,7 +7421,10 @@
      ]
     ]
    ],
-   "of": "Apologeticum"
+   "of": "Apologeticum",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-idolatry",
@@ -6712,7 +7439,10 @@
      ]
     ]
    ],
-   "of": "De Idololatria"
+   "of": "De Idololatria",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-shows",
@@ -6727,7 +7457,10 @@
      ]
     ]
    ],
-   "of": "De Spectaculis"
+   "of": "De Spectaculis",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-chaplet",
@@ -6742,7 +7475,10 @@
      ]
     ]
    ],
-   "of": "De Corona"
+   "of": "De Corona",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-to-scapula",
@@ -6757,7 +7493,10 @@
      ]
     ]
    ],
-   "of": "Ad Scapulam"
+   "of": "Ad Scapulam",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-to-the-nations",
@@ -6772,7 +7511,10 @@
      ]
     ]
    ],
-   "of": "Ad Nationes Libri Duo"
+   "of": "Ad Nationes Libri Duo",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-answer-to-the-jews",
@@ -6787,7 +7529,10 @@
      ]
     ]
    ],
-   "of": "Adversus Judaeos Liber"
+   "of": "Adversus Judaeos Liber",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-souls-testimony",
@@ -6802,7 +7547,10 @@
      ]
     ]
    ],
-   "of": "De Testimionio Animae"
+   "of": "De Testimionio Animae",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-treatise-on-the-soul",
@@ -6817,7 +7565,10 @@
      ]
     ]
    ],
-   "of": "De Anima"
+   "of": "De Anima",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-prescription-against-heretics",
@@ -6832,7 +7583,10 @@
      ]
     ]
    ],
-   "of": "De Praescriptionibus Hereticorum"
+   "of": "De Praescriptionibus Hereticorum",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-five-books-against-marcion",
@@ -6850,6 +7604,9 @@
    "of": "Adversus Marcionem",
    "drop": [
     "4\\.44.*"
+   ],
+   "translators": [
+    "Peter Holmes"
    ]
   },
   {
@@ -6865,7 +7622,10 @@
      ]
     ]
    ],
-   "of": "Adversus Hermogenem"
+   "of": "Adversus Hermogenem",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-against-the-valentinians",
@@ -6880,7 +7640,10 @@
      ]
     ]
    ],
-   "of": "Adversus Valentinianos"
+   "of": "Adversus Valentinianos",
+   "translators": [
+    "Alexander Roberts"
+   ]
   },
   {
    "id": "fathers.tertullian-the-flesh-of-christ",
@@ -6895,7 +7658,10 @@
      ]
     ]
    ],
-   "of": "De Carne Christi"
+   "of": "De Carne Christi",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-the-resurrection-of-the-flesh",
@@ -6910,7 +7676,10 @@
      ]
     ]
    ],
-   "of": "De Carnis Resurrectione"
+   "of": "De Carnis Resurrectione",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-against-praxeas",
@@ -6925,7 +7694,10 @@
      ]
     ]
    ],
-   "of": "Adversus Praxean"
+   "of": "Adversus Praxean",
+   "translators": [
+    "Peter Holmes"
+   ]
   },
   {
    "id": "fathers.tertullian-scorpiace",
@@ -6940,7 +7712,10 @@
      ]
     ]
    ],
-   "of": "Scorpiace"
+   "of": "Scorpiace",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-against-all-heresies",
@@ -6955,7 +7730,10 @@
      ]
     ]
    ],
-   "of": "Adversus Omnes Haereses"
+   "of": "Adversus Omnes Haereses",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-repentance",
@@ -6970,7 +7748,10 @@
      ]
     ]
    ],
-   "of": "De Paenitentia"
+   "of": "De Paenitentia",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-baptism",
@@ -6985,7 +7766,10 @@
      ]
     ]
    ],
-   "of": "De Baptismo"
+   "of": "De Baptismo",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-prayer",
@@ -7000,7 +7784,10 @@
      ]
     ]
    ],
-   "of": "De Oratione"
+   "of": "De Oratione",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-to-the-martyrs",
@@ -7015,7 +7802,10 @@
      ]
     ]
    ],
-   "of": "Ad Martyras"
+   "of": "Ad Martyras",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.martyrium-perpetuae-et-felicitatis-passion-of-the-holy-martyrs-perpetua",
@@ -7031,7 +7821,10 @@
     ]
    ],
    "of": "Passio Perpetuae et Felicitatis",
-   "count": 2
+   "count": 2,
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.tertullian-patience",
@@ -7046,7 +7839,10 @@
      ]
     ]
    ],
-   "of": "De Patientia"
+   "of": "De Patientia",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-the-pallium",
@@ -7061,7 +7857,10 @@
      ]
     ]
    ],
-   "of": "De Pallio"
+   "of": "De Pallio",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-the-apparel-of-women",
@@ -7076,7 +7875,10 @@
      ]
     ]
    ],
-   "of": "De Cultu Feminarum"
+   "of": "De Cultu Feminarum",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-the-veiling-of-virgins",
@@ -7091,7 +7893,10 @@
      ]
     ]
    ],
-   "of": "De Virginibus Velandis"
+   "of": "De Virginibus Velandis",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-to-his-wife",
@@ -7106,7 +7911,10 @@
      ]
     ]
    ],
-   "of": "ad Uxorem"
+   "of": "ad Uxorem",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-exhortation-to-chastity",
@@ -7121,7 +7929,10 @@
      ]
     ]
    ],
-   "of": "De Exhortatione Castitatis Liber"
+   "of": "De Exhortatione Castitatis Liber",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-monogamy",
@@ -7136,7 +7947,10 @@
      ]
     ]
    ],
-   "of": "De Monogamia"
+   "of": "De Monogamia",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-modesty",
@@ -7151,7 +7965,10 @@
      ]
     ]
    ],
-   "of": "De Pudicitia"
+   "of": "De Pudicitia",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-fasting",
@@ -7166,7 +7983,10 @@
      ]
     ]
    ],
-   "of": "De ieiunio adversus psychicos"
+   "of": "De ieiunio adversus psychicos",
+   "translators": [
+    "Sydney Thelwall"
+   ]
   },
   {
    "id": "fathers.tertullian-flight-in-persecution",
@@ -7187,6 +8007,9 @@
      "^1\\.(.+)$",
      "\\1"
     ]
+   ],
+   "translators": [
+    "Sydney Thelwall"
    ]
   },
   {
@@ -7202,7 +8025,10 @@
      ]
     ]
    ],
-   "of": "Octavius"
+   "of": "Octavius",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.commodianus-instructions",
@@ -7299,7 +8125,10 @@
     "78": "2.37",
     "79": "2.38",
     "80": "2.39"
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.origen-first-principles",
@@ -7314,7 +8143,10 @@
      ]
     ]
    ],
-   "of": "De principiis"
+   "of": "De principiis",
+   "translators": [
+    "Frederick Crombie"
+   ]
   },
   {
    "id": "fathers.julius-africanus-letter-to-origen-about-the-history",
@@ -7328,6 +8160,9 @@
       "vi.vi"
      ]
     ]
+   ],
+   "translators": [
+    "Frederick Crombie"
    ]
   },
   {
@@ -7342,6 +8177,9 @@
       "vi.iv"
      ]
     ]
+   ],
+   "translators": [
+    "Frederick Crombie"
    ]
   },
   {
@@ -7357,7 +8195,10 @@
      ]
     ]
    ],
-   "of": "Epistula ad Africanum"
+   "of": "Epistula ad Africanum",
+   "translators": [
+    "Frederick Crombie"
+   ]
   },
   {
    "id": "fathers.origen-letter-to-gregory",
@@ -7371,6 +8212,9 @@
       "vi.viii"
      ]
     ]
+   ],
+   "translators": [
+    "Frederick Crombie"
    ]
   },
   {
@@ -7385,6 +8229,9 @@
       "xv.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Allan Menzies"
    ]
   },
   {
@@ -7400,7 +8247,11 @@
      ]
     ]
    ],
-   "of": "Contra Celsum"
+   "of": "Contra Celsum",
+   "translators": [
+    "Frederick Crombie",
+    "W. H. Cairns"
+   ]
   },
   {
    "id": "fathers.hippolytus-refutation-of-all-heresies",
@@ -7467,7 +8318,10 @@
       4
      ]
     ]
-   }
+   },
+   "translators": [
+    "John Henry MacMahon"
+   ]
   },
   {
    "id": "fathers.hippolytus-extant-works-and-fragments",
@@ -7481,6 +8335,9 @@
       "iii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7495,6 +8352,9 @@
       "iii.v"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7509,6 +8369,9 @@
       "iv.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Robert Ernest Wallis"
    ]
   },
   {
@@ -7525,7 +8388,10 @@
     ]
    ],
    "of": "Epistulae",
-   "number": "(?:Ep|Epistle)\\.? ([ivxlcIVXLC]+)\\b(?!\\. Ox)"
+   "number": "(?:Ep|Epistle)\\.? ([ivxlcIVXLC]+)\\b(?!\\. Ox)",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-unity-of-the-church",
@@ -7540,7 +8406,10 @@
      ]
     ]
    ],
-   "of": "De unitate ecclesiae"
+   "of": "De unitate ecclesiae",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-dress-of-virgins",
@@ -7555,7 +8424,10 @@
      ]
     ]
    ],
-   "of": "De habitu virginum"
+   "of": "De habitu virginum",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-lapsed",
@@ -7570,7 +8442,10 @@
      ]
     ]
    ],
-   "of": "De Lapsis"
+   "of": "De Lapsis",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-lords-prayer",
@@ -7585,7 +8460,10 @@
      ]
     ]
    ],
-   "of": "De oratione dominica"
+   "of": "De oratione dominica",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-address-to-demetrianus",
@@ -7600,7 +8478,10 @@
      ]
     ]
    ],
-   "of": "Ad Demetrianum"
+   "of": "Ad Demetrianum",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-vanity-of-idols",
@@ -7615,7 +8496,10 @@
      ]
     ]
    ],
-   "of": "De idolorum vanitate"
+   "of": "De idolorum vanitate",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-mortality",
@@ -7630,7 +8514,10 @@
      ]
     ]
    ],
-   "of": "De mortalitate"
+   "of": "De mortalitate",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-works-and-alms",
@@ -7645,7 +8532,10 @@
      ]
     ]
    ],
-   "of": "De Opere et Eleemosynis"
+   "of": "De Opere et Eleemosynis",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-the-advantage-of-patience",
@@ -7660,7 +8550,10 @@
      ]
     ]
    ],
-   "of": "De Bono Patientiae"
+   "of": "De Bono Patientiae",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-jealousy-and-envy",
@@ -7675,7 +8568,10 @@
      ]
     ]
    ],
-   "of": "De Zelo et Livore"
+   "of": "De Zelo et Livore",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-exhortation-to-martyrdom-addressed-to-fortunatus",
@@ -7690,7 +8586,10 @@
      ]
     ]
    ],
-   "of": "De exhortatione martyrii ad Fortunatum"
+   "of": "De exhortatione martyrii ad Fortunatum",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-testimonies-against-the-jews",
@@ -7723,7 +8622,10 @@
       -1
      ]
     ]
-   }
+   },
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.cyprian-seventh-council-of-carthage-concerning-the",
@@ -7738,7 +8640,10 @@
      ]
     ]
    ],
-   "of": "Sententiae Episcoporum"
+   "of": "Sententiae Episcoporum",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-the-public-shows",
@@ -7753,7 +8658,10 @@
      ]
     ]
    ],
-   "of": "De Spectaculis"
+   "of": "De Spectaculis",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-the-glory-of-martyrdom",
@@ -7768,7 +8676,10 @@
      ]
     ]
    ],
-   "of": "De Laude Martyrii"
+   "of": "De Laude Martyrii",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-discipline-and-advantage-of-chastity",
@@ -7783,7 +8694,10 @@
      ]
     ]
    ],
-   "of": "De Disciplina et bono pudicitiae"
+   "of": "De Disciplina et bono pudicitiae",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-exhortation-to-repentance",
@@ -7797,6 +8711,9 @@
       "iv.vii.v"
      ]
     ]
+   ],
+   "translators": [
+    "Robert Ernest Wallis"
    ]
   },
   {
@@ -7811,6 +8728,9 @@
       "v.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7829,6 +8749,9 @@
    "of": "De Trinitate",
    "drop": [
     "pr"
+   ],
+   "translators": [
+    "Robert Ernest Wallis"
    ]
   },
   {
@@ -7844,7 +8767,10 @@
      ]
     ]
    ],
-   "of": "De cibis Iudaicis"
+   "of": "De cibis Iudaicis",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-treatise-against-the-heretic-novatian",
@@ -7859,7 +8785,10 @@
      ]
     ]
    ],
-   "of": "Ad Novatianum"
+   "of": "Ad Novatianum",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.pseudo-cyprian-treatise-on-re-baptism",
@@ -7874,7 +8803,10 @@
      ]
     ]
    ],
-   "of": "De Rebaptismate"
+   "of": "De Rebaptismate",
+   "translators": [
+    "Robert Ernest Wallis"
+   ]
   },
   {
    "id": "fathers.gregory-thaumaturgus-works-acknowledged-and-dubious",
@@ -7889,6 +8821,9 @@
       "iii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7904,6 +8839,9 @@
       "iv.iv"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7935,6 +8873,9 @@
       "vii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7955,6 +8896,9 @@
      "^(\\d+)\\.\\d+$",
      "\\1"
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -7969,6 +8913,9 @@
       "viii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "James B. H. Hawkins"
    ]
   },
   {
@@ -7983,6 +8930,9 @@
       "ix.iii"
      ]
     ]
+   ],
+   "translators": [
+    "James B. H. Hawkins"
    ]
   },
   {
@@ -7997,6 +8947,9 @@
       "ix.iv"
      ]
     ]
+   ],
+   "translators": [
+    "James B. H. Hawkins"
    ]
   },
   {
@@ -8011,6 +8964,9 @@
       "ix.vi"
      ]
     ]
+   ],
+   "translators": [
+    "James B. H. Hawkins"
    ]
   },
   {
@@ -8025,6 +8981,9 @@
       "x.iii"
      ]
     ]
+   ],
+   "translators": [
+    "James B. H. Hawkins"
    ]
   },
   {
@@ -8040,7 +8999,10 @@
      ]
     ]
    ],
-   "of": "Symposium Sive Convivium Decem Virginum"
+   "of": "Symposium Sive Convivium Decem Virginum",
+   "translators": [
+    "William Robinson Clark"
+   ]
   },
   {
    "id": "fathers.methodius-free-will",
@@ -8055,7 +9017,10 @@
      ]
     ]
    ],
-   "of": "De Libero Arbitrio"
+   "of": "De Libero Arbitrio",
+   "translators": [
+    "William Robinson Clark"
+   ]
   },
   {
    "id": "fathers.methodius-from-the-discourse-on-the-resurrection",
@@ -8070,7 +9035,10 @@
      ]
     ]
    ],
-   "of": "De Resurrectione"
+   "of": "De Resurrectione",
+   "translators": [
+    "William Robinson Clark"
+   ]
   },
   {
    "id": "fathers.methodius-fragments",
@@ -8084,6 +9052,9 @@
       "xi.vi"
      ]
     ]
+   ],
+   "translators": [
+    "William Robinson Clark"
    ]
   },
   {
@@ -8098,6 +9069,9 @@
       "xi.x"
      ]
     ]
+   ],
+   "translators": [
+    "William Robinson Clark"
    ]
   },
   {
@@ -8113,6 +9087,9 @@
       "xi.xii"
      ]
     ]
+   ],
+   "translators": [
+    "William Robinson Clark"
    ]
   },
   {
@@ -8128,7 +9105,10 @@
      ]
     ]
    ],
-   "of": "Sermo De Simeone Et Anna [Sp.]"
+   "of": "Sermo De Simeone Et Anna [Sp.]",
+   "translators": [
+    "William Robinson Clark"
+   ]
   },
   {
    "id": "fathers.methodius-oration-on-the-palms",
@@ -8142,6 +9122,9 @@
       "xi.ix"
      ]
     ]
+   ],
+   "translators": [
+    "William Robinson Clark"
    ]
   },
   {
@@ -8157,7 +9140,11 @@
      ]
     ]
    ],
-   "of": "Adversus Nationes"
+   "of": "Adversus Nationes",
+   "translators": [
+    "Hamilton Bryce",
+    "Hugh Campbell"
+   ]
   },
   {
    "id": "fathers.lactantius-divine-institutes",
@@ -8178,7 +9165,10 @@
      ]
     ]
    ],
-   "of": "Divinarum Institutionum"
+   "of": "Divinarum Institutionum",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-epitome-of-the-divine-institutes",
@@ -8193,7 +9183,10 @@
      ]
     ]
    ],
-   "of": "Epitome Divinarum Institutionum"
+   "of": "Epitome Divinarum Institutionum",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-treatise-on-the-anger-of-god",
@@ -8208,7 +9201,10 @@
      ]
     ]
    ],
-   "of": "De Ira Dei"
+   "of": "De Ira Dei",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-the-workmanship-of-god",
@@ -8223,7 +9219,10 @@
      ]
     ]
    ],
-   "of": "De Opificio Dei"
+   "of": "De Opificio Dei",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-manner-in-which-the-persecutors-died",
@@ -8238,7 +9237,10 @@
      ]
     ]
    ],
-   "of": "De Mortibus Persecutorum"
+   "of": "De Mortibus Persecutorum",
+   "translators": [
+    "Lord Hailes"
+   ]
   },
   {
    "id": "fathers.lactantius-phoenix",
@@ -8253,7 +9255,10 @@
      ]
     ]
    ],
-   "of": "De ave phoenice"
+   "of": "De ave phoenice",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-poem-on-the-passion-of-the",
@@ -8268,7 +9273,10 @@
      ]
     ]
    ],
-   "of": "Carmen de Passione Domini"
+   "of": "Carmen de Passione Domini",
+   "translators": [
+    "William Fletcher"
+   ]
   },
   {
    "id": "fathers.lactantius-fragments",
@@ -8292,6 +9300,9 @@
      "^pr\\.",
      ""
     ]
+   ],
+   "translators": [
+    "William Fletcher"
    ]
   },
   {
@@ -8306,6 +9317,9 @@
       "vi.i"
      ]
     ]
+   ],
+   "translators": [
+    "Robert Ernest Wallis"
    ]
   },
   {
@@ -8320,6 +9334,9 @@
       "vi.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Robert Ernest Wallis"
    ]
   },
   {
@@ -8349,6 +9366,9 @@
       "ix"
      ]
     ]
+   ],
+   "translators": [
+    "William Whiston"
    ]
   },
   {
@@ -8364,7 +9384,11 @@
      ]
     ]
    ],
-   "of": "The Second Epistle of Clement to the Corinthians"
+   "of": "The Second Epistle of Clement to the Corinthians",
+   "translators": [
+    "M. B. Riddle",
+    "others"
+   ]
   },
   {
    "id": "fathers.liturgies-divine-liturgy-of-james",
@@ -8378,6 +9402,9 @@
       "xii.ii"
      ]
     ]
+   ],
+   "translators": [
+    "William Macdonald"
    ]
   },
   {
@@ -8392,6 +9419,9 @@
       "xii.iii"
      ]
     ]
+   ],
+   "translators": [
+    "George Ross Merry"
    ]
   },
   {
@@ -8406,6 +9436,9 @@
       "xii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "James Donaldson"
    ]
   },
   {
@@ -8420,6 +9453,9 @@
       "iii"
      ]
     ]
+   ],
+   "translators": [
+    "Robert Sinker"
    ]
   },
   {
@@ -8435,7 +9471,10 @@
      ]
     ]
    ],
-   "of": "Eclogae propheticae"
+   "of": "Eclogae propheticae",
+   "translators": [
+    "William Wilson"
+   ]
   },
   {
    "id": "fathers.clement-two-epistles-concerning-virginity",
@@ -8450,7 +9489,10 @@
      ]
     ]
    ],
-   "of": "Epistulae de virginitate [Sp.]"
+   "of": "Epistulae de virginitate [Sp.]",
+   "translators": [
+    "Benjamin Plummer Pratten"
+   ]
   },
   {
    "id": "fathers.clement-recognitions-of-clement",
@@ -8464,6 +9506,9 @@
       "vi.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Thomas Smith"
    ]
   },
   {
@@ -8479,7 +9524,12 @@
      ]
     ]
    ],
-   "of": "Homiliae [Sp.]"
+   "of": "Homiliae [Sp.]",
+   "translators": [
+    "Thomas Smith",
+    "Peter Peterson",
+    "James Donaldson"
+   ]
   },
   {
    "id": "fathers.apocrypha-protevangelium-of-james",
@@ -8493,6 +9543,9 @@
       "vii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8507,6 +9560,9 @@
       "vii.v"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8521,6 +9577,9 @@
       "vii.vi"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8535,6 +9594,9 @@
       "vii.vii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8551,6 +9613,9 @@
       "vii.x"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8565,6 +9630,9 @@
       "vii.xi"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8584,6 +9652,9 @@
       "vii.xvii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8602,6 +9673,9 @@
       "vii.xxii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8616,6 +9690,9 @@
       "vii.xxiii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8630,6 +9707,9 @@
       "vii.xxiv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8644,6 +9724,9 @@
       "vii.xxv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8659,7 +9742,10 @@
      ]
     ]
    ],
-   "of": "Acta Pauli et Theclae"
+   "of": "Acta Pauli et Theclae",
+   "translators": [
+    "Alexander Walker"
+   ]
   },
   {
    "id": "fathers.apocrypha-acts-of-barnabas",
@@ -8673,6 +9759,9 @@
       "vii.xxvii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8688,7 +9777,10 @@
      ]
     ]
    ],
-   "of": "Acta Philippi"
+   "of": "Acta Philippi",
+   "translators": [
+    "Alexander Walker"
+   ]
   },
   {
    "id": "fathers.apocrypha-acts-and-martyrdom-of-andrew",
@@ -8702,6 +9794,9 @@
       "vii.xxix"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8716,6 +9811,9 @@
       "vii.xxx"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8730,6 +9828,9 @@
       "vii.xxxi"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8744,6 +9845,9 @@
       "vii.xxxii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8759,7 +9863,10 @@
      ]
     ]
    ],
-   "of": "Acta Thomae"
+   "of": "Acta Thomae",
+   "translators": [
+    "Alexander Walker"
+   ]
   },
   {
    "id": "fathers.apocrypha-consummation-of-thomas",
@@ -8773,6 +9880,9 @@
       "vii.xxxiv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8787,6 +9897,9 @@
       "vii.xxxv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8801,6 +9914,9 @@
       "vii.xxxvi"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8816,7 +9932,10 @@
      ]
     ]
    ],
-   "of": "Acta Joannis"
+   "of": "Acta Joannis",
+   "translators": [
+    "Alexander Walker"
+   ]
   },
   {
    "id": "fathers.apocrypha-revelation-of-moses",
@@ -8830,6 +9949,9 @@
       "vii.xxxviii"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8844,6 +9966,9 @@
       "vii.xxxix"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8858,6 +9983,9 @@
       "vii.xl"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8872,6 +10000,9 @@
       "vii.xli"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8888,6 +10019,9 @@
       "vii.xliv"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Walker"
    ]
   },
   {
@@ -8902,6 +10036,9 @@
       "viii"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -8929,6 +10066,9 @@
       "ix.xviii"
      ]
     ]
+   ],
+   "translators": [
+    "Benjamin Plummer Pratten"
    ]
   },
   {
@@ -8943,6 +10083,9 @@
       "x"
      ]
     ]
+   ],
+   "translators": [
+    "Benjamin Plummer Pratten"
    ]
   },
   {
@@ -8957,6 +10100,9 @@
       "iii.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Joseph Armitage Robinson"
    ]
   },
   {
@@ -8971,6 +10117,9 @@
       "iv.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Hope W. Hogg"
    ]
   },
   {
@@ -8986,6 +10135,9 @@
       "v.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Andrew Rutherfurd"
    ]
   },
   {
@@ -9000,6 +10152,9 @@
       "vi.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Andrew Rutherfurd"
    ]
   },
   {
@@ -9014,6 +10169,9 @@
       "vii.ii"
      ]
     ]
+   ],
+   "translators": [
+    "Andrew Rutherfurd"
    ]
   },
   {
@@ -9029,7 +10187,10 @@
      ]
     ]
    ],
-   "of": "Apocalypsis Sedrach"
+   "of": "Apocalypsis Sedrach",
+   "translators": [
+    "Andrew Rutherfurd"
+   ]
   },
   {
    "id": "fathers.testamentum-abrahae-testament-of-abraham",
@@ -9043,6 +10204,9 @@
       "ix.iii"
      ]
     ]
+   ],
+   "translators": [
+    "William Alexander Craigie"
    ]
   },
   {
@@ -9057,6 +10221,9 @@
       "x.ii"
      ]
     ]
+   ],
+   "translators": [
+    "William Alexander Craigie"
    ]
   },
   {
@@ -9071,6 +10238,9 @@
       "xi.ii"
      ]
     ]
+   ],
+   "translators": [
+    "William Alexander Craigie"
    ]
   },
   {
@@ -9086,7 +10256,10 @@
      ]
     ]
    ],
-   "of": "The First Epistle of Clement to the Corinthians"
+   "of": "The First Epistle of Clement to the Corinthians",
+   "translators": [
+    "John Keith"
+   ]
   },
   {
    "id": "fathers.clement-second-epistle-to-the-corinthians-keith",
@@ -9101,7 +10274,10 @@
      ]
     ]
    ],
-   "of": "The Second Epistle of Clement to the Corinthians"
+   "of": "The Second Epistle of Clement to the Corinthians",
+   "translators": [
+    "John Keith"
+   ]
   },
   {
    "id": "fathers.aristides-apology",
@@ -9116,6 +10292,9 @@
       "xiii.iv"
      ]
     ]
+   ],
+   "translators": [
+    "D. M. Kay"
    ]
   },
   {
@@ -9131,7 +10310,10 @@
      ]
     ]
    ],
-   "of": "Acta Scillitanorum martyrum sive passio Sperati et sociorum"
+   "of": "Acta Scillitanorum martyrum sive passio Sperati et sociorum",
+   "translators": [
+    "Joseph Armitage Robinson"
+   ]
   },
   {
    "id": "fathers.origen-commentary-on-the-gospel-of-john",
@@ -9145,6 +10327,9 @@
       "xv.iii"
      ]
     ]
+   ],
+   "translators": [
+    "Allan Menzies"
    ]
   },
   {
@@ -9160,7 +10345,10 @@
      ]
     ]
    ],
-   "of": "Commentaria in Matthaeum"
+   "of": "Commentaria in Matthaeum",
+   "translators": [
+    "John Patrick"
+   ]
   },
   {
    "id": "fathers.pseudo-tertullian-poems-ascribed-to-tertullian",
@@ -9174,6 +10362,9 @@
       "iii.xi"
      ]
     ]
+   ],
+   "translators": [
+    "Sydney Thelwall"
    ]
   },
   {
@@ -9188,6 +10379,9 @@
       "vi"
      ]
     ]
+   ],
+   "translators": [
+    "Stewart Dingwall Fordyce Salmond"
    ]
   },
   {
@@ -9244,6 +10438,9 @@
       "viii.ix"
      ]
     ]
+   ],
+   "translators": [
+    "Alexander Roberts"
    ]
   },
   {
@@ -9259,7 +10456,10 @@
      ]
     ]
    ],
-   "of": "Acta Justini et septem sodalium"
+   "of": "Acta Justini et septem sodalium",
+   "translators": [
+    "Marcus Dods"
+   ]
   }
  ]
 }

@@ -163,7 +163,7 @@ const _latinNames = {
 
 /// Several people, `Fowler, Henry Watson and Fowler, Francis George` or `A. S. Way; J. King`.
 String _names(String says) {
-  final people = says.split(RegExp(r'\s*;\s*|,? and |,? & |\s+/\s+'));
+  final people = says.split(RegExp(r'\s*;\s*|,? and (?!others$)|,? & |\s+/\s+'));
   return {
     for (final p in people)
       if (p.trim().isNotEmpty) _person(p),

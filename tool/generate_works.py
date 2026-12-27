@@ -565,7 +565,8 @@ def church_fathers():
         assert {v[0] for v in volumes} == {title}, w['id']
         numbers = ', '.join(str(n) for n in dict.fromkeys(v[2] for v in volumes))
         yield row(w['id'], 'en', os.path.getsize(f"{SRC}crispfolio-sources/fathers/{w['file']}"), w['author'], w['title'],
-                  f'{title}, {numbers}, ed. {editors}', 'fathers/' + w['file'])
+                  f'{title}, {numbers}, ed. {editors}' + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''),
+                  'fathers/' + w['file'])
 
 
 def isicily():
