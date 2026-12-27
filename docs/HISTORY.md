@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
+  program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
+- **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
+  17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
+- **Greek of more volumes of Migne.** 34, 127, 132, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  930,454 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 
@@ -287,6 +293,13 @@ Completed plan items and lanes, newest first.
   who mixed their copies. In 3 John, 1739 stands with 1881, 2298 and 323, and the Byzantine manuscripts stand together ([how](DESIGN.md#states-of-a-text)).
 - **Say which reading is the older one.** Most editions do not. *Order of the readings…*, below a passage and in the family, asks for each reading from which other one it
   arose; `folio arose` does the same. The family follows this judgement, and the TEI export has it.
+- **Import a collation.** A table with a column for each manuscript, from Excel, LibreOffice or as CSV, or the result of CollateX, becomes a text with all readings of all
+  witnesses. If a cell holds a whole verse, its words are put side by side first ([how](DESIGN.md#collations)). Spreadsheets with a text and its translations can be
+  opened too.
+- **Manuscripts that have only a part of a text.** Where an edition says that a manuscript begins, breaks off or has a gap, it no longer has the words of the edition there. In
+  the *Bucolica* of Calpurnius Siculus this concerns six witnesses, among them two collections of excerpts. Verses that an editor strikes out, as at the end of *Iphigenia in Aulis*, stay in the
+  text in a lighter colour. Words that were moved have both orders. In the texts of the Online Critical Pseudepigrapha it is recorded which manuscripts agree
+  with the text ([how](DESIGN.md#states-of-a-text)).
 
 ## 2026-12-26
 

@@ -282,6 +282,20 @@ void main() {
     );
   });
 
+  test('Latin letters in Greek print are misread, but a Latin note stays', () {
+    final by = text('la', [
+      for (var i = 0; i < 4000; i++) 'καὶ ὁ λόγος ἦν πρὸς τὸν θεὸν ἐκ τοῦ οὐρανοῦ',
+    ], 'grc');
+    final read = [
+      for (var i = 0; i < 30; i++) 'xal ὁ λόγος ἦν πρὸς τὸν θεὸν xaX ὁ λόγος ὃὲ xai ἐκ τοῦ οὐρανοῦ',
+      'ὁ λόγος. Sic ex codice, xal ed. Rom. ὁ θεὸς',
+    ];
+    final made = Pack.open(correctMisreadings(text('scan', read, 'grc'), [by]));
+    expect(made.passageText(0).trim(), startsWith('καὶ ὁ λόγος ἦν πρὸς τὸν θεὸν καὶ ὁ λόγος'));
+    expect(made.passageText(0).trim(), endsWith('καὶ ἐκ τοῦ οὐρανοῦ'));
+    expect(made.passageText(30).trim(), 'ὁ λόγος. Sic ex codice, xal ed. Rom. ὁ θεὸς');
+  });
+
   test('what was read is kept', () {
     final pack = Pack.open(correctMisreadings(scan('Er spracli'), [known], id: 'better'));
     expect(pack.info.id, 'better');

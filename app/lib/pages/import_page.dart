@@ -59,7 +59,10 @@ class _ImportPageState extends State<ImportPage> {
   Map<String, Map<String, String>>? _manifest;
   String? _error, _entities, _codes, _footnotes;
   late String _format = widget.format;
-  String _language = '', _licence = '';
+  String _language = '', _licence = '', _base = '';
+
+  /// The witnesses of a collation, one of which gives the text.
+  List<String> _signs = const [];
 
   /// How many files are done, while the work goes on.
   int? _done;
@@ -101,9 +104,17 @@ class _ImportPageState extends State<ImportPage> {
     setState(() {
       _files = files;
       _format = widget.format;
+      _findSigns();
       if (files.isEmpty) _error = tr('There are no files in it');
     });
   });
+
+  void _findSigns() {
+    _base = '';
+    _signs = _single && const {'auto', 'collation'}.contains(_format)
+        ? witnessesIn(_files.single, sure: _format == 'collation')
+        : const [];
+  }
 
   Future<void> _table(void Function(String content) use) => _try(() async {
     final file = await openFile();
@@ -125,6 +136,7 @@ class _ImportPageState extends State<ImportPage> {
           ('attribution', _credit.text.trim()),
           ('language', _language),
           ('licence', _licence),
+          ('base', _base),
         ])
           if (value.isNotEmpty) name: value,
       },
@@ -298,8 +310,8 @@ class _ImportPageState extends State<ImportPage> {
           Text(
             tr(
               'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
-              'tables (CSV, JSON lines) and translation memories (TMX) with a text and its '
-              'translations. One file, several, or a ZIP. They stay on this device.',
+              'tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its '
+              'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
             ),
           ),
         gap,
@@ -346,10 +358,28 @@ class _ImportPageState extends State<ImportPage> {
         if (_error case final e?) Message(e, icon: Icons.error_outline),
         if (_files.isNotEmpty) ...[
           gap,
-          choice(tr('Format'), _format, {
-            'auto': _single ? tr('As the file shows') : tr('As the files show'),
-            for (final MapEntry(:key, :value) in importFormats.entries) key: trMessage(value),
-          }, (v) => _format = v),
+          choice(
+            tr('Format'),
+            _format,
+            {
+              'auto': _single ? tr('As the file shows') : tr('As the files show'),
+              for (final MapEntry(:key, :value) in importFormats.entries) key: trMessage(value),
+            },
+            (v) {
+              _format = v;
+              _findSigns();
+            },
+          ),
+          if (_signs.isNotEmpty) ...[
+            gap,
+            choice(
+              tr('Leading witness'),
+              _base,
+              {'': tr('The edition, or the first one'), for (final s in _signs) s: s},
+              (v) => _base = v,
+              help: tr('The text has its words, and those of the others as readings'),
+            ),
+          ],
           if (_format == 'tafsir' ||
               _format == 'auto' &&
                   _files.any((f) => f.name.toLowerCase().endsWith('.tafsir.json'))) ...[

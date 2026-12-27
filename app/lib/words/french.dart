@@ -321,6 +321,7 @@ const french = {
       'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
+  'Words in another order': 'Mots dans un autre ordre',
   'Additional word': 'Mot supplémentaire',
   'Publisher ZIP': 'ZIP de l’éditeur',
   'Verify and install ZIP': 'Vérifier et installer le ZIP',
@@ -624,7 +625,7 @@ const french = {
   '{0} failed': '{0} en échec',
   '{0}, left as it is in the file:': '{0}, laissé tel quel dans le fichier :',
   '{0} ({1} times)': '{0} ({1} fois)',
-  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (CSV, JSON lines) and translation memories (TMX) with a text and its translations. One file, several, or a ZIP. They stay on this device.': 'Word, EPUB, pages web, Markdown et texte brut ; TUSTEP, TEI XML et OpenITI mARkdown ; tables (CSV, JSON Lines) et mémoires de traduction (TMX) avec un texte et ses traductions. Un fichier, plusieurs ou une archive ZIP. Ils restent sur cet appareil.',
+  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.': 'Word, EPUB, pages web, Markdown et texte brut ; TUSTEP, TEI XML et OpenITI mARkdown ; tables (Excel, LibreOffice, CSV, JSON Lines) et mémoires de traduction (TMX) avec un texte et ses traductions ; collations de manuscrits sous forme de tableaux ou de CollateX. Un fichier, plusieurs ou une archive ZIP. Ils restent sur cet appareil.',
   'Choose files': 'Choisir des fichiers',
   '{0} files': '{0} fichiers',
   'Format': 'Format',
@@ -1483,4 +1484,8 @@ const french = {
   'All from the text of the edition': 'Toutes du texte de l’édition',
   'arose from {0}': 'issue de {0}',
   'As in the edition': 'Comme dans l’édition',
+  'Leading witness': 'Témoin de base',
+  'The edition, or the first one': 'L’édition, sinon le premier',
+  'The text has its words, and those of the others as readings':
+      'Le texte a ses mots, et ceux des autres comme leçons',
 };

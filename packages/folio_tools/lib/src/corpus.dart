@@ -13,7 +13,7 @@ import 'library.dart';
 typedef UserFile = ({String name, Uint8List bytes});
 
 /// What is known of a text: `id`, `title`, `author`, `edition`, `language`,
-/// `licence`, `attribution`, `source`.
+/// `licence`, `attribution`, `source`, and `base`, the witness whose words the text of a collation has.
 const textFacts = [
   'id',
   'title',
@@ -23,6 +23,7 @@ const textFacts = [
   'licence',
   'attribution',
   'source',
+  'base',
 ];
 
 /// What became of a file.
@@ -184,6 +185,7 @@ bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1]
 String? _zipFormat(Archive archive) {
   final names = {for (final p in archive) p.name};
   if (names.contains('word/document.xml')) return 'docx';
+  if (isSpreadsheet(archive)) return 'table';
   // What [unzipped] has put together lies in no folder.
   if (names.every((n) => !n.contains('/'))) {
     if (names.any((n) => n.toLowerCase().endsWith('.ifo'))) return 'stardict';
@@ -197,6 +199,7 @@ bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
   if (_isFolioFile(f)) return 'folio';
+  if (isSpreadsheetFile(f.bytes)) return _tableFormat(readText(f.name, f.bytes));
   if (_isZip(f.bytes)) {
     return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
         (throw UserError('${f.name} is an archive of a kind we do not know'));
@@ -206,13 +209,27 @@ String formatOf(UserFile f) {
   }
   if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));
-  if (guess == 'qac') return guess;
+  if (guess == 'qac' || guess == 'collation') return guess;
   final ending = f.name.split('.').last.toLowerCase();
   return switch (ending) {
     'md' || 'markdown' when guess == 'text' => 'markdown',
-    'csv' || 'tsv' || 'tab' || 'jsonl' || 'ndjson' => 'table',
+    'csv' || 'tsv' || 'tab' || 'jsonl' || 'ndjson' => _tableFormat(readText(f.name, f.bytes)),
     _ => guess,
   };
+}
+
+/// In a collation, the columns or the rows have much the same words. A text and its translations do not.
+String _tableFormat(String source) => readCollation(source) == null ? 'table' : 'collation';
+
+/// The signs of the witnesses if [f] is a collation, else nothing. With [sure], the user says that it is one.
+List<String> witnessesIn(UserFile f, {bool sure = false}) {
+  try {
+    if (!sure && formatOf(f) != 'collation') return const [];
+    return readCollation(readText(f.name, f.bytes), sure: sure)?.witnesses ?? const [];
+  } on Exception {
+    // The import says what is wrong with the file.
+    return const [];
+  }
 }
 
 /// Imports many files, one after the other, in the order given. A file that
@@ -314,7 +331,10 @@ class CorpusImport {
       throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
     }
     // Avoid expanding a large typed byte buffer into a list of boxed integers.
-    final input = footnotes == null ? file.bytes : [...file.bytes, ...utf8.encode(footnotes!)];
+    final leading = own['base'] ?? facts['base'];
+    final input = footnotes == null && leading == null
+        ? file.bytes
+        : [...file.bytes, ...utf8.encode('${footnotes ?? ''}${leading ?? ''}')];
     final revision = 'sha256:${sha256.convert(input)}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
     final kind = format != 'auto'
@@ -358,8 +378,15 @@ class CorpusImport {
           about = {...about}..remove('language');
           if (teiDictionaryLanguage(source) case final l?) about['language'] = l;
         }
-        make = (info) =>
-            importText(kind, source, info, entities: entities, codes: codes, footnotes: footnotes);
+        make = (info) => importText(
+          kind,
+          source,
+          info,
+          entities: entities,
+          codes: codes,
+          footnotes: footnotes,
+          base: leading,
+        );
     }
     // Names such as `lat-deu` say which language is explained.
     if (dictionary && !about.containsKey('language')) {

@@ -31,6 +31,12 @@ const _alikeInGreek = '''
 ὑ:ὐ ὐ:ὑ ὗ:ὑ ὗ:ὐ ὗ:ὖ ὖ:ὐ ὖ:ὗ ὖ:ὑ ὔ:ὕ ὕ:ὔ ὓ:ὔ ὦ:ὠ ὧ:ὡ ὧ:ὤ ὧ:ὢ ὧ:ὦ ὦ:ὧ ὥ:ὤ ὤ:ὥ ὡ:ὠ ὠ:ὡ
 ῇ:ῆ ῆ:ῇ ᾷ:ᾶ ᾶ:ᾷ ῷ:ῶ ῶ:ῷ ᾳ:α ῳ:ω ῥ:ρ''';
 
+/// Latin letters that a program read in Greek print: `xal` and `xaX` are `καὶ`. As no Greek word has any, they are misread
+/// more often than the others to begin with.
+const _latinInGreek = '''
+x:κ x:χ x:ὶ a:α a:ά a:ὰ a:ᾶ a:ἀ l:ι l:ὶ l:ί l:ἰ l:ἱ l:ἶ l:ἴ l:ἵ i:ι i:ὶ i:ί i:ἰ t:τ t:ι t:ὶ t:ί t:ἰ t:ἵ y:γ y:ν y:ὶ y:υ v:ν v:ὶ v:υ
+o:ο o:ό o:ὸ o:ὁ o:ὀ o:σ o:α a:αὶ u:υ u:ῦ u:ὺ u:ύ c:ς c:σ e:ε e:έ e:ὲ e:ἐ k:κ p:ρ p:μ s:ς n:η n:π w:ω fj:ἢ fj:ἡ fj:ἦ q:φ g:ς j:ὶ d:ἀ d:ἄ''';
+
 /// In Latin prints `v` and `u` are one letter, and `svum` is `suum`.
 const _alikeInLatin = 'v:u u:v';
 
@@ -43,6 +49,8 @@ const _genuine = {'quum', 'ib'};
 final _strokes = RegExp('^[éëèàäöü]:.\$');
 
 final _digit = RegExp('[0-9]');
+final _vowel = RegExp('^[αεηιουω]\$');
+final _latin = RegExp('[a-z]'), _greekLetter = RegExp('[\u0370-\u03ff\u1f00-\u1fff]');
 
 /// Changes that also make another good word of one, as `druckt` and `drückt` are both.
 const _delicate = {
@@ -67,7 +75,8 @@ class Misreadings {
     required Map<String, int> reference,
     required Map<String, int> text,
     String language = '',
-  }) : _reference = _lower(reference),
+  }) : _greek = language == 'grc' || language == 'el',
+       _reference = _lower(reference),
        _text = _lower(text) {
     final letters = <int, int>{};
     var most = 0;
@@ -123,6 +132,14 @@ class Misreadings {
       (_changes[read] ??= []).add(change);
       _chance[change] = .002;
     }
+    if (alike == _alikeInGreek) {
+      for (final pair in _latinInGreek.split(RegExp(r'\s+'))) {
+        final [read, printed] = pair.split(':');
+        final change = (read: read, printed: printed);
+        (_changes[read] ??= []).add(change);
+        _chance[change] = .05;
+      }
+    }
     final odd = [
       for (final word in _text.keys)
         if (!_isKnown(word)) word,
@@ -171,6 +188,8 @@ class Misreadings {
 
   /// Words that the reference texts have, but perhaps by mistake.
   final _doubtful = <String>{};
+
+  final bool _greek;
 
   bool _isKnown(String word) => _reference.containsKey(word) && !_doubtful.contains(word);
 
@@ -284,6 +303,7 @@ class Misreadings {
   /// Whether [word] has a letter that the language does not: no German, Latin or Greek
   /// word has an i without its dot, so such a one is misread in any case.
   bool _isStrange(String word) {
+    if (_greek && _latin.hasMatch(word)) return true;
     for (var i = 0; i < word.length; i++) {
       if (!_letters.contains(word.codeUnitAt(i))) return true;
     }
@@ -313,6 +333,7 @@ class Misreadings {
 
   String? _accepted(String word, _Best? best) {
     if (best == null || _genuine.contains(word)) return null;
+    if (_isEverywhere(word, best)) return best.word;
     // A volume on the popes has `papa` far more often than others do, but it is no
     // misprint of theirs, as `hoe` can be, which they have once for 40,000 `hoc`.
     if (_others[word] case final n?) {
@@ -339,7 +360,11 @@ class Misreadings {
     }
     if (_fillsGap(word, best)) return best.word;
     // Of two letters one is only taken for misread if it often is.
-    final short = sure || _mostly(best);
+    final short =
+        sure ||
+        _mostly(best) ||
+        // `ὃὲ` is no word, and only `δὲ` is like it.
+        _greek && best.lead >= 1000 && !_others.containsKey(word) && _isUnheard(word);
     return best.word.length >= (short ? 2 : 3) &&
             best.lead >=
                 (sure
@@ -368,6 +393,20 @@ class Misreadings {
 
   bool _isDelicate(_Best best) =>
       best.changes.any((c) => _delicate.contains('${c.read}:${c.printed}'));
+
+  /// Whether the one letter that differs is misread in a hundred other words, too, and the texts hardly have [word], but
+  /// often [best]. Some programs take nearly every `κ` of a Greek print for a `χ` in some words and never in others.
+  bool _isEverywhere(String word, _Best best) =>
+      _greek &&
+      best.changes.length == 1 &&
+      word.length > 3 &&
+      // `τούτον` lacks only an accent; another ending would make another form of it.
+      word[word.length - 1] == best.word[best.word.length - 1] &&
+      // `Σαλομῶνος` is a spelling of its own.
+      !_vowel.hasMatch(best.changes.single.read) &&
+      best.lead >= 50 &&
+      (_words[best.changes.single] ?? 0) >= 100 &&
+      (_others[best.word] ?? 0) >= 30 * math.max(1, _others[word] ?? 0);
 
   /// Whether the letters are misread so often that even a short word is one.
   bool _mostly(_Best best) =>
@@ -519,6 +558,7 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
       'notes': [...pack.info.notes, misreadNote],
     }),
   );
+  final greek = const {'grc', 'el'}.contains(pack.info.language.split('-').first);
   final read = <String>[];
   // Where the words of [pack] are now. The second part of a broken one has gone into the first.
   final now = Uint32List(pack.tokenCount + 1);
@@ -557,7 +597,15 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
           continue;
         }
       }
-      final made = found.printed(word);
+      // A Greek text has Latin notes, too, in which `ex` is no misread `ἐκ`.
+      final foreign =
+          greek &&
+          !_greekLetter.hasMatch(word) &&
+          ![
+            if (t > 0) text.value(t - 1),
+            if (t + 1 < pack.tokenCount) text.value(t + 1),
+          ].every(_greekLetter.hasMatch);
+      final made = foreign ? null : found.printed(word);
       if (!isKnown(word) && t + 1 < pack.end(p)) {
         if (cut(word, next, text.value(t + 1), made) case final whole?) {
           final was = '$word ${text.value(++t)}';

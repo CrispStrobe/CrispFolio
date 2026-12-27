@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
@@ -13,6 +14,7 @@ const importFormats = {
   'html': 'Web page (HTML)',
   'markdown': 'Markdown',
   'table': 'Table (CSV, TSV) or JSON lines',
+  'collation': 'Collation of witnesses (table, CollateX)',
   'tmx': 'Translation memory (TMX)',
   'tei': 'TEI XML, also dictionaries',
   'alto': 'ALTO XML (OCR/HTR)',
@@ -29,9 +31,10 @@ const importFormats = {
 };
 
 /// The content of a user's file as text. TUSTEP's own files become the exchange
-/// format; everything else must be UTF-8.
+/// format, and spreadsheets a table with tabs; everything else must be UTF-8.
 String readText(String name, List<int> bytes) {
   if (isTustepFile(bytes)) return tustepExchange(Uint8List.fromList(bytes));
+  if (isSpreadsheetFile(bytes)) return spreadsheetText(bytes);
   try {
     return utf8.decode(bytes);
   } on FormatException {
@@ -39,9 +42,19 @@ String readText(String name, List<int> bytes) {
   }
 }
 
+/// Whether [bytes] are a file from Excel or LibreOffice with tables.
+bool isSpreadsheetFile(List<int> bytes) {
+  if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4B) return false;
+  try {
+    return isSpreadsheet(ZipDecoder().decodeBytes(bytes));
+  } on Exception {
+    return false;
+  }
+}
+
 /// Imports a user's own text. [entities] is a table of character entities,
 /// [codes] a table of further TUSTEP codes, [footnotes] the file with the notes
-/// of a TUSTEP text, all as file contents.
+/// of a TUSTEP text, all as file contents. [base] is the witness whose words the text of a collation has.
 ImportResult importText(
   String format,
   String source,
@@ -49,6 +62,7 @@ ImportResult importText(
   String? entities,
   String? codes,
   String? footnotes,
+  String? base,
 }) {
   final characters = entities == null
       ? const <String, String>{}
@@ -68,6 +82,15 @@ ImportResult importText(
     ),
     'qac' => importQuranMorphology(source, info),
     'tafsir' => importTafsir(source, info),
+    'collation' => importCollation(
+      readCollation(source, sure: true) ??
+          (throw UserError(
+            'This is not a collation. It needs a column for each witness, with its sign above, or a row '
+            'with its sign in front',
+          )),
+      info,
+      base: base,
+    ),
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
     'text' => importPlain(source, info),
@@ -83,6 +106,7 @@ ImportResult importText(
 /// apart by its codes.
 String guessFormat(String source) {
   if (isQuranMorphology(source)) return 'qac';
+  if (isCollateX(source)) return 'collation';
   if (source.startsWith('######OpenITI#')) return 'openiti';
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';

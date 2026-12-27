@@ -399,7 +399,7 @@ String _teiPassage(
               '<gap${_teiAttrs(a.data, const ['reason', 'quantity', 'extent', 'unit', 'cert', 'resp'])}/>',
           order: order,
         ));
-      case 'deleted':
+      case 'deleted' when a.end <= a.start:
         final pos = pointPos(a), joins = a.data['joins'] ?? '';
         // Words that stood apart from the letters beside them bring their space with them.
         final before = blankBefore(pos) || joins.contains('<') ? '' : ' ';
@@ -441,7 +441,7 @@ String _teiPassage(
           xml: '<note$attrs>${_x(text)}</note>',
           order: order,
         ));
-      case 'supplied' || 'unclear' || 'added' || 'alternative':
+      case 'supplied' || 'unclear' || 'added' || 'alternative' || 'deleted':
         if (edition && a.type != 'added') continue;
         // A stop can be added, too.
         final stop = a.type == 'added' && a.end == a.start && a.data['to'] != null;
@@ -483,6 +483,15 @@ String _teiPassage(
             to: charTo,
             open: '<unclear$attrs>',
             close: '</unclear>',
+            order: order,
+            whole: false,
+          ));
+        } else if (a.type == 'deleted') {
+          spans.add((
+            from: charFrom,
+            to: charTo,
+            open: '<seg type="struck-out"${_teiAttrs(a.data, const ['reason', 'cert', 'resp'])}>',
+            close: '</seg>',
             order: order,
             whole: false,
           ));

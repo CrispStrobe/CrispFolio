@@ -321,6 +321,7 @@ const german = {
       'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
+  'Words in another order': 'Wörter in anderer Reihenfolge',
   'Additional word': 'Zusätzliches Wort',
   'Publisher ZIP': 'ZIP des Herausgebers',
   'Verify and install ZIP': 'ZIP prüfen und installieren',
@@ -623,7 +624,7 @@ const german = {
   '{0} failed': '{0} gescheitert',
   '{0}, left as it is in the file:': '{0}, so belassen wie in der Datei:',
   '{0} ({1} times)': '{0} ({1}-mal)',
-  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (CSV, JSON lines) and translation memories (TMX) with a text and its translations. One file, several, or a ZIP. They stay on this device.': 'Word, EPUB, Webseiten, Markdown und einfacher Text; TUSTEP, TEI-XML und OpenITI mARkdown; Tabellen (CSV, JSON Lines) und Übersetzungsspeicher (TMX) mit einem Text und seinen Übersetzungen. Eine Datei, mehrere oder ein ZIP. Sie bleiben auf diesem Gerät.',
+  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.': 'Word, EPUB, Webseiten, Markdown und einfacher Text; TUSTEP, TEI-XML und OpenITI mARkdown; Tabellen (Excel, LibreOffice, CSV, JSON Lines) und Übersetzungsspeicher (TMX) mit einem Text und seinen Übersetzungen; Kollationen von Handschriften als Tabellen oder aus CollateX. Eine Datei, mehrere oder ein ZIP. Sie bleiben auf diesem Gerät.',
   'Choose files': 'Dateien wählen',
   '{0} files': '{0} Dateien',
   'Format': 'Format',
@@ -1484,4 +1485,8 @@ const german = {
   'All from the text of the edition': 'Alle aus dem Text der Ausgabe',
   'arose from {0}': 'aus {0} entstanden',
   'As in the edition': 'Wie in der Ausgabe',
+  'Leading witness': 'Leithandschrift',
+  'The edition, or the first one': 'Die Ausgabe, sonst die erste',
+  'The text has its words, and those of the others as readings':
+      'Der Text hat ihre Wörter, und die der anderen als Lesarten',
 };

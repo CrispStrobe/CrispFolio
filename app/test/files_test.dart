@@ -342,6 +342,28 @@ void main() {
     });
   }
 
+  testWidgets('a collation asks for the leading witness', (tester) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, const Size(420, 1600));
+    await open(tester, const ImportPage());
+    files.picked = [
+      _file(
+        'zeugen.csv',
+        'ref,M,P\n1,In principio erat verbum et hoc non est,In primo erat verbum et hoc non est',
+      ),
+    ];
+    await tap(tester, 'Choose files');
+    expect(find.text('Leading witness'), findsOneWidget);
+    await tap(tester, 'The edition, or the first one');
+    await tester.tap(find.text('P').last);
+    await tester.pumpAndSettle();
+    await tap(tester, 'Add to my texts');
+    final pack = await shelf.open('own-zeugen');
+    expect(pack.passageText(0).trim(), 'In primo erat verbum et hoc non est');
+    expect(TextStates.of(pack).states.keys, ['M', 'P']);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('several files become texts, and those that fail are named', (tester) async {
     final shelf = await shelfWith([]);
     await show(tester, shelf, const Size(420, 1400));

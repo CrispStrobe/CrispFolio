@@ -188,6 +188,10 @@ class _PassageTextState extends State<PassageText> {
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
     for (final a in annotations) {
+      // What the editor holds to be spurious stands back, too.
+      if (isStruckOut(a)) {
+        unrecorded.addAll([for (var t = a.start; t < a.end; t++) t]);
+      }
       if (a.type != stateMark) continue;
       final lost = a.data['basis'] == StateBasis.lacking.name;
       if (a.end == a.start) {

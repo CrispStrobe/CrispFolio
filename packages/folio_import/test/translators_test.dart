@@ -92,10 +92,16 @@ void main() {
     expect(latin.original, isFalse);
     expect(latin.translators.first.translator, 'Bonifacio Finetti and others');
     expect(letters.placeIn('migne-graeca.126'), 'PG 126, 307');
+    // Migne has it in the third part of a volume.
+    final heresies = work('Hippolytus', 'Refutatio Omnium Haeresium');
+    expect(heresies.placeIn('migne-graeca.16.3.grc'), 'PG 16, 3009');
+    expect([
+      for (final l in heresies.languages) (l.language, l.original),
+    ], containsAll([('grc', true), ('la', false)]));
     // It is a translation, too, where the volume does not say by whom.
-    final nameless = work('Bessarion', 'De sacramento Eucharistiae').languages.single;
-    expect((nameless.language, nameless.original), ('la', false));
-    expect(nameless.translators.single.translator, isNull);
+    final eucharist = work('Bessarion', 'De sacramento Eucharistiae').languages;
+    expect([for (final l in eucharist) (l.language, l.original)], [('grc', true), ('la', false)]);
+    expect(eucharist.last.translators.single.translator, isNull);
   });
 
   test('what is told of the volumes of the Patrologia Graeca fits the catalogue', () async {
@@ -106,7 +112,7 @@ void main() {
     ];
     final within = worksInGraeca(listed), ids = {for (final t in texts) t.id};
     final own = within.entries.where((e) => !RegExp(r'\.(?:la|grc)$').hasMatch(e.key));
-    expect(own, hasLength(59));
+    expect(own, hasLength(61));
     expect([
       for (final e in own)
         if (!ids.contains(e.key)) e.key,

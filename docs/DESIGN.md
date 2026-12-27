@@ -69,6 +69,9 @@ TEI has all this in several forms, and `importTei` reads them into one:
 | `note` in `app`, `graph` with `arc` | remarks on a reading, and which arose from which |
 | `del`, `add`, `subst`, `restore`, `hand`, `change`, `listChange` | the text before all changes (`first`), after each stage or hand, and at the end (`last`) |
 | `surplus` | words that all witnesses have and the editor strikes out |
+| `witStart`, `witEnd`, `lacunaStart`, `lacunaEnd` in `rdg` | where an excerpt or a damaged witness has no text |
+| `delSpan`, `addSpan` | the same as `del` and `add`, over several lines |
+| `transpose` with `ptr` | a reading with the words in the new order |
 
 Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
 names only `Mac` and `Mc`, `M` has what `Mac` has.
@@ -77,9 +80,16 @@ names only `Mac` and `Mc`, `M` has what `Mac` has.
 and adds what the page had as readings of the kind `damaged`, whose witness is the site. The words are found by the words
 around them, so it does not matter how the importer divides the text. If the list does not fit the page, the import stops.
 
-Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
-several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
-has only its own changes on the text of the writer.
+**Witnesses that have only a part.** From `lacunaStart` or `witEnd` to the next `lacunaEnd` or `witStart` a witness has no text, and
+neither has it before its first `witStart` or after its last `witEnd`. The other end is never guessed: a `lacunaEnd` alone is
+reported at the import. Where the edition names the witness for some words within such a gap, it has these.
+
+**Verses that an editor strikes out.** Prints mark with `delSpan` what the editor holds to be spurious, sometimes a whole scene with its
+numbers. These words stay in the text, are shown in a lighter colour, and the details of the passage say so (`isStruckOut`). Only if
+the mark names a hand, a stage or how the words were crossed out, or if the file is a transcript (`sourceDoc`), was it done in the source. Then
+the words are no longer in the last text, as with `del`.
+
+The order in which hands without a list of stages wrote is not known, so each has only its own changes on the text of the writer.
 
 `folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
 
@@ -1263,6 +1273,21 @@ left out: a citation of a whole book says nothing about its lines.
 cited alike are compared as a whole; `sharesText` tells first whether they are the same work,
 since comparing two different works takes very long and tells nothing. The app only offers texts
 in the same language.
+
+### Collations
+
+`readCollation` reads the words of several witnesses side by side, and `importCollation` makes one text with readings of them.
+
+- **Which way round.** The Java version of CollateX writes a column for each witness, the Python version a row, and people do both. The names do not tell. So we look
+  whether the cells beside or below each other have the same words. A text and its translations have none in common, and stay a table for `readTable`.
+- **Signs in cells.** Editors write `om.` or `–` for words that are left out, `lac.` for a lost page and `=` for the words of the first witness. An empty cell means
+  words left out. But if a witness has nothing in a whole passage, and nobody wrote `om.`, the passage is lost in it.
+- **Whole verses** in a cell are divided at the words that the witnesses share. We do so if half of the cells that differ have five words or more. The places of finer
+  tables stay as their editors made them.
+- **Stops** are those of the leading witness. If only these differ, it is counted and not taken over, as in the comparison of two texts.
+- **Checks.** We read in again 420 files that CollateX made of random texts, in five formats and both ways round, and 180 tables with whole verses, as CSV,
+  Excel and LibreOffice files. Every witness had its own words again, with each of two leading witnesses. So had the 140 witnesses of 3 John in one table with a verse in each cell. In the TEI
+  format CollateX does not name a witness that never has words of its own, so there it is missing, and the import says so.
 
 ## App
 

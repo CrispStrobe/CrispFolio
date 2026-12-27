@@ -144,9 +144,16 @@ class Collection {
             source: work.sourceUrl ?? 'https://archive.org/details/${work.place.substring(5)}',
             notes: [
               for (final note in packs!.notes)
-                note == _oneScriptNote && (work.credit?.contains('CLLG') ?? false)
-                    ? _greekReadNote
-                    : note,
+                if (note != _oneScriptNote)
+                  note
+                else if (work.credit?.contains('CLLG') ?? false)
+                  _greekReadNote
+                else if (work.place.startsWith(
+                  'pack:migne-patrologiae-cursus-completus-series-graeca',
+                ))
+                  _allScriptsNote
+                else
+                  note,
             ],
           ),
           madeAt: packs!.at,
@@ -515,10 +522,15 @@ const _oneScriptNote =
 const _greekReadNote =
     'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
 
+/// Instead of [_oneScriptNote], of the volumes of Origen of which the Internet Archive has a scan that it read as Greek,
+/// Latin and Hebrew.
+const _allScriptsNote =
+    'The program that read the scan knew Greek, Latin and Hebrew letters. The columns in the other language are a text of their own. Many words in the tables of the Hexapla are out of order, and its Hebrew is unreliable.';
+
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/427bca8d025ac62a22b736523ddac4ee9fc695c8/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cdb6af4761db94464347b7cb939ad5331c860200/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
