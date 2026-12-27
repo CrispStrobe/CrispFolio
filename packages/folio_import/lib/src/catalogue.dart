@@ -50,8 +50,9 @@ class CatalogueEntry {
       'b19dc9ccff504b28c79f89829f382187a2774fc9';
   static const ourPacks = '$ourFiles/packs';
 
-  /// Optional, versioned Arabic data files served separately from the app.
-  static const arabicPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  /// Optional, versioned downloads served separately from the app.
+  static const readingPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  static const arabicPacks = readingPacks;
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
@@ -128,6 +129,8 @@ final List<CatalogueEntry> catalogue = [
   _mishnah,
   _rashi,
   _tatoebaEnDe,
+  _drey1819(true),
+  _drey1819(false),
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,

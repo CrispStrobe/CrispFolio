@@ -56,10 +56,12 @@ def sequence_flags(rows):
     """Check a page map before inference, or saved records after inference."""
     seen = {}
     last = None
-    for row in rows:
+    for index, row in enumerate(rows, 1):
         source = row.get("source") or row
-        label = str(row.get("page", source).get("printed_page"))
-        here = dict(id=row["id"], printed_page=label)
+        page = row.get("page")
+        label = str(page.get("printed_page") if isinstance(page, dict)
+                    else source.get("printed_page", page))
+        here = dict(id=row.get("id") or source.get("image") or str(index), printed_page=label)
         n = int(label) if label.isdecimal() else None
         if n is not None and last is not None and n != last + 1:
             yield dict(here, reason="pagination discontinuity", previous=last)
@@ -68,11 +70,12 @@ def sequence_flags(rows):
                              ("leaf", source.get("leaf")), ("printed page", label)):
             if not value or value == "None":
                 continue
-            key = (field, str(value))
+            key = (field, str(value).lower() if field == "image" else str(value),
+                   source.get("witness") if field == "leaf" else None)
             if key in seen:
                 yield dict(here, reason="repeated " + field, first_id=seen[key])
             else:
-                seen[key] = row["id"]
+                seen[key] = here["id"]
         draft = row.get("provenance", {}).get("draft_validation") or {}
         for error in draft.get("errors", []):
             if "printed_page" in error:

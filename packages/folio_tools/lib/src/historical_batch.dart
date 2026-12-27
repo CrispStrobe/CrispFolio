@@ -7,9 +7,52 @@ class HistoricalOcrScan {
     required this.imageName,
     required this.printedPage,
     this.leaf,
+    this.witness,
+    this.expectedSha256,
   });
   final String id, imageName, printedPage;
-  final String? leaf;
+  final String? leaf, witness, expectedSha256;
+
+  String checkImage(Uint8List bytes) {
+    final actual = sha256.convert(bytes).toString();
+    if (expectedSha256 != null && actual != expectedSha256!.toLowerCase()) {
+      throw UserError('Image differs from manifest checksum for $id');
+    }
+    return actual;
+  }
+}
+
+/// Parse an ordered inventory for CLI replay, live OCR and file selection.
+List<HistoricalOcrScan> historicalOcrPageMap(Object? doc) {
+  final rows = doc is Map<String, Object?> ? doc['pages'] : doc;
+  if (rows is! List<Object?>) throw UserError('Expected a page list');
+  final scans = <HistoricalOcrScan>[];
+  for (final item in rows) {
+    if (item is! Map<String, Object?> || item['image'] is! String || item['printed_page'] == null) {
+      throw UserError('Missing manifest image or printed_page');
+    }
+    final image = item['image'] as String;
+    final hash = item['image_sha256'] ?? item['sha256'];
+    if (hash != null &&
+        (hash is! String ||
+            !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(hash) ||
+            item['sha256'] != null &&
+                item['sha256'].toString().toLowerCase() != hash.toLowerCase())) {
+      throw UserError('Invalid or conflicting image checksum for $image');
+    }
+    scans.add(
+      HistoricalOcrScan(
+        id: item['id']?.toString() ?? historicalOcrScans([image]).single.id,
+        printedPage: item['printed_page'].toString().trim(),
+        imageName: image,
+        leaf: item['leaf']?.toString(),
+        witness: item['witness']?.toString(),
+        expectedSha256: hash?.toString().toLowerCase(),
+      ),
+    );
+  }
+  _checkScans(scans);
+  return scans;
 }
 
 /// Preserve caller order. Filenames such as drey_p100.jpg imply page 100.
@@ -68,8 +111,23 @@ class HistoricalOcrRecord {
     required this.result,
     this.imageSha256,
     this.provenance = const {},
+    this.fraktur = false,
   });
+  final bool fraktur;
   final HistoricalOcrScan scan;
+
+  List<String> get warnings {
+    final body = result.page.bodyText;
+    final medial = 'ſ'.allMatches(body).length;
+    final round = 's'.allMatches(body).length;
+    return [
+      if (fraktur && body.length >= 500 && round >= 40 && medial > 0 && medial * 10 < round)
+        'Very few long ſ compared with round s. Compare the scan.',
+      if (result.page.blocks.any((b) => b.lines.any((line) => line.length > 95)))
+        'Possible merged print lines. Compare the scan.',
+    ];
+  }
+
   final HistoricalOcrResult result;
   final String? imageSha256;
   final Map<String, Object?> provenance;
@@ -90,6 +148,7 @@ class HistoricalOcrRecord {
       imageName: source['image_name'] as String,
       printedPage: '${source['printed_page'] ?? page.printedPage ?? ''}',
       leaf: source['leaf']?.toString(),
+      witness: source['witness']?.toString(),
     );
     final review = _normaliseReview(json);
     final errors = [
@@ -103,6 +162,7 @@ class HistoricalOcrRecord {
     }
     return HistoricalOcrRecord(
       scan: scan,
+      fraktur: fraktur,
       imageSha256: source['image_sha256'] as String?,
       provenance: provenance,
       result: HistoricalOcrResult(
@@ -122,6 +182,7 @@ class HistoricalOcrRecord {
     'source': {
       'image_name': scan.imageName,
       'leaf': scan.leaf,
+      'witness': ?scan.witness,
       'printed_page': scan.printedPage,
       'image_sha256': imageSha256,
     },
@@ -137,7 +198,7 @@ class HistoricalOcrRecord {
           {'type': b.type, 'text': _readingLines(b.fullLines), 'marker': ?b.marker},
       ],
     },
-    'validation': {'ok': true, 'errors': <String>[], 'warnings': <String>[]},
+    'validation': {'ok': true, 'errors': <String>[], 'warnings': warnings},
   };
 }
 
@@ -171,6 +232,7 @@ Future<HistoricalOcrBook> runHistoricalOcrBatch({
     check();
     final bytes = await readImage(scan);
     check();
+    final digest = scan.checkImage(bytes);
     final result = await ocrWithLlmPipeline(
       service,
       bytes,
@@ -191,8 +253,9 @@ Future<HistoricalOcrBook> runHistoricalOcrBatch({
     );
     final record = HistoricalOcrRecord(
       scan: scan,
+      fraktur: fraktur,
       result: result,
-      imageSha256: sha256.convert(bytes).toString(),
+      imageSha256: digest,
       provenance: {
         'generated_at': DateTime.now().toUtc().toIso8601String(),
         'provider': service.kind.name,
@@ -252,6 +315,7 @@ class HistoricalOcrBook {
           'image': p.scan.imageName,
           'printed_page': p.scan.printedPage,
           'leaf': p.scan.leaf,
+          'witness': ?p.scan.witness,
           'image_sha256': p.imageSha256,
           'ocr_model': p.result.ocrModel,
           'review_model': p.result.reviewModel,
@@ -259,6 +323,7 @@ class HistoricalOcrBook {
           'review_confidence': p.result.review.confidence,
           'review_change_count': p.result.review.changes.where((c) => c.before != c.after).length,
           'validation_ok': true,
+          'validation_warnings': p.warnings,
           'metrics': {
             'blocks': p.result.page.blocks.length,
             'lines': p.result.page.blocks.fold<int>(0, (n, b) => n + b.lines.length),

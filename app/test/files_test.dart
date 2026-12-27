@@ -65,6 +65,34 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('batch OCR maps by filename and rejects a different selection', (tester) async {
+    final shelf = await shelfWith([]);
+    files.picked = [_file('a.png', 'one'), _file('b.png', 'two')];
+    await show(tester, shelf, const Size(1100, 1300));
+    await open(tester, const BatchOcrPage());
+    await tap(tester, 'Choose scans');
+    files.picked = [_file('map.json', '[{"image":"a.png","printed_page":13}]')];
+    await tap(tester, 'Load page map (JSON)');
+    expect(find.textContaining('exactly the images'), findsOneWidget);
+    files.picked = [
+      _file(
+        'map.json',
+        jsonEncode({
+          'pages': [
+            {'image': 'b.png', 'printed_page': 13, 'leaf': 'n26', 'witness': 'Harvard'},
+            {'image': 'a.png', 'printed_page': 14, 'leaf': 'PA14', 'witness': 'Bern'},
+          ],
+        }),
+      ),
+    ];
+    await tap(tester, 'Load page map (JSON)');
+    expect(find.text('13 · Harvard · n26 · b.png'), findsOneWidget);
+    expect(find.text('14 · Bern · PA14 · a.png'), findsOneWidget);
+    expect(find.text('First printed page'), findsNothing);
+    await tap(tester, 'Remove page map');
+    expect(find.text('1. b.png'), findsOneWidget);
+  });
+
   testWidgets('batch OCR requires consent and resumes from the first unfinished scan', (
     tester,
   ) async {

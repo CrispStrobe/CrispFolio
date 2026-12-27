@@ -9,6 +9,8 @@ const french = {
   'Scan {0} of {1} · pass {2}': 'Image {0} sur {1} · passe {2}',
   'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
       'Choisissez un service compatible avec OpenAI dans les réglages pour l’OCR en deux passes.',
+  'Load page map (JSON)': 'Charger la correspondance des pages (JSON)',
+  'Remove page map': 'Supprimer la correspondance des pages',
   'Choose scans': 'Choisir les images',
   'Check the page order before sending.': 'Vérifiez l’ordre des pages avant l’envoi.',
   'Move scan up': 'Monter l’image',
