@@ -69,6 +69,29 @@ void main() {
     expect(shown(gap, partBeside(greek, 3, gap)), endsWith('502B14.'));
   });
 
+  test('names tell more exactly where the translation stands', () {
+    Pack named(Pack pack, int at, String name) {
+      final text = pack.layer('text')!;
+      return Pack.open(
+        (PackBuilder.from(pack)
+              ..layer('text', [
+                for (var t = 0; t < pack.tokenCount; t++) t == at ? name : text.value(t),
+              ])
+              ..layer('form', [
+                for (var t = 0; t < pack.tokenCount; t++) t == at ? name : text.value(t),
+              ]))
+            .build(),
+      );
+    }
+
+    // Both in the letter A, but not at the same height.
+    final a = named(greek, 5, 'Θεόκτιστος'), b = named(latin, 3, 'Theoctistus');
+    expect(shown(b, partBeside(a, 1, b)), startsWith('Theoctistus 502A4'));
+    expect(shown(b, partBeside(a, 0, b)), '502A0 502A1 502A2');
+    // A name that stands twice tells nothing.
+    expect(shown(latin, partBeside(greek, 1, latin)), startsWith('502A8'));
+  });
+
   test('only columns of one opening face each other', () {
     // 501 and 502 stand on one page, 502 and 503 do not.
     expect(FacingColumns.of(greek, volume('l', 'la', 500, pages: 1)), isNull);

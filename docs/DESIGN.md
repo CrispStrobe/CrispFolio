@@ -983,10 +983,12 @@ before it if there are several, and the siglum of the book as `witness`).
 - `FacingColumns` (`facing_columns.dart`) sets the Latin of Migne beside his Greek, without preparation, if one text has
   the columns of one language and the other those of the other. He printed both on a page, line by line at the same
   height: `124.501B` faces `124.502B`. Within a letter, a word is as far from its beginning as its translation is, in
-  proportion. Measured by names that both texts have, in eight volumes, half of them are within 4 to 12 words of the
-  place, three of four within 9 to 24. Names that are farther off than 150 words were not counted, as they may be others. Of 40
-  lines picked at random from ten volumes and read, 31 have their translation there or within a line. The others are
-  farther off, mostly near footnotes, or the scans are too bad to tell.
+  proportion. Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
+  each say it more exactly. Measured in six volumes with one half of those words, while the other half served as fixed points:
+  half of them are within 4 to 8 words of the place, three of four within 9 to 22. By the height alone it was 5 to 12, and 10 to 26. What
+  is farther off than 150 words was not counted, as it may be another word. Of 40 lines picked at random from ten volumes and read, by the
+  height alone, 31 have their translation there or within a line. The others are farther off, mostly near
+  footnotes, or the scans are too bad to tell.
 
 #### Greek that the Archive could not read
 

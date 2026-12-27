@@ -19,7 +19,10 @@ bool standTogether(Pack a, Pack b) => FacingColumns.of(a, b) != null || dividedA
 /// two texts have them apart. Migne printed both on each page, line by line at the same height, so that `124.501B`
 /// stands beside `124.502B`.
 class FacingColumns {
-  FacingColumns._(this._stretches);
+  FacingColumns._(this._stretches, Pack pack, Pack other)
+    : _here = _LikeWords(pack),
+      _there = _LikeWords(other),
+      _fine = List.filled(_stretches.length, null);
 
   /// Those of [pack] and [other], or null if these are not two languages of the same volume.
   static FacingColumns? of(Pack pack, Pack other) {
@@ -62,8 +65,44 @@ class FacingColumns {
     }
     if (out.length < 8) return null;
     out.sort((x, y) => x.from - y.from);
-    return FacingColumns._(out);
+    return FacingColumns._(out, pack, other);
   }
+
+  /// So many words from its place, by the length of the lines, a translation is looked for.
+  static const _reach = 70;
+
+  /// Stretch [i], divided further at words that look alike in both languages, such as names, or `ἀπόστολος` and
+  /// `apostolus`, if they stand once in each and not far from where they are expected.
+  List<_Stretch> _divided(int i) => _fine[i] ??= () {
+    final s = _stretches[i], much = (s.otherTo - s.otherFrom) / (s.to - s.from);
+    final there = _there.once(s.otherFrom, s.otherTo);
+    final pairs = [
+      for (final MapEntry(key: word, value: t) in _here.once(s.from, s.to).entries)
+        if (there[word] case final u?)
+          if ((s.otherFrom + (t - s.from) * much - u).abs() <= _reach) (t, u),
+    ]..sort((x, y) => x.$1 - y.$1);
+    // The longest row of them that has the same order in both.
+    final longest = List.filled(pairs.length, 1), before = List.filled(pairs.length, -1);
+    var last = -1;
+    for (var i = 0; i < pairs.length; i++) {
+      for (var j = 0; j < i; j++) {
+        if (pairs[j].$2 < pairs[i].$2 && longest[j] >= longest[i]) {
+          longest[i] = longest[j] + 1;
+          before[i] = j;
+        }
+      }
+      if (last < 0 || longest[i] > longest[last]) last = i;
+    }
+    final cuts = [(s.to, s.otherTo)];
+    for (var i = last; i >= 0; i = before[i]) {
+      if (pairs[i].$1 > s.from && pairs[i].$2 > s.otherFrom) cuts.add(pairs[i]);
+    }
+    cuts.add((s.from, s.otherFrom));
+    return [
+      for (var i = cuts.length - 1; i > 0; i--)
+        (from: cuts[i].$1, to: cuts[i - 1].$1, otherFrom: cuts[i].$2, otherTo: cuts[i - 1].$2),
+    ];
+  }();
 
   /// The parts of the columns: where the words of each letter begin and end.
   static Map<(String, int), Map<String, (int, int)>> _parts(Pack pack) {
@@ -84,6 +123,8 @@ class FacingColumns {
   static final _place = RegExp(r'^([\d.]+)\.(\d+)([A-D])?$');
 
   final List<_Stretch> _stretches;
+  final List<List<_Stretch>?> _fine;
+  final _LikeWords _here, _there;
 
   /// What stands beside the words [from] up to [to]: a stretch of the other text for each column, none if nothing
   /// does.
@@ -95,18 +136,44 @@ class FacingColumns {
       _stretches[mid].to <= from ? low = mid + 1 : high = mid;
     }
     for (var i = low; i < _stretches.length && _stretches[i].from < to; i++) {
-      final s = _stretches[i];
-      final much = (s.otherTo - s.otherFrom) / (s.to - s.from);
-      int at(int t) => s.otherFrom + ((t.clamp(s.from, s.to) - s.from) * much).round();
-      final a = at(from), b = at(to);
-      if (b <= a) continue;
-      if (out.isNotEmpty && out.last.to == a) {
-        out.last = (from: out.last.from, to: b);
-      } else {
-        out.add((from: a, to: b));
+      for (final s in _divided(i)) {
+        if (s.to <= from || s.from >= to) continue;
+        final much = (s.otherTo - s.otherFrom) / (s.to - s.from);
+        int at(int t) => s.otherFrom + ((t.clamp(s.from, s.to) - s.from) * much).round();
+        final a = at(from), b = at(to);
+        if (b <= a) continue;
+        if (out.isNotEmpty && out.last.to == a) {
+          out.last = (from: out.last.from, to: b);
+        } else {
+          out.add((from: a, to: b));
+        }
       }
     }
     return out;
+  }
+}
+
+/// The words of a text as they look in any language, see [likeKey].
+class _LikeWords {
+  _LikeWords(this._pack) : _text = _pack.layer('text')!;
+
+  final Pack _pack;
+  final Layer _text;
+  final _known = <int, String?>{};
+
+  /// Where the words stand that occur once from [from] up to [to].
+  Map<String, int> once(int from, int to) {
+    final out = <String, int>{}, twice = <String>{};
+    for (var t = from; t < to; t++) {
+      final word = _known.putIfAbsent(
+        _text.id(t),
+        () => likeKey(_text.value(t), _pack.info.language),
+      );
+      if (word == null) continue;
+      if (out.containsKey(word)) twice.add(word);
+      out[word] = t;
+    }
+    return out..removeWhere((word, _) => twice.contains(word));
   }
 }
 
