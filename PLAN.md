@@ -99,3 +99,12 @@ Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligati
 ND, research-only and unclear grants excluded. Publish only verified source packs,
 compare HF parent and verify resulting digests before pinning. Reuse existing CI,
 no duplicate jobs. Defer shared reader changes until coordination with #90.
+
+### Church history and law (biblical study follow-up, 2026-12-27)
+
+Claimed on `feature/church-sources`. Coordinate with the Migne collections in #96.
+
+- ECC-01 — Friedberg II, including the promulgation bulls. Retain canonical citations, source columns, correction evidence and uncertain readings.
+- ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
+- ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
+- ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
+import 'talmud_lines.dart';
 import 'tokenise.dart';
 
 /// Imports a text of the Sefaria library from its JSON file. The Mishnah has
@@ -13,6 +14,43 @@ import 'tokenise.dart';
 ImportResult importSefaria(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   _import(source, result, const []);
+  return result;
+}
+
+/// A commentary on [talmud], a tractate of the Babylonian Talmud, that only says the page of each
+/// comment. Finds the lines, so that it has the same places as those that [importSefaria] reads.
+ImportResult importTalmudCommentary(String source, String talmud, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  List<Object?> pages(Object? json) => switch (json) {
+    {'text': final List<Object?> pages} => pages,
+    _ => throw const FormatException('No pages of the Talmud'),
+  };
+  final tractate = TalmudLines([
+    for (final page in pages(jsonDecode(talmud)))
+      [
+        if (page is List)
+          for (final line in page) line is String ? line : '',
+      ],
+  ]);
+  final json = jsonDecode(source) as Map<String, Object?>;
+  final placed = <Object?>[];
+  for (final (p, page) in pages(json).indexed) {
+    final comments = [
+      for (final comment in _strings(page))
+        // What is left out is counted here, and what is in the others when they are read.
+        if (wordPattern.hasMatch(_plain(comment)) || _wordsOf(comment, result) != null) comment,
+    ];
+    final lines = <List<String>>[];
+    for (final (i, (:line, :found)) in tractate.of(p, comments).indexed) {
+      if (!found) result.warn('comment whose line was not found put after the one before');
+      while (lines.length <= line) {
+        lines.add([]);
+      }
+      lines[line].add(comments[i]);
+    }
+    placed.add(lines);
+  }
+  _read({...json, 'text': placed}, result, const []);
   return result;
 }
 
@@ -102,23 +140,25 @@ Iterable<String> _strings(Object? node) sync* {
   }
 }
 
-void _import(String source, ImportResult result, List<String> above) {
-  final json = jsonDecode(source) as Map<String, Object?>;
-  final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
+/// The words of a part, or nothing if it has none.
+String? _wordsOf(String text, ImportResult result) {
+  if (text.contains('<img')) result.warn('picture left out');
+  final plain = _plain(text);
+  if (wordPattern.hasMatch(plain)) return plain;
+  if (plain.isNotEmpty) result.warn('part without words left out');
+  return null;
+}
 
-  /// The words of a part, or nothing if it has none.
-  String? wordsOf(String text) {
-    if (text.contains('<img')) result.warn('picture left out');
-    final plain = _plain(text);
-    if (wordPattern.hasMatch(plain)) return plain;
-    if (plain.isNotEmpty) result.warn('part without words left out');
-    return null;
-  }
+void _import(String source, ImportResult result, List<String> above) =>
+    _read(jsonDecode(source) as Map<String, Object?>, result, above);
+
+void _read(Map<String, Object?> json, ImportResult result, List<String> above) {
+  final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
 
   void walk(Object? node, List<String> place) {
     switch (node) {
       case final List<Object?> comments when leaves && place.length == 2:
-        final lines = [for (final comment in _strings(comments)) ?wordsOf(comment)];
+        final lines = [for (final comment in _strings(comments)) ?_wordsOf(comment, result)];
         if (lines.isNotEmpty) {
           addPassage(result.pack, [...above, ...place].join('.'), lines.join('\n'));
         }
@@ -136,7 +176,7 @@ void _import(String source, ImportResult result, List<String> above) {
           walk(part, [...place, name]);
         }
       case final String text:
-        if (wordsOf(text) case final words?) {
+        if (_wordsOf(text, result) case final words?) {
           addPassage(result.pack, [...above, ...place].join('.'), words);
         }
       case null || false:

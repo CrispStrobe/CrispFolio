@@ -838,11 +838,37 @@ in the line with its number, and, as a check against chance, five lines further 
 | Ritva, Tosafot Rid, Rashba, Ramban | 10 to 12 % | 10 to 12 % |
 
 The first five have line numbers; the missing words are mostly spelled differently or abbreviated. The last ones count
-comments, and are not offered. Ran on the other
-tractates counts comments, too.
+comments. Ran on the other tractates does, too.
+
+For those, `TalmudLines` finds the lines (`talmud_lines.dart`). It takes the first words of a comment, up to a dash, a stop or
+"etc.", without headings such as "Gemara", weighs rare words more, and gives each line of the page a share from 0 to 1. Of all ways
+to put the comments on lines in their order, it takes the best one. A comment with less than 0.3 stands with the one before it.
+We hid the line numbers of the commentaries that have them, and let the program find them again:
+
+| Commentary | Comments | Found | The same line | At most one off |
+| --- | ---: | ---: | ---: | ---: |
+| Rashi | 115,560 | 94.6 % | 95.9 % | 99.2 % |
+| Tosafot | 25,287 | 96.9 % | 94.8 % | 97.6 % |
+| Rashbam | 7,100 | 94.2 % | 95.9 % | 99.4 % |
+| Mefaresh on Tamid | 391 | 92.1 % | 94.6 % | 99.0 % |
+
+The two rules for where the quoted words end were chosen on Berakhot and Pesachim, the rest was not looked at before. Of the
+commentaries without lines, it finds:
+
+| Commentary | Found | Commentary | Found |
+| --- | ---: | --- | ---: |
+| Maharsha on the legends | 95.4 % | Tosafot Rid | 85.2 % |
+| Ramban | 88.3 % | Rabbeinu Chananel | 84.4 % |
+| Rabbeinu Gershom | 86.8 % | Rosh on Nedarim, Nazir and Tamid | 82.0 % |
+| Ritva | 86.3 % | Yad Ramah | 81.6 % |
+| | | Ri Migash | 69.8 % |
+
+On a page twenty pages further on, 2 to 4 % are "found". Nobody has checked the lines of these commentaries; they quote less
+strictly than Rashi, so some more will be wrong. Commentaries on Rashi and Tosafot, such as Maharsha's *Chidushei Halachot*, reach
+only 63 to 68 %, and Meiri 36 %, so they are not offered.
 
 `explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
-a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts.
+a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts of `talmud-commentaries`.
 
 ### Finished files
 
