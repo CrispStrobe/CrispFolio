@@ -146,6 +146,20 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   1931, such as those of Brody, Harkavy, Geiger and Luzzatto. Project Ben-Yehuda has them after modern editions, or names none, so
   they need another source or scans. Hebrew OCR in CrispEmbed could read them.
 
+### Persian texts
+
+- Put translations beside the works of the [Persian Digital Library](SOURCES.md#persian-digital-library): Whinfield for the
+  *Masnavi*, Arnold for the *Golestan*, Bell for Hafez. Their numbers of the couplets
+  can differ from ours.
+- The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
+
+### Translations of the Church Fathers
+
+- Of 1,069 works by twenty-five of the Fathers in the catalogue, three have a translation. The *Bibliothek der
+  Kirchenväter* in Fribourg has over a thousand in German, English and French, under the numbers of the *Clavis*. Next step, for the owner:
+  ask its editor for the files ([terms](SOURCES.md#worth-adding)). Greek originals beside translations of church histories and councils are also ECC-02,
+  claimed on `feature/church-sources`.
+
 ### Latin sources
 
 - Check the Spanish councils and later Latin writers against the existing

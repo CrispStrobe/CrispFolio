@@ -539,6 +539,18 @@ def papyri():
                       f'{corpus}/{mode}/{files}')
 
 
+def persian():
+    """The Persian Digital Library, as tool/persian_works.json lists it. The place names the file and
+    its chapters, with the numbers and titles that they have here."""
+    listed = json.loads(read(HERE + '/tool/persian_works.json'))
+    for w in listed['works']:
+        chapters = ['='.join(c) for c in w.get('chapters', [])]
+        assert not any('|' in c or c.count('=') != 2 for c in chapters), w['id']
+        through = ['+'] if w.get('couplets') else []
+        yield row(w['id'], 'fa', os.path.getsize(f"{SRC}PDL/data/{w['file']}"), w['author'], w['title'],
+                  f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
+
+
 def isicily():
     """By place. Places with few inscriptions share one text."""
     places = collections.defaultdict(list)
@@ -1313,6 +1325,7 @@ COLLECTIONS = {
     'lacus-curtius': lacus,
     'latin-library': latin_library,
     'papyri': papyri,
+    'persian': persian,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,

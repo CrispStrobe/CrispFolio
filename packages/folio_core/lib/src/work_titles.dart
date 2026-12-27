@@ -1146,6 +1146,7 @@ const textAuthors = <String, String>{
 /// Texts that have the number of another work, or the title of another one or of a
 /// collection, by their ids: what they are. Found by comparing the texts themselves.
 const textTitles = <String, String>{
+  'masnavi-1': 'Masnavi-ye Maʿnavi', // the first of its six books
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
   'ocp.aristeas-thackeray': 'Aristeae epistula ad Philocratem',
