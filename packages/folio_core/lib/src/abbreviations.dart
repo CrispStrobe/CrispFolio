@@ -26,14 +26,14 @@ const _signsAlone = {
   'ꝓ': ['pro', 'por'],
   'ꝰ': ['us', 'os', 'ost'],
   'ꝫ': ['ue', 'et', 'm', 'us', 'ed', 'est'],
-  'ꝝ': ['rum', 'ram', 'rem', 'runt'],
+  'ꝝ': ['rum', 'ram', 'rem'],
   'ꝯ': ['con', 'com', 'cum', 'co', 'cog', 'us'],
   'ꝙ': ['quod', 'quam', 'q', 'qu'],
   'ꝗ': ['qui', 'quam', 'quod', 'que', 'q'],
   'ꝛ': ['r', 'uia'],
   'ẜ': ['ser', 'sis', 'sir', 'sed', 'sun', 'sic', 's'],
   'ꝟ': ['uer', 'uir', 'ur', 'u'],
-  'ꝭ': ['is', 'es', 'us'],
+  'ꝭ': ['is', 'es'],
   '⁊': ['et'],
   '\u0363': ['a', 'ua', 'ra', 'ia', 'am', 'uam', 'ram', 'uan'],
   '\u0364': ['e', 're', 'ue'],
@@ -136,6 +136,8 @@ const _whole = {
   'spū': ['spiritu'],
   'bn̄': ['bene'],
   'mō': ['modo'],
+  'mōi': ['modi'],
+  'dūmō': ['dummodo'],
   'quomō': ['quomodo'],
   'qūo': ['quomodo'],
   'pōt': ['potest'],
@@ -217,6 +219,16 @@ const _stems = {
   'cōi': 'communi',
   'cōe': 'commune',
   'ip̄': 'ips',
+  'ncc̄': 'necess',
+  'pcc̄': 'pecc',
+  'rō': 'ratio',
+  'rōn': 'ration',
+  'rōi': 'rationi',
+  'rōe': 'ratione',
+  'orō': 'oratio',
+  'orōn': 'oration',
+  'orōi': 'orationi',
+  'orōe': 'oratione',
   'qn̄': 'quando',
   'aliqn̄': 'aliquando',
 };
@@ -252,10 +264,12 @@ String? _byRule(String letter, String sign, String made, String next) {
   }
   if (sign == 'ę') return 'ae';
   if (_vowels.contains(letter) && _isLine(sign)) {
+    if (made.endsWith('q') && next.isNotEmpty && _vowels.contains(next)) return letter;
     return next.isEmpty || 'bmp'.contains(next) ? '${letter}m' : '${letter}n';
   }
   if (letter == 't' && sign.endsWith('\u0309') && next.isEmpty) return 'tur';
-  return letter == 'p' && _isLine(sign) ? 'prae' : null;
+  if (letter != 'p' || !_isLine(sign)) return null;
+  return made.endsWith('i') ? 'ps' : 'prae';
 }
 
 /// What two letters with a sign over one of them can be at the beginning: `õe` is `omne`,
@@ -506,7 +520,9 @@ class _Expander {
       if (sign.isNotEmpty) {
         if (_vowels.contains(letter)) {
           mean('${letter}m', usual: .3);
-          mean('${letter}n', usual: .3);
+          // Before a `q` there are both, `tanquam` and `tamquam`: this one, if there is such a word.
+          final either = _faithful && at + 1 < length && 'qꝙꝗ'.contains(letters[at + 1]);
+          if (!either) mean('${letter}n', usual: .3);
         }
         if (!_faithful) {
           for (final meaning in _meanings[letter] ?? const <String>[]) {
@@ -596,7 +612,11 @@ class _Expander {
     final at =
         [
           for (var i = 0; i < letters.length; i++)
-            if (signs[i].isNotEmpty && 'cdhnmprstbl'.contains(letters[i])) i,
+            if (signs[i].isNotEmpty &&
+                'cdhnmprstbl'.contains(letters[i]) &&
+                // That is `prae`, and in the middle more often `ps`.
+                !(_faithful && i == 0 && letters[i] == 'p' && _isLine(signs[i])))
+              i,
         ].firstOrNull ??
         [
           for (var i = 0; i < letters.length; i++)
@@ -631,7 +651,7 @@ class _Expander {
         final m = matcher.firstMatch(word);
         if (m == null) continue;
         final before = m[1]!.isNotEmpty, after = m[2]!.isNotEmpty;
-        if (vowel ? !before && !after : before && after) continue;
+        if (vowel ? !before && !after : before == after) continue;
         found[word] = [(sign: signs[at], meaning: '${m[1]}_${m[2]}', usual: .002)];
       }
     }

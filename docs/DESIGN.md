@@ -241,10 +241,10 @@ for passages like one in such a text, no model is needed then; for words of one'
 
   | | words with a sign compared | written out | right of these | pairs of neighbouring words that a search finds |
   | --- | --- | --- | --- | --- |
-  | Gregory, *In Ezechielem* | 16,927 | 100 % | 94 % | 40 → 79 % |
-  | Gregory, *Dialogi* | 8,575 | 100 % | 90 % | 38 → 76 % |
-  | Cassiodorus, *Historia tripartita* | 17,206 | 99 % | 85 % | 37 → 63 % |
-  | Gregory, *Regula pastoralis* | 6,860 | 100 % | 92 % | 39 → 74 % |
+  | Gregory, *In Ezechielem* | 16,953 | 100 % | 94 % | 40 → 79 % |
+  | Gregory, *Dialogi* | 8,589 | 100 % | 90 % | 38 → 77 % |
+  | Cassiodorus, *Historia tripartita* | 17,222 | 99 % | 85 % | 37 → 63 % |
+  | Gregory, *Regula pastoralis* | 6,869 | 100 % | 92 % | 39 → 74 % |
 
   Many of the others are only spelled otherwise (`nanque`, `eundem` for `eumdem`), or the edition itself is misread, as is that of Cassiodorus.
   The Cusanus stays as it was.
