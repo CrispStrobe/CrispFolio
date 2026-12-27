@@ -128,6 +128,7 @@ migne-fathers.boethius-de-interpretatione-maior	la	747	Boethius	In librum De int
 migne-fathers.boethius-in-topica-ciceronis	la	396	Boethius	In Topica Ciceronis	Migne, Patrologia Latina 64	LIBER,¶;263980
 migne-fathers.boethius-dialogi-in-porphyrium	la	181	Boethius	In Isagogen Porphyrii, editio prima	Migne, Patrologia Latina 64	DIALOGUS,¶;229835
 migne-fathers.boethius-in-porphyrium	la	259	Boethius	In Isagogen Porphyrii, editio secunda	Migne, Patrologia Latina 64	LIBER,¶;263979
+migne-fathers.boethius-in-categorias	la	399	Boethius	In Categorias Aristotelis	Migne, Patrologia Latina 64	LIBER,=#,¶;129007
 migne-fathers.boethius-de-syllogismo-categorico	la	188	Boethius	De syllogismo categorico	Migne, Patrologia Latina 64	LIBER,¶;225035
 migne-fathers.boethius-de-syllogismo-hypothetico	la	135	Boethius	De hypotheticis syllogismis	Migne, Patrologia Latina 64	LIBER,¶;171727
 migne-fathers.boethius-de-differentiis-topicis	la	123	Boethius	De topicis differentiis	Migne, Patrologia Latina 64	LIBER,¶;225037

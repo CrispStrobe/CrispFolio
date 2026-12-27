@@ -238,7 +238,7 @@ regular numbers. The collections `csel` and `patrologia-latina` have most of the
 
 ### Latin church fathers (Latin Wikisource)
 
-The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 20 of Boethius, 16 of
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 21 of Boethius, 16 of
 Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 each of Hilary of Poitiers and Rufinus of
 Aquileia, 6 of Gregory the
 Great and 3 of Leo the Great, only from
@@ -259,8 +259,8 @@ the lives of Paul, Malchus and Hilarion (no source named, or another one) and *I
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
 repeats the 20th.
 
-Of the later five: Boethius' *In Categorias* (its Latin has been through an Italian translator: *nei suoi
-studiis*), his *De consolatione* and *Geometria* and the works not his; Gregory's *Moralia*, *Registrum* and *In I
+Boethius' *In Categorias* is not from the page "(Migne)", [whose Latin is damaged](#mended-pages), but from an older one with
+Migne's columns (`[159A]`); the second number is Aristotle's chapter, which counts through the four books. Of the later five are left out: Boethius' *De consolatione* and *Geometria* and the works not his; Gregory's *Moralia*, *Registrum* and *In I
 Regum* and Hilary's *De Trinitate* (only tables of contents there; Hilary's is in `patrologia-latina`), and
 Gregory's liturgical books; the second book of Gregory's *Dialogi*, which Migne prints in another volume;
 Isidore's *Sententiae* (empty; in the collection of The Latin Library) and *Historia Gothorum* (no source named).
@@ -378,7 +378,14 @@ goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 
 
 An automatic translation into Italian has gone over some pages of Wikisource before they were first saved there. It
 turned words into Italian (*resurrezione*, *CAPITOLO*, *Giovanna* for *Joan.*) or into another word that is Latin too
-(*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*. No earlier version is better.
+(*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*.
+
+**No earlier version is better.** Wikimedia's [full history](https://dumps.wikimedia.org/other/mediawiki_content_history/lawikisource/)
+of 1 December 2026 has 181 versions of these pages and of the two that are left out. In each page the first version with the text already has the faults,
+and so has the older page of all of Bede's homilies, before they were divided. None of the places that we mended was right in a version before.
+We also looked for other copies under any title, by eight phrases from each work. Two were found and helped. Boethius' *In Categorias* stands
+undamaged on a page of 2007, *In categorias Aristotelis commentaria*, from which we now have it. And the *Vita secunda sancti Huberti* contains Jonas'
+translation of St Hubert after another edition. Compared with it, two errors were left in the 1,174 words of our mended text; they are corrected.
 
 Seventeen pages, 521,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
 `"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
