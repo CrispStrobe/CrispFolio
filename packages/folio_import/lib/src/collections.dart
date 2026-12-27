@@ -499,12 +499,13 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
-Future<String> _medievalSource(Work work, Loader fetch) => fetch(
-  Uri.https(
-    'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
-  ),
-);
+Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medievalCommit]) =>
+    fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
+      ),
+    );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
@@ -513,12 +514,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
   final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
   var document = 0;
   return importTei(
-    await fetch(
-      Uri.https(
-        'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
-      ),
-    ),
+    await _medievalSource(work, fetch, revision),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
