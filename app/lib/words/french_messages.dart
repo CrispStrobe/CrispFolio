@@ -690,6 +690,10 @@ const frenchMessages = {
   "Invalid LiLa terminal": "Jeton LiLa incorrect",
   'The changes of {0} do not fit its text':
       'Les modifications de {0} ne correspondent pas à son texte',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventure : version de travail de Wroot, latin et anglais',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de Quaracchi et ébauche de la traduction anglaise de Wilson Pruitt ; avec les sections de la source et l’apparat',
+  'Invalid embedding batch': 'Vecteurs non valides reçus du modèle de langue',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

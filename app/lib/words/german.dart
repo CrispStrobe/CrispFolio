@@ -312,6 +312,18 @@ const german = {
       'Den Text „{0}“ bietet niemand zum Herunterladen an.',
   'Position only': 'Nur Position',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Ein Wort verfeinert die Vorschläge. Eine Textstelle öffnet den Text. Die Zahlen geben die Tokenpositionen an.',
+  'Comparing passages…': 'Textstellen werden verglichen…',
+  'Compare with an installed text': 'Mit installiertem Text vergleichen',
+  'Choose another edition or translation': 'Andere Ausgabe oder Übersetzung wählen',
+  'No automatic match for this passage.': 'Für diese Stelle wurde keine Entsprechung gefunden.',
+  'Unverified suggestions from division lengths and recurring words.':
+      'Ungeprüfte Vorschläge nach Abschnittslänge und wiederkehrenden Wörtern.',
+  'Unverified suggestions from division lengths.': 'Ungeprüfte Vorschläge nach Abschnittslänge.',
+  'Unverified suggestions by relative position in the whole text.':
+      'Ungeprüfte Vorschläge nach relativer Position im Gesamttext.',
+  'Restore original order': 'Ursprüngliche Reihenfolge wiederherstellen',
+  'Rank previews by meaning': 'Vorschauen nach Sinnähnlichkeit sortieren',
+  'Word {0}': 'Wort {0}',
   'Find a parallel passage': 'Parallelstelle suchen',
   'Could not open the parallel edition.': 'Die Parallelausgabe konnte nicht geöffnet werden.',
   'No reviewed chapter link for this passage.':

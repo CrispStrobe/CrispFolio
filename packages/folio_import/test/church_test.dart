@@ -24,7 +24,7 @@ void main() {
   }
 
   test('church editions pin sources and keep NC-SA out of the store', () async {
-    expect(entries.length, storeBuild ? 13 : 16);
+    expect(entries.length, storeBuild ? 23 : 26);
     for (final entry in entries) {
       final i = entry.info();
       expect(i.source, contains('/${i.revision}/'));
@@ -104,5 +104,56 @@ void main() {
     expect(q.tokenCount, 1);
     expect(q.passageText(0), contains('[…]'));
     expect(jsonDecode(q.annotations.single.data['readings']!), ['one', 'two']);
+  });
+  test('document headings survive as metadata outside the base words', () {
+    final rows = jsonEncode({
+      'chapters': [
+        {
+          'title': 'An act',
+          'subtitle': 'Issued in 1542',
+          'paragraphs': ['## Heading', 'One', 'Two'],
+        },
+      ],
+    });
+    final p = read('council', rows);
+    expect(p.refs[0], 'iii.1');
+    expect(p.tokenCount, 2);
+    expect(p.annotations.first.data['heading'], 'Heading');
+    expect(() => read('council', '{"chapters":[]}'), throwsFormatException);
+  });
+
+  test('Heidelberg keeps both printed 73s and checks the baptism incipit', () {
+    final source = [
+      for (var i = 1; i <= 129; i++)
+        i == 74 ? '73.  Are infants also to be baptized?' : '$i.  Question?',
+    ].join('\n');
+    final p = read('heidelberg', source, id: 'church.heidelberg-en');
+    expect(p.passageCount, 129);
+    expect(p.passageText(p.find('HC.74').single), startsWith('73. Are infants'));
+    expect(p.annotations[73].data['printed'], '73');
+    expect(
+      () =>
+          read('heidelberg', source.replaceFirst('infants', 'others'), id: 'church.heidelberg-en'),
+      throwsFormatException,
+    );
+  });
+
+  test('catalogue links translations to the correct work and location', () async {
+    final texts = await corpusTexts(collections.where((c) => {'first1k', 'csel'}.contains(c.id)));
+    final corpus = corpusOf(texts);
+    final works = corpus.authors.expand((a) => a.works);
+    WorkGroup<CorpusText> by(String id) =>
+        works.singleWhere((w) => w.variants.any((v) => v.id == id) && !w.holdsMore(id));
+    final history = by('tlg2018.tlg002.1st1k-grc1');
+    expect(history.placeIn('church.npnf2-01'), 'iii.vi.i-p1');
+    expect(history.placeIn('church.eusebius-de'), '1.1');
+    expect(by('tlg2018.tlg020.1st1k-grc1').placeIn('church.npnf2-01'), 'iv.vi.i.i-p1');
+    expect(by('stoa0040.stoa001.opp-lat1').placeIn('church.augustine-fr'), '1.1');
+    expect(by('church.augsburg-de'), same(by('church.augsburg-en')));
+    expect(by('church.apology-de'), same(by('church.apology-en')));
+    expect(by('church.heidelberg-de'), same(by('church.heidelberg-en')));
+    expect(works.where((w) => w.placeIn('church.leo-xiii') != null), hasLength(30));
+    final vatican = works.singleWhere((w) => w.placeIn('church.vatican-i') == 'PastorAeternus.1');
+    expect(vatican.languages.single.translators.single.translator, 'Henry Edward Manning');
   });
 }

@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 
 import 'catalogue.dart';
 import 'collections.dart';
+import 'church_contents.dart';
 import 'graeca_contents.dart';
 import 'translators.dart';
 
@@ -80,10 +81,13 @@ Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
   texts,
   (t) => t.facts,
   translatorOf: (t) => t.translator,
-  within: worksInGraeca([
-    for (final t in texts)
-      if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
-  ]),
+  within: {
+    ...churchContents,
+    ...worksInGraeca([
+      for (final t in texts)
+        if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+    ]),
+  },
 );
 
 /// Edition IDs for work-level commentary links. Chapter numbering can differ.

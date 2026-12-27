@@ -153,13 +153,61 @@ void main() {
     expect(pack.passageText(1), 'الْعِلْمُ');
   });
 
+  test('published Wroot collection has 57 bilingual TEI pairs outside store builds', () async {
+    final collection = named('wroot-bonaventure');
+    final works = await worksOf(collection);
+    expect(works, hasLength(114));
+    expect(works.where((work) => work.language == 'la'), hasLength(57));
+    expect(works.where((work) => work.language == 'en'), hasLength(57));
+    expect(
+      works.map((work) => work.id.replaceFirst(RegExp(r'-(en|la)$'), '')).toSet(),
+      hasLength(57),
+    );
+    for (final work in works) {
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/${work.language}-tei.xml'));
+      expect(revision, 'dc2ae49383a88bda77b5db70f6cead340bc9e7cd');
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      final licence = collection.entry(work).info().licence;
+      expect(licence.id, 'CC-BY-NC-4.0');
+      expect(licence.availableInCorpus(forStore: false), isTrue);
+      expect(licence.availableInCorpus(forStore: true), isFalse);
+    }
+  });
+
+  test('Wroot reader holds matching chunk addresses and respects Tier B', () async {
+    final c = named('wroot-bonaventure');
+    final xml = utf8.encode(
+      '<TEI><text><body><ab n="bon-test-1"><pb n="12"/>A word '
+      '<note n="1" type="apparatus">A variant</note> here.</ab></body></text></TEI>',
+    );
+    final path = 'authors/bonaventure/works/wroot-test/wroot-test/en-tei.xml';
+    final revision = '1234567890' * 4;
+    final digest = sha256.convert(xml);
+    final work = Work(
+      'wroot-bonaventure.test-en\ten\t1\tBonaventure\tTest\tWorking draft\t$path|$revision|$digest\tCC-BY-NC-4.0',
+    );
+    final entry = c.entry(work);
+    expect(entry.info().licence.openCorpus, isTrue);
+    expect(entry.info().licence.storeSafe, isFalse);
+    expect(entry.info().translator, 'Wilson Pruitt');
+    final result = await entry.build((uri, {range}) async {
+      expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+      return xml;
+    });
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['bon-test-1']);
+    expect(pack.passageText(0), 'A word here.');
+    expect(pack.annotationsOf(0).any((a) => a.type == 'note'), isTrue);
+  });
+
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(276));
-    expect(works.map((w) => w.place).toSet(), hasLength(274));
+    expect(works, hasLength(299));
+    expect(works.map((w) => w.place).toSet(), hasLength(297));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(214));
+    expect(prints, hasLength(237));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
@@ -167,6 +215,10 @@ void main() {
       if (work.id == 'medieval-ocr.blb-7621173') {
         expect(revision, '82fa6be7c03ec5cadd94d5034b4cdb7829e852d1');
         expect(path, endsWith('/sentences-commentary-book-1/blb-7621173/la-ocr.txt'));
+      }
+      if (work.id == 'medieval-ocr.blb-7694151') {
+        expect(revision, '2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353');
+        expect(path, endsWith('/blb-7694151/und-ocr.txt'));
       }
       final entry = collection.entry(work);
       expect(entry.info().source, startsWith('https://digital.blb-karlsruhe.de/'));
