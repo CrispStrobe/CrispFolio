@@ -5,8 +5,10 @@ import 'package:folio_import/folio_import.dart' show stateId, stateMark;
 import 'package:folio_tools/folio_tools.dart' show UserError;
 import 'package:material_ui/material_ui.dart';
 
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/edit_reading.dart';
 import '../parts/slices.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -194,6 +196,31 @@ class _CollationPageState extends State<CollationPage> {
     };
   }
 
+  /// Writes what the text that is compared has otherwise into the apparatus of this one.
+  Future<void> _takeOver(Shelf shelf) async {
+    final (:report, :witnessInfo, unrecorded: _, lost: _) = _result!;
+    final state = await askWitness(context, widget.pack, witnessInfo.shownTitle);
+    if (state == null || !mounted) return;
+    final readings = ownReadingsIn(widget.pack, report, state.id, spelling: _showSpelling);
+    try {
+      await shelf.changeReadings(
+        widget.pack,
+        // What was compared before does not count any more.
+        (text) =>
+            withReadings(Pack.open(withoutReadings(text, [state.id])), readings, states: [state]),
+      );
+      shelf.notices.say(
+        tr('{0} is a witness of "{1}" now, with {2} readings.', [
+          state.label,
+          widget.pack.info.shownTitle,
+          '${readings.length}',
+        ]),
+      );
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   void _jumpToBase(String ref) {
     final onJump = widget.onJump;
     if (onJump == null) return;
@@ -297,6 +324,17 @@ class _CollationPageState extends State<CollationPage> {
                                       ['${data.lost}'],
                                     ),
                                     style: theme.textTheme.bodySmall,
+                                  ),
+                                if (report != null &&
+                                    shelf.packs.any((p) => p.id == _choice) &&
+                                    canEditReadings(shelf, widget.pack))
+                                  Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: TextButton.icon(
+                                      icon: const Icon(Icons.playlist_add, size: 18),
+                                      label: Text(tr('Take over as a witness…')),
+                                      onPressed: () => _takeOver(shelf),
+                                    ),
                                   ),
                                 const SizedBox(height: 10),
                                 Wrap(

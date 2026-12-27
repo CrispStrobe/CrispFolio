@@ -34,6 +34,7 @@ import '../pages/reader_page.dart';
 import '../pages/search_page.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';
 import 'crisp_nlp.dart';

@@ -74,6 +74,37 @@ void main() {
     expect(shelf.items, hasLength(1));
   });
 
+  test('a new version of a text keeps the readings that the reader added', () async {
+    final shelf = Shelf(
+      MemoryStorage(),
+      downloader: (id, onBytes, {cancel}) async =>
+          (bytes: greek().pack.build(), warnings: const <String, int>{}),
+    );
+    addTearDown(shelf.dispose);
+    await shelf.install(catalogue.first);
+    await shelf.changeReadings(
+      await shelf.open('gnt'),
+      (text) => withReadings(text, [
+        const OwnReading(ReadingPlace.of(0, 1), 'εκ', ['P66']),
+      ]),
+    );
+    await shelf.install(catalogue.first);
+    final pack = await shelf.open('gnt');
+    expect(markedStateText(TextStates.of(pack).textOf(pack, 0, 'P66')), startsWith('εκ '));
+
+    // Words are counted, so a text that became another one is left as it is.
+    await shelf.add(
+      importMacula([
+        head,
+        'JHN 1:1!1\tἘν\t \tἐν\t1722\tPREP\tIn',
+      ], info('gnt', 'grc', 'bible')).pack.build(),
+    );
+    await expectLater(
+      shelf.changeReadings(pack, (_) => fail('The places are not the same')),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('a text that is replaced while the old one is read stays replaced', () async {
     final storage = SlowStorage();
     await shelfWith([greek()], storage: storage);

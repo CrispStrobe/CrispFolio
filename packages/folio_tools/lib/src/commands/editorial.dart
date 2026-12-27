@@ -271,17 +271,12 @@ Future<Json> _collate(Library library, Json a) async {
   return (start: start, end: start + wanted.length);
 }
 
-List<String> _signsIn(String signs) => [
-  for (final s in signs.split(RegExp(r'[\s,;]+')))
-    if (s.isNotEmpty) s,
-];
-
 /// Writes what the reader has found in witnesses into a text.
 Future<Json> _reading(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), ref = a['ref'] as String;
   final passage = _find(pack, ref).first, nth = a['nth'] as int?;
-  final witnesses = _signsIn(a['witnesses'] as String);
+  final witnesses = signsIn(a['witnesses'] as String);
   if (witnesses.isEmpty) throw UserError('Which witnesses? Give their signs, such as "M P66"');
   final where = {
     for (final key in const ['words', 'after', 'before'])

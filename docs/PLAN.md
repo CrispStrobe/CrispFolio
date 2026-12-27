@@ -173,8 +173,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 The model, the import and the reading of each state are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
 
-1. Edit readings, and write them out as TEI.
-2. Family trees of witnesses, with open-cbgm (MIT) as model.
+1. Family trees of witnesses, with open-cbgm (MIT) as model.
+2. Read the readings of a whole table (collations in spreadsheets, CollateX) into a text.
 
 The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not
 record which witnesses agree with the text.

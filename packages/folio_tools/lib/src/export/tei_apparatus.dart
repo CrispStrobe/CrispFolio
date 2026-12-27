@@ -145,7 +145,7 @@ class _TeiApparatus {
         for (final h in below[s.id] ?? const <TextState>[])
           if (!done.contains(h)) entry(h),
       ];
-      return '<witness xml:id="${idOf(s)}">${_named(s)}'
+      return '<witness xml:id="${idOf(s)}">${_named(s)}${s.collated ? _collated : ''}'
           '${hands.isEmpty ? '' : '\n<listWit>${hands.join()}</listWit>'}</witness>';
     }
 
@@ -157,6 +157,9 @@ class _TeiApparatus {
         '<listBibl>\n${[for (final s in editors) '<bibl xml:id="${idOf(s)}">${_named(s)}</bibl>'].join('\n')}\n</listBibl>',
     ];
   }
+
+  static const _collated =
+      '<note type="collated">Compared word by word: it has the words of the text wherever nothing is said.</note>';
 
   /// Whether [s] stands below its manuscript, and not on its own.
   bool _isBelow(TextState s) =>
@@ -217,7 +220,7 @@ class _TeiApparatus {
                 ? '<app loc="${_attribute(pack.refs[_passageOf(place)])}"${_typeOf(place)}>'
                       '${_readings(place, order, lemma: false)}</app>'
                 : '<app from="#p$order" to="#p$order.e"${_typeOf(place)}>'
-                      '${_lemma(place, order)}${_x(place.wordsOf(pack))}</lem>${_readings(place, order)}</app>',
+                      '${_lemma(place, order)}${_x(place.lemmaOf(pack))}</lem>${_readings(place, order)}</app>',
           '</listApp></standOff>',
         ];
 

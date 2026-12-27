@@ -334,7 +334,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
           StudySection('readings', tr('Readings'), [
             if (show(_StudyTask.readings)) ...[
               for (final a in annotations)
-                if (a.type != 'note' && a.data['kind'] != damaged) _annotation(context, a),
+                if (a.type != 'note' &&
+                    a.data['kind'] != damaged &&
+                    // What the text has at a reading that the reader added stands in the text.
+                    (a.data[ownMark] == null || a.data['shown'] == null))
+                  _annotation(context, a),
               if (_versions case final versions when versions.length > 1)
                 _Versions(
                   versions,
@@ -720,6 +724,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
           else if (a.type == 'reading' &&
               !const {NoReading.missing, NoReading.unclear}.contains(a.data['kind']))
             Text(tr('left out'), style: theme.textTheme.bodyMedium),
+          if (a.type == 'reading' && a.data[ownMark] != null && canEditReadings(_shelf, _pack))
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: Text(tr('Change this reading')),
+              onPressed: () => editReading(context, _pack, reading: a),
+            ),
           if (a.type == 'note')
             FutureBuilder(
               future: _translated,

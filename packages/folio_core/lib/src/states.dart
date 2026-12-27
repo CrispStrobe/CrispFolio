@@ -153,6 +153,12 @@ class VariationPlace {
     final first = (from ?? 0).clamp(0, whole);
     return text.substring(first, (to ?? whole).clamp(first, whole));
   }
+
+  /// [wordsOf], but where half a book is lost only the first and last ones, as in print.
+  String lemmaOf(Pack pack) => end - start <= 60
+      ? wordsOf(pack)
+      : '${VariationPlace(start, start + 3, const [], from: from).wordsOf(pack)} … '
+            '${VariationPlace(end - 3, end, const []).wordsOf(pack)}';
 }
 
 /// How we know the words of a state at some place.
@@ -254,24 +260,58 @@ class TextStates {
       if (named(rest) case final r?) return known(r, StateBasis.attested);
     }
     if (seen.any((id) => states[id]?.collated ?? false) ||
-        // Where one has a gap and nobody has other words, the others do not differ.
-        place.readings.every((r) => r.shown || !r.isText)) {
+        // Where one has a gap and nobody has other words, the others do not differ. But if the edition names
+        // those that have its words, it does not speak of the others.
+        place.readings.every((r) => r.shown && r.states.isEmpty || !r.isText)) {
       return (null, StateBasis.common);
     }
     return (null, StateBasis.unrecorded);
   }
 
   /// The states that have the words of the edition at [place] without being named there, since all in which they
-  /// differ from it is known.
+  /// differ from it is known, and they do not at any place that overlaps with this one.
   Iterable<String> silentAt(VariationPlace place) sync* {
+    if (place.loose) return;
     for (final s in states.values) {
-      final seen = <String>{};
-      for (TextState? o = s; o != null && seen.add(o.id); o = states[o.base]) {
-        if (!o.collated) continue;
-        if (readingOf(s.id, place) == (null, StateBasis.common)) yield s.id;
-        break;
-      }
+      final line = <String>{};
+      for (TextState? o = s; o != null && line.add(o.id); o = states[o.base]) {}
+      if (!line.any((id) => states[id]?.collated ?? false)) continue;
+      if (readingOf(s.id, place) != (null, StateBasis.common)) continue;
+      if (!line.any((id) => _differsNear(id, place))) yield s.id;
     }
+  }
+
+  /// Whether the edition names [state] for other words than its own at a place that overlaps with [place].
+  bool _differsNear(String state, VariationPlace place) {
+    final spans = _own[state] ??= () {
+      final out = [
+        for (final p in places)
+          if (!p.loose && p.readings.any((r) => !r.shown && r.states.contains(state))) _span(p),
+      ]..sort((a, b) => a.$1 - b.$1);
+      // How far those up to here reach, so that the first that can overlap is found at once.
+      var reach = 0;
+      return [for (final (from, to) in out) (from, to, reach = max(reach, to))];
+    }();
+    final (from, to) = _span(place);
+    var low = 0, high = spans.length;
+    while (low < high) {
+      final middle = (low + high) >> 1;
+      spans[middle].$3 < from ? low = middle + 1 : high = middle;
+    }
+    for (var i = low; i < spans.length && spans[i].$1 <= to; i++) {
+      final (a, b, _) = spans[i];
+      if (a < to && from < b || a == from && b == to) return true;
+    }
+    return false;
+  }
+
+  final _own = <String, List<(int, int, int)>>{};
+
+  /// Where [p] begins and ends, counted in halves: a word takes two, and what is added stands between them.
+  static (int, int) _span(VariationPlace p) {
+    if (p.end > p.start) return (2 * p.start, 2 * p.end);
+    final at = 2 * p.start + ((p.from ?? 0) > 0 ? 2 : 0);
+    return (at, at);
   }
 
   static final _firstHand = RegExp(r'(?:\*|ac|a\.c\.)$');

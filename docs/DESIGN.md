@@ -83,6 +83,20 @@ has only its own changes on the text of the writer.
 
 `folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
 
+**Readers write readings of their own** (`own_readings.dart`): what witnesses have instead of some words, between two of them, or that they leave
+them out or have a gap. These are `reading` marks like all others, with the time in `own`. What the edition says about a witness
+stays in the pack, but the reader's reading stands above it. `readingsOf` compares a transcript that is here as a text with the
+edition, and makes a reading of each difference. Such a witness is `collated`: where nothing is said, we know that it has the words of the edition.
+Its text, put together from the apparatus, was equal to the transcript word for word: Matthew after Robinson and Pierpont and after Westcott and Hort,
+and Nestle's whole New Testament, each as a witness of the SBL edition. Only at some verse divisions do the words stand in the neighbouring verse. When a
+text is downloaded anew, `keepOwnReadings` takes the readings along if their passage has not changed, and says how many are lost.
+
+**The states in TEI.** The export writes them in the forms above (`tei_apparatus.dart`). Places that lie within one another stand in the text
+(`app`), those that overlap or go beyond a passage in `standOff`, with `from` and `to`. A witness that was compared as a whole has a `note` of the type
+`collated`, and is named at the `lem` wherever it has these words. We read what we wrote, and compared the text of every state in every
+passage: no difference in the test texts above, in the SBL edition with a witness of our own, and in the Greek New Testament of STEP (218,003 words,
+10,616 places). The files are valid after the schema of the TEI.
+
 **A state can be read like any text.** `packOfState` (`state_pack.dart`) makes a pack of its text in memory, with the same passages. It is not
 stored. Its id has the text and the state (`sblgnt.state-RP`), `Shelf.open` makes it when it is asked for, and it goes when the text goes. So
 the columns, the search and the collation need no code of their own for it. Words that the state shares with the edition keep their lemma and

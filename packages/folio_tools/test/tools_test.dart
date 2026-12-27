@@ -1357,6 +1357,7 @@ void main() {
       'Arma virumque cano, Troie qui ab oris Italiam',
     );
     expect(states.states['M']!.name, 'Mediceus');
+    expect([states.states['M']!.collated, states.states['P']!.collated], [true, false]);
 
     await run('reading', {'ref': '1', 'words': 'cano', 'witnesses': 'P', 'remove': 'yes'});
     expect(await of('P'), startsWith('Arma virumque ⟨?cano⟩ bene'));

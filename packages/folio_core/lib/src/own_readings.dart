@@ -25,6 +25,13 @@ class ReadingPlace {
       at = null,
       ref = pack.refs[passage];
 
+  /// Where the reading [a] stands that a reader added.
+  ReadingPlace.at(Annotation a)
+    : start = a.start,
+      end = a.end,
+      at = int.tryParse(a.data['at'] ?? ''),
+      ref = a.data['in'];
+
   final int start, end;
 
   /// Characters after the beginning of [start], for words that stand between those of the edition.
@@ -57,6 +64,12 @@ class OwnReading {
   final String? kind;
   final String note, by;
 }
+
+/// The signs in a line such as `M, P66 B`.
+List<String> signsIn(String line) => [
+  for (final s in line.split(RegExp(r'[\s,;]+')))
+    if (s.isNotEmpty) s,
+];
 
 /// Why [sign] cannot be the sign of a witness, or null if it can.
 ///
@@ -129,9 +142,7 @@ Uint8List withReadings(
       out.annotations.add(
         _mark(r.place, {
           ...ofGroup,
-          'text': r.place.end > r.place.start
-              ? VariationPlace(r.place.start, r.place.end, const []).wordsOf(pack)
-              : '',
+          'text': VariationPlace(r.place.start, r.place.end, const []).lemmaOf(pack),
           'shown': 'yes',
           ownMark: when,
         }),
@@ -181,7 +192,8 @@ Annotation? _without(Annotation a, Iterable<String> states) {
   return Annotation(a.type, a.start, a.end, left);
 }
 
-/// Takes out the marks [gone], and places of a reader at which nothing is left.
+/// Takes out the marks [gone], and places of a reader at which nothing is left. The others stand in the
+/// order of the text, whenever they were written.
 void _drop(PackBuilder out, Set<int> gone) {
   final kept = [
     for (final (i, a) in out.annotations.indexed)
@@ -192,17 +204,28 @@ void _drop(PackBuilder out, Set<int> gone) {
     for (final a in kept)
       if (isOwn(a) && a.data['shown'] == null) a.data['app'],
   };
+  final own = [
+    for (final (i, a) in kept.indexed)
+      if (isOwn(a) && (a.data['shown'] == null || used.contains(a.data['app']))) (i, a),
+  ]..sort((a, b) => a.$2.start != b.$2.start ? a.$2.start - b.$2.start : a.$1 - b.$1);
+  final sorted = <Annotation>[];
+  var next = 0;
+  for (final a in kept) {
+    if (isOwn(a)) continue;
+    while (next < own.length && own[next].$2.start < a.start) {
+      sorted.add(own[next++].$2);
+    }
+    sorted.add(a);
+  }
+  sorted.addAll([for (final (_, a) in own.skip(next)) a]);
   out.annotations
     ..clear()
-    ..addAll([
-      for (final a in kept)
-        if (!isOwn(a) || a.data['shown'] == null || used.contains(a.data['app'])) a,
-    ]);
+    ..addAll(sorted);
 }
 
 /// A copy of [pack] in which the reader has said nothing about [states], at [place] or anywhere.
 ///
-/// Witnesses that only the reader knew are gone with their last reading.
+/// Witnesses are gone with their last reading, but at a [place] only those that have nothing but a sign.
 Uint8List withoutReadings(Pack pack, Iterable<String> states, {ReadingPlace? place}) {
   final out = PackBuilder.from(pack), gone = <int>{};
   for (final (i, a) in out.annotations.indexed) {
@@ -211,14 +234,22 @@ Uint8List withoutReadings(Pack pack, Iterable<String> states, {ReadingPlace? pla
     left == null ? gone.add(i) : out.annotations[i] = left;
   }
   _drop(out, gone);
-  if (place == null) {
-    final named = {
-      for (final a in out.annotations)
-        if (a.type == 'reading')
-          for (final key in const ['wit', 'source']) ...(a.data[key] ?? '').split(' '),
-    };
-    out.states.removeWhere((s) => states.contains(s.id) && !named.contains(s.id));
-  }
+  final named = {
+    for (final a in out.annotations)
+      if (a.type == 'reading')
+        for (final key in const ['wit', 'source']) ...(a.data[key] ?? '').split(' '),
+  };
+  // A sign of which nothing else is known is not worth keeping.
+  bool isBare(TextState s) =>
+      !s.collated && s.name == null && s.siglum == null && s.kind == StateKind.witness;
+  final bases = {for (final s in out.states) s.base};
+  out.states.removeWhere(
+    (s) =>
+        states.contains(s.id) &&
+        !named.contains(s.id) &&
+        !bases.contains(s.id) &&
+        (place == null || isBare(s)),
+  );
   return out.build();
 }
 

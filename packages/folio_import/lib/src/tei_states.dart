@@ -139,6 +139,10 @@ class TeiStates {
       name: _name(e),
       siglum: siglum == null || siglum == own || siglum.isEmpty ? null : siglum,
       base: base,
+      // What an own export says of a witness that was compared as a whole.
+      collated: e.childElements.any(
+        (c) => c.localName == 'note' && c.getAttribute('type') == 'collated',
+      ),
     );
   }
 

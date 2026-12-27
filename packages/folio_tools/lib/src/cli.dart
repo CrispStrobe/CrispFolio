@@ -394,6 +394,20 @@ Future<int> _serve(Library library) async {
   return 0;
 }
 
+/// The new version of a text with the readings that the reader added to the one that is here.
+Future<Uint8List> _withOwnReadings(FolderLibrary library, Uint8List bytes) async {
+  final pack = Pack.open(bytes);
+  if (!library.packs.any((p) => p.id == pack.info.id)) return bytes;
+  final own = keepOwnReadings(await library.openTransient(pack.info.id), pack);
+  if (own == null) return bytes;
+  if (own.lost > 0) {
+    stderr.writeln(
+      '${pack.info.id}: ${own.lost} of the readings you added are gone, since their passages are different now',
+    );
+  }
+  return own.bytes;
+}
+
 Future<int> _get(
   FolderLibrary library,
   List<String> ids, {
@@ -432,7 +446,7 @@ Future<int> _get(
   try {
     for (final entry in entries) {
       final (:bytes, :warnings) = await download(entry, httpClient, cancel: cancel);
-      _store(library, bytes, warnings);
+      _store(library, await _withOwnReadings(library, bytes), warnings);
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;

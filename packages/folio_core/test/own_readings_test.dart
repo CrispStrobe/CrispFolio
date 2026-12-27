@@ -63,11 +63,25 @@ void main() {
     expect(_of(pack, 'M'), startsWith('Armis'));
     expect(_of(pack, 'P'), startsWith('Armo'));
     expect(TextStates.of(pack).places, hasLength(1));
+    // Later ones may stand further ahead in the text.
+    final both = Pack.open(
+      withReadings(
+        Pack.open(
+          withReadings(pack, [
+            const OwnReading(ReadingPlace.of(4, 5), 'quis', ['M']),
+          ]),
+        ),
+        [
+          const OwnReading(ReadingPlace.of(1, 2), 'virum', ['M']),
+        ],
+      ),
+    );
+    expect([for (final a in both.annotations) a.start], [0, 0, 0, 1, 1, 4, 4]);
     pack = Pack.open(withoutReadings(pack, ['M'], place: const ReadingPlace.of(0, 1)));
     expect(_of(pack, 'M'), startsWith('⟨?Arma⟩'));
     pack = Pack.open(withoutReadings(pack, ['P']));
     expect(pack.annotations, isEmpty);
-    expect([for (final s in pack.states) s.id], ['M']);
+    expect(pack.states, isEmpty);
   });
 
   test('what a reader found stands above the edition, which keeps its own', () {
@@ -104,6 +118,19 @@ void main() {
       ]),
     );
     expect(_of(pack, 'P'), 'Arma virum cano, Troiae');
+    expect(_of(pack, 'M'), '⟨…⟩');
+  });
+
+  test('of a long gap only the first and last words are written down', () {
+    final long = _pack({
+      '1': [for (var i = 0; i < 40; i++) 'unus duo'].join(' '),
+    });
+    final pack = Pack.open(
+      withReadings(long, [
+        const OwnReading(ReadingPlace.of(0, 80), '', ['M'], kind: NoReading.missing),
+      ]),
+    );
+    expect(pack.annotations.first.data['text'], 'unus duo unus … duo unus duo');
     expect(_of(pack, 'M'), '⟨…⟩');
   });
 
@@ -165,6 +192,35 @@ void main() {
     expect(keepOwnReadings(edition, next), isNull);
     expect(keepOwnReadings(own, own), isNull);
   });
+
+  test(
+    'a witness that was compared has the words of the edition only where nothing differs near',
+    () {
+      final pack = Pack.open(
+        withReadings(
+          edition,
+          [
+            const OwnReading(ReadingPlace.of(1, 3), 'viros canto', ['M']),
+            const OwnReading(ReadingPlace.of(2, 3), 'cana', ['T']),
+            const OwnReading(ReadingPlace.of(4, 6), '', ['T'], kind: NoReading.missing),
+            const OwnReading(ReadingPlace.of(5, 6), 'primum', ['M']),
+            const OwnReading(ReadingPlace.of(6, 7), 'ex', ['M']),
+            OwnReading(ReadingPlace.behind(edition, 7), 'venit', const ['T']),
+            const OwnReading(ReadingPlace.of(7, 8), 'horis', ['M']),
+          ],
+          states: const [TextState('T', collated: true)],
+        ),
+      );
+      final all = TextStates.of(pack);
+      expect(
+        [
+          for (final p in all.places)
+            if (all.silentAt(p).contains('T')) p.wordsOf(pack),
+        ],
+        ['ab', 'oris'],
+      );
+    },
+  );
 
   test('signs with spaces are refused', () {
     expect(problemOfSign('P 66'), isNotNull);

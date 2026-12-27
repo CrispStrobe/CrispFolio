@@ -29,7 +29,7 @@ and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfo
 | **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
 | **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
-| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
+| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI with the critical apparatus (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
 
 ## Start
 
@@ -274,6 +274,18 @@ The last two show every text of a verse and who has it, the latter with the manu
 
 This works for every TEI file with an apparatus, with deletions and additions, or with stages of a draft
 ([how](docs/DESIGN.md#states-of-a-text)).
+
+To make an apparatus of your own, write down single readings, or make a transcript that is here as a text a witness. Then
+save all as TEI:
+
+```sh
+./folio reading sblgnt MRK.2.5 --words=πίστιν --reading=ἀπιστίαν --witnesses="M P" --note="f. 12r"
+./folio get byzantine-nt.matthew
+./folio witness sblgnt --sign=Byz --transcript=byzantine-nt.matthew
+./folio export sblgnt --format=tei --out=sblgnt.xml
+```
+
+In the app, touch a word and choose *Add a reading of a witness…*, or compare two texts and choose *Take over as a witness…*.
 
 For a tractate of the Talmud, get Rashi and the Tosafists, and read what they say on a line:
 
