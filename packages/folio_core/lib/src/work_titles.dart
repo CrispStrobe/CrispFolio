@@ -427,6 +427,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Historia Ecclesiastica': ['Ecclesiastical History'],
     'Vita Constantini': ['De vita Constantini'],
   },
+  'Fakhr al-Dīn al-Rāzī': {
+    'Mafātīḥ al-ghayb': ['Mafātīḥ al-ġayb'],
+  },
   'Faustus of Riez': {
     'De gratia Dei et libero arbitrio': ['De Gratia Libri Duo'],
     'Epistulae': ['Epistulae.', 'Epistolae'],
@@ -1114,6 +1117,12 @@ const workTitles = <String, Map<String, List<String>>>{
 /// Texts that stand under the name of someone else in their source, by their ids: who wrote
 /// them. Found by comparing the texts themselves; what is only doubtful is not here.
 const textAuthors = <String, String>{
+  // The pseudepigrapha of OCP name nobody. Here are those that stand elsewhere, too.
+  'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
+  'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
+  'ocp.aristeas-thackeray': 'Aristeae Epistula',
+  'ocp.pseudo-phocylides-bergk': 'Phocylides',
+  'ocp.sibylline-oracles-geffcken': 'Oracula Sibyllina',
   'openmgh.bsb00000794': 'Aurelius Symmachus', // not the translator, nor the pope
   // Once ascribed to Ambrose, and printed with his works.
   'stoa0022.stoa055a.opp-lat1': 'Ambrosiaster',
@@ -1137,6 +1146,11 @@ const textAuthors = <String, String>{
 /// Texts that have the number of another work, or the title of another one or of a
 /// collection, by their ids: what they are. Found by comparing the texts themselves.
 const textTitles = <String, String>{
+  'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
+  'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
+  'ocp.aristeas-thackeray': 'Aristeae epistula ad Philocratem',
+  'ocp.pseudo-phocylides-bergk': 'Sententiae',
+  'ocp.sibylline-oracles-geffcken': 'Oracula',
   'glaux.0093-010a': 'De odoribus',
   'glaux.0093-010b': 'De signis tempestatum',
   'tmp754.tmp754.opp-lat1': 'Epistola Ad Augustinum', // his letter among those of Augustine
@@ -2331,6 +2345,8 @@ const alsoWorks = <String, List<String>>{
   // The book on plants of Nicolaus of Damascus stands in Greek, from the Latin, among the works of Aristotle.
   'alcorpus-nico-plan.ar': ['tlg0086.tlg039'],
   'alcorpus-nico-plan.la': ['tlg0086.tlg039'],
+  'ocp.testament-abraham-a-james': ['tlg1701.tlg001'],
+  'ocp.testament-abraham-b-james': ['tlg1701.tlg002'],
 };
 
 /// Of both, those that have the name of an editor instead of the author in our sources,
@@ -2358,4 +2374,6 @@ const underWorksAlone = <String>{
   'ogl.commentaria-20',
   'ogl.poetae-lyrici-graeci-1-pindari-carmina',
   'philosophy-translations.schleiermacher-3-1',
+  'ocp.testament-abraham-a-james',
+  'ocp.testament-abraham-b-james',
 };

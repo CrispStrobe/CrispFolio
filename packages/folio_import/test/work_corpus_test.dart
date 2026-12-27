@@ -226,6 +226,14 @@ void main() {
         }),
         isEmpty,
       );
+      expect(
+        ids("Qur'an", "Qur'an"),
+        unorderedEquals(['bubenheim', 'pickthall', 'quran', 'rodwell']),
+      );
+      expect(
+        ids('Testamentum Abrahae', 'Testamentum Abrahae (recensio B)'),
+        containsAll(['ocp.testament-abraham-b-james', 'glaux.1701-002']),
+      );
       // A Capuchin of the 17th century, not the bishop.
       expect(authors, contains('Gaudenzio da Brescia'));
     },
