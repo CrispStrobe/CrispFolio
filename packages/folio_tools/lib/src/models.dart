@@ -320,7 +320,7 @@ const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
 class CrispNlpModel extends LocalModel {
-  const CrispNlpModel(this.language, String label, int size, String hash, {String? variant})
+  const CrispNlpModel(this.language, String label, int size, String hash, {this.variant})
     : super(
         id: variant == null ? 'nlp-$language-v3' : 'nlp-$language-v3-$variant',
         title: label,
@@ -328,13 +328,14 @@ class CrispNlpModel extends LocalModel {
         credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
+                  '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                '${variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
+                  '${variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
       );
   final String language;
+  final String? variant;
 }
 
 const _originalNlpModels = [
@@ -439,6 +440,17 @@ CrispNlpModel? crispNlpFor(String language) {
       }[base] ??
       base;
   return crispNlpModels.where((m) => m.language == code).firstOrNull;
+}
+
+/// Only usable taggers for this language, in stable order regardless of
+/// the environment default. Never substitute a different language.
+List<CrispNlpModel> crispNlpOptions(String language) {
+  final primary = crispNlpFor(language);
+  if (primary == null) return const [];
+  return [
+    for (final m in allModels.whereType<CrispNlpModel>())
+      if (m.language == primary.language) m,
+  ];
 }
 
 final allModels = List<LocalModel>.unmodifiable([

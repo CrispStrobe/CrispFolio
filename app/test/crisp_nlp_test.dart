@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:crispfolio/parts/crisp_nlp.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +35,68 @@ void main() {
     await tester.pumpAndSettle();
     expect(shelf.installedModels, isEmpty);
     expect(find.textContaining('NOUN'), findsNothing);
+  });
+
+  testWidgets('switching a passage prediction remembers only that language and clears results', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([latin()], storage: storage);
+    final book = await shelf.open('vulgate');
+    final first = shelf.passageModel('la')!;
+    final second = crispNlpOptions('lat').firstWhere((m) => m != first);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PassageNlp(book, 0))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('NOUN'), findsOneWidget);
+    await tester.tap(find.byTooltip('Choose prediction model'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('${second.id} ·'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('NOUN'), findsNothing);
+    expect(shelf.installedModels, {first.id});
+    final reopened = await shelfWith([], storage: storage);
+    expect(reopened.passageModel('lat-x-medieval'), second);
+    expect(reopened.passageModel('hbo'), crispNlpFor('he'));
+  });
+
+  testWidgets('Arabic passage prediction compares the original spelling with supplied tags', (
+    tester,
+  ) async {
+    final builder = PackBuilder(info('book', 'ar', 'quran'))
+      ..passage('1.1')
+      ..token('أَحَدٌ', after: '', layers: {'tag': 'PN'});
+    final book = Pack.open(builder.build());
+    final shelf = await shelfWith([]);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PassageNlp(book, 0))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Predict without vowel marks'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, isEmpty);
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compare with edition tags'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('أَحَدٌ   Edition · PN   Prediction · NOUN'), findsOneWidget);
+    await tester.tap(find.text('Predict without vowel marks'));
+    await tester.pumpAndSettle();
+    expect(find.text('Compare with edition tags'), findsNothing);
+    expect(book.passageText(0), 'أَحَدٌ');
   });
 
   testWidgets('pasted Arabic needs no book or model and editing clears old results', (

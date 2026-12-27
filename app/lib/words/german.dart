@@ -1,5 +1,12 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Vocalized": "Vokalisiert",
+  "Unvocalized": "Unvokalisiert",
+  "Choose prediction model": "Modell für die Vorhersage wählen",
+  "Downloaded": "Heruntergeladen",
+  "Predict without vowel marks": "Ohne Vokalzeichen vorhersagen",
+  "Compare with edition tags": "Mit den Wortarten der Ausgabe vergleichen",
+  "Prediction": "Vorhersage",
   "Bible dictionaries": "Bibellexika",
   "All dictionaries": "Alle Wörterbücher",
   "Talmud commentaries": "Talmudkommentare",

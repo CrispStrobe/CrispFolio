@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
@@ -164,7 +165,15 @@ class FakeModels implements ModelStore, Translator, Encoder {
     return {
       'text': text,
       'tokens': [
-        {'text': text, 'pos': 'NOUN', 'dep': 'root', 'head': 0, 'segments': <String>[]},
+        {
+          'start': 0,
+          'end': utf8.encode(text).length,
+          'text': text,
+          'pos': 'NOUN',
+          'dep': 'root',
+          'head': 0,
+          'segments': <String>[],
+        },
       ],
     };
   }

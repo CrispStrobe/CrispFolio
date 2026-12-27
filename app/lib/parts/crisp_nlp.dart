@@ -10,23 +10,52 @@ import 'common.dart';
 
 /// A temporary reading aid. Native offsets refer to the displayed passage,
 /// while the edition's checked word layers keep their own tokenization.
-class PassageNlp extends StatefulWidget {
-  PassageNlp(Pack pack, int passage, {Key? key})
-    : this.text(pack.info.language, () => pack.passageText(passage), key: key);
+class PassageNlp extends StatelessWidget {
+  PassageNlp(Pack book, int at, {super.key})
+    : pack = book,
+      passage = at,
+      language = book.info.language,
+      read = (() => book.passageText(at));
 
-  const PassageNlp.text(this.language, this.read, {super.key});
+  const PassageNlp.text(this.language, this.read, {super.key}) : pack = null, passage = null;
 
   final String language;
   final String Function() read;
+  final Pack? pack;
+  final int? passage;
 
   @override
-  State<PassageNlp> createState() => _PassageNlpState();
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final model = shelf.passageModel(language);
+    if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
+    return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
+  }
 }
 
-class _PassageNlpState extends State<PassageNlp> {
+class _Prediction extends StatefulWidget {
+  const _Prediction(this.source, this.model, {super.key});
+  final PassageNlp source;
+  final CrispNlpModel model;
+
+  @override
+  State<_Prediction> createState() => _PredictionState();
+}
+
+class _PredictionState extends State<_Prediction> {
+  bool _withoutVowels = false;
+  Map<int, List<String>> _tags = const {};
   CancellationToken? _active;
   Object? _error;
   Json? _document;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ShelfScope.read(context).ensureModelsLoaded().ignore();
+    });
+  }
 
   @override
   void dispose() {
@@ -46,14 +75,21 @@ class _PassageNlpState extends State<PassageNlp> {
         await shelf.removeModel(model.id);
         return;
       }
-      final text = widget.read();
+      final text = widget.source.read();
+      final input = _withoutVowels ? ArabicNlpInput(text) : null;
+      await shelf.ensureModelsLoaded();
+      cancel.throwIfCancelled();
       if (!shelf.installedModels.contains(model.id)) {
         await shelf.getModel(model, cancel: cancel);
       }
       cancel.throwIfCancelled();
-      final result = await shelf.predictPassage(model, text, cancel);
+      final result = await shelf.predictPassage(model, input?.input ?? text, cancel);
       cancel.throwIfCancelled();
-      _document = result;
+      final document = {...(input?.restore(result) ?? result), 'model': model.id};
+      if (widget.source.pack case final book?) {
+        _tags = matchingEditionTags(book, widget.source.passage!, document);
+      }
+      _document = document;
     } on CancelledException {
       // The reader moved to a different passage or cancelled the action.
     } on Object catch (error) {
@@ -66,10 +102,10 @@ class _PassageNlpState extends State<PassageNlp> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final model = crispNlpFor(widget.language);
-    if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
+    final model = widget.model;
+    final options = crispNlpOptions(model.language).where(shelf.canHold).toList();
     final ready = shelf.installedModels.contains(model.id);
-    final tokens = (_document?['tokens'] as List<Object?>?)?.cast<Json>();
+    final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -83,6 +119,37 @@ class _PassageNlpState extends State<PassageNlp> {
               ),
               TextButton(onPressed: task.cancel, child: Text(tr('Cancel'))),
             ] else ...[
+              if (options.length > 1)
+                PopupMenuButton<CrispNlpModel>(
+                  tooltip: tr('Choose prediction model'),
+                  icon: const Icon(Icons.tune),
+                  initialValue: model,
+                  onSelected: shelf.selectPassageModel,
+                  itemBuilder: (_) => [
+                    for (final option in options)
+                      CheckedPopupMenuItem(
+                        value: option,
+                        checked: option == model,
+                        child: Text(
+                          [
+                            trMessage(option.title),
+                            '${option.id} · ${option.megabytes} MB',
+                            if (shelf.installedModels.contains(option.id)) tr('Downloaded'),
+                          ].join('\n'),
+                        ),
+                      ),
+                  ],
+                ),
+              if (model.language == 'ar')
+                FilterChip(
+                  label: Text(tr('Predict without vowel marks')),
+                  selected: _withoutVowels,
+                  onSelected: (value) => setState(() {
+                    _withoutVowels = value;
+                    _document = null;
+                    _error = null;
+                  }),
+                ),
               TextButton.icon(
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
                 label: Text(
@@ -99,7 +166,7 @@ class _PassageNlpState extends State<PassageNlp> {
                     ? () => _run(shelf, model)
                     : () => setState(() => _document = null),
               ),
-              if (ready && (tokens != null || _error != null))
+              if (ready)
                 TextButton(
                   onPressed: () => _run(shelf, model, remove: true),
                   child: Text(tr('Remove {0}', [trMessage(model.title)])),
@@ -121,6 +188,26 @@ class _PassageNlpState extends State<PassageNlp> {
             [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
                 .join('\n'),
           ),
+          if (_tags.isNotEmpty)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(tr('Compare with edition tags')),
+              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (isGuessed(widget.source.pack!.info))
+                  Text(tr('Found by a program, not checked')),
+                SelectableText(
+                  [
+                    for (final MapEntry(key: i, value: labels) in _tags.entries)
+                      [
+                        '${i + 1}. ${tokens[i]['text']}',
+                        "${tr('Edition')} · ${labels.join(' + ')}",
+                        "${tr('Prediction')} · ${tokens[i]['pos']}",
+                      ].join('   '),
+                  ].join('\n'),
+                ),
+              ],
+            ),
           _AnalysisJson(_document!),
         ],
       ],

@@ -32,6 +32,8 @@ import 'tei.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'works/arabic_vocalized.g.dart' as vocalized;
+import 'works/hadith.g.dart' as hadith;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/works.dart' as index;
 
@@ -181,6 +183,37 @@ Future<List<Work>> worksOf(Collection collection) async => [
   for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
+
+/// Only report collections belong in the Hadith browser. Other texts from
+/// the same providers include sermons, letters, law and grammatical works.
+bool isVocalizedHadith(String id) {
+  final base = basePackId(id);
+  return base.startsWith('arabic-vocalized.') &&
+      (base.contains('.hadith-api.') ||
+          base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          base.startsWith('arabic-vocalized.al-kulayni.al-kafi.thaqalayn.') ||
+          base.startsWith('arabic-vocalized.al-tusi.tahdhib-al-ahkam.thaqalayn.'));
+}
+
+Iterable<CatalogueEntry> _sourceEntries(
+  String id,
+  String rows, {
+  bool Function(String)? include,
+}) sync* {
+  final collection = collections.firstWhere((c) => c.id == id);
+  for (final row in const LineSplitter().convert(rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    if (include == null || include(work.id)) yield collection.entry(work);
+  }
+}
+
+/// Direct downloads use the same tickets as the collections. Callers must
+/// apply the licence filter to each edition before presenting any offers.
+final hadithEditions = List<CatalogueEntry>.unmodifiable([
+  ..._sourceEntries('arabic-vocalized', vocalized.rows, include: isVocalizedHadith),
+  ..._sourceEntries('hadith', hadith.rows),
+]);
 
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {

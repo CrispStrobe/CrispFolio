@@ -199,6 +199,21 @@ class Shelf extends ChangeNotifier
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
+  final _nlpSelections = <String, String>{};
+
+  CrispNlpModel? passageModel(String language) {
+    final fallback = crispNlpFor(language);
+    final choice = _nlpSelections[fallback?.language];
+    if (choice == null) return fallback;
+    return crispNlpOptions(language).where((m) => m.id == choice).firstOrNull ?? fallback;
+  }
+
+  Future<void> selectPassageModel(CrispNlpModel model) async {
+    if (!crispNlpOptions(model.language).contains(model)) return;
+    _nlpSelections[model.language] = model.id;
+    await saveSettings();
+  }
+
   Future<void> rememberStudyTask(String id, String task) async {
     if (!has(id) || studyTasks[id] == task) return;
     if (task == 'all') {
@@ -613,6 +628,12 @@ class Shelf extends ChangeNotifier
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
+      _nlpSelections.clear();
+      if (s['nlpSelections'] case final Json choices) {
+        for (final m in allModels.whereType<CrispNlpModel>()) {
+          if (choices[m.language] == m.id) _nlpSelections[m.language] = m.id;
+        }
+      }
       studyTasks = {
         for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
           if (has(e.key) && e.value is String) e.key: e.value as String,
@@ -716,10 +737,17 @@ class Shelf extends ChangeNotifier
     'items': [for (final i in items) i.toJson()],
   });
 
+  bool _modelsKnown = false;
+
+  Future<void> ensureModelsLoaded() async {
+    if (!_modelsKnown) await loadModels();
+  }
+
   /// Finds out which models there are. Opening the folder can wait until
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    _modelsKnown = true;
     await _loadPrepared();
     library.notify();
     notifyListeners();
@@ -1086,6 +1114,7 @@ class Shelf extends ChangeNotifier
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
+      'nlpSelections': _nlpSelections,
       'beside': beside,
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,

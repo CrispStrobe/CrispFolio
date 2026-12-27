@@ -717,7 +717,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       final refs = (row['refs'] as List<Object?>?)?.cast<String>();
       if (item == null || refs == null || refs.isEmpty) continue;
       final info = item.info;
-      final model = crispNlpFor(info.language);
+      final model = _shelf.passageModel(info.language);
       if (!item.lemmas && (model == null || !_shelf.canHold(model))) continue;
       actions.add(
         ListTile(

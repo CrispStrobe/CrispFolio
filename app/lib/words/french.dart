@@ -1,5 +1,12 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Vocalized": "Vocalisé",
+  "Unvocalized": "Non vocalisé",
+  "Choose prediction model": "Choisir un modèle de prédiction",
+  "Downloaded": "Téléchargé",
+  "Predict without vowel marks": "Prédire sans les signes de vocalisation",
+  "Compare with edition tags": "Comparer avec les étiquettes de l’édition",
+  "Prediction": "Prédiction",
   "Bible dictionaries": "Dictionnaires bibliques",
   "All dictionaries": "Tous les dictionnaires",
   "Talmud commentaries": "Commentaires du Talmud",

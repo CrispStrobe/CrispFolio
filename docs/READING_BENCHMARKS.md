@@ -221,6 +221,33 @@ aggregate counts to standard output and keeps the inputs local.
 nice -n 10 dart packages/folio_tools/tool/evaluate_quran_roots.dart /path/to/morph.txt /path/to/simple.json
 ```
 
+## Arabic passage predictions
+
+On 27 December 2026 the native helper processed the same 26 verses from the
+morphology 0.4 file above in four configurations. The sample includes 1:1,
+2:255, 114:1 and verse 1 of every fifth sura starting at 2 through 112.
+All four runs matched all 184 written words at their original UTF-8 offsets.
+
+| Model | Input | Unclassified (X) out of 184 | Same class out of 62 |
+| --- | --- | ---: | ---: |
+| `nlp-ar-v3` | Original | 156 | 5 |
+| `nlp-ar-v3` | Without vowel marks | 64 | 43 |
+| `nlp-ar-v3-distilled` | Original | 156 | 6 |
+| `nlp-ar-v3-distilled` | Without vowel marks | 68 | 42 |
+
+Only 62 words had one segment and a mapped tag. The comparison pairs V, N,
+PN, PRON, P, ADJ and CONJ with VERB, NOUN, PROPN, PRON, ADP, ADJ and CCONJ,
+respectively. An X counts as a disagreement on those words. Differences
+in annotation conventions remain. The fixed sample overrepresents opening
+verses and cannot establish general accuracy or rank the models. Keep the
+edition’s morphology available even when a prediction looks plausible.
+
+With the desktop helper and both pinned Arabic models installed, run
+
+```sh
+nice -n 19 dart packages/folio_tools/tool/check_arabic_tags.dart /path/to/morph.txt
+```
+
 ## Reproduce
 
 From the repository root with resolved Dart packages, Python 3 and curl,

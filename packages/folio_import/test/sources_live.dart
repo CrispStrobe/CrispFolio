@@ -1,0 +1,59 @@
+// Explicit integration test. SOURCE_FIXTURES can supply the pinned files by
+// edition ID for offline reruns. Network access is only used without it.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+Future<Pack> _open(CatalogueEntry entry) async {
+  final folder = Platform.environment['SOURCE_FIXTURES'];
+  final client = HttpClient();
+  try {
+    final built = await entry.build((uri, {range}) async {
+      expect(uri.host, 'huggingface.co');
+      expect(uri.path, contains(RegExp(r'/resolve/[0-9a-f]{40}/')));
+      if (folder != null) return File('$folder/${entry.info().id}').readAsBytes();
+      final response = await (await client.getUrl(uri)).close();
+      expect(response.statusCode, 200);
+      final bytes = BytesBuilder(copy: false);
+      await response.forEach(bytes.add);
+      return bytes.takeBytes();
+    });
+    return Pack.open(built.pack.build());
+  } finally {
+    client.close(force: true);
+  }
+}
+
+void main() {
+  test('published Hadith preserves all 1541 references and Arabic marks', () async {
+    final pack = await _open(hadithEditions.singleWhere((e) => e.info().id.contains('.al-tusi.')));
+    expect(pack.passageCount, 1541);
+    expect(pack.refs[0], '41.1.1.1');
+    expect(pack.passageText(0), startsWith('مَا أَخْبَرَنِي'));
+  });
+  for (final ms in const {687: 5, 688: 26, 758: 15, 762: 5}.entries) {
+    test('Leipzig ${ms.key} keeps folio references and source canvases', () async {
+      final collection = collections.firstWhere((c) => c.id == 'medieval-tei');
+      final work = (await worksOf(
+        collection,
+      )).singleWhere((w) => w.id == 'medieval-tei.leipzig-${ms.key}');
+      final pack = await _open(collection.entry(work));
+      final pages = pack.annotations.where((a) => a.data.containsKey('canvas'));
+      expect(pages, hasLength(ms.value));
+      for (final page in pages) {
+        expect(page.data['canvas'], startsWith('https://iiif.ub.uni-leipzig.de/'));
+        expect(pack.refs[pack.passageOf(page.start)], startsWith("${page.data['n']}."));
+      }
+    });
+  }
+  test('Bonaventure OCR builds the published Strasbourg witness', () async {
+    final collection = collections.firstWhere((c) => c.id == 'medieval-ocr');
+    final work = (await worksOf(collection)).singleWhere((w) => w.id == 'medieval-ocr.blb-7621173');
+    final pack = await _open(collection.entry(work));
+    expect(pack.info.author, 'Bonaventure');
+    expect(pack.tokenCount, greaterThan(100000));
+  });
+}

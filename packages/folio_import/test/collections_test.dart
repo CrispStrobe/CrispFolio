@@ -34,6 +34,20 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
+    final ids = hadithEditions.map((e) => e.info().id).toSet();
+    expect(ids, hasLength(19));
+    expect(ids.where(isVocalizedHadith), hasLength(10));
+    expect(hadithEditions.where((e) => !e.info().licence.storeSafe), hasLength(9));
+    expect(ids.where((id) => id.contains('.hadith-api.')), hasLength(7));
+    expect(ids.singleWhere((id) => id.contains('.al-tusi.')), endsWith('.ar-vol-1-vocalized'));
+    expect(ids.any((id) => id.contains('.nahj-al-balagha.')), isFalse);
+    expect(isVocalizedHadith('other.al-tusi.tahdhib-al-ahkam.thaqalayn.ar'), isFalse);
+    for (final e in hadithEditions) {
+      expect(entryOf(e.ticket).info().id, e.info().id);
+    }
+  });
+
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 25)]) {
       final collection = named(name);

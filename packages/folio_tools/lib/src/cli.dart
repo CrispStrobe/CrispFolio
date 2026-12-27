@@ -13,6 +13,7 @@ import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
+import 'crisp_nlp.dart';
 import 'crisp_nlp_io.dart';
 import 'commands.dart';
 import 'corpus.dart';
@@ -87,8 +88,9 @@ Future<int> runCli(
         case 'get':
           return await _get(shelf, rest, cancel: token, client: client);
         case 'nlp':
-          final model = rest.length == 1 ? crispNlpFor(rest.single) : null;
-          if (model == null) throw UserError(_help('nlp'));
+          final unpointed = rest.length == 2 && rest.last == '--without-vowels';
+          final model = rest.length == 1 || unpointed ? crispNlpFor(rest.first) : null;
+          if (model == null || unpointed && model.language != 'ar') throw UserError(_help('nlp'));
           final input = BytesBuilder(copy: false);
           await for (final chunk in token.bind(stdin)) {
             if (input.length + chunk.length > 65536) {
@@ -100,13 +102,17 @@ Future<int> runCli(
           // reuses it for the child's pipe, the child sees a closed stdin.
           final guardFd = Platform.isMacOS ? await File('/dev/null').open() : null;
           try {
+            final source = utf8.decode(input.takeBytes());
+            final reading = unpointed ? ArabicNlpInput(source) : null;
             final result = await predictCrispNlp(
               model,
               shelf.modelFile(model.id),
-              utf8.decode(input.takeBytes()),
+              reading?.input ?? source,
               cancel: token,
             );
-            stdout.writeln(jsonEncode(result));
+            stdout.writeln(
+              jsonEncode({...(reading?.restore(result) ?? result), 'model': model.id}),
+            );
           } finally {
             await guardFd?.close();
           }
@@ -170,7 +176,8 @@ final _own = {
   ),
   'nlp': (
     'Reads one UTF-8 passage from stdin and writes local CrispNLP predictions as JSON',
-    'folio nlp <ar|grc|he|fa|la>\nInstall weights with folio get nlp-<language>-v3. '
+    'folio nlp <ar|grc|he|fa|la> [--without-vowels]\n'
+        'For Arabic, --without-vowels keeps original UTF-8 token offsets.\nInstall weights with folio get nlp-<language>-v3. '
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'import': (

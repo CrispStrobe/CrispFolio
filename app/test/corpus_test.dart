@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/library_page.dart';
 import 'package:crispfolio/pages/lookup_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
@@ -361,6 +362,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<Entries>(find.byType(Entries)).entries, hasLength(2));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Hadith variants respect the distribution and are separately searchable', (tester) async {
+    final shelf = await shelfWith([], forStore: false);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'hadith')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Bukhari');
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNWidgets(storeBuild ? 1 : 2));
+    expect(find.text('Arabic · Vocalized'), findsOneWidget);
+    expect(find.text('Arabic · Unvocalized'), storeBuild ? findsNothing : findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'vocalized Bukhari');
+    await tester.pumpAndSettle();
+    expect(
+      isVocalizedHadith(tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id),
+      isTrue,
+    );
+  });
+
+  testWidgets('Hadith search filters vocalized offers and keeps installed reports once', (
+    tester,
+  ) async {
+    final report = hadithEditions.singleWhere((e) => e.info().id.contains('.al-tusi.'));
+    final other = hadithEditions.first;
+    final shelf = await shelfWith([importPlain('حَدِيث', other.info())], forStore: true);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'hadith')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'tusi');
+    await tester.pumpAndSettle();
+    expect(tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id, report.info().id);
+    await tester.enterText(find.byType(TextField), 'hadith');
+    await tester.pumpAndSettle();
+    for (final tile in tester.widgetList<OfferTile>(find.byType(OfferTile))) {
+      expect(tile.entry.info().licence.storeSafe, isTrue);
+      expect(tile.entry.info().id, isNot(other.info().id));
+    }
+    await tester.tap(find.text('Downloaded only'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNothing);
+    expect(find.text(other.info().shownTitle), findsOneWidget);
   });
 
   testWidgets('library groups scriptures before downloaded texts', (tester) async {

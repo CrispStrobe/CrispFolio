@@ -54,6 +54,7 @@ class _LibraryPageState extends State<LibraryPage> {
         info.language,
         trLanguage(info.language),
         _category(info),
+        if (_category(info) == 'hadith') _hadithLabel(info),
         if (_category(info) case final type?) _groups[type]?.$1,
       ].nonNulls.join(' '),
       query,
@@ -90,7 +91,7 @@ class _LibraryPageState extends State<LibraryPage> {
         if (!isText(i.info) && _matches(i.info, q)) i,
     ];
     final offered = [
-      for (final e in catalogue)
+      for (final e in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions))
         if (!shelf.has(e.info().id) &&
             (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) &&
             (q.isNotEmpty ||
@@ -600,6 +601,7 @@ String? _category(PackInfo info) => switch (info.references) {
     _ => switch (basePackId(info.id).split('.').first) {
       'midrash' => 'midrash',
       'hadith' => 'hadith',
+      'arabic-vocalized' when isVocalizedHadith(info.id) => 'hadith',
       'targums' => 'targums',
       'talmud-commentaries' => 'talmud-commentaries',
       'mishneh-torah' ||
@@ -615,10 +617,16 @@ String? _category(PackInfo info) => switch (info.references) {
   },
 };
 
+String _hadithLabel(PackInfo info) {
+  if (isVocalizedHadith(info.id)) return tr('Vocalized');
+  if (basePackId(info.id).startsWith('hadith.')) return tr('Unvocalized');
+  return '';
+}
+
 Map<String, (String, List<String>)> get _groups => {
   'bible': (tr('Bible'), ['greek-nt-editions', 'byzantine-nt']),
   'quran': (tr("Qur'an"), []),
-  'hadith': (tr('Hadith'), ['hadith']),
+  'hadith': (tr('Hadith'), []),
   'midrash': (tr('Midrash'), ['midrash']),
   'mishnah': (
     tr('Mishnah and rabbinic literature'),
@@ -656,7 +664,7 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
     final shelf = ShelfScope.of(context);
     final q = _query.trim();
     final entries = {
-      for (final e in catalogue)
+      for (final e in catalogue.followedBy(hadithEditions))
         if (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) e.info().id: e,
     };
     final sources = <String, PackInfo>{
@@ -677,12 +685,21 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
       final matching = (grouped[type] ?? <PackInfo>[])
         ..sort((a, b) {
           final lang = trLanguage(a.language).compareTo(trLanguage(b.language));
-          return lang == 0 ? a.shownTitle.compareTo(b.shownTitle) : lang;
+          if (lang != 0) return lang;
+          if (type == 'hadith') {
+            final vocalized = isVocalizedHadith(a.id);
+            if (vocalized != isVocalizedHadith(b.id)) return vocalized ? -1 : 1;
+          }
+          return a.shownTitle.compareTo(b.shownTitle);
         });
       String? last;
       for (final info in matching) {
-        if (info.language != last) rows.add(SectionTitle(trLanguage(info.language)));
-        last = info.language;
+        final section = [
+          trLanguage(info.language),
+          if (type == 'hadith' && _hadithLabel(info).isNotEmpty) _hadithLabel(info),
+        ].join(' · ');
+        if (section != last) rows.add(SectionTitle(section));
+        last = section;
         final item = shelf.items.where((i) => i.info.id == info.id).firstOrNull;
         if (item != null) {
           rows.add(isText(info) ? _TextTile(item) : _AidTile(info));

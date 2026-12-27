@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 import 'package:http/http.dart' as http;
@@ -8,6 +9,87 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('variants follow language aliases independently of the default', () {
+    expect(crispNlpOptions('hbo').map((m) => m.variant), [null, 'components', 'distilled']);
+    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled']);
+    expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
+    expect(crispNlpOptions('el'), isEmpty);
+  });
+
+  test('Arabic model input keeps hamza, punctuation, and exact original byte ranges', () {
+    const source = '🪶 قُلْ هُوَ اللَّهُ أَحَدٌ';
+    final input = ArabicNlpInput(source);
+    expect(input.input, '🪶 قل هو الله أحد');
+    expect(ArabicNlpInput('َ ٱلْ أَ آ بٰ').input, 'َ ٱل أ آ ب');
+    var offset = 0;
+    final tokens = <Json>[];
+    for (final word in input.input.split(' ')) {
+      final end = offset + utf8.encode(word).length;
+      tokens.add({
+        'start': offset,
+        'end': end,
+        'head': 0,
+        'text': word,
+        'segments': [word],
+        'pos': 'X',
+        'dep': 'root',
+      });
+      offset = end + 1;
+    }
+    final doc = <String, Object?>{'text': input.input, 'tokens': tokens};
+    final restored = input.restore(doc);
+    expect(restored['text'], source);
+    final words = (restored['tokens']! as List<Object?>).cast<Json>();
+    expect(words.map((t) => t['text']), source.split(' '));
+    expect(words.last['end'], utf8.encode(source).length);
+    expect(words[3]['modelText'], 'الله');
+    expect(tokens[3]['text'], 'الله');
+    tokens[1]['text'] = 'wrong';
+    expect(() => input.restore(doc), throwsA(isA<UserError>()));
+  });
+
+  test('match repeated written words only at full spans with all segment tags', () {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'sample',
+              title: 'Sample',
+              language: 'ar',
+              source: 'test',
+              licence: Licence.parse('CC-BY-4.0'),
+              attribution: 'test',
+            ),
+          )
+          ..passage('1', lead: '«')
+          ..token('و', after: '', layers: {'tag': 'CONJ'})
+          ..token('هو', after: '، ', layers: {'tag': 'PRON'})
+          ..token('هو', after: ' ', layers: {'pos': 'PRON'})
+          ..token('هو', after: '');
+    final pack = Pack.open(builder.build());
+    final doc = <String, Object?>{
+      'text': pack.passageText(0),
+      'tokens': [
+        {'start': 2, 'end': 8},
+        {'start': 11, 'end': 15},
+        {'start': 16, 'end': 20},
+      ],
+    };
+    expect(matchingEditionTags(pack, 0, doc), {
+      0: ['CONJ', 'PRON'],
+      1: ['PRON'],
+    });
+    expect(
+      matchingEditionTags(pack, 0, {
+        ...doc,
+        'tokens': [
+          {'start': 4, 'end': 8},
+        ],
+      }),
+      isEmpty,
+    );
+    expect(matchingEditionTags(pack, 0, {...doc, 'text': 'هو'}), isEmpty);
+  });
+
   test('passage models use the five compact pinned assets only', () {
     expect(crispNlpModels.map((m) => m.language).toSet(), {'ar', 'grc', 'he', 'fa', 'la'});
     expect(crispNlpFor('la-x-medieval')?.language, 'la');
@@ -17,7 +99,13 @@ void main() {
     for (final m in crispNlpModels) {
       expect(allModels.singleWhere((other) => m.id == other.id), same(m));
       final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
-        '2' => const {'grc': 'expanded', 'he': 'distilled', 'fa': 'distilled', 'la': 'distilled', 'ar': 'distilled'}[m.language],
+        '2' => const {
+          'grc': 'expanded',
+          'he': 'distilled',
+          'fa': 'distilled',
+          'la': 'distilled',
+          'ar': 'distilled',
+        }[m.language],
         '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
         _ => null,
       };

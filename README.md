@@ -78,6 +78,9 @@ Open **Texts → Browse → Religious scriptures and sources**. Expand a source
 type or filter by language and title. **Downloaded only** limits the list
 to works on this device. The home shelf keeps the last five texts at hand.
 Dictionaries and notes are grouped by language or reference system.
+Under **Hadith**, choose **Vocalized** or **Unvocalized** editions. Filter
+by author, title or spelling type, for example `vocalized Bukhari`.
+Store builds offer only editions with compatible licences.
 
 In a Bible or Quran, select **Study current passage**. On a wide screen the
 pane follows the reading position. **Pin passage** holds it in place.
@@ -545,19 +548,23 @@ export CRISPNLP_EXECUTABLE="$PWD/build-nlp/crisp-ar"
 
 Launch the desktop app from the same environment or put `crisp-ar` beside its executable
 (`crisp-ar.exe` on Windows). Open a passage reference and choose the CrispNLP download
-action. It fetches the [compact Q8_0 model](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
-only after you ask, and checks its SHA-256. Subsequent predictions work offline. The
+action. **Choose prediction model** lists compatible variants, sizes and installed
+files. The app remembers the selection per language. The [compact Q8_0 model](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
+is the default. The reader downloads your choice only after you ask and checks its SHA-256. Subsequent predictions work offline. The
 number after the arrow identifies the predicted head word in this passage. The button
-to remove the model appears alongside the results. Web and mobile builds hide this
+to remove the selected model appears once it is installed. Web and mobile builds hide this
 desktop-only action. Results identify the model variant. An `X` indicates
 that the model supplied no specific word class. This can affect an entire
-vocalized Arabic passage. Consult the supplied morphology where available.
+vocalized Arabic passage. Try **Predict without vowel marks** to analyze a copy
+while retaining the original spelling. **Compare with edition tags** shows the
+edition’s own tags beside predictions for exactly aligned words.
 
 The command line can also use its own local model folder under `FOLIO_HOME`.
 
 ```sh
 folio get nlp-ar-v3 nlp-grc-v3 nlp-he-v3 nlp-fa-v3 nlp-la-v3
 echo 'وكتب علي' | folio nlp ar
+echo 'قُلْ هُوَ اللَّهُ أَحَدٌ' | folio nlp ar --without-vowels
 echo 'Ἐν ἀρχῇ ἦν ὁ λόγος.' | folio nlp grc
 echo 'בְּרֵאשִׁית' | folio nlp he
 echo 'او کتاب خواند.' | folio nlp fa

@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",
+  "CrispNLP v3 distilled (Hebrew)": "CrispNLP v3 destilliert (Hebräisch)",
+  "CrispNLP v3 distilled (Latin)": "CrispNLP v3 destilliert (Latein)",
+  "CrispNLP v3 distilled (Persian)": "CrispNLP v3 destilliert (Persisch)",
   "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (Morphologie 0.4)",
   "Invalid Quran morphology row {0}": "Ungültige Morphologie in Datenzeile {0}",
   "Incomplete Quran morphology file": "Unvollständige Datei zur Koranmorphologie",
