@@ -1030,6 +1030,18 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def tafsir_rows(collection):
+    index = json.loads(read(HERE + '/tool/tafsir_index.json'))
+    for item in index:
+        if item['collection'] != collection:
+            continue
+        place = '|'.join([item['path'], item['sha256'], item['revision']])
+        yield row(collection + '.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
+                  item['author'], item['title'], item['edition'], place, item['licence'],
+                  item['credit'], 'plain', group=item['source'], description=item['notes'],
+                  source_url=item['source_url'])
+
+
 def arabic_vocalized():
     for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
         source = item['source']
@@ -1197,6 +1209,8 @@ def hq_editions(name):
 
 COLLECTIONS = {
     'arabic-vocalized': arabic_vocalized,
+    'tafsir': lambda: tafsir_rows('tafsir'),
+    'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),

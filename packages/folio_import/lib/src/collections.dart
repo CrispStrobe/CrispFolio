@@ -158,7 +158,14 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
+      notes:
+          const {
+            'medieval-ocr',
+            'arabic-vocalized',
+            'historical-arabic-judaica',
+            'tafsir',
+            'quran-studies',
+          }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -1621,6 +1628,24 @@ final List<Collection> collections = [
       'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
       'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'tafsir',
+    title: 'Arabic tafsīr',
+    about: 'Verse commentaries, syntax, roots, readings and occasions of revelation',
+    licence: 'CC-BY-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'quran-studies',
+    title: 'Qurʾānic studies',
+    about: 'Arabic grammar, rhetoric, theology, lexicography and comparative religion',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     build: _hqEdition,
   ),
   Collection(

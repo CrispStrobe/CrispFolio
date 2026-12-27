@@ -1,6 +1,8 @@
 import 'fold.dart';
 import 'pack.dart';
 
+part 'tafsir.dart';
+
 /// A chapter of the Quran.
 class Sura {
   const Sura._(
@@ -185,6 +187,7 @@ final List<Sura> surasByRevelation = [...suras]..sort((a, b) => a.revealed.compa
 /// Whether [pack] is the Quran or a translation of it. The numbers of its
 /// chapters and verses tell.
 bool isQuran(Pack pack) => _quran[pack] ??=
+    !isTafsir(pack) &&
     pack.info.references == 'plain' &&
     pack.outline.length == suras.length &&
     pack.find('114.6').isNotEmpty &&
