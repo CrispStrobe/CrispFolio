@@ -25,7 +25,7 @@ BOOK = re.compile(r'^\W*book\s+(\d+|[ivxlc]+)\W+(?=chapter)', re.I)
 NOTES = re.compile(r'\[[^\[\]]*\b(?:foot|end)?notes\b[^\[\]]*\]', re.I)
 CREDIT = re.compile(r'^\W*(?:\[(?:Translated|By|English translation) [^\]]*\]\s*)+')
 BEFORE = r'(?:^|(?<=[.?!;:,”’"\'\])—–/*\n-])[ \n]*|(?<=\s))'
-ROMAN = re.compile(r'(?:^|(?<=[.?!;:,”’"\'\])—/*\n]\s)|(?<=\n))([IVXLC]{1,8})\.\s*(?=[\[(“‘"\'A-Z0-9*…])')
+ROMAN = re.compile(r'(?:^|(?<=[.?!;:,”’"\'\])—/*\n]\s)|(?<=\n))([IVXLC]{1,8})\.\s*(?=[\[(“‘"\'\x02A-Z0-9*…])')
 SUMMARY = re.compile(r'(?:\b[IVXLC]+\.?(?:\s?\d+)?(?:[-–,.\s]+))+(?:[A-Z][^.]*\.\s*)?$')
 VERSES = {'dot': re.compile(BEFORE + r'\(?(\d{1,3})\s?(?:[ab]\s?)?\.\)?\s+(?=[\[(“‘"\'A-Za-z*…<\d])'),
           'bare': re.compile(r'(?:^|(?<=[.?!;:,”’"\'\])—/*\n]\s)|(?<=\n))(\d{1,3})\s?[ab]?\s+(?=[\[(“‘"\'A-Za-z*…<])'),

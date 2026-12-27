@@ -1299,7 +1299,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De caelesti hierarchia': ['The Celestial Hierarchy', 'De angelica hierarchia'],
     'De divinis nominibus': ['On the Divine Names'],
     'De mystica theologia': ['The Mystical Theology'],
-    'Epistolae X': ['Epistolas'],
+    'Epistolae X': ['Epistolas', 'Epistulae'],
   },
   'Ptolemy': {
     'Tetrabiblos': ['The Four Books'],
@@ -1358,6 +1358,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Vita Beata': ['On the Good Life'],
     'Epistulae': ['Epistulae Morales', 'Letters'],
     'Hercules Oetaeus': ['Hercules'],
+    'Troades': ['Troades Furens'],
   },
   'Simplicius': {
     'In Aristotelis Physicorum Libros Commentaria': ['In Physicorum Libros Quattuor Priores'],
@@ -1530,6 +1531,8 @@ const workTitles = <String, Map<String, List<String>>>{
 /// them. Found by comparing the texts themselves; what is only doubtful is not here.
 const textAuthors = <String, String>{
   'coptic.ap': 'Apophthegmata Patrum',
+  'latin-library.gestarom': 'Gesta Romanorum',
+  'latin-library.histbrit': 'Nennius',
   // The pseudepigrapha of OCP name nobody. Here are those that stand elsewhere, too.
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',

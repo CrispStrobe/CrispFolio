@@ -1,0 +1,96 @@
+import unittest
+import xml.etree.ElementTree as ET
+
+import wikisource_tei
+
+N = '{http://www.tei-c.org/ns/1.0}'
+
+
+class Pages:
+    """A page of Wikisource with this text."""
+
+    def __init__(self, text):
+        self.of = text
+
+    def text(self, title):
+        return self.of
+
+
+def passages(text, ref='', **options):
+    """What a work with this page says at which place."""
+    work = {'id': 'wikisource.x', 'title': 'T', 'author': 'A', 'source': 'S', 'wikisource': 'W', 'pages': [[ref, 'X']], **options}
+    tei, count = wikisource_tei.convert(work, Pages(text))
+    top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
+    found = {}
+
+    def walk(e, path):
+        parts = e.findall(N + 'div')
+        for c in parts:
+            walk(c, (*path, c.get('n')))
+        if not parts:
+            found['.'.join(path)] = ' '.join(' '.join(' / ' if x is None else x for p in e.iter(N + 'p') for x in said(p)).split())
+
+    walk(top, ())
+    assert len(found) == count
+    return found
+
+
+def said(p):
+    yield p.text or ''
+    for c in p:
+        if c.tag == N + 'lb':
+            yield None
+        yield from said(c)
+        yield c.tail or ''
+
+
+LONG = 'This is a sentence of the text that is long enough to count as one.'
+
+
+class WikisourceTei(unittest.TestCase):
+    def test_templates_links_and_notes(self):
+        self.assertEqual(
+            passages("{{sc|Best}} is [[w:Water|water]] of ''all'' the things that there are here in the world.<ref>A note.</ref>"
+                     '<Ref name="b" />\n\n[[File:x.jpg|thumb|A [[ship]]]]\n\n' + LONG),
+            {'p1': 'Best is water of all the things that there are here in the world.', 'p2': LONG},
+        )
+
+    def test_numbers_of_the_chapters(self):
+        self.assertEqual(
+            passages(f'== Book I ==\n1. {LONG}\n\nMore of it.\n\n2. {LONG}', ref='1', numbers='dot'),
+            {'1.1': f'{LONG} More of it.', '1.2': LONG},
+        )
+
+    def test_chapters_that_the_original_numbers_otherwise(self):
+        self.assertEqual(passages(f'I. {LONG}\n\nII. {LONG}', ref='1', numbers='roman', prefix='c'), {'1.c1': LONG, '1.c2': LONG})
+
+    def test_numbers_of_the_lines(self):
+        verses = '<br />\n'.join(f'Verse {w} of the play that we read' + (' {{pline|10}}' if w == 'ten' else '') for w in ('one', 'two', 'ten', 'more'))
+        found = passages(verses, numbers='marks', step=10)
+        self.assertEqual(list(found), ['1', '10'])
+        self.assertTrue(found['10'].startswith('Verse ten'))
+        self.assertIn(' / Verse two', found['1'])
+
+    def test_a_preface_stands_before_the_printed_one(self):
+        self.assertEqual(
+            passages(f'{LONG}\n\n{{{{verse|chapter=1|verse=1}}}}{LONG}\n\n{{{{verse|chapter=1|verse=2}}}}{LONG}', numbers='marks'),
+            {'pr': LONG, '1': LONG, '2': LONG},
+        )
+
+    def test_introductions_are_left_out(self):
+        self.assertEqual(passages(f'===Introduction===\n{LONG}\n\n===The Speech===\nThe speech. {LONG}', skip='^Introduction'), {'p1': f'The speech. {LONG}'})
+
+    def test_headings_say_the_number_and_a_misprint_counts_on(self):
+        self.assertEqual(
+            passages(f'== Section I ==\n{LONG}\n\n== Section II ==\n{LONG}\n\n== Section II ==\n{LONG}', level=r'^Section ([IVX]+)', numbers='whole'),
+            {'1': LONG, '2': LONG, '3': LONG},
+        )
+
+    def test_long_verse_is_divided(self):
+        found = passages('<br />\n'.join(f'The verse number {i} ends here.' for i in range(200)))
+        self.assertGreater(len(found), 3)
+        self.assertEqual(' / '.join(found.values()).count('ends here.'), 200)
+
+
+if __name__ == '__main__':
+    unittest.main()
