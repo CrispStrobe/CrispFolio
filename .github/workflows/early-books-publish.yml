@@ -1,0 +1,26 @@
+name: Publish reviewed Arabic al-Kafi and Uyun readers
+on:
+  push:
+    branches: [corpus/ar-early-books-publish]
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-arabic-vocalized-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: PYTHONPATH=tool python3 -m unittest -v test_thaqalayn_volumes
+      - name: Acquire and verify all five source digests
+        run: python3 tool/thaqalayn_volumes.py --early --cache cache --output reviewed
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Publish in one leased commit and compare readback
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python3 tool/thaqalayn_volumes.py --early --cache cache --output reviewed --publish
