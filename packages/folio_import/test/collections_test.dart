@@ -208,7 +208,13 @@ void main() {
   });
 
   test('web pages offer closed collections that have packs', () {
-    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian', 'migne-popes']) {
+    for (final id in [
+      'migne-latin',
+      'migne-fathers',
+      'migne-carolingian',
+      'migne-popes',
+      'migne-councils',
+    ]) {
       expect(named(id).closedToBrowsers, isTrue);
       expect(named(id).inBrowsers, isTrue);
     }
@@ -838,6 +844,20 @@ void main() {
     expect(
       '${collection.entry(letters).made}',
       endsWith('/packs/migne-popes.nicolaus-i-epistolae.folio.gz'),
+    );
+  });
+
+  test('councils and liturgy have their packs in our mirror', () async {
+    final collection = named('migne-councils'), works = await worksOf(collection);
+    expect(works, hasLength(47));
+    expect(
+      works.map((w) => w.id.split('.').last),
+      containsAll(['hispana-concilia', 'missale-mixtum', 'breviarium-gothicum', 'ordines-romani']),
+    );
+    final councils = works.firstWhere((w) => w.id.endsWith('hispana-concilia'));
+    expect(
+      '${collection.entry(councils).made}',
+      endsWith('/packs/migne-councils.hispana-concilia.folio.gz'),
     );
   });
 

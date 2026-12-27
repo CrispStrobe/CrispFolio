@@ -591,6 +591,31 @@ void main() {
     expect(all['2.2'], 'Dum pluit.');
   });
 
+  test('a heading may stand after the page of an old edition', () {
+    const text =
+        '[CXXIV] FERIA QUARTA.\n\nLauda.\n\n146 FERIA QUINTA.\n\nAntiphona.\n\nFERIA est hodie.';
+    final all = read([page(text)], '=,¶,!heads FERIA');
+    expect(all.keys, ['1.1', '2.1', '2.2']);
+    expect(all['1.1'], '[FERIA QUARTA.] Lauda.');
+  });
+
+  test('the titles of hymns are headings in any letters', () {
+    const text = '[XCI] Ymnus de Vespera.\n\nO lux.\n\nYmnus ad quietem.\n\nTe lucis.';
+    final all = read([page(text)], '=,¶,!lines Ymnus|Item');
+    expect(all.keys, ['1.1', '2.1']);
+    expect(all['2.1'], '[Ymnus ad quietem.] Te lucis.');
+  });
+
+  test('councils in Roman numbers have canons in Roman numbers', () {
+    const text =
+        'I. CONCILIUM NICAENUM. Trecentorum.\n\nCum convenisset.\n\nI.\nSi quis.\n\n'
+        'II.\nQuoniam.\n\nII CONCILIUM ANCYRITANUM.\n\nI.\nPresbyteros.\n\n'
+        '85 III. CONCILIUM GANGRENSE.\n\nPlacuit.';
+    final all = read([page(text)], '%CONCILIUM,%,¶');
+    expect(all.keys, ['1.0.1', '1.1.1', '1.2.1', '2.1.1', '3.0.1']);
+    expect(all['3.0.1'], startsWith('[III. CONCILIUM GANGRENSE'));
+  });
+
   test('the name of a speaker stands before the words', () {
     const text =
         '====Scena I.====\n\nCONSTANTINUS.\n \nTaedet me morarum.\n\nGALLICANUS.\n\nTua res est.';

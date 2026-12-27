@@ -293,7 +293,8 @@ before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon; our Vulgate has it as notes), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes. The popes have been here since 26 December 2026.
+too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon; our Vulgate has it as notes), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes. The popes have been here since 26 December 2026, and the Mozarabic books, councils and
+*Ordines Romani* since 27 December.
 
 ### Carolingian writers (Latin Wikisource)
 
@@ -370,6 +371,25 @@ after them fits; a letter that begins in the line of the last, after its source 
 the wiki puts first (`- I. Ad Hugonem...`) are left out.
 
 **Left out**: Simon Aurea Capra *De excidio Troiae* and Eberhard's *Graecismus*, which are not Migne's but after modern editions, and pieces of a page or two.
+
+### Councils and liturgy (Latin Wikisource)
+
+The same source, terms and importer: 47 works in `tool/migne_councils.json` from volumes 56 to 142, 1.46 million words.
+
+- **Canon law**: the *Hispana* with its 73 councils (`%CONCILIUM,%,¶`: council, canon, paragraph; *46.1* is the first canon of the first
+  council of Toledo) and 103 decretals, and the *Excerpta canonum* by book and title; the *Codex canonum* that Quesnel edited; the old Latin of the canons of
+  Nicaea and Sardica; the acts of Cividale (796), Paris (825) and Limoges (1031); Irish canons, Edgar's canons, the *Liber diurnus*, and formularies for letters and elections.
+- **Rules for monks**: of Tarnat, of Paul and Stephen, and of two unnamed fathers.
+- **Liturgy**: the *Missale mixtum* and the *Breviarium Gothicum* of Cardinal Ximénez by feasts and days, the breviary in eight works (its psalter
+  by psalms, its hymns by hymns); *Ordines Romani* I to XV, the first ten in one work; the *Missa Illyrica*, Mone's Gallican masses, the mass of the
+  Ethiopians, prayers of Grimald of St. Gall, and orders for baptism, ordination, dedication and penance.
+
+**What to know.** Feasts, days and hymns have no numbers in Migne and are counted. Where a heading was lost on the wiki, the next text stands in the feast or council before.
+The spelling of the hymns and psalms (*ymnus*, *triumfus*, *pulbis*) is that of the old manuscript they are printed from. The orders of volume 138
+are after manuscripts of Vienna, Rheinau and other places, which the headings name; that of penance has a confession in Old High German. The *Liber diurnus* has Garnier's introductions to the chapters.
+
+**Left out**: the page `Missale mixtum/II`, which has the pages 4 to 13 once more; the second half of the hymns, which is the first once more; Bellarmine's treatise before
+the acts of Paris; the eighth-century councils of Germany (volume 89), where the wiki has lines in the wrong order; and the *Prisca*, whose councils cannot be told apart there.
 
 **The *Glossa ordinaria*.** The text of volumes 113 and 114 is the same as the notes of our Vulgate, which contain 95 to 99 of a hundred of its passages in
 each book. The gaps are short (some 900 words in Exodus, 700 in Numbers). So it is not here a second time. Only the commentaries on the first twenty psalms and on the four gospels,

@@ -142,10 +142,12 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Check the Spanish councils and later Latin writers against the existing
-  Migne volumes before importing additional Wikisource texts. Seek editions
-  with usable licences for Peter Damian, Rupert of Deutz, Honorius, Hildegard,
-  John of Salisbury and William of Saint-Thierry.
+- Further texts after Migne from Wikisource: the lives of saints by Venantius and
+  Jonas of Bobbio, the homilies through the year (volume 95), *De computo* (volume
+  129), and charters of the Merovingians and Carolingians. Councils, canon law and
+  liturgy are here (`migne-councils`).
+- Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
+  Hildegard, John of Salisbury and William of Saint-Thierry.
 
 ### Backlog
 
