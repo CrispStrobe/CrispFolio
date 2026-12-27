@@ -52,7 +52,7 @@ Preserve [edition IDs, translator credits and Tier B restrictions](docs/ALCORPUS
 | P1 | ALC-04 · SCH-10 | Verify [chapter correspondences](docs/alcorpus-chapters.md) against the cited passages. Record ambiguous boundaries and missing sections before enabling navigation. |
 | P2 | ALC-05 · SCH-03 | Review the [twelve heading pairs](docs/alcorpus-terms.md) in both cited passages. Flag omissions, paraphrases and shifts of meaning before offering terminology matches. |
 
-## Medieval Latin editions and manuscript witnesses (MED-24–33)
+## Medieval Latin editions and manuscript witnesses (MED-24–34)
 
 Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](docs/MEDIEVAL_SOURCES.md). Prioritise edited Latin, then human transcriptions. Preserve each edition, shelfmark, folio range, language, attribution and revision status. Count excerpts separately from complete works. Keep raw recognition and scans in their own collections.
 
@@ -60,10 +60,9 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Verify the remaining [Reichenau candidates](tool/medieval_followup_acquisition.json) against publication receipts. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
+| MED-24 | Check existing mirror paths before publishing the remaining 23 [Reichenau pairs](tool/medieval_followup_acquisition.json). Recheck the 12 unpaired records for new downloads. | Require item-level rights and matching plain OCR and ALTO digests. Pin verified plain text in the reader and retain ALTO in the archive. |
 | MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
-| MED-27 | Check the eight Berlin [manuscript excerpts](https://lab.sbb.berlin/datensets-transkribathon/) against published XML before indexing them. | Validate manuscript, languages, transcribed surfaces, empty surfaces and folio links. Check image rights separately. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
 | MED-29 | Cross-reference [DRCS](https://drcs.zahnd.be/) with SCTA, library shelfmarks and IIIF. Prioritise Hugh of Saint-Cher, Klapwell, Arnold of Seehusen, Marchia, Meyronnes and Ripa. | Track lost, anonymous, unedited, partially edited and published works separately. Verify uncertain matches by incipit and folios. |
 | MED-30 | Trace Eckhart, Tauler and Cusanus through [PiK](https://pik.ku.de/), Cod. Cus. 21 and 96, Aldobrandinus, Proclus, Eriugena and the Dionysian tradition. Locate Paris 1514 vol. II and sermon witnesses. | Separate authentic, attributed and reported readings. Cite marginalia by folio. Link only to ND Acta Cusana. |
@@ -73,6 +72,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
+- **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
 

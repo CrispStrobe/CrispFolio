@@ -153,10 +153,10 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(155));
-    expect(works.map((w) => w.place).toSet(), hasLength(153));
+    expect(works, hasLength(276));
+    expect(works.map((w) => w.place).toSet(), hasLength(274));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(93));
+    expect(prints, hasLength(214));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
@@ -861,7 +861,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(208));
+      expect(scta, hasLength(211));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -963,7 +963,7 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 5 : 49));
+      expect(works, hasLength(store ? 13 : 49));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);

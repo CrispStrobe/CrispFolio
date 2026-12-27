@@ -62,7 +62,7 @@ scta.dds8ng	la	1910	Domingo de Soto	De natura et gratia	SCTA reading text	dds8ng
 scta.dds99a	la	136	Domingo de Soto	Apologia ad Catharinum de certitudine gratiae	SCTA reading text	dds99a
 scta.ddsliv	la	8584	Domingo de Soto	Commentarii in quartum librum Sententiarum	SCTA reading text	ddsliv
 scta.dipc8h	la	34	Durand of Champagne	De informatione principum	SCTA reading text	dipc8h
-scta.jsnvu6	la	10595	Durandus of St. Pourcain	Commentarius in libros Sententiarum (Redactio C)	SCTA reading text	jsnvu6
+scta.jsnvu6	la	13646	Durandus of St. Pourcain	Commentarius in libros Sententiarum (Redactio C)	SCTA reading text (894/894 components)	authors/durand-of-saint-pourcain/works/scta-jsnvu6/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|da2cf2d9253c85830cad214b711ff7c2aa819161ec021647380932a4af46bd07	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 894/894 TEI documents. Revision status: {'draft': 894}.	https://scta.info/resource/jsnvu6
 scta.cax7ya	la	931	Feofan Prokopovych	De processione Spiritus Sancti a solo Patre	SCTA reading text	cax7ya
 scta.szdada	la	13281	Fracisco Suárez	De Deo effectore creaturarum omnium	SCTA reading text	szdada
 scta.szdleg	la	8188	Fracisco Suárez	De legibus	SCTA reading text	szdleg
@@ -71,8 +71,8 @@ scta.szovsr	la	29635	Fracisco Suárez	De virtute et statu religionis	SCTA readin
 scta.szstco	la	8199	Fracisco Suárez	De incarnatione	SCTA reading text	szstco
 scta.szthvi	la	5200	Fracisco Suárez	De virtutibus theologicis	SCTA reading text	szthvi
 scta.ferv7a	la	3466	Francesco Silvestri	Summa contra gentiles	SCTA reading text	ferv7a
-scta.frmq88	la	985	Francis of Meyronnes	Quodlibeta	SCTA reading text	FrMQ88
-scta.frms88	la	6293	Francis of Meyronnes	Commentarius in libros Sententiarum	SCTA reading text	FrMS88
+scta.frmq88	la	1100	Francis of Meyronnes	Quodlibeta	SCTA reading text (17/17 components)	authors/francis-of-meyronnes/works/scta-frmq88/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|1a4efa4bb8f242484e7e5ba0ebb7338d2de1917b5136b4d026024212b03ba4ae	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 17/17 TEI documents. Revision status: {'draft': 17}.	https://scta.info/resource/FrMQ88
+scta.frms88	la	8178	Francis of Meyronnes	Commentarius in libros Sententiarum	SCTA reading text (540/540 components)	authors/francis-of-meyronnes/works/scta-frms88/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|e506f12da9405d5505c5d815fbbe8941f30da118b193f2c2be1df32d32c18916	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 540/540 TEI documents. Revision status: {'draft': 540}.	https://scta.info/resource/FrMS88
 scta.mm30o9	la	9269	Franciscus Lychetus	Commentarius in Commentarium in Libros Sententiarum Scoti	SCTA reading text	mm30o9
 scta.turrettinusinstitutio	la	225	Franciscus Turrettinus	Institutio theologiae elencticiae	SCTA reading text	turrettinusinstitutio
 scta.ccc7yd	la	6145	Frederico Niccolo Gavardi	Theologia Ex Antiquata	SCTA reading text	ccc7yd
@@ -121,7 +121,7 @@ scta.jb2v19	la	3722	John Mair	Commentarius in librum secundum Sententiarum (Reda
 scta.jm12w4	la	2751	John Mair	In Primum Sententiarum (Redactio A)	SCTA reading text	jm12w4
 scta.jm3cbb	la	3168	John Mair	In Tertium Sententiarum	SCTA reading text	jm3cbb
 scta.mirecourtcommentary	la	60	John Mirecourt	John Mirecourt Commentary	SCTA reading text	mirecourtcommentary
-scta.jrpxxx	la	76	John of Ripa	Commentarius in Libros Sententiarum	SCTA reading text	JRPxXx
+scta.jrpxxx	la	84	John of Ripa	Commentarius in Libros Sententiarum	SCTA reading text (1/1 components)	authors/john-of-ripa/works/scta-jrpxxx/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|d641a60912aa1a2a528a5c21e020edb9a01329dbdf9eaea2d554db23a82f9f72	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 1/1 TEI documents. Revision status: {'draft': 1}.	https://scta.info/resource/JRPxXx
 scta.jwalesbreviloquium	la	53	John of Wales	Breviloquium de sapientia sanctorum	SCTA reading text	jwalesbreviloquium
 scta.azsw2e	la	4089	Justinian I	Codex	SCTA reading text	azsw2e
 scta.bgy6gt	la	9621	Justinian I	Digest	SCTA reading text	bgy6gt
@@ -142,13 +142,15 @@ scta.pc99ia	la	504	Paolo Cortese	Commentarius in Libros Sententiarum	SCTA readin
 scta.ooij7j	la	152	Pedro Garcia	Determinationes magistrales contra conclusiones Joannis Pici Mirandulae	SCTA reading text	ooij7j
 scta.vn7pel	la	14203	Pelbartus de Themeswar	Aureum Rosarium Theologiae	SCTA reading text	Vn7Pel
 scta.xabsen	la	158	Peter Abelard	Sic et non	SCTA reading text	xAbSeN
-scta.ol96b1	la	8008	Peter Aureoli	Scriptum	SCTA reading text	ol96b1
-scta.olm8ij	la	7072	Peter Aureoli	Commentarius in Libros Sententiarum	SCTA reading text	olm8ij
-scta.paqqap	la	1473	Peter Aureoli	Quodlibeta	SCTA reading text	paqqap
+scta.ol96b1	la	10447	Peter Aureoli	Scriptum	SCTA reading text (150/150 components)	authors/peter-aureoli/works/scta-ol96b1/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|5c3d59033efc08887964ede13f56d216560445a0189dc551ff9f2c36b4e662b8	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 150/150 TEI documents. Revision status: {'draft': 150}.	https://scta.info/resource/ol96b1
+scta.olm8ij	la	9264	Peter Aureoli	Commentarius in Libros Sententiarum	SCTA reading text (270/270 components)	authors/peter-aureoli/works/scta-olm8ij/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|bacae5abc8a36578ba26027136b34ae860dc564f3c30916ca35349902063f256	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 270/270 TEI documents. Revision status: {'draft': 270}.	https://scta.info/resource/olm8ij
+scta.paqqap	la	1874	Peter Aureoli	Quodlibeta	SCTA reading text (17/17 components)	authors/peter-aureoli/works/scta-paqqap/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|f79a955036b6a5dea815921f9a6f4a5b595c7f588bdf39207d2ed6be9ba16e3c	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 17/17 TEI documents. Revision status: {'draft': 17}.	https://scta.info/resource/paqqap
 scta.gh7uyz	la	187	Peter Jean Olivi	Tractatus de missa	SCTA reading text	gh7uyz
 scta.olivicommentary	la	1372	Peter Jean Olivi	Peter Jean Olivi Commentary	SCTA reading text	olivicommentary
 scta.lombardsententia	la	2548	Peter Lombard	Sententiae	SCTA reading text	lombardsententia
-scta.plaoulreportatioa	la	2317	Peter Plaoul	Reportatio A Sentences Commentary	SCTA reading text	plaoulreportatioA
+scta.plaoulcommentary	la	5252	Peter Plaoul	Sentences Commentary (eligible components)	SCTA reading text (137/138 components)	authors/peter-plaoul/works/scta-plaoulcommentary/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|c6571a739dce8ab22989c462d8a0ed2f03e2fb9de534cef7ac6600e704786799	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 137/138 TEI documents. Revision status: {'draft': 137}. Re-serialized eligible TEI documents only; see original headers and held component register.	https://scta.info/resource/plaoulcommentary
+scta.plaoulreportatio	la	2930	Peter Plaoul	Reportatio Sentences Commentary (eligible components)	SCTA reading text (90/135 components)	authors/peter-plaoul/works/scta-plaoulreportatio/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|a5e381038088d2a10fe757f3ddce621769d5b4f5495b5e4240d86836d5f3eddb	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 90/135 TEI documents. Revision status: {'draft': 90}. Re-serialized eligible TEI documents only; see original headers and held component register.	https://scta.info/resource/plaoulreportatio
+scta.plaoulreportatioa	la	3185	Peter Plaoul	Reportatio A Sentences Commentary	SCTA reading text (134/134 components)	authors/peter-plaoul/works/scta-plaoulreportatioa/scta-reading/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|77031d3171413f7c72ec9cea6b446abd2790b1d991dbeb08dfe8a826f92f65dc	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 134/134 TEI documents. Revision status: {'draft': 134}.	https://scta.info/resource/plaoulreportatioA
 scta.khj78y	la	5775	Peter of Palude	Commentarius in libros sententiarum	SCTA reading text	khj78y
 scta.graciliscommentary	la	2566	Petrus Gracilis	Commentarius in libros Sententiarum	SCTA reading text	graciliscommentary
 scta.bhy7bd	la	1205	Petrus Hispanus	Scientia libri de anima	SCTA reading text	Bhy7bd
@@ -209,4 +211,5 @@ scta.rothwellcommentary	la	595	William de Rothwell	William de Rothwell Commentar
 scta.wuv37d	la	5690	William de Vaurouillon	Commentarius in Libros Sententiarum	SCTA reading text	WuV37d
 scta.v78d89	la	61	William of Melitona	Liber 4 Summae Halensis	SCTA reading text	v78d89
 scta.wo8uy7	la	7057	William of Ockham	Scriptum in libros sententiarum	SCTA reading text	wo8uy7
+scta.plaoulreportatio-by-sa	la	65	Peter Plaoul	Reportatio Sentences Commentary (eligible components) (CC BY-SA)	SCTA reading text (2/135 components)	authors/peter-plaoul/works/scta-plaoulreportatio/scta-reading-by-sa/la-tei.xml|24881770f3070c68bb5068a7c821316988af896d|9f9f3efb3154afd31206029d3ef48d30f2608c6e1b2311512ff82b705e96a077	CC-BY-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 2/135 TEI documents. Revision status: {'draft': 2}. Re-serialized eligible TEI documents only; see original headers and held component register.	https://scta.info/resource/plaoulreportatio
 ''';
