@@ -840,18 +840,23 @@ def patrologia_graeca_migne():
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
-        if (greek := id + '.grc') in CORRECTED:
+        if (greek := id + '.grc') in CORRECTED and 'read' in CORRECTED[greek]:
             yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
                       edition, place, licence,
                       'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
                       'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
                       'https://doi.org/10.5281/zenodo.23999544)')
-        # The Latin columns of a volume whose Greek is there from elsewhere, and a further part.
-        for latin, more in (id + '.la', ', textus Latinus'), (f'{id}.2' if n == 16 else '', ', pars 2'):
-            if latin in CORRECTED:
-                yield row(latin, 'la', CORRECTED[latin]['bytes'], 'Patres Ecclesiae Graecae', title + more,
-                          f"Migne, Patrologia Graeca {'–'.join(CORRECTED[latin]['columns'])}",
-                          f"ia:{CORRECTED[latin]['scan']}", 'LicenseRef-Public-Domain',
+        # The Latin columns of a volume whose Greek is there from elsewhere, and further parts.
+        parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
+        # Of these the Internet Archive has another scan whose Greek is legible.
+        greek = [(i + '.grc', more + ', textus Graecus') for i, more in [(id, '')] + parts
+                 if 'read' not in CORRECTED.get(i + '.grc', {})]
+        for more_id, more in [(id + '.la', ', textus Latinus')] + parts + greek:
+            if more_id in CORRECTED:
+                yield row(more_id, 'grc' if more_id.endswith('.grc') else 'la', CORRECTED[more_id]['bytes'],
+                          'Patres Ecclesiae Graecae', title + more,
+                          f"Migne, Patrologia Graeca {'–'.join(CORRECTED[more_id]['columns'])}",
+                          f"ia:{CORRECTED[more_id]['scan']}", 'LicenseRef-Public-Domain',
                           'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive')
 
 
