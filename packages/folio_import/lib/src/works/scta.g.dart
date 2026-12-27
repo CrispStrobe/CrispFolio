@@ -148,8 +148,6 @@ scta.paqqap	la	1473	Peter Aureoli	Quodlibeta	SCTA reading text	paqqap
 scta.gh7uyz	la	187	Peter Jean Olivi	Tractatus de missa	SCTA reading text	gh7uyz
 scta.olivicommentary	la	1372	Peter Jean Olivi	Peter Jean Olivi Commentary	SCTA reading text	olivicommentary
 scta.lombardsententia	la	2548	Peter Lombard	Sententiae	SCTA reading text	lombardsententia
-scta.plaoulcommentary	la	3383	Peter Plaoul	Sentences Commentary	SCTA reading text	plaoulcommentary
-scta.plaoulreportatio	la	2426	Peter Plaoul	Reportatio Sentences Commentary	SCTA reading text	plaoulreportatio
 scta.plaoulreportatioa	la	2317	Peter Plaoul	Reportatio A Sentences Commentary	SCTA reading text	plaoulreportatioA
 scta.khj78y	la	5775	Peter of Palude	Commentarius in libros sententiarum	SCTA reading text	khj78y
 scta.graciliscommentary	la	2566	Petrus Gracilis	Commentarius in libros Sententiarum	SCTA reading text	graciliscommentary

@@ -813,7 +813,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(210));
+      expect(scta, hasLength(208));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -883,6 +883,33 @@ void main() {
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
   });
+  test('SCTA verified reading texts preserve grants and pinned URLs', () async {
+    final collection = named('scta');
+    final works = await worksOf(collection);
+    for (final work in works) {
+      final entry = collection.entry(work);
+      expect(entry.info().licence.openCorpus, isTrue);
+      expect(entry.info().licence.storeSafe, isFalse);
+      if (!work.place.startsWith('authors/')) {
+        expect(work.id, isNot(anyOf('scta.plaoulcommentary', 'scta.plaoulreportatio')));
+        continue;
+      }
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/la-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, hasLength(64));
+      expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different TEI');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
   test('priority TEI preserves the published revision and distribution tiers', () async {
     for (final id in ['medieval-tei', 'medieval-tei-research']) {
       final collection = named(id);
@@ -893,9 +920,12 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
-        if (work.id.startsWith('medieval-tei.leipzig-')) {
+        if (work.place.contains('|')) {
           final [path, revision, digest] = work.place.split('|');
-          expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          if (work.id.startsWith('medieval-tei.leipzig-')) {
+            expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          }
+          expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
           expect(path, endsWith('-tei.xml'));
           expect(entry.info().licence.id, 'CC0-1.0');

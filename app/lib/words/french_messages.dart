@@ -49,8 +49,8 @@ const frenchMessages = {
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR d’éditions anciennes, de sermons et de commentaires des Sentences',
   'Medieval editions and manuscript excerpts': 'Éditions médiévales et extraits de manuscrits',
-  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
-      'Proice omnia ista et transcriptions partielles de manuscrits de Leipzig',
+  'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts':
+      'Proice omnia ista et transcriptions partielles de manuscrits de Berlin et de Leipzig',
   'Medieval Latin editions and manuscript transcriptions':
       'Éditions latines médiévales et transcriptions de manuscrits',
   'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
