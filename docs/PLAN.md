@@ -91,7 +91,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **GRC-OCR-1**. Run `--check` on Kaggle, Colab and the Mac (M1, 16 GB) and write down speed and wrong letters. Nobody has run the ways for
   graphics cards yet.
-- **GRC-OCR-2**. Read the 40 volumes in `tool/greek/volumes.json`: 1.28 million lines, longest first. The cloud session of
+- **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. After the owner's yes: upload, catalogue, notes and SOURCES.md, deploy.

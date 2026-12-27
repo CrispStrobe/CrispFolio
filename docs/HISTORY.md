@@ -237,7 +237,7 @@ Completed plan items and lanes, newest first.
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
   under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. It runs on Kaggle, Colab
   and a Mac as well ([how](GREEK_OCR.md)), goes on after a stop, and first checks on a known page whether the machine reads right.
-  Volume 142 is read: 330,362 words with columns and letters. The other 40 are open.
+  Volume 142 is read: 330,362 words with columns and letters. The Hexapla in volume 15 cannot be read this way. The other 39 are open.
 - **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
   title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
   a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:
