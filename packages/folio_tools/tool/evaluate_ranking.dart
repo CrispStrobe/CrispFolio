@@ -23,10 +23,10 @@ void main(List<String> args) {
   final evidence =
       args.length == 3 &&
       args.first == 'la' &&
-      const ['--evidence', '--evidence-review', '--blind'].contains(args.last);
+      const ['--evidence', '--evidence-review', '--blind', '--guard'].contains(args.last);
   if ((!evidence && !quantity && args.length != 2) || !['la', 'grc'].contains(args.first)) {
     stderr.writeln(
-      'Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity|--evidence|--evidence-review|--blind (Latin only)]',
+      'Usage: evaluate_ranking.dart la|grc FIXTURE_FOLDER [--quantity|--evidence|--evidence-review|--blind|--guard (Latin only)]',
     );
     exitCode = 2;
     return;
@@ -42,6 +42,7 @@ void main(List<String> args) {
   final prior = evidence ? null : frequencies(rows(lang));
   final test = evidence
       ? switch (args.last) {
+          '--guard' => rows('latin_guard'),
           '--blind' => rows('latin_blind'),
           '--evidence' => rows('latin_evidence'),
           _ => ['latin_authors', 'latin_ranking', 'latin_quantity'].expand(rows).toList(),

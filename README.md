@@ -934,6 +934,8 @@ An [optional learned dictionary](docs/HEXAMETER.md#latin-author-holdout-and-mixe
 raised exact mixed scans from 9,903 to 10,029 on 10,459 further verses.
 The experimental mixed screen removed 98 of 3,320 prose matches and
 introduced none across 155,761 windows.
+On [4,560 further verses](docs/HEXAMETER.md#guarded-latin-holdout-and-runtime)
+the guarded dictionary gained 55 exact mixed readings and lost none.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

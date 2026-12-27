@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **DID-05**. [Guarded mixed scanning](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  gained 55 exact schemes on 4,560 new lines. Sharing the search preserved
+  the full output across 22,990 verses and all earlier prose counts.
+
 - **DID-05**. [Editorial quantity hints](HEXAMETER.md#latin-quantity-review)
   protect nine earlier ties. [Optional learned votes](HEXAMETER.md#latin-author-holdout-and-mixed-screening)
   recovered 133 ordinary and 126 mixed exact scans on 10,459 Latin lines.

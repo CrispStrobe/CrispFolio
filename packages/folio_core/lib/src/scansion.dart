@@ -672,18 +672,6 @@ HexameterLineScan scanLatinHexameter(
   Map<String, int>? schemePrior,
   Map<String, String>? quantityHints,
 }) {
-  // Keep the unassisted screen as a necessary condition. A learned vote
-  // can change the selected feet and indirectly relax a cadence check.
-  if (mixedText && quantityHints != null && quantityHints.isNotEmpty) {
-    final baseline = scanLatinHexameter(
-      line,
-      ref: ref,
-      language: language,
-      mixedText: true,
-      schemePrior: schemePrior,
-    );
-    if (!baseline.resolved) return baseline;
-  }
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
     throw const FormatException('scanLatinHexameter expects Latin input');
@@ -710,6 +698,20 @@ HexameterLineScan scanLatinHexameter(
   final ambiguousU = words.any((w) => w.toLowerCase().startsWith('suet'));
   // The usual Tro-ja can also be scanned Tro-i-a.
   final ambiguousTroia = words.any((w) => _troia.hasMatch(w));
+  final ambiguous = ambiguousAir || ambiguousU || ambiguousTroia;
+  final guard = mixedText && quantityHints != null && quantityHints.isNotEmpty;
+  // Alternate syllabifications can win independently. For those rare
+  // spellings screen the whole line before comparing individual readings.
+  if (guard && ambiguous) {
+    final baseline = scanLatinHexameter(
+      line,
+      ref: ref,
+      language: language,
+      mixedText: true,
+      schemePrior: schemePrior,
+    );
+    if (!baseline.resolved) return baseline;
+  }
   HexameterLineScan? best;
   int? fewest;
   for (final bronze in [false, if (ambiguousAir) true]) {
@@ -725,6 +727,7 @@ HexameterLineScan scanLatinHexameter(
           splitTroia: splitTroia,
           schemePrior: schemePrior,
           quantityHints: quantityHints,
+          checkRanking: guard && !ambiguous,
           mixedText: mixedText,
         );
         best ??= reading.scan;
@@ -741,7 +744,7 @@ HexameterLineScan scanLatinHexameter(
           best = reading.scan;
           fewest = reading.conflicts;
           if (fewest == 0 &&
-              (!(ambiguousAir || ambiguousU || ambiguousTroia) ||
+              (!ambiguous ||
                   (best.caesuraCandidates.isNotEmpty && (!ambiguousTroia || regularClose(best))))) {
             return best;
           }
@@ -762,6 +765,7 @@ HexameterLineScan scanLatinHexameter(
   required bool splitTroia,
   required Map<String, int>? schemePrior,
   required Map<String, String>? quantityHints,
+  required bool checkRanking,
   required bool mixedText,
 }) {
   final raw = <_RawSyllable>[];
@@ -933,7 +937,20 @@ HexameterLineScan scanLatinHexameter(
   if (active.length < 12 || active.length > 17) {
     return decline('Active syllable count ${active.length} outside Latin hexameter range (12–17)');
   }
-  final solved = _solveHexameterFeet(raw, active, schemePrior);
+  final result = _solveHexameterFeet(raw, active, schemePrior, checkRanking);
+  // Only selection uses learned votes. If the same candidate wins, every
+  // subsequent confidence check is identical with and without the votes.
+  if (result.changed) {
+    final baseline = scanLatinHexameter(
+      line,
+      ref: ref,
+      language: language,
+      mixedText: true,
+      schemePrior: schemePrior,
+    );
+    if (!baseline.resolved) return (scan: baseline, conflicts: 0);
+  }
+  final solved = result.feet;
   if (solved == null) {
     return decline('No valid 6-foot dactylic hexameter scansion satisfies syllable quantities');
   }
@@ -1072,17 +1089,22 @@ void _applyLengthByPosition(
   }
 }
 
-List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
+({List<Map<int, SyllableQuantity>>? feet, bool changed}) _solveHexameterFeet(
   List<_RawSyllable> raw,
   List<int> active,
   Map<String, int>? schemePrior,
+  bool checkRanking,
 ) {
+  int? baselineScore;
+  var baselinePrior = 0;
+  List<Map<int, SyllableQuantity>>? baseline;
   var bestPrior = 0;
   bool canBeLong(int idx) => !raw[idx].fixedShort || raw[idx].byPosition;
   bool canBeShort(int idx) => !raw[idx].fixedLong;
 
   List<Map<int, SyllableQuantity>>? best;
-  int preference(int idx) => raw[idx].fixedLong ? 0 : raw[idx].preference + raw[idx].vote;
+  int preference(int idx) => raw[idx].fixedLong ? 0 : raw[idx].preference;
+  int vote(int idx) => raw[idx].fixedLong ? 0 : raw[idx].vote;
 
   // A break after the third foot's first long is common. An exact word
   // boundary between feet three and four is less usual in Latin epic.
@@ -1095,7 +1117,7 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
 
   int? bestScore;
 
-  void backtrack(int foot, int pos, List<Map<int, SyllableQuantity>> acc, int score) {
+  void backtrack(int foot, int pos, List<Map<int, SyllableQuantity>> acc, int score, int votes) {
     final remainingFeet = 6 - foot;
     final remainingSyls = active.length - pos;
     if (remainingSyls < remainingFeet * 2 || remainingSyls > (remainingFeet - 1) * 3 + 2) {
@@ -1105,13 +1127,26 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
       if (remainingSyls != 2) return;
       final a = active[pos], b = active[pos + 1];
       if (!canBeLong(a)) return;
-      final foot6 = {a: SyllableQuantity.long, b: SyllableQuantity.anceps};
-      final candidate = [...acc, foot6];
-      if (bestScore != null && score < bestScore!) return;
+      final ranked = score + votes;
+      if (bestScore != null && ranked < bestScore! && (!checkRanking || score < baselineScore!)) {
+        return;
+      }
       final prior = schemePrior?[acc.map((f) => f.length == 2 ? 'S' : 'D').join()] ?? 0;
-      if (bestScore == null || score > bestScore! || prior > bestPrior) {
+      final candidate = [
+        ...acc,
+        {a: SyllableQuantity.long, b: SyllableQuantity.anceps},
+      ];
+      if (checkRanking &&
+          (baselineScore == null ||
+              score > baselineScore! ||
+              (score == baselineScore && prior > baselinePrior))) {
+        baselinePrior = prior;
+        baselineScore = score;
+        baseline = candidate;
+      }
+      if (bestScore == null || ranked > bestScore! || (ranked == bestScore && prior > bestPrior)) {
         bestPrior = prior;
-        bestScore = score;
+        bestScore = ranked;
         best = candidate;
       }
       return;
@@ -1125,10 +1160,16 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
       if (canBeLong(a) && canBeShort(b) && canBeShort(c)) {
         final bonus =
             preference(a) + breakScore(foot, pos, pos + 3) + const [2, 0, 0, -1, 12][foot];
-        backtrack(foot + 1, pos + 3, [
-          ...acc,
-          {a: SyllableQuantity.long, b: SyllableQuantity.short, c: SyllableQuantity.short},
-        ], score + bonus);
+        backtrack(
+          foot + 1,
+          pos + 3,
+          [
+            ...acc,
+            {a: SyllableQuantity.long, b: SyllableQuantity.short, c: SyllableQuantity.short},
+          ],
+          score + bonus,
+          votes + vote(a),
+        );
       }
     }
 
@@ -1137,10 +1178,16 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
       final a = active[pos], b = active[pos + 1];
       if (canBeLong(a) && canBeLong(b)) {
         final bonus = preference(a) + preference(b) + breakScore(foot, pos, pos + 2);
-        backtrack(foot + 1, pos + 2, [
-          ...acc,
-          {a: SyllableQuantity.long, b: SyllableQuantity.long},
-        ], score + bonus);
+        backtrack(
+          foot + 1,
+          pos + 2,
+          [
+            ...acc,
+            {a: SyllableQuantity.long, b: SyllableQuantity.long},
+          ],
+          score + bonus,
+          votes + vote(a) + vote(b),
+        );
       }
     }
 
@@ -1153,8 +1200,8 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
     }
   }
 
-  backtrack(0, 0, const [], 0);
-  return best;
+  backtrack(0, 0, const [], 0, 0);
+  return (feet: best, changed: checkRanking && !identical(best, baseline));
 }
 
 /// Attaches [scans] to [pack] as non-destructive `scansion` annotations

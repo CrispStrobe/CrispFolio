@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1 silius2 thebaid2 juvenal2 vflaccus2 silius3 thebaid3 juvenal3 vflaccus3 manilius1 manilius2 manilius3 manilius4 manilius5 sermones1 sermones2 epistulae1 epistulae2 persius ciceroaratea germanicus columella10; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1 silius1 calpurnius nicander HHDemeter qsmyrnaeus1 silius2 thebaid2 juvenal2 vflaccus2 silius3 thebaid3 juvenal3 vflaccus3 manilius1 manilius2 manilius3 manilius4 manilius5 sermones1 sermones2 epistulae1 epistulae2 persius ciceroaratea germanicus columella10 grattius lauspisonis ilias catodisticha petroniusbc messala halieutica arspoetica achilleid1 achilleid2 ennius; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking latin_quantity latin_evidence latin_blind; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors latin_ranking greek_ranking latin_quantity latin_evidence latin_blind latin_guard; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -680,7 +680,7 @@ duplicates. No retained text matched a normalized training line.
 
 Neither variant lost a correct scheme relative to default. The frozen
 comparison was blind. After inspecting paired prose changes we required
-an unassisted mixed pass before applying votes. This costs a second scan
+an unassisted mixed pass before applying votes. The original guard ran a second scan
 on accepted lines. It gives up three exact mixed gains and suppresses one
 additional wrong reading relative to the frozen variant. This change
 needs another blind check. The ordinary pass has no such restriction.
@@ -725,6 +725,59 @@ done
 For paired prose, append `vulgata:1MA vulgata:2MA vulgata:NEH vulgata:EST`
 to the command above. Omit `--summary` to pool the last four books
 separately, keeping the earlier windows in the deduplication set.
+
+## Guarded Latin holdout and runtime
+
+Before changing the implementation we ran the guarded ranking at
+`c44a38a` on 11 more SHA-256 pinned Hypotactic files (David Chamberlain,
+CC BY 4.0). They cover Grattius, Laus Pisonis, Ilias Latina, Catonis
+Disticha, Petronius’ Bellum Civile, the Messala encomium, Halieutica,
+Ars Poetica, both books of the Achilleid and Ennius fragments. These
+are new lines from the same annotation project. Some authors appeared
+in earlier evaluation. Of 4,591 rows, 27 failed validation and four
+duplicated previously seen text.
+
+| Paired metric | Default | With guarded votes |
+| --- | ---: | ---: |
+| Ordinary exact / 4,560 | 4,330 | 4,386 |
+| Mixed exact / 4,560 | 4,273 | 4,328 |
+| Mixed resolved / 4,560 | 4,417 | 4,415 |
+| Mixed sole break / 1,846 | 1,777 | 1,785 |
+| Mixed sole punctuation / 1,145 | 935 | 947 |
+
+No previously correct scheme was lost in either mode. Mixed screening
+declined two additional lines. These files contain no explicit pause
+marks, so neither break proxy measures primary caesura accuracy.
+
+The solver now tracks both winners in the same search. It repeats
+screening when the winners differ or syllabification is ambiguous.
+The serialized mixed scans were byte-identical before and after the
+optimization on all 22,990 retained lines from the six splits below.
+On the shared Linux host with Dart 3.14.5 AOT the median guarded time
+fell from 135.9 to 59.9 microseconds per verse. The default measured
+57.6 and 57.9 respectively. We ran new, old, old, new, pooling ten
+timed passes per build and mode after one warm-up per invocation.
+Timing excludes file loading. Tablet performance remains unmeasured.
+
+The 155,761 earlier prose windows reproduced the same per-book and
+per-width counts. Appending `vulgata:TOB vulgata:JDT vulgata:EZR` after
+the twenty books above yielded 9,113 additional windows. Mixed screening
+went from 195 to 193 with zero additions. Ordinary went from 766 to
+752 with four additions and 18 removals.
+
+Run from the root with the prepared splits and local hints. For a
+before/after comparison compile the same benchmark in a second checkout
+at `c44a38a` with its original core. Compare the complete dump streams.
+
+```sh
+dart run packages/folio_tools/tool/evaluate_ranking.dart la "$work" --guard
+dart compile exe packages/folio_tools/tool/benchmark_latin_guard.dart -o "$work/guard-bench"
+"$work/guard-bench" "$work/latin_guard.jsonl"
+for split in latin_authors latin_ranking latin_quantity latin_evidence latin_blind latin_guard; do
+  cat "$work/$split.jsonl"
+done > "$work/guard-all.jsonl"
+"$work/guard-bench" "$work/guard-all.jsonl" --dump | sha256sum
+```
 
 ## Competing readings and quotation checks
 

@@ -107,11 +107,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Next verification
 
-- **DID-05A–C**. Check [guarded Latin votes](HEXAMETER.md#latin-author-holdout-and-mixed-screening)
-  on another blind sample and measure mixed scanning time on a tablet.
+- **DID-05A–C**. Run the [guard benchmark](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  on a tablet and check dictionary memory before enabling learned votes.
   Seek independently marked pauses outside Vergil. Review the seven
-  frequency losses and test real quotation boundaries. Keep learned votes
-  and frequency ranking opt-in pending these checks.
+  frequency losses and test real quotation boundaries. Keep frequency
+  ranking opt-in while its errors remain unresolved.
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations

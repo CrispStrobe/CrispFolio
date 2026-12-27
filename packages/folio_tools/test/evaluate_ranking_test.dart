@@ -5,6 +5,42 @@ import '../tool/benchmark_metre.dart' show scheme;
 import '../tool/evaluate_ranking.dart';
 
 void main() {
+  test('mixed reranking keeps an accepted correction and respects a prior', () {
+    // Hypotactic, Grattius, Cynegetica 2. See docs/HEXAMETER.md.
+    const line = 'auspicio Diana tuo prius omnis in armis';
+    const hints = {'diana': 'diāna', 'tuo': 'tŭō', 'prius': 'prĭŭs', 'in': 'ĭn', 'armis': 'armīs'};
+    expect(scheme(scanLatinHexameter(line, mixedText: true)), 'DDSDD');
+    expect(scheme(scanLatinHexameter(line, mixedText: true, quantityHints: hints)), 'DSDDD');
+    for (final prior in [
+      {'DDSDD': 1},
+      {'DSDDD': 1},
+    ]) {
+      final result = scanLatinHexameter(
+        line,
+        mixedText: true,
+        quantityHints: hints,
+        schemePrior: prior,
+      );
+      expect(
+        result.toJson(),
+        scanLatinHexameter(line, quantityHints: hints, schemePrior: prior).toJson(),
+      );
+    }
+  });
+
+  test('irrelevant votes preserve all fields on alternate syllabifications and declines', () {
+    for (final line in [
+      'aere cavo clipeum, magni gestamen Abantis',
+      'praedam adservabant huc undique Troia gaza',
+      'Arma virumque',
+      'si me amas inquit paulum hic ades inteream si',
+    ]) {
+      final baseline = scanLatinHexameter(line, mixedText: true);
+      final guarded = scanLatinHexameter(line, mixedText: true, quantityHints: {'diana': 'diāna'});
+      expect(guarded.toJson(), baseline.toJson(), reason: line);
+    }
+  });
+
   test('a learned vote cannot bypass the mixed screen', () {
     // Hypotactic, Sermones 1, source row 898.
     const line = 'si me amas inquit paulum hic ades inteream si';

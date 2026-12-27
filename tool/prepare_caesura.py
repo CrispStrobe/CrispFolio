@@ -15,6 +15,19 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_guard": {
+        "grattius": "0988ba9c7e94efe98dec5adcbbffcf45d1b4daf9d5e39e5b570d4ceb5cab3d89",
+        "lauspisonis": "b0cfa605d38ebdfa2040edafa265be0a3bc82b2d6aa7b2273c4ff7601893ecf4",
+        "ilias": "160d2662d4b48c7d62815ec1420d656c5d9bb0827da55378c2c7b2c0f40cd2c6",
+        "catodisticha": "6af9efe2619c95611156b0000073e1bc3061e277dc59cb79838c5d0253af8bf5",
+        "petroniusbc": "3b77b2304d07aa2537c7320a5b5db14539eeb80853ebd87a4cd446f4f3930e4d",
+        "messala": "845e82f5eb4bef18cd19061d8a42381d92b98db7558d251b729ab1b502aa635a",
+        "halieutica": "adb87aae28c083c6a9aadbe18817ba3593b4bae67be0864347eb6948dbbb41ab",
+        "arspoetica": "538d5c685aa3f79fb9c9efd9f91a347bf606d6604bb97d9087f2ddcf13c7a2d9",
+        "achilleid1": "ab31a9e1dade246dd71127621d842e976c0bdc672be253ef52f1476499472550",
+        "achilleid2": "a43702d6c12a012323ad8f5c74ece40a13ba3f58bc6f08e32fa55cc963c5fbe0",
+        "ennius": "cc3707da832b73bccfc72adc38d3be360394f47edb3b063d731726afa5349879",
+    },
     "latin_blind": {
         "manilius1": "76dd0dba3a653a24ffcb0da99c05738de6a32db07e41d0da1aeee312b65bf46b",
         "manilius2": "c3b9e065fc7ed92b2bf7bd5c658eb5854d6a17c24ea82e72d4e4dd3afbb6f268",
@@ -228,7 +241,7 @@ def reference(line, language):
 GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors", "greek_ranking")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
          "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary",
-         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking", "latin_quantity", "latin_evidence", "latin_blind")
+         "latin_offset", "latin_hiatus", "latin_authors", "latin_ranking", "latin_quantity", "latin_evidence", "latin_blind", "latin_guard")
 
 
 def prepare(folder, split):
