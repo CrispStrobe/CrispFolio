@@ -25,6 +25,8 @@ Completed plan items and lanes, newest first.
 - **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
   the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
 - **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
+- **The beginnings of books in Migne.** Where a book begins below a page of contents, its first lines stand in two columns that nobody looked for, so
+  Greek and Latin ran into each other. 1,759 such lines are found now in 39 volumes, by the place of the columns on the pages around.
 - **Greek of six more volumes.** 10, 19, 40, 131, 142 and 143 are read, checked and offered, 1.1 million words. Apostrophes, words broken at the end of a
   line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million

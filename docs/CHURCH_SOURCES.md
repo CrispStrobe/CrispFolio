@@ -1,7 +1,7 @@
 # Church history, dogma and canon law
 
 These optional texts use the regular catalogue, reader and concordance. Each
-download is tied to a Git commit and checked against a SHA-256 digest before
+download is tied to a specific revision and checked against a SHA-256 digest before
 conversion. The [catalogue](../packages/folio_import/lib/src/catalogue/church.dart)
 records the source path, revision, attribution, licence, scope and digest.
 The historical legal texts are for studying their transmission. They do not
@@ -27,6 +27,7 @@ edition credits in the result when citing the passage.
 | --- | --- | ---: |
 | `church.friedberg-ii` | Latin, five collections of decretals and three promulgation bulls | 2,620 |
 | `church.gratian-viaticum` | Latin, Gratian C.26 q.6 c.9 | 1 |
+| `church.cic1917` | Latin, 1917 Code, all five books, Rome 2007 witness | 2,414 |
 | `church.cic1917-864-865` | Latin, 1917 Code, canons 864–865 only | 4 |
 | `church.eusebius-grc` | Greek, Eusebius, Church History | 500 |
 | `church.constantine-grc` | Greek, Life of Constantine and Oration | 867 |
@@ -90,6 +91,25 @@ Sozomen, Theodoret and Augustine to available translations. Look up
 *Historia Ecclesiastica* under the author or *Confessiones* under Augustine.
 Translator credits belong to the relevant work within each volume.
 
+### Trent in Latin, English and French
+
+The [Latin and French transcriptions](https://github.com/CrispStrobe/CrispFolio/tree/e962045088a2b693118d76118833fe043eb572dd/corpus/trent)
+are optional Tier B downloads under CC BY-SA 4.0. The edition histories and
+changes are recorded with the data. The store build keeps Waterworth only.
+
+| Edition | Scope | Start of the decree on saints, relics and images |
+| --- | --- | --- |
+| `church.trent-la` | Padua 1738, sessions I–XXV, 496 passages | `LA.XXV.2` |
+| `church.trent` | Waterworth 1848, 766 passages including the bulls | `XXV.3` |
+| `church.trent-chanut-fr` | Chanut 1674, pp. 382–387, nine paragraphs of this decree only | `FR.XXV.1` |
+
+The work index links the three openings. Paragraph divisions are local to
+each witness. The Latin transcription omits the opening bull and marks
+four omissions after the last response, including the confirmation bull.
+Bracketed expansions remain in the text. The French transcription keeps
+the long s and joins two words split across printed pages. Other pages of
+the French scan still need transcription and review.
+
 ### Additional translations for consultation
 
 These links are for reading outside the app. No redistribution rights were
@@ -135,6 +155,59 @@ assumed for these editions.
 | `QuaeMariSinico.1` | The Church in the Philippines |
 | `PervenutiallAnnoVigesimoquinto.1` | Review of His Pontificate |
 
+## Canon law witnesses
+
+[Find a French parallel or English commentary by canon](cic1917/README.md).
+
+Use `./folio get church.cic1917` on desktop or the command line, then
+`./folio read church.cic1917 864`. The full pack uses one address per canon.
+The separate Fontes witness addresses paragraphs. The Latin of both canons
+864 and 865 agrees with all four of its paragraphs.
+
+The [Internet Archive item](https://archive.org/details/cic-1917) bears a
+Public Domain Mark. Its [PDF](https://archive.org/download/cic-1917/CIC1917.pdf)
+identifies a Rome 2007 transcription by P. Antonio Atzeni without source
+notes. The catalogue pins the [Hugging Face transcription](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917). Tier A applies
+only to the historical Latin statutes. No modern preface, scans, OCR dump
+or translation enters the pack. Check quotations against the [edition with source notes](https://archive.org/details/CodexIurisCanoniciPiiX).
+
+The JSONL export uses the embedded text of this PDF. It keeps book,
+opening page and headings outside the concordance. Canon 138 follows the
+visible revision of the PDF. For an independent extraction with Poppler run
+`python3 tool/cic1917.py CIC1917.pdf | sha256sum`. The expected JSONL digest
+is `d029f98ab0fd95d53f9bbccf76eec94b5f76e16d4dc1c4e909e2a892fdff7b5a`.
+The importer checks this digest before tokenization. The offline replay also
+checks the starting page of canon 864 and the first and last book.
+
+- [Gregoriana](https://www.iuscangreg.it/cic1917.php?lang=EN) indexes
+  Latin editions, French texts and Edward Peters’s English translation.
+  They need separate rights checks. The Latin ZIP on Kirchenrecht Online
+  has numbering problems, including two inline canons (1016 and 1893)
+  and a repeated start of 2255. Keep it as a comparison copy.
+- [Codex-Iuris-Canonici.de](https://www.codex-iuris-canonici.de/cic17_lat_index.htm)
+  provides a German interface to Latin. Its [database rights notice](https://www.codex-iuris-canonici.de/cic17_lat_impressum.htm)
+  is reason to keep it external. The [Pacelli edition](https://pacelli-edition.de/schlagwort-pdf.html?idno=3043)
+  documents the unrealized contemporary German translation.
+
+### Gregory IX, Liber extra
+
+For each of 1,971 chapters in 185 titles of Friedberg X, the source
+annotation `parallel` links to the corresponding chapter in
+[Robinson’s Latin transcription](https://github.com/jonwrobinson/corpus-iuris/tree/634510a9638677ab298dc8e4c3a112d0ce164762/canon-latin).
+Its English folder contains Roman civil law. The links do not add a second
+copy of the text to searches. Rebuild the index from the pinned files with
+
+```sh
+python3 tool/decretales_links.py friedberg_bd2.jsonl corpus-iuris > packages/folio_import/lib/src/decretales.g.dart
+dart format packages/folio_import/lib/src/decretales.g.dart
+```
+
+Chapter order resolves the second 1.01 (1.9), the wrong labels at 2.28.46
+and 2.28.57, and the unmarked heading at 5.17.2. The check requires a
+normalized eight-word sequence unique to that chapter in both editions.
+The five shorter texts match verbatim at the end of their chapters.
+This establishes correspondence without asserting textual identity.
+
 ## Editorial boundaries
 
 - [Friedberg II](https://doi.org/10.5281/zenodo.24223455) is Michael Schonhardt’s
@@ -147,7 +220,7 @@ assumed for these editions.
   4.0 encoding for two historical witnesses to the reception of Nicaea I,
   canon 13. The data licence covers the encoding. The 1917 excerpt comes
   from the transcribed file identified in its TEI header. A period separates
-  the canon and paragraph ordinal. No complete 1917 or 1983 Code is included.
+  the canon and paragraph ordinal. The 1983 Code is outside this collection.
 - [GermanSwordModules](https://github.com/GermanSwordModules/GermanSwordModules)
   marks the four modules public domain in their configuration files.
   Greek texts derive from the Bibliothek der Kirchenväter. German texts

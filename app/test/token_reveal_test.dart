@@ -1,9 +1,9 @@
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/parts/token_reveal.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('reveals the actual rendered word in a long passage only once', (tester) async {
