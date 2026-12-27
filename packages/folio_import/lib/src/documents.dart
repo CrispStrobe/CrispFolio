@@ -405,18 +405,20 @@ class ParallelTexts {
   }
 }
 
-const _refNames = {'ref', 'id', 'n', 'nr', 'no', 'number', 'nummer', 'stelle', 'passage', 'verse'};
+/// What a column with the numbers of the passages can be called.
+const refNames = {'ref', 'id', 'n', 'nr', 'no', 'number', 'nummer', 'stelle', 'passage', 'verse'};
 const _textNames = {'text', 'source', 'quelle', 'original', 'quelltext'};
-const _noteNames = {'note', 'notes', 'anmerkung', 'anmerkungen', 'comment', 'kommentar'};
-final _languageName = RegExp(r'^[a-z]{2,3}(-[A-Za-z0-9-]+)?$');
+const noteNames = {'note', 'notes', 'anmerkung', 'anmerkungen', 'comment', 'kommentar'};
 
-/// Reads a table with commas, semicolons or tabs, or a list of JSON objects
-/// with one on each line. The columns are named: `ref`, `text`, `note`, and
-/// languages such as `la` and `de`. [language] is that of the column `text`.
-ParallelTexts readTable(String source, {String language = ''}) {
-  final text = source.replaceAll('\uFEFF', '').trim();
-  final List<List<String>> table;
-  if (text.startsWith('{')) {
+/// What a column with a text in some language is called.
+final languageName = RegExp(r'^[a-z]{2,3}(-[A-Za-z0-9-]+)?$');
+
+/// The rows of a table with commas, semicolons or tabs, or of a list of JSON objects with one on each line,
+/// the names of the columns first.
+List<List<String>> rowsOf(String source) {
+  // Blanks at the ends of the lines can be empty cells.
+  final text = source.replaceAll('\uFEFF', '').replaceAll(RegExp(r'^\s*\n|[\r\n]+$'), '');
+  if (text.trimLeft().startsWith('{')) {
     final objects = [
       for (final (i, line) in const LineSplitter().convert(text).indexed)
         if (line.trim().isNotEmpty)
@@ -426,13 +428,19 @@ ParallelTexts readTable(String source, {String language = ''}) {
           },
     ];
     final names = {for (final o in objects) ...o.keys}.toList();
-    table = [
+    return [
       names,
       for (final o in objects) [for (final n in names) '${o[n] ?? ''}'],
     ];
-  } else {
-    table = parseTable(text);
   }
+  return parseTable(text);
+}
+
+/// Reads a table with commas, semicolons or tabs, or a list of JSON objects
+/// with one on each line. The columns are named: `ref`, `text`, `note`, and
+/// languages such as `la` and `de`. [language] is that of the column `text`.
+ParallelTexts readTable(String source, {String language = ''}) {
+  final table = rowsOf(source);
   if (table.isEmpty) return ParallelTexts([language], const []);
   final names = [for (final n in table.first) n.trim()];
   int? column(Set<String> of) {
@@ -440,11 +448,11 @@ ParallelTexts readTable(String source, {String language = ''}) {
     return i < 0 ? null : i;
   }
 
-  final ref = column(_refNames), own = column(_textNames), note = column(_noteNames);
+  final ref = column(refNames), own = column(_textNames), note = column(noteNames);
   final columns = [
     if (own != null) (language, own),
     for (final (i, n) in names.indexed)
-      if (i != ref && i != note && i != own && _languageName.hasMatch(n)) (n, i),
+      if (i != ref && i != note && i != own && languageName.hasMatch(n)) (n, i),
   ];
   if (columns.isEmpty) {
     if (names.length == 1) {
@@ -484,14 +492,13 @@ Object? _json(String line) {
 }
 
 /// The cells of a table with commas, semicolons or tabs, whichever the first
-/// line has most of.
+/// line has.
 List<List<String>> parseTable(String text) {
-  final head = text.split('\n').first;
-  final mark = [
-    '\t',
-    ';',
-    ',',
-  ].reduce((a, b) => b.allMatches(head).length > a.allMatches(head).length ? b : a);
+  // Marks within quotes divide nothing.
+  final head = text.split('\n').first.replaceAll(RegExp(r'"(?:[^"]|"")*"'), '');
+  final mark = head.contains('\t')
+      ? '\t'
+      : [';', ','].reduce((a, b) => b.allMatches(head).length > a.allMatches(head).length ? b : a);
   final rows = <List<String>>[];
   var row = <String>[], quoted = false;
   final cell = StringBuffer();

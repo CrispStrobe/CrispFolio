@@ -1264,6 +1264,21 @@ cited alike are compared as a whole; `sharesText` tells first whether they are t
 since comparing two different works takes very long and tells nothing. The app only offers texts
 in the same language.
 
+### Collations
+
+`readCollation` reads the words of several witnesses side by side, and `importCollation` makes one text with readings of them.
+
+- **Which way round.** The Java version of CollateX writes a column for each witness, the Python version a row, and people do both. The names do not tell. So we look
+  whether the cells beside or below each other have the same words. A text and its translations have none in common, and stay a table for `readTable`.
+- **Signs in cells.** Editors write `om.` or `–` for words that are left out, `lac.` for a lost page and `=` for the words of the first witness. An empty cell means
+  words left out. But if a witness has nothing in a whole passage, and nobody wrote `om.`, the passage is lost in it.
+- **Whole verses** in a cell are divided at the words that the witnesses share. We do so if half of the cells that differ have five words or more. The places of finer
+  tables stay as their editors made them.
+- **Stops** are those of the leading witness. If only these differ, it is counted and not taken over, as in the comparison of two texts.
+- **Checks.** We read in again 420 files that CollateX made of random texts, in five formats and both ways round, and 180 tables with whole verses, as CSV,
+  Excel and LibreOffice files. Every witness had its own words again, with each of two leading witnesses. So had the 140 witnesses of 3 John in one table with a verse in each cell. In the TEI
+  format CollateX does not name a witness that never has words of its own, so there it is missing, and the import says so.
+
 ## App
 
 - A pack is built on the device from the original source, beside the interface, and
