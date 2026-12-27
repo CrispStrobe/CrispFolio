@@ -2,9 +2,6 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "Bonaventure: Wroot Latin and English working draft":
-      "Bonaventura: Lateinischer Text und englischer Arbeitsentwurf aus Wroot",
-  "Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus": "Lateinische Lesetexte aus Quaracchi und Wilson Pruitts englischer Übersetzungsentwurf mit Verweisen auf die Quellabschnitte und Apparat",
   "GGUF SHA-256": "Falsche GGUF-Prüfsumme (SHA-256)",
   "GGUF length": "Falsche GGUF-Dateigröße",
   "Missing page dimensions. Export TEI or JSON instead.":
