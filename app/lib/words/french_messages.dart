@@ -337,6 +337,12 @@ const frenchMessages = {
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
   'Commentaries on the Babylonian Talmud': 'Commentaires du Talmud de Babylone',
   'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Rachi, Rachbam, les Tossafot et d’autres, tels qu’imprimés autour du Talmud de Vilna, ligne par ligne, à lire à côté du traité',
+  'Novellae and further commentaries on the Talmud': 'Novelles et autres commentaires du Talmud',
+  'Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, to read beside the tractate': 'Rabbenou Hananel, Ramban, Ritva, Tossafot Rid, le Maharcha sur les légendes et d’autres, à lire à côté du traité',
+  'Where the edition only gives the page of the Talmud, a program found the line, by the words that a comment begins with. In a test with Rashi and the Tosafists, 95 of 100 were right. A comment whose words were not found stands with the one before it.': 'Quand l’édition ne donne que la page du Talmud, un programme a trouvé la ligne, d’après les mots par lesquels un commentaire commence. Dans un test avec Rachi et les Tossafistes, 95 sur 100 étaient justes. Un commentaire dont les mots n’ont pas été trouvés est placé avec le précédent.',
+  'No pages of the Talmud': 'Pas de pages du Talmud',
+  'comment whose line was not found put after the one before':
+      'commentaire sans ligne trouvée placé avec le précédent',
   'Mishneh Torah': 'Michné Torah',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
       'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',

@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **More commentaries beside the Talmud: Ramban, Ritva, Rabbeinu Chananel, Tosafot Rid, Maharsha and others.** The collection
+  `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
+  the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
+  known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
 - **FD-30, FD-32: one better model for all older Hebrew.** `marks-rabbinic-hebrew` is now its third version. On six works that
   it has not learnt from, 80.5 instead of 79.3 % of the words come out right, and 82.5 instead of 82.1 % with the rules. On five
   books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
