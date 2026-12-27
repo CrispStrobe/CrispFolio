@@ -4,7 +4,7 @@
   "commit": "82e392f93282ac0c16764129d475db1fe89d284c",
   "works_ts_url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/82e392f93282ac0c16764129d475db1fe89d284c/shared/lib/works.ts",
   "checked": "2026-12-25",
-  "note": "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, with Greek released CC0 1.0. English translations are the Reader's primary facing translations where worldwide public-domain clearance was verified, or Perseus TEI translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the Reader's column-aligned public-domain secondary translations are used instead: Owen for Cat, Int and APo, Wallace for DA. German Project Gutenberg translations (Rolfes, Gudemann) are public domain and split at their printed Bekker marginalia. Rows are per Bekker column; line milestones give canonical Bekker line starts. Only text rows are mirrored, not the Reader's morphology, LSJ, or web app.",
+  "note": "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, with Greek line corpus CC0 1.0 (exceptions below). English translations are the Reader's primary facing translations where worldwide public-domain clearance was verified, or Perseus TEI translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the Reader's column-aligned public-domain secondary translations are used instead: Owen for Cat, Int and APo, Wallace for DA. German Project Gutenberg translations (Rolfes, Gudemann) are public domain and split at their printed Bekker marginalia. Rows are per Bekker column; line milestones give canonical Bekker line starts. Only text rows are mirrored, not the Reader's morphology, LSJ, or web app. Rights reassessment 2026-12-27: corpus/greek CC0 excludes Plant and RhetAl. Plant is First1KGreek CC BY-SA 4.0, RhetAl is held pending clarification of Fuhrmann-derived text; existing checksums are retained for audit only.",
   "works": [
     {
       "id": "Cat",
@@ -57,7 +57,7 @@
           "language": "en",
           "licence": "LicenseRef-Public-Domain",
           "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
-          "edition": "E. M. Edghill (Oxford, 1928)",
+          "edition": "Octavius Freire Owen (Bohn, 1853)",
           "translator": "Octavius Freire Owen",
           "source": "The Aristotle Reader",
           "file": "authors/aristotle/works/cat/aristotle-reader/eng.json",
@@ -119,7 +119,7 @@
           "language": "en",
           "licence": "LicenseRef-Public-Domain",
           "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
-          "edition": "E. M. Edghill (Oxford, 1928)",
+          "edition": "Octavius Freire Owen (Bohn, 1853)",
           "translator": "Octavius Freire Owen",
           "source": "The Aristotle Reader",
           "file": "authors/aristotle/works/int/aristotle-reader/eng.json",
@@ -587,7 +587,7 @@
           "language": "en",
           "licence": "LicenseRef-Public-Domain",
           "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
-          "edition": "J. A. Smith (Oxford, 1931)",
+          "edition": "Edwin Wallace (Cambridge, 1882)",
           "translator": "Edwin Wallace",
           "source": "The Aristotle Reader",
           "file": "authors/aristotle/works/da/aristotle-reader/eng.json",
@@ -1716,7 +1716,7 @@
           "language": "en",
           "licence": "LicenseRef-Public-Domain",
           "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
-          "edition": "G. R. G. Mure (Oxford, 1928)",
+          "edition": "Octavius Freire Owen (Bohn, 1853)",
           "translator": "Octavius Freire Owen",
           "source": "The Aristotle Reader",
           "file": "authors/aristotle/works/apo/aristotle-reader/eng.json",
@@ -2975,8 +2975,8 @@
           "variant_id": "grc",
           "pack_suffix": "reader-grc",
           "language": "grc",
-          "licence": "CC0-1.0",
-          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Open Greek and Latin First1KGreek, Bekker (Oxford, 1837), lineation by John H. Boyer (The Aristotle Reader); CC BY-SA 4.0.",
           "edition": "I. Bekker, Aristotelis Opera (Oxford, 1837), on the lines of Bekker (Berlin, 1831)",
           "translator": null,
           "source": "The Aristotle Reader (line corpus)",
@@ -2997,7 +2997,8 @@
               "sha256": "3b064c688da01321b0d850e20a72444b663e97f3b6c287912b07f493aa544b40",
               "segments": 18
             }
-          ]
+          ],
+          "rights_basis": "https://aristotle.johnhboyer.com/attribution/ and upstream manifests/Plant.yaml at 7de1a855bf1b08f298d9b4f1084b3c7176f3e016 identify First1KGreek under CC BY-SA 4.0."
         },
         "eng": {
           "variant_id": "eng",
@@ -3489,8 +3490,8 @@
           "variant_id": "grc",
           "pack_suffix": "reader-grc",
           "language": "grc",
-          "licence": "CC0-1.0",
-          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "licence": "LicenseRef-Unknown",
+          "credit": "The Aristotle Reader, Fuhrmann 1966 relined to Bekker 1831. Redistribution held pending source-specific clearance.",
           "edition": "Fuhrmann, Anaximenis Ars Rhetorica (Teubner, 1966), on Bekker’s lines",
           "translator": null,
           "source": "The Aristotle Reader (line corpus)",
@@ -3505,7 +3506,8 @@
               "sha256": "1c0e0ba5d3186b745c4f2fa04493156010e721c381e34d4033dda94c477f7727",
               "segments": 56
             }
-          ]
+          ],
+          "rights_basis": "Upstream corpus/greek/README.md explicitly excludes sources/rhetal-greek/ from its CC0 release; manifests/RhetAl.yaml identifies TLG/Fuhrmann 1966. Site general public-domain label does not resolve that conflict. Do not republish."
         },
         "eng": {
           "variant_id": "eng",

@@ -23,6 +23,7 @@ class PassageText extends StatefulWidget {
     this.edition = false,
     this.diplomatic = false,
     this.places = false,
+    this.suggestedLines = const [],
     this.citations = const [],
     this.onWord,
     this.onCitation,
@@ -60,6 +61,9 @@ class PassageText extends StatefulWidget {
 
   /// Whether to show where the columns and leaves of the print begin: `823 B`, `12rb`.
   final bool places;
+
+  /// Unreviewed translation-side boundaries from existing word links.
+  final List<LineProjection> suggestedLines;
 
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
@@ -166,9 +170,37 @@ class _PassageTextState extends State<PassageText> {
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
-    final passageNotes = widget.diplomatic && passage != null
-        ? pack.annotationsOf(passage)
-        : const <Annotation>[];
+    final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    final passageNotes = widget.diplomatic ? annotations : const <Annotation>[];
+    // For ordinary prose keep the citation gutter inline rather than forcing
+    // artificial source line breaks. Never suppress the stored full anchors.
+    final isAristotle = hasBekkerColumns(pack);
+    final lineAt = <int, List<String>>{};
+    final storedLines = <String>{};
+    bool shownLine(String n) {
+      final line = int.tryParse(RegExp(r'[ab](\d+)$').firstMatch(n)?[1] ?? '');
+      return line != null && (line == 1 || line % 5 == 0);
+    }
+
+    if (widget.places && isAristotle) {
+      for (final a in annotations) {
+        if (a.type != 'milestone' || a.data['unit'] != 'line') continue;
+        final n = a.data['n'];
+        if (n == null) continue;
+        storedLines.add(n);
+        if (!widget.diplomatic && shownLine(n)) {
+          final estimated =
+              const {'aligned', 'approximate'}.contains(a.data['placement']) ||
+              a.data['placement'] == null && pack.info.language != 'grc';
+          (lineAt[a.start] ??= []).add(estimated ? '≈$n' : n);
+        }
+      }
+      for (final suggestion in widget.suggestedLines) {
+        if (!storedLines.contains(suggestion.ref) && shownLine(suggestion.ref)) {
+          (lineAt[suggestion.targetToken] ??= []).add('≈${suggestion.ref}');
+        }
+      }
+    }
     final places = widget.places && passage != null
         ? _placesIn(pack, widget.from, widget.to)
         : null;
@@ -283,6 +315,9 @@ class _PassageTextState extends State<PassageText> {
         );
         length += shown.length;
       }
+      for (final label in lineAt[t] ?? const <String>[]) {
+        writePlain('$label ', null, true, null);
+      }
       if (passageNotes.isNotEmpty) {
         for (final a in passageNotes) {
           if (a.start != t || a.end != t) continue;
@@ -290,7 +325,16 @@ class _PassageTextState extends State<PassageText> {
             var n = a.data['n'] ?? '';
             if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
             if (n.isNotEmpty) {
-              writePlain(t > widget.from ? '\n$n ' : '$n ', null, true, null);
+              final approximate =
+                  const {'aligned', 'approximate'}.contains(a.data['placement']) ||
+                  isAristotle && a.data['placement'] == null && pack.info.language != 'grc';
+              final label = approximate ? '≈$n' : n;
+              writePlain(
+                t > widget.from && !approximate ? '\n$label ' : '$label ',
+                null,
+                true,
+                null,
+              );
             }
           } else if (a.type == 'gap') {
             writePlain('${formatLeidenGap(a.data)} ', null, true, null);

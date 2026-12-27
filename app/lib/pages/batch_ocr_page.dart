@@ -1,9 +1,13 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/scan_inputs.dart';
+import 'package:folio_tools/scan_document_io.dart'
+    if (dart.library.js_interop) '../data/scan_document_web.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +15,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/save_file.dart';
 import '../words/words.dart';
+import 'proofread_page.dart';
 import 'settings_page.dart';
 
 /// Also guard retries within a single OCR pass once Stop is pressed.
@@ -30,9 +35,15 @@ class _BatchClient extends http.BaseClient {
 /// Separate from the proofreading editor. No scan is sent during selection,
 /// and exporting a transcription never edits the open edition.
 class BatchOcrPage extends StatefulWidget {
-  const BatchOcrPage({super.key, this.language = '', this.httpClient});
+  const BatchOcrPage({
+    super.key,
+    this.language = '',
+    this.httpClient,
+    this.initialFiles = const [],
+  });
 
   final String language;
+  final List<XFile> initialFiles;
   final http.Client? httpClient;
 
   @override
@@ -46,17 +57,26 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   late final _language = TextEditingController(text: widget.language);
   final _id = 'ocr-${DateTime.now().millisecondsSinceEpoch}';
   String _licence = 'LicenseRef-Unknown';
-  List<XFile> _files = [];
+  ScanInputs _inputs = ScanInputs();
+  List<ScanInput> get _files => _inputs.pages;
+  bool _opening = false, _pageOrder = true;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialFiles.isNotEmpty) unawaited(_prepare(widget.initialFiles));
+  }
+
   List<HistoricalOcrScan>? _map;
   final _pages = <HistoricalOcrRecord>[];
   int _preview = 0;
   bool _fraktur = false, _running = false, _stop = false, _saving = false;
   String? _error, _progress;
-  bool get _locked => _running || _pages.isNotEmpty;
+  bool get _locked => _running || _opening || _saving || _pages.isNotEmpty;
 
   @override
   void dispose() {
     _stop = true;
+    if (!_running && !_saving) unawaited(_inputs.close());
     for (final controller in [_title, _source, _first, _language, _author, _leaf]) {
       controller.dispose();
     }
@@ -65,24 +85,74 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
 
   Future<void> _choose() async {
     try {
-      final picked = await openFiles(
-        acceptedTypeGroups: const [
-          XTypeGroup(
-            label: 'JPEG, PNG, WebP',
-            extensions: ['jpg', 'jpeg', 'png', 'webp'],
-            uniformTypeIdentifiers: ['public.jpeg', 'public.png', 'org.webmproject.webp'],
-          ),
-        ],
-      );
+      // Some platforms have no registered system type for DjVu.
+      final picked = await openFiles();
       if (!mounted || picked.isEmpty || _locked) return;
-      setState(() {
-        _files = picked.toList();
-        _map = null;
-        _error = null;
-      });
+      await _prepare(picked);
     } catch (e) {
       if (mounted) setState(() => _error = explain(e));
     }
+  }
+
+  Future<void> _prepare(List<XFile> picked) async {
+    final inputs = ScanInputs();
+    setState(() {
+      _opening = true;
+      _error = null;
+    });
+    try {
+      for (final file in picked) {
+        if (!mounted) return;
+        if (!isScanFile(file.name)) throw FormatException('Unsupported scan: ${file.name}');
+        if (await file.length() > maxScanBytes) throw FormatException(tr('File exceeds 512 MiB.'));
+        await inputs.add((name: file.name, readAsBytes: file.readAsBytes), openDocument);
+      }
+      if (!mounted) return;
+      final previous = _inputs;
+      setState(() {
+        _inputs = inputs;
+        _map = null;
+        if (_title.text.isEmpty) {
+          _title.text = picked.first.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
+        }
+      });
+      await previous.close();
+    } catch (e) {
+      if (mounted) setState(() => _error = explain(e));
+    } finally {
+      if (!identical(inputs, _inputs)) await inputs.close();
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
+  Future<void> _previewScan(ScanInput input) async {
+    final bytes = input.readAsBytes();
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(input.name),
+        content: SizedBox(
+          width: 720,
+          height: 640,
+          child: FutureBuilder<Uint8List>(
+            future: bytes,
+            builder: (context, snap) {
+              if (snap.hasError) return Text(explain(snap.error!));
+              if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+              return InteractiveViewer(
+                maxScale: 7,
+                child: Image.memory(
+                  snap.data!,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, error, _) => Text(explain(error)),
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      ),
+    );
   }
 
   Future<void> _chooseMap() async {
@@ -103,7 +173,9 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       }
       setState(() {
         _map = scans;
-        _files = [for (final s in scans) files[s.imageName]!];
+        _files
+          ..clear()
+          ..addAll([for (final s in scans) files[s.imageName]!]);
         _error = null;
       });
     } catch (e) {
@@ -145,7 +217,12 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     try {
       final scans =
           _map ??
-          historicalOcrScans(_files.map((f) => f.name).toList(), firstPage: first, firstLeaf: leaf);
+          historicalOcrScans(
+            _files.map((f) => f.name).toList(),
+            firstPage: first,
+            firstLeaf: leaf,
+            pageOrder: _pageOrder,
+          );
       final files = {for (final (i, scan) in scans.indexed) scan.id: _files[i]};
       final remaining = scans.skip(start).toList();
       final destination = Uri.parse(service.address).origin;
@@ -215,11 +292,89 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       if (mounted && !_stop) setState(() => _error = explain(e));
     } finally {
       owned?.close();
+      if (!mounted) await _inputs.close();
       if (mounted) {
         setState(() {
           _running = false;
           _progress = null;
           _stop = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _proofread() async {
+    if (_saving || _running || _files.isEmpty) return;
+    final shelf = ShelfScope.of(context);
+    final first = _map != null ? 1 : int.tryParse(_first.text.trim());
+    final leaf = _map != null || _leaf.text.trim().isEmpty
+        ? null
+        : int.tryParse(_leaf.text.trim()) ?? -1;
+    if (_title.text.trim().isEmpty || first == null || first < 1 || (leaf ?? 0) < 0) {
+      setState(() => _error = tr('Check the title and page numbers.'));
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _stop = false;
+      _error = null;
+    });
+    try {
+      final scans =
+          _map ??
+          historicalOcrScans(
+            _files.map((f) => f.name).toList(),
+            firstPage: first,
+            firstLeaf: leaf,
+            pageOrder: _pageOrder,
+          );
+      final id = 'scan-${DateTime.now().microsecondsSinceEpoch}';
+      final packs = await shelf.scans.create(
+        id: id,
+        title: _title.text.trim(),
+        language: _language.text.trim().isEmpty ? 'und' : _language.text.trim(),
+        author: _author.text.trim(),
+        source: _source.text.trim(),
+        licence: _licence,
+        scans: scans,
+        records: _pages,
+        render: (i) async {
+          final bytes = await _files[i].readAsBytes();
+          if (!mounted || _stop) throw UserError('OCR cancelled');
+          return bytes;
+        },
+        progress: (i) {
+          if (!mounted || _stop) throw UserError('OCR cancelled');
+          setState(() => _progress = tr('Saving scan {0} of {1}', [i + 1, scans.length]));
+        },
+      );
+      try {
+        for (final pack in packs) {
+          await shelf.add(pack);
+        }
+      } catch (_) {
+        for (final key in ['$id-reading', id]) {
+          if (shelf.has(key)) await shelf.remove(key);
+        }
+        await shelf.scans.delete(id);
+        rethrow;
+      }
+      final pack = await shelf.open(id);
+      if (mounted) {
+        unawaited(
+          Navigator.of(context).pushReplacement<void, void>(
+            MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack)),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted && !_stop) setState(() => _error = explain(e));
+    } finally {
+      if (!mounted) await _inputs.close();
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _progress = null;
         });
       }
     }
@@ -255,6 +410,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     } catch (e) {
       if (mounted) setState(() => _error = explain(e));
     } finally {
+      if (!mounted) await _inputs.close();
       if (mounted) setState(() => _saving = false);
     }
   }
@@ -284,7 +440,18 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               child: Text(tr('Settings')),
             ),
           ],
+          if (_opening || _saving) ...[
+            const LinearProgressIndicator(),
+            if (_progress case final progress?) ...[
+              Text(progress),
+              OutlinedButton(
+                onPressed: _stop ? null : () => setState(() => _stop = true),
+                child: Text(_stop ? tr('Stopping…') : tr('Stop')),
+              ),
+            ],
+          ],
           if (!_locked) ...[
+            const Text('PDF · DjVu · TIFF · PNG · JPEG · WebP'),
             OutlinedButton.icon(
               onPressed: _choose,
               icon: const Icon(Icons.photo_library_outlined),
@@ -316,6 +483,11 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
                                 ].join(' · '),
                           overflow: TextOverflow.ellipsis,
                         ),
+                      ),
+                      IconButton(
+                        tooltip: tr('Preview scan'),
+                        icon: const Icon(Icons.visibility_outlined),
+                        onPressed: () => _previewScan(_files[i]),
                       ),
                       if (_map == null) ...[
                         IconButton(
@@ -349,7 +521,12 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               field(_language, tr('Language code'), hint: 'ar, la, de, …'),
               gap,
               if (_map == null) ...[
-                field(_first, tr('First printed page')),
+                CheckboxListTile(
+                  value: _pageOrder,
+                  onChanged: (v) => setState(() => _pageOrder = v ?? true),
+                  title: Text(tr('Use page order without requiring printed numbers')),
+                ),
+                field(_first, _pageOrder ? tr('First page number') : tr('First printed page')),
                 gap,
                 field(_leaf, tr('First scan leaf (optional)')),
               ],
@@ -383,6 +560,26 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
           ],
           gap,
           if (_error case final error?) Message(error, icon: Icons.error_outline),
+          if (!_running &&
+              !_saving &&
+              !_opening &&
+              _files.isNotEmpty &&
+              (_pages.isEmpty || _pages.length == _files.length)) ...[
+            FilledButton.tonalIcon(
+              onPressed: _proofread,
+              icon: const Icon(Icons.edit_note),
+              label: Text(
+                _pages.isEmpty
+                    ? tr('Import and transcribe locally')
+                    : tr('Save scans and proofread'),
+              ),
+            ),
+            Text(
+              tr(
+                'Page images stay on this device unless you send them for OCR. Exported texts exclude the images.',
+              ),
+            ),
+          ],
           if (_running) ...[
             Text(tr('Stop prevents further passes. A request already sent may finish.')),
             LinearProgressIndicator(value: _pages.length / _files.length),
@@ -393,7 +590,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             ),
           ] else if (_files.length > _pages.length)
             FilledButton(
-              onPressed: ready && !_saving ? _start : null,
+              onPressed: ready && !_saving && !_opening ? _start : null,
               child: Text(_pages.isEmpty ? tr('Run OCR') : tr('Continue with remaining scans')),
             ),
           if (_pages.isNotEmpty) ...[

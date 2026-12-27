@@ -1,4 +1,7 @@
+import base64
+import io
 import json
+import shutil
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -26,6 +29,97 @@ SAMPLE = {
 
 
 class HistoricalOcrTests(unittest.TestCase):
+    def test_expanded_document_manifest_selection_and_offline_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = root / "volume.PDF"
+            doc.write_bytes(b"fake pdf")
+            ordinary = root / "ordinary.JPG"
+            ordinary.write_bytes(b"ordinary")
+            out = root / "out"
+            page_map = root / "index.json"
+            page_map.write_text(json.dumps([{
+                "id": "p121", "image": "volume-0002.png", "leaf": "n130", "printed_page": 121,
+            }]))
+            args = [str(doc), "--manifest", str(page_map), "--out", str(out), "--id", "sample"]
+            with patch.object(ho, "_document_count", return_value=3):
+                self.assertEqual(["ordinary"], [s.id for s in ho.collect_sources([root], None)])
+                scans = ho.collect_sources([root], None, documents=True)
+                self.assertEqual([None, 1, 2, 3], [s.document_page for s in scans])
+                self.assertEqual([2], [s.document_page for s in ho.collect_sources([doc], page_map)])
+                with patch.object(ho, "_render_page", return_value=b"page two") as render, \
+                        patch.object(ho, "resolve_api_key", return_value="unused"), \
+                        patch.object(ho, "_call_json") as model:
+                    model.return_value = (dict(SAMPLE, review={"confidence": "high", "changes": [],
+                                                               "notes": []}), {}, "")
+                    self.assertEqual(0, ho.main(args))
+                    render.assert_called_once_with(doc, 2)
+                    self.assertEqual(2, model.call_count)
+                    self.assertNotIn("This book is set in Fraktur", model.call_args_list[0].kwargs["prompt"])
+                    for call in model.call_args_list:
+                        self.assertEqual("data:image/png;base64,cGFnZSB0d28=", call.kwargs["image_url"])
+                manifest = out / "sample.manifest.json"
+                metadata = json.loads(manifest.read_text())
+                self.assertIsNone(metadata["author"])
+                self.assertEqual("und", metadata["language"])
+                self.assertEqual("LicenseRef-Unknown", metadata["licence"])
+                entry = metadata["pages"][0]
+                self.assertEqual(2, entry["document_page"])
+                self.assertEqual(doc.name, entry["document"])
+                self.assertEqual(b"page two", (out / "scans/volume-0002.png").read_bytes())
+                with patch.object(ho, "_render_page", side_effect=AssertionError), \
+                        patch.object(ho, "_call_json", side_effect=AssertionError):
+                    self.assertEqual(0, ho.main(args + ["--offline"]))
+                    self.assertEqual(0, ho.main(["--manifest", str(manifest), "--out", str(out),
+                                                 "--id", "sample", "--offline"]))
+                    doc.write_bytes(b"other document")
+                    self.assertNotEqual(0, ho.main(args + ["--offline"]))
+
+    def test_explicit_drey_metadata_and_fraktur(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "folio.jpg"
+            path.write_bytes(b"sample")
+            with patch.object(ho, "resolve_api_key", return_value="unused"), \
+                    patch.object(ho, "_call_json") as model:
+                model.return_value = (dict(SAMPLE, review={"confidence": "high", "changes": [],
+                                                           "notes": []}), {}, "")
+                self.assertEqual(0, ho.main([str(path), "--out", tmp, "--drey"]))
+                self.assertIn("This book is set in Fraktur", model.call_args_list[0].kwargs["prompt"])
+                data = json.loads((Path(tmp) / "drey.manifest.json").read_text())
+                self.assertEqual("Johann Sebastian Drey", data["author"])
+                self.assertEqual("de", data["language"])
+
+    def test_actual_multipage_rasterizers(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("requires Pillow")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            black = Image.new("RGB", (16, 8), "black")
+            white = Image.new("RGB", (16, 8), "white")
+            inputs = [root / "pages.tiff"]
+            if shutil.which("pdfinfo") and shutil.which("pdftoppm"):
+                inputs.append(root / "pages.PDF")
+            for path in inputs:
+                black.save(path, save_all=True, append_images=[white])
+            if shutil.which("ddjvu") and shutil.which("djvused"):
+                djvu = root / "pages.djvu"
+                # Two synthetic pages from cjb2 and djvm, with opposite stripes.
+                djvu.write_bytes(base64.b64decode(
+                    "QVQmVEZPUk0AAACMREpWTURJUk0AAAAggQACAAAAOAAAAGj//+i/ih/qJI9IXyvUud0VLyAEfj9G"
+                    "T1JNAAAAKERKVlVJTkZPAAAACgAQAAgYACwBFgFTamJ6AAAACoejUE3AuyC3GIdGT1JNAAAAKERK"
+                    "VlVJTkZPAAAACgAQAAgYACwBFgFTamJ6AAAACoejUE3AuxiKbiE="))
+                inputs.append(djvu)
+            for path in inputs:
+                with self.subTest(path=path):
+                    self.assertEqual(2, ho._document_count(path))
+                    for page, expected in [(1, 0), (2, 255)]:
+                        raster = ho._render_page(path, page)
+                        with Image.open(io.BytesIO(raster), formats=["PNG"]) as img:
+                            self.assertLessEqual(max(img.size), 2560)
+                            self.assertEqual(expected, img.getpixel((0, 0))[0])
+
     def test_continuous_reading(self):
         def page(n, lines, kind="paragraph"):
             return {"page": {"printed_page": str(n), "blocks": [{"type": kind, "lines": lines}]}}
