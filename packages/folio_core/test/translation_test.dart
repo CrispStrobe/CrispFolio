@@ -417,6 +417,9 @@ void main() {
       final links = aligner.links.take(5).toList();
       // What was learnt counts only where the model thinks it possible.
       expect((links[1], links[2]), ('1', '3?'));
+      expect(aligner.scores[1], '1.000000');
+      expect(aligner.scores[2], '0.000010');
+      expect(aligner.scores[3], '0.010000');
       // It is sure if both agree, even if the model is not.
       expect((links[3], links[4]), ('1?', '2'));
 

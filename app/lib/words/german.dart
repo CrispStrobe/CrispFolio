@@ -1,5 +1,18 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Model evidence only. These scores do not measure correctness.':
+      'Modellwerte. Sie geben keine Wahrscheinlichkeit für die Richtigkeit an.',
+  'Doubtful alignment': 'Unsichere Zuordnung',
+  'Weakest alignment score {0}': 'Schwächster Zuordnungswert {0}',
+  'Decoder score (geometric mean) {0}': 'Decoderwert (geometrisches Mittel) {0}',
+  'Show word scores inline': 'Wortwerte im Text anzeigen',
+  'Color words by model confidence': 'Wörter nach Modellsicherheit einfärben',
+  'Share of Arabic words with at least one diacritic. This does not measure accuracy.': 'Anteil arabischer Wörter mit mindestens einem diakritischen Zeichen. Die Richtigkeit wird nicht bewertet.',
+  'Apply range': 'Bereich anwenden',
+  'Maximum': 'Maximum',
+  'Minimum': 'Minimum',
+  'Not measured': 'Nicht gemessen',
+  'Marked Arabic words': 'Arabische Wörter mit Diakritika',
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",
@@ -312,6 +325,12 @@ const german = {
       'Den Text „{0}“ bietet niemand zum Herunterladen an.',
   'Position only': 'Nur Position',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Ein Wort verfeinert die Vorschläge. Eine Textstelle öffnet den Text. Die Zahlen geben die Tokenpositionen an.',
+  'Remove from recent comparisons': 'Aus letzten Vergleichen entfernen',
+  'Unverified suggestions from nearby passage lengths.': 'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
+  'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
+  'Saved passage links': 'Gespeicherte Parallelstellen',
+  'Remove saved passage link': 'Gespeicherte Verknüpfung entfernen',
+  'Save passage link': 'Parallelstelle speichern',
   'Comparing passages…': 'Textstellen werden verglichen…',
   'Compare with an installed text': 'Mit installiertem Text vergleichen',
   'Choose another edition or translation': 'Andere Ausgabe oder Übersetzung wählen',
