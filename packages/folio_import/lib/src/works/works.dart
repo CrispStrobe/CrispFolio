@@ -73,6 +73,7 @@ import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
+import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 
 /// The index of a collection, a work on each line, loaded on demand.
@@ -294,6 +295,9 @@ Future<String> rowsOf(String collection) async {
     case 'bonaventure':
       await bonaventure.loadLibrary();
       return bonaventure.rows;
+    case 'wroot-bonaventure':
+      await wroot_bonaventure.loadLibrary();
+      return wroot_bonaventure.rows;
     case 'public-domain':
       await public_domain.loadLibrary();
       return public_domain.rows;

@@ -748,6 +748,23 @@ def bonaventure():
               'CC-BY-NC-SA-4.0', 'Scholastic Commentaries and Texts Archive (SCTA), CC BY-NC-SA 4.0')
 
 
+def wroot_bonaventure():
+    path = HERE + '/tool/wroot_bonaventure_published.json'
+    if not os.path.exists(path):
+        raise ValueError('Wroot reader requires a verified immutable publication receipt')
+    receipt = json.loads(read(path))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}', revision) or len(receipt['files']) != 114:
+        raise ValueError('Unverified Wroot publication')
+    for w in receipt['files']:
+        if not (w['licence'] == 'CC-BY-NC-4.0' and w['path'].endswith('-tei.xml')
+                and re.fullmatch(r'[0-9a-f]{64}', w['sha256']) and w['bytes'] > 0):
+            raise ValueError('Unverified Wroot edition ' + w['id'])
+        yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
+                  '|'.join((w['path'], revision, w['sha256'])), w['licence'], w['credit'],
+                  description=w['notes'], source_url=w['url'])
+
+
 def public_domain():
     data = json.loads(read(HERE + '/tool/hf_clearance.json'))
     for item in data['items']:
@@ -1385,6 +1402,7 @@ COLLECTIONS = {
     'coptic': coptic,
     'sefaria': sefaria,
     'bonaventure': bonaventure,
+    'wroot-bonaventure': wroot_bonaventure,
     'public-domain': public_domain,
     'scta': scta,
 }

@@ -1,0 +1,39 @@
+name: Publish reviewed Wroot Bonaventure
+on:
+  push:
+    branches: [med-wroot-20261227]
+    paths:
+      - '.github/workflows/wroot-bonaventure-publish.yml'
+      - 'tool/wroot_bonaventure_acquisition.json'
+      - 'tool/mirror_wroot_bonaventure.py'
+      - 'tool/mirror_reichenau_remaining.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/med-wroot-20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0' 'PyYAML==6.0.2'
+      - run: python -m unittest discover -s tool -p 'test_wroot_bonaventure.py'
+      - name: Acquire and verify Wroot working-draft texts
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_wroot_bonaventure.py --publish
+      - name: Acquire only absent Reichenau pairs
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_reichenau_remaining.py
