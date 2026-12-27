@@ -649,8 +649,7 @@ const german = {
   'Link words automatically': 'Wörter automatisch verknüpfen',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',
-  '{0} compares words in context. Allow at least {1} min. You can keep reading.':
-      '{0} vergleicht Wörter im Kontext. Rechnen Sie mit mindestens {1} Min. Sie können weiterlesen.',
+  '{0} compares words in context. Allow at least {1} min. You can keep reading.': '{0} vergleicht Wörter im Kontext. Rechnen Sie mit mindestens {1} Min. Sie können weiterlesen.',
   'The model is downloaded first, once for all texts: {0} MB, {1}.':
       'Das Modell wird zuerst heruntergeladen, einmal für alle Texte: {0} MB, {1}.',
   'Perhaps wrong: {0}': 'Vielleicht falsch: {0}',
