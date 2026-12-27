@@ -598,6 +598,9 @@ const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
 
+/// Where the German translations are, as tool/german_fathers_tei.py makes them.
+const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
+
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
@@ -1490,6 +1493,32 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceFrenchCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'german-fathers',
+    title: 'Church Fathers in German',
+    about:
+        'Translations of the earliest Fathers from the Bibliothek der Kirchenväter: Clement of Rome, Ignatius, Hermas, Justin and other apologists',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Gregor Emmenegger and the Bibliothek der Kirchenväter, University of Fribourg; Sachariy Mark, etgladium.de',
+    source: 'https://www.etgladium.de',
+    notes: const [
+      'The proofread text of the Bibliothek der Kirchenväter, from the PDF files of etgladium.de, whose editor revised it lightly.',
+      'Introductions and notes are left out.',
+      'The last chapter of the First Epistle of Clement, 65, is missing in the file.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_germanFathersCommit/${work.place}',
         ),
       ),
       info,
