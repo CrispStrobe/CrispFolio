@@ -171,10 +171,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from 2027, Procopius. Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
-- **German.** Convert eligible Fribourg *Bibliothek der Kirchenväter*
-  translations to TEI. Check [terms](SOURCES.md#worth-adding) and translator
-  dates individually, keep Clavis numbers and leave ten seconds between page
-  requests. Pair church histories and councils with their Greek texts (ECC-02).
+- **German.** Run OCR on [whole volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding).
+  Label machine readings, review common errors such as `mebr` for `mehr`,
+  separate notes and running heads, and export chapters to TEI. Check
+  translator dates and pair church histories and councils with their Greek texts (ECC-02).
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
 - **Lines beside groups of lines.** Teach `alongside` to match single lines to
