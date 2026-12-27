@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 SRC = Path("packages/folio_import/lib/src")
-HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "alcorpus"}
+HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "alcorpus"}
 
 
 def entries():
@@ -68,8 +68,9 @@ def audit(cache):
         else:
             url = f"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/{rev}/catalog/variants.jsonl"
             data = subprocess.check_output(["curl", "-fsSL", "--retry", "2", "--max-time", "90", url])
-        variants = [json.loads(line)["variant"] for line in data.splitlines()]
-        index = {v["path"]: v for v in variants}
+        variants = [json.loads(line) for line in data.splitlines()]
+        index = {v["path"]: v for row in variants
+                 for v in [row if "path" in row else row["variant"]]}
         if local and not local.exists():
             cache.mkdir(parents=True, exist_ok=True)
             local.write_bytes(data)
