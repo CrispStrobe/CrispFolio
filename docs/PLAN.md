@@ -102,8 +102,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   more volumes are read (`word_pairs.dart`), and try whether lemmas instead of the first six letters link more than a third
   of them. Compare with the figures there.
   With lemmas, a tap on a Greek word could also show how Migne's translators mostly render it (`λόγος`: verbum, sermo, ratio).
-- **GRC-OCR-6**. With the next batch, replace the packs of volumes 10, 19, 131 and 143: they lack the first lines of books that begin below a
-  page of contents, which are read now. The Latin packs lack them, too, and would have to be made again.
+- **GRC-OCR-6**. Make the Latin packs of the Patrologia Graeca again: like the Greek ones before, they mix the first lines of books that begin
+  below a page of contents. Best with the next change to them, for they are several hundred MB.
 
 ### Next verification
 
