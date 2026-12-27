@@ -7,5 +7,6 @@
 2. `lex.py FOLDER` (with proofread TEI) and `fix.py` collect misread words (`mebr` for `mehr`), but only if a German dictionary does not know them.
 3. `hocr.py` and `scan.py` leave out running heads and notes, by the size of the letters and the gaps between the lines, and make paragraphs and headings.
 4. `chap.py` finds the numbered chapters: of all rising rows of numbers the best one, so that a misread number is taken where it fits.
+   In a commentary on the psalms, the running heads (`Erklärung des 24. Psalmes`) limit the numbers.
 5. `tei.py OUT [part of an id]` writes the works that [`german_scans_works.json`](../german_scans_works.json) lists, and says which chapters and sections are missing.
 6. `against.py OURS THEIRS LEVEL` compares numbers and lengths with another edition.

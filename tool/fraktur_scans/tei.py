@@ -8,21 +8,33 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     books     n, pages (images, not printed numbers), chapters (how many), from (the first), preface, cap (`Cap. IV.` as a line of its own)
     mark      what follows the number of a section: `.` or `)`
     run       the sections are counted through the whole work
-    starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two
+    starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page
+    summaries a summary stands between the heading and the text and is left out
+    psalms    a commentary on the psalms: chapters are psalms and sections verses
+    spelled   the chapters are counted in words, before this noun: `Vierte Frage`
 """
 
+import difflib
 import json
 import os
 import re
+import statistics as st
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from html import escape as _escape
 from chap import TOKEN, chapters, pick, readings
-from scan import stream
+from hocr import page, place  # noqa: E402
+from scan import norm, split, stream, trim
 
 LIST = os.path.join(HERE, '..', 'german_scans_works.json')
+
+
+def heading(t):
+    """Without the words `Frage` and `Antwort`, which stand in every heading of a catechism."""
+    t = re.sub(r'^\W*F\w{0,2}rage\. ', '', re.sub(r'\s*\bA\w{0,2}ntwort\.$', '', clean(t)))
+    return t if re.search('[a-zäöü]{2}', t) else ''
 
 
 def escape(t):
@@ -109,12 +121,106 @@ def sections(paras, mark, last=None):
     return [(n, [(i, re.sub(r' ?⟦\d+⟧', '', t)) for i, t in T]) for n, T in res]
 
 
+UNITS = 'ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
+TENS = dict(zip(range(20, 100, 10), 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split()))
+
+
+def ordinal(n):
+    """7 -> siebente, 21 -> einundzwanzigste"""
+    if n < 20:
+        return {1: 'erste', 3: 'dritte', 7: 'siebente', 8: 'achte'}.get(n, UNITS[n - 1] + 'te')
+    return (UNITS[n % 10 - 1] + 'und' if n % 10 else '') + TENS[n - n % 10] + 'ste'
+
+
+def spelled(t, last, noun):
+    """`Vierte Srage. Von der Furcht` -> `4. Von der Furcht`; the number and the noun may be misread."""
+    m = re.search(rf'(?:^|(?<= ))([A-ZÄÖÜ]\w+(?: \w{{2,9}})?) \W?(?:\w?{noun[1:]})\W* ?', t)
+    if not m:
+        return t
+    said = m[1].lower().replace(' ', '')
+    r, n = max((difflib.SequenceMatcher(None, said, ordinal(n)).ratio(), n) for n in range(1, last + 1))
+    return f'{n}. {t[m.end() :]}' if r > 0.75 else t
+
+
+def between(heads, last):
+    """From the running heads, {page: number of the psalm}, the least and the greatest number that a page may have. The longest rising row of them is taken as right."""
+    pages = sorted(heads)
+    best = {}
+    for i, p in enumerate(pages):
+        n, q = max(((best[q][0], q) for q in pages[:i] if 0 <= heads[p] - heads[q] <= 2 * (p - q)), default=(0, None))
+        best[p] = (n + 1, q)
+    p = max(pages, key=lambda p: best[p][0], default=None)
+    row = {}
+    while p:
+        row[p], p = heads[p], best[p][1]
+    return lambda page: (max([n for p, n in row.items() if p < page], default=1), min([n for p, n in row.items() if p > page], default=last))
+
+
+def psalms(P):
+    """A commentary on the psalms: `XV.` or its misreading above `V. 1.` is the number of a psalm, `V. 2.` that of a verse, whose words stand in large type."""
+    one = r'[vVYBbD]?\.? ?[1Il]\. ?(?=\w)'
+    parts = []
+    for p, k, t in P:
+        # a number that was joined with the words before it
+        m = re.search(r'(?<=[.“!?)]) (?=[IVXLC]{2,9}\.\W*(?:[vVYBbD]\. ?1\.|$))', t)
+        parts += [(p, 'p', t[: m.start()]), (p, 'head', t[m.end() :])] if m else [(p, k, t)]
+    out = []
+    # verses since the last number of a psalm: the greatest, and how often the first came
+    top = ones = 0
+    for p, k, t in parts:
+        t = re.sub(r'\b[IJ]n ?h ?alt\b', 'Inhalt', t)
+        verse = re.match(r'\W{0,3}(?:[VvBbDY]|BV)\W{0,3}([\dIl]{1,3})\s?[.,] ?(?=\W?\w)', t)
+        roman = (
+            re.match(r'\W?(?:\d\d? )?(?!V\W{1,3}[1Il]\b)([IVXLC(]{1,9}\d?)[.,]*[ ö‚·]*(?:%s|(?:\(.*)?$)' % one, t)
+            if k == 'head' or len(t) < 12
+            else None
+        )
+        # the words above a psalm, `V. 1. Zum Ende, ein Psalm Davids. Inhalt.`, are not in quotation marks
+        above = (
+            re.match(
+                r'\W?((?:(?!V\W{1,3}[1Il]\b)[IVXLCW(]{1,9}\b)?)[., ]*(?:%s)?(?!.{0,25}„)(?=.*(?:Psalm|Zum Ende|Allelu|[IJ]n ?h\b|[IJ]n ?hal|Lied|Lobges))'
+                % one,
+                t,
+            )
+            if k == 'head'
+            else None
+        )
+        if above and len(t) > 12 and not (roman and not verse and not t[roman.end() :].strip()):
+            if not out or out[-1][1] != 'head':
+                out.append((p, 'head', f'{above[1]}. Psalm'))
+            out.append((p, 'p', '1. ' + t[above.end() :]))
+            top = ones = 1
+        elif roman and not verse:
+            out.append((p, 'head', f'{roman[1]}. Psalm'))
+            top = ones = 0
+            if t[roman.end() :].strip():
+                out.append((p, 'p', '1. ' + t[roman.end() :]))
+                ones = 1
+        elif verse:
+            n = int(verse[1].translate(str.maketrans('Il', '11')))
+            # the number of the psalm is missing
+            if n == 1 and (top > 1 or ones > 1) or n < 4 and top > n + 3:
+                out.append((p, 'head', '. Psalm'))
+                top = ones = 0
+            top, ones = max(top, n), ones + (n == 1)
+            out.append((p, 'p', f'{n}. {t[verse.end() :]}'))
+        elif out and out[-1][1] == 'p' and (re.match('[a-zäöüß]', t) or re.search(r'[A-Za-zäöüß,-]$', out[-1][2])):
+            q = out[-1][2]
+            out[-1] = (out[-1][0], 'p', q[:-1] + t if re.search(r'\w-$', q) and re.match('[a-zäöüß]', t) else q + ' ' + t)
+        else:
+            out.append((p, 'p', t))
+    return out
+
+
 def book(v, b, mark, run):
     """{chapter: (page, heading, [(section, [texts])])} of a book given as {pages, chapters, start}"""
     a, z = b['pages']
-    P, _ = stream(v, a, z, mark == ')')
+    P, H = stream(v, a, z, mark == ')')
+    limits = None
     first = b.get('from', 1)
     out = []
+    if b.get('spelled'):
+        P = [(p, k, re.sub(r'\s*Antwort\.$', '', spelled(t, b['chapters'], b['spelled'])) if k == 'head' else t) for p, k, t in P if t != 'Antwort.']
     # `Cap. IV.` as a line of its own
     if b.get('cap'):
         Q = []
@@ -131,8 +237,16 @@ def book(v, b, mark, run):
             )
             for p, k, t in P
         ]
+    if b.get('psalms'):
+        P = psalms(P)
+        limits = between({a + i: int(m[1]) for i, h in enumerate(H) if h and (m := re.search(r'des (\d+)\W* ?P', norm(h)))}, b['chapters'])
+        # a number that cannot be right may be any
+        P = [
+            (p, k, '. Psalm') if k == 'head' and not any(limits(p)[0] <= n <= limits(p)[1] for n in readings(t.split('.')[0])) else (p, k, t)
+            for p, k, t in P
+        ]
     if b.get('chapters'):
-        C = chapters(P, b['chapters'], first, mark)
+        C = chapters(P, b['chapters'], first, mark, limits)
     else:
         C = [[None, a, '', [(k, t) for _, k, t in P if k == 'p']]]
     if b.get('preface'):
@@ -168,17 +282,49 @@ def book(v, b, mark, run):
     return out
 
 
+def after_summary(v, a, top=0):
+    """Where a letter begins whose title stands above a summary: (page, top). The summary ends at the first wide gap, or with its page."""
+    for n in (a, a + 1):
+        size, L = page(place(v, n))
+        L = trim(L, size)
+        L = split(L, size)[1] if n > a else [l for l in L if l['top'] >= top]
+        # the title and `Inhalt` are in large type
+        i = (
+            max(
+                [j for j, l in enumerate(L[:9]) if l['w'] > (32 if len(l['t']) > 40 else 30.8) or re.match(r'\W*[IJ].{0,3}h ?alt', l['t'])],
+                default=-1,
+            )
+            + 1
+            if n == a
+            else 0
+        )
+        for k in range(i + 1, len(L)):
+            x, y = L[k - 1 : k + 1]
+            # on the second page only if what stands above is in the smaller type of the summary
+            if y['top'] - x['top'] > 112 and (
+                y['top'] < 0.88 * size[1] if n == a else st.mean(l['w'] for l in L[:k]) < 0.96 * st.mean(l['w'] for l in L[k:])
+            ):
+                return n, y['top']
+    return n, L[0]['top']
+
+
 def speeches(v, w):
     """Speeches that begin on a page of their own below a printed title; their numbers are given in `starts`: [[number, page, title]]."""
     out = []
     B = w['starts']
-    for (n, a, title), nx in zip(B, B[1:] + [[0, w['end'] + 1, '']]):
-        P, _ = stream(v, a, nx[1] - 1)
+    for (n, a, title, *top), nx in zip(B, B[1:] + [[0, w['end'] + 1, '']]):
+        part = {}
+        if w.get('summaries'):
+            a, start = after_summary(v, a, *top)
+            part[a] = (start, 9**9)
+        if nx[3:]:  # the next one begins on the same page
+            part[nx[1]] = (part.get(nx[1], (0,))[0], nx[3])
+        P, _ = stream(v, a, nx[1] if nx[3:] else nx[1] - 1, begin=part)
         T = []
         begun = False
         for pg, k, t in P:
             # the title: large type of the first page
-            if not begun and (k != 'p' or pg == a and len(t) < 130 and not re.match(r'\W?[1I]{1,2}\. |Geliebteste', t)) and pg == a:
+            if not begun and not part and (k != 'p' or pg == a and len(t) < 130 and not re.match(r'\W?[1I]{1,2}\. |Geliebteste', t)) and pg == a:
                 continue
             begun = True
             if k != 'title':
@@ -250,7 +396,7 @@ def tei(w, books):
             s += f'<div type="textpart" subtype="book" n="{n}">\n'
         for c, pg, h, S in B:
             if c is not None:
-                s += f'<div type="textpart" subtype="chapter" n="{c}">\n' + (f'<head>{escape(clean(h))}</head>\n' if clean(h) else '')
+                s += f'<div type="textpart" subtype="chapter" n="{c}">\n' + (f'<head>{escape(heading(h))}</head>\n' if heading(h) else '')
             for k, T in S:
                 p = ''.join(f'<p>{escape(clean(t))}</p>\n' for t in joined(T))
                 if p:

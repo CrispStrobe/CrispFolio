@@ -37,13 +37,15 @@ for w in bad:
     if L:
         fix[w] = max(L, key=lambda v: c[v])
 NOT = set(
-    '''Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott'''.split()
+    '''vernähmen Mahn Veste haltest ächt Auktorität bekömmt daten beigibt Bischofe Neisse Niedner Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott'''.split()
 )
 fix = {w: v for w, v in fix.items() if w not in NOT and (len(w) > 3 or c[v] > 400)}
 for _ in range(3):
     fix = {w: fix.get(v, v) for w, v in fix.items()}
 fix = {w: v for w, v in fix.items() if w != v and (v not in bad or c[v] >= 60)}
 known = sorted(w for w in c if len(w) > 1 and (c[w] >= 25 and w not in bad or good[w] > 1))
+seen = sorted(w for w in c if len(w) > 3 and c[w] > 1 and w not in bad)
+json.dump(seen, open(WORK + '/seen.json', 'w'), ensure_ascii=False)
 json.dump(fix, open(WORK + '/fix.json', 'w'), ensure_ascii=False)
 json.dump({w: c[w] for w in known}, open(WORK + '/known.json', 'w'), ensure_ascii=False)
 json.dump(sorted(bad), open(WORK + '/bad.json', 'w'), ensure_ascii=False)

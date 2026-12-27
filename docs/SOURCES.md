@@ -92,7 +92,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
-| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `f6e24aef` | 26 | Public domain | [below](#church-fathers-in-german-from-scans) |
+| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `ff60653a` | 38 | Public domain | [below](#church-fathers-in-german-from-scans) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -296,13 +296,17 @@ Justin's *Dialogue with Trypho* and Eusebius are there too, but their translator
 
 ### Church Fathers in German, from scans
 
-675,000 words from seven volumes, printed 1871–1877: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
-ten works of Ambrose (Franz Xaver Schulte) and Leo's 96 sermons (M. M. Wilden). The text of the Internet Archive was not good enough, so the page images were read again:
+1,021,000 words from nine volumes, printed 1871–1881: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
+ten works of Ambrose (Franz Xaver Schulte), Leo's 96 sermons (M. M. Wilden), Basil's rules, 97 of his letters and three short ascetic pieces
+(Valentin Gröne), and of Athanasius the *Life of Antony*, two defences, two letters and the exposition of the Psalms (Joseph Fisch). The text of the Internet Archive was not good enough, so the page images were read again:
 see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and numbers](../tool/german_scans_works.json).
 
 - **Not proofread.** 98.8 % of the words of *De fuga saeculi* were right against a proofread text. Some notes, or parts of them, still stand in the text.
-- **Numbers** were checked against the English and Latin editions: all chapters are there. Sections without a number of their own: ten in Irenaeus, five in Ambrose's
-  *De officiis*, thirteen in his two funeral speeches, four in Leo. They stand with the section before.
+- **Numbers** were checked against the English and Latin editions: all chapters are there. Sections without a number of their own: six in Irenaeus, four in Ambrose's
+  *De officiis*, ten in his two funeral speeches, four in Leo. They stand with the section before.
+- **Basil.** The volume holds a choice of the letters; they have the numbers of the Benedictine edition, as in the English and Greek. Four of the longer rules have
+  lost their headings.
+- **Athanasius.** The exposition of the Psalms goes by psalm and verse, after the Greek count. The number of a psalm was checked against the running heads.
 - **Leo.** The volume prints the first two sermons as one; here they are two, as in Migne. The headings of the sermons are shortened.
 - **Left out**: introductions, notes, and for now Ambrose's *De excessu fratris*, which has no numbers in this print.
 

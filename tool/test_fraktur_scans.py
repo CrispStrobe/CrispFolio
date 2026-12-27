@@ -38,7 +38,14 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual(max(chap.readings('I2').items(), key=lambda r: r[1])[0], 12)
 
     def test_a_misread_chapter_is_found_between_its_neighbours(self):
-        rows = [(1, 'head', '1. Vom Anfang.'), (1, 'p', 'Eins.'), (2, 'head', 'Z. Vom Fortgang.'), (2, 'p', 'Zwei.'), (3, 'head', '3. Vom Ende.'), (3, 'p', 'Drei.')]
+        rows = [
+            (1, 'head', '1. Vom Anfang.'),
+            (1, 'p', 'Eins.'),
+            (2, 'head', 'Z. Vom Fortgang.'),
+            (2, 'p', 'Zwei.'),
+            (3, 'head', '3. Vom Ende.'),
+            (3, 'p', 'Drei.'),
+        ]
         self.assertEqual([(c[0], c[2]) for c in chap.chapters(rows, 3)], [(1, 'Vom Anfang.'), (2, 'Vom Fortgang.'), (3, 'Vom Ende.')])
 
     def test_sections_also_within_a_paragraph(self):
@@ -46,7 +53,9 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual([(n, len(T)) for n, T in S], [(1, 1), (2, 1), (3, 2), (4, 1)])
 
     def test_cut_paragraphs_are_joined(self):
-        self.assertEqual(tei.joined(['Er sah den Men-', 'schen und ging.', '421', 'Darauf kam er.']), ['Er sah den Menschen und ging.', 'Darauf kam er.'])
+        self.assertEqual(
+            tei.joined(['Er sah den Men-', 'schen und ging.', '421', 'Darauf kam er.']), ['Er sah den Menschen und ging.', 'Darauf kam er.']
+        )
 
     def test_what_is_left_of_marks(self):
         self.assertEqual(tei.clean('· Einige) von ihnen (nicht alle) kamen. ö'), 'Einige von ihnen (nicht alle) kamen.')
@@ -57,6 +66,36 @@ class FrakturScans(unittest.TestCase):
     def test_a_book_in_two_volumes_is_one(self):
         out = tei.tei({}, [(3, [(1, 5, 'Eins', [(1, ['Erster Text.'])])]), (3, [(2, 7, 'Zwei', [(1, ['Zweiter Text.'])])])])
         self.assertEqual((out.count('subtype="book"'), out.count('subtype="chapter"')), (1, 2))
+
+    def test_numbers_in_words(self):
+        self.assertEqual([tei.ordinal(n) for n in (1, 7, 12, 21, 30)], ['erste', 'siebente', 'zwölfte', 'einundzwanzigste', 'dreißigste'])
+        self.assertEqual(tei.spelled('Vierte Srage. Von der Furcht', 55, 'Frage'), '4. Von der Furcht')
+
+    def test_a_summary_below_a_number_is_no_note(self):
+        L = [line(100 + 70 * i, 'im Fortschritte der Gottesfurcht besteht') for i in range(12)]
+        L += [line(1100, 'LXVII.', 43, 900, 1100), line(1230, 'V. 1. Zum Ende, ein Psalm Davids.', 45), line(1380, 'Inhalt.', 44, 900, 1100)]
+        L += [line(1480 + 63 * i, 'In diesem Psalm deutet er die Ankunft', 26) for i in range(12)]
+        self.assertEqual(scan.split(L, SIZE)[2], [])
+
+    def test_psalms_and_verses(self):
+        P = tei.psalms(
+            [
+                (1, 'head', 'V. 5. „Preiset ihn.“ Das'),
+                (1, 'p', 'sagt er allen. XLVIII.'),
+                (2, 'head', 'V. 1. Zum Ende, ein Psalm. In halt.'),
+                (2, 'p', 'Er lobt Gott.'),
+                (2, 'head', 'V. 1. „Lobet.“'),
+                (3, 'head', 'V. 1. „Hilf.“ Denn'),
+            ]
+        )
+        self.assertEqual([t for _, k, t in P if k == 'head'], ['XLVIII. Psalm', '. Psalm'])
+        self.assertEqual(
+            [t for _, k, t in P if k == 'p'][:3], ['5. „Preiset ihn.“ Das sagt er allen.', '1. Zum Ende, ein Psalm. Inhalt.', 'Er lobt Gott.']
+        )
+
+    def test_running_heads_limit_the_numbers(self):
+        limits = tei.between({10: 5, 12: 6, 14: 99, 16: 8}, 20)
+        self.assertEqual([limits(11), limits(14), limits(18)], [(5, 6), (6, 8), (8, 20)])
 
     def test_the_works_name_their_volumes(self):
         d = tei.listed()
