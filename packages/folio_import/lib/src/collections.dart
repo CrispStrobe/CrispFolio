@@ -139,7 +139,12 @@ class Collection {
           () => _info(
             work,
             source: work.sourceUrl ?? 'https://archive.org/details/${work.place.substring(5)}',
-            notes: packs!.notes,
+            notes: [
+              for (final note in packs!.notes)
+                note == _oneScriptNote && (work.credit?.contains('CLLG') ?? false)
+                    ? _greekReadNote
+                    : note,
+            ],
           ),
           madeAt: packs!.at,
           ticket: '$id\t${work.row}',
@@ -496,10 +501,17 @@ const _correctedPacks =
 const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
+const _oneScriptNote =
+    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
+
+/// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
+const _greekReadNote =
+    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
+
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8eb88d7a171e58c1f71bb6d37c94bfcaab49b877/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0bec073a6f9bef701d1c9caf606de5784bc42e14/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -1186,7 +1198,7 @@ final List<Collection> collections = [
     title: 'Patrologia Graeca (Migne), all volumes',
     about:
         'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
-        'and clement315’s CC BY 4.0 Greek text',
+        'and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '
@@ -1201,7 +1213,7 @@ final List<Collection> collections = [
       at: _scannedPacks,
       notes: const [
         'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
-        'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
+        _oneScriptNote,
         'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346 C” can be found; the number of a column that is left out leads to the one beside it.',
         _lettersNote,
         'In volumes 15 and 16, the Hexapla, there are hardly any letters.',
