@@ -507,27 +507,75 @@ Future<Json> _interlinear(Library library, Json a) async {
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
   final marks = _wantsMarks(pack, a);
   final caseEndings = _wantsCaseEndings(a);
-  Pack? translation;
-  if (a['with'] case final String id) {
-    translation = await library.open(id);
-    if (!linked(pack, translation)) {
-      throw UserError(
-        'The words of "$id" are not linked to "${pack.info.id}" yet. '
-        'Try: folio align ${pack.info.id} $id',
-      );
-    }
-  } else {
-    for (final p in library.packs) {
-      if (p.references != pack.info.references || p.id == pack.info.id) continue;
-      final other = await library.open(p.id);
-      if (linkLayerBetween(pack, other) == null) continue;
-      translation = other;
-      break;
-    }
-  }
+  final translation = await _linkedTo(library, pack, a['with'] as String?);
   return {
     ..._wordByWord(pack, found.take(limit), translation, marks: marks, caseEndings: caseEndings),
     if (found.length > limit) 'more': found.length - limit,
+  };
+}
+
+/// The text with [id], whose words are linked to those of [pack], or the first one that is.
+Future<Pack?> _linkedTo(Library library, Pack pack, String? id) async {
+  if (id != null) {
+    final other = await library.open(id);
+    if (linked(pack, other)) return other;
+    throw UserError(
+      'The words of "$id" are not linked to "${pack.info.id}" yet. '
+      'Try: folio align ${pack.info.id} $id',
+    );
+  }
+  final volume = sameVolume(pack.info.id);
+  for (final p in library.packs) {
+    if (p.references != pack.info.references || p.id == pack.info.id) continue;
+    if (volume.isNotEmpty && !volume.contains(p.id)) continue;
+    final other = await library.open(p.id);
+    if (linkLayerBetween(pack, other) != null || volume.contains(p.id) && linked(pack, other)) {
+      return other;
+    }
+  }
+  return null;
+}
+
+/// How often a rendering is quoted by place.
+const _quoted = 5;
+
+Future<Json> _renderings(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), word = a['word'] as String;
+  final other = await _linkedTo(library, pack, a['with'] as String?);
+  if (other == null) {
+    throw UserError(
+      'No installed text has words that are linked to "${pack.info.id}". Try: folio align ${pack.info.id} <translation>',
+    );
+  }
+  final wanted = fold(word, pack.info.language);
+  int? token;
+  for (final name in const ['form', 'lemma~']) {
+    final layer = pack.layer(name);
+    if (layer == null || wanted.isEmpty) continue;
+    for (var t = 0; t < pack.tokenCount && token == null; t++) {
+      if (layer.value(t) == wanted) token = t;
+    }
+  }
+  if (token == null) throw UserError('"$word" does not stand in "${pack.info.id}"');
+  final found = Renderings.count(pack, token, other, most: a['places'] as int).last;
+  final limit = a['limit'] as int;
+  return {
+    'source': _source(pack.info),
+    'translation': _source(other.info),
+    'word': word,
+    'places': found.occurrences,
+    if (!found.all)
+      'note': 'The word is more frequent: only places spread over the text were counted',
+    'linked': found.found,
+    'renderings': [
+      for (final r in found.list.take(limit))
+        {
+          'text': r.text,
+          'count': r.places.length,
+          'refs': [for (final t in r.places.take(_quoted)) pack.refs[pack.passageOf(t)]],
+        },
+    ],
+    if (found.list.length > limit) 'more': found.list.length - limit,
   };
 }
 

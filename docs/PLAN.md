@@ -99,11 +99,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. Find a legible scan of volume 15. After approval of each batch,
   upload the files, update the catalogue and source notes, and deploy.
-- **GRC-OCR-5**. Retrain the [Greek and Latin word links](DESIGN.md#collections)
-  with `word_pairs.dart` as volumes arrive. Compare lemma matching with the
-  six-letter baseline and measure whether coverage exceeds one third.
-  On word selection, show Migne’s most frequent equivalents, such as
-  *verbum*, *sermo* and *ratio* for λόγος.
+- **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
+  again with `word_pairs.dart` when some ten more volumes are read, and compare
+  with the figures there.
 - **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
   with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
   against the scans in both languages.
