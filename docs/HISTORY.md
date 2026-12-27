@@ -2,6 +2,16 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-27
+
+- **What came in this week, beside what was there.** Galen, Aristotle, Alexander, Ptolemy and Archimedes have their Arabic
+  and Latin versions from the Arabic and Latin Corpus in the same place as the Greek: 36 texts. The Latin *De accidenti et morbo* is
+  four books of Galen in one, and stands under each. *De utilitate pulsus*, which the corpus calls *On the Use of Breathing*, is his
+  book on the pulse. The Reichenau prints stood under "Reichenau (collection)", with titles such as *Hec est noua queda[m]*. The
+  first pages say who wrote them and what they are (`tool/blb_prints.txt`): Ulrich Molitor on witches, Vespucci's *Mundus novus* in Latin and German,
+  Trithemius, Tortelli, Gregory the Great. They have a language now, too, and with it dictionaries. Sixteen authors who had two names have one,
+  among them al-Ghazali, Peter Lombard and Innocent III, but not Gaudentius of Brescia and Gaudenzio da Brescia, who are two.
+
 ## 2026-12-26
 
 - **The MGH beside the other editions.** 33 volumes of openMGH now stand under each of the 155 works that they hold, too, 136 of them with the

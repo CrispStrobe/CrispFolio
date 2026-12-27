@@ -7,6 +7,10 @@ const workTitles = <String, Map<String, List<String>>>{
   'Adamnan of Iona': {
     'Vita sancti Columbae': ['Vita S. Columbae'],
   },
+  'Albert the Great': {
+    'Commentarius in Libros Sententiarum': ['Commentarii in I Sententiarum'],
+    'Summa Theologica': ['Summa theologiae II'],
+  },
   'Albinus': {
     'Introductio in Platonem': ["Introduction to Plato's Dialogues"],
   },
@@ -84,6 +88,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Apuleius': {
     'Apologia': ['Apology'],
   },
+  'Archimedes': {
+    'Dimensio circuli': ['On the Measurement of the Circle'],
+  },
   'Aristotle': {
     'Athenian Constitution': ['The Athenian Constitution'],
     'De Interpretatione': ['Peri hermeneias'],
@@ -93,6 +100,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Politics': ['Politics: A Treatise on Government'],
     'Rhetoric': ['Ars rhetorica'],
     'Ventorum Situs': ['Ventorum situs et cognomina'],
+    'Analytica posteriora': ['Posterior Analytics'],
+    'Parts of Animals': ['Book of Animals II: Parts of Animals'],
+    'Generation of Animals': ['Book of Animals III: Generation of Animals'],
+    'Metaphysics': ['Metaphysics fragm.'],
+    'Meteorologica': ['Meteorology 1–3'],
   },
   'Arnobius': {
     'Adversus Nationes': ['Arnobii adversus nationes Libri VII', 'Disputationes adversus gentes'],
@@ -453,6 +465,29 @@ const workTitles = <String, Map<String, List<String>>>{
     'Fidei Catholicae Instrumenta [Excerpta]': ['Contra Fabianum fragmenta'],
     'Pro Fide Catholica Adversus Pintam Episcopum Arianum Liber Unus': ['Contra Arianos'],
   },
+  'Gabriel Biel': {
+    'Commentarius in Libros Sententiarum': ['Commentary on the Sentences'],
+  },
+  'Galen': {
+    'In Hippocratis Aphorismos Commentarii VII': [
+      'Commentary on Hippocrates’ Aphorisms',
+      'Commentary on Hippocratic Aphorisms',
+    ],
+    'De crisibus': ['On Crises'],
+    'De diebus decretoriis': ['On Critical Days'],
+    'De elementis ex Hippocrate': ['On the Elements'],
+    'De inaequali intemperie': ['On Unbalanced Temperament'],
+    'De locis affectis': ['On Affected Parts'],
+    'De methodo medendi': ['The Great Art'],
+    'De pulsibus ad tirones': ['On the Pulse for Beginners'],
+    'De simplicium medicamentorum temperamentis ac facultatibus I-VI': [
+      'On Simple Medicines 1–5',
+      'On Simple Medicines 6',
+    ],
+    'De temperamentis': ['On the Temperaments'],
+    'De tremore, palpitatione, convulsione et rigore': ['On Tremor'],
+    'De usu pulsuum': ['On the Use of Breathing'],
+  },
   'Gaudentius of Brescia': {
     'Tractatus Vel Sermones Qui Exstant': ['Sermones'],
   },
@@ -608,16 +643,32 @@ const workTitles = <String, Map<String, List<String>>>{
     'Vita Malchi monachi': ['Life of Malchus'],
     'Vita Sancti Pauli Eremitae': ['Life of Paul'],
   },
+  'John Capreolus': {
+    'Defensiones theologiae Thomae Aquinatis': ['Commentarius in libros Sententiarum'],
+  },
   'John Cassian': {
     'Collationes': ['Conlationes Patrum'],
     'De coenobiorum institutis': ['Institutiones'],
     'De incarnatione Christi': ['De Incarnatione Domini Contra Nestorum'],
+  },
+  'John Duns Scotus': {
+    'Ordinatio': [
+      'Commentary on the Sentences, books I–II',
+      'Scriptum in I Sententiarum',
+      'Scriptum super Sententias',
+    ],
+  },
+  'John of Damascus': {
+    'Vita Barlaam et Joasaph': ['Vita SS. Barlaam et Iosaphat', 'Barlaam et Josaphat'],
   },
   'John the Deacon': {
     'Vita S. Gregorii Magni': ['Vita [Joanne Diacono]'],
   },
   'Jonas of Bobbio': {
     'Vita Columbani': ['Ionae Vitae sanctorum Columbani, Vedastis, Iohannis'],
+  },
+  'Juan de Torquemada': {
+    'Summa de Ecclesia': ['Svmmae Ecclesiasticae'],
   },
   'Julianus Pomerius': {
     'De vita contemplativa': ['De Vita Contemplativa Libri Tres'],
@@ -692,7 +743,10 @@ const workTitles = <String, Map<String, List<String>>>{
   'Martin of Braga': {
     'Inscriptiones in Basilicum et Refractorio': ['Versus'],
     'Opuscolum De Superbia': ['Item de Superbia'],
-    'Opuscolum Formula De Honestae Vitae': ['Formula Vitae Honestae'],
+    'Opuscolum Formula De Honestae Vitae': [
+      'De quattuor virtutibus cardinalibus',
+      'Formula Vitae Honestae',
+    ],
     'Opuscolum Pro Repellenda Jactantia': ['pro Repellenda Iactantia'],
     'Opusculum De Ira': ['De ira'],
     'Opusculum Exhortatio Humilitatis': ['Exhortatio Humilitatis'],
@@ -782,11 +836,23 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae': ['Epistolae'],
     'Carmina': ['Poems', 'Poemata'],
   },
+  'Peter Auriol': {
+    'Commentarius in Libros Sententiarum': ['Commentarii in I Sententiarum'],
+  },
   'Peter Lombard': {
-    'Sententiae': ['Sentences, Books I–II'],
+    'Sententiae': ['Sententiarum libri quattuor', 'Sentences, Books I–II'],
+  },
+  'Peter of Palude': {
+    'Commentarius in libros sententiarum': [
+      'Scriptum in III Sententiarum',
+      'Scriptum in IV Sententiarum',
+    ],
   },
   'Petronius': {
     'Satyricon': ['Satiricon'],
+  },
+  'Petrus Gracilis': {
+    'Commentarius in libros Sententiarum': ['In I Sententiarum'],
   },
   'Phaedrus': {
     'The Fables of Phaedrus': ['Fabulae'],
@@ -839,6 +905,18 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Libri Duo De Vocatione Omnium Gentium [Incertus]': ['De Vocatione Omnium Gentium'],
   },
+  'Pseudo-Aristotle': {
+    'Liber de causis': ['Discourse on the Pure Good'],
+  },
+  'Pseudo-Boethius': {
+    'De disciplina scholarium': ['De Disciplina Scholarum'],
+  },
+  'Pseudo-Bonaventure': {
+    'Meditationes vitae Christi': [
+      'The Life of Christ',
+      'Die Betrachtungen über das Leben Christi',
+    ],
+  },
   'Pseudo-Cyprian': {
     'Ad Vigilium de Iudaica Incredulitate': ['De Judaica Incredulitate'],
   },
@@ -847,6 +925,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De divinis nominibus': ['On the Divine Names'],
     'De mystica theologia': ['The Mystical Theology'],
     'Epistolae X': ['Epistolas'],
+  },
+  'Ptolemy': {
+    'Tetrabiblos': ['The Four Books'],
   },
   'Regino of Prüm': {
     'Chronicon': ['Reginonis abbatis Prumiensis Chronicon cum continuatione Treverensi'],
@@ -1049,6 +1130,8 @@ const textAuthors = <String, String>{
   'stoa0022.stoa055l.opp-lat1': 'Ambrosiaster',
   'stoa0022.stoa055m.opp-lat1': 'Ambrosiaster',
   'tmp1272.tmp1272.opp-lat1': 'John the Deacon', // his life of Gregory the Great
+  'openiti-nihaya': 'Abū Ǧaʿfar al-Ṭūsī', // not Naṣīr al-Dīn
+  'tmp1040.tmp1040.opp-lat1': 'Pseudo-Boethius',
 };
 
 /// Texts that have the number of another work, or the title of another one or of a
@@ -1621,6 +1704,15 @@ const worksWithin = <String, List<String>>{
     'stoa0238.stoa005',
     'stoa0238.stoa006',
   ],
+  // Four books of Galen in one: the kinds and causes of diseases, and of symptoms.
+  'alcorpus-galen-accidenti.la': [
+    'tlg0057.tlg041',
+    'tlg0057.tlg042',
+    'tlg0057.tlg043',
+    'tlg0057.tlg044',
+  ],
+  'tlg0732.tlg011.1st1k-grc1': ['alcorpus-alex-int.la'],
+  'tlg0732.tlg012.1st1k-grc1': ['alcorpus-alex-augm.la', 'alcorpus-alex-sens.la'],
 };
 
 /// Where in these texts the works begin, as `tool/places_in_volumes.dart` finds it or somebody
@@ -2202,6 +2294,11 @@ const placesWithin = <String, Map<String, String>>{
     'stoa0238.stoa005': 'p22',
     'stoa0238.stoa006': 'p24',
   },
+  'tlg0732.tlg011.1st1k-grc1': {'alcorpus-alex-int.la': '1.head1'},
+  'tlg0732.tlg012.1st1k-grc1': {
+    'alcorpus-alex-augm.la': '1.5.head1',
+    'alcorpus-alex-sens.la': '3.3.head1',
+  },
 };
 
 /// Texts that are the same as one under another name: the work that they are, too.
@@ -2231,6 +2328,9 @@ const alsoWorks = <String, List<String>>{
   'stoa0104p.stoa021.opp-lat1': ['latin-library.tertullian-tertullian-adsenatorem'],
   'tmp0.tmp0.opp-lat1': ['tlg2016.tlg001'],
   'tmp1434.tmp1434.opp-lat1': ['latin-library.martinbraga-exhortatio'],
+  // The book on plants of Nicolaus of Damascus stands in Greek, from the Latin, among the works of Aristotle.
+  'alcorpus-nico-plan.ar': ['tlg0086.tlg039'],
+  'alcorpus-nico-plan.la': ['tlg0086.tlg039'],
 };
 
 /// Of both, those that have the name of an editor instead of the author in our sources,

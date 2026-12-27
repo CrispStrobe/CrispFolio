@@ -184,6 +184,53 @@ void main() {
     );
   });
 
+  test(
+    'Greek, Arabic and Latin versions of a work stand together, and prints with their authors',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      final authors = {for (final a in corpus.authors) a.author: a};
+      WorkGroup<CorpusText> work(String author, String title) =>
+          authors[author]!.works.singleWhere((w) => w.title == title);
+      List<String> ids(String author, String title) => [
+        for (final t in work(author, title).variants) t.id,
+      ];
+      expect(
+        ids('Aristotle', 'Parts of Animals'),
+        containsAll([
+          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
+        ]),
+      );
+      // Called *On the Use of Breathing* there, but it is the book on the pulse.
+      expect(
+        ids('Galen', 'De usu pulsuum'),
+        containsAll(['alcorpus-galen-pulsus.la', 'tlg0057.tlg031.1st1k-grc1']),
+      );
+      expect(ids('Galen', 'De symptomatum causis'), contains('alcorpus-galen-accidenti.la'));
+      expect(
+        work('Alexander of Aphrodisias', 'On the Senses').placeIn('tlg0732.tlg012.1st1k-grc1'),
+        '3.3.head1',
+      );
+      expect(
+        ids('Pseudo-Aristotle', 'Liber de causis'),
+        containsAll(['alcorpus-ps-aris-caus.ar', 'vetera-novis.liber-de-causis']),
+      );
+      expect(
+        ids('Gregory the Great', 'Homiliae in Ezechielem'),
+        containsAll(['medieval-ocr.blb-7645855', 'migne-fathers.gregorius-in-ezechielem']),
+      );
+      expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
+      expect(
+        authors.keys.toSet().intersection({
+          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
+          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+        }),
+        isEmpty,
+      );
+      // A Capuchin of the 17th century, not the bishop.
+      expect(authors, contains('Gaudenzio da Brescia'));
+    },
+  );
+
   test('the places of works in volumes lead to these works', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     final works = [for (final a in corpus.authors) ...a.works];
