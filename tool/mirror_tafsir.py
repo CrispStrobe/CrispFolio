@@ -165,7 +165,45 @@ def study_tables(db, add):
             'original.json', URL, CENTER, A, True, dict(database_sha256=DB, query=query))
 
 
-def prepare(out, cache=None):
+def supplement(db, add):
+    def layer(key, title, query, aligned, topic):
+        entries = db.execute(query).fetchall()
+        groups = collections.defaultdict(list)
+        for row in entries:
+            if aligned:
+                s,a = row[:2]
+                if (s,a) not in VALID:
+                    raise ValueError('bad reference')
+                ref = f'{s}.{a}'
+                body = row[-1]
+                if not body or not WORD.search(body):
+                    continue
+                if key == 'rasm':
+                    body = f'{row[2]}. {row[3]} — {body}'
+            else:
+                ref = str(row[0])
+                body = ' • '.join(x for x in row[1:] if isinstance(x,str) and WORD.search(x))
+            body = body.replace('<br>', ' ')
+            if not body or re.search(r'</?[a-zA-Z]', body):
+                raise ValueError((key,ref,body[:70]))
+            groups[ref].append(fold(body))
+        rows = [(r,' • '.join(parts)) for r,parts in groups.items()]
+        if not aligned and list(groups) != [str(i) for i in range(1,605 if key=='fawaid' else 115)]:
+            raise ValueError('incomplete source')
+        add(['tafsir-center','Tafsir Center for Quranic Studies',key,title,21,topic],
+            rows,dump(entries),'original.json',URL,CENTER,A,aligned,
+            dict(database_sha256=DB,query=query,source_rows=len(entries)))
+    layer('tajwid','Taǧwīd · Recitation rules',
+          'select surahNo,ayahNo,tajweed from ayah_content_tajweed order by 1,2',True,'Recitation')
+    layer('rasm','Rasm · Qurʾānic orthography',
+          'select surahNo,ayahNo,row_number() over (partition by surahNo,ayahNo order by id),word,rasm from word_content_rasm order by 1,2,3',True,'Orthography')
+    layer('suras','Sura introductions and aims',
+          'select * from surah_content order by surahNo',False,'Sura numbers')
+    layer('fawaid','al-Muḫtaṣar · Fawāʾid',
+          'select page,content from mokhtasar_fawaed order by page,rowid',False,'Page numbers')
+
+
+def prepare(out, cache=None, *, extra_layers=False):
     source = (cache / 'local.db').read_bytes() if cache else fetch(f'{URL}/resolve/{CENTER}/quran.db')
     if sha(source) != DB:
         raise ValueError('database hash mismatch')
@@ -189,7 +227,7 @@ def prepare(out, cache=None):
                        else 'OpenITI · ' + url.split('/')[-1])
         credit = f'{author}, {title}. {source_name}. {url}. {licence}. Layout and whitespace normalized.'
         notes = (f'{century}th c. · {topic}. ' if century != 21 else f'21st c. · {topic}. ')
-        notes += (f"{stats['verses']}/6236 verse keys. " if aligned else 'Paragraph references. ')
+        notes += (f"{stats['verses']}/6236 verse keys. " if aligned else '' if extra_layers else 'Paragraph references. ')
         if licence == B:
             notes += 'Tier B. Noncommercial, share alike. '
             if aligned:
@@ -230,6 +268,11 @@ def prepare(out, cache=None):
         print('ACCEPT', key, len(rows), stats['verses'], stats['unique_prose_words'],
               stats['marked_prose_words'], len(extra.get('omitted_headings', [])), flush=True)
 
+    if extra_layers:
+        supplement(db, add)
+        db.close()
+        (out/'audit.json').write_bytes(dump(dict(items=records, held=[])))
+        return
     for src, *meta in json.loads((HERE/'tafsir_center.json').read_text()):
         query = ('select surahNo,ayahNo,Mukhtasarar from QuranTafseer' if src == 'mukhtasar'
                  else f'select sura,aya,tafsir from tafsir_{src}')
@@ -263,5 +306,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--cache', type=Path)
+    parser.add_argument('--supplement', action='store_true')
     args = parser.parse_args()
-    prepare(args.folder, args.cache)
+    prepare(args.folder, args.cache, extra_layers=args.supplement)
