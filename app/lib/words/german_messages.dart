@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)': 'CrispTashkeel (experimentelle arabische Vokalisierung, Q8_0)',
+  'Choose an installed vowel model for this language.': 'Ein installiertes Vokalisierungsmodell für diese Sprache wählen.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
   'Crisp Arud returned an invalid verse report.': 'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
   'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',

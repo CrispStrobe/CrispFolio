@@ -231,10 +231,16 @@ class MarkModel extends LocalModel {
     this.mishnah = false,
     this.overRules,
     this.measured = const [],
+    this.experimental = false,
     super.sha256,
   });
 
   final String language;
+
+  /// Experimental markers must be requested explicitly, even when installed.
+  final bool experimental;
+
+  bool get uncalibrated => experimental && measured.isEmpty;
 
   /// How many of the words were right, from 0 to 1, by the share that the model
   /// gives their least certain letter, both rising. Measured on texts that it did
@@ -245,6 +251,9 @@ class MarkModel extends LocalModel {
   /// [reading] with the share of the words that were right where the model was
   /// as sure as here.
   Reading judged(Reading reading) {
+    // Zero is the marks layer's sentinel for an unscored model suggestion.
+    // Always flag these for review. Never display zero as measured accuracy.
+    if (uncalibrated) return Reading(reading.text, 0, others: reading.others);
     final sure = reading.weakest;
     if (measured.isEmpty || sure == null) return reading;
     var (x, y) = measured.first;

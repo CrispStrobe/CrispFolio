@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Use this experimental model': 'Dieses experimentelle Modell verwenden',
+  'Experimental vowel signs added. Check each suggestion.': 'Experimentelle Vokalzeichen hinzugefügt. Jeden Vorschlag prüfen.',
+  'Experimental vowel signs. No confidence estimate is available.': 'Experimentelle Vokalzeichen. Keine Schätzung der Zuverlässigkeit verfügbar.',
   'For metre, enter one vowelled verse per line. Separate the halves with # or three spaces.': 'Für das Versmaß einen vokalisierten Vers pro Zeile eingeben. Die Halbverse durch # oder drei Leerzeichen trennen.',
   'Scan Arabic metre': 'Arabisches Versmaß bestimmen',
   'Exact metre match': 'Versmaß genau getroffen',

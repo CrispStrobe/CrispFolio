@@ -674,6 +674,17 @@ class _AidTile extends StatelessWidget {
               children: [
                 Text(title, style: theme.bodyMedium),
                 ?choice,
+                if (aid.kind == AidKind.points && here && model is MarkModel && model.experimental)
+                  TextButton(
+                    onPressed: adding || loading
+                        ? null
+                        : () => add(
+                            shelf.addPoints(id, selected: model),
+                            tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+                            tr('Experimental vowel signs added. Check each suggestion.'),
+                          ),
+                    child: Text(tr('Use this experimental model')),
+                  ),
                 if (aid.kind == AidKind.points && here && model?.id == mishnahRules.id)
                   TextButton(
                     onPressed: adding || loading
