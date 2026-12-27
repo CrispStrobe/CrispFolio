@@ -181,13 +181,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### States of a text
 
-1. Record the 8,497 corrections to Migne as a [text state](DESIGN.md#states-of-a-text).
-   Make the reason for each correction available alongside the earlier reading.
-2. Let readers select a witness and compare three or more witnesses in the
-   app. Check the results against the live Münster apparatus.
-3. Support editing readings and exporting the changes as TEI.
-4. Reconstruct witness relationships and show the supporting readings.
-5. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
+1. Support editing readings and exporting the changes as TEI.
+2. Reconstruct witness relationships and show the supporting readings.
+3. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
    witnesses that agree with the base text in OCP files.
 
 ### Latin sources

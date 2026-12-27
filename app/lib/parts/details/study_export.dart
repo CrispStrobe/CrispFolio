@@ -7,6 +7,7 @@ String? _readingKind(Object? kind) => switch (kind) {
   'orthographic' => tr('Spelling variant'),
   'defective' => tr('Slip of the pen'),
   'correction' => tr('Correction'),
+  damaged => tr('Mended damage'),
   NoReading.missing => tr('Lost or illegible'),
   NoReading.unclear => tr('Uncertain which reading'),
   _ => null,
@@ -17,7 +18,7 @@ String _readingDetails(Json data) => [
   ?_readingKind(data['kind']),
   for (final entry in data.entries)
     if (entry.key != 'shown' && entry.key != 'kind' && !placementKeys.contains(entry.key))
-      entry.value,
+      entry.key == 'text' && entry.value == '' ? tr('left out') : entry.value,
 ].join(' · ');
 
 /// A study contains the selected text and its cited sources. Personal marks

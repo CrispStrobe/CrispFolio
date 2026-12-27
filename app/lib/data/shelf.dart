@@ -619,7 +619,13 @@ class Shelf extends ChangeNotifier
   @override
   List<PackInfo> get packs => [for (final i in items) i.info];
 
-  bool has(String id) => items.any((i) => i.info.id == id);
+  /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
+  bool has(String id) =>
+      items.any((i) => i.info.id == id) ||
+      switch (stateOfId(id)) {
+        (final text, _) => items.any((i) => i.info.id == text),
+        _ => false,
+      };
 
   Future<void> load() async {
     final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
@@ -1198,6 +1204,12 @@ class Shelf extends ChangeNotifier
   }
 
   Future<Pack> _readPack(String id) async {
+    if (stateOfId(id) case (final text, final state) when !items.any((i) => i.info.id == id)) {
+      final made = packOfState(await open(text), state);
+      if (made == null) throw UserError(tr('The text "{0}" is not installed', [id]));
+      _made.add(id);
+      return made;
+    }
     final bytes = has(id) ? await _storage.read('$id.folio') : null;
     if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
     return Pack.open(bytes);
@@ -1232,8 +1244,15 @@ class Shelf extends ChangeNotifier
     _lately[id] = WeakReference(pack);
   }
 
+  /// The states of texts that were asked for.
+  final _made = <String>{};
+
   /// Makes sure that nobody gets the text [id] as it was.
   void _forget(String id) {
+    for (final own in _made.where((m) => stateOfId(m)!.$1 == id).toList()) {
+      _made.remove(own);
+      _forget(own);
+    }
     _opening.remove(id)?.ignore();
     _reading.remove(id)?.ignore();
     _open.remove(id)?.ignore();
@@ -1845,7 +1864,7 @@ class Shelf extends ChangeNotifier
     preferredSources.remove(id);
     studyTasks.remove(id);
     views.remove(id);
-    beside.removeWhere((a, b) => a == id || b == id);
+    beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
     parallelHistory.removeEdition(id);
     await _saveIndex();
     await saveSettings(quiet: true);

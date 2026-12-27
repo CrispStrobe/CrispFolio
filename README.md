@@ -266,7 +266,11 @@ them has it. Words about which the edition says nothing for this witness are mar
 ./folio get sblgnt
 ./folio states sblgnt
 ./folio states sblgnt --state=RP --ref=ROM.5.6
+./folio states sblgnt --ref=ROM.5.6
+./folio manuscripts MRK.2.5 --whole=yes
 ```
+
+The last two show every text of a verse and who has it, the latter with the manuscripts of the apparatus in Münster.
 
 This works for every TEI file with an apparatus, with deletions and additions, or with stages of a draft
 ([how](docs/DESIGN.md#states-of-a-text)).

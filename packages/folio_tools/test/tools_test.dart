@@ -1295,6 +1295,12 @@ void main() {
     expect(command.show(one), contains('viros  ]  virum  (attested)'));
     final lost = await command(library, {'text': 'aen', 'state': 'B', 'ref': '1'});
     expect(command.show(lost), contains('Arma virum ⟨…⟩ .'));
+    // Without a state, all texts of the passage and who has them.
+    final versions = await command(library, {'text': 'aen', 'ref': '1'});
+    expect(
+      command.show(versions),
+      stringContainsInOrder(['Arma virum cano.', 'A', 'Arma virum ⟨…⟩ .', 'B', 'viros .', 'ϛ']),
+    );
     expect(
       () => command(library, {'text': 'aen', 'state': 'Z', 'ref': '1'}),
       throwsA(isA<UserError>()),

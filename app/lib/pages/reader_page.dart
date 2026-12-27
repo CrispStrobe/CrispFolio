@@ -6,7 +6,14 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
-    show CatalogueEntry, CorpusText, counterpartCues, counterpartEdition, counterpartPassages;
+    show
+        CatalogueEntry,
+        CorpusText,
+        counterpartCues,
+        counterpartEdition,
+        counterpartPassages,
+        stateId,
+        stateOfId;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,6 +64,7 @@ part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
 part 'reader/row.dart';
+part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
 
@@ -152,3 +160,6 @@ const _machine = '\x00machine';
 
 /// The entry that offers what can be downloaded.
 const _more = '\x00more';
+
+/// Choice in the menu of texts to compare with: the manuscripts and stages of this one.
+const _states = '\x00states';

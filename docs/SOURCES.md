@@ -471,8 +471,10 @@ Nineteen pages, 595,000 words, are mended in [`mended/`](https://huggingface.co/
 `"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
 volume (94, 104, 105, 106, 112, 122), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
 pages, or is what a translator makes of it, and where that of the scan is known from them. Doubtful places
-were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 8,497 places
-changed, about 11,000 words, and some 80 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
+were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 8,784 places
+changed, about 11,000 words, and some 80 lost sentences came back. Each change is listed there beside the text, with the programs, and
+our texts have them too: *Readings* below a passage shows what stood there, and `folio states` the whole page as it was.
+Only 226 changes in headings and titles are in the list alone. Nobody has compared the pages with the
 print word for word: some errors remain, and a note in the texts says so. Two lost sentences are illegible in the scan.
 
 In Theodulf's poems the translator took Latin for English: *eat* had become *mangia*, *famine* had become *carestia*. From the end of the first book on, the page also

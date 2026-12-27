@@ -469,6 +469,10 @@ void main() {
         await tapVisible(tester, find.text('8 more'));
         expect(find.textContaining('1020'), findsOneWidget);
 
+        // The whole verse, and who has which text of it.
+        await tapVisible(tester, find.text('2 texts of the whole passage'));
+        expect(find.textContaining('αρχη υιου θεου', findRichText: true), findsWidgets);
+
         // Selecting witness 01 fetches its single-manuscript transcription beside the text.
         await choose(tester, 'Witness', '01');
       },

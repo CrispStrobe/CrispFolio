@@ -1353,4 +1353,23 @@ const french = {
   'Corrections': 'Corrections',
   'State of this passage': 'État de ce passage',
   'Checked': 'Vérifié',
+  'Mended damage': 'Dégât réparé',
+  '{0} places mended': '{0} endroits réparés',
+  'What the digital text had there before':
+      'Ce que le texte numérique avait auparavant à ces endroits',
+  'Whose text shall stand beside it?': 'Quel témoin afficher à côté ?',
+  'The text of each is made from what this edition notes. Colour shows where it differs, grey where the edition does not say what it has.': 'Le texte de chaque témoin est établi d’après les indications de cette édition. La couleur montre où il diffère, le gris où l’édition ne dit pas ce qu’il porte.',
+  'Before all changes': 'Avant toute modification',
+  'After all changes': 'Après toutes les modifications',
+  'Hand': 'Main',
+  'Stage of the text': 'État du texte',
+  'Manuscripts, hands and stages…': 'Manuscrits, mains et états du texte…',
+  'The edition does not say what stands here': 'L’édition ne dit pas ce qui se trouve ici',
+  'In the edition: {0}': 'Dans l’édition : {0}',
+  'Not in the edition': 'Absent de l’édition',
+  'The edition does not say what it has at {0} places. They count as the same here.': 'À {0} endroits, l’édition ne dit pas ce que porte ce témoin. Ils comptent ici comme identiques.',
+  'It is lost or illegible at {0} places. They count as omissions here.':
+      'À {0} endroits, il est perdu ou illisible. Ils comptent ici comme des omissions.',
+  '{0} texts of the whole passage': '{0} versions du passage entier',
+  'Who has which: {0} witnesses': 'Qui a laquelle : {0} témoins',
 };

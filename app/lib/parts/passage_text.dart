@@ -1,5 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show stateMark;
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
@@ -167,17 +168,32 @@ class _PassageTextState extends State<PassageText> {
     final after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
+    // In the text of a manuscript or a stage: where it is not that of the edition, and where nobody knows.
+    final differing = <int>{}, unrecorded = <int>{}, without = <int, String>{};
     Color? colorOf(int token) {
       if (widget.selected case final s? when token >= s.$1 && token < s.$2) {
         return colors.primaryContainer;
       }
       if (widget.counterparts.contains(token)) return colors.secondaryContainer;
-      return widget.marked.any((m) => token >= m.start && token < m.end) ? markedColor : null;
+      if (widget.marked.any((m) => token >= m.start && token < m.end)) return markedColor;
+      return differing.contains(token) ? colors.tertiaryContainer : null;
     }
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    for (final a in annotations) {
+      if (a.type != stateMark) continue;
+      final lost = a.data['basis'] == StateBasis.lacking.name;
+      if (a.end == a.start) {
+        // A sign for the words that it leaves out, or that are lost.
+        without[a.start] = lost ? '[…]' : '‸';
+      } else {
+        (a.data['basis'] == StateBasis.unrecorded.name ? unrecorded : differing).addAll([
+          for (var t = a.start; t < a.end; t++) t,
+        ]);
+      }
+    }
     final passageNotes = widget.diplomatic ? annotations : const <Annotation>[];
     // For ordinary prose keep the citation gutter inline rather than forcing
     // artificial source line breaks. Never suppress the stored full anchors.
@@ -255,6 +271,7 @@ class _PassageTextState extends State<PassageText> {
     var length = 0;
     final doubted = widget.points && pack.layerNames.contains(marksLayer);
     bool isDoubtful(int token) =>
+        unrecorded.contains(token) ||
         doubted && (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false);
     Color? color;
     var doubtful = false;
@@ -340,6 +357,7 @@ class _PassageTextState extends State<PassageText> {
         );
         length += shown.length;
       }
+      if (without[t] case final sign?) writePlain('$sign ', colors.tertiaryContainer, false, null);
       for (final label in lineAt[t] ?? const <String>[]) {
         writePlain('$label ', null, true, null);
       }
@@ -392,6 +410,9 @@ class _PassageTextState extends State<PassageText> {
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
+    }
+    if (widget.to == end && without[end] != null) {
+      writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
     }
     if (passageNotes.isNotEmpty && widget.to == end) {
       for (final a in passageNotes) {

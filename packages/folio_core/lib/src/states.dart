@@ -36,6 +36,15 @@ class TextState {
 
   String get sign => siglum ?? id;
 
+  /// Sign and name in one line: `M · Codex Mediceus`. Some names begin with the sign.
+  String get label => switch (name) {
+    null => sign,
+    final name
+        when RegExp('^${RegExp.escape(sign)}(?![\\p{L}\\p{N}])', unicode: true).hasMatch(name) =>
+      name,
+    final name => '$sign · $name',
+  };
+
   Map<String, Object?> toJson() => {
     'id': id,
     if (kind != StateKind.witness) 'kind': kind.name,
@@ -112,6 +121,15 @@ class VariationPlace {
   /// Whether the edition does not say which of its words the readings replace.
   final bool loose;
   final List<VariantReading> readings;
+
+  /// The words of [pack] that stand here.
+  String wordsOf(Pack pack) {
+    if (end <= start) return '';
+    final text = pack.text(start, end), last = pack.layer('text')!.value(end - 1);
+    final whole = text.lastIndexOf(last) + last.length;
+    final first = (from ?? 0).clamp(0, whole);
+    return text.substring(first, (to ?? whole).clamp(first, whole));
+  }
 }
 
 /// How we know the words of a state at some place.
@@ -132,8 +150,12 @@ enum StateBasis {
   lacking,
 }
 
-/// A stretch of the text of one state.
-typedef StateRun = ({String text, StateBasis basis, VariationPlace? place});
+/// A stretch of the text of one state. [at] is its place among the characters of the passage, with what stands
+/// before the first word, if the words are those of the edition.
+typedef StateRun = ({String text, StateBasis basis, VariationPlace? place, int? at});
+
+/// A text that some states have in common.
+typedef TextVersion = ({String text, List<String> states, List<StateRun> runs});
 
 /// The states of a text and the places where they differ: what a critical apparatus says, and
 /// what the deletions and additions in a draft say.
@@ -167,8 +189,18 @@ class TextStates {
   /// Reads the states and places of [pack].
   ///
   /// In an apparatus without its text, the readings stand at the entries. So there are no states.
-  factory TextStates.of(Pack pack) =>
-      pack.info.references == 'commentary' ? TextStates(const [], const []) : _statesOf(pack);
+  factory TextStates.of(Pack pack) => _known[pack] ??= pack.info.references == 'commentary'
+      ? TextStates(const [], const [])
+      : _statesOf(pack);
+
+  /// Whether there may be states in [pack]. Which ones, it takes longer to find.
+  static bool mayBeIn(Pack pack) =>
+      pack.info.references != 'commentary' &&
+      (pack.states.isNotEmpty ||
+          pack.annotations.any((a) => const {'reading', 'deleted', 'added'}.contains(a.type)));
+
+  /// It takes a moment to find them in a long text, and a page may ask often.
+  static final _known = Expando<TextStates>();
 
   /// What [state] has at [place], and how we know it.
   (VariantReading?, StateBasis) readingOf(String state, VariationPlace place) {
@@ -259,7 +291,7 @@ class TextStates {
     var done = 0;
     void common(int to) {
       if (to > done) {
-        out.add((text: text.substring(done, to), basis: StateBasis.common, place: null));
+        out.add((text: text.substring(done, to), basis: StateBasis.common, place: null, at: done));
         done = to;
       }
     }
@@ -285,7 +317,7 @@ class TextStates {
         );
         if (inner || to == from) continue;
         common(from);
-        out.add((text: text.substring(from, to), basis: basis, place: place));
+        out.add((text: text.substring(from, to), basis: basis, place: place, at: from));
         done = to;
         continue;
       }
@@ -306,11 +338,34 @@ class TextStates {
         ].join(),
         basis: basis,
         place: place,
+        at: null,
       ));
       done = to;
     }
     common(text.length);
     return out;
+  }
+
+  /// The texts that a passage of [pack] has in the states that are named there, the one that most have first.
+  ///
+  /// States stand together if they have the same words, are silent at the same places and have the same gaps.
+  List<TextVersion> versionsOf(Pack pack, int passage) {
+    final named = {
+      for (final p in _placesIn(pack, passage))
+        if (!p.loose)
+          for (final r in p.readings) ...r.states,
+    }..remove(rest);
+    final found = <String, TextVersion>{};
+    for (final id in named) {
+      final runs = textOf(pack, passage, id), text = markedStateText(runs);
+      (found[text] ??= (text: text, states: [], runs: runs)).states.add(id);
+    }
+    final all = found.values.toList();
+    final order = {for (final (i, v) in all.indexed) v: i};
+    return all..sort((a, b) {
+      final more = b.states.length - a.states.length;
+      return more != 0 ? more : order[a]! - order[b]!;
+    });
   }
 
   /// What of [text], which a state has at [place], belongs to the passage from [start] to [end]. If it
@@ -356,6 +411,21 @@ class TextStates {
 /// The words of [runs] one after the other, with single spaces.
 String stateText(Iterable<StateRun> runs) =>
     runs.map((r) => r.text).join().replaceAll(RegExp(r'\s+'), ' ').trim();
+
+/// [stateText] with signs: `⟨?words⟩` where the edition does not say what the state has, `⟨…⟩` for a gap.
+String markedStateText(Iterable<StateRun> runs) => stateText([
+  for (final r in runs)
+    (
+      text: switch (r.basis) {
+        StateBasis.unrecorded => '⟨?${r.text}⟩',
+        StateBasis.lacking => ' ⟨…⟩ ',
+        _ => r.text,
+      },
+      basis: r.basis,
+      place: r.place,
+      at: r.at,
+    ),
+]);
 
 TextStates _statesOf(Pack pack) {
   final places = <VariationPlace>[];
@@ -504,6 +574,9 @@ final _between = RegExp('…'), _noLetters = RegExp(r'[^\p{L}\p{N}]+', unicode: 
 
 /// The kind of a deletion that is that of an editor: the witnesses have the words.
 const surplus = 'surplus';
+
+/// The kind of a reading that is damage: an error of the digital text that we took, which is mended here.
+const damaged = 'damaged';
 
 /// The words of a reading. STEP has their meaning and analysis after them, and the SBL edition a
 /// dash where there are none.
