@@ -97,12 +97,14 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
-- **GRC-OCR-4**. For each batch, after the owner's yes: upload, catalogue, notes and SOURCES.md, deploy. Volumes 10, 19, 131 and 143 are
-  offered; 142 has to be made again with today's `read_greek.py`, and the scan of 15 cannot be read.
-- **GRC-OCR-5**. The words of the Greek and Latin columns are linked ([how](DESIGN.md#collections)). Next: learn the words again when
-  more volumes are read (`word_pairs.dart`), and try whether lemmas instead of the first six letters link more than a third
-  of them. Compare with the figures there.
-  With lemmas, a tap on a Greek word could also show how Migne's translators mostly render it (`λόγος`: verbum, sermo, ratio).
+- **GRC-OCR-4**. Regenerate volume 142 with the current `read_greek.py`
+  and find a legible scan of volume 15. After approval of each batch,
+  upload the files, update the catalogue and source notes, and deploy.
+- **GRC-OCR-5**. Retrain the [Greek and Latin word links](DESIGN.md#collections)
+  with `word_pairs.dart` as volumes arrive. Compare lemma matching with the
+  six-letter baseline and measure whether coverage exceeds one third.
+  On word selection, show Migne’s most frequent equivalents, such as
+  *verbum*, *sermo* and *ratio* for λόγος.
 - **GRC-OCR-6**. Find the few Greek lines of pages that are mostly other text, such as the beginning of a book ([where](GREEK_OCR.md#what-becomes-of-it)).
 
 ### Next verification

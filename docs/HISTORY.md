@@ -20,8 +20,17 @@ Completed plan items and lanes, newest first.
   Categories pilot matched 10 of 24 positions exactly. Added chapter
   navigation by column for 45 works with 2,676 verified chapter starts,
   plus edition-aware text and JSON exports.
-- **ECC-03.** Added [2,414 Latin canons of 1917 and 1,971 Liber extra
-  chapter links](CHURCH_SOURCES.md#canon-law-witnesses).
+- **ECC-03.** Verified publication of the [Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917).
+  The 2007 transcription covers 2,414 canons in five books and lacks an
+  apparatus. Added [1,971 chapter links to Robinson’s Liber extra](CHURCH_SOURCES.md#canon-law-witnesses).
+  Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-05.** [Ten Tier A packs](https://github.com/CrispStrobe/CrispFolio/pull/111)
+  cover Trent, Vatican I, Leo XIII and confessional texts. The Augsburg
+  Confession and Heidelberg Catechism have 157 German–English pairs.
+  Editions that divide passages differently retain their own references.
+- **Parallel editions.** Wroot citation and authority search supports paging
+  through results. Shared editorial addresses constrain sentence suggestions
+  in bilingual works, with approximate positions labelled in the reader.
 
 - **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
   protects the nine earlier ties. Compared 38,305 verses and 133,797
