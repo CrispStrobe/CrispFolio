@@ -657,7 +657,7 @@ void main() {
       overrules: true,
       passages: [
         [
-          Reading('كَتَبَ', 0.6, others: const ['كُتِبَ', 'كُتُبٌ']),
+          Reading('كَتَبَ', 0.6, others: const ['كُتِبَ', 'كُتُبٌ'], letterScores: [.8, 1, .75]),
           Reading('وَلَدٌ', 1, weakest: 0.9, agreed: true),
         ],
         <Reading>[],
@@ -678,6 +678,8 @@ void main() {
         isEmpty,
       ],
     );
+    expect(got.passages.first.first.letterScores, [.8, 1, .75]);
+    expect(got.passages.first.last.letterScores, isEmpty);
     expect(readingsFromJson(readingsToJson(null)), isNull);
   });
 

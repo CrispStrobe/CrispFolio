@@ -3,8 +3,6 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
-// ignore: implementation_imports
-import 'package:folio_core/src/word_numbers.dart';
 
 /// Learns which Latin words render which Greek ones from volumes of the Patrologia Graeca, in which Migne printed both
 /// side by side, and writes them to `greek_latin.g.dart` of `folio_core` for [WordPairs].
@@ -120,8 +118,13 @@ const _most = 1 << 21;
 /// One of the two texts: its words as numbers, how they look, how often each is there, and where they stand in the other.
 class _Side {
   _Side(Pack pack, Pack other, Map<String, int> looks) {
-    final numbers = WordNumbers(pack, names, lemmas: false), text = pack.layer('text')!;
-    words = [for (var i = 0; i < pack.tokenCount; i++) numbers[i]];
+    final form = pack.layer('form')!,
+        text = pack.layer('text')!,
+        by = [
+          for (var t = 0; t < form.terms.length; t++)
+            names.putIfAbsent(pairStem(form.terms[t], pack.info.language), () => names.length),
+        ];
+    words = [for (var i = 0; i < pack.tokenCount; i++) by[form.id(i)]];
     alike = [
       for (var i = 0; i < pack.tokenCount; i++)
         switch (likeKey(text.value(i), pack.info.language)) {

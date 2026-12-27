@@ -151,6 +151,30 @@ final List<Command> _textCommands = [
     showInterlinear,
   ),
   Command(
+    'renderings',
+    'word_renderings',
+    'Tells how a translation renders a word throughout a text, and how often: whether logos is '
+        'verbum, sermo or ratio. The forms of a word are counted together. It needs a '
+        'translation whose words are linked, or the Greek and Latin of the same volume of Migne. '
+        'A program made most links, so a rare rendering can be a mistake: read the places.',
+    const [
+      _text,
+      Param('word', 'The word, in any form', required: true),
+      Param('with', 'Id of the translation; without it, the first one that is linked'),
+      Param('limit', 'Most renderings to show', type: 'integer', fallback: 12),
+      Param('places', 'Most places of the word to look at', type: 'integer', fallback: 2000),
+    ],
+    _renderings,
+    (r) => [
+      '${r['word']}: ${r['places']} places, ${r['linked']} with a linked word',
+      if (r['note'] case final String note) note,
+      for (final w in _list(r, 'renderings'))
+        '${'${w['count']}'.padLeft(5)}  ${w['text']}  (${(w['refs'] as List).join(', ')})',
+      if (r['more'] case final int more) '$more more',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'marks',
     'add_marks',
     'Adds vowel points to Hebrew, vowel signs to Arabic, and accents and breathings to Greek '

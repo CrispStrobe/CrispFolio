@@ -1149,8 +1149,8 @@ before it if there are several, and the siglum of the book as `witness`).
   footnotes, or the scans are too bad to tell.
 
   If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 12,000 beginnings of Greek words with the
-  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of eighteen
-  volumes themselves, by the first model of IBM in both directions; a word is known by its first six letters. When a page is shown, each
+  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of twenty-four
+  volumes themselves, by the first model of IBM in both directions; a word is known by what stays of it without its ending (`pairStem`). When a page is shown, each
   word is explained by those near its place, two that explain each other best are linked, and the links correct the places. That takes
   a few milliseconds for a letter of a column, so nothing is prepared or stored. A reader cannot correct these links, as they are in no file.
 
@@ -1159,7 +1159,12 @@ before it if there are several, and the siglum of the book as `witness`).
   within 2 words of the place instead of 6 or 7, three of four within 6 or 7 instead of 17 to 20. In volume 134, a bad scan, 15 % are linked, and the
   places are hardly better. What did not help: to let the last letter of a column, which has the footnotes, go by height
   instead of length (8, 18 and 34 words for the half, three quarters and nine tenths either way), and to let fewer or more neighbours decide a place.
+  Until then a word was known by its first six letters. Without endings instead, 35 % of the Greek words are linked where it was 31 %, and 16 % in
+  volume 134 where it was 13 %. Of the held-out ones among them 92 to 94 % are right instead of 95 or 96 %, but more in number. Learned from eight volumes, measured in three others.
   Articles, particles and καί are mostly not linked, since there is always another one near.
+
+  `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
+  together, by lemmas or without endings, leaves out small words such as articles, and looks at 400 places of a frequent word in the app.
 
   The passages of the single works in `patrologia-graeca-works` have the numbers of the columns, without letters. So a
   column as a whole faces the other.

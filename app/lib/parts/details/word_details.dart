@@ -290,7 +290,7 @@ class _WordDetailsState extends State<_WordDetails> {
                     ? null
                     : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
               ),
-            if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
+            if (widget.beside?.call(_pack) case final other? when linked(_pack, other)) ...[
               _Counterparts(
                 _pack,
                 word.$2,
@@ -299,6 +299,8 @@ class _WordDetailsState extends State<_WordDetails> {
                 key: ValueKey((word.$2, other.info.id)),
                 onChanged: widget.onLinked,
               ),
+              _Renderings(_pack, word.$2, other, key: ValueKey(('all', word.$2, other.info.id))),
+            ],
             if (_pack.layerNames.contains('segment')) ...[
               SourceCredit(info),
               Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),

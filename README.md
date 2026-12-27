@@ -475,6 +475,7 @@ program, also when the two are divided differently:
 ./folio read sblgnt Joh 1 --with=luther                  # side by side, sentence by sentence
 ./folio read sblgnt Joh 1 --with=luther --view=lines     # line by line
 ./folio interlinear sblgnt Joh 1,1 --with=luther         # word by word
+./folio renderings sblgnt λόγος --with=luther            # how it renders a word throughout
 ```
 
 Your own translation of a single book of the Bible learns from another Bible in its language,

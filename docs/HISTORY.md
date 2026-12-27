@@ -11,6 +11,7 @@ Completed plan items and lanes, newest first.
   letters, word endings, OCR and licence tier. Translation and alignment
   have separate thresholds and a command to find the next passage for review.
   The information button beside the vowel source shows letter scores on demand.
+  The browser preserves these values when workers add readings to a text.
 - **Alignment reuse.** The reader can reopen unchanged word links after a
   restart, exchange saved passage references and flag stale links. A selected
   word in a parallel text can be brought into view at its verified position.
@@ -85,6 +86,9 @@ Completed plan items and lanes, newest first.
   Charles's circle, the *Odes of Solomon*, apocryphal acts, the *Didascalia* and other church orders, the liturgies of the East, the *Lausiac History* and the *Sayings of the Fathers*,
   chronicles from Joshua the Stylite to John of Nikiu, Gildas and Patrick. Many come from Syriac, Coptic and Ethiopic. Where we have the original, they stand beside it
   ([where they come from](SOURCES.md#early-christian-and-jewish-writings-in-english)).
+- **How a translation renders a word.** In the word pane, *Its counterparts throughout the text* counts them: in Migne's volume 126 `λόγος` is mostly
+  *verbum*, *sermo* or *ratio*. A tap shows the places. It works for every pair of texts whose words are linked; `folio renderings` does the
+  same. Greek and Latin words are known without their endings now, which links more of them, and the pairs come from 24 volumes.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
   six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.

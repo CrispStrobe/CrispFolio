@@ -99,11 +99,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. Find a legible scan of volume 15. After approval of each batch,
   upload the files, update the catalogue and source notes, and deploy.
-- **GRC-OCR-5**. Retrain the [Greek and Latin word links](DESIGN.md#collections)
-  with `word_pairs.dart` as volumes arrive. Compare lemma matching with the
-  six-letter baseline and measure whether coverage exceeds one third.
-  On word selection, show Migne’s most frequent equivalents, such as
-  *verbum*, *sermo* and *ratio* for λόγος.
+- **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
+  again with `word_pairs.dart` when some ten more volumes are read, and compare
+  with the figures there.
 - **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
   with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
   against the scans in both languages.
@@ -171,10 +169,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from 2027, Procopius. Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
-- **German.** Convert eligible Fribourg *Bibliothek der Kirchenväter*
-  translations to TEI. Check [terms](SOURCES.md#worth-adding) and translator
-  dates individually, keep Clavis numbers and leave ten seconds between page
-  requests. Pair church histories and councils with their Greek texts (ECC-02).
+- **German.** Run OCR on [whole volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding).
+  Label machine readings, review common errors such as `mebr` for `mehr`,
+  separate notes and running heads, and export chapters to TEI. Check
+  translator dates and pair church histories and councils with their Greek texts (ECC-02).
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
 - **Lines beside groups of lines.** Teach `alongside` to match single lines to

@@ -1,5 +1,5 @@
 import 'greek_latin.g.dart' deferred as greek_latin;
-import 'word_numbers.dart';
+import 'word_stem.dart';
 
 /// Which words of one language render which of another, and how often: learned from the volumes in which Migne
 /// printed both side by side (`tool/word_pairs.dart` in `folio_tools`). Words are known by their beginning, see
@@ -34,7 +34,7 @@ class WordPairs {
   /// The number of a word in its folded [form], or -1 if nothing is known about it. [first] is the language that the
   /// lines begin with.
   int number(String form, {required bool first}) =>
-      (first ? _first : _second)[wordStem(form, first ? 'grc' : 'la')] ?? -1;
+      (first ? _first : _second)[pairStem(form, first ? 'grc' : 'la')] ?? -1;
 
   /// The words of the other language that belong to the word with [number]. The hundreds tell how often it is rendered
   /// by them, the ones how often it renders them: `4238` for 42 and 38 of 99 cases.

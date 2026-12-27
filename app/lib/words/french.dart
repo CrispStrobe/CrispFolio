@@ -978,6 +978,10 @@ const french = {
   'Match lemmas': 'Lemmes seuls',
   'Tap a highlighted word to see its match': 'Touchez un mot surligné pour voir sa correspondance',
   'Tap the words that belong to it': 'Touchez les mots qui lui correspondent',
+  'Its counterparts throughout the text': 'Ses équivalents dans tout le texte',
+  '{0} of {1} places have a linked word': '{0} occurrences sur {1} ont un mot lié',
+  '{0} of {1} places, spread over the text, have a linked word':
+      '{0} occurrences sur {1}, réparties dans le texte, ont un mot lié',
   'No word is linked to it there': 'Aucun mot n’y est lié',
   'Correct the link': 'Corriger le lien',
   'Back to the link of the program': 'Revenir au lien du programme',
