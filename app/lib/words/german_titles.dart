@@ -214,6 +214,8 @@ const germanTitles = {
   'De Bruyne 1925': 'De Bruyne 1925',
   "Corpus iuris canonici II · Decretals": "Corpus iuris canonici II · Dekretalen",
   "Friedberg 1881 · Schonhardt": "Friedberg 1881 · Schonhardt",
+  "1917 Codex iuris canonici · Canons 1–2414": "Codex iuris canonici 1917 · Kanones 1–2414",
+  "Atzeni · Rome 2007, without source notes": "Atzeni · Rom 2007, ohne Quellenangaben",
   "1917 Codex iuris canonici · Canons 864–865": "Codex iuris canonici 1917 · Kanones 864–865",
   "Fontes · Nicaea I, canon 13": "Fontes · Nizäa I, Kanon 13",
   "Gratian · C.26 q.6 c.9": "Gratian · C.26 q.6 c.9",

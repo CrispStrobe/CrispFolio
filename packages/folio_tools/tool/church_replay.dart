@@ -10,6 +10,7 @@ Future<void> main(List<String> args) async {
   final folder = Directory(args.single);
   const expected = <String, (int, int)>{
     'church.friedberg-ii': (506082, 2620),
+    'church.cic1917': (121019, 2414),
     'church.cic1917-864-865': (70, 4),
     'church.gratian-viaticum': (58, 1),
     'church.eusebius-grc': (97291, 500),
@@ -58,6 +59,15 @@ Future<void> main(List<String> args) async {
     for (final work in churchContents[id] ?? const <WorkWithin>[]) {
       if (pack.find(work.place!).length != 1) throw StateError('Missing $id ${work.place}');
     }
+    if (id == 'church.cic1917') {
+      if (pack.annotations.length != 2414 ||
+          pack.find('864').single != 863 ||
+          pack.annotations[863].data['page'] != '201' ||
+          pack.annotations.first.data['heading'] != 'LIBER PRIMUS. NORMAE GENERALES.' ||
+          pack.annotations.last.data['book'] != '5') {
+        throw StateError('Unexpected canon references');
+      }
+    }
     final pair = id.split('-').first;
     if (pair == 'church.augsburg' || pair == 'church.heidelberg') {
       if (id.endsWith('-de')) {
@@ -72,6 +82,10 @@ Future<void> main(List<String> args) async {
       }
     }
     if (id == 'church.friedberg-ii') {
+      final links = pack.annotations.where((a) => a.data.containsKey('parallel'));
+      if (links.length != 1971 || links.map((a) => a.data['parallel']).toSet().length != 1971) {
+        throw StateError('Unexpected Liber extra links');
+      }
       for (final ref in ['X.pr', 'VI.pr', 'Clem.pr', 'X.3.5.12', 'VI.5.13.88']) {
         if (pack.resolve(ref).length != 1) throw StateError('Missing $ref');
       }
