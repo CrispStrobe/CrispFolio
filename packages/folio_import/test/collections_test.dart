@@ -476,12 +476,39 @@ void main() {
         expect(work.place, matches(r'^=Talmud/Bavli/.*/Hebrew/.*\.json$'));
       }
       PackInfo tractate(String name) => talmud.firstWhere((t) => t.id == 'sefaria.bavli.$name');
-      expect(commentariesOn(tractate('bava-batra')).map((e) => e.info().title), [
-        'Rashi on Bava Batra',
-        'Rashbam on Bava Batra',
-        'Tosafot on Bava Batra',
+      List<String> on(String name) => [
+        for (final e in commentariesOn(tractate(name))) e.info().id.split('.').skip(1).join('.'),
+      ];
+      expect(on('bava-batra'), [
+        for (final who in [
+          'rashi',
+          'rashbam',
+          'tosafot',
+          'gershom',
+          'ramban',
+          'rid',
+          'migash',
+          'agadot',
+        ])
+          '$who.bava-batra',
       ]);
-      expect(commentariesOn(tractate('tamid')).map((e) => e.info().title), ['Mefaresh on Tamid']);
+      expect(on('megillah'), [
+        for (final who in ['rashi', 'tosafot', 'chananel', 'ramban', 'ritva']) '$who.megillah',
+        'rid.megillah-first-recension',
+        'rid.megillah-second-recension',
+        'agadot.megillah',
+      ]);
+      final novellae = await worksOf(named('talmud-novellae'));
+      expect(novellae, hasLength(140));
+      for (final work in novellae) {
+        final info = named('talmud-novellae').entry(work).info();
+        final text = talmud.singleWhere((t) => explains(info, t)).id;
+        // Its lines are those of the text that it stands beside.
+        expect(work.place.split('|Talmud=').skip(1), [
+          if (work.id != 'talmud-novellae.gershom.makkot')
+            (await worksOf(named('sefaria'))).singleWhere((w) => w.id == text).place,
+        ]);
+      }
       expect(commentariesOn(named('sefaria').entry(at('', language: 'he')).info()), isEmpty);
 
       final books = await worksOf(named('mishneh-torah'));
@@ -501,6 +528,43 @@ void main() {
       ]);
     },
   );
+
+  test('the line of a comment is found by its first words', () {
+    const talmud =
+        '{"text":[[],[],["מאימתי קורין את שמע בערבין משעה שהכהנים נכנסים לאכול בתרומתן",'
+        '"עד סוף האשמורה הראשונה דברי רבי אליעזר","וחכמים אומרים עד חצות רבן גמליאל אומר",'
+        '"מעשה שבאו בניו מבית המשתה אמרו לו לא קרינו את שמע"],["תנא היכא קאי דקתני מאימתי"]]}';
+    final result = importTalmudCommentary(
+      jsonEncode({
+        'sectionNames': ['Daf', 'Comment'],
+        'text': [
+          <Object?>[],
+          <Object?>[],
+          [
+            // Another spelling, headings, and one without words of the Talmud.
+            "<b>מאימתי קורין</b> את שמע וכו' ביאור",
+            'גמרא: סוף האשמרה הראשונה. ביאור',
+            'ועוד נראה לפרש בדרך אחרת',
+            "תוס' בד\"ה באו בניו מבית המשתה כו' קשה",
+            'לא קרינו את שמע – ביאור',
+          ],
+          ['היכא קאי דקתני. פירוש', '...'],
+          // The tractate does not have this page.
+          ['עוד'],
+        ],
+      }),
+      talmud,
+      named('talmud-novellae').entry(at('', language: 'he')).info(),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['2a.1', '2a.2', '2a.4', '2b.1', '3a.1']);
+    expect(pack.passageText(1), 'גמרא: סוף האשמרה הראשונה. ביאור\nועוד נראה לפרש בדרך אחרת');
+    expect(pack.passageText(2).split('\n'), hasLength(2));
+    expect(result.warnings, {
+      'comment whose line was not found put after the one before': 2,
+      'part without words left out': 1,
+    });
+  });
 
   test('Targums and commentaries name a file for each book', () async {
     for (final (id, count, references) in [

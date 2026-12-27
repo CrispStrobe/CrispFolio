@@ -821,7 +821,9 @@ bool explains(PackInfo commentary, PackInfo text) {
   return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
 }
 
-final _onTalmud = RegExp(r'^talmud-commentaries\.[a-z]+\.(.+)$');
+final _onTalmud = RegExp(
+  r'^talmud-(?:commentaries|novellae)\.[a-z]+\.(.+?)(?:-(?:first|second|third)-recension)?$',
+);
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the
 /// reader's Compare menu.

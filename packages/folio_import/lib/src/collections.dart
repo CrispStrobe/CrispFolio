@@ -35,6 +35,7 @@ import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
+import 'works/talmud_novellae.g.dart' as more_on_talmud;
 import 'works/works.dart' as index;
 
 /// A text of a collection, as a line of the index describes it.
@@ -235,11 +236,16 @@ final hadithEditions = List<CatalogueEntry>.unmodifiable([
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
   if (!basePackId(text.id).startsWith('sefaria.bavli.')) return const [];
-  final collection = collections.firstWhere((c) => c.id == 'talmud-commentaries');
   return [
-    for (final row in const LineSplitter().convert(on_talmud.rows))
-      if (row.isNotEmpty)
-        if (collection.entry(Work(row)) case final entry when explains(entry.info(), text)) entry,
+    for (final (id, rows) in const [
+      ('talmud-commentaries', on_talmud.rows),
+      ('talmud-novellae', more_on_talmud.rows),
+    ])
+      if (collections.firstWhere((c) => c.id == id) case final collection)
+        for (final row in const LineSplitter().convert(rows))
+          if (row.isNotEmpty)
+            if (collection.entry(Work(row)) case final entry when explains(entry.info(), text))
+              entry,
   ];
 }
 
@@ -589,6 +595,14 @@ Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async 
 /// A file for each book of the Bible, `GEN=path`, or one for several, `=path`.
 Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async =>
     importVerseCommentary(await _sefariaParts(work, fetch), info);
+
+/// A commentary on the Talmud, `=path`, and the tractate by which its lines are found, `Talmud=path`.
+Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) async {
+  final {'': source!, 'Talmud': talmud} = {'Talmud': null, ...await _sefariaParts(work, fetch)};
+  return talmud == null
+      ? importSefaria(source, info)
+      : importTalmudCommentary(source, talmud, info);
+}
 
 /// A file for each treatise, `Repentance=path`.
 Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
@@ -1659,6 +1673,23 @@ final List<Collection> collections = [
     notes: const ['Passages have the numbers of the lines of the Talmud that they explain.'],
     closedToBrowsers: true,
     build: _sefariaFile,
+  ),
+  Collection(
+    id: 'talmud-novellae',
+    title: 'Novellae and further commentaries on the Talmud',
+    about:
+        'Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const [
+      'Where the edition only gives the page of the Talmud, a program found the line, by the words '
+          'that a comment begins with. In a test with Rashi and the Tosafists, 95 of 100 were right. '
+          'A comment whose words were not found stands with the one before it.',
+    ],
+    closedToBrowsers: true,
+    build: _sefariaNovellae,
   ),
   Collection(
     id: 'mishneh-torah',

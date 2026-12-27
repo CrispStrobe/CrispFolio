@@ -138,9 +138,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
   what is there already differently [does not help](DESIGN.md). Further texts
   gain less each time, so a fourth version needs another architecture, or whole sentences as context.
-- **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
-  Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
-  comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+- **More Hebrew from Sefaria**: the *Halachot* of the Rosh and the commentaries on the Rif, as texts to read by themselves; Rashba,
+  once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
+  those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
 - **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
