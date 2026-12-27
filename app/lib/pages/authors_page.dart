@@ -120,6 +120,7 @@ class _AuthorPageState extends State<AuthorPage> {
       for (final w in works)
         if (query.isEmpty ||
             plainName(w.shownTitle).contains(query) ||
+            w.translators.any((t) => plainName(t).contains(query)) ||
             w.variants.any((t) => plainName(t.facts.title).contains(query)))
           w,
     ];
@@ -143,7 +144,7 @@ class _AuthorPageState extends State<AuthorPage> {
                           onChanged: (text) => setState(() => _query = text),
                           textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
-                            labelText: tr('Title of the work'),
+                            labelText: tr('Title or translator'),
                             prefixIcon: const Icon(Icons.search),
                           ),
                         ),

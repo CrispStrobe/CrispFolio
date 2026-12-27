@@ -372,4 +372,58 @@ migne-fathers.hildefonsus-de-corona-virginis	la	104	Hildefonsus Toletanus	De cor
 migne-fathers.petrus-in-danielem	la	40	Petrus archidiaconus	Quaestiones in Danielem	Migne, Patrologia Latina 96	#;196143
 migne-fathers.orsiesius-doctrina	la	67	Orsiesius	Doctrina de institutione monachorum	Migne, Patrologia Latina 103	%,¶;278686
 migne-fathers.basilius-admonitio-ad-filium	la	41	Basilius Caesariensis	Admonitio ad filium spiritualem	Migne, Patrologia Latina 103	CAPUT,¶;228241
+migne-fathers.beda-de-argumentis-lunae	la	90	Beda Venerabilis	De argumentis lunae (auctor dubius)	Migne, Patrologia Latina 90	¶;261126
+migne-fathers.beda-de-arithmeticis-propositionibus	la	38	Beda Venerabilis	De arithmeticis propositionibus (auctor dubius)	Migne, Patrologia Latina 90	¶,!lines Incipiunt aliae|Propositionum;258441
+migne-fathers.beda-de-constitutione-mundi	la	79	Beda Venerabilis	De mundi coelestis terrestrisque constitutione (auctor dubius)	Migne, Patrologia Latina 90	¶;198135
+migne-fathers.beda-de-divisionibus-temporum	la	40	Beda Venerabilis	De divisionibus temporum (auctor dubius)	Migne, Patrologia Latina 90	%,¶;198112
+migne-fathers.beda-de-embolismo	la	33	Beda Venerabilis	De embolismo (auctor dubius)	Migne, Patrologia Latina 90	=,¶,!heads JANUARIUS|FEBRUARIUS|MARTIUS|MARS|APRILIS|MAIUS|JUNIUS|JULIUS|AUGUSTUS|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|PRIMA TABULA;198128
+migne-fathers.beda-de-octo-partibus-orationis	la	42	Beda Venerabilis	De octo partibus orationis (auctor dubius)	Migne, Patrologia Latina 90	¶;267524
+migne-fathers.beda-cunabula-grammaticae	la	56	Beda Venerabilis	Cunabula grammaticae artis Donati (auctor dubius)	Migne, Patrologia Latina 90	¶;258432
+migne-fathers.beda-de-ratione-computi	la	61	Beda Venerabilis	De ratione computi (auctor dubius)	Migne, Patrologia Latina 90	CAPUT|CAP,¶;198101
+migne-fathers.beda-de-substantiis	la	50	Beda Venerabilis	De substantiis (auctor dubius)	Migne, Patrologia Latina 90	¶;226023
+migne-fathers.elementa-philosophiae	la	156	Guillelmus de Conchis	De elementis philosophiae	Migne, Patrologia Latina 90	LIBER,¶;198181
+migne-fathers.beda-ephemeris	la	113	Beda Venerabilis	Ephemeris sive computus vulgaris (auctor dubius)	Migne, Patrologia Latina 90	=,¶;264813
+migne-fathers.beda-musica-quadrata	la	39	Beda Venerabilis	Musica quadrata seu mensurata (auctor dubius)	Migne, Patrologia Latina 90	¶;198139
+migne-fathers.beda-musica-theorica	la	31	Beda Venerabilis	Musica theorica (auctor dubius)	Migne, Patrologia Latina 90	¶;198137
+migne-fathers.beda-sententiae-philosophicae	la	447	Beda Venerabilis	Sententiae philosophicae ex Aristotele et Cicerone (auctor dubius)	Migne, Patrologia Latina 90	SECTIO,¶;226025
+migne-fathers.beda-de-computo	la	15	Beda Venerabilis	De computo (auctor dubius)	Migne, Patrologia Latina 90	¶;198111
+migne-fathers.beda-de-signis-coeli	la	13	Beda Venerabilis	De signis coeli (auctor dubius)	Migne, Patrologia Latina 90	¶;226033
+migne-fathers.beda-de-tonitruis	la	9	Beda Venerabilis	De tonitruis (auctor dubius)	Migne, Patrologia Latina 90	¶;198105
+migne-fathers.beda-de-divisione-numerorum	la	12	Beda Venerabilis	De divisione numerorum (auctor dubius)	Migne, Patrologia Latina 90	¶;198119
+migne-fathers.beda-de-circulis-sphaerae	la	9	Beda Venerabilis	De circulis sphaerae et polo (auctor dubius)	Migne, Patrologia Latina 90	¶;198140
+migne-fathers.beda-de-phlebotomia	la	7	Beda Venerabilis	De phlebotomia (auctor dubius)	Migne, Patrologia Latina 90	¶;226028
+migne-fathers.beda-de-astrolabio	la	6	Beda Venerabilis	De astrolabio (auctor dubius)	Migne, Patrologia Latina 90	¶;261127
+migne-fathers.beda-interpretatio-sibyllinorum	la	18	Beda Venerabilis	Interpretatio Sibyllinorum verborum (auctor dubius)	Migne, Patrologia Latina 90	¶;226022
+migne-fathers.vita-bedae	la	16	Auctor incertus	Vita Bedae	Migne, Patrologia Latina 90	#,¶,!skip :1.>VITA BEDAE;211436
+migne-fathers.turgotus-vita-bedae	la	35	Turgotus Dunelmensis	Vita Bedae	Migne, Patrologia Latina 90	CAPUT,#,¶,!skip COMMENTARIUS PRAEVIUS>VEN. BEDAE VITA,!from Antonius a Wod;211437
+migne-fathers.beda-in-pentateuchum	la	604	Beda Venerabilis	Commentarii in Pentateuchum (auctor dubius)	Migne, Patrologia Latina 91	(?:EXPOSITIO|EXPLANATIO) IN,CAPUT|CAPP|CAPITA,¶;263962
+migne-fathers.beda-fragmenta-in-proverbia	la	39	Beda Venerabilis	Fragmenta in Proverbia Salomonis	Migne, Patrologia Latina 91	=,¶,!heads IN CAPUT|IN IDEM|DE SALOMONE;174432
+migne-fathers.beda-aliquot-quaestiones	la	83	Beda Venerabilis	Aliquot quaestionum liber	Migne, Patrologia Latina 92	QUAESTIO,¶,+QUAESTIO I:Putant quidam magos;174524
+migne-fathers.beda-in-ioannem	la	894	Beda Venerabilis	In Evangelium S. Ioannis (auctor dubius)	Migne, Patrologia Latina 92	CAPUT,¶;263990
+migne-fathers.beda-in-matthaeum	la	346	Beda Venerabilis	In Evangelium S. Matthaei (auctor dubius)	Migne, Patrologia Latina 92	CAPUT,¶;263993
+migne-fathers.beda-quaestiones-super-exodum	la	80	Beda Venerabilis	Quaestiones super Exodum (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;174533
+migne-fathers.beda-quaestiones-super-leviticum	la	33	Beda Venerabilis	Quaestiones super Leviticum (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;174534
+migne-fathers.beda-quaestiones-super-numeros	la	45	Beda Venerabilis	Quaestiones super Numeros (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;174535
+migne-fathers.beda-quaestiones-super-deuteronomium	la	26	Beda Venerabilis	Quaestiones super Deuteronomium (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;174536
+migne-fathers.beda-quaestiones-super-iosue	la	21	Beda Venerabilis	Quaestiones super librum Iesu Nave (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;174541
+migne-fathers.beda-quaestiones-super-iudices	la	24	Beda Venerabilis	Quaestiones super librum Iudicum (auctor dubius)	Migne, Patrologia Latina 92	CAPUT|CAPUD,¶;180645
+migne-fathers.beda-quaestiones-super-ruth	la	4	Beda Venerabilis	Quaestiones super librum Ruth (auctor dubius)	Migne, Patrologia Latina 92	¶;174522
+migne-fathers.beda-quaestiones-super-reges	la	87	Beda Venerabilis	Quaestiones super libros Regum (auctor dubius)	Migne, Patrologia Latina 92	(?:IN LIBRUM|IN),CAPUT,¶;225292
+migne-fathers.beda-quaestiones-super-genesim	la	472	Beda Venerabilis	Quaestiones super Genesim (auctor dubius)	Migne, Patrologia Latina 93	¶;277441
+migne-fathers.beda-de-sex-dierum-creatione	la	100	Beda Venerabilis	De sex dierum creatione (auctor dubius)	Migne, Patrologia Latina 93	=,¶,!heads DE|VOX;277717
+migne-fathers.beda-in-psalmum-lii	la	98	Beda Venerabilis	Sermo in Psalmum LII (auctor dubius)	Migne, Patrologia Latina 92	=,¶,!heads IN PSALMUM;267514
+migne-fathers.beda-de-officiis	la	30	Beda Venerabilis	De officiis (auctor dubius)	Migne, Patrologia Latina 94	=,¶,!heads DE|ITEM|ITERUM|RATIO|II DE|III DE;227789
+migne-fathers.beda-excerptiones	la	69	Beda Venerabilis	Excerptiones patrum, collectanea, flores (auctor dubius)	Migne, Patrologia Latina 94	¶;225314
+migne-fathers.beda-hymni	la	59	Beda Venerabilis	Hymni XIII	Migne, Patrologia Latina 94	HYMNUS,¶;253108
+migne-fathers.beda-libellus-precum	la	33	Beda Venerabilis	Libellus precum	Migne, Patrologia Latina 94	=,¶,!heads CANTICUM|ORATIONES,!skip ADMONITIO PRAEVIA>INCIPIT VENERABILIS;227788
+migne-fathers.beda-de-die-iudicii	la	8	Beda Venerabilis	De die iudicii	Migne, Patrologia Latina 94	¶;227823
+migne-fathers.beda-de-remediis-peccatorum	la	27	Beda Venerabilis	De remediis peccatorum (auctor dubius)	Migne, Patrologia Latina 94	=,¶,!heads DE|POENITENTIALE|ITEM|PRAEFATIO;227827
+migne-fathers.beda-de-meditatione-passionis	la	23	Beda Venerabilis	De meditatione passionis Christi per septem horas diei (auctor dubius)	Migne, Patrologia Latina 94	=,¶,!heads MEDITATIO|PRAEFATIO;227792
+migne-fathers.beda-passio-iustini	la	18	Beda Venerabilis	Passio sancti Iustini martyris (auctor dubius)	Migne, Patrologia Latina 94	¶;258244
+migne-fathers.beda-chronicon-breve	la	15	Beda Venerabilis	Chronicon breve (auctor dubius)	Migne, Patrologia Latina 94	AETAS,¶;228984
+migne-fathers.homiliarius-de-tempore	la	874	Paulus Vinfridus	Homiliarius: homiliae de tempore	Migne, Patrologia Latina 95	HOMILIA,¶;196080
+migne-fathers.homiliarius-de-sanctis	la	316	Paulus Vinfridus	Homiliarius: homiliae de sanctis	Migne, Patrologia Latina 95	HOMILIA,¶;196081
+migne-fathers.paulus-diaconus-carmina	la	39	Paulus Vinfridus	Epistolae et carmina	Migne, Patrologia Latina 95	SECTIO,EPISTOLA|CARMEN,¶;256330
+migne-fathers.festus-schedae	la	48	Sextus Pompeius Festus	Schedae apud Pomponium Laetum	Migne, Patrologia Latina 95	Pag\.,¶;264095
+migne-fathers.festus-fragmentum	la	246	Sextus Pompeius Festus	Fragmentum de significatione verborum	Migne, Patrologia Latina 95	Pag\.,¶;264097
 ''';

@@ -572,9 +572,9 @@ void main() {
     for (final m in markModels) {
       double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
       // Those that are compared with the texts keep the share of the whole word.
-      expect(m.measured.isEmpty, m.surer || m.rules, reason: m.id);
+      expect(m.measured.isEmpty, m.surer || m.rules || m.experimental, reason: m.id);
       if (m.measured.isEmpty) {
-        expect(judged(0.95), 0.3, reason: m.id);
+        expect(judged(0.95), m.experimental ? 0.0 : 0.3, reason: m.id);
         continue;
       }
       var before = 0.0;
@@ -1121,6 +1121,19 @@ void main() {
       (w) => w['title'] == 'Republic',
     );
     expect((republic['languages'] as Json).keys, containsAll(['grc', 'de', 'en']));
+    // Between a language and its texts stands who translated them.
+    final ion = await run('corpus', {'query': 'plato ion'});
+    final german = (ion['languages'] as List).cast<Json>().singleWhere(
+      (l) => l['language'] == 'de',
+    );
+    expect(
+      {for (final t in german['texts'] as List) (t as Json)['translator']},
+      {'Friedrich Schleiermacher'},
+    );
+    expect(showCorpus(ion), contains('\nde\n translated by Friedrich Schleiermacher\n'));
+    // Whoever is no author, and in no title, may be a translator.
+    final scorso = await run('corpus', {'query': 'francesco scorso'});
+    expect(showCorpus(scorso), contains('Theophanes Cerameus'));
 
     // By the title of a translation, and in one language.
     final odes = await run('corpus', {'query': 'horace odes', 'language': 'la'});

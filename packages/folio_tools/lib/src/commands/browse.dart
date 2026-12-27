@@ -16,10 +16,18 @@ Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
   if (_corpusMade case (final made, final corpus) when made == key) return corpus;
   final offered = _offered ??= await corpusTexts(collections);
   final installed = {for (final p in own) p.id: p};
-  final corpus = Corpus.of([
-    for (final t in offered) (facts: t.facts, offered: t, own: installed.remove(t.id)),
-    for (final p in installed.values) (facts: factsOf(p), offered: null, own: p),
-  ], (_CorpusItem t) => t.facts);
+  final corpus = Corpus.of(
+    [
+      for (final t in offered) (facts: t.facts, offered: t, own: installed.remove(t.id)),
+      for (final p in installed.values) (facts: factsOf(p), offered: null, own: p),
+    ],
+    (_CorpusItem t) => t.facts,
+    translatorOf: (t) => t.offered?.translator ?? (t.own == null ? null : translatorOfPack(t.own!)),
+    within: worksInGraeca([
+      for (final t in offered)
+        if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+    ]),
+  );
   _corpusMade = (key, corpus);
   return corpus;
 }
@@ -104,10 +112,17 @@ _lookUp(Corpus<_CorpusItem> corpus, List<String> words) {
       }
     }
   }
+  final works = [for (final author in corpus.authors) ...author.works];
+  final called = _worksTitled(works, words);
   return (
     titled: true,
     authors: const [],
-    works: _worksTitled([for (final author in corpus.authors) ...author.works], words),
+    works: called.isNotEmpty
+        ? called
+        : [
+            for (final w in works)
+              if (w.translators.any((t) => words.every(' ${plainName(t)}'.contains))) w,
+          ],
     others: const [],
   );
 }
@@ -168,16 +183,22 @@ Json _listed(
     return {'works': <Json>[], 'only_in': languages.toList()};
   }
   if (some case [final work] when open || some.length == 1) {
-    final languages = <String, List<Json>>{};
-    for (final t in texts(work)) {
-      (languages[t.facts.language] ??= []).add(
-        _offer(
-          t,
-          part: work.partOf(t.facts.id),
-          volume: work.holdsMore(t.facts.id),
-          begins: work.placeIn(t.facts.id),
-        ),
-      );
+    final languages = <String, List<Json>>{}, wanted = texts(work).toSet();
+    for (final l in work.languages) {
+      for (final by in l.translators) {
+        for (final t in by.variants) {
+          if (!wanted.contains(t)) continue;
+          (languages[t.facts.language] ??= []).add(
+            _offer(
+              t,
+              translator: by.translator,
+              part: work.partOf(t.facts.id),
+              volume: work.holdsMore(t.facts.id),
+              begins: work.placeIn(t.facts.id),
+            ),
+          );
+        }
+      }
     }
     return {
       'author': work.author,
@@ -210,7 +231,13 @@ Map<String, int> _countOf(List<String> languages) {
 
 String _countText(Object? n, String what) => '$n $what${n == 1 ? '' : 's'}';
 
-Json _offer(_CorpusItem t, {List<int>? part, bool volume = false, String? begins}) {
+Json _offer(
+  _CorpusItem t, {
+  String? translator,
+  List<int>? part,
+  bool volume = false,
+  String? begins,
+}) {
   final info = t.own ?? t.offered!.info;
   return {
     'id': info.id,
@@ -219,6 +246,7 @@ Json _offer(_CorpusItem t, {List<int>? part, bool volume = false, String? begins
     if (volume) 'holds_other_works': true,
     'begins_at': ?begins,
     'edition': ?info.edition,
+    'translator': ?translator,
     'licence': info.licence.id,
     'collection': ?t.offered?.collection?.id,
     'installed': t.own != null,
@@ -244,10 +272,14 @@ String showCorpus(Json r) => [
     [if (r['author'] != '') r['author'], r['title']].join(', '),
     for (final l in languages.cast<Json>()) ...[
       '\n${l['language']}',
-      for (final t in _list(l, 'texts'))
+      for (final (i, t) in _list(l, 'texts').indexed) ...[
+        if (t['translator'] != null &&
+            (i == 0 || t['translator'] != _list(l, 'texts')[i - 1]['translator']))
+          ' translated by ${t['translator']}',
         '  ${t['id']}  '
             '${t['part'] == null && t['holds_other_works'] != true ? t['edition'] ?? t['title'] : t['title']} '
             '(${[t['licence'], if (t['holds_other_works'] == true) 'with other works', if (t['begins_at'] != null) 'from ${t['begins_at']}', if (t['installed'] == true) 'installed'].join('; ')})',
+      ],
     ],
   ],
   if (r['more'] != null) '… ${r['more']} more',

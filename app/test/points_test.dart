@@ -16,6 +16,20 @@ ImportResult verses(String id, List<String> verses) => importMacula([
       'JHN 1:${v + 1}!${i + 1}\t$w\t${v == 0 && i == 0 ? ', ' : ' '}\t\t\t\t',
 ], info(id, 'grc', 'bible'));
 
+Future<void> checkDetails(WidgetTester tester, Finder details) async {
+  expect(details, findsNothing);
+  final row = find
+      .ancestor(of: find.textContaining('Vowel marks via ').first, matching: find.byType(Row))
+      .first;
+  await tapVisible(
+    tester,
+    find.descendant(of: row, matching: find.byTooltip('Technical metadata')),
+  );
+  expect(details, findsOneWidget);
+  await tester.tap(find.text('Close'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final size in [phone, desktop]) {
     testWidgets('accents are added in the reader, explained and hidden ($size)', (tester) async {
@@ -79,7 +93,7 @@ void main() {
       }
 
       await tap(compose('τίς'));
-      expect(find.textContaining('added by a program, doubtful'), findsOneWidget);
+      await checkDetails(tester, find.textContaining('added by a program, doubtful'));
       expect(find.textContaining(compose('τις')), findsOneWidget);
       if (size == phone) {
         await tester.tapAt(const Offset(200, 20));
@@ -234,13 +248,13 @@ void main() {
     // On to the next doubt, and from the last one back to the first.
     await tester.tap(find.text('Next doubtful word (2 more in this section)'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('doubtful (60 %)'), findsOneWidget);
+    await checkDetails(tester, find.textContaining('doubtful (60 %)'));
     await tester.tap(find.text('Next doubtful word (one more in this section)'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('doubtful (70 %)'), findsOneWidget);
+    await checkDetails(tester, find.textContaining('doubtful (70 %)'));
     await tester.tap(find.text('Next doubtful word (one more in this section)'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('doubtful (60 %)'), findsOneWidget);
+    await checkDetails(tester, find.textContaining('doubtful (60 %)'));
     await tester.tapOnText(
       find.textRange.ofSubstring(
         other,
@@ -312,7 +326,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Points and accents added by a program, doubtful (55 %)'), findsOneWidget);
+    await checkDetails(tester, find.text('Points and accents added by a program, doubtful (55 %)'));
     expect(find.text(compose('كِتَابٍ')), findsOneWidget);
     expect(find.text(compose('كُتُبٌ')), findsOneWidget);
     expect(find.text(compose('كَتَّابٌ')), findsOneWidget);
@@ -337,7 +351,7 @@ void main() {
     await tester.tap(find.text('Case endings'));
     await tester.pumpAndSettle();
     expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), isEmpty);
-    expect(find.text('Points and accents added by a program (95 %)'), findsOneWidget);
+    await checkDetails(tester, find.text('Points and accents added by a program (95 %)'));
     expect(find.text(compose('كِتَابٍ')), findsNothing);
     expect(find.text(compose('كُتُب')), findsOneWidget);
     expect(find.text('5 %'), findsOneWidget);

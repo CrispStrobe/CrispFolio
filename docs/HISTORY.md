@@ -10,15 +10,38 @@ Completed plan items and lanes, newest first.
   Syriac by the same numbers, for `tool/fathers_tei.py` gives them the sections of the originals where the translators count otherwise
   ([what it leaves out](SOURCES.md#church-fathers-in-english)). Works that Migne prints without an author, such as the *Apostolic Constitutions* and the
   *Testaments of the Twelve Patriarchs*, stand with their other editions now.
+- **Who translated it.** Every translation in the catalogue is looked up for its translator, and between the language and the source stands
+  the name: *English*, *Benjamin Jowett*, *Perseus*. 2,082 texts name one of 393 people, each in one spelling. 74 are
+  old versions whose makers nobody knows, and 143 come from sources that do not say, which the app says as well. Search finds
+  translators, in the app and with `folio corpus` and `folio works`, and a pack made from now on has the field `translator`
+  ([how](DESIGN.md#who-translated-a-text)).
+- **The Latin of the Patrologia Graeca under the works that it translates.** 59 volumes were offered as volumes only. Now 338 works in them,
+  from Hippolytus to Bessarion, stand under their authors, and open where they begin; 123 name their translator, as the volume does. Single Greek
+  works (`patrologia-graeca-works`) can have the Latin columns beside them, as whole volumes could. The Greek files of
+  volume 87, part 2, count the columns from 22; now they have Migne's numbers, from 1545.
+- Added [16 church history and historical law editions and excerpts](CHURCH_SOURCES.md)
+  in five languages, with pinned sources and checksums.
+- Bundled Noto Sans Thai for Thai Bible titles and reading, including offline.
+
+- Added optional CrispTashkeel for Arabic vowel marks. Its output has
+  no calibrated percentage. Reading aids and selected words name the
+  source inline and put technical details behind the information button.
+
+- Drey proofreading connects scan pages, the diplomatic transcription
+  and reading paragraphs. Restoring a correction creates a new draft.
+
+- ARI-01 and ARI-03 corrected edition metadata and added [projections of
+  Bekker line positions](ARISTOTLE_EDITIONS.md) with explicit uncertainty.
+  Lexicon queries can filter by author and sort by headword or frequency.
+- BIB-09 added a cross-edition concordance to the CLI and MCP.
+- Desktop and CLI users can scan vocalized Arabic verse with Crisp Arud.
+  [Blind review sheets](nlp-review-panels.md) support independent POS checks.
+
 - **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
   authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
   in prose, sections in the order 1, 10, 11, 2. Here they have titles, their own order and places as readers cite them, such as
   `ghazal.22.3`. The authors are found under their Persian names and the usual English ones.
-- **More commentaries beside the Talmud: Ramban, Ritva, Rabbeinu Chananel, Tosafot Rid, Maharsha and others.** The collection
-  `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
-  the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
-  known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
 - **1,281 more Hebrew works of Project Ben-Yehuda, 9.4 million words.** The collection `ben-yehuda-classics` has authors who
   died by 1925: Smolenskin, Krochmal, Schulman, Fuenn, Milton and Shakespeare in Hebrew, Leon Modena, and poems by Abraham ibn Ezra.
   Short works stand together, a text for each author. [Which, and what is left out](SOURCES.md#authors-of-project-ben-yehuda-who-died-by-1925):
@@ -26,19 +49,7 @@ Completed plan items and lanes, newest first.
 - **Points for the Hebrew of the Haskalah: the rules stay first.** On 20 pointed works of Project Ben-Yehuda the rules with the
   rabbinic model have 78 to 81 % of the words right, the model for modern Hebrew 64 to 66 %, fewer than no model
   ([measurements](DESIGN.md#points-for-the-hebrew-of-the-haskalah)).
-- **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
-  `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
-  57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where
-  `qͥbꝰ`, `ꝓpt̓` and `dn̄s` stand ([measurements](DESIGN.md)). `⁊` is a word now, and is found as *et*.
-- **What came in this week, beside what was there.** Galen, Aristotle, Alexander, Ptolemy and Archimedes have their Arabic
-  and Latin versions from the Arabic and Latin Corpus in the same place as the Greek: 36 texts. The Latin *De accidenti et morbo* is
-  four books of Galen in one, and stands under each. *De utilitate pulsus*, which the corpus calls *On the Use of Breathing*, is his
-  book on the pulse. The Reichenau prints stood under "Reichenau (collection)", with titles such as *Hec est noua queda[m]*. The
-  first pages say who wrote them and what they are (`tool/blb_prints.txt`): Ulrich Molitor on witches, Vespucci's *Mundus novus* in Latin and German,
-  Trithemius, Tortelli, Gregory the Great. They have a language now, too, and with it dictionaries. Sixteen authors who had two names have one,
-  among them al-Ghazali, Peter Lombard and Innocent III, but not Gaudentius of Brescia and Gaudenzio da Brescia, who are two.
-  Thirty commentaries and studies whose title names the Qur'an stood among its editions. They stand under their authors now, and seven
-  Greek pseudepigrapha, such as the *Letter of Aristeas* and the *Testament of Abraham*, stand with their other editions.
+
 - Arabic–Latin parallel previews offer optional lexical cues at a selected
   occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)
   found the target in the first two results for all 17 Arabic queries.
@@ -80,11 +91,12 @@ Completed plan items and lanes, newest first.
 - [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
   covered 26 verses and 184 written words with three models. Optional analysis
   without vowel marks restores the original spelling and UTF-8 byte ranges.
-- The Hadith browser groups 17 vocalized, two partly vocalized and nine
+- The Hadith browser groups 19 vocalized, four partly vocalized and nine
   unvocalized editions.
   The store filter applies per edition. The first five volumes of
   al-Ṭūsī’s *Tahḏīb al-aḥkām* contain 7,008 reports. The first three books of
-  *al-Kāfī* I and both volumes of *ʿUyūn aḫbār al-Riḍā* are also available.
+  *al-Kāfī* I, books 2–4 of volume II, *Kāmil al-ziyārāt* and both volumes
+  of *ʿUyūn aḫbār al-Riḍā* are also available.
 - BIB-06/07 added [21 historical witness selections](BIBLICAL_APOCRYPHA.md)
   under Apocrypha and pseudepigrapha with German and French catalogue labels.
 - Drey’s 1819 edition is available as a reading text and diplomatic transcript.
@@ -97,11 +109,36 @@ Completed plan items and lanes, newest first.
 - The [offline Latin passage finder](alcorpus-chapters.md) checks four
   pinned XML files and accounts for merged and reordered chapters of Ibn
   Sīnā. The ten retrieval checks passed on the actual source editions.
+- **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
+  `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
+  57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where
+  `qͥbꝰ`, `ꝓpt̓` and `dn̄s` stand ([measurements](DESIGN.md)). `⁊` is a word now, and is found as *et*.
+- **What came in this week, beside what was there.** Galen, Aristotle, Alexander, Ptolemy and Archimedes have their Arabic
+  and Latin versions from the Arabic and Latin Corpus in the same place as the Greek: 36 texts. The Latin *De accidenti et morbo* is
+  four books of Galen in one, and stands under each. *De utilitate pulsus*, which the corpus calls *On the Use of Breathing*, is his
+  book on the pulse. The Reichenau prints stood under "Reichenau (collection)", with titles such as *Hec est noua queda[m]*. The
+  first pages say who wrote them and what they are (`tool/blb_prints.txt`): Ulrich Molitor on witches, Vespucci's *Mundus novus* in Latin and German,
+  Trithemius, Tortelli, Gregory the Great. They have a language now, too, and with it dictionaries. Sixteen authors who had two names have one,
+  among them al-Ghazali, Peter Lombard and Innocent III, but not Gaudentius of Brescia and Gaudenzio da Brescia, who are two.
+  Thirty commentaries and studies whose title names the Qur'an stood among its editions. They stand under their authors now, and seven
+  Greek pseudepigrapha, such as the *Letter of Aristeas* and the *Testament of Abraham*, stand with their other editions.
+- **More commentaries beside the Talmud: Ramban, Ritva, Rabbeinu Chananel, Tosafot Rid, Maharsha and others.** The collection
+  `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
+  the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
+  known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
 - **FD-30, FD-32: one better model for all older Hebrew.** `marks-rabbinic-hebrew` is now its third version. On six works that
   it has not learnt from, 80.5 instead of 79.3 % of the words come out right, and 82.5 instead of 82.1 % with the rules. On five
   books of the Bible it has 77.8 %, the older model 76.5 %, so it is now offered for the Bible, too, and `marks-older-hebrew`
   no more. Whoever has that keeps it; whoever has the second version keeps it until `folio get marks-rabbinic-hebrew`
   replaces it. [Measurements](DESIGN.md#points-and-accents).
+- **Councils and liturgy, after Migne** (`migne-councils`): 47 Latin works, 1.46 million words. The Spanish collection of 73 councils and 103 decretals, where each canon is
+  found by the number of its council; Quesnel's *Codex canonum*, Irish canons, the *Liber diurnus*, formularies and rules for monks; the Mozarabic missal and breviary by feasts, with
+  psalter and hymns; the *Ordines Romani*, the *Missa Illyrica* and the prayers of Grimald ([SOURCES.md](SOURCES.md#councils-and-liturgy-latin-wikisource)).
+- The importer knows headings that begin with a Roman number (`XLVI CONCILIUM TOLETANUM`, `CAP. II. De Dominica`), titles in any letters (`!lines Ymnus`), and headings
+  after the page of an old edition (`146 FERIA QUARTA`). The older works stay as they were.
+- **69 more works after Migne**, 1.05 million words. Under Bede's name the works on time, numbers, music and the heavens, the commentaries on Genesis to Kings, Matthew and John, his
+  hymns and prayers; the homilies through the year of Paul the Deacon, with his letters and poems; Festus; Alcuin on the liturgy, Adso on the Antichrist, Theodore's penitential and Eriugena's *Ambigua*
+  ([SOURCES.md](SOURCES.md#latin-church-fathers-latin-wikisource)). Doubtful works say so in the title. One page had nonsense words in its newest versions; we take an earlier one.
 
 ## 2026-12-26
 

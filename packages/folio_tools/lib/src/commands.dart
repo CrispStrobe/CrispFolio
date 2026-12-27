@@ -17,7 +17,9 @@ import 'package:folio_import/folio_import.dart'
         manuscriptsAddress,
         noteOf,
         worksOf,
-        worksWith;
+        worksWith,
+        translatorOfPack,
+        worksInGraeca;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
@@ -167,7 +169,8 @@ const _withCaseEndings = Param(
 const _markModelParam = Param(
   'model',
   'no: only from texts, without a model; or the id of a model, such as marks-hebrew for modern '
-      'Hebrew. Use mishnah for Kaufmann readings with marks-older-hebrew-rules.',
+      'Hebrew. Use mishnah for Kaufmann readings with marks-older-hebrew-rules. '
+      'Use marks-tashkeel for experimental Arabic vowel signs without confidence estimates.',
   fallback: 'yes',
 );
 
@@ -183,6 +186,7 @@ Json _source(PackInfo info) => {
   'id': info.id,
   'title': info.title,
   'edition': ?info.edition,
+  'translator': ?translatorOfPack(info),
   'licence': info.licence.id,
   'attribution': info.attribution,
 };

@@ -50,7 +50,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 `folio get` fetches single texts, dictionaries and models. `folio works` looks through the
 collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose,
 Jerome, Augustine, Leo, Boethius, Gregory the Great, Isidore, Bede, Eriugena, Alcuin, Hincmar and others by book, chapter and
-paragraph, 1,985 Greek works by the columns of Migne), the fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin
+paragraph, councils, the Mozarabic liturgy, 1,985 Greek works by the columns of Migne), the fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin
 Library, Syriac, Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the
 collections".
 
@@ -672,6 +672,27 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 
+For Arabic, Ichkil remains the default. **CrispTashkeel** is a separate
+experimental Q8_0 model (3,081,536 bytes) by CrispStrobe, released under
+CC BY 4.0 using al-Mawardi (ClArTTS) and al-Kulayni (Thaqalayn). Installing
+it leaves automatic selection unchanged. Request it explicitly for each run.
+
+```sh
+./folio get marks-tashkeel
+./folio marks --model=marks-tashkeel 'ذهب الرجل إلى السوق'
+./folio marks --model=marks-tashkeel --json 'ذهب الرجل إلى السوق'
+./folio add-marks BOOK --model=marks-tashkeel
+```
+
+Replace `BOOK` with an installed Arabic text ID. In the reader, open **Points
+and accents** for an unvowelled Arabic text, download **CrispTashkeel**, then
+choose **Use this experimental model**. This works even when Ichkil is installed.
+The reader keeps the original text and any readings you chose. Installed editions
+still supply quotations and confident readings. Check all remaining pilot
+suggestions against the source. They appear as doubtful because word accuracy
+has not been calibrated. The `marks` JSON flags these suggestions with
+`uncalibrated: true` and omits the `share` percentage.
+
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
@@ -783,7 +804,7 @@ reading order. A match suggests a passage to check and does not establish borrow
 
 In the library, **Browse by author and work** lists all texts and facsimiles across
 collections. Choose an initial or type a name, then open a work to compare its
-languages, sources and editions. The search recognizes alternate names such as
+languages, translators, sources and editions. The name of a translator finds what they translated. The search recognizes alternate names such as
 *Nicolaus Cusanus* and *Nicholas of Cusa*. A name can start at any word, so
 *Platon* finds Plato and skips *Neoplatonicus*. **By source** lists the collections one by one.
 In the reader, **Translations and other editions** in the menu lists related

@@ -552,6 +552,65 @@ class _ReadingAidsState extends State<ReadingAids> {
   }
 }
 
+/// Use the saved record even when the user has since changed the default model.
+class VowelProvenance {
+  VowelProvenance(this.info, this.shelf, {bool applied = true})
+    : recorded = applied ? marksNotes(info).join('\n') : '';
+
+  final PackInfo info;
+  final Shelf shelf;
+  final String recorded;
+  late final usedModels = [
+    if (recorded.isNotEmpty)
+      for (final m in markModelsFor(info.language))
+        if (recorded.contains('read by ${m.credit}') || recorded.contains(', and ${m.credit}')) m,
+  ];
+  late final sources = [
+    if (recorded.isNotEmpty)
+      for (final p in shelf.packs)
+        if (p.id != info.id &&
+            (recorded.contains('learnt from ${p.title}') || recorded.contains('; ${p.title}')))
+          p,
+  ];
+
+  String get label => tr('Vowel marks via {0}', [
+    usedModels.isNotEmpty
+        ? usedModels.map((m) => trMessage(m.title).split(' (').first).join(' + ')
+        : sources.isNotEmpty
+        ? sources.first.shownTitle
+        : 'CrispFolio',
+  ]);
+
+  void show(BuildContext context, {required String title, String? details, PackInfo? offered}) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (details != null) Text(details),
+              if (recorded.isNotEmpty) SelectableText(recorded),
+              for (final m in usedModels) ...[
+                Credit('${trMessage(m.title)} · ${m.id} · ${m.licence} · ${m.credit}'),
+                ModelSource(m.address),
+                if (m.sha256 case final sha?) SelectableText('SHA-256 · $sha'),
+              ],
+              for (final p in [if (offered != null && recorded.isEmpty) offered, ...sources]) ...[
+                Credit('${p.id} · ${p.licence.name} · ${p.attribution}'),
+                ModelSource(p.source),
+              ],
+            ],
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      ),
+    );
+  }
+}
+
 class _AidTile extends StatelessWidget {
   const _AidTile(this.aid, this.pack, {this.onBeside, this.onTranslate, this.choice});
 
@@ -578,21 +637,11 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
-    final recorded = aid.kind == AidKind.points && model == null && !aid.more
-        ? marksNotes(pack.info).join('\n')
-        : '';
-    final usedModels = [
-      if (recorded.isNotEmpty)
-        for (final m in markModelsFor(pack.info.language))
-          if (recorded.contains('read by ${m.credit}') || recorded.contains(', and ${m.credit}')) m,
-    ];
-    final sources = [
-      if (recorded.isNotEmpty)
-        for (final p in shelf.packs)
-          if (p.id != id &&
-              (recorded.contains('learnt from ${p.title}') || recorded.contains('; ${p.title}')))
-            p,
-    ];
+    final provenance = VowelProvenance(
+      pack.info,
+      shelf,
+      applied: aid.kind == AidKind.points && model == null && !aid.more,
+    );
     final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
@@ -684,13 +733,7 @@ class _AidTile extends StatelessWidget {
         null,
       ),
       AidKind.points when hasAddedMarks(pack.info) && !_couldBeBetter(shelf) => (
-        tr('Vowel marks via {0}', [
-          usedModels.isNotEmpty
-              ? usedModels.map((m) => trMessage(m.title)).join(' + ')
-              : sources.isNotEmpty
-              ? sources.first.shownTitle
-              : 'CrispFolio',
-        ]),
+        provenance.label,
         null,
         null,
       ),
@@ -754,35 +797,7 @@ class _AidTile extends StatelessWidget {
         showModelAbout(context, model, details: benchmark);
         return;
       }
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(title),
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (benchmark != null) Text(benchmark),
-                if (recorded.isNotEmpty) SelectableText(recorded),
-                for (final m in usedModels) ...[
-                  Credit('${m.id} · ${m.licence} · ${m.credit}'),
-                  ModelSource(m.address),
-                  if (m.sha256 case final sha?) SelectableText('SHA-256 · $sha'),
-                ],
-                for (final p in [
-                  if (entry != null && recorded.isEmpty) entry.info(),
-                  ...sources,
-                ]) ...[
-                  Credit('${p.id} · ${p.licence.name} · ${p.attribution}'),
-                  ModelSource(p.source),
-                ],
-              ],
-            ),
-          ),
-          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-        ),
-      );
+      provenance.show(context, title: title, details: benchmark, offered: entry?.info());
     }
 
     // Models and further texts for the points add nothing by themselves.
@@ -820,6 +835,17 @@ class _AidTile extends StatelessWidget {
               children: [
                 Text(title, style: theme.bodyMedium),
                 ?choice,
+                if (aid.kind == AidKind.points && here && model is MarkModel && model.experimental)
+                  TextButton(
+                    onPressed: adding || loading
+                        ? null
+                        : () => add(
+                            shelf.addPoints(id, selected: model),
+                            tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+                            tr('Experimental vowel signs added. Check each suggestion.'),
+                          ),
+                    child: Text(tr('Use this experimental model')),
+                  ),
                 if (aid.kind == AidKind.points && here && model?.id == mishnahRules.id)
                   TextButton(
                     onPressed: adding || loading
@@ -841,7 +867,8 @@ class _AidTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          if (aid.kind == AidKind.points && (model != null || entry != null || recorded.isNotEmpty))
+          if (aid.kind == AidKind.points &&
+              (model != null || entry != null || provenance.recorded.isNotEmpty))
             IconButton(
               tooltip: tr('Technical metadata'),
               icon: const Icon(Icons.info_outline, size: 18),

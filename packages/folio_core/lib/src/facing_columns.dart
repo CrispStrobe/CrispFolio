@@ -1,16 +1,27 @@
 import 'match_texts.dart';
 import 'pack.dart';
+import 'work_identity.dart' show basePackId;
 
 /// The ids that the volume of the Patrologia Graeca with [id] can have in another language or reading: `pg.124` for
-/// `migne-graeca.124`. None for other texts.
+/// `migne-graeca.124`. For a single work, `pg46.vita-macrinae`, that is the volume that holds its Latin,
+/// `migne-graeca.46.la`. None for other texts.
 Set<String> sameVolume(String id) {
+  if (_workId.firstMatch(id) case final m?) {
+    return {'migne-graeca.${m[1]}${m[2] == null ? '' : '.${m[2]}'}.la'};
+  }
   final volume = _volumeId.firstMatch(id)?[1];
   return volume == null
       ? const {}
-      : ({'pg.$volume', 'migne-graeca.$volume', 'migne-graeca.$volume.grc'}..remove(id));
+      : ({
+          for (final kind in const ['pg.', 'migne-graeca.']) '$kind$volume',
+          for (final language in const ['grc', 'la']) 'migne-graeca.$volume.$language',
+        }..remove(id));
 }
 
-final _volumeId = RegExp(r'^(?:pg|migne-graeca)\.(\d+(?:\.\d+)?)(?:\.grc)?$');
+final _volumeId = RegExp(r'^(?:pg|migne-graeca)\.(\d+(?:\.\d+)?)(?:\.(?:grc|la))?$');
+
+/// A work by itself: `pg87-2.in-isaiam`.
+final _workId = RegExp(r'^pg(\d+)(?:-(\d))?\.[a-z]');
 
 /// Whether the two texts can stand side by side as they are.
 bool standTogether(Pack a, Pack b) => FacingColumns.of(a, b) != null || dividedAlike(a, b);
@@ -63,7 +74,8 @@ class FacingColumns {
         }
       }
     }
-    if (out.length < 8) return null;
+    // A short work may be all there with fewer.
+    if (out.length < 8 && out.length * 2 < a.length) return null;
     out.sort((x, y) => x.from - y.from);
     return FacingColumns._(out, pack, other);
   }
@@ -107,6 +119,19 @@ class FacingColumns {
   /// The parts of the columns: where the words of each letter begin and end.
   static Map<(String, int), Map<String, (int, int)>> _parts(Pack pack) {
     final out = <(String, int), Map<String, (int, int)>>{};
+    // The passages of single works are numbered by the columns: `585.2` is the second in column 585.
+    if (_workId.firstMatch(basePackId(pack.info.id))?[1] case final volume?) {
+      for (var i = 0; i < pack.passageCount; i++) {
+        final column = int.tryParse(pack.refs[i].split('.').first);
+        if (column == null || column == 0) continue;
+        out.update(
+          (volume, column),
+          (parts) => {'A': (parts['A']!.$1, pack.end(i))},
+          ifAbsent: () => {'A': (pack.start(i), pack.end(i))},
+        );
+      }
+      return out;
+    }
     final marks = [
       for (final (i, a) in pack.annotations.indexed)
         if (a.type == 'milestone' && a.data['unit'] == 'PG' && a.data['n'] != null) (i, a),

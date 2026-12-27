@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 
 import 'catalogue.dart';
 import 'collections.dart';
+import 'graeca_contents.dart';
+import 'translators.dart';
 
 /// A text to download: one line of a [collection], or an entry of the catalogue.
 /// Or a facsimile of a work, which is only looked at.
@@ -24,6 +26,19 @@ class CorpusText {
 
   String get id => work?.id ?? info.id;
   String get language => work?.language ?? info.language;
+
+  /// Who translated it, see [translatorOf].
+  late final String? translator = switch (work) {
+    _ when isScan => null,
+    final w? => translatorOf(
+      id: w.id,
+      language: w.language,
+      title: w.title,
+      edition: w.edition,
+      credit: w.credit,
+    ),
+    null => translatorOfPack(info),
+  };
 
   Licence get licence => work == null
       ? info.licence
@@ -61,7 +76,15 @@ Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
 }
 
 /// [texts] by author, work and language, see [Corpus].
-Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(texts, (t) => t.facts);
+Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
+  texts,
+  (t) => t.facts,
+  translatorOf: (t) => t.translator,
+  within: worksInGraeca([
+    for (final t in texts)
+      if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+  ]),
+);
 
 /// Edition IDs for work-level commentary links. Chapter numbering can differ.
 const commentariesByText = <String, List<String>>{

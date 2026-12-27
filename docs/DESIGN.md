@@ -1037,6 +1037,28 @@ before it if there are several, and the siglum of the book as `witness`).
   height alone, 31 have their translation there or within a line. The others are farther off, mostly near
   footnotes, or the scans are too bad to tell.
 
+  The passages of the single works in `patrologia-graeca-works` have the numbers of the columns, without letters. So a
+  column as a whole faces the other.
+- `worksInGraeca` (`graeca_contents.dart`) tells which works the volumes of the Patrologia Graeca hold and where they begin, for the
+  corpus to put the Latin under each. For the volumes without single Greek works it is a table made by reading their headings; each
+  beginning was compared with the text at that column. For the others the editions of the single works tell it.
+
+#### Who translated a text
+
+The corpus has authors, works, languages, translators and texts, in this order (`LanguageGroup`, `TranslatorGroup`).
+`translatorOf` (`translators.dart`) reads the name from what a catalogue says of the edition: `Vol. III. Perrin, Bernadotte,
+translator. Cambridge …`, `On Benefits; tr. Aubrey Stewart (1844–1918)`, `translated by: anonymous, probably Michael Scot`. Tables
+have other spellings of a name, so that all that somebody translated stands together, and what no line says, such as who
+made a Bible. `Anonymous` is a translator nobody knows, ` (attributed)` follows an uncertain name, and nothing at all means that the
+source does not say. Then the app says “No translator named”: it does not guess. In the Loeb Classical Library and its like, who
+edits the text also translates it, so there the editor counts for the translation.
+
+The names of Migne's translators come from the heading of the work or the title page of the volume. They are given in
+their own languages, `Pierre Poussines` for `Petrus Possinus`, where these are known.
+
+`dart run packages/folio_tools/tool/translations.dart <file>` writes all of it as JSON lines, one for each translation and work, for
+the dataset (`catalog/translations.jsonl`).
+
 #### Greek that the Archive could not read
 
 Most volumes of the Patrologia Graeca were read with Latin letters only. The word file of the scan still tells where

@@ -79,6 +79,7 @@ class _RowState extends State<_Row> {
     final now = (pack, beside, widget.view, bySentence);
     if (now == _shown) return;
     _shown = now;
+    _lineSuggestions.clear();
     _lines = bySentence && beside != null
         ? alignedLines(pack, passage, beside)
         : [
@@ -152,6 +153,26 @@ class _RowState extends State<_Row> {
     return _words(context, pack, part, size, marked: widget.marked);
   }
 
+  final _lineSuggestions = <(Pack, Pack, int), List<LineProjection>>{};
+
+  List<LineProjection> _suggestedLines(Pack target, int passage) {
+    if (target.info.language == 'grc' || !hasBekkerColumns(target)) return const [];
+    final ref = target.refs[passage];
+    for (final source in [widget.pack, ?widget.beside, ...widget.extraColumns]) {
+      if (source.info.language != 'grc' || !hasBekkerColumns(source) || !linked(source, target)) {
+        continue;
+      }
+      final found = source.find(ref);
+      if (found.length != 1 || source.refs[found.single] != ref) continue;
+      return _lineSuggestions.putIfAbsent((
+        source,
+        target,
+        found.single,
+      ), () => projectLineMarkers(source, found.single, target));
+    }
+    return const [];
+  }
+
   Widget _words(
     BuildContext context,
     Pack pack,
@@ -188,6 +209,7 @@ class _RowState extends State<_Row> {
       edition: shelf.showEdition && pack.layerNames.contains(editionLayer),
       diplomatic: !shelf.showEdition && hasDiplomaticAnnotations(pack),
       places: shelf.showPlaces,
+      suggestedLines: shelf.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: identical(pack, widget.pack) ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),
       onCitation: identical(pack, widget.pack) ? widget.onCitation : null,

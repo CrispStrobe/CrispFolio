@@ -102,19 +102,32 @@ class Lexicon {
 
   final _folded = <String, List<String>>{};
 
-  /// The entries whose dictionary form contains [query], whatever its accents,
-  /// or whose meaning has a word that begins with it.
-  Iterable<LexiconEntry> find(String query, String language) {
+  /// The entries whose dictionary form contains [query], or whose meaning
+  /// has a word that begins with it. An explicitly accented Greek form keeps
+  /// its accents; an unaccented query remains forgiving. [alphabetical]
+  /// sorts by folded lemma (then the written form), rather than count.
+  Iterable<LexiconEntry> find(String query, String language, {bool alphabetical = false}) {
     final sought = fold(query.trim(), language), meant = query.trim().toLowerCase();
-    if (meant.isEmpty) return entries;
+    final preserveGreek = familyOf(language) == 'greek' && decompose(meant).any(isMark);
+    final exact = compose(meant);
     final folded = _folded[language] ??= [for (final e in entries) fold(e.lemma, language)];
     final sense = RegExp('(?<![\\p{L}])${RegExp.escape(meant)}', unicode: true);
-    return [
+    final found = [
       for (final (i, e) in entries.indexed)
-        if (sought.isNotEmpty && folded[i].contains(sought) ||
+        if (meant.isEmpty ||
+            (preserveGreek
+                ? compose(e.lemma.toLowerCase()).contains(exact)
+                : sought.isNotEmpty && folded[i].contains(sought)) ||
             sense.hasMatch(e.gloss.toLowerCase()))
           e,
     ];
+    if (alphabetical) {
+      found.sort((a, b) {
+        final order = fold(a.lemma, language).compareTo(fold(b.lemma, language));
+        return order == 0 ? a.lemma.compareTo(b.lemma) : order;
+      });
+    }
+    return found;
   }
 }
 

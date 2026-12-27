@@ -145,7 +145,14 @@ void main() {
       expect(find.byType(WorkPage), findsOneWidget);
       expect(find.text(trLanguage('grc')), findsOneWidget);
       // Schleiermacher's volume with nine other dialogues comes after the German Euthyphro.
-      for (final language in ['German', 'Holds other works, too', 'English']) {
+      // Under each language its translators, and under these the sources.
+      for (final language in [
+        'German',
+        'Friedrich Schleiermacher',
+        'Holds other works, too',
+        'English',
+        'Benjamin Jowett',
+      ]) {
         await tester.scrollUntilVisible(
           find.text(language),
           200,
@@ -264,8 +271,9 @@ void main() {
     await tester.pumpAndSettle();
     final german = tester.getTopLeft(find.text('German')), english = find.text('English');
     expect(german.dy, lessThan(tester.getTopLeft(english).dy), reason: 'the first language first');
-    expect(find.textContaining('Schleiermacher'), findsOneWidget);
-    await tester.tap(find.textContaining('Schleiermacher'));
+    // Under the title of the edition stands who translated it.
+    expect(find.textContaining(RegExp('^Friedrich Schleiermacher · ')), findsOneWidget);
+    await tester.tap(find.textContaining('Platons Werke'));
     await tester.pumpAndSettle();
     expect(shelf.has('$_euthyphro.schleiermacher-deu'), isTrue);
   });

@@ -86,7 +86,7 @@ void main() {
         'arabic-chainbank',
       ]);
     }
-    expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic']);
+    expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.
     expect(ids(_info('hbo'), AidKind.points), [
       'wlc',

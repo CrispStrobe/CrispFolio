@@ -34,6 +34,7 @@ Future<Json> _works(Library library, Json a) async {
         'author': ?w.author,
         'title': w.title,
         'edition': ?w.edition,
+        'translator': ?c.entry(w).info().translator,
         'language': w.language,
         'licence': w.licence ?? c.licence,
         'collection': c.id,

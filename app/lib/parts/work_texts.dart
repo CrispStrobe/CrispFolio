@@ -53,61 +53,78 @@ class WorkTexts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (:language, :variants) in groups)
-          if ([
-                for (final t in variants)
-                  if (shows(t)) t,
-              ]
-              case final texts when texts.isNotEmpty) ...[
-            SectionTitle(trLanguage(language)),
-            for (final MapEntry(key: source, value: some) in _bySource(texts).entries) ...[
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(source, style: theme.labelMedium),
-              ),
-              // Above the books: there can be ninety.
-              if (_missingBooks(shelf, some) case final books when books.length > 1)
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    icon: const Icon(Icons.download),
-                    label: Text(
-                      tr('Download all {0} books ({1})', [
-                        books.length,
-                        decimal(CatalogueEntry.sizeOf(_megabytes(books))),
-                      ]),
-                    ),
-                    onPressed: () => unawaited(
-                      getBooks(shelf, work.shownTitle, [for (final t in books) t.entry]),
+        for (final language in groups)
+          if (language.variants.any(shows)) ...[
+            SectionTitle(trLanguage(language.language)),
+            for (final by in language.translators)
+              if ([
+                    for (final t in by.variants)
+                      if (shows(t)) t,
+                  ]
+                  case final texts when texts.isNotEmpty) ...[
+                // Between the language and the sources, since several can have the same translation.
+                if (by.translator != null || !language.original)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Row(
+                      children: [
+                        Icon(Icons.translate, size: 18, semanticLabel: tr('Translation')),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(shownTranslator(by.translator), style: theme.titleSmall),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              for (final t in some)
-                if (t.isScan)
-                  ?t.facsimile?.tile()
-                else
-                  OfferTile(
-                    t.entry,
-                    key: ValueKey(t.id),
-                    // Bibles have names, though, books of a work have numbers, and a
-                    // volume with several works has another title. Some texts have another
-                    // author in one of the two places where they stand.
-                    inWork:
-                        work.title == work.author ||
-                            work.partOf(t.id) != null ||
-                            work.holdsMore(t.id) ||
-                            alsoWorks.containsKey(t.id)
-                        ? null
-                        : work.shownTitle,
-                    note: work.holdsMore(t.id) ? tr('Holds other works, too') : null,
-                    onRead: onRead != null
-                        ? () => onRead!(t.id)
-                        : work.placeIn(t.id) != null
-                        ? () => unawaited(_readVolume(context, shelf, t.id))
-                        : null,
-                    onGet: onGet == null ? null : () => onGet!(t.id),
+                for (final MapEntry(key: source, value: some) in _bySource(texts).entries) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(source, style: theme.labelMedium),
                   ),
-            ],
+                  // Above the books: there can be ninety.
+                  if (_missingBooks(shelf, some) case final books when books.length > 1)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.download),
+                        label: Text(
+                          tr('Download all {0} books ({1})', [
+                            books.length,
+                            decimal(CatalogueEntry.sizeOf(_megabytes(books))),
+                          ]),
+                        ),
+                        onPressed: () => unawaited(
+                          getBooks(shelf, work.shownTitle, [for (final t in books) t.entry]),
+                        ),
+                      ),
+                    ),
+                  for (final t in some)
+                    if (t.isScan)
+                      ?t.facsimile?.tile()
+                    else
+                      OfferTile(
+                        t.entry,
+                        key: ValueKey(t.id),
+                        // Bibles have names, though, books of a work have numbers, and a
+                        // volume with several works has another title. Some texts have another
+                        // author in one of the two places where they stand.
+                        inWork:
+                            work.title == work.author ||
+                                work.partOf(t.id) != null ||
+                                work.holdsMore(t.id) ||
+                                alsoWorks.containsKey(t.id)
+                            ? null
+                            : work.shownTitle,
+                        note: work.holdsMore(t.id) ? tr('Holds other works, too') : null,
+                        onRead: onRead != null
+                            ? () => onRead!(t.id)
+                            : work.placeIn(t.id) != null
+                            ? () => unawaited(_readVolume(context, shelf, t.id))
+                            : null,
+                        onGet: onGet == null ? null : () => onGet!(t.id),
+                      ),
+                ],
+              ],
           ],
       ],
     );

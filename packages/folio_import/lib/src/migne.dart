@@ -25,7 +25,8 @@ import 'web_texts.dart' show TextPage;
 /// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
 /// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`,
 /// and `=#` those below them whose heading is only a number, `====3.====` or `===XI.===`. `EPISTOLA|%` are letters among
-/// which some have only the number before their title, `XVIII. EDICTUM`.
+/// which some have only the number before their title, `XVIII. EDICTUM`. `%CONCILIUM` are parts whose
+/// number stands before this word at the beginning of a line: `XLVI CONCILIUM TOLETANUM`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
 /// Greek, and `!from WORDS` everything from the last line that begins with these words: what a
@@ -35,7 +36,9 @@ import 'web_texts.dart' show TextPage;
 /// author, say. `!skip WORDS>WORDS` leaves out what stands between a line that begins with the
 /// first words and the next one with the others: a list of chapters, or a preface of the editor.
 /// `!heads A|B` makes headings for `=` of the lines in capitals that begin like this, such as the
-/// years of a chronicle. `!speakers` puts the name of a speaker before the words, not above them.
+/// years of a chronicle, and `!lines A|B` of those that begin like this in any letters, such as the
+/// titles of hymns; the page of an old edition may stand before them. `!speakers` puts the name of
+/// a speaker before the words, not above them.
 ///
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
@@ -96,7 +99,13 @@ ImportResult importMigne(
     for (final l in levels)
       if (l.startsWith('!heads '))
         RegExp(
-          '^:*(?=(?:${l.substring(7)})(?![\\p{L}])[^\\p{Ll}\\n]*\$)',
+          '^:*(?:(?:\\d+|\\[[CLXVI]+\\]) )?(?=(?:${l.substring(7)})(?!\\p{L})[^\\p{Ll}\\n]*\$)',
+          multiLine: true,
+          unicode: true,
+        )
+      else if (l.startsWith('!lines '))
+        RegExp(
+          '^:*(?:(?:\\d+|\\[[CLXVI]+\\]) )?(?=(?:${l.substring(7)})(?!\\p{L}).{0,150}\$)',
           multiLine: true,
           unicode: true,
         ),
@@ -227,6 +236,8 @@ class _Migne {
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
           '(?:^[ :*]*|(?<=[.?!»)\\]]\\s)|(?<=^(?:\\(\\d{4}[A-D]?\\)\\s*)?)\\d{1,3} |(?<=^\\(\\d{4}[A-D]?\\)\\s*))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLCD]+-)?(?<n$i>[IVXLCD]+)(?: ?\\[ ?[Aa]l(?:ias|\\.) [^\\]\\n]{1,40}\\]\\.|\\.(?=\\s|--))'
+        else if (w.startsWith('%'))
+          '^[ :*]*(?:\\d+ )?(?:CAP\\. )?(?<n$i>[IVXLCD]+)\\.?\\s+(?=(?:${w.substring(1)})(?!\\p{L}))'
         else
           '(?:(?<!\\p{L})(?:${w.replaceFirst('|%', '')})${w.startsWith('CAPUT') || w.endsWith('EPIST') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?'
               '${w.endsWith('|%') ? r'|^(?:\d+ )?(?=[IVXLC]+\.?\s+(?:DE |\p{Lu}{4}))' : ''})(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
@@ -305,6 +316,8 @@ class _Migne {
       level = next;
       heading = _isNumber(next) || _isBible(next)
           ? ''
+          : words[next].startsWith('%')
+          ? m[0]!.replaceAll(RegExp(r'^[ :*]*(?:\d+ )?|[.\s]+$'), '')
           : m[0]!.replaceAll(_space, ' ').replaceAll(':', '');
     }
     _add(text.substring(from), heading, deeper: false);

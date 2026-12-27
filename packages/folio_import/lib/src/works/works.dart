@@ -32,6 +32,7 @@ import 'medieval_tei.g.dart' deferred as medieval_tei;
 import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
+import 'migne_councils.g.dart' deferred as migne_councils;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'migne_popes.g.dart' deferred as migne_popes;
@@ -132,6 +133,9 @@ Future<String> rowsOf(String collection) async {
     case 'migne-popes':
       await migne_popes.loadLibrary();
       return migne_popes.rows;
+    case 'migne-councils':
+      await migne_councils.loadLibrary();
+      return migne_councils.rows;
     case 'patrologia-latina-migne':
       await patrologia_latina_migne.loadLibrary();
       return patrologia_latina_migne.rows;

@@ -75,7 +75,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
 | `philosophy-translations` | Project Gutenberg and Internet Archive OCR | 27 works | Public domain | 21 PG e-texts (Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume, Nietzsche; PG License retained verbatim) plus Schleiermacher’s six-volume German Plato from public-domain Internet Archive OCR (not proofread, volume-level works without Stephanus alignment); snapshot `tool/philosophy_works.json`, mirrored under `authors/<author>/works/<work>/<source>/` |
 | `plato` | The Plato Reader, `johnhboyer-sys/plato-reader` at `2042e5abe12b1db32bdecd5747a51032e20e5dd3` | 36 Greek, 36 primary English and 12 Jowett variants (84), and 31 of Schleiermacher in German | Greek CC0 1.0; English and aligned Jowett rows CC BY-SA 4.0 | Burnet’s Greek from the team’s CC0 release, with public-domain Loeb translations (Fowler, Lamb, Bury, Shorey) via Perseus TEI and Jowett 1892 for twelve works. Rows follow Stephanus sections (`17a`) and carry the printed speaker sigla; only text rows are mirrored, not the reader’s web app, morphology or LSJ data. Greek works are store-safe; the translations are download-only and omitted from store builds. For word analysis, add the matching GLAUx work as an aid Schleiermacher (Berlin 1804–1809, the Republic Berlin 1870 without the editor's notes, public domain) comes from Internet Archive scans, as finished packs that `tool/schleiermacher.sh` made. |
-| `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 97 variants (47 Greek, 47 English, 3 German) | Greek CC0 1.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); all 47 works have English (Reader primaries where worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other non-PD primaries, and the Reader’s column-aligned public-domain secondaries: Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). English rows are download-only and omitted from store builds; Greek and German are store-safe. Snapshot `tool/aristotle_works.json` |
+| `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 96 offered variants (46 Greek, 47 English, 3 German); one Greek variant held | Greek line corpus CC0 1.0, De Plantis CC BY-SA 4.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); all 47 works have English (Reader primaries where worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other non-PD primaries, and the Reader’s column-aligned public-domain secondaries: Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). Individual licence determines availability; De Plantis Tier B, Rhetorica ad Alexandrum Greek held. Snapshot `tool/aristotle_works.json` |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 30 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan. Finished packs with Migne's columns and letters as marks, which we found by another scan of each volume ([how](DESIGN.md)) |
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
@@ -275,7 +275,7 @@ Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the
 of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
 
 Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
-orthographia* (another source) and doubtful or spurious works; his *Historia ecclesiastica* is not Migne's text
+orthographia* (another source); his *Historia ecclesiastica* is not Migne's text
 there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
 the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
@@ -336,7 +336,13 @@ Also since then 27 smaller works of the 7th and 8th centuries from volumes 87 to
 Chrodegang's Rule, Cummian, sermons of Ambrose Autpert, Paul the Deacon on the bishops of Metz, the chronicle under the name of Isidore of Beja (the
 Mozarabic Chronicle of 754), letters of Elipandus, Lull and Desiderius, Wigbod on the Octateuch, Cresconius' *Breviarium*, the rules of Fructuosus and
 his life, the *Hisperica famina*, Horsiesius' *Doctrina* in Jerome's translation, and the *Admonitio* under Basil's name.
-Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, and his *Martyrologium* (versions side by side);
+Since 27 December 2026 also 54 works from volumes 90 to 95. 46 are Bede's or stand under his name: on time and the moon, numbers, music, grammar and the
+heavens, on Genesis to Kings, Matthew and John, his hymns, prayers and *De die iudicii*. Where modern scholars give a work to others, the title says *auctor
+dubius*; *De elementis philosophiae* has its author, William of Conches. Then Turgot's life of Bede and an anonymous one, Paul the Deacon's letters and poems, and the homilies for the
+church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
+(`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
+Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, from their first version on, and his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
+chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
@@ -344,7 +350,8 @@ before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon; our Vulgate has it as notes), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes. The popes have been here since 26 December 2026.
+too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon; our Vulgate has it as notes), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes. The popes have been here since 26 December 2026, and the Mozarabic books, councils and
+*Ordines Romani* since 27 December.
 
 ### Carolingian writers (Latin Wikisource)
 
@@ -379,7 +386,9 @@ found by comparison: rare on all the pages after Migne, with a Latin form that i
 *Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
 and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
 *LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
-*Collectiones*. The commentaries that Migne prints under the name of Haymo of
+*Collectiones*. Since 27 December 2026 also 15 smaller works from volumes 99 to 140: Alcuin's *Officia per ferias*, *Liber sacramentorum*, *De incarnatione* and *De cursu et saltu lunae*,
+Adso on the Antichrist, Theodore's penitential, the hymns of Paulinus of Aquileia, both lives of Eigil by Candidus, Eriugena's translation of the *Ambigua* of Maximus, a *Liber de computo* in 155 chapters,
+the martyrology of Auxerre, Abbo on King Edmund, Adalbold on Henry II, and the second text of Atto's *Polypticum*. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
@@ -421,6 +430,25 @@ after them fits; a letter that begins in the line of the last, after its source 
 the wiki puts first (`- I. Ad Hugonem...`) are left out.
 
 **Left out**: Simon Aurea Capra *De excidio Troiae* and Eberhard's *Graecismus*, which are not Migne's but after modern editions, and pieces of a page or two.
+
+### Councils and liturgy (Latin Wikisource)
+
+The same source, terms and importer: 47 works in `tool/migne_councils.json` from volumes 56 to 142, 1.46 million words.
+
+- **Canon law**: the *Hispana* with its 73 councils (`%CONCILIUM,%,¶`: council, canon, paragraph; *46.1* is the first canon of the first
+  council of Toledo) and 103 decretals, and the *Excerpta canonum* by book and title; the *Codex canonum* that Quesnel edited; the old Latin of the canons of
+  Nicaea and Sardica; the acts of Cividale (796), Paris (825) and Limoges (1031); Irish canons, Edgar's canons, the *Liber diurnus*, and formularies for letters and elections.
+- **Rules for monks**: of Tarnat, of Paul and Stephen, and of two unnamed fathers.
+- **Liturgy**: the *Missale mixtum* and the *Breviarium Gothicum* of Cardinal Ximénez by feasts and days, the breviary in eight works (its psalter
+  by psalms, its hymns by hymns); *Ordines Romani* I to XV, the first ten in one work; the *Missa Illyrica*, Mone's Gallican masses, the mass of the
+  Ethiopians, prayers of Grimald of St. Gall, and orders for baptism, ordination, dedication and penance.
+
+**What to know.** Feasts, days and hymns have no numbers in Migne and are counted. Where a heading was lost on the wiki, the next text stands in the feast or council before.
+The spelling of the hymns and psalms (*ymnus*, *triumfus*, *pulbis*) is that of the old manuscript they are printed from. The orders of volume 138
+are after manuscripts of Vienna, Rheinau and other places, which the headings name; that of penance has a confession in Old High German. The *Liber diurnus* has Garnier's introductions to the chapters.
+
+**Left out**: the page `Missale mixtum/II`, which has the pages 4 to 13 once more; the second half of the hymns, which is the first once more; Bellarmine's treatise before
+the acts of Paris; the eighth-century councils of Germany (volume 89), where the wiki has lines in the wrong order; and the *Prisca*, whose councils cannot be told apart there.
 
 **The *Glossa ordinaria*.** The text of volumes 113 and 114 is the same as the notes of our Vulgate, which contain 95 to 99 of a hundred of its passages in
 each book. The gaps are short (some 900 words in Exodus, 700 in Numbers). So it is not here a second time. Only the commentaries on the first twenty psalms and on the four gospels,
@@ -600,7 +628,7 @@ The `aristotle` collection follows [The Aristotle Reader](https://aristotle.john
 John H. Boyer (code MIT, `johnhboyer-sys/aristotle-reader`, commit
 `82e392f93282ac0c16764129d475db1fe89d284c`), together with Project Gutenberg German
 translations. It contains 47 works (including Porphyry's *Isagoge*): the Greek line corpus
-released CC0 1.0; an English facing translation for every work — the Reader's primary where
+released CC0 1.0 (De Plantis instead CC BY-SA 4.0; Rhetorica ad Alexandrum Greek held); an English facing translation for every work — the Reader's primary where
 worldwide public-domain clearance was verified, Perseus TEI under CC BY-SA 4.0 for works whose
 primary was not clearable or is the same Perseus translation (Metaphysics, Politics,
 Nicomachean Ethics, Poetics, Rhetoric), and the Reader's column-aligned public-domain
@@ -612,8 +640,7 @@ column (for example `1094a`) or synthetic chapter column; `importAristotle` turn
 offsets into milestone annotations (`1094a1`, `1094a2`, …), so canonical line citations resolve
 to their column. German Project Gutenberg files are parsed at their printed Bekker marginalia
 and the raw e-texts are mirrored alongside the aligned JSON. Snapshot:
-`tool/aristotle_works.json`. Greek and German packs are store-safe; English packs are
-download-only and omitted from store builds.
+`tool/aristotle_works.json`. Each edition has its own tier. See [edition review](ARISTOTLE_EDITIONS.md) for updated rights, citation evidence and planned extra translations.
 
 ### Cleared-source aggregation
 

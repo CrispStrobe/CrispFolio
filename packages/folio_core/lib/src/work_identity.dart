@@ -33,8 +33,53 @@ WorkFacts factsOf(PackInfo info) => (
   book: null,
 );
 
+/// The texts of a work that one translator made in a language, from any source. Or those that are the original,
+/// or whose sources name no translator: then [translator] is null.
+class TranslatorGroup<T> {
+  const TranslatorGroup(this.translator, this.variants);
+
+  /// See [PackInfo.translator].
+  final String? translator;
+  final List<T> variants;
+}
+
 /// The texts of a work in one language.
-typedef LanguageGroup<T> = ({String language, List<T> variants});
+class LanguageGroup<T> {
+  const LanguageGroup(this.language, this.translators, {required this.original});
+
+  final String language;
+
+  /// Whether the work was written in this language, as far as we can tell.
+  final bool original;
+
+  /// First the texts of the original, in other languages first those with a name.
+  final List<TranslatorGroup<T>> translators;
+
+  List<T> get variants => [for (final t in translators) ...t.variants];
+
+  /// Who translated [variant], if its source says so.
+  String? translatorOf(T variant) =>
+      translators.where((t) => t.variants.contains(variant)).firstOrNull?.translator;
+}
+
+/// What a text that holds several works has of one of them. It is told by the id of another text of the [work], or
+/// by [author] and [title] if there may be none.
+class WorkWithin {
+  const WorkWithin({this.work, this.author, this.title, this.place, this.translator, this.language})
+    : assert(work != null || title != null);
+
+  final String? work, author, title;
+
+  /// Where it begins, as a reader would write it: `PG 124, 1033`.
+  final String? place;
+
+  /// Who translated it, if not all of the text is by the same translator.
+  final String? translator;
+
+  /// The language in which it was written, if that is known. A text in another one is a translation, even if nobody
+  /// tells by whom.
+  final String? language;
+}
 
 /// A group of editions/translations belonging to the same canonical work.
 class WorkGroup<T> {
@@ -45,11 +90,15 @@ class WorkGroup<T> {
     required this.languages,
     this._parts = const {},
     this._volumes = const {},
+    this._begins = const {},
   });
 
   /// The texts that hold other works besides this one, by their ids: where this one
   /// begins there, if that is known.
   final Map<String, String?> _volumes;
+
+  /// By the ids of these texts, where any of their works begin, if [WorkWithin] told so.
+  final Map<String, List<String>> _begins;
 
   /// Whether the text with this [id] holds other works, too, as a volume of an
   /// author's collected writings does.
@@ -63,7 +112,8 @@ class WorkGroup<T> {
   /// work, else where it begins. Null if nothing is known of the volume.
   String? readingPlaceIn(Pack volume, {String? last}) {
     final id = basePackId(volume.info.id);
-    int? passageAt(String? ref) => ref == null ? null : volume.find(ref).firstOrNull;
+    int? passageAt(String? ref) =>
+        ref == null ? null : volume.find(ref).firstOrNull ?? volume.resolve(ref).firstOrNull;
     var place = placeIn(id);
     // A volume from before its long parts were divided has only these.
     while (place != null && passageAt(place) == null) {
@@ -77,6 +127,7 @@ class WorkGroup<T> {
       ...?placesWithin[id]?.values,
       ...?authorsWithin[id]?.values,
       ...?speakersWithin[id]?.values,
+      ...?_begins[id],
     ]) {
       if (passageAt(other) case final next? when next > begin && next <= at) return place;
     }
@@ -120,6 +171,12 @@ class WorkGroup<T> {
 
   List<T> get variants => [for (final l in languages) ...l.variants];
 
+  /// Everybody who translated it, as far as the sources tell.
+  Set<String> get translators => {
+    for (final l in languages)
+      for (final t in l.translators) ?t.translator,
+  };
+
   /// The code of the book of the Bible that it is, such as `MAT`, or null.
   String? get book => key.startsWith(_bookKey) ? key.substring(_bookKey.length) : null;
 }
@@ -158,8 +215,15 @@ class Corpus<T> {
   Corpus._(this.authors, this._byId, this._works, this._names, this._titles);
 
   /// With [once], a text that holds several works stands only where its own title and
-  /// author put it, as in a list of what is on a device.
-  factory Corpus.of(Iterable<T> items, WorkFacts Function(T item) factsOf, {bool once = false}) {
+  /// author put it, as in a list of what is on a device. [translatorOf] tells who translated a text,
+  /// and [within] which works the texts with these ids hold, besides [worksWithin].
+  factory Corpus.of(
+    Iterable<T> items,
+    WorkFacts Function(T item) factsOf, {
+    bool once = false,
+    String? Function(T item)? translatorOf,
+    Map<String, List<WorkWithin>> within = const {},
+  }) {
     final all = [for (final item in items) (item: item, facts: factsOf(item))];
     final names = _Names.learnt([for (final a in all) a.facts]);
 
@@ -193,6 +257,8 @@ class Corpus<T> {
         }),
     };
     final (:volumes, :own) = _placeVolumes(found, once: once);
+    // Of volumes by several translators, by the work.
+    final translators = <(String, String), String?>{};
     if (!once) {
       String known(String name) {
         final author = names.of((
@@ -207,7 +273,12 @@ class Corpus<T> {
       }
 
       _placeAuthors(all, found, titled, volumes, known);
+      _placeWithin(all, found, titled, volumes, translators, within, titles, known);
     }
+    final begins = {
+      for (final MapEntry(:key, value: parts) in within.entries)
+        key: [for (final p in parts) ?p.place],
+    };
 
     final byId = <String, WorkGroup<T>>{}, works = <String, WorkGroup<T>>{};
     final authors = [
@@ -235,7 +306,11 @@ class Corpus<T> {
                       for (final t in texts)
                         if (volumes.containsKey((key, basePackId(t.facts.id)))) t,
                     ],
+                    translatorOf: (t) =>
+                        translators[(key, basePackId(t.facts.id))] ?? translatorOf?.call(t.item),
+                    isTranslation: (t) => translators.containsKey((key, basePackId(t.facts.id))),
                   ),
+                  begins: begins,
                   parts: {
                     for (final t in texts)
                       if (titles.partOf(author, t.facts) case final p?) t.facts.id: p.part,
@@ -364,6 +439,62 @@ class Corpus<T> {
     }
   }
 
+  /// Puts the texts [within] which other works are known under each of these.
+  static void _placeWithin<T>(
+    List<({T item, WorkFacts facts})> all,
+    Map<String, Map<String, List<({T item, WorkFacts facts})>>> found,
+    Map<String, Map<String, String>> titled,
+    Map<(String, String), String?> volumes,
+    Map<(String, String), String?> translators,
+    Map<String, List<WorkWithin>> within,
+    _WorkTitles titles,
+    String Function(String) known,
+  ) {
+    if (within.isEmpty) return;
+    final placeOf = <String, (String author, String key)>{
+      for (final MapEntry(key: author, value: works) in found.entries)
+        for (final MapEntry(:key, value: texts) in works.entries)
+          for (final t in texts)
+            if (!volumes.containsKey((key, basePackId(t.facts.id)))) t.facts.id: (author, key),
+    };
+    for (final text in all) {
+      final id = basePackId(text.facts.id);
+      for (final part in within[id] ?? const <WorkWithin>[]) {
+        String author, key;
+        if (placeOf[part.work] case final place?) {
+          (author, key) = place;
+        } else if (part.title case final title?) {
+          author = known(part.author ?? '');
+          key = _keyOf(
+            (
+              id: '',
+              author: author,
+              title: title,
+              language: part.language ?? 'grc',
+              references: 'plain',
+              book: null,
+            ),
+            author,
+            titles,
+          );
+          (titled[author] ??= {})[key] ??= title;
+        } else {
+          continue;
+        }
+        final texts = (found[author] ??= {})[key] ??= [];
+        // A work can begin twice in a volume, as its second part after the notes on the first.
+        if (texts.any((t) => t.facts.id == text.facts.id)) continue;
+        texts.add(text);
+        volumes[(key, id)] = part.place;
+        final language = part.language;
+        if (part.translator != null ||
+            language != null && language != text.facts.language.split('-').first) {
+          translators[(key, id)] = part.translator;
+        }
+      }
+    }
+  }
+
   static final _epigrams = RegExp(r'^Epigram(?:ma|mata|s)$');
   static final _fragments = RegExp('^(?:Testimonia et )?Fragment(?!a in catenis)');
 
@@ -372,18 +503,58 @@ class Corpus<T> {
     List<({T item, WorkFacts facts})> texts,
     List<int> Function(WorkFacts) part, {
     required List<({T item, WorkFacts facts})> volumes,
+    required String? Function(({T item, WorkFacts facts}) text) translatorOf,
+    required bool Function(({T item, WorkFacts facts}) text) isTranslation,
   }) {
     final byLanguage = <String, List<({T item, WorkFacts facts})>>{};
     for (final t in _ordered(texts, part).followedBy(_ordered(volumes, part))) {
       (byLanguage[t.facts.language.split('-').first] ??= []).add(t);
     }
-    return [
-      for (final MapEntry(:key, :value) in byLanguage.entries)
-        (language: key, variants: [for (final t in value) t.item]),
-    ]..sort((a, b) {
-      final rank = variantLanguageRank(a.language) - variantLanguageRank(b.language);
-      return rank != 0 ? rank : a.language.compareTo(b.language);
+    final groups = <({String language, bool translated, Map<String?, List<T>> by})>[
+      for (final MapEntry(key: language, value: texts) in byLanguage.entries)
+        () {
+          final by = <String?, List<T>>{};
+          var translated = true;
+          for (final t in texts) {
+            final name = translatorOf(t);
+            (by[name] ??= []).add(t.item);
+            if (name == null && !isTranslation(t)) translated = false;
+          }
+          return (language: language, translated: translated, by: by);
+        }(),
+    ];
+    // Avicenna in Arabic comes before the Latin of his translators, and that before English.
+    final modern = variantLanguageRank('en');
+    final old = groups.any((g) => !g.translated && variantLanguageRank(g.language) < modern);
+    int rank(({String language, bool translated, Map<String?, List<T>> by}) g) {
+      final own = variantLanguageRank(g.language);
+      return own +
+          (!g.translated
+              ? (own < modern ? 0 : 20)
+              : own < modern && old
+              ? 10
+              : 30);
+    }
+
+    groups.sort((a, b) {
+      final order = rank(a) - rank(b);
+      return order != 0 ? order : a.language.compareTo(b.language);
     });
+    final scripture = [...texts, ...volumes].any((t) => _scripture(t.facts) == bibleAuthor);
+    return [
+      for (final (i, g) in groups.indexed)
+        () {
+          final original =
+              !g.translated &&
+              (scripture ? const {'grc', 'he', 'hbo', 'arc'}.contains(g.language) : i == 0);
+          return LanguageGroup(g.language, original: original, [
+            if (original) TranslatorGroup(null, g.by[null]!),
+            for (final MapEntry(key: name, value: variants) in g.by.entries)
+              if (name != null) TranslatorGroup(name, variants),
+            if (!original && g.by.containsKey(null)) TranslatorGroup(null, g.by[null]!),
+          ]);
+        }(),
+    ];
   }
 
   /// Whole texts first, then the parts as they follow each other.
