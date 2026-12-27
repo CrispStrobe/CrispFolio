@@ -401,7 +401,7 @@ class _CommentaryIndex {
 }
 
 /// What the installed commentaries say on passages of a text that is not a Bible.
-Future<Json> _comments(Library library, Pack text, String ref, Set<String>? sources) async {
+Future<Json> _comments(Library library, Pack text, String ref, Set<String> sources) async {
   final passages = text.resolve(ref);
   if (passages.isEmpty) throw UserError('${text.info.id} has no passage "$ref"');
   final commentaries = library.packs.where((p) => explains(p, text.info)).toList();
@@ -409,7 +409,7 @@ Future<Json> _comments(Library library, Pack text, String ref, Set<String>? sour
   return {
     'notes': [
       for (final info in commentaries)
-        if (sources == null || sources.isEmpty || sources.contains(info.id))
+        if (sources.isEmpty || sources.contains(info.id))
           if (await openOnce(library, info.id) case final pack)
             for (final p in passages)
               for (final q in pack.find(text.refs[p]))
@@ -427,15 +427,15 @@ Future<Json> _comments(Library library, Pack text, String ref, Set<String>? sour
 }
 
 Future<Json> _notes(Library library, Json a) async {
-  final sources = (a['sources'] as String?)
-      ?.split(',')
-      .map((s) => s.trim())
-      .where((s) => s.isNotEmpty)
-      .toSet();
+  final sources = {
+    for (final s in (a['sources'] as String? ?? '').split(','))
+      if (s.trim() case final id when id.isNotEmpty) id,
+  };
   if (a['text'] case final String id) {
     final text = await openOnce(library, id);
-    if (text.info.references != 'bible')
+    if (text.info.references != 'bible') {
       return _comments(library, text, a['ref'] as String, sources);
+    }
   }
   final numbering = _numbering(a);
   final ends = _bibleRangeEnds(a['ref'] as String);
@@ -445,7 +445,7 @@ Future<Json> _notes(Library library, Json a) async {
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
-    if (sources != null && sources.isNotEmpty && !sources.contains(info.id)) continue;
+    if (sources.isNotEmpty && !sources.contains(info.id)) continue;
     final bounds = _recountedRangeCodes(start, end, numbering, info);
     if (bounds == null) continue;
     final (minCode, maxCode) = bounds;
