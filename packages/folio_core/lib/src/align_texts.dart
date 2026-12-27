@@ -273,7 +273,7 @@ class TextAligner {
     for (var passage = 0; passage < translation.passageCount; passage++) {
       final start = translation.start(passage), length = translation.end(passage) - start;
       // Links name words by their place in the passage of the source.
-      final place = {for (final (i, t) in _tokens(source, translation, passage).indexed) t: i};
+      final place = {for (final (i, t) in linkPlaces(source, translation, passage).indexed) t: i};
       final links = List.generate(length, (_) => <(int, bool)>[]);
       // Numbers that people gave are better than anything learnt.
       final given = _numbered ? linksInNumbers(source, translation, passage) : null;

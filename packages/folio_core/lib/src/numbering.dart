@@ -1,3 +1,4 @@
+import 'line_groups.dart';
 import 'numbering.g.dart';
 import 'pack.dart';
 
@@ -65,8 +66,23 @@ class Numbering {
 /// The passages of [other] that hold the same text as [passage] of [pack].
 /// Differences in counting biblical verses are allowed for, and titles of
 /// psalms that an edition prints within the first verse. If [other] is divided
-/// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2.
+/// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2, or the group of lines
+/// from 35 on for line 37 ([LineGroups]).
 List<int> alongside(Pack pack, int passage, Pack other) {
+  if (LineGroups.of(pack, other) case final groups?) {
+    final out = <int>{};
+    for (final g in groups.within(pack.start(passage), pack.end(passage))) {
+      for (var q = other.passageOf(g.otherFrom); q <= other.passageOf(g.otherTo - 1); q++) {
+        if (other.end(q) > other.start(q)) out.add(q);
+      }
+    }
+    return out.toList();
+  }
+  return besideByNumber(pack, passage, other);
+}
+
+/// [alongside] as the references of the two passages have it.
+List<int> besideByNumber(Pack pack, int passage, Pack other) {
   final ref = pack.refs[passage];
   if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
     final found = other.find(ref);
@@ -100,6 +116,19 @@ List<int> alongside(Pack pack, int passage, Pack other) {
 /// The passages of [pack] that [other] has as a single one, if [passage] is one
 /// of several. Otherwise null.
 List<int>? partsBeside(Pack pack, int passage, Pack other) {
+  if (LineGroups.of(pack, other) case final groups?) {
+    final from = pack.start(passage), to = pack.end(passage);
+    if (groups.within(from, to) case [final g] when g.from <= from && g.to >= to) {
+      final first = pack.passageOf(g.from), last = pack.passageOf(g.to - 1);
+      // Those that go on into another group are read with both.
+      final parts = [
+        for (var p = first; p <= last; p++)
+          if (pack.start(p) >= g.from && pack.end(p) <= g.to) p,
+      ];
+      if (parts.length > 1) return parts;
+    }
+    return null;
+  }
   if (alongside(pack, passage, other) case [final whole]) {
     final ref = other.refs[whole];
     if (pack.refs[passage].startsWith('$ref.')) {

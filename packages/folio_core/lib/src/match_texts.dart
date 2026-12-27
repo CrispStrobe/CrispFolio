@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'align.dart';
 import 'align_texts.dart';
+import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
 import 'transliterate.dart';
@@ -15,20 +16,22 @@ import 'word_numbers.dart';
 bool dividedAlike(Pack a, Pack b) {
   bool fits(Pack one, Pack other) {
     var found = 0, here = 0, there = 0;
+    final counted = <int>{};
     for (var p = 0; p < one.passageCount; p++) {
       final same = alongside(one, p, other);
       if (same.isEmpty) continue;
       found++;
       here += one.end(p) - one.start(p);
       for (final q in same) {
-        there += other.end(q) - other.start(q);
+        // Several can belong to one.
+        if (counted.add(q)) there += other.end(q) - other.start(q);
       }
     }
     // Chapter 3 is not section 3: the same numbers may stand for more text.
     return found * 2 >= one.passageCount && there * 3 > here && here * 3 > there;
   }
 
-  return fits(a, b) || fits(b, a);
+  return LineGroups.of(a, b) != null || fits(a, b) || fits(b, a);
 }
 
 /// What names and numbers have in common in two languages, once written in the
@@ -800,8 +803,14 @@ class TextMatcher {
         end++;
       }
       final there = alongside(source, p, translation);
-      final from = there.isEmpty ? last : first[there.first];
-      final to = there.isEmpty ? last : first[there.last + 1];
+      var from = there.isEmpty ? last : first[there.first];
+      var to = there.isEmpty ? last : first[there.last + 1];
+      // A long paragraph may say itself where its groups of lines begin.
+      if (LineGroups.of(source, translation) case final groups? when there.isNotEmpty) {
+        final beside = groups.within(source.start(p), source.end(p));
+        from = math.max(from, _pieceAt(beside.first.otherFrom));
+        to = math.max(from, math.min(to, _pieceAt(beside.last.otherTo)));
+      }
       for (var k = i; k < end; k++) {
         centre[k] = from + (to - from) * (k - i) ~/ (end - i);
       }
@@ -809,6 +818,16 @@ class TextMatcher {
       i = end;
     }
     centre[_from.length] = _to.length;
+  }
+
+  /// The first piece of the translation from the word [token] on.
+  int _pieceAt(int token) {
+    var low = 0, high = _to.length;
+    while (low < high) {
+      final middle = (low + high) >> 1;
+      _to[middle].from < token ? low = middle + 1 : high = middle;
+    }
+    return low;
   }
 
   /// The words of the translation that render the source, once [run] has come to

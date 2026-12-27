@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'facing_columns.dart';
 import 'fold.dart';
+import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
 
@@ -103,7 +104,7 @@ Map<int, List<int>> _correctedIn(Pack source, Pack translation, int passage) {
   for (var t = translation.start(passage); t < translation.end(passage); t++) {
     final value = layer.value(t);
     if (value.isEmpty) continue;
-    tokens ??= _tokensAlongside(translation, passage, source);
+    tokens ??= linkPlaces(source, translation, passage);
     out[t] = [
       for (final n in value.split(' ').map(int.parse))
         if (n > 0 && n <= tokens.length) tokens[n - 1],
@@ -205,7 +206,7 @@ Uint8List withLinks(Pack source, Pack translation, Map<int, List<int>?> links) {
   for (final MapEntry(key: t, value: sources) in links.entries) {
     final passage = translation.passageOf(t);
     final place = places[passage] ??= {
-      for (final (i, s) in _tokensAlongside(translation, passage, source).indexed) s: i + 1,
+      for (final (i, s) in linkPlaces(source, translation, passage).indexed) s: i + 1,
     };
     values[t] = switch (sources) {
       null => '',
@@ -237,7 +238,7 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
   final layer = translation.layer(linkLayerBetween(source, translation)!)!;
   if (layer.name == 'strong') return _byNumber(source, translation, passage);
   final start = translation.start(passage), end = translation.end(passage);
-  final tokens = _tokensAlongside(translation, passage, source);
+  final tokens = linkPlaces(source, translation, passage);
   final out = <TextLink>[];
   if (!layer.name.startsWith('link:@')) {
     for (var t = start; t < end; t++) {
@@ -343,7 +344,7 @@ String wordLink(int number, String word, String language) => '$number:${fold(wor
 /// Strong's concordance as a word of [source]. Small words without a number go
 /// with the numbered word after them.
 List<TextLink> _byNumber(Pack source, Pack translation, int passage) {
-  final tokens = _tokensAlongside(translation, passage, source);
+  final tokens = linkPlaces(source, translation, passage);
   final start = translation.start(passage);
   final links = [
     for (final places in linksInNumbers(source, translation, passage))
@@ -358,16 +359,24 @@ List<TextLink> _byNumber(Pack source, Pack translation, int passage) {
 
 final _sentenceEnd = RegExp(r'[.;:?!·]');
 
-List<int> _tokensAlongside(Pack pack, int passage, Pack other) => [
-  for (final p in alongside(pack, passage, other))
-    for (var t = other.start(p); t < other.end(p); t++) t,
+/// The words of [source] that the words of [passage] of [translation] can be linked to, in the order in which
+/// links count them.
+///
+/// What has the same number comes first, and then the rest of a group of lines ([LineGroups]). So links from
+/// before such groups were known still mean the same words.
+List<int> linkPlaces(Pack source, Pack translation, int passage) => [
+  for (final p in {
+    if (LineGroups.of(translation, source) != null) ...besideByNumber(translation, passage, source),
+    ...alongside(translation, passage, source),
+  })
+    for (var t = source.start(p); t < source.end(p); t++) t,
 ];
 
 /// For each word of [passage] of [translation], the places of the words with
 /// the same Strong's number among those of the source, from 0.
 List<List<int>> linksInNumbers(Pack source, Pack translation, int passage) {
   final numbers = source.layer('strong')!, numbered = translation.layer('strong')!;
-  final tokens = _tokensAlongside(translation, passage, source);
+  final tokens = linkPlaces(source, translation, passage);
   final there = <String, List<int>>{};
   for (final (i, t) in tokens.indexed) {
     for (final n in numbers.value(t).split(' ')) {

@@ -475,7 +475,18 @@ for passages like one in such a text, no model is needed then; for words of one'
   Many translations are divided less finely than their source (Caesar 5.47 for 5.47.1 to 5.47.4).
   `alongside` then gives the larger passage; the parts are divided together, and each shows only what
   renders it.
-  `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
+- Lines beside groups of lines (`LineGroups`). A prose translation of Homer or of a Greek play has a
+  number only every five lines or so, as the reference of a paragraph or as a mark within it. What
+  stands from 35 to 40 renders the lines 35 to 39. The numbers that both texts have, in the longest
+  row with the same order in both, divide them into groups; a line belongs to the last such number
+  before it. `alongside` and `alignedLines` go by the groups wherever they tell more than the
+  references. Groups must cover most of a text, and what stands beside them must have the length of
+  the whole group and not of its first line; so a translation that leaves out sections has none.
+  With the marks within the paragraphs hidden, the comparison of sentences puts 83 to 85 % of the
+  words of the *Iliad* and the *Odyssey* into their own five lines, and nearly all others into the
+  next ones; with the marks, all stand there. Links between words count the words of the passage with
+  the same number first and then the rest of the group (`linkPlaces`), so older links stay right.
+- `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds
   the paragraphs as the import does, and changes only those whose text is still the same.
