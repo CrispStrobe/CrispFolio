@@ -194,7 +194,15 @@ def part(w, spaced):
         ):
             continue
         # `feist` is not `fe ist`
-        if a.lower() in BEFORE and b.lower() not in SMALL and not spaced or len(a) < 3 and a.lower() not in SMALL:
+        if (
+            a.lower() in BEFORE
+            and b.lower() not in SMALL
+            and not spaced
+            or a.lower() == 'er'
+            and b not in SMALL
+            or len(a) < 3
+            and a.lower() not in SMALL
+        ):
             continue
         s = min(KNOWN[a], KNOWN[b]) * min(len(a), len(b))
         if not best or s > best[0]:
@@ -279,6 +287,9 @@ def stream(v, a, b, sect=False, begin=None):
         for i, l in enumerate(body):
             t = norm(l['t'])
             ind = l['left'] - left
+            # a stain before the number of a chapter
+            if m := re.match(r'[ö„‚·] (?=\d{1,3}\. [A-ZÄÖÜ„])', t):
+                t, ind = t[m.end() :], max(ind, 60)
             short = right - l['right']
             spaced = l['w'] > 1.14 * wide
             centred = ind > 60 and short > 60 and abs(ind - short) < 0.35 * (ind + short)
@@ -289,6 +300,7 @@ def stream(v, a, b, sect=False, begin=None):
                 not prev
                 or prev[1] != kind
                 or (kind == 'p' and 45 < ind < 260 and (prev[3] or True))
+                or (kind == 'p' and ind > 20 and re.match(r'\d{1,3}\. [A-ZÄÖÜ„]', t) and re.search(r'[.!?]\W{0,3}$', prev[2]))
                 # a number at the top of a page, after the end of a sentence
                 or (kind == 'p' and i == 0 and re.match(r'\d{1,2}\)?\. [A-ZÄÖÜ„]', t) and re.search(r'[a-zäöüß]{5}[.!?]\W{0,3}$', prev[2]))
                 or (kind == 'head' and re.match(r'\d+\)?\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t))

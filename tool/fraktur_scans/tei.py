@@ -326,7 +326,8 @@ def book(v, b, mark, run):
     if b.get('verses'):
         C = parted(C)
     if b.get('preface'):
-        i = next((i for i, x in enumerate(P) if C and x[0] == C[0][1] and C[0][2] and C[0][2][:25] in x[2]), 0)
+        at = C and C[0][2][:25] or C and C[0][3] and C[0][3][0][1][:25]
+        i = next((i for i, x in enumerate(P) if at and x[0] == C[0][1] and at in x[2]), 0)
         # the greeting of a letter may be in spaced type
         pre = [('p', t) for _, k, t in P[:i] if k == 'p' or b['preface'] == 'all']
         if pre:
