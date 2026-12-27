@@ -88,8 +88,8 @@ const frenchMessages = {
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (voyelles arabes, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (niqqud hébreu moderne, F16)',
   'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (règles pour l’hébreu ancien)',
-  'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)':
-      'rabbinic-hebrew-points (niqqud talmudique/rabbinique, Q8_0)',
+  'rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)':
+      'rabbinic-hebrew-points (niqqud pour la Bible, la Mishna et le Talmud, Q8_0)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
@@ -335,6 +335,13 @@ const frenchMessages = {
       'Prose classique arabe, droit, hadiths, sermons et lettres avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
+  'Commentaries on the Babylonian Talmud': 'Commentaires du Talmud de Babylone',
+  'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Rachi, Rachbam, les Tossafot et d’autres, tels qu’imprimés autour du Talmud de Vilna, ligne par ligne, à lire à côté du traité',
+  'Mishneh Torah': 'Michné Torah',
+  'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
+      'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',
+  'Passages have the numbers of the lines of the Talmud that they explain.':
+      'Les passages portent les numéros des lignes du Talmud qu’ils expliquent.',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',

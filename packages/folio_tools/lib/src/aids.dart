@@ -129,7 +129,7 @@ List<Aid> aidsFor(
   ];
   final pointModels = [
     for (final m in markModelsFor(text.language))
-      if (fitsHere(m)) Aid._(AidKind.points, model: m),
+      if (!m.outdated && fitsHere(m)) Aid._(AidKind.points, model: m),
   ];
   return [
     if (marksFor(text) case final entry? when entry.info().id != text.id)
@@ -160,6 +160,9 @@ List<Aid> aidsFor(
                     i.language == language ||
                     i.id == 'tagnt-notes'))
           Aid._(AidKind.commentary, entry: entry),
+    for (final entry in commentariesOn(text))
+      if (entry.info().licence.availableInCorpus(forStore: storeBuild))
+        Aid._(AidKind.commentary, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)
