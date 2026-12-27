@@ -4,6 +4,23 @@
 /// It is asked only for texts without a number. Each line was looked at, and
 /// `folio_import/test/work_corpus_test.dart` tells when one leads nowhere.
 const workTitles = <String, Map<String, List<String>>>{
+  'Acta Joannis': {
+    'Acta Joannis': ['Acts of John'],
+  },
+  'Acta Justini Et Septem Sodalium': {
+    'Acta Justini et septem sodalium': ['The Martyrdom of Justin Martyr'],
+  },
+  'Acta Philippi': {
+    'Acta Philippi': ['The Acts of Philip'],
+  },
+  'Acta Scillitanorum Martyrum': {
+    'Acta Scillitanorum martyrum sive passio Sperati et sociorum': [
+      'The Passion of the Scillitan Martyrs',
+    ],
+  },
+  'Acta Thomae': {
+    'Acta Thomae': ['Acts of Thomas'],
+  },
   'Adamnan of Iona': {
     'Vita sancti Columbae': ['Vita S. Columbae'],
   },
@@ -29,20 +46,29 @@ const workTitles = <String, Map<String, List<String>>>{
   'Ambrose': {
     'Apologia Prophetae David Ad Theodosium Augustum': ['Apologia prophetae David'],
     'De Benedictionibus Patriarcharum Liber Unus': ['De benedictionibus patriarcharum'],
-    'De Excessu Fratris Sui Satyri Libri Duo': ['De excessu fratris sui Satyri'],
-    'De Fide Ad Gratianum Augustum Libri Quinque': ['De fide ad Gratianum'],
+    'De Excessu Fratris Sui Satyri Libri Duo': [
+      'De excessu fratris sui Satyri',
+      'On the Decease of His Brother Satyrus',
+    ],
+    'De Fide Ad Gratianum Augustum Libri Quinque': [
+      'De fide ad Gratianum',
+      'Exposition of the Christian Faith',
+    ],
     'De Helia et Ieiunio': ['De Elia et ieiunio'],
     'De Iacob': ['De Iacob et vita beata'],
     'De Incarnationis Dominicae Sacramento Liber Unus': ['De incarnationis dominicae sacramento'],
     'De Institutione Virginis Et Sanctae Mariae Virginitate Perpetua': ['De institutione virginis'],
     'De Joseph': ['De Ioseph patriarcha'],
-    'De Mysteriis Liber Unus': ['De mysteriis'],
+    'De Mysteriis Liber Unus': ['De mysteriis', 'On the Mysteries'],
     'De Nabuthae': ['De Nabuthe Iezraelita'],
     'De Noe': ['De Noe et arca'],
-    'De Officiis Ministrorum Libri Tres': ['De officiis ministrorum'],
+    'De Officiis Ministrorum Libri Tres': [
+      'De officiis ministrorum',
+      'On the Duties of the Clergy',
+    ],
     'De Sacramentis Liber Sex': ['De sacramentis'],
-    'De Viduis Liber Unus': ['De viduis'],
-    'De Virginibus Ad Marcellinam Sororem Sua Libri Tres': ['De virginibus'],
+    'De Viduis Liber Unus': ['De viduis', 'Concerning Widows'],
+    'De Virginibus Ad Marcellinam Sororem Sua Libri Tres': ['De virginibus', 'Concerning Virgins'],
     'De Virginitate Liber Unus': ['De virginitate'],
     'Epistolae Prima Classis': ['Epistulae I–LXIII'],
     'Epistolae Secunda Classis': ['Epistulae LXIV–XCI'],
@@ -51,6 +77,8 @@ const workTitles = <String, Map<String, List<String>>>{
     'Expositio Evangelii secundum Lucan': ['Expositio Evangelii secundum Lucam'],
     'Expositio Psalmi CXVIII': ['Expositio in psalmum CXVIII'],
     'Hymni': ['Hymni Ambrosio attributi'],
+    'De paenitentia': ['Concerning Repentance'],
+    'De Spiritu sancto': ['On the Holy Spirit'],
   },
   'Ambrosiaster': {
     'Commentaria in Epistolam ad Colossenses': ['In Epistolam Beati Pauli Ad Colossenses'],
@@ -85,6 +113,25 @@ const workTitles = <String, Map<String, List<String>>>{
     'Declamationes': ['Ajax'],
     'Fragmenta varia': ['Odysseus'],
   },
+  'Aphrahat': {
+    'Demonstration 1: On Faith': ['Demonstration 1, Of Faith'],
+    'Demonstration 5: On Wars': ['Demonstration 5, Of Wars'],
+    'Demonstration 6: On the Bnay Qyama': ['Demonstration 6, Of Monks'],
+    'Demonstration 8: On the Resurrection of the Dead': [
+      'Demonstration 8, Of the Resurrection of the Dead',
+    ],
+    'Demonstration 10: On Shepherds': ['Demonstration 10, Of Pastors'],
+    'Demonstration 17: On the Messiah, that he is the Son of God': [
+      'Demonstration 17, Of Christ the Son of God',
+    ],
+    'Demonstration 21: On Persecution': ['Demonstration 21, Of Persecution'],
+    'Demonstration 22: On Death and the Last Times': [
+      'Demonstration 22, Of Death and the Latter Times',
+    ],
+  },
+  'Apocalypsis Sedrach': {
+    'Apocalypsis Sedrach': ['The Apocalypse of Sedrach'],
+  },
   'Apuleius': {
     'Apologia': ['Apology'],
   },
@@ -107,7 +154,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Meteorologica': ['Meteorology 1–3'],
   },
   'Arnobius': {
-    'Adversus Nationes': ['Arnobii adversus nationes Libri VII', 'Disputationes adversus gentes'],
+    'Adversus Nationes': [
+      'Arnobii adversus nationes Libri VII',
+      'Disputationes adversus gentes',
+      'Against the Heathen',
+    ],
   },
   'Arnobius the Younger': {
     'Commentarii in Psalmos': ['Commentarii In Pslamos'],
@@ -120,22 +171,32 @@ const workTitles = <String, Map<String, List<String>>>{
     'Deipnosophistae': ['Lib. I-VI', 'Lib. VII-XII', 'Lib. XIII-XV. Summaria et Indices'],
   },
   'Athenagoras': {
-    'De Resurrectione': ['De resurrectione mortuorum'],
-    'Legatio sive Supplicatio pro Christianis': ['Legatio pro Christianis'],
+    'De Resurrectione': ['De resurrectione mortuorum', 'The Resurrection of the Dead'],
+    'Legatio sive Supplicatio pro Christianis': [
+      'Legatio pro Christianis',
+      'A Plea for the Christians',
+    ],
   },
   'Augustine': {
     'Collatio Cum Maximino Arianorum Episcopum': ['Collatio cum Maximino episcopo Arianorum'],
-    'Confessiones': ['Confessions'],
+    'Confessiones': ['Confessions', 'The Confessions'],
     'Contra Cresconium': ['Contra Cresconium grammaticum Donatistam'],
-    'Contra Duas Epistulas Pelegianorum': ['Contra duas epistolas Pelagianorum'],
+    'Contra Duas Epistulas Pelegianorum': [
+      'Contra duas epistolas Pelagianorum',
+      'Against Two Letters of the Pelagians',
+    ],
     'Contra epistulam fundamenti': [
       'Contra epistolam Manichaei quam vocant fundamenti',
       'Contra epistolam Manichaei',
+      'Against the Epistle of Manichæus, Called Fundamental',
     ],
     'Contra Epistulam Parmeniani': ['Contra epistolam Parmeniani'],
-    'Contra Faustum': ['Contra Faustum Manichaeum'],
+    'Contra Faustum': ['Contra Faustum Manichaeum', 'Reply to Faustus the Manichæan'],
     'Contra Felicem': ['De actis cum Felice Manichaeo'],
-    'Contra Fortunatum': ['Contra Fortunatum Manichaeum'],
+    'Contra Fortunatum': [
+      'Contra Fortunatum Manichaeum',
+      'Acts or Disputation Against Fortunatus the Manichæan',
+    ],
     'Contra Gaudentium Donatistarum Episcopum': ['Contra Gaudentium'],
     'Contra Iulianum opus imperfectum': ['Contra Secundam Juliani Responsionem'],
     'Contra Maximinum Haereticum Arianorum Episcopum': ['Contra Maximinum episcopum Arianorum'],
@@ -145,26 +206,40 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Contra Priscillianistas Et Origenistas Ad Orosium': ['Contra Priscillianistas et Origenistas'],
     'Contra Secundinum': ['Contra Secundinum Manichaeum'],
-    'De Baptismo': ['De baptismo contra Donatistas'],
+    'De Baptismo': ['De baptismo contra Donatistas', 'On Baptism, Against the Donatists'],
     'De Catechizandis Rudibus': ['On the Catechising of the Uninstructed'],
-    'De Cura pro Mortuis Gerenda ad Paulinum Episcopum': ['De cura pro mortuis gerenda'],
+    'De Cura pro Mortuis Gerenda ad Paulinum Episcopum': [
+      'De cura pro mortuis gerenda',
+      'On Care to Be Had for the Dead',
+    ],
     'De diversis quaestionibus octoginta tribus': ['Eighty-Three Different Questions'],
-    'De Doctrina Christiana Libri Quatuor': ['De doctrina Christiana'],
+    'De Doctrina Christiana Libri Quatuor': ['De doctrina Christiana', 'On Christian Doctrine'],
     'De Genesi Ad Litteram Imperfectus Liber': ['Liber imperfectus de Genesi ad litteram'],
     'De Genesi Contra Manichaeos Libri Duo': ['De Genesi contra Manichaeos'],
-    'De Gratia Christi': ['De gratia Christi et de peccato originali'],
-    'De gratia et libero arbitrio': ['De Gratia Et Libero Arbitrio Ad Valentinum'],
+    'De Gratia Christi': ['De gratia Christi et de peccato originali', 'On the Grace of Christ'],
+    'De gratia et libero arbitrio': [
+      'De Gratia Et Libero Arbitrio Ad Valentinum',
+      'On Grace and Free Will',
+    ],
     'De Musica Libri Sex': ['De musica'],
-    'De Natura et Origine Animae': ['De anima et eius origine'],
+    'De Natura et Origine Animae': ['De anima et eius origine', 'On the Soul and its Origin'],
     'De Peccatorum Meritis et Remissione et de Baptismo Parvulorum': [
       'De peccatorum meritis et remissione',
+      'On the Merits and Forgiveness of Sins, and on the Baptism of Infants',
     ],
     'De praedestinatione sanctorum': [
       'De Praedestinatione Sanctorum. Admonitio Petita Ex Lovaniensium Editione',
+      'On the Predestination of the Saints',
     ],
-    'De Sermone Domini In Monte Secundum Matthaeum': ['De sermone Domini in monte'],
-    'De Spiritu et Littera': ['On the Spirit and the Letter; An Epistle to Marcellinus'],
-    'Du Duabus Animabus': ['De duabus animabus'],
+    'De Sermone Domini In Monte Secundum Matthaeum': [
+      'De sermone Domini in monte',
+      'Our Lord’s Sermon on the Mount',
+    ],
+    'De Spiritu et Littera': [
+      'On the Spirit and the Letter; An Epistle to Marcellinus',
+      'On the Spirit and the Letter',
+    ],
+    'Du Duabus Animabus': ['De duabus animabus', 'On Two Souls, Against the Manichæans'],
     'Epistolae Ad Galatas Expositionis Liber Unus': ['Expositio Epistolae ad Galatas'],
     'Epistolae Ad Romanos Inchoata Expositio': ['Expositio inchoata Epistolae ad Romanos'],
     'Epistula ad Catholicos de Secta Donatistarum': [
@@ -177,10 +252,12 @@ const workTitles = <String, Map<String, List<String>>>{
     'In Epistolam Joannis Ad Parthos Tractatus Decem': [
       'In epistolam Ioannis ad Parthos',
       'In epistolam Iohannis ad Parthos tractatus X',
+      'Ten Homilies on the First Epistle of John',
     ],
     'In Evangelium Joannis Tractatus CXXIV': [
       'In Evangelium Ioannis Tractatus',
       'In Iohannis evangelium tractatus CXXIV',
+      'Tractates on the Gospel According to St. John',
     ],
     'Liber de Unico Baptismo': ['De unico baptismo contra Petilianum'],
     'Principia Dialecticae': ['de Dialectica'],
@@ -195,18 +272,57 @@ const workTitles = <String, Map<String, List<String>>>{
     'Sermones Ad Populum. Classis II. De Tempore': ['Sermones de tempore'],
     'Sermones Ad Populum. Classis III. De Sanctis': ['Sermones de sanctis'],
     'Sermones Ad Populum. Classis IIII. De Diversis': ['Sermones de diversis'],
-    'Sermones. De Symbolo Ad Catechumenos': ['De symbolo ad catechumenos sermo I'],
+    'Sermones. De Symbolo Ad Catechumenos': [
+      'De symbolo ad catechumenos sermo I',
+      'On the Creed: A Sermon to the Catechumens',
+    ],
     'Sermones. De Urbis Excidio': ['De excidio urbis'],
     'Sermones. De Utilitate Jejuni Sermo': ['De utilitate ieiunii'],
     'Sermones. Sermo De Disciplina Christiana': ['De disciplina Christiana'],
     'Tractatus Adversus Judaeos': ['Adversus Iudaeos'],
+    'De Fide et Symbolo': ['A Treatise on Faith and the Creed'],
+    'Contra Mendacium': ['Against Lying'],
+    'Contra Litteras Petiliani': ['Answer to the Letters of Petilian, the Donatist'],
+    'De Fide Rerum Quae Non Videntur': ['Concerning Faith of Things Not Seen'],
+    'De Perfectione Iustitiae Hominis': ['Concerning Man’s Perfection in Righteousness'],
+    'De Natura Boni': ['Concerning the Nature of Good, Against the Manichæans'],
+    'Enarrationes in Psalmos': ['Expositions on the Book of Psalms'],
+    'Epistulae': ['Letters', 'Two Letters to Valentinus and the Monks of Adrumetum'],
+    'De Sancta Virginitate': ['Of Holy Virginity'],
+    'De Opere Monachorum': ['Of the Work of Monks'],
+    'De Continentia': ['On Continence'],
+    'De Mendacio': ['On Lying'],
+    'De Nuptiis et Concupiscentia': ['On Marriage and Concupiscence'],
+    'De Natura et Gratia': ['On Nature and Grace'],
+    'De Peccato Originali': ['On Original Sin'],
+    'De Patientia': ['On Patience'],
+    'De Correptione Et Gratia': ['On Rebuke and Grace'],
+    'De Dono Perseverantiae': ['On the Gift of Perseverance'],
+    'De bono coniugali': ['On the Good of Marriage'],
+    'De Bono Viduitatis': ['On the Good of Widowhood'],
+    'De Trinitate': ['On the Holy Trinity'],
+    'De Moribus Ecclesiae Catholicae et de Moribus Manichaeorum': [
+      'On the Morals of the Catholic Church',
+      'On the Morals of the Manichæans',
+    ],
+    'De Gestis Pelagii': ['On the Proceedings of Pelagius'],
+    'De Utilitate Credendi': ['On the Profit of Believing'],
+    'De civitate dei': ['The City of God'],
+    'Enchiridion': ['The Enchiridion'],
+    'De Consensu Evangelistarum': ['The Harmony of the Gospels'],
+    'Soliloquiorum Libri Duo': ['Two Books of Soliloquies'],
   },
   'Ausonius, Decimus Magnus': {
     'D. Magni Ausonii Opuscula': ['Opera quae exstant praefatunculae'],
   },
+  'Barnabae Epistula': {
+    'The Epistle of Barnabas': ['Epistola catholica S. Barnabae'],
+  },
   'Basil of Caesarea': {
     'De legendis gentilium libris': ['Homilia XXII ad adolescentes'],
-    'Epistulae': ['Epistolae I-CCCLXVI'],
+    'Epistulae': ['Epistolae I-CCCLXVI', 'Letters'],
+    'De Spiritu sancto': ['On the Holy Spirit'],
+    'Homiliae IX in Hexaemeron': ['The Hexæmeron'],
   },
   'Bede': {
     'Ecclesiastical History of the English Nation': ['Historia ecclesiastica gentis Anglorum'],
@@ -358,10 +474,24 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Clement of Alexandria': {
-    'Eclogae propheticae': ['Eclogae ex Scripturis propheticis'],
-    'Paedagogus': ['Paedagogus, libri I–III, and the hymns'],
-    'Protrepticus': ['Protrepticus ad gentes'],
-    'Stromata': ['Stromata, libri I–IV', 'Stromata, libri V–VIII'],
+    'Eclogae propheticae': [
+      'Eclogae ex Scripturis propheticis',
+      'Excerpts of Theodotus, or Selections from the Prophetic Scriptures',
+    ],
+    'Paedagogus': ['Paedagogus, libri I–III, and the hymns', 'The Instructor'],
+    'Protrepticus': ['Protrepticus ad gentes', 'Exhortation to the Heathen'],
+    'Stromata': ['Stromata, libri I–IV', 'Stromata, libri V–VIII', 'The Stromata, or Miscellanies'],
+    'Quis Dis Salvetur': ['Who Is the Rich Man That Shall Be Saved?'],
+  },
+  'Clement of Rome': {
+    'The First Epistle of Clement to the Corinthians': ['First Epistle to the Corinthians'],
+    'The Second Epistle of Clement to the Corinthians': [
+      'The Second Epistle of Clement, an Ancient Homily',
+      'Second Epistle to the Corinthians',
+    ],
+    'Homiliae [Sp.]': ['The Clementine Homilies', 'Pseudo-Clementine Homilies'],
+    'Epistulae de virginitate [Sp.]': ['Two Epistles Concerning Virginity'],
+    'The Recognitions of Clement': ['Pseudo-Clementine Recognitions'],
   },
   'Columbanus': {
     'Epistulae': ['Epistolae Sex Ad Diversos'],
@@ -373,24 +503,50 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Commodianus': {
     'Carmen Apologeticum': ['Carmen de Duobus Populis'],
+    'Instructiones': ['The Instructions'],
+  },
+  'Constitutiones Apostolorum': {
+    'Constitutiones apostolicae': ['Constitutions of the Holy Apostles'],
   },
   'Curtius Rufus': {
     'Historiarum Alexandri Magni': ['Historiae Alexandri Magni'],
   },
   'Cyprian': {
-    'De exhortatione martyrii ad Fortunatum': ['De Exhortatione Martyrii'],
-    'De habitu virginum': ['De Disciplina et Habitu Virginum Liber'],
-    'De idolorum vanitate': ['Quod Idola Dii non sint'],
-    'De mortalitate': ['De Mortalite'],
-    'De oratione dominica': ['De Dominica Oratione'],
-    'De unitate ecclesiae': ['De Unitate Ecclesiae Catholicae Liber'],
-    'Epistulae': ['Epistolae'],
-    'Testimonia adversus Iudaeos': ['Testimoniorum Libri Tres adversus Judaeos'],
+    'De exhortatione martyrii ad Fortunatum': [
+      'De Exhortatione Martyrii',
+      'Exhortation to Martyrdom, Addressed to Fortunatus',
+    ],
+    'De habitu virginum': ['De Disciplina et Habitu Virginum Liber', 'On the Dress of Virgins'],
+    'De idolorum vanitate': ['Quod Idola Dii non sint', 'On the Vanity of Idols'],
+    'De mortalitate': ['De Mortalite', 'On the Mortality'],
+    'De oratione dominica': ['De Dominica Oratione', 'On the Lord’s Prayer'],
+    'De unitate ecclesiae': ['De Unitate Ecclesiae Catholicae Liber', 'On the Unity of the Church'],
+    'Epistulae': ['Epistolae', 'The Epistles'],
+    'Testimonia adversus Iudaeos': [
+      'Testimoniorum Libri Tres adversus Judaeos',
+      'Testimonies Against the Jews',
+    ],
+    'Ad Demetrianum': ['An Address to Demetrianus'],
+    'De Zelo et Livore': ['On Jealousy and Envy'],
+    'De Bono Patientiae': ['On the Advantage of Patience'],
+    'De Lapsis': ['On the Lapsed'],
+    'De Opere et Eleemosynis': ['On Works and Alms'],
+    'Sententiae Episcoporum': [
+      'The Seventh Council of Carthage, Concerning the Baptism of Heretics',
+    ],
+  },
+  'Cyril of Jerusalem': {
+    'Catecheses mystagogicae I-V': ['Five Lectures on the Mysteries'],
+    'Procatechesis': ['Procatechesis, or Prologue to the Catechetical Lectures'],
+    'Catecheses illuminandorum I-XVIII': ['The Catechetical Lectures'],
   },
   'Dexippus': {
     'In Aristotelis Categorias Commentarium': [
       'In Aristotelis Categorias dubitationes et solutiones',
     ],
+  },
+  'Didache': {
+    'Didache': ['The Teaching of the Twelve Apostles'],
   },
   'Dio Chrysostom': {
     'Orationes': ['Discourses'],
@@ -407,6 +563,13 @@ const workTitles = <String, Map<String, List<String>>>{
   'Ennodius': {
     'Panegyricus Theodorico Regi Dictus': ['Panegyricus Regi Theoderico'],
     'Epistulae': ['Epistolae'],
+  },
+  'Ephrem the Syrian': {
+    'Nativity': ['Hymns on the Nativity'],
+    'Nisibis': ['The Nisibene Hymns'],
+  },
+  'Epistula Ad Diognetum': {
+    'Epistula ad Diognetum': ['Epistle to Diognetus', 'Epistola ad Diognetum'],
   },
   'Eucherius of Lyon': {
     'De Laude Heremi': ['De laude eremi'],
@@ -505,10 +668,71 @@ const workTitles = <String, Map<String, List<String>>>{
     'Cynegetica': ['Cynegeticon'],
   },
   'Gregory of Nazianzus': {
-    'Adversus Eunomianos': ['Oratio XXVII: Theologica I: Adversus Eunomianos'],
+    'Adversus Eunomianos': [
+      'Oratio XXVII: Theologica I: Adversus Eunomianos',
+      'Oration 27: The First Theological Oration, Against the Eunomians',
+    ],
     'Christus Patiens [Dub.]': ['Christus Patiens; Tragoedia Christiana, Quae Inscribi Solet'],
-    'De Spiritu Sancto': ['Oratio XXXI: Theologica V: De Spiritu sancto'],
-    'De Theologia': ['Oratio XXVIII: Theologica II: De theologia'],
+    'De Spiritu Sancto': [
+      'Oratio XXXI: Theologica V: De Spiritu sancto',
+      'Oration 31: The Fifth Theological Oration, On the Holy Spirit',
+    ],
+    'De Theologia': [
+      'Oratio XXVIII: Theologica II: De theologia',
+      'Oration 28: The Second Theological Oration, On Theology',
+    ],
+    'Oratio I: In sanctum Pascha et in tarditatem': ['Oration 1: On Easter and His Reluctance'],
+    'Oratio II: Apologetica': ['Oration 2: In Defence of His Flight to Pontus'],
+    'Oratio III: Ad eos qui ipsum acciverant nec occurrerant': [
+      'Oration 3: To Those Who Had Invited Him, and Not Come to Receive Him',
+    ],
+    'Oratio VII: In laudem Caesarii fratris': ['Oration 7: Panegyric on His Brother Cæsarius'],
+    'Oratio VIII: In laudem sororis Gorgoniae': ['Oration 8: On His Sister Gorgonia'],
+    'Oratio XII: Ad patrem, cum ei curam ecclesiae commisisset': [
+      'Oration 12: To His Father, When He Had Entrusted to Him the Care of the Church of Nazianzus',
+    ],
+    'Oratio XVI: In patrem tacentem propter plagam grandinis': [
+      'Oration 16: On His Father’s Silence, Because of the Plague of Hail',
+    ],
+    'Oratio XVIII: Funebris in patrem': ['Oration 18: On the Death of His Father'],
+    'Oratio XXI: In laudem Athanasii': ['Oration 21: On the Great Athanasius'],
+    'Oratio XXXIII: Contra Arianos et de seipso': [
+      'Oration 33: Against the Arians, and Concerning Himself',
+    ],
+    'Oratio XXXIV: In Aegyptiorum adventum': ['Oration 34: On the Arrival of the Egyptians'],
+    'Oratio XXXVII: In dictum Evangelii: Cum consummasset Jesus hos sermones': [
+      'Oration 37: On the Words of the Gospel, “When Jesus Had Finished These Sayings”',
+    ],
+    'Oratio XXXVIII: In Theophania': ['Oration 38: On the Theophany, or Birthday of Christ'],
+    'Oratio XXXIX: In sancta Lumina': ['Oration 39: On the Holy Lights'],
+    'Oratio XL: In sanctum Baptisma': ['Oration 40: On Holy Baptism'],
+    'Oratio XLI: In Pentecosten': ['Oration 41: On Pentecost'],
+    'Oratio XLII: Supremum vale': ['Oration 42: The Last Farewell'],
+    'Oratio XLIII: Funebris in laudem Basilii Magni': [
+      'Oration 43: Funeral Oration on the Great St. Basil',
+    ],
+    'Oratio XLV: In sanctum Pascha': ['Oration 45: The Second Oration on Easter'],
+    'Epistolae': ['Select Letters'],
+  },
+  'Gregory of Nyssa': {
+    'Contra Eunomium': ['Against Eunomius'],
+    'Contra Eunomium, liber XIIb: In secundum Eunomii librum': ['Answer to Eunomius’ Second Book'],
+    'Oratio funebris in Meletium episcopum': ['Funeral Oration on Meletius'],
+    'Epistolae': ['Letters'],
+    "Contra Eunomium: Gregory's letter to Peter of Sebaste and Peter's reply": [
+      'Letters on the Books Against Eunomius, to Peter and From Him',
+    ],
+    'De infantibus praemature abreptis': ['On Infants’ Early Deaths'],
+    'Ad Ablabium, quod non sint tres dii': ['On “Not Three Gods”'],
+    'In diem luminum': ['On the Baptism of Christ'],
+    'Ad Simplicium, de fide': ['On the Faith'],
+    'Adversus Macedonianos, de Spiritu sancto': [
+      'On the Holy Spirit, Against the Followers of Macedonius',
+    ],
+    'De hominis opificio': ['On the Making of Man'],
+    'De anima et resurrectione': ['On the Soul and the Resurrection'],
+    'De virginitate': ['On Virginity'],
+    'Oratio catechetica magna': ['The Great Catechism'],
   },
   'Gregory of Tours': {
     'De gloria beatorum confessorum': ['Liber De Gloria Beatorum Confessorum'],
@@ -528,7 +752,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Expositio super Cantica canticorum': ['Super Cantica Canticorum Expositio'],
     'Homiliae in Evangelia': ['Homiliarum In Evangelia Libri Duo'],
     'Homiliae in Ezechielem': ['Homiliarum In Ezechielem Prophetam Libri Duo'],
-    'Regula pastoralis': ['Regulae Pastoralis Liber'],
+    'Regula pastoralis': ['Regulae Pastoralis Liber', 'The Book of Pastoral Rule'],
+    'Registri Epistolarum': ['Register of Epistles'],
+  },
+  'Hermas': {
+    'The Shepherd of Hermas': ['The Pastor of Hermas'],
   },
   'Hilary of Poitiers': {
     'Hilarii epistola ad Abram filiam suam': ['Epistula ad Abram filiam'],
@@ -536,15 +764,22 @@ const workTitles = <String, Map<String, List<String>>>{
     'Liber ad Constantium Imperatorem': ['Ad Constantium Augustum liber secundus'],
     'Liber contra Arianos vel Auxentium': ['Contra Arianos vel Auxentium Mediolanensem'],
     'Liber contra Constantium': ['Contra Constantium imperatorem'],
-    'Liber de Synodis seu Fide Orientalium': ['De synodis seu de fide orientalium'],
+    'Liber de Synodis seu Fide Orientalium': [
+      'De synodis seu de fide orientalium',
+      'On the Councils',
+    ],
     'Oratio Synodi Sardicensis ad Constantium Imperatorem': [
       'Ad Constantium Augustum liber primus',
     ],
+    'De Trinitate libri duodecim': ['On the Trinity'],
   },
   'Hincmar of Reims': {
     'De cavendis vitiis et virtutibus exercendis': [
       'Hinkmar von Reims, De cavendis vitiis et virtutibus exercendis',
     ],
+  },
+  'Hippolytus': {
+    'Refutatio Omnium Haeresium': ['The Refutation of All Heresies'],
   },
   'Historia Augusta': {
     'Alexander Severus': ['Severus Alexander'],
@@ -584,7 +819,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae vii genuinae': ['Epistolae genuinae'],
   },
   'Irenaeus, Saint, Bishop of Lyon': {
-    'Libros quinque adversus haereses': ['Adversus haereses', 'Adversus haereses, liber I'],
+    'Libros quinque adversus haereses': [
+      'Adversus haereses',
+      'Adversus haereses, liber I',
+      'Against Heresies',
+    ],
   },
   'Isidore of Seville': {
     'Allegoriae sacrae Scripturae': ['Allegoriae Quaedam Sacrae Scripturae'],
@@ -612,8 +851,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Jerome': {
     'Adversus Helvidium de Mariae virginitate perpetua': [
       'Liber de perpetua virginitate B. Mariae',
+      'The Perpetual Virginity of Blessed Mary',
     ],
-    'Adversus Iovinianum': ['Adversus Jovinianum libri duo'],
+    'Adversus Iovinianum': ['Adversus Jovinianum libri duo', 'Against Jovinianus'],
     'Commentaria in Abacuc': ['Commentariorum In Abacuc Prophetam Libri Duo'],
     'Commentaria in Abdiam': ['Commentariorum In Abdiam Prophetam Liber Unus'],
     'Commentaria in Aggaeum': ['Commentariorum In Aggeum Prophetam Liber Unus'],
@@ -639,20 +879,64 @@ const workTitles = <String, Map<String, List<String>>>{
     'Commentaria in Sophoniam': ['Commentariorum In Sophoniam Prophetam Liber Unus'],
     'Commentaria in Zachariam': ['Commentariorum In Zachariam Prophetam Libri Duo'],
     'Commentariorum In Isaim Prophetam Libri Duodeviginti': ['Commentaria in Isaiam'],
-    'Contra Iohannem Hierosolymitanum': ['Liber contra Joan. Hierosolymitanum', 'Contra Ioannem'],
-    'Contra Vigilantium': ['Liber contra Vigiliantium'],
-    'Epistolae': ['Epistulae I-X'],
+    'Contra Iohannem Hierosolymitanum': [
+      'Liber contra Joan. Hierosolymitanum',
+      'Contra Ioannem',
+      'To Pammachius Against John of Jerusalem',
+    ],
+    'Contra Vigilantium': ['Liber contra Vigiliantium', 'Against Vigilantius'],
+    'Epistolae': ['Epistulae I-X', 'Letters'],
     'In Hieremiam Prophetam Libri Sex': ['Commentaria in Ieremiam'],
-    'Vita Malchi monachi': ['Life of Malchus'],
-    'Vita Sancti Pauli Eremitae': ['Life of Paul'],
+    'Vita Malchi monachi': ['Life of Malchus', 'The Life of Malchus, the Captive Monk'],
+    'Vita Sancti Pauli Eremitae': ['Life of Paul', 'The Life of Paulus the First Hermit'],
+    'Dialogus adversus Pelagianos': ['Against the Pelagians'],
+    'Dialogus contra Luciferianos': ['The Dialogue Against the Luciferians'],
+    'Vita Sancti Hilarionis': ['The Life of St. Hilarion'],
   },
   'John Capreolus': {
     'Defensiones theologiae Thomae Aquinatis': ['Commentarius in libros Sententiarum'],
   },
   'John Cassian': {
-    'Collationes': ['Conlationes Patrum'],
-    'De coenobiorum institutis': ['Institutiones'],
-    'De incarnatione Christi': ['De Incarnatione Domini Contra Nestorum'],
+    'Collationes': ['Conlationes Patrum', 'The Conferences'],
+    'De coenobiorum institutis': ['Institutiones', 'The Institutes of the Cœnobia'],
+    'De incarnatione Christi': [
+      'De Incarnatione Domini Contra Nestorum',
+      'On the Incarnation of the Lord, Against Nestorius',
+    ],
+  },
+  'John Chrysostom': {
+    'Ad Theodorum lapsum': ['An Exhortation to Theodore After His Fall'],
+    'Commentarius in Epistolam ad Galatas': ['Commentary on Galatians'],
+    "Epistolae ad Innocentium papam, with Innocent's letters": [
+      'Correspondence with Innocent, Bishop of Rome',
+    ],
+    'Homiliae in Epistolam ad Colossenses': ['Homilies on Colossians'],
+    'Homiliae in Epistolam ad Ephesios': ['Homilies on Ephesians'],
+    'Homiliae in Epistolam I ad Corinthios': ['Homilies on First Corinthians'],
+    'Homiliae in Epistolam I ad Thessalonicenses': ['Homilies on First Thessalonians'],
+    'Homiliae in Epistolam I ad Timotheum': ['Homilies on First Timothy'],
+    'Homiliae in Epistolam ad Philemonem': ['Homilies on Philemon'],
+    'Homiliae in Epistolam ad Philippenses': ['Homilies on Philippians'],
+    'Homiliae in Epistolam II ad Corinthios': ['Homilies on Second Corinthians'],
+    'Homiliae in Epistolam II ad Thessalonicenses': ['Homilies on Second Thessalonians'],
+    'Homiliae in Epistolam II ad Timotheum': ['Homilies on Second Timothy'],
+    'Homiliae in Acta Apostolorum': ['Homilies on the Acts of the Apostles'],
+    'Homiliae in Epistolam ad Hebraeos': ['Homilies on the Epistle to the Hebrews'],
+    'Homiliae in Epistolam ad Romanos': ['Homilies on the Epistle to the Romans'],
+    'Homiliae in Joannem': ['Homilies on the Gospel of John'],
+    'Homiliae in Matthaeum': ['Homilies on the Gospel of Matthew'],
+    'Homiliae in Epistolam ad Titum': ['Homilies on Titus'],
+    'De capto Eutropio et de divitiarum vanitate': [
+      'Homily After Eutropius Had Been Found Outside the Church',
+    ],
+    'Homilia in Eutropium eunuchum': ['Homily on Eutropius'],
+    'In paralyticum demissum per tectum': ['Homily on the Paralytic Let Down Through the Roof'],
+    'Catechesis ad illuminandos': ['Instructions to Catechumens'],
+    'Ad viduam juniorem': ['Letter to a Young Widow'],
+    'De sacerdotio': ['On the Priesthood'],
+    'Ad populum Antiochenum homiliae XXI': ['The Homilies on the Statues to the People of Antioch'],
+    'De diabolo tentatore homiliae III': ['Three Homilies Concerning the Power of Demons'],
+    'In illud: Si esurierit inimicus tuus': ['To Those Who Had Not Attended the Assembly'],
   },
   'John Duns Scotus': {
     'Ordinatio': [
@@ -663,6 +947,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'John of Damascus': {
     'Vita Barlaam et Joasaph': ['Vita SS. Barlaam et Iosaphat', 'Barlaam et Josaphat'],
+    'Fons scientiae (Pege gnoseos), pars III: Expositio fidei': [
+      'An Exact Exposition of the Orthodox Faith',
+    ],
   },
   'John the Deacon': {
     'Vita S. Gregorii Magni': ['Vita [Joanne Diacono]'],
@@ -680,8 +967,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Partibus Divinae Legis Liber Duo': ['Instituta regularia divinae legis'],
   },
   'Justin Martyr': {
-    'Apologia I': ['Apologia prima pro Christianis'],
+    'Apologia I': ['Apologia prima pro Christianis', 'The First Apology'],
     'Dialogue with Trypho': ['Dialogus cum Tryphone Judaeo'],
+    'Apologia secunda': ['The Second Apology'],
   },
   'Justinian': {
     'Codex': ['Codex of Justinian'],
@@ -697,14 +985,28 @@ const workTitles = <String, Map<String, List<String>>>{
     'Evangeliorum libri quattuor': ['Historia evangelica'],
   },
   'Lactantius': {
-    'Divinarum Institutionum': ['Divinarum Institutionum Liber I', 'Divinae institutiones'],
+    'Divinarum Institutionum': [
+      'Divinarum Institutionum Liber I',
+      'Divinae institutiones',
+      'The Divine Institutes',
+    ],
+    'De Ira Dei': ['A Treatise on the Anger of God'],
+    'De Mortibus Persecutorum': ['Of the Manner in Which the Persecutors Died'],
+    'De Opificio Dei': ['On the Workmanship of God'],
+    'Epitome Divinarum Institutionum': ['The Epitome of the Divine Institutes'],
+    'De ave phoenice': ['The Phœnix'],
+    'Carmen de Passione Domini': ['A Poem on the Passion of the Lord'],
+    'Fragmenta': ['Fragments'],
   },
   'Leo the Great': {
     'Epistula ad Demetriadem': [
       'Epistola Ad Sacram Virginem Demetriadem Seu De Humilitate Tractatus [Attributus]',
     ],
-    'Epistulae': ['Epistolae'],
-    'Sermones': ['Sermones In Praecupuis Totius Anni Festivitatibus Ad Romanam Plebem Habiti'],
+    'Epistulae': ['Epistolae', 'Letters'],
+    'Sermones': [
+      'Sermones In Praecupuis Totius Anni Festivitatibus Ad Romanam Plebem Habiti',
+      'Sermons',
+    ],
   },
   'Libanius': {
     'Declamationes': [
@@ -754,9 +1056,24 @@ const workTitles = <String, Map<String, List<String>>>{
     'Opusculum De Ira': ['De ira'],
     'Opusculum Exhortatio Humilitatis': ['Exhortatio Humilitatis'],
   },
+  'Martyrium Perpetuae et Felicitatis': {
+    'Passio Perpetuae et Felicitatis': ['The Passion of the Holy Martyrs Perpetua and Felicitas'],
+  },
+  'Martyrium Polycarpi': {
+    'The Martyrdom of Polycarp': ['Ecclesiae Smyrnensis epistola de martyrio S. Polycarpi'],
+  },
   'Maximus of Turin': {
     'Homiliae': ['Homiliae In Quatuor Classes Distributae'],
     'Sermones': ['Sermones In Tres Classes Distributi'],
+  },
+  'Methodius': {
+    'De Libero Arbitrio': ['Concerning Free-Will'],
+    'De Resurrectione': ['From the Discourse on the Resurrection'],
+    'Sermo De Simeone Et Anna [Sp.]': ['Oration Concerning Simeon and Anna'],
+    'Symposium Sive Convivium Decem Virginum': ['The Banquet of the Ten Virgins'],
+  },
+  'Minucius Felix': {
+    'Octavius': ['The Octavius'],
   },
   'Nemesianus': {
     'Eclogae': ['Eclogues'],
@@ -798,7 +1115,8 @@ const workTitles = <String, Map<String, List<String>>>{
     'De gestis B. Caroli Magni': ['Notker der Stammler, Taten Kaiser Karls des Großen'],
   },
   'Novatian': {
-    'De cibis Iudaicis': ["Epistola 'De Cibis Judaicis'"],
+    'De cibis Iudaicis': ["Epistola 'De Cibis Judaicis'", 'On the Jewish Meats'],
+    'De Trinitate': ['Concerning the Trinity'],
   },
   'Onasander': {
     'Strategicus': ['Strategikos'],
@@ -808,11 +1126,13 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Origen': {
     'Commentarii In Evangelium Joannis': ['Commentaria in Joannem'],
-    'Contra Celsum': ['Contra Celsum, libri I–VIII'],
-    'Epistula ad Africanum': ['Epistolae Africani et Origenis'],
+    'Contra Celsum': ['Contra Celsum, libri I–VIII', 'Against Celsus'],
+    'Epistula ad Africanum': ['Epistolae Africani et Origenis', 'A Letter to Africanus'],
     'Fragmenta In Lamentationes': ['Selecta in Threnos'],
     'Selecta in Judices': ['Selecta et homiliae in Judices'],
     'Selecta in Psalmos [Dub.]': ['Exegetica in Psalmos'],
+    'De principiis': ['On First Principles'],
+    'Commentaria in Matthaeum': ['Commentary on the Gospel of Matthew'],
   },
   'Orosius': {
     'Commenitorium Orosii ad Augustinum de Errore Priscillianistarum et Origenistarum': [
@@ -884,7 +1204,10 @@ const workTitles = <String, Map<String, List<String>>>{
     'Tiberius and Caius Gracchus': ['Tiberius et Gaius Gracchus'],
   },
   'Polycarp': {
-    'Epistula ad Philippenses': ['Epistola ad Philippenses; Fragmenta'],
+    'Epistula ad Philippenses': [
+      'Epistola ad Philippenses; Fragmenta',
+      'Epistle to the Philippians',
+    ],
   },
   'Pontius the Deacon': {
     'Vita Caecilii Cypriani': ['De vita et passione Cypriani'],
@@ -922,6 +1245,11 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Pseudo-Cyprian': {
     'Ad Vigilium de Iudaica Incredulitate': ['De Judaica Incredulitate'],
+    'Ad Novatianum': ['A Treatise Against the Heretic Novatian'],
+    'De Rebaptismate': ['A Treatise on Re-Baptism'],
+    'De Disciplina et bono pudicitiae': ['Of the Discipline and Advantage of Chastity'],
+    'De Laude Martyrii': ['On the Glory of Martyrdom'],
+    'De Spectaculis': ['On the Public Shows'],
   },
   'Pseudo-Dionysius': {
     'De caelesti hierarchia': ['The Celestial Hierarchy', 'De angelica hierarchia'],
@@ -1012,8 +1340,15 @@ const workTitles = <String, Map<String, List<String>>>{
     'Vitellius': ['Life of Vitellius'],
   },
   'Sulpicius Severus': {
-    'Chronica': ['Chronicles'],
-    'Vita Sancti Martini': ['Life of St. Martin', 'De vita beati Martini'],
+    'Chronica': ['Chronicles', 'The Sacred History'],
+    'Vita Sancti Martini': [
+      'Life of St. Martin',
+      'De vita beati Martini',
+      'On the Life of St. Martin',
+    ],
+    'Dialogi': ['Dialogues'],
+    'Epistolae': ['Letters'],
+    'Epistolae [Dubiae]': ['The Doubtful Letters'],
   },
   'Tacitus, Cornelius': {
     'Dialogus': ['Dialogus de Oratoribus'],
@@ -1023,32 +1358,61 @@ const workTitles = <String, Map<String, List<String>>>{
     'Sententiarum Libri Quinque': ['Sententiae'],
   },
   'Tatianus': {
-    'Oratio ad Graecos': ['Oratio adversus Graecos'],
+    'Oratio ad Graecos': ['Oratio adversus Graecos', 'Address to the Greeks'],
   },
   'Terence': {
     'Adelphi': ['Adelphoe'],
     'Heautontimorumenos': ['Heauton Timorumenos'],
   },
   'Tertullian': {
-    'Ad Martyras': ['Ad Martyres'],
-    'Ad Nationes Libri Duo': ['ad Nationes'],
-    'Adversus Hermogenem': ['Liber adversus Hermogenem'],
-    'Adversus Judaeos Liber': ['Adversus Iudaeos'],
-    'Adversus Praxean': ['Adversus Praexean'],
+    'Ad Martyras': ['Ad Martyres', 'To the Martyrs'],
+    'Ad Nationes Libri Duo': ['ad Nationes', 'To the Nations'],
+    'Adversus Hermogenem': ['Liber adversus Hermogenem', 'Against Hermogenes'],
+    'Adversus Judaeos Liber': ['Adversus Iudaeos', 'An Answer to the Jews'],
+    'Adversus Praxean': ['Adversus Praexean', 'Against Praxeas'],
     'Apologeticum': ['Apology'],
-    'De Carnis Resurrectione': ['De Resurrectione Carnis'],
-    'De Corona': ['Liber De Corona Militis'],
-    'De Cultu Feminarum': ['Tertulliani De Cultu Feminarum Libri Duo'],
-    'De Exhortatione Castitatis Liber': ['De Exhortatione Castitatis'],
-    'De idolatria': ['De idololatria'],
-    'De ieiunio adversus psychicos': ['de Ieiunio'],
-    'De Monogamia': ['Liber de Monogamia'],
-    'De Praescriptionibus Hereticorum': ['De Praescriptione Haereticorum'],
+    'De Carnis Resurrectione': ['De Resurrectione Carnis', 'On the Resurrection of the Flesh'],
+    'De Corona': ['Liber De Corona Militis', 'The Chaplet'],
+    'De Cultu Feminarum': ['Tertulliani De Cultu Feminarum Libri Duo', 'On the Apparel of Women'],
+    'De Exhortatione Castitatis Liber': [
+      'De Exhortatione Castitatis',
+      'On Exhortation to Chastity',
+    ],
+    'De idolatria': ['De idololatria', 'On Idolatry'],
+    'De ieiunio adversus psychicos': ['de Ieiunio', 'On Fasting'],
+    'De Monogamia': ['Liber de Monogamia', 'On Monogamy'],
+    'De Praescriptionibus Hereticorum': [
+      'De Praescriptione Haereticorum',
+      'The Prescription Against Heretics',
+    ],
+    'De Anima': ['A Treatise on the Soul'],
+    'Adversus Omnes Haereses': ['Against All Heresies'],
+    'Adversus Valentinianos': ['Against the Valentinians'],
+    'De Baptismo': ['On Baptism'],
+    'De Fuga in Persecutione': ['On Flight in Persecution'],
+    'De Pudicitia': ['On Modesty'],
+    'De Patientia': ['On Patience'],
+    'De Oratione': ['On Prayer'],
+    'De Paenitentia': ['On Repentance'],
+    'De Carne Christi': ['On the Flesh of Christ'],
+    'De Pallio': ['On the Pallium'],
+    'De Virginibus Velandis': ['On the Veiling of Virgins'],
+    'Adversus Marcionem': ['The Five Books Against Marcion'],
+    'De Spectaculis': ['The Shows'],
+    'De Testimionio Animae': ['The Soul’s Testimony'],
+    'ad Uxorem': ['To His Wife'],
+    'Ad Scapulam': ['To Scapula'],
+  },
+  'Testamenta XII Patriarcharum': {
+    'Testamenta duodecim patriarcharum': ['The Testaments of the Twelve Patriarchs'],
   },
   'Thegan': {
     'Vita Hludowici Imperatoris': [
       'Thegan, Die Taten Kaiser Ludwigs. Astronomus, Das Leben Kaiser Ludwigs',
     ],
+  },
+  'Theophilus Antiochenus': {
+    'Ad Autolycum libri III': ['To Autolycus'],
   },
   'Theophrastus': {
     'De signis tempestatum': ['De signis'],
@@ -1097,7 +1461,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Trinitate': ['De Trinitate Libri Duodecim'],
   },
   'Vincent of Lérins': {
-    'Commonitorium': ['Commonitoria', 'Commonitorium Primum [ex Editione Baluziana]'],
+    'Commonitorium': [
+      'Commonitoria',
+      'Commonitorium Primum [ex Editione Baluziana]',
+      'The Commonitory',
+    ],
   },
   'Virgil': {
     'Aeneid': ['Aeneis'],
@@ -1123,6 +1491,16 @@ const textAuthors = <String, String>{
   'ocp.aristeas-thackeray': 'Aristeae Epistula',
   'ocp.pseudo-phocylides-bergk': 'Phocylides',
   'ocp.sibylline-oracles-geffcken': 'Oracula Sibyllina',
+  // Migne prints these without an author.
+  'pg1.constitutiones-apostolicae-i-ii': 'Constitutiones Apostolorum',
+  'pg1.constitutiones-apostolicae-iii-v': 'Constitutiones Apostolorum',
+  'pg1.constitutiones-apostolicae-vi-viii': 'Constitutiones Apostolorum',
+  'pg2.barnabae-epistola': 'Barnabae Epistula',
+  'pg2.clementina-homiliae-i-x': 'Clement of Rome',
+  'pg2.clementina-homiliae-xi-xx': 'Clement of Rome',
+  'pg2.epistola-ad-diognetum': 'Epistula Ad Diognetum',
+  'pg2.testamenta-xii-patriarcharum': 'Testamenta XII Patriarcharum',
+  'pg5.martyrium-polycarpi': 'Martyrium Polycarpi',
   'openmgh.bsb00000794': 'Aurelius Symmachus', // not the translator, nor the pope
   // Once ascribed to Ambrose, and printed with his works.
   'stoa0022.stoa055a.opp-lat1': 'Ambrosiaster',
@@ -1146,6 +1524,11 @@ const textAuthors = <String, String>{
 /// Texts that have the number of another work, or the title of another one or of a
 /// collection, by their ids: what they are. Found by comparing the texts themselves.
 const textTitles = <String, String>{
+  'pg1.constitutiones-apostolicae-i-ii': 'Constitutiones apostolicae',
+  'pg1.constitutiones-apostolicae-iii-v': 'Constitutiones apostolicae',
+  'pg1.constitutiones-apostolicae-vi-viii': 'Constitutiones apostolicae',
+  'pg2.clementina-homiliae-i-x': 'Homiliae [Sp.]',
+  'pg2.clementina-homiliae-xi-xx': 'Homiliae [Sp.]',
   'masnavi-1': 'Masnavi-ye Maʿnavi', // the first of its six books
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
@@ -2318,6 +2701,10 @@ const placesWithin = <String, Map<String, String>>{
 
 /// Texts that are the same as one under another name: the work that they are, too.
 const alsoWorks = <String, List<String>>{
+  'fathers.acta-pauli-acts-of-paul-and-thecla': ['tlg0388.tlg004'],
+  'fathers.gregory-of-nazianzus-oration-29-the-third-theological-oration': ['tlg2022.tlg009'],
+  'fathers.gregory-of-nazianzus-oration-30-the-fourth-theological-oration': ['tlg2022.tlg010'],
+  'fathers.testamentum-abrahae-testament-of-abraham': ['tlg1701.tlg001', 'tlg1701.tlg002'],
   'latin-library.adso': ['stoa0040.stoa033b'],
   'latin-library.perp': ['tlg2016.tlg001'],
   'latin-library.sulpicia': ['phi0660.phi003'],
@@ -2353,6 +2740,10 @@ const alsoWorks = <String, List<String>>{
 /// Of both, those that have the name of an editor instead of the author in our sources,
 /// or none, or the title of a series. They stand under the works alone.
 const underWorksAlone = <String>{
+  'fathers.acta-pauli-acts-of-paul-and-thecla',
+  'fathers.gregory-of-nazianzus-oration-29-the-third-theological-oration',
+  'fathers.gregory-of-nazianzus-oration-30-the-fourth-theological-oration',
+  'fathers.testamentum-abrahae-testament-of-abraham',
   'latin-library.appvergcomp',
   'latin-library.perp',
   'ogl.athenaeuskaibel-1',

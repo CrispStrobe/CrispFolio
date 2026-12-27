@@ -58,6 +58,9 @@ class _Entities extends XmlDefaultEntityMapping {
 /// instead, wherever there are any: `17a`. [prepare] can change the text first,
 /// for sources that number their parts in a way of their own. If there are [writers], they alone
 /// say whose words an element has, and not the speakers in it.
+///
+/// With [headingsAbove], headings stand above the text and have no places of their own, as those of
+/// translators, whose original has none.
 ImportResult importTei(
   String source,
   PackInfo info, {
@@ -69,6 +72,7 @@ ImportResult importTei(
   Set<String> starts = const {},
   void Function(XmlElement text)? prepare,
   Map<XmlElement, String>? writers,
+  bool headingsAbove = false,
 }) {
   final result = ImportResult(PackBuilder(info));
   final XmlDocument document;
@@ -105,6 +109,7 @@ ImportResult importTei(
       zones: zones,
       spoken: spoken,
       writers: writers,
+      headingsAbove: headingsAbove,
     ).run(text);
   }
   _attachEditionLayer(result.pack);
@@ -583,6 +588,7 @@ class _TeiWalker {
     this.zones = const {},
     this.spoken,
     this.writers,
+    this.headingsAbove = false,
   }) : _path = [?root];
 
   /// The turns of the speakers in plays and dialogues, if somebody wants to know them.
@@ -590,6 +596,9 @@ class _TeiWalker {
 
   /// Who wrote what is in an element, if that is known from elsewhere.
   final Map<XmlElement, String>? writers;
+
+  /// Whether headings are no passages.
+  final bool headingsAbove;
 
   /// Who speaks now, and from where in the text of the passage somebody else does.
   String _speaker = '';
@@ -732,6 +741,7 @@ class _TeiWalker {
       _children(e);
       return _write(' ');
     }
+    if (headingsAbove && name == 'head') return _above(e);
     if (paragraphs && name == 'head') return _heading(e);
     if (_units.contains(name)) {
       // A verse or list inside a paragraph belongs to the paragraph.
@@ -845,6 +855,20 @@ class _TeiWalker {
       ref = '${[..._path, named].join('.')}-$again';
     }
     _part = ref;
+  }
+
+  /// A heading above what follows, with its notes there.
+  void _above(XmlElement e) {
+    final notes = e.descendantElements.where((d) => d.localName == 'note').toList();
+    final text = e.copy();
+    for (final note in text.descendantElements.where((d) => d.localName == 'note').toList()) {
+      note.remove();
+    }
+    final heading = _plain(text);
+    if (heading.isNotEmpty) _mark('head', _text.length, {'text': heading});
+    for (final note in notes) {
+      _editorial(note, 'note', note.getAttribute('n'));
+    }
   }
 
   /// A heading that only says which part this is stands above the text. Others,

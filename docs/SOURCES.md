@@ -87,6 +87,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
+| `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -204,6 +205,26 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
   Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
   `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
   so they stand side by side.
+
+### Church Fathers in English
+
+The three series that Alexander Roberts, James Donaldson, Philip Schaff, Henry Wace and others edited from 1867 to 1900 are in the public domain, and each of
+the ThML files of the [Christian Classics Ethereal Library](https://ccel.org/fathers) (CCEL) says so. `tool/fathers_tei.py` makes one TEI file
+for each work out of them; `tool/fathers_works.json` says which divisions of which volume it takes.
+
+- **Terms.** The CCEL asks those who publish its editions again, or use them for money, to write to it first. We take only the old text, not its
+  introductions or design, name it with each work, and link to it.
+- **Left out**: the introductions, elucidations, essays, tables and indexes of the editors, which the program lists with their length (`--report`), and
+  those letters of Jerome of which the volume gives only a summary. Footnotes are kept. Volumes 1 to 4 and 14 of the second
+  post-Nicene series are in the catalogue as whole volumes ([church history and councils](CHURCH_SOURCES.md)); volume 10 of the first series is only an index.
+- **Places** are those of the Latin or Greek, so that both stand side by side. Where the translators count otherwise, `fathers_works.json` has
+  the difference: Augustine on the Psalms follows Migne's sections, found by the verses that both quote; Hippolytus the chapters of the Greek;
+  Augustine's shorter works have the chapters of the Maurists beside the sections. We compared the lengths of the passages with those of 497 texts in the
+  catalogue, and beginnings where they disagreed. Some numbers of Cyprian's letters, Leo's letters and Irenaeus follow another edition than
+  ours, and stay as printed.
+- `p1`, `p2` are paragraphs of long chapters without sections. The program counts them, and nobody cites them.
+- **277 works have a Greek, Latin or Syriac original in the catalogue** and stand beside it. The others have none there, or are collections of
+  fragments of many authors.
 
 ### Vetera Novis mirror
 
