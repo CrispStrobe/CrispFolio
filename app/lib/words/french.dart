@@ -137,6 +137,11 @@ const french = {
   'Menu': 'Menu',
   'Nobody offers the text "{0}" for download.':
       'Personne ne propose le texte « {0} » au téléchargement.',
+  'Find a parallel passage': 'Chercher un passage parallèle',
+  'Could not open the parallel edition.': 'Impossible d’ouvrir l’édition parallèle.',
+  'No reviewed chapter link for this passage.':
+      'Aucune correspondance de chapitre vérifiée pour ce passage.',
+  'Possible matches by position in the linked chapter. Select a passage to open it.': 'Suggestions selon la position dans le chapitre correspondant. Sélectionnez un passage pour l’ouvrir.',
   'Translations and other editions': 'Traductions et autres éditions',
   'Download': 'Télécharger',
   'All translations and editions…': 'Toutes les traductions et éditions…',

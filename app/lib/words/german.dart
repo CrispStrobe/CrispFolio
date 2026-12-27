@@ -136,6 +136,12 @@ const german = {
   'Menu': 'Menü',
   'Nobody offers the text "{0}" for download.':
       'Den Text „{0}“ bietet niemand zum Herunterladen an.',
+  'Find a parallel passage': 'Parallelstelle suchen',
+  'Could not open the parallel edition.': 'Die Parallelausgabe konnte nicht geöffnet werden.',
+  'No reviewed chapter link for this passage.':
+      'Für diese Stelle liegt keine geprüfte Kapitelzuordnung vor.',
+  'Possible matches by position in the linked chapter. Select a passage to open it.':
+      'Vorschläge nach Position im zugeordneten Kapitel. Zum Öffnen eine Stelle auswählen.',
   'Translations and other editions': 'Übersetzungen und andere Ausgaben',
   'Download': 'Herunterladen',
   'All translations and editions…': 'Alle Übersetzungen und Ausgaben…',
