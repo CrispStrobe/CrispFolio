@@ -3775,7 +3775,7 @@
    "columns": [
     "10"
    ],
-   "bytes": 1609980,
+   "bytes": 1616143,
    "legible": "grc",
    "read": "tool/read_greek.py"
   },
@@ -3785,7 +3785,7 @@
    "columns": [
     "19"
    ],
-   "bytes": 1487395,
+   "bytes": 1490031,
    "legible": "grc",
    "read": "tool/read_greek.py"
   },
@@ -3795,7 +3795,7 @@
    "columns": [
     "131"
    ],
-   "bytes": 1805712,
+   "bytes": 1808266,
    "legible": "grc",
    "read": "tool/read_greek.py"
   },
@@ -3805,7 +3805,7 @@
    "columns": [
     "143"
    ],
-   "bytes": 1789901,
+   "bytes": 1791003,
    "legible": "grc",
    "read": "tool/read_greek.py"
   },
@@ -3825,7 +3825,7 @@
    "columns": [
     "142"
    ],
-   "bytes": 3179455,
+   "bytes": 3195580,
    "legible": "grc",
    "read": "tool/read_greek.py"
   }
