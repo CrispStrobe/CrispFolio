@@ -704,5 +704,37 @@
     "licence": "CC-BY-4.0",
     "passages": 144,
     "revision": "7b136146f71327c389f8432480deb9a551ecab9c"
+  },
+  {
+    "id": "al-kulayni/al-kafi-vol-5-book-2/thaqalayn/ar-vocalized",
+    "author": "Muḥammad ibn Yaʿqūb al-Kulaynī",
+    "title": "al-Kāfī, vol. 5, book 2 — Kitāb al-maʿīša",
+    "source": "thaqalayn",
+    "variant": "ar-vocalized",
+    "path": "authors/al-kulayni/works/al-kafi-vol-5-book-2/thaqalayn/ar-vocalized.csv",
+    "sha256": "94cadeef6c542e0dcf087cc2f38202e93a2da70be4a2dd73229619761b0f1fd7",
+    "bytes": 964446,
+    "credit": "Muḥammad ibn Yaʿqūb al-Kulaynī, al-Kāfī, vol. 5, book 2 — Kitāb al-maʿīša. Stichting Thaqalayn, https://thaqalayn.com/book/5, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Muhammad Sarwar excluded along with commentary and grades.",
+    "source_url": "https://thaqalayn.com/book/5",
+    "notes": "Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report.",
+    "licence": "CC-BY-4.0",
+    "passages": 1062,
+    "revision": "5ec2388aa6409b00ce03a2cde7f2efefbbe386d6"
+  },
+  {
+    "id": "al-kulayni/al-kafi-vol-5-book-3/thaqalayn/ar-vocalized",
+    "author": "Muḥammad ibn Yaʿqūb al-Kulaynī",
+    "title": "al-Kāfī, vol. 5, book 3 — Kitāb al-nikāḥ",
+    "source": "thaqalayn",
+    "variant": "ar-vocalized",
+    "path": "authors/al-kulayni/works/al-kafi-vol-5-book-3/thaqalayn/ar-vocalized.csv",
+    "sha256": "2481e77b9d2933936a6f37c3ca8af68900daaf51f44f8fe7f272634e89933d59",
+    "bytes": 878325,
+    "credit": "Muḥammad ibn Yaʿqūb al-Kulaynī, al-Kāfī, vol. 5, book 3 — Kitāb al-nikāḥ. Stichting Thaqalayn, https://thaqalayn.com/book/5, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Muhammad Sarwar excluded along with commentary and grades. Incomplete. Chapter 5.3.112 lists two reports in the index but its page supplies none.",
+    "source_url": "https://thaqalayn.com/book/5",
+    "notes": "Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report. Incomplete. Chapter 5.3.112 lists two reports in the index but its page supplies none.",
+    "licence": "CC-BY-4.0",
+    "passages": 874,
+    "revision": "5ec2388aa6409b00ce03a2cde7f2efefbbe386d6"
   }
 ]

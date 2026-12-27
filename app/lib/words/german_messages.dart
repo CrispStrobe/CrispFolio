@@ -18,6 +18,7 @@ const germanMessages = {
   "Unexpected characters after quoted TSV field":
       "Unerwartete Zeichen nach TSV-Feld in Anführungszeichen",
   "Unterminated quoted TSV field": "Nicht abgeschlossenes TSV-Feld in Anführungszeichen",
+  'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, Geschichte, Theologie, Lyrik und Prosa von Hindawi, Thaqalayn und Graeco-Arabic Studies',
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
@@ -395,7 +396,6 @@ const germanMessages = {
   '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
       '53 arabische und 156 lateinische wissenschaftliche TEI-Editionen historischer Texte',
   'Edited Arabic e-texts': 'Arabische Texteditionen',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Dichtung und Prosa von Hindawi sowie Galens arabischer Kommentar zu Hippokrates',
   'Medieval Hebrew and Aramaic e-texts': 'Mittelalterliche hebräische und aramäische Texte',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Kommentare zum Führer der Unschlüssigen, Sefer Jezira, jüdisches Recht und Mystik',

@@ -96,7 +96,10 @@ String _workOf(String id) =>
 /// Whether the same references name the same places in both texts.
 bool sameWork(PackInfo a, PackInfo b) =>
     a.references == b.references &&
-    (a.references == 'bible' || _isQuran(a) && _isQuran(b) || _workOf(a.id) == _workOf(b.id));
+    (a.references == 'bible' ||
+        sharesWrootChunks(a, b) ||
+        _isQuran(a) && _isQuran(b) ||
+        _workOf(a.id) == _workOf(b.id));
 
 bool _isQuran(PackInfo i) =>
     i.references == 'plain' && (i.source.contains('quran') || i.source.contains('tanzil'));
@@ -173,13 +176,17 @@ class TranslationLinks {
     _aligner.link(judged);
     final info = _translation.info, note = linkNote(_source.info.id);
     final others = [...info.notes.where((n) => !n.startsWith(note))];
-    pack = (PackBuilder.from(
-      _translation,
-      info: info.withNotes([
-        ...others,
-        if (judged.isNotEmpty) '$note${model!.credit} · ${model.matching.name}',
-      ]),
-    )..layer(linkLayer(_source.info.id), _aligner.links)).build();
+    pack =
+        (PackBuilder.from(
+                _translation,
+                info: info.withNotes([
+                  ...others,
+                  if (judged.isNotEmpty) '$note${model!.credit} · ${model.matching.name}',
+                ]),
+              )
+              ..layer(linkLayer(_source.info.id), _aligner.links)
+              ..layer('alignment-score:${_source.info.id}', _aligner.scores))
+            .build();
   }
 
   Iterable<double> _matched() sync* {
@@ -225,12 +232,18 @@ Uint8List? withLinksOf(Uint8List now, Uint8List linked, String source) {
   }
   final note = linkNote(source);
   return (PackBuilder.from(
-    text,
-    info: text.info.withNotes([
-      ...text.info.notes.where((n) => !n.startsWith(note)),
-      ...done.info.notes.where((n) => n.startsWith(note)),
-    ]),
-  )..layer(layer.name, [for (var t = 0; t < done.tokenCount; t++) layer.value(t)])).build();
+          text,
+          info: text.info.withNotes([
+            ...text.info.notes.where((n) => !n.startsWith(note)),
+            ...done.info.notes.where((n) => n.startsWith(note)),
+          ]),
+        )
+        ..layer(layer.name, [for (var t = 0; t < done.tokenCount; t++) layer.value(t)])
+        ..layer('alignment-score:$source', [
+          for (var t = 0; t < done.tokenCount; t++)
+            done.layer('alignment-score:$source')?.value(t) ?? '',
+        ]))
+      .build();
 }
 
 /// Id of the copy of [translation] that is divided like [source].

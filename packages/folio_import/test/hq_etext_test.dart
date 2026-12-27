@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 127), ('hq-hebrew', 14)]) {
+    for (final (id, count) in [('hq-arabic', 128), ('hq-hebrew', 14)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -27,7 +27,9 @@ void main() {
         await expectLater(
           entry.build((uri, {range}) async {
             expect(uri.host, 'huggingface.co');
-            expect(uri.path, contains('/resolve/76acb123673ed714576ae4ca84b9eb70591af9f9/'));
+            final parts = work.place.split('|');
+            final rev = parts.length == 3 ? parts.last : '76acb123673ed714576ae4ca84b9eb70591af9f9';
+            expect(uri.path, contains('/resolve/$rev/'));
             expect(uri.path, endsWith(work.place.split('|').first));
             return utf8.encode('changed');
           }),

@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/src/translation.dart';
 import 'package:folio_tools/src/models.dart';
 import 'package:folio_tools/src/parallel_navigation.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -63,12 +65,70 @@ void main() {
     expect(result.choices.map((h) => h.token).toSet().length, 5);
     expect(result.choices.every((h) => h.passage == 0), isTrue);
   });
+  test('shared Wroot chunk addresses constrain proposals including reordered chunks', () {
+    Pack witness(String language, List<String> refs, {String rev = 'same'}) {
+      final info = PackInfo(
+        id: 'wroot-bonaventure.bon-a-$language',
+        title: 'A',
+        language: language,
+        licence: Licence.parse('CC-BY-NC-4.0'),
+        source: 'https://bonaventure.wrootpress.com/a',
+        attribution: 'fixture',
+        revision: rev,
+      );
+      final b = PackBuilder(info);
+      for (final ref in refs) {
+        b.passage(ref);
+        for (var i = 0; i < 10; i++) {
+          b.token(ref);
+        }
+      }
+      return Pack.open(b.build());
+    }
+
+    final source = witness('la', ['bon-a-1', 'bon-a-2', 'bon-a-3']);
+    final target = witness('en', ['bon-a-3', 'bon-a-1']);
+    expect(sameWork(source.info, target.info), isTrue);
+    final hit = suggestParallel(source, 0, target);
+    expect(hit.method, 'address');
+    expect(hit.choices.single.passage, 1);
+    expect(suggestParallel(source, 1, target).choices, isEmpty);
+    expect(suggestParallel(target, 0, source).choices.single.passage, 2);
+    expect(sameWork(source.info, witness('en', ['bon-a-1'], rev: 'other').info), isFalse);
+  });
+  test('same column labels in different Aristotle works are not matching evidence', () {
+    Pack witness(String id, List<String> refs) {
+      final b = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: 'grc',
+          licence: Licence.parse('CC0-1.0'),
+          source: 'https://aristotle.johnhboyer.com/',
+          attribution: 'fixture',
+        ),
+      );
+      for (final ref in refs) {
+        b.passage(ref);
+        b.token('λόγος');
+      }
+      return Pack.open(b.build());
+    }
+
+    final a = witness('tlg0086.tlg006.reader-grc', ['1a', '1b']);
+    final b = witness('tlg0086.tlg006.reader-eng', ['1b']);
+    final c = witness('tlg0086.tlg017.reader-eng', ['1a', '1b']);
+    expect(suggestParallel(a, 0, b).choices, isEmpty);
+    expect(suggestParallel(a, 1, b).method, 'address');
+    expect(suggestParallel(a, 0, c).method, 'position');
+  });
+
   final snapshot = Platform.environment['ALCORPUS_LINK_SNAPSHOT'];
   test('reader pack headings, omitted opening and displaced Isagoge chapter', () {
     final root = File('tool/alcorpus_works.json').existsSync() ? '.' : '../..';
-    final registry =
-        jsonDecode(File('$root/tool/alcorpus_works.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final registry = jsonDecode(
+      File('$root/tool/alcorpus_works.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final works = (registry['works'] as List<dynamic>).cast<Map<String, dynamic>>();
     final pair = [
       for (final language in ['ar', 'la'])

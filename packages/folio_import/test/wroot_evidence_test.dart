@@ -62,6 +62,26 @@ void main() {
     expect(ledger.source('bon-absent', 'en'), isNull);
   });
 
+  test('structured search filters raw evidence and paginates without guessing links', () async {
+    final ledger = WrootEvidence.of(Pack.open(build().pack.build()));
+    final all = ledger.search();
+    expect(all.total, 5);
+    expect(ledger.search(limit: 2).rows, all.rows.take(2));
+    expect(ledger.search(offset: 2, limit: 2).rows, all.rows.skip(2).take(2));
+    expect(ledger.search(offset: 5).rows, isEmpty);
+    expect(ledger.search(table: 'citation').total, 4);
+    expect(ledger.search(table: 'authority', author: 'ARISTÓTLE', work: 'éthica').total, 1);
+    expect(ledger.search(query: 'aristot. ethic.').rows.single.data['note'], '1');
+    expect(ledger.search(query: 'crossref ambiguous').total, 1);
+    final asyncResult = await ledger.searchAsync(query: 'crossref ambiguous');
+    expect(asyncResult.total, 1);
+    expect(asyncResult.rows, ledger.search(query: 'crossref ambiguous').rows);
+    expect(ledger.search(query: 'bon-b-2').rows.single.data['resolution'], 'chunk');
+    expect(ledger.search(table: 'citation', author: 'aristotle').total, 0);
+    expect(ledger.search(query: 'missing').total, 0);
+    expect(ledger.search(offset: -5, limit: 0).rows, all.rows.take(1));
+  });
+
   test('rejects unclear grant, missing chunks, ragged rows and wrong counts', () {
     expect(() => build(metadata: info('CC0-1.0')), throwsFormatException);
     expect(

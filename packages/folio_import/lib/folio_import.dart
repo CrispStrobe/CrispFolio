@@ -4,6 +4,7 @@ library;
 export 'src/acai.dart';
 export 'src/alcorpus_links.dart';
 export 'src/anthology.dart';
+export 'src/arabic_coverage.dart';
 export 'src/aristotle.dart';
 export 'src/alto.dart';
 export 'src/biblical.dart';
