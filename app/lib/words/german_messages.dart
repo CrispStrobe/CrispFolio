@@ -2,6 +2,21 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Very few long ſ compared with round s. Compare the scan.':
+      'Sehr wenige lange ſ im Verhältnis zu runden s. Bitte mit dem Scan vergleichen.',
+  'Possible merged print lines. Compare the scan.':
+      'Möglicherweise zusammengezogene Druckzeilen. Bitte mit dem Scan vergleichen.',
+  'Select exactly the images named in the page map':
+      'Bitte genau die Bilder der Seitenzuordnung auswählen',
+  'Expected a page list': 'Eine Seitenliste wird erwartet',
+  'Invalid or conflicting image checksum for {0}':
+      'Ungültige oder widersprüchliche Prüfsumme für {0}',
+  'Image differs from manifest checksum for {0}':
+      'Die Prüfsumme für {0} weicht von der Seitenzuordnung ab',
+  'Expected a historical OCR page record, schema version 1':
+      'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
+  'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
+  'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -19,6 +34,14 @@ const germanMessages = {
   'Medieval historical prints': 'Historische Drucke mittelalterlicher Werke',
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR früher Ausgaben, Predigten und Sentenzenkommentare',
+  'Medieval editions and manuscript excerpts':
+      'Mittelalterliche Editionen und Handschriftenauszüge',
+  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
+      'Proice omnia ista und Teiltranskriptionen Leipziger Handschriften',
+  'Medieval Latin editions and manuscript transcriptions':
+      'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
+  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
+      'Editionen des Latin Text Archive und kritische und diplomatische Texte von Peter Gracilis',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
@@ -313,6 +336,7 @@ const germanMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'Von Raschi, Ibn Esra und Ramban bis Malbim, Vers für Vers; die von Raschi, Ramban, Sforno, Kli Jakar und Or HaChaim mit Vokalzeichen',
   'More pointed Hebrew from Sefaria': 'Mehr punktiertes Hebräisch von Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Jaakow, der Kusari in der Übersetzung von Juda ibn Tibbon, Orchot Zadikim, Kaw HaJaschar, Erzählungen von Nachman von Brazlaw, Gebete und Klagelieder, mit Vokalzeichen',
+  'Unexpected Sefaria edition for {0}': 'Unerwartete Sefaria-Ausgabe für {0}',
   'Edition differs from the verified copy of {0}':
       'Die Ausgabe „{0}“ weicht von der überprüften Fassung ab.',
   'The points belong to the supplied edition. Their accuracy may vary.':
@@ -458,6 +482,8 @@ const germanMessages = {
   'The model file is incomplete': 'Die Datei des Modells ist unvollständig',
 
   // Files that cannot be read
+  'No readable TEI text or sourceDoc lines':
+      'Im TEI-Dokument sind weder lesbarer Text noch sourceDoc-Zeilen vorhanden',
   'Malformed TEI XML: {0}': 'Das ist kein gültiges TEI-XML: {0}',
   'Malformed {0}: {1}': 'Das ist kein gültiges {0}: {1}',
   'Expected <alto> root, found <{0}>': 'Erwartet wurde <alto>, gefunden wurde <{0}>',

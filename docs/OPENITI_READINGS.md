@@ -1,12 +1,12 @@
 # Optional Arabic readings from OpenITI
 
-These eleven texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
+These twenty texts are available on request in the non-store catalogue. Search by Arabic title or transliteration. The source of each pack links to the exact Git revision. The [catalogue](../packages/folio_import/lib/src/catalogue/openiti.dart) pins the file size and SHA-256 before UTF-8 decoding. No corpus payload is bundled or mirrored on Hugging Face.
 
 We apply the [OpenITI corpus licence](https://doi.org/10.5281/zenodo.10007820), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as for al-Ġazālī in this catalogue. These are repository witnesses. The DOI identifies the corpus and licence, not a byte-identical archive. Keep the edition identifier, attribution, noncommercial and share-alike terms with any adapted reading pack. Store builds exclude these entries.
 
 ## Reading checks
 
-All files passed a full download, digest check, import and reopening of the resulting pack. Across 40,620 passages there are 2,091,991 reader tokens. No supplied marks in U+064B–U+0652 occur in the eleven text bodies. Exclude these from vocalization labels and accuracy denominators.
+The first eleven files passed a full download, digest check, import and reopening of the resulting pack. Across 40,620 passages there are 2,091,991 reader tokens. No supplied marks in U+064B–U+0652 occur in the eleven text bodies. Exclude these from vocalization labels and accuracy denominators.
 
 | Author | Title | OpenITI source | Passages |
 |---|---|---|---:|
@@ -21,6 +21,22 @@ All files passed a full download, digest check, import and reopening of the resu
 | ʿAbd al-Ġanī al-Nābulusī | al-Ǧawhar al-kullī šarḥ ʿUmdat al-muṣallī | [ShamAY0036552-ara1](https://github.com/OpenITI/1150AH/blob/5405cc44f3e6d6abc352f1cf195d43fc2121bf71/data/1143CabdGhaniNabulusi/1143CabdGhaniNabulusi.JawharKulli/1143CabdGhaniNabulusi.JawharKulli.ShamAY0036552-ara1) | 11 |
 | ʿAbd al-Ġanī al-Nābulusī | Kašf al-nūr | [Shia004516-ara1](https://github.com/OpenITI/1150AH/blob/5405cc44f3e6d6abc352f1cf195d43fc2121bf71/data/1143CabdGhaniNabulusi/1143CabdGhaniNabulusi.KashfNur/1143CabdGhaniNabulusi.KashfNur.Shia004516-ara1) | 139 |
 | ʿAbd al-Ġanī al-Nābulusī | Taʿṭīr al-anām fī taʿbīr al-manām | [Shamela0001217-ara1](https://github.com/OpenITI/1150AH/blob/5405cc44f3e6d6abc352f1cf195d43fc2121bf71/data/1143CabdGhaniNabulusi/1143CabdGhaniNabulusi.TactirAnam/1143CabdGhaniNabulusi.TactirAnam.Shamela0001217-ara1) | 6,197 |
+
+## Additional law and philosophy readings
+
+These nine files add 12,311,471 bytes. Each source was checked for the OpenITI header, structural references and SHA-256. None of the nine bodies contains U+064B–U+0652. The earlier pack round-trip totals above cover only the first eleven. Preserve the BK1 identifier for the *Išārāt*. It does not establish completeness. The *Išārāt*, *Nihāya* and *Šarāʾiʿ* files lack tagged section headings.
+
+| Reader ID | Author | Edition | Bytes |
+| --- | --- | --- | ---: |
+| `openiti-najat` | Ibn Sīnā | [النجاة · al-Naǧāt](https://github.com/OpenITI/0450AH/blob/00b7d8db5f29520b8041900c25daa218cd48b8bd/data/0428IbnSina/0428IbnSina.Najat/0428IbnSina.Najat.MP002-ara1) | 810778 |
+| `openiti-risala-qayrawani` | Ibn Abī Zayd al-Qayrawānī | [الرسالة · al-Risāla](https://github.com/OpenITI/0400AH/blob/dd614f4faa317f66cec1d29ccba85c3ba3024726/data/0386IbnAbiZaydQayrawani/0386IbnAbiZaydQayrawani.Risala/0386IbnAbiZaydQayrawani.Risala.Shamela0011373-ara1) | 230941 |
+| `openiti-isharat` | Ibn Sīnā | [الإشارات والتنبيهات · al-Išārāt wa-l-tanbīhāt (BK1)](https://github.com/OpenITI/0450AH/blob/00b7d8db5f29520b8041900c25daa218cd48b8bd/data/0428IbnSina/0428IbnSina.IsharatWaTanbihat/0428IbnSina.IsharatWaTanbihat.JK001037BK1-ara1) | 226647 |
+| `openiti-tahafut` | Abū Ḥāmid al-Ġazālī | [تهافت الفلاسفة · Tahāfut al-falāsifa](https://github.com/OpenITI/0525AH/blob/54df944932a726b19c9fc93da4d68ce044a70bb6/data/0505Ghazali/0505Ghazali.Tahafut/0505Ghazali.Tahafut.Shamela0011055-ara1) | 486814 |
+| `openiti-usul-sarakhsi` | al-Saraḫsī | [أصول السرخسي · Uṣūl al-Saraḫsī](https://github.com/OpenITI/0500AH/blob/c79a6985c2f9fca4fe062106470509bf7f8d31c9/data/0483IbnAhmadSarakhsi/0483IbnAhmadSarakhsi.Usul/0483IbnAhmadSarakhsi.Usul.Shamela0006301-ara1) | 2163547 |
+| `openiti-hidaya` | al-Marġīnānī | [الهداية في شرح بداية المبتدي · al-Hidāya](https://github.com/OpenITI/0600AH/blob/b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f/data/0593BurhanDinFarghaniMarghinani/0593BurhanDinFarghaniMarghinani.HidayaFiSharhBidaya/0593BurhanDinFarghaniMarghinani.HidayaFiSharhBidaya.Shamela0011820-ara1) | 3377489 |
+| `openiti-nihaya` | al-Ṭūsī | [النهاية · al-Nihāya](https://github.com/OpenITI/0475AH/blob/261c51d1e97ba6c02a35d6aeea88e91e9349f8c6/data/0460ShaykhTusi/0460ShaykhTusi.Nihaya/0460ShaykhTusi.Nihaya.Shia000041-ara1) | 1366689 |
+| `openiti-mustasfa` | Abū Ḥāmid al-Ġazālī | [المستصفى · al-Mustaṣfā](https://github.com/OpenITI/0525AH/blob/54df944932a726b19c9fc93da4d68ce044a70bb6/data/0505Ghazali/0505Ghazali.Mustasfa/0505Ghazali.Mustasfa.Shamela0005459-ara1) | 1807610 |
+| `openiti-sharai` | al-Muḥaqqiq al-Ḥillī | [شرائع الإسلام · Šarāʾiʿ al-Islām](https://github.com/OpenITI/0700AH/blob/392e5507e87835ec4ecde5bb7845010074dea245/data/0676IbnHasanMuhaqqiqHilli/0676IbnHasanMuhaqqiqHilli.SharaicIslam/0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1) | 1840956 |
 
 ## Editorial limits
 

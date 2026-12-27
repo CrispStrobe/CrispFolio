@@ -266,9 +266,82 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   return [for (final (w, c) in own.followedBy(others)) c.entry(w)];
 }
 
-/// The works that have all words of [query], or words that begin like them, in
-/// author, title, edition or id. Accents and capitals do not matter.
+// Reviewed work-level relationships in ALCorpus 0.4.0. A shared prefix is
+// insufficient: the Latin logic section of Maqasid is only a partial witness.
+// Preserve the separate IDs of translations and never infer passage numbers.
+const _arabicToLatin = <String, List<String>>{
+  'abeng-simplmed': ['abeng-simplmed'],
+  'albat-stellarum': ['albat-stellarum'],
+  'albu-abbr': ['albu-abbr'],
+  'albu-coni': ['albu-coni'],
+  'albu-intro': ['albu-intro-her', 'albu-intro-js'],
+  'albucasis-chirurgia': ['albucasis-chirurgia'],
+  'alcab-intro': ['alcab-intro'],
+  'alex-sens': ['alex-sens'],
+  'algorismi-algebra': ['algorismi-algebra-gc', 'algorismi-algebra-rc'],
+  'alhaz-conf': ['alhaz-conf'],
+  'alhaz-opt': ['alhaz-opt'],
+  'alpet-celorum': ['alpet-celorum'],
+  'aris-anpost': ['aris-anpost'],
+  'aris-anim2': ['aris-anim2'],
+  'aris-anim3': ['aris-anim3'],
+  'aris-meteora': ['aris-meteora'],
+  'averiunior-int': ['averiunior-int'],
+  'aver-colliget': ['aver-colliget'],
+  'aver-epparv': ['aver-epparv'],
+  'aver-mcanprio': ['aver-mcanprio'],
+  'aver-mcint': ['aver-mcint'],
+  'avic-an': ['avic-an'],
+  'avic-caelo': ['avic-caelo'],
+  'avic-canon': ['avic-canon'],
+  'avic-cantica': ['avic-cantica'],
+  'avic-gen': ['avic-gen'],
+  'avic-log': ['avic-log'],
+  'avic-met': ['avic-met'],
+  'avic-qual': ['avic-qual'],
+  'avic-vircord': ['avic-vircord'],
+  'fara-int': ['fara-int'],
+  'fara-scien': ['fara-scien-gc'],
+  'gazali-maqasid': ['gazali-maqasid'],
+  'ibntum-unione': ['ibntum-unione'],
+  'jazzar-obl': ['jazzar-obl'],
+  'juzjani-prol': ['juzjani-prol'],
+  'kindi-grad': ['kindi-grad'],
+  'kindi-int': ['kindi-int-dg', 'kindi-int-gc'],
+  'kindi-som': ['kindi-som'],
+  'mesue-aph': ['mesue-aph-a', 'mesue-aph-b'],
+  'nico-plan': ['nico-plan'],
+  'ps-aris-caus': ['ps-aris-caus'],
+  'ps-fara-flos': ['ps-fara-flos'],
+  'rhaz-alman': ['rhaz-alman-b'],
+  'rhaz-aph': ['rhaz-aph'],
+  'rhaz-intro': ['rhaz-intro'],
+  'saffar-astrolab': ['saffar-astrolab-js', 'saffar-astrolab-pt'],
+  'thab-almag': ['thab-almag'],
+  'thab-ann': ['thab-ann'],
+  'theod-habit': ['theod-habit'],
+  'zahel-elect': ['zahel-elect'],
+};
+
+final _relatedEditions = <String, List<String>>{
+  for (final entry in _arabicToLatin.entries)
+    for (final id in _editionIds(entry)) id: _editionIds(entry),
+};
+
+List<String> _editionIds(MapEntry<String, List<String>> entry) => [
+  'alcorpus-${entry.key}.ar',
+  for (final latin in entry.value) 'alcorpus-$latin.la',
+];
+
+/// Find works by author, title, edition or ID, ignoring case and accents.
+/// In ALCorpus, an exact edition ID also finds its reviewed counterparts.
+/// Contributor searches apply to the individual credited edition.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
+  final id = query.trim().toLowerCase();
+  if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+    final related = _relatedEditions[id] ?? [id];
+    return works.where((w) => related.contains(w.id));
+  }
   final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
   String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
   final words = [
@@ -277,7 +350,10 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   ];
   return works.where((w) {
     final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    return words.every(all.contains);
+    if (words.every(all.contains)) return true;
+    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
+    final credits = plain(w.credit!);
+    return words.every((word) => all.contains(word) || credits.contains(word));
   });
 }
 
@@ -349,7 +425,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
         work.id.endsWith('.la')
             ? Uri.https(
                 'huggingface.co',
-                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+                '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/${work.place}',
               )
             : _mirrored(work.place),
       ),
@@ -359,18 +435,24 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
+const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
-Future<String> _medievalSource(Work work, Loader fetch) => fetch(
-  Uri.https(
-    'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
-  ),
-);
+Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medievalCommit]) =>
+    fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
+      ),
+    );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei.leipzig-')) {
+    return importTei(await _verifiedWitness(work, fetch), info);
+  }
+  final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
   var document = 0;
   return importTei(
-    await _medievalSource(work, fetch),
+    await _medievalSource(work, fetch, revision),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
@@ -401,11 +483,26 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+Future<String> _verifiedWitness(Work work, Loader fetch) {
+  final [path, revision, digest] = work.place.split('|');
+  return _checkedText(work, fetch, path, revision, digest);
+}
+
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) {
   final [path, digest, ...] = work.place.split('|');
+  return _checkedText(work, fetch, path, _historicalCorpusCommit, digest);
+}
+
+Future<String> _checkedText(
+  Work work,
+  Loader fetch,
+  String path,
+  String revision,
+  String digest,
+) async {
   final uri = Uri.https(
     'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
+    '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
@@ -1167,17 +1264,18 @@ final List<Collection> collections = [
     title: 'Medieval historical prints',
     about: 'OCR of early editions, sermons and Sentences commentaries',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Internet Archive and contributing libraries',
+    credit: 'Internet Archive, Badische Landesbibliothek and contributing libraries',
     source: 'https://archive.org',
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      if (work.id.startsWith('medieval-ocr.blb-')) {
+        return importOcr(await _verifiedWitness(work, fetch), info);
+      }
+      final uri = Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
+      );
+      return importOcr(await fetch(uri), info);
+    },
   ),
   Collection(
     id: 'historical-arabic-judaica',
@@ -1190,6 +1288,28 @@ final List<Collection> collections = [
         'd11db1a9ffda71abe68f26daa5afb88e03022364',
     notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
     build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
+    id: 'medieval-tei',
+    title: 'Medieval editions and manuscript excerpts',
+    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
+    licence: 'CC-BY-4.0',
+    credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
+    source: 'https://zenodo.org/records/18331542',
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'medieval-tei-research',
+    title: 'Medieval Latin editions and manuscript transcriptions',
+    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Latin Text Archive and Digital Latin Library',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
+    notes: const [
+      'Noncommercial use. See each edition for attribution, licence and revision status.',
+      'The original XML preserves the apparatus. Draft readings require verification.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'openmgh',

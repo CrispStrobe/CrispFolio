@@ -10,6 +10,41 @@ import 'package:test/test.dart';
 const revision = '367369bf22532f512d5437ff9c759f08babc27b6';
 
 void main() {
+  test('reviewed bilingual groups survive filtering and preserve edition IDs', () async {
+    final collection = collections.singleWhere((c) => c.id == 'alcorpus');
+    final works = await worksOf(collection);
+    final texts = [for (final w in works) CorpusText.of(collection, w)];
+    final corpus = corpusOf(texts);
+    final installed = Corpus.of(texts, (t) => factsOf(t.info), once: true);
+    final latin = <String>{};
+    var paired = 0;
+    for (final source in texts.where((t) => t.language == 'ar')) {
+      final linked = worksWith(works, source.id).toList();
+      final translations = linked.where((w) => w.language == 'la').toList();
+      if (translations.isEmpty) continue;
+      paired++;
+      for (final translation in translations) {
+        expect(latin.add(translation.id), isTrue);
+        expect(translation.author, source.info.author);
+        expect(worksWith(works, translation.id).map((w) => w.id), contains(source.id));
+        for (final shelf in [corpus, installed]) {
+          final group = shelf.workOf(source.facts)!;
+          expect(group.variants.map((t) => t.id), contains(translation.id));
+        }
+      }
+    }
+    expect(paired, 51);
+    expect(latin, hasLength(56));
+    expect(worksWith(works, 'alcorpus-alhaz-conf.ar'), hasLength(2));
+    expect(worksWith(works, 'alcorpus-algorismi-algebra.ar'), hasLength(3));
+    expect(worksWith(works, 'alcorpus-gazali-maqasid.ar'), hasLength(2));
+    expect(worksWith(works, 'alcorpus-galen-tact.ar'), hasLength(1));
+    final arabic = works.where((w) => w.language == 'ar');
+    expect(worksWith(arabic, 'alcorpus-kindi-int-dg.la').single.id, 'alcorpus-kindi-int.ar');
+    final kindi = worksWith(works, 'alcorpus-kindi-int.ar');
+    expect(worksWith(kindi, 'Intellect Gundisalvi').single.id, 'alcorpus-kindi-int-dg.la');
+  });
+
   test('all 209 reader entries have verified Tier B release pins', () async {
     final collection = collections.singleWhere((c) => c.id == 'alcorpus');
     final works = await worksOf(collection);

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../words/words.dart';
+import 'batch_ocr_page.dart';
 import 'reader_page.dart';
 
 Map<String, String> get _languages => {
@@ -266,6 +267,17 @@ class _ImportPageState extends State<ImportPage> {
             }),
           ),
         ),
+        if (_files.isEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
+              icon: const Icon(Icons.document_scanner_outlined),
+              label: Text(tr('Batch OCR')),
+            ),
+          ),
         if (_error case final e?) Message(e, icon: Icons.error_outline),
         if (_files.isNotEmpty) ...[
           gap,

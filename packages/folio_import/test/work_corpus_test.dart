@@ -18,6 +18,24 @@ void main() {
     root = here!.resolve('../../../');
   });
 
+  test('commentaries lead back to the work without becoming translations', () async {
+    const ids = {'sefaria-classics', 'hq-hebrew', 'sefaria-vocalized'};
+    final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
+    final byId = {
+      for (final author in corpus.authors)
+        for (final work in author.works)
+          for (final text in work.variants) text.id: work,
+    };
+    expect(byId['sefaria-classics.guide-for-the-perplexed']!.relatedIds, hasLength(5));
+    for (final pair in commentariesByText.entries) {
+      for (final id in pair.value) {
+        expect(byId[pair.key]!.relatedIds, contains(id));
+        expect(byId[id]!.relatedIds, contains(pair.key));
+        expect(byId[pair.key], isNot(same(byId[id])));
+      }
+    }
+  });
+
   test('the books of an edition, in order', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     List<String> books(String id) => [

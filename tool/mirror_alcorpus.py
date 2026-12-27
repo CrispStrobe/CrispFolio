@@ -221,6 +221,8 @@ def restore(output, tables):
         raise ValueError("incomplete ALCorpus audit")
     if records(editions) != audit["records"]:
         raise ValueError("ALCorpus staged metadata mismatch")
+    from alcorpus_index import verify_reader
+    verify_reader(raw)
     merge(tables, {}, audit["records"])
     return len(editions)
 

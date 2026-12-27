@@ -282,8 +282,14 @@ final List<Command> _studyCommands = [
     ],
     _variants,
     (r) => [
-      for (final hit in _list(r, 'readings'))
+      for (final hit in _list(r, 'readings')) ...[
         '${hit['ref']}  ${hit['kind']}  ${_remark(hit['data'] as Json)}',
+        if (hit['base'] case final Json base) '  Base  ${_remark(base)}',
+      ],
+      if (r['source'] case final Json source) ...[
+        if (source['url'] case final String url when url.isNotEmpty) url,
+        if (source['revision'] case final String revision) revision,
+      ],
       'Readings: ${r['total']}',
       _credit(r),
     ].join('\n'),
