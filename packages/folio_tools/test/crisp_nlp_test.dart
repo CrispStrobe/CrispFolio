@@ -19,12 +19,13 @@ void main() {
       final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
         '0' => null,
         '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
+        '2' => const {'grc': 'expanded', 'he': 'distilled', 'fa': 'distilled', 'la': 'distilled', 'ar': 'distilled'}[m.language],
         _ => const {
           'grc': 'expanded',
           'he': 'distilled',
           'fa': 'distilled',
           'la': 'distilled',
-          'ar': 'distilled',
+          'ar': 'continued',
         }[m.language],
       };
       expect(m.address, endsWith('/${m.language}_v3_${suffix ?? "md"}-q8_0.gguf'));

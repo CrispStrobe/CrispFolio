@@ -315,6 +315,7 @@ const meaningModels = [
   ),
 ];
 
+const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
 const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
@@ -330,7 +331,7 @@ class CrispNlpModel extends LocalModel {
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                 '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                '${variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
+                '${variant == "continued" ? _continuedPath : variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
       );
@@ -387,6 +388,16 @@ const _alternatives = {
   ),
 };
 
+const _continued = {
+  'ar': CrispNlpModel(
+    'ar',
+    'CrispNLP v3 continued training (Arabic)',
+    13,
+    '3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd',
+    variant: 'continued',
+  ),
+};
+
 const _distilled = {
   'he': CrispNlpModel(
     'he',
@@ -420,7 +431,8 @@ const _distilled = {
 
 final crispNlpModels = List<CrispNlpModel>.unmodifiable([
   for (final m in _originalNlpModels)
-    (useDistilledNlp ? _distilled[m.language] : null) ??
+    (useContinuedNlp ? _continued[m.language] : null) ??
+        (useDistilledNlp ? _distilled[m.language] : null) ??
         (useRefinedNlp ? _alternatives[m.language] : null) ??
         m,
 ]);
@@ -445,6 +457,7 @@ final allModels = List<LocalModel>.unmodifiable([
   ..._originalNlpModels,
   ..._alternatives.values,
   ..._distilled.values,
+  ..._continued.values,
   ...models,
   ...meaningModels,
   ...analysisModels,
