@@ -1235,6 +1235,3219 @@
    }
   },
   {
+   "collection": "talmud-novellae",
+   "id": "chananel.avodah-zarah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Avodah%20Zarah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 306885
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.bava-kamma",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Bava Kamma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Bava%20Kamma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 229328
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 828975
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.bava-metzia",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Bava%20Metzia/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 260190
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 821071
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.beitzah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Beitzah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 228814
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 247497
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.chagigah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Chagigah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 148276
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 184235
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.eruvin",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Eruvin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 629247
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 698566
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.horayot",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Horayot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Horayot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 115476
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Horayot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 123425
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.makkot",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 78270
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 172993
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.megillah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Megillah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 148418
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.moed-katan",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Moed%20Katan/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 186684
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 224411
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.pesachim",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 693783
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 805031
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.rosh-hashanah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Rosh%20Hashanah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 216840
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 234116
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.sanhedrin",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Sanhedrin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Sanhedrin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 326295
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1006138
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.shevuot",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Nezikin/Rabbeinu%20Chananel%20on%20Shevuot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 278720
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 322991
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.sukkah",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Sukkah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 267851
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 363634
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.taanit",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 160078
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "chananel.yoma",
+   "author": "Chananel ben Chushiel",
+   "title": "Rabbeinu Chananel on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Chananel/Seder%20Moed/Rabbeinu%20Chananel%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957&context=L",
+     "licence": "Public Domain",
+     "bytes": 410535
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 558348
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.arakhin",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Arakhin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Arakhin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 293288
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Arakhin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 250584
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.bava-batra",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Nezikin/Rabbeinu%20Gershom%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 1430684
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 864511
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.bekhorot",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Bekhorot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Bekhorot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 458494
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Bekhorot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 406323
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.chullin",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Chullin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 549363
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 881694
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.keritot",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Keritot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 362145
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Keritot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 258110
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.makkot",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Nezikin/Rabbeinu%20Gershom%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 14778
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.meilah",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Meilah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Meilah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 168779
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Meilah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 86637
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.menachot",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 411975
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Menachot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 733443
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.taanit",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Moed/Rabbeinu%20Gershom%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 104834
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.tamid",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Tamid",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Tamid/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 25768
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Tamid/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 52096
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "gershom.temurah",
+   "author": "Gershom ben Judah",
+   "title": "Rabbeinu Gershom on Temurah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rabbeinu%20Gershom/Seder%20Kodashim/Rabbeinu%20Gershom%20on%20Temurah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957/NLI",
+     "licence": "Public Domain",
+     "bytes": 301266
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Temurah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 236197
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.avodah-zarah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Avodah%20Zarah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 475910
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.bava-batra",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Bava%20Batra/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 1353101
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 864511
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.bava-metzia",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Bava%20Metzia/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 1054259
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 821071
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.beitzah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Beitzah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 23217
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 247497
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.berakhot",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Berakhot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Zeraim/Chiddushei%20Ramban%20on%20Berakhot/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 72288
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Zeraim/Berakhot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 678531
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.chagigah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Chagigah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 9932
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 184235
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.chullin",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Kodashim/Chiddushei%20Ramban%20on%20Chullin/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 678088
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 881694
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.eruvin",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Eruvin/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 124055
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 698566
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.gittin",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Gittin/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 803794
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 600174
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.ketubot",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Ketubot/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 21298
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 716074
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.kiddushin",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Kiddushin/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 551624
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 574929
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.makkot",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Makkot/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 154867
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 172993
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.megillah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Megillah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 74404
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.moed-katan",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Moed%20Katan/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 404920
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 224411
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.nazir",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Nazir/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 12912
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 276583
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.niddah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Tahorot/Chiddushei%20Ramban%20on%20Niddah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 405940
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 501287
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.pesachim",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Pesachim/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 100343
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 805031
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.rosh-hashanah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Rosh%20Hashanah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 97230
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 234116
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.sanhedrin",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Sanhedrin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Sanhedrin/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 72233
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1006138
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.shabbat",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Shabbat",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Shabbat/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 917107
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Shabbat/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1096894
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.shevuot",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nezikin/Chiddushei%20Ramban%20on%20Shevuot/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 527605
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 322991
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.sotah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Sotah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Sotah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 7622
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Sotah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 386862
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.sukkah",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Sukkah/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 23976
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 363634
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.taanit",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Taanit/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 99626
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.yevamot",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Nashim/Chiddushei%20Ramban%20on%20Yevamot/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 795042
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 827577
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramban.yoma",
+   "author": "Nachmanides (Ramban)",
+   "title": "Ramban on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Chiddushei%20Ramban/Seder%20Moed/Chiddushei%20Ramban%20on%20Yoma/Hebrew/Chiddushei%20HaRamban%2C%20Jerusalem%201928-29.json",
+     "version": "Chiddushei HaRamban, Jerusalem 1928-29",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001294828",
+     "licence": "Public Domain",
+     "bytes": 41313
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 558348
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rashba.gittin",
+   "author": "Solomon ibn Adret (Rashba)",
+   "title": "Rashba on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Nashim/Rashba%20on%20Gittin/Hebrew/Chidushei%20HaRashba.%20Warsaw%201883..json",
+     "version": "Chidushei HaRashba. Warsaw 1883.",
+     "source": "http://dlib.rsl.ru/viewer/01006746788#?page=1",
+     "licence": "Public Domain",
+     "bytes": 19258
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 600174
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rashba.menachot",
+   "author": "Solomon ibn Adret (Rashba)",
+   "title": "Rashba on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Kodashim/Rashba%20on%20Menachot/Hebrew/Warsaw%2C%201861.json",
+     "version": "Warsaw, 1861",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001124417/NLI",
+     "licence": "Public Domain",
+     "bytes": 989339
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Menachot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 733443
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.avodah-zarah",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nezikin/Ritva%20on%20Avodah%20Zarah/Hebrew/Orian%20Tlita%27i%2C%20Salonika%2C%201758..json",
+     "version": "Orian Tlita'i, Salonika, 1758.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 964036
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.berakhot",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Berakhot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Zeraim/Ritva%20on%20Berakhot/Hebrew/Berakhah%20Meshuleshet%2C%20Warsaw%2C%201863..json",
+     "version": "Berakhah Meshuleshet, Warsaw, 1863.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 479444
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Zeraim/Berakhot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 678531
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.chullin",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Kodashim/Ritva%20on%20Chullin/Hebrew/Chiddushei%20haRitva%2C%20Lemberg%201861.json",
+     "version": "Chiddushei haRitva, Lemberg 1861",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001096758",
+     "licence": "Public Domain",
+     "bytes": 683115
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 881694
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.eruvin",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Eruvin/Hebrew/Chidushi%20HaRitva%2C%20Amsterdam%2C%201729.json",
+     "version": "Chidushi HaRitva, Amsterdam, 1729",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH990019307180205171/NLI",
+     "licence": "Public Domain",
+     "bytes": 1929762
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 698566
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.ketubot",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nashim/Ritva%20on%20Ketubot/Hebrew/Chiddushei%20haRitva%2C%20Munkatch%2C%201908..json",
+     "version": "Chiddushei haRitva, Munkatch, 1908.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001930756",
+     "licence": "Public Domain",
+     "bytes": 1655057
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 716074
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.kiddushin",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nashim/Ritva%20on%20Kiddushin/Hebrew/Chiddushei%20haRitva%2C%20Munkatch%2C%201908..json",
+     "version": "Chiddushei haRitva, Munkatch, 1908.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001930756",
+     "licence": "Public Domain",
+     "bytes": 1329242
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 574929
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.makkot",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nezikin/Ritva%20on%20Makkot/Hebrew/Hamisha%20Shitot%2C%20Sulzbach%201761..json",
+     "version": "Hamisha Shitot, Sulzbach 1761.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 508683
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 172993
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.megillah",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Megillah/Hebrew/Kodshei%20David%2C%20Livorno%2C%201792..json",
+     "version": "Kodshei David, Livorno, 1792.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 393174
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.moed-katan",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Moed%20Katan/Hebrew/Chidushi%20HaRitva%2C%20Amsterdam%2C%201729..json",
+     "version": "Chidushi HaRitva, Amsterdam, 1729.",
+     "source": "https://www.nli.org.il/en/books/NNL_ALEPH990019307180205171//NLI",
+     "licence": "Public Domain",
+     "bytes": 415911
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 224411
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.niddah",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Tahorot/Ritva%20on%20Niddah/Hebrew/Hidushe%20ha-Ritba%20al%20Nidah%3B%20Wien%201868..json",
+     "version": "Hidushe ha-Ritba al Nidah; Wien 1868.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 694607
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 501287
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.pesachim",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Pesachim/Hebrew/Chiddushei%20haRitva%2C%20Warsaw%201864.json",
+     "version": "Chiddushei haRitva, Warsaw 1864",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001930759",
+     "licence": "Public Domain",
+     "bytes": 312493
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 805031
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.rosh-hashanah",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Rosh%20Hashanah/Hebrew/Chiddushei%20HaRitva%2C%20Konigsberg%2C%201858..json",
+     "version": "Chiddushei HaRitva, Konigsberg, 1858.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 660094
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 234116
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.shevuot",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nezikin/Ritva%20on%20Shevuot/Hebrew/Chiddushei%20haRitva%2C%20Lemberg%2C%201827.json",
+     "version": "Chiddushei haRitva, Lemberg, 1827",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH990019308220205171/NLI",
+     "licence": "Public Domain",
+     "bytes": 927068
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 322991
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.sukkah",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Sukkah/Hebrew/Chiddushei%20HaRashba%2C%20Sheva%20Shitot%2C%20Warsaw%2C%201883..json",
+     "version": "Chiddushei HaRashba, Sheva Shitot, Warsaw, 1883.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 748537
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 363634
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.taanit",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Taanit/Hebrew/Chidushi%20HaRitva%2C%20Amsterdam%2C%201729..json",
+     "version": "Chidushi HaRitva, Amsterdam, 1729.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 349725
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.yevamot",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Nashim/Ritva%20on%20Yevamot/Hebrew/Chidushei%20HaRitva%20Yevamot%3B%20Lvov%2C%201861..json",
+     "version": "Chidushei HaRitva Yevamot; Lvov, 1861.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001096758",
+     "licence": "Public Domain",
+     "bytes": 1545994
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 827577
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ritva.yoma",
+   "author": "Yom Tov Asevilli (Ritva)",
+   "title": "Ritva on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ritva/Seder%20Moed/Ritva%20on%20Yoma/Hebrew/Chiddushei%20HaRitva%2C%20Berlin%2C%201860..json",
+     "version": "Chiddushei HaRitva, Berlin, 1860.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001201716",
+     "licence": "Public Domain",
+     "bytes": 715096
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 558348
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.avodah-zarah-first-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Avodah Zarah, first recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Avodah%20Zarah%20First%20Recension/Hebrew/Tosafot%20Rid%2C%20Lemberg%2C%201861.json",
+     "version": "Tosafot Rid, Lemberg, 1861",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 159194
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.avodah-zarah-second-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Avodah Zarah, second recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Avodah%20Zarah%20Second%20Recension/Hebrew/Tosafot%20Rid%2C%20%20Lemberg%2C%201861%20.json",
+     "version": "Tosafot Rid,  Lemberg, 1861",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 87661
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.avodah-zarah-third-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Avodah Zarah, third recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Avodah%20Zarah%20Third%20Recension/Hebrew/Tosafot%20Rid%2C%20Lemberg%2C%201861%20.json",
+     "version": "Tosafot Rid, Lemberg, 1861",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 197772
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.bava-batra",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Bava%20Batra/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 565563
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 864511
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.bava-kamma",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Bava Kamma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Bava%20Kamma/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 328307
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 828975
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.bava-metzia",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Bava%20Metzia/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 143361
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 821071
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.beitzah",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Beitzah/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 92416
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 247497
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.chagigah",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Chagigah/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 73521
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 184235
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.eruvin-second-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Eruvin, second recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Eruvin%20Second%20Recension/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 184079
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 698566
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.gittin",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Gittin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 609758
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 600174
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.ketubot",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Ketubot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 834065
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 716074
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.kiddushin",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Kiddushin/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 350110
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 574929
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.megillah-first-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Megillah, first recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Megillah%20First%20Recension/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 26574
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.megillah-second-recension",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Megillah, second recension",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Megillah%20Second%20Recension/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 43511
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.moed-katan",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Moed%20Katan/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 37648
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 224411
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.nazir",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Nazir/Hebrew/Tosafot%20Rid%2C%20Lemberg%2C%201861.json",
+     "version": "Tosafot Rid, Lemberg, 1861",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 144540
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 276583
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.nedarim",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Nedarim/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 318365
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nedarim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 347539
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.niddah",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Niddah/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 130008
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 501287
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.pesachim",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Pesachim/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 271214
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 805031
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.rosh-hashanah",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Rosh%20Hashanah/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 61497
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 234116
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.shabbat",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Shabbat",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Shabbat/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 293139
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Shabbat/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1096894
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.sukkah",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Sukkah/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 42882
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 363634
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.taanit",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Taanit/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 29568
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.yevamot",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Yevamot/Hebrew/Tosafot%20Rid%2C%20Jerusalem%201931.json",
+     "version": "Tosafot Rid, Jerusalem 1931",
+     "source": "http://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 647476
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 827577
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rid.yoma",
+   "author": "Isaiah di Trani (Rid)",
+   "title": "Tosafot Rid on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Rid/Tosafot%20Rid%20on%20Yoma/Hebrew/Tosafot%20Rid.json",
+     "version": "Tosafot Rid",
+     "source": "https://www.sefaria.org",
+     "licence": "Public Domain",
+     "bytes": 124675
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 558348
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rosh.nazir",
+   "author": "Asher ben Jehiel (Rosh)",
+   "title": "Commentary of the Rosh on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Commentary%20of%20the%20Rosh/Seder%20Nashim/Commentary%20of%20the%20Rosh%20on%20Nazir/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 436723
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 276583
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rosh.nedarim",
+   "author": "Asher ben Jehiel (Rosh)",
+   "title": "Commentary of the Rosh on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Commentary%20of%20the%20Rosh/Seder%20Nashim/Commentary%20of%20the%20Rosh%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 471626
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nedarim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 347539
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "rosh.tamid",
+   "author": "Asher ben Jehiel (Rosh)",
+   "title": "Commentary of the Rosh on Tamid",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Commentary%20of%20the%20Rosh/Seder%20Kodashim/Commentary%20of%20the%20Rosh%20on%20Tamid/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 77945
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Tamid/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 52096
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "migash.bava-batra",
+   "author": "Joseph ibn Migash (Ri Migash)",
+   "title": "Ri Migash on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ri%20Migash/Ri%20Migash%20on%20Bava%20Batra/Hebrew/Warsaw%2C%201884.json",
+     "version": "Warsaw, 1884",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH990010921010205171/NLI",
+     "licence": "Public Domain",
+     "bytes": 595088
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 864511
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "migash.shevuot",
+   "author": "Joseph ibn Migash (Ri Migash)",
+   "title": "Ri Migash on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ri%20Migash/Ri%20Migash%20on%20Shevuot/Hebrew/Prague%2C%201826.json",
+     "version": "Prague, 1826",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011042080205171/NLI",
+     "licence": "Public Domain",
+     "bytes": 591561
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 322991
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "ramah.sanhedrin",
+   "author": "Meir Abulafia (Ramah)",
+   "title": "Yad Ramah on Sanhedrin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Yad%20Ramah/Seder%20Nezikin/Yad%20Ramah%20on%20Sanhedrin/Hebrew/Yad%20Ramah%20Sanhedrin%2C%20Warsaw%201895%20ed..json",
+     "version": "Yad Ramah Sanhedrin, Warsaw 1895 ed.",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001063897",
+     "licence": "Public Domain",
+     "bytes": 2205563
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1006138
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.arakhin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Arakhin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Arakhin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 43512
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Arakhin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 250584
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.avodah-zarah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Avodah%20Zarah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 154048
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 504985
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.bava-batra",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 395213
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 864511
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.bava-kamma",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Bava Kamma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Bava%20Kamma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 83468
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 828975
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.bava-metzia",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Bava%20Metzia/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 117901
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 821071
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.beitzah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Beitzah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 19618
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 247497
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.bekhorot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Bekhorot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Bekhorot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 40019
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Bekhorot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 406323
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.berakhot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Berakhot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Zeraim/Chidushei%20Agadot%20on%20Berakhot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 472955
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Zeraim/Berakhot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 678531
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.chagigah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Chagigah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 169450
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 184235
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.chullin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Chullin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 99243
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 881694
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.eruvin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Eruvin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 107440
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 698566
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.gittin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Gittin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 106491
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 600174
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.horayot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Horayot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Horayot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 60454
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Horayot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 123425
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.keritot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Keritot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 5298
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Keritot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 258110
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.ketubot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Ketubot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 131084
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 716074
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.kiddushin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Kiddushin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 143886
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 574929
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.makkot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 84490
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 172993
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.megillah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Megillah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 265418
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 290377
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.meilah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Meilah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Meilah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 3291
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Meilah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 86637
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.menachot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 85874
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Menachot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 733443
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.moed-katan",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Moed%20Katan/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 72530
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 224411
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.nazir",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Nazir/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 10044
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 276583
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.nedarim",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 125066
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Nedarim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 347539
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.niddah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Tahorot/Chidushei%20Agadot%20on%20Niddah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 65393
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 501287
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.pesachim",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 172509
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 805031
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.sanhedrin",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Sanhedrin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Sanhedrin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 839421
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1006138
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.shabbat",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Shabbat",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Shabbat/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 395098
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Shabbat/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1096894
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.shevuot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nezikin/Chidushei%20Agadot%20on%20Shevuot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 34218
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 322991
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.sotah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Sotah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Sotah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 386326
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Sotah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 386862
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.sukkah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Sukkah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 83321
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 363634
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.taanit",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 234595
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 260281
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.tamid",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Tamid",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Tamid/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 20251
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Tamid/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 52096
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.temurah",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Temurah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Temurah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 9969
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Temurah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 236197
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.yevamot",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Nashim/Chidushei%20Agadot%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 127103
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 827577
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.yoma",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Moed/Chidushei%20Agadot%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 239306
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 558348
+    }
+   }
+  },
+  {
+   "collection": "talmud-novellae",
+   "id": "agadot.zevachim",
+   "author": "Samuel Eidels (Maharsha)",
+   "title": "Maharsha, Chidushei Agadot on Zevachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Agadot/Seder%20Kodashim/Chidushei%20Agadot%20on%20Zevachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 66647
+    },
+    "Talmud": {
+     "path": "Talmud/Bavli/Seder%20Kodashim/Zevachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+     "version": "Wikisource Talmud Bavli",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 694955
+    }
+   }
+  },
+  {
    "collection": "mishneh-torah",
    "id": "introduction",
    "author": "Moses Maimonides",
