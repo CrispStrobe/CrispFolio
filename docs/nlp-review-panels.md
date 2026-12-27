@@ -73,3 +73,9 @@ Retain the source path, revision, passage ID, attribution and original spelling.
 The [Ben-Yehuda classics manifest](../tool/ben_yehuda_classics.json) records 400 texts covering 1,281 works, with original paths, authors, translators, editions and SHA-256 digests. Credit the Project Ben-Yehuda volunteers. The public-domain texts provide about 9.4 million words for possible Hebrew training. They do not supply gold POS tags.
 
 Before deriving training labels, exclude Lilienblum and the PBY 661 review text, including reprints, alternative editions and quoted passages. Check overlap with the existing pointed and unpointed Ben-Yehuda selections. Split by work and translator before tokenization and retain the original identifiers with the labels. The five published POS checkpoints predate this expansion.
+
+## Arabic, Ancient Greek and Latin additions
+
+The [32 additional OpenITI witnesses](../tool/tafsir_openiti_2.json) bring the [tafsīr index](../tool/tafsir_index.json) to 66 entries from `openiti-tafsir` at this revision. All 66 carry CC BY-NC-SA 4.0. Keep them outside training and model selection. For a permitted noncommercial cross-check, separate quoted Quran from commentary, track missing verses and avoid treating absent vowel signs as explicit negatives.
+
+The [church catalogue](CHURCH_SOURCES.md) identifies two public-domain Greek modules, `church.eusebius-grc` and `church.constantine-grc`. They offer historical prose for future annotation. Reserve entire works before deriving any labels. For Latin, the 2,620 passages in `church.friedberg-ii` are Michael Schonhardt’s CC BY 4.0 digital edition of Friedberg’s decretals. Preserve the credit and inspect the OCR corrections before selecting text. Keep the separately licensed noncommercial LiLa encyclicals outside training. Identical section numbers across editions do not establish parallel sentences.
