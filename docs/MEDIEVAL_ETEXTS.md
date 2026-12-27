@@ -287,3 +287,34 @@ and canvas reference. Coverage is 5, 26, 15 and 5 surfaces respectively.
 The reader checks SHA-256 for each new plain OCR or TEI file. ALTO remains
 archival, with file sizes and digests recorded in the receipt. Each earlier
 reader entry retains its original revision.
+
+## Follow-up review (2026-12-27)
+
+The three Reichenau catalogue pages list 249 distinct item records. The review
+register `tool/medieval_followup_acquisition.json` accounts for 93 already
+mirrored records, 144 candidates with an item-level Public Domain Mark, URN and
+both download links, and 12 records without paired downloads. This is a rights
+and catalogue review. Actual payload admission requires validated plain OCR
+and ALTO, immutable publication receipts and checksum read-back. The old six
+connection refusals and two previously missing pairs are included among the
+candidates. Unknown catalogue languages remain `und`.
+
+The same register describes all eight remaining CC0 Berlin manuscript excerpts
+from Faithful Transcriptions. Ms. germ. fol. 1413 includes one empty terminal
+surface in addition to its 27 transcribed surfaces. It is retained in the
+original XML. These complete the twelve manuscript excerpt datasets together
+with the four Leipzig witnesses.
+
+MED-28 also reviews ten SCTA works marked for offline reading. Full TEI headers
+were examined in the canonical reading-text API responses. The Plaoul Sentences
+commentary contains one ND component, while the Reportatio contains 43 ND
+components and two CC BY-SA components. The remaining eligible components are
+separated by grant, retaining the original paragraph IDs, witness headers and
+revision status. The CC BY-SA group is separately licensed. Full mixed-grant
+files must not be mirrored. All admitted groups are Tier B. Refer to the
+[contributor terms](https://scta.info/community/policy/cla/) and the
+[item register](../tool/medieval_followup_acquisition.json).
+
+The new publication job processes reviewed assets in bounded batches. Reader
+integration follows verification of every published batch. ALTO remains
+archival. Existing reader revisions are retained.
