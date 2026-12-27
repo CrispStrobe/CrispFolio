@@ -156,10 +156,10 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(276));
-    expect(works.map((w) => w.place).toSet(), hasLength(274));
+    expect(works, hasLength(280));
+    expect(works.map((w) => w.place).toSet(), hasLength(278));
     final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
-    expect(prints, hasLength(214));
+    expect(prints, hasLength(218));
     for (final work in prints) {
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('-ocr.txt'));
@@ -167,6 +167,10 @@ void main() {
       if (work.id == 'medieval-ocr.blb-7621173') {
         expect(revision, '82fa6be7c03ec5cadd94d5034b4cdb7829e852d1');
         expect(path, endsWith('/sentences-commentary-book-1/blb-7621173/la-ocr.txt'));
+      }
+      if (work.id == 'medieval-ocr.blb-7694151') {
+        expect(revision, '2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353');
+        expect(path, endsWith('/blb-7694151/und-ocr.txt'));
       }
       final entry = collection.entry(work);
       expect(entry.info().source, startsWith('https://digital.blb-karlsruhe.de/'));

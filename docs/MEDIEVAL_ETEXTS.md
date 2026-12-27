@@ -387,3 +387,31 @@ books, plus 22,863 references to 402 works by 89 authorities. Validate each
 citation against the imported anchors and retain the distinction between
 Bonaventure's and the Quaracchi editors' references. Preserve the source commit,
 original per-chunk hashes and licence, and do not vendor Wroot's NC site code.
+
+
+### MED-34/35 continuation (27 December 2026)
+
+The Wroot source converter now admits 3,048 bilingual chunks across 57 works.
+Three reviewed bad YAML quotes were recovered by parsing only the original
+`transcription_status` value literally; the fourth correction is the filename
+alias for I d41 p1 divisio (frontmatter and heading agree). No source reading
+was changed by these repairs. The metadata-only prolegomena, punch list and
+18 nested legacy files stay outside the corpus. The prepared 114 language-specific
+TEI files and one source ZIP use CC BY-NC 4.0 exclusively, retaining original
+Markdown bytes and the licence in the archive. 69,490 citation and 22,863
+authority index rows are retained; they are not deduplicated or validated links.
+Exact source chunk IDs are shared across languages; paragraph-level correspondence
+is not inferred. Same-page ties use numeric source-ID ordering, not a claim of
+verified plate order. The reader-facing text is a working draft. No Wroot reader
+pin is added until an immutable HF receipt and read-back are checked.
+
+The previously timed-out BLB upload did commit its last eight payloads at
+`2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353`, receipt
+`audit/medieval_ef70801a1ba0c427270d47777fce8fe5708f11e0be5c0a195346f6733317db3b.json`.
+All eight files (335,810,307 bytes) were independently downloaded and checked
+against SHA-256 and exact size, including ALTO. The four newly eligible plain
+OCR entries are 7694151, 7670878, 7670911, 7670912; Latin confirmed in their
+opening OCR. This raises coverage to 218/249 (19 eligible candidates still
+absent; 12 lack a pair). No re-upload of these eight files is necessary.
+The follow-up publisher only considers absent, unindexed BLB records; if any
+existing path lacks a verified receipt, it is held for verification, not replaced.

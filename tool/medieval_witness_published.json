@@ -4506,5 +4506,88 @@
         }
       }
     ]
+  },
+  {
+    "revision": "2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353",
+    "receipt": "audit/medieval_ef70801a1ba0c427270d47777fce8fe5708f11e0be5c0a195346f6733317db3b.json",
+    "files": [
+      {
+        "id": "medieval-ocr.blb-7694151",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Corpus iuris civilis : Codex Justinianus. Mit der Glossa ordinaria des Accursius Florentinus",
+        "edition": "Corpus iuris civilis : Codex Justinianus. Mit der Glossa ordinaria des Accursius Florentinus. [Basel] : [Michael Wenssler für Andreas Helmut], 7. Juli 1487 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-318379",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7694151",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 725 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7694151/blb-7694151/und-ocr.txt",
+        "bytes": 6003488,
+        "sha256": "e099d97febf14f00f8dffd927b0f31528a32f9dcb2cda03ee308ae6e4ef278f4",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7694151/blb-7694151/und-alto.xml",
+          "bytes": 133191375,
+          "sha256": "3944679fe2c927cc49869f1d720a39de991875e660b52223282cf4bd99093c8f"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670878",
+        "language": "und",
+        "author": "Anonymous",
+        "title": "Corpus iuris civilis : Codex Justinianus. Mit der Glossa ordinaria des Accursius Florentinus und Summaria Summaria des Hieronymus Clarius",
+        "edition": "Corpus iuris civilis : Codex Justinianus. Mit der Glossa ordinaria des Accursius Florentinus und Summaria Summaria des Hieronymus Clarius. [Venedig] : [Bernardinus Stagninus], 16. Sept. 1495 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315879",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670878",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 645 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-anonymous/works/print-7670878/blb-7670878/und-ocr.txt",
+        "bytes": 6845537,
+        "sha256": "cfafa639ff081c7a1b7f8e924c302de87cad256205080a4f795f34dac9a2688f",
+        "alto": {
+          "path": "authors/blb-anonymous/works/print-7670878/blb-7670878/und-alto.xml",
+          "bytes": 149666206,
+          "sha256": "42a8b6edc626be134ec511c64d8b1152cdde7e5f801bc31b438371d9479ef4a0"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670911",
+        "language": "und",
+        "author": "Accursius, Guilelmus",
+        "title": "Casus longi super Institutis",
+        "edition": "Accursius, Guilelmus: Casus longi super Institutis. [Lyon] : [Drucker von Guido, Casus longi (GW 11712)], um 1490 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-315990",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670911",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 203 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-accursius-guilelmus/works/print-7670911/blb-7670911/und-ocr.txt",
+        "bytes": 846294,
+        "sha256": "d043bec0671ebf3bdbc02341b2ec28484300bf51325c4e54113296995e5beedf",
+        "alto": {
+          "path": "authors/blb-accursius-guilelmus/works/print-7670911/blb-7670911/und-alto.xml",
+          "bytes": 15603819,
+          "sha256": "a023fe3efbd6172740c0a3be7b3175ffcaf30dd4b5a81c17e7e34868425eeb8f"
+        }
+      },
+      {
+        "id": "medieval-ocr.blb-7670912",
+        "language": "und",
+        "author": "Vivianus <Tuscus>",
+        "title": "Casus in terminis super Codice",
+        "edition": "Vivianus <Tuscus>: Casus in terminis super Codice. [Straßburg] : [Drucker der Vitas patrum], nicht nach 1485 · raw OCR",
+        "licence": "LicenseRef-Public-Domain",
+        "credit": "Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-316002",
+        "url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7670912",
+        "notes": "Uncorrected BLB machine recognition. ALTO contains 315 page records. Catalogue attribution. Check readings against the scan.",
+        "path": "authors/blb-vivianus-tuscus/works/print-7670912/blb-7670912/und-ocr.txt",
+        "bytes": 1152351,
+        "sha256": "c5620cca30b971490516855188277f72f7b26fa8a6739fd7a1d045476802e489",
+        "alto": {
+          "path": "authors/blb-vivianus-tuscus/works/print-7670912/blb-7670912/und-alto.xml",
+          "bytes": 22501237,
+          "sha256": "0e308024547bd0648eeaacb4e97fd8b0a69f5fcc9a8894cfc7a6c8128382c820"
+        }
+      }
+    ],
+    "verification": "Independent full SHA-256 and exact byte read-back, 2026-12-27; original publisher timed out after commit."
   }
 ]

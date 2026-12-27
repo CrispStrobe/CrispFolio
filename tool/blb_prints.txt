@@ -216,3 +216,7 @@
 7719601	la	Prester John	De ritu et moribus Indorum
 7491806	la	Petrarch	De remediis utriusque fortunae
 7788726	de	Anonymous	Formulare und deutsch Rhetorica
+7694151	la	Justinian I	Codex Iustinianus (with the gloss of Accursius)
+7670878	la	Justinian I	Codex Iustinianus (with the gloss of Accursius)
+7670911	la	Accursius Guilelmus (catalogue attribution)	Casus longi super Institutis
+7670912	la	Vivianus Tuscus (catalogue attribution)	Casus in terminis super Codice
