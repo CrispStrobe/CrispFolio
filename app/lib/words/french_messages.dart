@@ -2,13 +2,6 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  "Medieval Latin critical editions": "Éditions critiques de textes latins médiévaux",
-  "Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses":
-      "Proice omnia ista, attribué à Jan Hus, avec trois témoins manuscrits",
-  "Medieval Latin editions and manuscript transcriptions":
-      "Éditions et transcriptions de manuscrits latins médiévaux",
-  "Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis":
-      "Éditions du Latin Text Archive et textes critiques et diplomatiques de Pierre Gracilis",
   "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (morphologie 0.4)",
   "Invalid Quran morphology row {0}": "Morphologie coranique invalide à la ligne {0}",
   "Incomplete Quran morphology file": "Fichier de morphologie coranique incomplet",
