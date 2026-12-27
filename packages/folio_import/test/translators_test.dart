@@ -93,9 +93,9 @@ void main() {
     expect(latin.translators.first.translator, 'Bonifacio Finetti and others');
     expect(letters.placeIn('migne-graeca.126'), 'PG 126, 307');
     // It is a translation, too, where the volume does not say by whom.
-    final nameless = work('Bessarion', 'De sacramento Eucharistiae').languages.single;
-    expect((nameless.language, nameless.original), ('la', false));
-    expect(nameless.translators.single.translator, isNull);
+    final eucharist = work('Bessarion', 'De sacramento Eucharistiae').languages;
+    expect([for (final l in eucharist) (l.language, l.original)], [('grc', true), ('la', false)]);
+    expect(eucharist.last.translators.single.translator, isNull);
   });
 
   test('what is told of the volumes of the Patrologia Graeca fits the catalogue', () async {
