@@ -1291,7 +1291,8 @@ const german = {
   'Stage of the text': 'Textstufe',
   'Manuscripts, hands and stages…': 'Handschriften, Hände und Textstufen…',
   'The edition does not say what stands here': 'Die Ausgabe sagt nicht, was hier steht',
-  'Not as in the edition': 'Anders als in der Ausgabe',
+  'In the edition: {0}': 'In der Ausgabe: {0}',
+  'Not in the edition': 'Nicht in der Ausgabe',
   'The edition does not say what it has at {0} places. They count as the same here.':
       'An {0} Stellen sagt die Ausgabe nicht, was dieser Zeuge hat. Sie zählen hier als gleich.',
   'It is lost or illegible at {0} places. They count as omissions here.':

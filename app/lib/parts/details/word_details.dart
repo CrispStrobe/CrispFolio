@@ -240,6 +240,20 @@ class _WordDetailsState extends State<_WordDetails> {
               style: theme.textTheme.bodySmall,
             ),
           ),
+        // In the text of a manuscript or a stage.
+        for (final a in _pack.annotationsOf(_pack.passageOf(word.$2)))
+          if (a.type == stateMark && a.start < word.$3 && a.end > word.$2)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                a.data['basis'] == StateBasis.unrecorded.name
+                    ? tr('The edition does not say what stands here')
+                    : a.data['edition'] == null
+                    ? tr('Not in the edition')
+                    : tr('In the edition: {0}', [a.data['edition']]),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
         StudySections('word', [
           if (_served)
             StudySection('articles', tr('Dictionary articles'), [
@@ -1326,7 +1340,6 @@ Map<String, String> get _noteTitles => {
   'unclear': tr('Unclear in the source'),
   'gap': tr('Gap in the source'),
   Doubt.mark: tr('Perhaps wrong'),
-  stateMark: tr('Not as in the edition'),
 };
 
 class _Usage extends StatefulWidget {

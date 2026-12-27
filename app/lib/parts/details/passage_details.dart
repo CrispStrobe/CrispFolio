@@ -670,11 +670,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
         _pack.info.id,
       )!.split(',').first,
       'deleted' when a.data['kind'] == surplus => tr('Struck out by the editor'),
-      stateMark => switch (a.data['basis']) {
-        'unrecorded' => tr('The edition does not say what stands here'),
-        'lacking' => tr('Lost or illegible'),
-        _ => tr('Not as in the edition'),
-      },
       _ => _noteTitles[a.type]!,
     };
     final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
@@ -695,7 +690,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
           'folio',
           'id',
           'region',
-          'basis',
           noteOf,
           ...placementKeys,
         }.contains(d.key))

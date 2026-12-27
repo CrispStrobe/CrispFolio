@@ -56,6 +56,17 @@ void main() {
     expect(text('Arma viros cano Troiae'), findsWidgets);
     expect(text('Arma vires cano Romae'), findsWidgets);
 
+    // Its words can be asked about like others, though no file has them.
+    await tapWord(tester, 'viros');
+    expect(tester.takeException(), isNull);
+    expect(find.text('In the edition: virum'), findsOneWidget);
+
+    // Who has which text of the whole passage.
+    await tester.tap(find.textContaining('1', findRichText: true).first);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('3 texts of the whole passage'));
+    expect(tester.takeException(), isNull);
+
     // It can be compared as well, and what nobody recorded is said.
     await chooseInMenu(tester, 'Collate with witness');
     expect(text('virum → viros'), findsOneWidget);

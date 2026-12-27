@@ -1292,7 +1292,8 @@ const french = {
   'Stage of the text': 'État du texte',
   'Manuscripts, hands and stages…': 'Manuscrits, mains et états du texte…',
   'The edition does not say what stands here': 'L’édition ne dit pas ce qui se trouve ici',
-  'Not as in the edition': 'Autrement que dans l’édition',
+  'In the edition: {0}': 'Dans l’édition : {0}',
+  'Not in the edition': 'Absent de l’édition',
   'The edition does not say what it has at {0} places. They count as the same here.': 'À {0} endroits, l’édition ne dit pas ce que porte ce témoin. Ils comptent ici comme identiques.',
   'It is lost or illegible at {0} places. They count as omissions here.':
       'À {0} endroits, il est perdu ou illisible. Ils comptent ici comme des omissions.',
