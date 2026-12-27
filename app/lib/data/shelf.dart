@@ -144,7 +144,8 @@ class Shelf extends ChangeNotifier
   final AddTo _addTo;
   final build.OpenModels _openModels;
   final Future<LatinToArabic> Function() _loadArabicReader;
-  late final _models = _openModels(_storage);
+  build.ModelStore? _openedModels;
+  build.ModelStore get _models => _openedModels ??= _openModels(_storage);
   final PackCache<Future<Pack>> _open;
   final _opening = <String, Future<Pack>>{};
 
@@ -1859,7 +1860,7 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
-    if (_models case Closeable store) unawaited(store.close());
+    if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [
       ..._downloadCancels.values,
       ..._modelCancels.values,

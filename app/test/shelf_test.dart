@@ -36,6 +36,11 @@ class SlowStorage extends MemoryStorage {
 }
 
 void main() {
+  test('disposing an unused shelf never opens native models', () {
+    final shelf = Shelf(MemoryStorage(), openModels: (_) => fail('unused model store opened'));
+    shelf.dispose();
+  });
+
   // These are plain tests, but the shelf uses the widgets binding.
   TestWidgetsFlutterBinding.ensureInitialized();
 
