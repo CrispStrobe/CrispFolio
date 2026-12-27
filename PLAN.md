@@ -120,15 +120,14 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
 - [ECC-03 — Canon law](docs/CHURCH_SOURCES.md#canon-law-witnesses) · Review translation rights and collate the 1917 canons and Liber extra chapter links against print.
 - ECC-03 follow-up — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
-- ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
-
 - **ECC-06** · Review unlinked headings and multi-canon sections in the
   [commentary index](docs/cic1917/README.md) against print. Compare
   [Bachofen](https://archive.org/details/1917CodeOfCanonLawCommentary) with
   [Toronto](https://archive.org/details/newcanonlaw00woywuoft) and
   [California](https://archive.org/details/newcanonlawcomme00woywiala)
   copies of Woywod. Keep uncertain OCR out of both tiers.
-- **ECC-07** · Check French Trent against the Latin sessions and decrees.
+- **ECC-07** · Check Chanut’s untranscribed pages and omitted Latin closing
+  documents against print. Preserve session and decree divisions.
   Review German and English translation rights by edition. Keep German
   interface labels distinct from translated canon text.
 

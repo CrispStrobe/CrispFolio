@@ -26,6 +26,8 @@ Future<void> main(List<String> args) async {
     'church.lila-2013': (13767, 815),
     'church.lila-2015': (29477, 1609),
     'church.lila-2020': (29727, 1976),
+    'church.trent-la': (50240, 496),
+    'church.trent-chanut-fr': (1138, 9),
     'church.trent': (89609, 766),
     'church.trent-history': (82718, 905),
     'church.vatican-i': (11743, 180),
@@ -41,7 +43,9 @@ Future<void> main(List<String> args) async {
   final kwic = commands.singleWhere((c) => c.name == 'kwic');
   for (final id in expected.keys) {
     final entry = await findEntry(id);
-    if (storeBuild && id.startsWith('church.lila-')) {
+    if (storeBuild &&
+        (id.startsWith('church.lila-') ||
+            const {'church.trent-la', 'church.trent-chanut-fr'}.contains(id))) {
       if (entry != null) throw StateError('Unexpected Tier B entry $id');
       continue;
     }

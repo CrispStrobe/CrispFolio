@@ -24,6 +24,13 @@ Completed plan items and lanes, newest first.
   The 2007 transcription covers 2,414 canons in five books and lacks an
   apparatus. Added [1,971 chapter links to Robinson’s Liber extra](CHURCH_SOURCES.md#canon-law-witnesses).
   Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-04.** Offline replay checked citations and concordance hits in 29
+  packs. The [store build](https://github.com/CrispStrobe/CrispFolio/actions/runs/52127532492)
+  includes 24 and excludes the three LiLa texts and two Wikisource transcriptions.
+- **ECC-07.** The [Trent catalogue](CHURCH_SOURCES.md#trent-in-latin-english-and-french)
+  links the decree on saints, relics and images across the Latin sessions,
+  Waterworth’s English and Chanut’s French excerpt. Two Tier B additions
+  cover 496 Latin passages and nine French paragraphs.
 - **ECC-06 and ECC-07.** The [canon index](cic1917/README.md) links 1,839
   Latin quotations in Bachofen and 1,188 English summary sections in
   Woywod. It maps 2,414 Latin–French headings, including displaced headings
