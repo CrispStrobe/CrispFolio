@@ -219,7 +219,11 @@ class _ViewBar extends StatelessWidget {
         progress == null &&
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);
+    final hasScores = allOpen.any(
+      (p) => p.layerNames.any((n) => n == 'mt-score' || n.startsWith('link:')),
+    );
     final hasOptions =
+        hasScores ||
         latin ||
         glosses ||
         points ||
@@ -394,6 +398,12 @@ class _ViewBar extends StatelessWidget {
                   tooltip: tr('Options'),
                   onSelected: (action) {
                     switch (action) {
+                      case 'scoreColors':
+                        shelf.scoreColors = !shelf.scoreColors;
+                        unawaited(shelf.saveSettings());
+                      case 'scoreLabels':
+                        shelf.scoreLabels = !shelf.scoreLabels;
+                        unawaited(shelf.saveSettings());
                       case 'latin':
                         shelf.showTransliteration = !shelf.showTransliteration;
                         unawaited(shelf.saveSettings());
@@ -482,6 +492,14 @@ class _ViewBar extends StatelessWidget {
                     }
                   },
                   itemBuilder: (_) => [
+                    if (hasScores) ...[
+                      _checkItem(
+                        'scoreColors',
+                        tr('Color words by model confidence'),
+                        shelf.scoreColors,
+                      ),
+                      _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
+                    ],
                     if (latin)
                       _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
                     if (glosses)

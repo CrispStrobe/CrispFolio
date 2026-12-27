@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
@@ -279,7 +280,7 @@ const frenchMessages = {
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), œuvre par œuvre',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Œuvres des Pères grecs et d’auteurs byzantins tirées de 102 volumes et parties, en grec, citées par les colonnes de Migne',
-  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315, avec le latin de la plupart des volumes',
   'Further editions': 'Autres éditions',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Commentaires sur Aristote, fragments de poètes et de philosophes, Philon, Libanios, chaînes exégétiques',
   'Fragments of the Greek historians': 'Fragments des historiens grecs',
@@ -301,7 +302,7 @@ const frenchMessages = {
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
-  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, Dionysius the Areopagite and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, des tragédies de Sénèque, de Cicéron, Pindare, Arrien, Denys l’Aréopagite et d’autres',
+  'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',
@@ -316,6 +317,10 @@ const frenchMessages = {
   'Bonaventure in four languages': 'Bonaventure en quatre langues',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
+  'Bonaventure: Wroot Latin and English working draft':
+      'Bonaventure : version de travail de Wroot, latin et anglais',
+  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de l’édition de Quaracchi et traduction anglaise provisoire de Wilson Pruitt ; numéros des sections de la source et apparat',
+  'Invalid embedding batch': 'Le modèle a reçu des données inutilisables',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
@@ -323,7 +328,6 @@ const frenchMessages = {
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
   'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words': 'Œuvres de 112 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies, les vies et sentences des Pères du désert (Vitae patrum), les homélies de l’année liturgique sous le nom de Paul Diacre et Festus sur les mots',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
-  'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orléans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 120 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Jonas d’Orléans sur la vie des laïcs, les rois et les images, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
   'Popes and later writers, after Migne': 'Papes et auteurs postérieurs, d’après Migne',
   'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Lettres et décrets de 57 papes du VIIe au début du XIIIe siècle en latin, avec les numéros des lettres : Martin Ier, Léon III, Nicolas Ier, Jean VIII, les conciles de Grégoire VII, Urbain II, Pascal II, Calixte II, Innocent II, Eugène III, Adrien IV et Innocent III avec ses œuvres sur la misère de l’homme et sur la messe ; ainsi que les sermons d’Ecbert de Schönau contre les Cathares',
   'Councils and liturgy, after Migne': 'Conciles et liturgie, d’après Migne',
@@ -376,7 +380,6 @@ const frenchMessages = {
   '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
       '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
@@ -688,12 +691,10 @@ const frenchMessages = {
   "Unsupported church edition: {0}": "Édition ecclésiastique non prise en charge : {0}",
   "Empty church edition: {0}": "Édition ecclésiastique vide : {0}",
   "Invalid LiLa terminal": "Jeton LiLa incorrect",
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315',
+  'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orléans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 120 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Jonas d’Orléans sur la vie des laïcs, les rois et les images, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
   'The changes of {0} do not fit its text':
       'Les modifications de {0} ne correspondent pas à son texte',
-  'Bonaventure: Wroot Latin and English working draft':
-      'Bonaventure : version de travail de Wroot, latin et anglais',
-  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de Quaracchi et ébauche de la traduction anglaise de Wilson Pruitt ; avec les sections de la source et l’apparat',
-  'Invalid embedding batch': 'Vecteurs non valides reçus du modèle de langue',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

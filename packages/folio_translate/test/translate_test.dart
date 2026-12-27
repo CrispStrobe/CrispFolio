@@ -155,6 +155,11 @@ void main() {
     expect(a.text, isNotEmpty);
     expect(b.text, a.text);
     expect(a.links.length, a.text.split(' ').length);
+    for (final answer in [a, b]) {
+      final probabilities = (answer.links as ScoredLinks<Object?>).scores;
+      expect(probabilities, hasLength(answer.links.length));
+      expect(probabilities, everyElement(inInclusiveRange(0, 1)));
+    }
     for (final l in a.links) {
       expect(l.source, inInclusiveRange(0, 2));
       expect(l.weight, inInclusiveRange(0, 1.0001));

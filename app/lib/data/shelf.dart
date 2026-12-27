@@ -246,6 +246,7 @@ class Shelf extends ChangeNotifier
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
+  final parallelHistory = ParallelHistory();
 
   /// How each text is shown, where the reader has chosen.
   Map<String, ReadingView> views = {};
@@ -422,6 +423,8 @@ class Shelf extends ChangeNotifier
   bool showPoints = true;
 
   /// Whether Arabic words are shown with their final case and mood vowels.
+  bool scoreColors = false;
+  bool scoreLabels = false;
   bool showCaseEndings = true;
 
   /// The letters in which Arabic is shown.
@@ -662,6 +665,7 @@ class Shelf extends ChangeNotifier
       };
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
+      parallelHistory.restore(s['parallelHistory']);
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
@@ -678,6 +682,8 @@ class Shelf extends ChangeNotifier
         ..clear()
         ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
       showPoints = s['points'] as bool? ?? true;
+      scoreColors = s['scoreColors'] == true;
+      scoreLabels = s['scoreLabels'] == true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
       arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
       hebrewLetters = HebrewLetters.values.asNameMap()[s['hebrewLetters']] ?? hebrewLetters;
@@ -1141,12 +1147,15 @@ class Shelf extends ChangeNotifier
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
+      'parallelHistory': parallelHistory.toJson(),
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
+      'scoreColors': scoreColors,
+      'scoreLabels': scoreLabels,
       'caseEndings': showCaseEndings,
       'arabicLetters': arabicLetters.name,
       'hebrewLetters': hebrewLetters.name,
@@ -1839,6 +1848,7 @@ class Shelf extends ChangeNotifier
     studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
+    parallelHistory.removeEdition(id);
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
