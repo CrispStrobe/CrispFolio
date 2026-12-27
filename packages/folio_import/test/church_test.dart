@@ -24,15 +24,60 @@ void main() {
   }
 
   test('church editions pin sources and keep NC-SA out of the store', () async {
-    expect(entries.length, storeBuild ? 23 : 26);
+    expect(entries.length, storeBuild ? 24 : 29);
     for (final entry in entries) {
       final i = entry.info();
       expect(i.source, contains('/${i.revision}/'));
       expect(i.revision, matches(r'^[0-9a-f]{40}$'));
       expect(i.licence.openCorpus, isTrue);
-      expect(i.licence.storeSafe, !i.id.startsWith('church.lila-'));
+      expect(
+        i.licence.storeSafe,
+        !i.id.startsWith('church.lila-') &&
+            !{'church.trent-la', 'church.trent-chanut-fr'}.contains(i.id),
+      );
       await expectLater(entry.build((url, {range}) async => Uint8List(0)), throwsFormatException);
     }
+  });
+
+  test('CIC verifies all five books and keeps headings outside the text', () {
+    final rows = [
+      for (final (book, start, end) in [
+        (1, 1, 86),
+        (2, 87, 725),
+        (3, 726, 1551),
+        (4, 1552, 2194),
+        (5, 2195, 2414),
+      ])
+        for (var n = start; n <= end; n++)
+          {
+            'canon': n,
+            'book': book,
+            'page': book + 2,
+            'text': 'Lex',
+            if (n == start) 'heading': 'Liber',
+          },
+    ];
+    Pack build() => read('cic1917', rows.map(jsonEncode).join('\n'), id: 'church.cic1917');
+    final p = build();
+    expect(p.tokenCount, 2414);
+    expect(p.annotations[86].data['heading'], 'Liber');
+    expect(p.annotations[87].data.containsKey('heading'), isFalse);
+    expect(p.find('2414').single, 2413);
+    final original = rows[87];
+    for (final change in [
+      {'canon': 87},
+      {'canon': 89},
+      {'book': 1},
+      {'text': ' '},
+      {'page': 3},
+      {'page': 578},
+    ]) {
+      rows[87] = {...original, ...change};
+      expect(build, throwsFormatException);
+    }
+    rows[87] = original;
+    rows.removeLast();
+    expect(build, throwsFormatException);
   });
 
   test('Friedberg citation and editorial evidence stay separate from base words', () {
@@ -49,6 +94,18 @@ void main() {
     });
     final p = read('friedberg', row);
     expect(p.refs[0], 'X.3.5.12');
+    expect(p.annotations.single.data['parallel'], contains('decretales-03.txt#L'));
+    for (final pair in {
+      'X 1.9.1': 1769,
+      'X 2.28.46': 3180,
+      'X 2.28.57': 3268,
+      'X 5.17.2': 2994,
+    }.entries) {
+      final linked = read('friedberg', row.replaceFirst('X 3.5.12', pair.key));
+      expect(linked.annotations.single.data['parallel'], endsWith('#L${pair.value}'));
+    }
+    final sixth = read('friedberg', row.replaceFirst('X 3.5.12', 'VI 3.5.12'));
+    expect(sixth.annotations.single.data['parallel'], isNull);
     expect(p.tokenCount, 2);
     expect(p.annotations.single.data['umbrueche'], contains('468'));
     expect(p.annotations.single.data['unsicher'], '[1]');
@@ -153,6 +210,9 @@ void main() {
     expect(by('church.apology-de'), same(by('church.apology-en')));
     expect(by('church.heidelberg-de'), same(by('church.heidelberg-en')));
     expect(works.where((w) => w.placeIn('church.leo-xiii') != null), hasLength(30));
+    final decree = works.singleWhere((w) => w.placeIn('church.trent') == 'XXV.3');
+    expect(decree.placeIn('church.trent-la'), storeBuild ? isNull : 'LA.XXV.2');
+    expect(decree.placeIn('church.trent-chanut-fr'), storeBuild ? isNull : 'FR.XXV.1');
     final vatican = works.singleWhere((w) => w.placeIn('church.vatican-i') == 'PastorAeternus.1');
     expect(vatican.languages.single.translators.single.translator, 'Henry Edward Manning');
   });
