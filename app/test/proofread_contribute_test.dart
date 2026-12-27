@@ -37,10 +37,13 @@ void main() {
   final folder = Platform.environment['DREY_PACKS'];
   if (folder != null) {
     testWidgets('a page break survives switching between Drey release packs', (tester) async {
+      // Decoding this asset uses a real isolate outside the widget test clock.
+      final proof = await tester.runAsync(DreyProof.load);
       final shelf = await shelfWith([]);
       for (final id in [DreyProof.reading, DreyProof.diplomatic]) {
         final file = File('$folder/$id.folio.gz');
         await shelf.add(Uint8List.fromList(gzip.decode(file.readAsBytesSync())));
+        expect(proof!.matches(await shelf.open(id)), isTrue);
       }
       final pack = await shelf.open(DreyProof.reading);
       await show(tester, shelf, const Size(1250, 1000));

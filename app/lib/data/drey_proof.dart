@@ -14,10 +14,13 @@ class DreyProof {
   static const diplomatic = 'drey-1819-unified-diplomatic';
   static bool supports(Pack pack) => const {reading, diplomatic}.contains(pack.info.id);
 
+  static DreyProof? _loaded;
+
   static Future<DreyProof> load() async {
+    if (_loaded case final index?) return index;
     final data =
         jsonDecode(await rootBundle.loadString('assets/drey_proof.json')) as Map<String, dynamic>;
-    return DreyProof._(data, [
+    return _loaded = DreyProof._(data, [
       for (final row in (data['spans'] as List<Object?>).cast<List<Object?>>())
         (paragraph: row[0] as int, page: row[1] as String, line: row[2] as int),
     ]);
