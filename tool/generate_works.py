@@ -1162,6 +1162,8 @@ def aristotle():
         if w.get('authenticity'):
             note = f"{w['authenticity'].capitalize()}. {note}".strip()
         for v in w['variants'].values():
+            if v['licence'] == 'LicenseRef-Unknown':
+                continue  # retain source receipt for audit, not download
             edition = v.get('edition') or ''
             if v.get('translator') and v['translator'] not in edition:
                 edition = (edition + '; ' if edition else '') + v['translator']

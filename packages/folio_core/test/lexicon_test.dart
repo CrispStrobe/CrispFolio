@@ -35,10 +35,20 @@ void main() {
     );
     // A search without accents finds both.
     expect(l.find('ΕΙΣ', 'grc'), hasLength(2));
+    expect(l.find('εἷς', 'grc').single.lemma, 'εἷς');
+    expect(l.find('ΕΙΣ', 'grc', alphabetical: true), hasLength(2));
     expect(l.find('single', 'grc'), isEmpty);
     expect(l.find('on', 'grc').single.lemma, 'εἷς');
     expect(l.find('ne', 'grc'), isEmpty);
     expect(l.find(' ', 'grc'), hasLength(2));
+  });
+
+  test('alphabetical ordering is accent-folded, separate from frequency', () {
+    final l = Lexicon([
+      _pack([('λόγος', '', ''), ('λόγος', '', ''), ('ἀρετή', '', '')]),
+    ]);
+    expect(l.find('', 'grc').map((e) => e.lemma), ['λόγος', 'ἀρετή']);
+    expect(l.find('', 'grc', alphabetical: true).map((e) => e.lemma), ['ἀρετή', 'λόγος']);
   });
 
   test('the same word in another encoding is one word', () {

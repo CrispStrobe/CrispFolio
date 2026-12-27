@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Aristotle edition rights unresolved":
+      "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 weitertrainiert (Arabisch)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",

@@ -91,7 +91,7 @@ Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyle
 | BIB-06 | Review the remaining OCP editions and TEI apparatus. | Verify each witness and its licence before publishing. Retain lacunae and variant evidence and replay offline. |
 | BIB-07 | Add canon and tradition metadata to the apocrypha catalogue. | Distinguish Jewish, Orthodox, Ethiopian and Christian traditions. Link duplicate works while retaining edition and reference distinctions. |
 | BIB-08 | Planned · Christian apocrypha, Nag Hammadi and historical translations. | Audit public-domain releases and modern licences separately. no scan-only material without unique value. |
-| BIB-09 | Planned · Cross-corpus concordance and lexical links. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct. build on existing concordance after #90. |
+| BIB-09 | Expose the cross-edition concordance and lexical links in the reader. | Keep edition, language, lemma confidence, KWIC, reference and variants distinct. build on existing concordance after #90. |
 | BIB-10 | Planned · Hebrew–Greek lexical correspondences and LXX morphology. | Verify source/annotation rights and token alignment. count actual occurrences only. |
 | BIB-11–15 | Planned · Manuscript transcriptions, ancient versions, syntax, lexica/commentaries, reception, historical concordances. | Prefer open structured e-texts. record exact licences and evidence, no speculative reconstructions as attested text. |
 
@@ -99,3 +99,16 @@ Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligati
 ND, research-only and unclear grants excluded. Publish only verified source packs,
 compare HF parent and verify resulting digests before pinning. Reuse existing CI,
 no duplicate jobs. Defer shared reader changes until coordination with #90.
+
+## Aristotle editions and citation evidence
+
+Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track source rights.
+
+| ID | Next action | Acceptance checks |
+| --- | --- | --- |
+| ARI-02 | Review the 18 candidate translations and corrected text rows. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-03 | Evaluate projected Bekker positions on an independent sample. | Report exact matches, distances within five and ten words, omissions and abstentions. |
+| ARI-04 | Match chapter boundaries and synchronize scrolling between translations. | Test unequal paragraph counts and missing passages. |
+| ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
+| ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
+| ARI-07 | Export edition-aware citations and review corrections. | Include the source location and distinguish proposed changes from confirmed readings. |

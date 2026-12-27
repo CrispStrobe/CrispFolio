@@ -197,7 +197,8 @@ class _ViewBar extends StatelessWidget {
     final edition = allOpen.any(
       (p) => p.layerNames.contains(editionLayer) || hasDiplomaticAnnotations(p),
     );
-    final places = allOpen.any((p) => p.places.isNotEmpty);
+    final aristotle = allOpen.any(hasBekkerColumns);
+    final places = aristotle || allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
       (p) =>
           hasCaseEndings(p.info.language) &&
@@ -473,7 +474,12 @@ class _ViewBar extends StatelessWidget {
                     if (points)
                       _checkItem('points', tr('Added points and accents'), shelf.showPoints),
                     if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
-                    if (places) _checkItem('places', tr('Columns and leaves'), shelf.showPlaces),
+                    if (places)
+                      _checkItem(
+                        'places',
+                        tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
+                        shelf.showPlaces,
+                      ),
                     if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
                     if (arabic) ...[
                       _checkItem(

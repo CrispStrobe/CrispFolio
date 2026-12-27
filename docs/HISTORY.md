@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- ARI-01 and ARI-03 corrected edition metadata and added [projections of
+  Bekker line positions](ARISTOTLE_EDITIONS.md) with explicit uncertainty.
+  Lexicon queries can filter by author and sort by headword or frequency.
+- BIB-09 added a cross-edition concordance to the CLI and MCP.
+- Desktop and CLI users can scan vocalized Arabic verse with Crisp Arud.
+  [Blind review sheets](nlp-review-panels.md) support independent POS checks.
+
 - Arabic–Latin parallel previews offer optional lexical cues at a selected
   occurrence. [Tests on reviewed paragraphs](alcorpus-chapters.md#reader-retrieval-check)
   found the target in the first two results for all 17 Arabic queries.
