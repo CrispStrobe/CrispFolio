@@ -1,0 +1,8656 @@
+{
+"works": [
+{
+"id": "wikisource-fr.plato-euthyphro",
+"author": "Plato",
+"title": "Euthyphro",
+"language": "fr",
+"file": "wikisource-fr/plato-euthyphro.xml",
+"source": "Œuvres de Platon, vol. I (Paris, 1846)",
+"wikisource": "Euthyphron (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Euthyphron (trad. Cousin)/Dialogue"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Euthyphro"
+},
+{
+"id": "wikisource-fr.plato-apology",
+"author": "Plato",
+"title": "Apology",
+"language": "fr",
+"file": "wikisource-fr/plato-apology.xml",
+"source": "Œuvres de Platon, vol. I (Paris, 1846)",
+"wikisource": "Apologie de Socrate (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Apologie de Socrate (trad. Cousin)/Dialogue"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Apology"
+},
+{
+"id": "wikisource-fr.plato-crito",
+"author": "Plato",
+"title": "Crito",
+"language": "fr",
+"file": "wikisource-fr/plato-crito.xml",
+"source": "Œuvres de Platon, vol. I (Paris, 1846)",
+"wikisource": "Criton (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Criton (trad. Cousin)/Dialogue"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Crito"
+},
+{
+"id": "wikisource-fr.plato-phaedo",
+"author": "Plato",
+"title": "Phaedo",
+"language": "fr",
+"file": "wikisource-fr/plato-phaedo.xml",
+"source": "Œuvres de Platon, vol. I (Paris, 1846)",
+"wikisource": "Phédon (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Phédon (trad. Cousin)/Dialogue"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Phaedo"
+},
+{
+"id": "wikisource-fr.plato-theaetetus",
+"author": "Plato",
+"title": "Theaetetus",
+"language": "fr",
+"file": "wikisource-fr/plato-theaetetus.xml",
+"source": "Œuvres de Platon, vol. II (Paris, 1846)",
+"wikisource": "Théétète (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Théétète (trad. Cousin)/Dialogue"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Theaetetus"
+},
+{
+"id": "wikisource-fr.plato-philebus",
+"author": "Plato",
+"title": "Philebus",
+"language": "fr",
+"file": "wikisource-fr/plato-philebus.xml",
+"source": "Œuvres de Platon, vol. II (Paris, 1846)",
+"wikisource": "Philèbe (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Philèbe (trad. Cousin)/Dialogue"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Philebus"
+},
+{
+"id": "wikisource-fr.plato-gorgias",
+"author": "Plato",
+"title": "Gorgias",
+"language": "fr",
+"file": "wikisource-fr/plato-gorgias.xml",
+"source": "Œuvres de Platon, vol. III (Paris, 1826)",
+"wikisource": "Gorgias (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Gorgias (trad. Cousin)/Dialogue"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Gorgias"
+},
+{
+"id": "wikisource-fr.plato-lysis",
+"author": "Plato",
+"title": "Lysis",
+"language": "fr",
+"file": "wikisource-fr/plato-lysis.xml",
+"source": "Œuvres de Platon, vol. IV (Paris, 1827)",
+"wikisource": "Lysis (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Lysis (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Lysis"
+},
+{
+"id": "wikisource-fr.plato-charmides",
+"author": "Plato",
+"title": "Charmides",
+"language": "fr",
+"file": "wikisource-fr/plato-charmides.xml",
+"source": "Œuvres de Platon, vol. V (Paris, 1823)",
+"wikisource": "Charmide (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Charmide (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Charmides"
+},
+{
+"id": "wikisource-fr.plato-phaedrus",
+"author": "Plato",
+"title": "Phaedrus",
+"language": "fr",
+"file": "wikisource-fr/plato-phaedrus.xml",
+"source": "Œuvres de Platon, vol. VI (Paris, 1849)",
+"wikisource": "Phèdre (Platon, trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Phèdre (Platon, trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Phaedrus"
+},
+{
+"id": "wikisource-fr.plato-meno",
+"author": "Plato",
+"title": "Meno",
+"language": "fr",
+"file": "wikisource-fr/plato-meno.xml",
+"source": "Œuvres de Platon, vol. VI (Paris, 1849)",
+"wikisource": "Ménon (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Ménon (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Meno"
+},
+{
+"id": "wikisource-fr.plato-symposium",
+"author": "Plato",
+"title": "Symposium",
+"language": "fr",
+"file": "wikisource-fr/plato-symposium.xml",
+"source": "Œuvres de Platon, vol. VI (Paris, 1849)",
+"wikisource": "Le Banquet (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Le Banquet (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Symposium"
+},
+{
+"id": "wikisource-fr.plato-cratylus",
+"author": "Plato",
+"title": "Cratylus",
+"language": "fr",
+"file": "wikisource-fr/plato-cratylus.xml",
+"source": "Œuvres de Platon, vol. XI (Paris, 1837)",
+"wikisource": "Cratyle (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Cratyle (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Cratylus"
+},
+{
+"id": "wikisource-fr.plato-sophist",
+"author": "Plato",
+"title": "Sophist",
+"language": "fr",
+"file": "wikisource-fr/plato-sophist.xml",
+"source": "Œuvres de Platon, vol. XI (Paris, 1837)",
+"wikisource": "Le Sophiste (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Le Sophiste (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Sophist"
+},
+{
+"id": "wikisource-fr.plato-statesman",
+"author": "Plato",
+"title": "Statesman",
+"language": "fr",
+"file": "wikisource-fr/plato-statesman.xml",
+"source": "Œuvres de Platon, vol. XI (Paris, 1837)",
+"wikisource": "Le Politique (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Le Politique (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Statesman"
+},
+{
+"id": "wikisource-fr.plato-parmenides",
+"author": "Plato",
+"title": "Parmenides",
+"language": "fr",
+"file": "wikisource-fr/plato-parmenides.xml",
+"source": "Œuvres de Platon, vol. XII (Paris, 1839)",
+"wikisource": "Parménide (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Parménide (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Parmenides"
+},
+{
+"id": "wikisource-fr.plato-timaeus",
+"author": "Plato",
+"title": "Timaeus",
+"language": "fr",
+"file": "wikisource-fr/plato-timaeus.xml",
+"source": "Œuvres de Platon, vol. XII (Paris, 1839)",
+"wikisource": "Timée (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Timée (trad. Cousin)/Dialogue"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Timaeus"
+},
+{
+"id": "wikisource-fr.plato-critias",
+"author": "Plato",
+"title": "Critias",
+"language": "fr",
+"file": "wikisource-fr/plato-critias.xml",
+"source": "Œuvres de Platon, vol. XII (Paris, 1839)",
+"wikisource": "Critias (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Critias (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Critias"
+},
+{
+"id": "wikisource-fr.plato-letters",
+"author": "Plato",
+"title": "Letters",
+"language": "fr",
+"file": "wikisource-fr/plato-letters.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "Lettres de Platon (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Lettres de Platon (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Letters"
+},
+{
+"id": "wikisource-fr.plato-clitophon",
+"author": "Plato",
+"title": "Clitophon",
+"language": "fr",
+"file": "wikisource-fr/plato-clitophon.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "Clitophon (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Clitophon (trad. Cousin)"
+]
+],
+"numbers": "places",
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"of": "Clitophon"
+},
+{
+"id": "wikisource-fr.plato-de-iusto",
+"author": "Plato",
+"title": "De iusto",
+"language": "fr",
+"file": "wikisource-fr/plato-de-iusto.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "Du Juste (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Du Juste (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "De iusto"
+},
+{
+"id": "wikisource-fr.plato-de-virtute",
+"author": "Plato",
+"title": "De virtute",
+"language": "fr",
+"file": "wikisource-fr/plato-de-virtute.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "De la Vertu (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"De la Vertu (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "De virtute"
+},
+{
+"id": "wikisource-fr.plato-demodocus",
+"author": "Plato",
+"title": "Demodocus",
+"language": "fr",
+"file": "wikisource-fr/plato-demodocus.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "Démodocus (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Démodocus (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Demodocus"
+},
+{
+"id": "wikisource-fr.plato-axiochus",
+"author": "Plato",
+"title": "Axiochus",
+"language": "fr",
+"file": "wikisource-fr/plato-axiochus.xml",
+"source": "Œuvres de Platon, vol. XIII (Paris, 1840)",
+"wikisource": "Axiochus (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"",
+"Axiochus (trad. Cousin)"
+]
+],
+"speakers": 1,
+"skip": "(?i)^argument",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"without": "(?i)^interloc",
+"of": "Axiochus"
+},
+{
+"id": "wikisource-fr.plato-republic",
+"author": "Plato",
+"title": "Republic",
+"language": "fr",
+"file": "wikisource-fr/plato-republic.xml",
+"source": "Œuvres de Platon, vol. IX–X (Paris, 1833–1834)",
+"wikisource": "La République (trad. Cousin)",
+"translators": [
+"Victor Cousin"
+],
+"pages": [
+[
+"1",
+"La République (trad. Cousin)/Livre premier"
+],
+[
+"2",
+"La République (trad. Cousin)/Livre deuxième"
+],
+[
+"3",
+"La République (trad. Cousin)/Livre troisième"
+],
+[
+"4",
+"La République (trad. Cousin)/Livre quatrième"
+],
+[
+"5",
+"La République (trad. Cousin)/Livre cinquième"
+],
+[
+"6",
+"La République (trad. Cousin)/Livre sixième"
+],
+[
+"7",
+"La République (trad. Cousin)/Livre septième"
+],
+[
+"8",
+"La République (trad. Cousin)/Livre huitième"
+],
+[
+"9",
+"La République (trad. Cousin)/Livre neuvième"
+],
+[
+"10",
+"La République (trad. Cousin)/Livre dixième"
+]
+],
+"speakers": 1,
+"skip": "(?i)^(argument|personnages|interlocuteurs)",
+"to": "(?i)^notes?\\b",
+"gather": 60,
+"of": "Republic"
+},
+{
+"id": "wikisource-fr.xenophon-cyropaedia",
+"author": "Xenophon",
+"title": "Cyropaedia",
+"language": "fr",
+"file": "wikisource-fr/xenophon-cyropaedia.xml",
+"source": "Œuvres complètes de Xénophon, vol. II (Paris, 1859)",
+"wikisource": "Cyropédie (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Cyropédie (Trad. Talbot)/Livre I"
+],
+[
+"2",
+"Cyropédie (Trad. Talbot)/Livre II"
+],
+[
+"3",
+"Cyropédie (Trad. Talbot)/Livre III"
+],
+[
+"4",
+"Cyropédie (Trad. Talbot)/Livre IV"
+],
+[
+"5",
+"Cyropédie (Trad. Talbot)/Livre V"
+],
+[
+"6",
+"Cyropédie (Trad. Talbot)/Livre VI"
+],
+[
+"7",
+"Cyropédie (Trad. Talbot)/Livre VII"
+],
+[
+"8",
+"Cyropédie (Trad. Talbot)/Livre VIII"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Cyropaedia"
+},
+{
+"id": "wikisource-fr.xenophon-anabasis",
+"author": "Xenophon",
+"title": "Anabasis",
+"language": "fr",
+"file": "wikisource-fr/xenophon-anabasis.xml",
+"source": "Œuvres complètes de Xénophon, vol. II (Paris, 1859)",
+"wikisource": "Expédition de Cyrus (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Expédition de Cyrus (Trad. Talbot)/Livre I"
+],
+[
+"2",
+"Expédition de Cyrus (Trad. Talbot)/Livre II"
+],
+[
+"3",
+"Expédition de Cyrus (Trad. Talbot)/Livre III"
+],
+[
+"4",
+"Expédition de Cyrus (Trad. Talbot)/Livre IV"
+],
+[
+"5",
+"Expédition de Cyrus (Trad. Talbot)/Livre V"
+],
+[
+"6",
+"Expédition de Cyrus (Trad. Talbot)/Livre VI"
+],
+[
+"7",
+"Expédition de Cyrus (Trad. Talbot)/Livre VII"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Anabasis"
+},
+{
+"id": "wikisource-fr.xenophon-hellenica",
+"author": "Xenophon",
+"title": "Hellenica",
+"language": "fr",
+"file": "wikisource-fr/xenophon-hellenica.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Histoire grecque (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Histoire grecque (Trad. Talbot)/Livre 1"
+],
+[
+"2",
+"Histoire grecque (Trad. Talbot)/Livre 2"
+],
+[
+"3",
+"Histoire grecque (Trad. Talbot)/Livre 3"
+],
+[
+"4",
+"Histoire grecque (Trad. Talbot)/Livre 4"
+],
+[
+"5",
+"Histoire grecque (Trad. Talbot)/Livre 5"
+],
+[
+"6",
+"Histoire grecque (Trad. Talbot)/Livre 6"
+],
+[
+"7",
+"Histoire grecque (Trad. Talbot)/Livre 7"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Hellenica"
+},
+{
+"id": "wikisource-fr.xenophon-memorabilia",
+"author": "Xenophon",
+"title": "Memorabilia",
+"language": "fr",
+"file": "wikisource-fr/xenophon-memorabilia.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Mémoires sur Socrate (trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Mémoires sur Socrate (trad. Talbot)/Livre I"
+],
+[
+"2",
+"Mémoires sur Socrate (trad. Talbot)/Livre II"
+],
+[
+"3",
+"Mémoires sur Socrate (trad. Talbot)/Livre III"
+],
+[
+"4",
+"Mémoires sur Socrate (trad. Talbot)/Livre IV"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Memorabilia"
+},
+{
+"id": "wikisource-fr.xenophon-economics",
+"author": "Xenophon",
+"title": "Economics",
+"language": "fr",
+"file": "wikisource-fr/xenophon-economics.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "De l’Économie (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"De l’Économie (Trad. Talbot)/01"
+],
+[
+"2",
+"De l’Économie (Trad. Talbot)/02"
+],
+[
+"3",
+"De l’Économie (Trad. Talbot)/03"
+],
+[
+"4",
+"De l’Économie (Trad. Talbot)/04"
+],
+[
+"5",
+"De l’Économie (Trad. Talbot)/05"
+],
+[
+"6",
+"De l’Économie (Trad. Talbot)/06"
+],
+[
+"7",
+"De l’Économie (Trad. Talbot)/07"
+],
+[
+"8",
+"De l’Économie (Trad. Talbot)/08"
+],
+[
+"9",
+"De l’Économie (Trad. Talbot)/09"
+],
+[
+"10",
+"De l’Économie (Trad. Talbot)/10"
+],
+[
+"11",
+"De l’Économie (Trad. Talbot)/11"
+],
+[
+"12",
+"De l’Économie (Trad. Talbot)/12"
+],
+[
+"13",
+"De l’Économie (Trad. Talbot)/13"
+],
+[
+"14",
+"De l’Économie (Trad. Talbot)/14"
+],
+[
+"15",
+"De l’Économie (Trad. Talbot)/15"
+],
+[
+"16",
+"De l’Économie (Trad. Talbot)/16"
+],
+[
+"17",
+"De l’Économie (Trad. Talbot)/17"
+],
+[
+"18",
+"De l’Économie (Trad. Talbot)/18"
+],
+[
+"19",
+"De l’Économie (Trad. Talbot)/19"
+],
+[
+"20",
+"De l’Économie (Trad. Talbot)/20"
+],
+[
+"21",
+"De l’Économie (Trad. Talbot)/21"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Economics"
+},
+{
+"id": "wikisource-fr.xenophon-apology",
+"author": "Xenophon",
+"title": "Apology",
+"language": "fr",
+"file": "wikisource-fr/xenophon-apology.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Apologie de Socrate (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Apologie de Socrate (Trad. Talbot)/1"
+],
+[
+"2",
+"Apologie de Socrate (Trad. Talbot)/2"
+],
+[
+"3",
+"Apologie de Socrate (Trad. Talbot)/3"
+],
+[
+"4",
+"Apologie de Socrate (Trad. Talbot)/4"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Apology"
+},
+{
+"id": "wikisource-fr.xenophon-symposium",
+"author": "Xenophon",
+"title": "Symposium",
+"language": "fr",
+"file": "wikisource-fr/xenophon-symposium.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Le Banquet (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Le Banquet (Trad. Talbot)/1"
+],
+[
+"2",
+"Le Banquet (Trad. Talbot)/2"
+],
+[
+"3",
+"Le Banquet (Trad. Talbot)/3"
+],
+[
+"4",
+"Le Banquet (Trad. Talbot)/4"
+],
+[
+"5",
+"Le Banquet (Trad. Talbot)/5"
+],
+[
+"6",
+"Le Banquet (Trad. Talbot)/6"
+],
+[
+"7",
+"Le Banquet (Trad. Talbot)/7"
+],
+[
+"8",
+"Le Banquet (Trad. Talbot)/8"
+],
+[
+"9",
+"Le Banquet (Trad. Talbot)/9"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Symposium"
+},
+{
+"id": "wikisource-fr.xenophon-hiero",
+"author": "Xenophon",
+"title": "Hiero",
+"language": "fr",
+"file": "wikisource-fr/xenophon-hiero.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Hiéron (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Hiéron (Trad. Talbot)/01"
+],
+[
+"2",
+"Hiéron (Trad. Talbot)/02"
+],
+[
+"3",
+"Hiéron (Trad. Talbot)/03"
+],
+[
+"4",
+"Hiéron (Trad. Talbot)/04"
+],
+[
+"5",
+"Hiéron (Trad. Talbot)/05"
+],
+[
+"6",
+"Hiéron (Trad. Talbot)/06"
+],
+[
+"7",
+"Hiéron (Trad. Talbot)/07"
+],
+[
+"8",
+"Hiéron (Trad. Talbot)/08"
+],
+[
+"9",
+"Hiéron (Trad. Talbot)/09"
+],
+[
+"10",
+"Hiéron (Trad. Talbot)/10"
+],
+[
+"11",
+"Hiéron (Trad. Talbot)/11"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Hiero"
+},
+{
+"id": "wikisource-fr.xenophon-on-the-art-of-horsemanship",
+"author": "Xenophon",
+"title": "On the Art of Horsemanship",
+"language": "fr",
+"file": "wikisource-fr/xenophon-on-the-art-of-horsemanship.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "De l’Équitation (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"De l’Équitation (Trad. Talbot)/01"
+],
+[
+"2",
+"De l’Équitation (Trad. Talbot)/02"
+],
+[
+"3",
+"De l’Équitation (Trad. Talbot)/03"
+],
+[
+"4",
+"De l’Équitation (Trad. Talbot)/04"
+],
+[
+"5",
+"De l’Équitation (Trad. Talbot)/05"
+],
+[
+"6",
+"De l’Équitation (Trad. Talbot)/06"
+],
+[
+"7",
+"De l’Équitation (Trad. Talbot)/07"
+],
+[
+"8",
+"De l’Équitation (Trad. Talbot)/08"
+],
+[
+"9",
+"De l’Équitation (Trad. Talbot)/09"
+],
+[
+"10",
+"De l’Équitation (Trad. Talbot)/10"
+],
+[
+"11",
+"De l’Équitation (Trad. Talbot)/11"
+],
+[
+"12",
+"De l’Équitation (Trad. Talbot)/12"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "On the Art of Horsemanship"
+},
+{
+"id": "wikisource-fr.xenophon-on-the-cavalry-commander",
+"author": "Xenophon",
+"title": "On the Cavalry Commander",
+"language": "fr",
+"file": "wikisource-fr/xenophon-on-the-cavalry-commander.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Le Commandant de cavalerie (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Le Commandant de cavalerie (Trad. Talbot)/1"
+],
+[
+"2",
+"Le Commandant de cavalerie (Trad. Talbot)/2"
+],
+[
+"3",
+"Le Commandant de cavalerie (Trad. Talbot)/3"
+],
+[
+"4",
+"Le Commandant de cavalerie (Trad. Talbot)/4"
+],
+[
+"5",
+"Le Commandant de cavalerie (Trad. Talbot)/5"
+],
+[
+"6",
+"Le Commandant de cavalerie (Trad. Talbot)/6"
+],
+[
+"7",
+"Le Commandant de cavalerie (Trad. Talbot)/7"
+],
+[
+"8",
+"Le Commandant de cavalerie (Trad. Talbot)/8"
+],
+[
+"9",
+"Le Commandant de cavalerie (Trad. Talbot)/9"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "On the Cavalry Commander"
+},
+{
+"id": "wikisource-fr.xenophon-on-hunting",
+"author": "Xenophon",
+"title": "On Hunting",
+"language": "fr",
+"file": "wikisource-fr/xenophon-on-hunting.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "De la Chasse (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"De la Chasse (Trad. Talbot)/01"
+],
+[
+"2",
+"De la Chasse (Trad. Talbot)/02"
+],
+[
+"3",
+"De la Chasse (Trad. Talbot)/03"
+],
+[
+"4",
+"De la Chasse (Trad. Talbot)/04"
+],
+[
+"5",
+"De la Chasse (Trad. Talbot)/05"
+],
+[
+"6",
+"De la Chasse (Trad. Talbot)/06"
+],
+[
+"7",
+"De la Chasse (Trad. Talbot)/07"
+],
+[
+"8",
+"De la Chasse (Trad. Talbot)/08"
+],
+[
+"9",
+"De la Chasse (Trad. Talbot)/09"
+],
+[
+"10",
+"De la Chasse (Trad. Talbot)/10"
+],
+[
+"11",
+"De la Chasse (Trad. Talbot)/11"
+],
+[
+"12",
+"De la Chasse (Trad. Talbot)/12"
+],
+[
+"13",
+"De la Chasse (Trad. Talbot)/13"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "On Hunting"
+},
+{
+"id": "wikisource-fr.xenophon-agesilaus",
+"author": "Xenophon",
+"title": "Agesilaus",
+"language": "fr",
+"file": "wikisource-fr/xenophon-agesilaus.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Agésilas (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Agésilas (Trad. Talbot)/01"
+],
+[
+"2",
+"Agésilas (Trad. Talbot)/02"
+],
+[
+"3",
+"Agésilas (Trad. Talbot)/03"
+],
+[
+"4",
+"Agésilas (Trad. Talbot)/04"
+],
+[
+"5",
+"Agésilas (Trad. Talbot)/05"
+],
+[
+"6",
+"Agésilas (Trad. Talbot)/06"
+],
+[
+"7",
+"Agésilas (Trad. Talbot)/07"
+],
+[
+"8",
+"Agésilas (Trad. Talbot)/08"
+],
+[
+"9",
+"Agésilas (Trad. Talbot)/09"
+],
+[
+"10",
+"Agésilas (Trad. Talbot)/10"
+],
+[
+"11",
+"Agésilas (Trad. Talbot)/11"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Agesilaus"
+},
+{
+"id": "wikisource-fr.xenophon-constitution-of-the-lacedaimonians",
+"author": "Xenophon",
+"title": "Constitution of the Lacedaimonians",
+"language": "fr",
+"file": "wikisource-fr/xenophon-constitution-of-the-lacedaimonians.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Gouvernement des Lacédémoniens (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"1",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/01"
+],
+[
+"2",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/02"
+],
+[
+"3",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/03"
+],
+[
+"4",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/04"
+],
+[
+"5",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/05"
+],
+[
+"6",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/06"
+],
+[
+"7",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/07"
+],
+[
+"8",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/08"
+],
+[
+"9",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/09"
+],
+[
+"10",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/10"
+],
+[
+"11",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/11"
+],
+[
+"12",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/12"
+],
+[
+"13",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/13"
+],
+[
+"14",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/14"
+],
+[
+"15",
+"Gouvernement des Lacédémoniens (Trad. Talbot)/15"
+]
+],
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Constitution of the Lacedaimonians"
+},
+{
+"id": "wikisource-fr.xenophon-constitution-of-the-athenians",
+"author": "Xenophon",
+"title": "Constitution of the Athenians",
+"language": "fr",
+"file": "wikisource-fr/xenophon-constitution-of-the-athenians.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Gouvernement des Athéniens (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Gouvernement des Athéniens (Trad. Talbot)"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60
+},
+{
+"id": "wikisource-fr.xenophon-ways-and-means",
+"author": "Xenophon",
+"title": "Ways and Means",
+"language": "fr",
+"file": "wikisource-fr/xenophon-ways-and-means.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Les Revenus (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Revenus (Trad. Talbot)"
+]
+],
+"level": "(?i)^chapitre (premier|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60,
+"of": "Ways and Means"
+},
+{
+"id": "wikisource-fr.xenophon-letters",
+"author": "Xenophon",
+"title": "Letters",
+"language": "fr",
+"file": "wikisource-fr/xenophon-letters.xml",
+"source": "Œuvres complètes de Xénophon, vol. I (Paris, 1859)",
+"wikisource": "Lettres (Trad. Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Lettres (Trad. Talbot)"
+]
+],
+"level": "(?i)^lettre (première|[ivxlc]+)",
+"summary": "(?i)^chapitre (premier|[ivxlc]+)",
+"gather": 60
+},
+{
+"id": "wikisource-fr.aristophanes-acharnians",
+"author": "Aristophanes",
+"title": "Acharnians",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-acharnians.xml",
+"source": "Aristophane, traduction nouvelle, vol. I (Paris, 1897)",
+"wikisource": "Les Akharniens (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Akharniens (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Acharnians"
+},
+{
+"id": "wikisource-fr.aristophanes-knights",
+"author": "Aristophanes",
+"title": "Knights",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-knights.xml",
+"source": "Aristophane, traduction nouvelle, vol. I (Paris, 1897)",
+"wikisource": "Les Chevaliers (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Chevaliers (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Knights"
+},
+{
+"id": "wikisource-fr.aristophanes-clouds",
+"author": "Aristophanes",
+"title": "Clouds",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-clouds.xml",
+"source": "Aristophane, traduction nouvelle, vol. I (Paris, 1897)",
+"wikisource": "Les Nuées (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Nuées (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Clouds"
+},
+{
+"id": "wikisource-fr.aristophanes-wasps",
+"author": "Aristophanes",
+"title": "Wasps",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-wasps.xml",
+"source": "Aristophane, traduction nouvelle, vol. I (Paris, 1897)",
+"wikisource": "Les Guêpes (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Guêpes (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Wasps"
+},
+{
+"id": "wikisource-fr.aristophanes-peace",
+"author": "Aristophanes",
+"title": "Peace",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-peace.xml",
+"source": "Aristophane, traduction nouvelle, vol. I (Paris, 1897)",
+"wikisource": "La Paix (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"La Paix (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Peace"
+},
+{
+"id": "wikisource-fr.aristophanes-birds",
+"author": "Aristophanes",
+"title": "Birds",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-birds.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "Les Oiseaux (Aristophane, trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Oiseaux (Aristophane, trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Birds"
+},
+{
+"id": "wikisource-fr.aristophanes-lysistrata",
+"author": "Aristophanes",
+"title": "Lysistrata",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-lysistrata.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "Lysistrata (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Lysistrata (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Lysistrata"
+},
+{
+"id": "wikisource-fr.aristophanes-thesmophoriazusae",
+"author": "Aristophanes",
+"title": "Thesmophoriazusae",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-thesmophoriazusae.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "Les Thesmophories (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Thesmophories (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Thesmophoriazusae"
+},
+{
+"id": "wikisource-fr.aristophanes-frogs",
+"author": "Aristophanes",
+"title": "Frogs",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-frogs.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "Les Grenouilles (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Les Grenouilles (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Frogs"
+},
+{
+"id": "wikisource-fr.aristophanes-ecclesiazusae",
+"author": "Aristophanes",
+"title": "Ecclesiazusae",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-ecclesiazusae.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "L’Assemblée des femmes (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"L’Assemblée des femmes (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Ecclesiazusae"
+},
+{
+"id": "wikisource-fr.aristophanes-plutus",
+"author": "Aristophanes",
+"title": "Plutus",
+"language": "fr",
+"file": "wikisource-fr/aristophanes-plutus.xml",
+"source": "Aristophane, traduction nouvelle, vol. II (Paris, 1897)",
+"wikisource": "Ploutos (trad. Eugène Talbot)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Ploutos (trad. Eugène Talbot)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Plutus"
+},
+{
+"id": "wikisource-fr.sophocles-electra",
+"author": "Sophocles",
+"title": "Electra",
+"language": "fr",
+"file": "wikisource-fr/sophocles-electra.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Électre"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Electra"
+},
+{
+"id": "wikisource-fr.sophocles-oedipus-tyrannus",
+"author": "Sophocles",
+"title": "Oedipus Tyrannus",
+"language": "fr",
+"file": "wikisource-fr/sophocles-oedipus-tyrannus.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Œdipe roi"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Oedipus Tyrannus"
+},
+{
+"id": "wikisource-fr.sophocles-oedipus-at-colonus",
+"author": "Sophocles",
+"title": "Oedipus at Colonus",
+"language": "fr",
+"file": "wikisource-fr/sophocles-oedipus-at-colonus.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Œdipe à Colone"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Oedipus at Colonus"
+},
+{
+"id": "wikisource-fr.sophocles-antigone",
+"author": "Sophocles",
+"title": "Antigone",
+"language": "fr",
+"file": "wikisource-fr/sophocles-antigone.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Antigone"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Antigone"
+},
+{
+"id": "wikisource-fr.sophocles-philoctetes",
+"author": "Sophocles",
+"title": "Philoctetes",
+"language": "fr",
+"file": "wikisource-fr/sophocles-philoctetes.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Philoctète"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Philoctetes"
+},
+{
+"id": "wikisource-fr.sophocles-trachiniae",
+"author": "Sophocles",
+"title": "Trachiniae",
+"language": "fr",
+"file": "wikisource-fr/sophocles-trachiniae.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Les Trachiniennes"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Trachiniae"
+},
+{
+"id": "wikisource-fr.sophocles-ajax",
+"author": "Sophocles",
+"title": "Ajax",
+"language": "fr",
+"file": "wikisource-fr/sophocles-ajax.xml",
+"source": "Tragédies de Sophocle, cinquième édition (Paris, 1859)",
+"wikisource": "Tragédies de Sophocle (Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies de Sophocle (Artaud)/Ajax"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Ajax"
+},
+{
+"id": "wikisource-fr.aeschylus-agamemnon",
+"author": "Aeschylus",
+"title": "Agamemnon",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-agamemnon.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Agamemnôn (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Agamemnôn (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Agamemnon"
+},
+{
+"id": "wikisource-fr.aeschylus-libation-bearers",
+"author": "Aeschylus",
+"title": "Libation Bearers",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-libation-bearers.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Les Khoèphores (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Khoèphores (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Libation Bearers"
+},
+{
+"id": "wikisource-fr.aeschylus-eumenides",
+"author": "Aeschylus",
+"title": "Eumenides",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-eumenides.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Les Euménides (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Euménides (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Eumenides"
+},
+{
+"id": "wikisource-fr.aeschylus-supplices",
+"author": "Aeschylus",
+"title": "Supplices",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-supplices.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Les Suppliantes (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Suppliantes (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Supplices"
+},
+{
+"id": "wikisource-fr.aeschylus-persians",
+"author": "Aeschylus",
+"title": "Persians",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-persians.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Les Perses (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Perses (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Persians"
+},
+{
+"id": "wikisource-fr.aeschylus-seven-against-thebes",
+"author": "Aeschylus",
+"title": "Seven Against Thebes",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-seven-against-thebes.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Les Sept contre Thèba (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Sept contre Thèba (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Seven Against Thebes"
+},
+{
+"id": "wikisource-fr.aeschylus-prometheus-bound",
+"author": "Aeschylus",
+"title": "Prometheus Bound",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-prometheus-bound.xml",
+"source": "Eschyle, traduction nouvelle (Paris, 1872)",
+"wikisource": "Promètheus enchaîné (Eschyle, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Promètheus enchaîné (Eschyle, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Prometheus Bound"
+},
+{
+"id": "wikisource-fr.euripides-bacchae",
+"author": "Euripides",
+"title": "Bacchae",
+"language": "fr",
+"file": "wikisource-fr/euripides-bacchae.xml",
+"source": "Euripide, traduction nouvelle (Paris, 1884)",
+"wikisource": "Les Bakkhantes (Euripide, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Bakkhantes (Euripide, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Bacchae"
+},
+{
+"id": "wikisource-fr.euripides-suppliants",
+"author": "Euripides",
+"title": "Suppliants",
+"language": "fr",
+"file": "wikisource-fr/euripides-suppliants.xml",
+"source": "Euripide, traduction nouvelle (Paris, 1884)",
+"wikisource": "Les Suppliantes (Euripide, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Suppliantes (Euripide, Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Suppliants"
+},
+{
+"id": "wikisource-fr.euripides-rhesus",
+"author": "Euripides",
+"title": "Rhesus",
+"language": "fr",
+"file": "wikisource-fr/euripides-rhesus.xml",
+"source": "Euripide, traduction nouvelle (Paris, 1884)",
+"wikisource": "Rhèsos (trad. Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Rhèsos (trad. Leconte de Lisle)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Rhesus"
+},
+{
+"id": "wikisource-fr.euripides-ion",
+"author": "Euripides",
+"title": "Ion",
+"language": "fr",
+"file": "wikisource-fr/euripides-ion.xml",
+"source": "Tragédies d’Euripide (Paris, 1842)",
+"wikisource": "Ion (Euripide, trad. Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Ion (Euripide, trad. Artaud)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Ion"
+},
+{
+"id": "wikisource-fr.euripides-helen",
+"author": "Euripides",
+"title": "Helen",
+"language": "fr",
+"file": "wikisource-fr/euripides-helen.xml",
+"source": "Tragédies d’Euripide (Paris, 1842)",
+"wikisource": "Hélène (Euripide, trad. Artaud)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Hélène (Euripide, trad. Artaud)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Helen"
+},
+{
+"id": "wikisource-fr.euripides-andromache",
+"author": "Euripides",
+"title": "Andromache",
+"language": "fr",
+"file": "wikisource-fr/euripides-andromache.xml",
+"source": "Tragédies d’Euripide (Paris, 1842)",
+"wikisource": "Tragédies (Euripide)",
+"translators": [
+"Nicolas Artaud"
+],
+"pages": [
+[
+"",
+"Tragédies (Euripide)/Traduction Artaud/Andromaque"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Andromache"
+},
+{
+"id": "wikisource-fr.euripides-electra",
+"author": "Euripides",
+"title": "Electra",
+"language": "fr",
+"file": "wikisource-fr/euripides-electra.xml",
+"source": "Électre (Paris, 1908)",
+"wikisource": "Électre (Euripide, trad. Herold)",
+"translators": [
+"André-Ferdinand Herold"
+],
+"pages": [
+[
+"",
+"Électre (Euripide, trad. Herold)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Electra"
+},
+{
+"id": "wikisource-fr.aeschylus-persians-herold",
+"author": "Aeschylus",
+"title": "Persians",
+"language": "fr",
+"file": "wikisource-fr/aeschylus-persians-herold.xml",
+"source": "Les Perses (Paris, 1896)",
+"wikisource": "Les Perses (Eschyle, Herold)",
+"translators": [
+"André-Ferdinand Herold"
+],
+"pages": [
+[
+"",
+"Les Perses (Eschyle, Herold)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire|\\(l’an)",
+"to": "(?i)^notes?\\b",
+"of": "Persians"
+},
+{
+"id": "wikisource-fr.homer-iliad",
+"author": "Homer",
+"title": "Iliad",
+"language": "fr",
+"file": "wikisource-fr/homer-iliad.xml",
+"source": "Homère, Iliade (Paris, 1866)",
+"wikisource": "Iliade",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1",
+"Iliade/Rhapsodie I"
+],
+[
+"2",
+"Iliade/Rhapsodie II"
+],
+[
+"3",
+"Iliade/Rhapsodie III"
+],
+[
+"4",
+"Iliade/Rhapsodie IV"
+],
+[
+"5",
+"Iliade/Rhapsodie V"
+],
+[
+"6",
+"Iliade/Rhapsodie VI"
+],
+[
+"7",
+"Iliade/Rhapsodie VII"
+],
+[
+"8",
+"Iliade/Rhapsodie VIII"
+],
+[
+"9",
+"Iliade/Rhapsodie IX"
+],
+[
+"10",
+"Iliade/Rhapsodie X"
+],
+[
+"11",
+"Iliade/Rhapsodie XI"
+],
+[
+"12",
+"Iliade/Rhapsodie XII"
+],
+[
+"13",
+"Iliade/Rhapsodie XIII"
+],
+[
+"14",
+"Iliade/Rhapsodie XIV"
+],
+[
+"15",
+"Iliade/Rhapsodie XV"
+],
+[
+"16",
+"Iliade/Rhapsodie XVI"
+],
+[
+"17",
+"Iliade/Rhapsodie XVII"
+],
+[
+"18",
+"Iliade/Rhapsodie XVIII"
+],
+[
+"19",
+"Iliade/Rhapsodie XIX"
+],
+[
+"20",
+"Iliade/Rhapsodie XX"
+],
+[
+"21",
+"Iliade/Rhapsodie XXI"
+],
+[
+"22",
+"Iliade/Rhapsodie XXII"
+],
+[
+"23",
+"Iliade/Rhapsodie XXIII"
+],
+[
+"24",
+"Iliade/Rhapsodie XXIV"
+]
+],
+"gather": 60,
+"of": "Iliad"
+},
+{
+"id": "wikisource-fr.homer-odyssey",
+"author": "Homer",
+"title": "Odyssey",
+"language": "fr",
+"file": "wikisource-fr/homer-odyssey.xml",
+"source": "Homère, Odyssée (Paris, 1893)",
+"wikisource": "L’Odyssée",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1",
+"L’Odyssée/Traduction Leconte de Lisle/1"
+],
+[
+"2",
+"L’Odyssée/Traduction Leconte de Lisle/2"
+],
+[
+"3",
+"L’Odyssée/Traduction Leconte de Lisle/3"
+],
+[
+"4",
+"L’Odyssée/Traduction Leconte de Lisle/4"
+],
+[
+"5",
+"L’Odyssée/Traduction Leconte de Lisle/5"
+],
+[
+"6",
+"L’Odyssée/Traduction Leconte de Lisle/6"
+],
+[
+"7",
+"L’Odyssée/Traduction Leconte de Lisle/7"
+],
+[
+"8",
+"L’Odyssée/Traduction Leconte de Lisle/8"
+],
+[
+"9",
+"L’Odyssée/Traduction Leconte de Lisle/9"
+],
+[
+"10",
+"L’Odyssée/Traduction Leconte de Lisle/10"
+],
+[
+"11",
+"L’Odyssée/Traduction Leconte de Lisle/11"
+],
+[
+"12",
+"L’Odyssée/Traduction Leconte de Lisle/12"
+],
+[
+"13",
+"L’Odyssée/Traduction Leconte de Lisle/13"
+],
+[
+"14",
+"L’Odyssée/Traduction Leconte de Lisle/14"
+],
+[
+"15",
+"L’Odyssée/Traduction Leconte de Lisle/15"
+],
+[
+"16",
+"L’Odyssée/Traduction Leconte de Lisle/16"
+],
+[
+"17",
+"L’Odyssée/Traduction Leconte de Lisle/17"
+],
+[
+"18",
+"L’Odyssée/Traduction Leconte de Lisle/18"
+],
+[
+"19",
+"L’Odyssée/Traduction Leconte de Lisle/19"
+],
+[
+"20",
+"L’Odyssée/Traduction Leconte de Lisle/20"
+],
+[
+"21",
+"L’Odyssée/Traduction Leconte de Lisle/21"
+],
+[
+"22",
+"L’Odyssée/Traduction Leconte de Lisle/22"
+],
+[
+"23",
+"L’Odyssée/Traduction Leconte de Lisle/23"
+],
+[
+"24",
+"L’Odyssée/Traduction Leconte de Lisle/24"
+]
+],
+"gather": 60,
+"of": "Odyssey"
+},
+{
+"id": "wikisource-fr.hesiod-theogony",
+"author": "Hesiod",
+"title": "Theogony",
+"language": "fr",
+"file": "wikisource-fr/hesiod-theogony.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "La Théogonie (traduction Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"La Théogonie (traduction Leconte de Lisle)"
+]
+],
+"gather": 60,
+"from": "(?i)^théogonie d",
+"of": "Theogony"
+},
+{
+"id": "wikisource-fr.hesiod-works-and-days",
+"author": "Hesiod",
+"title": "Works and Days",
+"language": "fr",
+"file": "wikisource-fr/hesiod-works-and-days.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Les Travaux et les Jours (Hésiode, traduction Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Les Travaux et les Jours (Hésiode, traduction Leconte de Lisle)"
+]
+],
+"gather": 60,
+"of": "Works and Days"
+},
+{
+"id": "wikisource-fr.hesiod-shield-of-heracles",
+"author": "Hesiod",
+"title": "Shield of Heracles",
+"language": "fr",
+"file": "wikisource-fr/hesiod-shield-of-heracles.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Le Bouclier de Hèraklès (Hésiode, traduction Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Le Bouclier de Hèraklès (Hésiode, traduction Leconte de Lisle)"
+]
+],
+"gather": 60,
+"of": "Shield of Heracles"
+},
+{
+"id": "wikisource-fr.orphica-hymns",
+"author": "Orphica",
+"title": "Hymns",
+"language": "fr",
+"file": "wikisource-fr/orphica-hymns.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Hymnes orphiques (traduction Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Hymnes orphiques (traduction Leconte de Lisle)"
+]
+],
+"gather": 60
+},
+{
+"id": "wikisource-fr.theocritus-idylles",
+"author": "Theocritus",
+"title": "Εἰδύλλια",
+"language": "fr",
+"file": "wikisource-fr/theocritus-idylles.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Idylles (Théocrite, traduction Leconte de Lisle 1869)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Idylles (Théocrite, traduction Leconte de Lisle 1869)"
+]
+],
+"gather": 60,
+"level": "(?i)^idylle ([ivxlc]+)",
+"heading": "^IDYLLE [IVXLC]+",
+"speakers": 1,
+"of": "Εἰδύλλια"
+},
+{
+"id": "wikisource-fr.theocritus-epigrammes",
+"author": "Theocritus",
+"title": "Ἐπιγράμματα",
+"language": "fr",
+"file": "wikisource-fr/theocritus-epigrammes.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Épigrammes (Théocrite, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Épigrammes (Théocrite, Leconte de Lisle)/1869"
+]
+],
+"gather": 60,
+"of": "Ἐπιγράμματα"
+},
+{
+"id": "wikisource-fr.bion-of-phlossa-idylls",
+"author": "Bion of Phlossa",
+"title": "Idylls",
+"language": "fr",
+"file": "wikisource-fr/bion-of-phlossa-idylls.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Idylles (Bion, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Idylles (Bion, Leconte de Lisle)"
+]
+],
+"gather": 60,
+"level": "^([IVX]+)$"
+},
+{
+"id": "wikisource-fr.moschus-idylls",
+"author": "Moschus",
+"title": "Idylls",
+"language": "fr",
+"file": "wikisource-fr/moschus-idylls.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Idylles (Moskhos, traduction Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Idylles (Moskhos, traduction Leconte de Lisle)"
+]
+],
+"gather": 60,
+"level": "^([IVX]+)$"
+},
+{
+"id": "wikisource-fr.tyrtaeus-fragmenta",
+"author": "Tyrtaeus",
+"title": "Fragmenta",
+"language": "fr",
+"file": "wikisource-fr/tyrtaeus-fragmenta.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Tyrtée (trad. Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Tyrtée (trad. Leconte de Lisle)"
+]
+],
+"gather": 60,
+"of": "Fragmenta"
+},
+{
+"id": "wikisource-fr.anacreon-anacreontea",
+"author": "Anacreon",
+"title": "Anacreontea",
+"language": "fr",
+"file": "wikisource-fr/anacreon-anacreontea.xml",
+"source": "Hésiode, Hymnes orphiques, Théocrite, Bion, Moskhos, Tyrtée, Odes anacréontiques (Paris, 1869)",
+"wikisource": "Odes anacréontiques (trad. Leconte de Lisle, 1869)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Odes anacréontiques (trad. Leconte de Lisle, 1869)"
+]
+],
+"gather": 60,
+"level": "(?i)^ode ([ivxlc]+)"
+},
+{
+"id": "wikisource-fr.plutarch-theseus",
+"author": "Plutarch",
+"title": "Theseus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-theseus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Thésée"
+]
+],
+"gather": 50,
+"of": "Theseus"
+},
+{
+"id": "wikisource-fr.plutarch-romulus",
+"author": "Plutarch",
+"title": "Romulus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-romulus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Romulus"
+]
+],
+"gather": 50,
+"of": "Romulus"
+},
+{
+"id": "wikisource-fr.plutarch-lycurgus",
+"author": "Plutarch",
+"title": "Lycurgus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-lycurgus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Lycurgue"
+]
+],
+"gather": 50,
+"of": "Lycurgus"
+},
+{
+"id": "wikisource-fr.plutarch-numa",
+"author": "Plutarch",
+"title": "Numa",
+"language": "fr",
+"file": "wikisource-fr/plutarch-numa.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Numa"
+]
+],
+"gather": 50,
+"of": "Numa"
+},
+{
+"id": "wikisource-fr.plutarch-solon",
+"author": "Plutarch",
+"title": "Solon",
+"language": "fr",
+"file": "wikisource-fr/plutarch-solon.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Solon"
+]
+],
+"gather": 50,
+"of": "Solon"
+},
+{
+"id": "wikisource-fr.plutarch-publicola",
+"author": "Plutarch",
+"title": "Publicola",
+"language": "fr",
+"file": "wikisource-fr/plutarch-publicola.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Publicola"
+]
+],
+"gather": 50,
+"of": "Publicola"
+},
+{
+"id": "wikisource-fr.plutarch-themistocles",
+"author": "Plutarch",
+"title": "Themistocles",
+"language": "fr",
+"file": "wikisource-fr/plutarch-themistocles.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Thémistocle"
+]
+],
+"gather": 50,
+"of": "Themistocles"
+},
+{
+"id": "wikisource-fr.plutarch-camillus",
+"author": "Plutarch",
+"title": "Camillus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-camillus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Camille"
+]
+],
+"gather": 50,
+"of": "Camillus"
+},
+{
+"id": "wikisource-fr.plutarch-pericles",
+"author": "Plutarch",
+"title": "Pericles",
+"language": "fr",
+"file": "wikisource-fr/plutarch-pericles.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Périclès"
+]
+],
+"gather": 50,
+"of": "Pericles"
+},
+{
+"id": "wikisource-fr.plutarch-fabius-maximus",
+"author": "Plutarch",
+"title": "Fabius Maximus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-fabius-maximus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Fabius Maximus"
+]
+],
+"gather": 50,
+"of": "Fabius Maximus"
+},
+{
+"id": "wikisource-fr.plutarch-alcibiades",
+"author": "Plutarch",
+"title": "Alcibiades",
+"language": "fr",
+"file": "wikisource-fr/plutarch-alcibiades.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Alcibiade"
+]
+],
+"gather": 50,
+"of": "Alcibiades"
+},
+{
+"id": "wikisource-fr.plutarch-caius-marcius-coriolanus",
+"author": "Plutarch",
+"title": "Caius Marcius Coriolanus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-caius-marcius-coriolanus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Caïus Marcius Coriolan"
+]
+],
+"gather": 50,
+"of": "Caius Marcius Coriolanus"
+},
+{
+"id": "wikisource-fr.plutarch-timoleon",
+"author": "Plutarch",
+"title": "Timoleon",
+"language": "fr",
+"file": "wikisource-fr/plutarch-timoleon.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Timoléon"
+]
+],
+"gather": 50,
+"of": "Timoleon"
+},
+{
+"id": "wikisource-fr.plutarch-aemilius-paulus",
+"author": "Plutarch",
+"title": "Aemilius Paulus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-aemilius-paulus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Paul Émile"
+]
+],
+"gather": 50,
+"of": "Aemilius Paulus"
+},
+{
+"id": "wikisource-fr.plutarch-pelopidas",
+"author": "Plutarch",
+"title": "Pelopidas",
+"language": "fr",
+"file": "wikisource-fr/plutarch-pelopidas.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Pélopidas"
+]
+],
+"gather": 50,
+"of": "Pelopidas"
+},
+{
+"id": "wikisource-fr.plutarch-marcellus",
+"author": "Plutarch",
+"title": "Marcellus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-marcellus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Marcellus"
+]
+],
+"gather": 50,
+"of": "Marcellus"
+},
+{
+"id": "wikisource-fr.plutarch-aristides",
+"author": "Plutarch",
+"title": "Aristides",
+"language": "fr",
+"file": "wikisource-fr/plutarch-aristides.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Aristide"
+]
+],
+"gather": 50,
+"of": "Aristides"
+},
+{
+"id": "wikisource-fr.plutarch-marcus-cato",
+"author": "Plutarch",
+"title": "Marcus Cato",
+"language": "fr",
+"file": "wikisource-fr/plutarch-marcus-cato.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Marcus Caton"
+]
+],
+"gather": 50,
+"of": "Marcus Cato"
+},
+{
+"id": "wikisource-fr.plutarch-philopoemen",
+"author": "Plutarch",
+"title": "Philopoemen",
+"language": "fr",
+"file": "wikisource-fr/plutarch-philopoemen.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Philopœmen"
+]
+],
+"gather": 50,
+"of": "Philopoemen"
+},
+{
+"id": "wikisource-fr.plutarch-titus-flamininus",
+"author": "Plutarch",
+"title": "Titus Flamininus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-titus-flamininus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Titus Quintius Flamininus"
+]
+],
+"gather": 50,
+"of": "Titus Flamininus"
+},
+{
+"id": "wikisource-fr.plutarch-pyrrhus",
+"author": "Plutarch",
+"title": "Pyrrhus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-pyrrhus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Pyrrhus"
+]
+],
+"gather": 50,
+"of": "Pyrrhus"
+},
+{
+"id": "wikisource-fr.plutarch-caius-marius",
+"author": "Plutarch",
+"title": "Caius Marius",
+"language": "fr",
+"file": "wikisource-fr/plutarch-caius-marius.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Marius"
+]
+],
+"gather": 50,
+"of": "Caius Marius"
+},
+{
+"id": "wikisource-fr.plutarch-lysander",
+"author": "Plutarch",
+"title": "Lysander",
+"language": "fr",
+"file": "wikisource-fr/plutarch-lysander.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Lysandre"
+]
+],
+"gather": 50,
+"of": "Lysander"
+},
+{
+"id": "wikisource-fr.plutarch-sulla",
+"author": "Plutarch",
+"title": "Sulla",
+"language": "fr",
+"file": "wikisource-fr/plutarch-sulla.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Sylla"
+]
+],
+"gather": 50,
+"of": "Sulla"
+},
+{
+"id": "wikisource-fr.plutarch-cimon",
+"author": "Plutarch",
+"title": "Cimon",
+"language": "fr",
+"file": "wikisource-fr/plutarch-cimon.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Cimon"
+]
+],
+"gather": 50,
+"of": "Cimon"
+},
+{
+"id": "wikisource-fr.plutarch-lucullus",
+"author": "Plutarch",
+"title": "Lucullus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-lucullus.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Lucullus"
+]
+],
+"gather": 50,
+"of": "Lucullus"
+},
+{
+"id": "wikisource-fr.plutarch-nicias",
+"author": "Plutarch",
+"title": "Nicias",
+"language": "fr",
+"file": "wikisource-fr/plutarch-nicias.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Nicias"
+]
+],
+"gather": 50,
+"of": "Nicias"
+},
+{
+"id": "wikisource-fr.plutarch-crassus",
+"author": "Plutarch",
+"title": "Crassus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-crassus.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Marcus Crassus"
+]
+],
+"gather": 50,
+"of": "Crassus"
+},
+{
+"id": "wikisource-fr.plutarch-eumenes",
+"author": "Plutarch",
+"title": "Eumenes",
+"language": "fr",
+"file": "wikisource-fr/plutarch-eumenes.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Eumène"
+]
+],
+"gather": 50,
+"of": "Eumenes"
+},
+{
+"id": "wikisource-fr.plutarch-sertorius",
+"author": "Plutarch",
+"title": "Sertorius",
+"language": "fr",
+"file": "wikisource-fr/plutarch-sertorius.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Sertorius"
+]
+],
+"gather": 50,
+"of": "Sertorius"
+},
+{
+"id": "wikisource-fr.plutarch-agesilaus",
+"author": "Plutarch",
+"title": "Agesilaus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-agesilaus.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Agésilas"
+]
+],
+"gather": 50,
+"of": "Agesilaus"
+},
+{
+"id": "wikisource-fr.plutarch-pompey",
+"author": "Plutarch",
+"title": "Pompey",
+"language": "fr",
+"file": "wikisource-fr/plutarch-pompey.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Pompée"
+]
+],
+"gather": 50,
+"of": "Pompey"
+},
+{
+"id": "wikisource-fr.plutarch-alexander",
+"author": "Plutarch",
+"title": "Alexander",
+"language": "fr",
+"file": "wikisource-fr/plutarch-alexander.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Alexandre"
+]
+],
+"gather": 50,
+"of": "Alexander"
+},
+{
+"id": "wikisource-fr.plutarch-caesar",
+"author": "Plutarch",
+"title": "Caesar",
+"language": "fr",
+"file": "wikisource-fr/plutarch-caesar.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Caïus Julius César"
+]
+],
+"gather": 50,
+"of": "Caesar"
+},
+{
+"id": "wikisource-fr.plutarch-phocion",
+"author": "Plutarch",
+"title": "Phocion",
+"language": "fr",
+"file": "wikisource-fr/plutarch-phocion.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Phocion"
+]
+],
+"gather": 50,
+"of": "Phocion"
+},
+{
+"id": "wikisource-fr.plutarch-cato-the-younger",
+"author": "Plutarch",
+"title": "Cato the Younger",
+"language": "fr",
+"file": "wikisource-fr/plutarch-cato-the-younger.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Caton le Jeune"
+]
+],
+"gather": 50,
+"of": "Cato the Younger"
+},
+{
+"id": "wikisource-fr.plutarch-agis-and-cleomenes",
+"author": "Plutarch",
+"title": "Agis and Cleomenes",
+"language": "fr",
+"file": "wikisource-fr/plutarch-agis-and-cleomenes.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Agis et Cléomène"
+]
+],
+"gather": 50,
+"of": "Agis and Cleomenes"
+},
+{
+"id": "wikisource-fr.plutarch-tiberius-and-caius-gracchus",
+"author": "Plutarch",
+"title": "Tiberius and Caius Gracchus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-tiberius-and-caius-gracchus.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Tibérius et Caïus Gracchus"
+]
+],
+"gather": 50,
+"of": "Tiberius and Caius Gracchus"
+},
+{
+"id": "wikisource-fr.plutarch-demosthenes",
+"author": "Plutarch",
+"title": "Demosthenes",
+"language": "fr",
+"file": "wikisource-fr/plutarch-demosthenes.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Démosthène"
+]
+],
+"gather": 50,
+"of": "Demosthenes"
+},
+{
+"id": "wikisource-fr.plutarch-cicero",
+"author": "Plutarch",
+"title": "Cicero",
+"language": "fr",
+"file": "wikisource-fr/plutarch-cicero.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Cicéron"
+]
+],
+"gather": 50,
+"of": "Cicero"
+},
+{
+"id": "wikisource-fr.plutarch-demetrius",
+"author": "Plutarch",
+"title": "Demetrius",
+"language": "fr",
+"file": "wikisource-fr/plutarch-demetrius.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Démétrius"
+]
+],
+"gather": 50,
+"of": "Demetrius"
+},
+{
+"id": "wikisource-fr.plutarch-antony",
+"author": "Plutarch",
+"title": "Antony",
+"language": "fr",
+"file": "wikisource-fr/plutarch-antony.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Antoine"
+]
+],
+"gather": 50,
+"of": "Antony"
+},
+{
+"id": "wikisource-fr.plutarch-dion",
+"author": "Plutarch",
+"title": "Dion",
+"language": "fr",
+"file": "wikisource-fr/plutarch-dion.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Dion"
+]
+],
+"gather": 50,
+"of": "Dion"
+},
+{
+"id": "wikisource-fr.plutarch-brutus",
+"author": "Plutarch",
+"title": "Brutus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-brutus.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Brutus"
+]
+],
+"gather": 50,
+"of": "Brutus"
+},
+{
+"id": "wikisource-fr.plutarch-artaxerxes",
+"author": "Plutarch",
+"title": "Artaxerxes",
+"language": "fr",
+"file": "wikisource-fr/plutarch-artaxerxes.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Artaxerxès"
+]
+],
+"gather": 50,
+"of": "Artaxerxes"
+},
+{
+"id": "wikisource-fr.plutarch-aratus",
+"author": "Plutarch",
+"title": "Aratus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-aratus.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Aratus"
+]
+],
+"gather": 50,
+"of": "Aratus"
+},
+{
+"id": "wikisource-fr.plutarch-galba",
+"author": "Plutarch",
+"title": "Galba",
+"language": "fr",
+"file": "wikisource-fr/plutarch-galba.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Galba"
+]
+],
+"gather": 50,
+"of": "Galba"
+},
+{
+"id": "wikisource-fr.plutarch-otho",
+"author": "Plutarch",
+"title": "Otho",
+"language": "fr",
+"file": "wikisource-fr/plutarch-otho.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Othon"
+]
+],
+"gather": 50,
+"of": "Otho"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-theseus-and-romulus",
+"author": "Plutarch",
+"title": "Comparison of Theseus and Romulus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-theseus-and-romulus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Thésée et de Romulus"
+]
+],
+"gather": 50,
+"of": "Comparison of Theseus and Romulus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-lycurgus-and-numa",
+"author": "Plutarch",
+"title": "Comparison of Lycurgus and Numa",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-lycurgus-and-numa.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Lycurgue et de Numa"
+]
+],
+"gather": 50,
+"of": "Comparison of Lycurgus and Numa"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-solon-and-publicola",
+"author": "Plutarch",
+"title": "Comparison of Solon and Publicola",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-solon-and-publicola.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Solon et de Publicola"
+]
+],
+"gather": 50,
+"of": "Comparison of Solon and Publicola"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-lysander-and-sulla",
+"author": "Plutarch",
+"title": "Comparison of Lysander and Sulla",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-lysander-and-sulla.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Lysandre et de Sylla"
+]
+],
+"gather": 50,
+"of": "Comparison of Lysander and Sulla"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-demosthenes-and-cicero",
+"author": "Plutarch",
+"title": "Comparison of Demosthenes and Cicero",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-demosthenes-and-cicero.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Démosthène et de Cicéron"
+]
+],
+"gather": 50,
+"of": "Comparison of Demosthenes and Cicero"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-dion-and-brutus",
+"author": "Plutarch",
+"title": "Comparison of Dion and Brutus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-dion-and-brutus.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Dion et de Brutus"
+]
+],
+"gather": 50,
+"of": "Comparison of Dion and Brutus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-demetrius-and-antony",
+"author": "Plutarch",
+"title": "Comparison of Demetrius and Antony",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-demetrius-and-antony.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Démétrius et d’Antoine"
+]
+],
+"gather": 50,
+"of": "Comparison of Demetrius and Antony"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-timoleon-and-aemilius",
+"author": "Plutarch",
+"title": "Comparison of Timoleon and Aemilius",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-timoleon-and-aemilius.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Timoléon et de Paul Émile"
+]
+],
+"gather": 50,
+"of": "Comparison of Timoleon and Aemilius"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-lucullus-and-cimon",
+"author": "Plutarch",
+"title": "Comparison of Lucullus and Cimon",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-lucullus-and-cimon.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Cimon et de Lucullus"
+]
+],
+"gather": 50,
+"of": "Comparison of Lucullus and Cimon"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-nicias-and-crassus",
+"author": "Plutarch",
+"title": "Comparison of Nicias and Crassus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-nicias-and-crassus.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Nicias et de Marcus Crassus"
+]
+],
+"gather": 50,
+"of": "Comparison of Nicias and Crassus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-agesilaus-and-pompey",
+"author": "Plutarch",
+"title": "Comparison of Agesilaus and Pompey",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-agesilaus-and-pompey.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison d’Agésilas et de Pompée"
+]
+],
+"gather": 50,
+"of": "Comparison of Agesilaus and Pompey"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-sertorius-and-eumenes",
+"author": "Plutarch",
+"title": "Comparison of Sertorius and Eumenes",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-sertorius-and-eumenes.xml",
+"source": "Vies des hommes illustres, vol. III (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison d’Eumène et de Sertorius"
+]
+],
+"gather": 50,
+"of": "Comparison of Sertorius and Eumenes"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-pericles-and-fabius-maximus",
+"author": "Plutarch",
+"title": "Comparison of Pericles and Fabius Maximus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-pericles-and-fabius-maximus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Périclès et de Fabius Maximus"
+]
+],
+"gather": 50,
+"of": "Comparison of Pericles and Fabius Maximus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-alcibiades-and-coriolanus",
+"author": "Plutarch",
+"title": "Comparison of Alcibiades and Coriolanus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-alcibiades-and-coriolanus.xml",
+"source": "Vies des hommes illustres, vol. I (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison d’Alcibiade et de Coriolan"
+]
+],
+"gather": 50,
+"of": "Comparison of Alcibiades and Coriolanus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-pelopidas-and-marcellus",
+"author": "Plutarch",
+"title": "Comparison of Pelopidas and Marcellus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-pelopidas-and-marcellus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Pélopidas et de Marcellus"
+]
+],
+"gather": 50,
+"of": "Comparison of Pelopidas and Marcellus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-aristides-and-marcus-cato",
+"author": "Plutarch",
+"title": "Comparison of Aristides and Marcus Cato",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-aristides-and-marcus-cato.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison d’Aristide et de Marcus Caton"
+]
+],
+"gather": 50,
+"of": "Comparison of Aristides and Marcus Cato"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-philopoemen-and-titus",
+"author": "Plutarch",
+"title": "Comparison of Philopoemen and Titus",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-philopoemen-and-titus.xml",
+"source": "Vies des hommes illustres, vol. II (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison de Philopœmen et de Titus Quintius Flamininus"
+]
+],
+"gather": 50,
+"of": "Comparison of Philopoemen and Titus"
+},
+{
+"id": "wikisource-fr.plutarch-comparison-of-agis-and-cleomenes-and-the-gracchi",
+"author": "Plutarch",
+"title": "Comparison of Agis and Cleomenes and the Gracchi",
+"language": "fr",
+"file": "wikisource-fr/plutarch-comparison-of-agis-and-cleomenes-and-the-gracchi.xml",
+"source": "Vies des hommes illustres, vol. IV (Paris, 1853)",
+"wikisource": "Vies des hommes illustres",
+"translators": [
+"Alexis Pierron"
+],
+"pages": [
+[
+"",
+"Vies des hommes illustres/Comparaison d’Agis et Cléomène et de Tibérius et Caïus Gracchus"
+]
+],
+"gather": 50,
+"of": "Comparison of Agis and Cleomenes and the Gracchi"
+},
+{
+"id": "wikisource-fr.herodotus-histories",
+"author": "Herodotus",
+"title": "Histories",
+"language": "fr",
+"file": "wikisource-fr/herodotus-histories.xml",
+"source": "Histoire d’Hérodote, 2 vols. (Paris, 1850)",
+"wikisource": "Histoire (Hérodote)",
+"translators": [
+"Pierre-Henri Larcher"
+],
+"pages": [
+[
+"1",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre I"
+],
+[
+"2",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre II"
+],
+[
+"3",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre III"
+],
+[
+"4",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre IV"
+],
+[
+"5",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre V"
+],
+[
+"6",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre VI"
+],
+[
+"7",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre VII"
+],
+[
+"8",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre VIII"
+],
+[
+"9",
+"Histoire (Hérodote)/Trad. Larcher, 1850/Livre IX"
+]
+],
+"numbers": "roman",
+"of": "Histories"
+},
+{
+"id": "wikisource-fr.tacitus-cornelius-annales",
+"author": "Tacitus, Cornelius",
+"title": "Annales",
+"language": "fr",
+"file": "wikisource-fr/tacitus-cornelius-annales.xml",
+"source": "Œuvres complètes de Tacite (Paris, 1863)",
+"wikisource": "Annales (Tacite)",
+"translators": [
+"Jean-Louis Burnouf"
+],
+"pages": [
+[
+"1",
+"Annales (Tacite)/Livre I"
+],
+[
+"2",
+"Annales (Tacite)/Livre II"
+],
+[
+"3",
+"Annales (Tacite)/Livre III"
+],
+[
+"4",
+"Annales (Tacite)/Livre IV"
+],
+[
+"5",
+"Annales (Tacite)/Livre V"
+],
+[
+"6",
+"Annales (Tacite)/Livre VI"
+],
+[
+"11",
+"Annales (Tacite)/Livre XI"
+],
+[
+"12",
+"Annales (Tacite)/Livre XII"
+],
+[
+"13",
+"Annales (Tacite)/Livre XIII"
+],
+[
+"14",
+"Annales (Tacite)/Livre XIV"
+],
+[
+"15",
+"Annales (Tacite)/Livre XV"
+],
+[
+"16",
+"Annales (Tacite)/Livre XVI"
+]
+],
+"numbers": "roman",
+"of": "Annales"
+},
+{
+"id": "wikisource-fr.tacitus-cornelius-historiae",
+"author": "Tacitus, Cornelius",
+"title": "Historiae",
+"language": "fr",
+"file": "wikisource-fr/tacitus-cornelius-historiae.xml",
+"source": "Œuvres complètes de Tacite (Paris, 1863)",
+"wikisource": "Histoires (Tacite)",
+"translators": [
+"Jean-Louis Burnouf"
+],
+"pages": [
+[
+"1",
+"Histoires (Tacite)/Livre I"
+],
+[
+"2",
+"Histoires (Tacite)/Livre II"
+],
+[
+"3",
+"Histoires (Tacite)/Livre III"
+],
+[
+"4",
+"Histoires (Tacite)/Livre IV"
+],
+[
+"5",
+"Histoires (Tacite)/Livre V"
+]
+],
+"numbers": "roman",
+"of": "Historiae"
+},
+{
+"id": "wikisource-fr.aristotle-metaphysics",
+"author": "Aristotle",
+"title": "Metaphysics",
+"language": "fr",
+"file": "wikisource-fr/aristotle-metaphysics.xml",
+"source": "La Métaphysique d’Aristote, 2 vols. (Paris, 1840)",
+"wikisource": "La Métaphysique (trad. Pierron et Zévort)",
+"translators": [
+"Alexis Pierron",
+"Charles Zévort"
+],
+"pages": [
+[
+"1",
+"La Métaphysique (trad. Pierron et Zévort)/Livre premier"
+],
+[
+"2",
+"La Métaphysique (trad. Pierron et Zévort)/Livre deuxième"
+],
+[
+"3",
+"La Métaphysique (trad. Pierron et Zévort)/Livre troisième"
+],
+[
+"4",
+"La Métaphysique (trad. Pierron et Zévort)/Livre quatrième"
+],
+[
+"5",
+"La Métaphysique (trad. Pierron et Zévort)/Livre cinquième"
+],
+[
+"6",
+"La Métaphysique (trad. Pierron et Zévort)/Livre sixième"
+],
+[
+"7",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Ζ"
+],
+[
+"8",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Η"
+],
+[
+"9",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Θ"
+],
+[
+"10",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Ι"
+],
+[
+"11",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Κ"
+],
+[
+"12",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Λ"
+],
+[
+"13",
+"La Métaphysique (trad. Pierron et Zévort)/Livre Μ"
+],
+[
+"14",
+"La Métaphysique (trad. Pierron et Zévort)/Livre N"
+]
+],
+"level": "^([IVXLC]+)\\.?$",
+"skip": "(?i)^sommaire",
+"without": "^LIVRE",
+"of": "Metaphysics"
+},
+{
+"id": "wikisource-fr.aristotle-poetics",
+"author": "Aristotle",
+"title": "Poetics",
+"language": "fr",
+"file": "wikisource-fr/aristotle-poetics.xml",
+"source": "Poétique et Rhétorique (Paris, 1922)",
+"wikisource": "Poétique (trad. Ruelle)",
+"translators": [
+"Charles-Émile Ruelle"
+],
+"pages": [
+[
+"1",
+"Poétique (trad. Ruelle)/Chapitre 1"
+],
+[
+"2",
+"Poétique (trad. Ruelle)/Chapitre 2"
+],
+[
+"3",
+"Poétique (trad. Ruelle)/Chapitre 3"
+],
+[
+"4",
+"Poétique (trad. Ruelle)/Chapitre 4"
+],
+[
+"5",
+"Poétique (trad. Ruelle)/Chapitre 5"
+],
+[
+"6",
+"Poétique (trad. Ruelle)/Chapitre 6"
+],
+[
+"7",
+"Poétique (trad. Ruelle)/Chapitre 7"
+],
+[
+"8",
+"Poétique (trad. Ruelle)/Chapitre 8"
+],
+[
+"9",
+"Poétique (trad. Ruelle)/Chapitre 9"
+],
+[
+"10",
+"Poétique (trad. Ruelle)/Chapitre 10"
+],
+[
+"11",
+"Poétique (trad. Ruelle)/Chapitre 11"
+],
+[
+"12",
+"Poétique (trad. Ruelle)/Chapitre 12"
+],
+[
+"13",
+"Poétique (trad. Ruelle)/Chapitre 13"
+],
+[
+"14",
+"Poétique (trad. Ruelle)/Chapitre 14"
+],
+[
+"15",
+"Poétique (trad. Ruelle)/Chapitre 15"
+],
+[
+"16",
+"Poétique (trad. Ruelle)/Chapitre 16"
+],
+[
+"17",
+"Poétique (trad. Ruelle)/Chapitre 17"
+],
+[
+"18",
+"Poétique (trad. Ruelle)/Chapitre 18"
+],
+[
+"19",
+"Poétique (trad. Ruelle)/Chapitre 19"
+],
+[
+"20",
+"Poétique (trad. Ruelle)/Chapitre 20"
+],
+[
+"21",
+"Poétique (trad. Ruelle)/Chapitre 21"
+],
+[
+"22",
+"Poétique (trad. Ruelle)/Chapitre 22"
+],
+[
+"23",
+"Poétique (trad. Ruelle)/Chapitre 23"
+],
+[
+"24",
+"Poétique (trad. Ruelle)/Chapitre 24"
+],
+[
+"25",
+"Poétique (trad. Ruelle)/Chapitre 25"
+],
+[
+"26",
+"Poétique (trad. Ruelle)/Chapitre 26"
+]
+],
+"numbers": "roman",
+"summary": "(?i)^chapitre",
+"of": "Poetics"
+},
+{
+"id": "wikisource-fr.aristotle-rhetoric",
+"author": "Aristotle",
+"title": "Rhetoric",
+"language": "fr",
+"file": "wikisource-fr/aristotle-rhetoric.xml",
+"source": "Poétique et Rhétorique (Paris, 1922)",
+"wikisource": "Rhétorique (trad. Ruelle)",
+"translators": [
+"Charles-Émile Ruelle"
+],
+"pages": [
+[
+"1.1",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 1"
+],
+[
+"1.2",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 2"
+],
+[
+"1.3",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 3"
+],
+[
+"1.4",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 4"
+],
+[
+"1.5",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 5"
+],
+[
+"1.6",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 6"
+],
+[
+"1.7",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 7"
+],
+[
+"1.8",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 8"
+],
+[
+"1.9",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 9"
+],
+[
+"1.10",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 10"
+],
+[
+"1.11",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 11"
+],
+[
+"1.12",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 12"
+],
+[
+"1.13",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 13"
+],
+[
+"1.14",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 14"
+],
+[
+"1.15",
+"Rhétorique (trad. Ruelle)/Livre I/Chapitre 15"
+],
+[
+"2.1",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 1"
+],
+[
+"2.2",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 2"
+],
+[
+"2.3",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 3"
+],
+[
+"2.4",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 4"
+],
+[
+"2.5",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 5"
+],
+[
+"2.6",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 6"
+],
+[
+"2.7",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 7"
+],
+[
+"2.8",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 8"
+],
+[
+"2.9",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 9"
+],
+[
+"2.10",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 10"
+],
+[
+"2.11",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 11"
+],
+[
+"2.12",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 12"
+],
+[
+"2.13",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 13"
+],
+[
+"2.14",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 14"
+],
+[
+"2.15",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 15"
+],
+[
+"2.16",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 16"
+],
+[
+"2.17",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 17"
+],
+[
+"2.18",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 18"
+],
+[
+"2.19",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 19"
+],
+[
+"2.20",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 20"
+],
+[
+"2.21",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 21"
+],
+[
+"2.22",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 22"
+],
+[
+"2.23",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 23"
+],
+[
+"2.24",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 24"
+],
+[
+"2.25",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 25"
+],
+[
+"2.26",
+"Rhétorique (trad. Ruelle)/Livre II/Chapitre 26"
+],
+[
+"3.1",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 1"
+],
+[
+"3.2",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 2"
+],
+[
+"3.3",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 3"
+],
+[
+"3.4",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 4"
+],
+[
+"3.5",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 5"
+],
+[
+"3.6",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 6"
+],
+[
+"3.7",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 7"
+],
+[
+"3.8",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 8"
+],
+[
+"3.9",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 9"
+],
+[
+"3.10",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 10"
+],
+[
+"3.11",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 11"
+],
+[
+"3.12",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 12"
+],
+[
+"3.13",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 13"
+],
+[
+"3.14",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 14"
+],
+[
+"3.15",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 15"
+],
+[
+"3.16",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 16"
+],
+[
+"3.17",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 17"
+],
+[
+"3.18",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 18"
+],
+[
+"3.19",
+"Rhétorique (trad. Ruelle)/Livre III/Chapitre 19"
+]
+],
+"numbers": "roman",
+"of": "Rhetoric"
+},
+{
+"id": "wikisource-fr.aristotle-athenian-constitution",
+"author": "Aristotle",
+"title": "Athenian Constitution",
+"language": "fr",
+"file": "wikisource-fr/aristotle-athenian-constitution.xml",
+"source": "Constitution d’Athènes (Paris, 1922)",
+"wikisource": "Constitution d’Athènes (Aristote, trad. Haussoullier et Mathieu)",
+"translators": [
+"Bernard Haussoullier",
+"Georges Mathieu"
+],
+"pages": [
+[
+"",
+"Constitution d’Athènes (Aristote, trad. Haussoullier et Mathieu)/Constitution d’Athènes"
+]
+],
+"numbers": "places",
+"of": "Athenian Constitution"
+},
+{
+"id": "wikisource-fr.plotinus-enneades",
+"author": "Plotinus",
+"title": "Enneades",
+"language": "fr",
+"file": "wikisource-fr/plotinus-enneades.xml",
+"source": "Les Ennéades de Plotin, 3 vols. (Paris, 1857–1861)",
+"wikisource": "Ennéades (trad. Bouillet)",
+"translators": [
+"Marie-Nicolas Bouillet"
+],
+"pages": [
+[
+"1.1",
+"Ennéades (trad. Bouillet)/I/Livre 1"
+],
+[
+"1.2",
+"Ennéades (trad. Bouillet)/I/Livre 2"
+],
+[
+"1.3",
+"Ennéades (trad. Bouillet)/I/Livre 3"
+],
+[
+"1.4",
+"Ennéades (trad. Bouillet)/I/Livre 4"
+],
+[
+"1.5",
+"Ennéades (trad. Bouillet)/I/Livre 5"
+],
+[
+"1.6",
+"Ennéades (trad. Bouillet)/I/Livre 6"
+],
+[
+"1.7",
+"Ennéades (trad. Bouillet)/I/Livre 7"
+],
+[
+"1.8",
+"Ennéades (trad. Bouillet)/I/Livre 8"
+],
+[
+"1.9",
+"Ennéades (trad. Bouillet)/I/Livre 9"
+],
+[
+"2.1",
+"Ennéades (trad. Bouillet)/II/Livre 1"
+],
+[
+"2.2",
+"Ennéades (trad. Bouillet)/II/Livre 2"
+],
+[
+"2.3",
+"Ennéades (trad. Bouillet)/II/Livre 3"
+],
+[
+"2.4",
+"Ennéades (trad. Bouillet)/II/Livre 4"
+],
+[
+"2.5",
+"Ennéades (trad. Bouillet)/II/Livre 5"
+],
+[
+"2.6",
+"Ennéades (trad. Bouillet)/II/Livre 6"
+],
+[
+"2.7",
+"Ennéades (trad. Bouillet)/II/Livre 7"
+],
+[
+"2.8",
+"Ennéades (trad. Bouillet)/II/Livre 8"
+],
+[
+"2.9",
+"Ennéades (trad. Bouillet)/II/Livre 9"
+],
+[
+"3.1",
+"Ennéades (trad. Bouillet)/III/Livre 1"
+],
+[
+"3.2",
+"Ennéades (trad. Bouillet)/III/Livre 2"
+],
+[
+"3.3",
+"Ennéades (trad. Bouillet)/III/Livre 3"
+],
+[
+"3.4",
+"Ennéades (trad. Bouillet)/III/Livre 4"
+],
+[
+"3.5",
+"Ennéades (trad. Bouillet)/III/Livre 5"
+],
+[
+"3.6",
+"Ennéades (trad. Bouillet)/III/Livre 6"
+],
+[
+"3.7",
+"Ennéades (trad. Bouillet)/III/Livre 7"
+],
+[
+"3.8",
+"Ennéades (trad. Bouillet)/III/Livre 8"
+],
+[
+"3.9",
+"Ennéades (trad. Bouillet)/III/Livre 9"
+],
+[
+"4.1",
+"Ennéades (trad. Bouillet)/IV/Livre 1"
+],
+[
+"4.2",
+"Ennéades (trad. Bouillet)/IV/Livre 2"
+],
+[
+"4.3",
+"Ennéades (trad. Bouillet)/IV/Livre 3"
+],
+[
+"4.4",
+"Ennéades (trad. Bouillet)/IV/Livre 4"
+],
+[
+"4.5",
+"Ennéades (trad. Bouillet)/IV/Livre 5"
+],
+[
+"4.6",
+"Ennéades (trad. Bouillet)/IV/Livre 6"
+],
+[
+"4.7",
+"Ennéades (trad. Bouillet)/IV/Livre 7"
+],
+[
+"4.8",
+"Ennéades (trad. Bouillet)/IV/Livre 8"
+],
+[
+"4.9",
+"Ennéades (trad. Bouillet)/IV/Livre 9"
+],
+[
+"5.1",
+"Ennéades (trad. Bouillet)/V/Livre 1"
+],
+[
+"5.2",
+"Ennéades (trad. Bouillet)/V/Livre 2"
+],
+[
+"5.3",
+"Ennéades (trad. Bouillet)/V/Livre 3"
+],
+[
+"5.4",
+"Ennéades (trad. Bouillet)/V/Livre 4"
+],
+[
+"5.5",
+"Ennéades (trad. Bouillet)/V/Livre 5"
+],
+[
+"5.6",
+"Ennéades (trad. Bouillet)/V/Livre 6"
+],
+[
+"5.7",
+"Ennéades (trad. Bouillet)/V/Livre 7"
+],
+[
+"5.8",
+"Ennéades (trad. Bouillet)/V/Livre 8"
+],
+[
+"5.9",
+"Ennéades (trad. Bouillet)/V/Livre 9"
+],
+[
+"6.1",
+"Ennéades (trad. Bouillet)/VI/Livre 1"
+],
+[
+"6.2",
+"Ennéades (trad. Bouillet)/VI/Livre 2"
+],
+[
+"6.3",
+"Ennéades (trad. Bouillet)/VI/Livre 3"
+],
+[
+"6.4",
+"Ennéades (trad. Bouillet)/VI/Livre 4"
+],
+[
+"6.5",
+"Ennéades (trad. Bouillet)/VI/Livre 5"
+],
+[
+"6.6",
+"Ennéades (trad. Bouillet)/VI/Livre 6"
+],
+[
+"6.7",
+"Ennéades (trad. Bouillet)/VI/Livre 7"
+],
+[
+"6.8",
+"Ennéades (trad. Bouillet)/VI/Livre 8"
+],
+[
+"6.9",
+"Ennéades (trad. Bouillet)/VI/Livre 9"
+]
+],
+"numbers": "roman",
+"without": "^I\\. ?II|^\\.?$",
+"of": "Enneades"
+},
+{
+"id": "wikisource-fr.epictetus-the-handbook",
+"author": "Epictetus",
+"title": "The Handbook",
+"language": "fr",
+"file": "wikisource-fr/epictetus-the-handbook.xml",
+"source": "Manuel d’Épictète (Paris, 1875)",
+"wikisource": "Manuel d’Épictète (trad. Guyau)",
+"translators": [
+"Jean-Marie Guyau"
+],
+"pages": [
+[
+"",
+"Manuel d’Épictète (trad. Guyau)/Manuel"
+]
+],
+"to": "SENTENCES DIVERSES",
+"from": "^DISTINCTION ENTRE",
+"of": "The Handbook"
+},
+{
+"id": "wikisource-fr.marcus-aurelius-ad-se-ipsum",
+"author": "Marcus Aurelius",
+"title": "Ad Se Ipsum",
+"language": "fr",
+"file": "wikisource-fr/marcus-aurelius-ad-se-ipsum.xml",
+"source": "Pensées de Marc-Aurèle (Bordeaux, 1904), books I–X",
+"wikisource": "Pensées de Marc-Aurèle (Couat)",
+"translators": [
+"Auguste Couat"
+],
+"pages": [
+[
+"1",
+"Pensées de Marc-Aurèle (Couat)/01"
+],
+[
+"2",
+"Pensées de Marc-Aurèle (Couat)/02"
+],
+[
+"3",
+"Pensées de Marc-Aurèle (Couat)/03"
+],
+[
+"4",
+"Pensées de Marc-Aurèle (Couat)/04"
+],
+[
+"5",
+"Pensées de Marc-Aurèle (Couat)/05"
+],
+[
+"6",
+"Pensées de Marc-Aurèle (Couat)/06"
+],
+[
+"7",
+"Pensées de Marc-Aurèle (Couat)/07"
+],
+[
+"8",
+"Pensées de Marc-Aurèle (Couat)/08"
+],
+[
+"9",
+"Pensées de Marc-Aurèle (Couat)/09"
+],
+[
+"10",
+"Pensées de Marc-Aurèle (Couat)/10"
+]
+],
+"level": "^(\\d+)\\b",
+"numbers": "whole",
+"of": "Ad Se Ipsum"
+},
+{
+"id": "wikisource-fr.hermetica-poimandres",
+"author": "Hermetica",
+"title": "Poimandres",
+"language": "fr",
+"file": "wikisource-fr/hermetica-poimandres.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Poimandrès"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Poimandres"
+},
+{
+"id": "wikisource-fr.hermetica-discours-sacre-d-hermes-trismegiste",
+"author": "Hermetica",
+"title": "Hieros logos",
+"language": "fr",
+"file": "wikisource-fr/hermetica-discours-sacre-d-hermes-trismegiste.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Discours sacré d’Hermès Trismégiste"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Hieros logos"
+},
+{
+"id": "wikisource-fr.hermetica-la-cle",
+"author": "Hermetica",
+"title": "Κλείς",
+"language": "fr",
+"file": "wikisource-fr/hermetica-la-cle.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/La Clé"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Κλείς"
+},
+{
+"id": "wikisource-fr.hermetica-l-intelligence-a-hermes",
+"author": "Hermetica",
+"title": "Νοῦ πρὸς Ἑρμῆν",
+"language": "fr",
+"file": "wikisource-fr/hermetica-l-intelligence-a-hermes.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/L’Intelligence à Hermès"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Νοῦ πρὸς Ἑρμῆν"
+},
+{
+"id": "wikisource-fr.hermetica-de-la-pensee-et-de-la-sensation",
+"author": "Hermetica",
+"title": "Περὶ νοήσεως καὶ αἰσθήσεως. [ὅτι ἐν μόνῳ τῷ θεῷ τὸ καλὸν καὶ ἀγαθόν ἐστιν, ἀλλαχόθι δὲ οὐδαμοῦ]",
+"language": "fr",
+"file": "wikisource-fr/hermetica-de-la-pensee-et-de-la-sensation.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/De la Pensée et de la Sensation"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Περὶ νοήσεως καὶ αἰσθήσεως. [ὅτι ἐν μόνῳ τῷ θεῷ τὸ καλὸν καὶ ἀγαθόν ἐστιν, ἀλλαχόθι δὲ οὐδαμοῦ]"
+},
+{
+"id": "wikisource-fr.hermetica-de-l-intelligence-commune",
+"author": "Hermetica",
+"title": "Περὶ νοῦ κοινοῦ πρὸς Τάτ",
+"language": "fr",
+"file": "wikisource-fr/hermetica-de-l-intelligence-commune.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/De l’intelligence commune"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Περὶ νοῦ κοινοῦ πρὸς Τάτ"
+},
+{
+"id": "wikisource-fr.hermetica-le-cratere-ou-la-mondade",
+"author": "Hermetica",
+"title": "Πρὸς Τάτ ὁ κρατήρ ἡ μονάς",
+"language": "fr",
+"file": "wikisource-fr/hermetica-le-cratere-ou-la-mondade.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Le Cratère ou la Mondade"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Πρὸς Τάτ ὁ κρατήρ ἡ μονάς"
+},
+{
+"id": "wikisource-fr.hermetica-le-dieu-invisible-est-tres-apparent",
+"author": "Hermetica",
+"title": "Πρὸς Τὰτ υἱόν ὅτι ἀφανὴς θεὸς φανερώτατός ἐστιν",
+"language": "fr",
+"file": "wikisource-fr/hermetica-le-dieu-invisible-est-tres-apparent.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Le Dieu invisible est très-apparent"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Πρὸς Τὰτ υἱόν ὅτι ἀφανὴς θεὸς φανερώτατός ἐστιν"
+},
+{
+"id": "wikisource-fr.hermetica-de-la-renaissance-et-de-la-regle-du-silence",
+"author": "Hermetica",
+"title": "Πρὸς τὸν υἱὸν Τὰτ ἐν ὄρει λόγος ἀπόκρυφος περὶ παλιγγενεσίας καὶ σιγῆς ἐπαγγελίας",
+"language": "fr",
+"file": "wikisource-fr/hermetica-de-la-renaissance-et-de-la-regle-du-silence.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/De la renaissance et de la règle du silence"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Πρὸς τὸν υἱὸν Τὰτ ἐν ὄρει λόγος ἀπόκρυφος περὶ παλιγγενεσίας καὶ σιγῆς ἐπαγγελίας"
+},
+{
+"id": "wikisource-fr.hermetica-sagesse",
+"author": "Hermetica",
+"title": "Ἀσκληπιῷ εὖ φρονεῖν",
+"language": "fr",
+"file": "wikisource-fr/hermetica-sagesse.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Sagesse"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Ἀσκληπιῷ εὖ φρονεῖν"
+},
+{
+"id": "wikisource-fr.hermetica-les-definitions",
+"author": "Hermetica",
+"title": "Ὅροι Ἀσκληπιοῦ πρὸς Ἄμμωνα βασιλέα",
+"language": "fr",
+"file": "wikisource-fr/hermetica-les-definitions.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Les Définitions"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Ὅροι Ἀσκληπιοῦ πρὸς Ἄμμωνα βασιλέα"
+},
+{
+"id": "wikisource-fr.hermetica-le-plus-grand-mal-pour-les-hommes-est-l-ignorance-de-dieu",
+"author": "Hermetica",
+"title": "Ὅτι μέγιστον κακὸν ἐν ἀνθρώποις ἡ περὶ τοῦ θεοῦ ἀγνωσία",
+"language": "fr",
+"file": "wikisource-fr/hermetica-le-plus-grand-mal-pour-les-hommes-est-l-ignorance-de-dieu.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Le plus grand mal pour les hommes est l’ignorance de Dieu"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Ὅτι μέγιστον κακὸν ἐν ἀνθρώποις ἡ περὶ τοῦ θεοῦ ἀγνωσία"
+},
+{
+"id": "wikisource-fr.hermetica-rien-ne-se-perd",
+"author": "Hermetica",
+"title": "Ὅτι οὐδὲν τῶν ὄντων ἀπόλλυται, ἀλλὰ τὰς μεταβολὰς ἀπωλείας καὶ θανάτους πλανώμενοι λέγουσιν",
+"language": "fr",
+"file": "wikisource-fr/hermetica-rien-ne-se-perd.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Rien ne se perd"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Ὅτι οὐδὲν τῶν ὄντων ἀπόλλυται, ἀλλὰ τὰς μεταβολὰς ἀπωλείας καὶ θανάτους πλανώμενοι λέγουσιν"
+},
+{
+"id": "wikisource-fr.hermetica-le-bien-est-en-dieu-seul-et-nulle-part-ailleurs",
+"author": "Hermetica",
+"title": "Ὅτι ἐν μόνῳ τῷ θεῷ τὸ ἀγαθόν ἐστιν, ἀλλαχόθι δὲ οὐδαμοῦ",
+"language": "fr",
+"file": "wikisource-fr/hermetica-le-bien-est-en-dieu-seul-et-nulle-part-ailleurs.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Le Bien est en Dieu seul et nulle part ailleurs"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Ὅτι ἐν μόνῳ τῷ θεῷ τὸ ἀγαθόν ἐστιν, ἀλλαχόθι δὲ οὐδαμοῦ"
+},
+{
+"id": "wikisource-fr.hermetica-discours-d-initiation-ou-asclepios",
+"author": "Hermetica",
+"title": "Asclepius",
+"language": "fr",
+"file": "wikisource-fr/hermetica-discours-d-initiation-ou-asclepios.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Discours d’initiation ou Asclèpios"
+]
+],
+"speakers": 1,
+"gather": 60,
+"of": "Asclepius"
+},
+{
+"id": "wikisource-fr.hermetica-discours-universel-d-hermes-a-asclepios",
+"author": "Hermetica",
+"title": "Dialogus (sine titulo)",
+"language": "fr",
+"file": "wikisource-fr/hermetica-discours-universel-d-hermes-a-asclepios.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Discours universel d’Hermès à Asclèpios"
+]
+],
+"speakers": 1,
+"gather": 60
+},
+{
+"id": "wikisource-fr.hermetica-fragments-de-la-vierge-du-monde",
+"author": "Hermetica",
+"title": "Fragments de la Vierge du monde",
+"language": "fr",
+"file": "wikisource-fr/hermetica-fragments-de-la-vierge-du-monde.xml",
+"source": "Hermès Trismégiste, traduction complète (Paris, 1866)",
+"wikisource": "Hermès Trismégiste (trad. Ménard)",
+"translators": [
+"Louis Ménard"
+],
+"pages": [
+[
+"",
+"Hermès Trismégiste (trad. Ménard)/Fragments de la Vierge du monde"
+]
+],
+"speakers": 1,
+"gather": 60
+},
+{
+"id": "wikisource-fr.lucretius-de-rerum-natura",
+"author": "Lucretius",
+"title": "De Rerum Natura",
+"language": "fr",
+"file": "wikisource-fr/lucretius-de-rerum-natura.xml",
+"source": "De la nature des choses, poème (Paris, 1899)",
+"wikisource": "De la nature des choses (traduction Lefèvre)",
+"translators": [
+"André Lefèvre"
+],
+"pages": [
+[
+"1",
+"De la nature des choses (traduction Lefèvre)/Livre I"
+],
+[
+"2",
+"De la nature des choses (traduction Lefèvre)/Livre II"
+],
+[
+"3",
+"De la nature des choses (traduction Lefèvre)/Livre III"
+],
+[
+"4",
+"De la nature des choses (traduction Lefèvre)/Livre IV"
+],
+[
+"5",
+"De la nature des choses (traduction Lefèvre)/Livre V"
+],
+[
+"6",
+"De la nature des choses (traduction Lefèvre)/Livre VI"
+]
+],
+"leave": ", v\\. \\d+",
+"without": "(?i)^sommaire",
+"of": "De Rerum Natura"
+},
+{
+"id": "wikisource-fr.virgil-aeneid",
+"author": "Virgil",
+"title": "Aeneid",
+"language": "fr",
+"file": "wikisource-fr/virgil-aeneid.xml",
+"source": "Lucrèce, Virgile, Valérius Flaccus, Œuvres complètes, publiées sous la direction de M. Nisard (Paris, 1868)",
+"wikisource": "L’Énéide (trad. Nisard)",
+"translators": [
+"Auguste Nisard"
+],
+"pages": [
+[
+"",
+"L’Énéide (trad. Nisard)/Livre I"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre II"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre III"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre IV"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre V"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre VI"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre VII"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre VIII"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre IX"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre X"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre XI"
+],
+[
+"",
+"L’Énéide (trad. Nisard)/Livre XII"
+]
+],
+"numbers": "places",
+"places": "\\((\\d+), ?(\\d+)\\)",
+"of": "Aeneid"
+},
+{
+"id": "wikisource-fr.ovid-metamorphoses",
+"author": "Ovid",
+"title": "Metamorphoses",
+"language": "fr",
+"file": "wikisource-fr/ovid-metamorphoses.xml",
+"source": "Ovide, Œuvres complètes, publiées sous la direction de M. Nisard (Paris, 1850)",
+"wikisource": "Les Métamorphoses (Ovide, Nisard)",
+"translators": [
+"Louis Puget",
+"Th. Guiard",
+"Chevriau",
+"Fouquier"
+],
+"pages": [
+[
+"1",
+"Les Métamorphoses (Ovide, Nisard)/Livre 1"
+],
+[
+"2",
+"Les Métamorphoses (Ovide, Nisard)/Livre 2"
+],
+[
+"3",
+"Les Métamorphoses (Ovide, Nisard)/Livre 3"
+],
+[
+"4",
+"Les Métamorphoses (Ovide, Nisard)/Livre 4"
+],
+[
+"5",
+"Les Métamorphoses (Ovide, Nisard)/Livre 5"
+],
+[
+"6",
+"Les Métamorphoses (Ovide, Nisard)/Livre 6"
+],
+[
+"7",
+"Les Métamorphoses (Ovide, Nisard)/Livre 7"
+],
+[
+"8",
+"Les Métamorphoses (Ovide, Nisard)/Livre 8"
+],
+[
+"9",
+"Les Métamorphoses (Ovide, Nisard)/Livre 9"
+],
+[
+"10",
+"Les Métamorphoses (Ovide, Nisard)/Livre 10"
+],
+[
+"11",
+"Les Métamorphoses (Ovide, Nisard)/Livre 11"
+],
+[
+"12",
+"Les Métamorphoses (Ovide, Nisard)/Livre 12"
+],
+[
+"13",
+"Les Métamorphoses (Ovide, Nisard)/Livre 13"
+],
+[
+"14",
+"Les Métamorphoses (Ovide, Nisard)/Livre 14"
+],
+[
+"15",
+"Les Métamorphoses (Ovide, Nisard)/Livre 15"
+]
+],
+"leave": "^ARGUMENT",
+"gather": 80,
+"remove": "<small>(?:(?!<small>).)*$",
+"of": "Metamorphoses"
+},
+{
+"id": "wikisource-fr.horace-carmina",
+"author": "Horace",
+"title": "Carmina",
+"language": "fr",
+"file": "wikisource-fr/horace-carmina.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Odes (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1.1",
+"Odes (Horace, Leconte de Lisle)/I/1"
+],
+[
+"1.2",
+"Odes (Horace, Leconte de Lisle)/I/2"
+],
+[
+"1.3",
+"Odes (Horace, Leconte de Lisle)/I/3"
+],
+[
+"1.4",
+"Odes (Horace, Leconte de Lisle)/I/4"
+],
+[
+"1.5",
+"Odes (Horace, Leconte de Lisle)/I/5"
+],
+[
+"1.6",
+"Odes (Horace, Leconte de Lisle)/I/6"
+],
+[
+"1.7",
+"Odes (Horace, Leconte de Lisle)/I/7"
+],
+[
+"1.8",
+"Odes (Horace, Leconte de Lisle)/I/8"
+],
+[
+"1.9",
+"Odes (Horace, Leconte de Lisle)/I/9"
+],
+[
+"1.10",
+"Odes (Horace, Leconte de Lisle)/I/10"
+],
+[
+"1.11",
+"Odes (Horace, Leconte de Lisle)/I/11"
+],
+[
+"1.12",
+"Odes (Horace, Leconte de Lisle)/I/12"
+],
+[
+"1.13",
+"Odes (Horace, Leconte de Lisle)/I/13"
+],
+[
+"1.14",
+"Odes (Horace, Leconte de Lisle)/I/14"
+],
+[
+"1.15",
+"Odes (Horace, Leconte de Lisle)/I/15"
+],
+[
+"1.16",
+"Odes (Horace, Leconte de Lisle)/I/16"
+],
+[
+"1.17",
+"Odes (Horace, Leconte de Lisle)/I/17"
+],
+[
+"1.18",
+"Odes (Horace, Leconte de Lisle)/I/18"
+],
+[
+"1.19",
+"Odes (Horace, Leconte de Lisle)/I/19"
+],
+[
+"1.20",
+"Odes (Horace, Leconte de Lisle)/I/20"
+],
+[
+"1.21",
+"Odes (Horace, Leconte de Lisle)/I/21"
+],
+[
+"1.22",
+"Odes (Horace, Leconte de Lisle)/I/22"
+],
+[
+"1.23",
+"Odes (Horace, Leconte de Lisle)/I/23"
+],
+[
+"1.24",
+"Odes (Horace, Leconte de Lisle)/I/24"
+],
+[
+"1.25",
+"Odes (Horace, Leconte de Lisle)/I/25"
+],
+[
+"1.26",
+"Odes (Horace, Leconte de Lisle)/I/26"
+],
+[
+"1.27",
+"Odes (Horace, Leconte de Lisle)/I/27"
+],
+[
+"1.28",
+"Odes (Horace, Leconte de Lisle)/I/28"
+],
+[
+"1.29",
+"Odes (Horace, Leconte de Lisle)/I/29"
+],
+[
+"1.30",
+"Odes (Horace, Leconte de Lisle)/I/30"
+],
+[
+"1.31",
+"Odes (Horace, Leconte de Lisle)/I/31"
+],
+[
+"1.32",
+"Odes (Horace, Leconte de Lisle)/I/32"
+],
+[
+"1.33",
+"Odes (Horace, Leconte de Lisle)/I/33"
+],
+[
+"1.34",
+"Odes (Horace, Leconte de Lisle)/I/34"
+],
+[
+"1.35",
+"Odes (Horace, Leconte de Lisle)/I/35"
+],
+[
+"1.36",
+"Odes (Horace, Leconte de Lisle)/I/36"
+],
+[
+"1.37",
+"Odes (Horace, Leconte de Lisle)/I/37"
+],
+[
+"1.38",
+"Odes (Horace, Leconte de Lisle)/I/38"
+],
+[
+"2.1",
+"Odes (Horace, Leconte de Lisle)/II/1"
+],
+[
+"2.2",
+"Odes (Horace, Leconte de Lisle)/II/2"
+],
+[
+"2.3",
+"Odes (Horace, Leconte de Lisle)/II/3"
+],
+[
+"2.4",
+"Odes (Horace, Leconte de Lisle)/II/4"
+],
+[
+"2.5",
+"Odes (Horace, Leconte de Lisle)/II/5"
+],
+[
+"2.6",
+"Odes (Horace, Leconte de Lisle)/II/6"
+],
+[
+"2.7",
+"Odes (Horace, Leconte de Lisle)/II/7"
+],
+[
+"2.8",
+"Odes (Horace, Leconte de Lisle)/II/8"
+],
+[
+"2.9",
+"Odes (Horace, Leconte de Lisle)/II/9"
+],
+[
+"2.10",
+"Odes (Horace, Leconte de Lisle)/II/10"
+],
+[
+"2.11",
+"Odes (Horace, Leconte de Lisle)/II/11"
+],
+[
+"2.12",
+"Odes (Horace, Leconte de Lisle)/II/12"
+],
+[
+"2.13",
+"Odes (Horace, Leconte de Lisle)/II/13"
+],
+[
+"2.14",
+"Odes (Horace, Leconte de Lisle)/II/14"
+],
+[
+"2.15",
+"Odes (Horace, Leconte de Lisle)/II/15"
+],
+[
+"2.16",
+"Odes (Horace, Leconte de Lisle)/II/16"
+],
+[
+"2.17",
+"Odes (Horace, Leconte de Lisle)/II/17"
+],
+[
+"2.18",
+"Odes (Horace, Leconte de Lisle)/II/18"
+],
+[
+"2.19",
+"Odes (Horace, Leconte de Lisle)/II/19"
+],
+[
+"2.20",
+"Odes (Horace, Leconte de Lisle)/II/20"
+],
+[
+"3.1",
+"Odes (Horace, Leconte de Lisle)/III/1"
+],
+[
+"3.2",
+"Odes (Horace, Leconte de Lisle)/III/2"
+],
+[
+"3.3",
+"Odes (Horace, Leconte de Lisle)/III/3"
+],
+[
+"3.4",
+"Odes (Horace, Leconte de Lisle)/III/4"
+],
+[
+"3.5",
+"Odes (Horace, Leconte de Lisle)/III/5"
+],
+[
+"3.6",
+"Odes (Horace, Leconte de Lisle)/III/6"
+],
+[
+"3.7",
+"Odes (Horace, Leconte de Lisle)/III/7"
+],
+[
+"3.8",
+"Odes (Horace, Leconte de Lisle)/III/8"
+],
+[
+"3.9",
+"Odes (Horace, Leconte de Lisle)/III/9"
+],
+[
+"3.10",
+"Odes (Horace, Leconte de Lisle)/III/10"
+],
+[
+"3.11",
+"Odes (Horace, Leconte de Lisle)/III/11"
+],
+[
+"3.12",
+"Odes (Horace, Leconte de Lisle)/III/12"
+],
+[
+"3.13",
+"Odes (Horace, Leconte de Lisle)/III/13"
+],
+[
+"3.14",
+"Odes (Horace, Leconte de Lisle)/III/14"
+],
+[
+"3.15",
+"Odes (Horace, Leconte de Lisle)/III/15"
+],
+[
+"3.16",
+"Odes (Horace, Leconte de Lisle)/III/16"
+],
+[
+"3.17",
+"Odes (Horace, Leconte de Lisle)/III/17"
+],
+[
+"3.18",
+"Odes (Horace, Leconte de Lisle)/III/18"
+],
+[
+"3.19",
+"Odes (Horace, Leconte de Lisle)/III/19"
+],
+[
+"3.20",
+"Odes (Horace, Leconte de Lisle)/III/20"
+],
+[
+"3.21",
+"Odes (Horace, Leconte de Lisle)/III/21"
+],
+[
+"3.22",
+"Odes (Horace, Leconte de Lisle)/III/22"
+],
+[
+"3.23",
+"Odes (Horace, Leconte de Lisle)/III/23"
+],
+[
+"3.24",
+"Odes (Horace, Leconte de Lisle)/III/24"
+],
+[
+"3.25",
+"Odes (Horace, Leconte de Lisle)/III/25"
+],
+[
+"3.26",
+"Odes (Horace, Leconte de Lisle)/III/26"
+],
+[
+"3.27",
+"Odes (Horace, Leconte de Lisle)/III/27"
+],
+[
+"3.28",
+"Odes (Horace, Leconte de Lisle)/III/28"
+],
+[
+"3.29",
+"Odes (Horace, Leconte de Lisle)/III/29"
+],
+[
+"3.30",
+"Odes (Horace, Leconte de Lisle)/III/30"
+],
+[
+"4.1",
+"Odes (Horace, Leconte de Lisle)/IV/1"
+],
+[
+"4.2",
+"Odes (Horace, Leconte de Lisle)/IV/2"
+],
+[
+"4.3",
+"Odes (Horace, Leconte de Lisle)/IV/3"
+],
+[
+"4.4",
+"Odes (Horace, Leconte de Lisle)/IV/4"
+],
+[
+"4.5",
+"Odes (Horace, Leconte de Lisle)/IV/5"
+],
+[
+"4.6",
+"Odes (Horace, Leconte de Lisle)/IV/6"
+],
+[
+"4.7",
+"Odes (Horace, Leconte de Lisle)/IV/7"
+],
+[
+"4.8",
+"Odes (Horace, Leconte de Lisle)/IV/8"
+],
+[
+"4.9",
+"Odes (Horace, Leconte de Lisle)/IV/9"
+],
+[
+"4.10",
+"Odes (Horace, Leconte de Lisle)/IV/10"
+],
+[
+"4.11",
+"Odes (Horace, Leconte de Lisle)/IV/11"
+],
+[
+"4.12",
+"Odes (Horace, Leconte de Lisle)/IV/12"
+],
+[
+"4.13",
+"Odes (Horace, Leconte de Lisle)/IV/13"
+],
+[
+"4.14",
+"Odes (Horace, Leconte de Lisle)/IV/14"
+],
+[
+"4.15",
+"Odes (Horace, Leconte de Lisle)/IV/15"
+]
+],
+"numbers": "whole",
+"of": "Carmina"
+},
+{
+"id": "wikisource-fr.horace-satires",
+"author": "Horace",
+"title": "Satires",
+"language": "fr",
+"file": "wikisource-fr/horace-satires.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Satires (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1.1",
+"Satires (Horace, Leconte de Lisle)/I/1"
+],
+[
+"1.2",
+"Satires (Horace, Leconte de Lisle)/I/2"
+],
+[
+"1.3",
+"Satires (Horace, Leconte de Lisle)/I/3"
+],
+[
+"1.4",
+"Satires (Horace, Leconte de Lisle)/I/4"
+],
+[
+"1.5",
+"Satires (Horace, Leconte de Lisle)/I/5"
+],
+[
+"1.6",
+"Satires (Horace, Leconte de Lisle)/I/6"
+],
+[
+"1.7",
+"Satires (Horace, Leconte de Lisle)/I/7"
+],
+[
+"1.8",
+"Satires (Horace, Leconte de Lisle)/I/8"
+],
+[
+"1.9",
+"Satires (Horace, Leconte de Lisle)/I/9"
+],
+[
+"1.10",
+"Satires (Horace, Leconte de Lisle)/I/10"
+],
+[
+"2.1",
+"Satires (Horace, Leconte de Lisle)/II/1"
+],
+[
+"2.2",
+"Satires (Horace, Leconte de Lisle)/II/2"
+],
+[
+"2.3",
+"Satires (Horace, Leconte de Lisle)/II/3"
+],
+[
+"2.4",
+"Satires (Horace, Leconte de Lisle)/II/4"
+],
+[
+"2.5",
+"Satires (Horace, Leconte de Lisle)/II/5"
+],
+[
+"2.6",
+"Satires (Horace, Leconte de Lisle)/II/6"
+],
+[
+"2.7",
+"Satires (Horace, Leconte de Lisle)/II/7"
+],
+[
+"2.8",
+"Satires (Horace, Leconte de Lisle)/II/8"
+]
+],
+"numbers": "whole",
+"of": "Satires"
+},
+{
+"id": "wikisource-fr.horace-epistulae",
+"author": "Horace",
+"title": "Epistulae",
+"language": "fr",
+"file": "wikisource-fr/horace-epistulae.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Épitres (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1.1",
+"Épitres (Horace, Leconte de Lisle)/I/1"
+],
+[
+"1.2",
+"Épitres (Horace, Leconte de Lisle)/I/2"
+],
+[
+"1.3",
+"Épitres (Horace, Leconte de Lisle)/I/3"
+],
+[
+"1.4",
+"Épitres (Horace, Leconte de Lisle)/I/4"
+],
+[
+"1.5",
+"Épitres (Horace, Leconte de Lisle)/I/5"
+],
+[
+"1.6",
+"Épitres (Horace, Leconte de Lisle)/I/6"
+],
+[
+"1.7",
+"Épitres (Horace, Leconte de Lisle)/I/7"
+],
+[
+"1.8",
+"Épitres (Horace, Leconte de Lisle)/I/8"
+],
+[
+"1.9",
+"Épitres (Horace, Leconte de Lisle)/I/9"
+],
+[
+"1.10",
+"Épitres (Horace, Leconte de Lisle)/I/10"
+],
+[
+"1.11",
+"Épitres (Horace, Leconte de Lisle)/I/11"
+],
+[
+"1.12",
+"Épitres (Horace, Leconte de Lisle)/I/12"
+],
+[
+"1.13",
+"Épitres (Horace, Leconte de Lisle)/I/13"
+],
+[
+"1.14",
+"Épitres (Horace, Leconte de Lisle)/I/14"
+],
+[
+"1.15",
+"Épitres (Horace, Leconte de Lisle)/I/15"
+],
+[
+"1.16",
+"Épitres (Horace, Leconte de Lisle)/I/16"
+],
+[
+"1.17",
+"Épitres (Horace, Leconte de Lisle)/I/17"
+],
+[
+"1.18",
+"Épitres (Horace, Leconte de Lisle)/I/18"
+],
+[
+"1.19",
+"Épitres (Horace, Leconte de Lisle)/I/19"
+],
+[
+"1.20",
+"Épitres (Horace, Leconte de Lisle)/I/20"
+],
+[
+"2.1",
+"Épitres (Horace, Leconte de Lisle)/II/1"
+],
+[
+"2.2",
+"Épitres (Horace, Leconte de Lisle)/II/2"
+]
+],
+"numbers": "whole",
+"of": "Epistulae"
+},
+{
+"id": "wikisource-fr.horace-epodi",
+"author": "Horace",
+"title": "Epodi",
+"language": "fr",
+"file": "wikisource-fr/horace-epodi.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Épodes (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"1",
+"Épodes (Horace, Leconte de Lisle)/1"
+],
+[
+"2",
+"Épodes (Horace, Leconte de Lisle)/2"
+],
+[
+"3",
+"Épodes (Horace, Leconte de Lisle)/3"
+],
+[
+"4",
+"Épodes (Horace, Leconte de Lisle)/4"
+],
+[
+"5",
+"Épodes (Horace, Leconte de Lisle)/5"
+],
+[
+"6",
+"Épodes (Horace, Leconte de Lisle)/6"
+],
+[
+"7",
+"Épodes (Horace, Leconte de Lisle)/7"
+],
+[
+"8",
+"Épodes (Horace, Leconte de Lisle)/8"
+],
+[
+"9",
+"Épodes (Horace, Leconte de Lisle)/9"
+],
+[
+"10",
+"Épodes (Horace, Leconte de Lisle)/10"
+],
+[
+"11",
+"Épodes (Horace, Leconte de Lisle)/11"
+],
+[
+"12",
+"Épodes (Horace, Leconte de Lisle)/12"
+],
+[
+"13",
+"Épodes (Horace, Leconte de Lisle)/13"
+],
+[
+"14",
+"Épodes (Horace, Leconte de Lisle)/14"
+],
+[
+"15",
+"Épodes (Horace, Leconte de Lisle)/15"
+],
+[
+"16",
+"Épodes (Horace, Leconte de Lisle)/16"
+],
+[
+"17",
+"Épodes (Horace, Leconte de Lisle)/17"
+]
+],
+"numbers": "whole",
+"of": "Epodi"
+},
+{
+"id": "wikisource-fr.horace-ars-poetica",
+"author": "Horace",
+"title": "Ars Poetica",
+"language": "fr",
+"file": "wikisource-fr/horace-ars-poetica.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Art poétique (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Art poétique (Horace, Leconte de Lisle)"
+]
+],
+"of": "Ars Poetica"
+},
+{
+"id": "wikisource-fr.horace-carmen-saeculare",
+"author": "Horace",
+"title": "Carmen Saeculare",
+"language": "fr",
+"file": "wikisource-fr/horace-carmen-saeculare.xml",
+"source": "Œuvres d’Horace, traduction nouvelle, 2 vols. (Paris, undated)",
+"wikisource": "Chant séculaire (Horace, Leconte de Lisle)",
+"translators": [
+"Charles-Marie Leconte de Lisle"
+],
+"pages": [
+[
+"",
+"Chant séculaire (Horace, Leconte de Lisle)"
+]
+],
+"of": "Carmen Saeculare"
+},
+{
+"id": "wikisource-fr.persius-saturae",
+"author": "Persius",
+"title": "Saturae",
+"language": "fr",
+"file": "wikisource-fr/persius-saturae.xml",
+"source": "Satires d’Horace et de Perse (Paris, 1829)",
+"wikisource": "Satires (Perse)",
+"translators": [
+"Louis-Vincent Raoul"
+],
+"pages": [
+[
+"0",
+"Satires (Perse)/Prologue"
+],
+[
+"1",
+"Satires (Perse)/I"
+],
+[
+"2",
+"Satires (Perse)/II"
+],
+[
+"3",
+"Satires (Perse)/III"
+],
+[
+"4",
+"Satires (Perse)/IV"
+],
+[
+"5",
+"Satires (Perse)/V"
+],
+[
+"6",
+"Satires (Perse)/VI"
+]
+],
+"of": "Saturae"
+},
+{
+"id": "wikisource-fr.seneca-medea",
+"author": "Seneca",
+"title": "Medea",
+"language": "fr",
+"file": "wikisource-fr/seneca-medea.xml",
+"source": "Tragédies de Sénèque, traduction nouvelle, 3 vols. (Paris, 1834)",
+"wikisource": "Médée (Sénèque)",
+"translators": [
+"Eugène Greslou"
+],
+"pages": [
+[
+"",
+"Médée (Sénèque)"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire)",
+"to": "(?i)^notes?\\b",
+"of": "Medea"
+},
+{
+"id": "wikisource-fr.seneca-agamemnon",
+"author": "Seneca",
+"title": "Agamemnon",
+"language": "fr",
+"file": "wikisource-fr/seneca-agamemnon.xml",
+"source": "Tragédies de Sénèque, traduction nouvelle, 3 vols. (Paris, 1834)",
+"wikisource": "Agamemnon (Sénèque)",
+"translators": [
+"Eugène Greslou"
+],
+"pages": [
+[
+"",
+"Agamemnon (Sénèque)/1834"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire)",
+"to": "(?i)^notes?\\b",
+"of": "Agamemnon"
+},
+{
+"id": "wikisource-fr.seneca-oedipus",
+"author": "Seneca",
+"title": "Oedipus",
+"language": "fr",
+"file": "wikisource-fr/seneca-oedipus.xml",
+"source": "Tragédies de Sénèque, traduction nouvelle, 3 vols. (Paris, 1834)",
+"wikisource": "Œdipe (Sénèque)",
+"translators": [
+"Eugène Greslou"
+],
+"pages": [
+[
+"",
+"Œdipe (Sénèque)/1834"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire)",
+"to": "(?i)^notes?\\b",
+"of": "Oedipus"
+},
+{
+"id": "wikisource-fr.seneca-octavia",
+"author": "Seneca",
+"title": "Octavia",
+"language": "fr",
+"file": "wikisource-fr/seneca-octavia.xml",
+"source": "Tragédies de Sénèque, traduction nouvelle, 3 vols. (Paris, 1834)",
+"wikisource": "Octavie (Sénèque)",
+"translators": [
+"Eugène Greslou"
+],
+"pages": [
+[
+"1",
+"Octavie (Sénèque)/Acte I"
+],
+[
+"2",
+"Octavie (Sénèque)/Acte II"
+],
+[
+"3",
+"Octavie (Sénèque)/Acte III"
+],
+[
+"4",
+"Octavie (Sénèque)/Acte IV"
+],
+[
+"5",
+"Octavie (Sénèque)/Acte V"
+]
+],
+"speakers": 1,
+"gather": 60,
+"skip": "(?i)^(personnages|notice|argument|sommaire)",
+"to": "(?i)^notes?\\b",
+"of": "Octavia"
+},
+{
+"id": "wikisource-fr.cicero-in-catilinam",
+"author": "Cicero",
+"title": "In Catilinam",
+"language": "fr",
+"file": "wikisource-fr/cicero-in-catilinam.xml",
+"source": "Œuvres complètes de Cicéron, publiées sous la direction de M. Nisard, vol. II (Paris, 1850)",
+"wikisource": "Premier discours contre L. Catilina (trad. Burnouf)",
+"translators": [
+"Jean-Louis Burnouf"
+],
+"pages": [
+[
+"1",
+"Premier discours contre L. Catilina (trad. Burnouf)"
+],
+[
+"2",
+"Second discours contre L. Catilina (trad. Burnouf)"
+],
+[
+"3",
+"Troisième discours contre L. Catilina (trad. Burnouf)"
+],
+[
+"4",
+"Quatrième discours contre L. Catilina (trad. Burnouf)"
+]
+],
+"numbers": "roman",
+"before": "out",
+"prefix": "c",
+"to": "(?i)^notes",
+"of": "In Catilinam"
+},
+{
+"id": "wikisource-fr.cicero-de-lege-agraria",
+"author": "Cicero",
+"title": "De Lege Agraria",
+"language": "fr",
+"file": "wikisource-fr/cicero-de-lege-agraria.xml",
+"source": "Œuvres complètes de Cicéron, publiées sous la direction de M. Nisard, vol. II (Paris, 1850)",
+"wikisource": "Premier discours sur la loi Agraire (trad. Nisard)",
+"pages": [
+[
+"1",
+"Premier discours sur la loi Agraire (trad. Nisard)"
+],
+[
+"2",
+"Second discours sur la loi Agraire (trad. Nisard)"
+],
+[
+"3",
+"Troisième discours sur la loi Agraire (trad. Nisard)"
+]
+],
+"numbers": "roman",
+"before": "out",
+"prefix": "c",
+"to": "(?i)^notes",
+"from": "^(LACUNE|Lacune|I\\.)",
+"of": "De Lege Agraria"
+},
+{
+"id": "wikisource-fr.cicero-pro-p-quinctio",
+"author": "Cicero",
+"title": "Pro P. Quinctio",
+"language": "fr",
+"file": "wikisource-fr/cicero-pro-p-quinctio.xml",
+"source": "Œuvres complètes de Cicéron, publiées sous la direction de M. Nisard, vol. II (Paris, 1850)",
+"wikisource": "Plaidoyer pour Quintius (traduction Burnouf)",
+"translators": [
+"Jean-Louis Burnouf"
+],
+"pages": [
+[
+"",
+"Plaidoyer pour Quintius (traduction Burnouf)"
+]
+],
+"numbers": "roman",
+"before": "out",
+"prefix": "c",
+"to": "(?i)^notes",
+"of": "Pro P. Quinctio"
+},
+{
+"id": "wikisource-fr.cicero-pro-a-cluentio",
+"author": "Cicero",
+"title": "Pro A. Cluentio",
+"language": "fr",
+"file": "wikisource-fr/cicero-pro-a-cluentio.xml",
+"source": "Œuvres complètes de Cicéron, publiées sous la direction de M. Nisard, vol. II (Paris, 1850)",
+"wikisource": "Plaidoyer pour A. Cluentius Avitus (trad. Burnouf)",
+"translators": [
+"Jean-Louis Burnouf"
+],
+"pages": [
+[
+"",
+"Plaidoyer pour A. Cluentius Avitus (trad. Burnouf)"
+]
+],
+"numbers": "roman",
+"before": "out",
+"prefix": "c",
+"to": "(?i)^notes",
+"of": "Pro A. Cluentio"
+},
+{
+"id": "wikisource-fr.cicero-de-imperio-cn-pompei-ad-quirites",
+"author": "Cicero",
+"title": "De Imperio Cn. Pompei Ad Quirites",
+"language": "fr",
+"file": "wikisource-fr/cicero-de-imperio-cn-pompei-ad-quirites.xml",
+"source": "Œuvres complètes de Cicéron, publiées sous la direction de M. Nisard, vol. II (Paris, 1850)",
+"wikisource": "Discours en faveur de la loi Manilia (trad Nisard)",
+"pages": [
+[
+"",
+"Discours en faveur de la loi Manilia (trad Nisard)"
+]
+],
+"numbers": "roman",
+"prefix": "c",
+"to": "(?i)^notes",
+"from": "^Romains, quoique",
+"of": "De Imperio Cn. Pompei Ad Quirites"
+},
+{
+"id": "wikisource-fr.apuleius-metamorphoses",
+"author": "Apuleius",
+"title": "Metamorphoses",
+"language": "fr",
+"file": "wikisource-fr/apuleius-metamorphoses.xml",
+"source": "Les Métamorphoses, ou l’Âne d’or d’Apulée, philosophe platonicien, 2 vols. (Paris, 1787)",
+"wikisource": "Les Métamorphoses (Apulée)",
+"translators": [
+"Abbé Compain de Saint-Martin"
+],
+"pages": [
+[
+"1",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre I"
+],
+[
+"2",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre II"
+],
+[
+"3",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre III"
+],
+[
+"4",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre IV"
+],
+[
+"5",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre V"
+],
+[
+"6",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/I/Livre VI"
+],
+[
+"7",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/II/Livre VII"
+],
+[
+"8",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/II/Livre VIII"
+],
+[
+"9",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/II/Livre IX"
+],
+[
+"10",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/II/Livre X"
+],
+[
+"11",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/II/Livre XI"
+]
+],
+"gather": 60,
+"without": "^(?!LIVRE)",
+"of": "Metamorphoses"
+},
+{
+"id": "wikisource-fr.apuleius-de-deo-socratis",
+"author": "Apuleius",
+"title": "de Deo Socratis",
+"language": "fr",
+"file": "wikisource-fr/apuleius-de-deo-socratis.xml",
+"source": "Les Métamorphoses, ou l’Âne d’or d’Apulée, philosophe platonicien, vol. II (Paris, 1787)",
+"wikisource": "Les Métamorphoses (Apulée)",
+"translators": [
+"Abbé Compain de Saint-Martin"
+],
+"pages": [
+[
+"",
+"Les Métamorphoses (Apulée)/Traduction Bastien, 1787/Du Démon de Socrate"
+]
+],
+"skip": "^AVERTISSEMENT",
+"without": "^(DU DÉMON|ou|ESPRIT|DE$|SOCRATE|PAR|PHILO)",
+"of": "de Deo Socratis"
+},
+{
+"id": "wikisource-fr.lucian-of-samosata-verae-historiae",
+"author": "Lucian of Samosata",
+"title": "Verae historiae",
+"language": "fr",
+"file": "wikisource-fr/lucian-of-samosata-verae-historiae.xml",
+"source": "Œuvres complètes de Lucien de Samosate (Paris, 1866)",
+"wikisource": "Histoire véritable (Lucien)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Histoire véritable (Lucien)"
+]
+],
+"level": "(?i)^livre (premier|second|deuxième|[ivx]+)",
+"numbers": "dot",
+"of": "Verae historiae"
+},
+{
+"id": "wikisource-fr.lucian-of-samosata-somnium-sive-vita-luciani",
+"author": "Lucian of Samosata",
+"title": "Somnium sive vita Luciani",
+"language": "fr",
+"file": "wikisource-fr/lucian-of-samosata-somnium-sive-vita-luciani.xml",
+"source": "Œuvres complètes de Lucien de Samosate (Paris, 1866)",
+"wikisource": "Le Songe (Lucien)",
+"translators": [
+"Eugène Talbot"
+],
+"pages": [
+[
+"",
+"Le Songe (Lucien)"
+]
+],
+"numbers": "marks",
+"of": "Somnium sive vita Luciani"
+},
+{
+"id": "wikisource-fr.tertullian-de-spectaculis",
+"author": "Tertullian",
+"title": "De Spectaculis",
+"language": "fr",
+"file": "wikisource-fr/tertullian-de-spectaculis.xml",
+"source": "Œuvres de Tertullien, 3 vols. (Paris, 1852)",
+"wikisource": "Œuvres complètes de Tertullien",
+"translators": [
+"Antoine-Eugène de Genoud"
+],
+"pages": [
+[
+"",
+"Œuvres complètes de Tertullien/Genoud, 1852/Traité contre les Spectacles"
+]
+],
+"numbers": "roman",
+"of": "De Spectaculis"
+},
+{
+"id": "wikisource-fr.tertullian-adversus-valentinianos",
+"author": "Tertullian",
+"title": "Adversus Valentinianos",
+"language": "fr",
+"file": "wikisource-fr/tertullian-adversus-valentinianos.xml",
+"source": "Œuvres de Tertullien, 3 vols. (Paris, 1852)",
+"wikisource": "Œuvres complètes de Tertullien",
+"translators": [
+"Antoine-Eugène de Genoud"
+],
+"pages": [
+[
+"",
+"Œuvres complètes de Tertullien/Genoud, 1852/Contre les Valentiniens"
+]
+],
+"numbers": "roman",
+"of": "Adversus Valentinianos"
+},
+{
+"id": "wikisource-fr.gregory-of-tours-historiae-ecclesiasticae-francorum-libri-decem",
+"author": "Gregory of Tours",
+"title": "Historiae Ecclesiasticae Francorum Libri Decem",
+"language": "fr",
+"file": "wikisource-fr/gregory-of-tours-historiae-ecclesiasticae-francorum-libri-decem.xml",
+"source": "Histoire des Francs, par Grégoire de Tours; Chronique de Frédégaire, 2 vols. (Paris, 1823)",
+"wikisource": "Histoires (Grégoire de Tours)",
+"translators": [
+"François Guizot"
+],
+"pages": [
+[
+"1",
+"Histoires (Grégoire de Tours)/1"
+],
+[
+"2",
+"Histoires (Grégoire de Tours)/2"
+],
+[
+"3",
+"Histoires (Grégoire de Tours)/3"
+],
+[
+"4",
+"Histoires (Grégoire de Tours)/4"
+],
+[
+"5",
+"Histoires (Grégoire de Tours)/5"
+],
+[
+"6",
+"Histoires (Grégoire de Tours)/6"
+],
+[
+"7",
+"Histoires (Grégoire de Tours)/7"
+],
+[
+"8",
+"Histoires (Grégoire de Tours)/8"
+],
+[
+"9",
+"Histoires (Grégoire de Tours)/9"
+],
+[
+"10",
+"Histoires (Grégoire de Tours)/10"
+]
+],
+"gather": 60,
+"without": "^(MÉMOIRES|DE|GRÉ|HIST)",
+"to": "(?i)notes complémentaires|^fin de l’histoire",
+"of": "Historiae Ecclesiasticae Francorum Libri Decem"
+},
+{
+"id": "wikisource-fr.fredegarius-chronicon",
+"author": "Fredegarius",
+"title": "Chronicon",
+"language": "fr",
+"file": "wikisource-fr/fredegarius-chronicon.xml",
+"source": "Histoire des Francs, par Grégoire de Tours; Chronique de Frédégaire, 2 vols. (Paris, 1823)",
+"wikisource": "Histoires (Grégoire de Tours)",
+"translators": [
+"François Guizot"
+],
+"pages": [
+[
+"",
+"Histoires (Grégoire de Tours)/Frédégaire"
+]
+],
+"gather": 60,
+"skip": "^(NOTICE|SUR FR)",
+"of": "Chronicon"
+},
+{
+"id": "wikisource-fr.gesta-dagoberti-i-regis",
+"author": "Anonymous",
+"title": "Gesta Dagoberti I regis",
+"language": "fr",
+"file": "wikisource-fr/gesta-dagoberti-i-regis.xml",
+"source": "Histoire des Francs, par Grégoire de Tours; Chronique de Frédégaire, 2 vols. (Paris, 1823)",
+"wikisource": "Histoires (Grégoire de Tours)",
+"translators": [
+"François Guizot"
+],
+"pages": [
+[
+"",
+"Histoires (Grégoire de Tours)/Vie de Dagobert Ier"
+]
+],
+"gather": 60,
+"skip": "^(NOTICE|SUR|LA VIE)",
+"without": "^(VIE|DE)$"
+},
+{
+"id": "wikisource-fr.quran-savary",
+"author": "Qur'an",
+"title": "Qur'an",
+"language": "fr",
+"file": "wikisource-fr/quran-savary.xml",
+"source": "Le Coran, traduit de l’arabe, 2 vols. (Paris, 1821)",
+"wikisource": "Le Coran (Traduction de Savary)",
+"translators": [
+"Claude-Étienne Savary"
+],
+"pages": [
+[
+"1",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"183\" to=\"184\" onlysection=\"chap1\"  />"
+],
+[
+"2",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"184\" to=\"230\" onlysection=\"chap2\"  />"
+],
+[
+"3",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"230\" to=\"255\" onlysection=\"chap3\"  />"
+],
+[
+"4",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"256\" to=\"280\" onlysection=\"chap4\"  />"
+],
+[
+"5",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"281\" to=\"300\" onlysection=\"chap5\"  />"
+],
+[
+"6",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"301\" to=\"322\" onlysection=\"chap6\"  />"
+],
+[
+"7",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"322\" to=\"350\" onlysection=\"chap7\"  />"
+],
+[
+"8",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"350\" to=\"360\" onlysection=\"chap8\"  />"
+],
+[
+"9",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"360\" to=\"378\" onlysection=\"chap9\"  />"
+],
+[
+"10",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"378\" to=\"391\" onlysection=\"chap10\" />"
+],
+[
+"11",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"392\" to=\"405\" onlysection=\"chap11\" />"
+],
+[
+"12",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"406\" to=\"419\" onlysection=\"chap12\" />"
+],
+[
+"13",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"420\" to=\"426\" onlysection=\"chap13\" />"
+],
+[
+"14",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 1), 1821.pdf\" from=\"427\" to=\"434\" onlysection=\"chap14\" />"
+],
+[
+"15",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"11\"  to=\"17\"  onlysection=\"chap15\" />"
+],
+[
+"16",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"18\"  to=\"32\"  onlysection=\"chap16\" />"
+],
+[
+"17",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"32\"  to=\"44\"  onlysection=\"chap17\" />"
+],
+[
+"18",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"45\"  to=\"58\"  onlysection=\"chap18\" />"
+],
+[
+"19",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"58\"  to=\"66\"  onlysection=\"chap19\" />"
+],
+[
+"20",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"67\"  to=\"78\"  onlysection=\"chap20\" />"
+],
+[
+"21",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"79\"  to=\"90\"  onlysection=\"chap21\" />"
+],
+[
+"22",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"90\"  to=\"99\"  onlysection=\"chap22\" />"
+],
+[
+"23",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"100\" to=\"108\" onlysection=\"chap23\" />"
+],
+[
+"24",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"108\" to=\"117\" onlysection=\"chap24\" />"
+],
+[
+"25",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"118\" to=\"124\" onlysection=\"chap25\" />"
+],
+[
+"26",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"125\" to=\"136\" onlysection=\"chap26\" />"
+],
+[
+"27",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"136\" to=\"146\" onlysection=\"chap27\" />"
+],
+[
+"28",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"146\" to=\"158\" onlysection=\"chap28\" />"
+],
+[
+"29",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"159\" to=\"166\" onlysection=\"chap29\" />"
+],
+[
+"30",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"166\" to=\"171\" onlysection=\"chap30\" />"
+],
+[
+"31",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"172\" to=\"176\" onlysection=\"chap31\" />"
+],
+[
+"32",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"176\" to=\"179\" onlysection=\"chap32\" />"
+],
+[
+"33",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"179\" to=\"189\" onlysection=\"chap33\" />"
+],
+[
+"34",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"189\" to=\"195\" onlysection=\"chap34\" />"
+],
+[
+"35",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"196\" to=\"201\" onlysection=\"chap35\" />"
+],
+[
+"36",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"202\" to=\"208\" onlysection=\"chap36\" />"
+],
+[
+"37",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"209\" to=\"218\" onlysection=\"chap37\" />"
+],
+[
+"38",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"218\" to=\"225\" onlysection=\"chap38\" />"
+],
+[
+"39",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"226\" to=\"233\" onlysection=\"chap39\" />"
+],
+[
+"40",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"234\" to=\"242\" onlysection=\"chap40\" />"
+],
+[
+"41",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"243\" to=\"248\" onlysection=\"chap41\" />"
+],
+[
+"42",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"249\" to=\"254\" onlysection=\"chap42\" />"
+],
+[
+"43",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"255\" to=\"262\" onlysection=\"chap43\" />"
+],
+[
+"44",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"262\" to=\"266\" onlysection=\"chap44\" />"
+],
+[
+"45",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"266\" to=\"269\" onlysection=\"chap45\" />"
+],
+[
+"46",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"270\" to=\"275\" onlysection=\"chap46\" />"
+],
+[
+"47",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"275\" to=\"279\" onlysection=\"chap47\" />"
+],
+[
+"48",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"279\" to=\"283\" onlysection=\"chap48\" />"
+],
+[
+"49",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"284\" to=\"287\" onlysection=\"chap49\" />"
+],
+[
+"50",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"287\" to=\"291\" onlysection=\"chap50\" />"
+],
+[
+"51",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"292\" to=\"295\" onlysection=\"chap51\" />"
+],
+[
+"52",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"295\" to=\"298\" onlysection=\"chap52\" />"
+],
+[
+"53",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"299\" to=\"302\" onlysection=\"chap53\" />"
+],
+[
+"54",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"303\" to=\"306\" onlysection=\"chap54\" />"
+],
+[
+"55",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"307\" to=\"310\" onlysection=\"chap55\" />"
+],
+[
+"56",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"311\" to=\"315\" onlysection=\"chap56\" />"
+],
+[
+"57",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"316\" to=\"320\" onlysection=\"chap57\" />"
+],
+[
+"58",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"320\" to=\"324\" onlysection=\"chap58\" />"
+],
+[
+"59",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"324\" to=\"327\" onlysection=\"chap59\" />"
+],
+[
+"60",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"328\" to=\"330\" onlysection=\"chap60\" />"
+],
+[
+"61",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"331\" to=\"332\" onlysection=\"chap61\" />"
+],
+[
+"62",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"333\" to=\"334\" onlysection=\"chap62\" />"
+],
+[
+"63",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"335\" to=\"336\" onlysection=\"chap63\" />"
+],
+[
+"64",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"337\" to=\"339\" onlysection=\"chap64\" />"
+],
+[
+"65",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"339\" to=\"341\" onlysection=\"chap65\" />"
+],
+[
+"66",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"342\" to=\"344\" onlysection=\"chap66\" />"
+],
+[
+"67",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"344\" to=\"347\" onlysection=\"chap67\" />"
+],
+[
+"68",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"348\" to=\"351\" onlysection=\"chap68\" />"
+],
+[
+"69",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"351\" to=\"353\" onlysection=\"chap69\" />"
+],
+[
+"70",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"354\" to=\"356\" onlysection=\"chap70\" />"
+],
+[
+"71",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"356\" to=\"358\" onlysection=\"chap71\" />"
+],
+[
+"72",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"359\" to=\"361\" onlysection=\"chap72\" />"
+],
+[
+"73",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"362\" to=\"364\" onlysection=\"chap73\" />"
+],
+[
+"74",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"364\" to=\"367\" onlysection=\"chap74\" />"
+],
+[
+"75",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"367\" to=\"369\" onlysection=\"chap75\" />"
+],
+[
+"76",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"369\" to=\"372\" onlysection=\"chap76\" />"
+],
+[
+"77",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"372\" to=\"374\" onlysection=\"chap77\" />"
+],
+[
+"78",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"375\" to=\"377\" onlysection=\"chap78\" />"
+],
+[
+"79",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"377\" to=\"379\" onlysection=\"chap79\" />"
+],
+[
+"80",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"379\" to=\"381\" onlysection=\"chap80\" />"
+],
+[
+"81",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"381\" to=\"383\" onlysection=\"chap81\" />"
+],
+[
+"82",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"383\" to=\"384\" onlysection=\"chap82\" />"
+],
+[
+"83",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"384\" to=\"386\" onlysection=\"chap83\" />"
+],
+[
+"84",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"386\" to=\"387\" onlysection=\"chap84\" />"
+],
+[
+"85",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"388\" to=\"389\" onlysection=\"chap85\" />"
+],
+[
+"86",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"390\" to=\"390\" onlysection=\"chap86\" />"
+],
+[
+"87",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"391\" to=\"392\" onlysection=\"chap87\" />"
+],
+[
+"88",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"392\" to=\"393\" onlysection=\"chap88\" />"
+],
+[
+"89",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"393\" to=\"395\" onlysection=\"chap89\" />"
+],
+[
+"90",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"395\" to=\"396\" onlysection=\"chap90\" />"
+],
+[
+"91",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"396\" to=\"397\" onlysection=\"chap91\" />"
+],
+[
+"92",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"398\" to=\"399\" onlysection=\"chap92\" />"
+],
+[
+"93",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"399\" to=\"400\" onlysection=\"chap93\" />"
+],
+[
+"94",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"400\" to=\"400\" onlysection=\"chap94\" />"
+],
+[
+"95",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"401\" to=\"401\" onlysection=\"chap95\" />"
+],
+[
+"96",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"402\" to=\"403\" onlysection=\"chap96\" />"
+],
+[
+"97",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"403\" to=\"404\" onlysection=\"chap97\" />"
+],
+[
+"98",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"404\" to=\"405\" onlysection=\"chap98\" />"
+],
+[
+"99",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"406\" to=\"406\" onlysection=\"chap99\" />"
+],
+[
+"100",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"407\" to=\"407\" onlysection=\"chap100\"/>"
+],
+[
+"101",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"408\" to=\"408\" onlysection=\"chap101\"/>"
+],
+[
+"102",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"409\" to=\"409\" onlysection=\"chap102\"/>"
+],
+[
+"103",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"410\" to=\"410\" onlysection=\"chap103\"/>"
+],
+[
+"104",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"411\" to=\"411\" onlysection=\"chap104\"/>"
+],
+[
+"105",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"412\" to=\"413\" onlysection=\"chap105\"/>"
+],
+[
+"106",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"413\" to=\"413\" onlysection=\"chap106\"/>"
+],
+[
+"107",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"414\" to=\"414\" onlysection=\"chap107\"/>"
+],
+[
+"108",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"415\" to=\"415\" onlysection=\"chap108\"/>"
+],
+[
+"109",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"416\" to=\"416\" onlysection=\"chap109\"/>"
+],
+[
+"110",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"417\" to=\"417\" onlysection=\"chap110\"/>"
+],
+[
+"111",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"418\" to=\"418\" onlysection=\"chap111\"/>"
+],
+[
+"112",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"419\" to=\"419\" onlysection=\"chap112\"/>"
+],
+[
+"113",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"420\" to=\"420\" onlysection=\"chap113\"/>"
+],
+[
+"114",
+"<pages index=\"Le Coran (Traduction de Savary, vol. 2), 1821.pdf\" from=\"421\" to=\"421\" onlysection=\"chap114\"/>"
+]
+],
+"numbers": "marks",
+"of": "Qur'an"
+},
+{
+"id": "wikisource-fr.vyasa-bhagavadgita",
+"author": "Vyāsa",
+"title": "Bhagavadgītā",
+"language": "fr",
+"file": "wikisource-fr/vyasa-bhagavadgita.xml",
+"source": "La Bhagavadgîtâ (Paris, 1922)",
+"wikisource": "La Bhagavadgîtâ (trad. Senart)",
+"translators": [
+"Émile Senart"
+],
+"pages": [
+[
+"1",
+"La Bhagavadgîtâ (trad. Senart)/1"
+],
+[
+"2",
+"La Bhagavadgîtâ (trad. Senart)/2"
+],
+[
+"3",
+"La Bhagavadgîtâ (trad. Senart)/3"
+],
+[
+"4",
+"La Bhagavadgîtâ (trad. Senart)/4"
+],
+[
+"5",
+"La Bhagavadgîtâ (trad. Senart)/5"
+],
+[
+"6",
+"La Bhagavadgîtâ (trad. Senart)/6"
+],
+[
+"7",
+"La Bhagavadgîtâ (trad. Senart)/7"
+],
+[
+"8",
+"La Bhagavadgîtâ (trad. Senart)/8"
+],
+[
+"9",
+"La Bhagavadgîtâ (trad. Senart)/9"
+],
+[
+"10",
+"La Bhagavadgîtâ (trad. Senart)/10"
+],
+[
+"11",
+"La Bhagavadgîtâ (trad. Senart)/11"
+],
+[
+"12",
+"La Bhagavadgîtâ (trad. Senart)/12"
+],
+[
+"13",
+"La Bhagavadgîtâ (trad. Senart)/13"
+],
+[
+"14",
+"La Bhagavadgîtâ (trad. Senart)/14"
+],
+[
+"15",
+"La Bhagavadgîtâ (trad. Senart)/15"
+],
+[
+"16",
+"La Bhagavadgîtâ (trad. Senart)/16"
+],
+[
+"17",
+"La Bhagavadgîtâ (trad. Senart)/17"
+],
+[
+"18",
+"La Bhagavadgîtâ (trad. Senart)/18"
+]
+],
+"numbers": "dot",
+"heading": "^[^a-z]+ dit :$"
+},
+{
+"id": "wikisource-fr.laozi-tao-te-king",
+"author": "Laozi",
+"title": "Tao Te King",
+"language": "fr",
+"file": "wikisource-fr/laozi-tao-te-king.xml",
+"source": "Le Livre de la voie et de la vertu (Paris, 1842)",
+"wikisource": "Tao Te King (Stanislas Julien)",
+"translators": [
+"Stanislas Julien"
+],
+"pages": [
+[
+"1",
+"Tao Te King (Stanislas Julien)/Chapitre 01"
+],
+[
+"2",
+"Tao Te King (Stanislas Julien)/Chapitre 02"
+],
+[
+"3",
+"Tao Te King (Stanislas Julien)/Chapitre 03"
+],
+[
+"4",
+"Tao Te King (Stanislas Julien)/Chapitre 04"
+],
+[
+"5",
+"Tao Te King (Stanislas Julien)/Chapitre 05"
+],
+[
+"6",
+"Tao Te King (Stanislas Julien)/Chapitre 06"
+],
+[
+"7",
+"Tao Te King (Stanislas Julien)/Chapitre 07"
+],
+[
+"8",
+"Tao Te King (Stanislas Julien)/Chapitre 08"
+],
+[
+"9",
+"Tao Te King (Stanislas Julien)/Chapitre 09"
+],
+[
+"10",
+"Tao Te King (Stanislas Julien)/Chapitre 10"
+],
+[
+"11",
+"Tao Te King (Stanislas Julien)/Chapitre 11"
+],
+[
+"12",
+"Tao Te King (Stanislas Julien)/Chapitre 12"
+],
+[
+"13",
+"Tao Te King (Stanislas Julien)/Chapitre 13"
+],
+[
+"14",
+"Tao Te King (Stanislas Julien)/Chapitre 14"
+],
+[
+"15",
+"Tao Te King (Stanislas Julien)/Chapitre 15"
+],
+[
+"16",
+"Tao Te King (Stanislas Julien)/Chapitre 16"
+],
+[
+"17",
+"Tao Te King (Stanislas Julien)/Chapitre 17"
+],
+[
+"18",
+"Tao Te King (Stanislas Julien)/Chapitre 18"
+],
+[
+"19",
+"Tao Te King (Stanislas Julien)/Chapitre 19"
+],
+[
+"20",
+"Tao Te King (Stanislas Julien)/Chapitre 20"
+],
+[
+"21",
+"Tao Te King (Stanislas Julien)/Chapitre 21"
+],
+[
+"22",
+"Tao Te King (Stanislas Julien)/Chapitre 22"
+],
+[
+"23",
+"Tao Te King (Stanislas Julien)/Chapitre 23"
+],
+[
+"24",
+"Tao Te King (Stanislas Julien)/Chapitre 24"
+],
+[
+"25",
+"Tao Te King (Stanislas Julien)/Chapitre 25"
+],
+[
+"26",
+"Tao Te King (Stanislas Julien)/Chapitre 26"
+],
+[
+"27",
+"Tao Te King (Stanislas Julien)/Chapitre 27"
+],
+[
+"28",
+"Tao Te King (Stanislas Julien)/Chapitre 28"
+],
+[
+"29",
+"Tao Te King (Stanislas Julien)/Chapitre 29"
+],
+[
+"30",
+"Tao Te King (Stanislas Julien)/Chapitre 30"
+],
+[
+"31",
+"Tao Te King (Stanislas Julien)/Chapitre 31"
+],
+[
+"32",
+"Tao Te King (Stanislas Julien)/Chapitre 32"
+],
+[
+"33",
+"Tao Te King (Stanislas Julien)/Chapitre 33"
+],
+[
+"34",
+"Tao Te King (Stanislas Julien)/Chapitre 34"
+],
+[
+"35",
+"Tao Te King (Stanislas Julien)/Chapitre 35"
+],
+[
+"36",
+"Tao Te King (Stanislas Julien)/Chapitre 36"
+],
+[
+"37",
+"Tao Te King (Stanislas Julien)/Chapitre 37"
+],
+[
+"38",
+"Tao Te King (Stanislas Julien)/Chapitre 38"
+],
+[
+"39",
+"Tao Te King (Stanislas Julien)/Chapitre 39"
+],
+[
+"40",
+"Tao Te King (Stanislas Julien)/Chapitre 40"
+],
+[
+"41",
+"Tao Te King (Stanislas Julien)/Chapitre 41"
+],
+[
+"42",
+"Tao Te King (Stanislas Julien)/Chapitre 42"
+],
+[
+"43",
+"Tao Te King (Stanislas Julien)/Chapitre 43"
+],
+[
+"44",
+"Tao Te King (Stanislas Julien)/Chapitre 44"
+],
+[
+"45",
+"Tao Te King (Stanislas Julien)/Chapitre 45"
+],
+[
+"46",
+"Tao Te King (Stanislas Julien)/Chapitre 46"
+],
+[
+"47",
+"Tao Te King (Stanislas Julien)/Chapitre 47"
+],
+[
+"48",
+"Tao Te King (Stanislas Julien)/Chapitre 48"
+],
+[
+"49",
+"Tao Te King (Stanislas Julien)/Chapitre 49"
+],
+[
+"50",
+"Tao Te King (Stanislas Julien)/Chapitre 50"
+],
+[
+"51",
+"Tao Te King (Stanislas Julien)/Chapitre 51"
+],
+[
+"52",
+"Tao Te King (Stanislas Julien)/Chapitre 52"
+],
+[
+"53",
+"Tao Te King (Stanislas Julien)/Chapitre 53"
+],
+[
+"54",
+"Tao Te King (Stanislas Julien)/Chapitre 54"
+],
+[
+"55",
+"Tao Te King (Stanislas Julien)/Chapitre 55"
+],
+[
+"56",
+"Tao Te King (Stanislas Julien)/Chapitre 56"
+],
+[
+"57",
+"Tao Te King (Stanislas Julien)/Chapitre 57"
+],
+[
+"58",
+"Tao Te King (Stanislas Julien)/Chapitre 58"
+],
+[
+"59",
+"Tao Te King (Stanislas Julien)/Chapitre 59"
+],
+[
+"60",
+"Tao Te King (Stanislas Julien)/Chapitre 60"
+],
+[
+"61",
+"Tao Te King (Stanislas Julien)/Chapitre 61"
+],
+[
+"62",
+"Tao Te King (Stanislas Julien)/Chapitre 62"
+],
+[
+"63",
+"Tao Te King (Stanislas Julien)/Chapitre 63"
+],
+[
+"64",
+"Tao Te King (Stanislas Julien)/Chapitre 64"
+],
+[
+"65",
+"Tao Te King (Stanislas Julien)/Chapitre 65"
+],
+[
+"66",
+"Tao Te King (Stanislas Julien)/Chapitre 66"
+],
+[
+"67",
+"Tao Te King (Stanislas Julien)/Chapitre 67"
+],
+[
+"68",
+"Tao Te King (Stanislas Julien)/Chapitre 68"
+],
+[
+"69",
+"Tao Te King (Stanislas Julien)/Chapitre 69"
+],
+[
+"70",
+"Tao Te King (Stanislas Julien)/Chapitre 70"
+],
+[
+"71",
+"Tao Te King (Stanislas Julien)/Chapitre 71"
+],
+[
+"72",
+"Tao Te King (Stanislas Julien)/Chapitre 72"
+],
+[
+"73",
+"Tao Te King (Stanislas Julien)/Chapitre 73"
+],
+[
+"74",
+"Tao Te King (Stanislas Julien)/Chapitre 74"
+],
+[
+"75",
+"Tao Te King (Stanislas Julien)/Chapitre 75"
+],
+[
+"76",
+"Tao Te King (Stanislas Julien)/Chapitre 76"
+],
+[
+"77",
+"Tao Te King (Stanislas Julien)/Chapitre 77"
+],
+[
+"78",
+"Tao Te King (Stanislas Julien)/Chapitre 78"
+],
+[
+"79",
+"Tao Te King (Stanislas Julien)/Chapitre 79"
+],
+[
+"80",
+"Tao Te King (Stanislas Julien)/Chapitre 80"
+],
+[
+"81",
+"Tao Te King (Stanislas Julien)/Chapitre 81"
+]
+],
+"to": "(?i)^notes",
+"without": "[一-鿿]",
+"leave": "[一-鿿]",
+"numbers": "whole",
+"verses": 1
+},
+{
+"id": "wikisource-fr.rigveda",
+"author": "Anonymous",
+"title": "Rigveda",
+"language": "fr",
+"file": "wikisource-fr/rigveda.xml",
+"source": "Rig-Véda, ou Livre des hymnes, deuxième édition (Paris, 1870)",
+"wikisource": "Rig Véda ou Livre des hymnes",
+"translators": [
+"Alexandre Langlois"
+],
+"pages": [
+[
+"1.1",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 1"
+],
+[
+"1.2",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 2"
+],
+[
+"1.3",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 3"
+],
+[
+"1.4",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 4"
+],
+[
+"1.5",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 5"
+],
+[
+"1.6",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 6"
+],
+[
+"1.7",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 7"
+],
+[
+"1.8",
+"Rig Véda ou Livre des hymnes/Section 1/Lecture 8"
+],
+[
+"2.1",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 1"
+],
+[
+"2.2",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 2"
+],
+[
+"2.3",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 3"
+],
+[
+"2.4",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 4"
+],
+[
+"2.5",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 5"
+],
+[
+"2.6",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 6"
+],
+[
+"2.7",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 7"
+],
+[
+"2.8",
+"Rig Véda ou Livre des hymnes/Section 2/Lecture 8"
+],
+[
+"3.1",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 1"
+],
+[
+"3.2",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 2"
+],
+[
+"3.3",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 3"
+],
+[
+"3.4",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 4"
+],
+[
+"3.5",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 5"
+],
+[
+"3.6",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 6"
+],
+[
+"3.7",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 7"
+],
+[
+"3.8",
+"Rig Véda ou Livre des hymnes/Section 3/Lecture 8"
+],
+[
+"4.1",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 1"
+],
+[
+"4.2",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 2"
+],
+[
+"4.3",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 3"
+],
+[
+"4.4",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 4"
+],
+[
+"4.5",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 5"
+],
+[
+"4.6",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 6"
+],
+[
+"4.7",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 7"
+],
+[
+"4.8",
+"Rig Véda ou Livre des hymnes/Section 4/Lecture 8"
+],
+[
+"5.1",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 1"
+],
+[
+"5.2",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 2"
+],
+[
+"5.3",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 3"
+],
+[
+"5.4",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 4"
+],
+[
+"5.5",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 5"
+],
+[
+"5.6",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 6"
+],
+[
+"5.7",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 7"
+],
+[
+"5.8",
+"Rig Véda ou Livre des hymnes/Section 5/Lecture 8"
+],
+[
+"6.1",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 1"
+],
+[
+"6.2",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 2"
+],
+[
+"6.3",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 3"
+],
+[
+"6.4",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 4"
+],
+[
+"6.5",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 5"
+],
+[
+"6.6",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 6"
+],
+[
+"6.7",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 7"
+],
+[
+"6.8",
+"Rig Véda ou Livre des hymnes/Section 6/Lecture 8"
+],
+[
+"7.1",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 1"
+],
+[
+"7.2",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 2"
+],
+[
+"7.3",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 3"
+],
+[
+"7.4",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 4"
+],
+[
+"7.5",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 5"
+],
+[
+"7.6",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 6"
+],
+[
+"7.7",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 7"
+],
+[
+"7.8",
+"Rig Véda ou Livre des hymnes/Section 7/Lecture 8"
+],
+[
+"8.1",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 1"
+],
+[
+"8.2",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 2"
+],
+[
+"8.3",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 3"
+],
+[
+"8.4",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 4"
+],
+[
+"8.5",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 5"
+],
+[
+"8.6",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 6"
+],
+[
+"8.7",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 7"
+],
+[
+"8.8",
+"Rig Véda ou Livre des hymnes/Section 8/Lecture 8"
+]
+],
+"level": "(?i)^hymne ([ivxlc]+)",
+"numbers": "dot"
+},
+{
+"id": "wikisource-fr.edda",
+"author": "Anonymous",
+"title": "Edda",
+"language": "fr",
+"file": "wikisource-fr/edda.xml",
+"source": "Les Eddas, traduites de l’ancien idiome scandinave (Paris, 1865)",
+"wikisource": "L’Edda de Sæmund-le-Sage",
+"translators": [
+"Rosalie du Puget"
+],
+"pages": [
+[
+"1",
+"L’Edda de Sæmund-le-Sage/La Prédiction de Wola-la-Savante"
+],
+[
+"2",
+"L’Edda de Sæmund-le-Sage/Les Poèmes d’Odin"
+],
+[
+"3",
+"L’Edda de Sæmund-le-Sage/Le Poème de Vafthrudner"
+],
+[
+"4",
+"L’Edda de Sæmund-le-Sage/Le Poème de Grimner"
+],
+[
+"5",
+"L’Edda de Sæmund-le-Sage/Le Poème du Nain Allvis"
+],
+[
+"6",
+"L’Edda de Sæmund-le-Sage/Le Poème de Hymer"
+],
+[
+"7",
+"L’Edda de Sæmund-le-Sage/Le Festin d’Æger"
+],
+[
+"8",
+"L’Edda de Sæmund-le-Sage/La Recherche du marteau"
+],
+[
+"9",
+"L’Edda de Sæmund-le-Sage/Le Poème de Harbard"
+],
+[
+"10",
+"L’Edda de Sæmund-le-Sage/Le Voyage de Skirner"
+],
+[
+"11",
+"L’Edda de Sæmund-le-Sage/Le Poème du corbeau d'Odin"
+],
+[
+"12",
+"L’Edda de Sæmund-le-Sage/Le Poème de Vegtam"
+],
+[
+"13",
+"L’Edda de Sæmund-le-Sage/L’Évocation de Groa"
+],
+[
+"14",
+"L’Edda de Sæmund-le-Sage/Le Poème de Fjœlsvinn"
+],
+[
+"15",
+"L’Edda de Sæmund-le-Sage/Le Poème de Hyndla"
+],
+[
+"16",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Rig"
+],
+[
+"17",
+"L’Edda de Sæmund-le-Sage/Le Chant du Soleil"
+],
+[
+"18",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Vœlund"
+],
+[
+"19",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Helge, le vainqueur de Hating"
+],
+[
+"20",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Helge, le vainqueur de Hunding"
+],
+[
+"21",
+"L’Edda de Sæmund-le-Sage/Le second Poème sur Helge, le vainqueur de Hunding"
+],
+[
+"22",
+"L’Edda de Sæmund-le-Sage/Le Poème antique sur les Vœls"
+],
+[
+"23",
+"L’Edda de Sæmund-le-Sage/La Mort de Sinfjœtle"
+],
+[
+"24",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Sigurd, le vainqueur de Fafner"
+],
+[
+"25",
+"L’Edda de Sæmund-le-Sage/Second Poème sur Sigurd, le vainqueur de Fafner"
+],
+[
+"26",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Fafner"
+],
+[
+"27",
+"L’Edda de Sæmund-le-Sage/Le Poème sur Brynhild, fille de Budle, ou le Chant de Sigurdrifa"
+],
+[
+"28",
+"L’Edda de Sæmund-le-Sage/Fragments de poèmes sur Sigurd et Brynhild"
+],
+[
+"29",
+"L’Edda de Sæmund-le-Sage/Premier poème sur Gudrun"
+],
+[
+"30",
+"L’Edda de Sæmund-le-Sage/Second Poème sur Brynhild"
+],
+[
+"31",
+"L’Edda de Sæmund-le-Sage/Le Voyage de Brynhild vers Hel, ou le Poème de la Géante"
+],
+[
+"32",
+"L’Edda de Sæmund-le-Sage/Le Chagrin de Gudrun"
+],
+[
+"33",
+"L’Edda de Sæmund-le-Sage/Les Larmes d’Oddrun"
+],
+[
+"34",
+"L’Edda de Sæmund-le-Sage/La Vengeance de Gudrun"
+],
+[
+"35",
+"L’Edda de Sæmund-le-Sage/Le Poème Grœnlandais sur Atle"
+],
+[
+"36",
+"L’Edda de Sæmund-le-Sage/Le Chant provocateur de Gudrun"
+],
+[
+"37",
+"L’Edda de Sæmund-le-Sage/Le Poème antique sur Hamdir"
+]
+],
+"speakers": 1,
+"gather": 40
+},
+{
+"id": "wikisource-fr.nibelungenlied",
+"author": "Anonymous",
+"title": "Nibelungenlied",
+"language": "fr",
+"file": "wikisource-fr/nibelungenlied.xml",
+"source": "Les Nibelungen (Paris, 1866)",
+"wikisource": "Les Nibelungen",
+"translators": [
+"Émile de Laveleye"
+],
+"pages": [
+[
+"1",
+"Les Nibelungen/1"
+],
+[
+"2",
+"Les Nibelungen/2"
+],
+[
+"3",
+"Les Nibelungen/3"
+],
+[
+"4",
+"Les Nibelungen/4"
+],
+[
+"5",
+"Les Nibelungen/5"
+],
+[
+"6",
+"Les Nibelungen/6"
+],
+[
+"7",
+"Les Nibelungen/7"
+],
+[
+"8",
+"Les Nibelungen/8"
+],
+[
+"9",
+"Les Nibelungen/9"
+],
+[
+"10",
+"Les Nibelungen/10"
+],
+[
+"11",
+"Les Nibelungen/11"
+],
+[
+"12",
+"Les Nibelungen/12"
+],
+[
+"13",
+"Les Nibelungen/13"
+],
+[
+"14",
+"Les Nibelungen/14"
+],
+[
+"15",
+"Les Nibelungen/15"
+],
+[
+"16",
+"Les Nibelungen/16"
+],
+[
+"17",
+"Les Nibelungen/17"
+],
+[
+"18",
+"Les Nibelungen/18"
+],
+[
+"19",
+"Les Nibelungen/19"
+],
+[
+"20",
+"Les Nibelungen/20"
+],
+[
+"21",
+"Les Nibelungen/21"
+],
+[
+"22",
+"Les Nibelungen/22"
+],
+[
+"23",
+"Les Nibelungen/23"
+],
+[
+"24",
+"Les Nibelungen/24"
+],
+[
+"25",
+"Les Nibelungen/25"
+],
+[
+"26",
+"Les Nibelungen/26"
+],
+[
+"27",
+"Les Nibelungen/27"
+],
+[
+"28",
+"Les Nibelungen/28"
+],
+[
+"29",
+"Les Nibelungen/29"
+],
+[
+"30",
+"Les Nibelungen/30"
+],
+[
+"31",
+"Les Nibelungen/31"
+],
+[
+"32",
+"Les Nibelungen/32"
+],
+[
+"33",
+"Les Nibelungen/33"
+],
+[
+"34",
+"Les Nibelungen/34"
+],
+[
+"35",
+"Les Nibelungen/35"
+],
+[
+"36",
+"Les Nibelungen/36"
+],
+[
+"37",
+"Les Nibelungen/37"
+],
+[
+"38",
+"Les Nibelungen/38"
+],
+[
+"39",
+"Les Nibelungen/39"
+]
+],
+"gather": 60,
+"without": "^(LA DÉTRESSE|DES|NIBELUNGEN|LA D)"
+},
+{
+"id": "wikisource-fr.ibn-battuta-voyages",
+"author": "Ibn Baṭṭūṭa / Ibn Ǧuzayy",
+"title": "رحلة ابن بطوطة: تحفة النظار في غرائب الأمصار وعجائب الأسفار",
+"language": "fr",
+"file": "wikisource-fr/ibn-battuta-voyages.xml",
+"source": "Voyages d’Ibn Batoutah, 4 vols. (Paris, 1853–1858)",
+"wikisource": "Voyages (Ibn Battuta, Sanguinetti)",
+"translators": [
+"Charles Defrémery",
+"Beniamino Raffaello Sanguinetti"
+],
+"pages": [
+[
+"I",
+"Voyages (Ibn Battuta, Sanguinetti)/Préambule"
+],
+[
+"II",
+"Voyages (Ibn Battuta, Sanguinetti)/Afrique du Nord"
+],
+[
+"III",
+"Voyages (Ibn Battuta, Sanguinetti)/Égypte"
+],
+[
+"IV",
+"Voyages (Ibn Battuta, Sanguinetti)/Syrie et Palestine"
+],
+[
+"V",
+"Voyages (Ibn Battuta, Sanguinetti)/Pèlerinage de La Mecque"
+],
+[
+"VI",
+"Voyages (Ibn Battuta, Sanguinetti)/L’Irak et la Perse"
+],
+[
+"VII",
+"Voyages (Ibn Battuta, Sanguinetti)/L’Irak et la Perse (suite)"
+],
+[
+"VIII",
+"Voyages (Ibn Battuta, Sanguinetti)/L’océan Indien et le golfe Persique"
+],
+[
+"IX",
+"Voyages (Ibn Battuta, Sanguinetti)/L’Asie Mineure"
+],
+[
+"X",
+"Voyages (Ibn Battuta, Sanguinetti)/La Russie méridionale"
+],
+[
+"XI",
+"Voyages (Ibn Battuta, Sanguinetti)/L’Asie centrale"
+],
+[
+"XII",
+"Voyages (Ibn Battuta, Sanguinetti)/Le voyage à Dihli"
+],
+[
+"XIII",
+"Voyages (Ibn Battuta, Sanguinetti)/L’histoire du sultanat de Dihli"
+],
+[
+"XIV",
+"Voyages (Ibn Battuta, Sanguinetti)/Le bon et le mauvais gouvernement de Muhammad bin Tughluk"
+],
+[
+"XV",
+"Voyages (Ibn Battuta, Sanguinetti)/L’histoire du règne de Muhammad Tughluk"
+],
+[
+"XVI",
+"Voyages (Ibn Battuta, Sanguinetti)/Inde du Sud"
+],
+[
+"XVII",
+"Voyages (Ibn Battuta, Sanguinetti)/Asie du Sud-Est"
+],
+[
+"XVIII",
+"Voyages (Ibn Battuta, Sanguinetti)/Le retour et l’Espagne"
+],
+[
+"XIX",
+"Voyages (Ibn Battuta, Sanguinetti)/Le voyage au Soudan"
+],
+[
+"XX",
+"Voyages (Ibn Battuta, Sanguinetti)/Conclusion"
+]
+],
+"gather": 60,
+"remove": "\\{\\{lang\\|grc\\|(?=''statèr''\\))",
+"leave": "[؀-ۿ]{3}",
+"without": "[؀-ۿ]",
+"of": "رحلة ابن بطوطة: تحفة النظار في غرائب الأمصار وعجائب الأسفار"
+},
+{
+"id": "wikisource-fr.galen-quod-optimus-medicus-sit-quoque-philosophus",
+"author": "Galen",
+"title": "Quod optimus medicus sit quoque philosophus",
+"language": "fr",
+"file": "wikisource-fr/galen-quod-optimus-medicus-sit-quoque-philosophus.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. I (Paris, 1854)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/I"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "Quod optimus medicus sit quoque philosophus"
+},
+{
+"id": "wikisource-fr.galen-adhortatio-ad-artes-addiscendas",
+"author": "Galen",
+"title": "Adhortatio ad artes addiscendas",
+"language": "fr",
+"file": "wikisource-fr/galen-adhortatio-ad-artes-addiscendas.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. I (Paris, 1854)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/II"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "Adhortatio ad artes addiscendas"
+},
+{
+"id": "wikisource-fr.galen-quod-animi-mores-corporis-temperamenta-sequantur",
+"author": "Galen",
+"title": "Quod animi mores corporis temperamenta sequantur",
+"language": "fr",
+"file": "wikisource-fr/galen-quod-animi-mores-corporis-temperamenta-sequantur.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. I (Paris, 1854)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/III"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "Quod animi mores corporis temperamenta sequantur"
+},
+{
+"id": "wikisource-fr.galen-de-consuetudinibus",
+"author": "Galen",
+"title": "De consuetudinibus",
+"language": "fr",
+"file": "wikisource-fr/galen-de-consuetudinibus.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. I (Paris, 1854)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/IV"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De consuetudinibus"
+},
+{
+"id": "wikisource-fr.galen-de-usu-partium-corporis-humani-i-xi",
+"author": "Galen",
+"title": "De usu partium corporis humani I-XI",
+"language": "fr",
+"file": "wikisource-fr/galen-de-usu-partium-corporis-humani-i-xi.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. I (Paris, 1854)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/1"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/2"
+],
+[
+"3",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/3"
+],
+[
+"4",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/4"
+],
+[
+"5",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/5"
+],
+[
+"6",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/6"
+],
+[
+"7",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/7"
+],
+[
+"8",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/8"
+],
+[
+"9",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/9"
+],
+[
+"10",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/10"
+],
+[
+"11",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome I/V/11"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De usu partium corporis humani I-XI"
+},
+{
+"id": "wikisource-fr.galen-de-usu-partium-corporis-humani-xii-xvii",
+"author": "Galen",
+"title": "De usu partium corporis humani XII-XVII",
+"language": "fr",
+"file": "wikisource-fr/galen-de-usu-partium-corporis-humani-xii-xvii.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/12"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/13"
+],
+[
+"3",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/14"
+],
+[
+"4",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/15"
+],
+[
+"5",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/16"
+],
+[
+"6",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/V/17"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)"
+},
+{
+"id": "wikisource-fr.galen-de-naturalibus-facultatibus",
+"author": "Galen",
+"title": "De naturalibus facultatibus",
+"language": "fr",
+"file": "wikisource-fr/galen-de-naturalibus-facultatibus.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VI/1"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VI/2"
+],
+[
+"3",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VI/3"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De naturalibus facultatibus"
+},
+{
+"id": "wikisource-fr.galen-de-motu-musculorum",
+"author": "Galen",
+"title": "De motu musculorum",
+"language": "fr",
+"file": "wikisource-fr/galen-de-motu-musculorum.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VII/1"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VII/2"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De motu musculorum"
+},
+{
+"id": "wikisource-fr.galen-de-sectis-ad-eos-qui-introducuntur",
+"author": "Galen",
+"title": "De sectis ad eos qui introducuntur",
+"language": "fr",
+"file": "wikisource-fr/galen-de-sectis-ad-eos-qui-introducuntur.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/VIII"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De sectis ad eos qui introducuntur"
+},
+{
+"id": "wikisource-fr.galen-de-optima-secta-ad-thrasybulum",
+"author": "Galen",
+"title": "De optima secta ad Thrasybulum",
+"language": "fr",
+"file": "wikisource-fr/galen-de-optima-secta-ad-thrasybulum.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/IX"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)"
+},
+{
+"id": "wikisource-fr.galen-de-locis-affectis",
+"author": "Galen",
+"title": "De locis affectis",
+"language": "fr",
+"file": "wikisource-fr/galen-de-locis-affectis.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/1"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/2"
+],
+[
+"3",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/3"
+],
+[
+"4",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/4"
+],
+[
+"5",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/5"
+],
+[
+"6",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/X/6"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "De locis affectis"
+},
+{
+"id": "wikisource-fr.galen-ad-glauconem-de-methodo-medendi",
+"author": "Galen",
+"title": "Ad Glauconem de methodo medendi",
+"language": "fr",
+"file": "wikisource-fr/galen-ad-glauconem-de-methodo-medendi.xml",
+"source": "Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856)",
+"wikisource": "Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)",
+"translators": [
+"Charles Daremberg"
+],
+"pages": [
+[
+"1",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/XI/1"
+],
+[
+"2",
+"Galien-Oeuvres anatomiques physiologiques et médicales (trad. Daremberg)/Tome II/XI/2"
+]
+],
+"gather": 60,
+"without": "(?i)^(œuvres|médicales|de galien|[ivx]+\\.?$)",
+"of": "Ad Glauconem de methodo medendi"
+}
+]
+}
