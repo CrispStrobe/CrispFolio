@@ -1,0 +1,22 @@
+name: Measure pinned Arabic editions
+on:
+  push:
+    branches: [corpus/ar-evidence-audit-51]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tool/measure_arabic_index.py 5ec2388aa6409b00ce03a2cde7f2efefbbe386d6 result.jsonl
+      - run: |
+          python3 - <<'PY'
+          import json
+          for i,line in enumerate(open('result.jsonl')):
+              row=json.loads(line)
+              print('AR_COUNTS',i,row['sha256'][:12],row['letters'],row['marked_letters'],row['final_mark_words'],row['every_letter_vowelled'])
+          PY
