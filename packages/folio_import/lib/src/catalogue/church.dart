@@ -41,6 +41,9 @@ CatalogueEntry _church(
   ),
 );
 
+const _cicRevision = '9c82b9d59fbf3613c5984bf73a3037b9a4515cb5';
+const _cicDigest = 'd029f98ab0fd95d53f9bbccf76eec94b5f76e16d4dc1c4e909e2a892fdff7b5a';
+
 final _churchEntries = <CatalogueEntry>[
   _church(
     "friedberg-ii",
@@ -56,6 +59,28 @@ final _churchEntries = <CatalogueEntry>[
     7.117362,
     "de01d3c229c7136fa6758caa3b52cb6ea259fc5332f4f380e7cd964fbf9d56b5",
     "friedberg",
+  ),
+  CatalogueEntry(
+    1.028345,
+    () => PackInfo(
+      id: 'church.cic1917',
+      title: '1917 Codex iuris canonici · Canons 1–2414',
+      edition: 'Atzeni · Rome 2007, without source notes',
+      language: 'la',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution:
+          'Historical Latin statutes (1917). P. Antonio Atzeni, Textus sine fontium annotatione, Rome 2007, www.internetsv.info. Internet Archive cic-1917, Public Domain Mark 1.0.',
+      source:
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_cicRevision/church/cic1917/canons.jsonl',
+      revision: _cicRevision,
+      notes: const [
+        'Historical text only. Cite by canon. Headings and starting pages are source annotations. Check transcription against print.',
+        'Underlying PDF: https://archive.org/download/cic-1917/CIC1917.pdf',
+        'Source SHA-256: $_cicDigest',
+      ],
+    ),
+    (info, fetch) async =>
+        importChurch(info, await fetch.bytes(Uri.parse(info.source)), _cicDigest, 'cic1917'),
   ),
   _church(
     "cic1917-864-865",
@@ -308,6 +333,67 @@ final _churchEntries = <CatalogueEntry>[
     36.201588,
     "5e928d25979b2149efa86526a05e19a26152e252c853ebaa84a675693a4453f2",
     "lila",
+  ),
+  _church(
+    "trent-la",
+    "Council of Trent · Latin sessions I–XXV",
+    "Padua · Manfrè 1738",
+    "la",
+    "CrispStrobe/CrispFolio",
+    "e962045088a2b693118d76118833fe043eb572dd",
+    "corpus/trent/trent-la.json",
+    "CC-BY-SA-4.0",
+    "Latin Wikisource contributors, Concilium Tridentinum, revision 230627. https://la.wikisource.org/w/index.php?title=Concilium_Tridentinum&oldid=230627 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md",
+    "Session text only. Omits the opening bull and the closing acclamations, confirmation, bull and list of prelates. Check readings against print.",
+    0.37966,
+    "0a639e3753d8069575a2b634b70f33d1d59afe79123c731d14d7feba69eccbc1",
+    "council",
+    author: "Council of Trent",
+    divisions: const [
+      "LA.I",
+      "LA.II",
+      "LA.III",
+      "LA.IV",
+      "LA.V",
+      "LA.VI",
+      "LA.VII",
+      "LA.VIII",
+      "LA.IX",
+      "LA.X",
+      "LA.XI",
+      "LA.XII",
+      "LA.XIII",
+      "LA.XIV",
+      "LA.XV",
+      "LA.XVI",
+      "LA.XVII",
+      "LA.XVIII",
+      "LA.XIX",
+      "LA.XX",
+      "LA.XXI",
+      "LA.XXII",
+      "LA.XXIII",
+      "LA.XXIV",
+      "LA.XXV",
+    ],
+  ),
+  _church(
+    "trent-chanut-fr",
+    "Trent XXV · Saints, relics and images",
+    "Chanut · Paris 1674, pp. 382–387",
+    "fr",
+    "CrispStrobe/CrispFolio",
+    "e962045088a2b693118d76118833fe043eb572dd",
+    "corpus/trent/trent-chanut-fr.json",
+    "CC-BY-SA-4.0",
+    "French Wikisource contributors including Seudo, Le Saint-Concile de Trente, Martial Chanut, Paris 1674, scans 428–433. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md",
+    "One decree from session XXV. Long s retained. Initials expanded, layout removed and two words joined across pages.",
+    0.008054,
+    "092f93749fa424a8b0a9e8e982a3d0ef2728780dd5744c7443339f4511d132ef",
+    "council",
+    author: "Council of Trent",
+    translator: "Martial Chanut",
+    divisions: const ["FR.XXV"],
   ),
   _church(
     "trent",
