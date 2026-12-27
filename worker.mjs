@@ -117,14 +117,14 @@ class CompiledApp {
         return frames.slice(drop).join('\n');
       },
       EB: o => o.byteOffset,
-      EC: (map, o) => map.get(o),
+      EC: () => new WeakMap(),
       ED: x0 => x0.done,
       EE: (o) => {
         return o instanceof Object.getPrototypeOf(Int8Array);
       },
       F: () => new Error().stack,
       FB: o => o.buffer,
-      FC: () => new WeakMap(),
+      FC: (map, o) => map.get(o),
       FD: x0 => x0.cancel(),
       FE: a => a.length,
       G: s => JSON.stringify(s),
