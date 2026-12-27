@@ -22,8 +22,7 @@ const frenchMessages = {
   'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR d’éditions anciennes, de sermons et de commentaires des Sentences',
-  'Medieval editions and manuscript excerpts':
-      'Éditions médiévales et extraits de manuscrits',
+  'Medieval editions and manuscript excerpts': 'Éditions médiévales et extraits de manuscrits',
   'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
       'Proice omnia ista et transcriptions partielles de manuscrits de Leipzig',
   'Medieval Latin editions and manuscript transcriptions':
