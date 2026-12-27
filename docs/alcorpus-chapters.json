@@ -1463,6 +1463,966 @@
         ]
       },
       "evidence": "Opening and closing passages. Page spans cover whole chapters. Paragraph ranges delimit the linked text."
+    },
+    {
+      "topic": "Kinds of causes",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 6,
+        "chapter": 1,
+        "pages": [
+          194,
+          200
+        ],
+        "paragraphs": [
+          1,
+          17
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 6,
+        "chapter": 1,
+        "pages": [
+          291,
+          300
+        ],
+        "paragraphs": [
+          1,
+          11
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Simultaneity of cause and effect",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 6,
+        "chapter": 2,
+        "pages": [
+          201,
+          205
+        ],
+        "paragraphs": [
+          1,
+          14
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 6,
+        "chapter": 2,
+        "pages": [
+          300,
+          306
+        ],
+        "paragraphs": [
+          1,
+          12
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Agents and their effects",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 6,
+        "chapter": 3,
+        "pages": [
+          205,
+          215
+        ],
+        "paragraphs": [
+          1,
+          30
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 6,
+        "chapter": 3,
+        "pages": [
+          307,
+          319
+        ],
+        "paragraphs": [
+          1,
+          21
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Material, formal and final causes",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 6,
+        "chapter": 4,
+        "pages": [
+          215,
+          219
+        ],
+        "paragraphs": [
+          1,
+          11
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 6,
+        "chapter": 4,
+        "pages": [
+          320,
+          325
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Ends and necessity",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 6,
+        "chapter": 5,
+        "pages": [
+          220,
+          235
+        ],
+        "paragraphs": [
+          1,
+          54
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 6,
+        "chapter": 5,
+        "pages": [
+          326,
+          348
+        ],
+        "paragraphs": [
+          1,
+          26
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Identity, difference and opposition",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 7,
+        "chapter": 1,
+        "pages": [
+          236,
+          242
+        ],
+        "paragraphs": [
+          1,
+          20
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 7,
+        "chapter": 1,
+        "pages": [
+          349,
+          357
+        ],
+        "paragraphs": [
+          1,
+          7
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Ancient theories of ideas and mathematics",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 7,
+        "chapter": 2,
+        "pages": [
+          243,
+          249
+        ],
+        "paragraphs": [
+          1,
+          22
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 7,
+        "chapter": 2,
+        "pages": [
+          357,
+          366
+        ],
+        "paragraphs": [
+          1,
+          13
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Critique of mathematical objects and ideas",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 7,
+        "chapter": 3,
+        "pages": [
+          249,
+          256
+        ],
+        "paragraphs": [
+          1,
+          24
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 7,
+        "chapter": 3,
+        "pages": [
+          366,
+          375
+        ],
+        "paragraphs": [
+          1,
+          11
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions. Final Arabic paragraph excluded because the Latin chapter closes earlier."
+    },
+    {
+      "topic": "Finite causal series and the first principle",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 1,
+        "pages": [
+          257,
+          261
+        ],
+        "paragraphs": [
+          1,
+          18
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 1,
+        "pages": [
+          376,
+          381
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Objections and replies",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 2,
+        "pages": [
+          262,
+          270
+        ],
+        "paragraphs": [
+          1,
+          29
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 2,
+        "pages": [
+          382,
+          393
+        ],
+        "paragraphs": [
+          1,
+          18
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Final and formal causes and the first principle",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 3,
+        "pages": [
+          270,
+          273
+        ],
+        "paragraphs": [
+          1,
+          8
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 3,
+        "pages": [
+          393,
+          397
+        ],
+        "paragraphs": [
+          1,
+          4
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Properties of necessary existence",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 4,
+        "pages": [
+          273,
+          278
+        ],
+        "paragraphs": [
+          1,
+          19
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 4,
+        "pages": [
+          397,
+          404
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Unity and negative attributes",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 5,
+        "pages": [
+          278,
+          283
+        ],
+        "paragraphs": [
+          1,
+          14
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 5,
+        "pages": [
+          405,
+          411
+        ],
+        "paragraphs": [
+          1,
+          6
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Perfection, goodness and knowledge",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 6,
+        "pages": [
+          283,
+          290
+        ],
+        "paragraphs": [
+          1,
+          23
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 6,
+        "pages": [
+          412,
+          422
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Intelligibles and divine attributes",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 8,
+        "chapter": 7,
+        "pages": [
+          291,
+          298
+        ],
+        "paragraphs": [
+          1,
+          18
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 8,
+        "chapter": 7,
+        "pages": [
+          423,
+          433
+        ],
+        "paragraphs": [
+          1,
+          6
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Agency of the first principle",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 1,
+        "pages": [
+          299,
+          307
+        ],
+        "paragraphs": [
+          1,
+          26
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 1,
+        "pages": [
+          434,
+          446
+        ],
+        "paragraphs": [
+          1,
+          14
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "The mover of the heavens",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 2,
+        "pages": [
+          307,
+          318
+        ],
+        "paragraphs": [
+          1,
+          26
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 2,
+        "pages": [
+          447,
+          464
+        ],
+        "paragraphs": [
+          1,
+          18
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Action of higher principles",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 3,
+        "pages": [
+          318,
+          326
+        ],
+        "paragraphs": [
+          1,
+          23
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 3,
+        "pages": [
+          464,
+          476
+        ],
+        "paragraphs": [
+          1,
+          9
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Intellects, celestial souls and bodies",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 4,
+        "pages": [
+          326,
+          334
+        ],
+        "paragraphs": [
+          1,
+          20
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 4,
+        "pages": [
+          476,
+          488
+        ],
+        "paragraphs": [
+          1,
+          12
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Generation of the elements",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 5,
+        "pages": [
+          334,
+          338
+        ],
+        "paragraphs": [
+          1,
+          12
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 5,
+        "pages": [
+          488,
+          494
+        ],
+        "paragraphs": [
+          1,
+          8
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Providence and evil",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 6,
+        "pages": [
+          339,
+          347
+        ],
+        "paragraphs": [
+          1,
+          25
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 6,
+        "pages": [
+          495,
+          506
+        ],
+        "paragraphs": [
+          1,
+          11
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Return and the fate of the soul",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 9,
+        "chapter": 7,
+        "pages": [
+          347,
+          357
+        ],
+        "paragraphs": [
+          1,
+          26
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 9,
+        "chapter": 7,
+        "pages": [
+          506,
+          521
+        ],
+        "paragraphs": [
+          1,
+          16
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Inspiration, dreams and prayer",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 1,
+        "pages": [
+          358,
+          364
+        ],
+        "paragraphs": [
+          1,
+          14
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 1,
+        "pages": [
+          522,
+          530
+        ],
+        "paragraphs": [
+          1,
+          5
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Prophecy and return",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 2,
+        "pages": [
+          364,
+          366
+        ],
+        "paragraphs": [
+          1,
+          7
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 2,
+        "pages": [
+          531,
+          535
+        ],
+        "paragraphs": [
+          1,
+          4
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions."
+    },
+    {
+      "topic": "Worship in this life and the next",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 3,
+        "pages": [
+          367,
+          370
+        ],
+        "paragraphs": [
+          1,
+          6
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 3,
+        "pages": [
+          536,
+          541
+        ],
+        "paragraphs": [
+          1,
+          5
+        ]
+      },
+      "evidence": "Heading and opening argument in both editions. Final Arabic paragraph excluded because the Latin chapter closes earlier."
+    },
+    {
+      "topic": "Civic order, work and property",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          370,
+          374
+        ],
+        "paragraphs": [
+          1,
+          4
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          542,
+          548
+        ],
+        "paragraphs": [
+          1,
+          2
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Marriage and separation",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          370,
+          374
+        ],
+        "paragraphs": [
+          5,
+          8
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          542,
+          548
+        ],
+        "paragraphs": [
+          3,
+          3
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Spouses, parents and children",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          370,
+          374
+        ],
+        "paragraphs": [
+          9,
+          10
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 4,
+        "pages": [
+          542,
+          548
+        ],
+        "paragraphs": [
+          4,
+          5
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Succession and disputed authority",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          374,
+          378
+        ],
+        "paragraphs": [
+          1,
+          3
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          548,
+          553
+        ],
+        "paragraphs": [
+          1,
+          1
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Ritual authority and contracts",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          374,
+          378
+        ],
+        "paragraphs": [
+          4,
+          6
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          548,
+          553
+        ],
+        "paragraphs": [
+          2,
+          2
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Conflict, punishment and deliberation",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          374,
+          378
+        ],
+        "paragraphs": [
+          7,
+          9
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          548,
+          553
+        ],
+        "paragraphs": [
+          3,
+          4
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
+    },
+    {
+      "topic": "Virtues and justice",
+      "arabic": {
+        "edition": "alcorpus-avic-met.ar",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          374,
+          378
+        ],
+        "paragraphs": [
+          10,
+          11
+        ]
+      },
+      "latin": {
+        "edition": "alcorpus-avic-met.la",
+        "division": 10,
+        "chapter": 5,
+        "pages": [
+          548,
+          553
+        ],
+        "paragraphs": [
+          5,
+          6
+        ]
+      },
+      "evidence": "Topic boundaries in both texts. Pages cover the whole chapter."
     }
   ],
   "editionScope": "The first top-level book or tractatus in each TEI body. Printed pages follow unqualified pb markers on text, excluding secondary edRef pagination and trailing page changes with no text.",
