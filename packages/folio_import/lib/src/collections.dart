@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
+import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
@@ -18,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
@@ -30,6 +32,8 @@ import 'tei.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'works/arabic_vocalized.g.dart' as vocalized;
+import 'works/hadith.g.dart' as hadith;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/works.dart' as index;
 
@@ -161,6 +165,9 @@ class Collection {
       notes:
           const {
             'medieval-ocr',
+            'medieval-tei',
+            'medieval-tei-research',
+            'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
             'tafsir',
@@ -186,6 +193,44 @@ Future<List<Work>> worksOf(Collection collection) async => [
   for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
+
+/// Only report collections belong in the Hadith browser. Other texts from
+/// the same providers include sermons, letters, law and grammatical works.
+bool isVocalizedHadith(String id) {
+  final base = basePackId(id);
+  return base.startsWith('arabic-vocalized.') &&
+      (base.contains('.hadith-api.') ||
+          base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
+          RegExp(
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3])?\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
+          ).hasMatch(base) ||
+          RegExp(
+            r'^arabic-vocalized\.al-tusi\.tahdhib-al-ahkam(?:-vol-[2-5])?\.thaqalayn\.',
+          ).hasMatch(base));
+}
+
+Iterable<CatalogueEntry> _sourceEntries(
+  String id,
+  String rows, {
+  bool Function(String)? include,
+}) sync* {
+  final collection = collections.firstWhere((c) => c.id == id);
+  for (final row in const LineSplitter().convert(rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    if (include == null || include(work.id)) yield collection.entry(work);
+  }
+}
+
+/// Direct downloads use the same tickets as the collections. Callers must
+/// apply the licence filter to each edition before presenting any offers.
+final hadithEditions = List<CatalogueEntry>.unmodifiable([
+  ..._sourceEntries('arabic-vocalized', vocalized.rows, include: isVocalizedHadith),
+  ..._sourceEntries('hadith', hadith.rows),
+]);
 
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
@@ -386,6 +431,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
       return importTei(source, info, cited: true);
     };
 
@@ -453,19 +499,22 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 const _medievalTeiCommit = 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3';
 
+Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medievalCommit]) =>
+    fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
+      ),
+    );
+
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
-  if (work.id.startsWith('medieval-tei.leipzig-')) {
+  if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
   final revision = work.id.startsWith('medieval-tei') ? _medievalTeiCommit : _medievalCommit;
   var document = 0;
   return importTei(
-    await fetch(
-      Uri.https(
-        'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$revision/${work.place}',
-      ),
-    ),
+    await _medievalSource(work, fetch, revision),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
@@ -1337,7 +1386,7 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei',
     title: 'Medieval editions and manuscript excerpts',
-    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
+    about: 'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts',
     licence: 'CC-BY-4.0',
     credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
     source: 'https://zenodo.org/records/18331542',
@@ -1367,7 +1416,7 @@ final List<Collection> collections = [
       'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
       'The original TEI retains the editorial structure, page markers and annotations.',
     ],
-    build: _medievalEtext,
+    build: (info, work, fetch) async => importMgh(await _medievalSource(work, fetch), info),
   ),
   Collection(
     id: 'salamanca',
@@ -1745,7 +1794,11 @@ final List<Collection> collections = [
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async => importScta(
-      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+      work.place.startsWith('authors/')
+          ? await _verifiedWitness(work, fetch)
+          : await fetch(
+              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
+            ),
       info,
     ),
   ),

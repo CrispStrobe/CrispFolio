@@ -1,7 +1,9 @@
 part of 'quran.dart';
 
-/// Downloaded commentaries and supporting layers keyed by sura and verse.
-bool isTafsir(Pack pack) => pack.info.id.startsWith('tafsir.');
+/// Both local verse notes and the verse-indexed collection are commentaries.
+bool isTafsirInfo(PackInfo info) => info.references == 'tafsir' || info.id.startsWith('tafsir.');
+
+bool isTafsir(Pack pack) => isTafsirInfo(pack.info);
 
 final _verseKey = RegExp(r'^(\d+)[.:,](\d+)(?:[-–](\d+))?$');
 

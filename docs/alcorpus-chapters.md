@@ -79,6 +79,17 @@ On the ten [previously cited occurrences](alcorpus-evaluation.md), position alon
 
 Install both editions of the same pair first. In a linked paragraph open the reader menu and choose **Find a parallel passage**. Select a preview to open the other edition at that reference. Back returns to the original. This works in either direction with the four optional Tier B editions above.
 
-The reader compares the token midpoint of the current paragraph with the corresponding range in the other edition. It offers up to three nearby paragraphs. The CLI additionally supports word queries and lexical cues. The app uses only the installed packs and numeric coordinates. A heading, gap or missing range gives no suggestion.
+By default the reader compares the token midpoint of the current paragraph with the corresponding range in the other edition. It offers up to three nearby paragraphs. The CLI also supports free-text queries. The app works offline with the installed packs.
+
+When a supported term occurs, select its numbered occurrence to focus the search on that token. The number counts from one within the paragraph. Choose **Position only** to reset. For example, choose الحق to look near forms of *veritas* or *verus*. The other families cover الموجود and موضوع هذا العلم. These are possible correspondences in either direction. A nearby form can improve the score by up to 25 tokens, with no bonus beyond 50 tokens. The preview shows context around the form that contributed to the score. A heading, gap or missing range gives no suggestion.
 
 To check both directions against real imports, set `ALCORPUS_SNAPSHOT` to an absolute snapshot path and run `dart test packages/folio_import/test/alcorpus_links_test.dart` from the repository root.
+
+### Reader retrieval check
+
+| Arabic to Latin | Position first | Selected term first | Selected term in top two |
+| --- | ---: | ---: | ---: |
+| Books II–III, original references | 9/10 | 9/10 | 10/10 |
+| Books IV–V, additional references | 7/7 | 7/7 | 7/7 |
+
+The reader starts at the paragraph midpoint. The CLI starts at the query occurrence, so their position baselines differ. In II.4 the cue promoted the correct paragraph from third to first. In III.3 it demoted the correct paragraph from first to second. The latter is also a doubtful lexical correspondence. The seven additional cases all concern الموجود, including four in V.1. They provide no evidence of an overall gain or of accuracy in the reverse direction.

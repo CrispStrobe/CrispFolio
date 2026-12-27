@@ -50,6 +50,44 @@ Pack _analysedGreek() {
 }
 
 void main() {
+  test('Arabic concordance separates supplied roots, vocalized lemmas and estimates', () async {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'ar',
+              title: 'Arabic',
+              language: 'ar',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+            ),
+          )
+          ..passage('1.1')
+          ..token('كتب', layers: {'lemma': 'كَتَبَ', 'root': 'كتب'})
+          ..token('كتب', layers: {'lemma': 'كُتُب', 'root': 'كتب'})
+          ..token('كتب')
+          ..passage('2.1')
+          ..token('وكتب', layers: {'lemma': 'كَتَبَ', 'root': 'كتب'})
+          ..token('هذا')
+          ..token('النبي')
+          ..token('الأنبياء')
+          ..token('كَتَبَ')
+          ..token('كُتُب');
+    final pack = Pack.open(builder.build());
+    Future<List<int>> positions(ArabicKey key, int token) async => [
+      for (final hit in await key.occurrences(pack, token)) hit.token,
+    ];
+    expect(await positions(ArabicKey.spelling, 0), [0, 1, 2]);
+    expect(await positions(ArabicKey.spelling, 7), [7]);
+    expect(await positions(ArabicKey.root, 0), [0, 1, 3]);
+    expect(await positions(ArabicKey.lemma, 0), [0, 3]);
+    expect(await positions(ArabicKey.lemma, 1), [1]);
+    expect(await positions(ArabicKey.root, 2), isEmpty);
+    expect(ArabicKey.possibleRoot.at(pack, 2), 'كتب');
+    expect(ArabicKey.possibleRoot.at(pack, 4), isNull);
+    expect(await positions(ArabicKey.headword, 5), [5, 6]);
+  });
+
   test('ranked concordance preserves repeated words, scopes and context boundaries', () {
     final pack = _analysedGreek();
     final hits = studyWord(pack, 'G03056').samples;

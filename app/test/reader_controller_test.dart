@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/reading_view.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,71 @@ import 'support.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('study preferences and recents survive reload and forget removed texts', () async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([greek(), latin(), lexicon()], storage: storage);
+    shelf
+      ..glossEditions.add('gnt')
+      ..studyLayouts['word'] = {'guesses': 'closed', 'articles': 'hidden', 'word': 'open'}
+      ..recordReading('gnt')
+      ..recordReading('vulgate')
+      ..recordReading('gnt')
+      ..recordReading('lex');
+    await shelf.togglePreferred('gnt');
+    await shelf.rememberStudyTask('gnt', 'words');
+    await shelf.rememberStudyTask('vulgate', 'notes');
+    final again = await shelfWith([], storage: storage);
+    expect(again.glossEditions, {'gnt'});
+    expect(again.studyLayouts['word']!.keys, ['guesses', 'articles', 'word']);
+    expect(again.studyLayouts['word']!['articles'], 'hidden');
+    expect(again.studyTasks, {'gnt': 'words', 'vulgate': 'notes'});
+    expect(again.recentTexts, ['gnt', 'vulgate']);
+    expect(again.preferredSources, {'gnt'});
+    await again.remove('gnt');
+    final last = await shelfWith([], storage: storage);
+    expect(last.studyTasks, {'vulgate': 'notes'});
+    expect(last.preferredSources, isEmpty);
+    expect(last.recentTexts, ['vulgate']);
+  });
+
+  test('study follows settled positions and jumps until pinned or explicitly selected', () async {
+    final shelf = await shelfWith([greek()]);
+    final pack = await shelf.open('gnt');
+    final reader = ReaderController(pack: pack, shelf: shelf);
+    addTearDown(reader.dispose);
+    reader.followStudy();
+    reader.trackPassage(3);
+    reader.trackPassage(4);
+    expect(reader.detail!.passage, 0);
+    reader.settleStudy();
+    expect(reader.detail!.passage, 4);
+    reader.selectDetail(reader.detail);
+    reader.jump(7);
+    expect(reader.detail!.passage, 4);
+    reader.followStudy();
+    expect(reader.detail!.passage, 7);
+    reader.goBack();
+    expect(reader.detail!.passage, 4);
+    reader.goForward();
+    expect(reader.detail!.passage, 7);
+    for (final chosen in [
+      Detail.word(pack, 0),
+      Detail.range(pack, 1, 3),
+      Detail.passage(pack, 2),
+    ]) {
+      reader.followStudy();
+      reader.selectDetail(chosen);
+      reader.trackPassage(5);
+      reader.settleStudy();
+      expect(reader.detail, same(chosen));
+      expect(reader.following, isFalse);
+    }
+    reader.followStudy();
+    reader.clearDetail();
+    reader.jump(8);
+    expect(reader.detail, isNull);
+  });
 
   test('shared machine link opens the supplied translation for its own language', () async {
     final text = PackBuilder(info('book', 'ar', 'plain'))

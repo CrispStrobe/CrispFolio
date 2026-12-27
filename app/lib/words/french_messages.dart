@@ -2,6 +2,23 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
+  "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
+  "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 distillé (arabe)",
+  "CrispNLP v3 distilled (Hebrew)": "CrispNLP v3 distillé (hébreu)",
+  "CrispNLP v3 distilled (Latin)": "CrispNLP v3 distillé (latin)",
+  "CrispNLP v3 distilled (Persian)": "CrispNLP v3 distillé (persan)",
+  "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (morphologie 0.4)",
+  "Invalid Quran morphology row {0}": "Morphologie coranique invalide à la ligne {0}",
+  "Incomplete Quran morphology file": "Fichier de morphologie coranique incomplet",
+  "Expected Quranic Arabic Corpus morphology version 0.4":
+      "Version 0.4 de la morphologie du Quranic Arabic Corpus attendue",
+  "Missing source notices in Quran morphology file":
+      "Mentions de source absentes du fichier de morphologie coranique",
+  'Tafsir (JSON)': 'Commentaire coranique (JSON)',
+  'Expected a JSON list of tafsir entries': 'Liste JSON de commentaires coraniques attendue',
+  'Invalid or duplicate tafsir entry at row {0}':
+      'Commentaire invalide ou en double à la ligne {0}',
   'Very few long ſ compared with round s. Compare the scan.':
       'Très peu de ſ longs par rapport aux s ronds. Vérifiez le fac-similé.',
   'Possible merged print lines. Compare the scan.':
@@ -17,6 +34,22 @@ const frenchMessages = {
       'Une page OCR historique au format de schéma version 1 est attendue.',
   'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
   'Expected an object in {0}': 'Un objet est attendu dans {0}.',
+  'Crisp Arud could not scan these verses.': 'Crisp Arud ne peut pas analyser ces vers.',
+  'Crisp Arud returned an invalid verse report.':
+      'Crisp Arud a renvoyé une analyse de vers invalide.',
+  'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.':
+      'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
+  'CrispNLP v3 (Arabic)': 'CrispNLP v3 (arabe)',
+  'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
+  'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
+  'CrispNLP v3 (Persian)': 'CrispNLP v3 (persan)',
+  'CrispNLP v3 (Latin)': 'CrispNLP v3 (latin)',
+  'CrispNLP returned a different passage.': 'CrispNLP a renvoyé un autre passage.',
+  'Invalid token in the CrispNLP analysis.': 'Mot non valide dans l’analyse de CrispNLP.',
+  'Choose a non-empty passage of at most 64 KiB.':
+      'Choisissez un passage non vide de 64 Kio au maximum.',
+  'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
+  'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -34,8 +67,8 @@ const frenchMessages = {
   'OCR of early editions, sermons and Sentences commentaries':
       'OCR d’éditions anciennes, de sermons et de commentaires des Sentences',
   'Medieval editions and manuscript excerpts': 'Éditions médiévales et extraits de manuscrits',
-  'Proice omnia ista and partial transcriptions of Leipzig manuscripts':
-      'Proice omnia ista et transcriptions partielles de manuscrits de Leipzig',
+  'Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts':
+      'Proice omnia ista et transcriptions partielles de manuscrits de Berlin et de Leipzig',
   'Medieval Latin editions and manuscript transcriptions':
       'Éditions latines médiévales et transcriptions de manuscrits',
   'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
@@ -46,6 +79,7 @@ const frenchMessages = {
   'Aramaic': 'Araméen',
   'Classical Syriac': 'Syriaque classique',
   'Syriac': 'Syriaque',
+  'Several languages': 'Plusieurs langues',
   'Coptic': 'Copte',
   'Ottoman Turkish': 'Turc ottoman',
   'Urdu': 'Ourdou',
@@ -76,6 +110,9 @@ const frenchMessages = {
   'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
+  'BIOSE has extra sentences in {0}': 'BIOSE contient des phrases supplémentaires dans {0}',
+  'BIOSE words do not match CoNLL-U in {0}':
+      'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
 
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',

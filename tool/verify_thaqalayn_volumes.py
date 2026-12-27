@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 from licence_tiers import tier_index
 from mirror_arabic_vocalized import TARGET, load_jsonl, sha, stats
-from thaqalayn_volumes import BASE, EARLY, INVENTORY, build, dump
+from thaqalayn_volumes import BASE, DEVOTIONAL, EARLY, INVENTORY, build, dump
 
 
 def require(condition, label):
@@ -19,11 +19,13 @@ def verify(read, audit_path):
     raw = read(audit_path)
     require(audit_path == f'audit/arabic-vocalized-{sha(raw)[:16]}.json', 'audit digest')
     audit = json.loads(raw)
-    if set(audit['inventory']) == set(EARLY):
-        registry = json.loads(Path(__file__).with_name('thaqalayn_early.json').read_text())
+    keys = set(audit['inventory'])
+    if keys in (set(EARLY), set(DEVOTIONAL)):
+        batch = 'early' if keys == set(EARLY) else 'devotional'
+        registry = json.loads(Path(__file__).with_name(f'thaqalayn_{batch}.json').read_text())
         pins = registry['sha256']
         inventory = registry['inventory']
-        require(set(pins) == set(EARLY), 'early books')
+        require(set(pins) == keys, batch)
     else:
         pins = json.loads(Path(__file__).with_name('thaqalayn_volume_hashes.json').read_text())
         inventory = INVENTORY
@@ -38,8 +40,11 @@ def verify(read, audit_path):
     chapters = {}
     records = []
     for book, digest in pins.items():
-        if book.startswith('1.'):
-            work = 'al-kulayni/works/al-kafi-vol-1-book-' + book.split('.')[1]
+        if book == '24':
+            work = 'ibn-qulawayh/works/kamil-al-ziyarat'
+        elif '.' in book:
+            volume, part = book.split('.')
+            work = f'al-kulayni/works/al-kafi-vol-{volume}-book-{part}'
         elif book in ('11', '12'):
             work = f'al-saduq/works/uyun-akhbar-al-rida-vol-{int(book)-10}'
         else:

@@ -169,7 +169,11 @@ class _ViewBar extends StatelessWidget {
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
     final isBible = pack.info.references == 'bible';
-    final activeCompared = view == ReadingView.text ? const <Pack>[] : compared;
+    final activeCompared = view == ReadingView.text
+        ? const <Pack>[]
+        : view == ReadingView.words
+        ? compared.take(1).toList()
+        : compared;
     final primary = activeCompared.firstOrNull;
     final activeIds = {for (final p in activeCompared) p.info.id};
 
@@ -225,7 +229,7 @@ class _ViewBar extends StatelessWidget {
         needsLink ||
         canLinkBetter;
     final compareLabel = activeCompared.isEmpty
-        ? (isBible ? tr('Compare') : tr('Translation'))
+        ? (isBible && !byWord ? tr('Compare') : tr('Translation'))
         : activeCompared.length == 1
         ? nameOf(activeCompared.single.info, pack.info)
         : '${nameOf(activeCompared.first.info, pack.info)} +${activeCompared.length - 1}';
@@ -288,6 +292,8 @@ class _ViewBar extends StatelessWidget {
                       onDownload(id.substring(_downloadPrefix.length));
                     } else if (id.isEmpty) {
                       onBeside(null);
+                    } else if (byWord) {
+                      onBeside(id);
                     } else {
                       onToggleBible(id);
                     }
@@ -346,7 +352,7 @@ class _ViewBar extends StatelessWidget {
                   ],
                   child: _dropdownChip(
                     context,
-                    icon: isBible ? Icons.compare_arrows : Icons.translate,
+                    icon: isBible && !byWord ? Icons.compare_arrows : Icons.translate,
                     label: compareLabel,
                     active: activeCompared.isNotEmpty,
                     maxWidth: 230,
@@ -354,6 +360,13 @@ class _ViewBar extends StatelessWidget {
                 ),
               ),
 
+              if (byWord && primary != null && progress == null)
+                IconButton(
+                  tooltip: tr('Choose word aligner'),
+                  icon: const Icon(Icons.link, size: 18),
+                  onPressed: onChooseAligner,
+                  visualDensity: VisualDensity.compact,
+                ),
               // 3. Display options dropdown (consolidates all former option chips)
               if (hasOptions) ...[
                 const SizedBox(width: 8),
@@ -365,7 +378,9 @@ class _ViewBar extends StatelessWidget {
                         shelf.showTransliteration = !shelf.showTransliteration;
                         unawaited(shelf.saveSettings());
                       case 'glosses':
-                        shelf.showGlosses = !shelf.showGlosses;
+                        if (!shelf.glossEditions.remove(pack.info.id)) {
+                          shelf.glossEditions.add(pack.info.id);
+                        }
                         unawaited(shelf.saveSettings());
                       case 'points':
                         shelf.showPoints = !shelf.showPoints;
@@ -449,7 +464,12 @@ class _ViewBar extends StatelessWidget {
                   itemBuilder: (_) => [
                     if (latin)
                       _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
-                    if (glosses) _checkItem('glosses', tr('Glosses'), shelf.showGlosses),
+                    if (glosses)
+                      _checkItem(
+                        'glosses',
+                        "${tr('Glosses')} · ${pack.info.shownTitle}",
+                        shelf.glossEditions.contains(pack.info.id),
+                      ),
                     if (points)
                       _checkItem('points', tr('Added points and accents'), shelf.showPoints),
                     if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),

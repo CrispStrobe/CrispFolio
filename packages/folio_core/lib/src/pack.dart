@@ -694,7 +694,8 @@ class Pack {
   /// Every layer value of [token], for word analysis.
   Map<String, String> token(int token) => {
     for (final name in searchLayers)
-      if (layer(name)!.value(token) case final v when v.isNotEmpty) name: v,
+      // Elided segments can have a grammatical role with no printed letters.
+      if (layer(name)!.value(token) case final v when name == 'text' || v.isNotEmpty) name: v,
     if (layer('camelCandidates')?.value(token) case final String raw when raw.isNotEmpty)
       'camelCandidates': raw,
   };

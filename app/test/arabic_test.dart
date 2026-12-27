@@ -42,6 +42,53 @@ void main() {
   String written(WidgetTester tester) =>
       tester.widget<TextField>(find.byType(TextField)).controller!.text;
 
+  testWidgets('Lane refreshes while the selected word stays open', (tester) async {
+    final s = await shelf([importPlain('الرحمن', info('mercy', 'ar', 'plain'))]);
+    final pack = await s.open('mercy');
+    await show(tester, s, desktop);
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              body: DetailView(detail: Detail.word(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        );
+    await tester.pumpAndSettle();
+    for (final version in ['first', 'revised']) {
+      final lane = await importLane(
+        Stream.value(
+          '<div2 type="root"><head><foreign>رحم</foreign></head>'
+          '<entryFree><form><orth>الرَّحْمٰنُ</orth></form>[thus generally written] $version</entryFree></div2>',
+        ),
+        info('lane-ar', 'ar', 'lexicon'),
+      );
+      await s.add(lane.pack.build());
+      await tester.pumpAndSettle();
+      final article = find.textContaining('[thus generally written] $version', findRichText: true);
+      expect(article, findsOneWidget);
+      expect(
+        find.textContaining('\u2069 [thus generally written] $version', findRichText: true),
+        findsOneWidget,
+      );
+    }
+    expect(find.textContaining('[thus generally written] first', findRichText: true), findsNothing);
+    expect(find.text('Possible root'), findsNothing);
+    expect(find.text('Translate'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Customize study pane'));
+    await tapVisible(tester, find.byTooltip('Move down').first);
+    await tapVisible(tester, find.byType(DropdownButton<String>).at(1));
+    await tapVisible(tester, find.text('Hidden').last);
+    await tapVisible(tester, find.text('Save'));
+    expect(s.studyLayouts['word']!.keys.first, 'word');
+    expect(s.studyLayouts['word']!['articles'], 'hidden');
+    expect(find.textContaining('[thus generally written]', findRichText: true), findsNothing);
+    await tapVisible(tester, find.byTooltip('Customize study pane'));
+    await tapVisible(tester, find.text('Reset'));
+    expect(find.textContaining('[thus generally written]', findRichText: true), findsOneWidget);
+  });
+
   testWidgets('Arabic Word Study shows dictionary relations and parallel concordance', (
     tester,
   ) async {

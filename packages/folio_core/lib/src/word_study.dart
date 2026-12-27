@@ -1,4 +1,4 @@
-/// Perseus / BibleWorks / Logos style Word-Study & Concordance breakdown for a
+/// Word study and concordance for a
 /// lemma or Strong's number across an analysed [Pack].
 ///
 /// Aggregates surface forms, parts of speech, grammatical feature distributions
@@ -203,7 +203,16 @@ Map<String, Object?> studyContext(Pack pack, StudySample hit) {
     'right': pack.text(t + 1, (t + 6).clamp(t + 1, end)),
     'pos': hit.pos,
     'morph': hit.morph,
-    for (final key in ['lemma', 'strong', 'gloss'])
+    for (final key in [
+      'lemma',
+      'root',
+      'strong',
+      'gloss',
+      'location',
+      'segment',
+      'tag',
+      'analysis',
+    ])
       if (pack.layer(key)?.value(t) case final value? when value.isNotEmpty) key: value,
   };
 }

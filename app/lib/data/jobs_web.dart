@@ -68,7 +68,7 @@ class Jobs {
         final pieces = piecesNow(_linkJob(given));
         return pieces == null ? null : jsonEncode([pieces.source, pieces.translation]).toJS;
       case 'learn':
-        final links = _links = startLinking(_linkJob(given));
+        final links = _links = startLinking(_linkJob(given))..useNumbers = false;
         await _paced(links.learn(), _seldom(tell), cancel: cancel);
         cancel?.throwIfCancelled();
         return [
@@ -78,12 +78,17 @@ class Jobs {
       case 'judge':
         final matcher = WordMatcher.ofFile(await _read(text(0)));
         final clock = Stopwatch()..start();
-        for (final pair in texts(1)) {
+        final method = WordMatching.values.byName(text(1));
+        for (final pair in texts(2)) {
           cancel?.throwIfCancelled();
           final [a, b, c, d] = [
             for (final l in jsonDecode(pair) as List) (l as List).cast<String>(),
           ];
-          for (final step in matcher.judge((words: a, gaps: b), (words: c, gaps: d))) {
+          for (final step in matcher.judge(
+            (words: a, gaps: b),
+            (words: c, gaps: d),
+            matching: method,
+          )) {
             cancel?.throwIfCancelled();
             if (step != null) tell(step.toJS);
             if (clock.elapsedMilliseconds < 40) continue;
@@ -95,9 +100,12 @@ class Jobs {
       case 'finish':
         final links = _links!;
         _links = null;
-        links.finish(linkModels.firstWhere((m) => m.id == text(0)), [
-          for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
-        ]);
+        links.finish(
+          linkModels
+              .firstWhere((m) => m.id == text(0))
+              .withMatching(WordMatching.values.byName(text(1))),
+          [for (final j in given.skip(2)) (j as JSFloat32Array).toDart],
+        );
         return exactly(links.pack);
       case 'add':
         return exactly(

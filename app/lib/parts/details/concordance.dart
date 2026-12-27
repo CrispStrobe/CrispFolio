@@ -3,7 +3,8 @@ part of '../details.dart';
 /// The summary needs only a handful of examples. Materialise all hits only
 /// when this route opens, then filter without scanning the edition again.
 class _Concordance extends StatefulWidget {
-  const _Concordance(this.pack, this.target, this.byForm, this.token, this.parallel);
+  const _Concordance(this.pack, this.target, this.byForm, this.token, this.parallel, {this.arabic});
+  final ({ArabicKey key, String label, bool estimated, List<StudySample> hits})? arabic;
   final Pack pack;
   final String target;
   final bool byForm;
@@ -21,13 +22,33 @@ class _ConcordanceState extends State<_Concordance> {
     byForm: widget.byForm,
     maxSamples: pack.tokenCount,
   );
-  late final anchor = study.samples.where((h) => h.token == widget.token).firstOrNull;
-  bool ranked = true, section = false, form = false, morph = false;
+  late final samples = widget.arabic?.hits ?? study.samples;
+  late final anchor = samples.where((h) => h.token == widget.token).firstOrNull;
+  bool ranked = true, form = false, morph = false;
+  String? section;
+  late final sections = _counts();
+
+  Map<String, int> _counts() {
+    final counts = <String, int>{};
+    for (final hit in samples) {
+      counts.update(studySection(hit.ref), (n) => n + 1, ifAbsent: () => 1);
+    }
+    return counts;
+  }
+
+  String _sectionTitle(String code) {
+    final s = int.tryParse(code);
+    if (isQuran(pack) && s != null && s > 0 && s <= suras.length) {
+      return '$s ${suras[s - 1].name}';
+    }
+    return shownRef(code, pack.info.references);
+  }
+
   late List<StudySample> hits = _filtered();
   List<StudySample> _filtered() => concordance(
-    study.samples,
+    samples,
     anchor: ranked ? anchor : null,
-    section: section ? studySection(anchor!.ref) : null,
+    section: section,
     form: form ? anchor!.form : null,
     morph: morph ? anchor!.morph : null,
   );
@@ -51,16 +72,21 @@ class _ConcordanceState extends State<_Concordance> {
           jsonEncode({
             'edition': pack.info.toJson(),
             'query': widget.target,
-            'layer': widget.byForm
-                ? 'text'
-                : study.byStrong
-                ? 'strong'
-                : 'lemma',
+            if (widget.arabic case final match?) ...{
+              'layer': match.key.layer,
+              'method': match.key.name,
+              'estimated': match.estimated,
+            } else
+              'layer': widget.byForm
+                  ? 'text'
+                  : study.byStrong
+                  ? 'strong'
+                  : 'lemma',
             'anchor': widget.token,
             'ranked': ranked,
-            'total': study.total,
+            'total': samples.length,
             'filters': {
-              if (section) 'section': studySection(anchor!.ref),
+              if (section != null) 'section': section,
               if (form) 'form': anchor!.form,
               if (morph) 'morph': anchor!.morph,
             },
@@ -77,7 +103,7 @@ class _ConcordanceState extends State<_Concordance> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(study.target),
+      title: Text(widget.arabic?.label ?? study.target),
       actions: [
         IconButton(
           tooltip: tr('Export concordance (JSON)'),
@@ -97,16 +123,43 @@ class _ConcordanceState extends State<_Concordance> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(pack.info.shownTitle, style: Theme.of(context).textTheme.titleMedium),
-                Text(tr('{0} of {1} occurrences', [grouped(hits.length), grouped(study.total)])),
+                if (widget.arabic?.estimated ?? false) Text(tr('Found by a program, not checked')),
+                if (widget.arabic?.key == ArabicKey.possibleRoot)
+                  Message(
+                    tr(
+                      'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',
+                    ),
+                  ),
+                Text(tr('{0} of {1} occurrences', [grouped(hits.length), grouped(samples.length)])),
                 if (anchor case final a?)
                   Wrap(
                     spacing: 8,
                     children: [
                       _filter(tr('Rank by parsing and form'), ranked, (v) => ranked = v),
-                      _filter(studySection(a.ref), section, (v) => section = v),
+                      _filter(
+                        isQuran(pack)
+                            ? suraOf(pack, pack.passageOf(a.token)).name
+                            : studySection(a.ref),
+                        section == studySection(a.ref),
+                        (v) => section = v ? studySection(a.ref) : null,
+                      ),
                       _filter(a.form, form, (v) => form = v),
                       if (a.morph.isNotEmpty) _filter(a.morph, morph, (v) => morph = v),
                     ],
+                  ),
+                if (sections.length > 1 && (isQuran(pack) || pack.info.references == 'bible'))
+                  ChoiceMenu<String>(
+                    label: tr('Occurrences by section'),
+                    value: section ?? '',
+                    options: [
+                      ('', isQuran(pack) ? tr('All suras') : tr('All books')),
+                      for (final e in sections.entries)
+                        (e.key, '${_sectionTitle(e.key)} · ${grouped(e.value)}'),
+                    ],
+                    onChanged: (v) => setState(() {
+                      section = v.isEmpty ? null : v;
+                      hits = _filtered();
+                    }),
                   ),
                 const Divider(),
               ],
@@ -115,13 +168,16 @@ class _ConcordanceState extends State<_Concordance> {
           final hit = hits[i - 1], t = hit.token, p = pack.passageOf(t);
           final start = math.max(pack.start(p), t - 5), end = math.min(pack.end(p), t + 6);
           final analysis = explainMorphology(hit.morph, pack.info.language);
+          final address = pack.layer('location')?.value(t);
+          final gaps = pack.layer('after')!;
+          String space(int at) => gaps.value(at).isEmpty ? '' : ' ';
           return ListTile(
             contentPadding: EdgeInsets.zero,
             onTap: () => Navigator.pop(context, t),
             title: Text(
               [
                 shownRef(hit.ref, pack.info.references),
-                '#${t - pack.start(p) + 1}',
+                address ?? '#${t - pack.start(p) + 1}',
                 if (hit.morph.isNotEmpty) analysis == null ? hit.morph : trGrammar(analysis),
               ].join(' · '),
             ),
@@ -131,7 +187,7 @@ class _ConcordanceState extends State<_Concordance> {
                 Text.rich(
                   TextSpan(
                     children: [
-                      if (start < t) TextSpan(text: '${pack.text(start, t)} '),
+                      if (start < t) TextSpan(text: '${pack.text(start, t)}${space(t - 1)}'),
                       TextSpan(
                         text: hit.form,
                         style: TextStyle(
@@ -139,7 +195,7 @@ class _ConcordanceState extends State<_Concordance> {
                           color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
-                      if (t + 1 < end) TextSpan(text: ' ${pack.text(t + 1, end)}'),
+                      if (t + 1 < end) TextSpan(text: '${space(t)}${pack.text(t + 1, end)}'),
                     ],
                   ),
                   textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,

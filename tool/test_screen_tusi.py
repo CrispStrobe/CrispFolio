@@ -1,7 +1,10 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from screen_tusi import COUNTS, Page, screen
+from screen_tusi import COUNTS, Page, run, screen
 
 
 class TusiScreenTests(unittest.TestCase):
@@ -37,6 +40,24 @@ class TusiScreenTests(unittest.TestCase):
             screen(page, 2)
         with self.assertRaises(ValueError):
             page.feed(link)
+
+    @patch('screen_tusi.time.sleep')
+    @patch('screen_tusi.COUNTS', [(0, 1), (0, 1)])
+    def test_partial_review_retains_later_chapters_and_fails(self, _sleep):
+        index, missing, complete = Page(), Page(), Page()
+        index.hrefs = ['/chapter/41/1/0', '/chapter/41/1/1']
+        complete.feed('<a href="/commentary/41/1/1/1">Commentary #1</a><p>كتاب</p>')
+        pages = [(index, 'index'), (missing, 'first'), (complete, 'second')]
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            with patch('screen_tusi.fetch', side_effect=pages), patch('screen_tusi.Path', return_value=out):
+                with self.assertRaisesRegex(ValueError, 'incomplete chapter inventory'):
+                    run()
+            result = json.loads((out / 'coverage.json').read_text(encoding='utf-8'))
+            first, second = result['chapters']
+            self.assertIn('error', first)
+            self.assertEqual(second['sample']['commentary']['blocks'], 1)
+            self.assertNotIn('كتاب', json.dumps(result, ensure_ascii=False))
 
     @patch('screen_tusi.COUNTS', [(1, 1)])
     def test_translation_only_commentary_and_inline_arabic(self):

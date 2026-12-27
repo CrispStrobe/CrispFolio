@@ -402,14 +402,23 @@ class IsolateEncoder implements Encoder {
 /// Tells how surely the words of each of the [pairs] belong together, with
 /// several isolates that each read the model from [path].
 /// See [WordMatcher.judge], and [NativeMatcher] for a faster way.
-Stream<Float32List> matchWords(String path, List<SentencePair> pairs, {int workers = 2}) =>
-    _share(pairs, min(workers, (pairs.length / 16).ceil()), path, _match);
+Stream<Float32List> matchWords(
+  String path,
+  List<SentencePair> pairs, {
+  int workers = 2,
+  WordMatching matching = WordMatching.softmax,
+}) => _share(
+  [for (final p in pairs) (p, matching)],
+  min(workers, (pairs.length / 16).ceil()),
+  path,
+  _match,
+);
 
-void _match((SendPort, String, List<SentencePair>) job) {
+void _match((SendPort, String, List<(SentencePair, WordMatching)>) job) {
   final (answers, path, pairs) = job;
   final matcher = WordMatcher.ofFile(File(path).readAsBytesSync());
-  for (final (:source, :target) in pairs) {
-    answers.send(matcher.judge(source, target).last);
+  for (final ((:source, :target), method) in pairs) {
+    answers.send(matcher.judge(source, target, matching: method).last);
   }
 }
 
@@ -427,7 +436,14 @@ final String? matchingLibrary = () {
 
 /// Does the work of [matchWords] with `libcrispembed`, several times faster.
 class NativeMatcher implements Closeable {
-  NativeMatcher(this.library, this.model, {this.threads = 4, this.idle = _idle});
+  NativeMatcher(
+    this.library,
+    this.model, {
+    this.threads = 4,
+    this.idle = _idle,
+    this.matching = WordMatching.softmax,
+  });
+  final WordMatching matching;
 
   /// Path of the library and of the model file.
   final String library, model;
@@ -436,7 +452,7 @@ class NativeMatcher implements Closeable {
   /// After how long without work the model leaves the memory.
   final Duration idle;
 
-  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle, matching));
 
   /// Frees the native session and shuts down the worker isolate.
   @override
@@ -453,7 +469,8 @@ class NativeMatcher implements Closeable {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, threads, idle) = config as (String, String, int, Duration);
+    final (library, model, threads, idle, matching) =
+        config as (String, String, int, Duration, WordMatching);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -537,8 +554,11 @@ class NativeMatcher implements Closeable {
       model: model,
       open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
       close: closeSession,
-      answer: (session, pair) =>
-          WordMatcher.compareWords(read(session, pair.source), read(session, pair.target)),
+      answer: (session, pair) => WordMatcher.compareWords(
+        read(session, pair.source),
+        read(session, pair.target),
+        matching: matching,
+      ),
     );
   }
 }

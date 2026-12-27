@@ -27,6 +27,8 @@ class _QuickTranslationState extends State<QuickTranslation> {
 
   /// Which language is shown, if the user reads several.
   String? _chosen;
+  String? _article, _credit;
+  bool _busy = false;
 
   @override
   void didChangeDependencies() {
@@ -40,10 +42,23 @@ class _QuickTranslationState extends State<QuickTranslation> {
   Future<void> _translate(Shelf shelf, Machine machine, String target) async {
     setState(() => _error = null);
     try {
+      if (widget.pack.info.references == 'lexicon') {
+        setState(() => _busy = true);
+        final translated = await machine.translate(widget.pack, [widget.passage], target).first;
+        if (mounted) {
+          setState(() {
+            _article = translated.text;
+            _credit = machine.credit;
+          });
+        }
+        return;
+      }
       await shelf.translateInto(widget.pack.info.id, machine, target, [widget.passage]);
       if (mounted) setState(() => _shown = true);
     } catch (e) {
       if (mounted) setState(() => _error = e);
+    } finally {
+      if (mounted && _busy) setState(() => _busy = false);
     }
   }
 
@@ -60,7 +75,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
     final target = targets.contains(_chosen) ? _chosen! : targets.first;
     final machines = shelf.machinesFor(info, target);
     final id = machineId(info.id, target);
-    final running = shelf.translating.containsKey(info.id);
+    final running = _busy || shelf.translating.containsKey(info.id);
 
     Widget buttons({bool again = false}) => Wrap(
       spacing: 8,
@@ -99,10 +114,13 @@ class _QuickTranslationState extends State<QuickTranslation> {
                           : tr('With another model: {0}', [trMessage(m.title)]),
                     ),
                   ),
-        if (targets.length > 1)
+        if (targets.length > 1 && !_busy)
           PopupMenuButton<String>(
             tooltip: tr('Language of the translation'),
-            onSelected: (t) => setState(() => _chosen = t),
+            onSelected: (t) => setState(() {
+              _chosen = t;
+              _article = null;
+            }),
             itemBuilder: (_) => [
               for (final t in targets)
                 PopupMenuItem(value: t, child: Text(tr('Into {0}', [readerLanguages[t] ?? t]))),
@@ -126,7 +144,13 @@ class _QuickTranslationState extends State<QuickTranslation> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (shelf.has(id))
+          if (info.references == 'lexicon') ...[
+            if (_article case final text?) ...[
+              SelectableText(text, style: readingStyle(context, target, shelf.textSize * 0.95)),
+              Credit(tr('Machine translation, not checked. {0}', [_credit!])),
+            ],
+            buttons(again: _article != null),
+          ] else if (shelf.has(id))
             FutureBuilder(
               future: shelf.open(id),
               builder: (context, state) {

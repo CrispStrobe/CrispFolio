@@ -15,6 +15,7 @@ import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
+import 'nlp_preference.dart' if (dart.library.io) 'nlp_preference_io.dart';
 import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
@@ -203,8 +204,26 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    this.matching = WordMatching.softmax,
     super.sha256,
   });
+
+  final WordMatching matching;
+
+  WordLinkModel withMatching(WordMatching method) => WordLinkModel(
+    id: id,
+    title: title,
+    megabytes: megabytes,
+    from: from,
+    to: to,
+    licence: licence,
+    credit: credit,
+    address: address,
+    sha256: this.sha256,
+    matching: method,
+  );
+
+  bool supportsPair(PackInfo a, PackInfo b) => fits(a, b) || fits(b, a);
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;
@@ -319,14 +338,172 @@ const meaningModels = [
   ),
 ];
 
-const List<LocalModel> allModels = [
+const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
+const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
+const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
+
+/// Compact passage taggers. Their token boundaries belong to the result only.
+class CrispNlpModel extends LocalModel {
+  const CrispNlpModel(this.language, String label, int size, String hash, {this.variant})
+    : super(
+        id: variant == null ? 'nlp-$language-v3' : 'nlp-$language-v3-$variant',
+        title: label,
+        licence: 'MIT',
+        credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
+        address: variant == null
+            ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+                  '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
+            : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+                  '${variant == "continued"
+                      ? _continuedPath
+                      : variant == "distilled"
+                      ? _distilledPath
+                      : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
+        megabytes: size,
+        sha256: hash,
+      );
+  final String language;
+  final String? variant;
+}
+
+const _originalNlpModels = [
+  CrispNlpModel(
+    'ar',
+    'CrispNLP v3 (Arabic)',
+    10,
+    '6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737',
+  ),
+  CrispNlpModel(
+    'grc',
+    'CrispNLP v3 (Ancient Greek)',
+    6,
+    'db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f',
+  ),
+  CrispNlpModel(
+    'he',
+    'CrispNLP v3 (Hebrew)',
+    9,
+    '2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d',
+  ),
+  CrispNlpModel(
+    'fa',
+    'CrispNLP v3 (Persian)',
+    9,
+    'a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d',
+  ),
+  CrispNlpModel(
+    'la',
+    'CrispNLP v3 (Latin)',
+    6,
+    '11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85',
+  ),
+];
+
+const _alternatives = {
+  'grc': CrispNlpModel(
+    'grc',
+    'CrispNLP v3 (Ancient Greek)',
+    7,
+    'fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1',
+    variant: 'expanded',
+  ),
+  'he': CrispNlpModel(
+    'he',
+    'CrispNLP v3 (Hebrew)',
+    9,
+    'cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac',
+    variant: 'components',
+  ),
+};
+
+const _continued = {
+  'ar': CrispNlpModel(
+    'ar',
+    'CrispNLP v3 continued training (Arabic)',
+    13,
+    '3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd',
+    variant: 'continued',
+  ),
+};
+
+const _distilled = {
+  'he': CrispNlpModel(
+    'he',
+    'CrispNLP v3 distilled (Hebrew)',
+    9,
+    '9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a',
+    variant: 'distilled',
+  ),
+  'fa': CrispNlpModel(
+    'fa',
+    'CrispNLP v3 distilled (Persian)',
+    9,
+    'b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4',
+    variant: 'distilled',
+  ),
+  'la': CrispNlpModel(
+    'la',
+    'CrispNLP v3 distilled (Latin)',
+    6,
+    '6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de',
+    variant: 'distilled',
+  ),
+  'ar': CrispNlpModel(
+    'ar',
+    'CrispNLP v3 distilled (Arabic)',
+    13,
+    'a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe',
+    variant: 'distilled',
+  ),
+};
+
+final crispNlpModels = List<CrispNlpModel>.unmodifiable([
+  for (final m in _originalNlpModels)
+    (useContinuedNlp ? _continued[m.language] : null) ??
+        (useDistilledNlp ? _distilled[m.language] : null) ??
+        (useRefinedNlp ? _alternatives[m.language] : null) ??
+        m,
+]);
+
+CrispNlpModel? crispNlpFor(String language) {
+  final base = language.toLowerCase().split('-').first;
+  final code =
+      const {
+        'hbo': 'he',
+        'heb': 'he',
+        'ara': 'ar',
+        'arb': 'ar',
+        'lat': 'la',
+        'fas': 'fa',
+        'pes': 'fa',
+      }[base] ??
+      base;
+  return crispNlpModels.where((m) => m.language == code).firstOrNull;
+}
+
+/// Only usable taggers for this language, in stable order regardless of
+/// the environment default. Never substitute a different language.
+List<CrispNlpModel> crispNlpOptions(String language) {
+  final primary = crispNlpFor(language);
+  if (primary == null) return const [];
+  return [
+    for (final m in allModels.whereType<CrispNlpModel>())
+      if (m.language == primary.language) m,
+  ];
+}
+
+final allModels = List<LocalModel>.unmodifiable([
+  ..._originalNlpModels,
+  ..._alternatives.values,
+  ..._distilled.values,
+  ..._continued.values,
   ...models,
   ...meaningModels,
   ...analysisModels,
   ...nameModels,
   ...linkModels,
   ...markModels,
-];
+]);
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [

@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/library_page.dart';
+import 'package:crispfolio/pages/lookup_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/entries.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/words/words.dart';
@@ -35,6 +38,26 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  testWidgets('a restricted Quran offer opens a local file prompt without a corpus download', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], forStore: false);
+    final entry = catalogue.singleWhere((e) => e.info().id == 'quran');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: Scaffold(body: OfferTile(entry))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download ${entry.info().shownTitle}'), findsNothing);
+    await tester.tap(find.byTooltip('Open local file'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose file'), findsOneWidget);
+    expect(find.text(localQuranSource('quran').toString()), findsOneWidget);
+    expect(shelf.downloads, isEmpty);
+  });
+
   test('the catalogue is loaded once for each distribution', () async {
     final full = await shelfWith([], forStore: false);
     final store = await shelfWith([], forStore: true);
@@ -330,6 +353,171 @@ void main() {
     });
   }
 
+  testWidgets('library opens a downloaded Bible dictionary with a scoped lookup', (tester) async {
+    ImportResult dictionary(String id, String label) => importBibleDictionary(
+      info(id, 'en', 'lexicon'),
+      ['{"AARON":{"name":"Aaron","definitions":[{"source":"SMI","text":"$label"}]}}'],
+      'SMI',
+      1,
+    );
+    final shelf = await shelfWith([
+      dictionary('bible-smith', 'Selected definition'),
+      dictionary('other', 'Another definition'),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.enterText(find.byType(TextField).first, 'bible-smith');
+    await tester.pumpAndSettle();
+    expect(find.text('Bible dictionaries · English'), findsOneWidget);
+    await tester.tap(find.text('Title of bible-smith'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<LookupPage>(find.byType(LookupPage)).dictionary, 'bible-smith');
+    await tester.enterText(find.byType(TextField).last, 'Aaron');
+    await tester.tap(find.byTooltip('Look up'));
+    await tester.pumpAndSettle();
+    final entries = tester.widget<Entries>(find.byType(Entries));
+    expect(entries.entries.single['text'], 'Selected definition');
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All dictionaries').last);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Entries>(find.byType(Entries)).entries, hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Apocrypha browse filters to the requested edition', (tester) async {
+    final shelf = await shelfWith([], forStore: false);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'ocp')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Adam Tischendorf');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id,
+      'ocp.adam-eve-tischendorf',
+    );
+  });
+
+  testWidgets('Hadith variants respect the distribution and are separately searchable', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], forStore: false);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'hadith')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'uyun-akhbar');
+    await tester.pumpAndSettle();
+    expect(find.text('Arabic · Partly vocalized'), findsOneWidget);
+    expect(find.byType(OfferTile), findsNWidgets(2));
+    await tester.enterText(find.byType(TextField), 'Bukhari');
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNWidgets(storeBuild ? 1 : 2));
+    expect(find.text('Arabic · Vocalized'), findsOneWidget);
+    expect(find.text('Arabic · Unvocalized'), storeBuild ? findsNothing : findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'vocalized Bukhari');
+    await tester.pumpAndSettle();
+    expect(
+      isVocalizedHadith(tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id),
+      isTrue,
+    );
+  });
+
+  testWidgets('Hadith search filters vocalized offers and keeps installed reports once', (
+    tester,
+  ) async {
+    final report = hadithEditions.singleWhere(
+      (e) => e.info().id.contains('tahdhib-al-ahkam-vol-5.'),
+    );
+    final other = hadithEditions.first;
+    final shelf = await shelfWith([importPlain('حَدِيث', other.info())], forStore: true);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(home: ScriptureSources(type: 'hadith')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'tusi vol 5');
+    await tester.pumpAndSettle();
+    expect(tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id, report.info().id);
+    await tester.enterText(find.byType(TextField), 'hadith');
+    await tester.pumpAndSettle();
+    for (final tile in tester.widgetList<OfferTile>(find.byType(OfferTile))) {
+      expect(tile.entry.info().licence.storeSafe, isTrue);
+      expect(tile.entry.info().id, isNot(other.info().id));
+    }
+    await tester.tap(find.text('Downloaded only'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNothing);
+    expect(find.text(other.info().shownTitle), findsOneWidget);
+  });
+
+  testWidgets('library groups scriptures before downloaded texts', (tester) async {
+    await show(
+      tester,
+      await shelfWith([
+        greek(),
+        importPlain('מדרש', info('midrash.bereshit-rabbah', 'he', 'plain')),
+      ]),
+      desktop,
+    );
+    final browse = find.text('Religious scriptures and sources');
+    expect(
+      tester.getTopLeft(browse).dy,
+      lessThan(tester.getTopLeft(find.text('Downloaded and recent')).dy),
+    );
+    await tester.tap(browse);
+    await tester.pumpAndSettle();
+    for (final label in ['Bible', "Qur'an", 'Hadith', 'Midrash']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    await tester.tap(find.text('Bible'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsWidgets);
+    await tester.tap(find.text('Downloaded only'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNothing);
+    expect(find.text('Title of gnt'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Bible Greek');
+    await tester.pumpAndSettle();
+    expect(find.text('Title of gnt'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Midrash');
+    await tester.pumpAndSettle();
+    expect(find.text('Title of midrash.bereshit-rabbah'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'No such source');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching sources.'), findsOneWidget);
+  });
+
+  testWidgets('chapter notes are available before selecting a verse', (tester) async {
+    final builder = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('principio')
+      ..passage('GEN.1.2')
+      ..token('terra');
+    builder.annotations.add(Annotation('note', 1, 2, {'text': 'Glossa on the second verse'}));
+    await show(tester, await shelfWith([ImportResult(builder)]), desktop);
+    await tester.tap(find.text('Title of vulgata'));
+    await tester.pumpAndSettle();
+    final chapter = find.textContaining('Chapter notes ·');
+    await tester.ensureVisible(chapter);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Commentaries and apparatus')).dy,
+      lessThan(tester.getTopLeft(chapter).dy),
+    );
+    await tester.tap(chapter);
+    await tester.pumpAndSettle();
+    expect(find.text('Glossa on the second verse'), findsOneWidget);
+  });
+
   testWidgets('the notes of the Vulgate say whose they are', (tester) async {
     final text = importPlain(
       'In principio creavit',
@@ -350,6 +538,9 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('^Details of 1')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Glossa ordinaria, ed. J.-P. Migne (1880)'), findsOneWidget);
+    expect(find.text('Show the whole note'), findsNothing);
+    await tester.tap(find.text('Included with this edition'));
+    await tester.pumpAndSettle();
     expect(find.text('Show the whole note'), findsOneWidget);
     final credit = find.byTooltip('Credit and licence').first;
     await tester.ensureVisible(credit);

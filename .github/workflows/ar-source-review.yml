@@ -1,0 +1,64 @@
+name: Check Arabic source revisions and chapter inventories
+on:
+  workflow_dispatch:
+    inputs:
+      extract_reports:
+        description: Extract Arabic reports and audit the chapter counts
+        required: false
+        default: false
+        type: boolean
+      include_grammar:
+        description: Also review the pinned grammar pages
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: tool
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_screen_tusi test_wikisource_ajurrumiyya test_arabic_vocalized
+      - name: Acquire pinned Wikisource pages
+        if: inputs.include_grammar
+        run: python3 tool/mirror_wikisource_ajurrumiyya.py --output review
+      - name: Check page markup and source hashes
+        if: always() && inputs.include_grammar && hashFiles('review/api-snapshot.json') != ''
+        run: |
+          python3 - <<'PY'
+          import json, re, hashlib, pathlib
+          from mirror_wikisource_ajurrumiyya import NOINCLUDE, extract
+          for p in json.loads(pathlib.Path("review/api-snapshot.json").read_text()):
+              r = p['revisions'][0]
+              raw = r['slots']['main']['content']
+              body = NOINCLUDE.sub('', raw)
+              print(p['title'], r['revid'], hashlib.sha256(raw.encode()).hexdigest(),
+                    re.findall(r'\{\{[^{}|]*', body)[:12], re.findall(r'<[^>]+>',body)[:10])
+              try:
+                  n = int(p['title'].rsplit('/', 1)[-1])
+                  extract(raw, witness=(n, r['revid']), last=n == 21)
+              except ValueError as exc:
+                  print('review', str(exc), repr(body[:95]), repr(body[-165:]))
+          PY
+      - name: Screen both roles in all 24 chapters
+        if: always() && !inputs.extract_reports
+        run: python3 tool/screen_tusi.py
+      - name: Acquire and check the reports separately from commentary
+        if: always() && inputs.extract_reports
+        run: python3 tool/acquire_tusi_41.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arabic-witness-review
+          path: |
+            review/
+            screen/
+            review-tusi/
+          retention-days: 2
+          if-no-files-found: error

@@ -128,6 +128,8 @@ extension ShownText on CorpusText {
 
   /// Where it comes from.
   String get shownSource => switch (collection) {
+    final c? when c.id == 'medieval-ocr' =>
+      '${trMessage(c.title)} · ${info.source.split('/').last}',
     final c? => trMessage(c.title),
     null when isScan => tr('Facsimiles'),
     null => tr('Catalogue'),

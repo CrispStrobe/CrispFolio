@@ -345,7 +345,11 @@ class Corpus<T> {
       for (final MapEntry(key: name, value: place) in (speakersWithin[id] ?? const {}).entries) {
         final author = known(name), titles = titled[author] ??= {};
         final epigrams = id.startsWith('tlg7000.');
-        final title = epigrams ? 'Epigrammata' : 'Fragmenta in catenis';
+        final title = switch (id.split('.').first) {
+          'tlg7000' => 'Epigrammata',
+          'tlg0008' => 'Apud Athenaeum',
+          _ => 'Fragmenta in catenis',
+        };
         final key =
             titles.entries
                 .where((t) => epigrams ? _epigrams.hasMatch(t.value) : t.value == title)

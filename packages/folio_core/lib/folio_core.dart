@@ -6,6 +6,7 @@ export 'src/abbreviations.dart'
 export 'src/align.dart';
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
+export 'src/arabic_concordance.dart';
 export 'src/arabic_morph.dart';
 export 'src/authorities.dart';
 export 'src/authors.dart';

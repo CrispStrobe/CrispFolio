@@ -420,6 +420,8 @@ class _TranslatePageState extends State<TranslatePage> {
                   ? tr('The passages are sent to {0}. {1}', [ready.host, ready.credit])
                   : ready.credit,
             ),
+            if (selected.$3 case final model?) ModelSource(model.address),
+            if (ready is TranslationService) ModelSource(ready.address),
           ] else if (selected.$3 case final model?)
             ValueListenableBuilder<double?>(
               valueListenable: _shelf.progress.model(model.id),
@@ -431,6 +433,20 @@ class _TranslatePageState extends State<TranslatePage> {
               ),
             ),
         ],
+        if (models.any((m) => m.fits(_pack.info, _target) && !_shelf.canHold(m)))
+          ExpansionTile(
+            title: Text(tr('Models unavailable on this device')),
+            children: [
+              for (final m in models)
+                if (m.fits(_pack.info, _target) && !_shelf.canHold(m))
+                  ListTile(
+                    title: Text(trMessage(m.title)),
+                    subtitle: Text('${m.megabytes} MB · ${m.licence}'),
+                    trailing: const Icon(Icons.info_outline),
+                    onTap: () => showModelAbout(context, m),
+                  ),
+            ],
+          ),
       ],
     );
   }

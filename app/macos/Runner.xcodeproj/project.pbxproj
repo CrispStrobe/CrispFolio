@@ -357,7 +357,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ -d \"$SRCROOT/engines\" ]; then\n  mkdir -p \"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH\"\n  for lib in \"$SRCROOT\"/engines/*.dylib; do\n    [ -e \"$lib\" ] || continue\n    dest=\"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH/$(basename \"$lib\")\"\n    cp -f \"$lib\" \"$dest\"\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$dest\"\n    fi\n  done\nfi\n";
+			shellScript = "set -eu\nif [ -d \"$SRCROOT/engines\" ]; then\n  mkdir -p \"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH\"\n  for lib in \"$SRCROOT\"/engines/*.dylib; do\n    [ -e \"$lib\" ] || continue\n    dest=\"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH/$(basename \"$lib\")\"\n    cp -f \"$lib\" \"$dest\"\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$dest\"\n    fi\n  done\nfi\n\nhelper=\"$SRCROOT/engines/crisp-ar\"\ndest=\"$BUILT_PRODUCTS_DIR/$EXECUTABLE_FOLDER_PATH/crisp-ar\"\nif [ -x \"$helper\" ]; then\n  mkdir -p \"$(dirname \"$dest\")\"\n  cp -f \"$helper\" \"$dest\"\n  if [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n    codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" --timestamp=none \\\n      --entitlements \"$SRCROOT/Runner/CrispNLP.entitlements\" \"$dest\"\n  fi\nelif [ -f \"$dest\" ]; then\n  rm -f \"$dest\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

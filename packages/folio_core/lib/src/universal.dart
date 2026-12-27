@@ -50,7 +50,7 @@ const _values = {
   'FutPerf': 'future perfect', 'Aor': 'aorist', 'Perf': 'perfect',
   'Aspect=Imp': 'imperfective', 'Aspect=Perf': 'perfective', 'Aspect=Prog': 'progressive',
   'Mood=Ind': 'indicative', 'Mood=Sub': 'subjunctive', 'Mood=Opt': 'optative',
-  'Mood=Imp': 'imperative', 'Mood=Cnd': 'conditional',
+  'Mood=Imp': 'imperative', 'Mood=Cnd': 'conditional', 'Mood=Jus': 'jussive',
   'VerbForm=Fin': 'finite', 'VerbForm=Inf': 'infinitive', 'VerbForm=Part': 'participle',
   'VerbForm=Ger': 'gerund', 'VerbForm=Gdv': 'gerundive', 'VerbForm=Sup': 'supine',
   'VerbForm=Conv': 'converb',

@@ -138,13 +138,14 @@ reader tests, not estimated from download counts.
   The archive endpoint returned 403 during this review.
 * **Wroot Bonaventure** [rights](https://bonaventure.wrootpress.com/rights),
   [dataset](https://huggingface.co/datasets/wrootpress/bonaventure-sentences):
-  all 2,113 downloaded records label the underlying Quaracchi Latin public
-  domain, but the project's normalization, corrections, segmentation,
-  addressing and English are claimed CC BY-NC. The Latin field itself
-  contains modern editorial markup and English notes. Do not copy the
-  dataset wholesale; request a plain Latin-only permissive export or verify
-  the printed-text layer independently before admission. Do not treat
-  LLM-assisted correction as proof of scholarly accuracy.
+  the earlier 2,113-record snapshot labels the underlying Quaracchi Latin PD;
+  the normalization, addressing, segmentation, alignment, English, modern
+  notes and editorial corrections are CC BY-NC 4.0, eligible for Tier B
+  only. The publisher explicitly permits noncommercial redistribution and
+  commercial machine-learning use, but commercial reference software needs
+  separate permission. Do not infer Tier A for structured Latin. A separately
+  verified plain historical Latin extraction may qualify. The translation is
+  an LLM-assisted working draft; retain the individual revision and doubt flags.
 * **Jan Hus, Proice omnia ista**: [MUNI](https://www.muni.cz/en/research/publications/2556159)
   explicitly identifies the TEI as CC BY 4.0, but the [Zenodo deposit](https://zenodo.org/records/18331542)
   lists copyright plus a separate licence file; the download endpoint
@@ -287,3 +288,102 @@ and canvas reference. Coverage is 5, 26, 15 and 5 surfaces respectively.
 The reader checks SHA-256 for each new plain OCR or TEI file. ALTO remains
 archival, with file sizes and digests recorded in the receipt. Each earlier
 reader entry retains its original revision.
+
+## Follow-up review (2026-12-27)
+
+The three Reichenau catalogue pages list 249 distinct item records. The review
+register `tool/medieval_followup_acquisition.json` accounts for 93 already
+mirrored records, 144 candidates with an item-level Public Domain Mark, URN and
+both download links, and 12 records without paired downloads. This is a rights
+and catalogue review. Actual payload admission requires validated plain OCR
+and ALTO, immutable publication receipts and checksum read-back. The old six
+connection refusals and two previously missing pairs are included among the
+candidates. Unknown catalogue languages remain `und`.
+
+The same register describes all eight remaining CC0 Berlin manuscript excerpts
+from Faithful Transcriptions. Ms. germ. fol. 1413 includes one empty terminal
+surface in addition to its 27 transcribed surfaces. It is retained in the
+original XML. These complete the twelve manuscript excerpt datasets together
+with the four Leipzig witnesses.
+
+MED-28 also reviews ten SCTA works marked for offline reading. Full TEI headers
+were examined in the canonical reading-text API responses. The Plaoul Sentences
+commentary contains one ND component, while the Reportatio contains 43 ND
+components and two CC BY-SA components. The remaining eligible components are
+separated by grant, retaining the original paragraph IDs, witness headers and
+revision status. The CC BY-SA group is separately licensed. Full mixed-grant
+files must not be mirrored. All admitted groups are Tier B. Refer to the
+[contributor terms](https://scta.info/community/policy/cla/) and the
+[item register](../tool/medieval_followup_acquisition.json).
+
+The new publication job processes reviewed assets in bounded batches. Reader
+integration follows verification of every published batch. ALTO remains
+archival. Existing reader revisions are retained.
+
+### Independent reader verification (2026-12-27)
+
+The first follow-up publication revision
+[`24881770f3070c68bb5068a7c821316988af896d`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/24881770f3070c68bb5068a7c821316988af896d)
+contains all eight Berlin excerpts and eleven SCTA licence groups. A separate
+local download of all 19 immutable payloads matched the receipt's SHA-256
+and byte counts. The actual Dart TEI and SCTA importers successfully built
+and reopened a pack for each file (76,787 passages in total). The targeted
+collection, SCTA and documentary-TEI test suite also passed all 49 tests.
+Final reader pins depend on the publisher's completed independent read-back
+log for each batch; the checks above do not establish complete BLB coverage.
+
+### Completed publisher batches (2026-12-27)
+
+[Publication run 52061157096](https://github.com/CrispStrobe/CrispFolio/actions/runs/52061157096)
+reached the 90-minute runner limit after 18 batches completed both publisher
+SHA-256 read-back and independent verification. Immutable receipt hashes,
+all 261 payload paths, byte counts and payload digests were independently
+checked against HF metadata or the actual small Git blobs (5,370,482,053 bytes).
+The reader pins add 121 BLB OCR texts and archive their associated ALTO files,
+all eight Berlin excerpts, and all eleven SCTA licence groups (2,252 eligible
+components, 44 ND components excluded). The BLB collection now has 214 of 249
+records; 23 candidates still need completed verification and twelve have no
+paired downloads. The final unverified receipt is excluded. No duplicate
+publication was launched. The earlier six connection refusals belong to
+verified batches.
+
+Remaining BLB candidates (catalogue identifiers): 7694151, 7670878, 7670911, 7670912, 7471750, 7471751, 7534849, 7694152, 7694153, 7645869, 7645712, 7645713, 7670913, 7727776, 7727778, 7670904, 7670905, 7726661, 7670880, 7670881, 7670929, 7670877, 7670930.
+The registry lists the twelve records lacking paired downloads and each
+individual item-level rights decision. Exact revisions, paths, SHA-256 values
+and ALTO receipts for all admitted batches are in
+[`tool/medieval_witness_published.json`](../tool/medieval_witness_published.json).
+
+### Wroot Bonaventure coverage and scholarly reader gap (MED-34)
+
+[Wroot Opera Omnia](https://bonaventure.wrootpress.com/) now serves nine
+Quaracchi text volumes, including four books of Sentences, theological and
+biblical commentaries, spiritual and Franciscan writings, sermons and works
+printed as doubtful. It reports 3,048 aligned chunks in its 2026-12-23 bulk
+release. Volume X (edition prolegomena/indices) is omitted there; CrispFolio
+already has the Quaracchi OCR packs including X, other historical translations
+and the SCTA Sentences source. Wroot's corrected Latin, English working-draft
+translation, paragraph-level alignment, page-specific apparatus, precise
+citations, and indexes of sources are the important new assets. CrispFolio's
+generic parallel reader and scholarly importers provide a foundation; the
+Bonaventure-specific aligned edition, paragraph citations, links to Biblical
+loci and cited authorities, and separate original vs editorial citations
+remain to be integrated. Sermon-to-lectionary links are optional scholarly
+metadata; reading plans are out of scope.
+
+The published JSONL export returned HTTP 404 (HEAD HTTP 403) during this
+review; its README describes an older release. An ordinary public Git checkout
+of [the upstream repository at 87d489b1cc3eedff5883055d764dbb82a367a1ca](https://github.com/wilsonpruitt/bonaventure-sentences/tree/87d489b1cc3eedff5883055d764dbb82a367a1ca)
+succeeded. Its [LICENSE](https://github.com/wilsonpruitt/bonaventure-sentences/blob/87d489b1cc3eedff5883055d764dbb82a367a1ca/LICENSE) confirms CC BY-NC
+4.0 for the structured corpus and translation. The local checkout includes
+3,050 top-level Markdown files in volumes I–IX (18 nested legacy files
+excluded). YAML/section audit found 3,045 valid bilingual records and one
+metadata-only prolegomena entry. Three files (I d32 littera and two selected
+sermons in V) need frontmatter repairs before import; one punch-list is not
+a text. 65 valid records have explicit attribution qualifiers. The work
+register has 57 rows, and the raw citation and authority tables have 69,490
+and 22,863 rows respectively; these are TSV rows, not independently validated
+unique citations. The website reports 52,671 scriptural citations across 76
+books, plus 22,863 references to 402 works by 89 authorities. Validate each
+citation against the imported anchors and retain the distinction between
+Bonaventure's and the Quaracchi editors' references. Preserve the source commit,
+original per-chunk hashes and licence, and do not vendor Wroot's NC site code.

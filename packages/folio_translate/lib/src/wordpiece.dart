@@ -11,7 +11,10 @@ class WordPieces {
   WordPieces(GgufFile file)
     : tokens = (file.values['tokenizer.ggml.tokens'] as List).cast(),
       start = file.values['tokenizer.ggml.cls_token_id'] as int,
-      end = file.values['tokenizer.ggml.separator_token_id'] as int,
+      end =
+          (file.values['tokenizer.ggml.separator_token_id'] ??
+                  file.values['tokenizer.ggml.sep_token_id'])
+              as int,
       unknown = file.values['tokenizer.ggml.unknown_token_id'] as int {
     for (final (i, t) in tokens.indexed) {
       _ids[t] = i;

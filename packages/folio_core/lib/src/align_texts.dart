@@ -24,7 +24,7 @@ class TextAligner {
   /// A short text teaches too little about its words. [helpers] are other texts
   /// in the same two languages to learn from, such as a Latin and a German Bible
   /// for a treatise in Latin.
-  TextAligner(this.source, this.translation, {this.helpers = const []}) {
+  TextAligner(this.source, this.translation, {this.helpers = const [], this.useNumbers = true}) {
     var words = 0;
     for (var p = 0; p < translation.passageCount && words == 0; p++) {
       words += _tokens(source, translation, p).length;
@@ -61,7 +61,9 @@ class TextAligner {
   /// Helpers without lemmas take over those of [source].
   late final _lemmas = hasLemmas(source);
   late final _known = lemmasByForm(source);
-  bool get _numbered => [source, translation].every((p) => p.layerNames.contains('strong'));
+  final bool useNumbers;
+  bool get _numbered =>
+      useNumbers && [source, translation].every((p) => p.layerNames.contains('strong'));
   final _sourceWords = <String, int>{}, _targetWords = <String, int>{};
   final _pairs = <Bitext>[];
 
