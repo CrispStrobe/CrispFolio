@@ -1326,6 +1326,7 @@ Map<String, String> get _noteTitles => {
   'unclear': tr('Unclear in the source'),
   'gap': tr('Gap in the source'),
   Doubt.mark: tr('Perhaps wrong'),
+  stateMark: tr('Not as in the edition'),
 };
 
 class _Usage extends StatefulWidget {

@@ -571,6 +571,7 @@ Future<Json> _manuscripts(Library _, Json a) async {
   }
   final body = await _fetchMuenster(address);
   final most = a['witnesses'] as int;
+  final whole = a['whole'] == 'yes' ? manuscriptVerse(ref, body) : null;
   return {
     'source': manuscriptCredit,
     'ref': ref,
@@ -591,6 +592,9 @@ Future<Json> _manuscripts(Library _, Json a) async {
           ],
         },
     ],
+    if (whole != null)
+      if (TextStates.of(whole) case final all)
+        'versions': versionsJson(all, all.versionsOf(whole, 0)),
   };
 }
 
@@ -742,7 +746,16 @@ Iterable<String> readingSigla(String? support) => (support ?? '')
 
 final _siglaSplit = RegExp(r'[+,;\s]+'), _displacement = RegExp(r'[«»]\d+$');
 
-/// The states of a text, or the text of one of them.
+/// Texts of a passage, each with the signs of those that have it.
+List<Json> versionsJson(TextStates all, List<TextVersion> versions) => [
+  for (final v in versions)
+    {
+      'text': markedStateText(v.runs),
+      'states': [for (final id in v.states) all.states[id]!.sign],
+    },
+];
+
+/// The states of a text, or the text of one of them, or all texts of a passage.
 Future<Json> _states(Library library, Json a) async {
   final pack = await openOnce(library, a['text'] as String);
   final all = TextStates.of(pack);
@@ -750,6 +763,17 @@ Future<Json> _states(Library library, Json a) async {
     throw UserError('This edition tells of no other state of its text: ${pack.info.id}');
   }
   final wanted = (a['state'] as String?)?.trim(), ref = a['ref'] as String?;
+  if (wanted == null && ref != null) {
+    final found = _find(pack, ref), limit = a['limit'] as int;
+    return {
+      'source': _source(pack.info),
+      'passages': [
+        for (final p in found.take(limit))
+          {'ref': pack.refs[p], 'versions': versionsJson(all, all.versionsOf(pack, p))},
+      ],
+      if (found.length > limit) 'more_passages': found.length - limit,
+    };
+  }
   if (wanted == null || ref == null) {
     final mentions = all.mentions;
     return {
@@ -781,18 +805,7 @@ Future<Json> _states(Library library, Json a) async {
           {
             'ref': pack.refs[p],
             'text': stateText(runs),
-            'marked': stateText([
-              for (final r in runs)
-                (
-                  text: switch (r.basis) {
-                    StateBasis.unrecorded => '⟨?${r.text}⟩',
-                    StateBasis.lacking => ' ⟨…⟩ ',
-                    _ => r.text,
-                  },
-                  basis: r.basis,
-                  place: r.place,
-                ),
-            ]),
+            'marked': markedStateText(runs),
             'differences': [
               for (final r in runs)
                 if (r.place case final place?)

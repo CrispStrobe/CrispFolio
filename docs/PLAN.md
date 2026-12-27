@@ -168,11 +168,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### States of a text
 
-The model and the import are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
+The model, the import and the reading of each state are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
 
-1. The app: read a text as any witness has it, and compare more than two. The live apparatus from Münster as test.
-2. Edit readings, and write them out as TEI.
-3. Family trees of witnesses, with open-cbgm (MIT) as model.
+1. Edit readings, and write them out as TEI.
+2. Family trees of witnesses, with open-cbgm (MIT) as model.
 
 The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not
 record which witnesses agree with the text.

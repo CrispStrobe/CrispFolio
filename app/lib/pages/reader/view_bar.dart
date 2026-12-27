@@ -17,6 +17,7 @@ class _ViewBar extends StatelessWidget {
     required this.onDownload,
     required this.onTranslate,
     required this.onMore,
+    required this.onStates,
     required this.onLink,
     required this.onChooseAligner,
     this.onCancelLink,
@@ -45,7 +46,7 @@ class _ViewBar extends StatelessWidget {
 
   /// Downloads the text of the same work with this id, and shows it.
   final ValueChanged<String> onDownload;
-  final VoidCallback onTranslate, onMore, onChooseAligner;
+  final VoidCallback onTranslate, onMore, onStates, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
 
@@ -56,6 +57,8 @@ class _ViewBar extends StatelessWidget {
   /// then language and edition say which it is.
   static String nameOf(PackInfo info, PackInfo beside) => Shelf.isMachine(info.id)
       ? tr('{0} (machine translation)', [info.shownTitle])
+      : stateOfId(info.id) != null && info.title == beside.title
+      ? stateLabel(stateOfId(info.id)!.$2, info.edition!)
       : info.shownEdition != null && info.shownTitle == beside.shownTitle
       ? '${trLanguage(info.language)} · ${info.shownEdition}'
       : info.shownTitle;
@@ -283,6 +286,8 @@ class _ViewBar extends StatelessWidget {
                       onTranslate();
                     } else if (id == _more) {
                       onMore();
+                    } else if (id == _states) {
+                      onStates();
                     } else if (id.startsWith(_installPrefix)) {
                       final targetId = id.substring(_installPrefix.length);
                       final entry = suggestedBibles
@@ -308,6 +313,20 @@ class _ViewBar extends StatelessWidget {
                         activeIds.contains(o.id),
                         badge: o.language,
                       ),
+                    if (TextStates.mayBeIn(pack)) ...[
+                      for (final c in compared)
+                        if (stateOfId(c.info.id) != null)
+                          _checkItem(c.info.id, nameOf(c.info, pack.info), true),
+                      PopupMenuItem<String>(
+                        value: _states,
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 28, child: Icon(Icons.history_edu, size: 18)),
+                            Expanded(child: Text(tr('Manuscripts, hands and stages…'))),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (isBible && suggestedBibles.isNotEmpty) ...[
                       const PopupMenuDivider(),
                       for (final e in suggestedBibles)

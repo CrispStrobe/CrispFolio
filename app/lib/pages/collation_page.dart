@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show stateId, stateMark;
 import 'package:folio_tools/folio_tools.dart' show UserError;
 import 'package:material_ui/material_ui.dart';
 
@@ -39,10 +40,12 @@ List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
   });
 }
 
-/// Whether [pack] can be collated either against its own `edition` layer or
-/// against another installed literary text on [shelf].
+/// Whether [pack] can be collated either against its own `edition` layer, against a manuscript or a
+/// stage of which it tells, or against another installed literary text on [shelf].
 bool canCollate(Shelf shelf, Pack pack) =>
-    pack.layerNames.contains(editionLayer) || _witnesses(shelf, pack.info).isNotEmpty;
+    pack.layerNames.contains(editionLayer) ||
+    TextStates.mayBeIn(pack) ||
+    _witnesses(shelf, pack.info).isNotEmpty;
 
 /// Compares two witnesses or editions of a work (or a pack's diplomatic text
 /// against its `edition` layer) word by word using [collateWitnesses].
@@ -69,7 +72,7 @@ class _CollationPageState extends State<CollationPage> {
   bool _showSpelling = true;
 
   /// The result, once there is one, or why there is none.
-  ({CollationReport report, PackInfo witnessInfo})? _result;
+  ({CollationReport report, PackInfo witnessInfo, int unrecorded, int lost})? _result;
   Object? _error;
 
   /// How much of the comparison is done.
@@ -82,6 +85,8 @@ class _CollationPageState extends State<CollationPage> {
     if (widget.pack.layerNames.contains(editionLayer))
       (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
     for (final p in _witnesses(shelf, widget.pack.info)) (id: p.id, label: p.shownTitle),
+    for (final s in TextStates.of(widget.pack).states.values)
+      (id: stateId(widget.pack.info.id, s.id), label: stateLabel(s.id, s.label)),
   ];
 
   @override
@@ -146,7 +151,16 @@ class _CollationPageState extends State<CollationPage> {
         }
       }
       if (turn != _turn) return;
-      final result = (report: CollationReport.of(reports), witnessInfo: witness.info);
+      // What an edition does not say of a manuscript, and what is lost in it, are no readings.
+      int count(StateBasis basis) => witness.annotations
+          .where((a) => a.type == stateMark && a.data['basis'] == basis.name)
+          .length;
+      final result = (
+        report: CollationReport.of(reports),
+        witnessInfo: witness.info,
+        unrecorded: count(StateBasis.unrecorded),
+        lost: count(StateBasis.lacking),
+      );
       setState(() => _result = result);
     } catch (e) {
       if (turn == _turn) setState(() => _error = e);
@@ -266,6 +280,22 @@ class _CollationPageState extends State<CollationPage> {
                                       (report.agreementRate * 100).toStringAsFixed(1),
                                       visible.length,
                                     ]),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                if (data != null && data.unrecorded > 0)
+                                  Text(
+                                    tr(
+                                      'The edition does not say what it has at {0} places. They count as the same here.',
+                                      ['${data.unrecorded}'],
+                                    ),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                if (data != null && data.lost > 0)
+                                  Text(
+                                    tr(
+                                      'It is lost or illegible at {0} places. They count as omissions here.',
+                                      ['${data.lost}'],
+                                    ),
                                     style: theme.textTheme.bodySmall,
                                   ),
                                 const SizedBox(height: 10),

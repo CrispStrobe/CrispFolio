@@ -176,6 +176,10 @@ Completed plan items and lanes, newest first.
   Wikisource has there, and `folio states <text> --state=Wikisource --ref=…` gives the passage as it was. Compared with the old pages, word for word, nothing differs
   but headings. The published lists of changes had left out some at the edges of pages and those of capitals only, 287 in all; now they are complete
   ([SOURCES.md](SOURCES.md#mended-pages)). Five slips in the mended pages are corrected, such as `in'omnibus`.
+- **Read a manuscript beside its edition.** In the menu of texts to compare with, *Manuscripts, hands and stages…* lists those of which an edition tells. Each can stand beside
+  it as a text of its own, several in columns, and be collated. Colour shows where it differs, grey where the edition does not say what it has. Below a passage stand
+  all its texts, each with those that have it, and the readings from Münster are put together to whole verses in the same way
+  ([how](DESIGN.md#states-of-a-text)). Tested against 52 transcripts from Münster: 48 agree as far as the apparatus tells.
 
 ## 2026-12-26
 

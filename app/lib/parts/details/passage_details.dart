@@ -335,6 +335,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
             if (show(_StudyTask.readings)) ...[
               for (final a in annotations)
                 if (a.type != 'note' && a.data['kind'] != damaged) _annotation(context, a),
+              if (_versions case final versions when versions.length > 1)
+                _Versions(
+                  versions,
+                  _pack.info.language,
+                  _shelf.textSize,
+                  rightToLeft: _pack.info.rightToLeft,
+                ),
               // There can be dozens of them, and few readers want to see them.
               if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
                   when mended.isNotEmpty)
@@ -497,6 +504,14 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ),
   );
 
+  /// The texts that the passage has in the manuscripts, hands and stages of which the edition tells.
+  List<Json> get _versions {
+    final Detail(:passage, :lastPassage) = widget.detail;
+    if (passage != lastPassage || !TextStates.mayBeIn(_pack)) return const [];
+    final all = TextStates.of(_pack);
+    return versionsJson(all, all.versionsOf(_pack, passage));
+  }
+
   List<Widget> _variants(BuildContext context) => [
     if (_manuscripts case final asked?) ...[
       SectionTitle(tr('Readings of the manuscripts')),
@@ -513,7 +528,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
           child: TextButton(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
             onPressed: () => setState(() {
-              _manuscripts = runCommand(_shelf, 'manuscripts', {'ref': _ref, 'witnesses': 1000});
+              _manuscripts = runCommand(_shelf, 'manuscripts', {
+                'ref': _ref,
+                'witnesses': 1000,
+                'whole': 'yes',
+              });
             }),
             child: Text(tr('Ask Münster for the readings of the manuscripts')),
           ),
@@ -650,6 +669,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
         _pack.info.id,
       )!.split(',').first,
       'deleted' when a.data['kind'] == surplus => tr('Struck out by the editor'),
+      stateMark => switch (a.data['basis']) {
+        'unrecorded' => tr('The edition does not say what stands here'),
+        'lacking' => tr('Lost or illegible'),
+        _ => tr('Not as in the edition'),
+      },
       _ => _noteTitles[a.type]!,
     };
     final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
@@ -670,6 +694,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           'folio',
           'id',
           'region',
+          'basis',
           noteOf,
           ...placementKeys,
         }.contains(d.key))
@@ -880,6 +905,100 @@ class _PassageDetailsState extends State<_PassageDetails> {
   }
 }
 
+/// The whole text of a passage in all its versions, and who has which. The one that most have comes first, and in
+/// the others colour shows what is different there.
+class _Versions extends StatelessWidget {
+  const _Versions(this.versions, this.language, this.textSize, {this.rightToLeft = false});
+
+  /// What [versionsJson] gives.
+  final List<Json> versions;
+  final String language;
+  final bool rightToLeft;
+  final double textSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final witnesses = {for (final v in versions) ...(v['states'] as List).cast<String>()};
+    final first = versions.first['text'] as String;
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: Text(tr('{0} texts of the whole passage', ['${versions.length}'])),
+      subtitle: Text(tr('Who has which: {0} witnesses', ['${witnesses.length}'])),
+      children: [
+        for (final v in versions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SelectableText.rich(
+                  TextSpan(children: _marked(theme.colorScheme, first, v['text'] as String)),
+                  textDirection: rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  style: readingStyle(context, language, textSize * 0.92),
+                ),
+                const SizedBox(height: 2),
+                SelectableText((v['states'] as List).join(' '), style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// [text] with the words coloured that [first] does not have at that place, and in grey what is not known.
+  static List<TextSpan> _marked(ColorScheme colors, String first, String text) {
+    final words = text.split(' '), others = first.split(' ');
+    // Two long chapters would take too long.
+    final own = words.length * others.length > 250000 ? null : _inBoth(others, words);
+    var unknown = false;
+    return [
+      for (final (i, word) in words.indexed)
+        () {
+          if (word.contains('⟨')) unknown = true;
+          final style = unknown
+              ? TextStyle(color: colors.onSurfaceVariant)
+              : own == null || own.contains(i)
+              ? null
+              : TextStyle(backgroundColor: colors.tertiaryContainer);
+          if (word.contains('⟩')) unknown = false;
+          return TextSpan(
+            style: style,
+            children: [
+              TextSpan(
+                text: word.replaceAll('⟨?', '').replaceAll('⟨…⟩', '[…]').replaceAll('⟩', ''),
+              ),
+              if (i + 1 < words.length) const TextSpan(text: ' '),
+            ],
+          );
+        }(),
+    ];
+  }
+
+  /// Which of [b] are in the longest row that it has in common with [a].
+  static Set<int> _inBoth(List<String> a, List<String> b) {
+    final length = [for (var i = 0; i <= a.length; i++) Uint16List(b.length + 1)];
+    for (var i = a.length - 1; i >= 0; i--) {
+      for (var j = b.length - 1; j >= 0; j--) {
+        length[i][j] = a[i] == b[j]
+            ? length[i + 1][j + 1] + 1
+            : math.max(length[i + 1][j], length[i][j + 1]);
+      }
+    }
+    final out = <int>{};
+    for (var i = 0, j = 0; i < a.length && j < b.length;) {
+      if (a[i] == b[j]) {
+        out.add(j);
+        i++;
+        j++;
+      } else {
+        length[i + 1][j] >= length[i][j + 1] ? i++ : j++;
+      }
+    }
+    return out;
+  }
+}
+
 /// Where the manuscripts differ in a verse, and which has what.
 class _Manuscripts extends StatefulWidget {
   const _Manuscripts(this.found, this.shelf, this.ref, this.textSize);
@@ -961,6 +1080,9 @@ class _ManuscriptsState extends State<_Manuscripts> {
           }, style: small),
           for (final r in (place['readings'] as List).cast<Json>()) _reading(context, r),
         ],
+        if (((widget.found['versions'] as List?) ?? const []).cast<Json>() case final versions
+            when versions.length > 1)
+          _Versions(versions, 'grc', widget.textSize),
         if (witnesses.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(tr('Transcription of a manuscript'), style: small),

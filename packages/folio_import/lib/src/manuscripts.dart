@@ -391,6 +391,134 @@ List<ManuscriptPlace> manuscriptReadings(String xml) {
   ];
 }
 
+/// The state in [manuscriptVerse] for all the manuscripts that the edition does not name in the verse.
+const otherManuscripts = 'others';
+
+/// The text of a verse with the readings of all manuscripts that Münster's answer to [manuscriptsAddress]
+/// names, so that [TextStates] can say what each of them has. Null if there are none for the verse.
+Pack? manuscriptVerse(String ref, String xml) {
+  final XmlElement root;
+  try {
+    root = XmlDocument.parse(xml).rootElement;
+  } on XmlException {
+    throw const FormatException('The answer from Münster cannot be read');
+  }
+  String tidy(String? s) => compose((s ?? '').replaceAll('&gt;', '>').trim());
+  final words = [
+    for (final w in tidy(root.getAttribute('baselineReading')).split('|'))
+      if (w.isNotEmpty) w,
+  ];
+  final segments = root.findAllElements('segment').toList();
+  if (words.isEmpty || segments.isEmpty) return null;
+  final pack = PackBuilder(
+    PackInfo(
+      id: 'muenster',
+      title: ref,
+      language: 'grc',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: manuscriptCredit,
+      source: '${manuscriptsAddress(ref) ?? 'https://ntvmr.uni-muenster.de'}',
+      references: 'bible',
+    ),
+  )..passage(ref);
+  final bare = <String>[];
+  for (final w in words) {
+    // Marks are not part of the readings, so they are not part of the word.
+    final mark = RegExp(r'[.,;·:]*$').firstMatch(w)!.start;
+    bare.add(w.substring(0, mark));
+    pack.token(bare.last, after: '${w.substring(mark)} ');
+  }
+  final all = <String>{},
+      places =
+          <
+            ({
+              int from,
+              int to,
+              List<(Map<String, String>, Set<String>)> readings,
+              Set<String> elsewhere,
+            })
+          >[];
+  for (final s in segments) {
+    final numbers = [
+      ...RegExp(r'\d+').allMatches(s.getAttribute('wordsegs') ?? '').map((m) => int.parse(m[0]!)),
+    ];
+    if (numbers.isEmpty) continue;
+    // Words have even numbers, and the gaps between them odd ones. Also a place can begin or end with a gap.
+    final from = (numbers.first - 1) ~/ 2;
+    final to = numbers.last.isEven ? numbers.last ~/ 2 : (numbers.last - 1) ~/ 2;
+    // Readings of other words than these would give a text that nobody has.
+    if (from > words.length || to > words.length || to < from) return null;
+    final here = bare.sublist(from, to).join(' ');
+    final readings = <(Map<String, String>, Set<String>)>[], elsewhere = <String>{};
+    for (final r in s.findAllElements('segmentReading')) {
+      final label = tidy(r.getAttribute('label')), kind = _kindOf(label);
+      final read = tidy(r.getAttribute('reading')).replaceFirst(_parallel, '').trim();
+      final text = kind == ReadingKind.missing || _omitted.hasMatch(read) ? '' : read;
+      final witnesses = {
+        for (final w in tidy(r.getAttribute('witnesses')).split(RegExp(r'\s+')))
+          // In a long place, `…` says that the places within it name them.
+          if (w.isNotEmpty && w != '…') _siglum(w.replaceAll(RegExp(r'[\[\]]'), '')),
+      };
+      // Where a longer place says what they have, the places within it do not.
+      if (label == 'zu') {
+        elsewhere.addAll(witnesses);
+        continue;
+      }
+      all.addAll(witnesses);
+      readings.add((
+        {
+          'text': text,
+          if (kind == ReadingKind.missing) 'kind': NoReading.missing,
+          if (kind == ReadingKind.unclear) 'kind': NoReading.unclear,
+          if (kind == ReadingKind.reading && text == here) 'shown': 'true',
+        },
+        witnesses,
+      ));
+    }
+    if (readings.isEmpty) continue;
+    places.add((from: from, to: to, readings: readings, elsewhere: elsewhere));
+  }
+  all.remove(TextStates.rest);
+  for (final (i, place) in places.indexed) {
+    final named = {...place.elsewhere, for (final (_, w) in place.readings) ...w};
+    for (final (data, witnesses) in place.readings) {
+      pack.annotations.add(
+        Annotation('reading', place.from, place.to, {
+          ...data,
+          'app': '$i',
+          'wit': [
+            for (final w in witnesses)
+              if (w != TextStates.rest) w,
+            // All the other manuscripts, but not Fathers and versions. Of a corrector, it is his scribe.
+            if (witnesses.contains(TextStates.rest)) otherManuscripts,
+            if (witnesses.contains(TextStates.rest))
+              for (final w in all)
+                if (!named.contains(w) && _greek.hasMatch(w) && !named.contains(_scribeOf(w))) w,
+          ].join(' '),
+        }),
+      );
+    }
+  }
+  pack.states.addAll([
+    for (final w in all)
+      if (_scribeOf(w) case final scribe when scribe != w) TextState(w, base: scribe),
+  ]);
+  return Pack.open(pack.build());
+}
+
+/// The verse from which a reading may come, as in `χριστου [Mt 1,1]`, and what a longer reading says of shorter ones.
+final _parallel = RegExp(r'\s*(?:\[.*\]|\(cf\..*\))\s*$'), _omitted = RegExp(r'^om\.?$');
+
+/// A manuscript in Greek, such as `P45`, `01`, `1739S`, `L844`, and its first hand or a corrector.
+final _greek = RegExp(r'^((?:P|L|0)?\d+S?\d?)(?:C\d?|A|K|T)?$');
+
+/// The siglum without what the edition says of the reading: `V` that it seems to be there, `r` and `f` that it is spelled in
+/// another way or wrong. The first hand (`*`) has the text of the manuscript.
+String _siglum(String written) => written.replaceFirstMapped(_remarks, (m) => m[1]!);
+final _remarks = RegExp(r'^((?:P|L|0)?\d+S?\d?(?:C\d?|A|K|T)?)(?:\(?\*\)?)?[rfV]*$');
+
+String _scribeOf(String siglum) => _greek.firstMatch(siglum)?[1] ?? siglum;
+
 ReadingKind _kindOf(String label) => switch (label) {
   'zz' => ReadingKind.missing,
   _ when label.startsWith('z') => ReadingKind.unclear,

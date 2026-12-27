@@ -300,7 +300,7 @@ final List<Command> _studyCommands = [
     'read_text_state',
     'Lists the states of a text that an edition or a transcription tells of: manuscripts, their '
         'correctors, stages of a draft, and scholars who propose readings. With state and ref, '
-        'gives the text as that one has it. What the edition does not say is marked: ⟨?word⟩ is '
+        'gives the text as that one has it; with ref alone, every text of the passage and who has it. What the edition does not say is marked: ⟨?word⟩ is '
         'the word of the edition where states differ and nothing is said about this one, and '
         '⟨…⟩ a gap.',
     const [
@@ -316,7 +316,8 @@ final List<Command> _studyCommands = [
             '${s['base'] == null ? '' : ', changes ${s['base']}'}'
             '${s['name'] == null ? '' : '  ${s['name']}'}',
       for (final p in _list(r, 'passages')) ...[
-        '${p['ref']}  ${p['marked']}',
+        '${p['ref']}  ${p['marked'] ?? ''}'.trimRight(),
+        ..._versionLines(_list(p, 'versions')),
         for (final d in _list(p, 'differences'))
           '  ${(d['here'] as String).isEmpty ? '–' : d['here']}  ]  '
               '${(d['edition'] as String).isEmpty ? '–' : d['edition']}  (${d['basis']})',
@@ -588,6 +589,11 @@ final List<Command> _studyCommands = [
       ),
       Param('witness', 'Single Gregory-Aland manuscript, such as "01", "03" or "P66"'),
       Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
+      Param(
+        'whole',
+        'yes: also every text of the whole verse that results, and which manuscripts have it',
+        fallback: 'no',
+      ),
     ],
     _manuscripts,
     (r) => r['witness'] != null
@@ -614,6 +620,7 @@ final List<Command> _studyCommands = [
                 }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
             ],
             if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+            ..._versionLines(_list(r, 'versions')),
             '[${r['source']}]',
           ].join('\n'),
     online: true,

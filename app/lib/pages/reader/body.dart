@@ -436,6 +436,28 @@ class _ReaderState extends State<_Reader> {
         : _showBeside(id));
   }
 
+  /// Puts the text of a manuscript or a stage beside this one, or takes it away again. Several can stand
+  /// there in columns.
+  Future<void> _chooseState() async {
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        maxChildSize: 0.92,
+        builder: (_, controller) => _StateChoice(
+          pack: _pack,
+          shown: {for (final p in _controller!.compared) p.info.id},
+          controller: controller,
+        ),
+      ),
+    );
+    if (id != null && mounted) await _toggleBibleColumn(id);
+  }
+
   /// Two editions of one work can be divided in different ways.
   Future<void> _offerMatching(PackInfo other) async {
     final shelf = _shelf!, id = matchedId(_info.id, other.id);
@@ -975,6 +997,7 @@ class _ReaderState extends State<_Reader> {
       onDownload: (id) => unawaited(_downloadBeside(id)),
       onTranslate: _translate,
       onMore: _chooseBeside,
+      onStates: _chooseState,
       onLink: _linkWords,
       onChooseAligner: _chooseAligner,
       onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),

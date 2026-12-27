@@ -12,6 +12,7 @@ import 'package:folio_import/folio_import.dart'
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
+        manuscriptVerse,
         manuscriptTranscriptAddress,
         manuscriptTranscripts,
         manuscriptsAddress,
@@ -177,6 +178,11 @@ const _markModelParam = Param(
 final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
+
+/// Texts of one passage, each with those that have it.
+List<String> _versionLines(List<Json> versions) => [
+  for (final v in versions) ...['  ${v['text']}', '      ${(v['states'] as List).join(' ')}'],
+];
 
 /// The places that a dictionary article cites, one after the other.
 String _cited(Json entry) =>

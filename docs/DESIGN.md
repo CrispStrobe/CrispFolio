@@ -81,7 +81,18 @@ Not read yet, and reported at the import: beginnings and ends of fragmentary wit
 several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
 has only its own changes on the text of the writer.
 
-`folio states <text>` lists the states, and with `--state=` and `--ref=` shows one.
+`folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
+
+**A state can be read like any text.** `packOfState` (`state_pack.dart`) makes a pack of its text in memory, with the same passages. It is not
+stored. Its id has the text and the state (`sblgnt.state-RP`), `Shelf.open` makes it when it is asked for, and it goes when the text goes. So
+the columns, the search and the collation need no code of their own for it. Words that the state shares with the edition keep their lemma and
+grammar; its own have none. `state` marks say where it differs, where nobody knows, and where it has a gap, and the page shows
+that in colour, grey, and as `[…]`. For the whole New Testament this takes 0.8 s.
+
+**More than two at once.** `versionsOf` gives the texts that a passage has in all its states, each with those that have it. In the
+details they stand below one another, and what differs from the most frequent one is coloured. The answer from Münster for a
+verse goes the same way (`manuscriptVerse`), so one sees the whole verse of each manuscript there and not only its readings. *All
+others* of its apparatus are Greek manuscripts, not Fathers and versions.
 
 **Checks.** For each state of the test texts, a separate program made its text from the TEI, and both had to be equal: a collation of
 3 John with 137 witnesses, one of Ephesians with 73, a critical edition of the *Bellum Alexandrinum* with 26 witnesses and
@@ -91,6 +102,10 @@ where our reading is the right one. For editions there is a harder test: the tex
 the SBL gives for Robinson and Pierpont, against the text that they published, in Matthew, Mark, Romans and Revelation.
 2,187 of 2,575 verses are equal. In 125 more only the spelling or the order of the words differs. The rest shows the limit of the
 apparatus: it leaves out differences in spelling, and does not say which of several equal words it means.
+
+The live apparatus from Münster was tested against Münster's own transcripts, which it does not use: 52 texts of nine manuscripts in eight verses of Mark,
+Acts and Jude. 48 are equal as far as the apparatus tells, apart from spelling. One more has οὐκ for οὐχ. In Acts 2:38 the
+apparatus and the transcripts of 33 and P74 contradict each other, and in Mark 2:5 the apparatus does not mention a slip of the pen in 02.
 
 ## Search
 
