@@ -77,3 +77,11 @@ class TusiScreenTests(unittest.TestCase):
         page.feed('<a href="/hadith/41/1/0/1">Hadith #1</a><p>قَالَ</p>')
         with self.assertRaises(ValueError):
             reports(page, 0, None)
+
+    @patch('screen_tusi.COUNTS', [(1, 0)])
+    def test_citation_before_arabic(self):
+        from acquire_tusi_41 import reports
+        page = Page()
+        page.feed('<a href="/hadith/41/1/0/1">Hadith #1</a>Cited in <a href="/book/2">Book</a>'
+                  '<p>قَالَ زَيْدٌ</p><p>Translation.</p><p>صحيح</p>')
+        self.assertEqual(reports(page, 0, None)[0][0]['arabic'], 'قَالَ زَيْدٌ')

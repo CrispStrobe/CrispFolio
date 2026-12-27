@@ -46,15 +46,22 @@ def acquire():
     paths = [f'/chapter/41/1/{n}' for n in range(len(COUNTS))]
     if {h for h in index.hrefs if h.startswith('/chapter/41/')} != set(paths):
         raise ValueError('chapter inventory changed')
-    originals, chapters = [], []
+    originals, chapters, errors = [], [], []
     for n, path in enumerate(paths):
         time.sleep(2)
         page, digest = fetch(path)
-        entries, sample = reports(page, n, baseline.get(str(n)))
+        try:
+            entries, sample = reports(page, n, baseline.get(str(n)))
+        except ValueError as exc:
+            errors.append(str(exc))
+            print(path, str(exc), flush=True)
+            continue
         originals.extend(entries)
         chapters.append(dict(url=BASE+path, html_sha256=digest, screening=sample,
                              extracted=stats([(e['reference'], e['arabic']) for e in entries])))
         print(path, chapters[-1]['extracted'], flush=True)
+    if errors:
+        raise ValueError(errors)
     if len(originals) != 1541:
         raise ValueError('unexpected volume size')
     rows = [(e['reference'].removeprefix('/hadith/').replace('/', '.'),
