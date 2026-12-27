@@ -40,7 +40,9 @@ def verify(read, audit_path):
     chapters = {}
     records = []
     for book, digest in pins.items():
-        if book == '24':
+        if book == '14':
+            work = 'al-saduq/works/al-tawhid'
+        elif book == '24':
             work = 'ibn-qulawayh/works/kamil-al-ziyarat'
         elif '.' in book:
             volume, part = book.split('.')

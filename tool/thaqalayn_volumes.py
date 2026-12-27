@@ -38,7 +38,12 @@ LAW = {
     '7.6': (78, 'Kitāb al-qaḍāʾ wa-l-aḥkām'),
     '7.7': (144, 'Kitāb al-aymān wa-l-nuḏūr wa-l-kaffārāt'),
 }
-BATCHES = {'early': EARLY, 'devotional': DEVOTIONAL, 'law': LAW}
+MIXED = {
+    '5.2': (1062, 'Kitāb al-maʿīša'),
+    '5.3': (874, 'Kitāb al-nikāḥ'),
+    '14': (575, 'Kitāb al-tawḥīd'),
+}
+BATCHES = {'mixed': MIXED, 'early': EARLY, 'devotional': DEVOTIONAL, 'law': LAW}
 BOOKS = {key: value for batch in BATCHES.values() for key, value in batch.items()}
 
 
@@ -136,7 +141,11 @@ def build(book, entries):
     total = BOOKS[book][0] if book in BOOKS else TOTALS[book]
     if len(entries) != total:
         raise ValueError('incomplete volume')
-    if book == '24':
+    if book == '14':
+        work = dict(author_id='al-saduq', author='Ibn Bābawayh al-Ṣadūq',
+                    work_id='al-tawhid', title=BOOKS[book][1])
+        translator = 'Sayed Ali Raza Rizvi'
+    elif book == '24':
         work = dict(author_id='ibn-qulawayh', author='Ǧaʿfar ibn Muḥammad Ibn Qūlawayh al-Qummī',
                     work_id='kamil-al-ziyarat', title=BOOKS[book][1])
         translator = 'Sayyid Mohsen Al-Husayni Al-Milani'
@@ -168,6 +177,9 @@ def build(book, entries):
               'Translation by ' + translator + ' excluded along with commentary and grades.')
     original = dump(entries)
     gap = ''
+    if book == '5.3':
+        gap = ' Incomplete. Chapter 5.3.112 lists two reports in the index but its page supplies none.'
+        credit += gap
     if book == '7.2':
         if [e['reference'] for e in entries if not e['arabic']] != [EMPTY_ARABIC]:
             raise ValueError('inheritance source gap changed, review before publishing')
@@ -175,11 +187,12 @@ def build(book, entries):
         gap = ' Incomplete. The Arabic field for 7.2.20.10 is empty at source and omitted from the reader.'
         credit += gap
     rows = [(e['reference'][8:].replace('/', '.'), ' '.join(e['arabic'].split())) for e in entries]
-    data, record = edition(work, 'thaqalayn', 'ar-vocalized', rows, url, credit, 'CC-BY-4.0',
+    data, record = edition(work, 'thaqalayn', 'ar-text' if book == '14' else 'ar-vocalized', rows, url, credit, 'CC-BY-4.0',
                            'Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report.' + gap,
                            dict(source_revision=sha(original), source_sha256=sha(original),
                                 rights_evidence=BASE+'/terms', split='unassigned',
-                                vocalization_origin='source-supplied-unverified'))
+                                vocalization_origin='source-supplied-unverified'),
+                           require_marks=book != '14')
     path = record['variants']['path']
     root = path.rsplit('/', 1)[0]
     return record, {path: data}, {root+'/source-reports.json': original,
@@ -242,6 +255,9 @@ def main():
         dest.write_bytes(data)
         print(path, sha(data))
     if args.publish:
+        if args.batch == 'mixed':
+            from arabic_coverage import coverage_file
+            extra.update(coverage_file(records))
         publish(payload, records, audit, tier_metadata=True, auxiliary=extra)
 
 
