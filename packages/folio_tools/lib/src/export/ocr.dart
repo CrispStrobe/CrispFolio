@@ -29,7 +29,7 @@ List<_ScanPage> _scanPages(Pack pack) {
       text: pack.passageText(p).trim(),
       ref: pack.refs[p],
       status: proof.status.name,
-      evidence: {if (proof.rawOcr case final raw?) 'original': raw, ...?line?.data},
+      evidence: {'original': ?proof.rawOcr, ...?line?.data},
     ));
   }
   return pages;
