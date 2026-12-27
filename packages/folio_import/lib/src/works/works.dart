@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
@@ -25,6 +26,8 @@ import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
+import 'medieval_tei.g.dart' deferred as medieval_tei;
+import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
@@ -65,6 +68,9 @@ Future<String> rowsOf(String collection) async {
     case 'hq-arabic':
       await hq_arabic.loadLibrary();
       return hq_arabic.rows;
+    case 'alcorpus':
+      await alcorpus.loadLibrary();
+      return alcorpus.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -122,6 +128,12 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-ocr':
       await medieval_ocr.loadLibrary();
       return medieval_ocr.rows;
+    case 'medieval-tei':
+      await medieval_tei.loadLibrary();
+      return medieval_tei.rows;
+    case 'medieval-tei-research':
+      await medieval_tei_research.loadLibrary();
+      return medieval_tei_research.rows;
     case 'historical-arabic-judaica':
       await historical_arabic_judaica.loadLibrary();
       return historical_arabic_judaica.rows;

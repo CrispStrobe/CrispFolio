@@ -109,6 +109,12 @@ void main() {
     expect(await on('sefaria.bavli.horayot', '2a.1'), isEmpty);
     expect(on('sefaria.bavli.berakhot', '9a'), throwsA(isA<UserError>()));
     expect(on('talmud-commentaries.rashi.berakhot', '2a.1'), throwsA(isA<UserError>()));
+    final one = await notes(library, {
+      'text': 'sefaria.bavli.berakhot',
+      'ref': '2a.1',
+      'sources': 'talmud-commentaries.tosafot.berakhot',
+    });
+    expect([for (final n in (one['notes'] as List).cast<Json>()) n['text']], ['פירש']);
     final shown = await notes(library, {'text': 'sefaria.bavli.berakhot', 'ref': '2b.1'});
     expect(notes.show(shown), startsWith('2b.1  '));
   });
@@ -1155,6 +1161,7 @@ void main() {
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},

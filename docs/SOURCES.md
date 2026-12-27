@@ -17,7 +17,8 @@ Checked in December 2026 against the publishers' own statements.
 | `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, in `cstr/crispfolio-sources`. The marks on single words are not taken over |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
-| `openiti-*` | [11 Arabic reading editions](OPENITI_READINGS.md) | CC BY-NC-SA 4.0 | Tier B, direct downloads in non-store builds |
+| `transmission-*` | [Sefaria archive](TRANSMISSION.md) | Five public domain, one CC BY 3.0, one CC BY-SA 3.0 | Seven mirrored editions in Hebrew, Judaeo-Arabic and Arabic. Share-alike edition in Tier B only. |
+| `openiti-*` | [20 Arabic reading editions](OPENITI_READINGS.md) | CC BY-NC-SA 4.0 | Tier B, direct downloads in non-store builds |
 | `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur. Also in French, Spanish and Portuguese: `ubs-greek-fr` and so on |
 | `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
@@ -94,7 +95,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
-| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/2e6d641fd030eb4ae9c2b1310571420bce3fb36f) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
+| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364) | 37 works | 31 CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
 | `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
 | `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 | `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
@@ -270,14 +271,19 @@ author named is that of the Greek work, or the translator where that is unknown.
 Magistri*, that of Donatus, Audoin's life of Eligius and the homilies under his name, Marculf's formulae, Valerius of Bierzo with his letter on Egeria, the *Gesta regum
 Francorum* and *Gesta Dagoberti*, Willibald on Boniface, Pirmin and Cogitosus. `~Rosw.` are the pages of Rosweyde. The page of the *Philotheus* lacks the
 chapters 3, 4, 10 and 17 and all after 20.
-Left out: Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
+Also since then 27 smaller works of the 7th and 8th centuries from volumes 87 to 103: Egbert's penitential and *Excerptiones*, both versions of
+Chrodegang's Rule, Cummian, sermons of Ambrose Autpert, Paul the Deacon on the bishops of Metz, the chronicle under the name of Isidore of Beja (the
+Mozarabic Chronicle of 754), letters of Elipandus, Lull and Desiderius, Wigbod on the Octateuch, Cresconius' *Breviarium*, the rules of Fructuosus and
+his life, the *Hisperica famina*, Horsiesius' *Doctrina* in Jerome's translation, and the *Admonitio* under Basil's name.
+Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, and his *Martyrologium* (versions side by side);
+Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
 before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,000 under 760 names are not here yet.
+too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes.
 
 ### Carolingian writers (Latin Wikisource)
 
@@ -291,7 +297,13 @@ Hrotsvitha and Abbo of Fleury, and one each of Freculf, Benedict of Aniane, Thie
 Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Then 55 more, most of writers not here before:
 4 of Paul Alvarus and 3 of Eulogius of Córdoba, the *Libri Carolini* and the letters of Charlemagne, Notker's *De gestis Caroli* (Migne's
 *Monachus Sangallensis*), the Astronomer, the Poeta Saxo and the annals of 741 to 829, Paulinus of Aquileia, Claudius of Turin on Galatians and Kings, Dhuoda, Ado's
-chronicle and Usuard's martyrology, Aeneas of Paris, Auxilius, Alcuin's poems and grammar, the other poems of Hrotsvitha, and lives and miracles of saints. Eriugena's
+chronicle and Usuard's martyrology, Aeneas of Paris, Auxilius, Alcuin's poems and grammar, the other poems of Hrotsvitha, and lives and miracles of saints. And 91 more
+from volumes 96 to 139, of 40 writers not here before: the *Capitularia* of Charlemagne and those of Benedict the Levite, Anastasius the Librarian's Latin
+of the councils of 787 and 869 with his *Collectanea*, the martyrologies of Ado, Wandalbert and Notker, letters of Frothar, Amulo, Charles the Bald, Leidrad and
+Adalbero of Reims, Hincmar of Laon, Isaac of Langres' canons, Adalard's statutes of Corbie, Walafrid's verse, Rabanus' hymns, Gerbert's acts of
+the synod of Reims (991), the *Gesta Aldrici* and those of the bishops of Auxerre (which go on to 1593), the chronicles of Sebastian of Salamanca and Benedict of
+Sant’Andrea, and some fifty lives, miracles and translations of saints (Adso, Aimoin, Hucbald, Letaldus, Osbern, Byrhtferth, Wulfstan). Introductions of Mabillon and Pertz are left out with `!skip` and
+`!from`. The numbers of the *Gesta Aldrici* go on past a list within chapter 43, so its division begins with `^`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
@@ -302,7 +314,8 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Rabanus' *Epistolae* and Hilduin have the same faults (*Giovanna*). Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
+*Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
 and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
 *LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
 *Collectiones*. The commentaries that Migne prints under the name of Haymo of
@@ -369,9 +382,9 @@ Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon.
 Eliezer* and *Sifrei Devarim*. Sefaria credits Louis Finkelstein’s edition and Dan Beeri’s 2026
 punctuation for *Sifrei Devarim*. The pointing may contain errors.
 
-All 21 downloads are pinned to the same mirror revision and verified against the Sefaria export digests.
-The eight CC0 Bible commentaries include Radak and Ramban on Genesis, Kli Yakar on Exodus, Or HaChaim on Leviticus,
-Sforno on Deuteronomy and Rashi on Amos, Jonah and Job.
+All 37 downloads are pinned to the same mirror revision and verified against the Sefaria export digests.
+The 24 CC0 Bible commentaries cover all five Torah books for Kli Yakar, Or HaChaim, Ramban
+and Sforno, plus Radak on Genesis and Rashi on Amos, Jonah and Job.
 
 Solomon ibn Gabirol’s *Azharot* and *Keter Malkhut*, Saadia Gaon’s *Sefer Hamitzvot*,
 *Bnei Machshava Tova*, *Mei HaShiloach*, the Warsaw 1885 Hebrew *Wisdom of Solomon*

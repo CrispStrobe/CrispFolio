@@ -361,7 +361,7 @@ Future<Json> _crossReferences(Library library, Json a) async {
 }
 
 /// What the installed commentaries say on passages of a text that is not a Bible.
-Future<Json> _comments(Library library, Pack text, String ref) async {
+Future<Json> _comments(Library library, Pack text, String ref, Set<String> sources) async {
   final passages = text.resolve(ref);
   if (passages.isEmpty) throw UserError('${text.info.id} has no passage "$ref"');
   final commentaries = library.packs.where((p) => explains(p, text.info)).toList();
@@ -369,26 +369,33 @@ Future<Json> _comments(Library library, Pack text, String ref) async {
   return {
     'notes': [
       for (final info in commentaries)
-        if (await openOnce(library, info.id) case final pack)
-          for (final p in passages)
-            for (final q in pack.find(text.refs[p]))
-              {
-                'id': info.id,
-                'title': info.title,
-                'language': info.language,
-                'ref': pack.refs[q],
-                'text': pack.passageText(q),
-                'licence': info.licence.id,
-                'attribution': info.attribution,
-              },
+        if (sources.isEmpty || sources.contains(info.id))
+          if (await openOnce(library, info.id) case final pack)
+            for (final p in passages)
+              for (final q in pack.find(text.refs[p]))
+                {
+                  'id': info.id,
+                  'title': info.title,
+                  'language': info.language,
+                  'ref': pack.refs[q],
+                  'text': pack.passageText(q),
+                  'licence': info.licence.id,
+                  'attribution': info.attribution,
+                },
     ],
   };
 }
 
 Future<Json> _notes(Library library, Json a) async {
+  final sources = {
+    for (final s in (a['sources'] as String? ?? '').split(','))
+      if (s.trim() case final id when id.isNotEmpty) id,
+  };
   if (a['text'] case final String id) {
     final text = await openOnce(library, id);
-    if (text.info.references != 'bible') return _comments(library, text, a['ref'] as String);
+    if (text.info.references != 'bible') {
+      return _comments(library, text, a['ref'] as String, sources);
+    }
   }
   final numbering = _numbering(a);
   final ends = _bibleRangeEnds(a['ref'] as String);
@@ -398,6 +405,7 @@ Future<Json> _notes(Library library, Json a) async {
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
+    if (sources.isNotEmpty && !sources.contains(info.id)) continue;
     final bounds = _recountedRangeCodes(start, end, numbering, info);
     if (bounds == null) continue;
     final (minCode, maxCode) = bounds;
@@ -685,4 +693,65 @@ Future<Json> _citations(Library library, Json a) async {
       ],
     },
   };
+}
+
+/// Preserve distinct sigla (TR and Treg), ignoring STEP word-order offsets.
+Iterable<String> readingSigla(String? support) => (support ?? '')
+    .split(_siglaSplit)
+    .where((s) => s.isNotEmpty)
+    .map((s) => s.replaceFirst(_displacement, ''));
+
+final _siglaSplit = RegExp(r'[+,;\s]+'), _displacement = RegExp(r'[«»]\d+$');
+
+/// Concordance of explicitly attested readings. An edition's absence from
+/// the support list never implies a positive reading or a manuscript vote.
+Future<Json> _variants(Library library, Json a) async {
+  final pack = await openOnce(library, a['text'] as String);
+  final within = a['within'] as String?;
+  final support = (a['witness'] as String?)?.trim().toLowerCase();
+  final strong = (a['strong'] as String?)?.toUpperCase();
+  final kind = a['kind'], morph = a['morph'];
+  final offset = a['offset'] as int, limit = a['limit'] as int;
+  final places = within == null ? Iterable<int>.generate(pack.passageCount) : _find(pack, within);
+  final hits = <Json>[], counts = <String, int>{};
+  var total = 0;
+  for (final p in places) {
+    final notes = pack.annotationsOf(p);
+    if (notes.isEmpty) continue;
+    // Several insertions can share a token anchor. Only the exact STEP row
+    // identifies a counterpart. Never infer a base word from proximity.
+    final bases = <String, Map<String, String>>{};
+    for (final note in notes) {
+      final row = note.data['position'];
+      if (note.type == 'reading' && note.data['kind'] == 'base' && row != null) {
+        bases[row] = note.data;
+      }
+    }
+    for (final note in notes) {
+      if (note.type != 'reading') continue;
+      final d = note.data;
+      final type = d['kind'] ?? (d.containsKey('shown') ? 'base' : 'alternative');
+      if (kind != null && kind != type ||
+          strong != null && d['strong'] != strong ||
+          morph != null && d['morph'] != morph) {
+        continue;
+      }
+      if (support != null && !readingSigla(d['wit']).any((w) => w.toLowerCase() == support)) {
+        continue;
+      }
+      counts.update(type, (n) => n + 1, ifAbsent: () => 1);
+      if (total++ < offset || hits.length >= limit) continue;
+      hits.add({
+        'ref': pack.refs[p],
+        'kind': type,
+        'from': note.start - pack.start(p),
+        'to': note.end - pack.start(p),
+        'data': d,
+        if (type != 'base' && bases[d['position']] != null) 'base': bases[d['position']],
+      });
+    }
+  }
+  final info = pack.info;
+  final source = {..._source(info), 'url': info.source, 'revision': ?info.revision};
+  return {'source': source, 'total': total, 'counts': counts, 'readings': hits};
 }

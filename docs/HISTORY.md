@@ -10,6 +10,12 @@ Completed plan items and lanes, newest first.
   the tractate, and offers it with the aids of each tractate. In the command line, the study notes take a text:
   `folio notes 2a.1 --text sefaria.bavli.berakhot`. `explains` (`work_identity.dart`) says which commentary belongs to which text.
   [How well the lines fit](DESIGN.md#commentaries-on-the-lines-of-the-talmud).
+- **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
+  Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
+  word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.
+  One person has one spelling (`PSEVDOLVS`, `Psevdolvs`), and `Clyt.` is Clytemestra if no other name begins so. Where Seneca's scenes
+  begin with all who are in them, nobody is named for the first speech; and if only one speaks, as in the *Republic*, there is
+  no layer. Text, references and notes of 587 files are the same as before. Texts that are here already have it once they are fetched again.
 - **The columns of Migne for the Patrologia Graeca as Calfa and GREgORI analysed it.** Their text is cited by page and
   line of a scan. `calfaColumns` (`matched_pages.dart`) finds the columns and the letters A to D by another scan of
   the same volume, although its Greek is illegible: the words are as long there as here. In 30 volumes it finds
@@ -17,8 +23,9 @@ Completed plan items and lanes, newest first.
   reading: 95 % are within eight words. `importCalfa` takes them as marks. The packs are still to be uploaded.
 - **A program that reads the Greek of the scans** whose Greek is illegible in the Internet Archive’s text
   ([how](DESIGN.md#greek-that-the-archive-could-not-read)): `tool/read_greek.py`, with a model for polytonic Greek
-  under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. The packs are
-  still to be made.
+  under CC BY 4.0. On lines that people have checked 2 to 3 % of the letters are wrong, accents included. It runs on Kaggle, Colab
+  and a Mac as well ([how](GREEK_OCR.md)), goes on after a stop, and first checks on a known page whether the machine reads right.
+  Volume 142 is read: 330,362 words with columns and letters. The other 40 are open.
 - **146 new works after Migne stand with their other editions.** 33 of those that came last were here already under another
   title: *De gestis Langobardorum* and *Historia Langobardorum*, *Thesaurus* and *Excerpta* of Eugippius, the *Vita Caroli* and
   a Latin text called "Life of Charlemagne". Each pair was compared word by word, and the new ones with all other Latin texts:
@@ -355,6 +362,11 @@ Completed plan items and lanes, newest first.
   Turin, Eulogius and Alvarus of Córdoba, Alcuin's poems and Usuard's martyrology.
 - **Fixed**: in seven works of the fathers after Migne, `(PL 74 0059)` stood in the text, sometimes as a paragraph of its own, so that the numbers after it were too high
   (Lactantius *De opificio Dei*). Such places are columns now. A cut-off note, `(no app`, no longer ends four others.
+- **118 more works after Migne**, 1.5 million words, by 53 writers not here before: the acts of the councils of Nicaea (787) and Constantinople (869) in the
+  Latin of Anastasius the Librarian, the capitularies of Charlemagne and of Benedict the Levite, the martyrologies of Ado, Wandalbert and Notker, Egbert's penitential, Chrodegang's
+  Rule, the Mozarabic Chronicle, Gerbert's synod of Reims, and some fifty lives and miracles of saints. The two collections have 764 works now. Bede's homilies, Rabanus'
+  letters and Hilduin are left out: the correction that made Latin Italian has spoiled them.
+- Links to other versions (`cf. hanc versionem`) and the last remains of cut-off notes no longer stand in six older works after Migne.
 
 ## 2026-12-25
 

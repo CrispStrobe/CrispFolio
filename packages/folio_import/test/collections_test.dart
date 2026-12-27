@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 23)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 34)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -49,6 +49,13 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (path.startsWith('authors/al-tusi/works/') ||
+            path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+            path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-')) {
+          expect(fields, hasLength(3));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(entry.info().licence.corpusTier, CorpusTier.a);
+        }
         if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
           expect(fields, hasLength(3));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
@@ -91,8 +98,29 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(62));
-    expect(works.map((w) => w.place).toSet(), hasLength(60));
+    expect(works, hasLength(155));
+    expect(works.map((w) => w.place).toSet(), hasLength(153));
+    final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
+    expect(prints, hasLength(93));
+    for (final work in prints) {
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-ocr.txt'));
+      expect(digest, hasLength(64));
+      if (work.id == 'medieval-ocr.blb-7621173') {
+        expect(revision, '82fa6be7c03ec5cadd94d5034b4cdb7829e852d1');
+        expect(path, endsWith('/sentences-commentary-book-1/blb-7621173/la-ocr.txt'));
+      }
+      final entry = collection.entry(work);
+      expect(entry.info().source, startsWith('https://digital.blb-karlsruhe.de/'));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different scan');
+        }),
+        throwsFormatException,
+      );
+    }
     for (final witness in ['cgsyeo2ovmac', 'r8njpc49ky8c']) {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
       final volume = corpusOf([
@@ -485,7 +513,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(344));
+    expect(works, hasLength(371));
     expect(
       {for (final w in works) w.author},
       {
@@ -586,6 +614,19 @@ void main() {
         'Willibaldus',
         'Pirminius',
         'Cogitosus',
+        'Egbertus Eboracensis',
+        'Chrodegangus Metensis',
+        'Cummianus Hibernus',
+        'Ambrosius Autpertus',
+        'Isidorus Pacensis',
+        'Elipandus Toletanus',
+        'Lullus Moguntinus',
+        'Wicbodus',
+        'Crisconius Africanus',
+        'Fructuosus Bracarensis',
+        'Desiderius Cadurcensis',
+        'Petrus archidiaconus',
+        'Orsiesius',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -600,7 +641,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(302));
+    expect(works, hasLength(393));
     expect(
       {for (final w in works) w.author},
       {
@@ -681,6 +722,47 @@ void main() {
         'Iohannes Sancti Arnulfi',
         'Iohannes Venetus',
         'Heregerius Lobiensis',
+        'Ludgerus Mimigardefordensis',
+        'Altfridus Monasteriensis',
+        'Leidradus Lugdunensis',
+        'Ethelwolfus',
+        'Benedictus diaconus',
+        'Frotharius Tullensis',
+        'Adalhardus Corbeiensis',
+        'Josephus sacerdos',
+        'Aimoinus Sangermanensis',
+        'Wandalbertus Prumiensis',
+        'Iso Sangallensis',
+        'Carolus II Calvus',
+        'Hincmarus Laudunensis',
+        'Isaacus Lingonensis',
+        'Anastasius Bibliothecarius',
+        'Wolfhardus Hasenrietanus',
+        'Hebernus Turonensis',
+        'Sebastianus Salmanticensis',
+        'Odilo Suessionensis',
+        'Salomon Constantiensis',
+        'Stephanus Leodiensis',
+        'Auctor incertus',
+        'Nalgodus Cluniacensis',
+        'Osbernus Cantuariensis',
+        'Fridegodus',
+        'Adalgerus episcopus',
+        'Gumpoldus Mantuanus',
+        'Helpericus Sangallensis',
+        'Bernerus Humolariensis',
+        'Wolstanus Wintoniensis',
+        'Adalbero Remensis',
+        'Letaldus Miciacensis',
+        'Agius presbyter',
+        'Adso Dervensis',
+        'Purchardus Augiensis',
+        'Benedictus Sancti Andreae',
+        'Rorico Moissiacensis',
+        'Constantinus Sancti Symphoriani',
+        'Notgerus Leodiensis',
+        'Bridfertus Ramesiensis',
+        'Gerardus S. Medardi',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -776,6 +858,41 @@ void main() {
     });
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
+  });
+  test('priority TEI preserves the published revision and distribution tiers', () async {
+    for (final id in ['medieval-tei', 'medieval-tei-research']) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      final store = id == 'medieval-tei';
+      expect(works, hasLength(store ? 5 : 49));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.storeSafe, store);
+        expect(entry.info().licence.openCorpus, isTrue);
+        if (work.id.startsWith('medieval-tei.leipzig-')) {
+          final [path, revision, digest] = work.place.split('|');
+          expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          expect(digest, hasLength(64));
+          expect(path, endsWith('-tei.xml'));
+          expect(entry.info().licence.id, 'CC0-1.0');
+          await expectLater(
+            entry.build((uri, {range}) async {
+              expect(uri.host, 'huggingface.co');
+              expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+              return utf8.encode('Different transcription');
+            }),
+            throwsFormatException,
+          );
+          continue;
+        }
+        await entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.pathSegments[4], 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          expect(uri.path, endsWith(work.place));
+          return utf8.encode('<TEI><text><body><p>De fide.</p></body></text></TEI>');
+        });
+      }
+    }
   });
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {

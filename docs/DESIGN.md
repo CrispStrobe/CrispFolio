@@ -30,7 +30,8 @@ where tokens are parts of words, as in Hebrew), and from the source `lemma`,
 `morph`, `pos`, `strong`, `gloss`. `lemma~` and `gloss~` are folded. `sense` and `domain`
 are in English and indexed only folded. `refers`, `subject`, `frame` and `head` hold the
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
-`speaker` names the author of an extract, at the words that name them in the text.
+`speaker` names the author of an extract, at the words that name them in the text, and in plays and
+dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
@@ -954,6 +955,7 @@ Most volumes of the Patrologia Graeca were read with Latin letters only. The wor
 the Greek lines stand (`illegibleLines`, written by `folio_tools/tool/greek_lines.dart`). `tool/read_greek.py` cuts them out
 of the pictures of the pages, reads them and puts the words in the place of the illegible ones. `importColumns`
 then reads the file with `legible: 'grc'` like any other, with columns and letters.
+[GREEK_OCR.md](GREEK_OCR.md) tells how to run it on Kaggle, Colab or a Mac.
 
 - The model is the *CLLG Polytonic Greek Model* (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice; CC BY 4.0,
   [Zenodo 23999544](https://doi.org/10.5281/zenodo.23999544)). It is no part of the app; what is made with it has to name it.

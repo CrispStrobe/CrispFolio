@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -47,7 +48,7 @@ def sentences(tokens):
 
 
 def encode_passages(passages, model_dir):
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("FOLIO_CA_THREADS", "4")))
     tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
     config = AutoConfig.from_pretrained(model_dir, local_files_only=True)
     model = BertModel(config, add_pooling_layer=False)
@@ -64,14 +65,23 @@ def encode_passages(passages, model_dir):
             for words, source in sentences(passage["tokens"]):
                 sentence = tuple(words)
                 if sentence not in encoded_sentences:
-                    batch = tokenizer(words, is_split_into_words=True, return_tensors="pt")
-                    if batch.input_ids.shape[1] > config.max_position_embeddings:
-                        raise ValueError(f"{ref} contains a sentence longer than the encoder supports")
-                    pieces = batch.word_ids()
-                    vector = model(**batch).last_hidden_state[0]
+                    # Long unpunctuated passages need multiple windows. Word ids
+                    # refer to the original input even across a split WordPiece.
+                    batch = tokenizer(
+                        words, is_split_into_words=True, return_tensors="pt",
+                        truncation=True, max_length=config.max_position_embeddings,
+                        return_overflowing_tokens=True, padding=True,
+                    )
+                    groups = {}
+                    for i in range(len(batch.encodings)):
+                        inputs = {k: v[i:i+1] for k, v in batch.items() if k in tokenizer.model_input_names}
+                        vector = model(**inputs).last_hidden_state[0]
+                        for piece, word in enumerate(batch.word_ids(batch_index=i)):
+                            if word is not None:
+                                groups.setdefault(word, []).append(vector[piece])
                     encoded_sentences[sentence] = {
-                        word: vector[[i for i, piece in enumerate(pieces) if piece == word]].mean(0).numpy()
-                        for word in set(pieces) if word is not None
+                        word: torch.stack(vectors).mean(0).numpy()
+                        for word, vectors in groups.items()
                     }
                 for index, word in source:
                     if word not in encoded_sentences[sentence]:
@@ -222,7 +232,7 @@ def fit_and_rank(passages, examples, embeddings=None, *, native=False):
     if not differences:
         raise ValueError("No distinguishable positive and negative training candidates")
 
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("FOLIO_CA_THREADS", "4")))
     pairs = torch.from_numpy(np.stack(differences))
     pair_weights = torch.tensor(weights, dtype=pairs.dtype)
     coefficients = torch.zeros(pairs.shape[1], dtype=pairs.dtype, requires_grad=True)

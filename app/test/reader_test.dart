@@ -168,7 +168,7 @@ void main() {
           'camelCandidates': jsonEncode([
             {'lex': 'نُبُوَّة', 'diac': 'النُّبُوَّةُ', 'root': 'ن.ب.و', 'pos': 'noun'},
             for (var i = 1; i < 6; i++) {'lex': 'Reading $i'},
-            {'diac': 'النُّبُوَّةِ', 'cas': 'g'},
+            {'diac': 'النُّبُوَّةِ', 'cas': 'g', 'ca': true},
           ]),
         },
       )
@@ -209,6 +209,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('النُّبُوَّةِ'), findsOneWidget);
     expect(find.text('genitive'), findsOneWidget);
+    final contextual = find.text('CAMeLBERT-CA suggestion (experimental)');
+    await tester.ensureVisible(contextual);
+    await tester.pumpAndSettle();
+    await tester.tap(contextual);
+    await tester.pumpAndSettle();
+    expect(find.text('an-nubuwwati'), findsOneWidget);
+    expect(find.text('an-nubuwwatu'), findsNothing);
     await tester.ensureVisible(candidates);
     await tester.pumpAndSettle();
     await tester.tap(candidates);

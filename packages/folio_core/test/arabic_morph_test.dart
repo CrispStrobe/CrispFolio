@@ -2,6 +2,22 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Arabic dictionary fallbacks require independent agreement by source spelling', () {
+    final candidates = [
+      {'diac': 'أَلِحمدٍ', 'root': 'NTWS', 'lex': 'حمد'},
+      {'diac': 'الحَمْدُ', 'root': 'ح.م.د', 'lex': 'حَمْد'},
+      {'diac': 'الحَمْدِ', 'root': 'حمد', 'lex': 'حَمْد'},
+    ];
+    expect(arabicCandidateEvidence('الحمد', candidates), (lemma: 'حمد', root: 'حمد'));
+    candidates.add({'diac': 'الحَمْدَ', 'root': 'NTWS', 'lex': 'حمد'});
+    expect(arabicCandidateEvidence('الحمد', candidates), (lemma: 'حمد', root: null));
+    candidates.add({'diac': 'الحَمْدَ', 'root': 'حمد', 'lex': 'حَمِدَة'});
+    expect(arabicCandidateEvidence('الحمد', candidates), (lemma: null, root: null));
+    expect(camelRoot('ن.ب.أ'), 'نبأ');
+    expect(camelRoot('د.ح.ر.ج'), 'دحرج');
+    expect(camelRoot('NTWS'), isNull);
+  });
+
   test('isArabicWord and normalizeArabic strip diacritics and normalise hamza', () {
     expect(isArabicWord('بِسْمِ'), isTrue);
     expect(isArabicWord('λόγος'), isFalse);

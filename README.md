@@ -100,6 +100,24 @@ examples and the JSON field `matching`.
 commentary and source credits. For a single verse it includes cross-reference
 previews. Private bookmarks and personal notes stay out of this export.
 
+### Biblical dictionaries and topics
+
+English Bibles offer six optional historical reference works in **Reading aids**.
+The CLI and MCP dictionary lookup use the same headword index.
+
+```sh
+./folio get bible-easton bible-smith bible-hitchcock bible-hastings bible-schaff bible-nave
+./folio define Aaron --dictionary=bible-smith
+./folio define Aaron --dictionary=bible-nave
+```
+
+The [coverage audit](docs/BIBLICAL_COVERAGE.md) lists the pinned sources
+and entry counts. All six downloads carry CC BY 4.0 attribution. Entries
+preserve the authors’ wording, including historical interpretations of names.
+Smith’s 73 empty records are counted and skipped. The shared verse lists
+for Easton and Smith cannot reliably identify which author cited a passage.
+The reader keeps citations found in the individual definitions.
+
 ### Historical editions and textual criticism
 
 In Reading aids, choose **Commentaries and apparatus**. For a comparison at
@@ -108,7 +126,10 @@ John 1,18 with the Greek evidence and two period commentaries, try
 ```sh
 ./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
 ./folio compare JHN.1.18
-./folio notes JHN.1.18
+./folio notes JHN.1.18 --sources=gill-mat,geneva-notes
+./folio variants tagnt-notes --within=JHN.1.18 --witness=TR --strong=G5207
+./folio variants tagnt-notes --within=MAT.13.4 --witness=Treg --morph=V-2AAI-3P
+./folio variants tagnt-notes --kind=spelling --limit=25 --offset=0
 ./folio study tagnt G3056 --section=JHN
 ```
 
@@ -123,8 +144,22 @@ For a tractate of the Talmud, get Rashi and the Tosafists, and read what they sa
 supplies Greek forms, lemmas, morphology, glosses and edition sigla.
 Only N/n rows count towards word frequencies. The original STEP word IDs
 retain alternate numbering. The apparatus includes readings at 40 references
-absent from that base text. Sigla identify printed editions, not individual
-manuscripts. Consult the Münster view for manuscript evidence.
+absent from that base text. The apparatus records 3,932 meaning variants, 2,535 spelling variants
+and 4,450 additional word rows. These totals count individual readings.
+One source row can supply multiple readings with different support.
+
+Expand **Notes and readings** under a parallel edition and tap a siglum to
+filter by source. Tap it again to clear the filter. TR and Treg are distinct.
+The CLI and MCP tool `find_variant_readings` also accept `kind`, `within`,
+`strong`, `morph`, `offset` and `limit`. Use `tagnt-notes` for full coverage.
+Each variant hit includes the edition source and revision when available.
+A `base` object records the reading on exactly the same STEP word row.
+If no matching row exists, the field is absent. A shared token position
+alone is insufficient, since additional words can share an anchor.
+
+Only explicit support is searchable. A missing siglum alone does not establish
+an omission. Consult the Münster view for manuscript evidence. If you already
+installed TAGNT before this change, rebuild both packs to index the new fields.
 
 | Historical commentary | Pack IDs | Imported entries |
 | --- | --- | ---: |
@@ -147,9 +182,31 @@ the publisher, licence, credit and revision checks for each download.
 Tier A includes the public-domain CrossWire and SermonIndex modules,
 36 public-domain eBible editions, and CC BY 4.0 downloads for TCENT and
 STEPBible. Tier B adds `fbv` and `ulb` under CC BY-SA 4.0 outside store builds.
-The public-domain web mirror excludes licensed downloads. Use the native app
-or CLI if a publisher blocks direct browser requests. Turkish YTC (ND)
+The public-domain web mirror excludes licensed downloads. If a browser blocks
+a direct request, use **Publisher ZIP** on the catalogue entry, then
+**Verify and install ZIP** on that same entry. Keep the ZIP intact. The
+importer verifies the edition and applies the same tier and credit rules.
+For a multi-volume commentary, the same ZIP works for each volume. Turkish YTC (ND)
 and the Burmese archive with conflicting territorial terms are excluded.
+
+### Reproduce the biblical evidence checks
+
+Use the original [STEPBible source files](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Translators%20Amalgamated%20OT%2BNT)
+for Mat-Jhn and Act-Rev. Save the original bytes without changing line
+endings or the byte order mark. The first command checks the Git blob IDs,
+rebuilds the Greek text and apparatus offline, and checks readings at
+John 1,18 and Matthew 13,4. The second inspects a local publisher ZIP.
+
+```sh
+cd packages/folio_tools
+dart run tool/check_tagnt.dart Mat-Jhn.txt Act-Rev.txt
+dart run tool/biblical_coverage.dart gill-mat sigill.zip
+```
+
+Run the coverage command once per volume. Its JSON report includes source
+and revision, credit, licence tier, numbering, warnings and first and last
+references per book. Entry counts describe the imported material. They
+cannot establish that every intervening verse has a commentary.
 
 ## Search and compare
 

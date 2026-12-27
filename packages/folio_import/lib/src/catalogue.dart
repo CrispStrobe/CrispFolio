@@ -26,6 +26,7 @@ part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
+part 'catalogue/transmission.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -34,6 +35,7 @@ class CatalogueEntry {
     this.info,
     this._build, {
     this.closedToBrowsers = false,
+    this.verifiedArchive,
     this.alsoMade = false,
     this.madeAt = ourPacks,
     this._ticket,
@@ -48,14 +50,16 @@ class CatalogueEntry {
       'b19dc9ccff504b28c79f89829f382187a2774fc9';
   static const ourPacks = '$ourFiles/packs';
 
-  /// Optional, versioned Arabic data files served separately from the app.
-  static const arabicPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  /// Optional, versioned downloads served separately from the app.
+  static const readingPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
+  static const arabicPacks = readingPacks;
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
   CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
     : _build = null,
       alsoMade = true,
+      verifiedArchive = null,
       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
@@ -89,6 +93,10 @@ class CatalogueEntry {
   /// licence must allow.
   final bool closedToBrowsers;
 
+  /// Single publisher ZIP whose contents the builder authenticates against
+  /// a pinned digest. Readers can supply it locally if direct downloads fail.
+  final Uri? verifiedArchive;
+
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
   final Future<ImportResult> Function(PackInfo info, Loader fetch)? _build;
@@ -121,12 +129,15 @@ final List<CatalogueEntry> catalogue = [
   _mishnah,
   _rashi,
   _tatoebaEnDe,
+  _drey1819(true),
+  _drey1819(false),
   _whitakerLa,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
   _masnavi1,
   _munqidh,
   ..._openItiReadings,
+  ..._transmission,
   _edh,
   _bsb,
   ..._bibles,

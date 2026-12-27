@@ -1,0 +1,209 @@
+{
+  "0": {
+    "blocks": 0,
+    "words": 0,
+    "marked_words": 0,
+    "vowelled_words": 0,
+    "final_mark_words": 0,
+    "letters": 0,
+    "marked_letters": 0
+  },
+  "1": {
+    "blocks": 61,
+    "words": 2311,
+    "marked_words": 2267,
+    "vowelled_words": 2267,
+    "final_mark_words": 1997,
+    "letters": 8011,
+    "marked_letters": 6842
+  },
+  "2": {
+    "blocks": 0,
+    "words": 0,
+    "marked_words": 0,
+    "vowelled_words": 0,
+    "final_mark_words": 0,
+    "letters": 0,
+    "marked_letters": 0
+  },
+  "3": {
+    "blocks": 90,
+    "words": 3314,
+    "marked_words": 3310,
+    "vowelled_words": 3310,
+    "final_mark_words": 2884,
+    "letters": 11403,
+    "marked_letters": 9851
+  },
+  "5": {
+    "blocks": 41,
+    "words": 1519,
+    "marked_words": 1517,
+    "vowelled_words": 1517,
+    "final_mark_words": 1320,
+    "letters": 5269,
+    "marked_letters": 4579
+  },
+  "6": {
+    "blocks": 119,
+    "words": 3376,
+    "marked_words": 3372,
+    "vowelled_words": 3372,
+    "final_mark_words": 2995,
+    "letters": 11643,
+    "marked_letters": 10118
+  },
+  "7": {
+    "blocks": 98,
+    "words": 3203,
+    "marked_words": 3203,
+    "vowelled_words": 3203,
+    "final_mark_words": 2838,
+    "letters": 11002,
+    "marked_letters": 9612
+  },
+  "8": {
+    "blocks": 71,
+    "words": 2231,
+    "marked_words": 2228,
+    "vowelled_words": 2228,
+    "final_mark_words": 1988,
+    "letters": 7697,
+    "marked_letters": 6678
+  },
+  "9": {
+    "blocks": 20,
+    "words": 620,
+    "marked_words": 620,
+    "vowelled_words": 620,
+    "final_mark_words": 544,
+    "letters": 2148,
+    "marked_letters": 1853
+  },
+  "10": {
+    "blocks": 52,
+    "words": 1760,
+    "marked_words": 1758,
+    "vowelled_words": 1758,
+    "final_mark_words": 1541,
+    "letters": 6041,
+    "marked_letters": 5232
+  },
+  "11": {
+    "blocks": 44,
+    "words": 1493,
+    "marked_words": 1493,
+    "vowelled_words": 1493,
+    "final_mark_words": 1293,
+    "letters": 5172,
+    "marked_letters": 4471
+  },
+  "12": {
+    "blocks": 119,
+    "words": 3920,
+    "marked_words": 3918,
+    "vowelled_words": 3918,
+    "final_mark_words": 3445,
+    "letters": 13360,
+    "marked_letters": 11636
+  },
+  "13": {
+    "blocks": 176,
+    "words": 7303,
+    "marked_words": 7295,
+    "vowelled_words": 7295,
+    "final_mark_words": 6379,
+    "letters": 25447,
+    "marked_letters": 22160
+  },
+  "14": {
+    "blocks": 29,
+    "words": 606,
+    "marked_words": 606,
+    "vowelled_words": 606,
+    "final_mark_words": 551,
+    "letters": 2048,
+    "marked_letters": 1786
+  },
+  "15": {
+    "blocks": 33,
+    "words": 818,
+    "marked_words": 816,
+    "vowelled_words": 816,
+    "final_mark_words": 737,
+    "letters": 2862,
+    "marked_letters": 2460
+  },
+  "16": {
+    "blocks": 37,
+    "words": 759,
+    "marked_words": 756,
+    "vowelled_words": 756,
+    "final_mark_words": 673,
+    "letters": 2615,
+    "marked_letters": 2254
+  },
+  "17": {
+    "blocks": 35,
+    "words": 723,
+    "marked_words": 723,
+    "vowelled_words": 723,
+    "final_mark_words": 666,
+    "letters": 2483,
+    "marked_letters": 2161
+  },
+  "18": {
+    "blocks": 35,
+    "words": 769,
+    "marked_words": 769,
+    "vowelled_words": 769,
+    "final_mark_words": 699,
+    "letters": 2704,
+    "marked_letters": 2342
+  },
+  "19": {
+    "blocks": 85,
+    "words": 1735,
+    "marked_words": 1733,
+    "vowelled_words": 1733,
+    "final_mark_words": 1556,
+    "letters": 5948,
+    "marked_letters": 5139
+  },
+  "20": {
+    "blocks": 19,
+    "words": 410,
+    "marked_words": 410,
+    "vowelled_words": 410,
+    "final_mark_words": 379,
+    "letters": 1400,
+    "marked_letters": 1240
+  },
+  "21": {
+    "blocks": 46,
+    "words": 1109,
+    "marked_words": 1108,
+    "vowelled_words": 1108,
+    "final_mark_words": 984,
+    "letters": 3787,
+    "marked_letters": 3247
+  },
+  "22": {
+    "blocks": 28,
+    "words": 504,
+    "marked_words": 504,
+    "vowelled_words": 504,
+    "final_mark_words": 469,
+    "letters": 1725,
+    "marked_letters": 1504
+  },
+  "23": {
+    "blocks": 186,
+    "words": 4570,
+    "marked_words": 4568,
+    "vowelled_words": 4568,
+    "final_mark_words": 4136,
+    "letters": 15812,
+    "marked_letters": 13725
+  }
+}
