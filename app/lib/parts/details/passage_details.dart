@@ -676,6 +676,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       'note' when noteSourceOf(_pack.info.id) != null => noteSourceOf(
         _pack.info.id,
       )!.split(',').first,
+      'deleted' when a.data['kind'] == surplus => tr('Struck out by the editor'),
       _ => _noteTitles[a.type]!,
     };
     final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
@@ -697,8 +698,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
           'id',
           'region',
           noteOf,
+          ...placementKeys,
         }.contains(d.key))
-          d.value,
+          a.type == 'reading' && const {'wit', 'source'}.contains(d.key)
+              ? signsOf(_pack, d.value)
+              : d.value,
     ].join(', ');
     return Padding(
       padding: const EdgeInsets.only(top: 14),

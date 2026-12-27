@@ -199,8 +199,19 @@ Completed plan items and lanes, newest first.
   No version in the history of these pages is undamaged. But one of Boethius' *In Categorias* stood under another title, and is now here too (58,000 words).
 - The importer reads columns like `[159A]` and headings like `[03]`. Six works (Milo, Widukind, Autpert's *Vita Paldonis*, Cassiodorus' *Complexiones*, Sulpicius' *Dialogi*
   and a *Liber de computo*) had an invisible control character in their text, which is gone.
+- **Eriugena's commentary on the *Celestial Hierarchy* and the poems of Theodulf of Orléans** (74,000 words) come from mended pages too, where some 1,800 words were wrong. Theodulf's
+  page had up to a dozen verses on one line; they stand on lines of their own again.
+- **The commentary on all 150 Psalms under Bede's name** (354,000 words), after Migne, by psalm, part and paragraph.
 - **Candidus *De passione* and Dhuoda's *Liber manualis* had the same faults here**, unnoticed. They are replaced. Whoever has them keeps
   the damaged text until `folio get` replaces it.
+- **The states of a text.** Manuscripts, their correctors, the stages of a draft and the readings of scholars now have one common
+  model ([DESIGN.md](DESIGN.md#states-of-a-text)). From an edition with an apparatus we can give the text of each of its witnesses, and say for
+  every word how we know it. `folio states` shows them.
+- **TEI files keep their whole apparatus.** The importer had dropped grouped readings, hands, causes, stages and the list of witnesses, and had taken a
+  separate apparatus for a text of its own. It wrote words that an author had struck out into the text of a draft (`sourceDoc`), and joined words that are
+  marked one by one without blanks. The scholastic archive (SCTA) has the readings of the other witnesses. Transcripts from Münster have
+  the corrections at their words, and verses that only a corrector has, such as Mark 1:33 in Sinaiticus.
+- In the SBL apparatus, a variant of a word that a verse has more than once goes to the next one, not to the first again.
 
 ## 2026-12-26
 

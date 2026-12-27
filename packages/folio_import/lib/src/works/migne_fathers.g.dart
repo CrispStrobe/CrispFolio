@@ -399,6 +399,7 @@ migne-fathers.vita-bedae	la	16	Auctor incertus	Vita Bedae	Migne, Patrologia Lati
 migne-fathers.turgotus-vita-bedae	la	35	Turgotus Dunelmensis	Vita Bedae	Migne, Patrologia Latina 90	CAPUT,#,¶,!skip COMMENTARIUS PRAEVIUS>VEN. BEDAE VITA,!from Antonius a Wod;211437
 migne-fathers.beda-in-pentateuchum	la	604	Beda Venerabilis	Commentarii in Pentateuchum (auctor dubius)	Migne, Patrologia Latina 91	(?:EXPOSITIO|EXPLANATIO) IN,CAPUT|CAPP|CAPITA,¶;263962
 migne-fathers.beda-fragmenta-in-proverbia	la	39	Beda Venerabilis	Fragmenta in Proverbia Salomonis	Migne, Patrologia Latina 91	=,¶,!heads IN CAPUT|IN IDEM|DE SALOMONE;174432
+migne-fathers.beda-in-psalmos	la	2374	Beda Venerabilis	De libro Psalmorum (auctor dubius)	Migne, Patrologia Latina 93	IN PSALMUM,=,¶,!lines ARGUMENTUM|EXPLANATIO|COMMENTARIUS|PRAEFATIO|ENARRATIO;175885|175889|175891|175895|175922|175923|175921|175919|175917|175915|175913|175908|175905|175900|175899|175898
 migne-fathers.beda-aliquot-quaestiones	la	83	Beda Venerabilis	Aliquot quaestionum liber	Migne, Patrologia Latina 92	QUAESTIO,¶,+QUAESTIO I:Putant quidam magos;174524
 migne-fathers.beda-in-ioannem	la	894	Beda Venerabilis	In Evangelium S. Ioannis (auctor dubius)	Migne, Patrologia Latina 92	CAPUT,¶;263990
 migne-fathers.beda-in-matthaeum	la	346	Beda Venerabilis	In Evangelium S. Matthaei (auctor dubius)	Migne, Patrologia Latina 92	CAPUT,¶;263993

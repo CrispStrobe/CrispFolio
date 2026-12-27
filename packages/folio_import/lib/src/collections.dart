@@ -740,7 +740,7 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
 /// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
 /// sentences restored after the scan of the volume. The README there says how.
 const _mendedPages =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/55598cb27fb8398c40c382b5eec000b081c72840/mended';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/24ab8da51131c2243ad4b517856f10da8877bd18/mended';
 
 /// What a reader of such a page should know.
 const _mendedNote =
@@ -1095,7 +1095,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de62333529ad1aefb847c5b967c85deacb600c40/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1125,7 +1125,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de62333529ad1aefb847c5b967c85deacb600c40/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
     build: _migneLatin,
   ),
   Collection(

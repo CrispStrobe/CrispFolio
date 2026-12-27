@@ -3,6 +3,7 @@
 const rows = r'''
 migne-carolingian.eriugena-de-divisione-naturae	la	1560	Iohannes Scotus Eriugena	Periphyseon (De divisione naturae)	Migne, Patrologia Latina 122	LIBER,#,¶;206460
 migne-carolingian.eriugena-de-praedestinatione	la	230	Iohannes Scotus Eriugena	De praedestinatione	Migne, Patrologia Latina 122	CAPITULUM,%;206433
+migne-carolingian.eriugena-in-hierarchiam-caelestem	la	341	Iohannes Scotus Eriugena	Expositiones in Hierarchiam caelestem S. Dionysii	Migne, Patrologia Latina 122	CAPITULUM,§,¶;m206432
 migne-carolingian.eriugena-homilia-in-prologum	la	77	Iohannes Scotus Eriugena	Homilia in prologum Evangelii secundum Ioannem	Migne, Patrologia Latina 122	¶;206430
 migne-carolingian.eriugena-in-ioannem	la	142	Iohannes Scotus Eriugena	Commentarius in Evangelium secundum Ioannem	Migne, Patrologia Latina 122	FRAGMENTUM,¶;263970
 migne-carolingian.eriugena-in-mysticam-theologiam	la	36	Iohannes Scotus Eriugena	Expositiones in Mysticam theologiam S. Dionysii (auctor dubius)	Migne, Patrologia Latina 122	CAPITULUM,¶;206431
@@ -219,6 +220,7 @@ migne-carolingian.einhardus-vita-caroli	la	97	Einhardus	Vita Caroli Magni	Migne,
 migne-carolingian.einhardus-translatio-marcellini-et-petri	la	148	Einhardus	Historia translationis BB. Marcellini et Petri	Migne, Patrologia Latina 104	CAPUT,#;257669
 migne-carolingian.einhardus-epistolae	la	69	Einhardus	Epistolae	Migne, Patrologia Latina 104	EPISTOLA;256271
 migne-carolingian.theodulfus-capitula	la	44	Theodulfus Aurelianensis	Capitula ad presbyteros parochiae suae	Migne, Patrologia Latina 105	%;196395
+migne-carolingian.theodulfus-carmina	la	208	Theodulfus Aurelianensis	Carmina	Migne, Patrologia Latina 105	LIBER,=,/;m256990
 migne-carolingian.theodulfus-de-ordine-baptismi	la	48	Theodulfus Aurelianensis	De ordine baptismi	Migne, Patrologia Latina 105	%,¶;196396
 migne-carolingian.theodulfus-de-spiritu-sancto	la	102	Theodulfus Aurelianensis	De Spiritu Sancto	Migne, Patrologia Latina 105	¶;196397
 migne-carolingian.benedictus-anianensis-concordia-regularum	la	793	Benedictus Anianensis	De concordia regularum	Migne, Patrologia Latina 103	CAPUT,¶;228225

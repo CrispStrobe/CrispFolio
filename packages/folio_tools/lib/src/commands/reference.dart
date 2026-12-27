@@ -742,6 +742,71 @@ Iterable<String> readingSigla(String? support) => (support ?? '')
 
 final _siglaSplit = RegExp(r'[+,;\s]+'), _displacement = RegExp(r'[«»]\d+$');
 
+/// The states of a text, or the text of one of them.
+Future<Json> _states(Library library, Json a) async {
+  final pack = await openOnce(library, a['text'] as String);
+  final all = TextStates.of(pack);
+  if (all.states.isEmpty) {
+    throw UserError('This edition tells of no other state of its text: ${pack.info.id}');
+  }
+  final wanted = (a['state'] as String?)?.trim(), ref = a['ref'] as String?;
+  if (wanted == null || ref == null) {
+    final mentions = all.mentions;
+    return {
+      'source': _source(pack.info),
+      'states': [
+        for (final MapEntry(key: id, value: places) in mentions.entries)
+          if (all.states[id]! case final s
+              when wanted == null || s.id == wanted || s.sign == wanted)
+            {
+              'id': id,
+              'sign': s.sign,
+              'kind': s.kind.name,
+              'places': places,
+              'base': ?s.base,
+              'name': ?s.name,
+            },
+      ],
+    };
+  }
+  final state = all.states[wanted] ?? all.states.values.where((s) => s.sign == wanted).firstOrNull;
+  if (state == null) throw UserError('No state "$wanted" in ${pack.info.id}');
+  final found = _find(pack, ref), limit = a['limit'] as int;
+  return {
+    'source': _source(pack.info),
+    'state': state.toJson(),
+    'passages': [
+      for (final p in found.take(limit))
+        if (all.textOf(pack, p, state.id) case final runs)
+          {
+            'ref': pack.refs[p],
+            'text': stateText(runs),
+            'marked': stateText([
+              for (final r in runs)
+                (
+                  text: switch (r.basis) {
+                    StateBasis.unrecorded => '⟨?${r.text}⟩',
+                    StateBasis.lacking => ' ⟨…⟩ ',
+                    _ => r.text,
+                  },
+                  basis: r.basis,
+                  place: r.place,
+                ),
+            ]),
+            'differences': [
+              for (final r in runs)
+                if (r.place case final place?)
+                  if (place.readings.where((o) => o.shown).firstOrNull?.text ?? ''
+                      case final edition
+                      when r.basis != StateBasis.unrecorded && r.text.trim() != edition)
+                    {'here': r.text.trim(), 'edition': edition, 'basis': r.basis.name},
+            ],
+          },
+    ],
+    if (found.length > limit) 'more_passages': found.length - limit,
+  };
+}
+
 /// Concordance of explicitly attested readings. An edition's absence from
 /// the support list never implies a positive reading or a manuscript vote.
 Future<Json> _variants(Library library, Json a) async {

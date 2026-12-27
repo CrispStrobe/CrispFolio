@@ -296,6 +296,36 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'states',
+    'read_text_state',
+    'Lists the states of a text that an edition or a transcription tells of: manuscripts, their '
+        'correctors, stages of a draft, and scholars who propose readings. With state and ref, '
+        'gives the text as that one has it. What the edition does not say is marked: ⟨?word⟩ is '
+        'the word of the edition where states differ and nothing is said about this one, and '
+        '⟨…⟩ a gap.',
+    const [
+      _text,
+      Param('state', 'One of the listed names or signs, e.g. M, 01C1 or last'),
+      Param('ref', 'Passage or range; without one, the states are listed'),
+      Param('limit', 'Maximum passages to return', type: 'integer', fallback: 50),
+    ],
+    _states,
+    (r) => [
+      for (final s in _list(r, 'states'))
+        '${s['sign']}  ${s['kind']}  ${s['places']} places'
+            '${s['base'] == null ? '' : ', changes ${s['base']}'}'
+            '${s['name'] == null ? '' : '  ${s['name']}'}',
+      for (final p in _list(r, 'passages')) ...[
+        '${p['ref']}  ${p['marked']}',
+        for (final d in _list(p, 'differences'))
+          '  ${(d['here'] as String).isEmpty ? '–' : d['here']}  ]  '
+              '${(d['edition'] as String).isEmpty ? '–' : d['edition']}  (${d['basis']})',
+      ],
+      if (r['more_passages'] != null) '… ${r['more_passages']} more passages',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'compare',
     'compare_editions',
     'Puts the same biblical passage from all installed editions side by side. Editions that '
@@ -306,7 +336,7 @@ final List<Command> _studyCommands = [
       for (final e in _list(r, 'editions')) ...[
         '${e['id']}  ${e['text']}',
         for (final row in _list(e, 'apparatus'))
-          '  ${row['ref']}  ${row['kind']}  ${(row['data'] as Json).entries.map((d) => '${d.key}=${d.value}').join(' · ')}',
+          '  ${row['ref']}  ${row['kind']}  ${(row['data'] as Json).entries.where((d) => !placementKeys.contains(d.key)).map((d) => '${d.key}=${d.value}').join(' · ')}',
       ],
       if (r['note'] != null) 'Note: ${r['note']}',
     ].join('\n'),

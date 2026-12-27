@@ -175,13 +175,21 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   at 30 in Greek plays, then check Homer and Seneca. Preserve sentence
   matching where the ranges are ambiguous.
 
+### States of a text
+
+The model and the import are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
+
+1. The history of our own texts: record the 8,497 changes to the mended pages of Migne as a state, so that everyone can see
+   what we changed and why.
+2. The app: read a text as any witness has it, and compare more than two. The live apparatus from Münster as test.
+3. Edit readings, and write them out as TEI.
+4. Family trees of witnesses, with open-cbgm (MIT) as model.
+
+The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not
+record which witnesses agree with the text.
+
 ### Latin sources
 
-- Check the scans for Theodulf's poems (volume 105) and Eriugena on the
-  *Celestial Hierarchy* (122). Follow the [correction procedure](SOURCES.md#mended-pages)
-  and review verse breaks and Greek words by hand.
-- Retrieve and verify the missing commentary subpages of Bede's
-  *De libro Psalmorum* (volume 93).
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.
 

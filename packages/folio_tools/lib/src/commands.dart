@@ -194,5 +194,5 @@ Json _source(PackInfo info) => {
 /// What a remark says. `shown` only tells that the text itself reads so.
 String _remark(Map<Object?, Object?> data) => [
   for (final MapEntry(:key, :value) in data.entries)
-    if (key != noteOf) key == 'shown' ? 'in the text' : value,
+    if (key != noteOf && !placementKeys.contains(key)) key == 'shown' ? 'in the text' : value,
 ].join(' · ');

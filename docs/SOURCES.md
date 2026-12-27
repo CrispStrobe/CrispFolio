@@ -382,6 +382,8 @@ dubius*; *De elementis philosophiae* has its author, William of Conches. Then Tu
 church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
 (`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
 Bede's *Homiliae* came later, from [mended pages](#mended-pages): 49 genuine ones (`1.5.3`: book, homily, paragraph), and the 109 *subdititiae*, which are not his.
+So did the commentary *De libro Psalmorum* (volume 93, 16 subpages; not by Bede either): `118.5.2` is the second paragraph in the fifth part of Psalm 118. A psalm's parts are
+argument, explanation and commentary; Psalms 94 to 100, 118 and 122 to 150 have no commentary.
 Left out: his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
 chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
@@ -397,7 +399,7 @@ too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
-Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 each of Florus of Lyon and John Scotus Eriugena, 7 of Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
 Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Since 26 December 2026 also 79 works of 33 other writers up to
 the early 11th century: 8 each of Walafrid Strabo and Ratherius of Verona, 6 of Atto of Vercelli, 5 of Flodoard, 4 of Amalarius, 3 each of
@@ -421,11 +423,11 @@ again like those of the church fathers after a change of the importer.
 
 From [mended pages](#mended-pages): Jonas of Orléans *De institutione laicali*, *De institutione regia*, *De cultu imaginum* and the translation of
 St Hubert; Hilduin's *Passio S. Dionysii*; Rabanus' *De ecclesiastica disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Liber poenitentium*, letters and the
-*Vita* of Mary Magdalene ascribed to him; Agobard's *De correctione antiphonarii*; and Candidus *De passione* and Dhuoda, which were here
+*Vita* of Mary Magdalene ascribed to him; Agobard's *De correctione antiphonarii*; Eriugena's *Expositiones* on the
+*Celestial Hierarchy*, cited by chapter and section of Dionysius (chapters 4 to 6 are not in Migne); the poems of Theodulf, by book, poem and verse; and Candidus *De passione* and Dhuoda, which were here
 with those faults before.
 
-Left out, since their pages are spoiled in the same way: Eriugena's *Expositiones super Ierarchiam caelestem*, and Theodulf's poems, where a verse ends with
-*questo riferimento???*. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
+Left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
 *Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
 and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus' *Summarium* is the same text as his
 *Collectiones*. Since 27 December 2026 also 15 smaller works from volumes 99 to 140: Alcuin's *Officia per ferias*, *Liber sacramentorum*, *De incarnatione* and *De cursu et saltu lunae*,
@@ -443,19 +445,24 @@ turned words into Italian (*resurrezione*, *CAPITOLO*, *Giovanna* for *Joan.*) o
 (*voce* for *item*, *in suo* for *in his*), and dropped whole sentences after the word *est*.
 
 **No earlier version is better.** Wikimedia's [full history](https://dumps.wikimedia.org/other/mediawiki_content_history/lawikisource/)
-of 1 December 2026 has 181 versions of these pages and of the two that are left out. In each page the first version with the text already has the faults,
+of 1 December 2026 has 181 versions of these pages. In each page the first version with the text already has the faults,
 and so has the older page of all of Bede's homilies, before they were divided. None of the places that we mended was right in a version before.
 We also looked for other copies under any title, by eight phrases from each work. Two were found and helped. Boethius' *In Categorias* stands
 undamaged on a page of 2007, *In categorias Aristotelis commentaria*, from which we now have it. And the *Vita secunda sancti Huberti* contains Jonas'
 translation of St Hubert after another edition. Compared with it, two errors were left in the 1,174 words of our mended text; they are corrected.
 
-Seventeen pages, 521,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
+Nineteen pages, 595,000 words, are mended in [`mended/`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/mended) of our mirror. A page with
 `"mended": true` in `tool/migne_*.json` comes from there (`m227785` in the place of the work). They were compared word by word with a scan of the
-volume (94, 104, 106, 112), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
+volume (94, 104, 105, 106, 112, 122), which has faults of its own. So a word of the scan is taken only where that of the page is rare in 4,600 undamaged
 pages, or is what a translator makes of it, and where that of the scan is known from them. Doubtful places
-were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 6,846 places
-changed, about 9,100 words, and 78 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
+were decided by hand. On a page without damage the program changed 9 of 86,778 words. In all 8,497 places
+changed, about 11,000 words, and some 80 lost sentences came back. Each change is listed there beside the text, with the programs. Nobody has compared the pages with the
 print word for word: some errors remain, and a note in the texts says so. Two lost sentences are illegible in the scan.
+
+In Theodulf's poems the translator took Latin for English: *eat* had become *mangia*, *famine* had become *carestia*. From the end of the first book on, the page also
+had up to a dozen verses on one line. A program divided these 237 lines into 2,649 verses, by the number of their syllables and by the capitals. On the 1,516 verses
+that the page had kept, it made some six mistakes. In Eriugena the Greek words are those of the page, since the scan cannot be read there, and two short passages (in 10.3 and around the
+beginning of 12) could not be compared.
 
 **What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
 begins with the first words to the next one with the others (Liutprand, Widukind, John the Deacon; Pertz on Einhard). `!heads A|B` makes headings of

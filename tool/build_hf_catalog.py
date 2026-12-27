@@ -875,7 +875,7 @@ Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 
 Besides these, `packs/` has works of Latin church fathers, Carolingian writers and popes, councils and liturgy
 ready to open in CrispFolio (CC BY-SA 4.0, from Latin Wikisource). They are not in `manifest.jsonl`; see
-`packs/README.md` and `packs/index.jsonl`. `mended/` has seventeen of the pages, restored after an automatic
+`packs/README.md` and `packs/index.jsonl`. `mended/` has nineteen of the pages, restored after an automatic
 translation had damaged them, with a list of all changes.
 
 ## Rights and attribution
