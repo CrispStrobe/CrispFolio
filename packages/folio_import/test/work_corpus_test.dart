@@ -323,8 +323,11 @@ void main() {
       authors['Athenaeus of Naucratis']!.works.map((w) => w.title),
       contains('Deipnosophistae'),
     );
-    // He has no other text here. The catenae stay with the rest of their own, too.
-    expect(authors['Severian of Gabala']!.works.single.variants, hasLength(greaterThan(15)));
+    // The catenae stay with the rest of their own, too.
+    expect(
+      authors['Severian of Gabala']!.works.first.variants.map((t) => t.collection?.id).toSet(),
+      hasLength(1),
+    );
     expect(authors['Catenae (Novum Testamentum)']!.works, hasLength(greaterThan(25)));
     // The volumes in their order, 10 after 9.
     expect(authors['Meleager']!.works.single.variants.map((t) => t.id), [

@@ -17,7 +17,9 @@ import 'package:folio_import/folio_import.dart'
         manuscriptsAddress,
         noteOf,
         worksOf,
-        worksWith;
+        worksWith,
+        translatorOfPack,
+        worksInGraeca;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
@@ -184,6 +186,7 @@ Json _source(PackInfo info) => {
   'id': info.id,
   'title': info.title,
   'edition': ?info.edition,
+  'translator': ?translatorOfPack(info),
   'licence': info.licence.id,
   'attribution': info.attribution,
 };

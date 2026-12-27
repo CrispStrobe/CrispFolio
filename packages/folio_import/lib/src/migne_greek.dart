@@ -26,6 +26,8 @@ ImportResult importMigneGreek(String source, PackInfo info) {
     language: info.language,
   );
 
+  // The files of volume 87, part 2, count its columns from 22, and Migne from 1545.
+  final before = info.id.startsWith('pg87-2.') ? 1523 : 0;
   final paragraphs = <String, int>{};
   // Until the first number.
   var column = '0', heading = '', from = 0;
@@ -51,7 +53,8 @@ ImportResult importMigneGreek(String source, PackInfo info) {
   for (final m in _break.allMatches(body)) {
     piece(m.start);
     from = m.end;
-    column = m[1] ?? m[3] ?? column;
+    final number = m[1] ?? m[3];
+    if (number != null) column = '${int.parse(number) + before}';
     final title = m[2]?.trim() ?? '';
     if (title.isNotEmpty && !const {'[beginning]', '[continued]'}.contains(title)) {
       heading = heading.isEmpty ? title : '$heading. $title';

@@ -49,6 +49,7 @@ class _LibraryPageState extends State<LibraryPage> {
         info.title,
         info.shownTitle,
         info.edition,
+        translatorOfPack(info),
         info.shownEdition,
         info.id,
         info.language,

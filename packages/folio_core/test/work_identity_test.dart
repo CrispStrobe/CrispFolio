@@ -397,6 +397,53 @@ void main() {
     expect(authors[2].variantCount, 3);
   });
 
+  test('between a language and its texts stand the translators', () {
+    final texts = [
+      _info('grc', 'Euthyphro', author: 'Plato'),
+      _info('en-a', 'Euthyphro', author: 'Plato', language: 'en'),
+      _info('en-b', 'Euthyphro', author: 'Plato', language: 'en'),
+      _info('en-c', 'Euthyphro', author: 'Plato', language: 'en'),
+      _info('en-d', 'Euthyphro', author: 'Plato', language: 'en'),
+      _info('volume', 'Opera', author: 'Plato', language: 'la'),
+    ];
+    const names = {'en-b': 'Fowler', 'en-c': 'Jowett', 'en-d': 'Fowler'};
+    final work = Corpus.of(
+      texts,
+      factsOf,
+      translatorOf: (t) => names[t.id],
+      within: {
+        'volume': const [
+          WorkWithin(work: 'grc', place: '3', translator: 'Ficinus', language: 'grc'),
+          WorkWithin(author: 'Plato', title: 'Sisyphus', place: '7', language: 'grc'),
+        ],
+      },
+    ).authors.single.works;
+    final euthyphro = work.singleWhere((w) => w.title == 'Euthyphro');
+    expect(
+      [
+        for (final l in euthyphro.languages)
+          (
+            l.language,
+            l.original,
+            [
+              for (final t in l.translators)
+                '${t.translator}: ${t.variants.map((v) => v.id).join(' ')}',
+            ],
+          ).toString(),
+      ],
+      [
+        '(grc, true, [null: grc])',
+        '(la, false, [Ficinus: volume])',
+        '(en, false, [Fowler: en-b en-d, Jowett: en-c, null: en-a])',
+      ],
+    );
+    expect(euthyphro.translators, {'Ficinus', 'Fowler', 'Jowett'});
+    expect(euthyphro.placeIn('volume'), '3');
+    // There is no Greek text of this one, but its Latin is a translation all the same.
+    final sisyphus = work.singleWhere((w) => w.title == 'Sisyphus').languages.single;
+    expect((sisyphus.original, sisyphus.translators.single.translator), (false, null));
+  });
+
   test('one work has different numbers, spellings and titles in the collections', () {
     final all = corpus([
       _info('tlg0059.tlg001.perseus-grc1', 'Euthyphro', author: 'Plato'),
