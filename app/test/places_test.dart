@@ -154,7 +154,9 @@ void main() {
             ..annotations.add(Annotation('milestone', at, at, {'unit': 'PG', 'n': '124.$n'}))
             ..passage('$id${at ~/ 5}');
           for (var w = 0; w < 5; w++, at++) {
-            pack.token('$language$n$w');
+            // Two words that render each other, not at the same height.
+            final told = language == 'grc' ? (3, 'εἰρήνη') : (1, 'pax');
+            pack.token(page == 0 && letter == 'B' && w == told.$1 ? told.$2 : '$language$n$w');
           }
         }
       }
@@ -188,5 +190,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(_shown('la502B0'), findsOneWidget);
     expect(find.textContaining('divided differently'), findsNothing);
+
+    // A tap on a word shows which one renders it. These links are in no file, so they cannot be corrected.
+    await tester.tapOnText(find.textRange.ofSubstring('εἰρήνη').first);
+    await tester.pumpAndSettle();
+    expect(find.text('pax'), findsOneWidget);
+    expect(find.text('Correct the link'), findsNothing);
   });
 }

@@ -12,6 +12,11 @@ Completed plan items and lanes, newest first.
   Charles's circle, the *Odes of Solomon*, apocryphal acts, the *Didascalia* and other church orders, the liturgies of the East, the *Lausiac History* and the *Sayings of the Fathers*,
   chronicles from Joshua the Stylite to John of Nikiu, Gildas and Patrick. Many come from Syriac, Coptic and Ethiopic. Where we have the original, they stand beside it
   ([where they come from](SOURCES.md#early-christian-and-jewish-writings-in-english)).
+- **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
+  counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
+  six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
+- **Greek of four more volumes.** 10, 19, 131 and 143 are read and checked, 609,000 words. Apostrophes, words broken at the end of a
+  line and lines read twice come out right now ([how](GREEK_OCR.md#what-becomes-of-it)).
 - **The Church Fathers in English.** Of the works of the Fathers only three had a translation. Now 372 works by over seventy authors, 13.5 million
   words, stand in the catalogue in the translations of Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*: Augustine from the
   *Confessions* to the sermons on the Psalms, Chrysostom's homilies, Jerome's letters, Tertullian, Origen, Ephrem and Aphrahat. 277 of them stand beside the Greek, Latin or

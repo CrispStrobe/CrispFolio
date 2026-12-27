@@ -52,6 +52,11 @@ The result is one `<volume>.rows.jsonl.gz` for each volume, about 3.5 MB: per pa
    takes under a minute and makes 330,362 words, 3.2 MB. The Greek texts named under `reference` have to be in the library.
 4. Check each volume: the columns are in order, and of the words of four letters or more about as many are in the other Greek texts as
    for volume 142 (88 %; Calfa's volumes have 77 to 90 %). Compare a page with its picture. Look at volume 39 closely: it has many notes.
+   What the model adds is taken out in step 2 (`cleaned`): in 3 % of the lines an accent before the first letter; at 5 to 7 % of the
+   words broken at the end of a line their accent again on a vowel of its own (`λέ-` `έγομεν`); and lines that two strips hold. So nothing
+   has to be read again for this. Pages with only a few Greek lines below other text, such as the beginning of a book, are not found as
+   Greek: in volume 131 the four lines of column 601 are missing.
+   Volumes 10, 19, 131 and 143 are checked: 145,210, 153,289, 161,809 and 149,023 words, 94, 87, 84 and 84 % of the long ones known.
 5. Ask the owner, then upload the packs to `cstr/crispfolio-sources`, where they stay for good, and only then land steps 2 and 3: the app
    offers what the catalogue lists. Name the model and its licence (CC BY 4.0) in the notes of the collection and in SOURCES.md.
 
