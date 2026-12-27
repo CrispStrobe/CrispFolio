@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'match_texts.dart';
 import 'pack.dart';
+import 'word_pairs.dart';
 import 'work_identity.dart' show basePackId;
 
 /// The ids that the volume of the Patrologia Graeca with [id] can have in another language or reading: `pg.124` for
@@ -33,7 +36,16 @@ class FacingColumns {
   FacingColumns._(this._stretches, Pack pack, Pack other)
     : _here = _LikeWords(pack),
       _there = _LikeWords(other),
-      _fine = List.filled(_stretches.length, null);
+      _fine = List.filled(_stretches.length, null),
+      _linked = List.filled(_stretches.length, null) {
+    if (WordPairs.greekLatin case final pairs?) {
+      final first = pack.info.language == 'grc';
+      if (first && other.info.language == 'la' ||
+          pack.info.language == 'la' && other.info.language == 'grc') {
+        _linker = _Linker(pairs, _here, _there, first: first);
+      }
+    }
+  }
 
   /// Those of [pack] and [other], or null if these are not two languages of the same volume.
   static FacingColumns? of(Pack pack, Pack other) {
@@ -85,7 +97,7 @@ class FacingColumns {
 
   /// Stretch [i], divided further at words that look alike in both languages, such as names, or `ἀπόστολος` and
   /// `apostolus`, if they stand once in each and not far from where they are expected.
-  List<_Stretch> _divided(int i) => _fine[i] ??= () {
+  List<_Stretch> _divided(int i) {
     final s = _stretches[i], much = (s.otherTo - s.otherFrom) / (s.to - s.from);
     final there = _there.once(s.otherFrom, s.otherTo);
     final pairs = [
@@ -114,7 +126,7 @@ class FacingColumns {
       for (var i = cuts.length - 1; i > 0; i--)
         (from: cuts[i].$1, to: cuts[i - 1].$1, otherFrom: cuts[i].$2, otherTo: cuts[i - 1].$2),
     ];
-  }();
+  }
 
   /// The parts of the columns: where the words of each letter begin and end.
   static Map<(String, int), Map<String, (int, int)>> _parts(Pack pack) {
@@ -149,19 +161,76 @@ class FacingColumns {
 
   final List<_Stretch> _stretches;
   final List<List<_Stretch>?> _fine;
+  final List<_Linked?> _linked;
   final _LikeWords _here, _there;
+  _Linker? _linker;
+
+  /// Whether the words themselves are linked, too.
+  bool get linksWords => _linker != null;
+
+  /// The words from [from] up to [to] of which it is known which one renders them, or which they render.
+  Iterable<({int here, int there, double sure})> links(int from, int to) sync* {
+    if (_linker == null) return;
+    for (var i = _at(from); i < _stretches.length && _stretches[i].from < to; i++) {
+      for (final l in _words(i).links) {
+        if (l.here >= from && l.here < to) yield l;
+      }
+    }
+  }
+
+  /// The first stretch that ends after [token].
+  int _at(int token) {
+    var low = 0, high = _stretches.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      _stretches[mid].to <= token ? low = mid + 1 : high = mid;
+    }
+    return low;
+  }
+
+  /// Whether the next stretch begins where stretch [i] ends, in both texts.
+  bool _follows(int i) =>
+      i + 1 < _stretches.length &&
+      _stretches[i + 1].from == _stretches[i].to &&
+      _stretches[i + 1].otherFrom == _stretches[i].otherTo;
+
+  /// The linked words of stretch [i], and the places that they show.
+  _Linked _words(int i) => _linked[i] ??= () {
+    final s = _stretches[i];
+    // What goes before and after helps at the edges.
+    final near = [
+      if (i > 0 && _follows(i - 1)) ..._divided(i - 1),
+      ..._divided(i),
+      if (_follows(i)) ..._divided(i + 1),
+    ];
+    return _linker!.link(s, near);
+  }();
+
+  /// Stretch [i], divided at the places that the linked words show.
+  List<_Stretch> _refined(int i) => _fine[i] ??= () {
+    if (_linker == null) return _divided(i);
+    final s = _stretches[i], places = _words(i).places;
+    int start(int k) => _words(k).places[0] ?? _stretches[k].otherFrom;
+    // The next stretch begins where this one ends, also in the other text.
+    final from = i > 0 && _follows(i - 1) ? start(i) : s.otherFrom;
+    final to = math.max(from + 1, _follows(i) ? start(i + 1) : s.otherTo);
+    final out = <_Stretch>[];
+    var t = s.from, u = from;
+    for (final MapEntry(key: at, value: place) in places.entries) {
+      if (at == 0 || place == null || place <= u || place >= to) continue;
+      out.add((from: t, to: s.from + at, otherFrom: u, otherTo: place));
+      t = s.from + at;
+      u = place;
+    }
+    return out..add((from: t, to: s.to, otherFrom: u, otherTo: to));
+  }();
 
   /// What stands beside the words [from] up to [to]: a stretch of the other text for each column, none if nothing
   /// does.
   List<({int from, int to})> beside(int from, int to) {
     final out = <({int from, int to})>[];
-    var low = 0, high = _stretches.length;
-    while (low < high) {
-      final mid = (low + high) >> 1;
-      _stretches[mid].to <= from ? low = mid + 1 : high = mid;
-    }
-    for (var i = low; i < _stretches.length && _stretches[i].from < to; i++) {
-      for (final s in _divided(i)) {
+    for (var i = _at(from); i < _stretches.length && _stretches[i].from < to; i++) {
+      for (final s in _refined(i)) {
         if (s.to <= from || s.from >= to) continue;
         final much = (s.otherTo - s.otherFrom) / (s.to - s.from);
         int at(int t) => s.otherFrom + ((t.clamp(s.from, s.to) - s.from) * much).round();
@@ -186,14 +255,14 @@ class _LikeWords {
   final Layer _text;
   final _known = <int, String?>{};
 
+  String? key(int token) =>
+      _known.putIfAbsent(_text.id(token), () => likeKey(_text.value(token), _pack.info.language));
+
   /// Where the words stand that occur once from [from] up to [to].
   Map<String, int> once(int from, int to) {
     final out = <String, int>{}, twice = <String>{};
     for (var t = from; t < to; t++) {
-      final word = _known.putIfAbsent(
-        _text.id(t),
-        () => likeKey(_text.value(t), _pack.info.language),
-      );
+      final word = key(t);
       if (word == null) continue;
       if (out.containsKey(word)) twice.add(word);
       out[word] = t;
@@ -201,5 +270,178 @@ class _LikeWords {
     return out..removeWhere((word, _) => twice.contains(word));
   }
 }
+
+/// The words of a stretch that are linked, and where some of its words stand in the other text, by their distance
+/// from its beginning.
+typedef _Linked = ({List<({int here, int there, double sure})> links, Map<int, int?> places});
+
+/// Links the words of two columns by what [WordPairs] knows. Each word is explained by those near its place in the
+/// other text; two words are linked if each explains the other best. The links then correct the places, and it
+/// starts over.
+class _Linker {
+  _Linker(this._pairs, this._here, this._there, {required this._first});
+
+  final WordPairs _pairs;
+  final _LikeWords _here, _there;
+
+  /// Whether the text is in the language that the pairs begin with.
+  final bool _first;
+
+  late final _Words _mine = _Words(_here, (f) => _pairs.number(f, first: _first)),
+      _other = _Words(_there, (f) => _pairs.number(f, first: !_first));
+
+  /// How much it says if words look alike, and how much a link has to have.
+  static const _alike = 0.3, _least = 0.15;
+
+  /// So many words lie between the places that are kept.
+  static const _step = 12;
+
+  _Linked link(_Stretch s, List<_Stretch> near) {
+    final a = math.max(near.first.from, s.from - 60), b = math.min(near.last.to, s.to + 60);
+    final c = near.map((n) => n.otherFrom).reduce(math.min),
+        d = near.map((n) => n.otherTo).reduce(math.max);
+    final here = List<double?>.filled(b - a, null), there = List<double?>.filled(d - c, null);
+    for (final n in near) {
+      final much = (n.otherTo - n.otherFrom) / (n.to - n.from);
+      for (var t = math.max(a, n.from); t < math.min(b, n.to); t++) {
+        here[t - a] = n.otherFrom + (t + .5 - n.from) * much - c;
+      }
+      for (var u = n.otherFrom; u < n.otherTo; u++) {
+        there[u - c] = n.from + (u + .5 - n.otherFrom) / much - a;
+      }
+    }
+    final mine = _mine.part(a, b), other = _other.part(c, d);
+    // What each word can be linked to, and how likely each of the two is where the other stands.
+    final forth = [for (final _ in mine) <(int, double)>[]],
+        back = [for (final _ in other) <(int, double)>[]];
+    final places = <int, List<int>>{}, looks = <String, List<int>>{};
+    for (final (j, y) in other.indexed) {
+      if (y.number >= 0) (places[y.number] ??= []).add(j);
+      if (y.like case final like?) (looks[like] ??= []).add(j);
+    }
+    for (final (i, x) in mine.indexed) {
+      final partners = _pairs.partners(x.number, first: _first), alike = looks[x.like] ?? const [];
+      void add(int j, int share) {
+        final more = alike.contains(j) ? _alike : 0.0;
+        forth[i].add((j, share % 100 / 99 + more));
+        back[j].add((i, share ~/ 100 / 99 + more));
+      }
+
+      final found = <int>{};
+      for (final y in partners.length < places.length ? partners.keys : places.keys) {
+        if ((partners[y], places[y]) case (final share?, final there?)) {
+          for (final j in there) {
+            found.add(j);
+            add(j, share);
+          }
+        }
+      }
+      for (final j in alike) {
+        if (!found.contains(j)) add(j, 0);
+      }
+    }
+    var links = const <(int, int, double)>[];
+    for (var round = 0; round < 3; round++) {
+      final reach = round == 0 ? 14.0 : 9.0;
+      final to = _explain(mine, here, forth, reach), fro = _explain(other, there, back, reach);
+      links = [
+        for (final (i, (j, sure)) in to.indexed)
+          if (j >= 0 && fro[j].$1 == i && sure * fro[j].$2 > _least) (i, j, sure * fro[j].$2),
+      ];
+      final telling = [
+        for (final (i, j, _) in links)
+          if (mine[i].share < .005) (i, j),
+      ];
+      _move(here, telling);
+      _move(there, [for (final (i, j) in telling) (j, i)]..sort((x, y) => x.$1 - y.$1));
+    }
+    return (
+      links: [
+        for (final (i, j, sure) in links)
+          if (a + i >= s.from && a + i < s.to) (here: a + i, there: c + j, sure: sure),
+      ],
+      places: {
+        for (var t = s.from; t < s.to; t += _step)
+          t - s.from: switch (here[t - a]) {
+            final p? => (p + c).round().clamp(c, d),
+            null => null,
+          },
+      },
+    );
+  }
+
+  /// For each of [words], which has its place in [places], which of the words that it [can] be linked to explains it
+  /// best, or -1, and how sure that is.
+  static List<(int, double)> _explain(
+    List<_Word> words,
+    List<double?> places,
+    List<List<(int, double)>> can,
+    double reach,
+  ) {
+    final out = List.filled(words.length, (-1, 0.0));
+    for (final (i, place) in places.indexed) {
+      if (place == null) continue;
+      var sum = words[i].share, best = 0.0, which = -1;
+      for (final (j, likely) in can[i]) {
+        final far = (j - place).abs();
+        if (far > reach * 3.5) continue;
+        final p = likely * math.exp(-far / reach);
+        sum += p;
+        if (p > best) {
+          best = p;
+          which = j;
+        }
+      }
+      if (which >= 0) out[i] = (which, best / sum);
+    }
+    return out;
+  }
+
+  /// Moves each of the [places] as far as most of the [links] around it are off.
+  static void _move(List<double?> places, List<(int, int)> links) {
+    final before = List.of(places);
+    var first = 0;
+    for (final (i, place) in before.indexed) {
+      if (place == null) continue;
+      while (first < links.length && links[first].$1 < i - 15) {
+        first++;
+      }
+      final off = [
+        for (var k = first; k < links.length && links[k].$1 <= i + 15; k++)
+          if (before[links[k].$1] case final p?) links[k].$2 - p,
+      ]..sort();
+      if (off.length >= 4) places[i] = place + off[off.length ~/ 2];
+    }
+  }
+}
+
+/// The words of a text as [WordPairs] numbers them.
+class _Words {
+  _Words(this._like, this._number) : _form = _like._pack.layer('form')! {
+    for (var t = 0; t < _like._pack.tokenCount; t++) {
+      _count.update(number(t), (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+
+  final _LikeWords _like;
+  final Layer _form;
+  final int Function(String form) _number;
+  final _numbers = <int, int>{}, _count = <int, int>{};
+
+  int number(int token) => _numbers[_form.id(token)] ??= _number(_form.value(token));
+
+  /// The words from [from] up to [to].
+  List<_Word> part(int from, int to) => [
+    for (var t = from; t < to; t++)
+      (
+        number: number(t),
+        like: _like.key(t),
+        share: (number(t) < 0 ? 1 : _count[number(t)]!) / _like._pack.tokenCount,
+      ),
+  ];
+}
+
+/// The number of a word, how it looks in any language, and how much of its text it is.
+typedef _Word = ({int number, String? like, double share});
 
 typedef _Stretch = ({int from, int to, int otherFrom, int otherTo});
