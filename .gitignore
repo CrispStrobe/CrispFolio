@@ -13,3 +13,6 @@ coverage/
 # Python bytecode caches.
 __pycache__/
 *.py[cod]
+
+# Local copies of the optional web document decoders.
+/app/web/scan-codecs/

@@ -2,8 +2,8 @@ part of 'proofread_page.dart';
 
 /// Only the displayed leaf is downloaded. A paragraph crossing a page break
 /// gets separate controls for each part, including changes of library copy.
-class _DreyScan extends StatelessWidget {
-  const _DreyScan({
+class _ProofScan extends StatelessWidget {
+  const _ProofScan({
     required this.proof,
     required this.spans,
     required this.selected,
@@ -12,10 +12,10 @@ class _DreyScan extends StatelessWidget {
     required this.local,
   });
 
-  final DreyProof proof;
-  final List<DreySpan> spans;
-  final DreySpan selected;
-  final ValueChanged<DreySpan> onPage;
+  final ScanProof proof;
+  final List<ScanSpan> spans;
+  final ScanSpan selected;
+  final ValueChanged<ScanSpan> onPage;
   final VoidCallback onAttach;
   final Uint8List? local;
 
@@ -36,7 +36,7 @@ class _DreyScan extends StatelessWidget {
               ),
             Expanded(
               child: Text(
-                '$n · ${page["witness"]} · ${page["leaf"]}',
+                [n, page['witness'], ?page['leaf']].join(' · '),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -53,19 +53,20 @@ class _DreyScan extends StatelessWidget {
               icon: const Icon(Icons.image_outlined),
               onPressed: onAttach,
             ),
-            IconButton(
-              tooltip: tr('Open library copy'),
-              icon: const Icon(Icons.open_in_new),
-              onPressed: () async {
-                final link = Uri.parse(page['url'] as String);
-                try {
-                  if (await launchUrl(link, mode: LaunchMode.externalApplication)) return;
-                } catch (_) {
-                  /* Show the address if there is no browser. */
-                }
-                if (context.mounted) ShelfScope.of(context).notices.say(link.toString());
-              },
-            ),
+            if (page['url'] != null)
+              IconButton(
+                tooltip: tr('Open library copy'),
+                icon: const Icon(Icons.open_in_new),
+                onPressed: () async {
+                  final link = Uri.parse(page['url'] as String);
+                  try {
+                    if (await launchUrl(link, mode: LaunchMode.externalApplication)) return;
+                  } catch (_) {
+                    /* Show the address if there is no browser. */
+                  }
+                  if (context.mounted) ShelfScope.of(context).notices.say(link.toString());
+                },
+              ),
           ],
         ),
         Expanded(
@@ -76,6 +77,8 @@ class _DreyScan extends StatelessWidget {
             child: SizedBox.expand(
               child: local != null
                   ? Image.memory(local!, fit: BoxFit.contain)
+                  : proof.localId != null
+                  ? _StoredPage(key: ValueKey((proof.localId, n)), proof: proof, label: n)
                   : Image.network(
                       proof.image(n).toString(),
                       fit: BoxFit.contain,
@@ -94,6 +97,32 @@ class _DreyScan extends StatelessWidget {
       ],
     );
   }
+}
+
+class _StoredPage extends StatefulWidget {
+  const _StoredPage({super.key, required this.proof, required this.label});
+  final ScanProof proof;
+  final String label;
+  @override
+  State<_StoredPage> createState() => _StoredPageState();
+}
+
+class _StoredPageState extends State<_StoredPage> {
+  Future<Uint8List?>? _read;
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List?>(
+    future: _read ??= ShelfScope.of(context).scans.read(widget.proof, widget.label),
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      final bytes = snapshot.data;
+      Widget missing() => Center(child: Text(tr('Choose scan image')));
+      return bytes == null
+          ? missing()
+          : Image.memory(bytes, fit: BoxFit.contain, errorBuilder: (_, _, _) => missing());
+    },
+  );
 }
 
 class _RevisionList extends StatelessWidget {

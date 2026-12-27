@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/batch_ocr_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/import_page.dart';
@@ -64,6 +65,39 @@ void main() {
     await tester.tap(find.text(text).last);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('ordinary Import keeps local scans, edits and history after reopening', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([], storage: storage);
+    final bytes = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC',
+    );
+    files.picked = [
+      for (final name in ['sheet1.PNG', 'sheet2.png'])
+        XFile.fromData(bytes, name: name, path: name),
+    ];
+    await show(tester, shelf, const Size(1150, 1500));
+    await open(tester, const ImportPage());
+    await tap(tester, 'Choose files');
+    await tap(tester, 'Import and transcribe locally');
+    expect(find.text('1 · sheet1.PNG'), findsOneWidget);
+    final id = shelf.packs.single.id;
+    await tester.enterText(find.widgetWithText(TextField, 'Transcription (1.1)'), 'Eine Seite.');
+    await tester.tap(find.byTooltip('Next passage'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 · sheet2.png'), findsOneWidget);
+    final reopened = await shelfWith([], storage: storage);
+    final pack = await reopened.open(id);
+    expect(pack.passageCount, 2);
+    expect(pack.passageText(0).trim(), 'Eine Seite.');
+    expect(proofreadHistoryOf(pack, 0), hasLength(1));
+    final index = await reopened.scans.index(pack);
+    expect(await reopened.scans.read(index!, '2'), bytes);
+    await reopened.remove(id);
+    expect(storage.files.keys.where((k) => k.startsWith('$id.')), isEmpty);
+  });
 
   testWidgets('batch OCR maps by filename and rejects a different selection', (tester) async {
     final shelf = await shelfWith([]);
@@ -168,6 +202,17 @@ void main() {
     expect(find.text('ALTO'), findsOneWidget);
     expect(find.text('JSON'), findsOneWidget);
     expect(find.textContaining('Transcription 2.'), findsOneWidget);
+    await tap(tester, 'Save scans and proofread');
+    expect(find.text('1 · first.jpg'), findsOneWidget);
+    await tap(tester, 'Show reading paragraph');
+    expect(find.text('Show diplomatic lines'), findsOneWidget);
+    final id = shelf.packs.firstWhere((p) => p.id.endsWith('-reading')).id;
+    final reading = await shelf.open(id);
+    await shelf.remove(id.replaceFirst('-reading', ''));
+    final index = await shelf.scans.index(reading);
+    expect(await shelf.scans.read(index!, '1'), isNotNull);
+    await shelf.remove(id);
+    expect(await shelf.scans.index(reading), isNull);
     expect(tester.takeException(), isNull);
   });
 
