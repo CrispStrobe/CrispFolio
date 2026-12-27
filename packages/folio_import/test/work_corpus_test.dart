@@ -354,20 +354,28 @@ void main() {
 
   test('every title of the list leads texts to their work', () async {
     final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
-    final corpus = Corpus.of([
-      for (final t in await corpusTexts(collections)) t.facts,
-      // Facsimiles have works, too.
-      for (final w in (jsonDecode(scans.readAsStringSync()) as Map)['witnesses']! as List)
-        for (final r in (w as Map)['readings'] as List? ?? const [])
-          (
-            id: 'facsimile.${w['id']}.${(r as Map)['title']}',
-            author: (r['author'] ?? w['author']) as String?,
-            title: r['title']! as String,
-            language: r['language']! as String,
-            references: 'plain',
-            book: null,
-          ),
-    ], (facts) => facts);
+    final texts = await corpusTexts(collections);
+    final corpus = Corpus.of(
+      [
+        for (final t in texts) t.facts,
+        // Facsimiles have works, too.
+        for (final w in (jsonDecode(scans.readAsStringSync()) as Map)['witnesses']! as List)
+          for (final r in (w as Map)['readings'] as List? ?? const [])
+            (
+              id: 'facsimile.${w['id']}.${(r as Map)['title']}',
+              author: (r['author'] ?? w['author']) as String?,
+              title: r['title']! as String,
+              language: r['language']! as String,
+              references: 'plain',
+              book: null,
+            ),
+      ],
+      (facts) => facts,
+      within: worksInGraeca([
+        for (final t in texts)
+          if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+      ]),
+    );
     final authors = {for (final a in corpus.authors) a.author: a};
     final problems = <String>[];
     for (final MapEntry(key: author, value: titles) in workTitles.entries) {
@@ -382,6 +390,8 @@ void main() {
               (w) => w.variants.any(
                 (t) =>
                     plainName(_bare(_called(t))) == plainName(title) ||
+                    // The tables of contents of the Patrologia Graeca name it.
+                    w.holdsMore(t.id) && plainName(w.title) == plainName(title) ||
                     // A work whose texts are its parts, as the homilies in Migne, is named after them.
                     w.partOf(t.id) != null &&
                         plainName(workPartOf(_bare(_called(t)))!.whole) == plainName(title),
