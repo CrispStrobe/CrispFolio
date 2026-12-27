@@ -2,6 +2,22 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Wroot source archive does not match the verified receipt":
+      "Das Wroot-Quellenarchiv entspricht nicht dem geprüften Nachweis",
+  "Missing or duplicate Wroot index: {0}": "Fehlendes oder doppeltes Wroot-Register: {0}",
+  "Wroot source indices are noncommercial only":
+      "Wroot-Quellenregister dürfen nur nichtkommerziell verwendet werden",
+  "Duplicate Wroot work prefix": "Doppeltes Wroot-Werkpräfix",
+  "Unknown or duplicate Wroot chunk: {0}": "Unbekannter oder doppelter Wroot-Abschnitt: {0}",
+  "Index row for unadmitted chunk: {0}": "Registerzeile für nicht zugelassenen Abschnitt: {0}",
+  "Wroot archive index coverage differs from verified receipt":
+      "Der Umfang des Wroot-Archivregisters weicht vom geprüften Nachweis ab",
+  "Empty Wroot index": "Leeres Wroot-Register",
+  "Invalid Wroot index header": "Ungültiger Wroot-Registerkopf",
+  "Ragged Wroot index record": "Wroot-Registereintrag mit falscher Feldzahl",
+  "Unexpected characters after quoted TSV field":
+      "Unerwartete Zeichen nach TSV-Feld in Anführungszeichen",
+  "Unterminated quoted TSV field": "Nicht abgeschlossenes TSV-Feld in Anführungszeichen",
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",

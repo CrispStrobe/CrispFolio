@@ -115,3 +115,13 @@ dart compile exe packages/folio_tools/tool/align_passages.dart -o /tmp/align-pas
 python3 tool/alcorpus_alignment_eval.py "$ALCORPUS_LINK_SNAPSHOT" /tmp/align-passages
 dart test packages/folio_tools/test/align_passages_test.dart
 ```
+
+## Automatic suggestions in the reader
+
+Open a text and choose **Compare with an installed text** from the reader menu. Search by title, language code or identifier. Select a translation or another edition of the same work. This action is separate from **Find a parallel passage**, which uses reviewed correspondences.
+
+The reader compares passage lengths, then tries groups at the deepest numbered heading level in each imported pack. It can skip one introductory chapter when the remaining length profiles agree closely. If the opening falls outside that match, it gives no suggestion there. Without a usable plan it labels the estimate as relative position in the whole text. Preview numbers count words from one in the target passage. Tapping a preview opens that passage. The estimate does not change the stored text or create a permanent link.
+
+With an installed multilingual meaning model, **Rank previews by meaning** compares the current passage excerpt with up to five nearby excerpts. **Restore original order** returns to the initial ranking. No model is downloaded by this action. The model can reorder only the displayed alternatives, so it cannot correct a missing chapter. Semantic ordering is optional and has no measured accuracy advantage yet.
+
+For the optional reader checks, set `ALCORPUS_LINK_SNAPSHOT` to the verified corpus snapshot and `FOLIO_E5_SMALL` to the local multilingual E5 small Q8_0 GGUF listed in the model registry. The tests verify the file digests. Run `dart test packages/folio_tools/test/parallel_navigation_test.dart` from the repository root. The Flutter interaction test is `app/test/parallel_navigation_test.dart`.

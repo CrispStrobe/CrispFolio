@@ -110,7 +110,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Peters 1893 converted and pack verified locally; HF credential denied writes, so remain unpinned. Continue source review. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | First agent-reviewed Categories pilot complete (10/24 exact); expand to independent human-reviewed samples across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Categories and De Interpretatione column-level chapter navigation implemented; expand coverage and exact within-column scroll synchronization. | Test unequal paragraph counts and missing passages. |
+| ARI-04 | 45 works, 2,676 verified chapter-start coordinates; book-aware column jumps and line-level chapter labels implemented. Reconcile Isagoge coordinates, improve exact within-column scrolling and cross-edition alignment. | Reopen all pinned packs; test unequal paragraph counts, missing passages and approximate projection labels. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
 | ARI-07 | Edition-aware text and JSON exports implemented; validate UI and add reviewed correction workflow. | Include the source location and distinguish proposed changes from confirmed readings. |

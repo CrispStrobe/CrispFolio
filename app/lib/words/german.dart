@@ -1,5 +1,22 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Copy edition citation (JSON)": "Ausgabenzitat kopieren (JSON)",
+  "Read the source chunk": "Quellabschnitt lesen",
+  "Source citation and authority index": "Quellenzitate und Autoritätenregister",
+  "Download source index ({0})": "Quellenregister herunterladen ({0})",
+  "Could not open source index. Try again":
+      "Quellenregister konnte nicht geöffnet werden. Erneut versuchen",
+  "Source index suggestions, not independently verified citations.":
+      "Vorschläge des Quellenregisters, keine unabhängig geprüften Zitate.",
+  "Open searchable index": "Durchsuchbares Register öffnen",
+  "Outgoing references ({0})": "Ausgehende Verweise ({0})",
+  "Source backlinks ({0})": "Eingehende Quellenverweise ({0})",
+  "Show more": "Mehr anzeigen",
+  "No source index rows for this chunk.": "Keine Einträge im Quellenregister für diesen Abschnitt.",
+  "Chapters — jump to the containing column": "Kapitel – zur Spalte mit dem Kapitelanfang springen",
+  "Book {0}": "Buch {0}",
+  "Chapter {0} · {1}": "Kapitel {0} · {1}",
+  "Ch. {0} · {1}": "Kap. {0} · {1}",
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",
@@ -312,6 +329,16 @@ const german = {
       'Den Text „{0}“ bietet niemand zum Herunterladen an.',
   'Position only': 'Nur Position',
   'Select a word to refine suggestions, or a passage to open it. Numbers indicate token positions.': 'Ein Wort verfeinert die Vorschläge. Eine Textstelle öffnet den Text. Die Zahlen geben die Tokenpositionen an.',
+  'Comparing passages…': 'Textstellen werden verglichen…',
+  'Compare with an installed text': 'Mit installiertem Text vergleichen',
+  'Choose another edition or translation': 'Andere Ausgabe oder Übersetzung wählen',
+  'No automatic match for this passage.': 'Für diese Stelle wurde keine Entsprechung gefunden.',
+  'Unverified suggestions from division lengths and recurring words.': 'Ungeprüfte Vorschläge nach Abschnittslänge und wiederkehrenden Wörtern.',
+  'Unverified suggestions from division lengths.': 'Ungeprüfte Vorschläge nach Abschnittslänge.',
+  'Unverified suggestions by relative position in the whole text.': 'Ungeprüfte Vorschläge nach relativer Position im Gesamttext.',
+  'Restore original order': 'Ursprüngliche Reihenfolge wiederherstellen',
+  'Rank previews by meaning': 'Vorschauen nach Sinnähnlichkeit sortieren',
+  'Word {0}': 'Wort {0}',
   'Find a parallel passage': 'Parallelstelle suchen',
   'Could not open the parallel edition.': 'Die Parallelausgabe konnte nicht geöffnet werden.',
   'No reviewed chapter link for this passage.':

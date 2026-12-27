@@ -2,6 +2,22 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Wroot source archive does not match the verified receipt":
+      "L’archive des sources Wroot ne correspond pas au justificatif vérifié",
+  "Missing or duplicate Wroot index: {0}": "Index Wroot absent ou en double : {0}",
+  "Wroot source indices are noncommercial only":
+      "Les index des sources Wroot sont réservés aux usages non commerciaux",
+  "Duplicate Wroot work prefix": "Préfixe d’œuvre Wroot en double",
+  "Unknown or duplicate Wroot chunk: {0}": "Passage Wroot inconnu ou en double : {0}",
+  "Index row for unadmitted chunk: {0}": "Entrée d’index pour un passage non admis : {0}",
+  "Wroot archive index coverage differs from verified receipt":
+      "La couverture de l’index d’archive Wroot diffère du justificatif vérifié",
+  "Empty Wroot index": "Index Wroot vide",
+  "Invalid Wroot index header": "En-tête de l’index Wroot invalide",
+  "Ragged Wroot index record": "Entrée de l’index Wroot avec un nombre de champs incorrect",
+  "Unexpected characters after quoted TSV field":
+      "Caractères inattendus après un champ TSV entre guillemets",
+  "Unterminated quoted TSV field": "Champ TSV entre guillemets non terminé",
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
