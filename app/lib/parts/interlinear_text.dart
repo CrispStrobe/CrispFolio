@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'word_score.dart';
+import 'passage_text.dart';
 import '../words/words.dart';
 
 /// Words with their transliteration, their gloss and the words of [translation]
@@ -17,6 +19,8 @@ class InterlinearText extends StatelessWidget {
     this.originals,
     this.transliteration = true,
     this.glosses = true,
+    this.scoreColors = false,
+    this.scoreLabels = false,
     this.points = false,
     this.caseEndings = true,
     this.marked = const [],
@@ -39,6 +43,7 @@ class InterlinearText extends StatelessWidget {
   final bool transliteration, glosses;
 
   /// Whether words stand with the points or accents that a program added.
+  final bool scoreColors, scoreLabels;
   final bool points;
 
   /// Whether Arabic words keep their final case and mood vowels.
@@ -96,47 +101,45 @@ class InterlinearText extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  points || !caseEndings
-                      ? markedText(
-                          pack,
-                          u.from,
-                          u.to,
-                          marks: points,
-                          caseEndings: caseEndings,
-                        ).trim()
-                      : u.text(pack).trim(),
-                  style:
-                      points &&
-                          [
-                            for (var t = u.from; t < u.to; t++)
-                              AddedMarks.of(pack, t, caseEndings: caseEndings),
-                          ].any((m) => m?.doubtful ?? false)
-                      ? source.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)
-                      : source,
-                  textDirection: direction,
-                ),
+                if (pack.layerNames.contains('mt-score') ||
+                    originals != null &&
+                        other != null &&
+                        pack.layerNames.contains(linkLayer(other.info.id)))
+                  PassageText(
+                    pack: pack,
+                    from: u.from,
+                    to: u.to,
+                    style: source,
+                    points: points,
+                    caseEndings: caseEndings,
+                    scoreSource: other?.info.id,
+                    scoreColors: scoreColors,
+                    scoreLabels: scoreLabels,
+                  )
+                else
+                  Text(
+                    points || !caseEndings
+                        ? markedText(
+                            pack,
+                            u.from,
+                            u.to,
+                            marks: points,
+                            caseEndings: caseEndings,
+                          ).trim()
+                        : u.text(pack).trim(),
+                    style:
+                        points &&
+                            [
+                              for (var t = u.from; t < u.to; t++)
+                                AddedMarks.of(pack, t, caseEndings: caseEndings),
+                            ].any((m) => m?.doubtful ?? false)
+                        ? source.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)
+                        : source,
+                    textDirection: direction,
+                  ),
                 if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
                 if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
-                if (other != null)
-                  Text.rich(
-                    TextSpan(
-                      text: rendered.isEmpty ? '–' : rendered,
-                      children: [
-                        // A program linked these words and was not sure.
-                        if (rendered.isNotEmpty && !u.sure)
-                          TextSpan(
-                            text: ' ?',
-                            semanticsLabel: tr(', doubtful'),
-                            style: TextStyle(color: colors.tertiary),
-                          ),
-                      ],
-                    ),
-                    style: rendered.isEmpty
-                        ? below!.copyWith(color: colors.onSurfaceVariant)
-                        : below,
-                    textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-                  ),
+                if (other != null) _translation(other, u, rendered, below!, colors),
                 if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
               ],
             ),
@@ -151,5 +154,68 @@ class InterlinearText extends StatelessWidget {
       runSpacing: 10,
       children: [for (final u in units) unit(u)],
     );
+  }
+
+  Widget _translation(
+    Pack other,
+    InterlinearUnit unit,
+    String rendered,
+    TextStyle below,
+    ColorScheme colors,
+  ) {
+    final spans = <TextSpan>[];
+    final ranges = <(int, int, WordScore)>[];
+    var length = 0;
+    void append(TextSpan span) {
+      spans.add(span);
+      length += span.text!.length;
+    }
+
+    if (originals != null || rendered.isEmpty) {
+      append(TextSpan(text: rendered.isEmpty ? '–' : rendered));
+    } else {
+      final after = other.layer('after')!;
+      for (final (i, token) in unit.words.indexed) {
+        if (i > 0) {
+          final prev = unit.words[i - 1];
+          append(
+            TextSpan(
+              text: token != prev + 1
+                  ? ' … '
+                  : after.value(prev).isEmpty
+                  ? ''
+                  : ' ',
+            ),
+          );
+        }
+        final score = WordScore.read(other, token, pack.info.id);
+        final start = length;
+        append(
+          TextSpan(
+            text: shownWord(other, token, marks: false, caseEndings: caseEndings),
+            style: scoreColors && score != null ? TextStyle(color: score.color(colors)) : null,
+          ),
+        );
+        if (score != null) {
+          if (scoreLabels) append(score.tag(below.fontSize ?? 14, colors));
+          ranges.add((start, length, score));
+        }
+      }
+    }
+    if (rendered.isNotEmpty && !unit.sure) {
+      append(
+        TextSpan(
+          text: ' ?',
+          semanticsLabel: tr(', doubtful'),
+          style: TextStyle(color: colors.tertiary),
+        ),
+      );
+    }
+    final text = Text.rich(
+      TextSpan(children: spans),
+      style: rendered.isEmpty ? below.copyWith(color: colors.onSurfaceVariant) : below,
+      textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+    );
+    return ranges.isEmpty ? text : ScoreHints(ranges: ranges, child: text);
   }
 }

@@ -113,7 +113,7 @@ Stream<MachinePassage> translatePassages(
   );
   try {
     for (final (p, sentences) in jobs) {
-      final text = StringBuffer(), links = <String>[];
+      final text = StringBuffer(), links = <String>[], scores = <double?>[], weights = <double?>[];
       for (final sentence in sentences) {
         if (!await answers.moveNext()) return;
         final answer = answers.current;
@@ -124,9 +124,17 @@ Stream<MachinePassage> translatePassages(
         }
         if (text.isNotEmpty) text.write(' ');
         text.write(answer.text);
-        links.addAll(_links(answer, sentence.words));
+        links.addAll(_links(answer, sentence.words, scores, weights));
       }
-      yield (passage: p, text: text.toString(), links: links);
+      yield (
+        passage: p,
+        text: text.toString(),
+        links:
+            scores.length == links.length &&
+                (scores.any((v) => v != null) || weights.any((v) => v != null))
+            ? ScoredLinks(links, scores, alignment: weights)
+            : links,
+      );
     }
   } finally {
     await answers.cancel();
@@ -187,14 +195,23 @@ String plainForMachine(String word, String language) => switch (familyOf(languag
 };
 
 /// For each word of the answer the value of its link.
-List<String> _links(Rendering answer, List<List<int>> source) {
-  if (answer.links.isEmpty) return List.filled(wordPattern.allMatches(answer.text).length, '');
+List<String> _links(
+  Rendering answer,
+  List<List<int>> source,
+  List<double?> scores,
+  List<double?> weights,
+) {
+  final probabilities = answer.links is ScoredLinks<Object?>
+      ? (answer.links as ScoredLinks<Object?>).scores
+      : null;
   final out = <String>[];
   var word = 0, at = 0;
   for (final m in wordPattern.allMatches(answer.text)) {
     word += ' '.allMatches(answer.text.substring(at, m.start)).length;
     at = m.start;
+    scores.add(probabilities?.elementAtOrNull(word));
     final link = answer.links.elementAtOrNull(word);
+    weights.add(link?.weight);
     if (link == null) {
       out.add('');
       continue;
@@ -240,7 +257,7 @@ Uint8List machinePack(
       notes: const ['Machine translation. It can be wrong anywhere, and sound right.'],
     ),
   );
-  final links = <String>[];
+  final links = <String>[], probabilities = <String>[], alignment = <String>[];
   for (final p in passages) {
     final start = pack.tokenCount;
     addPassage(pack, source.refs[p.passage], p.text);
@@ -261,9 +278,20 @@ Uint8List machinePack(
       }
     }
     // Services do not say which words belong together.
+    if (p.links case ScoredLinks<String> values when values.length == pack.tokenCount - start) {
+      alignment.addAll([
+        for (final v in values.alignment ?? const <double?>[])
+          v == null ? '' : v.toStringAsFixed(6),
+      ]);
+      probabilities.addAll([for (final v in values.scores) v == null ? '' : v.toStringAsFixed(6)]);
+    }
+    alignment.addAll(List.filled(pack.tokenCount - alignment.length, ''));
+    probabilities.addAll(List.filled(pack.tokenCount - probabilities.length, ''));
     links.addAll(p.links);
     links.addAll(List.filled(pack.tokenCount - links.length, ''));
   }
+  if (alignment.any((v) => v.isNotEmpty)) pack.layer('alignment-score:${info.id}', alignment);
+  if (probabilities.any((v) => v.isNotEmpty)) pack.layer('mt-score', probabilities);
   if (links.any((l) => l.isNotEmpty)) pack.layer(linkLayer(info.id), links);
   return pack.build();
 }
@@ -286,13 +314,27 @@ int _rendering(List<String> links, int word, Pack source, int passage, int count
 /// The passages of [machine], a pack from [machinePack], to continue it.
 List<MachinePassage> machinePassages(Pack source, Pack machine) {
   final links = machine.layer(linkLayer(source.info.id));
+  final scores = machine.layer('mt-score');
+  final alignment = machine.layer('alignment-score:${source.info.id}');
+  List<String> resume(int p) {
+    final values = [for (var t = machine.start(p); t < machine.end(p); t++) links?.value(t) ?? ''];
+    if (scores == null && alignment == null) return values;
+    return ScoredLinks(
+      values,
+      [
+        for (var t = machine.start(p); t < machine.end(p); t++)
+          double.tryParse(scores?.value(t) ?? ''),
+      ],
+      alignment: [
+        for (var t = machine.start(p); t < machine.end(p); t++)
+          double.tryParse(alignment?.value(t) ?? ''),
+      ],
+    );
+  }
+
   return [
     for (var p = 0; p < machine.passageCount; p++)
       for (final at in source.find(machine.refs[p]))
-        (
-          passage: at,
-          text: machine.passageText(p),
-          links: [for (var t = machine.start(p); t < machine.end(p); t++) links?.value(t) ?? ''],
-        ),
+        (passage: at, text: machine.passageText(p), links: resume(p)),
   ];
 }
