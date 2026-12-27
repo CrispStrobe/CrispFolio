@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 from licence_tiers import tier_index
 from mirror_arabic_vocalized import TARGET, load_jsonl, sha, stats
-from thaqalayn_volumes import BASE, DEVOTIONAL, EARLY, INVENTORY, build, dump
+from thaqalayn_volumes import BASE, BATCHES, INVENTORY, build, dump
 
 
 def require(condition, label):
@@ -20,8 +20,8 @@ def verify(read, audit_path):
     require(audit_path == f'audit/arabic-vocalized-{sha(raw)[:16]}.json', 'audit digest')
     audit = json.loads(raw)
     keys = set(audit['inventory'])
-    if keys in (set(EARLY), set(DEVOTIONAL)):
-        batch = 'early' if keys == set(EARLY) else 'devotional'
+    batch = next((name for name, books in BATCHES.items() if keys == set(books)), None)
+    if batch:
         registry = json.loads(Path(__file__).with_name(f'thaqalayn_{batch}.json').read_text())
         pins = registry['sha256']
         inventory = registry['inventory']
