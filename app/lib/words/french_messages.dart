@@ -2,8 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  'CrispTashkeel (experimental Arabic diacritization, Q8_0)': 'CrispTashkeel (voyelles arabes expérimentales, Q8_0)',
-  'Choose an installed vowel model for this language.': 'Choisissez un modèle de vocalisation installé pour cette langue.',
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)':
+      'CrispTashkeel (voyelles arabes expérimentales, Q8_0)',
+  'Choose an installed vowel model for this language.':
+      'Choisissez un modèle de vocalisation installé pour cette langue.',
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 distillé (arabe)",

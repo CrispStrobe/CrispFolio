@@ -1,8 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
   'Use this experimental model': 'Dieses experimentelle Modell verwenden',
-  'Experimental vowel signs added. Check each suggestion.': 'Experimentelle Vokalzeichen hinzugefügt. Jeden Vorschlag prüfen.',
-  'Experimental vowel signs. No confidence estimate is available.': 'Experimentelle Vokalzeichen. Keine Schätzung der Zuverlässigkeit verfügbar.',
+  'Experimental vowel signs added. Check each suggestion.':
+      'Experimentelle Vokalzeichen hinzugefügt. Jeden Vorschlag prüfen.',
+  'Experimental vowel signs. No confidence estimate is available.':
+      'Experimentelle Vokalzeichen. Keine Schätzung der Zuverlässigkeit verfügbar.',
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",
@@ -115,6 +117,26 @@ const german = {
   'Words, parallel editions and notes': 'Wörter, Parallelausgaben und Anmerkungen',
   'Included with this edition': 'In dieser Ausgabe enthalten',
   'Batch OCR': 'Stapel-OCR',
+  'Previous scan': 'Vorheriger Scan',
+  'Next scan': 'Nächster Scan',
+  'Open library copy': 'Bibliotheksexemplar öffnen',
+  'Scan unavailable. Open the library copy or choose a local image.':
+      'Scan nicht verfügbar. Bibliotheksexemplar öffnen oder lokales Bild wählen.',
+  'Correction history': 'Korrekturverlauf',
+  'Restore previous text as draft': 'Vorherigen Text als Entwurf laden',
+  'This edition does not match the page index.': 'Diese Ausgabe passt nicht zum Seitenverzeichnis.',
+  'Save your current draft before restoring a revision.':
+      'Vor dem Wiederherstellen bitte den aktuellen Entwurf speichern.',
+  'Next editorial question': 'Nächste unklare Lesart',
+  'Show diplomatic lines': 'Druckzeilen anzeigen',
+  'Show reading paragraph': 'Absatz im Lesetext anzeigen',
+  'Download diplomatic edition': 'Diplomatische Ausgabe herunterladen',
+  'Download reading edition': 'Lesefassung herunterladen',
+  'Page OCR · copy the relevant passage': 'Seiten-OCR · Passende Stelle kopieren',
+  'Save this draft before leaving?': 'Entwurf vor dem Verlassen speichern?',
+  'Discard draft': 'Entwurf verwerfen',
+  'This pack includes previous text, reviewer names and proofreading notes.':
+      'Dieses Paket enthält frühere Textfassungen, Namen der Korrekturleser und Korrekturvermerke.',
   'Enter a title, a language code and a positive first page number.':
       'Bitte Titel, Sprachcode und eine positive erste Seitenzahl eingeben.',
   'Send scans for OCR?': 'Scans zur Texterkennung senden?',

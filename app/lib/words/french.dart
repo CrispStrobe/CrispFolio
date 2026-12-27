@@ -1,8 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
   'Use this experimental model': 'Utiliser ce modèle expérimental',
-  'Experimental vowel signs added. Check each suggestion.': 'Voyelles expérimentales ajoutées. Vérifiez chaque proposition.',
-  'Experimental vowel signs. No confidence estimate is available.': 'Voyelles expérimentales. Aucune estimation de confiance disponible.',
+  'Experimental vowel signs added. Check each suggestion.':
+      'Voyelles expérimentales ajoutées. Vérifiez chaque proposition.',
+  'Experimental vowel signs. No confidence estimate is available.':
+      'Voyelles expérimentales. Aucune estimation de confiance disponible.',
   "Open local file": "Ouvrir un fichier local",
   "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",
@@ -115,6 +117,26 @@ const french = {
   'Words, parallel editions and notes': 'Mots, éditions parallèles et notes',
   'Included with this edition': 'Inclus dans cette édition',
   'Batch OCR': 'OCR par lot',
+  'Previous scan': 'Image précédente',
+  'Next scan': 'Image suivante',
+  'Open library copy': 'Ouvrir l’exemplaire de la bibliothèque',
+  'Scan unavailable. Open the library copy or choose a local image.':
+      'Image indisponible. Ouvrez l’exemplaire de la bibliothèque ou choisissez une image locale.',
+  'Correction history': 'Historique des corrections',
+  'Restore previous text as draft': 'Reprendre le texte précédent comme brouillon',
+  'This edition does not match the page index.':
+      'Cette édition ne correspond pas à l’index des pages.',
+  'Save your current draft before restoring a revision.':
+      'Enregistrez le brouillon actuel avant de rétablir une version.',
+  'Next editorial question': 'Prochaine lecture incertaine',
+  'Show diplomatic lines': 'Afficher les lignes diplomatiques',
+  'Show reading paragraph': 'Afficher le paragraphe du texte de lecture',
+  'Download diplomatic edition': 'Télécharger l’édition diplomatique',
+  'Download reading edition': 'Télécharger le texte de lecture',
+  'Page OCR · copy the relevant passage': 'OCR de la page · Copier le passage souhaité',
+  'Save this draft before leaving?': 'Enregistrer ce brouillon avant de quitter ?',
+  'Discard draft': 'Supprimer le brouillon',
+  'This pack includes previous text, reviewer names and proofreading notes.': 'Ce fichier contient les textes antérieurs, les noms des réviseurs et les notes de relecture.',
   'Enter a title, a language code and a positive first page number.':
       'Saisissez un titre, un code de langue et un numéro de première page positif.',
   'Send scans for OCR?': 'Envoyer les images pour la reconnaissance de texte ?',

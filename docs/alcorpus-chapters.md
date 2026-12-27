@@ -1,8 +1,8 @@
 # Arabic–Latin chapter concordance pilot
 
-The [machine-readable concordance](alcorpus-chapters.json) covers the five chapters of al-Fārābī’s *Enumeration of the Sciences* and the 34 Arabic chapters of books I–V of Ibn Sīnā’s *Metaphysics*. It records the original edition IDs, SHA-256 digests and credits from the [pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). These are optional Tier B sources under CC BY-SA 4.0.
+The [machine-readable concordance](alcorpus-chapters.json) covers the five chapters of al-Fārābī’s *Enumeration of the Sciences* and the 61 Arabic chapters of books I–X of Ibn Sīnā’s *Metaphysics*. It records the original edition IDs, SHA-256 digests and credits from the [pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). These are optional Tier B sources under CC BY-SA 4.0.
 
-Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries an explicit Arabic page and line milestone. For Ibn Sīnā, the evidence is the heading topics in books I–III and the opening and closing passages in IV–V. The numbers below refer to printed pages, following the primary TEI page breaks. The last column counts TEI paragraphs in each linked range, Arabic first.
+Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries an explicit Arabic page and line milestone. For Ibn Sīnā, the evidence is the heading topics in books I–III and the headings and boundary passages in IV–X. The numbers below refer to printed pages, following the primary TEI page breaks. The last column counts TEI paragraphs in each linked range, Arabic first.
 
 | Work | Chapter | Topic | Arabic pages | Latin pages | Paragraph counts |
 | --- | ---: | --- | --- | --- | ---: |
@@ -45,6 +45,44 @@ Each al-Fārābī chapter heading in Gerard of Cremona’s translation carries a
 | Ibn Sīnā V | 7 | Definition and the defined (Latin V.5, ¶1–10) | 180–185 | 265–278 | 12 / 10 |
 | Ibn Sīnā V | 8 | How things are defined (Latin V.5, ¶11–17) | 186–189 | 265–278 | 10 / 7 |
 | Ibn Sīnā V | 9 | Parts of a definition (Latin V.7, ¶1–6) | 190–193 | 285–290 | 11 / 6 |
+| Ibn Sīnā VI | 1 | Kinds of causes | 194–200 | 291–300 | 17 / 11 |
+| Ibn Sīnā VI | 2 | Simultaneity of cause and effect | 201–205 | 300–306 | 14 / 12 |
+| Ibn Sīnā VI | 3 | Agents and their effects | 205–215 | 307–319 | 30 / 21 |
+| Ibn Sīnā VI | 4 | Material, formal and final causes | 215–219 | 320–325 | 11 / 9 |
+| Ibn Sīnā VI | 5 | Ends and necessity | 220–235 | 326–348 | 54 / 26 |
+| Ibn Sīnā VII | 1 | Identity, difference and opposition | 236–242 | 349–357 | 20 / 7 |
+| Ibn Sīnā VII | 2 | Ancient theories of ideas and mathematics | 243–249 | 357–366 | 22 / 13 |
+| Ibn Sīnā VII | 3 | Critique of mathematical objects and ideas | 249–256 | 366–375 | 24 / 11 |
+| Ibn Sīnā VIII | 1 | Finite causal series and the first principle | 257–261 | 376–381 | 18 / 9 |
+| Ibn Sīnā VIII | 2 | Objections and replies | 262–270 | 382–393 | 29 / 18 |
+| Ibn Sīnā VIII | 3 | Final and formal causes and the first principle | 270–273 | 393–397 | 8 / 4 |
+| Ibn Sīnā VIII | 4 | Properties of necessary existence | 273–278 | 397–404 | 19 / 9 |
+| Ibn Sīnā VIII | 5 | Unity and negative attributes | 278–283 | 405–411 | 14 / 6 |
+| Ibn Sīnā VIII | 6 | Perfection, goodness and knowledge | 283–290 | 412–422 | 23 / 9 |
+| Ibn Sīnā VIII | 7 | Intelligibles and divine attributes | 291–298 | 423–433 | 18 / 6 |
+| Ibn Sīnā IX | 1 | Agency of the first principle | 299–307 | 434–446 | 26 / 14 |
+| Ibn Sīnā IX | 2 | The mover of the heavens | 307–318 | 447–464 | 26 / 18 |
+| Ibn Sīnā IX | 3 | Action of higher principles | 318–326 | 464–476 | 23 / 9 |
+| Ibn Sīnā IX | 4 | Intellects, celestial souls and bodies | 326–334 | 476–488 | 20 / 12 |
+| Ibn Sīnā IX | 5 | Generation of the elements | 334–338 | 488–494 | 12 / 8 |
+| Ibn Sīnā IX | 6 | Providence and evil | 339–347 | 495–506 | 25 / 11 |
+| Ibn Sīnā IX | 7 | Return and the fate of the soul | 347–357 | 506–521 | 26 / 16 |
+| Ibn Sīnā X | 1 | Inspiration, dreams and prayer | 358–364 | 522–530 | 14 / 5 |
+| Ibn Sīnā X | 2 | Prophecy and return | 364–366 | 531–535 | 7 / 4 |
+| Ibn Sīnā X | 3 | Worship in this life and the next | 367–370 | 536–541 | 6 / 5 |
+| Ibn Sīnā X | 4 | Civic order, work and property (Arabic ¶1–4, Latin ¶1–2) | 370–374 | 542–548 | 4 / 2 |
+| Ibn Sīnā X | 4 | Marriage and separation (Arabic ¶5–8, Latin ¶3) | 370–374 | 542–548 | 4 / 1 |
+| Ibn Sīnā X | 4 | Spouses, parents and children (Arabic ¶9–10, Latin ¶4–5) | 370–374 | 542–548 | 2 / 2 |
+| Ibn Sīnā X | 5 | Succession and disputed authority (Arabic ¶1–3, Latin ¶1) | 374–378 | 548–553 | 3 / 1 |
+| Ibn Sīnā X | 5 | Ritual authority and contracts (Arabic ¶4–6, Latin ¶2) | 374–378 | 548–553 | 3 / 1 |
+| Ibn Sīnā X | 5 | Conflict, punishment and deliberation (Arabic ¶7–9, Latin ¶3–4) | 374–378 | 548–553 | 3 / 2 |
+| Ibn Sīnā X | 5 | Virtues and justice (Arabic ¶10–11, Latin ¶5–6) | 374–378 | 548–553 | 2 / 2 |
+
+### Limits of the later chapter links
+
+The final Arabic paragraphs VII.3 ¶25 and X.3 ¶7 have no confirmed counterpart at the end of the Latin chapter. The linked ranges stop at ¶24 and ¶6 respectively. In VIII.6 the last paragraphs overlap only in part. The Arabic closing formula extends beyond the Latin discussion of hidden knowledge.
+
+In X.4 and X.5 the Latin text condenses the Arabic unevenly. The seven ranges above follow changes of subject. For example, the account of marriage occupies four Arabic paragraphs and one Latin paragraph. A match in a range does not imply that every sentence survives. Page numbers describe whole chapters, including when a link covers only part of one.
 
 ## How to use the evidence
 

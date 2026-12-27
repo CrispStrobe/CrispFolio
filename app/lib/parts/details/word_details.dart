@@ -411,8 +411,9 @@ class _WordDetailsState extends State<_WordDetails> {
       ]),
       AddedMarks(chosen: true) => tr('You chose this reading'),
       AddedMarks(unknown: true) => tr('This word was never seen with points or accents'),
-      AddedMarks() when isUncalibratedMark(info, added) =>
-        tr('Experimental vowel signs. No confidence estimate is available.'),
+      AddedMarks() when isUncalibratedMark(info, added) => tr(
+        'Experimental vowel signs. No confidence estimate is available.',
+      ),
       AddedMarks(:final share!) =>
         added.doubtful
             ? tr('Points and accents added by a program, doubtful ({0})', [percent(share)])

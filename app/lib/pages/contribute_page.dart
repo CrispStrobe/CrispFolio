@@ -172,6 +172,8 @@ class _ContributePageState extends State<ContributePage> {
           ]),
           style: theme.textTheme.bodySmall,
         ),
+        if (widget.pack.annotations.any((a) => a.type == 'proofread-revision'))
+          Text(tr('This pack includes previous text, reviewer names and proofreading notes.')),
         const SizedBox(height: 16),
         DropdownButtonFormField<ContributionKind>(
           initialValue: _kind,

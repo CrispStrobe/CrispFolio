@@ -126,8 +126,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - Identify the remaining anonymous quotations in Athenaeus and extend
   speaker attribution to Gellius, Macrobius, Plato and GLAUx.
-- Match new Arabic, Hebrew and early modern works to existing editions.
-  Check the four charter volumes for remnants of inline note markers.
+- **What came in lately** is compared with what was there: MGH, the Arabic and Latin Corpus, OpenITI, the prints of the
+  Badische Landesbibliothek. Each new collection needs the same look: authors under two names, and works that are here already.
+  In four volumes of charters of the MGH, a bracket after a word is what openMGH left of the signs of notes, `a)`.
+- **Abbreviations in early prints** are written out by hand so far, text by text, in the app or with `folio expand`. The prints from Reichenau
+  should be offered as finished packs with it, as the Cusanus is.
 
 ### Hebrew and Arabic pointing
 

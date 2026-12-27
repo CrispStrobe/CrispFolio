@@ -247,9 +247,9 @@ Iterable<MarkModel> markModelsFor(String language) {
 /// The preferred installed, non-experimental model for [language], if any.
 MarkModel? markModelFor(Library library, String language) => library is! MarkingLibrary
     ? null
-    : markModelsFor(language)
-          .where((m) => !m.experimental && library.installedModels.contains(m.id))
-          .firstOrNull;
+    : markModelsFor(
+        language,
+      ).where((m) => !m.experimental && library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
 typedef ModelReadings = ({
@@ -460,7 +460,9 @@ String _readBy(MarkModel model, MarkModel? helper) =>
 bool isUncalibratedMark(PackInfo text, AddedMarks mark) =>
     mark.byModel &&
     mark.share == 0 &&
-    markModelsFor(text.language).any((m) => m.uncalibrated && !isMarkedWithout(text, m) && hasAddedMarks(text));
+    markModelsFor(
+      text.language,
+    ).any((m) => m.uncalibrated && !isMarkedWithout(text, m) && hasAddedMarks(text));
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {
