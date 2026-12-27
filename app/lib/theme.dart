@@ -13,6 +13,13 @@ const _fallback = [
   'Noto Sans Thai',
 ];
 
+List<String> _fallbackFor(String family) => _fallbacks[family] ??= List.unmodifiable([
+  for (final f in _fallback)
+    if (f != family) f,
+]);
+
+final _fallbacks = <String, List<String>>{};
+
 /// Ink on white paper with one other colour: the red in which scribes wrote
 /// headings and verse numbers. Red marks references and nothing else.
 ThemeData folioTheme(Brightness brightness) {
@@ -141,7 +148,7 @@ TextStyle readingStyle(
   };
   return TextStyle(
     fontFamily: family,
-    fontFamilyFallback: _fallback,
+    fontFamilyFallback: _fallbackFor(family),
     fontSize: size * scale,
     height: height,
     fontFeatures: features.isEmpty ? null : features,

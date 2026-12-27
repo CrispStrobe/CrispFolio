@@ -1420,6 +1420,7 @@ COLLECTIONS = {
     'early-writings': early_writings,
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
+    'wikisource-german': lambda: wikisource_translations('wikisource_german_works.json', 'de'),
     'german-fathers': german_fathers,
     'german-fathers-scans': german_scans,
     'isicily': isicily,

@@ -806,10 +806,12 @@ String? _hyphenSeam(String word, String after, {required bool isPassageEnd}) {
   return null;
 }
 
+final _hasDiplomatic = Expando<bool>();
+
 /// Whether [pack] carries EpiDoc/diplomatic editorial annotations (`supplied`,
 /// `unclear`, `gap`, `alternative`, or line milestones) that distinguish a
 /// diplomatic rendering from a normalised reading view.
-bool hasDiplomaticAnnotations(Pack pack) => pack.annotations.any(
+bool hasDiplomaticAnnotations(Pack pack) => _hasDiplomatic[pack] ??= pack.annotations.any(
   (a) =>
       a.type == 'supplied' ||
       a.type == 'unclear' ||

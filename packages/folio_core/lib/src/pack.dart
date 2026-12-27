@@ -126,8 +126,18 @@ class Strings {
 
   int get length => _offsets.length - 1;
 
-  String operator [](int i) =>
-      _cache[i] ??= utf8.decode(Uint8List.sublistView(_data, _offsets[i], _offsets[i + 1]));
+  String operator [](int i) {
+    final cached = _cache[i];
+    if (cached != null) return cached;
+    final start = _offsets[i], end = _offsets[i + 1];
+    if (start == end) return _cache[i] = '';
+    for (var j = start; j < end; j++) {
+      if (_data[j] >= 0x80) {
+        return _cache[i] = utf8.decode(Uint8List.sublistView(_data, start, end));
+      }
+    }
+    return _cache[i] = String.fromCharCodes(_data, start, end);
+  }
 
   /// Index of the first entry not before [value]; entries must be sorted.
   int lowerBound(String value) {
@@ -262,6 +272,7 @@ class Pack {
   final int byteLength;
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
+  late final Set<String> _layerNameSet = layerNames.toSet();
 
   Uint8List _require(String name) =>
       _section(name) ?? (throw const FormatException('Truncated pack'));
@@ -302,10 +313,15 @@ class Pack {
 
   int get passageCount => refs.length;
 
+  /// Whether this pack contains a layer named [name].
+  bool hasLayer(String name) => _layerNameSet.contains(name);
+
   /// The layer called [name], or null if this pack has none.
   Layer? layer(String name) {
-    if (!layerNames.contains(name)) return null;
-    return _layers[name] ??= () {
+    final cached = _layers[name];
+    if (cached != null) return cached;
+    if (!_layerNameSet.contains(name)) return null;
+    return _layers[name] = () {
       final column = _require('$name.c');
       final indexed = _section('$name.d') != null;
       final terms = _table(name);

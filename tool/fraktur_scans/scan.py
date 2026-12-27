@@ -160,6 +160,8 @@ def norm(t):
     )
     # `Binde⸗ und Löſegewalt` within a line
     t = re.sub(r'(?<=\w)¬ (?=(?:und|oder|bis|noch|wie)\b)', '- ', t)
+    # a stain after the hyphen at the end of a line
+    t = re.sub(r'(?<=\w)(?=—*[¬-])[¬—-]{2,}\s*$', '¬', t)
     return re.sub(r'\s+', ' ', t).strip()
 
 
@@ -246,6 +248,8 @@ def stream(v, a, b, sect=False, begin=None):
         heads.append(head and head['t'])
         if begin and n in begin:
             body = [l for l in body if begin[n][0] <= l['top'] < begin[n][1]]
+        # a note whose first mark is misread, `9 Ps. 142, 10. — 2) Ps. 50, 11.`
+        body = [l for l in body if not re.match(r'\W?\w{1,2}\W{0,2} ?[A-Z]\S{0,9} \S*\d.*[—–] ?[2-9]\)', norm(l['t']))]
         if not body:
             continue
         full = [l for l in body if l['right'] - l['left'] > size[0] * 0.68]
@@ -296,7 +300,7 @@ def stream(v, a, b, sect=False, begin=None):
             k = 'p'
         if k == 'p' and res and res[-1][1] == 'p' and not re.match(r'\W?\d{1,3}\W{1,2} ?[„(]?[A-ZÄÖÜ]', t) and (broken or re.match('[a-zäöü]', t)):
             p = res[-1][2]
-            res[-1][2] = p[:-1] + t if re.search(r'\w[¬-]$', p) and re.match('[a-zäöüß]', t) else p + ' ' + t
+            res[-1][2] = p[:-1] + t if re.search(r'\w[¬—-]$', p) and re.match('[a-zäöüß]', t) else p + ' ' + t
             continue
         if (
             k == 'p'
@@ -312,7 +316,7 @@ def stream(v, a, b, sect=False, begin=None):
             continue
         res.append([n, k, t])
     for i, (n, k, t) in enumerate(res):
-        if re.match('Druckfehler|Berichtigung', t):
+        if re.match(r'Dru\w{2}fehler|Berichtigung', t):
             res = res[:i]
             break
     return [(n, k, x) for n, k, t in res if re.search(r'\w\w', x := mend(t.replace('¬ ', '').replace('¬', '-'), k == 'head', sect))], heads

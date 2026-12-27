@@ -9,6 +9,8 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     mark      what follows the number of a section: `.` or `)`
     run       the sections are counted through the whole work
     starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page
+    verses    the text of a chapter may begin with a verse in spaced type like the heading above it
+    summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
     summaries a summary stands between the heading and the text and is left out
     psalms    a commentary on the psalms: chapters are psalms and sections verses
     spelled   the chapters are counted in words, before this noun: `Vierte Frage`
@@ -66,7 +68,7 @@ def header(w, volumes):
 <publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
 <sourceDesc><bibl>{escape(book)}</bibl><bibl>Page images: Internet Archive, {scans}</bibl></sourceDesc>
 </fileDesc>
-<encodingDesc><p>Read by machine from the page images, with Tesseract and the model frak2021 of Mannheim University Library, and not proofread. Misread words were put right where the right word was plain. Made by tool/fraktur_scans of CrispFolio. Introductions and notes are left out.{' The headings of the sermons are shortened.' if 'starts' in w else ''}</p></encodingDesc>
+<encodingDesc><p>Read by machine from the page images, with Tesseract and the model frak2021 of Mannheim University Library, and not proofread. Misread words were put right where the right word was plain. Made by tool/fraktur_scans of CrispFolio. Introductions and notes are left out. 38b, 38c are the parts of a long passage 38.{' The headings of the sermons are shortened.' if 'starts' in w else ''}</p></encodingDesc>
 </teiHeader>
 <text xml:lang="deu"><body>
 <div type="translation" xml:lang="deu">
@@ -74,6 +76,12 @@ def header(w, volumes):
 
 
 FOOT = '</div>\n</body></text>\n</TEI>\n'
+
+
+def fits(said, want):
+    """Whether these digits can be a misreading of the number, with one too many or without the first."""
+    said, want = said.translate(str.maketrans('Il', '11', ' ')), str(want)
+    return said.endswith(want) or len(want) == 2 and said == want[1]
 
 
 def sections(paras, mark, last=None):
@@ -118,6 +126,22 @@ def sections(paras, mark, last=None):
                     res[-1] = (res[-1][0], res[-1][1][:j] + [(i, t[: m.start()])])
                     res.append((want, [(i, t[m.end() :])] + rest))
                     break
+            else:
+                # the only one that is missing may be misread: `I4.`, `442.`, `6 4.`, `1.` for 41
+                for j, (i, t) in enumerate(res[-1][1] if nxt - prev == 2 else []):
+                    m = next(
+                        (
+                            m
+                            for m in re.finditer(r'(?:^|(?<=[.!?“”’)—\]W]) )\W?((?:\d ){0,2}[\dIl]{1,4})\. ?(?=[„(\[]?[A-ZÄÖÜ])', t)
+                            if fits(m[1], want)
+                        ),
+                        None,
+                    )
+                    if m and (j or m.start()):
+                        rest = res[-1][1][j + 1 :]
+                        res[-1] = (res[-1][0], res[-1][1][:j] + ([(i, t[: m.start()])] if m.start() else []))
+                        res.append((want, [(i, t[m.end() :])] + rest))
+                        break
     return [(n, [(i, re.sub(r' ?⟦\d+⟧', '', t)) for i, t in T]) for n, T in res]
 
 
@@ -212,10 +236,29 @@ def psalms(P):
     return out
 
 
+def parted(C):
+    """Chapters whose headings hold a verse with which the text begins, `Von der Welt. „Im Anfange schuf Gott …“`, or lack their last words."""
+    for c in C:
+        h, T = c[2], c[3]
+        m = re.search(r'(?<=[.!?])“? (?=„|Und Gott sprach)', h) or T and re.match('[a-zäöü]', T[0][1]) and re.search(r'(?<=[.!?]) (?=\w+$)', h)
+        if m:
+            c[2], c[3] = h[: m.end()].strip(), [('p', h[m.end() :])] + T
+        elif T and h and not re.search(r'[.!?]\W{0,4}$', h):
+            m = re.match(r'((?:\S+ ){0,6}?\S+[.?!])(?: \W?ö(?= |$))?(?: |$)', T[0][1])
+            if m:
+                c[2] = h[:-1] + m[1] if h.endswith('-') else f'{h} {m[1]}'
+                c[3] = [('p', T[0][1][m.end() :])] + T[1:]
+    return C
+
+
 def book(v, b, mark, run):
     """{chapter: (page, heading, [(section, [texts])])} of a book given as {pages, chapters, start}"""
     a, z = b['pages']
-    P, H = stream(v, a, z, mark == ')')
+    part = {}
+    if b.get('summary'):
+        a, start = after_summary(v, a) if b['summary'] is True else b['summary']
+        part[a] = (start, 9**9)
+    P, H = stream(v, a, z, mark == ')', begin=part)
     limits = None
     first = b.get('from', 1)
     out = []
@@ -248,7 +291,11 @@ def book(v, b, mark, run):
     if b.get('chapters'):
         C = chapters(P, b['chapters'], first, mark, limits)
     else:
-        C = [[None, a, '', [(k, t) for _, k, t in P if k == 'p']]]
+        # Only what stands above the first paragraph is a title. Below it, a line in spaced type begins a section, or it is the address of a letter.
+        i = next((i for i, (_, k, _) in enumerate(P) if k == 'p'), 0)
+        C = [[None, a, '', [('p', t) for _, _, t in P[i:]]]]
+    if b.get('verses'):
+        C = parted(C)
     if b.get('preface'):
         i = next((i for i, x in enumerate(P) if C and x[0] == C[0][1] and C[0][2] and C[0][2][:25] in x[2]), 0)
         pre = [(k, t) for _, k, t in P[:i] if k == 'p']
@@ -359,7 +406,8 @@ def clean(t):
     t = re.sub(r'(?<=[.!?“])\s*[ö*·]$', '', t)
     # marks of notes that have lost their bracket, and stains
     t = re.sub(r'(?<=[a-zäöüß,“] )(?:\d|½\d?|\d{0,2}[²³]) (?=(?!und|oder|bis|selbst|mal)[a-zäöüß])', '', t)
-    t = re.sub(r'\s?[*＋◻˙%ᷣ]', '', t)
+    t = re.sub(r'\s?[*＋◻˙%ᷣ]|(?<!\w)ů(?!\w)', '', t)
+    t = re.sub(r'(Ewigkeit|Ewigkeiten|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
     return re.sub(r'\s+', ' ', t).strip()
 
 
@@ -384,6 +432,38 @@ def build(w):
     return books
 
 
+LETTERS = [''] + [x + y for x in ['', 'z', 'zz'] for y in 'bcdefghijklmnopqrstuvwxy']
+
+
+def shorter(T):
+    """Paragraphs of over 700 words, divided at the end of a sentence."""
+    for t in T:
+        if len(t.split()) <= 700:
+            yield t
+            continue
+        part, size = [], 0
+        for x in re.split(r'(?<=[a-zäöüß“][.?!;:]) (?=[„(]?[A-ZÄÖÜ])', t):
+            if size >= 400:
+                yield ' '.join(part)
+                part, size = [], 0
+            part.append(x)
+            size += len(x.split())
+        yield ' '.join(part)
+
+
+def divided(T):
+    """Passages of more than 600 words are divided at their paragraphs."""
+    out, size = [[]], 0
+    for t in T:
+        n = len(t.split())
+        if size > 60 and size + n > 600:
+            out.append([])
+            size = 0
+        out[-1].append(t)
+        size += n
+    return out
+
+
 def tei(w, books):
     s = ''
     many = len(books) > 1 or books[0][0]
@@ -398,9 +478,20 @@ def tei(w, books):
             if c is not None:
                 s += f'<div type="textpart" subtype="chapter" n="{c}">\n' + (f'<head>{escape(heading(h))}</head>\n' if heading(h) else '')
             for k, T in S:
-                p = ''.join(f'<p>{escape(clean(t))}</p>\n' for t in joined(T))
-                if p:
-                    s += f'<div type="textpart" subtype="section" n="{k}">\n{p}</div>\n' if k else p
+                T = [t for t in map(clean, shorter(joined(T))) if t]
+                parts = [T]
+                if k or c is not None and len(S) == 1:
+                    parts = divided(T)
+                    # a speech without numbers, by its paragraphs
+                    if not k and 'starts' in w and len(parts) > 1:
+                        k, parts = 'p', [[t] for t in T]
+                for i, part in enumerate(parts):
+                    p = ''.join(f'<p>{escape(t)}</p>\n' for t in part)
+                    if p and k:
+                        p = f'<div type="textpart" subtype="section" n="{f"p{i + 1}" if k == "p" else f"{k}{LETTERS[i]}"}">\n{p}</div>\n'
+                    elif p and i:
+                        p = f'</div>\n<div type="textpart" subtype="chapter" n="{c}{LETTERS[i]}">\n{p}'
+                    s += p
             if c is not None:
                 s += '</div>\n'
         if many:

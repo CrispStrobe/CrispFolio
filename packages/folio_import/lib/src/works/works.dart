@@ -75,6 +75,7 @@ import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
+import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
@@ -283,6 +284,9 @@ Future<String> rowsOf(String collection) async {
     case 'wikisource-french':
       await wikisource_french.loadLibrary();
       return wikisource_french.rows;
+    case 'wikisource-german':
+      await wikisource_german.loadLibrary();
+      return wikisource_german.rows;
     case 'german-fathers':
       await german_fathers.loadLibrary();
       return german_fathers.rows;

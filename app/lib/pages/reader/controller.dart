@@ -319,11 +319,12 @@ class ReaderController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Persists the current passage reference and returns it.
-  String savePlace() {
+  /// Persists the current passage reference and returns it. When [persist] is
+  /// false, updates the in-memory reading place without writing settings yet.
+  String savePlace({bool persist = true}) {
     final ref = _pack.refs[current.value];
     shelf.places[info.id] = ref;
-    unawaited(shelf.saveSettings(quiet: true));
+    if (persist) unawaited(shelf.saveSettings(quiet: true));
     return ref;
   }
 

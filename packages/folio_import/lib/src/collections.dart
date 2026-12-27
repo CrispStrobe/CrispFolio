@@ -609,10 +609,11 @@ const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
+const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = 'ff60653a9cf9ddc14583e14d1263055766103f9b';
+const _germanScansCommit = '83b44c48da805993603cf29e0310cdda83816128';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1514,6 +1515,33 @@ final List<Collection> collections = [
     ),
   ),
   Collection(
+    id: 'wikisource-german',
+    title: 'Ancient and Medieval Works in German (Wikisource)',
+    about:
+        'Older translations: all of Lucian, Dante’s Divine Comedy and Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, '
+        'Schiller’s Virgil and Euripides',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the German Wikisource; divided and numbered for this program',
+    source: 'https://de.wikisource.org',
+    notes: const [
+      'The volunteers compared the texts with the printed pages. Einhard’s Life of Charlemagne has no scan there and still contains a few misread letters.',
+      'Introductions and notes of the translators are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; s1, s2 are the stanzas of Schiller’s Virgil.',
+      'Schiller translated the second and fourth books of the Aeneid and the first part of the Phoenissae.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceGermanCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
     id: 'german-fathers',
     title: 'Church Fathers in German',
     about:
@@ -1543,7 +1571,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Ambrose, Leo the Great and others',
+        'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Gregory of Nyssa, Ambrose, Leo the Great',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',
@@ -1551,6 +1579,7 @@ final List<Collection> collections = [
     notes: const [
       'Read by machine from the page images and not proofread. About one word in a hundred is misread, and now and then a note has slipped into the text.',
       'Introductions and notes are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

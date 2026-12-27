@@ -134,8 +134,11 @@ List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<Stretc
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
   final a = [for (final s in mine) ..._sentences(pack, s, verse: verse)];
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
+  if (a.length == 1) {
+    return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
+  }
   final b = [for (final s in whole) ..._sentences(other, s, verse: verse)];
-  if (a.length == 1 || b.length == 1 || a.length * b.length > 400000) {
+  if (b.length == 1 || a.length * b.length > 400000) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
 
@@ -245,7 +248,7 @@ String stretchText(Pack pack, Stretch s, {bool marks = false, bool caseEndings =
 String leadBefore(Pack pack, int token) {
   final passage = pack.passageOf(token);
   if (token == pack.start(passage)) return pack.lead(passage);
-  final gap = pack.layer('after')!.value(token - 1), space = gap.lastIndexOf(_space);
+  final gap = pack.layer('after')!.value(token - 1), space = _lastSpace(gap);
   return space < 0 ? '' : gap.substring(space + 1);
 }
 
@@ -253,18 +256,63 @@ String leadBefore(Pack pack, int token) {
 /// two verses belongs to neither.
 String closing(String gap) {
   if (gap == ' / ') return '';
-  final space = gap.lastIndexOf(_space);
+  final space = _lastSpace(gap);
   return space < 0 ? gap : gap.substring(0, space).trimRight();
 }
 
-final _space = RegExp(r'\s');
-final _stop = RegExp(r'[.;:!?·…؛؟۔׃]');
-final _break = RegExp(r'\n| / ');
+bool _isSpaceCode(int c) =>
+    c == 0x20 ||
+    (c >= 0x09 && c <= 0x0D) ||
+    c == 0xA0 ||
+    c == 0x1680 ||
+    (c >= 0x2000 && c <= 0x200A) ||
+    c == 0x2028 ||
+    c == 0x2029 ||
+    c == 0x202F ||
+    c == 0x205F ||
+    c == 0x3000 ||
+    c == 0xFEFF;
+
+int _lastSpace(String s) {
+  for (var i = s.length - 1; i >= 0; i--) {
+    if (_isSpaceCode(s.codeUnitAt(i))) return i;
+  }
+  return -1;
+}
+
+bool _hasSpace(String s) {
+  for (var i = 0; i < s.length; i++) {
+    if (_isSpaceCode(s.codeUnitAt(i))) return true;
+  }
+  return false;
+}
+
+bool _hasStop(String s) {
+  for (var i = 0; i < s.length; i++) {
+    switch (s.codeUnitAt(i)) {
+      case 0x2E || // .
+          0x3B || // ;
+          0x3A || // :
+          0x21 || // !
+          0x3F || // ?
+          0xB7 || // ·
+          0x2026 || // …
+          0x061B || // ؛
+          0x061F || // ؟
+          0x06D4 || // ۔
+          0x05C3: // ׃
+        return true;
+    }
+  }
+  return false;
+}
+
+bool _hasBreak(String s) => s.contains('\n') || s.contains(' / ');
 
 bool _verse(Pack pack, Stretch s) {
   final after = pack.layer('after')!;
   for (var t = s.from; t + 1 < s.to; t++) {
-    if (_break.hasMatch(after.value(t))) return true;
+    if (_hasBreak(after.value(t))) return true;
   }
   return false;
 }
@@ -277,28 +325,48 @@ List<Stretch> _sentences(Pack pack, Stretch s, {required bool verse}) {
     // After one or two words, a stop is more often an abbreviation or a number.
     final ends =
         t - from >= 2 &&
-        _stop.hasMatch(gap) &&
-        _space.hasMatch(gap) &&
+        _hasStop(gap) &&
+        _hasSpace(gap) &&
         !_abbreviated(text.value(t), gap, pack.info.language);
-    if (!ends && !(verse && _break.hasMatch(gap))) continue;
+    if (!ends && !(verse && _hasBreak(gap))) continue;
     out.add((from: from, to: t + 1));
     from = t + 1;
   }
   return out..add((from: from, to: s.to));
 }
 
+bool _isPointSpace(String gap) {
+  if (gap.length < 2 || gap.codeUnitAt(0) != 0x2E) return false;
+  for (var i = 1; i < gap.length; i++) {
+    if (!_isSpaceCode(gap.codeUnitAt(i))) return false;
+  }
+  return true;
+}
+
+bool _isAsciiLetter(String word) {
+  if (word.length != 1) return false;
+  final c = word.codeUnitAt(0);
+  return (c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A);
+}
+
+bool _isOrdinal(String word) {
+  final n = word.length;
+  if (n != 1 && n != 2) return false;
+  for (var i = 0; i < n; i++) {
+    final c = word.codeUnitAt(i);
+    if (c < 0x30 || c > 0x39) return false;
+  }
+  return true;
+}
+
 /// Whether the stop in [gap] marks [word] as shortened, as in `a P. Scipione`,
 /// or as an ordinal number, as in `am 2. April`.
 bool _abbreviated(String word, String gap, String language) {
-  if (!_point.hasMatch(gap)) return false;
-  if (_letter.hasMatch(word)) return !(language == 'en' && word == 'I');
-  if (language == 'de' && _ordinal.hasMatch(word)) return true;
+  if (!_isPointSpace(gap)) return false;
+  if (_isAsciiLetter(word)) return !(language == 'en' && word == 'I');
+  if (language == 'de' && _isOrdinal(word)) return true;
   return _short.contains(word);
 }
-
-final _point = RegExp(r'^\.\s+$');
-final _letter = RegExp(r'^[A-Za-z]$');
-final _ordinal = RegExp(r'^\d{1,2}$');
 
 /// Roman first names, and what is commonly shortened before another word.
 const _short = {
@@ -347,7 +415,26 @@ Map<String, Set<int>> _keys(Pack pack, List<Stretch> pieces) {
   return out;
 }
 
-const _most = 8;
+const _kinds = <(int, int, double)>[
+  (1, 1, 0.0),
+  (2, 2, 4.0),
+  (1, 2, 2.0),
+  (2, 1, 2.0),
+  (1, 3, 4.0),
+  (3, 1, 4.0),
+  (1, 4, 6.0),
+  (4, 1, 6.0),
+  (1, 5, 8.0),
+  (5, 1, 8.0),
+  (1, 6, 10.0),
+  (6, 1, 10.0),
+  (1, 7, 12.0),
+  (7, 1, 12.0),
+  (1, 8, 14.0),
+  (8, 1, 14.0),
+  (1, 0, 5.0),
+  (0, 1, 5.0),
+];
 
 /// The best way through both lists of sentences: one renders one, or one renders
 /// several, or two render two.
@@ -360,13 +447,7 @@ List<({int a, int b, int c, int d})> _match(
   required bool told,
 }) {
   final n = a.length, m = b.length, width = m + 1;
-  final kinds = [
-    (1, 1, 0.0),
-    (2, 2, 4.0),
-    for (var k = 2; k <= _most; k++) ...[(1, k, 2.0 * (k - 1)), (k, 1, 2.0 * (k - 1))],
-    (1, 0, 5.0),
-    (0, 1, 5.0),
-  ];
+  const kinds = _kinds;
   final ratio = lettersB.fold(0, (s, l) => s + l) / math.max(1, lettersA.fold(0, (s, l) => s + l));
   final inA = List.filled(n, false), inB = List.filled(m, false);
   for (final cell in shared.keys) {
