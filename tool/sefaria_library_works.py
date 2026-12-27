@@ -363,8 +363,9 @@ def main() -> None:
         print(f"{collection}: {len(of)} works, {sum(f['bytes'] for w in of for f in w['files'].values()) / 1e6:.0f} MB")
     print(dict(refused))
     with open(SNAPSHOT, "w", encoding="utf-8") as f:
-        json.dump({"index": INDEX, "files": FILES, "works": out}, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+        # A work on each line keeps the file short.
+        works = ",\n".join(json.dumps(w, ensure_ascii=False, separators=(",", ":")) for w in out)
+        f.write(f'{{"index": "{INDEX}",\n"files": "{FILES}",\n"works": [\n{works}\n]}}\n')
 
 
 if __name__ == "__main__":
