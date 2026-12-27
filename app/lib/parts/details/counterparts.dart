@@ -194,3 +194,110 @@ class _CounterpartsState extends State<_Counterparts> {
     );
   }
 }
+
+/// How the text beside it renders a word throughout, counted when a reader asks for it.
+class _Renderings extends StatefulWidget {
+  const _Renderings(this.pack, this.token, this.other, {super.key});
+
+  final Pack pack;
+  final int token;
+  final Pack other;
+
+  @override
+  State<_Renderings> createState() => _RenderingsState();
+}
+
+class _RenderingsState extends State<_Renderings> {
+  Renderings? _found;
+  bool _open = false, _busy = false;
+
+  /// The rendering whose places are shown.
+  String? _chosen;
+
+  static const _shown = 12;
+
+  Future<void> _count() async {
+    _busy = true;
+    // A frame between the steps, so that the page can be scrolled meanwhile.
+    final watch = Stopwatch()..start();
+    await Future<void>.delayed(Duration.zero);
+    late Renderings last;
+    for (final r in Renderings.count(widget.pack, widget.token, widget.other)) {
+      last = r;
+      if (watch.elapsedMilliseconds < 10) continue;
+      await Future<void>.delayed(Duration.zero);
+      if (!mounted) return;
+      watch.reset();
+    }
+    setState(() => _found = last);
+  }
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    if (!_busy) _count();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context), info = widget.other.info, found = _found;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton.icon(
+          onPressed: _toggle,
+          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+          label: Text(tr('Its counterparts throughout the text')),
+        ),
+        if (_open)
+          if (found == null)
+            const LinearProgressIndicator()
+          else ...[
+            Text(
+              found.all
+                  ? tr('{0} of {1} places have a linked word', [found.found, found.occurrences])
+                  : tr('{0} of {1} places, spread over the text, have a linked word', [
+                      found.found,
+                      found.occurrences,
+                    ]),
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final r in found.list.take(_shown))
+                  ChoiceChip(
+                    showCheckmark: false,
+                    label: Text.rich(
+                      TextSpan(
+                        text: r.text,
+                        style: readingStyle(context, info.language, 18),
+                        children: [
+                          TextSpan(text: '  ${r.places.length}', style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    selected: _chosen == r.text,
+                    onSelected: (on) => setState(() => _chosen = on ? r.text : null),
+                  ),
+              ],
+            ),
+            for (final r in found.list.take(_shown))
+              if (r.text == _chosen)
+                Wrap(
+                  children: [
+                    for (final ref in {
+                      for (final t in r.places) widget.pack.refs[widget.pack.passageOf(t)],
+                    }.take(30))
+                      TextButton(
+                        onPressed: () => openReader(context, widget.pack.info.id, ref: ref),
+                        child: Text(shownRef(ref, widget.pack.info.references)),
+                      ),
+                  ],
+                ),
+          ],
+      ],
+    );
+  }
+}

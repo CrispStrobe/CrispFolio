@@ -36,6 +36,90 @@ void main() {
     expect(last[1].witnesses, ['28*', 'L:V>']);
   });
 
+  group('the whole verse', () {
+    String answer(List<(String, List<(String, String, String)>)> places) => [
+      '<segments baselineReading="εγω|εβαπτισα|υμας,|υδατι">',
+      for (final (words, readings) in places) ...[
+        '<segment wordsegs="$words">',
+        for (final (label, text, witnesses) in readings)
+          '<segmentReading label="$label" reading="$text" witnesses="$witnesses"/>',
+        '</segment>',
+      ],
+      '</segments>',
+    ].join();
+    final verse = manuscriptVerse(
+      'MRK.1.8',
+      answer([
+        ('2-8', [('a', 'εγω εβαπτισα υμας υδατι', '…')]),
+        ('2-6', [('a', 'εγω εβαπτισα υμας [Mt 3,11]', '.. 28V Or'), ('b', 'om. (cf. 7/8)', '05')]),
+        ('3', [('a', 'om.', '01 01C2 03'), ('b', 'μεν', '032rV 28 Or'), ('zu', '', '05')]),
+        (
+          '4-6',
+          [
+            ('a', 'εβαπτισα υμας', '01* [28 L563]r'),
+            ('b', 'υμας εβαπτισα', '01C2 13'),
+            ('zw', 'a/b', '03'),
+          ],
+        ),
+        ('7', [('a', 'om.', '..'), ('b', 'εν', '032'), ('zz', '', 'P137')]),
+      ]),
+    )!;
+    final all = TextStates.of(verse);
+    String of(String id) => markedStateText(all.textOf(verse, 0, id));
+
+    test('each manuscript has a text', () {
+      expect(of('01'), 'εγω εβαπτισα υμας, υδατι');
+      expect(of('01C2'), 'εγω υμας εβαπτισα, υδατι');
+      expect(of('05'), ', υδατι');
+      expect(of('28'), 'εγω μεν εβαπτισα υμας, υδατι');
+      expect(of('032'), 'εγω μεν ⟨?εβαπτισα υμας⟩, εν υδατι');
+      // It could stand for either.
+      expect(of('03'), 'εγω ⟨…⟩ , υδατι');
+      expect(of('P137'), 'εγω ⟨?εβαπτισα υμας⟩, ⟨…⟩ υδατι');
+      expect(all.states['01C2']!.base, '01');
+      expect(all.states, isNot(contains('…')));
+      expect(of('L563'), startsWith('εγω εβαπτισα'));
+    });
+
+    test('those that have the same text stand together', () {
+      final same = manuscriptVerse(
+        'MRK.1.8',
+        answer([
+          ('2', [('a', 'εγω', '01 03'), ('b', 'om.', '1 13 33')]),
+          ('8', [('a', 'υδατι', '01 1 13'), ('b', 'εν υδατι', '03 33')]),
+        ]),
+      )!;
+      expect(
+        [for (final v in TextStates.of(same).versionsOf(same, 0)) (v.text, v.states.join(' '))],
+        [
+          ('εβαπτισα υμας, υδατι', '1 13'),
+          ('εγω εβαπτισα υμας, υδατι', '01'),
+          ('εγω εβαπτισα υμας, εν υδατι', '03'),
+          ('εβαπτισα υμας, εν υδατι', '33'),
+        ],
+      );
+    });
+
+    test('all others are manuscripts, not Fathers and versions', () {
+      expect(of(otherManuscripts), 'εγω ⟨?εβαπτισα υμας⟩, υδατι');
+      expect(of('Or'), 'εγω μεν ⟨?εβαπτισα υμας⟩, υδατι');
+    });
+
+    test('there is none without readings, or with those of other words', () {
+      expect(manuscriptVerse('MRK.1.8', answer([])), isNull);
+      expect(
+        manuscriptVerse(
+          'MRK.1.8',
+          answer([
+            ('12', [('a', 'x', '01')]),
+          ]),
+        ),
+        isNull,
+      );
+      expect(() => manuscriptVerse('MRK.1.8', 'Service unavailable'), throwsFormatException);
+    });
+  });
+
   test('an answer that is no XML is refused', () {
     expect(() => manuscriptReadings('Service unavailable'), throwsFormatException);
     expect(() => manuscriptTranscripts('Service unavailable'), throwsFormatException);
@@ -110,10 +194,11 @@ void main() {
     expect(pack.passageCount, 1);
     expect(pack.refs[0], 'MRK.1.1');
     expect(pack.passageText(0), 'αρχη του ευαγγε[λιου] ιυ χυ');
-    expect(
-      pack.annotations.where((a) => a.type == 'note').single.data['text'],
-      '(om.) → υυ θυ (C1)',
-    );
+    final states = TextStates.of(pack);
+    String of(String hand) => stateText(states.textOf(pack, 0, hand));
+    expect(states.states.keys, ['firsthand', 'C1']);
+    expect(of('firsthand'), 'αρχη του ευαγγε[λιου] ιυ χυ');
+    expect(of('C1'), 'αρχη του ευαγγε[λιου] ιυ χυ υυ θυ');
   });
 
   test('verses are found by either name that Münster gives them', () {

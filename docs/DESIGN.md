@@ -37,6 +37,90 @@ In Athenaeus it names whom he quotes, and `Athenaeus` at everything else, quotat
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
 
+## States of a text
+
+A manuscript, the corrector of a manuscript, a draft, an edition and a scholar with a conjecture have in
+common that each has a text of its own, which is that of the others except at some places. So they are one
+thing here (`states.dart`). `TextStates.of(pack)` gives:
+
+- `TextState`: a witness, a hand, a stage or an editor, with its name and sign. `base` is the state that it
+  changes: the scribe for a corrector, the first draft for the second. Where nothing is said about a state, it has the
+  text of its `base`.
+- `VariationPlace`: a stretch of the text with its `VariantReading`s. Each says which states have it, whether it stands
+  in the text, and what else is known: its kind, the cause, who judged so, and from which reading it arose.
+- `textOf(pack, passage, state)`: the text of one state in pieces. Each says how we know it (`StateBasis`): all have it as
+  far as the edition tells, the state is named, the state it goes back to is named, nothing is said, or there is a gap.
+  **Nothing said is never taken as an omission or as agreement.**
+
+What is stored stays simple. `reading` marks have the words and the names of those that have them; `app` holds
+together the readings of one place. `deleted` and `added` marks have the `hand` or the `change` (the stage). `from`, `to`
+and `at` count characters after the beginning of the first word, where a place does not begin or end with a word. The section
+`states` has what the header of the edition says about the states; older versions ignore it. The text itself is never
+changed, so search, citations and links go on as before.
+
+TEI has all this in several forms, and `importTei` reads them into one:
+
+| In TEI | Here |
+| --- | --- |
+| `listWit`, `handNotes`, `listPerson`, `listBibl` | witnesses, their hands, and who proposes readings |
+| `app` in the text with `lem`, `rdg`, `rdgGrp`, `wit`, `source`, `hand` | places and readings |
+| `app` with `from`, `to` or `loc`, in `listApp` or `standOff` | the same, looked up in the text |
+| `witDetail` and `rdg` of the types `lac` and `ambiguous`, a `gap` as reading | gaps and doubtful witnesses, which are not omissions |
+| `note` in `app`, `graph` with `arc` | remarks on a reading, and which arose from which |
+| `del`, `add`, `subst`, `restore`, `hand`, `change`, `listChange` | the text before all changes (`first`), after each stage or hand, and at the end (`last`) |
+| `surplus` | words that all witnesses have and the editor strikes out |
+
+Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
+names only `Mac` and `Mc`, `M` has what `Mac` has.
+
+**Our own changes** are a state, too. Where we mend a damaged digital text, `addDamage` (`mended.dart`) takes the list of the changes
+and adds what the page had as readings of the kind `damaged`, whose witness is the site. The words are found by the words
+around them, so it does not matter how the importer divides the text. If the list does not fit the page, the import stops.
+
+Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
+several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
+has only its own changes on the text of the writer.
+
+`folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
+
+**Readers write readings of their own** (`own_readings.dart`): what witnesses have instead of some words, between two of them, or that they leave
+them out or have a gap. These are `reading` marks like all others, with the time in `own`. What the edition says about a witness
+stays in the pack, but the reader's reading stands above it. `readingsOf` compares a transcript that is here as a text with the
+edition, and makes a reading of each difference. Such a witness is `collated`: where nothing is said, we know that it has the words of the edition.
+Its text, put together from the apparatus, was equal to the transcript word for word: Matthew after Robinson and Pierpont and after Westcott and Hort,
+and Nestle's whole New Testament, each as a witness of the SBL edition. Only at some verse divisions do the words stand in the neighbouring verse. When a
+text is downloaded anew, `keepOwnReadings` takes the readings along if their passage has not changed, and says how many are lost.
+
+**The states in TEI.** The export writes them in the forms above (`tei_apparatus.dart`). Places that lie within one another stand in the text
+(`app`), those that overlap or go beyond a passage in `standOff`, with `from` and `to`. A witness that was compared as a whole has a `note` of the type
+`collated`, and is named at the `lem` wherever it has these words. We read what we wrote, and compared the text of every state in every
+passage: no difference in the test texts above, in the SBL edition with a witness of our own, and in the Greek New Testament of STEP (218,003 words,
+10,616 places). The files are valid after the schema of the TEI.
+
+**A state can be read like any text.** `packOfState` (`state_pack.dart`) makes a pack of its text in memory, with the same passages. It is not
+stored. Its id has the text and the state (`sblgnt.state-RP`), `Shelf.open` makes it when it is asked for, and it goes when the text goes. So
+the columns, the search and the collation need no code of their own for it. Words that the state shares with the edition keep their lemma and
+grammar; its own have none. `state` marks say where it differs, where nobody knows, and where it has a gap, and the page shows
+that in colour, grey, and as `[…]`. For the whole New Testament this takes 0.8 s.
+
+**More than two at once.** `versionsOf` gives the texts that a passage has in all its states, each with those that have it. In the
+details they stand below one another, and what is not as in the edition is coloured. The answer from Münster for a
+verse goes the same way (`manuscriptVerse`), so one sees the whole verse of each manuscript there and not only its readings. *All
+others* of its apparatus are Greek manuscripts, not Fathers and versions.
+
+**Checks.** For each state of the test texts, a separate program made its text from the TEI, and both had to be equal: a collation of
+3 John with 137 witnesses, one of Ephesians with 73, a critical edition of the *Bellum Alexandrinum* with 26 witnesses and
+hands and 80 scholars, Mark 1 in Codex Sinaiticus with five correctors, Codex Bezae and Codex Ephraemi, 12 pages of the
+manuscript of *Frankenstein*, 107 papyri, and six scholastic works. Only one deletion in the print of Aldus differs, in the *Bellum*,
+where our reading is the right one. For editions there is a harder test: the text that the apparatus of
+the SBL gives for Robinson and Pierpont, against the text that they published, in Matthew, Mark, Romans and Revelation.
+2,187 of 2,575 verses are equal. In 125 more only the spelling or the order of the words differs. The rest shows the limit of the
+apparatus: it leaves out differences in spelling, and does not say which of several equal words it means.
+
+The live apparatus from Münster was tested against Münster's own transcripts, which it does not use: 52 texts of nine manuscripts in eight verses of Mark,
+Acts and Jude. 48 are equal as far as the apparatus tells, apart from spelling. One more has οὐκ for οὐχ. In Acts 2:38 the
+apparatus and the transcripts of 33 and P74 contradict each other, and in Mark 2:5 the apparatus does not mention a slip of the pen in 02.
+
 ## Search
 
 The rarest part of a query is read first, and the others are tested only where
@@ -1038,8 +1122,8 @@ before it if there are several, and the siglum of the book as `witness`).
   footnotes, or the scans are too bad to tell.
 
   If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 12,000 beginnings of Greek words with the
-  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of eighteen
-  volumes themselves, by the first model of IBM in both directions; a word is known by its first six letters. When a page is shown, each
+  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of twenty-four
+  volumes themselves, by the first model of IBM in both directions; a word is known by what stays of it without its ending (`pairStem`). When a page is shown, each
   word is explained by those near its place, two that explain each other best are linked, and the links correct the places. That takes
   a few milliseconds for a letter of a column, so nothing is prepared or stored. A reader cannot correct these links, as they are in no file.
 
@@ -1048,7 +1132,12 @@ before it if there are several, and the siglum of the book as `witness`).
   within 2 words of the place instead of 6 or 7, three of four within 6 or 7 instead of 17 to 20. In volume 134, a bad scan, 15 % are linked, and the
   places are hardly better. What did not help: to let the last letter of a column, which has the footnotes, go by height
   instead of length (8, 18 and 34 words for the half, three quarters and nine tenths either way), and to let fewer or more neighbours decide a place.
+  Until then a word was known by its first six letters. Without endings instead, 35 % of the Greek words are linked where it was 31 %, and 16 % in
+  volume 134 where it was 13 %. Of the held-out ones among them 92 to 94 % are right instead of 95 or 96 %, but more in number. Learned from eight volumes, measured in three others.
   Articles, particles and καί are mostly not linked, since there is always another one near.
+
+  `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
+  together, by lemmas or without endings, leaves out small words such as articles, and looks at 400 places of a frequent word in the app.
 
   The passages of the single works in `patrologia-graeca-works` have the numbers of the columns, without letters. So a
   column as a whole faces the other.

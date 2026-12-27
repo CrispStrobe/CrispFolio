@@ -623,7 +623,13 @@ class Shelf extends ChangeNotifier
   @override
   List<PackInfo> get packs => [for (final i in items) i.info];
 
-  bool has(String id) => items.any((i) => i.info.id == id);
+  /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
+  bool has(String id) =>
+      items.any((i) => i.info.id == id) ||
+      switch (stateOfId(id)) {
+        (final text, _) => items.any((i) => i.info.id == text),
+        _ => false,
+      };
 
   Future<void> load() async {
     final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
@@ -1228,6 +1234,12 @@ class Shelf extends ChangeNotifier
   }
 
   Future<Pack> _readPack(String id) async {
+    if (stateOfId(id) case (final text, final state) when !items.any((i) => i.info.id == id)) {
+      final made = packOfState(await open(text), state);
+      if (made == null) throw UserError(tr('The text "{0}" is not installed', [id]));
+      _made.add(id);
+      return made;
+    }
     final bytes = has(id) ? await _storage.read('$id.folio') : null;
     if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
     return Pack.open(bytes);
@@ -1262,8 +1274,15 @@ class Shelf extends ChangeNotifier
     _lately[id] = WeakReference(pack);
   }
 
+  /// The states of texts that were asked for.
+  final _made = <String>{};
+
   /// Makes sure that nobody gets the text [id] as it was.
   void _forget(String id) {
+    for (final own in _made.where((m) => stateOfId(m)!.$1 == id).toList()) {
+      _made.remove(own);
+      _forget(own);
+    }
     _opening.remove(id)?.ignore();
     _reading.remove(id)?.ignore();
     _open.remove(id)?.ignore();
@@ -1350,7 +1369,7 @@ class Shelf extends ChangeNotifier
           );
         });
       } else {
-        await add(built.bytes);
+        await add(await _withOwnReadings(built.bytes));
       }
       return built.warnings;
     } finally {
@@ -1556,6 +1575,52 @@ class Shelf extends ChangeNotifier
       done.complete();
     }
   }
+
+  /// The new version [bytes] of a text with the readings that the reader added to the one that is here.
+  Future<Uint8List> _withOwnReadings(Uint8List bytes) async {
+    final id = PackInfo.peek(bytes)?.id;
+    if (id == null || !has(id)) return bytes;
+    final Pack old;
+    try {
+      old = await openTransient(id);
+    } catch (_) {
+      // A file that cannot be read is about to be replaced by one that can.
+      return bytes;
+    }
+    final own = keepOwnReadings(old, Pack.open(bytes));
+    if (own == null) return bytes;
+    if (own.lost > 0) {
+      notices.say(
+        tr(
+          '{0} of the readings you added to "{1}" are gone, since their passages are different now.',
+          ['${own.lost}', old.info.shownTitle],
+        ),
+        kind: NoticeKind.warning,
+      );
+    }
+    return own.bytes;
+  }
+
+  /// Stores what [change] makes of [pack], a text whose readings the reader edits.
+  Future<void> changeReadings(Pack pack, Uint8List Function(Pack text) change) async {
+    final id = pack.info.id, cancel = CancellationToken();
+    await _inTurn(id, cancel, () async {
+      if (!has(id)) throw UserError(tr('The text "{0}" is not installed', [id]));
+      await _change(id, cancel, (bytes) async {
+        final now = Pack.open(bytes);
+        // The places of the readings are counted in words.
+        if (!_sameWords(now, pack)) {
+          throw UserError(tr('The text has changed meanwhile. Open it again.'));
+        }
+        return change(now);
+      });
+    });
+  }
+
+  static bool _sameWords(Pack a, Pack b) =>
+      a.tokenCount == b.tokenCount &&
+      a.passageCount == b.passageCount &&
+      [for (var p = 0; p < a.passageCount; p++) a.start(p) == b.start(p)].every((same) => same);
 
   /// How often each text was stored.
   final _versions = <String, int>{};
@@ -1920,7 +1985,7 @@ class Shelf extends ChangeNotifier
     preferredSources.remove(id);
     studyTasks.remove(id);
     views.remove(id);
-    beside.removeWhere((a, b) => a == id || b == id);
+    beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
     parallelHistory.removeEdition(id);
     _alignmentCache.removeWhere((k, v) => k.$1 == id || k.$2 == id || v.$2 == id);
     await _saveIndex();
@@ -1935,6 +2000,7 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    // Disposing a shelf must never open a model store just to close it.
     if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [
       ..._downloadCancels.values,

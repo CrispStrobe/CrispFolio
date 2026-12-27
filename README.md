@@ -29,7 +29,7 @@ and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfo
 | **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
 | **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
-| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
+| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI with the critical apparatus (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
 
 ## Start
 
@@ -259,6 +259,34 @@ John 1,18 with the Greek evidence and two period commentaries, try
 ./folio study tagnt G3056 --section=JHN
 ```
 
+An edition with an apparatus has the texts of its witnesses, too. List them, and read a passage as one of
+them has it. Words about which the edition says nothing for this witness are marked:
+
+```sh
+./folio get sblgnt
+./folio states sblgnt
+./folio states sblgnt --state=RP --ref=ROM.5.6
+./folio states sblgnt --ref=ROM.5.6
+./folio manuscripts MRK.2.5 --whole=yes
+```
+
+The last two show every text of a verse and who has it, the latter with the manuscripts of the apparatus in Münster.
+
+This works for every TEI file with an apparatus, with deletions and additions, or with stages of a draft
+([how](docs/DESIGN.md#states-of-a-text)).
+
+To make an apparatus of your own, write down single readings, or make a transcript that is here as a text a witness. Then
+save all as TEI:
+
+```sh
+./folio reading sblgnt MRK.2.5 --words=πίστιν --reading=ἀπιστίαν --witnesses="M P" --note="f. 12r"
+./folio get byzantine-nt.matthew
+./folio witness sblgnt --sign=Byz --transcript=byzantine-nt.matthew
+./folio export sblgnt --format=tei --out=sblgnt.xml
+```
+
+In the app, touch a word and choose *Add a reading of a witness…*, or compare two texts and choose *Take over as a witness…*.
+
 For a tractate of the Talmud, get Rashi and the Tosafists, and read what they say on a line:
 
 ```sh
@@ -435,6 +463,7 @@ program, also when the two are divided differently:
 ./folio read sblgnt Joh 1 --with=luther                  # side by side, sentence by sentence
 ./folio read sblgnt Joh 1 --with=luther --view=lines     # line by line
 ./folio interlinear sblgnt Joh 1,1 --with=luther         # word by word
+./folio renderings sblgnt λόγος --with=luther            # how it renders a word throughout
 ```
 
 Your own translation of a single book of the Bible learns from another Bible in its language,
@@ -929,9 +958,18 @@ checks continuous verse and isolated quotations separately. The offline
 model recovered 24 correct scans but added seven wrong suggestions when
 allowed only to supplement mixed mode. Reader defaults are unchanged.
 
-On [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
+In the earlier experiment on [4,361 further verses](docs/HEXAMETER.md#competing-readings-and-quotation-checks),
 breaking ties by frequency lost seven exact Latin readings overall
 and gained one Greek reading. The reader keeps the original ranking.
+[Updated Latin quantity hints](docs/HEXAMETER.md#latin-quantity-review)
+recovered 27 exact ordinary scans and 29 mixed scans across 38,305
+verses without losing any previously correct pattern.
+An [optional learned dictionary](docs/HEXAMETER.md#latin-author-holdout-and-mixed-screening)
+raised exact mixed scans from 9,903 to 10,029 on 10,459 further verses.
+The experimental mixed screen removed 98 of 3,320 prose matches and
+introduced none across 155,761 windows.
+On [4,560 further verses](docs/HEXAMETER.md#guarded-latin-holdout-and-runtime)
+the guarded dictionary gained 55 exact mixed readings and lost none.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

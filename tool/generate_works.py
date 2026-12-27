@@ -1069,9 +1069,11 @@ def vetera_novis_sa():
 
 
 def migne(file, prefix):
-    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart.
+    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart. `mended` pages
+    # come from our dataset, see `_mendedPages` in lib/src/collections.dart.
     for w in json.loads(read(f'{HERE}/tool/{file}.json')):
-        pages = '|'.join(f"{p['revision']}={p['part']}" if 'part' in p else str(p['revision']) for p in w['pages'])
+        pages = '|'.join(('m' if p.get('mended') else '') + str(p['revision'])
+                         + (f"={p['part']}" if 'part' in p else '') for p in w['pages'])
         yield row(prefix + w['id'], 'la', w['kilobytes'] * 1000, w.get('author', 'Augustinus Hipponensis'),
                   w['title'], 'Migne, Patrologia Latina ' + '–'.join(w['volumes']), w['division'] + ';' + pages)
 
@@ -1381,6 +1383,9 @@ COLLECTIONS = {
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
+    **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
+        'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
+    'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

@@ -16,9 +16,15 @@ Iterable<String> windows(Iterable<List<String>> chapters, int width) sync* {
 
 /// With [seen], keep only the first occurrence across successive books.
 /// Folding affects duplicate detection only. The scanner still sees accents.
-Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}) sync* {
+Iterable<Map<String, Object>> screen(
+  Pack pack,
+  String book, {
+  Set<String>? seen,
+  Map<String, String>? quantityHints,
+}) sync* {
   final language = pack.info.language;
   if (language != 'la' && language != 'grc') throw ArgumentError.value(language);
+  if (quantityHints != null && language != 'la') throw ArgumentError('Evidence requires Latin');
   final chapters = <String, List<String>>{};
   final text = pack.layer('text')!;
   final letter = RegExp(r'\p{L}', unicode: true);
@@ -34,6 +40,7 @@ Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}
   if (chapters.isEmpty) throw ArgumentError.value(book, 'book');
   for (var width = 6; width <= 9; width++) {
     var total = 0, ordinary = 0, mixed = 0, duplicates = 0;
+    var ordinaryAdded = 0, ordinaryRemoved = 0, mixedAdded = 0, mixedRemoved = 0;
     for (final line in windows(chapters.values, width)) {
       if (seen != null && !seen.add('$language:$width:${fold(line, language)}')) {
         duplicates++;
@@ -44,8 +51,22 @@ Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}
         if (scanGreekHexameter(line).resolved) ordinary++;
         if (scanGreekHexameter(line, mixedText: true).resolved) mixed++;
       } else {
-        if (scanLatinHexameter(line).resolved) ordinary++;
-        if (scanLatinHexameter(line, mixedText: true).resolved) mixed++;
+        final normal = scanLatinHexameter(line, quantityHints: quantityHints).resolved;
+        final strict = scanLatinHexameter(
+          line,
+          quantityHints: quantityHints,
+          mixedText: true,
+        ).resolved;
+        if (normal) ordinary++;
+        if (strict) mixed++;
+        if (quantityHints != null) {
+          final before = scanLatinHexameter(line).resolved;
+          final beforeMixed = scanLatinHexameter(line, mixedText: true).resolved;
+          if (normal && !before) ordinaryAdded++;
+          if (!normal && before) ordinaryRemoved++;
+          if (strict && !beforeMixed) mixedAdded++;
+          if (!strict && beforeMixed) mixedRemoved++;
+        }
       }
     }
     yield {
@@ -58,6 +79,12 @@ Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}
       if (seen != null) 'duplicates': duplicates,
       'ordinary': ordinary,
       'mixed': mixed,
+      if (quantityHints != null) ...{
+        'ordinaryAdded': ordinaryAdded,
+        'ordinaryRemoved': ordinaryRemoved,
+        'mixedAdded': mixedAdded,
+        'mixedRemoved': mixedRemoved,
+      },
     };
   }
 }
@@ -66,7 +93,17 @@ Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}
 /// A corpus with no complete windows has no measured acceptance rate.
 Map<String, Object?> proseSummary(Iterable<Map<String, Object>> rows) {
   var total = 0, ordinary = 0, mixed = 0;
+  final paired = <String, int>{};
+  bool? comparing;
   for (final row in rows) {
+    final hasPairs = row.containsKey('ordinaryAdded');
+    comparing ??= hasPairs;
+    if (comparing != hasPairs) throw ArgumentError('Cannot pool paired and unpaired windows');
+    if (hasPairs) {
+      for (final key in ['ordinaryAdded', 'ordinaryRemoved', 'mixedAdded', 'mixedRemoved']) {
+        paired[key] = (paired[key] ?? 0) + (row[key] as int);
+      }
+    }
     total += row['windows'] as int;
     ordinary += row['ordinary'] as int;
     mixed += row['mixed'] as int;
@@ -76,6 +113,7 @@ Map<String, Object?> proseSummary(Iterable<Map<String, Object>> rows) {
     'acceptancePercent': total == 0 ? null : 100 * accepted / total,
   };
   return {
+    ...paired,
     'metric': 'proseAcceptance',
     'lowerIsBetter': true,
     'windows': total,
@@ -85,17 +123,23 @@ Map<String, Object?> proseSummary(Iterable<Map<String, Object>> rows) {
 }
 
 Future<void> main(List<String> arguments) async {
+  final evidence = arguments.isNotEmpty && arguments.first == '--evidence';
+  if (evidence) arguments = arguments.sublist(1);
   final summary = arguments.isNotEmpty && arguments.first == '--summary';
   final args = summary ? arguments.sublist(1) : arguments;
   final rows = <Map<String, Object>>[];
   final unique = args.length >= 3 && args[1] == '--unique';
   if (!unique && args.length != 3) {
     stderr.writeln(
-      'Usage: dart run tool/evaluate_prose.dart [--summary] PACK_FOLDER (PACK_ID BOOK | --unique PACK_ID:BOOK ...)',
+      'Usage: dart run tool/evaluate_prose.dart [--evidence] [--summary] PACK_FOLDER (PACK_ID BOOK | --unique PACK_ID:BOOK ...)',
     );
     exitCode = 2;
     return;
   }
+  final hints = evidence
+      ? (jsonDecode(File('${args.first}/hints.json').readAsStringSync())['hints'] as Map)
+            .cast<String, String>()
+      : null;
   final library = FolderLibrary(Directory(args.first));
   final seen = unique ? <String>{} : null;
   final specs = unique ? args.skip(2) : ['${args[1]}:${args[2]}'];
@@ -103,7 +147,7 @@ Future<void> main(List<String> arguments) async {
     final split = spec.lastIndexOf(':');
     if (split <= 0 || split == spec.length - 1) throw ArgumentError.value(spec, 'PACK_ID:BOOK');
     final pack = await library.open(spec.substring(0, split));
-    for (final row in screen(pack, spec.substring(split + 1), seen: seen)) {
+    for (final row in screen(pack, spec.substring(split + 1), seen: seen, quantityHints: hints)) {
       if (summary) {
         rows.add(row);
       } else {

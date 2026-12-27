@@ -12,6 +12,7 @@ import 'unicode.dart';
 part 'candidate_table.dart';
 part 'pack_info.dart';
 part 'annotation.dart';
+part 'states.dart';
 part 'pack_builder.dart';
 
 const _magic = 'FOLIO1\n\n';
@@ -291,6 +292,14 @@ class Pack {
       Annotation.fromJson(a as Map<String, Object?>),
   ];
 
+  /// The witnesses, hands and stages that the readings name, with what the edition says about them.
+  /// [TextStates.of] has those as well that it only names.
+  late final List<TextState> states = [
+    if (_section('states') case final bytes?)
+      for (final s in jsonDecode(utf8.decode(bytes)) as List<Object?>)
+        TextState.fromJson(s! as Map<String, Object?>),
+  ];
+
   int get passageCount => refs.length;
 
   /// The layer called [name], or null if this pack has none.
@@ -512,14 +521,25 @@ class Pack {
   /// among them; see [page].
   List<Annotation> annotationsOf(int passage) => _byPassage[passage] ?? const [];
 
+  /// The passage [ref] if there are no words in it, such as a line in which all was deleted. A
+  /// remark on it cannot be found by its words, so it says where it belongs.
+  int? emptyPassage(String? ref) => ref == null ? null : _empty[ref];
+
+  late final _empty = {
+    for (var p = 0; p < passageCount; p++)
+      if (start(p) == end(p)) refs[p]: p,
+  };
+
   late final Map<int, List<Annotation>> _byPassage = () {
     final out = <int, List<Annotation>>{};
     for (final a in annotations) {
       if (a.type == 'page' || passageCount == 0) continue;
-      var first = passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
+      final empty = a.end > a.start ? null : emptyPassage(a.data['in'] ?? a.data['sourceRef']);
+      var first = empty ?? passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
       if (a.end > a.start) {
         last = passageOf(a.end - 1);
-      } else if (a.type != 'head' &&
+      } else if (empty == null &&
+          a.type != 'head' &&
           a.type != 'milestone' &&
           a.data['at'] == null &&
           a.start == start(first)) {

@@ -38,6 +38,7 @@ class PackBuilder {
       _columns[name] = [for (var t = 0; t < pack.tokenCount; t++) layer.value(t)];
     }
     annotations.addAll(pack.annotations);
+    states.addAll(pack.states);
   }
 
   final PackInfo info;
@@ -48,10 +49,16 @@ class PackBuilder {
   final _columns = <String, List<String>>{'text': [], 'after': []};
   Pack? _encodedReadings;
   final annotations = <Annotation>[];
+
+  /// The witnesses, hands and stages that the readings name.
+  final states = <TextState>[];
   final _shared = SharedStrings();
 
   int get tokenCount => _columns['text']!.length;
   int get passageCount => _refs.length;
+
+  /// The passage that was begun last.
+  String get lastRef => _refs.last;
 
   /// The words so far.
   List<String> get words => List.unmodifiable(_columns['text']!);
@@ -190,6 +197,7 @@ class PackBuilder {
       }
     }
     sections['annotations'] = utf8.encode(jsonEncode(annotations));
+    if (states.isNotEmpty) sections['states'] = utf8.encode(jsonEncode(states));
 
     final table = <String, List<int>>{};
     var offset = 0;

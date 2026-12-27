@@ -474,6 +474,87 @@ void main() {
     expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
   });
 
+  test('the texts of Sefaria have their headings, footnotes and words in small letters', () {
+    PackInfo info() => named('sefaria').entry(at('', language: 'he')).info();
+    final result = importSefaria(
+      '{"text":{"Introduction":["אמר <small>שם</small> <sup class=\\"footnote-marker\\">1</sup>'
+      '<i class=\\"footnote\\">עיין <i>שם</i> היטב<sup class=\\"footnote-marker\\">2</sup><i class=\\"footnote\\">כן</i></i> המחבר\u200f<br>ועוד"],'
+      '"":[["אור"]],"Part":{"One":["סוף"],"Two":[]}},'
+      '"schema":{"nodes":[{"enTitle":"Introduction","heTitle":"הקדמה"},{"enTitle":"","heTitle":""},'
+      '{"enTitle":"Part","heTitle":"חלק","nodes":[{"enTitle":"One","heTitle":"שער א"},'
+      '{"enTitle":"Two","heTitle":"שער ב"}]}]}}',
+      info(),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['Introduction.1', '1.1', 'Part.One.1']);
+    expect(pack.passageText(0), 'אמר שם המחבר\nועוד');
+    expect(result.warnings, isEmpty);
+    expect(
+      [for (final a in result.pack.annotations) (a.type, a.start, a.data['text'])],
+      [
+        ('head', 0, 'הקדמה'),
+        ('note', 2, 'עיין שם היטב [2 כן]'),
+        ('head', 5, 'חלק'),
+        ('head', 5, 'שער א'),
+      ],
+    );
+    final comments = importMishnah(
+      {'Peah': '{"heTitle":"על פאה","text":{"":[[],[["אלו","דברים"],["הפאה"]]]}}'},
+      info(),
+      comments: 2,
+    );
+    final mishnah = Pack.open(comments.pack.build());
+    expect(refsOf(mishnah), ['Peah.2.1', 'Peah.2.2']);
+    expect(mishnah.passageText(0), 'אלו\nדברים');
+    expect(comments.pack.annotations.single.data, {'text': 'על פאה'});
+  });
+
+  test('the library of Sefaria has works of one file or of many', () async {
+    final law = await worksOf(named('hebrew-law'));
+    expect(law, hasLength(184));
+    final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
+    final one = await named('hebrew-law').entry(tur).build((uri, {range}) async {
+      expect(uri.path, contains('/Tur/Hebrew/Orach%20Chaim'));
+      return utf8.encode('{"text":{"Orach Chayim":{"":[["יהודה"]]}}}');
+    });
+    expect(refsOf(Pack.open(one.pack.build())), ['Orach Chayim.1.1']);
+    final rosh = law.singleWhere((w) => w.id == 'hebrew-law.rosh');
+    final many = await named(
+      'hebrew-law',
+    ).entry(rosh).build((uri, {range}) async => utf8.encode('{"text":[[["מאימתי"]]]}'));
+    final refs = refsOf(Pack.open(many.pack.build()));
+    expect(refs, hasLength(27));
+    expect(refs.take(2), ['Berakhot.1.1.1', 'Shabbat.1.1.1']);
+
+    final mishnah = catalogue.singleWhere((e) => e.info().id == 'mishnah').info();
+    final comments = commentariesOn(mishnah);
+    expect(comments, hasLength(18));
+    final avot = comments.singleWhere((e) => e.info().id == 'mishnah-commentaries.gra-on-avot');
+    final gra = await avot.build((uri, {range}) async => utf8.encode('{"text":[[["משה","קבל"]]]}'));
+    final pack = Pack.open(gra.pack.build());
+    final jerusalem = commentariesOn(
+      [
+        for (final w in await worksOf(named('sefaria')))
+          if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
+      ].single,
+    );
+    expect(jerusalem, hasLength(10));
+    final moshe = jerusalem.singleWhere(
+      (e) => e.info().id == 'yerushalmi-commentaries.penei-moshe.berakhot',
+    );
+    final lines = await moshe.build(
+      (uri, {range}) async => utf8.encode('{"text":[[[["מאימתי","קורין"],["תני"]]]]}'),
+    );
+    expect(refsOf(Pack.open(lines.pack.build())), ['1.1.1', '1.1.2']);
+    expect(
+      [refsOf(pack), pack.passageText(0)],
+      [
+        ['Avot.1.1'],
+        'משה\nקבל',
+      ],
+    );
+  });
+
   test('a commentary has a passage for each verse, and a line for each comment', () {
     final pack = Pack.open(
       importVerseCommentary({
@@ -694,7 +775,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(425));
+    expect(works, hasLength(429));
     expect(
       {for (final w in works) w.author},
       {
@@ -825,7 +906,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(410));
+    expect(works, hasLength(424));
     expect(
       {for (final w in works) w.author},
       {
@@ -949,10 +1030,34 @@ void main() {
         'Gerardus S. Medardi',
         'Adelboldus Traiectensis',
         'Theodorus Cantuariensis',
+        'Jonas Aurelianensis',
+        'Hilduinus Sandionysianus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
     expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));
+  });
+
+  test('damaged pages come mended from our mirror, and say so', () async {
+    final collection = named('migne-fathers'), works = await worksOf(collection);
+    final homilies = works.firstWhere((w) => w.id.endsWith('beda-homiliae'));
+    expect(homilies.place, 'LIBER,HOMILIA,¶;m227785=1|m227786=2');
+    final entry = collection.entry(homilies);
+    final files = Files({
+      '/mended/227785.txt': 'HOMILIA PRIMA. 94.0009A| Unum.',
+      '/mended/227786.txt': 'HOMILIA PRIMA. Duo ex his erant.\n\nHOMILIA II. Tria.',
+      '/mended/changes/227785.tsv': 'word\tbefore\tWikisource\tmended\n',
+      '/mended/changes/227786.tsv':
+          'word\tbefore\tWikisource\tmended\n2\tHOMILIA PRIMA\tDue\tDuo\n',
+    });
+    final pack = Pack.open((await entry.build(files.call)).pack.build());
+    expect(files.asked.first, matches(r'crispfolio-sources/resolve/[0-9a-f]{40}/mended/227785'));
+    expect(refsOf(pack), ['1.1.1', '2.1.1', '2.2.1']);
+    expect(stateText(TextStates.of(pack).textOf(pack, 1, 'Wikisource')), 'Due ex his erant.');
+    expect(entry.info().notes.last, contains('damaged by an automatic translation'));
+    // The others do not.
+    final other = works.firstWhere((w) => w.id.endsWith('beda-de-templo'));
+    expect(collection.entry(other).info().notes, isNot(contains(contains('automatic'))));
   });
 
   test('the letters of the popes have their packs in our mirror', () async {

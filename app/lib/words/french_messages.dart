@@ -2,8 +2,33 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Invalid embedding batch': 'Le modèle a renvoyé des vecteurs de texte invalides.',
   'Invalid or stale passage links': 'Liens entre passages non valides ou obsolètes',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
+  "Bonaventure: Wroot Latin and English working draft":
+      "Bonaventure : texte latin et traduction anglaise provisoire de Wroot",
+  "Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus": "Textes latins de Quaracchi et projet de traduction anglaise de Wilson Pruitt avec références aux segments sources et apparat",
+  "GGUF SHA-256": "Somme de contrôle SHA-256 du GGUF incorrecte",
+  "GGUF length": "Taille GGUF incorrecte",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Dimensions de page manquantes. Exportez en TEI ou JSON.",
+  "No OCR pages to export.": "Aucune page OCR à exporter.",
+  "Wroot source archive does not match the verified receipt":
+      "L’archive des sources Wroot ne correspond pas au justificatif vérifié",
+  "Missing or duplicate Wroot index: {0}": "Index Wroot absent ou en double : {0}",
+  "Wroot source indices are noncommercial only":
+      "Les index des sources Wroot sont réservés aux usages non commerciaux",
+  "Duplicate Wroot work prefix": "Préfixe d’œuvre Wroot en double",
+  "Unknown or duplicate Wroot chunk: {0}": "Passage Wroot inconnu ou en double : {0}",
+  "Index row for unadmitted chunk: {0}": "Entrée d’index pour un passage non admis : {0}",
+  "Wroot archive index coverage differs from verified receipt":
+      "La couverture de l’index d’archive Wroot diffère du justificatif vérifié",
+  "Empty Wroot index": "Index Wroot vide",
+  "Invalid Wroot index header": "En-tête de l’index Wroot invalide",
+  "Ragged Wroot index record": "Entrée de l’index Wroot avec un nombre de champs incorrect",
+  "Unexpected characters after quoted TSV field":
+      "Caractères inattendus après un champ TSV entre guillemets",
+  "Unterminated quoted TSV field": "Champ TSV entre guillemets non terminé",
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
@@ -68,11 +93,6 @@ const frenchMessages = {
   'No Arabic WordNet lemmas': 'Aucun lemme dans le WordNet arabe',
   'No Arabic verb patterns': 'Aucun schème verbal arabe trouvé',
   'The Arabic readings could not be downloaded': 'Impossible de télécharger les lectures arabes',
-  "GGUF SHA-256": "Somme de contrôle SHA-256 du GGUF incorrecte",
-  "GGUF length": "Taille GGUF incorrecte",
-  "Missing page dimensions. Export TEI or JSON instead.":
-      "Dimensions de page manquantes. Exportez en TEI ou JSON.",
-  "No OCR pages to export.": "Aucune page OCR à exporter.",
   'The readings belong to a different edition': 'Les lectures correspondent à une autre édition',
   'Unexpected OCR layout for Albert (1651)': 'Structure OCR inattendue chez Albert (1651)',
   'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
@@ -326,10 +346,6 @@ const frenchMessages = {
   'Bonaventure in four languages': 'Bonaventure en quatre langues',
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
-  'Bonaventure: Wroot Latin and English working draft':
-      'Bonaventure : version de travail de Wroot, latin et anglais',
-  'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus': 'Textes latins de l’édition de Quaracchi et traduction anglaise provisoire de Wilson Pruitt ; numéros des sections de la source et apparat',
-  'Invalid embedding batch': 'Le modèle a reçu des données inutilisables',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
@@ -337,7 +353,7 @@ const frenchMessages = {
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
   'Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words': 'Œuvres de 112 auteurs en latin, de Cyprien, Minucius Felix et Lactance à Bède : Ambroise, Jérôme, Rufin, Hilaire, Léon et Grégoire le Grand sur la Bible, sur la doctrine et dans leurs sermons et lettres, Jean Cassien sur les moines, Prosper et Fulgence sur la grâce, Sulpice Sévère et Grégoire de Tours sur l’histoire, des poèmes de Sidoine et de Venance Fortunat, Boèce sur la logique, la musique et l’arithmétique, Cassiodore avec ses lettres d’État, Isidore de Séville avec ses Étymologies, les vies et sentences des Pères du désert (Vitae patrum), les homélies de l’année liturgique sous le nom de Paul Diacre et Festus sur les mots',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
-  'Works of 118 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 118 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
+  'Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orléans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints': 'Œuvres de 120 auteurs du VIIIe au début du XIe siècle en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Walafrid Strabon, Jonas d’Orléans sur la vie des laïcs, les rois et les images, Paschase Radbert, Ratramne, Haymon, Remi d’Auxerre, Smaragde, Amalaire et Sedulius Scottus, les historiens Éginhard, Nithard, Flodoard, Réginon, Liutprand, Widukind et Thietmar, les drames de Hrotsvita, les séquences de Notker, Odon de Cluny, Gerbert, les Libri Carolini, Dhuoda, Euloge et Alvare de Cordoue, les conciles de Nicée (787) et de Constantinople (869) dans le latin d’Anastase, ainsi que de nombreuses vies de saints',
   'Popes and later writers, after Migne': 'Papes et auteurs postérieurs, d’après Migne',
   'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Schönau’s sermons against the Cathars': 'Lettres et décrets de 57 papes du VIIe au début du XIIIe siècle en latin, avec les numéros des lettres : Martin Ier, Léon III, Nicolas Ier, Jean VIII, les conciles de Grégoire VII, Urbain II, Pascal II, Calixte II, Innocent II, Eugène III, Adrien IV et Innocent III avec ses œuvres sur la misère de l’homme et sur la messe ; ainsi que les sermons d’Ecbert de Schönau contre les Cathares',
   'Councils and liturgy, after Migne': 'Conciles et liturgie, d’après Migne',
@@ -418,6 +434,19 @@ const frenchMessages = {
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
       'commentaire sans ligne trouvée placé avec le précédent',
+  'Commentaries on the Mishnah': 'Commentaires de la Mishna',
+  'Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, to read beside the Mishnah': 'Maïmonide, Bartenoura, Tossafot Yom Tov, Melekhet Chelomo, Tiferet Israël et d’autres, à lire à côté de la Mishna',
+  'Jewish law': 'Droit juif',
+  'The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot Gedolot to Mishnah Berurah': 'Le Rif et le Roch, le Tour, des commentaires du Choulhan Aroukh et des codes, des Halakhot Guedolot à la Michna Beroura',
+  'Responsa': 'Responsa',
+  'Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century':
+      'Réponses de rabbins à des questions de droit, des Gueonim et de Maïmonide au XIXe siècle',
+  'Jewish thought and learning': 'Pensée et savoir juifs',
+  'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, éthique, commentaires du Midrash et de la Haggada, grammaire et prières, du Moyen Âge au début du XXe siècle',
+  'Kabbalah and Hasidism': 'Kabbale et hassidisme',
+  'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Yetsira, Gikatilla, Cordovero, les écrits de Haïm Vital, des commentaires du Zohar et les maîtres du hassidisme',
+  'Commentaries on the Jerusalem Talmud': 'Commentaires du Talmud de Jérusalem',
+  'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Moché, Korban HaEda, le Ridbaz, le Gaon de Vilna et d’autres d’après l’édition de Piotrków, à lire à côté du traité',
   'Mishneh Torah': 'Michné Torah',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew':
       'Le code de Maïmonide en ses quatorze livres, avec l’introduction, en hébreu non ponctué',
@@ -701,6 +730,8 @@ const frenchMessages = {
   "Unsupported church edition: {0}": "Édition ecclésiastique non prise en charge : {0}",
   "Empty church edition: {0}": "Édition ecclésiastique vide : {0}",
   "Invalid LiLa terminal": "Jeton LiLa incorrect",
+  'The changes of {0} do not fit its text':
+      'Les modifications de {0} ne correspondent pas à son texte',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

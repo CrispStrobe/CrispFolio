@@ -4,9 +4,75 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
+  10, 19, 131 and 143 with corrected opening lines.
+
+- **Arabic word review.** [Coverage filters](ARABIC-COVERAGE.md) include
+  letters, word endings, OCR and licence tier. Translation and alignment
+  have separate thresholds and a command to find the next passage for review.
+  The information button beside the vowel source shows letter scores on demand.
+- **Alignment reuse.** The reader can reopen unchanged word links after a
+  restart, exchange saved passage references and flag stale links. A selected
+  word in a parallel text can be brought into view at its verified position.
+- **Study pane and parallel reading.** Bavli roots follow the Word study
+  setting. Native online lookup requires an explicit action under More
+  dictionaries. Arabic coverage filters distinguish 410 editions. Word
+  scores distinguish translation from alignment and respect manual links.
+- **Scans.** [Browser OCR](WEB_OCR.md) loads recognition data on demand.
+  Local OCR supports comparing recognizers and exporting saved transcriptions.
+- **MED-34a and MED-35.** Verified 114 Wroot TEIs for 57 bilingual works
+  and 3,048 matching chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`
+  under CC BY-NC 4.0. Reopened the archived index locally and added chunk
+  citations, authorities and backlinks. Verified 23 additional BLB pairs,
+  bringing the reader to 237 of 249 candidate records with raw OCR and
+  separate ALTO archive references.
+- **ARI-02–04 and ARI-07.** Verified a local pack of Peters 1893. The first
+  Categories pilot matched 10 of 24 positions exactly. Added chapter
+  navigation by column for 45 works with 2,676 verified chapter starts,
+  plus edition-aware text and JSON exports.
+- **ECC-03.** Verified publication of the [Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917).
+  The 2007 transcription covers 2,414 canons in five books and lacks an
+  apparatus. Added [1,971 chapter links to Robinson’s Liber extra](CHURCH_SOURCES.md#canon-law-witnesses).
+  Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-04.** Offline replay checked citations and concordance hits in 29
+  packs. The [store build](https://github.com/CrispStrobe/CrispFolio/actions/runs/52127532492)
+  includes 24 and excludes the three LiLa texts and two Wikisource transcriptions.
+- **ECC-07.** The [Trent catalogue](CHURCH_SOURCES.md#trent-in-latin-english-and-french)
+  links the decree on saints, relics and images across the Latin sessions,
+  Waterworth’s English and Chanut’s French excerpt. Two Tier B additions
+  cover 496 Latin passages and nine French paragraphs.
+- **ECC-06 and ECC-07.** The [canon index](cic1917/README.md) links 1,839
+  Latin quotations in Bachofen and 1,188 English summary sections in
+  Woywod. It maps 2,414 Latin–French headings, including displaced headings
+  867–869. The French edition remains external.
+- **ECC-05.** [Ten Tier A packs](https://github.com/CrispStrobe/CrispFolio/pull/111)
+  cover Trent, Vatican I, Leo XIII and confessional texts. The Augsburg
+  Confession and Heidelberg Catechism have 157 German–English pairs.
+  Editions that divide passages differently retain their own references.
+- **Parallel editions.** Wroot citation and authority search supports paging
+  through results. Shared editorial addresses constrain sentence suggestions
+  in bilingual works, with approximate positions labelled in the reader.
+
+- **DID-05**. [Latin quantity evidence](HEXAMETER.md#latin-quantity-review)
+  protects the nine earlier ties. Compared 38,305 verses and 133,797
+  prose windows in both modes. Frequency ranking remains opt-in.
+- **DID-05**. [Guarded mixed scanning](HEXAMETER.md#guarded-latin-holdout-and-runtime)
+  gained 55 exact schemes on 4,560 new lines. Sharing the search preserved
+  the full output across 22,990 verses and all earlier prose counts.
+
+- **DID-05**. [Editorial quantity hints](HEXAMETER.md#latin-quantity-review)
+  protect nine earlier ties. [Optional learned votes](HEXAMETER.md#latin-author-holdout-and-mixed-screening)
+  recovered 133 ordinary and 126 mixed exact scans on 10,459 Latin lines.
+  Mixed screening removed 98 matches and added none on 155,761 prose windows.
+
 - **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
   Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-french-wikisource)).
+- **DID-05 follow-up.**
+  [Optional learned votes](HEXAMETER.md#learned-latin-quantities)
+  recovered 41 ordinary and 37 mixed readings on 2,493 additional Latin
+  verses. Mixed acceptance fell by 72 on 133,797 prose windows.
+
 - **Greek plays, Ghazali, the *Kalevala* and the *Heimskringla* in English.** 51 more works from Wikisource, 1 million words: Aristophanes' eleven comedies, all seven tragedies of
   Sophocles in Plumptre's verse and of Aeschylus in Swanwick's, four of Aeschylus in Morshead's, fifteen of Euripides in Way's, Hanno's voyage and the *Periplus of the Erythraean Sea*,
   al-Ghazali's *Confessions* beside the Arabic and his *Alchemy of Happiness* twice. 47 stand beside the original
@@ -19,6 +85,9 @@ Completed plan items and lanes, newest first.
   Charles's circle, the *Odes of Solomon*, apocryphal acts, the *Didascalia* and other church orders, the liturgies of the East, the *Lausiac History* and the *Sayings of the Fathers*,
   chronicles from Joshua the Stylite to John of Nikiu, Gildas and Patrick. Many come from Syriac, Coptic and Ethiopic. Where we have the original, they stand beside it
   ([where they come from](SOURCES.md#early-christian-and-jewish-writings-in-english)).
+- **How a translation renders a word.** In the word pane, *Its counterparts throughout the text* counts them: in Migne's volume 126 `λόγος` is mostly
+  *verbum*, *sermo* or *ratio*. A tap shows the places. It works for every pair of texts whose words are linked; `folio renderings` does the
+  same. Greek and Latin words are known without their endings now, which links more of them, and the pairs come from 24 volumes.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
   six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
@@ -47,6 +116,9 @@ Completed plan items and lanes, newest first.
   volume 87, part 2, count the columns from 22; now they have Migne's numbers, from 1545.
 - Added [16 church history and historical law editions and excerpts](CHURCH_SOURCES.md)
   in five languages, with pinned sources and checksums.
+- Volumes sharing a commentary archive use the same mirror worker, so one
+  volume cannot interrupt another volume’s checksum verification.
+
 - Bundled Noto Sans Thai for Thai Bible titles and reading, including offline.
 
 - Added optional CrispTashkeel for Arabic vowel marks. Its output has
@@ -63,6 +135,16 @@ Completed plan items and lanes, newest first.
 - Desktop and CLI users can scan vocalized Arabic verse with Crisp Arud.
   [Blind review sheets](nlp-review-panels.md) support independent POS checks.
 
+- **Jewish law, responsa, thought and mysticism, and commentaries on the Mishnah: 448 texts, 102 million words.** Five collections
+  from Sefaria: the Rif and the Rosh, the Tur with *Beit Yosef*, the commentaries on the Shulchan Arukh, responsa from the
+  Geonim to the Chatam Sofer, *Sefer HaIkkarim*, the *Shelah*, Vital, Cordovero, and the masters of Hasidism
+  ([which, and by what rules](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)). Eighteen commentaries,
+  from Maimonides and Bartenura on, stand beside the Mishnah.
+- **Commentaries beside the Jerusalem Talmud: *Penei Moshe*, *Korban HaEdah*, Ridbaz, the Vilna Gaon and nine more.** 308 texts, 5.7
+  million words, from the edition of Piotrków. Each comment stands at the line that it explains.
+- **Texts of Sefaria keep their footnotes.** The import dropped them without a word: in *Akeidat Yitzchak*
+  230,000 of 1.2 million words. Now they are notes at their words. Words in small letters stay, too, where they are no numbers; lines begin
+  where the edition begins them, and parts with names have their Hebrew headings.
 - **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
   authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
   *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
@@ -165,6 +247,38 @@ Completed plan items and lanes, newest first.
 - **69 more works after Migne**, 1.05 million words. Under Bede's name the works on time, numbers, music and the heavens, the commentaries on Genesis to Kings, Matthew and John, his
   hymns and prayers; the homilies through the year of Paul the Deacon, with his letters and poems; Festus; Alcuin on the liturgy, Adso on the Antichrist, Theodore's penitential and Eriugena's *Ambigua*
   ([SOURCES.md](SOURCES.md#latin-church-fathers-latin-wikisource)). Doubtful works say so in the title. One page had nonsense words in its newest versions; we take an earlier one.
+- **Bede's homilies and 12 more works after Migne from mended pages**, 498,000 words. An automatic translation had turned part of their Latin on Wikisource into
+  Italian and dropped sentences. We compared the pages with scans of the volumes and restored about 9,100 words and 78 sentences
+  ([SOURCES.md](SOURCES.md#mended-pages)): Bede, Jonas of Orléans, Hilduin on St Dionysius, six works of Rabanus Maurus and one of Agobard.
+  No version in the history of these pages is undamaged. But one of Boethius' *In Categorias* stood under another title, and is now here too (58,000 words).
+- The importer reads columns like `[159A]` and headings like `[03]`. Six works (Milo, Widukind, Autpert's *Vita Paldonis*, Cassiodorus' *Complexiones*, Sulpicius' *Dialogi*
+  and a *Liber de computo*) had an invisible control character in their text, which is gone.
+- **Eriugena's commentary on the *Celestial Hierarchy* and the poems of Theodulf of Orléans** (74,000 words) come from mended pages too, where some 1,800 words were wrong. Theodulf's
+  page had up to a dozen verses on one line; they stand on lines of their own again.
+- **The commentary on all 150 Psalms under Bede's name** (354,000 words), after Migne, by psalm, part and paragraph.
+- **Candidus *De passione* and Dhuoda's *Liber manualis* had the same faults here**, unnoticed. They are replaced. Whoever has them keeps
+  the damaged text until `folio get` replaces it.
+- **The states of a text.** Manuscripts, their correctors, the stages of a draft and the readings of scholars now have one common
+  model ([DESIGN.md](DESIGN.md#states-of-a-text)). From an edition with an apparatus we can give the text of each of its witnesses, and say for
+  every word how we know it. `folio states` shows them.
+- **TEI files keep their whole apparatus.** The importer had dropped grouped readings, hands, causes, stages and the list of witnesses, and had taken a
+  separate apparatus for a text of its own. It wrote words that an author had struck out into the text of a draft (`sourceDoc`), and joined words that are
+  marked one by one without blanks. The scholastic archive (SCTA) has the readings of the other witnesses. Transcripts from Münster have
+  the corrections at their words, and verses that only a corrector has, such as Mark 1:33 in Sinaiticus.
+- In the SBL apparatus, a variant of a word that a verse has more than once goes to the next one, not to the first again.
+- **What we changed in the damaged pages of Migne** can be seen in the 18 texts that we made of them: 8,558 places show below their passage what
+  Wikisource has there, and `folio states <text> --state=Wikisource --ref=…` gives the passage as it was. Compared with the old pages, word for word, nothing differs
+  but headings. The published lists of changes had left out some at the edges of pages and those of capitals only, 287 in all; now they are complete
+  ([SOURCES.md](SOURCES.md#mended-pages)). Five slips in the mended pages are corrected, such as `in'omnibus`.
+- **Read a manuscript beside its edition.** In the menu of texts to compare with, *Manuscripts, hands and stages…* lists those of which an edition tells. Each can stand beside
+  it as a text of its own, several in columns, and be collated. Colour shows where it differs, grey where the edition does not say what it has. Below a passage stand
+  all its texts, each with those that have it, and the readings from Münster are put together to whole verses in the same way
+  ([how](DESIGN.md#states-of-a-text)). Tested against 52 transcripts from Münster: 48 agree as far as the apparatus tells.
+- **Make an apparatus.** *Add a reading of a witness…* below a word writes down what manuscripts have there. On the page that compares two texts, *Take over as a
+  witness…* makes one of a whole transcript, with all its differences. `folio reading` and `folio witness` do the same. What the edition says
+  stays as it is, and a new download of the text keeps what the reader added ([how](DESIGN.md#states-of-a-text)).
+- **The TEI export has the whole apparatus**: witnesses with their hands, stages, readings, gaps, remarks, and which reading arose from which. Read in again, every witness
+  has the same text in every passage. Before, the export had left out all variant readings.
 
 ## 2026-12-26
 
