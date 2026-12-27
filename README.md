@@ -285,6 +285,18 @@ save all as TEI:
 ./folio export sblgnt --format=tei --out=sblgnt.xml
 ```
 
+See how the witnesses are related: a tree of all, one with its nearest kin, or who made the changes of a passage
+([how](docs/DESIGN.md#states-of-a-text)). If the edition does not say which reading arose from which, `--original=yes` takes its own text as the oldest:
+
+```sh
+./folio family sblgnt --original=yes
+./folio family sblgnt --witness=RP --within=ROM
+./folio family sblgnt --original=yes --ref=ROM.5.6
+./folio arose sblgnt ROM.5.1 --reading=ἔχωμεν --from=ἔχομεν
+```
+
+The last one writes down your own judgement, which the tree then follows.
+
 In the app, touch a word and choose *Add a reading of a witness…*, or compare two texts and choose *Take over as a witness…*.
 
 For a tractate of the Talmud, get Rashi and the Tosafists, and read what they say on a line:

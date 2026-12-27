@@ -285,8 +285,10 @@ class _TeiApparatus {
         if (r.data['key'] case final key?)
           for (final parent in r.parents) (parent, key),
     ];
-    if (arcs.isNotEmpty) {
+    if (p.readings.any((r) => r.data.containsKey('parent'))) {
       final nodes = {
+        for (final r in p.readings)
+          if (r.isText) ?r.data['key'],
         for (final (from, to) in arcs) ...[from, to],
       };
       notes.write(

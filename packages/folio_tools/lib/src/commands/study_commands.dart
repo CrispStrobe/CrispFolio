@@ -327,6 +327,95 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'arose',
+    'set_reading_descent',
+    'Writes down which reading of a place arose from which, in your judgement. It counts instead of what the '
+        'edition says about this place, which stays in the text, and family follows it. With open=yes, '
+        'nobody knows from which this one arose; with remove=yes, what the edition says about the place counts again.',
+    const [
+      _text,
+      Param('ref', 'Passage of the place', required: true),
+      Param('reading', 'The younger reading; empty if the words are left out', required: true),
+      Param('from', 'The older reading from which it arose; empty if it is an omission'),
+      Param(
+        'words',
+        'What the edition has there, if several places of the passage have these readings',
+      ),
+      Param('open', 'yes: it is unknown from which reading it arose', fallback: 'no'),
+      Param('remove', 'yes: take back what you said about this place', fallback: 'no'),
+    ],
+    _arose,
+    (r) => [
+      '${r['ref']}  ${r['edition']}',
+      for (final o in _list(r, 'order'))
+        '  ${(o['from'] as String).isEmpty ? '–' : o['from']} → ${(o['reading'] as String).isEmpty ? '–' : o['reading']}',
+      if (_list(r, 'order').isEmpty) '  The order of these readings is open.',
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
+    'family',
+    'witness_family',
+    'How the witnesses of a text are related, after the Coherence-Based Genealogical Method: which older '
+        'texts explain each of them, though scribes mixed their copies. "Older" is said of the texts, not of '
+        'the manuscripts. With witness, how that one is related to all others; with ref, the readings of a '
+        'passage and which witnesses do not have them from their nearest ancestors: if there are many, '
+        'the same change was made several times. Needs an edition that says which reading arose from which, '
+        'or original=yes.',
+    const [
+      _text,
+      Param('witness', 'One of the names or signs that states lists; "text" is the edition itself'),
+      Param('ref', 'Passage whose readings are followed through the family'),
+      Param('within', 'Count only this part of the text, such as one book'),
+      Param(
+        'original',
+        'yes: where the edition says nothing, all readings arose from the one in its text',
+        fallback: 'no',
+      ),
+      Param('hands', 'yes: compare correctors too', fallback: 'no'),
+      Param(
+        'least',
+        'Leave out witnesses that have words at fewer than so many percent of the places',
+        type: 'integer',
+        fallback: 33,
+      ),
+      Param('limit', 'Maximum number of relatives of a witness', type: 'integer', fallback: 20),
+    ],
+    _family,
+    (r) => [
+      '${r['places']} places. ${switch (r['order']) {
+        'stated' => 'It is said for ${r['stated_places']} which readings arose from which.',
+        'supposed' => 'All readings are supposed to have arisen from the text of the edition.',
+        _ => 'The order of the readings is unknown.',
+      }}',
+      for (final b in _list(r, 'tree'))
+        '${'  ' * (b['depth'] as int)}${b['witness']}'
+            '${(b['from'] as List).isEmpty ? '' : '  ${b['changes']} changes'}'
+            '${(b['from'] as List).length < 2 ? '' : ', also from ${(b['from'] as List).skip(1).join(', ')}'}',
+      for (final k in _list(r, 'nearest')) '${k['witness']}  ${k['agreement']} %  ${k['to']}',
+      if (r['witness'] != null) ...[
+        if (r['from'] case final List<Object?> from)
+          from.isEmpty
+              ? '${r['witness']}: no other text is older'
+              : '${r['witness']} from ${from.join(', ')} with ${r['changes']} changes',
+        for (final k in _list(r, 'kin'))
+          '  ${k['witness']}  ${k['agreement']} %  ${k['agreeing']} of ${k['shared']}'
+              '${r['order'] == 'unknown' ? '' : '  older at ${k['older']}, younger at ${k['younger']}'}',
+        if (r['more'] != null) '  … ${r['more']} more',
+      ],
+      for (final o in _list(r, 'readings')) ...[
+        '${o['ref']}  ${(o['text'] as String).isEmpty ? '–' : o['text']}',
+        '      ${(o['witnesses'] as List).join(' ')}',
+        if ((o['first'] as List).isNotEmpty)
+          '      not from an ancestor: ${(o['first'] as List).join(' ')}',
+      ],
+      if (_list(r, 'tree').isNotEmpty || _list(r, 'nearest').isNotEmpty)
+        if ((r['left_out'] as List).isNotEmpty) 'Too short: ${(r['left_out'] as List).join(' ')}',
+      if (r['note'] != null) 'Note: ${r['note']}',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'compare',
     'compare_editions',
     'Puts the same biblical passage from all installed editions side by side. Editions that '

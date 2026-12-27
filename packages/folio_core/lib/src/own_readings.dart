@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'collate.dart';
@@ -218,6 +219,11 @@ void _drop(PackBuilder out, Set<int> gone) {
     sorted.add(a);
   }
   sorted.addAll([for (final (_, a) in own.skip(next)) a]);
+  // Where the reader's readings are gone, their order is too.
+  sorted.removeWhere((a) {
+    final app = a.data['app'];
+    return a.type == descentMark && app != null && app.startsWith('own') && !used.contains(app);
+  });
   out.annotations
     ..clear()
     ..addAll(sorted);
@@ -253,9 +259,67 @@ Uint8List withoutReadings(Pack pack, Iterable<String> states, {ReadingPlace? pla
   return out.build();
 }
 
-/// Whether a reader has added readings to [pack].
-bool hasOwnReadings(Pack pack) =>
-    pack.annotations.any((a) => a.type == 'reading' && a.data[ownMark] != null);
+/// A copy of [pack] in which a reader says which readings of [place] arose from which: pairs of a reading and
+/// the older one. An empty list leaves the order open, and null takes back what the reader said.
+///
+/// What the edition says about it stays in the pack, but does not count.
+Uint8List withDescent(Pack pack, VariationPlace place, List<(String, String)>? order) {
+  final out = PackBuilder.from(pack);
+  _setDescent(out, place, order);
+  return out.build();
+}
+
+void _setDescent(PackBuilder out, VariationPlace place, List<(String, String)>? order) {
+  final group = place.group;
+  if (group == null) throw ArgumentError('Nothing can be said about the order of these readings');
+  final words = {
+    for (final r in place.readings)
+      if (r.isText) r.text,
+  };
+  final older = <String, Set<String>>{};
+  for (final (young, old) in order ?? const <(String, String)>[]) {
+    for (final w in [young, old]) {
+      if (!words.contains(w)) throw FormatException('No witness reads "$w" there');
+    }
+    (older[young] ??= {}).add(old);
+  }
+  bool leadsBack(String from, String to, Set<String> seen) =>
+      from == to || seen.add(from) && (older[from] ?? const {}).any((o) => leadsBack(o, to, seen));
+  for (final MapEntry(key: young, value: from) in older.entries) {
+    if (from.any((o) => leadsBack(o, young, {}))) {
+      throw FormatException('"$young" would have arisen from itself');
+    }
+  }
+  out.annotations.removeWhere((a) => a.type == descentMark && a.data['app'] == group);
+  if (order != null) {
+    out.annotations.add(
+      Annotation(descentMark, place.start, place.end, {
+        'app': group,
+        'order': jsonEncode([
+          for (final (young, old) in order) [young, old],
+        ]),
+        ownMark: DateTime.now().toUtc().toIso8601String(),
+      }),
+    );
+  }
+}
+
+/// What a reader said about the order of the readings of [place], in the form of [withDescent]. Null if nothing.
+List<(String, String)>? ownDescent(Pack pack, VariationPlace place) {
+  final mark = pack.annotations
+      .where((a) => a.type == descentMark && a.data['app'] == place.group)
+      .lastOrNull;
+  if (mark == null || place.group == null) return null;
+  return [
+    for (final pair in jsonDecode(mark.data['order'] ?? '[]') as List)
+      if (pair case [final String young, final String old]) (young, old),
+  ];
+}
+
+/// Whether a reader has added readings to [pack], or said which arose from which.
+bool hasOwnReadings(Pack pack) => pack.annotations.any(
+  (a) => (a.type == 'reading' || a.type == descentMark) && a.data[ownMark] != null,
+);
 
 /// The readings that [witness] has where it differs from [base], another text of the same work.
 ///
@@ -354,22 +418,34 @@ final _letters = RegExp(r'[\p{L}\p{N}]', unicode: true);
     for (final a in old.annotations)
       if (a.type == 'reading' && a.data[ownMark] != null && a.data['shown'] == null) a,
   ];
-  if (own.isEmpty || hasOwnReadings(pack)) return null;
+  final orders = [
+    for (final a in old.annotations)
+      if (a.type == descentMark) a,
+  ];
+  if (own.isEmpty && orders.isEmpty || hasOwnReadings(pack)) return null;
   final passages = {for (var p = 0; p < pack.passageCount; p++) pack.refs[p]: p};
   final readings = <OwnReading>[];
   var lost = 0;
+  // Where a passage begins now, if it has not changed.
+  int? moved(int p, int end) {
+    final now = passages[old.refs[p]];
+    return now == null ||
+            end > old.end(p) ||
+            old.passageText(p) != pack.passageText(now) ||
+            old.end(p) - old.start(p) != pack.end(now) - pack.start(now)
+        ? null
+        : pack.start(now);
+  }
+
   for (final a in own) {
     final p = old.emptyPassage(a.data['in']) ?? old.passageOf(a.start);
-    final now = passages[old.refs[p]];
     final from = a.start - old.start(p), to = a.end - old.start(p);
-    if (now == null ||
-        a.end > old.end(p) ||
-        old.passageText(p) != pack.passageText(now) ||
-        old.end(p) - old.start(p) != pack.end(now) - pack.start(now)) {
+    final start = moved(p, a.end);
+    if (start == null) {
       lost++;
       continue;
     }
-    final start = pack.start(now);
+    final now = passages[old.refs[p]]!;
     final place = switch (a.data['at']) {
       _ when a.data['in'] != null => ReadingPlace.within(pack, now),
       null => ReadingPlace.of(start + from, start + to),
@@ -392,7 +468,7 @@ final _letters = RegExp(r'[\p{L}\p{N}]', unicode: true);
     );
   }
   final known = {for (final s in pack.states) s.id};
-  final bytes = withReadings(
+  var bytes = withReadings(
     pack,
     readings,
     states: [
@@ -400,5 +476,39 @@ final _letters = RegExp(r'[\p{L}\p{N}]', unicode: true);
         if (!known.contains(s.id)) s,
     ],
   );
-  return (bytes: bytes, kept: readings.length, lost: lost);
+  var kept = readings.length;
+  if (orders.isNotEmpty) {
+    final next = Pack.open(bytes), out = PackBuilder.from(next);
+    final before = {for (final p in TextStates.of(old).places) ?p.group: p};
+    final after = <(int, int), List<VariationPlace>>{};
+    for (final p in TextStates.of(next).places) {
+      if (p.group != null) (after[(p.start, p.end)] ??= []).add(p);
+    }
+    for (final a in orders) {
+      final place = before[a.data['app']];
+      final p = place?.passage ?? old.passageOf(a.start), start = moved(p, a.end);
+      final order = place == null ? null : ownDescent(old, place);
+      final words = {
+        for (final (young, from) in order ?? const <(String, String)>[]) ...[young, from],
+      };
+      final same = start == null || order == null
+          ? null
+          : after[(start + a.start - old.start(p), start + a.end - old.start(p))]
+                ?.where(
+                  (o) =>
+                      o.from == place!.from &&
+                      o.to == place.to &&
+                      words.every((w) => o.readings.any((r) => r.isText && r.text == w)),
+                )
+                .firstOrNull;
+      if (same == null) {
+        lost++;
+      } else {
+        _setDescent(out, same, order);
+        kept++;
+      }
+    }
+    bytes = out.build();
+  }
+  return (bytes: bytes, kept: kept, lost: lost);
 }

@@ -88,6 +88,10 @@ abstract final class NoReading {
 /// Marks a reading that a reader added, and says when.
 const ownMark = 'own';
 
+/// The type of the mark in which a reader says which readings of a place arose from which. The edition may say
+/// something else, which stays in its own marks.
+const descentMark = 'descent';
+
 /// What some states have at a [VariationPlace].
 class VariantReading {
   const VariantReading(this.text, this.states, {this.shown = false, this.data = const {}});
@@ -99,7 +103,8 @@ class VariantReading {
   /// Whether it stands in the text of the edition.
   final bool shown;
 
-  /// What else is known: `kind`, `cause`, `by`, `cert`, `note`, `parent`.
+  /// What else is known: `kind`, `cause`, `by`, `cert`, `note`, `parent`. An empty `parent` means that
+  /// somebody has thought about it, and leaves it open.
   final Map<String, String> data;
 
   /// Whether a reader added it, and not the edition.
@@ -127,6 +132,7 @@ class VariationPlace {
     this.passage,
     this.loose = false,
     this.marked = false,
+    this.group,
   });
 
   /// Token positions; both are the same where the text has nothing and others have something.
@@ -143,7 +149,22 @@ class VariationPlace {
 
   /// Whether deletions and additions in the text say it, and not an apparatus.
   final bool marked;
+
+  /// What the marks of its readings have in common, so that more can be said about it. Null if it comes from
+  /// other marks.
+  final String? group;
   final List<VariantReading> readings;
+
+  /// Pairs of a reading and an older one from which it arose, as the edition or a reader says.
+  List<(String, String)> get order {
+    final byKey = {for (final r in readings) ?r.data['key']: r};
+    return [
+      for (final r in readings)
+        for (final name in r.parents)
+          if (byKey[name] case final old? when old.isText && r.isText && old != r)
+            (r.text, old.text),
+    ];
+  }
 
   /// The words of [pack] that stand here.
   String wordsOf(Pack pack) {
@@ -514,8 +535,11 @@ TextStates _statesOf(Pack pack) {
   final places = <VariationPlace>[];
   final groups = <String, List<Annotation>>{};
   final changes = <Annotation>[];
+  final orders = <String, String>{};
   for (final a in pack.annotations) {
-    if (a.type == 'reading') {
+    if (a.type == descentMark) {
+      orders[a.data['app'] ?? ''] = a.data['order'] ?? '';
+    } else if (a.type == 'reading') {
       // Editions without numbered places have one at the same words.
       final own = a.data['position'] ?? a.data['unit'] ?? '';
       (groups[a.data['app'] ?? '${a.start}-${a.end}-$own'] ??= []).add(a);
@@ -533,7 +557,7 @@ TextStates _statesOf(Pack pack) {
     }
   }
   final step = pack.layer('step');
-  for (final group in groups.values) {
+  for (final MapEntry(key: name, value: group) in groups.entries) {
     final a = group.first;
     final readings = [
       for (final r in group)
@@ -553,10 +577,13 @@ TextStates _statesOf(Pack pack) {
       // STEP: a word that is not in the text, with the word before it, or the first of a verse.
       final before = (step?.value(a.start) ?? '').compareTo(row) > 0;
       places.add(
-        VariationPlace(a.start, a.start, [
-          const VariantReading('', {}, shown: true),
-          ...readings,
-        ], from: before ? 0 : pack.text(a.start, a.start + 1).length),
+        VariationPlace(
+          a.start,
+          a.start,
+          _ordered([const VariantReading('', {}, shown: true), ...readings], orders[name]),
+          from: before ? 0 : pack.text(a.start, a.start + 1).length,
+          group: name,
+        ),
       );
       continue;
     }
@@ -588,7 +615,7 @@ TextStates _statesOf(Pack pack) {
         if (r.shown) r.states.removeAll(others);
       }
     }
-    places.add(_place(pack, a, _filled(pack, a, readings)));
+    places.add(_place(pack, a, _ordered(_filled(pack, a, readings), orders[name]), group: name));
   }
   if (pack.layer(_editionsLayer) case final editions?) _addSupport(pack, editions, places);
   final states = [...pack.states];
@@ -694,6 +721,7 @@ VariationPlace _place(
   Annotation a,
   List<VariantReading> readings, {
   bool marked = false,
+  String? group,
 }) {
   int? number(String key) => int.tryParse(a.data[key] ?? '');
   return VariationPlace(
@@ -705,7 +733,52 @@ VariationPlace _place(
     passage: a.end > a.start ? null : pack.emptyPassage(a.data['in'] ?? a.data['sourceRef']),
     loose: a.data['loose'] != null,
     marked: marked,
+    group: group,
   );
+}
+
+/// [readings] with what a reader says about their [order]: pairs of a reading and the one from which it arose.
+List<VariantReading> _ordered(List<VariantReading> readings, String? order) {
+  if (order == null) return readings;
+  final pairs = <(String, String)>[];
+  try {
+    for (final p in jsonDecode(order) as List) {
+      if (p case [final String young, final String old]) pairs.add((young, old));
+    }
+  } on FormatException {
+    return readings;
+  }
+  final used = {for (final r in readings) ?r.data['key']};
+  final names = <String>[];
+  for (final (i, r) in readings.indexed) {
+    var name = r.data['key'] ?? 'r${i + 1}';
+    while (r.data['key'] == null && !used.add(name)) {
+      name = '${name}r';
+    }
+    names.add(name);
+  }
+  // Where two have the same words, the first is meant.
+  String? named(String text) {
+    final i = readings.indexWhere((r) => r.isText && r.text == text);
+    return i < 0 ? null : names[i];
+  }
+
+  return [
+    for (final (i, r) in readings.indexed)
+      VariantReading(
+        r.text,
+        r.states,
+        shown: r.shown,
+        data: {
+          ...r.data,
+          'key': names[i],
+          'parent': {
+            for (final (young, old) in pairs)
+              if (named(young) == names[i]) ?named(old),
+          }.join(' '),
+        },
+      ),
+  ];
 }
 
 /// The names in `TR+Byz` and `WH Treg; NIV`. STEP writes `TR»05` for an edition that has the word at

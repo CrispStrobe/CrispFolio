@@ -384,6 +384,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   rightToLeft: _pack.info.rightToLeft,
                   edition: _pack.passageText(widget.detail.passage),
                 ),
+              if (_hasOrder)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    icon: const Icon(Icons.low_priority, size: 18),
+                    label: Text(tr('Order of the readings…')),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                      ),
+                    ),
+                  ),
+                ),
               // There can be dozens of them, and few readers want to see them.
               if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
                   when mended.isNotEmpty)
@@ -545,6 +559,14 @@ class _PassageDetailsState extends State<_PassageDetails> {
       ),
     ),
   );
+
+  /// Whether one can say of the readings here which arose from which.
+  bool get _hasOrder {
+    final Detail(:passage, :lastPassage) = widget.detail;
+    return passage == lastPassage &&
+        TextStates.mayBeIn(_pack) &&
+        TextStates.of(_pack).places.any((p) => hasOrder(p) && passageOfPlace(_pack, p) == passage);
+  }
 
   /// The texts that the passage has in the manuscripts, hands and stages of which the edition tells.
   List<Json> get _versions {

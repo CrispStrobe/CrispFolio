@@ -825,6 +825,114 @@ Future<Json> _states(Library library, Json a) async {
   };
 }
 
+/// How the witnesses of a text are related: all of them, one of them, or the readings of one passage.
+Future<Json> _family(Library library, Json a) async {
+  final pack = await openOnce(library, a['text'] as String);
+  final all = TextStates.of(pack), within = (a['within'] as String?)?.trim();
+  final spans = [
+    if (within != null)
+      for (final p in _find(pack, within)) (pack.start(p), pack.end(p)),
+  ];
+  final family = Genealogy.of(
+    all,
+    priority: a['original'] == 'yes' ? Priority.edition : Priority.stated,
+    least: (a['least'] as int) / 100,
+    hands: a['hands'] == 'yes',
+    where: within == null
+        ? null
+        : (place) => spans.any((s) => place.start >= s.$1 && place.start < s.$2),
+  );
+  if (family.witnesses.length < 2 || family.places.isEmpty) {
+    throw UserError(
+      'This edition does not tell of two witnesses that can be compared: ${pack.info.id}',
+    );
+  }
+  String sign(String id) => id == Genealogy.edition ? 'text' : all.states[id]!.sign;
+  Json kin(Kinship k) => {...k.toJson(), 'witness': sign(k.other)};
+  Json descent(Descent d) => {
+    'from': [for (final k in d.parents) sign(k.other)],
+    'changes': d.steps,
+    if (d.unexplained > 0) 'unexplained': d.unexplained,
+    if (!d.isExact) 'exact': false,
+  };
+  final head = {
+    'source': _source(pack.info),
+    'places': family.places.length,
+    'order': !family.hasDirection
+        ? 'unknown'
+        : family.statedPlaces > 0
+        ? 'stated'
+        : 'supposed',
+    'stated_places': family.statedPlaces,
+  };
+
+  final wanted = (a['witness'] as String?)?.trim(), ref = (a['ref'] as String?)?.trim();
+  if (wanted != null) {
+    final id = family.witnesses.where((w) => w == wanted || sign(w) == wanted).firstOrNull;
+    if (id == null) {
+      final few = family.leftOut.keys.where((w) => w == wanted || sign(w) == wanted).firstOrNull;
+      throw UserError(
+        few == null
+            ? 'No state "$wanted" in ${pack.info.id}'
+            : 'Too little is known of "$wanted" to compare it: ${family.leftOut[few]} of '
+                  '${family.places.length} places',
+      );
+    }
+    final others = [...family.kinOf(id)]..sort((x, y) => y.agreement.compareTo(x.agreement));
+    final limit = a['limit'] as int;
+    return {
+      ...head,
+      'witness': sign(id),
+      if (family.hasDirection) ...descent(family.descentOf(id)),
+      'kin': [for (final k in others.take(limit)) kin(k)],
+      if (others.length > limit) 'more': others.length - limit,
+    };
+  }
+  if (ref != null) {
+    if (!family.hasDirection) throw UserError(_noOrder);
+    final spans = [for (final p in _find(pack, ref)) (pack.start(p), pack.end(p))];
+    return {
+      ...head,
+      'readings': [
+        for (final (i, place) in family.places.indexed)
+          if (spans.any((s) => place.start >= s.$1 && place.start < s.$2))
+            for (final o in family.originsAt(i))
+              {
+                'ref':
+                    pack.refs[place.passage ??
+                        pack.passageOf(math.min(place.start, pack.tokenCount - 1))],
+                'edition': place.lemmaOf(pack),
+                'text': o.reading.text,
+                'witnesses': [for (final w in o.witnesses) sign(w)],
+                'first': [for (final w in o.first) sign(w)],
+              },
+      ],
+    };
+  }
+  return {
+    ...head,
+    'left_out': [for (final w in family.leftOut.keys) sign(w)],
+    if (family.hasDirection)
+      'tree': [
+        for (final top in Genealogy.treeOf(family.witnesses.map(family.descentOf)))
+          for (final (depth, b) in top.walk())
+            {'witness': sign(b.witness), 'depth': depth, ...descent(b.descent)},
+      ]
+    else ...{
+      'nearest': [
+        for (final w in family.witnesses)
+          if (family.kinOf(w).reduce((x, y) => y.agreement > x.agreement ? y : x) case final k)
+            {...kin(k), 'witness': sign(w), 'to': sign(k.other)},
+      ],
+      'note': _noOrder,
+    },
+  };
+}
+
+const _noOrder =
+    'The edition does not say which reading arose from which, so only agreements can be counted. '
+    'With original=yes, its own text counts as the oldest.';
+
 /// Concordance of explicitly attested readings. An edition's absence from
 /// the support list never implies a positive reading or a manuscript vote.
 Future<Json> _variants(Library library, Json a) async {
