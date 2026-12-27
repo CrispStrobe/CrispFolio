@@ -1319,6 +1319,8 @@ COLLECTIONS = {
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
+    **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
+        'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

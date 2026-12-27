@@ -10,7 +10,8 @@ import 'tokenise.dart';
 /// chapters and paragraphs, `1.4`; the Babylonian Talmud has pages with two
 /// sides and lines, `2a.3`; the Jerusalem Talmud has chapters, halakhot and
 /// parts, `1.1.3`. The comments on a line of the Babylonian Talmud are the lines
-/// of one passage with its number.
+/// of one passage with its number. Parts with names have their Hebrew headings, and
+/// footnotes go to the words that they follow.
 ImportResult importSefaria(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   _import(source, result, const []);
@@ -55,10 +56,14 @@ ImportResult importTalmudCommentary(String source, String talmud, PackInfo info)
 }
 
 /// The Mishnah in one text, `Berakhot.1.4`, from a JSON file for each tractate, or
-/// another work with a file for each part.
-ImportResult importMishnah(Map<String, String> tractates, PackInfo info) {
+/// another work with a file for each part. If these are [comments] on the Mishnah, those
+/// on one paragraph are the lines of a passage with its number.
+ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {bool comments = false}) {
   final result = ImportResult(PackBuilder(info));
-  tractates.forEach((name, source) => _import(source, result, [name.replaceAll(' ', '-')]));
+  tractates.forEach(
+    (name, source) =>
+        _import(source, result, [name.replaceAll(' ', '-')], comments: comments, headed: true),
+  );
   return result;
 }
 
@@ -75,15 +80,9 @@ ImportResult importVerseCommentary(Map<String, String> books, PackInfo info) {
     final notes = <({String n, String text})>[];
     final plain = [
       for (final comment in _strings(comments))
-        if (_plain(
-              comment.replaceAllMapped(_footnote, (m) {
-                notes.add((n: _plain(m[1]!), text: _plain(m[2]!)));
-                return noteMark;
-              }),
-            )
-            case final text when wordPattern.hasMatch(text) || text.contains(noteMark))
-          // The space before the number of a note, if there is one after it.
-          text.replaceAll(RegExp(' +(?=$noteMark+(?: |\$))'), ''),
+        if (_noted(comment, notes) case final text
+            when wordPattern.hasMatch(text) || text.contains(noteMark))
+          text,
     ];
     if (plain.isEmpty) return false;
     addNoted(result.pack, ref, plain.join('\n'), notes);
@@ -140,45 +139,90 @@ Iterable<String> _strings(Object? node) sync* {
   }
 }
 
-/// The words of a part, or nothing if it has none.
-String? _wordsOf(String text, ImportResult result) {
+/// The words of a part, or nothing if it has none. Its footnotes go to [notes].
+String? _wordsOf(
+  String text,
+  ImportResult result, [
+  List<({String n, String text})>? notes,
+  String lines = ' ',
+]) {
   if (text.contains('<img')) result.warn('picture left out');
-  final plain = _plain(text);
-  if (wordPattern.hasMatch(plain)) return plain;
+  final plain = notes == null ? _plain(text) : _noted(text, notes, lines);
+  if (wordPattern.hasMatch(plain) || plain.contains(noteMark)) return plain;
   if (plain.isNotEmpty) result.warn('part without words left out');
   return null;
 }
 
-void _import(String source, ImportResult result, List<String> above) =>
-    _read(jsonDecode(source) as Map<String, Object?>, result, above);
+void _import(
+  String source,
+  ImportResult result,
+  List<String> above, {
+  bool comments = false,
+  bool headed = false,
+}) => _read(
+  jsonDecode(source) as Map<String, Object?>,
+  result,
+  above,
+  comments: comments,
+  headed: headed,
+);
 
-void _read(Map<String, Object?> json, ImportResult result, List<String> above) {
+/// The places of [json] begin with [above], which has the title of the file above it if [headed].
+void _read(
+  Map<String, Object?> json,
+  ImportResult result,
+  List<String> above, {
+  bool comments = false,
+  bool headed = false,
+}) {
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
+  final pack = result.pack;
 
-  void walk(Object? node, List<String> place) {
+  void add(List<String> place, Iterable<String> texts, String lines) {
+    final notes = <({String n, String text})>[];
+    final plain = [for (final text in texts) ?_wordsOf(text, result, notes, lines)];
+    if (plain.isNotEmpty) addNoted(pack, [...above, ...place].join('.'), plain.join('\n'), notes);
+  }
+
+  /// [node] with a heading above it, if there is one and it has any words.
+  void under(Object? heading, void Function() read) {
+    final at = pack.tokenCount, heads = pack.annotations.length;
+    read();
+    if (heading case final String text when text.trim().isNotEmpty && pack.tokenCount > at) {
+      // Before the headings of its own parts.
+      pack.annotations.insert(heads, Annotation('head', at, at, {'text': text.trim()}));
+    }
+  }
+
+  // [numbers] counts the parts without names down to [node].
+  void walk(Object? node, List<String> place, Object? schema, int numbers) {
     switch (node) {
-      case final List<Object?> comments when leaves && place.length == 2:
-        final lines = [for (final comment in _strings(comments)) ?_wordsOf(comment, result)];
-        if (lines.isNotEmpty) {
-          addPassage(result.pack, [...above, ...place].join('.'), lines.join('\n'));
-        }
+      case final List<Object?> comments when leaves && numbers == 2:
+        add(place, _strings(comments), ' ');
+      case final List<Object?> on when comments && numbers == 2:
+        add(place, _strings(on), '\n');
       case final Map<Object?, Object?> sections:
+        final parts = {
+          if (schema case {'nodes': final List<Object?> nodes})
+            for (final node in nodes)
+              if (node case {'enTitle': final String name}) name.trim(): node,
+        };
         for (final entry in sections.entries) {
           final name = '${entry.key ?? ''}'.trim();
-          walk(entry.value, [...place, if (name.isNotEmpty) name]);
+          final part = parts[name];
+          under(
+            name.isEmpty ? null : part?['heTitle'],
+            () => walk(entry.value, [...place, if (name.isNotEmpty) name], part, 0),
+          );
         }
       case final List<Object?> parts:
         for (final (i, part) in parts.indexed) {
           // Two sides to each leaf, and the first text is on leaf 2.
-          final name = leaves && place.isEmpty
-              ? '${i ~/ 2 + 1}${i.isEven ? 'a' : 'b'}'
-              : '${i + 1}';
-          walk(part, [...place, name]);
+          final name = leaves && numbers == 0 ? '${i ~/ 2 + 1}${i.isEven ? 'a' : 'b'}' : '${i + 1}';
+          walk(part, [...place, name], null, numbers + 1);
         }
       case final String text:
-        if (_wordsOf(text, result) case final words?) {
-          addPassage(result.pack, [...above, ...place].join('.'), words);
-        }
+        add(place, [text], '\n');
       case null || false:
         break;
       default:
@@ -186,25 +230,46 @@ void _read(Map<String, Object?> json, ImportResult result, List<String> above) {
     }
   }
 
-  walk(json['text'], const []);
+  under(headed ? json['heTitle'] : null, () => walk(json['text'], const [], json['schema'], 0));
 }
 
-final _footnote = RegExp(
-  r'<sup class="footnote-marker">(.*?)</sup>\s*<i class="footnote">(.*?)</i>',
-  dotAll: true,
-);
+// Its text can have words in italics, too.
+const _noteText = r'<i class="footnote">((?:[^<]|<(?!/?i\b)|<i\b[^>]*>[^<]*</i>)*)</i>';
+final _footnote = RegExp('<sup class="footnote-marker">(.*?)</sup>\\s*$_noteText', dotAll: true);
+
+/// The text without its marks. Its footnotes go to [notes], with a [noteMark] in place of each.
+/// [lines] stands where the edition begins a line.
+String _noted(String text, List<({String n, String text})> notes, [String lines = ' ']) =>
+    _plain(
+      text.replaceAllMapped(_footnote, (m) {
+        // A footnote to a footnote stands in it.
+        final text = m[2]!.replaceAllMapped(_footnote, (m) => ' [${m[1]} ${m[2]}] ');
+        notes.add((n: _plain(m[1]!), text: _plain(text, '\n')));
+        return noteMark;
+      }),
+      lines,
+    )
+    // The space before the number of a note, if there is one after it.
+    .replaceAll(RegExp(' +(?=$noteMark+(?:\\s|\$))'), '');
 
 /// The text without its marks. Footnotes, the pages of other prints and the
 /// small letters that count the sentences go too.
-String _plain(String text) => text
-    .replaceAll(RegExp(r'<sup\b[^>]*>.*?</sup>|<i class="footnote">.*?</i>', dotAll: true), '')
-    .replaceAll(RegExp(r'<small>[\u05d0-\u05ea]{1,3}</small>'), ' ')
-    .replaceAll(RegExp(r'<br\s*/?>'), ' ')
+String _plain(String text, [String lines = ' ']) => text
+    .replaceAll(RegExp('<sup\\b[^>]*>.*?</sup>|$_noteText', dotAll: true), '')
+    .replaceAll(_counted, ' ')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceAll(RegExp(r'<br\s*/?>'), lines)
     .replaceAll(RegExp(r'<[^>]*>'), '')
     .replaceAll(RegExp(r'&nbsp;|&thinsp;'), ' ')
     .replaceAll('&quot;', '"')
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&amp;', '&')
-    .replaceAll(RegExp(r'\s+'), ' ')
+    // Marks for the direction of the text are no part of it.
+    .replaceAll(RegExp('[\u200e\u200f\u202a-\u202e\ufeff]'), '')
+    .replaceAll(RegExp(r'[^\S\n]+'), ' ')
+    .replaceAll(RegExp(r' ?\n[ \n]*'), '\n')
     .trim();
+
+/// Numbers up to 99 in small letters. Other words in them are of the text.
+final _counted = RegExp(r'<small>(?:[\u05d0-\u05d8]|[\u05d9-\u05e6][\u05d0-\u05d8]?)</small>');

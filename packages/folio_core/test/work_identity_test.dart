@@ -318,6 +318,26 @@ void main() {
     expect(isSameWork(text, rashi), isFalse);
   });
 
+  test('a commentary on the Mishnah goes with it, if it counts as the Mishnah does', () {
+    final text = _info('mishnah', 'Mishnah');
+    final [bartenura, yachin, rif] = [
+      for (final id in [
+        'mishnah-commentaries.bartenura',
+        'mishnah-commentaries.yachin',
+        'hebrew-law.rif',
+      ])
+        _info(id, 'On the Mishnah', author: 'A'),
+    ];
+    expect(
+      [
+        for (final i in [bartenura, yachin, rif]) explains(i, text),
+      ],
+      [true, false, false],
+    );
+    expect(isParallelCandidate(text, bartenura), isTrue);
+    expect(isParallelCandidate(text, yachin), isFalse);
+  });
+
   test('anonymous works and ambiguous unnumbered titles stay distinct', () {
     final a = _info('a', 'Sermones', author: 'Anonymous');
     final b = _info('b', 'Sermones', author: 'Anonymous');

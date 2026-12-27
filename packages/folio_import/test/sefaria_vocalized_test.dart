@@ -99,6 +99,7 @@ void main() {
     expect(pack.tokenCount, 5);
     expect(pack.layer('text')!.value(0), 'אֶת');
     expect(pack.passageText(1), 'דָּם');
-    expect(pack.passageText(2), 'בָּרָד אַרְבֶּה');
+    // As the edition has them, each on its line.
+    expect(pack.passageText(2), 'בָּרָד\nאַרְבֶּה');
   });
 }
