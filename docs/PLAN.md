@@ -155,8 +155,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Translations of the Church Fathers
 
-- Of 1,069 works by twenty-five of the Fathers in the catalogue, three have a translation. The English series of 37 volumes and the German
-  *Bibliothek der Kirchenväter* have most of the great ones. [What is known of their terms](SOURCES.md#worth-adding).
+- Of 1,069 works by twenty-five of the Fathers in the catalogue, three have a translation. The *Bibliothek der
+  Kirchenväter* in Fribourg has over a thousand in German, English and French, under the numbers of the *Clavis*. Next step, for the owner:
+  ask its editor for the files ([terms](SOURCES.md#worth-adding)). Greek originals beside translations of church histories and councils are also ECC-02,
+  claimed on `feature/church-sources`.
 
 ### Latin sources
 

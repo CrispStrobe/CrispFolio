@@ -172,7 +172,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Source | Licence | State |
 |---|---|---|
 | English Church Fathers (*Ante-Nicene*, *Nicene and Post-Nicene Fathers*, 37 volumes) | Public domain. tertullian.org says "Copy freely"; CCEL wants to be asked before its files are published again | The greatest gap: hardly any Father has a translation here. tertullian.org shows programs a page to wait on for many volumes, so its owner should be asked, or Wikisource be used |
-| German Church Fathers, bkv.unifr.ch | The site: "can therefore be used freely" | Hundreds of works. The date of death of each translator has to be checked, as for the three that are here |
+| Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. So ask the editor, Gregor Emmenegger, for the files of the whole. The date of death of each translator has to be checked, as for the three that are here |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
