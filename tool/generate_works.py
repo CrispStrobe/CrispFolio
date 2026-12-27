@@ -1060,6 +1060,18 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def tafsir_rows(collection):
+    index = json.loads(read(HERE + '/tool/tafsir_index.json'))
+    for item in index:
+        if item['collection'] != collection:
+            continue
+        place = '|'.join([item['path'], item['sha256'], item['revision']])
+        yield row(collection + '.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
+                  item['author'], item['title'], item['edition'], place, item['licence'],
+                  item['credit'], 'plain', group=item['source'], description=item['notes'],
+                  source_url=item['source_url'])
+
+
 def arabic_vocalized():
     for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
         source = item['source']
@@ -1112,19 +1124,20 @@ def sefaria_vocalized():
                   w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
 
 
-def sefaria_bible(collection):
-    data = json.loads(read(HERE + '/tool/sefaria_bible_works.json'))
+def sefaria_files(collection, snapshot='sefaria_bible_works'):
+    data = json.loads(read(f'{HERE}/tool/{snapshot}.json'))
     for w in data['works']:
         if w['collection'] != collection:
             continue
         files = w['files']
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
         few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
+        after = ([' Metsudah Publications and others'] if any('Metsudah' in v for v in versions) else []) + (
+            [' Hebrew Wikisource'] if any('wikisource' in f['source'].lower() for f in files.values()) else [])
         yield row(f"{collection}.{w['id']}", 'arc' if collection == 'targums' else 'he',
                   sum(f['bytes'] for f in files.values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
                   '|'.join(f"{code}={f['path']}" for code, f in files.items()), w['licence'],
-                  'Sefaria, https://www.sefaria.org' + (', after Metsudah Publications and others'
-                                                        if any('Metsudah' in v for v in versions) else ''),
+                  'Sefaria, https://www.sefaria.org' + (', after' + ' and'.join(after) if after else ''),
                   {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
 
@@ -1226,6 +1239,8 @@ def hq_editions(name):
 
 COLLECTIONS = {
     'arabic-vocalized': arabic_vocalized,
+    'tafsir': lambda: tafsir_rows('tafsir'),
+    'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
@@ -1265,9 +1280,11 @@ COLLECTIONS = {
     'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
-    'targums': lambda: sefaria_bible('targums'),
-    'bible-commentaries': lambda: sefaria_bible('bible-commentaries'),
-    'sefaria-pointed': lambda: sefaria_bible('sefaria-pointed'),
+    'targums': lambda: sefaria_files('targums'),
+    'bible-commentaries': lambda: sefaria_files('bible-commentaries'),
+    'sefaria-pointed': lambda: sefaria_files('sefaria-pointed'),
+    'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
+    'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

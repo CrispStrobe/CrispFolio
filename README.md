@@ -133,6 +133,13 @@ John 1,18 with the Greek evidence and two period commentaries, try
 ./folio study tagnt G3056 --section=JHN
 ```
 
+For a tractate of the Talmud, get Rashi and the Tosafists, and read what they say on a line:
+
+```sh
+./folio get sefaria.bavli.berakhot talmud-commentaries.rashi.berakhot talmud-commentaries.tosafot.berakhot
+./folio notes 2a.1 --text sefaria.bavli.berakhot
+```
+
 [STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c)
 supplies Greek forms, lemmas, morphology, glosses and edition sigla.
 Only N/n rows count towards word frequencies. The original STEP word IDs
@@ -397,8 +404,7 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
 ./folio get marks-older-hebrew-rules   # Crisp Diacritics, for older Hebrew: rules, no model
-./folio get marks-rabbinic-hebrew      # our own, for the Talmud and rabbinic Hebrew
-./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
+./folio get marks-rabbinic-hebrew      # our own, for the Bible, the Mishnah, the Talmud and rabbinic Hebrew
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 

@@ -34,8 +34,35 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('tafsīr and studies preserve references and restrict every OpenITI download', () async {
+    for (final (id, safe) in [('tafsir', 14), ('quran-studies', 2)]) {
+      final c = named(id);
+      final works = await worksOf(c);
+      expect(works.where((w) => c.entry(w).info().licence.storeSafe), hasLength(safe));
+      for (final w in works) {
+        expect(w.place.split('|').last, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(c.entry(w).info().licence.storeSafe, w.group == 'tafsir-center');
+      }
+    }
+    final data = utf8.encode('"2.1-3","قَالَ, نَعَمْ"\n"2.5","تفسير"\n');
+    final work = Work(
+      'tafsir.test\tar\t1\tA\tB\tC\tauthors/a/works/b/c/ar.csv|${sha256.convert(data)}',
+    );
+    final result = await named('tafsir').entry(work).build((uri, {range}) async => data);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.resolve('2:2'), [0]);
+    expect(pack.resolve('2:4'), isEmpty);
+    expect(pack.passageText(0), 'قَالَ, نَعَمْ');
+  });
+
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 34)]) {
+    for (final (name, count) in [
+      ('hq-arabic', 127),
+      ('hq-hebrew', 14),
+      ('arabic-vocalized', 34),
+      ('tafsir', 29),
+      ('quran-studies', 21),
+    ]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -49,14 +76,17 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
-        if (path.startsWith('authors/al-tusi/works/') ||
-            path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
-            path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-')) {
+        if (name == 'arabic-vocalized' &&
+            (path.startsWith('authors/al-tusi/works/') ||
+                path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
+                path.startsWith('authors/al-saduq/works/uyun-akhbar-al-rida-vol-'))) {
           expect(fields, hasLength(3));
           expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
           expect(entry.info().licence.corpusTier, CorpusTier.a);
         }
-        if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
+        if (work.group == 'openiti-tafsir' ||
+            work.group == 'tashkeela' ||
+            work.group == 'arabic-wikisource') {
           expect(fields, hasLength(3));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
           expect(entry.info().licence.storeSafe, isFalse);
@@ -333,6 +363,15 @@ void main() {
     final p = Pack.open(daf.pack.build());
     expect(refsOf(p), ['2a.1', '2b.1']);
     expect([p.passageText(0), p.passageText(1)], ['מאימתי קורין', 'תנא']);
+    final rashi = importSefaria(
+      '{"sectionNames":["Daf","Line","Comment"],"text":[[],[],[["<b>מאימתי</b> קורין:","עד"],[]],'
+      '[[],["תנא <img src=\\"data:x\\"> היכא"," ","***"]]]}',
+      info(),
+    );
+    final comments = Pack.open(rashi.pack.build());
+    expect(refsOf(comments), ['2a.1', '2b.2']);
+    expect([comments.passageText(0), comments.passageText(1)], ['מאימתי קורין:\nעד', 'תנא היכא']);
+    expect(rashi.warnings, {'picture left out': 1, 'part without words left out': 1});
     final mishnah = importSefaria(
       '{"sectionNames":["Chapter","Mishnah"],"text":[["אור"],["כל","שעה"]]}',
       info(),
@@ -394,6 +433,47 @@ void main() {
     );
     expect(refsOf(book), ['ISA.0.1', 'ISA.0.2', 'ISA.1.1']);
   });
+
+  test(
+    'commentaries on the Talmud belong to a tractate, books of the code have treatises',
+    () async {
+      final talmud = [
+        for (final w in await worksOf(named('sefaria')))
+          if (w.id.startsWith('sefaria.bavli.')) named('sefaria').entry(w).info(),
+      ];
+      final works = await worksOf(named('talmud-commentaries'));
+      expect(works, hasLength(77));
+      for (final work in works) {
+        final info = named('talmud-commentaries').entry(work).info();
+        expect(talmud.where((t) => explains(info, t)), hasLength(1), reason: work.id);
+        expect(work.place, matches(r'^=Talmud/Bavli/.*/Hebrew/.*\.json$'));
+      }
+      PackInfo tractate(String name) => talmud.firstWhere((t) => t.id == 'sefaria.bavli.$name');
+      expect(commentariesOn(tractate('bava-batra')).map((e) => e.info().title), [
+        'Rashi on Bava Batra',
+        'Rashbam on Bava Batra',
+        'Tosafot on Bava Batra',
+      ]);
+      expect(commentariesOn(tractate('tamid')).map((e) => e.info().title), ['Mefaresh on Tamid']);
+      expect(commentariesOn(named('sefaria').entry(at('', language: 'he')).info()), isEmpty);
+
+      final books = await worksOf(named('mishneh-torah'));
+      expect(books, hasLength(15));
+      expect({for (final b in books) ...b.place.split('|')}, hasLength(88));
+      final knowledge = await named('mishneh-torah')
+          .entry(books.singleWhere((b) => b.id == 'mishneh-torah.madda'))
+          .build((uri, {range}) async => utf8.encode('{"text":[["יסוד"],["דרך"]]}'));
+      expect(refsOf(Pack.open(knowledge.pack.build())), [
+        for (final treatise in [
+          'Foundations-of-the-Torah',
+          'Human-Dispositions',
+          'Torah-Study',
+          'Foreign-Worship-and-Customs-of-the-Nations',
+          'Repentance',
+        ]) ...['$treatise.1.1', '$treatise.2.1'],
+      ]);
+    },
+  );
 
   test('Targums and commentaries name a file for each book', () async {
     for (final (id, count, references) in [

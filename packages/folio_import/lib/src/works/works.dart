@@ -33,6 +33,7 @@ import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
+import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
@@ -45,6 +46,7 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
+import 'quran_studies.g.dart' deferred as quran_studies;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
@@ -52,6 +54,8 @@ import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
+import 'tafsir.g.dart' deferred as tafsir;
+import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
@@ -63,6 +67,12 @@ Future<String> rowsOf(String collection) async {
     case 'arabic-vocalized':
       await arabic_vocalized.loadLibrary();
       return arabic_vocalized.rows;
+    case 'tafsir':
+      await tafsir.loadLibrary();
+      return tafsir.rows;
+    case 'quran-studies':
+      await quran_studies.loadLibrary();
+      return quran_studies.rows;
     case 'hq-arabic':
       await hq_arabic.loadLibrary();
       return hq_arabic.rows;
@@ -186,6 +196,12 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria-pointed':
       await sefaria_pointed.loadLibrary();
       return sefaria_pointed.rows;
+    case 'talmud-commentaries':
+      await talmud_commentaries.loadLibrary();
+      return talmud_commentaries.rows;
+    case 'mishneh-torah':
+      await mishneh_torah.loadLibrary();
+      return mishneh_torah.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

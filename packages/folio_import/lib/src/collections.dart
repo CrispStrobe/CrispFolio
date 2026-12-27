@@ -32,6 +32,7 @@ import 'tei.dart';
 import 'treebanks.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/works.dart' as index;
 
 /// A text of a collection, as a line of the index describes it.
@@ -159,7 +160,14 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
+      notes:
+          const {
+            'medieval-ocr',
+            'arabic-vocalized',
+            'historical-arabic-judaica',
+            'tafsir',
+            'quran-studies',
+          }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -180,6 +188,17 @@ Future<List<Work>> worksOf(Collection collection) async => [
   for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
     if (row.isNotEmpty) Work(row),
 ];
+
+/// The commentaries of the collections that [explains] says are on [text].
+List<CatalogueEntry> commentariesOn(PackInfo text) {
+  if (!basePackId(text.id).startsWith('sefaria.bavli.')) return const [];
+  final collection = collections.firstWhere((c) => c.id == 'talmud-commentaries');
+  return [
+    for (final row in const LineSplitter().convert(on_talmud.rows))
+      if (row.isNotEmpty)
+        if (collection.entry(Work(row)) case final entry when explains(entry.info(), text)) entry,
+  ];
+}
 
 /// The entry that [CatalogueEntry.ticket] stands for.
 CatalogueEntry entryOf(String ticket) {
@@ -525,7 +544,15 @@ Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async 
 );
 
 /// A file for each book of the Bible, `GEN=path`, or one for several, `=path`.
-Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async {
+Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async =>
+    importVerseCommentary(await _sefariaParts(work, fetch), info);
+
+/// A file for each treatise, `Repentance=path`.
+Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
+    importMishnah(await _sefariaParts(work, fetch), info);
+
+/// What the files of [work] have, by the names before their places.
+Future<Map<String, String>> _sefariaParts(Work work, Loader fetch) async {
   final files = {
     for (final file in work.place.split('|'))
       file.substring(0, file.indexOf('=')): file.substring(file.indexOf('=') + 1),
@@ -535,11 +562,9 @@ Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async
       // Many have the same name.
       Uri.parse(
         'https://storage.googleapis.com/sefaria-export/json/$path',
-      ).replace(fragment: '${work.id}-${code.toLowerCase()}.json'),
+      ).replace(fragment: '${work.id}-${code.toLowerCase().replaceAll(' ', '-')}.json'),
   ]);
-  return importVerseCommentary({
-    for (final (i, code) in files.keys.indexed) code: sources[i],
-  }, info);
+  return {for (final (i, code) in files.keys.indexed) code: sources[i]};
 }
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
@@ -1546,6 +1571,29 @@ final List<Collection> collections = [
     build: _sefariaFile,
   ),
   Collection(
+    id: 'talmud-commentaries',
+    title: 'Commentaries on the Babylonian Talmud',
+    about:
+        'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, '
+        'to read beside the tractate',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const ['Passages have the numbers of the lines of the Talmud that they explain.'],
+    closedToBrowsers: true,
+    build: _sefariaFile,
+  ),
+  Collection(
+    id: 'mishneh-torah',
+    title: 'Mishneh Torah',
+    about: 'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaTreatises,
+  ),
+  Collection(
     id: 'midrash',
     title: 'Midrash (Sefaria)',
     about:
@@ -1586,6 +1634,24 @@ final List<Collection> collections = [
       'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
       'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'tafsir',
+    title: 'Arabic tafsīr',
+    about: 'Verse commentaries, syntax, roots, readings and occasions of revelation',
+    licence: 'CC-BY-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'quran-studies',
+    title: 'Qurʾānic studies',
+    about: 'Arabic grammar, rhetoric, theology, lexicography and comparative religion',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Tafsir Center for Quranic Studies and OpenITI',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     build: _hqEdition,
   ),
   Collection(

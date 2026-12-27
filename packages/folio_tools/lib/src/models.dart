@@ -228,6 +228,7 @@ class MarkModel extends LocalModel {
     this.surer = false,
     this.rules = false,
     this.mishnah = false,
+    this.outdated = false,
     this.overRules,
     this.measured = const [],
     super.sha256,
@@ -265,6 +266,10 @@ class MarkModel extends LocalModel {
 
   /// Use the optional Kaufmann Mishnah lookup in the Hebrew rules.
   final bool mishnah;
+
+  /// Whether another model is better for all that this one was made for. It is still used where
+  /// it is installed without that, but no longer offered.
+  final bool outdated;
 
   /// If rules for the same language are used, too: the share that the least
   /// certain letter of a word must have for this model to read it in their place.
