@@ -586,6 +586,45 @@ void main() {
   });
 
   group('importing a corpus', () {
+    test('a table of witnesses becomes one text, also from a spreadsheet', () {
+      const rows = [
+        ['ref', 'A', 'B'],
+        ['1', 'in principio erat uerbum et hoc', 'in primo erat uerbum et hoc'],
+        ['2', 'non est nisi ratio', 'non est ratio'],
+      ];
+      final sheet = Archive()
+        ..add(ArchiveFile.string('mimetype', 'application/vnd.oasis.opendocument.spreadsheet'))
+        ..add(
+          ArchiveFile.string(
+            'content.xml',
+            '<o xmlns:t="t" xmlns:x="x"><t:table>${[
+              for (final r in rows) '<t:table-row>${[for (final c in r) '<t:table-cell><x:p>$c</x:p></t:table-cell>'].join()}</t:table-row>',
+            ].join()}</t:table></o>',
+          ),
+        );
+      final csv = file('witnesses.csv', [for (final r in rows) r.join(',')].join('\n'));
+      final ods = (name: 'witnesses.ods', bytes: ZipEncoder().encodeBytes(sheet));
+      for (final f in [csv, ods]) {
+        // It is not taken apart as an archive.
+        final whole = unzipped([f]).single;
+        expect(witnessesIn(whole), ['A', 'B']);
+        Imported read(Map<String, String> facts) =>
+            CorpusImport(MemoryLibrary(const []), facts: facts).add(whole);
+        final pack = Pack.open(read({'language': 'la'}).packs.single);
+        expect(pack.passageText(0).trim(), rows[1][1]);
+        expect(TextStates.of(pack).places, hasLength(2));
+        final other = Pack.open(read({'language': 'la', 'base': 'B'}).packs.single);
+        expect(other.passageText(1).trim(), rows[2][2]);
+        expect(other.info.revision, isNot(pack.info.revision));
+        expect(read({'base': 'C'}).problem, contains('There are: A, B'));
+      }
+      expect(formatOf(file('paar.csv', 'ref,la,de\n1,unum duo,eins zwei')), 'table');
+      expect(
+        CorpusImport(MemoryLibrary(const []), format: 'collation').add(file('a.txt', 'x')).problem,
+        startsWith('This is not a collation'),
+      );
+    });
+
     test('each file finds its format, and one that fails does not stop the others', () async {
       final library = MemoryLibrary(const []);
       final manifest = readManifest(

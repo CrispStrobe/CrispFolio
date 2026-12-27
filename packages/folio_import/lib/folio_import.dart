@@ -14,8 +14,21 @@ export 'src/catalogue.dart';
 export 'src/catena.dart';
 export 'src/describe.dart';
 export 'src/dictionary.dart';
+export 'src/collation.dart' show Collation, importCollation, isCollateX, readCollation;
+export 'src/spreadsheet.dart';
 export 'src/documents.dart'
-    hide PlacedBlock, attributeOf, elementsNamed, openArchive, partOf, placeBlocks, tidyText;
+    hide
+        languageName,
+        noteNames,
+        PlacedBlock,
+        attributeOf,
+        elementsNamed,
+        openArchive,
+        partOf,
+        placeBlocks,
+        refNames,
+        rowsOf,
+        tidyText;
 export 'src/docx.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';

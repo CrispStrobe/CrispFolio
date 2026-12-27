@@ -732,6 +732,12 @@ const frenchMessages = {
   "Invalid LiLa terminal": "Jeton LiLa incorrect",
   'The changes of {0} do not fit its text':
       'Les modifications de {0} ne correspondent pas à son texte',
+  'Collation of witnesses (table, CollateX)': 'Collation de témoins (tableau, CollateX)',
+  'This spreadsheet is damaged': 'Ce tableur est endommagé',
+  'The table does not say which witness has which words':
+      'Le tableau ne dit pas quel témoin a quels mots',
+  'No witness is called "{0}". There are: {1}': 'Aucun témoin ne s’appelle « {0} ». Il y a : {1}',
+  'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Ce n’est pas une collation. Il faut pour chaque témoin une colonne avec son sigle au-dessus, ou une ligne avec son sigle devant',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

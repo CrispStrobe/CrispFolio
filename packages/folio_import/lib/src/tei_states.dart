@@ -450,9 +450,9 @@ class TeiStates {
     for (final app in _apart) {
       _addApart(pack, app, placeOf);
     }
-    _deriveHands();
+    final states = handsAmong(_states, used: _used);
     pack.states.addAll([
-      for (final s in _states.values)
+      for (final s in states)
         // The scholars of a bibliography, and hands that did nothing, are not in the way.
         if (s.kind != StateKind.hand || s.base != null || s.name != null || _used.contains(s.id)) s,
     ]);
@@ -574,30 +574,35 @@ class TeiStates {
         if ([for (final (i, w) in words.indexed) all[t + i] == w].every((same) => same)) t,
     ];
   }
-
-  /// `01*`, `01C2` and `Mc` are hands of `01` and `M`, though the list of witnesses does not say so.
-  void _deriveHands() {
-    final all = {..._states.keys, ..._used};
-    for (final id in _used) {
-      if (_states[id] case final s? when s.base != null || s.name != null) continue;
-      if (_states[id]?.kind == StateKind.editor) continue;
-      final m = _handOf.firstMatch(id);
-      final base = m?[1];
-      if (base == null || !(all.contains(base) || _number.hasMatch(base))) continue;
-      final n = int.tryParse(RegExp(r'\d+$').firstMatch(m![2]!)?[0] ?? '') ?? 0;
-      final before = '$base${m[2]!.replaceAll(RegExp(r'\d+$'), '')}${n - 1}';
-      _states[id] = TextState(
-        id,
-        kind: StateKind.hand,
-        base: n > 1 && all.contains(before) ? before : base,
-      );
-      _add(TextState(base));
-    }
-  }
-
-  static final _handOf = RegExp(r'^(.+?)(\*+|ac|pc|[Cc]\d*)$');
-  static final _number = RegExp(r'^[PL]?\d+$');
 }
+
+/// All [states], those among them that are hands of others as such, and these others. `01*`, `01C2` and `Mc` are
+/// hands of `01` and `M`, though the list of witnesses does not say so. Only those [used] are looked at.
+List<TextState> handsAmong(Map<String, TextState> states, {Iterable<String>? used}) {
+  final out = {...states}, look = used ?? states.keys.toList();
+  final all = {...states.keys, ...look};
+  for (final id in look) {
+    if (out[id] case final s? when s.base != null || s.name != null) continue;
+    if (out[id]?.kind == StateKind.editor) continue;
+    final m = _handOf.firstMatch(id);
+    final base = m?[1];
+    if (base == null || !(all.contains(base) || _number.hasMatch(base))) continue;
+    final n = int.tryParse(RegExp(r'\d+$').firstMatch(m![2]!)?[0] ?? '') ?? 0;
+    final before = '$base${m[2]!.replaceAll(RegExp(r'\d+$'), '')}${n - 1}';
+    out[id] = TextState(
+      id,
+      kind: StateKind.hand,
+      base: n > 1 && all.contains(before) ? before : base,
+      siglum: out[id]?.siglum,
+      collated: out[id]?.collated ?? false,
+    );
+    out.putIfAbsent(base, () => TextState(base));
+  }
+  return out.values.toList();
+}
+
+final _handOf = RegExp(r'^(.+?)(\*+|ac|pc|[Cc]\d*)$');
+final _number = RegExp(r'^[PL]?\d+$');
 
 /// The mark [m] on the words of a passage, and where it begins and ends among the characters if
 /// that is not where the words do.

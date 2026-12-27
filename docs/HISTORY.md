@@ -285,6 +285,9 @@ Completed plan items and lanes, newest first.
   who mixed their copies. In 3 John, 1739 stands with 1881, 2298 and 323, and the Byzantine manuscripts stand together ([how](DESIGN.md#states-of-a-text)).
 - **Say which reading is the older one.** Most editions do not. *Order of the readings…*, below a passage and in the family, asks for each reading from which other one it
   arose; `folio arose` does the same. The family follows this judgement, and the TEI export has it.
+- **Import a collation.** A table with a column for each manuscript, from Excel, LibreOffice or as CSV, or the result of CollateX, becomes a text with all readings of all
+  witnesses. If a cell holds a whole verse, its words are put side by side first ([how](DESIGN.md#collations)). Spreadsheets with a text and its translations can be
+  opened too.
 
 ## 2026-12-26
 
