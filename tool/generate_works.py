@@ -789,6 +789,13 @@ def patrologia_graeca_migne():
                       'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
                       'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
                       'https://doi.org/10.5281/zenodo.23999544)')
+        # The Latin columns of a volume whose Greek is there from elsewhere, and a further part.
+        for latin, more in (id + '.la', ', textus Latinus'), (f'{id}.2' if n == 16 else '', ', pars 2'):
+            if latin in CORRECTED:
+                yield row(latin, 'la', CORRECTED[latin]['bytes'], 'Patres Ecclesiae Graecae', title + more,
+                          f"Migne, Patrologia Graeca {'–'.join(CORRECTED[latin]['columns'])}",
+                          f"ia:{CORRECTED[latin]['scan']}", 'LicenseRef-Public-Domain',
+                          'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive')
 
 
 # Volumes of the Patrologia Graeca that belong to one author, whom their titles do not name.
@@ -839,6 +846,9 @@ def patrologia_graeca_works():
             # What the files say about their making.
             title = re.sub(r' \((?:the|later) starts [^()]*\)', '', title)
             number = volume + (f'.{part}' if part else '')
+            if folder == 'PG087_2':
+                # The files count from 22, and Migne from 1545, as `importMigneGreek` does.
+                columns = '-'.join(str(int(c) + 1523) for c in columns.split('-'))
             yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
                       f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 

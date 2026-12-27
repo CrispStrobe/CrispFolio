@@ -1551,9 +1551,9 @@ pg87-1.in-4-regnorum	grc	44	Procopius Gazaeus	Scholia in IV Regnorum	PG 87.1, 11
 pg87-1.in-1-paralipomenon	grc	17	Procopius Gazaeus	Scholia in I Paralipomenon	PG 87.1, 1201–1210	PG087_1/works/in_1_paralipomenon.md
 pg87-1.in-2-paralipomenon	grc	19	Procopius Gazaeus	Scholia in II Paralipomenon	PG 87.1, 1209–1222	PG087_1/works/in_2_paralipomenon.md
 pg87-1.in-proverbia	grc	787	Procopius Gazaeus	Commentarii in Proverbia	PG 87.1, 1221–1484	PG087_1/works/in_proverbia.md
-pg87-2.in-canticum	grc	572	Procopius Gazaeus	Catena in Canticum canticorum	PG 87.2, 22–257	PG087_2/works/in_canticum.md
-pg87-2.in-isaiam	grc	2127	Procopius Gazaeus	Commentarii in Isaiam	PG 87.2, 294–1193	PG087_2/works/in_isaiam.md
-pg87-2.epistolae	grc	215	Procopius Gazaeus	Epistolae	PG 87.2, 1192–1277	PG087_2/works/epistolae.md
+pg87-2.in-canticum	grc	572	Procopius Gazaeus	Catena in Canticum canticorum	PG 87.2, 1545–1780	PG087_2/works/in_canticum.md
+pg87-2.in-isaiam	grc	2127	Procopius Gazaeus	Commentarii in Isaiam	PG 87.2, 1817–2716	PG087_2/works/in_isaiam.md
+pg87-2.epistolae	grc	215	Procopius Gazaeus	Epistolae	PG 87.2, 2715–2800	PG087_2/works/epistolae.md
 pg87-3.procopius-panegyricus	grc	94	Procopius Gazaeus	Panegyricus in imperatorem Anastasium (et descriptio S. Sophiae)	PG 87.3, 2795–2848	PG087_3/works/procopius_panegyricus.md
 pg87-3.moschus-pratum-spirituale	grc	591	Joannes Moschus	Pratum spirituale	PG 87.3, 2851–3112	PG087_3/works/moschus_pratum_spirituale.md
 pg87-3.sophronius-epistola-synodica	grc	133	Sophronius Hierosolymitanus	Epistola synodica ad Sergium	PG 87.3, 3125–3200	PG087_3/works/sophronius_epistola_synodica.md
