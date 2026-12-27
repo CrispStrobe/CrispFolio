@@ -1061,6 +1061,12 @@ class _ReaderState extends State<_Reader> {
             tr('Find a parallel passage'),
             () => unawaited(_showCounterpart(context, shelf, _pack, controller.current.value, id)),
           ),
+        if (shelf.packs.any((p) => p.id != _info.id))
+          (
+            Icons.compare_outlined,
+            tr('Compare with an installed text'),
+            () => unawaited(_chooseParallelText(context, shelf, _pack, controller.current.value)),
+          ),
         for (final f in _facsimiles)
           (
             Icons.photo_library_outlined,

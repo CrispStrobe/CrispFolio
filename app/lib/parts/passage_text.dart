@@ -3,6 +3,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'word_score.dart';
 import 'citations.dart';
 
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
@@ -18,6 +19,9 @@ class PassageText extends StatefulWidget {
     this.marked = const [],
     this.selected,
     this.counterparts = const {},
+    this.scoreSource,
+    this.scoreColors = false,
+    this.scoreLabels = false,
     this.points = false,
     this.caseEndings = true,
     this.edition = false,
@@ -47,6 +51,8 @@ class PassageText extends StatefulWidget {
 
   /// Whether words stand with the points or accents that a program added, the
   /// doubtful ones in grey.
+  final String? scoreSource;
+  final bool scoreColors, scoreLabels;
   final bool points;
 
   /// Whether Arabic words keep their final case and mood vowels.
@@ -226,6 +232,8 @@ class _PassageTextState extends State<PassageText> {
     final citationEnds = <ResolvedCitation, int>{};
 
     final spans = <TextSpan>[];
+    final ranges = <(int, int, WordScore)>[];
+    Color? scoreColor;
     final run = StringBuffer();
     var length = 0;
     final doubted = widget.points && pack.layerNames.contains(marksLayer);
@@ -242,11 +250,11 @@ class _PassageTextState extends State<PassageText> {
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null && !doubtful && linkColor == null
+            style: color == null && !doubtful && linkColor == null && scoreColor == null
                 ? null
                 : TextStyle(
                     backgroundColor: color,
-                    color: linkColor ?? (doubtful ? colors.onSurfaceVariant : null),
+                    color: linkColor ?? scoreColor ?? (doubtful ? colors.onSurfaceVariant : null),
                     decoration: linkColor == null ? null : TextDecoration.underline,
                     decorationColor: linkColor?.withValues(alpha: 0.7),
                   ),
@@ -345,7 +353,22 @@ class _PassageTextState extends State<PassageText> {
       final rendered = _word(t, passage: passage, annotations: passageNotes);
       _offsets.add(length);
       _wordLengths.add(rendered.length);
+      final score = WordScore.read(pack, t, widget.scoreSource);
+      if (score != null && widget.scoreColors) {
+        flush(null);
+        scoreColor = score.color(colors);
+      }
       writePiece(rendered, rawText.value(t).length, next, doubt);
+      if (score != null) {
+        if (widget.scoreColors || widget.scoreLabels) flush(null);
+        scoreColor = null;
+        if (widget.scoreLabels) {
+          final tag = score.tag(widget.style.fontSize ?? 16, colors);
+          spans.add(tag);
+          length += tag.text!.length;
+        }
+        ranges.add((_offsets.last, length, score));
+      }
       final gapColor = next != null && t + 1 < widget.to && colorOf(t + 1) == next ? next : null;
       final rawGap = after.value(t);
       var gap = rawGap;
@@ -381,14 +404,15 @@ class _PassageTextState extends State<PassageText> {
           : DefaultSelectionStyle.of(context).selectionColor ??
                 colors.primary.withValues(alpha: 0.3),
     );
-    if (widget.onWord == null && widget.onCitation == null) return paragraph;
+    final content = ranges.isEmpty ? paragraph : ScoreHints(ranges: ranges, child: paragraph);
+    if (widget.onWord == null && widget.onCitation == null) return content;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         // Screen readers reach the words through the details of the passage.
         excludeFromSemantics: true,
         onTapUp: _tap,
-        child: paragraph,
+        child: content,
       ),
     );
   }

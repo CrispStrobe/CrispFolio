@@ -60,7 +60,12 @@
       "edition": "O. F. Owen (Bohn, 1853)",
       "slot": "secondary",
       "status": "priority",
-      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding.",
+      "source_review": {
+        "url": "https://en.wikisource.org/wiki/Organon_(Owen)",
+        "status": "whole work marked incomplete; verify each actual chapter body before acquisition, some pages contain summaries only",
+        "checked": "2026-12-27"
+      }
     },
     {
       "work": "APo",
@@ -84,7 +89,12 @@
       "edition": "O. F. Owen (Bohn, 1853)",
       "slot": "secondary",
       "status": "priority",
-      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding.",
+      "source_review": {
+        "url": "https://en.wikisource.org/wiki/Organon_(Owen)",
+        "status": "whole work marked incomplete; verify each actual chapter body before acquisition, some pages contain summaries only",
+        "checked": "2026-12-27"
+      }
     },
     {
       "work": "SE",
@@ -92,7 +102,12 @@
       "edition": "O. F. Owen (Bohn, 1853)",
       "slot": "secondary",
       "status": "priority",
-      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding."
+      "reason": "Historical 1853 translation; existing Owen source clearance on three other works, verify this edition and encoding.",
+      "source_review": {
+        "url": "https://en.wikisource.org/wiki/Organon_(Owen)",
+        "status": "whole work marked incomplete; verify each actual chapter body before acquisition, some pages contain summaries only",
+        "checked": "2026-12-27"
+      }
     },
     {
       "work": "EN",
@@ -115,8 +130,22 @@
       "translation": "peters",
       "edition": "F. H. Peters (Kegan Paul, rev. ed. 1893)",
       "slot": "overlay",
-      "status": "priority",
-      "reason": "Historical revised translation; verify exact revision and encoding grant."
+      "status": "source-prepared",
+      "reason": "Exact 1893 fifth edition; OLL title-specific text declaration public domain. The EPUB includes modern publisher/branding material excluded from conversion. Original Peters paragraph numbering is not Bekker line numbering.",
+      "source_review": {
+        "url": "https://dev.oll.libertyfund.org/titles/peters-the-nicomachean-ethics/read",
+        "download": "https://media.oll.libertyfund.org/uploads/Aristotle_The_Nicomachean_Ethics_e_Pub_f2b4329ec5.epub",
+        "download_bytes": 315587,
+        "download_sha256": "207580a4643b45c0d6f140cffea6b041510907bd5d130a1af24d8161811e7f96",
+        "reading_member": "Aristotle_0328.html",
+        "member_bytes": 858030,
+        "member_sha256": "8d3b2bb866d5f5dad3c88779419298ccb2c6e50849949460222c728eb58585c2",
+        "books": 10,
+        "chapters": 116,
+        "peters_milestones": 1205,
+        "licence": "LicenseRef-Public-Domain (historical text; exclude modern branding and publisher pages)",
+        "checked": "2026-12-27"
+      }
     },
     {
       "work": "Pol",
@@ -131,8 +160,9 @@
       "translation": "ellis",
       "edition": "William Ellis (1776; repr. 1912)",
       "slot": "secondary",
-      "status": "priority",
-      "reason": "Historical translation, verify the 1912 reprint contributions and encoding."
+      "status": "existing-unlinked",
+      "reason": "Same historical translator and work already indexed in another collection; exact edition comparison and local chunk alignment remain. No duplicate upload.",
+      "existing_reader_id": "philosophy-translations.pg6762"
     },
     {
       "work": "Rhet",
@@ -140,15 +170,22 @@
       "edition": "W. Rhys Roberts (Oxford, 1924)",
       "slot": "secondary",
       "status": "priority",
-      "reason": "Historical 1924 translation, verify edition/encoding and prefer a licensed independent source."
+      "reason": "Historical 1924 translation, verify edition/encoding and prefer a licensed independent source.",
+      "source_review": {
+        "url": "https://classics.mit.edu/Aristotle/rhetoric.html",
+        "rights": "https://classics.mit.edu/Help/permissions.html",
+        "status": "hold MIT digital source: site permission for educational distribution only, seek independent PD edition",
+        "checked": "2026-12-27"
+      }
     },
     {
       "work": "Poet",
       "translation": "butcher",
       "edition": "S. H. Butcher (Macmillan, 4th ed. 1907)",
       "slot": "secondary",
-      "status": "priority",
-      "reason": "Historical 1907 fourth edition, verify edition/encoding and prefer a licensed independent source."
+      "status": "existing-unlinked",
+      "reason": "Same historical translator and work already indexed in another collection; exact edition comparison and local chunk alignment remain. No duplicate upload.",
+      "existing_reader_id": "philosophy-translations.pg1974"
     }
   ]
 }

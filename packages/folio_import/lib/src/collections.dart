@@ -177,6 +177,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'wroot-bonaventure',
             'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
@@ -213,7 +214,7 @@ bool isVocalizedHadith(String id) {
           base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
           base.startsWith('arabic-vocalized.ibn-qulawayh.kamil-al-ziyarat.thaqalayn.') ||
           RegExp(
-            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4])?\.thaqalayn\.',
+            r'^arabic-vocalized\.al-kulayni\.al-kafi(?:-vol-1-book-[1-3]|-vol-2-book-[2-4]|-vol-5-book-[23]|-vol-7-book-[12567])?\.thaqalayn\.',
           ).hasMatch(base) ||
           RegExp(
             r'^arabic-vocalized\.al-saduq\.uyun-akhbar-al-rida-vol-[12]\.thaqalayn\.',
@@ -1532,6 +1533,21 @@ final List<Collection> collections = [
     },
   ),
   Collection(
+    id: 'wroot-bonaventure',
+    title: 'Bonaventure: Wroot Latin and English working draft',
+    about:
+        'Quaracchi Latin reading texts and Wilson Pruitt’s English draft translation; source chunk addresses and apparatus',
+    licence: 'CC-BY-NC-4.0',
+    credit: 'Wilson Pruitt (Wroot Press), CC BY-NC 4.0; Latin: Quaracchi Opera Omnia',
+    source: 'https://bonaventure.wrootpress.com/',
+    notes: const [
+      'Noncommercial only, excluded in store builds. Working draft, not a critical edition.',
+      'Matched source chunk references, not verified paragraph-level or word-level alignment.',
+      'Source page markers and linked apparatus notes are kept; consult the original Markdown for complete editorial material.',
+    ],
+    build: (info, work, fetch) async => importTei(await _verifiedWitness(work, fetch), info),
+  ),
+  Collection(
     id: 'public-domain',
     title: 'Public-domain theology and classics',
     about:
@@ -1970,10 +1986,10 @@ final List<Collection> collections = [
     id: 'hq-arabic',
     title: 'Edited Arabic e-texts',
     about:
-        'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates',
+        'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies',
     licence: 'CC-BY-4.0',
     credit:
-        'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
+        'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
     build: _hqEdition,
