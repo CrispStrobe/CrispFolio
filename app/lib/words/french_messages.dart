@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
@@ -380,7 +381,6 @@ const frenchMessages = {
   '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
       '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
-  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',

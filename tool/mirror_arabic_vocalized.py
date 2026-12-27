@@ -128,12 +128,12 @@ def hadith_rows(payload):
     return rows, skipped
 
 
-def edition(row, source, variant, rows, url, credit, licence, note, extra=None, *, tier_b=False):
+def edition(row, source, variant, rows, url, credit, licence, note, extra=None, *, tier_b=False, require_marks=True):
     from licence_tiers import tier
     if (licence not in PERMISSIVE and not (tier_b and tier(licence) == "B")) or not all(ID.fullmatch(x) for x in
             (row["author_id"], row["work_id"], source, variant)):
         raise ValueError("uncleared license or unsafe identifier")
-    rows, coverage = validated_rows(rows)
+    rows, coverage = validated_rows(rows, min_marked=0.5 if require_marks else 0)
     data = csv_bytes(rows)
     aid, wid, sid = row["author_id"], row["work_id"], source
     key = f"{aid}/{wid}/{sid}/{variant}"
@@ -149,6 +149,9 @@ def edition(row, source, variant, rows, url, credit, licence, note, extra=None, 
              bytes=len(data), sha256=sha(data), quality="source-vocalized",
              source_url=url, notes=note, passages=len(rows), coverage=coverage,
              **(extra or {}))
+    if not require_marks:
+        s.update(quality="source-etext", collection="high-quality-arabic-etext")
+        v.update(quality="source-etext")
     if tier_b and tier(licence) == "B":
         s.update(licence_tier="B", store_eligible=False)
         v.update(licence_tier="B", store_eligible=False, commercial_training_candidate=False)

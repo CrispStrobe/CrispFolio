@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -10,6 +11,16 @@ import 'tokenizer.dart';
 /// translation, the word of the source it looked at most and how firmly, from
 /// 0 to 1. Words are counted between spaces.
 typedef Rendering = ({String text, List<({int source, double weight})> links});
+
+/// Retains the public list and record shapes used by other engines and isolates.
+/// Scores are geometric means of selected piece probabilities, not accuracy.
+class ScoredLinks<T> extends UnmodifiableListView<T> {
+  ScoredLinks(super.source, this.scores, {this.alignment})
+    : assert(source.length == scores.length),
+      assert(alignment == null || alignment.length == source.length);
+  final List<double?>? alignment;
+  final List<double?> scores;
+}
 
 /// A Marian model: encoder and decoder with attention, as in Opus-MT.
 class MarianModel {
@@ -111,7 +122,7 @@ class MarianModel {
     ];
 
     var open = [
-      _Beam(const [], 0, [for (final _ in _decoder) const []], const []),
+      _Beam(const [], 0, const [], [for (final _ in _decoder) const []], const []),
     ];
     final done = <_Beam>[];
     final limit = min(length * 3 + 10, 400);
@@ -144,7 +155,13 @@ class MarianModel {
       for (final (score, b, id) in next.take(beams * 2)) {
         if (going.length == beams) break;
         final beam = open[b];
-        final grown = _Beam([...beam.ids, id], score, [...beam.past], [...beam.looks, looked[b]]);
+        final grown = _Beam(
+          [...beam.ids, id],
+          score,
+          [...beam.logProbs, score - beam.score],
+          [...beam.past],
+          [...beam.looks, looked[b]],
+        );
         if (id == _end) {
           done.add(grown);
         } else {
@@ -170,25 +187,30 @@ class MarianModel {
     final words = sourceWords.fold(-1, max) + 1, count = target.words.fold(-1, max) + 1;
     final sums = List.generate(count, (_) => Float64List(words));
     final pieces = List.filled(count, 0);
+    final logs = Float64List(count);
     for (final (t, word) in target.words.indexed) {
       if (word < 0) continue;
       pieces[word]++;
+      logs[word] += beam.logProbs[t];
       for (final (s, w) in sourceWords.indexed) {
         if (w >= 0) sums[word][w] += beam.looks[t][s];
       }
     }
     return (
       text: target.text,
-      links: [
-        for (final (i, row) in sums.indexed)
-          () {
-            var best = 0;
-            for (var w = 1; w < words; w++) {
-              if (row[w] > row[best]) best = w;
-            }
-            return (source: best, weight: row[best] / pieces[i]);
-          }(),
-      ],
+      links: ScoredLinks(
+        [
+          for (final (i, row) in sums.indexed)
+            () {
+              var best = 0;
+              for (var w = 1; w < words; w++) {
+                if (row[w] > row[best]) best = w;
+              }
+              return (source: best, weight: row[best] / pieces[i]);
+            }(),
+        ],
+        [for (var i = 0; i < count; i++) pieces[i] == 0 ? null : exp(logs[i] / pieces[i])],
+      ),
     );
   }
 
@@ -304,10 +326,11 @@ class MarianModel {
 }
 
 class _Beam {
-  _Beam(this.ids, this.score, this.past, this.looks);
+  _Beam(this.ids, this.score, this.logProbs, this.past, this.looks);
 
   final List<int> ids;
   final double score;
+  final List<double> logProbs;
 
   /// Keys and values of the words so far, by layer.
   final List<List<(Float32List, Float32List, int)>> past;

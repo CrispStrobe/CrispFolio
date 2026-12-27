@@ -159,7 +159,12 @@ class Jobs {
           tell(
             jsonEncode([
               r.text,
-              for (final l in r.links) [l.source, l.weight],
+              for (final (i, l) in r.links.indexed)
+                [
+                  l.source,
+                  l.weight,
+                  if (r.links case ScoredLinks<Object?> scored) scored.scores[i],
+                ],
             ]).toJS,
           );
         }
