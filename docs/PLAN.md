@@ -146,6 +146,18 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
   them to one text for each author, after checking the rights of the editions.
 
+### Persian texts
+
+- Put translations beside the works of the [Persian Digital Library](SOURCES.md#persian-digital-library): Whinfield for the
+  *Masnavi*, Arnold for the *Golestan*, Bell for Hafez. Their numbers of the couplets
+  can differ from ours.
+- The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
+
+### Translations of the Church Fathers
+
+- Of 1,069 works by twenty-five of the Fathers in the catalogue, three have a translation. The English series of 37 volumes and the German
+  *Bibliothek der Kirchenväter* have most of the great ones. [What is known of their terms](SOURCES.md#worth-adding).
+
 ### Latin sources
 
 - Check the Spanish councils and later Latin writers against the existing

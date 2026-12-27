@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Persian literature.** The catalogue had the first book of Rumi's *Masnavi* and no other Persian work. Now it has 110 by 46
+  authors, 8.8 million words: the *Shahnameh*, all six books of the *Masnavi*, the divans of Hafez, Rumi and Saeb, Nezami, Attar, Saadi's
+  *Bustan*, *Kalileh va Demneh*. They come from the [Persian Digital Library](SOURCES.md#persian-digital-library), whose files have codes for chapters and,
+  in prose, sections in the order 1, 10, 11, 2. Here they have titles, their own order and places as readers cite them, such as
+  `ghazal.22.3`. The authors are found under their Persian names and the usual English ones.
 - **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
   `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
   57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where

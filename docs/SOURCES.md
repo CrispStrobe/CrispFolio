@@ -86,6 +86,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `lacus-curtius` | LacusCurtius, through the Classical Language Toolkit | 126 | Public domain | Only pages that the site marks as in the public domain |
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
+| `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -165,7 +166,17 @@ None is used unless the user sets it up. Their terms apply to what is sent.
 
 ## Worth adding
 
-Checked in December 2026; the cleared rows are now in the catalogue and on Hugging Face.
+Checked in December 2026; the cleared rows are now in the catalogue and on Hugging Face. What is still open:
+
+| Source | Licence | State |
+|---|---|---|
+| English Church Fathers (*Ante-Nicene*, *Nicene and Post-Nicene Fathers*, 37 volumes) | Public domain. tertullian.org says "Copy freely"; CCEL wants to be asked before its files are published again | The greatest gap: hardly any Father has a translation here. tertullian.org shows programs a page to wait on for many volumes, so its owner should be asked, or Wikisource be used |
+| German Church Fathers, bkv.unifr.ch | The site: "can therefore be used freely" | Hundreds of works. The date of death of each translator has to be checked, as for the three that are here |
+| Commentaries on the Talmud with their own numbers, from Sefaria | To be checked for each file | Rashba, Ritva, Ramban and others |
+| Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
+| *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
+| Old translations of the Persian poets (Whinfield, Arnold, Bell, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched |
+| Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
 |---|---|---|
@@ -174,6 +185,23 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Nicholas of Cusa, *Haec accurata recognitio trium voluminum operum* (Paris 1514) | Public domain | First collected edition, 3 volumes in 2, edited by Jacques Lefèvre d’Étaples, printed by Josse Badius Ascensius. Author died 1464; editor died c. 1536; printer died 1535; published 1514. The McGill University Library copy (630 scans) on Archive.org, raw OCR, has volumes 1 (leaves 1 to 221) and 3 (1 to 76), but not 2; the Seville copy (`ARes38417`) has volume 3 and the second part of volume 2 (letters, mathematics), whose text recognition is too poor to use. The *Excitationes* are in neither. Contains *De docta ignorantia*, *Apologia*, *De coniecturis*, *De filiatione Dei*, *De genesi*, *Idiota*, *De visione Dei*, *De pace fidei*, *Cribratio Alchoran*, *De ludo globi*, *Compendium*, *Dialogus de possest*, *De beryllo*, *De dato patris luminum*, *De quaerendo Deum*, *De venatione sapientiae*, *De apice theoriae* and *De concordantia catholica*. Added to `cstr/crispfolio-sources` (38 files) and the `public-domain` collection |
 | Bibliothek der Kirchenväter, bkv.unifr.ch | No formal licence; the site says the texts are no longer under copyright and may be used freely with a source note | Per-item audit: cleared and mirrored: German Benedict (tr. Pius Bihlmeyer 1876–1931, 1914) and French Jacobus de Voragine (tr. J.-B. M. Roze 1810–1899, 1902), converted from BKV EPUBs. Cleared but not yet mirrored: German Aquinas *Summa* (tr. Ceslaus Maria Schneider 1840–1908, 1886–92) and Latin Leonine *Summa* (1888), because BKV serves these only as division HTML. Held back: German John of Damascus 1923 (tr. Dionys Steinhofer, death unknown); German Boethius 1932 (tr. Eberhard Gothein 1853–1923; US copyright until 2028). The site statement is not a per-file licence; keep the BKV attribution |
 | Project Gutenberg | US public domain; the Project Gutenberg licence and trademark apply to their files | Cleared and mirrored: Aquinas English *Summa theologica* parts I, I-II, II-II and III (Fathers of the English Dominican Province, corporate/anonymous, 1911–25); Boethius (Stewart/Rand 1918; James 1897; Chaucer/Morris 1868); Bernard, *Life of St Malachy* (Lawlor 1860–1938, 1920); à Kempis (Benham 1831–1910; Challoner 1691–1781; Lamennais 1782–1854, 1859 edition); Julian of Norwich (Warrack 1855–1932, 1901). PG e-texts are kept verbatim with their PG licence; PG 21152 (*On Loving God*) is audio only. These are exposed in the `public-domain` collection |
+
+### Persian Digital Library
+
+The Roshan Institute of the University of Maryland made this TEI in 2015 and 2016 from the texts of Ganjoor, "with permission", and
+its README puts it under CC BY-SA 4.0. Neither says which printed editions the texts follow, and the app says so with each work.
+
+- **Two files of one work.** 58 of the works are there twice: with punctuation and signs such as `ۀ`, and without. We take the first.
+- **Left out**: Shahriar, Rahi Moʿayyeri and Khalili, who died in 1988, 1968 and 1987. Attar's *Conference of the Birds*,
+  Khayyam and the divans of Saadi, Jabali and Kesayi have a folder there, but no text.
+- **Only the verses of the *Golestan*** are in its file, so it is called that. Amir Khusrow's masnavis are the selections that Ganjoor
+  had. The titles of single poems and sections are not in the files.
+- **Order.** The three prose works have their sections in the order of the alphabet (1, 10, 11, 2), and *Kalileh va Demneh* its
+  chapters too. We put them right. Two sections of the *Safarnameh* are there twice, and come once.
+- **Places.** Chapters have codes such as `15sohrab` in the files, and kinds of poems `Gh` or `Tj`. The titles and numbers of
+  Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
+  `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
+  so they stand side by side.
 
 ### Vetera Novis mirror
 
