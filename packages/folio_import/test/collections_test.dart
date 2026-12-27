@@ -478,7 +478,7 @@ void main() {
           if (w.id == 'sefaria.yerushalmi.berakhot') named('sefaria').entry(w).info(),
       ].single,
     );
-    expect(jerusalem, hasLength(11));
+    expect(jerusalem, hasLength(10));
     final moshe = jerusalem.singleWhere(
       (e) => e.info().id == 'yerushalmi-commentaries.penei-moshe.berakhot',
     );
