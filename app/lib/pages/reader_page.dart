@@ -35,6 +35,7 @@ import '../words/words.dart';
 import 'authors_page.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
+import 'collections_page.dart';
 import 'contribute_page.dart';
 import 'export_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
@@ -52,6 +53,7 @@ part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
 part 'reader/row.dart';
+part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
 
 /// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the
