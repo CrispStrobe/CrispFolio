@@ -640,7 +640,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(371));
+    expect(works, hasLength(425));
     expect(
       {for (final w in works) w.author},
       {
@@ -754,6 +754,9 @@ void main() {
         'Desiderius Cadurcensis',
         'Petrus archidiaconus',
         'Orsiesius',
+        'Guillelmus de Conchis',
+        'Sextus Pompeius Festus',
+        'Turgotus Dunelmensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -768,7 +771,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(395));
+    expect(works, hasLength(410));
     expect(
       {for (final w in works) w.author},
       {
@@ -890,6 +893,8 @@ void main() {
         'Notgerus Leodiensis',
         'Bridfertus Ramesiensis',
         'Gerardus S. Medardi',
+        'Adelboldus Traiectensis',
+        'Theodorus Cantuariensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));

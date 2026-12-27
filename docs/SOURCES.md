@@ -225,7 +225,7 @@ Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the
 of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
 
 Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
-orthographia* (another source) and doubtful or spurious works; his *Historia ecclesiastica* is not Migne's text
+orthographia* (another source); his *Historia ecclesiastica* is not Migne's text
 there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
 the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
@@ -286,7 +286,13 @@ Also since then 27 smaller works of the 7th and 8th centuries from volumes 87 to
 Chrodegang's Rule, Cummian, sermons of Ambrose Autpert, Paul the Deacon on the bishops of Metz, the chronicle under the name of Isidore of Beja (the
 Mozarabic Chronicle of 754), letters of Elipandus, Lull and Desiderius, Wigbod on the Octateuch, Cresconius' *Breviarium*, the rules of Fructuosus and
 his life, the *Hisperica famina*, Horsiesius' *Doctrina* in Jerome's translation, and the *Admonitio* under Basil's name.
-Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, and his *Martyrologium* (versions side by side);
+Since 27 December 2026 also 54 works from volumes 90 to 95. 46 are Bede's or stand under his name: on time and the moon, numbers, music, grammar and the
+heavens, on Genesis to Kings, Matthew and John, his hymns, prayers and *De die iudicii*. Where modern scholars give a work to others, the title says *auctor
+dubius*; *De elementis philosophiae* has its author, William of Conches. Then Turgot's life of Bede and an anonymous one, Paul the Deacon's letters and poems, and the homilies for the
+church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
+(`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
+Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, from their first version on, and his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
+chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
@@ -330,7 +336,9 @@ found by comparison: rare on all the pages after Migne, with a Latin form that i
 *Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
 and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
 *LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
-*Collectiones*. The commentaries that Migne prints under the name of Haymo of
+*Collectiones*. Since 27 December 2026 also 15 smaller works from volumes 99 to 140: Alcuin's *Officia per ferias*, *Liber sacramentorum*, *De incarnatione* and *De cursu et saltu lunae*,
+Adso on the Antichrist, Theodore's penitential, the hymns of Paulinus of Aquileia, both lives of Eigil by Candidus, Eriugena's translation of the *Ambigua* of Maximus, a *Liber de computo* in 155 chapters,
+the martyrology of Auxerre, Abbo on King Edmund, Adalbold on Henry II, and the second text of Atto's *Polypticum*. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
