@@ -911,11 +911,15 @@ void main() {
     final entry = collection.entry(homilies);
     final files = Files({
       '/mended/227785.txt': 'HOMILIA PRIMA. 94.0009A| Unum.',
-      '/mended/227786.txt': 'HOMILIA PRIMA. Duo.\n\nHOMILIA II. Tria.',
+      '/mended/227786.txt': 'HOMILIA PRIMA. Duo ex his erant.\n\nHOMILIA II. Tria.',
+      '/mended/changes/227785.tsv': 'word\tbefore\tWikisource\tmended\n',
+      '/mended/changes/227786.tsv':
+          'word\tbefore\tWikisource\tmended\n2\tHOMILIA PRIMA\tDue\tDuo\n',
     });
     final pack = Pack.open((await entry.build(files.call)).pack.build());
     expect(files.asked.first, matches(r'crispfolio-sources/resolve/[0-9a-f]{40}/mended/227785'));
     expect(refsOf(pack), ['1.1.1', '2.1.1', '2.2.1']);
+    expect(stateText(TextStates.of(pack).textOf(pack, 1, 'Wikisource')), 'Due ex his erant.');
     expect(entry.info().notes.last, contains('damaged by an automatic translation'));
     // The others do not.
     final other = works.firstWhere((w) => w.id.endsWith('beda-de-templo'));

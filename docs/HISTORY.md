@@ -172,6 +172,10 @@ Completed plan items and lanes, newest first.
   marked one by one without blanks. The scholastic archive (SCTA) has the readings of the other witnesses. Transcripts from Münster have
   the corrections at their words, and verses that only a corrector has, such as Mark 1:33 in Sinaiticus.
 - In the SBL apparatus, a variant of a word that a verse has more than once goes to the next one, not to the first again.
+- **What we changed in the damaged pages of Migne** can be seen in the 18 texts that we made of them: 8,558 places show below their passage what
+  Wikisource has there, and `folio states <text> --state=Wikisource --ref=…` gives the passage as it was. Compared with the old pages, word for word, nothing differs
+  but headings. The published lists of changes had left out some at the edges of pages and those of capitals only, 287 in all; now they are complete
+  ([SOURCES.md](SOURCES.md#mended-pages)). Five slips in the mended pages are corrected, such as `in'omnibus`.
 
 ## 2026-12-26
 

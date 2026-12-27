@@ -693,6 +693,7 @@ const germanMessages = {
   "Unsupported church edition: {0}": "Nicht unterstützte kirchliche Ausgabe: {0}",
   "Empty church edition: {0}": "Leere kirchliche Ausgabe: {0}",
   "Invalid LiLa terminal": "Ungültiges LiLa-Token",
+  'The changes of {0} do not fit its text': 'Die Änderungen von {0} passen nicht zu ihrem Text',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

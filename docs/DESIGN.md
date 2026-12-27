@@ -73,6 +73,10 @@ TEI has all this in several forms, and `importTei` reads them into one:
 Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
 names only `Mac` and `Mc`, `M` has what `Mac` has.
 
+**Our own changes** are a state, too. Where we mend a damaged digital text, `addDamage` (`mended.dart`) takes the list of the changes
+and adds what the page had as readings of the kind `damaged`, whose witness is the site. The words are found by the words
+around them, so it does not matter how the importer divides the text. If the list does not fit the page, the import stops.
+
 Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
 several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
 has only its own changes on the text of the writer.

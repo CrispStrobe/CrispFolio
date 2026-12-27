@@ -796,7 +796,7 @@ Future<Json> _states(Library library, Json a) async {
             'differences': [
               for (final r in runs)
                 if (r.place case final place?)
-                  if (place.readings.where((o) => o.shown).firstOrNull?.text ?? ''
+                  if (place.readings.where((o) => o.shown).firstOrNull?.text ?? place.wordsOf(pack)
                       case final edition
                       when r.basis != StateBasis.unrecorded && r.text.trim() != edition)
                     {'here': r.text.trim(), 'edition': edition, 'basis': r.basis.name},

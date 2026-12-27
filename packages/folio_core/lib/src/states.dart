@@ -112,6 +112,15 @@ class VariationPlace {
   /// Whether the edition does not say which of its words the readings replace.
   final bool loose;
   final List<VariantReading> readings;
+
+  /// The words of [pack] that stand here.
+  String wordsOf(Pack pack) {
+    if (end <= start) return '';
+    final text = pack.text(start, end), last = pack.layer('text')!.value(end - 1);
+    final whole = text.lastIndexOf(last) + last.length;
+    final first = (from ?? 0).clamp(0, whole);
+    return text.substring(first, (to ?? whole).clamp(first, whole));
+  }
 }
 
 /// How we know the words of a state at some place.
@@ -504,6 +513,9 @@ final _between = RegExp('…'), _noLetters = RegExp(r'[^\p{L}\p{N}]+', unicode: 
 
 /// The kind of a deletion that is that of an editor: the witnesses have the words.
 const surplus = 'surplus';
+
+/// The kind of a reading that is damage: an error of the digital text that we took, which is mended here.
+const damaged = 'damaged';
 
 /// The words of a reading. STEP has their meaning and analysis after them, and the SBL edition a
 /// dash where there are none.

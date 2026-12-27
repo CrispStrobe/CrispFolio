@@ -799,6 +799,10 @@ const french = {
   'on "{0}"': 'sur « {0} »',
   'Reading': 'Leçon',
   'Deleted in the source': 'Biffé dans la source',
+  'Mended damage': 'Dégât réparé',
+  '{0} places mended': '{0} endroits réparés',
+  'What the digital text had there before':
+      'Ce que le texte numérique avait auparavant à ces endroits',
   'Slip of the pen': 'Faute de copie',
   'Lost or illegible': 'Perdu ou illisible',
   'Uncertain which reading': 'Leçon incertaine',

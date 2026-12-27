@@ -688,6 +688,8 @@ const frenchMessages = {
   "Unsupported church edition: {0}": "Édition ecclésiastique non prise en charge : {0}",
   "Empty church edition: {0}": "Édition ecclésiastique vide : {0}",
   "Invalid LiLa terminal": "Jeton LiLa incorrect",
+  'The changes of {0} do not fit its text':
+      'Les modifications de {0} ne correspondent pas à son texte',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

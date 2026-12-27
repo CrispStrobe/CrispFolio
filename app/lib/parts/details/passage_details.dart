@@ -332,9 +332,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ],
           ]),
           StudySection('readings', tr('Readings'), [
-            if (show(_StudyTask.readings))
+            if (show(_StudyTask.readings)) ...[
               for (final a in annotations)
-                if (a.type != 'note') _annotation(context, a),
+                if (a.type != 'note' && a.data['kind'] != damaged) _annotation(context, a),
+              // There can be dozens of them, and few readers want to see them.
+              if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
+                  when mended.isNotEmpty)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(tr('{0} places mended', ['${mended.length}'])),
+                  subtitle: Text(tr('What the digital text had there before')),
+                  children: [for (final a in mended) _annotation(context, a)],
+                ),
+            ],
             if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
           ]),
           StudySection('compare', tr('Compare'), [
@@ -686,7 +696,10 @@ class _PassageDetailsState extends State<_PassageDetails> {
             _LongText(
               a.data['text']!,
               style: readingStyle(context, _pack.info.language, _shelf.textSize * 0.92),
-            ),
+            )
+          else if (a.type == 'reading' &&
+              !const {NoReading.missing, NoReading.unclear}.contains(a.data['kind']))
+            Text(tr('left out'), style: theme.textTheme.bodyMedium),
           if (a.type == 'note')
             FutureBuilder(
               future: _translated,

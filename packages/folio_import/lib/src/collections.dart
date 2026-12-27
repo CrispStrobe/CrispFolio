@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
@@ -718,12 +719,13 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
 /// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
 /// sentences restored after the scan of the volume. The README there says how.
 const _mendedPages =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/24ab8da51131c2243ad4b517856f10da8877bd18/mended';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b9fbb38eef7e64e36f9b6f9665e7f7a92ac2deb3/mended';
 
 /// What a reader of such a page should know.
 const _mendedNote =
     'The text on Wikisource was damaged by an automatic translation. Its words and lost sentences '
-    'were restored with the help of a scan of the edition, read by a program; some errors remain.';
+    'were restored with the help of a scan of the edition, read by a program; some errors remain. '
+    'Each place shows what stood there, except in headings.';
 
 bool _isMended(Work work) =>
     work.id.startsWith('migne-') && work.place.contains(RegExp(r'[;|]m\d'));
@@ -733,19 +735,31 @@ bool _isMended(Work work) =>
 Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
   final [division, versions] = work.place.split(';');
   final pages = [for (final v in versions.split('|')) v.split('=')];
+  final mended = [
+    for (final (i, p) in pages.indexed)
+      if (p.first.startsWith('m')) (page: i, version: p.first.substring(1)),
+  ];
   final texts = await fetch.all([
     for (final p in pages)
       p.first.startsWith('m')
           ? Uri.parse('$_mendedPages/${p.first.substring(1)}.txt')
           : Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
+    for (final m in mended) Uri.parse('$_mendedPages/changes/${m.version}.tsv'),
   ]);
-  return importMigne(
+  final result = importMigne(
     [for (final (i, p) in pages.indexed) (part: p.elementAtOrNull(1), text: texts[i])],
     info,
     division: division,
     // The edition may be in two volumes: `Migne, Patrologia Latina 36–37`.
     volume: RegExp(r' (\d+)$').firstMatch(work.edition!)?[1],
   );
+  if (mended.isNotEmpty) {
+    addDamage(result, witness: 'Wikisource', [
+      for (final (i, m) in mended.indexed)
+        (version: m.version, text: texts[m.page], changes: texts[pages.length + i]),
+    ]);
+  }
+  return result;
 }
 
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
@@ -1073,7 +1087,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1103,7 +1117,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs',
     build: _migneLatin,
   ),
   Collection(
