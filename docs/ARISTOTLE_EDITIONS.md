@@ -55,3 +55,31 @@ De Anima is Wallace 1882. Correct labels without replacing bytes or pins.
   The CPU-only aligner produced 1029 line suggestions across 30 columns, 621
   with no weighted crossing links. This measures coverage, not correctness;
   none is claimed to be a manually verified exact English citation.
+
+## Candidate reconciliation, 27 December 2026
+
+* Existing `philosophy-translations.pg6762` (Ellis, Politics) and
+  `philosophy-translations.pg1974` (Butcher, Poetics) already provide the works
+  by the same historical translators. Compare exact editions and align their
+  chapter boundaries locally rather than acquire duplicate payloads.
+* The [Online Library of Liberty, Peters 1893 fifth edition](https://dev.oll.libertyfund.org/titles/peters-the-nicomachean-ethics/read)
+  supplies a text-specific public-domain declaration. The downloaded EPUB
+  (315,587 bytes; SHA-256 `207580a4643b45c0d6f140cffea6b041510907bd5d130a1af24d8161811e7f96`)
+  contains ten books, 116 chapter divisions and 1,205 explicit Peters-format
+  book/chapter/paragraph milestones. These are not verified Bekker line numbers.
+  The conversion should preserve the original source addresses, chapter
+  subdivisions, page markers and historical footnotes; exclude publisher
+  branding, images, modern title pages and boilerplate. This source is acquired
+  locally for review, not published or pinned yet.
+* [Wikisource's Owen Organon](https://en.wikisource.org/wiki/Organon_(Owen))
+  is flagged incomplete; some linked pages are chapter summaries rather than
+  full texts. Verify actual chapter coverage before using it. MIT's [Internet
+  Classics Archive permissions](https://classics.mit.edu/Help/permissions.html)
+  limit its express text-distribution grant to educational use. Do not copy
+  its archive encoding under a broader licence, even where an old translation
+  can be separately acquired from a public-domain edition.
+
+The candidate register records source-level evidence and the two existing
+translations to avoid new payload duplication. Bekker placement accuracy,
+chapter synchronization and edition-aware citation exports still require
+independent validation. No new Aristotle publication workflow was launched.

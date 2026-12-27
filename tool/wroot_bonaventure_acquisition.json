@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/wilsonpruitt/bonaventure-sentences",
+  "revision": "87d489b1cc3eedff5883055d764dbb82a367a1ca",
+  "license_sha256": "f2ff13a99249e1d5080b95fc73de5a50406b79583a3708f420d69ccccd3ab402",
+  "works": 57,
+  "chunks": 3048,
+  "index_rows": {
+    "citations.tsv": 69490,
+    "authorities.tsv": 22863
+  },
+  "held": [
+    {
+      "path": "vol1/bon-sent-I-proleg.md",
+      "reason": "missing or duplicate bilingual sections"
+    },
+    {
+      "path": "vol1/punch-list.md",
+      "reason": "missing YAML"
+    }
+  ],
+  "metadata_repairs": [
+    "vol1/bon-sent-I-d32-littera.md",
+    "vol5/bon-serm-s3.md",
+    "vol5/bon-serm-s4.md"
+  ],
+  "filename_aliases": {
+    "vol1/bon-sent-I-d41-divisio.md": "bon-sent-I-d41-p1-divisio"
+  },
+  "source_manifest_sha256": "915500356fced2399c28e11074b5913866afc0fcf49bd6faa2ae0814d1d1003e"
+}
