@@ -31,7 +31,7 @@ ImportResult importColumns(
   String? legible,
 }) {
   final result = ImportResult(PackBuilder(info));
-  final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
+  final pages = _allPages(xml);
   if (legible != null) {
     for (final page in pages) {
       page.parts = [
@@ -151,6 +151,24 @@ ImportResult importColumns(
     result.warn('page without column numbers');
   }
   return result;
+}
+
+/// The pages of the word file [xml]. Of one that has columns in a few lines only, the others tell where to look for them.
+List<_Page> _allPages(String xml) {
+  final all = _pages(xml).toList();
+  final pages = [for (final (i, p) in all.indexed) _Page(i, p.width, p.height, p.lines)];
+  final middles = [for (final p in pages) p.middle];
+  for (final (i, p) in all.indexed) {
+    if (middles[i] != null) continue;
+    // Left and right pages of a book lie differently on the glass.
+    final near = [
+      for (final k in const [-2, 2, -4, 4, -6, 6])
+        if (i + k >= 0 && i + k < all.length) ?middles[i + k],
+    ]..sort();
+    if (near.length < 2) continue;
+    pages[i] = _Page(i, p.width, p.height, p.lines, usual: near[near.length ~/ 2]);
+  }
+  return pages;
 }
 
 void _findAllLetters(List<_Page> pages) {
@@ -490,9 +508,9 @@ Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) 
 /// The lines in Greek of a volume of the Patrologia Graeca whose scan was read with Latin letters: what stands in
 /// them is illegible, but their places are known, so that a program that knows Greek can read them on the picture.
 Iterable<({int width, int height, List<ScannedBox> lines})> illegibleLines(String xml) sync* {
-  for (final (i, p) in _pages(xml).indexed) {
+  for (final p in _allPages(xml)) {
     final lines = <ScannedBox>[];
-    for (final part in _Page(i, p.width, p.height, p.lines).parts) {
+    for (final part in p.parts) {
       final latin = {for (final r in legibleRows(part.rows, 'la')) r.y};
       lines.addAll([
         for (final r in part.rows)
@@ -512,7 +530,7 @@ List<({List<String> rows, List<({int at, String n})> marks})> greekPlaces(
   String xml,
   String volume,
 ) {
-  final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
+  final pages = _allPages(xml);
   _findAllLetters(pages);
   final places = _places([for (final p in pages) p.numbers], 1);
   // In a few volumes it was the Greek that was read, and the Latin is illegible.
@@ -605,7 +623,7 @@ int _middle(List<int> values) => (values..sort())[values.length ~/ 2];
 
 /// The rows of a page, column by column.
 class _Page {
-  _Page(this.index, this.width, this.height, List<List<_Word>> all) {
+  _Page(this.index, this.width, this.height, List<List<_Word>> all, {double? usual}) {
     final lines = _withoutNeighbours(all);
     final words = [
       for (final l in lines)
@@ -618,7 +636,10 @@ class _Page {
     ];
     if (long.isEmpty) return;
     letter = _middle([for (final w in long) w.bottom - w.top]);
-    final gutter = _gutter(long) ?? _gutterOfPart(long);
+    final gutter =
+        _gutter(long) ??
+        _gutterOfPart(long) ??
+        (usual == null ? null : _gutterOfRows(long, usual * width));
     final cut = _head(words, gutter);
     final body = <List<_Word>>[];
     for (final l in lines) {
@@ -633,6 +654,7 @@ class _Page {
       return;
     }
     isDouble = true;
+    middle = gutter.at(height / 2) / width;
     _signs = [
       for (final l in body)
         for (final w in l)
@@ -816,6 +838,9 @@ class _Page {
   /// Whether the page has two columns.
   bool isDouble = false;
 
+  /// Where the columns part at half the height, as part of the width.
+  double? middle;
+
   /// What is read one after another. The [side] is 0 for the left column and what
   /// runs across both, 1 for the right. The [notes] stand below the text.
   List<({int side, List<ScannedRow> rows, bool notes, bool across})> parts = const [];
@@ -882,6 +907,39 @@ class _Page {
       }
     }
     return null;
+  }
+
+  /// The strip between a few lines in columns below or above a page of other text, such as the contents of a book
+  /// before its beginning. They alone would not tell it from the gaps between words, but it stands near the [usual]
+  /// place of the pages around. Null if there are not at least four such lines close together.
+  _Gutter? _gutterOfRows(List<_Word> words, double usual) {
+    final sorted = [...words]..sort((a, b) => (a.top + a.bottom).compareTo(b.top + b.bottom));
+    final rows = <List<_Word>>[];
+    for (final w in sorted) {
+      final last = rows.lastOrNull?.first;
+      if (last != null && (w.top + w.bottom - last.top - last.bottom).abs() < letter * 1.2) {
+        rows.last.add(w);
+      } else {
+        rows.add([w]);
+      }
+    }
+    // A wider gap than there is between words.
+    final half = letter * .7;
+    var best = (score: 0.0, x: 0.0);
+    for (var x = usual - width * .03; x <= usual + width * .03; x += letter * .15) {
+      final gutter = _Gutter(x, 0, letter);
+      var score = 0.0;
+      for (final row in rows) {
+        final some = row.where((w) => !gutter.between(w));
+        if (some.any((w) => w.left < x + half && w.right > x - half)) {
+          score = max(0, score - 1.5);
+        } else if (some.any((w) => w.right < x) && some.any((w) => w.left > x)) {
+          score++;
+          if (score > best.score) best = (score: score, x: x);
+        }
+      }
+    }
+    return best.score < 4 ? null : _Gutter(best.x, 0, letter);
   }
 
   /// The empty strip between two columns, which may lean. Null if there is none.
