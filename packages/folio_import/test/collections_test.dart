@@ -85,7 +85,7 @@ void main() {
       ('hq-arabic', 127),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 38),
-      ('tafsir', 29),
+      ('tafsir', 61),
       ('quran-studies', 21),
     ]) {
       final collection = named(name);
