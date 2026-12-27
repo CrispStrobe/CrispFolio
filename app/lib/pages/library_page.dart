@@ -295,7 +295,8 @@ class _LibraryPageState extends State<LibraryPage> {
         ],
         if (q.isEmpty) SectionTitle(tr('Downloaded and recent')),
         for (final id in recent)
-          if (texts.where((i) => i.info.id == id).firstOrNull case final item?) _TextTile(item),
+          if (texts.where((i) => i.info.id == id).firstOrNull case final item?)
+            _TextTile(item, _coverage),
         if (allTexts.isEmpty && q.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -338,7 +339,7 @@ class _LibraryPageState extends State<LibraryPage> {
           once: true,
         ).authors) ...[
           if (group.author.isNotEmpty && texts.length > 1) SectionTitle(shownAuthor(group.author)),
-          for (final work in group.works) _WorkTiles(work),
+          for (final work in group.works) _WorkTiles(work, _coverage),
         ],
         // A broad language query can match hundreds of remote editions.
         // Keep local matches reachable before expanding the download results.
@@ -362,14 +363,15 @@ class _LibraryPageState extends State<LibraryPage> {
 /// The installed texts of a work. Where there are several, its title stands once
 /// above them, and leads to all that there are.
 class _WorkTiles extends StatelessWidget {
-  const _WorkTiles(this.work);
+  const _WorkTiles(this.work, this._coverage);
+  final ArabicCoverageFilter? _coverage;
 
   final WorkGroup<ShelfItem> work;
 
   @override
   Widget build(BuildContext context) {
     final texts = work.variants;
-    final tiles = [for (final item in texts) _TextTile(item)];
+    final tiles = [for (final item in texts) _TextTile(item, _coverage)];
     // Bibles are works of their own to their readers, and what was made of a
     // text belongs to it.
     final own = {for (final item in texts) basePackId(item.info.id)};
@@ -398,7 +400,8 @@ class _WorkTiles extends StatelessWidget {
 }
 
 class _TextTile extends StatelessWidget {
-  const _TextTile(this.item);
+  const _TextTile(this.item, this._coverage);
+  final ArabicCoverageFilter? _coverage;
 
   final ShelfItem item;
 
@@ -432,7 +435,8 @@ class _TextTile extends StatelessWidget {
                       style: readingStyle(context, info.language, 25),
                     ),
                     Text(info.shownTitle, style: theme.textTheme.titleMedium),
-                    if (arabicMarkLabel(info.language, basePackId(info.id)) case final coverage?)
+                    if (arabicMarkLabel(info.language, basePackId(info.id), _coverage)
+                        case final coverage?)
                       Text(coverage, style: theme.textTheme.bodySmall),
                     if (describe(info).isNotEmpty)
                       Text(describe(info), style: theme.textTheme.bodySmall),
@@ -751,10 +755,13 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         last = section;
         final item = shelf.items.where((i) => i.info.id == info.id).firstOrNull;
         if (item != null) {
-          rows.add(isText(info) ? _TextTile(item) : _AidTile(info));
+          rows.add(isText(info) ? _TextTile(item, _coverage) : _AidTile(info));
         } else {
           rows.add(
-            OfferTile(entries[info.id]!, note: arabicMarkLabel(info.language, basePackId(info.id))),
+            OfferTile(
+              entries[info.id]!,
+              note: arabicMarkLabel(info.language, basePackId(info.id), _coverage),
+            ),
           );
         }
       }

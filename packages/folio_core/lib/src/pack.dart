@@ -33,7 +33,9 @@ bool _isIndexed(String layer) =>
     layer != 'camelCandidates' &&
     !_english.contains(layer) &&
     !wordLayers.contains(layer) &&
+    layer != 'mark-score' &&
     layer != 'mt-score' &&
+    layer != 'mt-alternative' &&
     !layer.startsWith('alignment-score:') &&
     !layer.startsWith('link:');
 
@@ -323,7 +325,9 @@ class Pack {
           n != 'word' &&
           n != 'marks' &&
           !n.endsWith('~') &&
+          n != 'mark-score' &&
           n != 'mt-score' &&
+          n != 'mt-alternative' &&
           !n.startsWith('alignment-score:') &&
           !n.startsWith('link:'))
         n,

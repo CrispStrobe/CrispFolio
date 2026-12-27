@@ -1665,9 +1665,11 @@ class NativeMarker {
           at = m.end;
           final marked = utf8.encode(m[0]!), start = bytes - marked.length;
           var share = 1.0, weakest = 1.0;
+          final scores = <double>[];
           for (; letter < result.count; letter++) {
             final l = (result.letters + letter).ref;
             if (l.outputOffset >= bytes) break;
+            scores.add(l.probability);
             share *= l.probability;
             weakest = min(weakest, l.probability);
           }
@@ -1690,7 +1692,13 @@ class NativeMarker {
               next += other.length + 1;
             }
           }
-          return Reading(m[0]!, share, weakest: weakest, others: others.take(2).toList());
+          return Reading(
+            m[0]!,
+            share,
+            weakest: weakest,
+            letterScores: scores,
+            others: others.take(2).toList(),
+          );
         }(),
     ];
   }

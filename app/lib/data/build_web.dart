@@ -237,12 +237,13 @@ class _BrowserModels implements ModelStore {
       return [
         for (var t = 0; t < texts.length; t++)
           [
-            for (final [text, share, weakest, others]
+            for (final [text, share, weakest, others, scores]
                 in parts[t % desks.length][t ~/ desks.length].cast<List<dynamic>>())
               Reading(
                 text as String,
                 (share as num).toDouble(),
                 weakest: (weakest as num).toDouble(),
+                letterScores: [for (final n in (scores as List).cast<num>()) n.toDouble()],
                 others: (others as List).cast(),
               ),
           ],
@@ -400,6 +401,10 @@ class _DeskTranslator implements Translator {
             [
               for (final row in links.cast<List<dynamic>>())
                 (row.elementAtOrNull(2) as num?)?.toDouble(),
+            ],
+            alternatives: [
+              for (final row in links.cast<List<dynamic>>())
+                row.elementAtOrNull(3) as String? ?? '',
             ],
           ),
         );

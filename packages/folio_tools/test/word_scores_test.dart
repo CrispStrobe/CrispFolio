@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -9,12 +11,30 @@ class _Engine implements Translator {
   Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     yield (
       text: 'One two.',
-      links: ScoredLinks([(source: 0, weight: .1), (source: 1, weight: .8)], [.85, .22]),
+      links: ScoredLinks(
+        [(source: 0, weight: .1), (source: 1, weight: .8)],
+        [.85, .22],
+        alternatives: ['Single · MT 9.0%', ''],
+      ),
     );
   }
 }
 
 void main() {
+  test('reuse binds source, target, helpers, model and matching strategy', () {
+    final a = Uint8List.fromList([1]), b = Uint8List.fromList([2]);
+    final model = linkModels.first;
+    final key = alignmentFingerprint(a, b, [], model, null);
+    expect(key, hasLength(64));
+    expect(alignmentFingerprint(a, b, [], model, null), key);
+    expect(alignmentFingerprint(b, a, [], model, null), isNot(key));
+    expect(alignmentFingerprint(a, b, [(a, b)], model, null), isNot(key));
+    expect(alignmentFingerprint(a, b, [], null, null), isNot(key));
+    expect(
+      alignmentFingerprint(a, b, [], model.withMatching(WordMatching.values.last), null),
+      isNot(key),
+    );
+  });
   test('decoder scores survive pack and resume independently of doubtful links', () async {
     final info = PackInfo(
       id: 'score-source',
@@ -35,6 +55,8 @@ void main() {
       expect(pack.layer('mt-score')!.value(0), '0.850000');
       expect(pack.layer('mt-score')!.value(1), '0.220000');
       expect(pack.searchLayers, isNot(contains('mt-score')));
+      expect(pack.layer('mt-alternative')!.value(0), 'Single · MT 9.0%');
+      expect(pack.searchLayers, isNot(contains('mt-alternative')));
     }
     expect(make((passage: 0, text: 'One two.', links: const [])).layer('mt-score'), isNull);
   });
