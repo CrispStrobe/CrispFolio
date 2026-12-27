@@ -438,8 +438,27 @@ const frenchMessages = {
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} n’est pas en UTF-8. Enregistrez-le ou exportez-le en UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} est une archive d’un format inconnu',
-  '{0} is a PDF, which has no paragraphs. Convert it to Word or text first':
-      '{0} est un PDF, sans structure de paragraphes. Convertissez-le d’abord en Word ou en texte',
+  "Unsupported scan: {0}": "Format de scan non pris en charge : {0}",
+  "Too many pages": "Trop de pages",
+  "Invalid page count: {0}": "Nombre de pages incorrect : {0}",
+  "Invalid TIFF": "Fichier TIFF incorrect",
+  "Cannot decode TIFF page {0}": "Impossible de décoder la page TIFF {0}",
+  "Image changed: {0}": "Image modifiée : {0}",
+  "No lines on page {0}": "Aucune ligne sur la page {0}",
+  "Select a bundled DjVu file instead of an indirect index.":
+      "Choisissez un fichier DjVu complet plutôt qu’un index indirect.",
+  "Install {0} on this computer to open the document.":
+      "Installez {0} sur cet ordinateur pour ouvrir le document.",
+  "Use CrispFolio in a web browser on this device to import PDF or DjVu files.":
+      "Pour importer un PDF ou un DjVu, ouvrez CrispFolio dans le navigateur de cet appareil.",
+  "{0} could not read this document. Check for damage or password protection.":
+      "{0} ne peut pas lire le document. Vérifiez son intégrité et la protection par mot de passe.",
+  "Could not decode the DjVu page.": "Impossible de décoder la page DjVu.",
+  "Select a document with 1 to 10000 pages.": "Choisissez un document de 1 à 10000 pages.",
+  "Select a nonempty document of at most 512 MiB.":
+      "Choisissez un document non vide de 512 Mio au maximum.",
+  '{0} is a PDF. Import it separately with Batch OCR or historical-ocr':
+      '{0} est un PDF. Importez-le séparément avec l’OCR par lot ou historical-ocr',
   'Choose all files of {0} together': 'Sélectionnez ensemble tous les fichiers de {0}',
   'Say which language {0} is in, such as --language=la':
       'Indiquez la langue de {0}, par exemple --language=la',

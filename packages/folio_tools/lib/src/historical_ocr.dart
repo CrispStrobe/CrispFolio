@@ -226,7 +226,11 @@ String _readingLines(List<String> lines) {
 }
 
 /// Bridge only explicit paragraph splits on consecutive printed pages.
-String historicalReading(Iterable<HistoricalOcrPage> pages) {
+String historicalReading(Iterable<HistoricalOcrPage> pages) =>
+    historicalParagraphs(pages).map((p) => p.text).join('\n\n');
+
+/// The start of each paragraph in the flattened sequence of diplomatic lines.
+List<({int line, String text})> historicalParagraphs(Iterable<HistoricalOcrPage> pages) {
   final groups = <List<String>>[];
   int? previous;
   String? lastType;
@@ -250,7 +254,13 @@ String historicalReading(Iterable<HistoricalOcrPage> pages) {
     }
     previous = page.blocks.isEmpty ? null : number;
   }
-  return groups.map(_readingLines).join('\n\n');
+  var line = 0;
+  final result = <({int line, String text})>[];
+  for (final group in groups) {
+    result.add((line: line, text: _readingLines(group)));
+    line += group.length;
+  }
+  return result;
 }
 
 Map<String, Object?>? _asMap(Object? value) {
@@ -480,20 +490,20 @@ Map<String, Object?> extractOcrJsonObject(String text) {
   throw const FormatException('no valid JSON object found in model response');
 }
 
-String _ocrPrompt(String language, String title, String ref, String context) {
+String _ocrPrompt(String language, String title, String ref, String context, bool fraktur) {
   final where = [
     if (title.trim().isNotEmpty) title.trim(),
     if (ref.trim().isNotEmpty) 'passage ${ref.trim()}',
     'language $language',
   ].join(', ');
   return '''
-You are transcribing one scanned page of an early printed book for a diplomatic scholarly edition.
+You are transcribing one scanned document page for a diplomatic scholarly edition.
 Transcribe the attached page image completely and exactly, in its original language and spelling ($where).
 Page context: $context
 
 Rules:
 - Preserve the original orthography, capitalisation, punctuation, umlauts/ß, ligatures, and historical long s (ſ) exactly as printed. Never modernise or normalise.
-- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.
+${fraktur ? '- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.' : '- Follow the script on this page. Never introduce long ſ or other historical forms unless visible.'}
 - Preserve printed line breaks. Each item in a block's "lines" array must be one printed line; do not wrap or merge lines.
 - Preserve printed line-end hyphens / break marks exactly as printed (⸗, =, or -) at the end of the line. Never drop a line-end hyphen and never carry letters across the line break.
 - Read Fraktur/antiqua letterforms carefully, especially r vs e, f vs ſ, s vs ſ, c vs e, and ligatures. Do not split or merge printed words across lines.
@@ -650,7 +660,7 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
   final (draftRaw, _) = await _callJsonModel(
     service,
     model: ocrModel,
-    prompt: _ocrPrompt(language, title, ref, context),
+    prompt: _ocrPrompt(language, title, ref, context, fraktur),
     imageBytes: imageBytes,
     mediaType: mediaType,
     client: client,

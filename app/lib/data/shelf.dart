@@ -18,6 +18,7 @@ import 'notices.dart';
 import 'reading_view.dart';
 import 'secrets.dart';
 import 'shelf_notifiers.dart';
+import 'local_scans.dart';
 import 'storage.dart';
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
@@ -135,6 +136,7 @@ class Shelf extends ChangeNotifier
   final bool forStore;
 
   final Storage _storage;
+  late final scans = LocalScans(_storage);
   final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;
@@ -1802,6 +1804,8 @@ class Shelf extends ChangeNotifier
     await _saveIndex();
     await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
+    final base = LocalScans.base(id);
+    if (base != null && !has(base) && !has('$base-reading')) await scans.delete(base);
     await _dropPrepared(id);
     library.notify();
     notifyListeners();
