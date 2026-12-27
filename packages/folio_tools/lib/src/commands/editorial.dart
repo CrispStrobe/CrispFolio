@@ -244,3 +244,153 @@ Future<Json> _collate(Library library, Json a) async {
     if (visible.length > limit) 'more': visible.length - limit,
   };
 }
+
+/// The place of [words] in [passage], which must be clear.
+({int start, int end}) _wordsAt(Pack pack, int passage, String words, int? nth) {
+  final language = pack.info.language, text = pack.layer('text')!;
+  final wanted = [for (final m in wordPattern.allMatches(words)) fold(m[0]!, language)];
+  if (wanted.isEmpty) throw UserError('No words in "$words"');
+  final found = [
+    for (var t = pack.start(passage); t + wanted.length <= pack.end(passage); t++)
+      if ([
+        for (final (i, w) in wanted.indexed) fold(text.value(t + i), language) == w,
+      ].every((same) => same))
+        t,
+  ];
+  final ref = pack.refs[passage];
+  if (found.isEmpty) {
+    throw UserError('"$words" is not in $ref: ${pack.passageText(passage).trim()}');
+  }
+  if (nth == null && found.length > 1) {
+    throw UserError('"$words" is ${found.length} times in $ref. Say which with nth, from 1 on.');
+  }
+  if (nth != null && (nth < 1 || nth > found.length)) {
+    throw UserError('"$words" is ${found.length} times in $ref');
+  }
+  final start = found[(nth ?? 1) - 1];
+  return (start: start, end: start + wanted.length);
+}
+
+List<String> _signsIn(String signs) => [
+  for (final s in signs.split(RegExp(r'[\s,;]+')))
+    if (s.isNotEmpty) s,
+];
+
+/// Writes what the reader has found in witnesses into a text.
+Future<Json> _reading(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), ref = a['ref'] as String;
+  final passage = _find(pack, ref).first, nth = a['nth'] as int?;
+  final witnesses = _signsIn(a['witnesses'] as String);
+  if (witnesses.isEmpty) throw UserError('Which witnesses? Give their signs, such as "M P66"');
+  final where = {
+    for (final key in const ['words', 'after', 'before'])
+      if ((a[key] as String? ?? '').trim() case final words when words.isNotEmpty) key: words,
+  };
+  if (where.length != 1) {
+    throw UserError(
+      'Say where: words that the reading replaces, or the words after or before which it stands',
+    );
+  }
+  final MapEntry(key: how, value: words) = where.entries.single;
+  final (:start, :end) = _wordsAt(pack, passage, words, nth);
+  final place = switch (how) {
+    'words' => ReadingPlace.of(start, end),
+    'after' => ReadingPlace.behind(pack, end - 1),
+    _ when start == pack.start(passage) => ReadingPlace.before(start),
+    _ => ReadingPlace.behind(pack, start - 1),
+  };
+  final reading = a['reading'] as String?, lost = _yesNo(a['lost'] as String, 'lost');
+  final Uint8List bytes;
+  if (_yesNo(a['remove'] as String, 'remove')) {
+    bytes = withoutReadings(pack, witnesses, place: place);
+  } else {
+    if (reading == null && !lost) {
+      throw UserError(
+        'What do they have there? Give the reading; an empty one if they leave it out',
+      );
+    }
+    bytes = _checked(
+      () => withReadings(pack, [
+        OwnReading(
+          place,
+          lost ? '' : reading!,
+          witnesses,
+          kind: lost ? NoReading.missing : a['kind'] as String?,
+          note: a['note'] as String? ?? '',
+          by: a['by'] as String? ?? '',
+        ),
+      ]),
+    );
+  }
+  await library.store(bytes);
+  final made = Pack.open(bytes), all = TextStates.of(made);
+  return {
+    'stored': pack.info.id,
+    'ref': pack.refs[passage],
+    'edition': pack.passageText(passage).trim(),
+    'versions': versionsJson(all, all.versionsOf(made, passage)),
+  };
+}
+
+Uint8List _checked(Uint8List Function() make) {
+  try {
+    return make();
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+}
+
+/// Compares a transcript with an edition, and writes all that it has otherwise into it.
+Future<Json> _witness(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), sign = (a['sign'] as String).trim();
+  if (problemOfSign(sign) case final problem?) throw UserError(problem);
+  final from = a['transcript'] as String?;
+  if (_yesNo(a['remove'] as String, 'remove')) {
+    final bytes = withoutReadings(pack, [sign]);
+    await library.store(bytes);
+    return {'stored': pack.info.id, 'sign': sign, 'removed': true};
+  }
+  if (from == null) throw UserError('Which text is the transcript? Give its id');
+  final transcript = await library.open(from);
+  // Two different long works would take very long. In a short text, a few variants leave no four words
+  // in a row that are the same.
+  if (pack.tokenCount + transcript.tokenCount > 50000 && !sharesText(pack, transcript)) {
+    throw UserError('${pack.info.id} and $from do not seem to be the same work');
+  }
+  final readings = readingsOf(
+    pack,
+    transcript,
+    sign,
+    spelling: _yesNo(a['spelling'] as String, 'spelling'),
+  );
+  currentCancellationToken()?.throwIfCancelled();
+  final known = pack.states.where((s) => s.id == sign).firstOrNull;
+  final bytes = withReadings(
+    // What was compared before does not count any more.
+    Pack.open(withoutReadings(pack, [sign])),
+    readings,
+    states: [
+      TextState(
+        sign,
+        kind: known?.kind ?? StateKind.witness,
+        name: a['name'] as String? ?? known?.name ?? transcript.info.title,
+        siglum: known?.siglum,
+        base: known?.base,
+        collated: true,
+      ),
+    ],
+  );
+  await library.store(bytes);
+  int count(bool Function(OwnReading r) which) => readings.where(which).length;
+  return {
+    'stored': pack.info.id,
+    'sign': sign,
+    'transcript': _source(transcript.info),
+    'readings': count((r) => r.kind != NoReading.missing),
+    'spelling': count((r) => r.kind == 'spelling'),
+    'left_out': count((r) => r.text.isEmpty && r.kind != NoReading.missing),
+    'gaps': count((r) => r.kind == NoReading.missing),
+  };
+}

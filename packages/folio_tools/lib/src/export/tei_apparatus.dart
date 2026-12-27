@@ -234,7 +234,7 @@ class _TeiApparatus {
   /// The beginning of the reading of the edition.
   String _lemma(VariationPlace p, int order) {
     final shown = _shown(p);
-    return '<lem${shown == null ? '' : _about(p, shown, order)}>';
+    return '<lem${_about(p, shown ?? const VariantReading('', {}, shown: true), order)}>';
   }
 
   /// All other readings, and what is said about them. [tight] says whether a letter or stop stands
@@ -308,6 +308,7 @@ class _TeiApparatus {
       if (r.states.contains(TextStates.rest))
         for (final s in _listed)
           if (s.kind != StateKind.editor && identical(_states.readingOf(s.id, p).$1, r)) s.id,
+      if (r.shown && (_shown(p) ?? r) == r) ..._states.silentAt(p),
     };
     final editors = {
       for (final id in who)

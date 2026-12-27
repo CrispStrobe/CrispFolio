@@ -1,0 +1,179 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+/// Words with letters are tokens, the rest stands after them.
+Pack _pack(Map<String, String> passages, {void Function(PackBuilder pack)? also}) {
+  final builder = PackBuilder(
+    PackInfo(
+      id: 'test',
+      title: 'Test',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'nobody',
+      source: 'test',
+    ),
+  );
+  passages.forEach((ref, text) {
+    builder.passage(ref);
+    for (final m in RegExp(r'(\p{L}+)(\P{L}*)', unicode: true).allMatches(text)) {
+      builder.token(m[1]!, after: m[2]!.isEmpty ? ' ' : m[2]!);
+    }
+  });
+  also?.call(builder);
+  return Pack.open(builder.build());
+}
+
+String _of(Pack pack, String state, [int passage = 0]) =>
+    markedStateText(TextStates.of(pack).textOf(pack, passage, state));
+
+void main() {
+  final edition = _pack({'1': 'Arma virumque cano, Troiae', '2': 'qui primus ab oris'});
+
+  test('readings instead of words, between them and before them', () {
+    final pack = Pack.open(
+      withReadings(edition, [
+        const OwnReading(ReadingPlace.of(1, 2), 'virum', ['M', 'P'], note: 'fol. 1r', by: 'me'),
+        OwnReading(ReadingPlace.behind(edition, 2), 'bene', const ['M']),
+        const OwnReading(ReadingPlace.before(4), 'olim', ['P']),
+        const OwnReading(ReadingPlace.of(6, 7), '', ['P']),
+        const OwnReading(ReadingPlace.of(7, 8), '', ['M'], kind: NoReading.missing),
+      ]),
+    );
+    expect(pack.passageText(0), edition.passageText(0));
+    expect(_of(pack, 'M'), 'Arma virum cano bene, Troiae');
+    expect(_of(pack, 'P'), 'Arma virum cano, Troiae');
+    expect(_of(pack, 'M', 1), 'qui primus ⟨?ab⟩ ⟨…⟩');
+    expect(_of(pack, 'P', 1), 'olim qui primus oris');
+    final reading = TextStates.of(pack).places.first.readings.last;
+    expect(reading.data, containsPair('note', 'fol. 1r'));
+    expect(reading.isOwn, isTrue);
+  });
+
+  test('a witness has one reading at a place, and can lose it again', () {
+    var pack = Pack.open(
+      withReadings(edition, [
+        const OwnReading(ReadingPlace.of(0, 1), 'Armo', ['M', 'P']),
+      ]),
+    );
+    pack = Pack.open(
+      withReadings(pack, [
+        const OwnReading(ReadingPlace.of(0, 1), 'Armis', ['M']),
+      ]),
+    );
+    expect(_of(pack, 'M'), startsWith('Armis'));
+    expect(_of(pack, 'P'), startsWith('Armo'));
+    expect(TextStates.of(pack).places, hasLength(1));
+    pack = Pack.open(withoutReadings(pack, ['M'], place: const ReadingPlace.of(0, 1)));
+    expect(_of(pack, 'M'), startsWith('⟨?Arma⟩'));
+    pack = Pack.open(withoutReadings(pack, ['P']));
+    expect(pack.annotations, isEmpty);
+    expect([for (final s in pack.states) s.id], ['M']);
+  });
+
+  test('what a reader found stands above the edition, which keeps its own', () {
+    final printed = _pack(
+      {'1': 'Arma virumque cano'},
+      also: (b) {
+        b.states.add(const TextState('M', name: 'Mediceus'));
+        b.annotations
+          ..add(
+            Annotation('reading', 0, 1, {'app': '1', 'text': 'Arma', 'shown': 'yes', 'wit': 'P'}),
+          )
+          ..add(Annotation('reading', 0, 1, {'app': '1', 'text': 'Armo', 'wit': 'M R'}));
+      },
+    );
+    var pack = Pack.open(
+      withReadings(printed, [
+        const OwnReading(ReadingPlace.of(0, 1), 'Arma', ['M']),
+      ]),
+    );
+    expect(TextStates.of(pack).places, hasLength(1));
+    expect(_of(pack, 'M'), 'Arma virumque cano');
+    expect(_of(pack, 'R'), 'Armo virumque cano');
+    pack = Pack.open(withoutReadings(pack, ['M', 'R']));
+    expect(_of(pack, 'M'), 'Armo virumque cano');
+    expect(pack.annotations, hasLength(2));
+    expect(pack.states.single.name, 'Mediceus');
+  });
+
+  test('a gap of one witness says nothing about the others', () {
+    final pack = Pack.open(
+      withReadings(edition, [
+        const OwnReading(ReadingPlace.of(0, 8), '', ['M'], kind: NoReading.missing),
+        const OwnReading(ReadingPlace.of(1, 2), 'virum', ['P']),
+      ]),
+    );
+    expect(_of(pack, 'P'), 'Arma virum cano, Troiae');
+    expect(_of(pack, 'M'), '⟨…⟩');
+  });
+
+  test('a transcript becomes a witness with the same text', () {
+    final transcript = _pack({'1': 'cano, Troie semper', '2': 'olim qui ab horis'});
+    final readings = readingsOf(edition, transcript, 'T');
+    final pack = Pack.open(
+      withReadings(edition, readings, states: const [TextState('T', collated: true)]),
+    );
+    // The beginning is lost, a word in the middle is left out.
+    expect(_of(pack, 'T'), '⟨…⟩ cano, Troie semper');
+    expect(_of(pack, 'T', 1), 'olim qui ab horis');
+    expect(
+      [for (final r in readings) r.kind].nonNulls.toSet(),
+      containsAll([NoReading.missing, 'spelling']),
+    );
+    // It has the words of the edition where others differ.
+    final more = Pack.open(
+      withReadings(pack, [
+        const OwnReading(ReadingPlace.of(2, 3), 'canto', ['M']),
+      ]),
+    );
+    expect(_of(more, 'T'), '⟨…⟩ cano, Troie semper');
+  });
+
+  test('a verse that only a transcript has stands at its number', () {
+    final base = _pack({'1': 'unus duo', '2': '', '3': 'quinque sex'});
+    final pack = Pack.open(
+      withReadings(
+        base,
+        readingsOf(base, _pack({'1': 'unus duo', '2': 'tres quattuor', '3': 'quinque sex'}), 'T'),
+      ),
+    );
+    expect(
+      [for (var p = 0; p < 3; p++) _of(pack, 'T', p)],
+      ['unus duo', 'tres quattuor', 'quinque sex'],
+    );
+  });
+
+  test('a new version of the text keeps the readings whose words are still there', () {
+    final own = Pack.open(
+      withReadings(
+        edition,
+        [
+          const OwnReading(ReadingPlace.of(1, 2), 'virum', ['M']),
+          OwnReading(ReadingPlace.behind(edition, 7), 'venit', const ['M']),
+        ],
+        states: const [TextState('M', name: 'Mediceus')],
+      ),
+    );
+    final next = _pack({
+      '0': 'Prooemium',
+      '1': 'Arma virumque cano, Troiae',
+      '2': 'qui primum ab oris',
+    });
+    final (:bytes, :kept, :lost) = keepOwnReadings(own, next)!;
+    expect((kept, lost), (1, 1));
+    expect(_of(Pack.open(bytes), 'M', 1), 'Arma virum cano, Troiae');
+    expect(keepOwnReadings(edition, next), isNull);
+    expect(keepOwnReadings(own, own), isNull);
+  });
+
+  test('signs with spaces are refused', () {
+    expect(problemOfSign('P 66'), isNotNull);
+    expect(problemOfSign('P66'), isNull);
+    expect(
+      () => withReadings(edition, [
+        const OwnReading(ReadingPlace.of(0, 1), 'Armo', ['P 66']),
+      ]),
+      throwsFormatException,
+    );
+  });
+}

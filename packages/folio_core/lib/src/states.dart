@@ -21,7 +21,14 @@ enum StateKind {
 /// of a scholar have in common that each has a text of its own, which is the same as that of
 /// the others except at some [VariationPlace]s. So they are the same thing here.
 class TextState {
-  const TextState(this.id, {this.kind = StateKind.witness, this.name, this.siglum, this.base});
+  const TextState(
+    this.id, {
+    this.kind = StateKind.witness,
+    this.name,
+    this.siglum,
+    this.base,
+    this.collated = false,
+  });
 
   /// What the readings call it: `M`, `01C1`, `corrector2`.
   final String id;
@@ -33,6 +40,10 @@ class TextState {
   /// The state that it changes. Where nothing is said about this one, it has the text of that: a
   /// corrector that of the scribe, a second draft that of the first.
   final String? base;
+
+  /// Whether its whole text was compared with the edition. Then it has the words of the edition wherever
+  /// nothing is said about it.
+  final bool collated;
 
   String get sign => siglum ?? id;
 
@@ -51,6 +62,7 @@ class TextState {
     'name': ?name,
     'siglum': ?siglum,
     'base': ?base,
+    if (collated) 'collated': true,
   };
 
   static TextState fromJson(Map<String, Object?> j) => TextState(
@@ -60,6 +72,7 @@ class TextState {
     name: j['name'] as String?,
     siglum: j['siglum'] as String?,
     base: j['base'] as String?,
+    collated: j['collated'] == true,
   );
 }
 
@@ -71,6 +84,9 @@ abstract final class NoReading {
   /// The witness could stand for several readings.
   static const unclear = 'unclear';
 }
+
+/// Marks a reading that a reader added, and says when.
+const ownMark = 'own';
 
 /// What some states have at a [VariationPlace].
 class VariantReading {
@@ -85,6 +101,9 @@ class VariantReading {
 
   /// What else is known: `kind`, `cause`, `by`, `cert`, `note`, `parent`.
   final Map<String, String> data;
+
+  /// Whether a reader added it, and not the edition.
+  bool get isOwn => data[ownMark] != null;
 
   bool get isMissing => data['kind'] == NoReading.missing;
 
@@ -234,7 +253,25 @@ class TextStates {
     if (states[state]?.kind != StateKind.editor) {
       if (named(rest) case final r?) return known(r, StateBasis.attested);
     }
+    if (seen.any((id) => states[id]?.collated ?? false) ||
+        // Where one has a gap and nobody has other words, the others do not differ.
+        place.readings.every((r) => r.shown || !r.isText)) {
+      return (null, StateBasis.common);
+    }
     return (null, StateBasis.unrecorded);
+  }
+
+  /// The states that have the words of the edition at [place] without being named there, since all in which they
+  /// differ from it is known.
+  Iterable<String> silentAt(VariationPlace place) sync* {
+    for (final s in states.values) {
+      final seen = <String>{};
+      for (TextState? o = s; o != null && seen.add(o.id); o = states[o.base]) {
+        if (!o.collated) continue;
+        if (readingOf(s.id, place) == (null, StateBasis.common)) yield s.id;
+        break;
+      }
+    }
   }
 
   static final _firstHand = RegExp(r'(?:\*|ac|a\.c\.)$');
@@ -307,8 +344,10 @@ class TextStates {
       final own = switch (basis) {
         StateBasis.unrecorded => null,
         StateBasis.lacking => '',
-        _ => reading!.shown ? null : _partIn(place, reading.text, start, end),
+        _ => reading == null || reading.shown ? null : _partIn(place, reading.text, start, end),
       };
+      // Nothing is said here. Another place can begin in this one and go beyond it.
+      if (own == null && basis == StateBasis.common) continue;
       if (own == null) {
         // The text of the edition, in which there may be other places.
         final inner = here.any(
@@ -481,6 +520,24 @@ TextStates _statesOf(Pack pack) {
       );
       continue;
     }
+    // What a reader has found stands above what the edition says of the same witness.
+    final found = {
+      for (final r in readings)
+        if (r.isOwn) ...r.states,
+    };
+    if (found.isNotEmpty) {
+      for (final r in readings) {
+        if (!r.isOwn) r.states.removeAll(found);
+      }
+      // One of these can be that a witness has the words of the edition.
+      if (readings.where((r) => r.shown).firstOrNull case final shown?) {
+        for (final r in [...readings]) {
+          if (!r.isOwn || r.shown || !r.isText || r.text != shown.text) continue;
+          shown.states.addAll(r.states);
+          readings.remove(r);
+        }
+      }
+    }
     if (row != null) {
       // STEP: an edition with another spelling of the word is also among those that have the word.
       final others = {
@@ -622,7 +679,19 @@ final _betweenSigla = RegExp(r'[+,;⟦⟧\s]+'), _elsewhere = RegExp('[«»]');
 
 /// What a mark says for programs only: where exactly it stands, and what belongs together.
 const placementKeys = {
-  'app', 'key', 'at', 'from', 'to', 'joins', 'in', 'since', 'before', 'loose', 'targets', 'seq', //
+  ownMark,
+  'app',
+  'key',
+  'at',
+  'from',
+  'to',
+  'joins',
+  'in',
+  'since',
+  'before',
+  'loose',
+  'targets',
+  'seq', //
   'requires', 'excludes', 'parent',
 };
 
