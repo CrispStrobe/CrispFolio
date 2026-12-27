@@ -163,6 +163,19 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
 
+### States of a text
+
+The model and the import are there ([DESIGN.md](DESIGN.md#states-of-a-text)). Next, in this order:
+
+1. The history of our own texts: record the 8,497 changes to the mended pages of Migne as a state, so that everyone can see
+   what we changed and why.
+2. The app: read a text as any witness has it, and compare more than two. The live apparatus from Münster as test.
+3. Edit readings, and write them out as TEI.
+4. Family trees of witnesses, with open-cbgm (MIT) as model.
+
+The importer does not read `lacunaStart`, `witEnd`, `delSpan` and transpositions yet. For the OCP, it does not
+record which witnesses agree with the text.
+
 ### Latin sources
 
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,

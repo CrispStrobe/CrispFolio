@@ -37,6 +37,57 @@ In Athenaeus it names whom he quotes, and `Athenaeus` at everything else, quotat
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
 
+## States of a text
+
+A manuscript, the corrector of a manuscript, a draft, an edition and a scholar with a conjecture have in
+common that each has a text of its own, which is that of the others except at some places. So they are one
+thing here (`states.dart`). `TextStates.of(pack)` gives:
+
+- `TextState`: a witness, a hand, a stage or an editor, with its name and sign. `base` is the state that it
+  changes: the scribe for a corrector, the first draft for the second. Where nothing is said about a state, it has the
+  text of its `base`.
+- `VariationPlace`: a stretch of the text with its `VariantReading`s. Each says which states have it, whether it stands
+  in the text, and what else is known: its kind, the cause, who judged so, and from which reading it arose.
+- `textOf(pack, passage, state)`: the text of one state in pieces. Each says how we know it (`StateBasis`): all have it as
+  far as the edition tells, the state is named, the state it goes back to is named, nothing is said, or there is a gap.
+  **Nothing said is never taken as an omission or as agreement.**
+
+What is stored stays simple. `reading` marks have the words and the names of those that have them; `app` holds
+together the readings of one place. `deleted` and `added` marks have the `hand` or the `change` (the stage). `from`, `to`
+and `at` count characters after the beginning of the first word, where a place does not begin or end with a word. The section
+`states` has what the header of the edition says about the states; older versions ignore it. The text itself is never
+changed, so search, citations and links go on as before.
+
+TEI has all this in several forms, and `importTei` reads them into one:
+
+| In TEI | Here |
+| --- | --- |
+| `listWit`, `handNotes`, `listPerson`, `listBibl` | witnesses, their hands, and who proposes readings |
+| `app` in the text with `lem`, `rdg`, `rdgGrp`, `wit`, `source`, `hand` | places and readings |
+| `app` with `from`, `to` or `loc`, in `listApp` or `standOff` | the same, looked up in the text |
+| `witDetail` and `rdg` of the types `lac` and `ambiguous`, a `gap` as reading | gaps and doubtful witnesses, which are not omissions |
+| `note` in `app`, `graph` with `arc` | remarks on a reading, and which arose from which |
+| `del`, `add`, `subst`, `restore`, `hand`, `change`, `listChange` | the text before all changes (`first`), after each stage or hand, and at the end (`last`) |
+| `surplus` | words that all witnesses have and the editor strikes out |
+
+Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
+names only `Mac` and `Mc`, `M` has what `Mac` has.
+
+Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
+several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
+has only its own changes on the text of the writer.
+
+`folio states <text>` lists the states, and with `--state=` and `--ref=` shows one.
+
+**Checks.** For each state of the test texts, a separate program made its text from the TEI, and both had to be equal: a collation of
+3 John with 137 witnesses, one of Ephesians with 73, a critical edition of the *Bellum Alexandrinum* with 26 witnesses and
+hands and 80 scholars, Mark 1 in Codex Sinaiticus with five correctors, Codex Bezae and Codex Ephraemi, 12 pages of the
+manuscript of *Frankenstein*, 107 papyri, and six scholastic works. Only one deletion in the print of Aldus differs, in the *Bellum*,
+where our reading is the right one. For editions there is a harder test: the text that the apparatus of
+the SBL gives for Robinson and Pierpont, against the text that they published, in Matthew, Mark, Romans and Revelation.
+2,187 of 2,575 verses are equal. In 125 more only the spelling or the order of the words differs. The rest shows the limit of the
+apparatus: it leaves out differences in spelling, and does not say which of several equal words it means.
+
 ## Search
 
 The rarest part of a query is read first, and the others are tested only where

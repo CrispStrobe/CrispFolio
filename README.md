@@ -259,6 +259,18 @@ John 1,18 with the Greek evidence and two period commentaries, try
 ./folio study tagnt G3056 --section=JHN
 ```
 
+An edition with an apparatus has the texts of its witnesses, too. List them, and read a passage as one of
+them has it. Words about which the edition says nothing for this witness are marked:
+
+```sh
+./folio get sblgnt
+./folio states sblgnt
+./folio states sblgnt --state=RP --ref=ROM.5.6
+```
+
+This works for every TEI file with an apparatus, with deletions and additions, or with stages of a draft
+([how](docs/DESIGN.md#states-of-a-text)).
+
 For a tractate of the Talmud, get Rashi and the Tosafists, and read what they say on a line:
 
 ```sh
