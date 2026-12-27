@@ -159,13 +159,15 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Translations of the Church Fathers
 
 - **More English translations.** [Schaff's volumes](SOURCES.md#church-fathers-in-english) and [127 older ones](SOURCES.md#early-christian-and-jewish-writings-in-english)
-  and [67 ancient and medieval works from Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource) are in. Next from Wikisource: Arrian's *Periplus* and *Indica*, Theophrastus
-  *On the Senses*, Way's Euripides, and texts proofread against the page that could replace ours that only a program has read, such as Terry's *Sibylline Oracles*. Booth's Diodorus
+  and [118 ancient and medieval works from Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource) are in. Next from Wikisource: Arrian's *Periplus* and *Indica*, Theophrastus
+  *On the Senses*, Procopius from 2027 on, and texts proofread against the page that could replace ours that only a program has read, such as Terry's *Sibylline Oracles*. Booth's Diodorus
   is there only in part. Statius and Averroes wait until we know when their translators died.
 - **German and French.** The *Bibliothek der Kirchenväter* in Fribourg has over a thousand works, under the numbers of the *Clavis*. Next step, for the owner:
   ask its editor for the files ([terms](SOURCES.md#worth-adding)). Greek originals beside translations of church histories and councils are also ECC-02.
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
+- **Lines beside groups of lines.** The Greek plays are divided by single lines, the translations of Swanwick, Plumptre and Way by tens. Line 37 belongs
+  to the passage 30, but `alongside` finds only equal numbers, so the texts are matched by sentences. The numbers would be surer, for Homer and Seneca too.
 
 ### Latin sources
 

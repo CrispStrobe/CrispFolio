@@ -31,9 +31,7 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if key.startswith(
-                ("medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.", "wroot-bonaventure.")
-            ):
+            if key.startswith(("medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.", "wroot-bonaventure.")):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
