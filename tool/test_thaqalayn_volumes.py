@@ -35,3 +35,38 @@ class VolumeTests(unittest.TestCase):
         for br in ['<br/>', '<span data-markdown-break=""></span>']:
             text = LINK + BODY.replace(' <b>', br + '<b>')
             self.assertEqual(extract(text, PATH, [1, 0])[0]['arabic'], 'قَالَ\nزَيْدٌ')
+
+    def test_early_inventory(self):
+        import json
+        from pathlib import Path
+        from thaqalayn_volumes import EARLY
+
+        registry = json.loads(Path(__file__).with_name('thaqalayn_early.json').read_text())
+        self.assertEqual(list(registry['inventory']), list(EARLY))
+        self.assertEqual(set(registry['sha256']), set(EARLY))
+        for book, (start, size) in zip(EARLY, [(0, 1), (1, 22), (1, 35), (1, 31), (1, 39)]):
+            chapters = registry['inventory'][book]
+            prefix = book.replace('.', '/')
+            if book == '11':
+                expected = ['/chapter/11/1/1'] + [f'/chapter/11/2/{n}' for n in range(1, 31)]
+            else:
+                if book == '12':
+                    prefix += '/1'
+                expected = [f'/chapter/{prefix}/{n}' for n in range(start, start + size)]
+            self.assertEqual(list(chapters), expected)
+            self.assertEqual(sum(n for n, _ in chapters.values()), EARLY[book][0])
+            self.assertRegex(registry['sha256'][book], r'^[0-9a-f]{64}$')
+
+    def test_early_reader_metadata(self):
+        from thaqalayn_volumes import build
+
+        rows = [dict(reference=f'/hadith/1/1/0/{i}', arabic='قَالَ') for i in range(1, 37)]
+        with self.assertRaises(ValueError):
+            build('1.1', rows[:-1])
+        record, payload, extra = build('1.1', rows)
+        v = record['variants']
+        self.assertEqual(v['source_url'], 'https://thaqalayn.com/book/1')
+        self.assertEqual(v['licence'], 'CC-BY-4.0')
+        self.assertIn('Muhammad Sarwar', v['credit'])
+        self.assertIn(b'"1.1.0.36"', payload[v['path']])
+        self.assertEqual(len(extra), 2)
