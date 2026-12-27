@@ -1044,7 +1044,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9fb895ef8d20392e4f77becbb3fc20e580934b39/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1074,7 +1074,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9fb895ef8d20392e4f77becbb3fc20e580934b39/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cf5b1dd4c916516aebfe2d498f8b0fe5c643c2b2/packs',
     build: _migneLatin,
   ),
   Collection(

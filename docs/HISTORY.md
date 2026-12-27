@@ -112,6 +112,7 @@ Completed plan items and lanes, newest first.
   and a *Liber de computo*) had an invisible control character in their text, which is gone.
 - **Eriugena's commentary on the *Celestial Hierarchy* and the poems of Theodulf of Orléans** (74,000 words) come from mended pages too, where some 1,800 words were wrong. Theodulf's
   page had up to a dozen verses on one line; they stand on lines of their own again.
+- **The commentary on all 150 Psalms under Bede's name** (354,000 words), after Migne, by psalm, part and paragraph.
 - **Candidus *De passione* and Dhuoda's *Liber manualis* had the same faults here**, unnoticed. They are replaced. Whoever has them keeps
   the damaged text until `folio get` replaces it.
 

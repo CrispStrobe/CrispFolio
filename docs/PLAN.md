@@ -165,8 +165,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Latin sources
 
-- Bede's *De libro Psalmorum* (volume 93), whose commentary is on subpages. They are in the file with the
-  [full history](SOURCES.md#mended-pages) of the site.
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,
   Hildegard, John of Salisbury and William of Saint-Thierry.
 

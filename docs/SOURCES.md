@@ -321,6 +321,8 @@ dubius*; *De elementis philosophiae* has its author, William of Conches. Then Tu
 church year under his name, as Migne prints them: where he has a homily elsewhere, he gives only its beginning and the place. Festus is cited by the pages that Migne's text names
 (`Pag\.`): 1 to 164 of the *Fragmentum*, and 167 to 196 of the leaves of Pomponius Laetus.
 Bede's *Homiliae* came later, from [mended pages](#mended-pages): 49 genuine ones (`1.5.3`: book, homily, paragraph), and the 109 *subdititiae*, which are not his.
+So did the commentary *De libro Psalmorum* (volume 93, 16 subpages; not by Bede either): `118.5.2` is the second paragraph in the fifth part of Psalm 118. A psalm's parts are
+argument, explanation and commentary; Psalms 94 to 100, 118 and 122 to 150 have no commentary.
 Left out: his *Martyrologium* (versions side by side); *De loquela per gestum digitorum*, a
 chapter of *De temporum ratione* after a letter of the 16th century; tables of Easter;
 Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
