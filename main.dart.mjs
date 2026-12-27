@@ -98,7 +98,7 @@ class CompiledApp {
       AI: (a, i) => a.splice(i, 1)[0],
       AJ: x0 => x0.selectedTrack,
       AK: x0 => x0.done,
-      AL: x0 => x0.length,
+      AL: x0 => x0.children,
       AM: x0 => x0.canvasKitMaximumSurfaces,
       B: s => printToConsole(s),
       BB: () => globalThis.document,
@@ -111,7 +111,7 @@ class CompiledApp {
       BI: (x0,x1,x2) => x0.insertBefore(x1,x2),
       BJ: x0 => x0.completed,
       BK: x0 => x0.cancel(),
-      BL: x0 => x0.children,
+      BL: (x0,x1) => x0.createElement(x1),
       BM: x0 => x0.nextSibling,
       C: Function.prototype.call.bind(Number.prototype.toString),
       CB: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
@@ -124,7 +124,7 @@ class CompiledApp {
       CI: x0 => x0.id,
       CJ: x0 => x0.ready,
       CK: x0 => x0.body,
-      CL: (x0,x1) => x0.createElement(x1),
+      CL: (x0,x1) => { x0.download = x1 },
       CM: (x0,x1) => x0.debug(x1),
       D: Function.prototype.call.bind(BigInt.prototype.toString),
       DB: (x0,x1) => x0.focus(x1),
@@ -141,7 +141,7 @@ class CompiledApp {
       DI: x0 => x0.offsetHeight,
       DJ: x0 => x0.tracks,
       DK: x0 => x0.headers,
-      DL: (x0,x1) => { x0.download = x1 },
+      DL: (x0,x1) => { x0.href = x1 },
       DM: x0 => x0.hostElement,
       E: (exn) => {
         let stackString = exn.toString();
@@ -162,7 +162,7 @@ class CompiledApp {
       EI: x0 => x0.offsetWidth,
       EJ: () => globalThis.window.ImageDecoder,
       EK: x0 => x0.signal,
-      EL: (x0,x1) => { x0.href = x1 },
+      EL: () => globalThis.document,
       EM: x0 => x0.location,
       F: () => new Error().stack,
       FB: (o, p, v) => o[p] = v,
@@ -183,7 +183,7 @@ class CompiledApp {
                Object.prototype.toString.call(process) == "[object process]" &&
                process.platform == "win32"
       },
-      FL: () => globalThis.document,
+      FL: (x0,x1) => x0.querySelector(x1),
       FM: (x0,x1) => x0.getModifierState(x1),
       G: s => JSON.stringify(s),
       GB: () => [],
@@ -202,7 +202,7 @@ class CompiledApp {
         }
         return null;
       },
-      GL: (x0,x1) => x0.querySelector(x1),
+      GL: x0 => x0.body,
       GM: x0 => x0.metaKey,
       H: Function.prototype.call.bind(Number.prototype.toString),
       HB: (a, i) => a.push(i),
@@ -215,7 +215,7 @@ class CompiledApp {
       HI: (x0,x1) => { x0.min = x1 },
       HJ: (x0,x1,x2) => x0.postMessage(x1,x2),
       HK: (o, p) => p in o,
-      HL: x0 => x0.body,
+      HL: (x0,x1) => { x0.id = x1 },
       HM: x0 => x0.altKey,
       I: Function.prototype.call.bind(String.prototype.indexOf),
       IB: x0 => new Int8Array(x0),
@@ -228,7 +228,7 @@ class CompiledApp {
       II: (x0,x1) => { x0.max = x1 },
       IJ: (x0,x1) => x0.postMessage(x1),
       IK: x0 => x0.groups,
-      IL: (x0,x1) => { x0.id = x1 },
+      IL: x0 => globalThis.URL.createObjectURL(x0),
       IM: x0 => x0.ctrlKey,
       J: (s, p, i) => s.lastIndexOf(p, i),
       JB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
@@ -246,7 +246,7 @@ class CompiledApp {
       JI: (x0,x1) => { x0.disabled = x1 },
       JJ: (o) => Array.isArray(o) || o instanceof Array,
       JK: x0 => new Worker(x0),
-      JL: x0 => globalThis.URL.createObjectURL(x0),
+      JL: x0 => ({type: x0}),
       JM: x0 => x0.isComposing,
       K: o => o,
       KB: x0 => new Uint8Array(x0),
@@ -261,7 +261,7 @@ class CompiledApp {
         return o instanceof Object.getPrototypeOf(Int8Array);
       },
       KK: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
-      KL: x0 => ({type: x0}),
+      KL: (x0,x1) => new Blob(x0,x1),
       KM: x0 => x0.code,
       L: o => {
         if (o === undefined || o === null) return 0;
@@ -278,7 +278,7 @@ class CompiledApp {
       LI: (x0,x1) => { x0.spellcheck = x1 },
       LJ: (x0,x1,x2,x3) => x0.activate(x1,x2,x3),
       LK: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
-      LL: (x0,x1) => new Blob(x0,x1),
+      LL: x0 => globalThis.Object.keys(x0),
       LM: x0 => x0.repeat,
       M: x0 => x0.index,
       MB: x0 => new Int16Array(x0),
@@ -874,7 +874,7 @@ class CompiledApp {
       vH: (x0,x1,x2) => x0.set(x1,x2),
       vI: (x0,x1,x2,x3,x4) => ({type: x0,data: x1,premultiplyAlpha: x2,colorSpaceConversion: x3,preferAnimation: x4}),
       vJ: x0 => x0.url,
-      vK: x0 => globalThis.Object.keys(x0),
+      vK: (x0,x1) => x0.item(x1),
       vL: (x0,x1) => { x0.width = x1 },
       w: (l, r) => l === r,
       wB: o => o instanceof Uint8ClampedArray,
@@ -886,7 +886,7 @@ class CompiledApp {
       wH: x0 => x0.fontFallbackBaseUrl,
       wI: x0 => new window.ImageDecoder(x0),
       wJ: x0 => x0.status,
-      wK: (x0,x1) => x0.item(x1),
+      wK: (x0,x1) => x0.removeChild(x1),
       wL: (x0,x1) => x0.transferFromImageBitmap(x1),
       x: x0 => x0.random(),
       xB: o => {
@@ -902,7 +902,7 @@ class CompiledApp {
       xH: (handle) => clearInterval(handle),
       xI: x0 => x0.name,
       xJ: x0 => x0.getReader(),
-      xK: (x0,x1) => x0.removeChild(x1),
+      xK: (x0,x1) => x0.appendChild(x1),
       xL: x0 => x0.rasterEndMilliseconds,
       y: () => globalThis.Math,
       yB: Function.prototype.call.bind(DataView.prototype.setInt32),
@@ -915,7 +915,7 @@ class CompiledApp {
       setInterval(() => dartInstance.exports.$invokeCallback(c), ms),
       yI: x0 => x0.repetitionCount,
       yJ: x0 => x0.read(),
-      yK: (x0,x1) => x0.appendChild(x1),
+      yK: x0 => x0.click(),
       yL: x0 => x0.rasterStartMilliseconds,
       z: (x0,x1,x2,x3) => x0.addEventListener(x1,x2,x3),
       zB: Function.prototype.call.bind(DataView.prototype.setUint32),
@@ -927,7 +927,7 @@ class CompiledApp {
       zH: () => Date.now(),
       zI: x0 => x0.frameCount,
       zJ: x0 => x0.value,
-      zK: x0 => x0.click(),
+      zK: x0 => x0.length,
       zL: x0 => x0.imageBitmaps,
 
     };
