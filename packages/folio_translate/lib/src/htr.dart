@@ -201,18 +201,22 @@ enum HtrRecognizerKind {
   /// Fraktur, `ara`, `grc`, `heb`, `lat`).
   tesseract,
 
-  /// LightOnOCR-3-4B / `julioalonzom/lector-4b-v2` (Qwen3.5 4B 32-layer VLM,
+  /// Legacy enum name for `julioalonzom/lector-4b-v2` (Qwen3.5 4B 32-layer VLM,
   /// Apache-2.0, full-page diplomatic Latin print with long `ſ`, footnotes &
   /// marginalia). Supports full-page OCR without a segmenter.
   lighton4b,
 
   /// `julioalonzom/lector-2b-v1` (Qwen3.5 2B 24-layer VLM, Apache-2.0, compact
   /// page-level Latin print). Supports full-page OCR without a segmenter.
-  lector2b;
+  lector2b,
+
+  /// Experimental MiniCPM-OCR. Requires both MiniCPM and Qwen3.5 runtime gates.
+  minicpm;
 
   /// Whether this recognizer natively transcribes a full page image without
   /// needing a separate Kraken BLLA line segmenter.
   bool get isFullPageVlm =>
+      this == HtrRecognizerKind.minicpm ||
       this == HtrRecognizerKind.qwen2vl ||
       this == HtrRecognizerKind.lighton4b ||
       this == HtrRecognizerKind.lector2b;
@@ -320,17 +324,6 @@ const List<OcrModelSpec> knownOcrModels = [
     notes: 'Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print.',
   ),
   OcrModelSpec(
-    id: 'lightonocr-3-4b',
-    name: 'LightOnOCR-3 4B (Multilingual Print & Layout)',
-    repository: 'lightonai/LightOnOCR-3-4B',
-    revision: 'b71010f095dc3735de7ee6b9969bff8f8f50b39a',
-    licence: 'Apache-2.0',
-    scripts: ['la', 'de', 'en', 'fr', 'grc', 'ar', 'he'],
-    kind: HtrRecognizerKind.lighton4b,
-    maxSide: 1600,
-    notes: 'General-purpose multilingual page OCR + grounding; base model of lector-4b-v2.',
-  ),
-  OcrModelSpec(
     id: 'qari-ocr-2b',
     name: 'Qari-OCR 2B (Arabic with Diacritics)',
     repository: 'NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct',
@@ -389,7 +382,7 @@ String? peekGgufString(Uint8List prefix, String targetKey) {
   final kvCount = data.getUint32(16, Endian.little);
   var at = 24;
 
-  bool need(int n) => n >= 0 && at + n <= prefix.length;
+  bool need(int n) => n >= 0 && n <= prefix.length - at;
   int? u32() {
     if (!need(4)) return null;
     final v = data.getUint32(at, Endian.little);
@@ -432,7 +425,7 @@ String? peekGgufString(Uint8List prefix, String targetKey) {
       case 9: // array
         final elemType = u32();
         final count = u64();
-        if (elemType == null || count == null) return false;
+        if (elemType == null || elemType == 9 || count == null || !need(count)) return false;
         for (var i = 0; i < count; i++) {
           if (!skipValue(elemType)) return false;
         }
@@ -469,18 +462,23 @@ HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
   final profile = (peekGgufString(ggufPrefix, 'qwen35_ocr.profile') ?? '').toLowerCase();
   final repo = (peekGgufString(ggufPrefix, 'general.source.huggingface.repository') ?? '')
       .toLowerCase();
+  if (arch == 'minicpm_ocr') return HtrRecognizerKind.minicpm;
   if (arch == 'trocr') return HtrRecognizerKind.trocr;
   if (arch == 'tesseract_lstm' || arch == 'tesseract') return HtrRecognizerKind.tesseract;
   if (arch == 'qwen2vl' || arch == 'qwen2_vl' || arch == 'qwen2_5_vl' || arch == 'qwen3vl') {
     return HtrRecognizerKind.qwen2vl;
   }
-  if (profile == 'lector-2b-v1' || repo.contains('lector-2b')) {
+  final name = (peekGgufString(ggufPrefix, 'general.name') ?? '').toLowerCase();
+  if (profile == 'lector-2b-v1' || repo.contains('lector-2b') || name.contains('lector-2b')) {
     return HtrRecognizerKind.lector2b;
   }
-  if (profile == 'lightonocr3-4b' ||
-      profile == 'lector-4b-v2' ||
-      repo.contains('lector-4b') ||
-      repo.contains('lightonocr-3-4b')) {
+  if (profile == 'lightonocr3-4b' || repo.contains('lightonocr-3-4b')) {
+    // The pinned qwen35_ocr_init deliberately rejects LightOn format 5.
+    throw const FormatException(
+      'LightOnOCR-3-4B is not supported by this native engine. Use Lector-4B-v2 for Latin print.',
+    );
+  }
+  if (profile == 'lector-4b-v2' || repo.contains('lector-4b') || name.contains('lector-4b')) {
     return HtrRecognizerKind.lighton4b;
   }
   if (arch == 'qwen35_ocr' || arch.startsWith('qwen35')) return HtrRecognizerKind.qwen35;
@@ -511,10 +509,41 @@ abstract interface class HtrLineRecognizer {
   });
 }
 
-/// Native size zero includes LightOnOCR, which shares the 4B page route.
+/// Environment switches the installed CrispEmbed must see at launch. Mirror
+/// core/env_gate.h, including its case-insensitive negative spellings. Filename
+/// inference is for the registered aliases, not an authority on arbitrary GGUFs.
+List<String> missingOcrGates(
+  HtrRecognizerKind kind,
+  Map<String, String> environment, {
+  String model = '',
+}) {
+  final name = model.toLowerCase().split(RegExp(r'[/\\]')).last;
+  if (kind == HtrRecognizerKind.auto) {
+    if (name.contains('lector-2b')) kind = HtrRecognizerKind.lector2b;
+    if (name.contains('lector-4b')) kind = HtrRecognizerKind.lighton4b;
+    if (name.contains('minicpm-ocr')) kind = HtrRecognizerKind.minicpm;
+    if (name.contains('medusa')) kind = HtrRecognizerKind.qwen35;
+  }
+  final lector = kind == HtrRecognizerKind.lighton4b || kind == HtrRecognizerKind.lector2b;
+  final mini = kind == HtrRecognizerKind.minicpm;
+  if (!lector && !mini && kind != HtrRecognizerKind.qwen35) return const [];
+  final gates = [
+    'CRISPEMBED_QWEN35_OCR',
+    if (lector) 'CRISPEMBED_LECTOR_OCR',
+    if (mini) 'CRISPEMBED_MINICPM_OCR',
+    if (kind == HtrRecognizerKind.qwen35 && name.contains('medusa')) 'CRISPEMBED_MEDUSA_HTR',
+    if (RegExp(r'q[48]([_-]|\b)').hasMatch(name)) 'CRISPEMBED_QWEN35_QUANT',
+  ];
+  const off = {'', '0', 'false', 'off', 'no'};
+  return [
+    for (final gate in gates)
+      if (off.contains((environment[gate] ?? '').toLowerCase())) gate,
+  ];
+}
+
 /// Lector always requires the trained prompt, including after an idle reload.
 bool acceptsLectorProfile(HtrRecognizerKind kind, int size, String prompt) => switch (size) {
-  0 => kind != HtrRecognizerKind.lector2b,
+  0 => kind != HtrRecognizerKind.lector2b && kind != HtrRecognizerKind.lighton4b,
   2 => kind == HtrRecognizerKind.lector2b && prompt.isEmpty,
   4 => kind == HtrRecognizerKind.lighton4b && prompt.isEmpty,
   _ => false,

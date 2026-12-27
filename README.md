@@ -358,6 +358,11 @@ cannot establish that every intervening verse has a commentary.
 The search by meaning gives hints, not evidence. Its results are never mixed with those of an
 exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
 
+## Transcribe scans
+
+[Local OCR and proofreading](docs/LOCAL_OCR.md) covers importing scans, installing native models, resuming a batch, comparing two readings and exporting saved corrections.
+[Browser OCR](docs/WEB_OCR.md) uses a local Wasm worker. See [the Drey benchmark](docs/OCR_BENCHMARK.md) for measurements and limitations.
+
 ## Import a corpus
 
 ```sh

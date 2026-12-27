@@ -68,6 +68,7 @@ abstract interface class ModelStore {
     Uint8List imageBytes, {
     required String recognizerPath,
     String segmenterPath = '',
+    String layoutPath = '',
     HtrRecognizerKind kind = HtrRecognizerKind.auto,
     List<HtrLine>? lines,
   });

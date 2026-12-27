@@ -3,14 +3,18 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
-import 'package:folio_tools/scan_inputs.dart';
 import 'package:folio_tools/scan_document_io.dart'
     if (dart.library.js_interop) '../data/scan_document_web.dart';
+import 'package:folio_tools/scan_inputs.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrPageResult;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import '../data/ocr_cache.dart';
+import '../data/ocr_weights.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/save_file.dart';
@@ -303,7 +307,8 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     }
   }
 
-  Future<void> _proofread() async {
+  bool _compare = false;
+  Future<void> _proofread({bool local = false}) async {
     if (_saving || _running || _files.isEmpty) return;
     final shelf = ShelfScope.of(context);
     final first = _map != null ? 1 : int.tryParse(_first.text.trim());
@@ -328,6 +333,53 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             firstLeaf: leaf,
             pageOrder: _pageOrder,
           );
+      final cache = OcrCache(shelf.scans.storage);
+      final language = _fraktur ? 'deu_latf' : _language.text.trim();
+      final compare =
+          local &&
+          _compare &&
+          !kIsWeb &&
+          shelf.htrComparePath.isNotEmpty &&
+          shelf.htrComparePath != shelf.htrRecognizerPath;
+      Future<String> config(bool second) async => jsonEncode([
+        if (kIsWeb)
+          language
+        else ...[
+          second ? 'auto' : shelf.htrKind.name,
+          await fingerprint(second ? shelf.htrComparePath : shelf.htrRecognizerPath),
+          await fingerprint(shelf.htrSegmenterPath),
+          await fingerprint(shelf.htrLayoutPath),
+        ],
+      ]);
+      final primary = local ? await config(false) : '';
+      final secondary = compare ? await config(true) : '';
+      void check() {
+        if (!mounted || _stop) throw UserError('OCR cancelled');
+      }
+
+      Future<HtrPageResult> run(int i, Uint8List bytes, String hash, bool second) async {
+        check();
+        setState(
+          () => _progress = tr('OCR page {0} of {1} · {2}', [i + 1, scans.length, second ? 2 : 1]),
+        );
+        final result = await cache.run(
+          2 * i + (second ? 1 : 0),
+          hash,
+          second ? secondary : primary,
+          () => shelf.ocrImage(bytes, language: language, compare: second),
+        );
+        check();
+        return result;
+      }
+
+      // Finish the first model before loading a second multi-GB model.
+      if (compare) {
+        for (final (i, scan) in scans.indexed) {
+          check();
+          final bytes = await _files[i].readAsBytes();
+          await run(i, bytes, scan.checkImage(bytes), false);
+        }
+      }
       final id = 'scan-${DateTime.now().microsecondsSinceEpoch}';
       final packs = await shelf.scans.create(
         id: id,
@@ -338,6 +390,12 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
         licence: _licence,
         scans: scans,
         records: _pages,
+        recognize: !local
+            ? null
+            : (i, bytes, hash) async => (
+                primary: await run(i, bytes, hash, false),
+                second: compare ? await run(i, bytes, hash, true) : null,
+              ),
         render: (i) async {
           final bytes = await _files[i].readAsBytes();
           if (!mounted || _stop) throw UserError('OCR cancelled');
@@ -360,6 +418,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
         rethrow;
       }
       final pack = await shelf.open(id);
+      if (local) await cache.clear();
       if (mounted) {
         unawaited(
           Navigator.of(context).pushReplacement<void, void>(
@@ -417,7 +476,8 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ready = ShelfScope.of(context).service?.supportsLlmOcr ?? false;
+    final shelf = ShelfScope.of(context);
+    final ready = shelf.service?.supportsLlmOcr ?? false;
     const gap = SizedBox(height: 12);
     Widget field(TextEditingController controller, String label, {String? hint}) => TextField(
       controller: controller,
@@ -565,6 +625,47 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
               !_opening &&
               _files.isNotEmpty &&
               (_pages.isEmpty || _pages.length == _files.length)) ...[
+            if (_pages.isEmpty && shelf.supportsLocalOcr) ...[
+              if (!kIsWeb &&
+                  shelf.htrComparePath.isNotEmpty &&
+                  shelf.htrComparePath != shelf.htrRecognizerPath)
+                CheckboxListTile(
+                  value: _compare,
+                  title: Text(tr('Compare two recognizers')),
+                  onChanged: (v) => setState(() => _compare = v!),
+                ),
+              if (kIsWeb || shelf.htrRecognizerPath.isNotEmpty)
+                FilledButton.icon(
+                  icon: const Icon(Icons.document_scanner_outlined),
+                  onPressed: () => _proofread(local: true),
+                  label: Text(
+                    kIsWeb ? '${tr('Run local OCR')} · Tesseract.js (Wasm)' : tr('Run local OCR'),
+                  ),
+                )
+              else
+                OutlinedButton(
+                  onPressed: () async {
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
+                    );
+                    if (mounted) setState(() {});
+                  },
+                  child: Text(tr('OCR models')),
+                ),
+              FutureBuilder<int>(
+                future: OcrCache(shelf.scans.storage).count(),
+                builder: (context, snapshot) => (snapshot.data ?? 0) == 0
+                    ? const SizedBox.shrink()
+                    : TextButton(
+                        onPressed: () async {
+                          await OcrCache(shelf.scans.storage).clear();
+                          if (mounted) setState(() {});
+                        },
+                        child: Text(tr('Discard saved OCR progress')),
+                      ),
+              ),
+            ],
             FilledButton.tonalIcon(
               onPressed: _proofread,
               icon: const Icon(Icons.edit_note),

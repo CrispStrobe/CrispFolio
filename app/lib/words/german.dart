@@ -1,5 +1,18 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Restart with {0}": "Mit {0} neu starten",
+  "Export saved transcription": "Gespeicherte Transkription exportieren",
+  "Use for comparison": "Zum Vergleich verwenden",
+  "Use as draft": "Als Entwurf übernehmen",
+  "Discard saved OCR progress": "Gespeicherten OCR-Fortschritt verwerfen",
+  "Run local OCR": "Lokale OCR starten",
+  "Compare two recognizers": "Zwei OCR-Modelle vergleichen",
+  "OCR page {0} of {1} \u00b7 {2}": "OCR-Seite {0} von {1} · {2}",
+  "Second recognizer GGUF (optional)": "Zweites OCR-Modell als GGUF (optional)",
+  "Downloads from Hugging Face are checked before use. Allow extra memory for inference. Start with a smaller model on low-memory devices.": "Downloads von Hugging Face werden vor der Verwendung geprüft. Die Ausführung benötigt zusätzlichen Arbeitsspeicher. Bei wenig Speicher zuerst ein kleineres Modell ausprobieren.",
+  "Use for OCR": "Für OCR verwenden",
+  "Use for layout": "Für Layout verwenden",
+  "OCR models": "OCR-Modelle",
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",

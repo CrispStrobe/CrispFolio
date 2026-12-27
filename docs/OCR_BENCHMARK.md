@@ -1,0 +1,56 @@
+# Comparing OCR with reference pages
+
+Use one UTF-8 text file per page under `refs/`, then one directory per recognizer with the same filenames. Keep page numbers, running heads, footnotes, catchwords and punctuation in diplomatic order. Each nonblank physical line should occupy its own line. Use the same images, crops and orientation for all engines. Record engine versions, model hashes, decoding parameters and image checksums alongside the score. Freeze references independently before inspecting OCR, and keep tuning pages separate from held-out pages.
+
+```sh
+python3 tool/ocr_benchmark.py panel/refs panel/draft panel/reviewed panel/browser \
+  --footnotes panel/footnotes.json --output panel/results.json
+```
+
+The optional footnote JSON maps reference file stems to inclusive ranges of **nonblank lines**, indexed from one. For instance, `{"page2":[[5,8],[21,23]]}` labels two notes on page2.txt. Include continued notes even if the opening marker occurs on another page. Each prediction directory needs a distinct name. Missing pages fail the run. Empty predictions count as complete losses. Extra files outside the reference panel are ignored. The report includes SHA-256 digests of the text after UTF-8 decoding and universal newline conversion.
+
+## Reading the metrics
+
+* CER and WER divide summed Levenshtein edits by summed reference characters or whitespace-separated words. As in `historical_audit.py`, scores use NFC, collapse whitespace and standardize line-end ⸗, =, ¬ and - to -. Diacritics count. WER is segmentation-dependent, especially for scripts without word spaces.
+* Folded CER merges ſ and s only for that comparison. Raw long-s counts help flag normalization but cannot prove correct placement.
+* Greek and punctuation CER compare the respective projected character sequences. Greek includes alphabetic characters named GREEK by Unicode. Punctuation includes Unicode P categories. Position changes relative to other characters can disappear under projection. A zero denominator produces JSON null.
+* For review, reference lines pair greedily with at most one candidate each, preferring lower edit distance relative to the longer line, then proximity. The cutoff is 30% after long-s folding. The count outside the longest increasing subsequence estimates how many paired lines moved. The alignment section records one-based pairs and unmatched reference lines. Review flagged lines against the image. Splits, joins, damage and repeated text can look like omissions or reordering.
+* Footnote CER scores each labelled line against its matched line, charging the full length for missing lines. It ignores unassigned extra lines and note order. Consult whole-page CER and the alignment as well.
+
+## Drey 1819, Bern eight-page panel
+
+The panel covers pages 96, 99, 206, 207, 216, 217, 226 and 227. The edition report describes these reference pages as independently transcribed and subsequently incorporated into the edited edition. That makes edited agreement an incorporation check. The panel contains 13,192 reference characters, 2,016 words, 258 lines, 497 long ſ and 423 punctuation marks. It contains no Greek letters. It cannot establish volume-wide accuracy.
+
+From the repository root, set `panel` to the unified edition's `benchmark` directory and place the two Tesseract runs under `build/panel/`. The following note ranges follow the edition's block labels, including continued notes on 99 and 216.
+
+```sh
+echo '{"96":[[19,33]],"99":[[2,12],[25,32]],"206":[[5,19]],"216":[[2,6]],"226":[[9,36]]}' > build/panel/footnotes.json
+python3 tool/ocr_benchmark.py "$panel/refs" "$panel/initial" "$panel/reviewed" "$panel/edited" \
+  build/panel/frk build/panel/Fraktur --footnotes build/panel/footnotes.json \
+  --output build/panel/benchmark.json
+```
+
+| Run | CER | WER | Folded CER | Punctuation CER | Note CER | Unmatched lines | ſ count |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Initial | 1.64% | 5.65% | 1.57% | 4.96% | 6.53% | 6 | 490 |
+| Reviewed | 0.99% | 4.27% | 0.93% | 4.26% | 1.10% | 2 | 496 |
+| Tesseract frk | 3.15% | 16.37% | 3.15% | 37.12% | 3.21% | 8 | 488 |
+| Tesseract Fraktur | 3.30% | 17.11% | 3.29% | 30.02% | 3.64% | 5 | 491 |
+
+No paired lines were flagged as reordered. Of the 82 labelled note lines, four were unmatched in the initial run and none in the other three. This panel suggests checking punctuation closely when reviewing the Tesseract output. The [browser smoke test](WEB_OCR.md) exercises additional scripts on synthetic text. Use independently transcribed historical scans for accuracy estimates in those scripts.
+
+## Reproducing the two local Drey runs
+
+The 2026-12-27 comparison used Homebrew Tesseract 5.5.2 on the Bern PNGs at their original resolution, default segmentation, one CPU thread. The SHA-256 values of the installed language files were `7cd1b541e9d3884b9546a7d292c4f349cdb45ff646b4b43166dfc5099a8ad1a1` for `frk` (identical to the browser’s pinned `deu_latf` weights) and `ac985c3020e42986f8a19e07f1c1b501d47ed7d8e96de69f685bb907aa8db55c` for `script/Fraktur`. Browser resizing and segmentation can change the result. Set `DREY` to the local directory containing `scans/` and `benchmark/`.
+
+```sh
+mkdir -p build/panel/frk build/panel/Fraktur
+for lang in frk script/Fraktur; do
+  for p in 96 99 206 207 216 217 226 227; do
+    OMP_THREAD_LIMIT=1 nice -n 19 tesseract "$DREY/scans/$p.png" "build/panel/${lang##*/}/$p" -l "$lang"
+  done
+done
+python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" "$DREY/benchmark/initial" \
+  "$DREY/benchmark/reviewed" build/panel/frk build/panel/Fraktur \
+  --footnotes tool/drey_notes.json --output build/panel/benchmark.json
+```

@@ -100,9 +100,10 @@ class _ProofScan extends StatelessWidget {
 }
 
 class _StoredPage extends StatefulWidget {
-  const _StoredPage({super.key, required this.proof, required this.label});
+  const _StoredPage({super.key, this.viewer, required this.proof, required this.label});
   final ScanProof proof;
   final String label;
+  final Widget Function(Uint8List)? viewer;
   @override
   State<_StoredPage> createState() => _StoredPageState();
 }
@@ -120,7 +121,8 @@ class _StoredPageState extends State<_StoredPage> {
       Widget missing() => Center(child: Text(tr('Choose scan image')));
       return bytes == null
           ? missing()
-          : Image.memory(bytes, fit: BoxFit.contain, errorBuilder: (_, _, _) => missing());
+          : widget.viewer?.call(bytes) ??
+                Image.memory(bytes, fit: BoxFit.contain, errorBuilder: (_, _, _) => missing());
     },
   );
 }

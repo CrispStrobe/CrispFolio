@@ -2,6 +2,11 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "GGUF SHA-256": "Falsche GGUF-Prüfsumme (SHA-256)",
+  "GGUF length": "Falsche GGUF-Dateigröße",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Seitenmaße fehlen. Als TEI oder JSON exportieren.",
+  "No OCR pages to export.": "Keine OCR-Seiten zum Exportieren.",
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",

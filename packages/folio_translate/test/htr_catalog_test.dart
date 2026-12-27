@@ -34,6 +34,36 @@ Uint8List _ggufHeader(Map<String, String> kv) {
 }
 
 void main() {
+  test('LightOn format 5 cannot be opened as a Lector 4B checkpoint', () {
+    expect(
+      () => detectHtrRecognizerKind(
+        _ggufHeader({'general.architecture': 'qwen35_ocr', 'qwen35_ocr.profile': 'lightonocr3-4b'}),
+      ),
+      throwsFormatException,
+    );
+  });
+
+  test('page GGUF profiles use the corresponding native family', () {
+    for (final (metadata, kind) in [
+      ({'general.architecture': 'minicpm_ocr'}, HtrRecognizerKind.minicpm),
+      (
+        {'general.architecture': 'qwen2vl', 'paddleocr_vl.runtime_profile': 'upstream-1.5'},
+        HtrRecognizerKind.qwen2vl,
+      ),
+      (
+        {'general.architecture': 'qwen35_ocr', 'general.name': 'julioalonzom/Lector-2B-v1'},
+        HtrRecognizerKind.lector2b,
+      ),
+      (
+        {'general.architecture': 'qwen35_ocr', 'general.name': 'lector-4b-v2'},
+        HtrRecognizerKind.lighton4b,
+      ),
+    ]) {
+      expect(detectHtrRecognizerKind(_ggufHeader(metadata)), kind);
+      expect(kind.isFullPageVlm, isTrue);
+    }
+  });
+
   test(
     'detectHtrRecognizerKind detects lector-4b-v2, lector-2b-v1, qari/qwen2vl, and tesseract',
     () {

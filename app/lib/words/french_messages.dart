@@ -2,6 +2,11 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "GGUF SHA-256": "Somme de contrôle SHA-256 du GGUF incorrecte",
+  "GGUF length": "Taille GGUF incorrecte",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Dimensions de page manquantes. Exportez en TEI ou JSON.",
+  "No OCR pages to export.": "Aucune page OCR à exporter.",
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",

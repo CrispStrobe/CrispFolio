@@ -1,5 +1,18 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Restart with {0}": "Redémarrer avec {0}",
+  "Export saved transcription": "Exporter la transcription enregistrée",
+  "Use for comparison": "Utiliser pour la comparaison",
+  "Use as draft": "Utiliser comme brouillon",
+  "Discard saved OCR progress": "Supprimer la progression OCR enregistrée",
+  "Run local OCR": "Lancer l’OCR locale",
+  "Compare two recognizers": "Comparer deux modèles OCR",
+  "OCR page {0} of {1} \u00b7 {2}": "OCR page {0} sur {1} · {2}",
+  "Second recognizer GGUF (optional)": "Second modèle OCR GGUF (facultatif)",
+  "Downloads from Hugging Face are checked before use. Allow extra memory for inference. Start with a smaller model on low-memory devices.": "Les téléchargements de Hugging Face sont vérifiés avant utilisation. Prévoyez de la mémoire supplémentaire pour l’inférence. Si la mémoire est limitée, commencez par un petit modèle.",
+  "Use for OCR": "Utiliser pour l’OCR",
+  "Use for layout": "Utiliser pour la mise en page",
+  "OCR models": "Modèles OCR",
   "Open local file": "Ouvrir un fichier local",
   "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",

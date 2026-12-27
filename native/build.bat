@@ -32,7 +32,7 @@ if errorlevel 1 (
 )
 
 call :source_of CrispASR v0.8.61 "%CRISPASR_SOURCE%" ASR || exit /b 1
-call :source_of CrispEmbed c82798a52aea87102d007990df3bf8d1e6995336 "%CRISPEMBED_SOURCE%" EMBED || exit /b 1
+call :source_of CrispEmbed 2fb321e189f07139d11f9dfdfe395d0f2b249f83 "%CRISPEMBED_SOURCE%" EMBED || exit /b 1
 
 set "RESULT=%APP%\windows\engines"
 if not exist "%RESULT%" mkdir "%RESULT%"
