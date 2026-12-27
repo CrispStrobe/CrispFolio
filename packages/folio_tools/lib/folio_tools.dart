@@ -38,3 +38,4 @@ export 'src/text_translation.dart';
 export 'src/translation.dart';
 export 'src/version.dart';
 export 'src/whole_texts.dart' show Listener, machinesFor, placesOf;
+export 'src/parallel_navigation.dart';
