@@ -915,7 +915,16 @@ def vetera_novis_safe():
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
 
 
+def blb_prints():
+    lines = [l.split('\t') for l in read(HERE + '/tool/blb_prints.txt').splitlines() if l and l[0] != '#']
+    prints = {'medieval-ocr.blb-' + number: rest for number, *rest in lines}
+    if len(prints) != len(lines) or any(len(p) != 3 or not all(p) for p in prints.values()):
+        raise ValueError('blb_prints.txt')
+    return prints
+
+
 def medieval_witnesses(collection):
+    prints = blb_prints() if collection == 'medieval-ocr' else {}
     batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
     for batch in batches:
         revision = batch['revision']
@@ -931,7 +940,14 @@ def medieval_witnesses(collection):
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
             place = '|'.join((w['path'], revision, w['sha256']))
-            yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
+            if ocr and w['id'] not in prints:
+                raise ValueError(w['id'] + ' is not in blb_prints.txt')
+            language, author, title = prints.get(w['id'], (w['language'], w['author'], w['title']))
+            edition = w['edition']
+            # The title of the library where ours is another one, for it is what the print has.
+            if ocr and re.sub(r' \(.*', '', title) not in w['title'] and w['title'][:40] not in edition:
+                edition = w['title'].replace('||', ' ').replace('//', '') + ' · ' + edition
+            yield row(w['id'], language, w['bytes'], author, title, edition,
                       place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
