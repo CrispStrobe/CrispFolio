@@ -1,0 +1,306 @@
+"""Clean text of a volume: paragraphs with their kind, from the hOCR of its pages."""
+
+import re, statistics as st, sys, os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hocr import page, place, data
+
+FIX, KNOWN, BAD = data('fix', {}), data('known', {}), set(data('bad', []))
+SMALL = set(
+    'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr'.split()
+)
+CITE = re.compile(
+    r"(?:\W|\d|[öJY½]){0,7}(?:[IVJ1l]{1,3}\. ?)?(?:Vgl\. ?|Vergl\. ?|S\. ?)?(?:Matth?|Mtth|Lu[ck]|Mar[ck]|Joh|Apostelg|Apg|Röm|Rom|[KC]or|Gal|Eph|Ephes|Phil|Philipp|[KC]ol|[KC]oloss|Thess|Tim|Tit|Hebr|Petr|Jak|Jac|Jud|Offenb|Apok|Mos|Gen|Exod|Exodus|Levit|Num|Deut|Pf?s|Ps|Is|Isai|Jes|Jer|Jerem|Ezech|Dan|Os|Amos|Mich|Zach|Mal|Sprüch|Sprichw|Spr|Weish|Sir|Eccl|Ekkli|Pred|Hohel|Job|Hiob|Kön|Sam|Reg|Ebend|Ebendas|Ebd)[a-z]{0,2}[.,]? ?(?:\d|[IVXLC]+[.,]|c\.)"
+)
+SIGN = re.compile(r".{0,60}(?:Schriften|Reden|Bd|Band|Werke|väter)\b.{0,14}\d{1,3}\W*$|[\W\d]{1,8}$")
+GREEK = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
+
+
+def trim(L, size):
+    W, H = size
+    L = [l for l in L if len(re.findall(r'\w', l['t'])) > 1 and l['conf'] > 25 and l['bot'] > H * 0.02 and l['top'] < H * 0.985]
+    L.sort(key=lambda l: l['top'])
+    out = []
+    for l in L:
+        # two halves of one printed line
+        if out and abs(out[-1]['top'] - l['top']) < 22 and (l['left'] > out[-1]['right'] - 10 or l['right'] < out[-1]['left'] + 10):
+            a, b = (out[-1], l) if out[-1]['left'] < l['left'] else (l, out[-1])
+            out[-1] = dict(a, t=a['t'] + ' ' + b['t'], right=b['right'], top=min(a['top'], b['top']))
+            continue
+        out.append(l)
+    return out
+
+
+def split(L, size, norms=None, sect=False):
+    """(head line, body, notes); `sect`: the text itself has numbers like those of notes, 2) 3)."""
+    h, b, n = _split(L, size, norms, sect)
+    if b and SIGN.match(norm(b[-1]['t'])) and b[-1]['top'] > 0.8 * size[1]:
+        b = b[:-1]
+    if not n and len(b) > 6:
+        for i in range(len(b) * 3 // 5, len(b)):
+            t = norm(b[i]['t'])
+            cut = re.search(r'¬$', norm(b[i - 1]['t'])) and not re.match('[a-zäöü]', t)
+            if re.search(r'[—-] ?\d\)? ?[A-ZÖ]', t) and re.search(r'\d, ?\d', t):
+                return h, b[:i], b[i:]
+            if CITE.match(t) and (re.match(r'\W?\d?\W?\)|[½JY*\d]', t) or cut) or cut and re.match(r'[\d*½]{1,2}\)? ', t):
+                return h, b[:i], b[i:]
+    return h, b, n
+
+
+MARK = re.compile(r"\W{0,2}(?:[\dIlJſi*½]{1,2}|\*{1,3})\s?[)“”\"?](?!\w\.)|[\W\d]{0,2}\)")
+
+
+def _split(L, size, norms=None, sect=False):
+    """The notes are set closer (their lines follow each other faster) and in smaller type: the line is sought after which both change."""
+    head = None
+    if (
+        L
+        and L[0]['top'] < size[1] * 0.09
+        and len(L) > 1
+        and (re.search(r'\d|[⁰-⁹]| [cCe]\. ?[IVXL]', L[0]['t']) or L[1]['top'] - L[0]['top'] > 95)
+        and len(L[0]['t']) < 75
+    ):
+        head, L = L[0], L[1:]
+    if len(L) < 2:
+        return head, L, []
+    pitch = [b['top'] - a['top'] for a, b in zip(L, L[1:])]
+    P = norms[1] if norms else st.median(pitch)
+    wide = 0.6 * size[0]
+    W = norms[0] if norms else st.median([l['w'] for l in L if l['right'] - l['left'] > wide] or [L[0]['w']])
+    Wn, Pn = norms[2:] if norms and len(norms) > 2 else (0.91 * W, 0.89 * P)
+    pace = lambda p: 0 if p > 1.4 * P or p < 0.7 * P else max(-1, min(1, (p - (P + Pn) / 2) / max((P - Pn) / 2, 1)))
+    # above 0: like the text, below 0: like a note
+    like = [0]
+    for p, l in zip(pitch, L[1:]):
+        like.append(pace(p))
+    for i, l in enumerate(L):
+        if l['right'] - l['left'] > wide:
+            like[i] += 0.45 * max(-1, min(1, (l['w'] - (W + Wn) / 2) / max((W - Wn) / 2, 0.5)))
+    best = None
+    for i in range(1, len(L)):
+        gap = pitch[i - 1] / P
+        t = L[i]['t']
+        m = MARK.match(t)
+        if gap < (0.93 if m else 1.05) or re.match(r'\W?[\dIVXL]+\. ', t) and not m:
+            continue
+        pp = like[i] - pace(pitch[i - 1])
+        s = -2 * (pp + sum(like[i + 1 :])) + (4 if m else 2.5) * max(0, min(gap - 1, 2))
+        if m:
+            s += 2.2 if not sect or re.match(r'\W{0,2}[1IlJſi*]{1,2}\W', t) else -0.6
+        else:
+            s -= 2.5
+        if L[i - 1]['w'] > 1.14 * W:
+            s -= 2.5
+        if not sect:
+            s -= 1.5 * sum(bool(re.match(r'\W{0,2}\d\) ?\S', l['t'])) for l in L[1:i])
+        if sect and len(L) - i < 2:
+            s -= 1
+        if s > 1.2 and (not best or s > best[0]):
+            best = (s, i)
+    return (head, L[: best[1]], L[best[1] :]) if best else (head, L, [])
+
+
+def norms(v, a, b):
+    """Usual width of a letter and height of a line in the text of these pages."""
+    w = []
+    h = []
+    for n in range(a, b + 1):
+        f = place(v, n)
+        if not os.path.exists(f):
+            continue
+        size, L = page(f)
+        L = trim(L, size)[1:]
+        k = len(L) // 2 + 1
+        full = [l for l in L[:k] if l['right'] - l['left'] > 0.6 * size[0]]
+        w += [l['w'] for l in full]
+        h += [y['top'] - x['top'] for x, y in zip(L[:k], L[1:k])]
+    if not (w and h):
+        return None
+    W, P = st.median(w), st.median(h)
+    w = []
+    h = []
+    # the notes: from the first line with a mark after a gap in the lower half
+    for n in range(a, b + 1):
+        f = place(v, n)
+        if not os.path.exists(f):
+            continue
+        size, L = page(f)
+        L = trim(L, size)
+        i = next((i for i in range(len(L) // 2, len(L)) if L[i]['top'] - L[i - 1]['top'] > 1.6 * P and re.match(r'\W?[1Il]\)', L[i]['t'])), None)
+        if i:
+            w += [l['w'] for l in L[i:] if l['right'] - l['left'] > 0.6 * size[0]]
+            h += [y['top'] - x['top'] for x, y in zip(L[i:], L[i + 1 :])]
+    return (W, P, st.median(w), st.median(h)) if len(h) > 30 else (W, P)
+
+
+def norm(t):
+    t = (
+        re.sub('([aouAOU])[\u0364\u0308]', lambda m: dict(zip('aouAOU', 'äöüÄÖÜ'))[m[1]], t)
+        .replace('ͤ', '')
+        .replace('ſ', 's')
+        .replace('⸗', '¬')
+        .replace('—-', '—')
+        .replace('- —', '—')
+        .replace("''", '“')
+    )
+    # `Binde⸗ und Löſegewalt` within a line
+    t = re.sub(r'(?<=\w)¬ (?=(?:und|oder|bis|noch|wie)\b)', '- ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def part(w, spaced):
+    """Joined words, parted: `undoft` -> `und oft`. In spaced type any two or three known words, else only beside a small word."""
+    if w in KNOWN or w not in BAD or len(w) < 5:
+        return w
+    best = None
+    for i in range(2, len(w) - 1):
+        a, b = w[:i], w[i:]
+        lim = 10 if spaced else 30
+        if spaced and KNOWN.get(a, 0) >= 30 and len(a) > 1 and a.lower() in SMALL and b not in KNOWN and (p := part(b, True)) != b and not best:
+            best = (0, a + ' ' + p)
+            continue
+        if KNOWN.get(a, 0) < lim or KNOWN.get(b, 0) < lim or b[0].isupper() and not (a in SMALL or spaced):
+            continue
+        if not (
+            a.lower() in SMALL and len(a) > 2 or b in SMALL and len(b) > 2 or spaced and min(len(a), len(b)) > 2 or spaced and {a.lower(), b} & SMALL
+        ):
+            continue
+        s = min(KNOWN[a], KNOWN[b]) * min(len(a), len(b))
+        if not best or s > best[0]:
+            best = (s, a + ' ' + b)
+    return best[1] if best else w
+
+
+def mend(t, spaced=False, sect=False):
+    # a number after the end of a sentence may begin a section
+    if sect:
+        t = re.sub(r'(?<=[.!?“”’)—]) (\d{1,2})\s?\)\s?(?=[„(\[]?[A-ZÄÖÜ])', r' ⟦\1⟧ ', t)
+    t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
+    # marks of the notes: 1) ) ?) “) 2)
+    t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", "", t)
+    t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", "", t)
+    t = re.sub(r'\bPf\. ?(?=\d)', 'Ps. ', t)
+    t = re.sub(r'\bff(?=[a-zäöü]{2})', 'f', t)
+    t = re.sub(r'^ö (?=\w)', '', t)
+    # a note of a line that stands in the text
+    t = re.sub(
+        r'(?<=[a-zäöüß,] )(?:\d{1,2}\W{0,2} ?|[½Y*]\W? ?)?(?:[IVJ]{1,3}\. ?)?(?:Matth|Luk|Luc|Mark|Joh|Apostelg|Röm|Kor|Gal|Eph|Phil|Kol|Coloss|Thess|Tim|Hebr|Petr|Offenb|Mos|Ps|Is|Jes|Jerem|Ezech|Sprüch)\. ?\d+, ?\d+(?: ?ff?)?\. (?=[a-zäöüß])',
+        '',
+        t,
+    )
+    t = re.sub(r"[‚,]*‚[‚,]*(?=[\s“;:.]|$)", lambda m: ',' if ',' in m[0] else '', t)
+    # what stands alone and is no word
+    t = re.sub(r"(?<=\s)(?:[ö*%^|_~=+<>»«]|[?“”]?\)+[,.]?|[b-np-zäöü](?!\.))(?=\s|$)(?! ?\.)", "", t)
+    if spaced:
+
+        def join(m):
+            return m[1] + m[2] if m[1] + m[2] in KNOWN and (m[1] not in KNOWN or m[2] not in KNOWN or len(m[2]) == 1) else m[0]
+
+        t = re.sub(r"\b([A-Za-zÄÖÜäöüß]+) ([a-zäöüß]{1,5})\b(?!\.)", join, t)
+
+    def shift(m):
+        a, b = m[1], m[2]
+        if a not in KNOWN and a in BAD and a + b in KNOWN:
+            return a + b
+        if b in KNOWN or b not in BAD:
+            return m[0]
+        if a + b in KNOWN:
+            return a + b
+        if a[:-1] in KNOWN and a[-1] + b in KNOWN:
+            return a[:-1] + ' ' + a[-1] + b
+        return m[0]
+
+    t = re.sub(r"\b([A-Za-zÄÖÜäöüß]{2,}) ([a-zäöüß]{2,})\b", shift, t)
+    t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: part(m[0], spaced), t)
+    return re.sub(r'\s+', ' ', re.sub(r'\s+([.,;:!?])', r'\1', t)).strip()
+
+
+def stream(v, a, b, sect=False):
+    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph."""
+    out = []
+    heads = []
+    N = norms(v, a, b)
+    for n in range(a, b + 1):
+        f = place(v, n)
+        if not os.path.exists(f):
+            continue
+        size, L = page(f)
+        L = trim(L, size)
+        head, body, notes = split(L, size, N, sect)
+        heads.append(head and head['t'])
+        if not body:
+            continue
+        full = [l for l in body if l['right'] - l['left'] > size[0] * 0.68]
+        if not full:
+            out.append([n, 'title', ' '.join(norm(l['t']) for l in body), False])
+            continue
+        left = st.median(l['left'] for l in full)
+        right = st.median(l['right'] for l in full)
+        wide = N[0] if N else st.median(l['w'] for l in full)
+        for i, l in enumerate(body):
+            t = norm(l['t'])
+            ind = l['left'] - left
+            short = right - l['right']
+            spaced = l['w'] > 1.14 * wide
+            centred = ind > 60 and short > 60 and abs(ind - short) < 0.35 * (ind + short)
+            kind = 'head' if not re.match(r'\W?\d+\)', t) and (spaced and (len(t) > 12 or centred)) or (centred and short > 90) else 'p'
+            prev = out[-1] if out else None
+            new = (
+                not prev
+                or prev[1] != kind
+                or (kind == 'p' and 45 < ind < 260 and (prev[3] or True))
+                or (kind == 'head' and re.match(r'\d+\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t))
+            )
+            if kind == 'head' and prev and prev[1] == 'head' and not re.match(r'\d+\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t):
+                new = False
+            if new:
+                out.append([n, kind, t, False])
+            else:
+                p = prev[2]
+                prev[2] = (
+                    p[:-1] + '- ' + t
+                    if re.search(r'\w[¬-]$', p) and re.match(r'(und|oder|noch|bis|wie)\b', t) and p[:-1].split()[-1] + t.split()[0] not in KNOWN
+                    else (
+                        p[:-1] + t
+                        if re.search(r'\w[¬—-]$', p) and (re.match('[a-zäöüß]', t))
+                        else (p[:-1] + '-' + t if p.endswith('¬') else p + ' ' + t)
+                    )
+                )
+            out[-1][3] = short > 60
+    # a wide line in the middle of a paragraph is no heading
+    res = []
+    for n, k, t, _ in out:
+        broken = res and res[-1][1] == 'p' and not re.search(r'[.!?:;)“”"]$', res[-1][2])
+        if re.match(r'\W?[CE]a[pv]\. ?\S{1,8}\W*$', t):
+            res.append([n, 'head', t])
+            continue
+        if k == 'head' and not re.match(r'\W?[\dIVXLCA]+\d*[.,]', t) and (broken or re.match('[a-zäöü]', t)):
+            k = 'p'
+        if k == 'p' and res and res[-1][1] == 'p' and not re.match(r'\W?\d{1,3}\W{1,2} ?[„(]?[A-ZÄÖÜ]', t) and (broken or re.match('[a-zäöü]', t)):
+            p = res[-1][2]
+            res[-1][2] = p[:-1] + t if re.search(r'\w[¬-]$', p) and re.match('[a-zäöüß]', t) else p + ' ' + t
+            continue
+        if (
+            k == 'p'
+            and res
+            and res[-1][1] == 'head'
+            and not re.match(r'\W?[\dIVXLCA]+\d*[.,]|\W?[CE]a[pv]\.', res[-1][2])
+            and re.search(r'[a-zäöüß,¬—-]$', res[-1][2])
+            and re.match('[a-zäöüß]', t)
+            and len(t) > 60
+        ):
+            p = res[-1][2]
+            res[-1][1:] = ['p', p[:-1] + t if re.search(r'\w[¬-]$', p) else p + ' ' + t]
+            continue
+        res.append([n, k, t])
+    for i, (n, k, t) in enumerate(res):
+        if re.match('Druckfehler|Berichtigung', t):
+            res = res[:i]
+            break
+    return [(n, k, x) for n, k, t in res if re.search(r'\w\w', x := mend(t.replace('¬ ', '').replace('¬', '-'), k == 'head', sect))], heads
+
+
+if __name__ == '__main__':
+    P, H = stream(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))
+    for x in P:
+        print(x[0], x[1].upper(), x[2][: int(sys.argv[4]) if len(sys.argv) > 4 else 160])

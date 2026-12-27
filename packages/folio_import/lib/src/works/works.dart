@@ -19,6 +19,7 @@ import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
 import 'german_fathers.g.dart' deferred as german_fathers;
+import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
@@ -285,6 +286,9 @@ Future<String> rowsOf(String collection) async {
     case 'german-fathers':
       await german_fathers.loadLibrary();
       return german_fathers.rows;
+    case 'german-fathers-scans':
+      await german_fathers_scans.loadLibrary();
+      return german_fathers_scans.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;

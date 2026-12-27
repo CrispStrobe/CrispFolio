@@ -1,0 +1,71 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fraktur_scans'))
+import chap  # noqa: E402
+import hocr  # noqa: E402
+import scan  # noqa: E402
+import tei  # noqa: E402
+
+SIZE = [2000, 3100]
+
+
+def line(top, text, w=28.0, left=100, right=1900):
+    return dict(top=top, bot=top + 50, left=left, right=right, w=w, conf=90, t=text)
+
+
+class FrakturScans(unittest.TestCase):
+    def test_the_notes_are_set_closer_and_smaller(self):
+        text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
+        notes = [line(1800 + 60 * i, t, 25.0) for i, t in enumerate(['1) So lieſt Oehler.', 'Andere leſen es nicht ſo.', '2) Der Menſch.'])]
+        head, body, below = scan.split([line(100, 'Vom Gebete. 17')] + text + notes, SIZE, (28.0, 70, 25.0, 60))
+        self.assertEqual((head['t'], len(body), len(below)), ('Vom Gebete. 17', 20, 3))
+
+    def test_a_section_with_the_mark_of_a_note_is_text(self):
+        text = [line(300 + 70 * i, '2) Und ſo weiter' if i == 12 else 'Und ſo weiter in dem Texte') for i in range(20)]
+        self.assertEqual(scan.split(text, SIZE, (28.0, 70, 25.0, 60), True)[2], [])
+
+    def test_long_s_and_umlauts(self):
+        self.assertEqual(scan.norm('ſo ſchoͤn  iſt es'), 'so schön ist es')
+        self.assertEqual(scan.norm('die Binde⸗ und Löſe⸗'), 'die Binde- und Löse¬')
+
+    def test_marks_of_notes_are_taken_out(self):
+        self.assertEqual(scan.mend('Der Herr war eingedenk,) und hat 2) uns gesegnet.'), 'Der Herr war eingedenk, und hat uns gesegnet.')
+
+    def test_numbers(self):
+        self.assertEqual(chap.roman('XLIV'), 44)
+        self.assertEqual(max(chap.readings('I2').items(), key=lambda r: r[1])[0], 12)
+
+    def test_a_misread_chapter_is_found_between_its_neighbours(self):
+        rows = [(1, 'head', '1. Vom Anfang.'), (1, 'p', 'Eins.'), (2, 'head', 'Z. Vom Fortgang.'), (2, 'p', 'Zwei.'), (3, 'head', '3. Vom Ende.'), (3, 'p', 'Drei.')]
+        self.assertEqual([(c[0], c[2]) for c in chap.chapters(rows, 3)], [(1, 'Vom Anfang.'), (2, 'Vom Fortgang.'), (3, 'Vom Ende.')])
+
+    def test_sections_also_within_a_paragraph(self):
+        S = tei.sections(['1. Eins ist der Anfang.', '2. Zwei folgt darauf. 3. Drei steht im Absatz.', 'Noch ein Absatz.', '4. Vier.'], '.')
+        self.assertEqual([(n, len(T)) for n, T in S], [(1, 1), (2, 1), (3, 2), (4, 1)])
+
+    def test_cut_paragraphs_are_joined(self):
+        self.assertEqual(tei.joined(['Er sah den Men-', 'schen und ging.', '421', 'Darauf kam er.']), ['Er sah den Menschen und ging.', 'Darauf kam er.'])
+
+    def test_what_is_left_of_marks(self):
+        self.assertEqual(tei.clean('· Einige) von ihnen (nicht alle) kamen. ö'), 'Einige von ihnen (nicht alle) kamen.')
+
+    def test_a_mark_without_its_bracket(self):
+        self.assertEqual(tei.clean('nämlich 3 auf keine Weise, wie 8 und 10, * sagt er'), 'nämlich auf keine Weise, wie 8 und 10, sagt er')
+
+    def test_a_book_in_two_volumes_is_one(self):
+        out = tei.tei({}, [(3, [(1, 5, 'Eins', [(1, ['Erster Text.'])])]), (3, [(2, 7, 'Zwei', [(1, ['Zweiter Text.'])])])])
+        self.assertEqual((out.count('subtype="book"'), out.count('subtype="chapter"')), (1, 2))
+
+    def test_the_works_name_their_volumes(self):
+        d = tei.listed()
+        for w in d['works']:
+            book, translator = tei.source(w, d['volumes'])
+            self.assertTrue(book and translator)
+            self.assertIn('Read by machine', tei.header(w, d['volumes']))
+        self.assertTrue(hocr.place('x', 7).endswith('ocr/x/0007.hocr.gz'))
+
+
+if __name__ == '__main__':
+    unittest.main()

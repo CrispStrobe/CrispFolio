@@ -612,6 +612,7 @@ const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
+const _germanScansCommit = 'f6e24aefbd8524bbfa6675b20b70f857468d48ed';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1531,6 +1532,31 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_germanFathersCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'german-fathers-scans',
+    title: 'Church Fathers in German, from Scans',
+    about:
+        'Translations of Tertullian, Irenaeus, Ambrose and Leo the Great from the first Bibliothek der Kirchenväter (1869–1888), read by machine',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',
+    source: 'https://archive.org',
+    notes: const [
+      'Read by machine from the page images and not proofread. About one word in a hundred is misread, and now and then a note has slipped into the text.',
+      'Introductions and notes are left out.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_germanScansCommit/${work.place}',
         ),
       ),
       info,
