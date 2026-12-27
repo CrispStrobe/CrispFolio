@@ -1,0 +1,1989 @@
+{
+ "index": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/b271cadec2cb978599a7742a7626eefc37a41cfa/books.json",
+ "files": "https://storage.googleapis.com/sefaria-export/json/",
+ "works": [
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.arakhin",
+   "author": "Rashi",
+   "title": "Rashi on Arakhin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Arakhin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 320343
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.avodah-zarah",
+   "author": "Rashi",
+   "title": "Rashi on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Avodah%20Zarah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 621290
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.bava-batra",
+   "author": "Rashi",
+   "title": "Rashi on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 249062
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.bava-kamma",
+   "author": "Rashi",
+   "title": "Rashi on Bava Kamma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Bava%20Kamma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 978504
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.bava-metzia",
+   "author": "Rashi",
+   "title": "Rashi on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Bava%20Metzia/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1123195
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.beitzah",
+   "author": "Rashi",
+   "title": "Rashi on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Beitzah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 441488
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.bekhorot",
+   "author": "Rashi",
+   "title": "Rashi on Bekhorot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Bekhorot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 590078
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.berakhot",
+   "author": "Rashi",
+   "title": "Rashi on Berakhot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Zeraim/Rashi%20on%20Berakhot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 532015
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.chagigah",
+   "author": "Rashi",
+   "title": "Rashi on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Chagigah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "Public Domain",
+     "bytes": 194255
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.chullin",
+   "author": "Rashi",
+   "title": "Rashi on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Chullin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1582018
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.eruvin",
+   "author": "Rashi",
+   "title": "Rashi on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Eruvin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1882288
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.gittin",
+   "author": "Rashi",
+   "title": "Rashi on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Gittin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 891953
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.horayot",
+   "author": "Rashi",
+   "title": "Rashi on Horayot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Horayot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 177785
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.keritot",
+   "author": "Rashi",
+   "title": "Rashi on Keritot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 307654
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.ketubot",
+   "author": "Rashi",
+   "title": "Rashi on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Ketubot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 927982
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.kiddushin",
+   "author": "Rashi",
+   "title": "Rashi on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Kiddushin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 787775
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.makkot",
+   "author": "Rashi",
+   "title": "Rashi on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 218915
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.megillah",
+   "author": "Rashi",
+   "title": "Rashi on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Megillah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 275843
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.meilah",
+   "author": "Rashi",
+   "title": "Rashi on Meilah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Meilah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 218278
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.menachot",
+   "author": "Rashi",
+   "title": "Rashi on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1276799
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.moed-katan",
+   "author": "Rashi",
+   "title": "Rashi on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Moed%20Katan/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 219913
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.nazir",
+   "author": "Rashi",
+   "title": "Rashi on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Nazir/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 565329
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.nedarim",
+   "author": "Rashi",
+   "title": "Rashi on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 565872
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.niddah",
+   "author": "Rashi",
+   "title": "Rashi on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Tahorot/Rashi%20on%20Niddah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 705883
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.pesachim",
+   "author": "Rashi",
+   "title": "Rashi on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1159889
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.rosh-hashanah",
+   "author": "Rashi",
+   "title": "Rashi on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Rosh%20Hashanah/Hebrew/WikiSource%20Rashi.json",
+     "version": "WikiSource Rashi",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 269932
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.sanhedrin",
+   "author": "Rashi",
+   "title": "Rashi on Sanhedrin",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Sanhedrin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 1289917
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.shabbat",
+   "author": "Rashi",
+   "title": "Rashi on Shabbat",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Shabbat/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1567141
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.shevuot",
+   "author": "Rashi",
+   "title": "Rashi on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nezikin/Rashi%20on%20Shevuot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 429697
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.sotah",
+   "author": "Rashi",
+   "title": "Rashi on Sotah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Sotah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 496754
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.sukkah",
+   "author": "Rashi",
+   "title": "Rashi on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Sukkah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 577528
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.taanit",
+   "author": "Rashi",
+   "title": "Rashi on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 311224
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.temurah",
+   "author": "Rashi",
+   "title": "Rashi on Temurah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Temurah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 369654
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.yevamot",
+   "author": "Rashi",
+   "title": "Rashi on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Nashim/Rashi%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1130439
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.yoma",
+   "author": "Rashi",
+   "title": "Rashi on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Moed/Rashi%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 693343
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashi.zevachim",
+   "author": "Rashi",
+   "title": "Rashi on Zevachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashi/Seder%20Kodashim/Rashi%20on%20Zevachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1377492
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashbam.bava-batra",
+   "author": "Samuel ben Meir (Rashbam)",
+   "title": "Rashbam on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashbam/Seder%20Nezikin/Rashbam%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 2463998
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashbam.menachot",
+   "author": "Samuel ben Meir (Rashbam)",
+   "title": "Rashbam on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashbam/Seder%20Kodashim/Rashbam%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 73585
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "rashbam.pesachim",
+   "author": "Samuel ben Meir (Rashbam)",
+   "title": "Rashbam on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Rashbam/Seder%20Moed/Rashbam%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "Public Domain",
+     "bytes": 204826
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.arakhin",
+   "author": "Tosafists",
+   "title": "Tosafot on Arakhin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Arakhin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 289221
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.avodah-zarah",
+   "author": "Tosafists",
+   "title": "Tosafot on Avodah Zarah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Avodah%20Zarah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 842219
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.bava-batra",
+   "author": "Tosafists",
+   "title": "Tosafot on Bava Batra",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1546594
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.bava-kamma",
+   "author": "Tosafists",
+   "title": "Tosafot on Bava Kamma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Bava%20Kamma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1170758
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.bava-metzia",
+   "author": "Tosafists",
+   "title": "Tosafot on Bava Metzia",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Bava%20Metzia/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1036537
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.beitzah",
+   "author": "Tosafists",
+   "title": "Tosafot on Beitzah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Beitzah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 267051
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.bekhorot",
+   "author": "Tosafists",
+   "title": "Tosafot on Bekhorot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Bekhorot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 605164
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.berakhot",
+   "author": "Tosafists",
+   "title": "Tosafot on Berakhot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Zeraim/Tosafot%20on%20Berakhot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 362728
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.chagigah",
+   "author": "Tosafists",
+   "title": "Tosafot on Chagigah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Chagigah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "Public Domain",
+     "bytes": 249903
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.chullin",
+   "author": "Tosafists",
+   "title": "Tosafot on Chullin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Chullin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1297456
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.eruvin",
+   "author": "Tosafists",
+   "title": "Tosafot on Eruvin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Eruvin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1096136
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.gittin",
+   "author": "Tosafists",
+   "title": "Tosafot on Gittin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Gittin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 869183
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.horayot",
+   "author": "Tosafists",
+   "title": "Tosafot on Horayot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Horayot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 32057
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.keritot",
+   "author": "Tosafists",
+   "title": "Tosafot on Keritot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 144641
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.ketubot",
+   "author": "Tosafists",
+   "title": "Tosafot on Ketubot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Ketubot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1248390
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.kiddushin",
+   "author": "Tosafists",
+   "title": "Tosafot on Kiddushin",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Kiddushin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 698733
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.makkot",
+   "author": "Tosafists",
+   "title": "Tosafot on Makkot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Makkot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 157797
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.megillah",
+   "author": "Tosafists",
+   "title": "Tosafot on Megillah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Megillah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 166434
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.meilah",
+   "author": "Tosafists",
+   "title": "Tosafot on Meilah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Meilah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 241519
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.menachot",
+   "author": "Tosafists",
+   "title": "Tosafot on Menachot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Menachot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1073348
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.moed-katan",
+   "author": "Tosafists",
+   "title": "Tosafot on Moed Katan",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Moed%20Katan/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 210156
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.nazir",
+   "author": "Tosafists",
+   "title": "Tosafot on Nazir",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Nazir/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 846931
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.nedarim",
+   "author": "Tosafists",
+   "title": "Tosafot on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 516590
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.niddah",
+   "author": "Tosafists",
+   "title": "Tosafot on Niddah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Tahorot/Tosafot%20on%20Niddah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 664124
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.pesachim",
+   "author": "Tosafists",
+   "title": "Tosafot on Pesachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Pesachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 906799
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.rosh-hashanah",
+   "author": "Tosafists",
+   "title": "Tosafot on Rosh Hashanah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Rosh%20Hashanah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH002182132",
+     "licence": "Public Domain",
+     "bytes": 300245
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.sanhedrin",
+   "author": "Tosafists",
+   "title": "Tosafot on Sanhedrin",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Sanhedrin/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99",
+     "licence": "CC-BY-SA",
+     "bytes": 571238
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.shabbat",
+   "author": "Tosafists",
+   "title": "Tosafot on Shabbat",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Shabbat/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1374010
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.shevuot",
+   "author": "Tosafists",
+   "title": "Tosafot on Shevuot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nezikin/Tosafot%20on%20Shevuot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 452236
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.sotah",
+   "author": "Tosafists",
+   "title": "Tosafot on Sotah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Sotah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 339548
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.sukkah",
+   "author": "Tosafists",
+   "title": "Tosafot on Sukkah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Sukkah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 709913
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.taanit",
+   "author": "Tosafists",
+   "title": "Tosafot on Taanit",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Taanit/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 123111
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.temurah",
+   "author": "Tosafists",
+   "title": "Tosafot on Temurah",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Temurah/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://he.wikisource.org/wiki/תלמוד_בבלי",
+     "licence": "Public Domain",
+     "bytes": 254897
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.yevamot",
+   "author": "Tosafists",
+   "title": "Tosafot on Yevamot",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Nashim/Tosafot%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1145543
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.yoma",
+   "author": "Tosafists",
+   "title": "Tosafot on Yoma",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Moed/Tosafot%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 840963
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "tosafot.zevachim",
+   "author": "Tosafists",
+   "title": "Tosafot on Zevachim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot/Seder%20Kodashim/Tosafot%20on%20Zevachim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1160365
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "ran.nedarim",
+   "author": "Nissim of Gerona (Ran)",
+   "title": "Ran on Nedarim",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Ran/Seder%20Nashim/Ran%20on%20Nedarim/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 1087672
+    }
+   }
+  },
+  {
+   "collection": "talmud-commentaries",
+   "id": "mefaresh.tamid",
+   "author": "Anonymous (Mefaresh)",
+   "title": "Mefaresh on Tamid",
+   "licence": "LicenseRef-Public-Domain",
+   "files": {
+    "": {
+     "path": "Talmud/Bavli/Rishonim%20on%20Talmud/Mefaresh%20on%20Tamid/Hebrew/Vilna%20Edition.json",
+     "version": "Vilna Edition",
+     "source": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+     "licence": "Public Domain",
+     "bytes": 185813
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "introduction",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Introduction and list of the commandments",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Transmission of the Oral Law": {
+     "path": "Halakhah/Mishneh%20Torah/Introduction/Mishneh%20Torah%2C%20Transmission%20of%20the%20Oral%20Law/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%A7%D7%93%D7%9E%D7%94_%D7%9C%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_(%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%AA%D7%95%D7%A8%D7%94_%D7%A9%D7%91%D7%A2%D7%9C_%D7%A4%D7%94)",
+     "licence": "CC-BY-SA",
+     "bytes": 36336
+    },
+    "Positive Mitzvot": {
+     "path": "Halakhah/Mishneh%20Torah/Introduction/Mishneh%20Torah%2C%20Positive%20Mitzvot/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%A7%D7%93%D7%9E%D7%94_%D7%9C%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_(%D7%9E%D7%A6%D7%95%D7%95%D7%AA_%D7%A2%D7%A9%D7%94)",
+     "licence": "CC-BY-SA",
+     "bytes": 38834
+    },
+    "Negative Mitzvot": {
+     "path": "Halakhah/Mishneh%20Torah/Introduction/Mishneh%20Torah%2C%20Negative%20Mitzvot/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%A7%D7%93%D7%9E%D7%94_%D7%9C%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_(%D7%AA%D7%95%D7%9B%D7%9F_%D7%94%D7%97%D7%99%D7%91%D7%95%D7%A8)",
+     "licence": "CC-BY-SA",
+     "bytes": 61544
+    },
+    "Overview of Mishneh Torah Contents": {
+     "path": "Halakhah/Mishneh%20Torah/Introduction/Mishneh%20Torah%2C%20Overview%20of%20Mishneh%20Torah%20Contents/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%A7%D7%93%D7%9E%D7%94_%D7%9C%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_(%D7%AA%D7%95%D7%9B%D7%9F_%D7%94%D7%97%D7%99%D7%91%D7%95%D7%A8)",
+     "licence": "CC-BY-SA",
+     "bytes": 55751
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "madda",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Knowledge",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Foundations of the Torah": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 69198
+    },
+    "Human Dispositions": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Human%20Dispositions/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 57092
+    },
+    "Torah Study": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Torah%20Study/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 46454
+    },
+    "Foreign Worship and Customs of the Nations": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Foreign%20Worship%20and%20Customs%20of%20the%20Nations/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 94204
+    },
+    "Repentance": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Repentance/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 66932
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "ahavah",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Love",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Reading the Shema": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Reading%20the%20Shema/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 26780
+    },
+    "Prayer and the Priestly Blessing": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Prayer%20and%20the%20Priestly%20Blessing/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 121331
+    },
+    "Tefillin Mezuzah and the Torah Scroll": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Tefillin%2C%20Mezuzah%20and%20the%20Torah%20Scroll/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 97724
+    },
+    "Fringes": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Fringes/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 19095
+    },
+    "Blessings": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Blessings/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 86227
+    },
+    "Circumcision": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Circumcision/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 18545
+    },
+    "The Order of Prayer": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20The%20Order%20of%20Prayer/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%A1%D7%93%D7%A8_%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%94_(%D7%91)",
+     "licence": "CC-BY-SA",
+     "bytes": 62628
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "zemanim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Seasons",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Sabbath": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sabbath/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%91%D7%AA_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 327561
+    },
+    "Eruvin": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Eruvin/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%91%D7%AA_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 88340
+    },
+    "Rest on the Tenth of Tishrei": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Rest%20on%20the%20Tenth%20of%20Tishrei/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%91%D7%AA_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 14499
+    },
+    "Rest on a Holiday": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Rest%20on%20a%20Holiday/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%91%D7%99%D7%AA%D7%AA_%D7%99%D7%95%D7%9D_%D7%98%D7%95%D7%91_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 86788
+    },
+    "Leavened and Unleavened Bread": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Leavened%20and%20Unleavened%20Bread/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%97%D7%9E%D7%A5_%D7%95%D7%9E%D7%A6%D7%94_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 71033
+    },
+    "Shofar Sukkah and Lulav": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Shofar%2C%20Sukkah%20and%20Lulav/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%95%D7%A4%D7%A8_%D7%95%D7%A1%D7%95%D7%9B%D7%94_%D7%95%D7%9C%D7%95%D7%9C%D7%91_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 64308
+    },
+    "Sheqel Dues": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sheqel%20Dues/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A9%D7%A7%D7%9C%D7%99%D7%9D_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 25250
+    },
+    "Sanctification of the New Month": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sanctification%20of%20the%20New%20Month/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%A7%D7%99%D7%93%D7%95%D7%A9_%D7%94%D7%97%D7%95%D7%93%D7%A9_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 146818
+    },
+    "Fasts": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Fasts/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%AA%D7%A2%D7%A0%D7%99%D7%95%D7%AA_%D7%90",
+     "licence": "CC-BY-SA",
+     "bytes": 39256
+    },
+    "Scroll of Esther and Hanukkah": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Scroll%20of%20Esther%20and%20Hanukkah/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%9E%D7%92%D7%99%D7%9C%D7%94_%D7%95%D7%97%D7%A0%D7%95%D7%9B%D7%94_%D7%93",
+     "licence": "CC-BY-SA",
+     "bytes": 29763
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "nashim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Women",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Marriage": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Marriage/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%90%D7%99%D7%A9%D7%95%D7%AA",
+     "licence": "CC-BY-SA",
+     "bytes": 259734
+    },
+    "Divorce": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Divorce/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 152247
+    },
+    "Levirate Marriage and Release": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Levirate%20Marriage%20and%20Release/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 84088
+    },
+    "Virgin Maiden": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Virgin%20Maiden/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 13631
+    },
+    "Woman Suspected of Infidelity": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Woman%20Suspected%20of%20Infidelity/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 33197
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "kedushah",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Holiness",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Forbidden Intercourse": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Forbidden%20Intercourse/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 218424
+    },
+    "Forbidden Foods": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Forbidden%20Foods/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 174756
+    },
+    "Ritual Slaughter": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Ritual%20Slaughter/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 103498
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "haflaah",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Asseverations",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Oaths": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Oaths/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 86185
+    },
+    "Vows": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Vows/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 90024
+    },
+    "Nazariteship": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Nazariteship/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 79625
+    },
+    "Appraisals and Devoted Property": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Appraisals%20and%20Devoted%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 68663
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "zeraim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Seeds",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Diverse Species": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Diverse%20Species/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 72734
+    },
+    "Gifts to the Poor": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Gifts%20to%20the%20Poor/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 77956
+    },
+    "Heave Offerings": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Heave%20Offerings/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 132242
+    },
+    "Tithes": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Tithes/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 88603
+    },
+    "Second Tithes and Fourth Years Fruit": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Second%20Tithes%20and%20Fourth%20Year%27s%20Fruit/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 69952
+    },
+    "First Fruits and other Gifts to Priests Outside the Sanctuary": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20First%20Fruits%20and%20other%20Gifts%20to%20Priests%20Outside%20the%20Sanctuary/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 82653
+    },
+    "Sabbatical Year and the Jubilee": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Sabbatical%20Year%20and%20the%20Jubilee/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 91001
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "avodah",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Temple Service",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "The Chosen Temple": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20The%20Chosen%20Temple/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 57335
+    },
+    "Vessels of the Sanctuary and Those Who Serve Therein": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Vessels%20of%20the%20Sanctuary%20and%20Those%20Who%20Serve%20Therein/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 64894
+    },
+    "Admission into the Sanctuary": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Admission%20into%20the%20Sanctuary/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 60196
+    },
+    "Things Forbidden on the Altar": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Things%20Forbidden%20on%20the%20Altar/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 43806
+    },
+    "Sacrificial Procedure": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Sacrificial%20Procedure/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 128665
+    },
+    "Daily Offerings and Additional Offerings": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Daily%20Offerings%20and%20Additional%20Offerings/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 70653
+    },
+    "Sacrifices Rendered Unfit": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Sacrifices%20Rendered%20Unfit/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 126452
+    },
+    "Service on the Day of Atonement": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Service%20on%20the%20Day%20of%20Atonement/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 37864
+    },
+    "Trespass": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Trespass/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 48676
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "korbanot",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Offerings",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Paschal Offering": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Paschal%20Offering/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 61790
+    },
+    "Festival Offering": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Festival%20Offering/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 17821
+    },
+    "Firstlings": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Firstlings/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 51593
+    },
+    "Offerings for Unintentional Transgressions": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Offerings%20for%20Unintentional%20Transgressions/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 91439
+    },
+    "Offerings for Those with Incomplete Atonement": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Offerings%20for%20Those%20with%20Incomplete%20Atonement/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 27792
+    },
+    "Substitution": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Substitution/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 21513
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "taharah",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Purity",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Defilement by a Corpse": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20by%20a%20Corpse/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 151812
+    },
+    "Red Heifer": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Red%20Heifer/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 86590
+    },
+    "Defilement by Leprosy": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20by%20Leprosy/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 95504
+    },
+    "Those Who Defile Bed or Seat": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Those%20Who%20Defile%20Bed%20or%20Seat/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 75919
+    },
+    "Other Sources of Defilement": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Other%20Sources%20of%20Defilement/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 120918
+    },
+    "Defilement of Foods": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20of%20Foods/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 103915
+    },
+    "Vessels": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Vessels/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 165022
+    },
+    "Immersion Pools": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Immersion%20Pools/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 69283
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "nezikim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Torts",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Damages to Property": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Damages%20to%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 86037
+    },
+    "Theft": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Theft/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 51781
+    },
+    "Robbery and Lost Property": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Robbery%20and%20Lost%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 117949
+    },
+    "One Who Injures a Person or Property": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20One%20Who%20Injures%20a%20Person%20or%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 55738
+    },
+    "Murderer and the Preservation of Life": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Murderer%20and%20the%20Preservation%20of%20Life/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 73158
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "kinyan",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Acquisition",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Sales": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Sales/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 170256
+    },
+    "Ownerless Property and Gifts": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Ownerless%20Property%20and%20Gifts/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 79283
+    },
+    "Neighbors": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Neighbors/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 82092
+    },
+    "Agents and Partners": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Agents%20and%20Partners/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 62059
+    },
+    "Slaves": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Slaves/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 57571
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "mishpatim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Civil Laws",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "Hiring": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Hiring/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 79644
+    },
+    "Borrowing and Deposit": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Borrowing%20and%20Deposit/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 44188
+    },
+    "Creditor and Debtor": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Creditor%20and%20Debtor/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 166117
+    },
+    "Plaintiff and Defendant": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Plaintiff%20and%20Defendant/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 111662
+    },
+    "Inheritances": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Inheritances/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 58571
+    }
+   }
+  },
+  {
+   "collection": "mishneh-torah",
+   "id": "shoftim",
+   "author": "Moses Maimonides",
+   "title": "Mishneh Torah: Book of Judges",
+   "licence": "CC-BY-SA-4.0",
+   "files": {
+    "The Sanhedrin and the Penalties within Their Jurisdiction": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20The%20Sanhedrin%20and%20the%20Penalties%20within%20Their%20Jurisdiction/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 136368
+    },
+    "Testimony": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Testimony/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 96265
+    },
+    "Rebels": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Rebels/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 40918
+    },
+    "Mourning": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Mourning/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 72086
+    },
+    "Kings and Wars": {
+     "path": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Kings%20and%20Wars/Hebrew/Wikisource%20Mishneh%20Torah.json",
+     "version": "Wikisource Mishneh Torah",
+     "source": "http://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+     "licence": "CC-BY-SA",
+     "bytes": 67558
+    }
+   }
+  }
+ ]
+}
