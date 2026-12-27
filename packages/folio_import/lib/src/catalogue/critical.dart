@@ -418,6 +418,7 @@ final _critical = <CatalogueEntry>[
   ),
   _tagnt(false),
   _tagnt(true),
+  ..._ocpEntries,
 ];
 
 // Hash each uncompressed USFM file in filename order. Daily ZIP timestamps,
