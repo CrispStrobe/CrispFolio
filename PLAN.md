@@ -120,12 +120,82 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
 - [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Trent, Vatican I and Leo XIII in English, German–English confessional texts and work-level links to the Fathers. Remaining work includes French transcriptions, independent checks of the corrected OCR and Latin counterparts.
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
-- ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
-- ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
+- [ECC-03 — Canon law](docs/CHURCH_SOURCES.md#canon-law-witnesses) · All 2,414 Latin canons of 1917 and 1,971 Liber extra chapter links. Remaining work includes translation rights and print collation.
+- ECC-03 follow-up — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
+- **ECC-04 verified** · Offline replay checked citations and concordance hits in 29 packs. The store build includes 24 and excludes the three LiLa texts and two Wikisource transcriptions. Both web builds passed in [CI](https://github.com/CrispStrobe/CrispFolio/actions/runs/52127532492).
 
 #### Church sources and next checks
 
 - **ECC-05 delivered** in [#111](https://github.com/CrispStrobe/CrispFolio/pull/111). Ten new Tier A packs include Trent, Vatican I, Leo XIII and confessional texts. The Augsburg Confession and Heidelberg Catechism have 157 German–English pairs. Keep independent references where editions divide the text differently.
-- **ECC-03 publication verified.** [The Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917) has 2,414 canons in five books. Its 2007 transcription has no apparatus. [#118](https://github.com/CrispStrobe/CrispFolio/pull/118) adds the reader and 1,971 chapter links to Robinson’s *Liber extra*. Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-03 publication verified.** [The Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917) has 2,414 canons in five books. Its 2007 transcription has no apparatus. [#118](https://github.com/CrispStrobe/CrispFolio/pull/118) merged the reader and 1,971 chapter links to Robinson’s *Liber extra*.
 - **ECC-06 delivered** · [The canon-by-canon index](docs/cic1917/README.md) links 1,839 Latin quotations in Bachofen and 1,188 English summary sections in Woywod. Keep uncertain OCR outside both tiers. Review the unlinked headings and multi-canon sections against print.
-- **ECC-07 in progress** · The same index maps all 2,414 Latin–French headings, including the displaced 867–869. The French edition remains external. Next check French Trent against the Latin sessions and decrees, then review German and English translation rights by edition.
+- **ECC-07 in progress** · The same index maps all 2,414 Latin–French headings, including the displaced 867–869. The French edition remains external. The [Trent catalogue](docs/CHURCH_SOURCES.md#trent-in-latin-english-and-french) links the decree on saints, relics and images across the Latin sessions, Waterworth’s English and Chanut’s French excerpt. The two Tier B additions cover 496 Latin passages and nine French paragraphs. Next check Chanut’s untranscribed pages and the omitted Latin closing documents against print. Review German and English translations by edition.
+
+## Translation evidence, reusable alignments and Arabic editions
+
+This work extends [the coverage and score reader](docs/ARABIC-COVERAGE.md)
+from #112. Coordinate with SCH-03/04, ALC-03 and DIA-01, the existing
+passage comparison tools and the parallel editions reader. Share their
+edition identities and review records. Keep OCR acquisition separate.
+
+### Implementation order and acceptance checks
+
+1. **EVD-01 · Word evidence.** Keep MT decoder evidence separate from AL
+   link strength. Add continuous colour scales, adjustable thresholds,
+   accessible text labels and navigation to uncertain passages. Highlight
+   corresponding words on both sides, including multiword links. Preserve
+   hover, long press, compact uppercase labels and independent switches.
+   Distinguish missing scores, doubtful links and reviewed corrections.
+   Provide alternative translations with their own model scores where
+   decoding permits. Identify candidate omissions, additions and untranslated
+   spans for review. Never infer an omission from a missing link alone.
+2. **EVD-02 · Reuse.** Persist paragraph, sentence and word alignments,
+   including many-to-many spans, unaligned spans and direction. Key them by
+   both content hashes, segmentation, engine, model revision and settings.
+   Reopen offline without inference. Keep human link and translation edits
+   in a separate layer across rebuilds. Flag stale anchors after source
+   changes. Test restart, invalidation, deterministic export/import, conflicts,
+   malformed input and preservation of corrections. Publish reviewed pairs
+   on HF only with redistributable rights on both sides and the annotations.
+3. **EVD-03 · Edition metadata.** Keep measured zero separate from unknown.
+   Extend the marked-word filter with letter coverage, complete pointing
+   under an explicit orthographic rule, and case-ending coverage on eligible
+   tokens. Report denominators and exclusions. Do not equate any final mark
+   with a grammatical case ending. Distinguish original, supplied editorial,
+   automatic and reviewed marks. Record transcription method, OCR status,
+   editorial evidence, century, genre, author and licence tier. Combine
+   filters. Rebuild the index from hash-verified reading text.
+4. **EVD-04 · Acquisition.** Prioritize edited 10th–19th-century prose with
+   independent Latin, English, German or French parallels. Include unpointed
+   editions. Check for duplicate editions and record gaps and source quality.
+   - Begin with Ibn Sīnā, al-Fārābī, al-Ġazālī, Ibn Rušd and their commentators.
+     Pilot logic and metaphysics beside the existing Arabic–Latin pairs.
+   - Follow with the Brethren of Purity and scientific encyclopaedias,
+     Muʿtazilite, Ašʿarite and Māturīdite kalām, Ibn ʿArabī, al-Qūnawī,
+     al-Nābulusī and their commentators.
+   - Add uṣūl al-fiqh and comparative law, postclassical logic and philosophical
+     theology, Arabic Christian theology and Muslim–Christian polemics,
+     dictionaries, bibliographies and biographical literature.
+   - Tier A excludes NC, SA, GPL and ND. Tier B admits open NC, SA and GPL
+     editions. Exclude ND, research-only and unclear grants from both.
+     Preserve sources, attribution and notices. Verify immutable HF readback
+     by SHA-256, audit, tier snapshot and real reader import before pinning.
+5. **EVD-05 · Vocalization review.** Reuse the Arabic review tools. Keep
+   original code points immutable. Add optional generated readings, per-mark
+   uncertainty, scored alternatives and corrections. Export reviewed layers
+   for training only where rights and contributor consent allow it.
+6. **EVD-06 · Comparison.** Synchronize independently switchable, searchable
+   original, vocalized, DIN 31635, historical Latin, published modern and
+   machine translations with morphology, dictionary, commentary and textual
+   variants. Preserve citation anchors across toggles and RTL/LTR selection.
+   Test unequal divisions, missing witnesses and narrow screens.
+
+### Evaluation and delivery
+
+Use blind, independently reviewed Arabic–English, Arabic–Latin, Greek–English
+and Latin–English samples. Hold out editions and authors. Report link precision,
+recall and coverage, calibration by engine and language pair, and false alarms
+for suspected omissions. Compare review time and errors with colouring off.
+Keep raw model scores labelled as evidence until calibrated. Preserve existing
+packs and private corrections. Run targeted local tests, consolidate code CI
+on free runners and avoid duplicate jobs for data-only changes.

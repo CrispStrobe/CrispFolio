@@ -228,7 +228,13 @@ void main() {
       );
       expect(
         ids("Qur'an", "Qur'an"),
-        unorderedEquals(['bubenheim', 'pickthall', 'quran', 'rodwell']),
+        unorderedEquals([
+          'bubenheim',
+          'pickthall',
+          'quran',
+          'rodwell',
+          'wikisource-fr.quran-savary',
+        ]),
       );
       expect(
         ids('Testamentum Abrahae', 'Testamentum Abrahae (recensio B)'),

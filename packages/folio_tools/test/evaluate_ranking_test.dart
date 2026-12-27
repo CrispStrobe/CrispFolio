@@ -5,6 +5,18 @@ import '../tool/benchmark_metre.dart' show scheme;
 import '../tool/evaluate_ranking.dart';
 
 void main() {
+  test('a learned vote cannot bypass the mixed screen', () {
+    // Hypotactic, Sermones 1, source row 898.
+    const line = 'si me amas inquit paulum hic ades inteream si';
+    const hints = {'me': 'mē', 'ades': 'ădes'};
+    final before = scanLatinHexameter(line, mixedText: true);
+    expect(before.resolved, isFalse);
+    final after = scanLatinHexameter(line, mixedText: true, quantityHints: hints, ref: 'Hor');
+    expect(after.ref, 'Hor');
+    expect(after.resolved, isFalse);
+    expect(after.unresolvedReason, before.unresolvedReason);
+  });
+
   test('learned quantities rank unmarked words without overriding written lengths', () {
     // Hypotactic, Thebaid 1.12. See docs/HEXAMETER.md.
     const line = 'quod saevae Iunonis opus cui sumpserit arcus';

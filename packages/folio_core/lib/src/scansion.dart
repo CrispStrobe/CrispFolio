@@ -661,7 +661,8 @@ class _RawSyllable {
 /// This excludes uncommon cadences, including some genuine epic lines.
 /// [quantityHints] supplies experimental soft votes keyed by lowercase plain
 /// spelling. Values use the same letters with macrons or breves. Explicit
-/// quantities and the built-in dictionary take precedence.
+/// quantities and the built-in dictionary take precedence. In mixed text,
+/// hints may only rerank lines already accepted without them.
 /// [schemePrior] optionally breaks exact score ties using five-foot D/S counts.
 HexameterLineScan scanLatinHexameter(
   String line, {
@@ -671,6 +672,18 @@ HexameterLineScan scanLatinHexameter(
   Map<String, int>? schemePrior,
   Map<String, String>? quantityHints,
 }) {
+  // Keep the unassisted screen as a necessary condition. A learned vote
+  // can change the selected feet and indirectly relax a cadence check.
+  if (mixedText && quantityHints != null && quantityHints.isNotEmpty) {
+    final baseline = scanLatinHexameter(
+      line,
+      ref: ref,
+      language: language,
+      mixedText: true,
+      schemePrior: schemePrior,
+    );
+    if (!baseline.resolved) return baseline;
+  }
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
     throw const FormatException('scanLatinHexameter expects Latin input');
