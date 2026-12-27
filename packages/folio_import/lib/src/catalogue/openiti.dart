@@ -11,7 +11,7 @@ CatalogueEntry _openItiReading({
   required String digest,
   required int size,
 }) {
-  final [writer, work, _] = file.split('.');
+  final [writer, work, _, ...] = file.split('.');
   final path = 'OpenITI/$repo/$revision/data/$writer/$writer.$work/$file';
   return CatalogueEntry(
     size / 1000000,
@@ -236,5 +236,55 @@ final _openItiReadings = [
     file: '0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1',
     digest: '58b34467a95d9eb52b810881615b8b043f402c0cf409b33429e9ac99172e5837',
     size: 1840956,
+  ),
+  _openItiReading(
+    id: 'siyasa',
+    author: 'Ibn Sīnā',
+    title: 'السياسة · al-Siyāsa',
+    repo: '0450AH',
+    revision: '00b7d8db5f29520b8041900c25daa218cd48b8bd',
+    file: '0428IbnSina.Siyasa.JK001313-ara1',
+    digest: '4efbb6cc51aca21735b92f7cfc9b2b72cbecbdf6cc5c865b89dae64a5d009c19',
+    size: 48530,
+  ),
+  _openItiReading(
+    id: 'taliqat',
+    author: 'Ibn Sīnā',
+    title: 'التعليقات · al-Taʿlīqāt',
+    repo: '0450AH',
+    revision: '00b7d8db5f29520b8041900c25daa218cd48b8bd',
+    file: '0428IbnSina.Tacliqat.Rafed0001723-ara1',
+    digest: 'c54a1da78d93c76aa3b07037b053a6ad9d353ed7878920d8d4a6a7fac76751bc',
+    size: 630036,
+  ),
+  _openItiReading(
+    id: 'shifa-ilahiyyat',
+    author: 'Ibn Sīnā',
+    title: 'الشفاء، الإلهيات · al-Šifāʾ, al-Ilāhiyyāt',
+    repo: '0450AH',
+    revision: '00b7d8db5f29520b8041900c25daa218cd48b8bd',
+    file: '0428IbnSina.ShifaIlahiyyat.MP001-ara1',
+    digest: '77d1ef37d3e13eaa3ae70e7ee0f483265e63a4085f51817c267156007ff9738d',
+    size: 875906,
+  ),
+  _openItiReading(
+    id: 'shifa-mantiq',
+    author: 'Ibn Sīnā',
+    title: 'الشفاء، المنطق · al-Šifāʾ, al-Manṭiq (نقص وتكرار)',
+    repo: '0450AH',
+    revision: '00b7d8db5f29520b8041900c25daa218cd48b8bd',
+    file: '0428IbnSina.ShifaMantiq.JK010704-ara1.completed',
+    digest: '79adac884e299bca51ed1568f793d78f29e7ce094bbc01145f7a35a7180bd900',
+    size: 4265395,
+  ),
+  _openItiReading(
+    id: 'miyar-ilm',
+    author: 'Abū Ḥāmid al-Ġazālī',
+    title: 'معيار العلم · Miʿyār al-ʿilm',
+    repo: '0525AH',
+    revision: '54df944932a726b19c9fc93da4d68ce044a70bb6',
+    file: '0505Ghazali.MicyarCilm.JK010716-ara1',
+    digest: 'b8b0f6a177b89fdc88b873e958fbae88837a352d5fbc73ee29a61435dac4e28e',
+    size: 492146,
   ),
 ];

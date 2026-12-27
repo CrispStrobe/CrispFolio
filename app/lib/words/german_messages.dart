@@ -2,11 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "GGUF SHA-256": "Falsche GGUF-Prüfsumme (SHA-256)",
-  "GGUF length": "Falsche GGUF-Dateigröße",
-  "Missing page dimensions. Export TEI or JSON instead.":
-      "Seitenmaße fehlen. Als TEI oder JSON exportieren.",
-  "No OCR pages to export.": "Keine OCR-Seiten zum Exportieren.",
+  'Invalid or stale passage links': 'Ungültige oder veraltete Stellenverknüpfungen',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, Geschichte, Theologie, Lyrik und Prosa von Hindawi, Thaqalayn und Graeco-Arabic Studies',
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
@@ -72,6 +68,11 @@ const germanMessages = {
   'No Arabic verb patterns': 'Keine arabischen Verbstämme gefunden',
   'The Arabic readings could not be downloaded':
       'Die arabischen Lesarten konnten nicht heruntergeladen werden',
+  "GGUF SHA-256": "Falsche GGUF-Prüfsumme (SHA-256)",
+  "GGUF length": "Falsche GGUF-Dateigröße",
+  "Missing page dimensions. Export TEI or JSON instead.":
+      "Seitenmaße fehlen. Als TEI oder JSON exportieren.",
+  "No OCR pages to export.": "Keine OCR-Seiten zum Exportieren.",
   'The readings belong to a different edition': 'Die Lesarten gehören zu einer anderen Ausgabe',
   'Unexpected OCR layout for Albert (1651)': 'Unerwartete OCR-Struktur bei Albert (1651)',
   'Medieval historical prints': 'Historische Drucke mittelalterlicher Werke',

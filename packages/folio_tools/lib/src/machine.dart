@@ -113,7 +113,11 @@ Stream<MachinePassage> translatePassages(
   );
   try {
     for (final (p, sentences) in jobs) {
-      final text = StringBuffer(), links = <String>[], scores = <double?>[], weights = <double?>[];
+      final text = StringBuffer(),
+          links = <String>[],
+          scores = <double?>[],
+          weights = <double?>[],
+          alternatives = <String>[];
       for (final sentence in sentences) {
         if (!await answers.moveNext()) return;
         final answer = answers.current;
@@ -124,7 +128,7 @@ Stream<MachinePassage> translatePassages(
         }
         if (text.isNotEmpty) text.write(' ');
         text.write(answer.text);
-        links.addAll(_links(answer, sentence.words, scores, weights));
+        links.addAll(_links(answer, sentence.words, scores, weights, alternatives));
       }
       yield (
         passage: p,
@@ -132,7 +136,7 @@ Stream<MachinePassage> translatePassages(
         links:
             scores.length == links.length &&
                 (scores.any((v) => v != null) || weights.any((v) => v != null))
-            ? ScoredLinks(links, scores, alignment: weights)
+            ? ScoredLinks(links, scores, alignment: weights, alternatives: alternatives)
             : links,
       );
     }
@@ -200,6 +204,7 @@ List<String> _links(
   List<List<int>> source,
   List<double?> scores,
   List<double?> weights,
+  List<String> alternatives,
 ) {
   final probabilities = answer.links is ScoredLinks<Object?>
       ? (answer.links as ScoredLinks<Object?>).scores
@@ -209,6 +214,22 @@ List<String> _links(
   for (final m in wordPattern.allMatches(answer.text)) {
     word += ' '.allMatches(answer.text.substring(at, m.start)).length;
     at = m.start;
+    final candidate = answer.links is ScoredLinks<Object?>
+        ? (answer.links as ScoredLinks<Object?>).alternatives?.elementAtOrNull(word)
+        : null;
+    // A decoder word may cover several reader tokens. Avoid attaching a
+    // phrase-level alternative to an arbitrary subtoken.
+    final whole =
+        (m.start == 0 || answer.text[m.start - 1] == ' ') &&
+        (m.end == answer.text.length || answer.text[m.end] == ' ');
+    alternatives.add(
+      whole &&
+              candidate != null &&
+              wordPattern.matchAsPrefix(candidate.split(' · MT ').first)?.end ==
+                  candidate.split(' · MT ').first.length
+          ? candidate
+          : '',
+    );
     scores.add(probabilities?.elementAtOrNull(word));
     final link = answer.links.elementAtOrNull(word);
     weights.add(link?.weight);
@@ -257,7 +278,10 @@ Uint8List machinePack(
       notes: const ['Machine translation. It can be wrong anywhere, and sound right.'],
     ),
   );
-  final links = <String>[], probabilities = <String>[], alignment = <String>[];
+  final links = <String>[],
+      probabilities = <String>[],
+      alignment = <String>[],
+      alternatives = <String>[];
   for (final p in passages) {
     final start = pack.tokenCount;
     addPassage(pack, source.refs[p.passage], p.text);
@@ -279,6 +303,7 @@ Uint8List machinePack(
     }
     // Services do not say which words belong together.
     if (p.links case ScoredLinks<String> values when values.length == pack.tokenCount - start) {
+      alternatives.addAll(values.alternatives ?? const []);
       alignment.addAll([
         for (final v in values.alignment ?? const <double?>[])
           v == null ? '' : v.toStringAsFixed(6),
@@ -286,11 +311,13 @@ Uint8List machinePack(
       probabilities.addAll([for (final v in values.scores) v == null ? '' : v.toStringAsFixed(6)]);
     }
     alignment.addAll(List.filled(pack.tokenCount - alignment.length, ''));
+    alternatives.addAll(List.filled(pack.tokenCount - alternatives.length, ''));
     probabilities.addAll(List.filled(pack.tokenCount - probabilities.length, ''));
     links.addAll(p.links);
     links.addAll(List.filled(pack.tokenCount - links.length, ''));
   }
   if (alignment.any((v) => v.isNotEmpty)) pack.layer('alignment-score:${info.id}', alignment);
+  if (alternatives.any((v) => v.isNotEmpty)) pack.layer('mt-alternative', alternatives);
   if (probabilities.any((v) => v.isNotEmpty)) pack.layer('mt-score', probabilities);
   if (links.any((l) => l.isNotEmpty)) pack.layer(linkLayer(info.id), links);
   return pack.build();
@@ -314,6 +341,7 @@ int _rendering(List<String> links, int word, Pack source, int passage, int count
 /// The passages of [machine], a pack from [machinePack], to continue it.
 List<MachinePassage> machinePassages(Pack source, Pack machine) {
   final links = machine.layer(linkLayer(source.info.id));
+  final alternatives = machine.layer('mt-alternative');
   final scores = machine.layer('mt-score');
   final alignment = machine.layer('alignment-score:${source.info.id}');
   List<String> resume(int p) {
@@ -324,6 +352,9 @@ List<MachinePassage> machinePassages(Pack source, Pack machine) {
       [
         for (var t = machine.start(p); t < machine.end(p); t++)
           double.tryParse(scores?.value(t) ?? ''),
+      ],
+      alternatives: [
+        for (var t = machine.start(p); t < machine.end(p); t++) alternatives?.value(t) ?? '',
       ],
       alignment: [
         for (var t = machine.start(p); t < machine.end(p); t++)

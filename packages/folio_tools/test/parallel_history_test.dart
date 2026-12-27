@@ -59,6 +59,26 @@ void main() {
     });
     expect(h.partners('a'), isEmpty);
   });
+  test('pair exchange is private, additive, deterministic and atomic', () {
+    final h = ParallelHistory()
+      ..remember('private', 'secret')
+      ..setSaved(a, 0, b, 1, true)
+      ..setSaved(a, 0, b, 0, true);
+    final raw = h.exportLinks(a, b);
+    expect(raw, isNot(contains('secret')));
+    expect(raw, isNot(contains('uno')));
+    final other = ParallelHistory();
+    final changed = _book('b', {'x': 'uno', 'y': 'revised'});
+    expect(() => other.importLinks(a, changed, raw), throwsFormatException);
+    expect(other.saved(a, 0, changed), isEmpty);
+    expect(() => other.importLinks(a, b, '{}'), throwsFormatException);
+    expect(other.importLinks(b, a, raw), 2);
+    expect(other.importLinks(a, b, raw), 0);
+    expect(other.exportLinks(a, b), raw);
+    expect(other.saved(a, 0, b), {0, 1});
+    expect(other.saved(b, 1, a), {0});
+    expect(h.exportLinks(a, changed), isNot(contains('"y"')));
+  });
   test('Bible lookup leaves missing verses unmatched', () {
     final x = _book('x', {'GEN.1.1': 'one', 'GEN.1.2': 'two'}, references: 'bible');
     final y = _book('y', {'GEN.1.2': 'dos'}, references: 'bible');
