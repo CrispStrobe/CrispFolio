@@ -2,6 +2,7 @@ import os
 import re
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fraktur_scans'))
 import chap  # noqa: E402
@@ -34,6 +35,12 @@ class FrakturScans(unittest.TestCase):
     def test_marks_of_notes_are_taken_out(self):
         self.assertEqual(scan.mend('Der Herr war eingedenk,) und hat 2) uns gesegnet.'), 'Der Herr war eingedenk, und hat uns gesegnet.')
 
+    def test_a_question_mark_or_the_mark_of_a_note(self):
+        self.assertEqual(
+            scan.mend('Ist er es nichtꝰ Er sagt: „Ich bin es.?ꝰ Und: „Komm!“ꝰ Er kam.'),
+            'Ist er es nicht? Er sagt: „Ich bin es.“ Und: „Komm!“ Er kam.',
+        )
+
     def test_numbers(self):
         self.assertEqual(chap.roman('XLIV'), 44)
         self.assertEqual(max(chap.readings('I2').items(), key=lambda r: r[1])[0], 12)
@@ -59,6 +66,15 @@ class FrakturScans(unittest.TestCase):
         self.assertTrue(tei.fits('442', 42) and tei.fits('9 6 4', 4) and tei.fits('1', 41) and tei.fits('I4', 14))
         self.assertFalse(tei.fits('3', 41) or tei.fits('4', 5))
 
+    def test_two_misread_numbers_after_each_other(self):
+        T = ['1. Er sprach zu ihnen.', '2. Und er ging.', 'Er kam an. 3. Dann sah er sie.', 'Er schwieg. 334. Sie fragten ihn.', '5. Da redete er.']
+        self.assertEqual([n for n, _ in tei.sections(T, '.')], [1, 2, 3, 4, 5])
+
+    def test_words_with_a_prefix_are_not_parted(self):
+        words = {'aus': 900, 'der': 900, 'dauert': 90, 'daß': 900, 'die': 900}
+        with mock.patch.multiple(scan, KNOWN=words, BAD={'ausdauert', 'daßdie', 'ausder'}):
+            self.assertEqual([scan.part(w, False) for w in ('ausdauert', 'daßdie', 'ausder')], ['ausdauert', 'daß die', 'aus der'])
+
     def test_a_stain_after_the_hyphen_and_a_note_with_a_misread_mark(self):
         self.assertEqual([scan.norm(t) for t in ('das geheimniß⸗—', 'un-—', 'er kam—', 'er kam —')], ['das geheimniß¬', 'un¬', 'er kam—', 'er kam —'])
         self.assertEqual(tei.clean('von Ewigkeit zu Ewigkeit. men.'), 'von Ewigkeit zu Ewigkeit. Amen.')
@@ -82,6 +98,21 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual(found({}, books), ['1', '1b', '2'])
         self.assertEqual(found({'starts': 1}, books), ['1', 'p1', 'p2', 'p3', '2'])
         self.assertEqual([len(t.split()) for t in tei.shorter([long + ' ' + long])], [402, 402, 96])
+
+    def test_sections_of_letters_have_headings(self):
+        page = [
+            (1, 'head', '1. Bitte um Antwort.'),
+            (1, 'p', 'Es sei. Matth. 7, 13.'),
+            (1, 'p', '2) Eine Anmerkung.'),
+            (2, 'head', '2. Gruß. Doch — nach dem Glau-'),
+            (2, 'p', 'ben lebt er.'),
+            (2, 'head', 'III. An Paula.'),
+        ]
+        w = {'letters': {'v': [[7, 'An Marcella', 1, 0, 2, 900, 2]]}}
+        with mock.patch.object(tei, 'stream', lambda *a, **k: (page, [])):
+            got = tei.tei(w, tei.build(w))
+        self.assertEqual(re.findall('<head>(.*?)<', got), ['An Marcella', 'Bitte um Antwort.', 'Gruß.'])
+        self.assertEqual(re.findall('<p>(.*?)<', got), ['Es sei. Matth. 7, 13.', 'Doch — nach dem Glauben lebt er.'])
 
     def test_cut_paragraphs_are_joined(self):
         self.assertEqual(

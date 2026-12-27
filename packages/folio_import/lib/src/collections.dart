@@ -613,7 +613,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = '83b44c48da805993603cf29e0310cdda83816128';
+const _germanScansCommit = 'b5bea1ccd78814d45a7ca30a21f6764f09743f6a';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1571,7 +1571,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: Tertullian, Irenaeus, Athanasius, Basil, Gregory of Nyssa, Ambrose, Leo the Great',
+        'Translations from the first Bibliothek der Kirchenväter (1869–1888), read by machine: the Apostolic Fathers, Tatian, Theophilus, Irenaeus, Clement of Alexandria, Tertullian, Hilary, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nyssa, Ambrose, Jerome, Leo the Great',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',

@@ -93,7 +93,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7` | 226 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `wikisource-german` | Older German translations from de.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `b99645e3` | 111 | Public domain | [below](#ancient-and-medieval-works-in-german-wikisource) |
 | `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
-| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `83b44c48` | 90 | Public domain | [below](#church-fathers-in-german-from-scans) |
+| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `b5bea1cc` | 115 | Public domain | [below](#church-fathers-in-german-from-scans) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -186,7 +186,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Source | Licence | State |
 |---|---|---|
 | Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. Not taken page by page. The printed volumes come from the Internet Archive instead (next row). The date of death of each translator has to be checked, as for the three that are here |
-| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. [Thirteen volumes are in](#church-fathers-in-german-from-scans); next Jerome, the Apostolic Fathers, Hilary, Clement and Cyril |
+| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. [Twenty-one volumes are in](#church-fathers-in-german-from-scans); next Chrysostom, Augustine, Eusebius, Gregory the Great and Cyprian |
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
@@ -312,9 +312,12 @@ Justin's *Dialogue with Trypho* and Eusebius are there too, but their translator
 
 ### Church Fathers in German, from scans
 
-1,539,000 words from thirteen volumes, printed 1871–1881: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
+2,286,000 words from twenty-one volumes, printed 1869–1881: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
 ten works of Ambrose (Franz Xaver Schulte), Leo's 96 sermons (M. M. Wilden), Basil's nine homilies on the *Hexaemeron*, 21 of his sermons, his rules, 97 letters and three short ascetic pieces
-(Valentin Gröne), of Gregory of Nyssa the *Life of Macrina*, the *Great Catechism*, *On the Making of Man* and *On the Soul and the Resurrection* (Heinrich Hayd) and twenty works of sermons and eulogies (Joseph Fisch), and of Athanasius *Against the Heathen*, *On the Incarnation*, the four orations *Against the Arians*, the *Life of Antony*, two defences, two letters and the exposition of the Psalms (Joseph Fisch). The text of the Internet Archive was not good enough, so the page images were read again:
+(Valentin Gröne), of Gregory of Nyssa the *Life of Macrina*, the *Great Catechism*, *On the Making of Man* and *On the Soul and the Resurrection* (Heinrich Hayd) and twenty works of sermons and eulogies (Joseph Fisch), and of Athanasius *Against the Heathen*, *On the Incarnation*, the four orations *Against the Arians*, the *Life of Antony*, two defences, two letters and the exposition of the Psalms (Joseph Fisch),
+Hilary *On the Trinity* (Joseph Fisch), of Jerome 72 letters, the lives of Paul, Hilarion and Malchus and the books against Helvidius, Jovinian and Vigilantius (Peter Leipelt), the Apostolic Fathers with Hermas,
+the *Letter to Diognetus* and the martyrdoms of Ignatius and Polycarp (Joseph Chrysostomus Mayer), of Clement *Who is the Rich Man*, the *Exhortation* (Lorenz Hopfenmüller) and the *Instructor* (J. Wimmer),
+all catecheses of Cyril of Jerusalem (Joseph Nirschl), Tatian (Valentin Gröne) and Theophilus (J. Leitl). The text of the Internet Archive was not good enough, so the page images were read again:
 see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and numbers](../tool/german_scans_works.json).
 
 - **Not proofread.** 98.8 % of the words of *De fuga saeculi* were right against a proofread text. Some notes, or parts of them, still stand in the text.
@@ -325,6 +328,9 @@ see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and num
 - **Athanasius.** The exposition of the Psalms goes by psalm and verse, after the Greek count. The number of a psalm was checked against the running heads.
 - **Gregory of Nyssa.** The *Catechism* and *On the Making of Man* have the chapters of the Greek. The speeches have no numbers in the print; they are divided at their paragraphs and stand beside the Greek by their sentences.
 - **Long passages**, over 600 words, are divided: 38, 38b, 38c.
+- **Hilary.** The scanned copy is misbound: pages 577–592 stand twice and pages 609–624 are missing, so 11.43–49 and 12.1–5 are not there. Without a number of their own: 4.4, 10.53 and 11.17.
+- **First and Second Clement** have the chapters that were found in 1875, from the supplement. The two chapters after them are 64 and 65, as today.
+- **Read twice.** Pages with many words that are in no dictionary were read again with a threshold for every part of the page; the better reading stands.
 - **Leo.** The volume prints the first two sermons as one; here they are two, as in Migne. The headings of the sermons are shortened.
 - **Left out**: introductions, notes, and for now Ambrose's *De excessu fratris*, which has no numbers in this print.
 

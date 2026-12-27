@@ -30,6 +30,20 @@ def parse(f):
     return [int(pw[1]), int(pw[2])], out
 
 
+def by_hand(vol):
+    """Pages that no program can read, copied from their pictures: by_hand/VOLUME_PAGE.tsv, first the size, then top, left, right and text of each line."""
+    out = {}
+    for f in glob.glob(f'{os.path.dirname(os.path.abspath(__file__))}/by_hand/{vol}_*.tsv'):
+        with open(f, encoding='utf8') as g:
+            size, *L = [l.rstrip('\n').split('\t') for l in g]
+        L = [(int(a), int(b), int(c), t) for a, b, c, t in L]
+        out[f[-8:-4]] = (
+            [int(size[0]), int(size[1])],
+            [dict(top=a, bot=a + 60, left=b, right=c, w=(c - b) / len(t), conf=99, t=t) for a, b, c, t in L],
+        )
+    return out
+
+
 @functools.lru_cache(4)
 def volume(d):
     k = WORK + '/pages/' + os.path.basename(d.rstrip('/')) + '.json'
@@ -37,7 +51,13 @@ def volume(d):
     os.makedirs(WORK + '/pages', exist_ok=True)
     if not os.path.exists(k) or len(json.load(open(k))) < len(F):
         json.dump({os.path.basename(f)[:4]: parse(f) for f in F}, open(k, 'w'), ensure_ascii=False)
-    return json.load(open(k))
+    vol = os.path.basename(d.rstrip('/'))
+    out = {**json.load(open(k)), **by_hand(vol)}
+    with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json', encoding='utf8') as f:
+        for n, L in json.load(f).get(vol, {}).items():
+            for read, right in L.items():
+                next(l for l in out[n][1] if l['t'].startswith(read))['t'] = right
+    return out
 
 
 def page(f):
