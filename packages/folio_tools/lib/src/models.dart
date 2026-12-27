@@ -315,6 +315,9 @@ const meaningModels = [
   ),
 ];
 
+const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
+const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
+
 /// Compact passage taggers. Their token boundaries belong to the result only.
 class CrispNlpModel extends LocalModel {
   const CrispNlpModel(this.language, String label, int size, String hash, {String? variant})
@@ -327,7 +330,7 @@ class CrispNlpModel extends LocalModel {
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                 '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-                'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/${language}_v3_$variant-q8_0.gguf',
+                '${variant == "distilled" ? _distilledPath : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
       );
@@ -384,8 +387,42 @@ const _alternatives = {
   ),
 };
 
+const _distilled = {
+  'he': CrispNlpModel(
+    'he',
+    'CrispNLP v3 distilled (Hebrew)',
+    9,
+    '9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a',
+    variant: 'distilled',
+  ),
+  'fa': CrispNlpModel(
+    'fa',
+    'CrispNLP v3 distilled (Persian)',
+    9,
+    'b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4',
+    variant: 'distilled',
+  ),
+  'la': CrispNlpModel(
+    'la',
+    'CrispNLP v3 distilled (Latin)',
+    6,
+    '6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de',
+    variant: 'distilled',
+  ),
+  'ar': CrispNlpModel(
+    'ar',
+    'CrispNLP v3 distilled (Arabic)',
+    13,
+    'a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe',
+    variant: 'distilled',
+  ),
+};
+
 final crispNlpModels = List<CrispNlpModel>.unmodifiable([
-  for (final m in _originalNlpModels) useRefinedNlp ? _alternatives[m.language] ?? m : m,
+  for (final m in _originalNlpModels)
+    (useDistilledNlp ? _distilled[m.language] : null) ??
+        (useRefinedNlp ? _alternatives[m.language] : null) ??
+        m,
 ]);
 
 CrispNlpModel? crispNlpFor(String language) {
@@ -407,6 +444,7 @@ CrispNlpModel? crispNlpFor(String language) {
 final allModels = List<LocalModel>.unmodifiable([
   ..._originalNlpModels,
   ..._alternatives.values,
+  ..._distilled.values,
   ...models,
   ...meaningModels,
   ...analysisModels,

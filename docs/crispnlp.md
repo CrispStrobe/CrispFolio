@@ -20,7 +20,29 @@ These [Q8 results](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs
 
 Keep source readings separate from predictions. Review disagreements in Quranic and hadith passages, Arabic philosophy and theology, Greek particles, Hebrew affixes and Persian names. Group parallel editions, quotations and repeated narrations before splitting works. Keep less permissive material for allowed independent cross-checks. The [source plan](https://github.com/CrispStrobe/CrispEmbed/blob/42f26f1c8/docs/nlp-source-priorities.md) records specific candidate editions and exclusions.
 
-## Trying the new Greek and Hebrew models
+## Trying the distilled taggers
+
+Set `CRISPNLP_REFINED=2` before starting the CLI or desktop app. The desktop model download action uses the same [pinned files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled). In a terminal with the standalone `crisp-ar` helper configured, install the five active models and analyze a short sentence.
+
+```sh
+export CRISPNLP_REFINED=2
+folio get nlp-ar-v3-distilled nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled nlp-grc-v3-expanded
+printf 'وقال الفيلسوف إن العقل جوهر.' | folio nlp ar
+```
+
+| Language | Active file with setting 2 | Supplied-token POS | Raw span and POS F1 |
+| --- | --- | ---: | ---: |
+| Arabic | `ar_v3_distilled-q8_0.gguf` | 93.97% | 93.93% |
+| Ancient Greek | `grc_v3_expanded-q8_0.gguf` | 87.50% | 87.44% |
+| Hebrew | `he_v3_distilled-q8_0.gguf` | 91.81% | 90.82% |
+| Persian | `fa_v3_distilled-q8_0.gguf` | 93.10% | 93.04% |
+| Latin | `la_v3_distilled-q8_0.gguf` | 96.07% | 95.50% |
+
+Greek keeps the expanded model because the new candidate regressed. The improvement over the previous Hebrew variant is uncertain. Only Latin clears 95% here. Review unfamiliar genres separately. See the [paired measurements](https://github.com/CrispStrobe/CrispEmbed/blob/crispnlp-v3-distilled/docs/validation/nlp/distilled/README.md) for test coverage and the Arabic overlap check. Use `--distilled` with CrispEmbed's `check_apps.py` and the selected files to compare desktop CLI output against native inference.
+
+The settings use separate downloads. Restart with `CRISPNLP_REFINED=1` for the previous Greek and Hebrew variants or unset it for the original five models.
+
+## Earlier Greek and Hebrew variants
 
 Set `CRISPNLP_REFINED=1` before starting the desktop app or CLI. Then use the usual model download action. The [separate files](https://huggingface.co/cstr/CrispNLP-GGUF/tree/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement) preserve the original downloads. Unset the variable and restart to return to the original models. Arabic, Persian and Latin are unchanged.
 
