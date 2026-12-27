@@ -254,6 +254,7 @@ class DartMarker {
             m[0]!,
             share,
             weakest: weakest,
+            letterScores: [for (var index = from; index < place; index++) places[index].share],
             others: share < sureShare ? _others(w, m, places.sublist(from, place)) : const [],
           );
         }(),

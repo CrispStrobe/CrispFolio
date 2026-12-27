@@ -614,7 +614,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
-        found.add((e, tr('Catalogue'), arabicMarkLabel(info.language, info.id), null));
+        found.add((e, tr('Catalogue'), arabicMarkLabel(info.language, info.id, _coverage), null));
       }
     }
     if (_collectionId != _catalogueFilterId) {
@@ -628,7 +628,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
           found.add((
             c.entry(w),
             widget.collection == null ? trMessage(c.title) : null,
-            [?arabicMarkLabel(w.language, w.id), ?w.description].join(' · '),
+            [?arabicMarkLabel(w.language, w.id, _coverage), ?w.description].join(' · '),
             w.group,
           ));
         }

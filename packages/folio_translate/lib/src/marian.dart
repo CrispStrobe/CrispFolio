@@ -15,9 +15,11 @@ typedef Rendering = ({String text, List<({int source, double weight})> links});
 /// Retains the public list and record shapes used by other engines and isolates.
 /// Scores are geometric means of selected piece probabilities, not accuracy.
 class ScoredLinks<T> extends UnmodifiableListView<T> {
-  ScoredLinks(super.source, this.scores, {this.alignment})
+  ScoredLinks(super.source, this.scores, {this.alignment, this.alternatives})
     : assert(source.length == scores.length),
+      assert(alternatives == null || alternatives.length == source.length),
       assert(alignment == null || alignment.length == source.length);
+  final List<String>? alternatives;
   final List<double?>? alignment;
   final List<double?> scores;
 }
@@ -179,12 +181,44 @@ class MarianModel {
     }
     if (done.isEmpty) done.addAll(open);
     done.sort((a, b) => b.value.compareTo(a.value));
-    yield _render(done.first, source.words);
+    yield _render(done.first, source.words, done.skip(1).take(beams - 1));
   }
 
-  Rendering _render(_Beam beam, List<int> sourceWords) {
+  Rendering _render(_Beam beam, List<int> sourceWords, Iterable<_Beam> others) {
     final target = tokenizer.decode(beam.ids);
     final words = sourceWords.fold(-1, max) + 1, count = target.words.fold(-1, max) + 1;
+    // A competing sentence is a word alternative only when the rest of the
+    // sentence is identical. Never compare positions after insertions.
+    final alternatives = List.filled(count, '');
+    final chosen = target.text.split(' ');
+    if (chosen.length == count && !chosen.contains('')) {
+      for (final other in others) {
+        final decoded = tokenizer.decode(other.ids);
+        final tokens = decoded.text.split(' ');
+        if (tokens.length != count ||
+            tokens.contains('') ||
+            decoded.words.fold(-1, max) + 1 != count) {
+          continue;
+        }
+        final changed = [
+          for (var i = 0; i < count; i++)
+            if (tokens[i] != chosen[i]) i,
+        ];
+        if (changed.length != 1) continue;
+        final i = changed.single;
+        if (alternatives[i].isNotEmpty) continue;
+        var sum = 0.0, n = 0;
+        for (final (t, w) in decoded.words.indexed) {
+          if (w == i) {
+            sum += other.logProbs[t];
+            n++;
+          }
+        }
+        if (n > 0) {
+          alternatives[i] = '${tokens[i]} · MT ${(100 * exp(sum / n)).toStringAsFixed(1)}%';
+        }
+      }
+    }
     final sums = List.generate(count, (_) => Float64List(words));
     final pieces = List.filled(count, 0);
     final logs = Float64List(count);
@@ -210,6 +244,7 @@ class MarianModel {
             }(),
         ],
         [for (var i = 0; i < count; i++) pieces[i] == 0 ? null : exp(logs[i] / pieces[i])],
+        alternatives: alternatives,
       ),
     );
   }

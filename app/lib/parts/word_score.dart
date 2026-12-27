@@ -6,10 +6,47 @@ import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
 
+typedef ScoreLimits = ({double mt, double al});
+
+/// Scan only the passages actually paired in the current view. Yield during
+/// long runs and stop if the reader changes while a search is pending.
+Future<int?> nextReviewPassage(
+  Pack pack,
+  List<Pack> compared,
+  int current,
+  ScoreLimits limits,
+  bool Function() active,
+) async {
+  final watch = Stopwatch()..start();
+  bool flagged(Pack p, String? source, int from, int to) {
+    for (var t = from; t < to; t++) {
+      if (WordScore.read(p, t, source)?.needsReview(limits) ?? false) return true;
+    }
+    return false;
+  }
+
+  for (var step = 1; step <= pack.passageCount; step++) {
+    if (watch.elapsedMilliseconds >= 12) {
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+      watch.reset();
+    }
+    if (!active()) return null;
+    final i = (current + step) % pack.passageCount;
+    if (flagged(pack, compared.firstOrNull?.info.id, pack.start(i), pack.end(i))) return i;
+    for (final other in compared) {
+      for (final span in partBeside(pack, i, other)) {
+        if (flagged(other, pack.info.id, span.from, span.to)) return i;
+      }
+    }
+  }
+  return null;
+}
+
 /// Decoder probability and link strength are different evidence. Older packs
 /// can have a doubtful-link flag without a numeric score.
 class WordScore {
-  const WordScore(this.translation, this.alignment, this.doubtful);
+  const WordScore(this.translation, this.alignment, this.doubtful, [this.alternative]);
+  final String? alternative;
   final double? translation, alignment;
   final bool doubtful;
 
@@ -28,7 +65,7 @@ class WordScore {
     final doubtful = link?.contains('?') ?? false;
     final alignment = link == null || link.isEmpty ? null : score('alignment-score:$source');
     if (mt == null && alignment == null && !doubtful) return null;
-    return WordScore(mt, alignment, doubtful);
+    return WordScore(mt, alignment, doubtful, pack.layer('mt-alternative')?.value(token));
   }
 
   String get label => [
@@ -40,17 +77,31 @@ class WordScore {
   String get hint => [
     if (translation case final p?)
       tr('Decoder score (geometric mean) {0}', ['${(p * 100).toStringAsFixed(1)}%']),
+    if (alternative case final value? when value.isNotEmpty)
+      tr('Alternative reading · {0}', [value]),
     if (alignment case final a?) tr('Weakest alignment score {0}', [a.toStringAsPrecision(4)]),
     if (doubtful) tr('Doubtful alignment'),
     tr('Model evidence only. These scores do not measure correctness.'),
   ].join('\n');
 
-  Color color(ColorScheme colors) {
-    final value = translation;
-    // The aligner already applies its own model-dependent thresholds.
-    if (doubtful || value != null && value < .5) return colors.error;
-    if (value != null && value < .8) return colors.tertiary;
-    return colors.primary;
+  bool needsReview(ScoreLimits limits) =>
+      doubtful ||
+      (translation != null && translation! < limits.mt) ||
+      (alignment != null && alignment! < limits.al);
+
+  Color color(ColorScheme colors, ScoreLimits limits) {
+    if (doubtful) return colors.error;
+    // Keep the weaker signal visible. The centre of each scale is its own cutoff.
+    double position(double? value, double cutoff) => value == null
+        ? 1
+        : value < cutoff
+        ? .5 * value / cutoff
+        : .5 + .5 * (value - cutoff) / (1 - cutoff);
+    final mt = position(translation, limits.mt), al = position(alignment, limits.al);
+    final level = mt < al ? mt : al;
+    return level < .5
+        ? Color.lerp(colors.error, colors.tertiary, level * 2)!
+        : Color.lerp(colors.tertiary, colors.primary, level * 2 - 1)!;
   }
 
   TextSpan tag(double size, ColorScheme colors) => TextSpan(

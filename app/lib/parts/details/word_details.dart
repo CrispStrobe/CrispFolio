@@ -421,6 +421,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final theme = Theme.of(context).textTheme, info = _pack.info;
     String percent(double share) => '${(share * 100).round()} %';
     final provenance = VowelProvenance(info, _shelf);
+    final scores = addedLetterScores(_pack, token, caseEndings: _shelf.showCaseEndings);
     final automatic = added.edition == null && !added.chosen && !added.unknown;
     final told = switch (added) {
       AddedMarks(edition: final id?, :final ref?) => tr('Points and accents as in {0}, {1}', [
@@ -455,6 +456,35 @@ class _WordDetailsState extends State<_WordDetails> {
             )
           else
             Text(told, style: theme.bodySmall),
+          if (scores.isNotEmpty) ...[
+            Text(tr('Model scores for added marks, grouped by letter'), style: theme.bodySmall),
+            Wrap(
+              textDirection: TextDirection.rtl,
+              spacing: 10,
+              runSpacing: 4,
+              children: [
+                for (final (letter, score) in scores)
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        letter,
+                        style: theme.titleLarge?.copyWith(
+                          color: _shelf.scoreColors
+                              ? Color.lerp(
+                                  Theme.of(context).colorScheme.error,
+                                  Theme.of(context).colorScheme.primary,
+                                  score,
+                                )
+                              : null,
+                        ),
+                      ),
+                      Text(score.toStringAsFixed(3), style: theme.labelSmall),
+                    ],
+                  ),
+              ],
+            ),
+          ],
           for (final (places, label) in [
             (
               _alike.doubtful,
