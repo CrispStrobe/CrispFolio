@@ -303,6 +303,9 @@ const frenchMessages = {
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
   'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',
+  'Ancient and Medieval Works in French (Wikisource)':
+      'Œuvres antiques et médiévales en français (Wikisource)',
+  'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres',
   'The inscriptions of ancient Sicily in all languages, by place':
       'Inscriptions de la Sicile antique dans toutes les langues, par lieu',
   'Latin inscriptions': 'Inscriptions latines',
