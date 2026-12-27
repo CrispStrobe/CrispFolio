@@ -43,7 +43,7 @@ void main() {
           matching: find.byType(FilledButton),
         ),
       );
-      expect(find.text('Points and accents were added to this text by a program'), findsOneWidget);
+      expect(find.textContaining('Vowel marks via '), findsOneWidget);
       if (size == phone) {
         await tester.tapAt(const Offset(200, 20));
         await tester.pumpAndSettle();

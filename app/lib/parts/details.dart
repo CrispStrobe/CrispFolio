@@ -41,6 +41,7 @@ import 'paradigm_view.dart';
 import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
+import 'study_sections.dart';
 import 'typed.dart' show directionOf;
 
 part 'details/chapter.dart';
@@ -235,7 +236,7 @@ class _DetailViewState extends State<DetailView> {
       else
         _WordDetails(
           _detail,
-          key: ObjectKey(_detail.pack),
+          key: ValueKey((_detail.pack, _detail.token, ShelfScope.of(context).items)),
           beside: widget.beside,
           onLinked: widget.onLinked,
           onSearch: widget.onSearch,

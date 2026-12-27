@@ -130,6 +130,19 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
         final label =
             leaf ?? page.getAttribute('n') ?? surface.getAttribute('n') ?? 'surface$pageIndex';
         final canvas = surface.getAttribute('source');
+        int? coordinate(XmlElement e, String name) => int.tryParse(e.getAttribute(name) ?? '');
+        final width = coordinate(surface, 'lrx'), height = coordinate(surface, 'lry');
+        final image = Uri.tryParse(surface.getAttribute('facs') ?? '');
+        final scan =
+            image != null &&
+            image.scheme == 'https' &&
+            image.host.isNotEmpty &&
+            width != null &&
+            height != null &&
+            width > 0 &&
+            height > 0 &&
+            (coordinate(surface, 'ulx') ?? 0) == 0 &&
+            (coordinate(surface, 'uly') ?? 0) == 0;
         final first = result.pack.tokenCount;
         var lineIndex = 0;
         for (final line in page.descendantElements.where((e) => e.localName == 'line')) {
@@ -160,11 +173,44 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
           for (var n = 2; !used.add(ref); n++) {
             ref = '$base-$n';
           }
+          final start = result.pack.tokenCount;
           addPassage(result.pack, ref, value);
+          final x = coordinate(line, 'ulx'),
+              y = coordinate(line, 'uly'),
+              right = coordinate(line, 'lrx'),
+              bottom = coordinate(line, 'lry');
+          if (scan &&
+              x != null &&
+              y != null &&
+              right != null &&
+              bottom != null &&
+              x >= 0 &&
+              y >= 0 &&
+              right > x &&
+              bottom > y &&
+              right <= width &&
+              bottom <= height) {
+            result.pack.annotations.add(
+              Annotation('line', start, result.pack.tokenCount, {
+                'bbox': '$x,$y,${right - x},${bottom - y}',
+                if (id.isNotEmpty) 'region': id,
+              }),
+            );
+          }
         }
         if (result.pack.tokenCount == first) {
           result.warn('Surface without transcribed lines');
           continue;
+        }
+        if (scan) {
+          result.pack.annotations.add(
+            Annotation('page', first, first, {
+              'n': label,
+              'image': image.toString(),
+              'width': '$width',
+              'height': '$height',
+            }),
+          );
         }
         result.pack.annotations.add(
           Annotation('milestone', first, first, {

@@ -4,12 +4,31 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Reading aids, passage details and word details each remember section order,
+  visibility and default expansion. Suggested Arabic analyses start collapsed.
+  Installing or replacing a dictionary refreshes the selected word. Lane’s
+  opening form stays with the first sentence and Lisān articles can be
+  translated on request without saving a second dictionary.
+- Vocalization labels name the source. The information button opens source
+  details, license, model identifiers and the applicable benchmark. Translation
+  choices expose download URLs and distinguish device limitations.
+- Word-by-word reading uses the selected parallel edition. Embedded glosses
+  require a separate choice per edition. The alignment dialog offers statistical
+  links, two awesome-align extractions and five SimAlign methods. Added a
+  SHA-256-pinned multilingual BERT encoder and a sentence model selector for
+  texts with different divisions. Tested all seven neural settings on the
+  same five-word German–English example. Other language pairs using this
+  encoder remain experimental outside its training pairs.
+- Documentary TEI imports keep the facsimile and line coordinates. The scan
+  viewer has zoom, fit, full-screen and source controls. Remote scans open
+  on request. Checked all four Leipzig witnesses against the pinned files.
+
 - The desktop reader and pasted-text inspector remember a separate
   [CrispNLP model](crispnlp.md) per language. The twelve choices across five
   languages include four distilled taggers and the continued Arabic model. Downloads require a separate
   action. Edition tags are shown only for complete matching word spans.
 - [Arabic passage checks](READING_BENCHMARKS.md#arabic-passage-predictions)
-  covered 26 verses and 184 written words with two models. Optional analysis
+  covered 26 verses and 184 written words with three models. Optional analysis
   without vowel marks restores the original spelling and UTF-8 byte ranges.
 - The Hadith browser groups fourteen vocalized and nine unvocalized editions.
   The store filter applies per edition. The first five volumes of

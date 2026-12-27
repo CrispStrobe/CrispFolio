@@ -12,6 +12,8 @@ import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
+import 'model_offer.dart';
+import 'study_sections.dart';
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
 Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
@@ -429,26 +431,24 @@ class _ReadingAidsState extends State<ReadingAids> {
       return [for (var i = 0; i < 3; i++) ...rows.where((a) => priority(a) == i)];
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final kind in <AidKind>{
-          // For a text missing its marks, restoration directly affects the
-          // displayed words. Keep it ahead of optional external resources.
-          AidKind.points,
-          if (info.references == 'bible' || isQuran(widget.pack)) ...[
-            AidKind.translation,
-            AidKind.crossReferences,
-            AidKind.commentary,
-            AidKind.dictionary,
-            AidKind.edition,
-            AidKind.analysis,
-          ],
-          ...AidKind.values,
-        })
-          if (choices(kind) case final some
-              when some.isNotEmpty ||
-                  (kind == AidKind.commentary && widget.chapterNotes != null)) ...[
+    return StudySections('aids', [
+      for (final kind in <AidKind>{
+        // For a text missing its marks, restoration directly affects the
+        // displayed words. Keep it ahead of optional external resources.
+        AidKind.points,
+        if (info.references == 'bible' || isQuran(widget.pack)) ...[
+          AidKind.translation,
+          AidKind.crossReferences,
+          AidKind.commentary,
+          AidKind.dictionary,
+          AidKind.edition,
+          AidKind.analysis,
+        ],
+        ...AidKind.values,
+      })
+        if (choices(kind) case final some
+            when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
+          StudySection(kind.name, trMessage(kind.title), [
             SectionTitle(trMessage(kind.title)),
             if (kind == AidKind.commentary) ?widget.chapterNotes,
             if (kind == AidKind.analysis && some.length > 1)
@@ -470,9 +470,8 @@ class _ReadingAidsState extends State<ReadingAids> {
                   child: Text(tr('{0} more', [some.length - 4])),
                 ),
               ),
-          ],
-      ],
-    );
+          ]),
+    ], focused: widget.kinds != null);
   }
 
   /// Several programs do the same for a language, some of them larger.
@@ -527,6 +526,21 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
+    final recorded = aid.kind == AidKind.points && model == null && !aid.more
+        ? marksNotes(pack.info).join('\n')
+        : '';
+    final usedModels = [
+      if (recorded.isNotEmpty)
+        for (final m in markModelsFor(pack.info.language))
+          if (recorded.contains('read by ${m.credit}') || recorded.contains(', and ${m.credit}')) m,
+    ];
+    final sources = [
+      if (recorded.isNotEmpty)
+        for (final p in shelf.packs)
+          if (p.id != id &&
+              (recorded.contains('learnt from ${p.title}') || recorded.contains('; ${p.title}')))
+            p,
+    ];
     final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
@@ -618,7 +632,13 @@ class _AidTile extends StatelessWidget {
         null,
       ),
       AidKind.points when hasAddedMarks(pack.info) && !_couldBeBetter(shelf) => (
-        tr('Points and accents were added to this text by a program'),
+        tr('Vowel marks via {0}', [
+          usedModels.isNotEmpty
+              ? usedModels.map((m) => trMessage(m.title)).join(' + ')
+              : sources.isNotEmpty
+              ? sources.first.shownTitle
+              : 'CrispFolio',
+        ]),
         null,
         null,
       ),
@@ -671,6 +691,48 @@ class _AidTile extends StatelessWidget {
     final gain = aid.kind == AidKind.points && !here
         ? marksGain(pack.info, aid.id, (id) => shelf.has(id) || shelf.installedModels.contains(id))
         : null;
+    final benchmark = gain == null
+        ? null
+        : tr('In a test, {0} of 100 words were right with it, {1} without', [
+            '${gain.withIt}',
+            '${gain.without}',
+          ]);
+    void about() {
+      if (model != null) {
+        showModelAbout(context, model, details: benchmark);
+        return;
+      }
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(title),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (benchmark != null) Text(benchmark),
+                if (recorded.isNotEmpty) SelectableText(recorded),
+                for (final m in usedModels) ...[
+                  Credit('${m.id} · ${m.licence} · ${m.credit}'),
+                  ModelSource(m.address),
+                  if (m.sha256 case final sha?) SelectableText('SHA-256 · $sha'),
+                ],
+                for (final p in [
+                  if (entry != null && recorded.isEmpty) entry.info(),
+                  ...sources,
+                ]) ...[
+                  Credit('${p.id} · ${p.licence.name} · ${p.attribution}'),
+                  ModelSource(p.source),
+                ],
+              ],
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        ),
+      );
+    }
+
     // Models and further texts for the points add nothing by themselves.
     final helps = aid.kind == AidKind.points && (model != null || aid.more);
     final done = action == null && (here || act == null && _isAddition && !helps);
@@ -717,14 +779,7 @@ class _AidTile extends StatelessWidget {
                           ),
                     child: Text(tr('Kaufmann Mishnah readings')),
                   ),
-                if (gain != null)
-                  Text(
-                    tr('In a test, {0} of 100 words were right with it, {1} without', [
-                      '${gain.withIt}',
-                      '${gain.without}',
-                    ]),
-                    style: theme.bodySmall,
-                  ),
+
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),
@@ -734,6 +789,12 @@ class _AidTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
+          if (aid.kind == AidKind.points && (model != null || entry != null || recorded.isNotEmpty))
+            IconButton(
+              tooltip: tr('Technical metadata'),
+              icon: const Icon(Icons.info_outline, size: 18),
+              onPressed: about,
+            ),
           if (loading || adding)
             Row(
               mainAxisSize: MainAxisSize.min,

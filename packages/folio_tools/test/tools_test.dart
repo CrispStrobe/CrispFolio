@@ -1938,6 +1938,7 @@ void main() {
 
   test('allModels have unique ids, valid licences, URLs, and native backends', () {
     const knownModelLicences = {
+      'BSD-3-Clause',
       'MIT',
       'Apache-2.0',
       'CC0-1.0',

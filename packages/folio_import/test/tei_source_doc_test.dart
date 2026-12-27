@@ -55,6 +55,18 @@ void main() {
     expect(pack.annotations.map((a) => a.data['canvas']), ['canvas-7', 'canvas-7']);
   });
 
+  test('a IIIF surface maps line coordinates to the whole image', () {
+    const xml =
+        '<sourceDoc><surface facs="https://example.org/page.jpg" lrx="3840" lry="5760">'
+        '<zone type="page" n="23r"><line ulx="286" uly="556" lrx="1691" lry="697">Verbum</line>'
+        '<line>Finis</line></zone></surface></sourceDoc>';
+    final pack = Pack.open(importTei(xml, info).pack.build());
+    final page = pack.annotations.singleWhere((a) => a.type == 'page');
+    expect(page.data['image'], 'https://example.org/page.jpg');
+    expect(page.data['width'], '3840');
+    expect(pack.annotations.singleWhere((a) => a.type == 'line').data['bbox'], '286,556,1405,141');
+  });
+
   test('empty sourceDoc fails and regular text takes precedence', () {
     const empty = '<sourceDoc><surface/></sourceDoc>';
     expect(() => importTei('<TEI>$empty</TEI>', info), throwsFormatException);

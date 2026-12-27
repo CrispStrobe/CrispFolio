@@ -1,5 +1,28 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Zoom in": "Agrandir",
+  "Zoom out": "Réduire",
+  "Fit page": "Ajuster à la page",
+  "Full screen": "Plein écran",
+  "Exit full screen": "Quitter le plein écran",
+  "Matching method": "Méthode d’appariement",
+  "Uses shared Strong’s numbers": "Utilise les numéros Strong communs",
+  "Keep links supported in both directions.": "Vérifier les liens dans les deux sens.",
+  "Mutual best matches": "Meilleurs résultats réciproques",
+  "Mutual best matches with a second pass": "Meilleurs résultats réciproques en deux passes",
+  "One-to-one assignment": "Correspondance un à un",
+  "Best match for each source word": "Meilleur résultat par mot source",
+  "Best match for each translated word": "Meilleur résultat par mot cible",
+  "Unsupported language pair": "Paire de langues non prise en charge",
+  "Experimental for this language pair": "Expérimental pour cette paire de langues",
+  "Customize study pane": "Personnaliser le volet d’étude",
+  "Expanded": "Déplié",
+  "Collapsed": "Replié",
+  "Hidden": "Masqué",
+  "Move up": "Monter",
+  "Move down": "Descendre",
+  "Suggested analyses": "Analyses proposées",
+  "Models unavailable on this device": "Modèles indisponibles sur cet appareil",
   "Vocalized": "Vocalisé",
   "Unvocalized": "Non vocalisé",
   "Choose prediction model": "Choisir un modèle de prédiction",
@@ -319,8 +342,7 @@ const french = {
   'Finding the names in {0}': 'Recherche des noms dans {0}',
   '{0}: the names are marked now': '{0} : les noms sont désormais signalés',
   'The names in this text are marked': 'Les noms de ce texte sont signalés',
-  'Points and accents were added to this text by a program':
-      'Des signes vocaliques ou des accents ont été ajoutés à ce texte par un programme',
+  'Vowel marks via {0}': 'Signes vocaliques via {0}',
   'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
   'Learn the points from this text, too: {0}':
       'Apprendre les points-voyelles aussi de ce texte : {0}',
@@ -631,10 +653,8 @@ const french = {
   'Link words automatically': 'Relier les mots automatiquement',
   'Link the words better': 'Mieux relier les mots',
   'Link': 'Relier',
-  'A language model compares each sentence with its translation and finds far more of the '
-          'right words. Here this takes {0} min or more. You can go on reading.':
-      'Un modèle de langue compare chaque phrase avec sa traduction et retrouve bien davantage de '
-      'correspondances justes. Ici cela prend {0} min ou plus. Vous pouvez continuer à lire.',
+  '{0} compares words in context. Allow at least {1} min. You can keep reading.':
+      '{0} compare les mots en contexte. Prévoyez au moins {1} min. Vous pouvez continuer à lire.',
   'The model is downloaded first, once for all texts: {0} MB, {1}.':
       'Le modèle est d’abord téléchargé, une seule fois pour tous les textes : {0} Mo, {1}.',
   'Perhaps wrong: {0}': 'Peut-être erroné : {0}',

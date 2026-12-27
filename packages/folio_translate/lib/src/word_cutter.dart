@@ -1,10 +1,16 @@
 import 'byte_pieces.dart';
 import 'gguf.dart';
 import 'tokenizer.dart';
+import 'wordpiece.dart';
 
 /// Cuts single words into the numbers of the pieces that RoBERTa or
 /// XLM-RoBERTa knows, as if they stood within a sentence.
 List<int> Function(String word) wordCutter(GgufFile file) {
+  if (file.values['tokenizer.ggml.pre'] == 'bert') {
+    final pieces = WordPieces(file);
+    // Multilingual cased BERT retains accents and case.
+    return (word) => [for (final unit in pieces.units(word)) ...pieces.pieces(unit[0]!)];
+  }
   if (file.values['tokenizer.ggml.model'] == 'gpt2') {
     final pieces = BytePieces(file);
     return (word) => pieces.encode(' $word');

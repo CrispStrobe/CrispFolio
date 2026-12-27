@@ -199,6 +199,7 @@ class Shelf extends ChangeNotifier
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
+  final studyLayouts = <String, Map<String, String>>{};
   final _nlpSelections = <String, String>{};
 
   CrispNlpModel? passageModel(String language) {
@@ -412,7 +413,8 @@ class Shelf extends ChangeNotifier
   final adding = <(String, AidKind), double?>{};
 
   /// What stands below each word there, besides the translation.
-  bool showTransliteration = true, showGlosses = true;
+  bool showTransliteration = true;
+  final glossEditions = <String>{};
 
   /// Whether words are shown with the points or accents that were added.
   bool showPoints = true;
@@ -628,6 +630,18 @@ class Shelf extends ChangeNotifier
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
+      studyLayouts.clear();
+      if (s['studyLayouts'] case final Json layouts) {
+        for (final entry in layouts.entries) {
+          if (entry.value case final Json rows) {
+            studyLayouts[entry.key] = {
+              for (final row in rows.entries)
+                if (const {'open', 'closed', 'hidden'}.contains(row.value))
+                  row.key: row.value as String,
+            };
+          }
+        }
+      }
       _nlpSelections.clear();
       if (s['nlpSelections'] case final Json choices) {
         for (final m in allModels.whereType<CrispNlpModel>()) {
@@ -652,7 +666,9 @@ class Shelf extends ChangeNotifier
       bySentence = s['bySentence'] as bool? ?? true;
       linkAlone = s['linkAlone'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
-      showGlosses = s['glosses'] as bool? ?? true;
+      glossEditions
+        ..clear()
+        ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
       arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
@@ -1114,13 +1130,14 @@ class Shelf extends ChangeNotifier
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
+      'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
-      'glosses': showGlosses,
+      'glossEditions': glossEditions.toList(),
       'points': showPoints,
       'caseEndings': showCaseEndings,
       'arabicLetters': arabicLetters.name,
@@ -1285,7 +1302,13 @@ class Shelf extends ChangeNotifier
   /// the id of the linked text: a new one if the two were divided differently.
   /// An installed [model] does it better but more slowly. If the texts are divided
   /// differently, an installed model for meaning helps to match the sentences.
-  Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
+  Future<String> linkWords(
+    String source,
+    String translation, {
+    WordLinkModel? model,
+    MeaningSearchModel? semantic,
+    bool autoSemantic = true,
+  }) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
     final token = _linkCancels[key] = CancellationToken();
@@ -1297,7 +1320,11 @@ class Shelf extends ChangeNotifier
       final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation];
-      final reader = alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast);
+      final reader =
+          semantic ??
+          (autoSemantic
+              ? alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast)
+              : null);
       var job = (
         directions: null as SentenceDirections?,
         source: await _bytes(source),

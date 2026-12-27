@@ -224,9 +224,9 @@ nice -n 10 dart packages/folio_tools/tool/evaluate_quran_roots.dart /path/to/mor
 ## Arabic passage predictions
 
 On 27 December 2026 the native helper processed the same 26 verses from the
-morphology 0.4 file above in four configurations. The sample includes 1:1,
+morphology 0.4 file above in six configurations. The sample includes 1:1,
 2:255, 114:1 and verse 1 of every fifth sura starting at 2 through 112.
-All four runs matched all 184 written words at their original UTF-8 offsets.
+All six runs matched all 184 written words at their original UTF-8 offsets.
 
 | Model | Input | Unclassified (X) out of 184 | Same class out of 62 |
 | --- | --- | ---: | ---: |
@@ -234,6 +234,8 @@ All four runs matched all 184 written words at their original UTF-8 offsets.
 | `nlp-ar-v3` | Without vowel marks | 64 | 43 |
 | `nlp-ar-v3-distilled` | Original | 156 | 6 |
 | `nlp-ar-v3-distilled` | Without vowel marks | 68 | 42 |
+| `nlp-ar-v3-continued` | Original | 130 | 9 |
+| `nlp-ar-v3-continued` | Without vowel marks | 50 | 39 |
 
 Only 62 words had one segment and a mapped tag. The comparison pairs V, N,
 PN, PRON, P, ADJ and CONJ with VERB, NOUN, PROPN, PRON, ADP, ADJ and CCONJ,
@@ -242,9 +244,9 @@ in annotation conventions remain. The fixed sample overrepresents opening
 verses and cannot establish general accuracy or rank the models. Keep the
 edition’s morphology available even when a prediction looks plausible.
 
-The continued Arabic model was added after this measurement. The script
-checks all registered Arabic variants. With the helper and all three models
-installed, run
+The continued model left fewer words unclassified while agreeing on fewer
+of the 62 comparable tags without vowel marks. To reproduce the check,
+install the helper and all three pinned Arabic models, then run
 
 ```sh
 nice -n 19 dart packages/folio_tools/tool/check_arabic_tags.dart /path/to/morph.txt

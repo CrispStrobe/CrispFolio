@@ -1,5 +1,28 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Zoom in": "Vergrößern",
+  "Zoom out": "Verkleinern",
+  "Fit page": "Ganze Seite",
+  "Full screen": "Vollbild",
+  "Exit full screen": "Vollbild verlassen",
+  "Matching method": "Zuordnungsverfahren",
+  "Uses shared Strong’s numbers": "Verwendet gemeinsame Strong-Nummern",
+  "Keep links supported in both directions.": "Zuordnungen in beiden Richtungen prüfen.",
+  "Mutual best matches": "Beiderseits beste Treffer",
+  "Mutual best matches with a second pass": "Beiderseits beste Treffer in zwei Durchgängen",
+  "One-to-one assignment": "Eins-zu-eins-Zuordnung",
+  "Best match for each source word": "Bester Treffer je Ausgangswort",
+  "Best match for each translated word": "Bester Treffer je Zielwort",
+  "Unsupported language pair": "Sprachpaar nicht unterstützt",
+  "Experimental for this language pair": "Für dieses Sprachpaar experimentell",
+  "Customize study pane": "Studienbereich anpassen",
+  "Expanded": "Aufgeklappt",
+  "Collapsed": "Eingeklappt",
+  "Hidden": "Ausgeblendet",
+  "Move up": "Nach oben",
+  "Move down": "Nach unten",
+  "Suggested analyses": "Analysevorschläge",
+  "Models unavailable on this device": "Auf diesem Gerät nicht verfügbare Modelle",
   "Vocalized": "Vokalisiert",
   "Unvocalized": "Unvokalisiert",
   "Choose prediction model": "Modell für die Vorhersage wählen",
@@ -316,8 +339,7 @@ const german = {
   'Finding the names in {0}': 'Namen werden gesucht: {0}',
   '{0}: the names are marked now': '{0}: die Namen sind jetzt bezeichnet',
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
-  'Points and accents were added to this text by a program':
-      'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Vowel marks via {0}': 'Vokalzeichen per {0}',
   'Kaufmann Mishnah readings': 'Mischna-Lesarten nach Kaufmann',
   'Learn the points from this text, too: {0}': 'Die Vokalzeichen auch aus diesem Text lernen: {0}',
   'In a test, {0} of 100 words were right with it, {1} without':
@@ -625,10 +647,8 @@ const german = {
   'Link words automatically': 'Wörter automatisch verknüpfen',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',
-  'A language model compares each sentence with its translation and finds far more of the '
-          'right words. Here this takes {0} min or more. You can go on reading.':
-      'Ein Sprachmodell vergleicht jeden Satz mit seiner Übersetzung und findet weit mehr der '
-      'richtigen Wörter. Hier dauert das {0} min oder länger. Sie können weiterlesen.',
+  '{0} compares words in context. Allow at least {1} min. You can keep reading.':
+      '{0} vergleicht Wörter im Kontext. Rechnen Sie mit mindestens {1} Min. Sie können weiterlesen.',
   'The model is downloaded first, once for all texts: {0} MB, {1}.':
       'Das Modell wird zuerst heruntergeladen, einmal für alle Texte: {0} MB, {1}.',
   'Perhaps wrong: {0}': 'Vielleicht falsch: {0}',

@@ -236,198 +236,224 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
               ),
             ),
-        if (show(_StudyTask.notes) && mark != null && mark.note.isNotEmpty) ...[
-          if (scripture) SectionTitle(tr('Personal note')),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
-          ),
-        ],
-        if (show(_StudyTask.notes) && personal.isNotEmpty) ...[
-          SectionTitle(tr('Personal notes')),
-          for (final note in personal)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(note.place),
-              subtitle: SelectableText(note.note),
-              trailing: IconButton(
-                icon: const Icon(Icons.edit_note),
-                tooltip: tr('Change the note'),
-                onPressed: () => editNote(context, note),
-              ),
-            ),
-        ],
-        if (task == _StudyTask.words && _bible)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: Text(tr('Bible dictionaries')),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const ScriptureSources(type: 'bible-dictionaries'),
-                ),
-              ),
-            ),
-          ),
-        if (task == _StudyTask.words && scripture)
-          Later<List<Json>>(_editions, explain: explain, _wordSources),
-        if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
-          PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
-        if (_isRange && task == _StudyTask.words) ...[
-          Row(
-            children: [
-              IconButton(
-                tooltip: tr('Previous passage'),
-                icon: const Icon(Icons.chevron_left),
-                onPressed: _wordPassage > passage ? () => setState(() => _wordPassage--) : null,
-              ),
-              Expanded(
-                child: Text(
-                  shownRef(_pack.refs[_wordPassage], info.references),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              IconButton(
-                tooltip: tr('Next passage'),
-                icon: const Icon(Icons.chevron_right),
-                onPressed: _wordPassage < lastPassage ? () => setState(() => _wordPassage++) : null,
+        StudySections('passage', [
+          StudySection('personal', tr('Personal notes'), [
+            if (show(_StudyTask.notes) && mark != null && mark.note.isNotEmpty) ...[
+              if (scripture) SectionTitle(tr('Personal note')),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
               ),
             ],
-          ),
-          for (
-            var t = _pack.start(_wordPassage);
-            t < _pack.end(_wordPassage);
-            t = _pack.writtenWord(t).$2
-          )
-            _parsedWord(context, _pack, t, widget.onWord),
-        ],
-        // The Bible has no hexameters, and a chance finding would mislead.
-        if (!_isRange && !_bible && !isQuran(_pack) && from < to && _supportsMetre(info.language))
-          VerseMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
-        if (!_isRange && task == _StudyTask.all) QuickTranslation(_pack, passage),
-        if (!_isRange && from < to && show(_StudyTask.words)) ...[
-          if (!scripture)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                onPressed: () => setState(() => _words = !_words),
-                child: Text(_words ? tr('Hide the words') : tr('Word by word')),
-              ),
-            ),
-          if (_words || task == _StudyTask.words)
-            for (var t = from; t < to; t = _pack.writtenWord(t).$2)
-              _parsedWord(context, _pack, t, widget.onWord),
-        ],
-        if (show(_StudyTask.readings))
-          for (final a in annotations)
-            if (a.type != 'note') _annotation(context, a),
-        if (show(_StudyTask.compare))
-          Later<List<Json>>(
-            _editions,
-            explain: explain,
-            (rows) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (rows.isEmpty && task == _StudyTask.compare)
-                  Message(tr('No other installed edition covers this passage.')),
-                if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
-                for (final (index, e) in _ordered(rows).indexed)
-                  if (index < 2) ...[
-                    Row(
-                      children: [
-                        Expanded(child: SectionTitle(e['title'] as String)),
-                        if (task == _StudyTask.compare) _preference(_shelf, e['id'] as String),
-                      ],
-                    ),
-                    _edition(context, e),
-                  ] else
-                    ExpansionTile(
-                      tilePadding: EdgeInsets.zero,
-                      key: ValueKey(e['id']),
-                      title: Text(e['title'] as String),
-                      leading: task == _StudyTask.compare
-                          ? _preference(_shelf, e['id'] as String)
-                          : null,
-                      children: [_edition(context, e)],
-                    ),
-              ],
-            ),
-          ),
-        if (task == _StudyTask.compare) _moreSources(context, notes: false),
-        if (task == _StudyTask.notes)
-          Wrap(
-            children: [_browseNotes(context, _pack, passage), _moreSources(context, notes: true)],
-          ),
-        if (show(_StudyTask.notes))
-          Later<List<Json>>(
-            _notes,
-            explain: explain,
-            (notes) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (task == _StudyTask.notes &&
-                    notes.isEmpty &&
-                    bundled.isEmpty &&
-                    personal.isEmpty &&
-                    (mark?.note.isEmpty ?? true))
-                  Message(tr('No notes for this passage.')),
-                if (notes.isNotEmpty || bundled.isNotEmpty) SectionTitle(tr('Study notes')),
-                for (final id in {for (final n in _ordered(notes)) n['id'] as String})
-                  if (_shelf.packs.where((p) => p.id == id).firstOrNull case final source?)
-                    ExpansionTile(
-                      tilePadding: EdgeInsets.zero,
-                      key: ValueKey(id),
-                      leading: task == _StudyTask.notes ? _preference(_shelf, id) : null,
-                      title: Text(source.shownTitle),
-                      subtitle: Text(
-                        [trLanguage(source.language), ?source.shownEdition].join(' · '),
-                      ),
-                      initiallyExpanded:
-                          !scripture || widget.detail.commentaryIds != null || _isRange,
-                      children: [
-                        for (final n in notes.where((n) => n['id'] == id)) ...[
-                          if (_isRange || notes.length > 1 || n['ref'] != _ref)
-                            Text(
-                              shownRef((n['ref'] as String).split('~').first, source.references),
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          SelectableText(
-                            n['text'] as String,
-                            textDirection: directionOf(n['text'] as String),
-                            style: readingStyle(
-                              context,
-                              n['language'] as String,
-                              _shelf.textSize * 0.88,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                        ],
-                        SourceCredit(source),
-                      ],
-                    ),
-                if (bundled.isNotEmpty)
-                  ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    title: Text(noteSourceOf(info.id) ?? info.shownEdition ?? info.shownTitle),
-                    subtitle: Text(tr('Included with this edition')),
-                    children: [
-                      for (final a in bundled) _annotation(context, a),
-                      SourceCredit(info, name: tr('Notes in the text')),
-                    ],
+            if (show(_StudyTask.notes) && personal.isNotEmpty) ...[
+              SectionTitle(tr('Personal notes')),
+              for (final note in personal)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(note.place),
+                  subtitle: SelectableText(note.note),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.edit_note),
+                    tooltip: tr('Change the note'),
+                    onPressed: () => editNote(context, note),
                   ),
-              ],
-            ),
-          ),
-        if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
-        if (!_isRange && show(_StudyTask.related)) ...[
-          _CrossReferences(_pack, passage),
-          _PassageCitations(_pack, passage),
-          _CitingArticles(_pack, passage),
-        ],
-        if (show(_StudyTask.related) && from < _pack.end(lastPassage))
-          _Similar(_pack, passage, lastPassage),
+                ),
+            ],
+          ]),
+          StudySection('words', tr('Words'), [
+            if (task == _StudyTask.words && _bible)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.menu_book_outlined, size: 18),
+                  label: Text(tr('Bible dictionaries')),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ScriptureSources(type: 'bible-dictionaries'),
+                    ),
+                  ),
+                ),
+              ),
+            if (task == _StudyTask.words && scripture)
+              Later<List<Json>>(_editions, explain: explain, _wordSources),
+            if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
+              PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
+            if (_isRange && task == _StudyTask.words) ...[
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: tr('Previous passage'),
+                    icon: const Icon(Icons.chevron_left),
+                    onPressed: _wordPassage > passage ? () => setState(() => _wordPassage--) : null,
+                  ),
+                  Expanded(
+                    child: Text(
+                      shownRef(_pack.refs[_wordPassage], info.references),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Next passage'),
+                    icon: const Icon(Icons.chevron_right),
+                    onPressed: _wordPassage < lastPassage
+                        ? () => setState(() => _wordPassage++)
+                        : null,
+                  ),
+                ],
+              ),
+              for (
+                var t = _pack.start(_wordPassage);
+                t < _pack.end(_wordPassage);
+                t = _pack.writtenWord(t).$2
+              )
+                _parsedWord(context, _pack, t, widget.onWord),
+            ],
+            // The Bible has no hexameters, and a chance finding would mislead.
+            if (!_isRange &&
+                !_bible &&
+                !isQuran(_pack) &&
+                from < to &&
+                _supportsMetre(info.language))
+              VerseMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
+            if (!_isRange && task == _StudyTask.all) QuickTranslation(_pack, passage),
+            if (!_isRange && from < to && show(_StudyTask.words)) ...[
+              if (!scripture)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    onPressed: () => setState(() => _words = !_words),
+                    child: Text(_words ? tr('Hide the words') : tr('Word by word')),
+                  ),
+                ),
+              if (_words || task == _StudyTask.words)
+                for (var t = from; t < to; t = _pack.writtenWord(t).$2)
+                  _parsedWord(context, _pack, t, widget.onWord),
+            ],
+          ]),
+          StudySection('readings', tr('Readings'), [
+            if (show(_StudyTask.readings))
+              for (final a in annotations)
+                if (a.type != 'note') _annotation(context, a),
+            if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
+          ]),
+          StudySection('compare', tr('Compare'), [
+            if (show(_StudyTask.compare))
+              Later<List<Json>>(
+                _editions,
+                explain: explain,
+                (rows) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (rows.isEmpty && task == _StudyTask.compare)
+                      Message(tr('No other installed edition covers this passage.')),
+                    if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
+                    for (final (index, e) in _ordered(rows).indexed)
+                      if (index < 2) ...[
+                        Row(
+                          children: [
+                            Expanded(child: SectionTitle(e['title'] as String)),
+                            if (task == _StudyTask.compare) _preference(_shelf, e['id'] as String),
+                          ],
+                        ),
+                        _edition(context, e),
+                      ] else
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          key: ValueKey(e['id']),
+                          title: Text(e['title'] as String),
+                          leading: task == _StudyTask.compare
+                              ? _preference(_shelf, e['id'] as String)
+                              : null,
+                          children: [_edition(context, e)],
+                        ),
+                  ],
+                ),
+              ),
+            if (task == _StudyTask.compare) _moreSources(context, notes: false),
+          ]),
+          StudySection('notes', tr('Notes'), [
+            if (task == _StudyTask.notes)
+              Wrap(
+                children: [
+                  _browseNotes(context, _pack, passage),
+                  _moreSources(context, notes: true),
+                ],
+              ),
+            if (show(_StudyTask.notes))
+              Later<List<Json>>(
+                _notes,
+                explain: explain,
+                (notes) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (task == _StudyTask.notes &&
+                        notes.isEmpty &&
+                        bundled.isEmpty &&
+                        personal.isEmpty &&
+                        (mark?.note.isEmpty ?? true))
+                      Message(tr('No notes for this passage.')),
+                    if (notes.isNotEmpty || bundled.isNotEmpty) SectionTitle(tr('Study notes')),
+                    for (final id in {for (final n in _ordered(notes)) n['id'] as String})
+                      if (_shelf.packs.where((p) => p.id == id).firstOrNull case final source?)
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          key: ValueKey(id),
+                          leading: task == _StudyTask.notes ? _preference(_shelf, id) : null,
+                          title: Text(source.shownTitle),
+                          subtitle: Text(
+                            [trLanguage(source.language), ?source.shownEdition].join(' · '),
+                          ),
+                          initiallyExpanded:
+                              !scripture || widget.detail.commentaryIds != null || _isRange,
+                          children: [
+                            for (final n in notes.where((n) => n['id'] == id)) ...[
+                              if (_isRange || notes.length > 1 || n['ref'] != _ref)
+                                Text(
+                                  shownRef(
+                                    (n['ref'] as String).split('~').first,
+                                    source.references,
+                                  ),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              SelectableText(
+                                n['text'] as String,
+                                textDirection: directionOf(n['text'] as String),
+                                style: readingStyle(
+                                  context,
+                                  n['language'] as String,
+                                  _shelf.textSize * 0.88,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                            ],
+                            SourceCredit(source),
+                          ],
+                        ),
+                    if (bundled.isNotEmpty)
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(noteSourceOf(info.id) ?? info.shownEdition ?? info.shownTitle),
+                        subtitle: Text(tr('Included with this edition')),
+                        children: [
+                          for (final a in bundled) _annotation(context, a),
+                          SourceCredit(info, name: tr('Notes in the text')),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+          ]),
+          StudySection('related', tr('Related passages'), [
+            if (!_isRange && show(_StudyTask.related)) ...[
+              _CrossReferences(_pack, passage),
+              _PassageCitations(_pack, passage),
+              _CitingArticles(_pack, passage),
+            ],
+            if (show(_StudyTask.related) && from < _pack.end(lastPassage))
+              _Similar(_pack, passage, lastPassage),
+          ]),
+        ], focused: task != _StudyTask.all),
         if (scripture)
           Align(
             alignment: AlignmentDirectional.centerStart,

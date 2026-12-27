@@ -46,6 +46,16 @@ void main() {
       final pack = await _open(collection.entry(work));
       final pages = pack.annotations.where((a) => a.data.containsKey('canvas'));
       expect(pages, hasLength(ms.value));
+      expect(
+        pack.annotations.where(
+          (a) => a.type == 'page' && a.data['image']!.startsWith('https://iiif.ub.uni-leipzig.de/'),
+        ),
+        hasLength(ms.value),
+      );
+      expect(
+        pack.annotations.where((a) => a.type == 'line' && a.data.containsKey('bbox')),
+        isNotEmpty,
+      );
       for (final page in pages) {
         expect(page.data['canvas'], startsWith('https://iiif.ub.uni-leipzig.de/'));
         expect(pack.refs[pack.passageOf(page.start)], startsWith("${page.data['n']}."));

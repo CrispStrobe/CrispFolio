@@ -72,7 +72,7 @@ List<ImportResult> _citationLibrary() => [
 
 Future<void> openAquinas(WidgetTester tester) async {
   // Find the installed work even on screens that only show the top of Browse.
-  await tester.enterText(find.byType(TextField), 'Summa Theologiae');
+  await tester.enterText(find.byType(TextField), 'aquinas-st');
   await tester.pumpAndSettle();
   await tapVisible(tester, find.text('Summa Theologiae'));
 }

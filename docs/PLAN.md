@@ -2,6 +2,13 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### Reader checks
+
+- Measure peak browser memory for a whole-book UGARIT alignment on desktop
+  and a complete Lisān article translation on a phone.
+- Verify any full English or German Lisān edition against a redistributable
+  source and its license before offering it as an alternative to machine translation.
+
 ### Desktop study verification
 
 - Check the signed desktop package with a missing helper, a missing model,
@@ -218,9 +225,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     provenance. Follow [DIA-01 to DIA-10](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)
     one branch at a time.
 23. **Scholarly reading and comparison**
-    - **Word alignment for `ar ↔ de` / `he ↔ de` / modern pairs**: convert & benchmark multilingual
-      neural aligners (`awesome-align` Apache-2.0 / `multilingual-e5` SimAlign MIT) per language
-      pair (`grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en`, `hbo-de`) against gold alignments.
+    - Benchmark the selectable awesome-align and SimAlign methods against gold
+      alignments for `grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en` and `hbo-de`.
+      Compare the multilingual BERT results with multilingual E5 before
+      recommending a default for additional pairs.
     - Generate complete paradigms using the engines in items 17 and 21 and
       distinguish hypothetical forms from those attested in the text.
     - Reduce conflicting root guesses on weak roots and attached particles.

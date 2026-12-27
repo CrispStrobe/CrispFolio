@@ -204,8 +204,26 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    this.matching = WordMatching.softmax,
     super.sha256,
   });
+
+  final WordMatching matching;
+
+  WordLinkModel withMatching(WordMatching method) => WordLinkModel(
+    id: id,
+    title: title,
+    megabytes: megabytes,
+    from: from,
+    to: to,
+    licence: licence,
+    credit: credit,
+    address: address,
+    sha256: this.sha256,
+    matching: method,
+  );
+
+  bool supportsPair(PackInfo a, PackInfo b) => fits(a, b) || fits(b, a);
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;

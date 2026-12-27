@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:url_launcher/url_launcher.dart' show launchUrl;
+
 import '../theme.dart';
 import '../words/words.dart';
 
@@ -118,14 +120,13 @@ List<FolioPage> folioPagesOf(Pack pack) {
     return low;
   }
 
-  var foundLineGeometry = false;
   for (final a in pack.annotations) {
     if (a.type == 'line' && a.start < pack.tokenCount) {
       final bbox = _parseRect(a.data['bbox']);
       final polygon = _parseOffsets(a.data['polygon']);
       final baseline = _parseOffsets(a.data['baseline']);
       if (bbox == null && polygon.isEmpty && baseline.isEmpty) continue;
-      foundLineGeometry = true;
+
       final passage = pack.passageOf(a.start);
       final pageIdx = pageIndexForToken(a.start);
       final doubt = doubtsByPassage[passage];
@@ -158,14 +159,20 @@ List<FolioPage> folioPagesOf(Pack pack) {
       );
     }
   }
-  if (!foundLineGeometry) return const [];
 
-  final pageKeys = {...linesByPage.keys, ...marginsByPage.keys}.toList()..sort();
+  final pageKeys = {
+    ...linesByPage.keys,
+    for (final (i, ann) in pageAnns.indexed)
+      if (ann.start < pack.tokenCount &&
+          (ann.data['image'] ?? '').isNotEmpty &&
+          (int.tryParse(ann.data['width'] ?? '') ?? 0) > 0 &&
+          (int.tryParse(ann.data['height'] ?? '') ?? 0) > 0)
+        i,
+  }.toList()..sort();
   final pages = <FolioPage>[];
   for (final key in pageKeys) {
     final lines = linesByPage[key] ?? const <FolioLine>[];
-    if (lines.isEmpty) continue;
-    lines.sort((a, b) => a.passage.compareTo(b.passage));
+    if (lines.isNotEmpty) lines.sort((a, b) => a.passage.compareTo(b.passage));
     final margins = marginsByPage[key] ?? const <FolioMargin>[];
     final ann = key >= 0 && key < pageAnns.length ? pageAnns[key] : null;
     final parsedWidth = double.tryParse(ann?.data['width'] ?? '');
@@ -189,15 +196,17 @@ List<FolioPage> folioPagesOf(Pack pack) {
     final height = (parsedHeight != null && parsedHeight > 0)
         ? parsedHeight
         : math.max(maxY * 1.08, 100.0);
-    final folio = ann?.data['n'] ?? lines.first.ref.split('.').first;
+    final folio = ann?.data['n'] ?? lines.firstOrNull?.ref.split('.').first ?? '${key + 1}';
+    final last = key + 1 < pageAnns.length ? pageAnns[key + 1].start : pack.tokenCount;
     pages.add(
       FolioPage(
         folio: folio,
         image: ann?.data['image'] ?? '',
         width: width,
         height: height,
-        firstPassage: lines.first.passage,
-        lastPassage: lines.last.passage,
+        firstPassage: lines.firstOrNull?.passage ?? pack.passageOf(ann!.start),
+        lastPassage:
+            lines.lastOrNull?.passage ?? pack.passageOf((last - 1).clamp(0, pack.tokenCount - 1)),
         lines: lines,
         margins: margins,
       ),
@@ -231,6 +240,8 @@ class FolioScanView extends StatefulWidget {
     this.localImages = const {},
     this.onAttachImage,
     this.onClose,
+    this.onExpand,
+    this.expanded = false,
     this.imageProviderBuilder,
   });
 
@@ -241,7 +252,8 @@ class FolioScanView extends StatefulWidget {
   final void Function(int passage) onSelectPassage;
   final Map<String, Uint8List> localImages;
   final Future<void> Function(String folio)? onAttachImage;
-  final VoidCallback? onClose;
+  final VoidCallback? onClose, onExpand;
+  final bool expanded;
 
   /// Optional override for resolving a folio's [ImageProvider] (used in tests).
   final ImageProvider? Function(FolioPage page, Uint8List? localBytes)? imageProviderBuilder;
@@ -252,6 +264,18 @@ class FolioScanView extends StatefulWidget {
 
 class _FolioScanViewState extends State<FolioScanView> {
   final _transform = TransformationController();
+  final _viewport = GlobalKey();
+
+  void _zoom(double factor) {
+    final center = _viewport.currentContext!.size!.center(Offset.zero);
+    final old = _transform.value.getMaxScaleOnAxis();
+    final ratio = (old * factor).clamp(1.0, 8.0) / old;
+    _transform.value = Matrix4.identity()
+      ..translateByDouble(center.dx * (1 - ratio), center.dy * (1 - ratio), 0, 1)
+      ..scaleByDouble(ratio, ratio, 1, 1)
+      ..multiply(_transform.value);
+  }
+
   bool _showLines = true;
   bool _showDoubts = true;
   late int _pageIndex = folioIndexForPassage(
@@ -384,12 +408,45 @@ class _FolioScanViewState extends State<FolioScanView> {
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Text(tr('Folio {0}', [page.folio]), style: theme.textTheme.titleSmall),
                   ),
-                FilterChip(
-                  label: Text(tr('Lines')),
-                  selected: _showLines,
+                if (widget.onExpand != null)
+                  IconButton(
+                    tooltip: widget.expanded ? tr('Exit full screen') : tr('Full screen'),
+                    icon: Icon(widget.expanded ? Icons.fullscreen_exit : Icons.fullscreen),
+                    onPressed: widget.onExpand,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                IconButton(
+                  tooltip: tr('Zoom in'),
+                  icon: const Icon(Icons.zoom_in),
+                  onPressed: () => _zoom(1.5),
                   visualDensity: VisualDensity.compact,
-                  onSelected: (v) => setState(() => _showLines = v),
                 ),
+                IconButton(
+                  tooltip: tr('Zoom out'),
+                  icon: const Icon(Icons.zoom_out),
+                  onPressed: () => _zoom(1 / 1.5),
+                  visualDensity: VisualDensity.compact,
+                ),
+                IconButton(
+                  tooltip: tr('Fit page'),
+                  icon: const Icon(Icons.fit_screen),
+                  onPressed: () => _transform.value = Matrix4.identity(),
+                  visualDensity: VisualDensity.compact,
+                ),
+                if (page.imageUrl case final url?)
+                  IconButton(
+                    tooltip: tr('Source'),
+                    icon: const Icon(Icons.open_in_new),
+                    onPressed: () => launchUrl(url),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                if (page.lines.isNotEmpty)
+                  FilterChip(
+                    label: Text(tr('Lines')),
+                    selected: _showLines,
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (v) => setState(() => _showLines = v),
+                  ),
                 if (page.doubtCount > 0)
                   FilterChip(
                     label: Text(tr('Doubts ({0})', [page.doubtCount])),
@@ -423,9 +480,10 @@ class _FolioScanViewState extends State<FolioScanView> {
           ),
           Expanded(
             child: InteractiveViewer(
+              key: _viewport,
               transformationController: _transform,
               minScale: 0.6,
-              maxScale: 5.0,
+              maxScale: 8.0,
               boundaryMargin: const EdgeInsets.all(40),
               child: Center(
                 child: Padding(
@@ -515,7 +573,7 @@ class _FolioScanViewState extends State<FolioScanView> {
                     ],
                   )
                 : Text(
-                    image == null && page.image.isNotEmpty
+                    (image == null || page.lines.isEmpty) && page.image.isNotEmpty
                         ? tr('Scan image: {0}', [page.image])
                         : tr('Select a line on the folio to jump to it'),
                     maxLines: 1,

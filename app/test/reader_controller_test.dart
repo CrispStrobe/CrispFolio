@@ -15,6 +15,8 @@ void main() {
     final storage = MemoryStorage();
     final shelf = await shelfWith([greek(), latin(), lexicon()], storage: storage);
     shelf
+      ..glossEditions.add('gnt')
+      ..studyLayouts['word'] = {'guesses': 'closed', 'articles': 'hidden', 'word': 'open'}
       ..recordReading('gnt')
       ..recordReading('vulgate')
       ..recordReading('gnt')
@@ -23,6 +25,9 @@ void main() {
     await shelf.rememberStudyTask('gnt', 'words');
     await shelf.rememberStudyTask('vulgate', 'notes');
     final again = await shelfWith([], storage: storage);
+    expect(again.glossEditions, {'gnt'});
+    expect(again.studyLayouts['word']!.keys, ['guesses', 'articles', 'word']);
+    expect(again.studyLayouts['word']!['articles'], 'hidden');
     expect(again.studyTasks, {'gnt': 'words', 'vulgate': 'notes'});
     expect(again.recentTexts, ['gnt', 'vulgate']);
     expect(again.preferredSources, {'gnt'});

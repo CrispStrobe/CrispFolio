@@ -107,6 +107,39 @@ void main() {
     });
   }
 
+  testWidgets('word view uses the chosen edition and opts in to its embedded glosses separately', (
+    tester,
+  ) async {
+    ImportResult make(String id, String language, String word) => ImportResult(
+      PackBuilder(info(id, language, 'bible'))
+        ..passage('JHN.1.1')
+        ..token(word, layers: id == 'gr' ? {'gloss': 'unrequested'} : {'link:gr': '1'}),
+    );
+    final shelf = await shelfWith([
+      make('gr', 'grc', 'λόγος'),
+      make('en', 'en', 'word'),
+      make('de', 'de', 'Wort'),
+    ]);
+    shelf
+      ..views['gr'] = ReadingView.words
+      ..beside['gr'] = 'en';
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of gr'));
+    InterlinearText line() => tester.widget<InterlinearText>(find.byType(InterlinearText).first);
+    expect(line().glosses, isFalse);
+    await tapVisible(tester, find.byTooltip('Show another text beside this one'));
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'de'),
+    );
+    expect(line().translation?.info.id, 'de');
+    expect(shelf.beside['gr'], 'de');
+    await tapVisible(tester, find.byTooltip('Options'));
+    await tapVisible(tester, find.text('Glosses · Title of gr'));
+    expect(line().glosses, isTrue);
+    expect(line().translation?.info.id, 'de');
+  });
+
   testWidgets('a translation read word by word has the original below', (tester) async {
     ImportResult text(String id, String language, List<String> words) {
       final builder = PackBuilder(info(id, language, 'bible'))..passage('JHN.1.1');
