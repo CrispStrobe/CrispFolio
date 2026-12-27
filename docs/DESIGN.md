@@ -1056,6 +1056,9 @@ edits the text also translates it, so there the editor counts for the translatio
 The names of Migne's translators come from the heading of the work or the title page of the volume. They are given in
 their own languages, `Pierre Poussines` for `Petrus Possinus`, where these are known.
 
+`dart run packages/folio_tools/tool/translations.dart <file>` writes all of it as JSON lines, one for each translation and work, for
+the dataset (`catalog/translations.jsonl`).
+
 #### Greek that the Archive could not read
 
 Most volumes of the Patrologia Graeca were read with Latin letters only. The word file of the scan still tells where
