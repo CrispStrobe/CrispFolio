@@ -43,6 +43,11 @@ Completed plan items and lanes, newest first.
 - **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
   Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-french-wikisource)).
+- **DID-05 follow-up.**
+  [Optional learned votes](HEXAMETER.md#learned-latin-quantities)
+  recovered 41 ordinary and 37 mixed readings on 2,493 additional Latin
+  verses. Mixed acceptance fell by 72 on 133,797 prose windows.
+
 - **Greek plays, Ghazali, the *Kalevala* and the *Heimskringla* in English.** 51 more works from Wikisource, 1 million words: Aristophanes' eleven comedies, all seven tragedies of
   Sophocles in Plumptre's verse and of Aeschylus in Swanwick's, four of Aeschylus in Morshead's, fifteen of Euripides in Way's, Hanno's voyage and the *Periplus of the Erythraean Sea*,
   al-Ghazali's *Confessions* beside the Arabic and his *Alchemy of Happiness* twice. 47 stand beside the original

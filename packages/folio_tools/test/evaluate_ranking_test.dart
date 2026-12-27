@@ -5,6 +5,20 @@ import '../tool/benchmark_metre.dart' show scheme;
 import '../tool/evaluate_ranking.dart';
 
 void main() {
+  test('learned quantities rank unmarked words without overriding written lengths', () {
+    // Hypotactic, Thebaid 1.12. See docs/HEXAMETER.md.
+    const line = 'quod saevae Iunonis opus cui sumpserit arcus';
+    const hints = {'iunonis': 'iūnōnĭs', 'opus': 'ŏpŭs'};
+    String? read(String text, Map<String, String> words) =>
+        scheme(scanLatinHexameter(text, quantityHints: words));
+    expect(read(line, {}), 'SDSSD');
+    expect(read(line, hints), 'SSDSD');
+    expect(read(line, {'iunonis': 'iūnōnĭ', 'opus': 'ŏpŭm'}), 'SDSSD');
+    final marked = line.replaceFirst('Iunonis opus', 'Iūnōnĭs ŏpŭs');
+    expect(read(marked, {}), 'SSDSD');
+    expect(read(marked, {'iunonis': 'iŭnŏnīs', 'opus': 'ōpūs'}), 'SSDSD');
+  });
+
   test('training counts use only validated five-foot patterns', () {
     expect(frequencies(['{"scheme":"DSDDD"}', '{"scheme":"DSDDD"}']), {'DSDDD': 2});
     expect(() => frequencies([]), throwsFormatException);

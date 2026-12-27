@@ -635,6 +635,7 @@ class _RawSyllable {
     required this.fixedLong,
     required this.fixedShort,
     required this.preference,
+    required this.vote,
     required this.hint,
   });
 
@@ -643,6 +644,7 @@ class _RawSyllable {
   bool fixedLong;
   final bool fixedShort;
   final int preference;
+  final int vote;
   final int hint;
   bool byPosition = false;
   bool elided = false;
@@ -657,6 +659,9 @@ class _RawSyllable {
 ///
 /// Set [mixedText] for conservative screening when the input may be prose.
 /// This excludes uncommon cadences, including some genuine epic lines.
+/// [quantityHints] supplies experimental soft votes keyed by lowercase plain
+/// spelling. Values use the same letters with macrons or breves. Explicit
+/// quantities and the built-in dictionary take precedence.
 /// [schemePrior] optionally breaks exact score ties using five-foot D/S counts.
 HexameterLineScan scanLatinHexameter(
   String line, {
@@ -664,6 +669,7 @@ HexameterLineScan scanLatinHexameter(
   String language = 'la',
   bool mixedText = false,
   Map<String, int>? schemePrior,
+  Map<String, String>? quantityHints,
 }) {
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
@@ -705,6 +711,7 @@ HexameterLineScan scanLatinHexameter(
           splitU: splitU,
           splitTroia: splitTroia,
           schemePrior: schemePrior,
+          quantityHints: quantityHints,
           mixedText: mixedText,
         );
         best ??= reading.scan;
@@ -741,6 +748,7 @@ HexameterLineScan scanLatinHexameter(
   required bool splitU,
   required bool splitTroia,
   required Map<String, int>? schemePrior,
+  required Map<String, String>? quantityHints,
   required bool mixedText,
 }) {
   final raw = <_RawSyllable>[];
@@ -760,6 +768,13 @@ HexameterLineScan scanLatinHexameter(
     final hint =
         _quantityHints[plain] ??
         (plain.endsWith('que') ? _quantityHints[plain.substring(0, plain.length - 3)] : null);
+    final candidate = hint != null ? null : quantityHints?[plain];
+    final inferred =
+        candidate != null &&
+            candidate.length == plain.length &&
+            candidate.split('').map(_stripMacron).join() == plain
+        ? candidate
+        : null;
     final prefix = _glideI.firstMatch(plain);
     final glideU = _glideU.hasMatch(plain) && !(splitU && plain.startsWith('suet'))
         ? plain.indexOf('su') + 1
@@ -793,6 +808,15 @@ HexameterLineScan scanLatinHexameter(
       final diphthong = joined || _ligatures.contains(ch);
       final end = i + (joined ? 2 : 1);
       final mark = hint != null && i < hint.length ? hint[i] : '';
+      final learned =
+          inferred == null || diphthong || _longVowels.contains(ch) || _shortVowels.contains(ch)
+          ? ''
+          : inferred[i];
+      final vote = _longVowels.contains(learned)
+          ? 4
+          : _shortVowels.contains(learned)
+          ? -4
+          : 0;
       final preference = _longVowels.contains(mark)
           ? 10
           : _shortVowels.contains(mark)
@@ -805,6 +829,7 @@ HexameterLineScan scanLatinHexameter(
           fixedLong: diphthong || _longVowels.contains(ch),
           fixedShort: _shortVowels.contains(ch),
           preference: preference,
+          vote: vote,
           hint: diphthong || _longVowels.contains(ch) || _shortVowels.contains(ch)
               ? 0
               : _longVowels.contains(mark)
@@ -1044,7 +1069,7 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(
   bool canBeShort(int idx) => !raw[idx].fixedLong;
 
   List<Map<int, SyllableQuantity>>? best;
-  int preference(int idx) => raw[idx].fixedLong ? 0 : raw[idx].preference;
+  int preference(int idx) => raw[idx].fixedLong ? 0 : raw[idx].preference + raw[idx].vote;
 
   // A break after the third foot's first long is common. An exact word
   // boundary between feet three and four is less usual in Latin epic.

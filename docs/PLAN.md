@@ -108,10 +108,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Next verification
 
-- **DID-05A–C**. Check the seven [additional frequency losses](HEXAMETER.md#latin-quantity-review)
-  on fresh Latin authors. Test real quotations with source
-  boundaries before considering any passage filter in the reader.
-  Keep both experimental rankings off by default.
+- **DID-05A–C**. Freeze the [learned Latin votes](HEXAMETER.md#learned-latin-quantities)
+  and compare exact schemes, pauses and paired prose changes on unseen
+  authors before shipping any dictionary. Review seven frequency losses
+  separately. Check real quotation boundaries before enabling passage filters.
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
