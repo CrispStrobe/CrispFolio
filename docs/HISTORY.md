@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **Greek of more volumes of Migne.** 34, 127, 132, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  735,207 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 
