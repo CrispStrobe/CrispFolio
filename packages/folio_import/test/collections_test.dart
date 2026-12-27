@@ -1040,7 +1040,7 @@ void main() {
     expect({for (final w in latin) w.id}, {for (var n = 1; n <= 221; n++) 'migne-latina.$n'});
     expect(latin.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     final greek = await worksOf(named('patrologia-graeca-migne'));
-    expect(greek, hasLength(164));
+    expect(greek, hasLength(266));
     expect(
       {for (final w in greek) int.parse(w.id.split('.')[1])},
       {for (var n = 1; n <= 161; n++) n},
@@ -1051,6 +1051,17 @@ void main() {
     expect(
       named('patrologia-graeca-migne').entry(archive).info().licence.id,
       'LicenseRef-Public-Domain',
+    );
+    // Its Greek was read by a model that has to be named, and has a note of its own.
+    final read = named(
+      'patrologia-graeca-migne',
+    ).entry(greek.firstWhere((w) => w.id == 'migne-graeca.10.grc')).info();
+    expect(read.attribution, contains('CLLG Polytonic Greek Model'));
+    expect(read.notes, contains(contains('read from the pictures')));
+    expect(read.notes, isNot(contains(contains('were illegible'))));
+    expect(
+      named('patrologia-graeca-migne').entry(archive).info().notes,
+      contains(contains('were illegible')),
     );
   });
   test('the works of the Patrologia Graeca have authors and columns', () async {
