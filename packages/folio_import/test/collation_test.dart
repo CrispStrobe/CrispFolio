@@ -130,6 +130,16 @@ void main() {
     expect(TextStates.of(pack).states.keys, ['A', 'B']);
     expect(_text(pack, 'A'), 'in principio est');
     expect(_text(pack, 'B'), 'in primo erat');
+
+    // Its words are not lost if a manuscript leads.
+    final other = _pack(
+      'ref\ttext\tA\tB\n\tin principio\tin principio\tin primo\n1\terat\test\terat',
+      base: 'B',
+    );
+    expect([other.refs[0], other.refs[1]], ['0', '1']);
+    expect(other.passageText(0).trim(), 'in primo');
+    expect(_text(other, 'text'), 'in principio');
+    expect(_text(other, 'A', 1), 'est');
   });
 
   test('a text and its translations are no collation', () {

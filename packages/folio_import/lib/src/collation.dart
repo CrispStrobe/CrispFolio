@@ -483,7 +483,7 @@ ImportResult importCollation(Collation collation, PackInfo info, {String? base})
   // What the editor made is no witness, unless another text is read instead.
   final witnesses = [
     for (var i = 0; i < signs.length; i++)
-      if (i != collation.edition) i,
+      if (i != collation.edition || i != lead) i,
   ];
   final states = handsAmong({
     for (final i in witnesses)
@@ -618,9 +618,11 @@ ImportResult importCollation(Collation collation, PackInfo info, {String? base})
 /// The passages of [collation]. Without references they are counted, and end with a sentence.
 Iterable<(String, List<CollatedPlace>)> _numbered(Collation collation, int lead) sync* {
   var number = 0;
+  final cited = collation.passages.any((p) => p.$1.isNotEmpty);
   for (final (ref, places) in collation.passages) {
-    if (ref.isNotEmpty) {
-      yield (ref, places);
+    // What stands above the first reference is no passage 1.
+    if (cited) {
+      yield (ref.isEmpty ? '0' : ref, places);
       continue;
     }
     var part = <CollatedPlace>[], words = 0;
