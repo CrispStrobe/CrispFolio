@@ -3,6 +3,7 @@ import 'package:xml/xml.dart';
 
 import 'ocr.dart' show brokenWords;
 import 'report.dart';
+import 'tei_spans.dart';
 import 'tei_states.dart';
 import 'tokenise.dart';
 import 'vetera_novis.dart' show isOnlyNumber;
@@ -93,6 +94,7 @@ ImportResult importTei(
       document.descendantElements.any(
         (e) => e.localName == 'sourceDoc' || e.localName == 'surface' && e.parentElement == null,
       )) {
+    closeSpans(document, result, transcript: true);
     _readSourceDoc(document, result, states);
     states.addTo(result.pack, _placesOf(result.pack));
     return result;
@@ -102,6 +104,7 @@ ImportResult importTei(
   final spoken = <_Turn>[];
   for (final text in outer) {
     prepare?.call(text);
+    closeSpans(text, result);
     _closeWords(text);
     _joinWords(text, info.language);
     _TeiWalker(
@@ -865,6 +868,10 @@ class _TeiWalker {
     switch (name) {
       case 'note' || 'app' || 'choice' || 'del' || 'surplus':
         _editorial(e, name, n);
+      case 'seg' when e.getAttribute('type') == struckOut:
+        final start = _text.length;
+        _children(e);
+        _mark('deleted', start, {'kind': surplus, ..._attributes(e)});
       case 'add' || 'supplied' || 'unclear':
         final start = _text.length, about = _attributes(e);
         if (name == 'add') _additions.add(about['change'] ?? about['hand'] ?? '');
@@ -1136,7 +1143,7 @@ class _TeiWalker {
       case 'app':
         // Its words stand in the text already, and it says itself where.
         if (states.isApart(e)) return;
-        final (:shown, :readings, :apart, :notes) = states.readings(e);
+        final (:shown, :readings, :apart, :notes, :edges) = states.readings(e);
         if (shown == null) return;
         _children(shown);
         // Those that are marked as words do not go on in what stands beside them.
@@ -1147,6 +1154,9 @@ class _TeiWalker {
         }
         for (final note in notes) {
           _mark('note', _text.length, {'text': note, 'kind': 'apparatus'});
+        }
+        for (final edge in edges) {
+          _mark(TeiStates.edge, start, edge);
         }
       case 'choice':
         const printed = ['orig', 'sic', 'abbr'];

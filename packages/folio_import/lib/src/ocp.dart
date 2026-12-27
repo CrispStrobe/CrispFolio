@@ -101,6 +101,22 @@ ImportResult importOcpWitness(
           result.warn('Unit not attested by selected witness');
         }
         final last = result.pack.tokenCount;
+        // Those that agree, too: of a manuscript that is not named, nothing is known here.
+        if (base != null && alternatives.isNotEmpty) {
+          result.pack.annotations.add(
+            Annotation('reading', first, last, {
+              'text': value(base),
+              'shown': 'yes',
+              'wit': [
+                for (final s in {witness, ...alternatives})
+                  if (supporters(base).contains(s)) s,
+              ].join(' '),
+              'unit': id,
+              'option': base.getAttribute('option') ?? '',
+              'sourceRef': ref,
+            }),
+          );
+        }
         for (final siglum in alternatives) {
           final matches = readings.where((r) => supporters(r).contains(siglum)).toList();
           if (matches.length > 1) throw FormatException('Ambiguous alternative: $ref');

@@ -71,12 +71,37 @@ void main() {
     expect(pack.tokenCount, 2);
     expect(List.generate(pack.passageCount, (i) => pack.refs[i]), ['1.2:u1', '1.2:u2']);
     final notes = pack.annotations.where((a) => a.type == 'reading').toList();
-    expect(notes.map((n) => n.data['text']), ['ἀλήθεια', '', 'μόνον']);
-    expect(notes[1].data['omission'], 'true');
-    expect(notes[2].data['baseSupport'], 'unattested');
-    expect(notes[2].start, notes[2].end);
-    expect(notes[2].data['sourceRef'], '1.2:u3');
+    expect(notes.map((n) => n.data['text']), ['λόγος', 'ἀλήθεια', 'ἐστίν', '', 'μόνον']);
+    expect(notes[3].data['omission'], 'true');
+    expect(notes[4].data['baseSupport'], 'unattested');
+    expect(notes[4].start, notes[4].end);
+    expect(notes[4].data['sourceRef'], '1.2:u3');
     expect(result.warnings['Unit not attested by selected witness'], 1);
+  });
+
+  test('witnesses that agree with the text are named, others not', () {
+    final pack = Pack.open(
+      importOcpWitness(
+        xml
+            .replaceFirst('mss="A">ἐστίν', 'mss="A B">ἐστίν')
+            .replaceFirst('<reading option="1" mss="B"/>', ''),
+        info,
+        versionIndex: 0,
+        versionTitle: 'Greek',
+        witness: 'A',
+        alternatives: {'AA', 'B'},
+      ).pack.build(),
+    );
+    final states = TextStates.of(pack);
+    List<String> basis(String id) => [
+      for (final p in states.places)
+        if (p.end > p.start) states.readingOf(id, p).$2.name,
+    ];
+    expect(basis('A'), ['attested', 'attested']);
+    expect(basis('B'), ['attested', 'attested']);
+    expect(basis('AA'), ['attested', 'unrecorded']);
+    expect(states.textOf(pack, 0, 'B').map((r) => r.text).join().trim(), 'ἀλήθεια');
+    expect(states.textOf(pack, 1, 'B').map((r) => r.text).join().trim(), 'ἐστίν μόνον');
   });
 
   test('reject mixed-language alternatives and changed version identity', () {

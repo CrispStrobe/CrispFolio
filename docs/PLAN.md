@@ -182,11 +182,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   at 30 in Greek plays, then check Homer and Seneca. Preserve sentence
   matching where the ranges are ambiguous.
 
-### States of a text
-
-1. Import `lacunaStart`, `witEnd`, `delSpan` and transpositions, and record
-   witnesses that agree with the base text in OCP files.
-
 ### Latin sources
 
 - Seek editions with usable licences for Peter Damian, Rupert of Deutz, Honorius,

@@ -74,6 +74,76 @@ cause="itacism">uenyt</rdg></rdgGrp></app>, <app><lem wit="#U">uidit</lem><rdg w
     expect(p.annotations.where((a) => a.type == 'note').single.data['text'], 'often discussed');
   });
 
+  test('witnesses that begin, end or have a gap lack the text there', () {
+    final p = import(
+      '<p n="1">a <app><lem>b</lem><rdg wit="#X"><witStart/></rdg></app> c</p>'
+      '<p n="2">d <app><lem>e</lem><rdg wit="#A">E</rdg><rdg wit="#X"><witEnd/></rdg></app> f</p>'
+      '<p n="3">g <app><lem>h</lem><rdg wit="#G"><lacunaStart/></rdg></app> i '
+      '<app><lem>k</lem><rdg wit="#A">K</rdg></app> '
+      '<app><lem>l</lem><rdg wit="#G"><lacunaEnd/>L</rdg></app> m</p>',
+    );
+    final s = TextStates.of(p);
+    String text(String id) => [
+      for (var i = 0; i < 3; i++)
+        s
+            .textOf(p, i, id)
+            .map((r) => r.basis == StateBasis.lacking ? '#' : r.text)
+            .join(' ')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim(),
+    ].join('|');
+    expect(text('X').replaceAll(RegExp('#( #)+'), '#'), '# b c|d e #|#');
+    expect(text('G').replaceAll(RegExp('#( #)+'), '#'), 'a b c|d e f|g # L m');
+    expect(text('A'), 'a b c|d E f|g h i K l m');
+  });
+
+  test('stretches that are deleted or added over several lines', () {
+    const verses =
+        '<l n="1">a <delSpan spanTo="#z"/>b</l><l n="2">c d</l>'
+        '<sp><speaker>X</speaker><l n="3">e<anchor xml:id="z"/> f</l></sp>';
+    // The editor of a print holds the verses to be spurious; they remain.
+    final p = import(verses);
+    expect(
+      [
+        for (final i in [0, 1, 3]) p.text(p.start(i), p.end(i)).trim(),
+      ],
+      ['a b', 'c d', 'e f'],
+    );
+    final struck = p.annotations.where(isStruckOut).toList();
+    expect([for (final a in struck) p.text(a.start, a.end).trim()], ['b', 'c d', 'e']);
+    expect(TextStates.mayBeIn(p), isFalse);
+    // Here somebody did it in the manuscript.
+    final q = import(verses.replaceFirst('spanTo', 'hand="#h" spanTo'));
+    expect(q.text(q.start(0), q.end(0)).trim(), 'a');
+    expect(of(q, TextStates.first), startsWith('a b'));
+    expect(of(q, TextStates.last).trim(), 'a');
+    final r = import(
+      '<p n="1">a <addSpan hand="#h" spanTo="#z"/>b <hi>c</hi><anchor xml:id="z"/> d</p>',
+    );
+    expect(of(r, TextStates.first).replaceAll(RegExp(r'\s+'), ' '), 'a d');
+    expect(of(r, 'h').replaceAll(RegExp(r'\s+'), ' '), 'a b c d');
+  });
+
+  test('a stretch without its end is reported', () {
+    for (final body in [
+      '<p n="1">a <anchor xml:id="z"/>b <delSpan spanTo="#z"/>c</p>',
+      '<p n="1">a b <delSpan spanTo="#nowhere"/>c</p>',
+    ]) {
+      final result = importTei('<TEI><text><body>$body</body></text></TEI>', info('la'));
+      expect(result.warnings.keys.single, contains('without its end'));
+      expect(Pack.open(result.pack.build()).tokenCount, 3);
+    }
+  });
+
+  test('words that were moved', () {
+    final p = import(
+      '<p n="1">x <seg xml:id="a">one two</seg> and <seg xml:id="b">three</seg> y</p>'
+      '<listTranspose><transpose hand="#h"><ptr target="#b"/><ptr target="#a"/></transpose></listTranspose>',
+    );
+    expect(p.text(p.start(0), p.end(0)).trim(), 'x one two and three y');
+    expect(of(p, 'h').replaceAll(RegExp(r'\s+'), ' '), 'x three and one two y');
+  });
+
   test('lost pages and doubtful witnesses are not omissions', () {
     final p = import(
       '''
