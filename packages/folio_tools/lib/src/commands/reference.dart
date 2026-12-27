@@ -410,18 +410,18 @@ Future<Json> _comments(Library library, Pack text, String ref, Set<String>? sour
     'notes': [
       for (final info in commentaries)
         if (sources == null || sources.isEmpty || sources.contains(info.id))
-        if (await openOnce(library, info.id) case final pack)
-          for (final p in passages)
-            for (final q in pack.find(text.refs[p]))
-              {
-                'id': info.id,
-                'title': info.title,
-                'language': info.language,
-                'ref': pack.refs[q],
-                'text': pack.passageText(q),
-                'licence': info.licence.id,
-                'attribution': info.attribution,
-              },
+          if (await openOnce(library, info.id) case final pack)
+            for (final p in passages)
+              for (final q in pack.find(text.refs[p]))
+                {
+                  'id': info.id,
+                  'title': info.title,
+                  'language': info.language,
+                  'ref': pack.refs[q],
+                  'text': pack.passageText(q),
+                  'licence': info.licence.id,
+                  'attribution': info.attribution,
+                },
     ],
   };
 }
@@ -434,7 +434,8 @@ Future<Json> _notes(Library library, Json a) async {
       .toSet();
   if (a['text'] case final String id) {
     final text = await openOnce(library, id);
-    if (text.info.references != 'bible') return _comments(library, text, a['ref'] as String, sources);
+    if (text.info.references != 'bible')
+      return _comments(library, text, a['ref'] as String, sources);
   }
   final numbering = _numbering(a);
   final ends = _bibleRangeEnds(a['ref'] as String);

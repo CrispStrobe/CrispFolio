@@ -364,7 +364,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Hadith variants respect the distribution and are separately searchable', (tester) async {
+  testWidgets('Hadith variants respect the distribution and are separately searchable', (
+    tester,
+  ) async {
     final shelf = await shelfWith([], forStore: false);
     await tester.pumpWidget(
       ShelfScope(
@@ -389,7 +391,9 @@ void main() {
   testWidgets('Hadith search filters vocalized offers and keeps installed reports once', (
     tester,
   ) async {
-    final report = hadithEditions.singleWhere((e) => e.info().id.contains('.al-tusi.'));
+    final report = hadithEditions.singleWhere(
+      (e) => e.info().id.contains('tahdhib-al-ahkam-vol-5.'),
+    );
     final other = hadithEditions.first;
     final shelf = await shelfWith([importPlain('حَدِيث', other.info())], forStore: true);
     await tester.pumpWidget(
@@ -399,7 +403,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'tusi');
+    await tester.enterText(find.byType(TextField), 'tusi vol 5');
     await tester.pumpAndSettle();
     expect(tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id, report.info().id);
     await tester.enterText(find.byType(TextField), 'hadith');

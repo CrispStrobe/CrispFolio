@@ -495,7 +495,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
             ? names(w.shownTitle)
             : names('$known ${w.title} ${w.shownTitle}') ||
                   w.variants.any(
-                    (t) => ids.contains(t.id) || t.isScan && (_matchesQueryInfo(t.info, _query) || (t.facsimile?.witness.matches(_query) ?? false)),
+                    (t) =>
+                        ids.contains(t.id) ||
+                        t.isScan &&
+                            (_matchesQueryInfo(t.info, _query) ||
+                                (t.facsimile?.witness.matches(_query) ?? false)),
                   )) {
           works.add(w);
           if (!names('$known ${w.title} ${w.shownTitle}')) {

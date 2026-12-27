@@ -536,7 +536,7 @@ inherits the app sandbox. For a universal Mac release append
 `'-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0`.
 Set `CRISPNLP_SOURCE` to reuse an existing checkout with ggml initialized.
 
-For a standalone helper, build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-compact/tools/nlp).
+For a standalone helper, build `crisp-ar` in a [CrispEmbed checkout with the v3 runtime](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic/tools/nlp).
 The standalone build requires ggml. These commands start in that checkout.
 
 ```sh
@@ -549,8 +549,7 @@ export CRISPNLP_EXECUTABLE="$PWD/build-nlp/crisp-ar"
 Launch the desktop app from the same environment or put `crisp-ar` beside its executable
 (`crisp-ar.exe` on Windows). Open a passage reference and choose the CrispNLP download
 action. **Choose prediction model** lists compatible variants, sizes and installed
-files. The app remembers the selection per language. The [compact Q8_0 model](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
-is the default. The reader downloads your choice only after you ask and checks its SHA-256. Subsequent predictions work offline. The
+files. The app remembers the selection per language. See the [default models](docs/crispnlp.md#default-models). The reader downloads your choice only after you ask and checks its SHA-256. Subsequent predictions work offline. The
 number after the arrow identifies the predicted head word in this passage. The button
 to remove the selected model appears once it is installed. Web and mobile builds hide this
 desktop-only action. Results identify the model variant. An `X` indicates
@@ -562,7 +561,7 @@ edition’s own tags beside predictions for exactly aligned words.
 The command line can also use its own local model folder under `FOLIO_HOME`.
 
 ```sh
-folio get nlp-ar-v3 nlp-grc-v3 nlp-he-v3 nlp-fa-v3 nlp-la-v3
+folio get nlp-ar-v3-distilled nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled
 echo 'وكتب علي' | folio nlp ar
 echo 'قُلْ هُوَ اللَّهُ أَحَدٌ' | folio nlp ar --without-vowels
 echo 'Ἐν ἀρχῇ ἦν ὁ λόγος.' | folio nlp grc
@@ -574,8 +573,8 @@ echo 'Arma virumque cano.' | folio nlp la
 Give one passage of at most 64 KiB on standard input. The output is UTF-8 JSON.
 Offsets are half-open byte ranges in the exact input, including intervening whitespace.
 Head indices start at zero in JSON. A root points to itself. For the reader, displayed
-indices start at one. Only the local `crisp-ar` process receives the passage. It uses
-the experimental runtime flag `CRISPEMBED_ARABIC_NLP=1` for all five languages.
+indices start at one. Only the local `crisp-ar` process receives the passage. The distilled
+models and expanded Greek are selected by default. Use `CRISPNLP_REFINED=0` for the original models.
 The models have different training coverage. Verify predictions on historical texts
 against the edition or a lexicon, particularly Hebrew outside parliamentary language.
 

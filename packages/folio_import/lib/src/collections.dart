@@ -162,14 +162,15 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {
-        'medieval-ocr',
-        'medieval-tei',
-        'medieval-tei-research',
-        'scta',
-        'arabic-vocalized',
-        'historical-arabic-judaica',
-      }.contains(id)
+      notes:
+          const {
+            'medieval-ocr',
+            'medieval-tei',
+            'medieval-tei-research',
+            'scta',
+            'arabic-vocalized',
+            'historical-arabic-judaica',
+          }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -199,7 +200,9 @@ bool isVocalizedHadith(String id) {
       (base.contains('.hadith-api.') ||
           base.startsWith('arabic-vocalized.al-saduq.sifat-al-shia.thaqalayn.') ||
           base.startsWith('arabic-vocalized.al-kulayni.al-kafi.thaqalayn.') ||
-          base.startsWith('arabic-vocalized.al-tusi.tahdhib-al-ahkam.thaqalayn.'));
+          RegExp(
+            r'^arabic-vocalized\.al-tusi\.tahdhib-al-ahkam(?:-vol-[2-5])?\.thaqalayn\.',
+          ).hasMatch(base));
 }
 
 Iterable<CatalogueEntry> _sourceEntries(
@@ -1772,7 +1775,9 @@ final List<Collection> collections = [
     build: (info, work, fetch) async => importScta(
       work.place.startsWith('authors/')
           ? await _verifiedWitness(work, fetch)
-          : await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+          : await fetch(
+              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
+            ),
       info,
     ),
   ),

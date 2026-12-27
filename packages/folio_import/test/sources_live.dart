@@ -28,12 +28,15 @@ Future<Pack> _open(CatalogueEntry entry) async {
 }
 
 void main() {
-  test('published Hadith preserves all 1541 references and Arabic marks', () async {
-    final pack = await _open(hadithEditions.singleWhere((e) => e.info().id.contains('.al-tusi.')));
-    expect(pack.passageCount, 1541);
-    expect(pack.refs[0], '41.1.1.1');
-    expect(pack.passageText(0), startsWith('مَا أَخْبَرَنِي'));
-  });
+  for (final (i, count) in [1541, 1598, 1047, 1051, 1771].indexed) {
+    final work = i == 0 ? 'tahdhib-al-ahkam.' : 'tahdhib-al-ahkam-vol-${i + 1}.';
+    test('published Hadith volume ${i + 1} retains all $count reports and Arabic marks', () async {
+      final pack = await _open(hadithEditions.singleWhere((e) => e.info().id.contains(work)));
+      expect(pack.passageCount, count);
+      expect(pack.refs[0], '${41 + i}.1.1.1');
+      expect(pack.passageText(0), matches(RegExp(r'[ً-ْ]')));
+    });
+  }
   for (final ms in const {687: 5, 688: 26, 758: 15, 762: 5}.entries) {
     test('Leipzig ${ms.key} keeps folio references and source canvases', () async {
       final collection = collections.firstWhere((c) => c.id == 'medieval-tei');

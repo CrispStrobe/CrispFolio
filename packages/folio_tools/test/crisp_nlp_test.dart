@@ -90,7 +90,7 @@ void main() {
     expect(matchingEditionTags(pack, 0, {...doc, 'text': 'هو'}), isEmpty);
   });
 
-  test('passage models use the five compact pinned assets only', () {
+  test('the five default passage models use pinned assets', () {
     expect(crispNlpModels.map((m) => m.language).toSet(), {'ar', 'grc', 'he', 'fa', 'la'});
     expect(crispNlpFor('la-x-medieval')?.language, 'la');
     expect(crispNlpFor('hbo')?.language, 'he');
@@ -99,15 +99,15 @@ void main() {
     for (final m in crispNlpModels) {
       expect(allModels.singleWhere((other) => m.id == other.id), same(m));
       final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
-        '2' => const {
+        '0' => null,
+        '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
+        _ => const {
           'grc': 'expanded',
           'he': 'distilled',
           'fa': 'distilled',
           'la': 'distilled',
           'ar': 'distilled',
         }[m.language],
-        '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
-        _ => null,
       };
       expect(m.address, endsWith('/${m.language}_v3_${suffix ?? "md"}-q8_0.gguf'));
       expect(m.id, 'nlp-${m.language}-v3${suffix == null ? "" : "-$suffix"}');
