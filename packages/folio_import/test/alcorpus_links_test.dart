@@ -37,7 +37,7 @@ void main() {
   test('reordered chapter and unsupported chapter', () {
     final b = _sample(la, '5.5', 1, 17);
     expect(counterpartPassages(_sample(ar, '5.8', 1, 10), 0, b).first, 10);
-    expect(counterpartPassages(_sample(ar, '6.1', 1, 10), 0, b), isEmpty);
+    expect(counterpartPassages(_sample(ar, '11.1', 1, 10), 0, b), isEmpty);
   });
 
   test('optional hints handle marked words, separate occurrences and Latin forms', () {
@@ -64,6 +64,20 @@ void main() {
     expect(hits, {1: 3});
     expect(counterpartPassages(source, 0, target, cueToken: 2).first, 0);
     expect(counterpartPassages(target, 1, source, cueToken: 3).first, 0);
+  });
+
+  test('unpaired endings and compressed sections stay separate', () {
+    final a = _sample(ar, '10.4', 1, 10), b = _sample(la, '10.4', 1, 5);
+    for (var p = 4; p < 8; p++) {
+      expect(counterpartPassages(a, p, b), [2]);
+    }
+    expect(counterpartPassages(b, 2, a), everyElement(inInclusiveRange(4, 7)));
+    for (final (chapter, last, other) in [('7.3', 25, 11), ('10.3', 7, 5)]) {
+      final source = _sample(ar, chapter, 1, last), target = _sample(la, chapter, 1, other);
+      expect(counterpartPassages(source, last - 2, target), isNotEmpty);
+      expect(counterpartPassages(source, last - 1, target), isEmpty);
+      expect(counterpartPassages(target, other - 1, source), isNot(contains(last - 1)));
+    }
   });
 
   final snapshot = Platform.environment['ALCORPUS_SNAPSHOT'];
