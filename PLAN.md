@@ -120,5 +120,6 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
 - [ECC-05 — Translations](docs/CHURCH_SOURCES.md#translations-and-parallel-reading) · Trent, Vatican I and Leo XIII in English, German–English confessional texts and work-level links to the Fathers. Remaining work includes French transcriptions, independent checks of the corrected OCR and Latin counterparts.
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
-- ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
+- [ECC-03 — Canon law](docs/CHURCH_SOURCES.md#canon-law-witnesses) · All 2,414 Latin canons of 1917 and 1,971 Liber extra chapter links. Remaining work includes translation rights and print collation.
+- ECC-03 follow-up — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
 - ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
