@@ -1,0 +1,43 @@
+name: Publish verified Arabic index snapshots
+on:
+  push:
+    branches: [corpus/ar-coverage-publish-51]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
+          api=HfApi()
+          repo='cstr/crispfolio-sources'
+          ops=[]
+          expected={}
+          for group,digest in [
+              ('arabic','2ea3a50f0d168c5e3262b6a277764e32e06273fd9499bbd2e63319f8f039e5ac'),
+              ('openiti','413e3ed3711450db1bd37f6a43b7c9f53148ff4c2e53bd02df3c2ff7c40448dd')]:
+              data=Path(f'tool/{group}_coverage.jsonl').read_bytes()
+              if sha256(data).hexdigest()!=digest: raise ValueError(group)
+              path=f'catalog/{group}-coverage-{digest[:16]}.jsonl'
+              expected[path]=digest
+              ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=data))
+          rev=api.create_commit(repo_id=repo,repo_type='dataset',operations=ops,
+              parent_commit=api.dataset_info(repo).sha,
+              commit_message='Add verified Arabic coverage for 385 mirrored and 25 direct editions').oid
+          print('Publication',rev)
+          for path,digest in expected.items():
+              local=hf_hub_download(repo,path,repo_type='dataset',revision=rev,force_download=True)
+              if sha256(Path(local).read_bytes()).hexdigest()!=digest: raise ValueError(path)
+          print('Verified',rev)
+          PY
