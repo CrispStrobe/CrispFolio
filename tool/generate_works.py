@@ -915,7 +915,16 @@ def vetera_novis_safe():
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
 
 
+def blb_prints():
+    lines = [l.split('\t') for l in read(HERE + '/tool/blb_prints.txt').splitlines() if l and l[0] != '#']
+    prints = {'medieval-ocr.blb-' + number: rest for number, *rest in lines}
+    if len(prints) != len(lines) or any(len(p) != 3 or not all(p) for p in prints.values()):
+        raise ValueError('blb_prints.txt')
+    return prints
+
+
 def medieval_witnesses(collection):
+    prints = blb_prints() if collection == 'medieval-ocr' else {}
     batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
     for batch in batches:
         revision = batch['revision']
@@ -931,7 +940,14 @@ def medieval_witnesses(collection):
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
             place = '|'.join((w['path'], revision, w['sha256']))
-            yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
+            if ocr and w['id'] not in prints:
+                raise ValueError(w['id'] + ' is not in blb_prints.txt')
+            language, author, title = prints.get(w['id'], (w['language'], w['author'], w['title']))
+            edition = w['edition']
+            # The title of the library where ours is another one, for it is what the print has.
+            if ocr and re.sub(r' \(.*', '', title) not in w['title'] and w['title'][:40] not in edition:
+                edition = w['title'].replace('||', ' ').replace('//', '') + ' · ' + edition
+            yield row(w['id'], language, w['bytes'], author, title, edition,
                       place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
@@ -1120,14 +1136,15 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
     for w in data['works']:
         if w['collection'] != collection:
             continue
-        files = w['files']
+        # The tractate is read for its lines only.
+        files = {code: f for code, f in w['files'].items() if code != 'Talmud'}
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
         few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
         after = ([' Metsudah Publications and others'] if any('Metsudah' in v for v in versions) else []) + (
             [' Hebrew Wikisource'] if any('wikisource' in f['source'].lower() for f in files.values()) else [])
         yield row(f"{collection}.{w['id']}", 'arc' if collection == 'targums' else 'he',
-                  sum(f['bytes'] for f in files.values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
-                  '|'.join(f"{code}={f['path']}" for code, f in files.items()), w['licence'],
+                  sum(f['bytes'] for f in w['files'].values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
+                  '|'.join(f"{code}={f['path']}" for code, f in w['files'].items()), w['licence'],
                   'Sefaria, https://www.sefaria.org' + (', after' + ' and'.join(after) if after else ''),
                   {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
@@ -1277,6 +1294,7 @@ COLLECTIONS = {
     'bible-commentaries': lambda: sefaria_files('bible-commentaries'),
     'sefaria-pointed': lambda: sefaria_files('sefaria-pointed'),
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
+    'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     'hadith': hadith,
     'editions': editions,

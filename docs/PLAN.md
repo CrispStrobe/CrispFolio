@@ -126,8 +126,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - Identify the remaining anonymous quotations in Athenaeus and extend
   speaker attribution to Gellius, Macrobius, Plato and GLAUx.
-- Match new Arabic, Hebrew and early modern works to existing editions.
-  Check the four charter volumes for remnants of inline note markers.
+- **What came in lately** is compared with what was there: MGH, the Arabic and Latin Corpus, OpenITI, the prints of the
+  Badische Landesbibliothek. Each new collection needs the same look: authors under two names, and works that are here already.
+  In four volumes of charters of the MGH, a bracket after a word is what openMGH left of the signs of notes, `a)`.
+- **Abbreviations in early prints** are written out by hand so far, text by text, in the app or with `folio expand`. The prints from Reichenau
+  should be offered as finished packs with it, as the Cusanus is.
 
 ### Hebrew and Arabic pointing
 
@@ -135,9 +138,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from, 82.5 % with the rules. Of the wrong words, 55 % need a better choice between known forms, and to weigh
   what is there already differently [does not help](DESIGN.md). Further texts
   gain less each time, so a fourth version needs another architecture, or whole sentences as context.
-- **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
-  Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
-  comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+- **More Hebrew from Sefaria**: the *Halachot* of the Rosh and the commentaries on the Rif, as texts to read by themselves; Rashba,
+  once the rights in the edition of Oraita are clear, or from an old print. Commentaries on Rashi and Tosafot could stand beside
+  those: they quote them after ד״ה. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
 - **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join

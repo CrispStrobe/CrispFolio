@@ -1,8 +1,8 @@
 /// A word in running text: letters with their marks, and digits. An apostrophe
 /// or joiner belongs to a word only inside it, except the Greek elision signs,
-/// which may end one.
+/// which may end one. The old sign for `et`, `⁊`, is a word.
 final wordPattern = RegExp(
-  "[\\p{L}\\p{M}\\p{N}]+(?:['’ʼ\u200C\u0640][\\p{L}\\p{M}\\p{N}]+|[᾽ʼ])*",
+  "[\\p{L}\\p{M}\\p{N}⁊]+(?:['’ʼ\u200C\u0640][\\p{L}\\p{M}\\p{N}]+|[᾽ʼ])*",
   unicode: true,
 );
 

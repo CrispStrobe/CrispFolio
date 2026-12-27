@@ -120,10 +120,12 @@ def main():
             cache[key] = edition(args.snapshot, data["editions"][key])
         return paragraphs(cache[key], anchor)
 
+    occurrence = 0
     for link in links:
         target = link["latin"]
         ar, la = read(link["arabic"]), read(target)
-        for occurrence, (p, candidates) in enumerate(rank(ar, la, args.query, hint), 1):
+        for p, candidates in rank(ar, la, args.query, hint):
+            occurrence += 1
             print(json.dumps(dict(occurrence=occurrence, arabic_paragraph=p + link["arabic"]["paragraphs"][0] - 1, source=ar[p-1],
                                   target=target, candidates=[
                                       dict(paragraph=n + target["paragraphs"][0] - 1, cue=cue, text=la[n-1])

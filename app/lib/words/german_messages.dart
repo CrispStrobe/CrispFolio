@@ -378,6 +378,12 @@ const germanMessages = {
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
   'Commentaries on the Babylonian Talmud': 'Kommentare zum Babylonischen Talmud',
   'Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate': 'Raschi, Raschbam, die Tosafot und andere, wie sie der Wilnaer Talmud am Rand druckt, Zeile für Zeile, zum Lesen neben dem Traktat',
+  'Novellae and further commentaries on the Talmud': 'Novellen und weitere Kommentare zum Talmud',
+  'Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, to read beside the tractate': 'Rabbenu Chananel, Ramban, Ritva, Tosafot Rid, der Maharscha zu den Legenden und andere, zum Lesen neben dem Traktat',
+  'Where the edition only gives the page of the Talmud, a program found the line, by the words that a comment begins with. In a test with Rashi and the Tosafists, 95 of 100 were right. A comment whose words were not found stands with the one before it.': 'Wo die Ausgabe nur die Seite des Talmuds nennt, hat ein Programm die Zeile gefunden, nach den Wörtern, mit denen ein Kommentar beginnt. In einem Test mit Raschi und den Tosafisten waren 95 von 100 richtig. Ein Kommentar, dessen Wörter nicht gefunden wurden, steht beim vorigen.',
+  'No pages of the Talmud': 'Keine Seiten des Talmuds',
+  'comment whose line was not found put after the one before':
+      'Kommentar ohne gefundene Zeile zum vorigen gestellt',
   'Mishneh Torah': 'Mischne Tora',
   'The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew': 'Das Gesetzbuch des Maimonides in seinen vierzehn Büchern, mit der Einleitung, unpunktiertes Hebräisch',
   'Passages have the numbers of the lines of the Talmud that they explain.':

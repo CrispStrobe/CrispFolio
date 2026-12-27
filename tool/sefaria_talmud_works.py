@@ -3,9 +3,10 @@
 
     python3 tool/sefaria_talmud_works.py
 
-Writes tool/sefaria_talmud_works.json. Of the commentaries, those are taken whose comments stand at a leaf and
-line of the Talmud: Rashi, Rashbam, Tosafot, and the commentaries printed in place of Rashi on Nedarim and Tamid.
-Sefaria has many others, but orders them only by leaf. The licences are those of tool/sefaria_bible_works.py.
+Writes tool/sefaria_talmud_works.json. The comments of talmud-commentaries stand at a leaf and line of the Talmud:
+Rashi, Rashbam, Tosafot, and the commentaries printed in place of Rashi on Nedarim and Tamid. Sefaria orders those of
+talmud-novellae only by leaf; the importer finds the lines (packages/folio_import/lib/src/talmud_lines.dart), and gets
+the tractate for that. The licences are those of tool/sefaria_bible_works.py.
 """
 from __future__ import annotations
 
@@ -28,7 +29,25 @@ COMMENTARIES = {
     "Ran": ("ran", "Nissim of Gerona (Ran)", "Ran on"),
     "Mefaresh": ("mefaresh", "Anonymous (Mefaresh)", "Mefaresh on"),
 }
-COMMENTARY = re.compile(rf"({'|'.join(COMMENTARIES)}) on (.*)")
+# Those that explain Rashi and Tosafot (Maharsha's Halachot, Maharam) or the Rif (Ran, Nimukei Yosef) are left out,
+# as their words are found in too few lines, and Meiri, who tells the Talmud in his own words.
+NOVELLAE = {
+    "Rabbeinu Chananel": ("chananel", "Chananel ben Chushiel", "Rabbeinu Chananel on"),
+    "Rabbeinu Gershom": ("gershom", "Gershom ben Judah", "Rabbeinu Gershom on"),
+    "Chiddushei Ramban": ("ramban", "Nachmanides (Ramban)", "Ramban on"),
+    "Rashba": ("rashba", "Solomon ibn Adret (Rashba)", "Rashba on"),
+    "Ritva": ("ritva", "Yom Tov Asevilli (Ritva)", "Ritva on"),
+    "Tosafot Rid": ("rid", "Isaiah di Trani (Rid)", "Tosafot Rid on"),
+    "Commentary of the Rosh": ("rosh", "Asher ben Jehiel (Rosh)", "Commentary of the Rosh on"),
+    "Ri Migash": ("migash", "Joseph ibn Migash (Ri Migash)", "Ri Migash on"),
+    "Yad Ramah": ("ramah", "Meir Abulafia (Ramah)", "Yad Ramah on"),
+    "Chidushei Agadot": ("agadot", "Samuel Eidels (Maharsha)", "Maharsha, Chidushei Agadot on"),
+}
+KINDS = {"talmud-commentaries": COMMENTARIES, "talmud-novellae": NOVELLAE}
+COMMENTARY = re.compile(rf"({'|'.join([*COMMENTARIES, *NOVELLAE])}) on (.*?)(?: ((?:First|Second|Third) Recension))?")
+TRACTATE = "Wikisource Talmud Bavli"
+# A new edition, which Sefaria gives as in the public domain without a reason.
+UNCERTAIN = "(?i)torat.?emet|gerlitz"
 
 # Id, title, and the treatises in the order of Maimonides.
 BOOKS = {
@@ -87,8 +106,10 @@ def main() -> None:
     def kind(b: dict) -> str:
         if b["language"] != "Hebrew" or b["versionTitle"] == "merged":
             return ""
-        if b["categories"][:2] == ["Talmud", "Bavli"] and COMMENTARY.fullmatch(b["title"]):
-            return "talmud-commentaries"
+        if b["categories"][:2] == ["Talmud", "Bavli"] and (m := COMMENTARY.fullmatch(b["title"])):
+            return next(kind for kind, names in KINDS.items() if m[1] in names)
+        if b["categories"][:2] == ["Talmud", "Bavli"] and b["versionTitle"] == TRACTATE:
+            return "tractate"
         if b["categories"][:2] == ["Halakhah", "Mishneh Torah"] and b["title"].startswith("Mishneh Torah, "):
             return "mishneh-torah"
         return ""
@@ -99,7 +120,7 @@ def main() -> None:
     versions, category = collections.defaultdict(list), {}
     for (k, b), (text, size) in zip(found, starts):
         licence, source = value(text, "license"), value(text, "versionSource")
-        if licence in LICENCES and not re.search("(?i)torat.?emet", b["versionTitle"] + source):
+        if licence in LICENCES and not re.search(UNCERTAIN, b["versionTitle"] + source):
             versions[k, b["title"]].append({
                 "path": b["json_url"].removeprefix(FILES), "version": b["versionTitle"].strip(),
                 "source": source, "licence": licence, "bytes": size})
@@ -108,20 +129,25 @@ def main() -> None:
     chosen = {key: max(files, key=lambda v: v["bytes"]) for key, files in versions.items()}
 
     out = []
-    commentaries = sorted((title for k, title in chosen if k == "talmud-commentaries"),
-                          key=lambda t: (list(COMMENTARIES).index(COMMENTARY.fullmatch(t)[1]), t))
+    commentaries = sorted(((k, title) for k, title in chosen if k in KINDS),
+                          key=lambda c: (*(list(d).index(x) for d, x in ((KINDS, c[0]),
+                                         (KINDS[c[0]], COMMENTARY.fullmatch(c[1])[1]))), c[1]))
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        ordered = pool.map(lambda t: sections(FILES + chosen["talmud-commentaries", t]["path"]), commentaries)
-    for title, names in zip(commentaries, ordered):
-        file = chosen["talmud-commentaries", title]
-        if names != ["Daf", "Line", "Comment"]:
+        ordered = pool.map(lambda c: sections(FILES + chosen[c]["path"]), commentaries)
+    for (collection, title), names in zip(commentaries, ordered):
+        file = chosen[collection, title]
+        who, tractate, recension = COMMENTARY.fullmatch(title).groups()
+        files = {"": file}
+        if names[:1] != ["Daf"] or (collection == "talmud-commentaries" and names[1:] != ["Line", "Comment"]):
             print(f"Left out, by {names}: {title}")
             continue
-        who, tractate = COMMENTARY.fullmatch(title).groups()
-        slug, author, before = COMMENTARIES[who]
-        out.append({"collection": "talmud-commentaries", "id": f"{slug}.{re.sub('[^a-z]+', '-', tractate.lower())}",
-                    "author": author, "title": f"{before} {tractate}", "licence": NAMES[file["licence"]],
-                    "files": {"": file}})
+        if names[1:2] != ["Line"]:
+            files["Talmud"] = chosen["tractate", tractate]
+        slug, author, before = KINDS[collection][who]
+        name = " ".join(filter(None, [tractate, recension]))
+        out.append({"collection": collection, "id": f"{slug}.{re.sub('[^a-z]+', '-', name.lower())}",
+                    "author": author, "title": f"{before} {tractate}" + (f", {recension.lower()}" if recension else ""),
+                    "licence": NAMES[file["licence"]], "files": files})
     treatises = collections.defaultdict(dict)
     for (k, title), file in chosen.items():
         if k == "mishneh-torah":

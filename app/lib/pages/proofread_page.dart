@@ -4,21 +4,27 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show unloopLectorOutput;
+import 'package:folio_import/folio_import.dart' show unloopLectorOutput, entryOf;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart' show HtrLine, HtrPoint, HtrRecognizerKind;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import 'package:url_launcher/url_launcher.dart' show launchUrl, LaunchMode;
+
+import '../data/drey_proof.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/folio_scan.dart';
+import '../parts/offers.dart' show getEntry;
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'batch_ocr_page.dart';
 import 'contribute_page.dart';
+
+part 'proofread_editions.dart';
 
 /// OCR backend selection inside [ProofreadPage].
 enum OcrBackendChoice { auto, crispEmbed, llm, byokVision, server }
@@ -66,11 +72,93 @@ class _ProofreadPageState extends State<ProofreadPage> {
   int _ocrRevision = 0;
   final _pendingRuns = <Map<String, String>>[];
   bool _dirty = false;
+  String? _sessionReviewer;
+  DreyProof? _proof;
+  DreySpan? _selected;
+  bool _switching = false;
+  (Pack, ProofreadSummary)? _progress;
+  bool get _plain => _pack.info.id == DreyProof.reading;
+
+  ProofreadSummary get _summary {
+    if (_progress case (final pack, final summary) when identical(pack, _pack)) return summary;
+    final summary = summarizeProofread(_pack);
+    _progress = (_pack, summary);
+    return summary;
+  }
+
+  Future<void> _loadProof() async {
+    final proof = await DreyProof.load();
+    if (mounted && proof.matches(_pack)) {
+      setState(() {
+        _proof = proof;
+        _selected = proof.at(_plain, _passage).first;
+      });
+    }
+  }
+
+  void _showScan(DreySpan span) {
+    setState(() {
+      _ocrRevision++;
+      _selected = span;
+    });
+  }
+
+  Future<void> _switchEdition(DreySpan span) async {
+    if (_saving || _switching || _runningOcr) return;
+    if (_dirty) {
+      await _saveCurrent();
+      if (!mounted || _dirty) return;
+    }
+    final shelf = ShelfScope.of(context);
+    final target = _plain ? DreyProof.diplomatic : DreyProof.reading;
+    final revision = _ocrRevision;
+    setState(() => _switching = true);
+    try {
+      if (!shelf.has(target)) await getEntry(shelf, entryOf(target));
+      if (!mounted || !shelf.has(target)) return;
+      final pack = await shelf.open(target);
+      if (!mounted || _dirty || _saving || revision != _ocrRevision) return;
+      if (!_proof!.matches(pack)) {
+        shelf.notices.say(tr('This edition does not match the page index.'));
+        return;
+      }
+      setState(() {
+        final index = _plain ? span.line : span.paragraph;
+        _pack = pack;
+        _folios = folioPagesOf(pack);
+        _loadPassage(index);
+        _selected = span;
+      });
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    } finally {
+      if (mounted) setState(() => _switching = false);
+    }
+  }
+
+  Future<void> _history(List<ProofreadRevision> entries) async {
+    final restored = await showDialog<String>(
+      context: context,
+      builder: (_) => _RevisionList(entries),
+    );
+    if (!mounted || restored == null) return;
+    if (_dirty) {
+      ShelfScope.of(context).notices
+          .say(tr('Save your current draft before restoring a revision.'));
+      return;
+    }
+    setState(() {
+      _editor.text = restored;
+      _status = ProofreadStatus.unproofread;
+      _dirty = true;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _loadPassage(_passage);
+    if (DreyProof.supports(_pack)) unawaited(_loadProof());
   }
 
   @override
@@ -86,23 +174,26 @@ class _ProofreadPageState extends State<ProofreadPage> {
     _ocrRevision++;
     _pendingRuns.clear();
     _passage = index.clamp(0, _pack.passageCount - 1);
+    _selected = _proof?.at(_plain, _passage).first;
     final state = proofreadStateOf(_pack, _passage);
     _editor.text = _pack.passageText(_passage).trim();
     _note.text = state.note;
-    if (state.reviewer.isNotEmpty && _reviewer.text.isEmpty) {
-      _reviewer.text = state.reviewer;
-    }
+    // Only a name typed in this session may carry over to another passage.
+    _reviewer.text = _sessionReviewer ?? state.reviewer;
     _status = state.status;
     _dirty = false;
   }
 
-  Future<void> _selectPassage(int index) async {
+  Future<void> _selectPassage(int index, {DreySpan? scan}) async {
     if (_saving) return;
     if (_dirty) {
       await _saveCurrent();
       if (!mounted || _dirty) return;
     }
-    setState(() => _loadPassage(index));
+    setState(() {
+      _loadPassage(index);
+      if (scan != null) _selected = scan;
+    });
   }
 
   Future<void> _saveCurrent({ProofreadStatus? overrideStatus, bool advance = false}) async {
@@ -120,6 +211,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
         status: targetStatus,
         reviewer: _reviewer.text.trim(),
         note: _note.text.trim(),
+        replaceMetadata: true,
         ocrRuns: _pendingRuns,
       );
       await shelf.add(result.bytes);
@@ -188,6 +280,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Future<Uint8List?> _currentScanBytes(http.Client client, Shelf shelf) async {
+    if (_selected case final span?) {
+      if (_localImages[span.page] case final bytes?) return bytes;
+      final response = await client.get(_proof!.image(span.page));
+      return response.statusCode == 200 ? response.bodyBytes : null;
+    }
     if (_folios.isNotEmpty) {
       final page = _folios
           .where((p) => _passage >= p.firstPassage && _passage <= p.lastPassage)
@@ -344,6 +441,21 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!current()) return;
       if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
+      } else if (_selected != null) {
+        // Drey has page images but no coordinates for the current line.
+        // Never replace a single passage with the output of a full-page pass.
+        if (!mounted) return;
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr('Page OCR · copy the relevant passage')),
+            scrollable: true,
+            content: SelectableText(extracted),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+            ],
+          ),
+        );
       } else {
         setState(() {
           _pendingRuns.add({...run, 'text': extracted});
@@ -579,7 +691,13 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final wide = MediaQuery.sizeOf(context).width >= 900;
-    final summary = summarizeProofread(_pack);
+    final summary = _summary;
+    final history = _pack.passageCount == 0
+        ? <ProofreadRevision>[]
+        : proofreadHistoryOf(_pack, _passage);
+    final proof = _proof;
+    final selected = _selected;
+    final source = selected == null ? null : proof?.page(selected.page);
     final state = _pack.passageCount > 0
         ? proofreadStateOf(_pack, _passage)
         : const ProofreadState(status: ProofreadStatus.unproofread);
@@ -589,7 +707,16 @@ class _ProofreadPageState extends State<ProofreadPage> {
         ? proofreadDiff(rawOcr, _editor.text.trim())
         : const <DiffSegment>[];
 
-    final scanPane = _folios.isNotEmpty
+    final scanPane = proof != null && selected != null
+        ? _DreyScan(
+            proof: proof,
+            spans: proof.at(_plain, _passage),
+            selected: selected,
+            onPage: _showScan,
+            local: _localImages[selected.page],
+            onAttach: () => _attachFolioImage(selected.page),
+          )
+        : _folios.isNotEmpty
         ? FolioScanView(
             pack: _pack,
             pages: _folios,
@@ -752,6 +879,14 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 icon: const Icon(Icons.chevron_right),
               ),
               _menu(Icons.skip_next_outlined, tr('Go to the next one'), [
+                if (proof != null && selected != null)
+                  MenuItemButton(
+                    onPressed: () {
+                      final next = proof.nextQuestion(selected.page);
+                      unawaited(_selectPassage(_plain ? next.paragraph : next.line, scan: next));
+                    },
+                    child: MenuText(tr('Next editorial question')),
+                  ),
                 MenuItemButton(
                   onPressed: () =>
                       _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
@@ -839,6 +974,41 @@ class _ProofreadPageState extends State<ProofreadPage> {
         ),
         const SizedBox(height: 8),
 
+        if (selected != null) ...[
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: _switching || _saving || _runningOcr
+                  ? null
+                  : () => _switchEdition(selected),
+              icon: Icon(
+                shelf.has(_plain ? DreyProof.diplomatic : DreyProof.reading)
+                    ? Icons.swap_horiz
+                    : Icons.download,
+              ),
+              label: Text(
+                shelf.has(_plain ? DreyProof.diplomatic : DreyProof.reading)
+                    ? (_plain ? tr('Show diplomatic lines') : tr('Show reading paragraph'))
+                    : (_plain ? tr('Download diplomatic edition') : tr('Download reading edition')),
+              ),
+            ),
+          ),
+          if (_switching) const LinearProgressIndicator(),
+          if (source?['note'] case final String note)
+            Message(
+              note,
+              icon: source?['uncertain'] == true ? Icons.help_outline : Icons.info_outline,
+            ),
+        ],
+        if (history.isNotEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: _saving || _runningOcr ? null : () => _history(history),
+              icon: const Icon(Icons.history),
+              label: Text(tr('Correction history')),
+            ),
+          ),
         // Signs that a keyboard lacks
         Wrap(
           spacing: 6,
@@ -943,7 +1113,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
               child: TextField(
                 controller: _reviewer,
                 decoration: InputDecoration(labelText: tr('Reviewer')),
-                onChanged: (_) => setState(() => _dirty = true),
+                onChanged: (name) => setState(() {
+                  _sessionReviewer = name;
+                  _dirty = true;
+                }),
               ),
             ),
             const SizedBox(width: 10),
@@ -960,74 +1133,107 @@ class _ProofreadPageState extends State<ProofreadPage> {
       ],
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(tr('Proofread: {0}', [_pack.info.shownTitle]), overflow: TextOverflow.ellipsis),
-        actions: [
-          if (widget.onJump != null)
-            IconButton(
-              tooltip: tr('Open in reader'),
-              icon: const Icon(Icons.menu_book_outlined),
-              onPressed: () {
-                Navigator.of(context).pop();
-                widget.onJump!(_passage);
-              },
-            ),
-          BarAction(
-            onPressed: () => unawaited(
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (_) => ContributePage(pack: _pack)),
+    return PopScope<void>(
+      canPop: !_saving && !_dirty,
+      onPopInvokedWithResult: (popped, _) async {
+        if (popped || _saving || !_dirty) return;
+        final save = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tr('Save this draft before leaving?')),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(tr('Discard draft')),
               ),
-            ),
-            icon: Icons.cloud_upload_outlined,
-            label: tr('Upload'),
+              FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Save'))),
+            ],
           ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      bottomNavigationBar: const StatusBar(),
-      body: wide
-          ? Row(
-              children: [
-                Expanded(flex: 5, child: scanPane),
-                const VerticalDivider(width: 1),
-                Expanded(
-                  flex: 5,
-                  child: Column(
-                    children: [
-                      Expanded(child: editorPane),
-                      const Divider(height: 1),
-                      Align(alignment: AlignmentDirectional.centerEnd, child: saving),
-                    ],
-                  ),
-                ),
-              ],
-            )
-          : LayoutBuilder(
-              builder: (context, box) => Column(
-                children: [
-                  if (_folios.isEmpty && _attachedScan == null)
-                    ListTile(
-                      dense: true,
-                      leading: const Icon(Icons.document_scanner_outlined),
-                      title: Text(tr('No page scan attached yet')),
-                      trailing: IconButton(
-                        tooltip: tr('Attach page scan'),
-                        icon: const Icon(Icons.upload_file),
-                        onPressed: _attachStandaloneScan,
-                      ),
-                    )
-                  else
-                    // Less of it while the keyboard is there.
-                    SizedBox(height: min(240, box.maxHeight * 0.35), child: scanPane),
-                  const Divider(height: 1),
-                  Expanded(child: editorPane),
-                  const Divider(height: 1),
-                  saving,
-                ],
+        );
+        if (!context.mounted || save == null) return;
+        if (save) await _saveCurrent();
+        if (context.mounted && (!save || !_dirty)) Navigator.pop(context);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            tr('Proofread: {0}', [_pack.info.shownTitle]),
+            overflow: TextOverflow.ellipsis,
+          ),
+          actions: [
+            if (widget.onJump != null)
+              IconButton(
+                tooltip: tr('Open in reader'),
+                icon: const Icon(Icons.menu_book_outlined),
+                onPressed: _saving
+                    ? null
+                    : () async {
+                        if (_dirty) await _saveCurrent();
+                        if (!context.mounted || _dirty) return;
+                        final destination = _pack.info.id == widget.pack.info.id
+                            ? _passage
+                            : (_plain ? _selected!.line : _selected!.paragraph);
+                        Navigator.of(context).pop();
+                        widget.onJump!(destination);
+                      },
               ),
+            BarAction(
+              onPressed: () => unawaited(
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => ContributePage(pack: _pack)),
+                ),
+              ),
+              icon: Icons.cloud_upload_outlined,
+              label: tr('Upload'),
             ),
+            const SizedBox(width: 8),
+          ],
+        ),
+        bottomNavigationBar: const StatusBar(),
+        body: wide
+            ? Row(
+                children: [
+                  Expanded(flex: 5, child: scanPane),
+                  const VerticalDivider(width: 1),
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      children: [
+                        Expanded(child: editorPane),
+                        const Divider(height: 1),
+                        Align(alignment: AlignmentDirectional.centerEnd, child: saving),
+                      ],
+                    ),
+                  ),
+                ],
+              )
+            : LayoutBuilder(
+                builder: (context, box) => Column(
+                  children: [
+                    if (selected == null && _folios.isEmpty && _attachedScan == null)
+                      ListTile(
+                        dense: true,
+                        leading: const Icon(Icons.document_scanner_outlined),
+                        title: Text(tr('No page scan attached yet')),
+                        trailing: IconButton(
+                          tooltip: tr('Attach page scan'),
+                          icon: const Icon(Icons.upload_file),
+                          onPressed: _attachStandaloneScan,
+                        ),
+                      )
+                    else
+                      // Less of it while the keyboard is there.
+                      SizedBox(height: min(240, box.maxHeight * 0.35), child: scanPane),
+                    const Divider(height: 1),
+                    Expanded(child: editorPane),
+                    const Divider(height: 1),
+                    saving,
+                  ],
+                ),
+              ),
+      ),
     );
   }
 }
