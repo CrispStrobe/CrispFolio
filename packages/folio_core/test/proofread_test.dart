@@ -42,6 +42,16 @@ Pack _sampleOcrPack() {
 }
 
 void main() {
+  test('explicitly clearing review details retains the audit trail', () {
+    var pack = _sampleOcrPack();
+    final text = pack.passageText(0);
+    pack = Pack.open(editPassage(pack, 0, text, reviewer: 'A', note: 'verify').bytes);
+    pack = Pack.open(editPassage(pack, 0, text, replaceMetadata: true).bytes);
+    expect(proofreadStateOf(pack, 0).reviewer, isEmpty);
+    expect(proofreadStateOf(pack, 0).note, isEmpty);
+    expect(proofreadHistoryOf(pack, 0).map((r) => r.note), ['verify', '']);
+  });
+
   test('proofreadStateOf infers problematic from doubt annotation and summarizes pack', () {
     final pack = _sampleOcrPack();
     expect(proofreadStateOf(pack, 0).status, ProofreadStatus.unproofread);
@@ -109,6 +119,121 @@ void main() {
     expect(proofreadStateOf(validated, 1).status, ProofreadStatus.validated);
     expect(summarizeProofread(validated).validated, 1);
     expect(summarizeProofread(validated).editedCount, 1);
+  });
+
+  test('history persists previous text and state, including metadata-only edits', () {
+    var pack = _sampleOcrPack();
+    expect(proofreadHistoryOf(pack, 1), isEmpty);
+    pack = Pack.open(setProofreadStatus(pack, 1, ProofreadStatus.unproofread));
+    expect(proofreadStateOf(pack, 1).status, ProofreadStatus.unproofread);
+    expect(proofreadStateOf(pack, 1).rawOcr, isNull);
+    pack = Pack.open(editPassage(pack, 1, 'Docta ﬁdes.', reviewer: 'A').bytes);
+    pack = Pack.open(editPassage(pack, 1, 'Docta fides.', note: 'ligature').bytes);
+    pack = Pack.open(editPassage(pack, 1, 'Docta fides.', reviewer: 'B').bytes);
+    pack = Pack.open(editPassage(pack, 1, 'Docta fides.', note: 'verified').bytes);
+    pack = Pack.open(setProofreadStatus(pack, 1, ProofreadStatus.validated));
+    pack = Pack.open(setProofreadStatus(pack, 1, ProofreadStatus.validated));
+    pack = Pack.open(editPassage(pack, 1, '  Docta fides.  ', reviewer: 'B').bytes);
+
+    final history = proofreadHistoryOf(pack, 1);
+    expect(history, hasLength(6));
+    expect(history.first.before, 'Doc- ta ﬁdes.');
+    expect(history.first.after, history.first.before);
+    expect(history.first.status, ProofreadStatus.unproofread);
+    expect(history[1].after, 'Docta ﬁdes.');
+    expect(history[2].before, 'Docta ﬁdes.');
+    expect(history[2].after, 'Docta fides.');
+    expect(history[2].reviewer, 'A');
+    expect(history[3].reviewer, 'B');
+    expect(history[3].note, 'ligature');
+    expect(history[4].note, 'verified');
+    expect(history.last.status, ProofreadStatus.validated);
+    expect(history.last.reviewer, 'B');
+    expect(history.last.note, 'verified');
+    for (final revision in history) {
+      expect(DateTime.parse(revision.timestamp).isUtc, isTrue);
+    }
+    expect(proofreadStateOf(pack, 1).rawOcr, 'Doc- ta ﬁdes.');
+  });
+
+  test('bulk edits remap earlier revisions and skip unchanged replacements', () {
+    var pack = _sampleOcrPack();
+    pack = Pack.open(editPassage(pack, 2, 'Finis operis.', note: 'end').bytes);
+    final preview = previewBulkCorrection(pack, find: '.', replace: ' est.');
+    pack = Pack.open(applyBulkCorrection(pack, preview, reviewer: 'A'));
+    pack = Pack.open(applyBulkCorrection(pack, preview, reviewer: 'B'));
+    final noop = previewBulkCorrection(pack, find: '.', replace: '.');
+    expect(noop.matches, isEmpty);
+    pack = Pack.open(applyBulkCorrection(pack, noop, reviewer: 'B'));
+    for (var p = 0; p < pack.passageCount; p++) {
+      final revisions = proofreadHistoryOf(pack, p);
+      expect(revisions, hasLength(p == 2 ? 2 : 1));
+      expect(revisions.last.reviewer, 'A');
+      expect(revisions.last.after, pack.passageText(p).trim());
+      for (final a in pack.annotationsOf(p).where((a) => a.type == 'proofread-revision')) {
+        expect((a.start, a.end), (pack.start(p), pack.end(p)));
+      }
+    }
+    expect(proofreadHistoryOf(pack, 2).last.before, 'Finis operis.');
+    expect(proofreadHistoryOf(pack, 2).last.note, 'end');
+    expect(proofreadStateOf(pack, 2).rawOcr, 'Finis.');
+  });
+
+  test('blanking and restoring a line keeps revisions on the same passage', () {
+    var pack = _sampleOcrPack();
+    pack = Pack.open(editPassage(pack, 1, '').bytes);
+    expect(pack.passageText(1), '');
+    expect(proofreadHistoryOf(pack, 1).single.after, '');
+    pack = Pack.open(editPassage(pack, 1, 'Docta fides.').bytes);
+    expect(proofreadHistoryOf(pack, 0), isEmpty);
+    expect(proofreadHistoryOf(pack, 2), isEmpty);
+    expect(proofreadHistoryOf(pack, 1).last.before, '');
+    expect(proofreadStateOf(pack, 1).rawOcr, 'Doc- ta ﬁdes.');
+    expect(
+      pack.annotationsOf(1).singleWhere((a) => a.type == 'line').data['bbox'],
+      '10,80,400,120',
+    );
+  });
+
+  test('a previously empty passage can acquire a review without affecting its neighbours', () {
+    final b = PackBuilder(_sampleOcrPack().info)
+      ..passage('1')
+      ..token('A')
+      ..passage('2')
+      ..passage('3')
+      ..token('B');
+    b.annotations.add(Annotation('line', 1, 1, {'bbox': '10,20,400,60'}));
+    var pack = Pack.open(b.build());
+    pack = Pack.open(setProofreadStatus(pack, 1, ProofreadStatus.problematic));
+    expect(proofreadHistoryOf(pack, 1).single.before, '');
+    pack = Pack.open(editPassage(pack, 1, 'New text').bytes);
+    expect(proofreadHistoryOf(pack, 1), hasLength(2));
+    expect(proofreadHistoryOf(pack, 0), isEmpty);
+    expect(proofreadHistoryOf(pack, 2), isEmpty);
+    expect(proofreadStateOf(pack, 1).rawOcr, '');
+    final line = pack.annotationsOf(1).singleWhere((a) => a.type == 'line');
+    expect((line.start, line.end), (pack.start(1), pack.end(1)));
+  });
+
+  test('status-only revisions keep inner spans and recognition alone adds no revision', () {
+    final b = PackBuilder.from(_sampleOcrPack());
+    b.annotations.add(Annotation('note', 1, 2));
+    var pack = Pack.open(b.build());
+    pack = Pack.open(setProofreadStatus(pack, 0, ProofreadStatus.proofread));
+    pack = Pack.open(
+      editPassage(
+        pack,
+        0,
+        pack.passageText(0),
+        ocrRuns: const [
+          {'id': '1'},
+        ],
+      ).bytes,
+    );
+    expect(proofreadHistoryOf(pack, 0), hasLength(1));
+    expect(pack.annotationsOf(0).singleWhere((a) => a.type == 'ocr-run').data['id'], '1');
+    final span = pack.annotationsOf(0).singleWhere((a) => a.type == 'note');
+    expect((span.start, span.end), (1, 2));
   });
 
   test('applyQuickOcrFixes cleans long s, ligatures, broken hyphens, and capital V', () {
