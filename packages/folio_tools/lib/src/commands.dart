@@ -42,6 +42,7 @@ part 'commands/reading.dart';
 part 'commands/words.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
+part 'commands/concordance.dart';
 part 'commands/browse.dart';
 part 'commands/editorial.dart';
 part 'commands/text_commands.dart';

@@ -1116,6 +1116,7 @@ void main() {
       'corpus': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
+      'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
