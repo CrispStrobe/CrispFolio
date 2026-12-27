@@ -115,7 +115,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
-Claimed on `feature/church-sources`. Coordinate with the Migne collections in #96.
+First batch on `feature/church-sources` · [16 editions and excerpts](docs/CHURCH_SOURCES.md).
+Separate from the Migne collections in #96. Remaining priorities include a complete
+historical 1917 text, separate clearance for the 1983 Code, earlier papal encyclicals
+and verified passage correspondences between translations.
 
 - ECC-01 — Friedberg II, including the promulgation bulls. Retain canonical citations, source columns, correction evidence and uncertain readings.
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
