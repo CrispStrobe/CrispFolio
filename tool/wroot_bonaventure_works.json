@@ -1,0 +1,1199 @@
+[
+  {
+    "id_prefix": "bon-sent-I",
+    "slug": "sentences/1",
+    "book": "1",
+    "tome": "1",
+    "title": "Commentarius in I librum Sententiarum",
+    "attribution": "",
+    "components": 420,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-i/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 6737419,
+        "sha256": "12f2c20aa2811ec5c5b6afc934476df5cd401c2b0142dae971d4ce26dc9adedf"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-i/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 7295307,
+        "sha256": "d97d7fa89c8689e174081451216d21c1ecff93e2b6d8bfc30d12f2536cd69897"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sent-II",
+    "slug": "sentences/2",
+    "book": "2",
+    "tome": "2",
+    "title": "Commentarius in II librum Sententiarum",
+    "attribution": "",
+    "components": 468,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-ii/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 7677557,
+        "sha256": "cc0a48e1c569a891d3b00ed14ec2f8f18fc1471644317bf474d47711572d4cf7"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-ii/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 8319063,
+        "sha256": "2c39d66063d59363fa00dbcb7589592389160c43fdc25bc8fccbaeee75ba4afc"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sent-III",
+    "slug": "sentences/3",
+    "book": "3",
+    "tome": "3",
+    "title": "Commentarius in III librum Sententiarum",
+    "attribution": "",
+    "components": 415,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-iii/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 7055879,
+        "sha256": "d687d0675bbbe1bd8a0b8d2bf3eba4a10d6a30b8822ec193bd82efcc70b709fb"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-iii/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 7613927,
+        "sha256": "24a5cc49b8a59f396cb1341738518b70e3ac96329a001754258ee7ca4f5b043c"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sent-IV",
+    "slug": "sentences/4",
+    "book": "4",
+    "tome": "4",
+    "title": "Commentarius in IV librum Sententiarum",
+    "attribution": "",
+    "components": 651,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-iv/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 7730011,
+        "sha256": "ba5a48f5e8c58764055a6e92166800a734ab42c8a18a894a2204507e8d0e6bb8"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sent-iv/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 8442969,
+        "sha256": "efea6cf7abf92d6a89c08221b0111445b7fa2a1fe5923ecbb5628edfc60fc705"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-brev",
+    "slug": "breviloquium",
+    "book": "5",
+    "tome": "5",
+    "title": "Breviloquium",
+    "attribution": "",
+    "components": 79,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-brev/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 786874,
+        "sha256": "457805c5b43cd2b5cea805d05f52c5549b91a67c9f93c7f9852b3233ae7c353a"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-brev/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 846937,
+        "sha256": "6ff3abad56d91583525efb0c2c23df5648b38f3242981ce6ccc4d4c6cdca4957"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-itin",
+    "slug": "itinerarium",
+    "book": "6",
+    "tome": "5",
+    "title": "Itinerarium mentis in Deum",
+    "attribution": "",
+    "components": 10,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-itin/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 189939,
+        "sha256": "74a4d80b7c8465d6cff89091458eff14982ef2bf22e38eeae5b6797b63c28fe6"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-itin/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 203909,
+        "sha256": "a636b754d52584d423c4958f1f8d26baaba4e6d99904ea2286b2785b03cddaa5"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-red",
+    "slug": "de-reductione",
+    "book": "7",
+    "tome": "5",
+    "title": "De reductione artium ad theologiam",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-red/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 60767,
+        "sha256": "0be94a415ef0bd5cf914b9a74e8ff4ba89585f04570d2eed1355a18e9871c892"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-red/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 64556,
+        "sha256": "b8b9140254ed561fd26da5c56cb1200934e397752624ac4e2d19908b0a3785a2"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-qsc",
+    "slug": "scientia-christi",
+    "book": "8",
+    "tome": "5",
+    "title": "Quaestiones disputatae de scientia Christi",
+    "attribution": "",
+    "components": 7,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-qsc/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 300473,
+        "sha256": "45fc5d2598b97a9a93bb7cac0f6b002965d5db4dfec2c30587f4b9a14f6ec1d8"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-qsc/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 331773,
+        "sha256": "8114b168b248ce1ca3a7ee4f3d43716f99cc7b4c38a00149708a3024adddca22"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-qmt",
+    "slug": "mysterio-trinitatis",
+    "book": "9",
+    "tome": "5",
+    "title": "Quaestiones disputatae de mysterio Trinitatis",
+    "attribution": "",
+    "components": 15,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-qmt/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 513868,
+        "sha256": "054ab9629c675cbd9abb7e0f9c915b9f93db495cd20dbb37885984f6c2ca0052"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-qmt/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 569393,
+        "sha256": "2334445d8e40d3f1bcc86bb511aad11e9b69f1b4843f632a0f6dfe7f630b6c36"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-qpe",
+    "slug": "perfectione-evangelica",
+    "book": "10",
+    "tome": "5",
+    "title": "Quaestiones disputatae de perfectione evangelica",
+    "attribution": "",
+    "components": 10,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-qpe/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 668758,
+        "sha256": "72ce7a21680fec2dcb9078ac6f5082ab3c59ed9a4109ff3f384a7b9189d78cb9"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-qpe/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 723190,
+        "sha256": "9aa2cdcf96610f10fa45d9af1d10b084ce0e9a9b82e9c5d3a54d9355224c4808"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-hex",
+    "slug": "hexaemeron",
+    "book": "11",
+    "tome": "5",
+    "title": "Collationes in Hexaëmeron",
+    "attribution": "",
+    "components": 24,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-hex/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 985525,
+        "sha256": "ab3301d244753efc8858f1698289a90a50a1dbd465c36f9976b11c46334d391c"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-hex/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 1061710,
+        "sha256": "f90d0e0c68d446bcc9e259dee5bf6103a251a3fa05bd5d47371bc7df0bc6e835"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-don",
+    "slug": "septem-donis",
+    "book": "12",
+    "tome": "5",
+    "title": "Collationes de septem donis Spiritus Sancti",
+    "attribution": "",
+    "components": 9,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-don/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 361050,
+        "sha256": "4c7e614a8f4ed7b9794ba29d1239c8b67daaade569f55f3260a9f160e8b924dc"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-don/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 388478,
+        "sha256": "849f6dece34cb014cfe657a4340ecdea15dfbbc9c722477f62b23a41aef6a90d"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-praec",
+    "slug": "decem-praeceptis",
+    "book": "13",
+    "tome": "5",
+    "title": "Collationes de decem praeceptis",
+    "attribution": "",
+    "components": 7,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-praec/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 184456,
+        "sha256": "a06665469a059eb79e434c5e4af978e44c9b55c697727d2df44c5f4b9af61a07"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-praec/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 200975,
+        "sha256": "5ee36d74678c2a2a428b974f1f13886b011da06712787c544027035bebcdc5dd"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-serm",
+    "slug": "sermones-selecti",
+    "book": "14",
+    "tome": "5",
+    "title": "Sermones selecti de rebus theologicis",
+    "attribution": "",
+    "components": 5,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-serm/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 384166,
+        "sha256": "3a8e7192e299a90940e4068a040beac97757418f8ab9d6512e0e0de08bdffb5e"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-serm/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 413371,
+        "sha256": "2098575c8a8b33a8f941ac3dd1d6a720141815ebcd7648677cac09025931a563"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-eccl",
+    "slug": "ecclesiasten",
+    "book": "15",
+    "tome": "6",
+    "title": "Commentarius in Ecclesiasten",
+    "attribution": "",
+    "components": 45,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-eccl/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 776602,
+        "sha256": "6f995f7820e4dfd3453a6a447e24cf8a46fe2d0ff1dc31978053522f5cbc5a83"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-eccl/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 871505,
+        "sha256": "dc0c770206786e402538da40236c9870b1c1d87682bd7da1585abb9a7706f318"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sap",
+    "slug": "sapientiam",
+    "book": "16",
+    "tome": "6",
+    "title": "Commentarius in librum Sapientiae",
+    "attribution": "",
+    "components": 23,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sap/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 1053615,
+        "sha256": "ad0acde0d21252a43652e99fdf44542c483fbe9457850e65acd711d2a337e425"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sap/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 1160995,
+        "sha256": "63d7cfb654f8d72eed4d40c83083a757a1604496b82a596acb983734da21559b"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-ioan",
+    "slug": "ioannem",
+    "book": "17",
+    "tome": "6",
+    "title": "Commentarius in Evangelium S. Ioannis",
+    "attribution": "",
+    "components": 109,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-ioan/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 2814974,
+        "sha256": "8237340926f3a2a908c98493d2a24edf63454d05565ce725836b30e15fc2edd1"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-ioan/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 3046491,
+        "sha256": "1341f01b021fccdfd25eaa9ded38b724cbd07aae5365d18ffe6f4f5864d89fbf"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-cioan",
+    "slug": "collationes-ioannem",
+    "book": "18",
+    "tome": "6",
+    "title": "Collationes in Evangelium S. Ioannis",
+    "attribution": "",
+    "components": 22,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-cioan/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 718792,
+        "sha256": "3c41448a5deb2beb27267d1b83131b487aa46ce81a982b03c67be308a2b78f49"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-cioan/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 813840,
+        "sha256": "38e75cbfb7887151c865019111c8f54d5ccd9ac5bf90aab957bfbab377509e89"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-luc",
+    "slug": "lucam",
+    "book": "19",
+    "tome": "7",
+    "title": "Commentarius in Evangelium S. Lucae",
+    "attribution": "",
+    "components": 132,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-luc/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 5465927,
+        "sha256": "8d0b9cfc0f97a8e9c15b1674a118a88b2621795daac884da3f3233554c45a1ba"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-luc/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 5989085,
+        "sha256": "6f5d215e238fdb85c199eab34712dc5a2331ad7a56ba39f112113a1506093f75"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-thren",
+    "slug": "threnos",
+    "book": "20",
+    "tome": "7",
+    "title": "Expositio Threnorum Ieremiae Prophetae",
+    "attribution": "dubium",
+    "components": 10,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-thren/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 406688,
+        "sha256": "60af92549b631e93fe98f7fbb9aec3913af1faf1320b031aa51713b1e988b425"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-thren/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 455135,
+        "sha256": "087308cd0bea7831a7a7140d2c752fa6e6a280eaadca5863bb06c8bccbdfce61"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-orat",
+    "slug": "oratio-dominica",
+    "book": "21",
+    "tome": "7",
+    "title": "Expositio Orationis Dominicae",
+    "attribution": "dubium",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-orat/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 36882,
+        "sha256": "62ba629cb1c0adfc10d0604211c1a8b5281591991754577f0de0c5b8be77fd19"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-orat/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 39183,
+        "sha256": "e064777ec484baee20271e395dc8f2097fd7220f4c482e920edf4f4368e50286"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-trip",
+    "slug": "triplici-via",
+    "book": "22",
+    "tome": "8",
+    "title": "De triplici via",
+    "attribution": "",
+    "components": 7,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-trip/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 228812,
+        "sha256": "e5265611decb46f84fbcd4cd3bb6eb3b54dcc39b3fa9895d99a346a6b33671e4"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-trip/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 245088,
+        "sha256": "1a9738633e4371784032f9f80a82f5ec20d341c5c26f4c5126120717202f63b9"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sol",
+    "slug": "soliloquium",
+    "book": "23",
+    "tome": "8",
+    "title": "Soliloquium de quatuor mentalibus exercitiis",
+    "attribution": "",
+    "components": 10,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sol/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 387239,
+        "sha256": "b43aee2022c30c3697a28130d3726bace1dd072b38d577b8fe8544ad2ab47529"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sol/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 414217,
+        "sha256": "7fc0c67332795b9493469bd13bca4553d881def0c9105e1d665c12655f1e7499"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-lv",
+    "slug": "lignum-vitae",
+    "book": "24",
+    "tome": "8",
+    "title": "Lignum vitae",
+    "attribution": "",
+    "components": 5,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-lv/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 176126,
+        "sha256": "da1299f64dff21358dd0d1ffa940327604bb70c6656b4cd0fcd897e656b60a17"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-lv/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 191131,
+        "sha256": "ac30cf77cc19e617d986b4b69ec3fff61d865c4db7d7b98e8738f7f2b9d0df96"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-fest",
+    "slug": "quinque-festivitatibus",
+    "book": "25",
+    "tome": "8",
+    "title": "De quinque festivitatibus pueri Iesu",
+    "attribution": "",
+    "components": 3,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-fest/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 108987,
+        "sha256": "9b5ed5f4eb1c1b221e7d8f5ca0df1c6409e8fdac2b364379a4419c16dc5a535d"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-fest/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 114979,
+        "sha256": "c92289ea93f96b4f2380b857a017d5bf8a549c4fa003626657d4ba7b4161e1ed"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-praep",
+    "slug": "praeparatione-missam",
+    "book": "26",
+    "tome": "8",
+    "title": "Tractatus de praeparatione ad Missam",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-praep/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 69563,
+        "sha256": "9458914d360bae37fff616229dd3401b0c1504d11e9aef78d07708c2b729f53d"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-praep/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 75667,
+        "sha256": "e1d1dc4101692b27a9404090881231d190eb0c36eb640bff81035286a33ed440"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-pvs",
+    "slug": "perfectione-vitae-sorores",
+    "book": "27",
+    "tome": "8",
+    "title": "De perfectione vitae ad Sorores",
+    "attribution": "",
+    "components": 4,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-pvs/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 195615,
+        "sha256": "0a342fb32555738d5fa9910b30d742df6b89f6e126de8de137f25c9ec2399df5"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-pvs/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 207588,
+        "sha256": "04f1a9eb421caff234cd8046add77ea79c218af1726514fa9a3f473455860041"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-regim",
+    "slug": "regimine-animae",
+    "book": "28",
+    "tome": "8",
+    "title": "De regimine animae",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-regim/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 32614,
+        "sha256": "4b1831944dbbfede37768f0db79c1d3f032037dc2f0bc0264ad2741a292aa101"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-regim/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 34186,
+        "sha256": "af20178b01f9bf7f23473cdaf478f2f664c327d328f236ff6bc9f212067b56b9"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-alis",
+    "slug": "sex-alis-seraphim",
+    "book": "29",
+    "tome": "8",
+    "title": "De sex alis Seraphim",
+    "attribution": "",
+    "components": 5,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-alis/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 146398,
+        "sha256": "847674e4ba71d1836c2cd901c3336a6483fd2e699a120c019814624d162e30b7"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-alis/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 167034,
+        "sha256": "135117a15641e59e25f309853ec4d6cba569d7c4ec536b54521f77c7f9778203"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-offpass",
+    "slug": "officium-passione",
+    "book": "30",
+    "tome": "8",
+    "title": "Officium de passione Domini",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-offpass/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 58553,
+        "sha256": "ae1c52941638de605fc0e8a3363a9f968ab5a94d57a043615d223cd85b50d024"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-offpass/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 61249,
+        "sha256": "15be2c5f03c33b6064792e80cb48edc247da6091850930f5b3359ec963706ea6"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-vit",
+    "slug": "vitis-mystica",
+    "book": "31",
+    "tome": "8",
+    "title": "Vitis mystica seu Tractatus de passione Domini",
+    "attribution": "",
+    "components": 15,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-vit/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 776900,
+        "sha256": "bb96b6ecf1dcda1434064299871e2af3d7b8ae8b7dfeb60f8c3662fe1f138ba6"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-vit/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 825864,
+        "sha256": "53e0483376db8aa89089dc09bdd667b637cf054af3d958c183de755a13238b80"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-apol",
+    "slug": "apologia-pauperum",
+    "book": "32",
+    "tome": "8",
+    "title": "Apologia pauperum contra calumniatorem",
+    "attribution": "",
+    "components": 15,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-apol/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 815706,
+        "sha256": "e7a3a19d1441e205cf8cd4527b8288dbc4a17f225b1751afec70a49584fe843f"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-apol/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 866440,
+        "sha256": "0f8b82babbb927bba2cee4652011f0cdc984a0929623a7e0ae5df4a745eddba6"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-trib",
+    "slug": "tribus-quaestionibus",
+    "book": "33",
+    "tome": "8",
+    "title": "Epistola de tribus quaestionibus ad magistrum innominatum",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-trib/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 60398,
+        "sha256": "f012046c29f8dafd60a8ae3b09f16f1e9ea9729c420d883af39c11565c4806c8"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-trib/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 63281,
+        "sha256": "85f2e7f9fb1687a850003d76e87cf8b0ad5fa1bb60f8627b0b41339dad77736e"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-det",
+    "slug": "determinationes-quaestionum",
+    "book": "34",
+    "tome": "8",
+    "title": "Determinationes quaestionum circa Regulam Fratrum Minorum",
+    "attribution": "",
+    "components": 8,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-det/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 298680,
+        "sha256": "fe8eb6534800be851e94a4470394c60557da34e1cfd355b71e2aef7a624b1135"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-det/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 318575,
+        "sha256": "5efde73cb70a3b9db9d3694d171680d24099094a7ec4ea0edebab20fad4670e7"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-quare",
+    "slug": "quare-fratres-minores",
+    "book": "35",
+    "tome": "8",
+    "title": "Quare Fratres Minores praedicent et confessiones audiant",
+    "attribution": "",
+    "components": 2,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-quare/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 92348,
+        "sha256": "dcd0cbcdf5b1dc22be36e26373b2809d349f42f48af7ad674f232e7e507b94e0"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-quare/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 99445,
+        "sha256": "49e02235637dfc060ba4f0d72cff10b3882717e7ae5f9ab1af4b090c9f78f196"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sand",
+    "slug": "sandaliis-apostolorum",
+    "book": "36",
+    "tome": "8",
+    "title": "Epistola de sandaliis Apostolorum",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sand/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 47682,
+        "sha256": "334af3d11de6551b599daa28a2d6ec933b2c1f1dabef019f9b5a79f3e1bfcf41"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sand/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 49617,
+        "sha256": "78d896688c11f581b0639cbf548ee2787a1da3419b7667017fb76edb2a03455f"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-exreg",
+    "slug": "expositio-regulae",
+    "book": "37",
+    "tome": "8",
+    "title": "Expositio super Regulam Fratrum Minorum",
+    "attribution": "",
+    "components": 10,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-exreg/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 441622,
+        "sha256": "e305d51109b1566a7de300189b913b1389e244a8cfa564c518aa7ac26d055e01"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-exreg/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 464709,
+        "sha256": "526094db562465e46b2380a62b158b2f854b86016cf4d17d90525e4f31a88d79"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sermo",
+    "slug": "sermo-super-regulam",
+    "book": "38",
+    "tome": "8",
+    "title": "Sermo super Regulam Fratrum Minorum",
+    "attribution": "",
+    "components": 2,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sermo/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 94100,
+        "sha256": "2ece2457dd121f30432c96307c41a5369e94cccb4ebefc60df92e14d9eb4ce25"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sermo/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 99635,
+        "sha256": "240788dd0163595079290a1d3caa398f74af7137bb49453453aef342ee7c964e"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-narb",
+    "slug": "constitutiones-narbonenses",
+    "book": "39",
+    "tome": "8",
+    "title": "Constitutiones generales Narbonenses",
+    "attribution": "",
+    "components": 6,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-narb/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 133588,
+        "sha256": "c7ff1d380aa84fa1ae98a728a2e625612b3cb0f5f6ea4e3c679caf9f45c20608"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-narb/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 145943,
+        "sha256": "a99db4e937feb47ca6996ee5a6b04ca9f51eabd363f240c313d7d60f1b0f6075"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-epoff",
+    "slug": "epistolae-officiales",
+    "book": "40",
+    "tome": "8",
+    "title": "Epistolae officiales",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-epoff/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 55467,
+        "sha256": "d696bd5e0d4018ba7c6d61f2e094cac09bf2577976e08af47bb5b52114b9147a"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-epoff/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 59278,
+        "sha256": "010b82ffd352b8e7b83793bdcab06f761cba8049ccd1c57ba04f2708c08a637a"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-regnov",
+    "slug": "regula-novitiorum",
+    "book": "41",
+    "tome": "8",
+    "title": "Regula novitiorum",
+    "attribution": "",
+    "components": 4,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-regnov/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 153207,
+        "sha256": "90d8b2739687840c34e46f9d915f9e6a326b4d0ba0b0c01a14a3ef2fc9d4799f"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-regnov/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 159584,
+        "sha256": "06b0f27e4d0fad6f02b91e33b88eff2cd38e6cd27e158fbb379f37764dd13c20"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-memor",
+    "slug": "viginti-quinque-memorialia",
+    "book": "42",
+    "tome": "8",
+    "title": "Epistola continens viginti quinque memorialia",
+    "attribution": "",
+    "components": 2,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-memor/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 66820,
+        "sha256": "788adb45af84e3344ffd0026e87553c03cda6bcbd96e634bf1086b076416e72b"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-memor/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 69947,
+        "sha256": "9d80b7644b2143afb20e13d17ff2c7024883e019cbdc9f33bb98f09de183bfb4"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-imit",
+    "slug": "imitatione-christi",
+    "book": "43",
+    "tome": "8",
+    "title": "Epistle on the Imitation of Christ",
+    "attribution": "",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-imit/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 51797,
+        "sha256": "f78ff43033d9aa3cfb8867c05e01060a3b14a39b7de60213effa07491509d9dc"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-imit/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 52869,
+        "sha256": "cad40e5fe211271f68f171be79ea56733ad38b52eb26f5960501bc8e97b828ea"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-leg",
+    "slug": "legenda-maior",
+    "book": "44",
+    "tome": "8",
+    "title": "Legenda sancti Francisci",
+    "attribution": "",
+    "components": 11,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-leg/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 465870,
+        "sha256": "6bee967812a10a8180433c544eb24636f68863abc8e2e2a69affa89833760281"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-leg/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 502218,
+        "sha256": "be8e3ff85aa21b8623d5656ddec066dd1728c9cfa959ba0a7408cfecb93d7f30"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-legm",
+    "slug": "legenda-minor",
+    "book": "45",
+    "tome": "8",
+    "title": "Legenda minor S. Francisci",
+    "attribution": "",
+    "components": 4,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-legm/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 89522,
+        "sha256": "02264968f816a987c1e0c5574a36d42c246654918df326aac25da9f869291b83"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-legm/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 98757,
+        "sha256": "5ef354d026822d9747644ddff5357fd24c89ada745665b4a36168ab803e2277a"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-spd",
+    "slug": "speculum-disciplinae",
+    "book": "46",
+    "tome": "8",
+    "title": "Speculum disciplinae",
+    "attribution": "dubium",
+    "components": 12,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-spd/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 407334,
+        "sha256": "61c66e70310377d3de47caeb1fb88b934d2ccc740a2ab4f669a36a2dd784a846"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-spd/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 440419,
+        "sha256": "75c1f7728d93b6f784053ff0608b964ced5a1d745e71fac434e217b20e329071"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-scon",
+    "slug": "speculum-conscientiae",
+    "book": "47",
+    "tome": "8",
+    "title": "Speculum conscientiae alias Speculum animae",
+    "attribution": "dubium",
+    "components": 7,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-scon/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 188859,
+        "sha256": "854cee54123cee6d187fb525786776f93259b22572f47a776235893738a2301a"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-scon/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 201737,
+        "sha256": "7fb85f9ca85f2b382c6a5739fa30cab0712b2726666ea5375955046f54343a75"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sgv",
+    "slug": "summa-gradibus-virtutum",
+    "book": "48",
+    "tome": "8",
+    "title": "Summa de gradibus virtutum",
+    "attribution": "dubium",
+    "components": 3,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sgv/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 75784,
+        "sha256": "23be6fdfa66228ee311528ca59d90912149f42c76f034a85fe21ab76427d6cb2"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sgv/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 80525,
+        "sha256": "2f2ff6cbe4263bf2f49d0a26ea0a627ff9c33a22724eda2c7e6469148114462b"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-ccs",
+    "slug": "collatio-contemptu-saeculi",
+    "book": "49",
+    "tome": "8",
+    "title": "Collatio de contemptu saeculi",
+    "attribution": "dubium",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-ccs/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 25365,
+        "sha256": "7d620ae4004a3ba1a2a28b28c3f572f6772ef45868b34d1a48923a7c37a8642b"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-ccs/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 26908,
+        "sha256": "d134704e2e5e97b107f9b625f2bc18916ed9386f307fec96ee254a1b2df1940f"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-cvh",
+    "slug": "compendium-virtute-humilitatis",
+    "book": "50",
+    "tome": "8",
+    "title": "Compendium de virtute humilitatis",
+    "attribution": "dubium",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-cvh/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 53437,
+        "sha256": "6b86e73140327ccd8f439e5741b917dc02ad5f36773f6b420054c8e52da90490"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-cvh/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 55885,
+        "sha256": "4bca15366a4dca1b1c9a98faab31394c920f7d29c0c928fab24fed99cd8c8a53"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-enov",
+    "slug": "epistola-novitium",
+    "book": "51",
+    "tome": "8",
+    "title": "Epistola ad quendam novitium insolentem et instabilem",
+    "attribution": "dubium",
+    "components": 1,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-enov/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 29453,
+        "sha256": "430e8c1f77d9cefdf8be8866b2d3a696e2beb1d6295537607f63cc4316611c88"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-enov/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 32558,
+        "sha256": "9e245386290bc0b3ab3fa82352367e8a32a8d191e33cf778a439379d60ba3e62"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-rhy",
+    "slug": "rhythmica",
+    "book": "52",
+    "tome": "8",
+    "title": "Rhythmica",
+    "attribution": "dubium",
+    "components": 6,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-rhy/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 104812,
+        "sha256": "a9e188fb4c969cd8c42d1032ddbfb343b885e54e042544ee35bdf0ce3b2ebf58"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-rhy/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 110951,
+        "sha256": "7e114b20380d004141701b1890f12d433ec10d8f4302c010c4f73e7f3289b8f9"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-stemp",
+    "slug": "sermones-de-tempore",
+    "book": "53",
+    "tome": "9",
+    "title": "Sermones de tempore",
+    "attribution": "",
+    "components": 331,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-stemp/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 3032665,
+        "sha256": "5cb8881f606aa5c89240739c0006642985fe8fff6324da659e39e3013a72ac3a"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-stemp/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 3507046,
+        "sha256": "f9ab2b1a192ca6dad284bf4b0c9a3ca12171f4ae5efeadc7da8dc0e1df9905f6"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-ssanct",
+    "slug": "sermones-de-sanctis",
+    "book": "54",
+    "tome": "9",
+    "title": "Sermones de sanctis",
+    "attribution": "",
+    "components": 70,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-ssanct/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 1161526,
+        "sha256": "76a3929b34d539517bea1f992940dc6986dc519945afdd09506e2bbe0b220c68"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-ssanct/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 1294006,
+        "sha256": "35f856c90a989b90770c2a7c85e8a8eef287b8305008620d296df5fac83b6daa"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sbmv",
+    "slug": "sermones-de-beata-virgine",
+    "book": "55",
+    "tome": "9",
+    "title": "Sermones de B. Virgine Maria",
+    "attribution": "",
+    "components": 24,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sbmv/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 611662,
+        "sha256": "8cdb15f4c9c84331a42e73a687aedaaaed7bdd359bdbc1c4654f064b7d5d6d16"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sbmv/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 689198,
+        "sha256": "fe4197f09b0631d18a039def3e568e7d32eed463f980babcb5a713ad26fe45cf"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-sdiv",
+    "slug": "sermones-de-diversis",
+    "book": "56",
+    "tome": "9",
+    "title": "Sermones de diversis",
+    "attribution": "",
+    "components": 4,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-sdiv/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 61913,
+        "sha256": "c32cfcb5d919d7464035170f82c5d5f55ea8bfc2e31dcff0fd543c4272c56e94"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-sdiv/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 70527,
+        "sha256": "e891df2c607a691100540ed13805816f94470821943085d1ebeea65c8b5ed3f1"
+      }
+    }
+  },
+  {
+    "id_prefix": "bon-ars",
+    "slug": "ars-concionandi",
+    "book": "57",
+    "tome": "9",
+    "title": "Ars concionandi",
+    "attribution": "dubium",
+    "components": 5,
+    "expected": {
+      "la": {
+        "path": "authors/bonaventure/works/wroot-bon-ars/wroot-87d489b1cc3e/la-tei.xml",
+        "bytes": 115546,
+        "sha256": "0f54582e9d2e9bbbf8d57880ff7f609819a3a7d1565c25af7b1b4f7ee28ffd59"
+      },
+      "en": {
+        "path": "authors/bonaventure/works/wroot-bon-ars/wroot-87d489b1cc3e/en-tei.xml",
+        "bytes": 133216,
+        "sha256": "a42bc0fe79b557c3912966b8924ea641d6b8d4beec2a7ee6dc6f4572082a2f87"
+      }
+    }
+  }
+]

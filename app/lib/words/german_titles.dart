@@ -237,4 +237,17 @@ const germanTitles = {
   "Francis · LiLa 2015": "Franziskus · LiLa 2015",
   "Fratres omnes": "Fratres omnes",
   "Francis · LiLa 2020": "Franziskus · LiLa 2020",
+  "Council of Trent · Canons, decrees and bulls": "Konzil von Trient · Kanones, Dekrete und Bullen",
+  "J. Waterworth · 1848": "J. Waterworth · 1848",
+  "History of the Council of Trent": "Geschichte des Konzils von Trient",
+  "Vatican I, the Syllabus and professions of faith":
+      "Vatikanum I, Syllabus und Glaubensbekenntnisse",
+  "Devin-Adair · 1912": "Devin-Adair · 1912",
+  "Leo XIII · The Great Encyclical Letters": "Leo XIII. · Die großen Enzykliken",
+  "Benziger · 1903": "Benziger · 1903",
+  "Augsburg Confession": "Augsburger Bekenntnis",
+  "Concordia Triglotta · 1921": "Concordia Triglotta · 1921",
+  "Apology of the Augsburg Confession": "Apologie des Augsburger Bekenntnisses",
+  "Heidelberg Catechism": "Heidelberger Katechismus",
+  "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
 };
