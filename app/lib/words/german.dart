@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Open local file": "Lokale Datei öffnen",
+  "Choose an unchanged quran.json file from this source for private reading.":
+      "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",
   "Partly vocalized": "Teilweise vokalisiert",
   "Apocrypha and pseudepigrapha": "Apokryphen und Pseudepigraphen",
   "Zoom in": "Vergrößern",

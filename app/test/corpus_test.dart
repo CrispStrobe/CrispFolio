@@ -38,6 +38,26 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  testWidgets('a restricted Quran offer opens a local file prompt without a corpus download', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], forStore: false);
+    final entry = catalogue.singleWhere((e) => e.info().id == 'quran');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: Scaffold(body: OfferTile(entry))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download ${entry.info().shownTitle}'), findsNothing);
+    await tester.tap(find.byTooltip('Open local file'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose file'), findsOneWidget);
+    expect(find.text(localQuranSource('quran').toString()), findsOneWidget);
+    expect(shelf.downloads, isEmpty);
+  });
+
   test('the catalogue is loaded once for each distribution', () async {
     final full = await shelfWith([], forStore: false);
     final store = await shelfWith([], forStore: true);

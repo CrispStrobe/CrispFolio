@@ -34,6 +34,15 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('private Quran files are checked and stay outside corpus downloads', () {
+    for (final id in ['quran', 'bubenheim']) {
+      expect(localQuranSource(id)?.path, endsWith('/quran.json'));
+      expect(catalogue.singleWhere((e) => e.info().id == id).info().licence.openCorpus, isFalse);
+      expect(() => importLocalQuran(id, utf8.encode('[]')), throwsFormatException);
+    }
+    expect(localQuranSource('pickthall'), isNull);
+  });
+
   test('Hadith offers retain their edition tickets and exclude sermons and prose', () {
     final ids = hadithEditions.map((e) => e.info().id).toSet();
     expect(ids, hasLength(28));

@@ -1,5 +1,6 @@
 // Explicit integration test. SOURCE_FIXTURES can supply the pinned files by
 // edition ID for offline reruns. Network access is only used without it.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -28,6 +29,40 @@ Future<Pack> _open(CatalogueEntry entry) async {
 }
 
 void main() {
+  for (final id in ['quran', 'bubenheim']) {
+    test('local $id preserves every verse and the original source notice', () async {
+      final folder = Platform.environment['SOURCE_FIXTURES'];
+      final client = HttpClient();
+      try {
+        final Uint8List bytes;
+        if (folder != null) {
+          bytes = await File('$folder/$id.json').readAsBytes();
+        } else {
+          final response = await (await client.getUrl(localQuranSource(id)!)).close();
+          expect(response.statusCode, 200);
+          final buffer = BytesBuilder(copy: false);
+          await response.forEach(buffer.add);
+          bytes = buffer.takeBytes();
+        }
+        final pack = Pack.open(importLocalQuran(id, bytes).pack.build());
+        expect(isQuran(pack), isTrue);
+        expect(pack.info.licence.openCorpus, isFalse);
+        final data = jsonDecode(utf8.decode(bytes)) as List;
+        if (id == 'quran') expect(pack.info.notes, contains(data.first['notice']));
+        var index = 0;
+        for (final chapter in data) {
+          for (final verse in chapter['verses'] as List) {
+            expect(pack.refs[index], "${chapter['id']}.${verse['id']}");
+            expect(pack.passageText(index++), verse['text'] ?? verse['translation']);
+          }
+        }
+        expect(index, 6236);
+      } finally {
+        client.close(force: true);
+      }
+    });
+  }
+
   for (final (i, count) in [1541, 1598, 1047, 1051, 1771].indexed) {
     final work = i == 0 ? 'tahdhib-al-ahkam.' : 'tahdhib-al-ahkam-vol-${i + 1}.';
     test('published Hadith volume ${i + 1} retains all $count reports and Arabic marks', () async {

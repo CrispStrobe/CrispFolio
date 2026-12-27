@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Restricted Tanzil and Bubenheim editions offer a verified local JSON import.
+  Corpus downloads remain disabled. All 6,236 verses in each file were compared
+  with the imported passages and the Tanzil source notice was retained.
+
 - [Arabic tafsīr](tafsir.md) groups 29 indexed commentaries and 21 studies.
   Readers can compare overlapping passages at a verse and open the sources
   in context. The store edition filters each download by licence.

@@ -158,6 +158,39 @@ final CatalogueEntry _edh = CatalogueEntry(
   alsoMade: true,
 );
 
+/// Restricted editions stay outside corpus downloads. A reader can open a
+/// matching local file with the publisher's credits and numbering intact.
+final _localQuranFiles = {
+  'quran': (
+    _quran('text/simple'),
+    '077f4c7deca5ddc07d93981a97ace763c2548025a1cab1284ddd6055d9e886cf',
+  ),
+  'bubenheim': (
+    _quran('translations/de-bubenheim'),
+    'd7c09e9aa42fe1d8b579c419972add2c0a368995f6ab3120d1eceaf86a4c6368',
+  ),
+};
+
+Uri? localQuranSource(String id) => _localQuranFiles[id]?.$1;
+
+ImportResult importLocalQuran(String id, List<int> bytes) {
+  final info = catalogue.singleWhere((e) => e.info().id == id).info();
+  final file = _localQuranFiles[id];
+  if (file == null || sha256.convert(bytes).toString() != file.$2) {
+    throw FormatException('The text differs from the verified copy of ${info.title}');
+  }
+  final json = utf8.decode(bytes);
+  final notice = (jsonDecode(json) as List).first['notice'] as String?;
+  return importQuran(
+    json,
+    PackInfo.fromJson({
+      ...info.toJson(),
+      'revision': file.$2,
+      'notes': [...info.notes, ?notice],
+    }),
+  );
+}
+
 final CatalogueEntry _quranEntry = CatalogueEntry(
   2,
   () => PackInfo(

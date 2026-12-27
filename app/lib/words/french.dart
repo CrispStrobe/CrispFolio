@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Open local file": "Ouvrir un fichier local",
+  "Choose an unchanged quran.json file from this source for private reading.": "Choisissez un fichier quran.json non modifié provenant de cette source pour la lecture privée.",
   "Partly vocalized": "Partiellement vocalisé",
   "Apocrypha and pseudepigrapha": "Apocryphes et pseudépigraphes",
   "Zoom in": "Agrandir",
