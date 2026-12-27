@@ -120,8 +120,49 @@ dart test packages/folio_tools/test/align_passages_test.dart
 
 Open a text and choose **Compare with an installed text** from the reader menu. Search by title, language code or identifier. Select a translation or another edition of the same work. This action is separate from **Find a parallel passage**, which uses reviewed correspondences.
 
-The reader compares passage lengths, then tries groups at the deepest numbered heading level in each imported pack. It can skip one introductory chapter when the remaining length profiles agree closely. If the opening falls outside that match, it gives no suggestion there. Without a usable plan it labels the estimate as relative position in the whole text. Preview numbers count words from one in the target passage. Tapping a preview opens that passage. The estimate does not change the stored text or create a permanent link.
+The reader compares passage lengths, then tries groups at the deepest numbered heading level in each imported pack. It can skip one introductory chapter when the remaining length profiles agree closely. If the opening falls outside that match, it gives no suggestion there. When no plan fits, the reader compares the pattern of nearby passage lengths before falling back to relative position in the whole text. Two Bible packs use their verse numbering maps directly. A missing verse yields no positional guess. Preview numbers count words from one in the target passage. Tapping a preview opens that passage. Opening a preview leaves both stored texts unchanged.
 
 With an installed multilingual meaning model, **Rank previews by meaning** compares the current passage excerpt with up to five nearby excerpts. **Restore original order** returns to the initial ranking. No model is downloaded by this action. The model can reorder only the displayed alternatives, so it cannot correct a missing chapter. Semantic ordering is optional and has no measured accuracy advantage yet.
 
 For the optional reader checks, set `ALCORPUS_LINK_SNAPSHOT` to the verified corpus snapshot and `FOLIO_E5_SMALL` to the local multilingual E5 small Q8_0 GGUF listed in the model registry. The tests verify the file digests. Run `dart test packages/folio_tools/test/parallel_navigation_test.dart` from the repository root. The Flutter interaction test is `app/test/parallel_navigation_test.dart`.
+
+### Reuse an edition pair or passage link
+
+Successful comparisons put the two editions at the top of each other’s chooser. Use the history button to remove a recent comparison. Use **Save passage link** on a preview to keep the corresponding passage in both directions. Saved passages appear first. Tap the filled bookmark to remove the link. Several links can share a passage. Different previews of one long passage share a single bookmark.
+
+These preferences live in the device’s shelf settings. They store edition IDs, references and fingerprints. They contain no passage text or model vectors. A reference can move within an edition. The reader suppresses a link if it no longer resolves or if the passage text, language, numbering, reference scheme or revision changed. Removing an edition removes its comparisons and links. Clearing a recent comparison leaves explicit links intact. Unconfirmed suggestions are recomputed. The CLI JSON remains a separate portable result.
+
+### Test across languages
+
+The [reader benchmark](../packages/folio_tools/tool/benchmark_parallel_navigation.dart) hides reference labels and retains passage boundaries. For Genesis and Exodus, it scores the reader’s first suggestion against the existing numbering maps, excluding empty source passages and cases without exactly one nonempty target. English is KJV except for the Greek Septuagint, which uses Brenton. No embeddings were used.
+
+| Source → English | Genesis | Exodus | Exodus by ordinal alone |
+| --- | ---: | ---: | ---: |
+| Clementine Vulgate | 1516/1528 | 1130/1210 | 1187/1210 |
+| Smith and Van Dyck Arabic | 1533/1533 | 1213/1213 | 1213/1213 |
+| Brenton Greek | 1532/1532 | 1166/1166 | 1166/1166 |
+| Luther 1912 | 1533/1533 | 1207/1213 | 1213/1213 |
+| Segond 1910 | 1533/1533 | 1181/1209 | 1181/1209 |
+
+Matching by ordinal already solves many pairs with identical segmentation. For Latin Genesis it finds only 137/1528. For Latin Exodus it beats the length method. In ordinary Bible reading, known numbering takes priority. The numbered check in the benchmark tests integration with those maps, not independent validation of their contents.
+
+For similarly divided texts, the fallback tests correlations of log token counts across 25 and then 51 passages. It requires variation, sufficient overlap and a margin over the next offset. Strong windows on both sides can bridge a weak window if they agree. The tests below use the original chapter or card identifiers only for scoring. The gap test drops every 37th English division. Scores exclude divisions without a counterpart and do not assess detection of an omission itself.
+
+| Perseus pair | Intact first choice | With gaps, first choice | With gaps, in up to five previews | With gaps, ordinal alone |
+| --- | ---: | ---: | ---: | ---: |
+| Caesar, Gallic War, Latin → English | 404/404 | 340/394 | 394/394 | 36/394 |
+| English → Latin | 404/404 | 340/394 | 394/394 | 36/394 |
+| Homer, Iliad, Greek → English | 423/423 | 351/412 | 412/412 | 36/412 |
+| English → Greek | 423/423 | 346/412 | 412/412 | 36/412 |
+
+These are section matches. They do not measure sentence or word translation accuracy. The intact classical samples also match by ordinal. Two card labels in each intact Homer edition have no counterpart.
+
+To reproduce, use a local directory with the following fixtures. The benchmark verifies SHA-256 digests before import and prints both directions.
+
+- From [eBible](https://ebible.org/Scriptures/) extract the Genesis and Exodus USFM files from each `ID_usfm.zip` as `ID.usfm` and `ID.EXO.usfm`. Use `eng-kjv`, `eng-Brenton`, `latVUC`, `arb-vd`, `grcbrent`, `deu1912` and `fraLSG`.
+- From the Perseus Digital Library [Caesar](https://github.com/PerseusDL/canonical-latinLit/tree/master/data/phi0448/phi001) and [Homer](https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0012/tlg001) directories, keep the original filenames for the Latin `lat2` and English `eng2` Caesar XML and the Greek `grc2` and English `eng3` Homer XML.
+
+```sh
+dart run packages/folio_tools/tool/benchmark_parallel_navigation.dart /path/to/fixtures
+dart test packages/folio_tools/test/parallel_history_test.dart
+```
