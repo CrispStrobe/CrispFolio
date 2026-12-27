@@ -57,6 +57,11 @@ def rows(collection, root=ROOT):
         if "'''" in "\t".join(cells):
             raise ValueError("unsafe Dart index row")
         yield cells
+    if ar:
+        for x in json.loads((root / "tool/arabic_plain_index.json").read_text()):
+            yield ["hq-arabic." + x["id"].replace("/", "."), "ar", str(max(1, round(x["bytes"]/1000))),
+                   x["author"], x["title"], "Thaqalayn", "|".join([x["path"], x["sha256"], x["revision"]]),
+                   x["licence"], x["credit"], "plain", "", "", "thaqalayn", x["notes"], x["source_url"]]
 
 def main():
     source=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT

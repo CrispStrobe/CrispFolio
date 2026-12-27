@@ -1,5 +1,18 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Model evidence only. These scores do not measure correctness.':
+      'Modellwerte. Sie geben keine Wahrscheinlichkeit für die Richtigkeit an.',
+  'Doubtful alignment': 'Unsichere Zuordnung',
+  'Weakest alignment score {0}': 'Schwächster Zuordnungswert {0}',
+  'Decoder score (geometric mean) {0}': 'Decoderwert (geometrisches Mittel) {0}',
+  'Show word scores inline': 'Wortwerte im Text anzeigen',
+  'Color words by model confidence': 'Wörter nach Modellsicherheit einfärben',
+  'Share of Arabic words with at least one diacritic. This does not measure accuracy.': 'Anteil arabischer Wörter mit mindestens einem diakritischen Zeichen. Die Richtigkeit wird nicht bewertet.',
+  'Apply range': 'Bereich anwenden',
+  'Maximum': 'Maximum',
+  'Minimum': 'Minimum',
+  'Not measured': 'Nicht gemessen',
+  'Marked Arabic words': 'Arabische Wörter mit Diakritika',
   "Open local file": "Lokale Datei öffnen",
   "Choose an unchanged quran.json file from this source for private reading.":
       "Wählen Sie für die private Lektüre eine unveränderte Datei quran.json aus dieser Quelle.",
