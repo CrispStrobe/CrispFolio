@@ -331,6 +331,12 @@ class TeiStates {
       final parent = byName[from]?['key'] ?? from;
       byName[to]?.update('parent', (p) => '$p $parent', ifAbsent: () => parent);
     }
+    // One without arrows says that the order is open.
+    if (note.descendantElements.any((d) => d.localName == 'graph')) {
+      for (final reading in byName.values) {
+        reading.putIfAbsent('parent', () => '');
+      }
+    }
   }
 
   void _detail(

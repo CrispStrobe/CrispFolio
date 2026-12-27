@@ -31,6 +31,7 @@ import '../pages/library_page.dart' show ScriptureSources;
 import '../pages/lookup_page.dart';
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
+import '../pages/order_page.dart';
 import '../pages/reader_page.dart';
 import '../pages/search_page.dart';
 import '../theme.dart';

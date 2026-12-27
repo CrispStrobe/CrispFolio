@@ -69,6 +69,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the reader judges which reading arose from which', (tester) async {
+    await _openFamily(tester, arrows: false);
+    await tester.tap(find.text('Order of the readings…'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('unus · duo').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('the oldest, or unknown').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('arose from duo').last);
+    await tester.pumpAndSettle();
+    // The other one cannot arise from this one too.
+    await tester.tap(find.text('the oldest, or unknown'));
+    await tester.pumpAndSettle();
+    expect(find.text('arose from unus'), findsNothing);
+    await tester.tap(find.text('the oldest, or unknown').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('duo → unus'), findsOneWidget);
+    expect(find.textContaining('your judgement'), findsWidgets);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Tree'), findsOneWidget);
+
+    await tester.tap(find.text('Order of the readings…'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('duo → unus'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('As in the edition'));
+    await tester.pumpAndSettle();
+    expect(find.text('duo → unus'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('without the order of the readings nobody stands above another', (tester) async {
     await _openFamily(tester, arrows: false, size: const Size(360, 700));
     expect(find.textContaining('does not say which reading arose from which'), findsOneWidget);

@@ -1425,4 +1425,17 @@ const german = {
   'Most similar texts': 'Ähnlichste Texte',
   'the same at {0} of {1} places': 'gleich an {0} von {1} Stellen',
   'older at {0}, younger at {1}': 'älter an {0}, jünger an {1}',
+  'Order of the readings': 'Entstehung der Lesarten',
+  'Order of the readings…': 'Entstehung der Lesarten…',
+  'The edition gives only one reading here.': 'Die Ausgabe hat hier nur eine Lesart.',
+  'Touch a place to say which reading arose from which. The family of the witnesses follows your judgement.': 'Tippen Sie auf eine Stelle, um zu sagen, welche Lesart aus welcher entstanden ist. Die Verwandtschaft der Textzeugen folgt Ihrem Urteil.',
+  'An arrow leads from a reading to the one that arose from it.':
+      'Ein Pfeil führt von einer Lesart zu der, die aus ihr entstanden ist.',
+  'your judgement': 'Ihr Urteil',
+  'Which reading arose from which?': 'Welche Lesart ist aus welcher entstanden?',
+  'It arose from': 'Sie entstand aus',
+  'the oldest, or unknown': 'die älteste, oder unbekannt',
+  'All from the text of the edition': 'Alle aus dem Text der Ausgabe',
+  'arose from {0}': 'aus {0} entstanden',
+  'As in the edition': 'Wie in der Ausgabe',
 };

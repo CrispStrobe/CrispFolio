@@ -1425,4 +1425,17 @@ const french = {
   'Most similar texts': 'Textes les plus semblables',
   'the same at {0} of {1} places': 'identique à {0} endroits sur {1}',
   'older at {0}, younger at {1}': 'plus ancien à {0}, plus récent à {1}',
+  'Order of the readings': 'Ordre des leçons',
+  'Order of the readings…': 'Ordre des leçons…',
+  'The edition gives only one reading here.': 'L’édition ne donne ici qu’une seule leçon.',
+  'Touch a place to say which reading arose from which. The family of the witnesses follows your judgement.': 'Touchez un passage pour dire quelle leçon vient de quelle autre. La parenté des témoins suit votre jugement.',
+  'An arrow leads from a reading to the one that arose from it.':
+      'Une flèche mène d’une leçon à celle qui en est issue.',
+  'your judgement': 'votre jugement',
+  'Which reading arose from which?': 'Quelle leçon vient de quelle autre ?',
+  'It arose from': 'Elle vient de',
+  'the oldest, or unknown': 'la plus ancienne, ou inconnu',
+  'All from the text of the edition': 'Toutes du texte de l’édition',
+  'arose from {0}': 'issue de {0}',
+  'As in the edition': 'Comme dans l’édition',
 };

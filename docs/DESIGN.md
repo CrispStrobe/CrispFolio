@@ -137,6 +137,11 @@ Witnesses with words at less than a third of the places are left out and named, 
 place does not count there. Most editions do not say in which order the readings arose. Then we only count agreements, unless the reader decides that the text of the edition
 is the oldest. We never decide that ourselves: for a printed manuscript it would be wrong.
 
+**Readers judge themselves** which reading arose from which: `withDescent` puts one `descent` mark at a place, with pairs of a reading and the older one. It counts instead
+of what the edition says there, which stays in the pack, and `TextStates` gives it as the `parent` of each reading. So the family, the export to TEI and a new
+download (`keepOwnReadings`) need nothing more. An empty `parent` means that the order is open, which is something else than that nobody has said anything.
+A circle is refused.
+
 `folio family <text>` shows the tree, `--witness=` one of them, `--ref=` a passage, and `--within=` counts one book only. In the app it is behind
 *Manuscripts, hands and stages…*. The numbers were tested in three ways: with the example of open-cbgm and what its tests expect; with a second program, written from the
 rules in another language, on 3 John (137 witnesses, 95 places, all pairs, ancestors and smallest explanations equal, but for 1505, which that

@@ -1331,7 +1331,7 @@ void main() {
     Future<Json> run(String id, [Json a = const {}]) => command(library, {'text': id, ...a});
 
     final all = await run('stated');
-    expect(all, allOf(containsPair('order', 'edition'), containsPair('places', 8)));
+    expect(all, allOf(containsPair('order', 'stated'), containsPair('places', 8)));
     expect(all['left_out'], ['F']);
     expect(
       [
@@ -1360,6 +1360,29 @@ void main() {
     final supposed = await run('open', {'original': 'yes'});
     expect(supposed, containsPair('order', 'supposed'));
     expect(supposed['tree'], all['tree']);
+
+    // The reader sees it the other way round, and the export takes it along.
+    Future<Json> arose(Json a) => commands.singleWhere((c) => c.name == 'arose')(library, {
+      'text': 'open',
+      'ref': '2',
+      'reading': 'unus',
+      ...a,
+    });
+    expect((await arose({'from': 'DUO'}))['order'], [
+      {'reading': 'unus', 'from': 'duo'},
+    ]);
+    final now = await run('open', {'within': '2'});
+    expect(now, allOf(containsPair('order', 'stated'), containsPair('stated_places', 1)));
+    final xml = utf8.decode(exportText(await library.open('open'), 'tei'));
+    final again = Pack.open(importTei(xml, info('again', 'la', 'numbers')).pack.build());
+    expect(TextStates.of(again).places.last.order, [('unus', 'duo')]);
+    await expectLater(arose({'from': 'tres'}), throwsA(isA<UserError>()));
+    await expectLater(arose({}), throwsA(isA<UserError>()));
+    expect((await arose({'open': 'yes'}))['order'], isEmpty);
+    await arose({'remove': 'yes'});
+    expect(await run('open'), containsPair('order', 'unknown'));
+    // Seven places of the first passage are alike.
+    await expectLater(arose({'ref': '1', 'from': 'duo'}), throwsA(isA<UserError>()));
   });
 
   test('transcripts and readings make an apparatus, which goes to TEI', () async {

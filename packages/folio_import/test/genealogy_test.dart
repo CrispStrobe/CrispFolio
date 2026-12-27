@@ -58,7 +58,7 @@ void main() {
     expect([ea.shared, ea.agreeing, ea.younger, ea.steps], [3, 0, 3, 4]);
     // `bf1` is only a slip in writing `b`.
     expect(of('C', 'B').agreeing, 2);
-    expect(g.isStated, isTrue);
+    expect(g.statedPlaces, 4);
   });
 
   test('older texts explain a witness', () {
@@ -114,14 +114,14 @@ void main() {
       '<app><lem wit="A">tres</lem><rdg wit="B C">quattuor</rdg></app>',
     ]);
     final known = Genealogy.of(all);
-    expect((known.hasDirection, known.isStated), (false, false));
+    expect((known.hasDirection, known.statedPlaces), (false, 0));
     expect(known.kinOf('C').map((k) => (k.other, k.agreeing, k.unclear)), [
       ('A', 0, 2),
       ('B', 1, 1),
     ]);
     expect(known.descentOf('C').parents, isEmpty);
     final supposed = Genealogy.of(all, priority: Priority.edition);
-    expect((supposed.hasDirection, supposed.isStated), (true, false));
+    expect((supposed.hasDirection, supposed.statedPlaces), (true, 0));
     expect(supposed.descentOf('C').parents.map((k) => k.other), ['B']);
     // Where an editor drew the readings without an arrow, the order is open and stays so.
     final open = Genealogy.of(
@@ -129,6 +129,7 @@ void main() {
         place({'a': 'A', 'b': 'B'}, ''),
         place({'a': 'A', 'b': 'B'}, 'b<a'),
       ]),
+      priority: Priority.edition,
     );
     expect(open.kinOf('B').single.unclear, 1);
   });

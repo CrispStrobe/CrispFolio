@@ -5,7 +5,7 @@ import 'pack.dart';
 
 /// Which of two readings is the older one where the edition does not say it.
 enum Priority {
-  /// Then nobody knows: only what the edition says about a place counts.
+  /// Then nobody knows: only what the edition or the reader says about a place counts.
   stated,
 
   /// The one in the text of the edition: all others arose from it. That is what an editor means who prints it
@@ -232,8 +232,8 @@ class Genealogy {
   /// Whether we know of any two readings which one is older. If not, there are only agreements.
   bool get hasDirection => _orders.any((o) => o.hasDirection);
 
-  /// Whether the edition itself says of some place in which order the readings arose.
-  bool get isStated => _orders.any((o) => o.isStated);
+  /// At how many places the edition or the reader says in which order the readings arose.
+  int get statedPlaces => _orders.where((o) => o.isStated).length;
 
   final _compared = <int, List<Kinship>>{};
 
@@ -432,10 +432,11 @@ class _Order {
     }
     var stated = false;
     for (final (i, r) in readings.indexed) {
+      // An empty one says that the order is open, and that is a judgement too.
+      stated |= r.data.containsKey('parent');
       for (final name in r.parents) {
         final from = byKey[name];
         if (from == null || from == i) continue;
-        stated = true;
         steps[from * n + i] = _isSpelling(r) ? 0 : 1;
       }
     }
@@ -476,7 +477,7 @@ class _Order {
   /// The number of the reading in the text, or -1.
   final int shown;
 
-  /// Whether the edition says what arose from what.
+  /// Whether the edition or a reader says what arose from what.
   final bool isStated;
 
   /// How many changes lead from one reading to another.

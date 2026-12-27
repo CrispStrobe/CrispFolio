@@ -860,9 +860,10 @@ Future<Json> _family(Library library, Json a) async {
     'places': family.places.length,
     'order': !family.hasDirection
         ? 'unknown'
-        : family.isStated
-        ? 'edition'
+        : family.statedPlaces > 0
+        ? 'stated'
         : 'supposed',
+    'stated_places': family.statedPlaces,
   };
 
   final wanted = (a['witness'] as String?)?.trim(), ref = (a['ref'] as String?)?.trim();

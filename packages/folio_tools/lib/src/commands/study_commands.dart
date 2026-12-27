@@ -327,6 +327,33 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'arose',
+    'set_reading_descent',
+    'Writes down which reading of a place arose from which, in your judgement. It counts instead of what the '
+        'edition says about this place, which stays in the text, and family follows it. With open=yes, '
+        'nobody knows from which this one arose; with remove=yes, what the edition says about the place counts again.',
+    const [
+      _text,
+      Param('ref', 'Passage of the place', required: true),
+      Param('reading', 'The younger reading; empty if the words are left out', required: true),
+      Param('from', 'The older reading from which it arose; empty if it is an omission'),
+      Param(
+        'words',
+        'What the edition has there, if several places of the passage have these readings',
+      ),
+      Param('open', 'yes: it is unknown from which reading it arose', fallback: 'no'),
+      Param('remove', 'yes: take back what you said about this place', fallback: 'no'),
+    ],
+    _arose,
+    (r) => [
+      '${r['ref']}  ${r['edition']}',
+      for (final o in _list(r, 'order'))
+        '  ${(o['from'] as String).isEmpty ? '–' : o['from']} → ${(o['reading'] as String).isEmpty ? '–' : o['reading']}',
+      if (_list(r, 'order').isEmpty) '  The order of these readings is open.',
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
     'family',
     'witness_family',
     'How the witnesses of a text are related, after the Coherence-Based Genealogical Method: which older '
@@ -357,7 +384,7 @@ final List<Command> _studyCommands = [
     _family,
     (r) => [
       '${r['places']} places. ${switch (r['order']) {
-        'edition' => 'The edition says which readings arose from which.',
+        'stated' => 'It is said for ${r['stated_places']} which readings arose from which.',
         'supposed' => 'All readings are supposed to have arisen from the text of the edition.',
         _ => 'The order of the readings is unknown.',
       }}',

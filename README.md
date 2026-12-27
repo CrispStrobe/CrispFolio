@@ -292,7 +292,10 @@ See how the witnesses are related: a tree of all, one with its nearest kin, or w
 ./folio family sblgnt --original=yes
 ./folio family sblgnt --witness=RP --within=ROM
 ./folio family sblgnt --original=yes --ref=ROM.5.6
+./folio arose sblgnt ROM.5.1 --reading=ἔχωμεν --from=ἔχομεν
 ```
+
+The last one writes down your own judgement, which the tree then follows.
 
 In the app, touch a word and choose *Add a reading of a witness…*, or compare two texts and choose *Take over as a witness…*.
 

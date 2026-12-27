@@ -1,11 +1,15 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/edit_reading.dart' show canEditReadings;
 import '../parts/status_bar.dart';
 import '../words/words.dart';
+import 'order_page.dart';
 
 enum _View { tree, changes }
 
@@ -24,8 +28,9 @@ class FamilyPage extends StatefulWidget {
 }
 
 class _FamilyPageState extends State<FamilyPage> {
-  late final _states = TextStates.of(widget.pack);
-  late final _parts = widget.pack.outline;
+  late Pack _pack = widget.pack;
+  late TextStates _states = TextStates.of(_pack);
+  late final _parts = _pack.outline;
   late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
 
   var _view = _View.tree;
@@ -48,7 +53,7 @@ class _FamilyPageState extends State<FamilyPage> {
   }
 
   void _compare() {
-    final pack = widget.pack, part = _part;
+    final pack = _pack, part = _part;
     final from = part == null ? 0 : pack.start(_parts[part].first);
     final to = part == null || part + 1 == _parts.length
         ? pack.tokenCount + 1
@@ -68,12 +73,7 @@ class _FamilyPageState extends State<FamilyPage> {
         for (final (i, place) in _family.places.indexed)
           for (final o in _family.originsAt(i))
             if (o.first.length > 1)
-              (
-                passage:
-                    place.passage ?? pack.passageOf(min(place.start, max(0, pack.tokenCount - 1))),
-                place: place,
-                origins: o,
-              ),
+              (passage: passageOfPlace(pack, place), place: place, origins: o),
     ];
     final order = {for (final (i, c) in _changes.indexed) c: i};
     _changes.sort((a, b) {
@@ -93,6 +93,18 @@ class _FamilyPageState extends State<FamilyPage> {
     ),
   );
 
+  Future<void> _judge(Shelf shelf) async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => OrderPage(pack: _pack)));
+    if (!mounted || !canEditReadings(shelf, _pack)) return;
+    final now = await shelf.open(_pack.info.id);
+    if (!mounted || identical(now, _pack)) return;
+    _set(() {
+      _pack = now;
+      _states = TextStates.of(now);
+    });
+  }
+
   void _jump(int passage) {
     Navigator.of(context).pop();
     widget.onJump!(passage);
@@ -100,7 +112,7 @@ class _FamilyPageState extends State<FamilyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final info = widget.pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
+    final info = _pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
     final enough = _family.witnesses.length > 1 && _family.places.isNotEmpty;
     final known = _family.hasDirection;
     final rows = !enough
@@ -157,6 +169,15 @@ class _FamilyPageState extends State<FamilyPage> {
                           ),
                       ],
                     ),
+                    if (_states.places.any(hasOrder))
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.low_priority, size: 18),
+                          label: Text(tr('Order of the readings…')),
+                          onPressed: () => unawaited(_judge(ShelfScope.read(context))),
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     if (!enough)
                       Message(
@@ -293,7 +314,7 @@ class _FamilyPageState extends State<FamilyPage> {
 
   Widget _change(ThemeData theme, int i) {
     final (:passage, :place, :origins) = _changes[i];
-    final info = widget.pack.info;
+    final info = _pack.info;
     String words(String text) => text.isEmpty ? '–' : text;
     final edition = place.readings.where((r) => r.shown).firstOrNull?.text;
     return InkWell(
@@ -304,13 +325,13 @@ class _FamilyPageState extends State<FamilyPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              shownRef(widget.pack.refs[passage], info.references),
+              shownRef(_pack.refs[passage], info.references),
               style: theme.textTheme.labelMedium,
             ),
             Text(
               origins.reading.shown
                   ? words(origins.reading.text)
-                  : '${words(edition ?? place.lemmaOf(widget.pack))} → ${words(origins.reading.text)}',
+                  : '${words(edition ?? place.lemmaOf(_pack))} → ${words(origins.reading.text)}',
               textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
               style: theme.textTheme.bodyLarge,
             ),
