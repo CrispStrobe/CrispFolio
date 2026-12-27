@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:url_launcher/url_launcher.dart' show launchUrl, LaunchMode;
 
-import '../data/drey_proof.dart';
+import '../data/scan_proof.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
@@ -73,11 +73,12 @@ class _ProofreadPageState extends State<ProofreadPage> {
   final _pendingRuns = <Map<String, String>>[];
   bool _dirty = false;
   String? _sessionReviewer;
-  DreyProof? _proof;
-  DreySpan? _selected;
+  ScanProof? _proof;
+  ScanSpan? _selected;
   bool _switching = false;
   (Pack, ProofreadSummary)? _progress;
-  bool get _plain => _pack.info.id == DreyProof.reading;
+  bool get _plain => _pack.info.id == _proof?.readingId;
+  String get _other => _plain ? _proof!.diplomaticId : _proof!.readingId;
 
   ProofreadSummary get _summary {
     if (_progress case (final pack, final summary) when identical(pack, _pack)) return summary;
@@ -87,7 +88,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
   }
 
   Future<void> _loadProof() async {
-    final proof = await DreyProof.load();
+    final proof = ScanProof.supports(_pack)
+        ? await ScanProof.load()
+        : await ShelfScope.of(context).scans.index(_pack);
+    if (proof == null) return;
     if (mounted && proof.matches(_pack)) {
       setState(() {
         _proof = proof;
@@ -96,25 +100,59 @@ class _ProofreadPageState extends State<ProofreadPage> {
     }
   }
 
-  void _showScan(DreySpan span) {
+  void _showScan(ScanSpan span) {
     setState(() {
       _ocrRevision++;
       _selected = span;
     });
   }
 
-  Future<void> _switchEdition(DreySpan span) async {
+  Future<void> _goToScan(ScanProof proof) async {
+    final starts = <String, ScanSpan>{};
+    for (final span in proof.spans) {
+      starts.putIfAbsent(span.page, () => span);
+    }
+    final labels = starts.keys.toList();
+    final selected = await showDialog<ScanSpan>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('Go to scan')),
+        content: SizedBox(
+          width: 420,
+          height: 500,
+          child: Scrollbar(
+            child: ListView.builder(
+              itemCount: labels.length,
+              itemBuilder: (context, i) {
+                final label = labels[i];
+                return ListTile(
+                  selected: _selected?.page == label,
+                  title: Text([label, proof.page(label)['witness']].join(' · ')),
+                  onTap: () => Navigator.pop(context, starts[label]),
+                );
+              },
+            ),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      ),
+    );
+    if (!mounted || selected == null) return;
+    await _selectPassage(_plain ? selected.paragraph : selected.line, scan: selected);
+  }
+
+  Future<void> _switchEdition(ScanSpan span) async {
     if (_saving || _switching || _runningOcr) return;
     if (_dirty) {
       await _saveCurrent();
       if (!mounted || _dirty) return;
     }
     final shelf = ShelfScope.of(context);
-    final target = _plain ? DreyProof.diplomatic : DreyProof.reading;
+    final target = _other;
     final revision = _ocrRevision;
     setState(() => _switching = true);
     try {
-      if (!shelf.has(target)) await getEntry(shelf, entryOf(target));
+      if (!shelf.has(target) && _proof!.localId == null) await getEntry(shelf, entryOf(target));
       if (!mounted || !shelf.has(target)) return;
       final pack = await shelf.open(target);
       if (!mounted || _dirty || _saving || revision != _ocrRevision) return;
@@ -158,7 +196,17 @@ class _ProofreadPageState extends State<ProofreadPage> {
   void initState() {
     super.initState();
     _loadPassage(_passage);
-    if (DreyProof.supports(_pack)) unawaited(_loadProof());
+  }
+
+  bool _requestedIndex = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_requestedIndex) {
+      _requestedIndex = true;
+      unawaited(_loadProof());
+    }
   }
 
   @override
@@ -184,7 +232,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     _dirty = false;
   }
 
-  Future<void> _selectPassage(int index, {DreySpan? scan}) async {
+  Future<void> _selectPassage(int index, {ScanSpan? scan}) async {
     if (_saving) return;
     if (_dirty) {
       await _saveCurrent();
@@ -282,6 +330,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   Future<Uint8List?> _currentScanBytes(http.Client client, Shelf shelf) async {
     if (_selected case final span?) {
       if (_localImages[span.page] case final bytes?) return bytes;
+      if (_proof!.localId != null) return shelf.scans.read(_proof!, span.page);
       final response = await client.get(_proof!.image(span.page));
       return response.statusCode == 200 ? response.bodyBytes : null;
     }
@@ -441,8 +490,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!current()) return;
       if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
-      } else if (_selected != null) {
-        // Drey has page images but no coordinates for the current line.
+      } else if (_selected != null && !_proof!.wholePage) {
+        // Paired editions have page images but no coordinates for the current line.
         // Never replace a single passage with the output of a full-page pass.
         if (!mounted) return;
         await showDialog<void>(
@@ -708,7 +757,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
         : const <DiffSegment>[];
 
     final scanPane = proof != null && selected != null
-        ? _DreyScan(
+        ? _ProofScan(
             proof: proof,
             spans: proof.at(_plain, _passage),
             selected: selected,
@@ -879,7 +928,12 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 icon: const Icon(Icons.chevron_right),
               ),
               _menu(Icons.skip_next_outlined, tr('Go to the next one'), [
-                if (proof != null && selected != null)
+                if (proof != null)
+                  MenuItemButton(
+                    onPressed: () => _goToScan(proof),
+                    child: MenuText(tr('Go to scan')),
+                  ),
+                if (proof != null && selected != null && proof.hasQuestions)
                   MenuItemButton(
                     onPressed: () {
                       final next = proof.nextQuestion(selected.page);
@@ -974,25 +1028,24 @@ class _ProofreadPageState extends State<ProofreadPage> {
         ),
         const SizedBox(height: 8),
 
-        if (selected != null) ...[
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: _switching || _saving || _runningOcr
-                  ? null
-                  : () => _switchEdition(selected),
-              icon: Icon(
-                shelf.has(_plain ? DreyProof.diplomatic : DreyProof.reading)
-                    ? Icons.swap_horiz
-                    : Icons.download,
-              ),
-              label: Text(
-                shelf.has(_plain ? DreyProof.diplomatic : DreyProof.reading)
-                    ? (_plain ? tr('Show diplomatic lines') : tr('Show reading paragraph'))
-                    : (_plain ? tr('Download diplomatic edition') : tr('Download reading edition')),
+        if (selected != null && proof != null) ...[
+          if (!proof.wholePage && (proof.localId == null || shelf.has(_other)))
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: _switching || _saving || _runningOcr
+                    ? null
+                    : () => _switchEdition(selected),
+                icon: Icon(shelf.has(_other) ? Icons.swap_horiz : Icons.download),
+                label: Text(
+                  shelf.has(_other)
+                      ? (_plain ? tr('Show diplomatic lines') : tr('Show reading paragraph'))
+                      : (_plain
+                            ? tr('Download diplomatic edition')
+                            : tr('Download reading edition')),
+                ),
               ),
             ),
-          ),
           if (_switching) const LinearProgressIndicator(),
           if (source?['note'] case final String note)
             Message(

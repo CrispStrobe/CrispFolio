@@ -404,6 +404,8 @@ class _WordDetailsState extends State<_WordDetails> {
     if (added == null) return null;
     final theme = Theme.of(context).textTheme, info = _pack.info;
     String percent(double share) => '${(share * 100).round()} %';
+    final provenance = VowelProvenance(info, _shelf);
+    final automatic = added.edition == null && !added.chosen && !added.unknown;
     final told = switch (added) {
       AddedMarks(edition: final id?, :final ref?) => tr('Points and accents as in {0}, {1}', [
         _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id,
@@ -411,6 +413,9 @@ class _WordDetailsState extends State<_WordDetails> {
       ]),
       AddedMarks(chosen: true) => tr('You chose this reading'),
       AddedMarks(unknown: true) => tr('This word was never seen with points or accents'),
+      AddedMarks() when isUncalibratedMark(info, added) => tr(
+        'Experimental vowel signs. No confidence estimate is available.',
+      ),
       AddedMarks(:final share!) =>
         added.doubtful
             ? tr('Points and accents added by a program, doubtful ({0})', [percent(share)])
@@ -421,7 +426,19 @@ class _WordDetailsState extends State<_WordDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(told, style: theme.bodySmall),
+          if (automatic)
+            Row(
+              children: [
+                Flexible(child: Text(provenance.label, style: theme.bodySmall)),
+                IconButton(
+                  tooltip: tr('Technical metadata'),
+                  icon: const Icon(Icons.info_outline, size: 18),
+                  onPressed: () => provenance.show(context, title: provenance.label, details: told),
+                ),
+              ],
+            )
+          else
+            Text(told, style: theme.bodySmall),
           for (final (places, label) in [
             (
               _alike.doubtful,

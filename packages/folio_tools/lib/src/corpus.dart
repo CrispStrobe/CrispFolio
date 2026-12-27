@@ -202,9 +202,7 @@ String formatOf(UserFile f) {
         (throw UserError('${f.name} is an archive of a kind we do not know'));
   }
   if (f.bytes.length > 4 && ascii.decode(f.bytes.sublist(0, 4), allowInvalid: true) == '%PDF') {
-    throw UserError(
-      '${f.name} is a PDF, which has no paragraphs. Convert it to Word or text first',
-    );
+    throw UserError('${f.name} is a PDF. Import it separately with Batch OCR or historical-ocr');
   }
   if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));

@@ -30,7 +30,20 @@ DEVOTIONAL = {
     '2.3': (124, 'Kitāb faḍl al-Qurʾān'),
     '2.4': (204, 'Kitāb al-ʿišra'),
 }
-BOOKS = {**EARLY, **DEVOTIONAL}
+# Keep Thaqalayn's numbering, which jumps from book 2 to 5.
+LAW = {
+    '7.1': (240, 'Kitāb al-waṣāyā'),
+    '7.2': (307, 'Kitāb al-mawārīṯ'),
+    '7.5': (123, 'Kitāb al-šahādāt'),
+    '7.6': (78, 'Kitāb al-qaḍāʾ wa-l-aḥkām'),
+    '7.7': (144, 'Kitāb al-aymān wa-l-nuḏūr wa-l-kaffārāt'),
+}
+BATCHES = {'early': EARLY, 'devotional': DEVOTIONAL, 'law': LAW}
+BOOKS = {key: value for batch in BATCHES.values() for key, value in batch.items()}
+
+
+# Both the chapter and the individual report have an empty Arabic div.
+EMPTY_ARABIC = '/hadith/7/2/20/10'
 
 
 class Reports(HTMLParser):
@@ -92,7 +105,7 @@ def extract(html, path, counts):
         for ref in actual:
             parts, = parser.entries[ref]
             raw = ''.join(parts)
-            if not WORD.search(raw):
+            if not WORD.search(raw) and not (ref == EMPTY_ARABIC and raw == ''):
                 raise ValueError(f'empty Arabic report {ref}')
             rows.append(dict(reference=ref, url=BASE+ref, arabic=raw, sha256=sha(raw.encode())))
     return rows
@@ -154,9 +167,16 @@ def build(book, entries):
               'Arabic reports extracted in reference order, whitespace folded. '
               'Translation by ' + translator + ' excluded along with commentary and grades.')
     original = dump(entries)
+    gap = ''
+    if book == '7.2':
+        if [e['reference'] for e in entries if not e['arabic']] != [EMPTY_ARABIC]:
+            raise ValueError('inheritance source gap changed, review before publishing')
+        entries = [e for e in entries if e['reference'] != EMPTY_ARABIC]
+        gap = ' Incomplete. The Arabic field for 7.2.20.10 is empty at source and omitted from the reader.'
+        credit += gap
     rows = [(e['reference'][8:].replace('/', '.'), ' '.join(e['arabic'].split())) for e in entries]
     data, record = edition(work, 'thaqalayn', 'ar-vocalized', rows, url, credit, 'CC-BY-4.0',
-                           'Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report.',
+                           'Arabic reports only. Source markings unverified. References give Thaqalayn volume ID, book, chapter and report.' + gap,
                            dict(source_revision=sha(original), source_sha256=sha(original),
                                 rights_evidence=BASE+'/terms', split='unassigned',
                                 vocalization_origin='source-supplied-unverified'))
@@ -173,16 +193,17 @@ def main():
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--screen', action='store_true', help='measure every candidate without publishing')
     group = parser.add_mutually_exclusive_group()
-    group.add_argument('--devotional', action='store_true', help='Kāmil al-ziyārāt and al-Kāfī II.2–4')
-    group.add_argument('--early', action='store_true', help='al-Kāfī I.1–3 and ʿUyūn I–II')
+    for batch in BATCHES:
+        group.add_argument('--' + batch, dest='batch', action='store_const', const=batch,
+                           help='reviewed books: ' + ', '.join(BATCHES[batch]))
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    if args.early or args.devotional:
-        batch = 'early' if args.early else 'devotional'
+    if args.batch:
+        batch = args.batch
         registry = json.loads(Path(__file__).with_name(f'thaqalayn_{batch}.json').read_text())
         inventory = registry['inventory']
         expected = registry['sha256']
-        required = set(EARLY if args.early else DEVOTIONAL)
+        required = set(BATCHES[batch])
     else:
         inventory = INVENTORY
         pins = Path(__file__).with_name('thaqalayn_volume_hashes.json')

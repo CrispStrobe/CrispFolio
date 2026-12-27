@@ -62,7 +62,7 @@ for German and English (MIT) and French (LGPL-LR); and to DictaBERT-tiny-joint b
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:
 Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Coptic,
-Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
+Noto Sans Thai, Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
 packages/folio_tools/lib/src/font_rules and arabic_typing come from crisp-diacritics (MIT), by the

@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Aristotle edition rights unresolved":
+      "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 weitertrainiert (Arabisch)",
   "CrispNLP v3 distilled (Arabic)": "CrispNLP v3 destilliert (Arabisch)",
@@ -33,6 +35,10 @@ const germanMessages = {
       'Ein historischer OCR-Seitendatensatz der Schemaversion 1 wird erwartet.',
   'Missing OCR record id or image name': 'OCR-Kennung oder Bildname fehlt.',
   'Expected an object in {0}': 'In {0} wird ein Objekt erwartet.',
+  'CrispTashkeel (experimental Arabic diacritization, Q8_0)':
+      'CrispTashkeel (experimentelle arabische Vokalisierung, Q8_0)',
+  'Choose an installed vowel model for this language.':
+      'Ein installiertes Vokalisierungsmodell für diese Sprache wählen.',
   'Crisp Arud could not scan these verses.': 'Crisp Arud konnte diese Verse nicht bestimmen.',
   'Crisp Arud returned an invalid verse report.':
       'Crisp Arud hat eine ungültige Versanalyse zurückgegeben.',
@@ -450,8 +456,27 @@ const germanMessages = {
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
-  '{0} is a PDF, which has no paragraphs. Convert it to Word or text first':
-      '{0} ist ein PDF und hat keine Absätze. Wandeln Sie es zuerst in Word oder Text um',
+  "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
+  "Too many pages": "Zu viele Seiten",
+  "Invalid page count: {0}": "Ungültige Seitenzahl: {0}",
+  "Invalid TIFF": "Ungültige TIFF-Datei",
+  "Cannot decode TIFF page {0}": "TIFF-Seite {0} kann nicht gelesen werden",
+  "Image changed: {0}": "Bild geändert: {0}",
+  "No lines on page {0}": "Keine Zeilen auf Seite {0}",
+  "Select a bundled DjVu file instead of an indirect index.":
+      "Wählen Sie eine gebündelte DjVu-Datei statt einer Indexdatei.",
+  "Install {0} on this computer to open the document.":
+      "Installieren Sie {0} auf diesem Computer, um das Dokument zu öffnen.",
+  "Use CrispFolio in a web browser on this device to import PDF or DjVu files.":
+      "Zum Import von PDF und DjVu öffnen Sie CrispFolio auf diesem Gerät im Browser.",
+  "{0} could not read this document. Check for damage or password protection.":
+      "{0} konnte das Dokument nicht lesen. Prüfen Sie es auf Schäden oder Passwortschutz.",
+  "Could not decode the DjVu page.": "Die DjVu-Seite konnte nicht gelesen werden.",
+  "Select a document with 1 to 10000 pages.": "Wählen Sie ein Dokument mit 1 bis 10000 Seiten.",
+  "Select a nonempty document of at most 512 MiB.":
+      "Wählen Sie ein nicht leeres Dokument mit höchstens 512 MiB.",
+  '{0} is a PDF. Import it separately with Batch OCR or historical-ocr':
+      '{0} ist ein PDF. Importieren Sie es getrennt mit Stapel-OCR oder historical-ocr',
   'Choose all files of {0} together': 'Wählen Sie alle Dateien von {0} zusammen aus',
   'Say which language {0} is in, such as --language=la':
       'Wählen Sie, in welcher Sprache {0} geschrieben ist',

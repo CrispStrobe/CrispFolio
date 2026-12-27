@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CrispFolio · Independent POS review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:68rem;background:#f8f6f0;color:#242c38;font:1rem/1.5 system-ui,sans-serif}
+h1{font:2rem Georgia,serif;margin:.3rem 0}header{border-bottom:1px solid #b0b7bc;padding-bottom:1rem}small{color:#40556a;font-weight:bold;letter-spacing:.1em}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b0b7bc;border-radius:.35rem;padding:.45rem;max-width:100%}
+button{cursor:pointer;padding:.5rem .85rem}button:disabled{opacity:.5;cursor:default}button:enabled:hover,:focus-visible{outline:2px solid #1d716f}
+.primary{color:white;background:#165e5d;border-color:#165e5d}nav,#tags,.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem 0}
+#passage,#word,#prior bdi{font:1.55rem/2 Georgia,serif;overflow-wrap:anywhere}#passage{padding:1rem;background:#fff;border-inline-start:4px solid #165e5d}
+#prior span{display:inline-block;padding:.2rem .5rem;margin:.2rem;background:#e5e9e9;border-radius:.3rem}
+#prior bdi{font-size:1.15rem}mark{background:#ffdf92}summary{cursor:pointer}details{overflow-wrap:anywhere;margin-top:1rem}
+#alert{color:#a53624}#alert:empty{display:none}
+</style>
+<header><small>CRISPFOLIO &nbsp; / &nbsp; LANGUAGE LAB</small>
+<h1>Independent part-of-speech review</h1>
+<p>Choose one evaluation panel. Work locally, without model predictions. Download a draft before closing the page.</p>
+<label>Panel <input id="panel" type="file" accept=".json"></label></header>
+<p id="alert" role="alert"></p>
+<main hidden id="review">
+<nav><label>Passage <select id="jump"></select></label><button id="next">Next unfinished</button><output id="count"></output></nav>
+<p dir="auto" id="passage"></p>
+<div id="prior" dir="auto"></div>
+<div class="row"><label>Next token <input dir="auto" id="word" spellcheck="false" autocomplete="off"></label>
+<button id="undo">Undo last</button></div>
+<p id="help">Shorten the highlighted text to split a token. Choose its Universal POS tag. Preserve spelling and combining marks.</p>
+<div id="tags"></div>
+<hr>
+<div class="row"><button id="save">Save draft</button><button id="finish" class="primary">Export complete sheet</button>
+<label>Resume <input id="resume" type="file" accept=".json"></label></div>
+<details><summary>Sources and edition credits</summary><div id="credits"></div></details>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const tags='ADJ ADP ADV AUX CCONJ DET INTJ NOUN NUM PART PRON PROPN PUNCT SCONJ SYM VERB X'.split(' ');
+let sheet={}, ids=[], index=0, dirty=false, language='';
+const current=()=>sheet[ids[index]];
+const fail=message=>{throw new Error(message)};
+function remainder(row){
+  let s=row.text.trimStart();
+  for(const entry of row.tokens){
+    if(!Array.isArray(entry)||entry.length!==2) fail('Malformed token.');
+    const [w,t]=entry;
+    if(typeof w!=='string'||!w||/\s/u.test(w)||!s.startsWith(w)||!tags.includes(t)) fail('Token or tag does not match the panel.');
+    s=s.slice(w.length).trimStart();
+  }
+  return s;
+}
+function highlight(){
+  const s=remainder(current()), w=by('word').value;
+  const valid=!!w&&!/\s/u.test(w)&&s.startsWith(w)&&!/[\uD800-\uDBFF]$/.test(w);
+  const mark=document.createElement('mark');
+  mark.textContent=valid?w:'';
+  by('passage').replaceChildren(current().text.slice(0,current().text.length-s.length), mark,s.slice(mark.textContent.length));
+  for(const b of by('tags').children)b.disabled=!valid;
+}
+function render(){
+  by('alert').textContent='';
+  const r=current(),rest=remainder(r);
+  by('jump').selectedIndex=index;
+  by('word').value=rest.split(/\s/u)[0];
+  by('word').disabled=!rest;
+  by('undo').disabled=!r.tokens.length;
+  const left=ids.filter(k=>remainder(sheet[k])).length;
+  by('finish').disabled=!!left;
+  by('next').disabled=!left;
+  by('count').textContent=(ids.length-left)+' of '+ids.length+' complete';
+  by('prior').replaceChildren(...r.tokens.map(([w,t])=>{
+    const span=document.createElement('span'),token=document.createElement('bdi');
+    token.textContent=w;span.append(token,' · '+t);return span;
+  }));
+  highlight();
+}
+for(const t of tags){
+  const button=document.createElement('button');button.textContent=t;
+  button.onclick=()=>{current().tokens.push([by('word').value,t]);dirty=true;render()};
+  by('tags').append(button);
+}
+function input(id,load){
+  by(id).onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(!file || (dirty&&!confirm('Discard edits since the last download?')))return;
+    try{await load(JSON.parse(await file.text()))}
+    catch(err){by('alert').textContent=err.message}
+  };
+}
+input('panel',async panel=>{
+  if(panel.use!=='evaluation_only'||panel.status!=='needs_review'||!panel.sources?.length)fail('Choose a screened panel.');
+  const rows={};
+  for(const [genre,part] of Object.entries(panel.panels)){
+    for(const r of part){
+      const identity=r.source+'#'+r.ref+':'+r.segment+' '+r.text;
+      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity));
+      const key=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+      if(key!==r.id||Object.hasOwn(rows,key)||!r.text.trim())fail('Changed, empty or duplicate passage.');
+      rows[key]={genre,text:r.text,tokens:[]};
+    }
+  }
+  if(!Object.keys(rows).length)fail('Empty panel.');
+  const credits=panel.sources.map(s=>{const p=document.createElement('p');p.textContent=s.credit+' '+s.license;return p});
+  language=panel.sources[0].lang;
+  sheet=rows;ids=Object.keys(rows);index=0;dirty=false;
+  by('credits').replaceChildren(...credits);
+  by('jump').replaceChildren(...ids.map((k,i)=>new Option((i+1)+' · '+sheet[k].genre,k)));
+  by('review').hidden=false;render();
+});
+input('resume',async rows=>{
+  if(Object.keys(rows).length!==ids.length)fail('Different panel.');
+  for(const k of ids){
+    if(rows[k]?.text!==sheet[k].text||!Array.isArray(rows[k].tokens))fail('Different text or invalid sheet.');
+    remainder(rows[k]);
+  }
+  for(const k of ids)sheet[k].tokens=rows[k].tokens;
+  dirty=false;index=0;render();
+});
+by('word').oninput=highlight;
+by('jump').onchange=e=>{index=e.target.selectedIndex;render()};
+by('next').onclick=()=>{do{index=(index+1)%ids.length}while(!remainder(current()));render()};
+by('undo').onclick=()=>{current().tokens.pop();dirty=true;render()};
+function save(mode){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(sheet,null,2)],{type:'application/json'}));
+  link.download=language+'.'+mode+'.json';link.click();dirty=false;
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+by('save').onclick=()=>save('draft');
+by('finish').onclick=()=>save('complete');
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+</script>
+</html>

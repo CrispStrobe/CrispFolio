@@ -76,6 +76,10 @@ void main() {
     ('al-kafi-vol-1-book-1', 36, '1.1.'),
     ('al-kafi-vol-1-book-2', 176, '1.2.'),
     ('al-kafi-vol-1-book-3', 214, '1.3.'),
+    ('al-kafi-vol-2-book-2', 409, '2.2.'),
+    ('al-kafi-vol-2-book-3', 124, '2.3.'),
+    ('al-kafi-vol-2-book-4', 204, '2.4.'),
+    ('kamil-al-ziyarat', 752, '24.'),
     ('uyun-akhbar-al-rida-vol-1', 347, '11.'),
     ('uyun-akhbar-al-rida-vol-2', 607, '12.'),
   ]) {
@@ -89,6 +93,8 @@ void main() {
         if (!marks.hasMatch(pack.passageText(i))) unmarked.add(pack.refs[i]);
       }
       expect(unmarked, switch (prefix) {
+        '2.2.' => ['2.2.5.1', '2.2.5.2', for (var n = 16; n <= 35; n++) '2.2.60.$n'],
+        '24.' => ['24.2.29.8', '24.2.56.6', '24.2.79.10', '24.2.79.12', '24.2.79.18'],
         '11.' => ['11.1.1.1'],
         '12.' => ['12.1.21.1', '12.1.21.2'],
         _ => <String>[],

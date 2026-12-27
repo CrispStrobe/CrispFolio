@@ -17,8 +17,14 @@ Combined outputs:
   alto/<id>.alto.xml          ALTO v4 suitable for `folio import alto`
   <id>.manifest.json          provenance, model names, hashes, validation summary
 
-Only the Python standard library is required. API keys are read from the
-environment or explicit --env-file files; they are never written to outputs.
+JPEG, PNG and WebP need only the standard library. PDF needs Poppler,
+TIFF needs Pillow and bundled DjVu needs DjVuLibre and Pillow. Use
+`book.pdf --manifest map.json` with expanded image names like book-0001.png
+to select specific pages. The rendered PNGs are kept under out/scans.
+Use --drey for the Drey edition metadata and Fraktur transcription.
+Other scans use language "und" and an unknown licence unless specified.
+API keys are read from the environment or explicit --env-file files.
+Keys are never written to outputs.
 """
 
 from __future__ import annotations
@@ -29,6 +35,7 @@ import concurrent.futures
 import dataclasses
 import difflib
 import hashlib
+import io
 import json
 import mimetypes
 import os
@@ -36,6 +43,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -50,6 +59,9 @@ DEFAULT_OCR_MODEL = "qwen/qwen3-vl-235b-a22b-instruct"
 DEFAULT_REVIEW_MODEL = "deepseek/deepseek-v4.1-flash-1214"
 SCHEMA_VERSION = 1
 BLOCK_TYPES = {"heading", "paragraph", "footnote", "quote", "list", "other"}
+# Keep one local rasterizer active even when OCR requests run in parallel.
+_RENDER_LOCK = threading.Lock()
+DOCUMENT_SUFFIXES = {".pdf", ".djvu", ".djv", ".tiff", ".tif"}
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 
 PAGE_SCHEMA = """{
@@ -65,12 +77,14 @@ PAGE_SCHEMA = """{
   }
 }"""
 
+FRAKTUR_GUIDANCE = '- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.'
+
 OCR_PROMPT = """You are transcribing one scanned page of an early printed book for a diplomatic scholarly edition.
 Transcribe the attached page image completely and exactly, in its original language and spelling.
 
 Rules:
 - Preserve the original orthography, capitalisation, punctuation, umlauts/ß, ligatures, and historical long s (ſ) exactly as printed. Never modernise or normalise.
-- This book is set in Fraktur. Transcribe the printed medial long s as ſ, never as s or f. A Fraktur page with no ſ in its transcription is almost certainly wrong: words such as "dieſe", "Geſchichte", "Chriſtentum", "ſeiner", "ſind" and "ſich" use ſ where printed.
+{script_guidance}
 - Preserve printed line breaks. Each item in a block's "lines" array must be one printed line; do not wrap or merge lines.
 - Preserve printed line-end hyphens / break marks exactly as printed (⸗, =, or -) at the end of the line. Never drop a line-end hyphen and never carry letters across the line break.
 - Read Fraktur/antiqua letterforms carefully, especially r vs e, f vs ſ, s vs ſ, c vs e, and ligatures. Do not split or merge printed words across lines.
@@ -153,11 +167,16 @@ class PageSource:
     leaf: str | None = None
     sha256: str | None = None
     witness: str | None = None
+    document: Path | None = None
+    document_page: int | None = None
+    document_sha256: str | None = None
 
     @property
     def expected_printed(self) -> str | None:
         if self.printed_page is not None:
             return self.printed_page
+        if self.document is not None:
+            return None
         m = re.search(r"(?:^|_)p(\d+)(?:$|[._-])", self.image.stem)
         return m.group(1) if m else None
 
@@ -235,9 +254,9 @@ def _mime_type(path: Path) -> str:
     return "image/jpeg"
 
 
-def image_data_url(path: Path) -> str:
+def image_data_url(path: Path, data: bytes | None = None) -> str:
     mime = _mime_type(path)
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    encoded = base64.b64encode(data if data is not None else path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{encoded}"
 
 
@@ -801,11 +820,36 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     page_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     final_path = page_dir / f"{source.id}.json"
-    image_sha = hashlib.sha256(source.image.read_bytes()).hexdigest()
+    cached = (json.loads(final_path.read_text(encoding="utf-8"))
+              if final_path.exists() and not opts.force else None)
+    if opts.offline and cached is None:
+        raise ValueError(f"{source.id}: no cached page in offline mode")
+    rendered = None
+    if source.document is not None:
+        source = dataclasses.replace(source, image=out / "scans" / source.image.name)
+        original = cached["source"] if cached else {}
+        if original and (original.get("document_sha256") != source.document_sha256
+                         or original.get("document_page") != source.document_page):
+            raise ValueError(f"{source.id}: cached document differs. Use a new output directory or --force.")
+        if not original or not source.image.is_file():
+            with _RENDER_LOCK:
+                rendered = _render_page(source.document, source.document_page)
+    image_data = rendered if rendered is not None else source.image.read_bytes()
+    image_sha = hashlib.sha256(image_data).hexdigest()
     if source.sha256 and source.sha256.lower() != image_sha:
         raise ValueError(f"{source.id}: image differs from manifest checksum")
-    if final_path.exists() and not opts.force:
-        cached = json.loads(final_path.read_text(encoding="utf-8"))
+    if rendered is not None:
+        if cached and cached["source"].get("image_sha256") != image_sha:
+            raise ValueError(f"{source.id}: rendered image differs from the cached scan")
+        source.image.parent.mkdir(parents=True, exist_ok=True)
+        if (source.image.exists() and not opts.force
+                and hashlib.sha256(source.image.read_bytes()).hexdigest() != image_sha):
+            raise ValueError(f"{source.id}: existing scan differs. Use a new output directory or --force.")
+        with tempfile.TemporaryDirectory(dir=source.image.parent) as tmp:
+            raster = Path(tmp) / "page.png"
+            raster.write_bytes(rendered)
+            os.replace(raster, source.image)
+    if cached is not None:
         original = cached["source"]
         provenance = cached["provenance"]
         if (original.get("image_sha256", image_sha) != image_sha
@@ -831,9 +875,8 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
             log(f"CACHED {source.id}")
         return cached
 
-    if opts.offline:
-        raise ValueError(f"{source.id}: no cached page in offline mode")
-    image_url = image_data_url(source.image)
+    image_url = image_data_url(source.image, image_data)
+    del image_data, rendered
     started = time.time()
 
     if log:
@@ -841,7 +884,11 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
     draft_raw, draft_meta, _ = _call_json(
         model=opts.ocr_model,
         page_id=source.id,
-        prompt=OCR_PROMPT.replace("{page_id}", source.id),
+        prompt=OCR_PROMPT.replace(
+            "{script_guidance}",
+            FRAKTUR_GUIDANCE if opts.fraktur else
+            "- Follow the visible script and diacritics. Do not introduce historical letterforms absent from the scan.",
+        ).replace("{page_id}", source.id),
         image_url=image_url,
         api_key=opts.api_key,
         endpoint=opts.endpoint,
@@ -929,6 +976,8 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
             "image": str(source.image),
             "image_name": source.image.name,
             "image_sha256": image_sha,
+            **({"document": source.document.name, "document_page": source.document_page,
+                "document_sha256": source.document_sha256} if source.document else {}),
             "leaf": source.leaf,
             "witness": source.witness,
             "printed_page": final_page["page"].get("printed_page"),
@@ -1171,6 +1220,8 @@ def build_manifest(records: list[dict[str, Any]], opts: Options) -> dict[str, An
                 "leaf": record["source"].get("leaf"),
                 "witness": record["source"].get("witness"),
                 "image_sha256": record["source"].get("image_sha256"),
+                **{k: record["source"][k] for k in ("document", "document_page", "document_sha256")
+                   if k in record["source"]},
                 "printed_page": record["page"].get("printed_page"),
                 "validation_ok": record["validation"]["ok"],
                 "validation_errors": record["validation"]["errors"],
@@ -1283,19 +1334,110 @@ def write_combined_outputs(records: list[dict[str, Any]], opts: Options, log: An
 # Inputs and CLI
 
 
-def _image_files(arg: Path) -> list[Path]:
+def _tool(args: list[str]) -> bytes:
+    try:
+        return subprocess.run(
+            args, stdin=subprocess.DEVNULL, capture_output=True, check=True, timeout=90,
+            env={**os.environ, "LC_ALL": "C"},
+        ).stdout
+    except FileNotFoundError as e:
+        package = "Poppler" if args[0].startswith("pdf") else "DjVuLibre"
+        raise ValueError(f"Install {package} to use {args[0]}") from e
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        raise ValueError(f"{args[0]} could not read the document or exceeded 90 seconds") from e
+
+
+def _pillow():
+    try:
+        from PIL import Image
+    except ImportError as e:
+        raise ValueError("Install Pillow to import TIFF or DjVu pages") from e
+    return Image
+
+
+def _document_count(path: Path) -> int:
+    if not 0 < path.stat().st_size <= 512 * 1024**2:
+        raise ValueError("Select a nonempty document of at most 512 MiB")
+    ext = path.suffix.lower()
+    if ext == ".pdf":
+        info = _tool(["pdfinfo", str(path.resolve())])
+        match = re.search(rb"^Pages:\s+(\d+)", info, re.MULTILINE)
+        count = int(match[1]) if match else 0
+    elif ext in {".djvu", ".djv"}:
+        with path.open("rb") as stream:
+            header = stream.read(25).removeprefix(b"AT&T")
+        if header[8:16] == b"DJVMDIRM" and len(header) >= 21 and not header[20] & 128:
+            raise ValueError("Select a bundled DjVu file instead of an indirect index")
+        count = int(_tool(["djvused", str(path.resolve()), "-e", "n"]))
+    else:
+        with _pillow().open(path, formats=["TIFF"]) as tif:
+            count = tif.n_frames
+    if not 1 <= count <= 10000:
+        raise ValueError("Select a document with 1 to 10000 pages")
+    return count
+
+
+def _render_page(path: Path, page: int) -> bytes:
+    """Render a one-based document page locally. Never send the whole document."""
+    ext = path.suffix.lower()
+    if ext == ".pdf":
+        return _tool(["pdftoppm", "-f", str(page), "-l", str(page), "-singlefile",
+                      "-scale-to", "2560", "-png", str(path.resolve())])
+    if ext in {".djvu", ".djv"}:
+        data = _tool(["ddjvu", f"-page={page}", "-size=2560x2560", "-format=ppm",
+                      str(path.resolve()), "-"])
+        frame = _pillow().open(io.BytesIO(data), formats=["PPM"])
+    else:
+        frame = _pillow().open(path, formats=["TIFF"])
+    with frame:
+        if ext in {".tif", ".tiff"}:
+            frame.seek(page - 1)
+        if frame.width * frame.height > 48_000_000:
+            raise ValueError("Scan exceeds 48 megapixels")
+        frame.thumbnail((2560, 2560))
+        out = io.BytesIO()
+        frame.convert("RGB").save(out, format="PNG")
+        return out.getvalue()
+
+
+def _image_files(arg: Path, documents: bool = False) -> list[Path]:
     if arg.is_dir():
+        suffixes = IMAGE_SUFFIXES | DOCUMENT_SUFFIXES if documents else IMAGE_SUFFIXES
         return sorted(
-            path for path in arg.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+            path for path in arg.iterdir() if path.is_file() and path.suffix.lower() in suffixes
         )
     if arg.is_file():
         return [arg]
     raise SystemExit(f"Input path not found: {arg}")
 
 
-def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSource]:
+def _expand_input(path: Path) -> list[PageSource]:
+    if path.suffix.lower() not in DOCUMENT_SUFFIXES:
+        return [PageSource(id=path.stem, image=path)]
+    try:
+        count = _document_count(path)
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"{path}: {e}") from e
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    sha = digest.hexdigest()
+    return [PageSource(id=f"{path.stem}-{n:04d}", image=Path(f"{path.stem}-{n:04d}.png"),
+                       document=path, document_page=n, document_sha256=sha)
+            for n in range(1, count + 1)]
+
+
+def collect_sources(images: list[Path], manifest: Path | None, *, documents: bool = False) -> list[PageSource]:
     sources: list[PageSource] = []
     seen: set[str] = set()
+    inputs = [p for arg in images for file in _image_files(arg, documents)
+              for p in _expand_input(file)]
+    expanded = {p.image.name: p for p in inputs if p.document}
+    if len(inputs) > 10000 and expanded:
+        raise SystemExit("Select at most 10000 pages")
+    if len(expanded) != sum(bool(p.document) for p in inputs):
+        raise SystemExit("Documents would generate duplicate scan names")
     if manifest:
         doc = json.loads(manifest.read_text(encoding="utf-8"))
         entries = doc.get("pages", doc) if isinstance(doc, dict) else doc
@@ -1312,33 +1454,38 @@ def collect_sources(images: list[Path], manifest: Path | None) -> list[PageSourc
                     or len({h.lower() for h in hashes}) > 1):
                 raise SystemExit(f"Invalid or conflicting image checksum for {entry['image']}")
             image = Path(entry["image"])
-            if not image.is_absolute():
-                image = base / image
-            if not image.is_file():
-                raise SystemExit(f"Manifest image not found: {image}")
+            source = expanded.get(str(image))
+            if source is None:
+                if image.suffix.lower() in DOCUMENT_SUFFIXES:
+                    raise SystemExit("Pass the document as input and map expanded names such as book-0001.png")
+                if entry.get("document_sha256") and (base / "scans" / image.name).is_file():
+                    image = base / "scans" / image.name
+                elif not image.is_absolute():
+                    image = base / image
+                if not image.is_file():
+                    raise SystemExit(f"Manifest image not found: {image}")
+                source = PageSource(id=image.stem, image=image)
             page_id = str(entry.get("id") or image.stem)
             if page_id in seen:
                 raise SystemExit(f"duplicate page id in inputs: {page_id}")
             seen.add(page_id)
             sources.append(
-                PageSource(
-                    id=page_id,
-                    image=image,
+                dataclasses.replace(
+                    source, id=page_id,
                     witness=str(entry["witness"]) if entry.get("witness") is not None else None,
                     sha256=entry.get("sha256") or entry.get("image_sha256"),
                     printed_page=str(entry["printed_page"]) if entry.get("printed_page") is not None else None,
                     leaf=str(entry["leaf"]) if entry.get("leaf") is not None else None,
                 )
             )
-    for arg in images:
-        for image in _image_files(arg):
-            page_id = image.stem
-            if manifest and page_id in seen:
-                continue
-            if page_id in seen:
-                raise SystemExit(f"duplicate page id in inputs: {page_id}")
-            seen.add(page_id)
-            sources.append(PageSource(id=page_id, image=image))
+    for source in inputs:
+        # A map can deliberately select just a few leaves from a large document.
+        if manifest and (source.document or source.id in seen):
+            continue
+        if source.id in seen:
+            raise SystemExit(f"duplicate page id in inputs: {source.id}")
+        seen.add(source.id)
+        sources.append(source)
     for source in sources:
         if source.id in (".", "..") or re.search(r"[/\\\x00]", source.id):
             raise SystemExit(f"unsafe page id: {source.id!r}")
@@ -1351,15 +1498,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Two-pass LLM diplomatic transcription: Qwen3-VL OCR + DeepSeek page-grounded review"
     )
-    parser.add_argument("images", nargs="*", type=Path, help="page image files or directories")
+    parser.add_argument("images", nargs="*", type=Path, help="images, PDF, DjVu, TIFF or directories")
+    parser.add_argument("--documents", action="store_true",
+                        help="also include PDF, DjVu and TIFF files when scanning directories")
     parser.add_argument("--manifest", type=Path, help="JSON page map: [{id, image, printed_page, leaf}]")
     parser.add_argument("--out", type=Path, required=True, help="output directory")
-    parser.add_argument("--id", dest="book_id", default="drey", help="book/work id")
-    parser.add_argument("--title", default="Kurze Einleitung in das Studium der Theologie")
-    parser.add_argument("--author", default="Johann Sebastian Drey")
-    parser.add_argument("--language", default="de")
-    parser.add_argument("--licence", default="LicenseRef-Public-Domain")
-    parser.add_argument("--source", default="Internet Archive kurzeeinleitung00dreygoog")
+    parser.add_argument("--drey", action="store_true",
+                        help="use Drey 1819 metadata and Fraktur guidance")
+    parser.add_argument("--id", dest="book_id", help="book/work id (default: scans)")
+    parser.add_argument("--title")
+    parser.add_argument("--author")
+    parser.add_argument("--language", help="language code (default: und)")
+    parser.add_argument("--licence", help="licence (default: LicenseRef-Unknown)")
+    parser.add_argument("--source")
     parser.add_argument("--ocr-model", default=DEFAULT_OCR_MODEL)
     parser.add_argument("--review-model", default=DEFAULT_REVIEW_MODEL)
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
@@ -1384,7 +1535,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    sources = collect_sources(args.images, args.manifest)
+    sources = collect_sources(args.images, args.manifest, documents=args.documents)
+    if args.book_id is None:
+        args.book_id = "drey" if args.drey else "scans"
     key_names = args.key_env or ["OPENROUTER_API_KEY4", "OPENROUTER_API_KEY"]
     if args.offline and args.force:
         parser.error("--offline and --force cannot be combined")
@@ -1395,11 +1548,11 @@ def main(argv: list[str] | None = None) -> int:
     opts = Options(
         out=args.out,
         book_id=args.book_id,
-        title=args.title,
-        author=args.author,
-        language=args.language,
-        licence=args.licence,
-        source=args.source,
+        title=args.title or ("Kurze Einleitung in das Studium der Theologie" if args.drey else "Scanned document"),
+        author=args.author or ("Johann Sebastian Drey" if args.drey else None),
+        language=args.language or ("de" if args.drey else "und"),
+        licence=args.licence or ("LicenseRef-Public-Domain" if args.drey else "LicenseRef-Unknown"),
+        source=args.source or ("Internet Archive kurzeeinleitung00dreygoog" if args.drey else "Local scans"),
         ocr_model=args.ocr_model,
         review_model=args.review_model,
         api_key=api_key,
@@ -1411,7 +1564,7 @@ def main(argv: list[str] | None = None) -> int:
         response_format=not args.no_response_format,
         make_pack=args.folio_pack,
         folio_repo=args.folio_repo,
-        fraktur=args.fraktur,
+        fraktur=args.fraktur or args.drey,
         offline=args.offline,
     )
 

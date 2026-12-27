@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show quranMorphologyEdition;
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/scan_inputs.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -85,7 +86,15 @@ class _ImportPageState extends State<ImportPage> {
   Future<void> _choose() => _try(() async {
     // No filter: iOS and Android do not know the endings .tei or .tustep.
     final picked = await openFiles();
-    if (picked.isEmpty) return;
+    if (picked.isEmpty || !mounted) return;
+    if (widget.format == 'auto' && picked.every((f) => isScanFile(f.name))) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => BatchOcrPage(initialFiles: picked, language: _language),
+        ),
+      );
+      return;
+    }
     final files = unzipped([for (final f in picked) (name: f.name, bytes: await f.readAsBytes())])
         .toList();
     if (!mounted) return;
@@ -314,8 +323,25 @@ class _ImportPageState extends State<ImportPage> {
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
               icon: const Icon(Icons.document_scanner_outlined),
-              label: Text(tr('Batch OCR')),
+              label: Text(tr('Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP')),
             ),
+          ),
+        if (widget.format == 'auto' && _files.any((f) => isScanFile(f.name)))
+          TextButton.icon(
+            icon: const Icon(Icons.document_scanner_outlined),
+            label: Text(tr('Import scans separately from text files.')),
+            onPressed: () async {
+              final scans = [
+                for (final f in _files)
+                  if (isScanFile(f.name))
+                    XFile.fromData(f.bytes, name: f.name.split('/').last, path: f.name),
+              ];
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => BatchOcrPage(initialFiles: scans, language: _language),
+                ),
+              );
+            },
           ),
         if (_error case final e?) Message(e, icon: Icons.error_outline),
         if (_files.isNotEmpty) ...[
