@@ -318,3 +318,15 @@ files must not be mirrored. All admitted groups are Tier B. Refer to the
 The new publication job processes reviewed assets in bounded batches. Reader
 integration follows verification of every published batch. ALTO remains
 archival. Existing reader revisions are retained.
+
+### Independent reader verification (2026-12-27)
+
+The first follow-up publication revision
+[`24881770f3070c68bb5068a7c821316988af896d`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/24881770f3070c68bb5068a7c821316988af896d)
+contains all eight Berlin excerpts and eleven SCTA licence groups. A separate
+local download of all 19 immutable payloads matched the receipt's SHA-256
+and byte counts. The actual Dart TEI and SCTA importers successfully built
+and reopened a pack for each file (76,787 passages in total). The targeted
+collection, SCTA and documentary-TEI test suite also passed all 49 tests.
+Final reader pins depend on the publisher's completed independent read-back
+log for each batch; the checks above do not establish complete BLB coverage.

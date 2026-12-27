@@ -157,14 +157,15 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: const {
-        'medieval-ocr',
-        'medieval-tei',
-        'medieval-tei-research',
-        'scta',
-        'arabic-vocalized',
-        'historical-arabic-judaica',
-      }.contains(id)
+      notes:
+          const {
+            'medieval-ocr',
+            'medieval-tei',
+            'medieval-tei-research',
+            'scta',
+            'arabic-vocalized',
+            'historical-arabic-judaica',
+          }.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -1662,7 +1663,9 @@ final List<Collection> collections = [
     build: (info, work, fetch) async => importScta(
       work.place.startsWith('authors/')
           ? await _verifiedWitness(work, fetch)
-          : await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
+          : await fetch(
+              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
+            ),
       info,
     ),
   ),
