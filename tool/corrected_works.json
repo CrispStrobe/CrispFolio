@@ -3808,6 +3808,26 @@
    "bytes": 1789901,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.40.grc": {
+   "scan": "bim_early-english-books-1641-1700_1858_40",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1858_40/bim_early-english-books-1641-1700_1858_40_djvu.xml",
+   "columns": [
+    "40"
+   ],
+   "bytes": 1755983,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
+  },
+  "migne-graeca.142.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_142",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_142/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_142_djvu.xml",
+   "columns": [
+    "142"
+   ],
+   "bytes": 3179455,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   }
  }
 }
