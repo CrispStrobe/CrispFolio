@@ -12,7 +12,9 @@ import 'tokenise.dart';
 /// Also collects what is outside the text: the variants of a separate apparatus, which is
 /// joined to the words by [addTo] once the text is there.
 class TeiStates {
-  TeiStates(XmlDocument document, this._result, {int placesBefore = 0}) : _apps = placesBefore {
+  TeiStates(XmlDocument document, this._result, {int placesBefore = 0})
+    : _apps = placesBefore,
+      _from = _result.pack.tokenCount {
     for (final e in document.descendantElements) {
       switch (e.localName) {
         case 'witness':
@@ -28,10 +30,16 @@ class TeiStates {
           for (final name in const ['from', 'to']) {
             if (_pointer(e.getAttribute(name)) case final id?) places.add(id);
           }
-        case 'lacunaStart' || 'lacunaEnd' || 'witStart' || 'witEnd':
-          _result.warn('beginning or end of a witness not taken into account');
-        case 'addSpan' || 'delSpan' || 'transpose':
-          _result.warn('<${e.localName}> not taken into account');
+        case 'lacunaStart' || 'lacunaEnd' || 'witStart' || 'witEnd'
+            when !e.ancestorElements.any((a) => const {'lem', 'rdg'}.contains(a.localName)):
+          _result.warn('beginning or end of a witness outside of a reading not taken into account');
+        case 'transpose':
+          final parts = [
+            for (final c in e.childElements)
+              if (c.localName == 'ptr') ?_pointer(c.getAttribute('target')),
+          ];
+          _moved.add((e, parts));
+          places.addAll(parts);
       }
     }
     for (final e in document.descendantElements) {
@@ -44,9 +52,15 @@ class TeiStates {
   }
 
   final ImportResult _result;
+
+  /// The first word of this document in the pack.
+  final int _from;
   final _states = <String, TextState>{};
   final _people = <String, TextState>{};
   final _apart = <XmlElement>{};
+
+  /// Transpositions, each with the names of what is moved, in the new order.
+  final _moved = <(XmlElement, List<String>)>[];
   final _used = <String>{};
   String? _method;
 
@@ -193,6 +207,7 @@ class TeiStates {
     List<Map<String, String>> readings,
     List<(bool, bool)> apart,
     List<String> notes,
+    List<Map<String, String>> edges,
   })
   readings(XmlElement app) {
     final found = <({XmlElement e, Map<String, String> data})>[];
@@ -209,7 +224,7 @@ class TeiStates {
     collect(app, const {});
     XmlElement? shown =
         (found.where((r) => r.e.localName == 'lem').firstOrNull ?? found.firstOrNull)?.e;
-    final place = nextPlace(), notes = <String>[];
+    final place = nextPlace(), notes = <String>[], edges = <Map<String, String>>[];
     final byName = <String, Map<String, String>>{
       for (final r in found) ...{?_id(r.e): r.data, ?r.e.getAttribute('n'): r.data},
     };
@@ -224,6 +239,40 @@ class TeiStates {
       if (!d.containsKey('wit')) {
         final next = e.nextElementSibling;
         if (next?.localName == 'wit') d['wit'] = _sigla(next!.innerText);
+      }
+    }
+    // Those whose only reading is that they begin or end here.
+    final silent = <Map<String, String>>[];
+    for (final r in [...found]) {
+      final marks = [
+        for (final m in r.e.descendantElements)
+          if (_edges.contains(m.localName)) m,
+      ];
+      final wit = r.data['wit'];
+      if (marks.isEmpty || wit == null) continue;
+      final names = {for (final m in marks) m.localName}, empty = r.data['text']!.isEmpty;
+      if (empty && names.contains('lacunaStart')) {
+        // It lacks the words of this place already.
+        r.data['kind'] = NoReading.missing;
+        if (names.contains('lacunaEnd')) continue;
+      }
+      for (final name in names) {
+        edges.add({'wit': wit, 'edge': name});
+      }
+      if (!empty || names.contains('lacunaStart') || identical(r.e, shown)) continue;
+      // Else it has the words of the lemma, or of the reading that is named.
+      silent.add(r.data);
+      found.remove(r);
+      final same = _pointer(marks.map((m) => m.getAttribute('copyOf')).nonNulls.firstOrNull);
+      final like =
+          (same == null ? null : found.where((o) => _id(o.e) == same).firstOrNull) ??
+          found.where((o) => identical(o.e, shown)).firstOrNull;
+      // If the edition names nobody for the lemma, and nobody has other words, there is nothing to say.
+      if (like != null &&
+          (like.data.containsKey('wit') ||
+              !identical(like.e, shown) ||
+              found.any((o) => o != like && o.data['kind'] != NoReading.missing))) {
+        like.data.update('wit', (w) => '$w $wit', ifAbsent: () => wit);
       }
     }
     // The editor takes words out that the witnesses of the lemma have, unless it says elsewhere who
@@ -272,6 +321,13 @@ class TeiStates {
           _detail(e, byName, found);
       }
     }
+    notes.addAll([for (final d in silent) ?d['note']]);
+    for (final e in edges) {
+      _used.addAll(pointers(e['wit']));
+    }
+    if (silent.isNotEmpty && found.length == 1 && !found.single.data.containsKey('wit')) {
+      found.clear();
+    }
     for (final r in found) {
       r.data['app'] = place;
       if (app.getAttribute('type') case final type?) r.data['type'] = type;
@@ -287,8 +343,15 @@ class TeiStates {
       readings: [for (final r in found) r.data],
       apart: [for (final r in found) apartOf(r.e)],
       notes: notes,
+      edges: edges,
     );
   }
+
+  static const _edges = {'lacunaStart', 'lacunaEnd', 'witStart', 'witEnd'};
+
+  /// The type of the marks on the places where a witness begins or ends, or a gap in it does. [addTo]
+  /// takes them out again.
+  static const edge = '\u0000edge';
 
   static String _sigla(String? wit) => pointers(wit).join(' ');
 
@@ -450,6 +513,10 @@ class TeiStates {
     for (final app in _apart) {
       _addApart(pack, app, placeOf);
     }
+    for (final (e, parts) in _moved) {
+      _addMoved(pack, e, [for (final p in parts) ?placeOf[p]], parts.length);
+    }
+    _addGaps(pack);
     final states = handsAmong(_states, used: _used);
     pack.states.addAll([
       for (final s in states)
@@ -458,12 +525,50 @@ class TeiStates {
     ]);
   }
 
+  /// Adds the text with the [parts] in another order, as [e] says, to the one that has them as they were
+  /// written.
+  void _addMoved(PackBuilder pack, XmlElement e, List<Annotation> parts, int named) {
+    final written = [...parts]..sort((a, b) => a.start - b.start);
+    final fits =
+        parts.length == named &&
+        named > 1 &&
+        !parts.any((p) => p.end <= p.start) &&
+        !written.indexed.any((w) => w.$1 > 0 && written[w.$1 - 1].end > w.$2.start);
+    if (!fits) return _result.warn('transposition whose parts were not found');
+    final start = written.first.start, end = written.last.end, app = nextPlace();
+    final who = {...pointers(e.getAttribute('hand')), ...pointers(e.getAttribute('change'))};
+    _used.addAll(who);
+    pack.annotations
+      ..add(
+        Annotation('reading', start, end, {
+          'text': _wordsIn(pack, start, end),
+          'shown': 'yes',
+          'app': app,
+        }),
+      )
+      ..add(
+        Annotation('reading', start, end, {
+          'text': [
+            for (final (i, p) in parts.indexed) ...[
+              _wordsIn(pack, p.start, p.end),
+              if (i + 1 < written.length && written[i].end < written[i + 1].start)
+                _wordsIn(pack, written[i].end, written[i + 1].start),
+            ],
+          ].join(' '),
+          'kind': 'transposition',
+          'app': app,
+          if (who.isNotEmpty) 'wit': who.join(' '),
+        }),
+      );
+  }
+
   void _addApart(PackBuilder pack, XmlElement app, Map<String, Annotation> placeOf) {
     final from = placeOf[_pointer(app.getAttribute('from'))];
     final to = placeOf[_pointer(app.getAttribute('to'))] ?? from;
-    final (:shown, readings: all, apart: _, :notes) = readings(app);
-    if (all.isEmpty) return;
-    final lemma = shown?.localName == 'lem' ? all.firstWhere((r) => r.containsKey('shown')) : null;
+    final (:shown, readings: all, apart: _, :notes, :edges) = readings(app);
+    final lemma = shown?.localName == 'lem'
+        ? all.where((r) => r.containsKey('shown')).firstOrNull ?? {'text': wordsOf(shown!)}
+        : null;
     // Without a lemma the words between the two places are the reading of the edition.
     if (lemma == null) {
       for (final r in all) {
@@ -471,6 +576,7 @@ class TeiStates {
       }
     }
     void add(String own, Annotation Function(Map<String, String> data) mark) {
+      if (all.isEmpty) return;
       for (final r in [
         if (lemma == null) {'text': own, 'shown': 'yes', 'app': all.first['app']!},
         ...all,
@@ -520,6 +626,87 @@ class TeiStates {
     }
     for (final n in notes) {
       pack.annotations.add(Annotation('note', end, end, {'text': n, 'kind': 'apparatus'}));
+    }
+    for (final e in edges) {
+      pack.annotations.add(Annotation(edge, start, end, e));
+    }
+  }
+
+  /// Says of each witness where it has no text: in its gaps, and beside the excerpts of which it consists.
+  ///
+  /// Where only one end is known, the other one is not guessed, except that a witness which breaks off or
+  /// begins later does so for all of the text behind or before.
+  void _addGaps(PackBuilder pack) {
+    final marks = [
+      for (final a in pack.annotations)
+        if (a.type == edge) a,
+    ];
+    if (marks.isEmpty) return;
+    pack.annotations.removeWhere((a) => a.type == edge);
+    final last = pack.tokenCount;
+    final points = <String, List<({int at, bool lacks, String name})>>{};
+    for (final a in marks) {
+      final name = a.data['edge']!, lacks = name == 'lacunaStart' || name == 'witEnd';
+      // Before which word it is, if there are no words at the place.
+      final behind = a.end > a.start || (int.tryParse(a.data['at'] ?? '') ?? 0) == 0 ? 0 : 1;
+      final at = (lacks ? a.end : a.start) + behind;
+      for (final w in pointers(a.data['wit'])) {
+        (points[w] ??= []).add((at: at, lacks: lacks, name: name));
+      }
+    }
+    // Where the edition names a witness for some words, it has them, whatever is said about the rest.
+    final has = <String, List<(int, int)>>{};
+    for (final a in pack.annotations) {
+      if (a.type != 'reading' || a.end <= a.start || a.data['kind'] == NoReading.missing) continue;
+      for (final w in pointers(a.data['wit'])) {
+        if (points.containsKey(w)) (has[w] ??= []).add((a.start, a.end));
+      }
+    }
+    final gaps = <(int, int), List<String>>{};
+    for (final MapEntry(key: w, value: all) in points.entries) {
+      all.sort((a, b) => a.at != b.at ? a.at - b.at : (a.lacks ? 1 : 0) - (b.lacks ? 1 : 0));
+      final found = <(int, int)>[];
+      if (!all.first.lacks) {
+        all.first.name == 'witStart'
+            ? found.add((_from, all.first.at))
+            : _result.warn('end of a gap that does not begin anywhere');
+      }
+      for (final (i, p) in all.indexed) {
+        final next = all.elementAtOrNull(i + 1);
+        if (p.lacks && next == null) {
+          found.add((p.at, last));
+        } else if (p.lacks && !next!.lacks) {
+          found.add((p.at, next.at));
+        } else if (next != null && p.lacks == next.lacks) {
+          _result.warn('gap or excerpt of a witness of which only one end is known');
+        }
+      }
+      final kept = [...?has[w]]..sort((a, b) => a.$1 - b.$1);
+      for (var (from, to) in found) {
+        for (final (a, b) in kept) {
+          if (b <= from || a >= to) continue;
+          if (a > from) (gaps[(from, a)] ??= []).add(w);
+          from = max(from, b);
+        }
+        if (from < to) (gaps[(from, to)] ??= []).add(w);
+      }
+    }
+    for (final MapEntry(key: (from, to), value: who) in gaps.entries) {
+      final app = nextPlace();
+      // Of half a book only the first and last words, as in print.
+      final text = to - from <= 60
+          ? _wordsIn(pack, from, to)
+          : '${_wordsIn(pack, from, from + 3)} … ${_wordsIn(pack, to - 3, to)}';
+      pack.annotations
+        ..add(Annotation('reading', from, to, {'text': text, 'shown': 'yes', 'app': app}))
+        ..add(
+          Annotation('reading', from, to, {
+            'text': '',
+            'kind': NoReading.missing,
+            'wit': who.join(' '),
+            'app': app,
+          }),
+        );
     }
   }
 

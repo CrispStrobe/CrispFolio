@@ -321,6 +321,7 @@ const german = {
       'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
+  'Words in another order': 'Wörter in anderer Reihenfolge',
   'Additional word': 'Zusätzliches Wort',
   'Publisher ZIP': 'ZIP des Herausgebers',
   'Verify and install ZIP': 'ZIP prüfen und installieren',

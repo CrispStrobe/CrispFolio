@@ -290,6 +290,10 @@ Completed plan items and lanes, newest first.
 - **Import a collation.** A table with a column for each manuscript, from Excel, LibreOffice or as CSV, or the result of CollateX, becomes a text with all readings of all
   witnesses. If a cell holds a whole verse, its words are put side by side first ([how](DESIGN.md#collations)). Spreadsheets with a text and its translations can be
   opened too.
+- **Manuscripts that have only a part of a text.** Where an edition says that a manuscript begins, breaks off or has a gap, it no longer has the words of the edition there. In
+  the *Bucolica* of Calpurnius Siculus this concerns six witnesses, among them two collections of excerpts. Verses that an editor strikes out, as at the end of *Iphigenia in Aulis*, stay in the
+  text in a lighter colour. Words that were moved have both orders. In the texts of the Online Critical Pseudepigrapha it is recorded which manuscripts agree
+  with the text ([how](DESIGN.md#states-of-a-text)).
 
 ## 2026-12-26
 

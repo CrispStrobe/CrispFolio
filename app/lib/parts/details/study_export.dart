@@ -7,6 +7,7 @@ String? _readingKind(Object? kind) => switch (kind) {
   'orthographic' => tr('Spelling variant'),
   'defective' => tr('Slip of the pen'),
   'correction' => tr('Correction'),
+  'transposition' => tr('Words in another order'),
   damaged => tr('Mended damage'),
   NoReading.missing => tr('Lost or illegible'),
   NoReading.unclear => tr('Uncertain which reading'),

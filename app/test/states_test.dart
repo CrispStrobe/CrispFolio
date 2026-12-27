@@ -76,4 +76,37 @@ void main() {
     await shelf.remove('aen');
     expect(shelf.has('aen.state-M'), isFalse);
   });
+
+  testWidgets('words that the editor strikes out stand back, and the details say so', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      importTei(
+        '<TEI><text><body><ab n="1">Arma virum <delSpan spanTo="#z"/>cano Troiae<anchor xml:id="z"/> qui</ab></body></text></TEI>',
+        PackInfo(
+          id: 'aen',
+          title: 'Aeneis',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'x',
+          source: 'x',
+          references: 'numbers',
+        ),
+      ),
+    ]);
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/aen/1'));
+    await tester.pumpAndSettle();
+    final line = find.textContaining('Arma virum cano Troiae qui', findRichText: true).first;
+    final muted = Theme.of(tester.element(line)).colorScheme.onSurfaceVariant;
+    final lighter = <String>[];
+    tester.widget<RichText>(line).text.visitChildren((s) {
+      if (s is TextSpan && s.style?.color == muted) lighter.add(s.text ?? '');
+      return true;
+    });
+    expect(lighter, ['cano', 'Troiae']);
+    await tester.tap(find.textContaining('1', findRichText: true).first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Struck out by the editor'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

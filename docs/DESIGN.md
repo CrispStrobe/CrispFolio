@@ -69,6 +69,9 @@ TEI has all this in several forms, and `importTei` reads them into one:
 | `note` in `app`, `graph` with `arc` | remarks on a reading, and which arose from which |
 | `del`, `add`, `subst`, `restore`, `hand`, `change`, `listChange` | the text before all changes (`first`), after each stage or hand, and at the end (`last`) |
 | `surplus` | words that all witnesses have and the editor strikes out |
+| `witStart`, `witEnd`, `lacunaStart`, `lacunaEnd` in `rdg` | where an excerpt or a damaged witness has no text |
+| `delSpan`, `addSpan` | the same as `del` and `add`, over several lines |
+| `transpose` with `ptr` | a reading with the words in the new order |
 
 Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
 names only `Mac` and `Mc`, `M` has what `Mac` has.
@@ -77,9 +80,16 @@ names only `Mac` and `Mc`, `M` has what `Mac` has.
 and adds what the page had as readings of the kind `damaged`, whose witness is the site. The words are found by the words
 around them, so it does not matter how the importer divides the text. If the list does not fit the page, the import stops.
 
-Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
-several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
-has only its own changes on the text of the writer.
+**Witnesses that have only a part.** From `lacunaStart` or `witEnd` to the next `lacunaEnd` or `witStart` a witness has no text, and
+neither has it before its first `witStart` or after its last `witEnd`. The other end is never guessed: a `lacunaEnd` alone is
+reported at the import. Where the edition names the witness for some words within such a gap, it has these.
+
+**Verses that an editor strikes out.** Prints mark with `delSpan` what the editor holds to be spurious, sometimes a whole scene with its
+numbers. These words stay in the text, are shown in a lighter colour, and the details of the passage say so (`isStruckOut`). Only if
+the mark names a hand, a stage or how the words were crossed out, or if the file is a transcript (`sourceDoc`), was it done in the source. Then
+the words are no longer in the last text, as with `del`.
+
+The order in which hands without a list of stages wrote is not known, so each has only its own changes on the text of the writer.
 
 `folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
 
