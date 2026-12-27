@@ -146,16 +146,26 @@ void main() {
     for (final ref in ['1094a', '1103a']) {
       b.passage(ref);
       b.token('word');
+      b.token('marked');
+      if (ref == '1103a') {
+        b.annotations.add(
+          Annotation('milestone', b.tokenCount - 1, b.tokenCount - 1, {
+            'unit': 'line',
+            'n': '1103a14',
+            'placement': 'source',
+          }),
+        );
+      }
     }
     final pack = Pack.open(b.build());
-    ({int start, int end})? result;
+    GoToTarget? result;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
               onPressed: () async {
-                result = await showGoToRange(context, pack, 1);
+                result = await showGoToTarget(context, pack, 1);
               },
               child: const Text('Navigate'),
             ),
@@ -172,6 +182,6 @@ void main() {
     );
     await tester.tap(find.text('Chapter 2.1 · 1103a14'));
     await tester.pumpAndSettle();
-    expect(result, (start: 1, end: 1));
+    expect(result, (start: 1, end: 1, token: 3));
   });
 }

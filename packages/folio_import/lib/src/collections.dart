@@ -139,7 +139,12 @@ class Collection {
           () => _info(
             work,
             source: work.sourceUrl ?? 'https://archive.org/details/${work.place.substring(5)}',
-            notes: packs!.notes,
+            notes: [
+              for (final note in packs!.notes)
+                note == _oneScriptNote && (work.credit?.contains('CLLG') ?? false)
+                    ? _greekReadNote
+                    : note,
+            ],
           ),
           madeAt: packs!.at,
           ticket: '$id\t${work.row}',
@@ -496,10 +501,17 @@ const _correctedPacks =
 const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
+const _oneScriptNote =
+    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
+
+/// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
+const _greekReadNote =
+    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
+
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8eb88d7a171e58c1f71bb6d37c94bfcaab49b877/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5ac56086c9a05483a9766c46d927cdb6eb7d1e35/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -574,7 +586,10 @@ const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
-const _wikisourceCommit = 'ce6de2048e8de10af44d83d26fedeea30f8842c4';
+const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
+
+/// Where the French translations from Wikisource are.
+const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1172,7 +1187,7 @@ final List<Collection> collections = [
     title: 'Patrologia Graeca (Migne), all volumes',
     about:
         'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
-        'and clement315’s CC BY 4.0 Greek text',
+        'and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '
@@ -1187,7 +1202,7 @@ final List<Collection> collections = [
       at: _scannedPacks,
       notes: const [
         'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
-        'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
+        _oneScriptNote,
         'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346 C” can be found; the number of a column that is left out leads to the one beside it.',
         _lettersNote,
         'In volumes 15 and 16, the Hexapla, there are hardly any letters.',
@@ -1381,13 +1396,13 @@ final List<Collection> collections = [
     id: 'wikisource-translations',
     title: 'Ancient and Medieval Works in English (Wikisource)',
     about:
-        'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Seneca’s tragedies, Cicero, Pindar, Arrian, '
-        'Dionysius the Areopagite and others',
+        'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, '
+        'Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others',
     licence: 'LicenseRef-Public-Domain',
     credit: 'The volunteers of Wikisource; divided and numbered for this program',
     source: 'https://en.wikisource.org',
     notes: const [
-      'The volunteers compared 39 of the 67 works with the printed pages, but only half of the Anabasis. The others can '
+      'The volunteers compared 80 of the 118 works with the printed pages, but only half of the Anabasis. The others can '
           'have more mistakes.',
       'Introductions and notes of the editors are left out.',
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
@@ -1398,6 +1413,34 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'wikisource-french',
+    title: 'Ancient and Medieval Works in French (Wikisource)',
+    about:
+        'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, '
+        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the French Wikisource; divided and numbered for this program',
+    source: 'https://fr.wikisource.org',
+    notes: const [
+      'The volunteers compared the texts with the printed pages.',
+      'Introductions and notes of the translators are left out.',
+      'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
+          'the translation where the original is cited by other numbers.',
+      'Of Couat’s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_wikisourceFrenchCommit/${work.place}',
         ),
       ),
       info,

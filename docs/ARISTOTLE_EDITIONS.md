@@ -143,7 +143,7 @@ are not guessed. The Athenian Constitution uses synthetic edition lines,
 not Bekker references. Isagoge is withheld: 16 of 17 proposed starts have no
 matching line coordinate in the pinned text. Rhetorica ad Alexandrum remains
 withheld on rights grounds. Coordinate agreement is not an independent
-semantic review of chapter boundaries. Exact scroll synchronization, more
+semantic review of chapter boundaries. Continuous cross-edition scroll synchronization, more
 independent translation-placement gold and the remaining lexicon features
 are still open.
 
@@ -154,4 +154,12 @@ system, previews stay within that exact column. The local sentence matcher
 can refine their position, subject to its own evidence checks; otherwise a
 clearly labelled position estimate is shown. Missing columns cause
 abstention. Sentence suggestions do not establish an exact chapter word
-boundary, and opening a preview still opens its containing passage.
+boundary. Opening a preview now highlights and reveals its proposed word in
+the primary reading view using the actual rendered word bounds (or interlinear
+unit). The edition, reference and original token sequence must still match;
+otherwise navigation remains at passage level. Book/chapter selection uses a
+stored line-anchor token when available, marks approximate anchors, and falls
+back to the column if no line is recorded. Share links remain passage-level.
+This is one-shot navigation, not continuous synchronized scrolling. Flutter
+widget tests cover the long-passage jump and chapter selection; hosted UI
+verification is still required.

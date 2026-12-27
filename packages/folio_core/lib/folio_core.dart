@@ -35,6 +35,7 @@ export 'src/names.dart';
 export 'src/numbering.dart';
 export 'src/ocr_quality.dart';
 export 'src/pack.dart';
+export 'src/passage_token_anchor.dart';
 export 'src/query.dart';
 export 'src/paradigm.dart';
 export 'src/parallels.dart';

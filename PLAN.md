@@ -73,7 +73,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 - **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
 - **MED-34** Acquire the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working-draft Latin–English corpus from the pinned public source repository, including Quaracchi page citations, paragraph correspondence, apparatus, source and authority indices. Treat structured Latin, English and indices as CC BY-NC (Tier B only); distinguish doubtful attributions, translated apparatus and working notes. Compare with existing Quaracchi OCR packs and SCTA by edition and coverage. Validate IDs, source hashes and paragraph alignment, then publish verified payloads to HF without duplication. A separately verified plain Latin extraction may qualify for Tier A; request a permissive grant for the structured corpus if needed.
-  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Chunk-level citation/authority navigation, paginated structured ledger search and exact admitted-ID backlinks implemented in the follow-up auxiliary index, locally reopened from the existing ZIP. Reuse shared-chunk references and the shared TextMatcher for approximate within-chunk sentence suggestions. Independently validate finer correspondence and historical source adjudication.
+  - **MED-34a (done)**: independently verified and pinned 114 Wroot reading TEIs for 57 bilingual works and 3,048 corresponding chunk IDs at `dc2ae49383a88bda77b5db70f6cead340bc9e7cd`. The source ZIP and indexes are archival. CC BY-NC 4.0 applies to the whole batch. Chunk-level citation/authority navigation, paginated structured ledger search and exact admitted-ID backlinks implemented in the follow-up auxiliary index, locally reopened from the existing ZIP. Reuse shared-chunk references and the shared TextMatcher for approximate within-chunk sentence suggestions. Preview navigation now targets the rendered proposed word in the chosen edition, validated against the original passage tokens before use. Independently validate finer correspondence and historical source adjudication.
   - **MED-35 (done)**: verified four recovered BLB pairs and all 19 remaining eligible pairs. The reader now pins 237 of 249 candidate records as raw OCR, with separate ALTO archive references. The other 12 catalogue records lack paired downloads.
 
 Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyleft obligations. Exclude ND, research-only and unclear grants from both. Use free tiers and local checks where available. Consolidate publication against the current HF parent, verify sizes, SHA-256 and catalogue receipts at the resulting revision, then pin new reader URLs while preserving old pins. Keep GitHub CI minimal and merge implementation after successful checks.
@@ -110,7 +110,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Peters 1893 converted and pack verified locally; HF credential denied writes, so remain unpinned. Continue source review. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | First agent-reviewed Categories pilot complete (10/24 exact); expand to independent human-reviewed samples across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | 45 works, 2,676 verified chapter-start coordinates; book-aware column jumps and line-level chapter labels implemented. Shared editorial addresses now constrain parallel suggestions; reuse TextMatcher for approximate sentence placement. Reconcile Isagoge coordinates, improve exact within-column scrolling and cross-edition alignment. | Reopen all pinned packs; test unequal paragraph counts, missing passages and approximate projection labels. |
+| ARI-04 | 45 works, 2,676 verified chapter-start coordinates; book-aware column jumps and line-level chapter labels implemented. Shared editorial addresses now constrain parallel suggestions; reuse TextMatcher for approximate sentence placement. Go To now targets the stored line-anchor token where available, with column fallback and explicit approximation labels. Reconcile Isagoge coordinates; independently assess cross-edition alignment and extend synchronized scrolling. | Reopen all pinned packs; test unequal paragraph counts, missing passages and approximate projection labels. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
 | ARI-07 | Edition-aware text and JSON exports implemented; validate UI and add reviewed correction workflow. | Include the source location and distinguish proposed changes from confirmed readings. |
@@ -122,3 +122,79 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - ECC-02 — Historical church narratives, creeds and councils. Check each Greek original and English, German and French translation separately. Exclude duplicate editions and incomplete witnesses from complete-work listings.
 - ECC-03 — Papal encyclicals and the 1917 and 1983 codes. Distinguish the Corpus iuris canonici from both Codices. Require edition-level rights, version dates and historical labels. No automatic reuse of modern translations.
 - ECC-04 — Verify offline concordance access, citations and licence tiers. Keep Tier B separate from store distribution. No new CI workflows.
+
+#### Church sources and next checks
+
+- **ECC-05 delivered** in [#111](https://github.com/CrispStrobe/CrispFolio/pull/111). Ten new Tier A packs include Trent, Vatican I, Leo XIII and confessional texts. The Augsburg Confession and Heidelberg Catechism have 157 German–English pairs. Keep independent references where editions divide the text differently.
+- **ECC-03 publication verified.** [The Latin Code of 1917](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917) has 2,414 canons in five books. Its 2007 transcription has no apparatus. [#118](https://github.com/CrispStrobe/CrispFolio/pull/118) adds the reader and 1,971 chapter links to Robinson’s *Liber extra*. Offline replay covered 27 packs, including 24 eligible for the store.
+- **ECC-06 delivered** · [The canon-by-canon index](docs/cic1917/README.md) links 1,839 Latin quotations in Bachofen and 1,188 English summary sections in Woywod. Keep uncertain OCR outside both tiers. Review the unlinked headings and multi-canon sections against print.
+- **ECC-07 in progress** · The same index maps all 2,414 Latin–French headings, including the displaced 867–869. The French edition remains external. Next check French Trent against the Latin sessions and decrees, then review German and English translation rights by edition.
+
+## Translation evidence, reusable alignments and Arabic editions
+
+This work extends [the coverage and score reader](docs/ARABIC-COVERAGE.md)
+from #112. Coordinate with SCH-03/04, ALC-03 and DIA-01, the existing
+passage comparison tools and the parallel editions reader. Share their
+edition identities and review records. Keep OCR acquisition separate.
+
+### Implementation order and acceptance checks
+
+1. **EVD-01 · Word evidence.** Keep MT decoder evidence separate from AL
+   link strength. Add continuous colour scales, adjustable thresholds,
+   accessible text labels and navigation to uncertain passages. Highlight
+   corresponding words on both sides, including multiword links. Preserve
+   hover, long press, compact uppercase labels and independent switches.
+   Distinguish missing scores, doubtful links and reviewed corrections.
+   Provide alternative translations with their own model scores where
+   decoding permits. Identify candidate omissions, additions and untranslated
+   spans for review. Never infer an omission from a missing link alone.
+2. **EVD-02 · Reuse.** Persist paragraph, sentence and word alignments,
+   including many-to-many spans, unaligned spans and direction. Key them by
+   both content hashes, segmentation, engine, model revision and settings.
+   Reopen offline without inference. Keep human link and translation edits
+   in a separate layer across rebuilds. Flag stale anchors after source
+   changes. Test restart, invalidation, deterministic export/import, conflicts,
+   malformed input and preservation of corrections. Publish reviewed pairs
+   on HF only with redistributable rights on both sides and the annotations.
+3. **EVD-03 · Edition metadata.** Keep measured zero separate from unknown.
+   Extend the marked-word filter with letter coverage, complete pointing
+   under an explicit orthographic rule, and case-ending coverage on eligible
+   tokens. Report denominators and exclusions. Do not equate any final mark
+   with a grammatical case ending. Distinguish original, supplied editorial,
+   automatic and reviewed marks. Record transcription method, OCR status,
+   editorial evidence, century, genre, author and licence tier. Combine
+   filters. Rebuild the index from hash-verified reading text.
+4. **EVD-04 · Acquisition.** Prioritize edited 10th–19th-century prose with
+   independent Latin, English, German or French parallels. Include unpointed
+   editions. Check for duplicate editions and record gaps and source quality.
+   - Begin with Ibn Sīnā, al-Fārābī, al-Ġazālī, Ibn Rušd and their commentators.
+     Pilot logic and metaphysics beside the existing Arabic–Latin pairs.
+   - Follow with the Brethren of Purity and scientific encyclopaedias,
+     Muʿtazilite, Ašʿarite and Māturīdite kalām, Ibn ʿArabī, al-Qūnawī,
+     al-Nābulusī and their commentators.
+   - Add uṣūl al-fiqh and comparative law, postclassical logic and philosophical
+     theology, Arabic Christian theology and Muslim–Christian polemics,
+     dictionaries, bibliographies and biographical literature.
+   - Tier A excludes NC, SA, GPL and ND. Tier B admits open NC, SA and GPL
+     editions. Exclude ND, research-only and unclear grants from both.
+     Preserve sources, attribution and notices. Verify immutable HF readback
+     by SHA-256, audit, tier snapshot and real reader import before pinning.
+5. **EVD-05 · Vocalization review.** Reuse the Arabic review tools. Keep
+   original code points immutable. Add optional generated readings, per-mark
+   uncertainty, scored alternatives and corrections. Export reviewed layers
+   for training only where rights and contributor consent allow it.
+6. **EVD-06 · Comparison.** Synchronize independently switchable, searchable
+   original, vocalized, DIN 31635, historical Latin, published modern and
+   machine translations with morphology, dictionary, commentary and textual
+   variants. Preserve citation anchors across toggles and RTL/LTR selection.
+   Test unequal divisions, missing witnesses and narrow screens.
+
+### Evaluation and delivery
+
+Use blind, independently reviewed Arabic–English, Arabic–Latin, Greek–English
+and Latin–English samples. Hold out editions and authors. Report link precision,
+recall and coverage, calibration by engine and language pair, and false alarms
+for suspected omissions. Compare review time and errors with colouring off.
+Keep raw model scores labelled as evidence until calibrated. Preserve existing
+packs and private corrections. Run targeted local tests, consolidate code CI
+on free runners and avoid duplicate jobs for data-only changes.

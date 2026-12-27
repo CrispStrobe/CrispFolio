@@ -10,8 +10,16 @@ Future<int?> showGoTo(BuildContext context, Pack pack, int current) async =>
 
 /// Asks for a place or range (e.g. `Ps 51:3-5`) in the text and returns its
 /// inclusive `(start, end)` passage indices.
-Future<({int start, int end})?> showGoToRange(BuildContext context, Pack pack, int current) =>
-    showDialog<({int start, int end})>(
+Future<({int start, int end})?> showGoToRange(BuildContext context, Pack pack, int current) async {
+  final target = await showGoToTarget(context, pack, current);
+  return target == null ? null : (start: target.start, end: target.end);
+}
+
+typedef GoToTarget = ({int start, int end, int? token});
+
+/// A chapter may have a recorded line anchor inside its containing passage.
+Future<GoToTarget?> showGoToTarget(BuildContext context, Pack pack, int current) =>
+    showDialog<GoToTarget>(
       context: context,
       builder: (_) => _GoTo(pack: pack, current: current),
     );
@@ -57,11 +65,44 @@ class _GoToState extends State<_GoTo> {
       setState(() => _error = tr('"{0}" is not in this text', [ref]));
     } else {
       final explicitRange = ref.contains('-') || ref.contains('–');
-      Navigator.pop(context, (
+      Navigator.pop<GoToTarget>(context, (
         start: found.first,
         end: explicitRange && found.length > 1 ? found.last : found.first,
+        token: null,
       ));
     }
+  }
+
+  final _chapterAnchors = <int, List<AristotleChapterAnchor>>{};
+
+  AristotleChapterAnchor? _chapterAnchor(AristotleChapter chapter) {
+    final passage = chapter.passage;
+    if (passage == null) return null;
+    final anchors = _chapterAnchors.putIfAbsent(
+      passage,
+      () => aristotleChapterAnchors(widget.pack, passage),
+    );
+    return anchors.where((a) => a.chapter == chapter).firstOrNull;
+  }
+
+  Widget _chapterChip(BuildContext context, AristotleChapter chapter) {
+    final anchor = _chapterAnchor(chapter);
+    final estimated =
+        anchor != null && const {'aligned', 'approximate', 'projected'}.contains(anchor.evidence);
+    final label = tr('Chapter {0} · {1}', [
+      aristotleChapterLabel(widget.pack, chapter),
+      chapter.line,
+    ]);
+    return ActionChip(
+      label: Text(estimated ? '≈$label' : label),
+      onPressed: chapter.passage == null
+          ? null
+          : () => Navigator.pop<GoToTarget>(context, (
+              start: chapter.passage!,
+              end: chapter.passage!,
+              token: anchor?.token,
+            )),
+    );
   }
 
   @override
@@ -126,7 +167,7 @@ class _GoToState extends State<_GoTo> {
                       if (aristotle.isNotEmpty && open == null) ...[
                         SizedBox(
                           width: double.infinity,
-                          child: Text(tr('Chapters — jump to the containing column')),
+                          child: Text(tr('Chapters — jump to the marked line when available')),
                         ),
                         if (_chapterBooks.length > 1)
                           SizedBox(
@@ -142,25 +183,18 @@ class _GoToState extends State<_GoTo> {
                             ),
                           ),
                         for (final c in aristotle.where((c) => c.book == _chapterBook))
-                          ActionChip(
-                            label: Text(
-                              tr('Chapter {0} · {1}', [
-                                aristotleChapterLabel(widget.pack, c),
-                                c.line,
-                              ]),
-                            ),
-                            onPressed: c.passage == null
-                                ? null
-                                : () =>
-                                      Navigator.pop(context, (start: c.passage!, end: c.passage!)),
-                          ),
+                          _chapterChip(context, c),
                         const SizedBox(width: double.infinity, height: 8),
                       ],
                       for (final s in sections)
                         ActionChip(
                           label: Text(open == null ? shownRef(s.name, info.references) : s.name),
                           onPressed: () => s.sections.isEmpty
-                              ? Navigator.pop(context, (start: s.first, end: s.first))
+                              ? Navigator.pop<GoToTarget>(context, (
+                                  start: s.first,
+                                  end: s.first,
+                                  token: null,
+                                ))
                               : setState(() => _open = s),
                         ),
                     ],

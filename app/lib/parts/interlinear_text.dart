@@ -1,9 +1,11 @@
+import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 import 'word_score.dart';
 import 'passage_text.dart';
+import 'token_reveal.dart';
 import '../words/words.dart';
 
 /// Words with their transliteration, their gloss and the words of [translation]
@@ -24,6 +26,7 @@ class InterlinearText extends StatelessWidget {
     this.points = false,
     this.caseEndings = true,
     this.marked = const [],
+    this.reveal,
     this.selected,
     this.counterparts = const {},
   });
@@ -49,6 +52,7 @@ class InterlinearText extends StatelessWidget {
   /// Whether Arabic words keep their final case and mood vowels.
   final bool caseEndings;
   final List<Span> marked;
+  final TokenReveal? reveal;
   final (int, int)? selected;
   final Set<int> counterparts;
   final void Function(int token) onWord;
@@ -82,7 +86,7 @@ class InterlinearText extends StatelessWidget {
           (selected != null && within(selected!)) ||
           [for (var t = u.from; t < u.to; t++) t].any(counterparts.contains);
       final found = marked.any((m) => within((m.start, m.end)));
-      return Semantics(
+      final child = Semantics(
         button: true,
         child: InkWell(
           onTap: () => onWord(u.from),
@@ -145,6 +149,22 @@ class InterlinearText extends StatelessWidget {
             ),
           ),
         ),
+      );
+      final request = reveal;
+      if (request == null || !request.pending || request.token < u.from || request.token >= u.to) {
+        return child;
+      }
+      return Builder(
+        builder: (unitContext) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!unitContext.mounted || !request.pending) return;
+            final box = unitContext.findRenderObject();
+            if (box is RenderBox && box.hasSize) {
+              request.show(unitContext, box, Offset.zero & box.size);
+            }
+          });
+          return child;
+        },
       );
     }
 

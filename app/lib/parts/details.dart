@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
@@ -21,6 +21,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/arabic_letters.dart' show isArabic;
+import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
@@ -32,6 +33,7 @@ import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../pages/search_page.dart';
 import '../theme.dart';
+import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
 import 'citations.dart';
 import 'common.dart';

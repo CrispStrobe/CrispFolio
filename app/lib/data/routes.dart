@@ -1,5 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'daf.dart';
+import 'parsha.dart';
+
 /// A parsed deep-link route in the app.
 sealed class FolioRoute {
   const FolioRoute();
@@ -110,6 +113,15 @@ FolioRoute parseFolioRoute(String? raw) {
   }
   if (segments.isEmpty) return const HomeTabRoute(0);
   switch (segments.first) {
+    case 'daf' when segments.length == 3:
+      final daf = Daf.parse(segments[1], segments[2]);
+      if (daf == null) return const HomeTabRoute(0);
+      return ReadRoute(daf.id, ref: daf.page);
+    case 'tanach' when segments.length == 1:
+      return ReadRoute(
+        'wlc',
+        ref: weeklyPortion(DateTime.now(), israel: uri.queryParameters['region'] == 'israel'),
+      );
     case 'texts':
       return const HomeTabRoute(0);
     case 'search':

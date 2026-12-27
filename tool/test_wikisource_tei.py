@@ -2,6 +2,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 import wikisource_tei
+from wikisource_french import french
 
 N = '{http://www.tei-c.org/ns/1.0}'
 
@@ -90,6 +91,46 @@ class WikisourceTei(unittest.TestCase):
         found = passages('<br />\n'.join(f'The verse number {i} ends here.' for i in range(200)))
         self.assertGreater(len(found), 3)
         self.assertEqual(' / '.join(found.values()).count('ends here.'), 200)
+
+    def test_speeches_have_their_speakers_and_stand_together(self):
+        play = '{{c|THE PLAY.}}\n\n{{c|Chorus.}}\n\nWoe, woe is me for all the ships of the great king!\n\n{{c|Xerxes.}}\n\nThe ships are lost.\n\n{{c|Chorus.}}\n\n' + LONG
+        self.assertEqual(list(passages(play, speakers=1)), ['p1', 'p2', 'p3'])
+        together = passages(play, speakers=1, gather=20)
+        self.assertEqual(list(together), ['p1', 'p2'])
+        self.assertIn('Chorus. / Woe, woe is me for all the ships of the great king!', together['p1'])
+        self.assertIn('Xerxes. / The ships are lost.', together['p1'])
+        self.assertIn(f'Chorus. / {LONG}', together['p2'])
+
+
+class French(unittest.TestCase):
+    def setUp(self):
+        wikisource_tei.LOCAL = french
+        self.addCleanup(setattr, wikisource_tei, 'LOCAL', None)
+
+    def test_places_in_the_margin_and_the_speaker(self):
+        text = (f'{{{{t3|LYSIS.}}}}\n\n{{{{personnage|SOCRATE.}}}}\n{{{{p|203|a}}}}J’allais de l’Académie au Lycée. {{{{estienne|203|b}}}}{LONG}\n\n'
+                f'{{{{personnage|LYSIS.}}}}\n{{{{estienne|204|a}}}}Fort bien, dit-il. {LONG}')
+        found = passages(text, numbers='places', speakers=1)
+        self.assertEqual(list(found)[-2:], ['203b', '204a'])
+        self.assertTrue(found['204a'].startswith('Lysis. / Fort bien') or found['204a'].startswith('LYSIS. / Fort bien'), found['204a'])
+
+    def test_a_verse_is_a_passage(self):
+        verse = '{{{{verset|chapitre=2|verset={}}}}}Il n’y a point de doute sur ce livre.\n\n'
+        self.assertEqual(list(passages(verse.format(1) + verse.format(2), numbers='marks')), ['1', '2'])
+
+    def test_what_a_chapter_is_about_stands_below_its_heading(self):
+        text = f'{{{{t3|CHAPITRE PREMIER.}}}}\n\nCyrus part de Sardes.\n\n{LONG}\n\n{{{{t3|CHAPITRE II.}}}}\n\nMarche de Cyrus.\n\n{LONG}'
+        rule = '(?i)^chapitre (premier|[ivxlc]+)'
+        self.assertEqual(passages(text, level=rule, summary=rule), {'1.p1': LONG, '2.p1': LONG})
+
+    def test_accents_begin_a_numbered_verse_and_a_short_line_can_be_text(self):
+        self.assertEqual(list(passages('1. Ô Marouts, venez à nos offrandes.\n\n2. Écoutez la prière du chantre.', numbers='dot', verses=1)), ['1', '2'])
+        short = f'{{{{c|CHAPITRE XL.}}}}\n\nLe retour au non-être.\n\n{LONG}'
+        self.assertNotIn('Le retour', ' '.join(passages(short).values()))
+        self.assertIn('Le retour', passages(short, verses=1)['p1'])
+
+    def test_the_book_says_when_it_ends(self):
+        self.assertEqual(passages(f'{LONG}\n\n<div class="center">___________</div>\n\n{{{{centré|FIN D’ANTIGONE.}}}}'), {'p1': LONG})
 
 
 if __name__ == '__main__':

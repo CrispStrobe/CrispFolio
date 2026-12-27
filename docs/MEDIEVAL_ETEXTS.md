@@ -469,4 +469,8 @@ chunk IDs, 14 with the existing sentence matcher's non-doubtful suggestion
 and four with an address-only position estimate. This checks navigation
 coverage, not independent sentence-level accuracy. The reader also reuses
 the shared `ParallelHistory` for explicitly saved bidirectional passage
-links, invalidated when an endpoint's text/revision changes.
+links, invalidated when an endpoint's text/revision changes. Opening a parallel
+preview now highlights and reveals its proposed target word if the exact
+edition and passage tokens still agree. This improves within-chunk navigation,
+without inferring exact sentence correspondence or persisting a word-level
+share link. Flutter widget verification is pending hosted CI.

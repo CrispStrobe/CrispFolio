@@ -1,13 +1,21 @@
 part of '../reader_page.dart';
 
 class _Reader extends StatefulWidget {
-  const _Reader({required this.pack, this.compared = const [], this.ref, this.endRef, this.query});
+  const _Reader({
+    required this.pack,
+    this.compared = const [],
+    this.ref,
+    this.endRef,
+    this.query,
+    this.word,
+  });
 
   final Pack pack;
   final List<String> compared;
   final String? ref;
   final String? endRef;
   final Query? query;
+  final PassageTokenAnchor? word;
 
   @override
   State<_Reader> createState() => _ReaderState();
@@ -17,6 +25,17 @@ class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
   bool get _scripture => _info.references == 'bible' || isQuran(_pack);
+
+  Daf? get _currentDaf => Daf.parse(
+    _info.id.substring('sefaria.bavli.'.length),
+    _pack.refs[_controller!.current.value].split('.').first,
+  );
+
+  void _studyDaf() {
+    final daf = _currentDaf;
+    if (daf == null) return;
+    unawaited(openDaf(context, daf, [for (final i in _pack.find(daf.page)) _pack.passageText(i)]));
+  }
 
   void _study() {
     final controller = _controller!;
@@ -30,6 +49,25 @@ class _ReaderState extends State<_Reader> {
   final _scroll = ScrollController();
   final _anchorKey = GlobalKey();
   final _listKey = GlobalKey();
+  TokenReveal? _tokenReveal;
+  PassageTokenAnchor? _wordAnchor;
+
+  void _clearTokenReveal() {
+    _tokenReveal?.cancel();
+    _tokenReveal = null;
+    _wordAnchor = null;
+  }
+
+  // Switching the layout may put the selected word outside the viewport.
+  // Only rearm while still in its passage, not after navigating elsewhere.
+  void _rearmWordReveal() {
+    final token = _wordAnchor?.resolve(_pack);
+    if (!mounted || token == null || _pack.passageOf(token) != _controller!.current.value) return;
+    setState(() {
+      _tokenReveal?.cancel();
+      _tokenReveal = TokenReveal(token);
+    });
+  }
 
   /// Rows on screen, to find out which passage is at the top.
   final _rows = <int, BuildContext>{};
@@ -50,6 +88,17 @@ class _ReaderState extends State<_Reader> {
     super.didUpdateWidget(old);
     _controller?.updatePack(widget.pack);
     if (identical(old.pack, widget.pack)) return;
+    if (_wordAnchor case final word?) {
+      final token = word.resolve(widget.pack);
+      final wasPending = _tokenReveal?.pending ?? false;
+      _tokenReveal?.cancel();
+      if (token == null) {
+        _clearTokenReveal();
+      } else {
+        _tokenReveal = TokenReveal(token);
+        if (!wasPending) _tokenReveal!.cancel();
+      }
+    }
     if (widget.compared.isNotEmpty &&
         _controller?.beside == null &&
         old.pack.layer('camelCandidates') == null &&
@@ -122,6 +171,21 @@ class _ReaderState extends State<_Reader> {
       endRef: widget.endRef,
       query: widget.query,
     )..addListener(_onControllerChanged);
+    if (widget.word case final word?) {
+      final token = word.resolve(widget.pack);
+      if (token != null && widget.pack.passageOf(token) == controller.anchor) {
+        _wordAnchor = word;
+        _tokenReveal = TokenReveal(token);
+      } else {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          shelf.notices.say(
+            tr('The selected word no longer matches this edition.'),
+            kind: NoticeKind.warning,
+          );
+        });
+      }
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) shelf.recordReading(controller.info.id);
     });
@@ -241,7 +305,11 @@ class _ReaderState extends State<_Reader> {
   }
 
   void _jump(int passage) {
-    if (!_controller!.jump(passage)) return;
+    _clearTokenReveal();
+    if (!_controller!.jump(passage)) {
+      if (mounted) setState(() {});
+      return;
+    }
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _syncRouteUrl();
   }
@@ -262,12 +330,14 @@ class _ReaderState extends State<_Reader> {
 
   void _goBack() {
     if (!_controller!.goBack()) return;
+    _clearTokenReveal();
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _syncRouteUrl();
   }
 
   void _goForward() {
     if (!_controller!.goForward()) return;
+    _clearTokenReveal();
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _syncRouteUrl();
   }
@@ -364,10 +434,12 @@ class _ReaderState extends State<_Reader> {
     switch (outcome) {
       case BesideCleared():
         if (_scroll.hasClients) _scroll.jumpTo(0);
+        _rearmWordReveal();
         _syncRouteUrl();
       case BesideShown(:final pack, :final isMachine):
         if (isMachine) _warn();
         if (_scroll.hasClients) _scroll.jumpTo(0);
+        _rearmWordReveal();
         _syncRouteUrl();
         // More may be translated into a machine's work at any time.
         if (!isMachine) unawaited(_linkAlone(pack));
@@ -392,6 +464,7 @@ class _ReaderState extends State<_Reader> {
     await _controller!.setView(view);
     if (mounted) {
       if (_scroll.hasClients) _scroll.jumpTo(0);
+      _rearmWordReveal();
       _syncRouteUrl();
     }
   }
@@ -817,7 +890,7 @@ class _ReaderState extends State<_Reader> {
   );
 
   Future<void> _goTo() async {
-    final target = await showGoToRange(context, _pack, _controller!.current.value);
+    final target = await showGoToTarget(context, _pack, _controller!.current.value);
     if (target == null || !mounted) return;
     final controller = _controller!;
     if (target.end > target.start) {
@@ -841,6 +914,15 @@ class _ReaderState extends State<_Reader> {
     } else {
       controller.clearCitedRange();
       _jump(target.start);
+      if (target.token case final token?) {
+        final word = PassageTokenAnchor.capture(_pack, token);
+        if (word != null) {
+          setState(() {
+            _wordAnchor = word;
+            _tokenReveal = TokenReveal(token);
+          });
+        }
+      }
     }
   }
 
@@ -992,6 +1074,29 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        if (_info.id.startsWith('sefaria.bavli.'))
+          (
+            Icons.link,
+            tr('Copy daf link'),
+            () {
+              final daf = _currentDaf;
+              if (daf != null) {
+                unawaited(copyDafLink(context, daf));
+              }
+            },
+          ),
+        if (_info.id == 'wlc')
+          for (final israel in [false, true])
+            (
+              Icons.calendar_today,
+              israel ? tr('Weekly portion · Israel') : tr('Weekly portion · Diaspora'),
+              () {
+                final target = _pack
+                    .find(weeklyPortion(DateTime.now(), israel: israel))
+                    .firstOrNull;
+                if (target != null) _jump(target);
+              },
+            ),
         if (isTafsir(_pack) || isQuran(_pack))
           (
             Icons.menu_book,
@@ -1152,6 +1257,12 @@ class _ReaderState extends State<_Reader> {
               ),
               titleSpacing: 0,
               actions: [
+                if (_info.id.startsWith('sefaria.bavli.'))
+                  IconButton(
+                    tooltip: tr('Study daf online · talmud.dev'),
+                    icon: const Icon(Icons.account_tree_outlined),
+                    onPressed: _studyDaf,
+                  ),
                 if (_scripture)
                   IconButton(
                     tooltip: tr('Study current passage'),
@@ -1498,7 +1609,13 @@ class _ReaderState extends State<_Reader> {
       view: view,
       beside: view == ReadingView.text ? null : controller.beside,
       extraColumns: view == ReadingView.columns ? controller.extraColumns : const [],
-      marked: controller.marked[passage] ?? const [],
+      marked: [
+        ...?controller.marked[passage],
+        if (_tokenReveal case final reveal?
+            when reveal.token >= _pack.start(passage) && reveal.token < _pack.end(passage))
+          (start: reveal.token, end: reveal.token + 1),
+      ],
+      reveal: _tokenReveal,
       selected: detail?.word,
       counterparts: counterparts,
       active:
