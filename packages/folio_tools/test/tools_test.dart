@@ -891,6 +891,37 @@ void main() {
     }
   });
 
+  test('the renderings of a word are counted, with places', () async {
+    final source = open(
+      importPlain('λόγος ἦν\n\nτὸν λόγον εἶπεν\n\nοὗτος', info('gr', 'grc', 'plain')),
+    );
+    final made = PackBuilder(info('la', 'la', 'plain'));
+    for (final (i, words) in const [
+      [('Verbum', '1'), ('erat', '2')],
+      [('sermonem', '2'), ('dixit', '3')],
+      [('hic', '1')],
+    ].indexed) {
+      made.passage(source.refs[i]);
+      for (final (word, link) in words) {
+        made.token(word, layers: {linkLayer('gr'): link});
+      }
+    }
+    final library = MemoryLibrary([source, Pack.open(made.build())]);
+    final renderings = commands.firstWhere((c) => c.name == 'renderings');
+    await expectLater(
+      renderings(library, {'text': 'gr', 'word': 'λόγου'}),
+      throwsA(isA<UserError>().having((e) => '$e', 'text', contains('does not stand in'))),
+    );
+    final r = await renderings(library, {'text': 'gr', 'word': 'λόγον'});
+    expect((r['places'], r['linked']), (2, 2));
+    expect([for (final w in r['renderings'] as List) (w as Json)['text']], ['verbum', 'sermonem']);
+    expect(renderings.show(r), contains('verbum  (${source.refs[0]})'));
+    await expectLater(
+      renderings(library, {'text': 'la', 'word': 'verbum', 'with': 'nothing'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('marks that a word has already are not in doubt', () async {
     final library = MemoryLibrary([
       open(
@@ -1251,6 +1282,7 @@ void main() {
           !c.online &&
           !const {
             'translate',
+            'renderings',
             'lemmas',
             'add-marks',
             'choose-reading',

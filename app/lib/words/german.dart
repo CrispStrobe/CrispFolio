@@ -930,6 +930,10 @@ const german = {
   'Match lemmas': 'Nur Grundformen',
   'Tap a highlighted word to see its match': 'Markiertes Wort für die Entsprechung antippen',
   'Tap the words that belong to it': 'Tippen Sie auf die Wörter, die dazugehören',
+  'Its counterparts throughout the text': 'Entsprechungen im ganzen Text',
+  '{0} of {1} places have a linked word': '{0} von {1} Stellen haben ein verknüpftes Wort',
+  '{0} of {1} places, spread over the text, have a linked word':
+      '{0} von {1} Stellen, über den Text verteilt, haben ein verknüpftes Wort',
   'No word is linked to it there': 'Dort ist kein Wort damit verknüpft',
   'Correct the link': 'Verknüpfung berichtigen',
   'Back to the link of the program': 'Zurück zur Verknüpfung des Programms',

@@ -196,5 +196,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('pax'), findsOneWidget);
     expect(find.text('Correct the link'), findsNothing);
+
+    // And how it is rendered in the whole volume, with the places.
+    await tester.ensureVisible(find.text('Its counterparts throughout the text'));
+    await tester.tap(find.text('Its counterparts throughout the text'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 of 1 places have a linked word'), findsOneWidget);
+    await tester.ensureVisible(find.textContaining('pax  1', findRichText: true));
+    await tester.tap(find.textContaining('pax  1', findRichText: true));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextButton, 'pg.1241'), findsOneWidget);
   });
 }

@@ -98,10 +98,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
 - **GRC-OCR-4**. For each batch, after the owner's yes: upload, catalogue, notes and SOURCES.md, deploy. The scan of 15 cannot be read.
-- **GRC-OCR-5**. The words of the Greek and Latin columns are linked ([how](DESIGN.md#collections)). Next: learn the words again when
-  more volumes are read (`word_pairs.dart`), and try whether lemmas instead of the first six letters link more than a third
-  of them. Compare with the figures there.
-  With lemmas, a tap on a Greek word could also show how Migne's translators mostly render it (`λόγος`: verbum, sermo, ratio).
+- **GRC-OCR-5**. Learn the word pairs of Greek and Latin again when some ten more volumes are read (`word_pairs.dart`), and compare with the
+  figures [there](DESIGN.md#collections).
 - **GRC-OCR-6**. Make the Latin packs of the Patrologia Graeca again: like the Greek ones before, they mix the first lines of books that begin
   below a page of contents. Best with the next change to them, for they are several hundred MB.
 
