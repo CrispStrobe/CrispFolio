@@ -1,6 +1,14 @@
+import 'package:folio_core/folio_core.dart' show storeBuild;
+
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  if (!storeBuild)
+    "Bonaventure: Wroot citation and authority index":
+        "Bonaventura: Wroot-Zitat- und Autoritätenregister",
+  if (!storeBuild)
+    "Wroot source ledger (unverified editorial evidence)":
+        "Wroot-Quellennachweise (ungeprüfte redaktionelle Angaben)",
   'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
       'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext',
   'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':

@@ -3,8 +3,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
-import 'word_score.dart';
+import '../words/words.dart';
 import 'citations.dart';
+import 'word_score.dart';
 
 /// Tokens [from] up to [to] of a text, with marked words. Words and verified
 /// inline citations can be tapped.
@@ -204,6 +205,22 @@ class _PassageTextState extends State<PassageText> {
       for (final suggestion in widget.suggestedLines) {
         if (!storedLines.contains(suggestion.ref) && shownLine(suggestion.ref)) {
           (lineAt[suggestion.targetToken] ??= []).add('≈${suggestion.ref}');
+        }
+      }
+      // Keep edition line starts distinct from actual chapter word boundaries.
+      // A projected or aligned translation marker always retains its ≈ label.
+      if (passage != null && !widget.diplomatic) {
+        for (final anchor in aristotleChapterAnchors(
+          pack,
+          passage,
+          projections: widget.suggestedLines,
+        )) {
+          final estimated = const {'aligned', 'approximate', 'projected'}.contains(anchor.evidence);
+          final label = tr('Ch. {0} · {1}', [
+            aristotleChapterLabel(pack, anchor.chapter),
+            anchor.chapter.line,
+          ]);
+          (lineAt[anchor.token] ??= []).add(estimated ? '≈$label' : label);
         }
       }
     }

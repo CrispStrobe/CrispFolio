@@ -122,3 +122,27 @@ independent validation. No new Aristotle publication workflow was launched.
   alignment. **Not published or pinned:** both direct dataset write and HF
   pull-request write were denied by the connected credential. No GH
   publication job was launched. Retry only with an authorized dataset writer.
+
+### Expanded chapter navigation
+
+The first two-work pilot has been extended using factual chapter-start line
+coordinates from the public chapter manifests, verified against the Greek
+payloads at immutable HF revision `f6bef505cf1e977965a31dbbe545a1c726bb13e1`.
+The preparation tool and receipt record the source and SHA-256 for each
+manifest and Greek payload. **45 works, 2,676 chapter starts** were checked
+against line coordinates and then imported into actual Dart reading packs;
+all 2,676 chapter destinations and stored line anchors were recovered.
+No source prose, descriptive chapter titles, or word-boundary offsets were
+copied from the manifests. No new dataset publication was required.
+
+Navigation is now book-aware, since chapter numbering restarts in multi-book
+works. Inline chapter labels mark the containing attested line, or an
+explicitly approximate projected/linked line in a translation, never a
+verified exact chapter word. Unavailable columns and unresolved placements
+are not guessed. The Athenian Constitution uses synthetic edition lines,
+not Bekker references. Isagoge is withheld: 16 of 17 proposed starts have no
+matching line coordinate in the pinned text. Rhetorica ad Alexandrum remains
+withheld on rights grounds. Coordinate agreement is not an independent
+semantic review of chapter boundaries. Exact scroll synchronization, more
+independent translation-placement gold and the remaining lexicon features
+are still open.

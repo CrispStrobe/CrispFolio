@@ -44,6 +44,12 @@ class _GoToState extends State<_GoTo> {
   late final bool _quran = isQuran(widget.pack);
   _Order _order = _Order.chapters;
 
+  late final _aristotle = aristotleChapters(widget.pack);
+  late final _chapterBooks = _aristotle.map((c) => c.book).toSet().toList();
+  late int? _chapterBook =
+      _aristotle.where((c) => c.passage != null && c.passage! <= widget.current).lastOrNull?.book ??
+      _chapterBooks.firstOrNull;
+
   void _submit(String ref) {
     if (ref.trim().isEmpty) return;
     final found = widget.pack.resolve(ref);
@@ -65,7 +71,7 @@ class _GoToState extends State<_GoTo> {
     final outline = widget.pack.outline;
     final open = _open;
     final sections = open?.sections ?? outline;
-    final aristotle = aristotleChapters(widget.pack);
+    final aristotle = _aristotle;
     return AlertDialog(
       title: open == null
           ? Text(info.shownTitle)
@@ -122,9 +128,27 @@ class _GoToState extends State<_GoTo> {
                           width: double.infinity,
                           child: Text(tr('Chapters — jump to the containing column')),
                         ),
-                        for (final c in aristotle)
+                        if (_chapterBooks.length > 1)
+                          SizedBox(
+                            width: double.infinity,
+                            child: DropdownButton<int>(
+                              value: _chapterBook,
+                              isExpanded: true,
+                              items: [
+                                for (final b in _chapterBooks)
+                                  DropdownMenuItem(value: b, child: Text(tr('Book {0}', [b]))),
+                              ],
+                              onChanged: (book) => setState(() => _chapterBook = book),
+                            ),
+                          ),
+                        for (final c in aristotle.where((c) => c.book == _chapterBook))
                           ActionChip(
-                            label: Text(tr('Chapter {0} · {1}', [c.chapter, c.line])),
+                            label: Text(
+                              tr('Chapter {0} · {1}', [
+                                aristotleChapterLabel(widget.pack, c),
+                                c.line,
+                              ]),
+                            ),
                             onPressed: c.passage == null
                                 ? null
                                 : () =>
