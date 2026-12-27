@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- Added [16 church history and historical law editions and excerpts](CHURCH_SOURCES.md)
+  in five languages, with pinned sources and checksums.
+
 - Bundled Noto Sans Thai for Thai Bible titles and reading, including offline.
 
 - Added optional CrispTashkeel for Arabic vowel marks. Its output has
