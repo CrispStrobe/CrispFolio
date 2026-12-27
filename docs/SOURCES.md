@@ -232,10 +232,11 @@ for each work out of them; `tool/fathers_works.json` says which divisions of whi
 Of what Schaff's volumes do not have, `tool/early_tei.py` makes a TEI file for each of 127 works; `tool/early_works.json` says from which volume and how its
 passages are numbered.
 
-- **Terms.** Books printed from 1711 to 1934, public domain in the United States by date, or, for Easton's *Apostolic Tradition* of 1934, as Project Gutenberg
-  has it. Twelve translations are from after 2000: Roger Pearse, Andrew Eastbourne and Mark DelCogliano gave them to the public domain, and the volumes say so of each.
+- **Terms.** Books printed from 1711 to 1928, public domain in the United States by date, and Easton's *Apostolic Tradition* of 1934, which Project Gutenberg
+  has as public domain there. Eleven translations are from after 2000, by Roger Pearse, Andrew Eastbourne, Mark DelCogliano and one without a name. The volumes say of
+  each that it was given to the public domain.
 - **How exact.** Three in five were read from the printed pages by a program, and nobody has compared them with the pages again. So a letter or the number of a verse
-  can be wrong or missing, and the notes of the collection tell the reader so. The others were copied by hand or proofread.
+  can be wrong or missing, and the notes of the collection tell the reader so. The others come from Roger Pearse's collection (46), Project Gutenberg (4) and the Christian Classics Ethereal Library (1).
 - **Places** are the chapters and verses of the print, where the program found them in an unbroken order; otherwise `p1`, `p2` count the paragraphs. A
   passage of more than 600 words is divided at its paragraphs: 38, 38b, 38c.
 - **Left out**: introductions and notes of the editors; books where text and notes could not be told apart, as in James's fragments of gospels and
