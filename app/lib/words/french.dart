@@ -9,6 +9,38 @@ const french = {
   "{0} source index matches": "{0} résultats dans l’index des sources",
   "Authorities": "Autorités",
   "Search source index": "Rechercher dans l’index des sources",
+  'Model scores for added marks, grouped by letter':
+      'Scores du modèle pour les signes ajoutés par lettre',
+  'Saved word corrections use different passage boundaries.':
+      'Les corrections enregistrées utilisent un autre découpage des passages.',
+  'Alternative reading · {0}': 'Autre traduction · {0}',
+  'Strict spelling test including long vowels. Shadda alone does not count.':
+      'Critère strict incluant les voyelles longues. La šadda seule ne suffit pas.',
+  'Final marks include shadda and do not establish grammatical case.':
+      'Les signes finaux incluent la šadda et ne déterminent pas le cas grammatical.',
+  'Each Arabic letter counts once, including letters with multiple marks.':
+      'Chaque lettre arabe compte une fois, même avec plusieurs signes.',
+  'Arabic coverage': 'Diacritiques arabes',
+  'Exclude raw OCR': 'Exclure l’OCR brut',
+  'Tier A only': 'Niveau A uniquement',
+  'Raw OCR': 'OCR brut',
+  'Vowel or sukun on every letter': 'Voyelle ou sukūn sur chaque lettre',
+  'Words with a final mark': 'Mots avec un signe final',
+  'Marked Arabic letters': 'Lettres arabes diacritées',
+  'Invalid links or changed passages.': 'Liens non valides ou passages modifiés.',
+  'New passage links saved: {0}': 'Nouveaux liens enregistrés : {0}',
+  'Merge links from clipboard': 'Ajouter les liens du presse-papiers',
+  'Saved links copied.': 'Liens enregistrés copiés.',
+  'Copy saved links': 'Copier les liens enregistrés',
+  'Exchange references and hashes for these two editions.':
+      'Échanger les références et empreintes de ces deux éditions.',
+  'Only this passage has flagged words.': 'Seul ce passage contient des mots signalés.',
+  'No flagged words in this view.': 'Aucun mot signalé dans cette vue.',
+  'Review words below either threshold and all doubtful links.':
+      'Vérifier les mots sous l’un des seuils et tous les liens douteux.',
+  'Word review thresholds': 'Seuils de révision des mots',
+  'Next passage to review': 'Passage suivant à vérifier',
+  'Alignment': 'Alignement',
   'Model evidence only. These scores do not measure correctness.':
       'Scores du modèle. Ils ne mesurent pas la justesse du résultat.',
   'Doubtful alignment': 'Alignement incertain',

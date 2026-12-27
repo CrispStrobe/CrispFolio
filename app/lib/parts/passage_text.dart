@@ -24,6 +24,7 @@ class PassageText extends StatefulWidget {
     this.selected,
     this.counterparts = const {},
     this.scoreSource,
+    this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
     this.scoreLabels = false,
     this.points = false,
@@ -57,6 +58,7 @@ class PassageText extends StatefulWidget {
   /// Whether words stand with the points or accents that a program added, the
   /// doubtful ones in grey.
   final String? scoreSource;
+  final ScoreLimits scoreLimits;
   final bool scoreColors, scoreLabels;
   final bool points;
 
@@ -394,7 +396,7 @@ class _PassageTextState extends State<PassageText> {
       final score = WordScore.read(pack, t, widget.scoreSource);
       if (score != null && widget.scoreColors) {
         flush(null);
-        scoreColor = score.color(colors);
+        scoreColor = score.color(colors, widget.scoreLimits);
       }
       writePiece(rendered, rawText.value(t).length, next, doubt);
       if (score != null) {

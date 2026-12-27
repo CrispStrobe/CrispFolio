@@ -20,6 +20,7 @@ class InterlinearText extends StatelessWidget {
     this.originals,
     this.transliteration = true,
     this.glosses = true,
+    this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
     this.scoreLabels = false,
     this.points = false,
@@ -45,6 +46,7 @@ class InterlinearText extends StatelessWidget {
   final bool transliteration, glosses;
 
   /// Whether words stand with the points or accents that a program added.
+  final ScoreLimits scoreLimits;
   final bool scoreColors, scoreLabels;
   final bool points;
 
@@ -116,6 +118,7 @@ class InterlinearText extends StatelessWidget {
                     points: points,
                     caseEndings: caseEndings,
                     scoreSource: other?.info.id,
+                    scoreLimits: scoreLimits,
                     scoreColors: scoreColors,
                     scoreLabels: scoreLabels,
                   )
@@ -212,7 +215,9 @@ class InterlinearText extends StatelessWidget {
         append(
           TextSpan(
             text: shownWord(other, token, marks: false, caseEndings: caseEndings),
-            style: scoreColors && score != null ? TextStyle(color: score.color(colors)) : null,
+            style: scoreColors && score != null
+                ? TextStyle(color: score.color(colors, scoreLimits))
+                : null,
           ),
         );
         if (score != null) {

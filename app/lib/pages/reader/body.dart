@@ -1072,6 +1072,26 @@ class _ReaderState extends State<_Reader> {
       others: _others,
       suggestedBibles: controller.suggestedBibles,
       progress: linkingProgress,
+      onNextReview: () async {
+        final start = controller.current.value;
+        final limits = shelf.scoreLimits;
+        bool active() =>
+            mounted &&
+            controller == _controller &&
+            controller.current.value == start &&
+            view == _view &&
+            limits == shelf.scoreLimits &&
+            compared.firstOrNull == controller.comparedIn(view).firstOrNull;
+        final next = await nextReviewPassage(_pack, compared, start, limits, active);
+        if (!active()) return;
+        if (next == null) {
+          shelf.notices.say(tr('No flagged words in this view.'));
+        } else if (next == start) {
+          shelf.notices.say(tr('Only this passage has flagged words.'));
+        } else {
+          _jump(next);
+        }
+      },
       onView: _showAs,
       onBeside: _showBeside,
       onToggleBible: _toggleBibleColumn,

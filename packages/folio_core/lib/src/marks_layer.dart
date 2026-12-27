@@ -12,6 +12,31 @@ import 'words.dart';
 /// text itself stays as it is.
 const markedLayer = 'marked', marksLayer = 'marks';
 
+const markScoreLayer = 'mark-score';
+
+/// One score per newly marked letter cluster, including stacked signs together.
+/// No score is assigned to unchanged source marks or a reader's correction.
+List<(String, double)> addedLetterScores(Pack pack, int token, {bool caseEndings = true}) {
+  final raw = pack.layer(markScoreLayer)?.value(token);
+  if (raw == null || raw.isEmpty || !(AddedMarks.of(pack, token)?.byModel ?? false)) {
+    return const [];
+  }
+  final original = _letters(pack.layer('text')!.value(token));
+  final marked = _letters(shownWord(pack, token));
+  final displayed = _letters(shownWord(pack, token, caseEndings: caseEndings));
+  final values = raw.split(',').map(int.tryParse).toList();
+  if (values.length != original.length ||
+      marked.length != original.length ||
+      displayed.length != marked.length) {
+    return const [];
+  }
+  return [
+    for (final (i, cluster) in displayed.indexed)
+      if (cluster == marked[i] && cluster != original[i] && cluster.length > 1)
+        if (values[i] case final n? when n >= 0 && n <= 1000) (cluster, n / 1000),
+  ];
+}
+
 /// Below this share a reading is doubtful. On works like those learnt from,
 /// more than 96 of 100 words above it were right.
 const sureShare = 0.9;
@@ -283,6 +308,7 @@ bool _lacksMarks(Pack pack) {
   Marker marker,
   List<Pack> editions, {
   void Function(Pack edition)? onQuoted,
+  void Function(int token, String scores)? onScored,
   List<List<Reading>>? model,
   bool surer = false,
   bool rules = false,
@@ -322,8 +348,20 @@ bool _lacksMarks(Pack pack) {
       rules: rules,
       overrules: overrules,
     );
+    final scored = <int, String>{};
     for (final word in restored) {
       final letters = _letters(word.original);
+      if (onScored != null &&
+          hasCaseEndings(pack.info.language) &&
+          word.marking == Marking.modelled) {
+        final values = word.readings.first.letterScores;
+        if (values.isNotEmpty &&
+            values.length == letters.length &&
+            values.every((v) => v >= 0 && v <= 1) &&
+            sameArabicLetters(word.original, word.text)) {
+          scored[given.length] = values.map((v) => (v * 1000).round()).join(',');
+        }
+      }
       given.addAll(letters);
       shown.addAll(_letters(word.text));
       origins.addAll(List.filled(letters.length, AddedMarks._written(word)));
@@ -334,6 +372,7 @@ bool _lacksMarks(Pack pack) {
       while (at < starts[t - pack.start(p)]) {
         at += given[i++].length;
       }
+      final evidence = scored[i];
       final word = words.value(t), whole = StringBuffer();
       for (final end = at + word.length; at < end && i < given.length; i++) {
         whole.write(shown[i]);
@@ -341,6 +380,9 @@ bool _lacksMarks(Pack pack) {
         at += given[i].length;
       }
       if ('$whole' != word) marked[t] = '$whole';
+      if (evidence != null && evidence.split(',').length == _letters(word).length) {
+        onScored?.call(t, evidence);
+      }
     }
   }
   return (marked: marked, marks: marks);

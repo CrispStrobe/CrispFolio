@@ -3,6 +3,7 @@
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
   'Invalid embedding batch': 'Le modèle a renvoyé des vecteurs de texte invalides.',
+  'Invalid or stale passage links': 'Liens entre passages non valides ou obsolètes',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
   "Bonaventure: Wroot Latin and English working draft":
       "Bonaventure : texte latin et traduction anglaise provisoire de Wroot",

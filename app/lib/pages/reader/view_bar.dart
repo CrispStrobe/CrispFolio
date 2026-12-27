@@ -10,6 +10,7 @@ class _ViewBar extends StatelessWidget {
     required this.others,
     required this.suggestedBibles,
     required this.progress,
+    required this.onNextReview,
     required this.onView,
     required this.onBeside,
     required this.onToggleBible,
@@ -23,6 +24,61 @@ class _ViewBar extends StatelessWidget {
     this.onCancelLink,
     this.inTitle = false,
   });
+
+  Future<void> _limits(BuildContext context, Shelf shelf) async {
+    var mt = shelf.scoreLimits.mt, al = shelf.scoreLimits.al;
+    final result = await showDialog<ScoreLimits>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(tr('Word review thresholds')),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tr('Review words below either threshold and all doubtful links.')),
+                Text('${tr('Translation')} · MT ${(mt * 100).round()}%'),
+                Slider(
+                  min: .05,
+                  max: .95,
+                  divisions: 18,
+                  value: mt,
+                  onChanged: (v) => update(() => mt = (v * 100).round() / 100),
+                ),
+                Text('${tr('Alignment')} · AL ${al.toStringAsFixed(2)}'),
+                Slider(
+                  min: .05,
+                  max: .95,
+                  divisions: 18,
+                  value: al,
+                  onChanged: (v) => update(() => al = (v * 100).round() / 100),
+                ),
+                Text(tr('Model evidence only. These scores do not measure correctness.')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => update(() {
+                mt = .5;
+                al = .5;
+              }),
+              child: Text(tr('Reset')),
+            ),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, (mt: mt, al: al)),
+              child: Text(tr('Save')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result != null && context.mounted) {
+      shelf.scoreLimits = result;
+      await shelf.saveSettings();
+    }
+  }
 
   final Pack pack;
   final ReadingView view;
@@ -39,6 +95,7 @@ class _ViewBar extends StatelessWidget {
   /// Progress of active word linking, if running.
   final double? progress;
 
+  final VoidCallback onNextReview;
   final ValueChanged<ReadingView> onView;
   final ValueChanged<String?> onBeside;
   final ValueChanged<String> onToggleBible;
@@ -222,8 +279,10 @@ class _ViewBar extends StatelessWidget {
     final hasScores = allOpen.any(
       (p) => p.layerNames.any((n) => n == 'mt-score' || n.startsWith('link:')),
     );
+    final hasLetterScores = allOpen.any((p) => p.layerNames.contains(markScoreLayer));
     final hasOptions =
         hasScores ||
+        hasLetterScores ||
         latin ||
         glosses ||
         points ||
@@ -398,6 +457,10 @@ class _ViewBar extends StatelessWidget {
                   tooltip: tr('Options'),
                   onSelected: (action) {
                     switch (action) {
+                      case 'nextReview':
+                        onNextReview();
+                      case 'limits':
+                        unawaited(_limits(context, shelf));
                       case 'scoreColors':
                         shelf.scoreColors = !shelf.scoreColors;
                         unawaited(shelf.saveSettings());
@@ -493,13 +556,17 @@ class _ViewBar extends StatelessWidget {
                   },
                   itemBuilder: (_) => [
                     if (hasScores) ...[
+                      _actionItem('nextReview', Icons.arrow_forward, tr('Next passage to review')),
+                      _actionItem('limits', Icons.tune, tr('Word review thresholds')),
+                    ],
+                    if (hasScores || hasLetterScores)
                       _checkItem(
                         'scoreColors',
                         tr('Color words by model confidence'),
                         shelf.scoreColors,
                       ),
+                    if (hasScores)
                       _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
-                    ],
                     if (latin)
                       _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
                     if (glosses)

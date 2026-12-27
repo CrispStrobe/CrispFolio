@@ -78,6 +78,60 @@ class ParallelHistory {
     return result;
   }
 
+  // Share only explicit passage anchors. Never include reading history or text.
+  String exportLinks(Pack a, Pack b) {
+    final rows = <String>[];
+    for (final (x, y) in _links) {
+      final (l, r) = x.$1 == a.info.id ? (x, y) : (y, x);
+      if (l.$1 != a.info.id || r.$1 != b.info.id) continue;
+      if (!_matches(a, l) || !_matches(b, r)) continue;
+      rows.add(jsonEncode([l.$2, l.$3, r.$2, r.$3]));
+    }
+    rows.sort();
+    return jsonEncode({
+      'format': 'crispfolio-passage-links-v1',
+      'editions': [a.info.id, b.info.id],
+      'links': rows.map(jsonDecode).toList(),
+    });
+  }
+
+  bool _matches(Pack pack, _Endpoint point) {
+    final found = pack.find(point.$2);
+    return found.length == 1 && _point(pack, found.single) == point;
+  }
+
+  /// Validate the complete exchange before changing local review state.
+  /// A changed or ambiguous passage rejects the batch. Merging is additive.
+  int importLinks(Pack a, Pack b, String input) {
+    const invalid = FormatException('Invalid or stale passage links');
+    if (input.length > 8 * 1024 * 1024 || a.info.id == b.info.id) throw invalid;
+    final Object? data = jsonDecode(input);
+    if (data is! Map<String, Object?> || data['format'] != 'crispfolio-passage-links-v1') {
+      throw invalid;
+    }
+    final ids = data['editions'], rows = data['links'];
+    if (ids is! List<Object?> || ids.length != 2 || rows is! List<Object?> || rows.length > 40000) {
+      throw invalid;
+    }
+    final (first, second) = ids.first == a.info.id ? (a, b) : (b, a);
+    if (ids.first != first.info.id || ids.last != second.info.id) throw invalid;
+    final pending = <_Link>{};
+    for (final row in rows) {
+      if (row case [final String r, final String h, final String s, final String k]) {
+        final l = (first.info.id, r, h), t = (second.info.id, s, k);
+        if (!_matches(first, l) || !_matches(second, t)) throw invalid;
+        if (!_links.contains((t, l)) && !_links.contains((l, t))) pending.add((l, t));
+      } else {
+        throw invalid;
+      }
+    }
+    if (pending.isNotEmpty) {
+      _links.addAll(pending);
+      remember(a.info.id, b.info.id);
+    }
+    return pending.length;
+  }
+
   Map<String, Object> toJson() => {
     'pairs': [
       for (final (a, b) in _pairs) [a, b],

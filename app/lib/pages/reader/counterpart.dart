@@ -226,7 +226,6 @@ Future<void> _chooseParallelText(
   final saved = history.saved(source, passage, target);
   if (result.choices.isEmpty && saved.isEmpty) {
     shelf.notices.say(tr('No automatic match for this passage.'));
-    return;
   }
   history.remember(source.info.id, id);
   await persist();
@@ -296,6 +295,50 @@ Future<void> _chooseParallelText(
                   'sentence' => tr('Same editorial address; approximate sentence match.'),
                   _ => tr('Unverified suggestions by relative position in the whole text.'),
                 }),
+              ),
+              ListTile(
+                title: Text(tr('Saved passage links')),
+                subtitle: Text(tr('Exchange references and hashes for these two editions.')),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.copy),
+                      tooltip: tr('Copy saved links'),
+                      onPressed: () async {
+                        try {
+                          await Clipboard.setData(
+                            ClipboardData(text: history.exportLinks(source, target)),
+                          );
+                          shelf.notices.say(tr('Saved links copied.'));
+                        } catch (e) {
+                          shelf.notices.say(explain(e), kind: NoticeKind.warning);
+                        }
+                      },
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.content_paste),
+                      tooltip: tr('Merge links from clipboard'),
+                      onPressed: () async {
+                        try {
+                          final raw = await Clipboard.getData(Clipboard.kTextPlain);
+                          if (!context.mounted) return;
+                          final added = history.importLinks(source, target, raw?.text ?? '');
+                          update(() => saved.addAll(history.saved(source, passage, target)));
+                          if (added > 0) await shelf.saveSettings(quiet: true);
+                          shelf.notices.say(tr('New passage links saved: {0}', [added]));
+                        } on FormatException {
+                          shelf.notices.say(
+                            tr('Invalid links or changed passages.'),
+                            kind: NoticeKind.warning,
+                          );
+                        } catch (e) {
+                          shelf.notices.say(explain(e), kind: NoticeKind.warning);
+                        }
+                      },
+                    ),
+                  ],
+                ),
               ),
               if (model != null && result.choices.length > 1)
                 ListTile(
