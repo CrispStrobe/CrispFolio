@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **More commentaries beside the Talmud: Ramban, Ritva, Rabbeinu Chananel, Tosafot Rid, Maharsha and others.** The collection
+  `talmud-novellae` has 140 texts with 5.3 million words ([which](SOURCES.md)). Their files only say the page. Now the import finds
+  the line by the words that each comment quotes: on 148,338 comments of Rashi, Tosafot, Rashbam and Mefaresh, whose lines are
+  known, 95 to 96 % were right ([how](DESIGN.md#commentaries-on-the-lines-of-the-talmud)). The text says that a program did it.
 - **The signs of prints before 1500.** “Write out abbreviations” knew strokes over letters only, and passed over every word with
   `ꝑ`, `ꝰ`, `ꝫ`, `ꝙ` or a long `ſ`, or lost the sign: `dicit̉` became *dicit*. In the Reichenau prints it wrote out half of the words with a sign, and
   57 to 77 % of them were right. Now it writes out 99 %, and 85 to 94 % are right, so that *quibus*, *propter* and *dominus* are found where

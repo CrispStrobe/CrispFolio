@@ -59,6 +59,7 @@ void main() {
     expect(ids(tractate('berakhot'), AidKind.commentary), [
       'talmud-commentaries.rashi.berakhot',
       'talmud-commentaries.tosafot.berakhot',
+      for (final who in ['ramban', 'ritva', 'agadot']) 'talmud-novellae.$who.berakhot',
     ]);
     final hebrew = _info('hbo', 'bible');
     expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
