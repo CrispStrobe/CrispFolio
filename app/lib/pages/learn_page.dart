@@ -725,56 +725,69 @@ class _LearnPageState extends State<LearnPage> {
               spacing: 12,
               runSpacing: 4,
               children: [
-                DropdownButton<LearningSkill>(
-                  value: profile.preferences.skill,
-                  onChanged: _saving
-                      ? null
-                      : (s) {
-                          if (s != null) {
-                            unawaited(_preferences(shelf, profile.preferences.copyWith(skill: s)));
-                          }
-                        },
-                  items: [
-                    DropdownMenuItem(
-                      value: LearningSkill.recognition,
-                      child: Text(tr('Word → meaning')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.production,
-                      child: Text(tr('Meaning → word')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.spelling,
-                      child: Text(tr('Spelling from context')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.diacritics,
-                      child: Text(tr('Diacritics')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.morphology,
-                      child: Text(tr('Morphology')),
-                    ),
-                  ],
-                ),
-                DropdownButton<int>(
-                  value: profile.preferences.newLimit,
-                  onChanged: _saving
-                      ? null
-                      : (n) {
-                          if (n != null) {
-                            unawaited(
-                              _preferences(shelf, profile.preferences.copyWith(newLimit: n)),
-                            );
-                          }
-                        },
-                  items: [
-                    for (final n in LearningPreferences.supportedNewLimits)
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: DropdownButton<LearningSkill>(
+                    isExpanded: true,
+                    value: profile.preferences.skill,
+                    onChanged: _saving
+                        ? null
+                        : (s) {
+                            if (s != null) {
+                              unawaited(
+                                _preferences(shelf, profile.preferences.copyWith(skill: s)),
+                              );
+                            }
+                          },
+                    items: [
                       DropdownMenuItem(
-                        value: n,
-                        child: Text(n == 0 ? tr('Due reviews only') : '$n ${tr('new words')}'),
+                        value: LearningSkill.recognition,
+                        child: Text(tr('Word → meaning'), overflow: TextOverflow.ellipsis),
                       ),
-                  ],
+                      DropdownMenuItem(
+                        value: LearningSkill.production,
+                        child: Text(tr('Meaning → word'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.spelling,
+                        child: Text(tr('Spelling from context'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.diacritics,
+                        child: Text(tr('Diacritics'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.morphology,
+                        child: Text(tr('Morphology'), overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: DropdownButton<int>(
+                    isExpanded: true,
+                    value: profile.preferences.newLimit,
+                    onChanged: _saving
+                        ? null
+                        : (n) {
+                            if (n != null) {
+                              unawaited(
+                                _preferences(shelf, profile.preferences.copyWith(newLimit: n)),
+                              );
+                            }
+                          },
+                    items: [
+                      for (final n in LearningPreferences.supportedNewLimits)
+                        DropdownMenuItem(
+                          value: n,
+                          child: Text(
+                            n == 0 ? tr('Due reviews only') : '$n ${tr('new words')}',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),

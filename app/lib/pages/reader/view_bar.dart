@@ -270,6 +270,7 @@ class _ViewBar extends StatelessWidget {
     );
     final arabic = allOpen.any((p) => isArabic(p.info.language));
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));
+    final judaeoArabic = allOpen.any((p) => isJudaeoArabic(p.info.language));
     final greek = allOpen.any((p) => isAncientGreek(p.info.language));
     double? currentProgress() => progress?.value ?? initialProgress;
     final hasScores = allOpen.any(
@@ -287,6 +288,7 @@ class _ViewBar extends StatelessWidget {
         caseEndings ||
         arabic ||
         hebrew ||
+        judaeoArabic ||
         greek ||
         primary != null;
     final compareLabel = activeCompared.isEmpty
@@ -491,6 +493,9 @@ class _ViewBar extends StatelessWidget {
                       case 'places':
                         shelf.showPlaces = !shelf.showPlaces;
                         unawaited(shelf.saveSettings());
+                      case 'judaeoArabic':
+                        shelf.showJudaeoArabicScript = !shelf.showJudaeoArabicScript;
+                        unawaited(shelf.saveSettings());
                       case 'case':
                         shelf.showCaseEndings = !shelf.showCaseEndings;
                         unawaited(shelf.saveSettings());
@@ -603,6 +608,12 @@ class _ViewBar extends StatelessWidget {
                           'places',
                           tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
                           shelf.showPlaces,
+                        ),
+                      if (judaeoArabic)
+                        _checkItem(
+                          'judaeoArabic',
+                          tr('Arabic script view'),
+                          shelf.showJudaeoArabicScript,
                         ),
                       if (caseEndings)
                         _checkItem('case', tr('Case endings'), shelf.showCaseEndings),

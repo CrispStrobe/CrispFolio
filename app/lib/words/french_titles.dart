@@ -5,15 +5,22 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 const frenchTitles = {
   if (!storeBuild) ...{
     "The Greek War of Independence (1821–1827)": "La guerre d’indépendance grecque (1821–1827)",
-    "London, Swan Sonnenschein, 1906; GLTP corrected OCR": "Londres, Swan Sonnenschein, 1906 · OCR corrigée par le GLTP",
+    "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
+        "Londres, Swan Sonnenschein, 1906 · OCR corrigée par le GLTP",
     "Stories in Attic Greek": "Récits en grec attique",
-    "London, Rivingtons, 1883; corrected GLTP transcription": "Londres, Rivingtons, 1883 · transcription corrigée du GLTP",
-    "Tales from Herodotus: with Attic Dialectical Forms": "Récits tirés d’Hérodote avec des formes du dialecte attique",
-    "Macmillan, London and New York, 1895; GLTP transcription": "Macmillan, Londres et New York, 1895 · transcription du GLTP",
-    "Formulae Colloquiorum Puerilium (Greek translation)": "Formulae Colloquiorum Puerilium (traduction grecque)",
-    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh": "Ruland, Augsbourg 1556 · édition pédagogique moderne de Fergus Walsh",
+    "London, Rivingtons, 1883; corrected GLTP transcription":
+        "Londres, Rivingtons, 1883 · transcription corrigée du GLTP",
+    "Tales from Herodotus: with Attic Dialectical Forms":
+        "Récits tirés d’Hérodote avec des formes du dialecte attique",
+    "Macmillan, London and New York, 1895; GLTP transcription":
+        "Macmillan, Londres et New York, 1895 · transcription du GLTP",
+    "Formulae Colloquiorum Puerilium (Greek translation)":
+        "Formulae Colloquiorum Puerilium (traduction grecque)",
+    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh":
+        "Ruland, Augsbourg 1556 · édition pédagogique moderne de Fergus Walsh",
     "1 Clement": "Première épître de Clément",
-    "Open Apostolic Fathers (2019), corrected Lake 1912–1913": "Open Apostolic Fathers (2019) · édition corrigée d’après Lake 1912–1913",
+    "Open Apostolic Fathers (2019), corrected Lake 1912–1913":
+        "Open Apostolic Fathers (2019) · édition corrigée d’après Lake 1912–1913",
     "2 Clement": "Deuxième épître de Clément",
     "Ignatius to the Ephesians": "Ignace aux Éphésiens",
     "Ignatius to the Magnesians": "Ignace aux Magnésiens",

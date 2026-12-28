@@ -2350,7 +2350,8 @@ final List<Collection> collections = [
     Collection(
       id: 'ref-transcriptions',
       title: 'ReF: diplomatic German theology and mysticism excerpts',
-      about: 'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
+      about:
+          'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
       licence: 'CC-BY-SA-4.0',
       credit: 'Referenzkorpus Frühneuhochdeutsch (ReF), v1.0.1',
       source: 'https://linguistics.rub.de/ref/',
@@ -2369,7 +2370,8 @@ final List<Collection> collections = [
     Collection(
       id: 'zwingli-oll',
       title: 'Zwingli and Swiss Reformation: selected historical translations',
-      about: '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
+      about:
+          '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
       licence: 'LicenseRef-Public-Domain',
       credit: 'Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)',
       source: 'https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli',
@@ -2449,8 +2451,7 @@ final List<Collection> collections = [
     Collection(
       id: 'vn-spanish-wikisource',
       title: 'Plato · Spanish Wikisource',
-      about:
-          'Historical translations by Patricio de Azcárate, optional Tier B.',
+      about: 'Historical translations by Patricio de Azcárate, optional Tier B.',
       licence: 'CC-BY-SA-4.0',
       credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
       source: 'https://es.wikisource.org',
