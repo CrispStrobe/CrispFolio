@@ -41,22 +41,27 @@ def match_lines(ref, hyp):
     return matches, len(matches) - len(tails)
 
 
-def diagnostics(reference, prediction, ranges):
+def diagnostics(reference, prediction, ranges, *, reflowed=False):
     ref, hyp = lines(reference), lines(prediction)
     notes = set()
     for first, last in ranges:
         if type(first) is not int or type(last) is not int or not 1 <= first <= last <= len(ref):
             raise ValueError(f"Invalid footnote range {first}–{last}")
         notes.update(range(first - 1, last))
-    matches, moved = match_lines(ref, hyp)
-    missing = [i + 1 for i in range(len(ref)) if i not in matches]
-    counts = dict(lines=len(ref), unmatched_lines=len(missing), extra_lines=len(hyp) - len(matches),
-                  reordered_lines=moved, footnote_lines=len(notes),
-                  unmatched_footnote_lines=len(notes - matches.keys()), footnote_chars=0,
-                  footnote_edits=0)
-    for i in notes:
-        counts["footnote_chars"] += len(ref[i])
-        counts["footnote_edits"] += distance(ref[i], hyp[matches[i]] if i in matches else "")
+    counts = dict(lines=len(ref), footnote_lines=len(notes))
+    detail = None
+    if not reflowed:
+        matches, moved = match_lines(ref, hyp)
+        missing = [i + 1 for i in range(len(ref)) if i not in matches]
+        counts.update(unmatched_lines=len(missing), extra_lines=len(hyp) - len(matches),
+                      reordered_lines=moved,
+                      unmatched_footnote_lines=len(notes - matches.keys()), footnote_chars=0,
+                      footnote_edits=0)
+        for i in notes:
+            counts["footnote_chars"] += len(ref[i])
+            counts["footnote_edits"] += distance(ref[i], hyp[matches[i]] if i in matches else "")
+        detail = dict(unmatched=missing,
+                      line_pairs=[[i + 1, matches[i] + 1] for i in sorted(matches)])
     a, b = norm(reference), norm(prediction)
     counts.update(long_s=a.count("ſ"), predicted_long_s=b.count("ſ"))
     for name, selected in {
@@ -66,11 +71,12 @@ def diagnostics(reference, prediction, ranges):
         x, y = "".join(filter(selected, a)), "".join(filter(selected, b))
         counts[name + "_chars"] = len(x)
         counts[name + "_edits"] = distance(x, y)
-    return counts, dict(unmatched=missing,
-                        line_pairs=[[i + 1, matches[i] + 1] for i in sorted(matches)])
+    return counts, detail
 
 
-def benchmark(refs, runs, footnotes=None):
+def benchmark(refs, runs, footnotes=None, *, reflowed=()):
+    if set(reflowed) - runs.keys():
+        raise ValueError("Unknown reflowed run. Use the directory name.")
     labels = footnotes or {}
     if not refs or not runs or not isinstance(labels, dict) or labels.keys() - refs.keys():
         raise ValueError("Check reference pages, run names and footnote labels")
@@ -86,17 +92,20 @@ def benchmark(refs, runs, footnotes=None):
             raise ValueError(f"{name} missing predictions for {sorted(missing)}")
         pairs = {key: (text, predictions[key]) for key, text in refs.items()}
         result = score(pairs)
-        result["alignment"] = {}
+        result["alignment"] = None if name in reflowed else {}
+        if name in reflowed:
+            result["reflowed"] = True
         for key, (ref, hyp) in pairs.items():
             report["references"][key] = digest(ref)
-            counts, detail = diagnostics(ref, hyp, labels.get(key, []))
+            counts, detail = diagnostics(ref, hyp, labels.get(key, []), reflowed=name in reflowed)
             result["pages"][key].update(counts, sha256=digest(hyp))
-            result["alignment"][key] = detail
+            if detail is not None:
+                result["alignment"][key] = detail
             for field, value in counts.items():
                 result["total"][field] = result["total"].get(field, 0) + value
         total = result["total"]
         for field in ("greek", "punctuation", "footnote"):
-            size = total[field + "_chars"]
+            size = total.get(field + "_chars")
             result[field + "_CER"] = total[field + "_edits"] / size if size else None
         report["runs"][name] = result
     return report
@@ -165,6 +174,8 @@ def main():
     parser.add_argument("refs", type=Path)
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--footnotes", type=Path, help="JSON mapping page stems to line ranges")
+    parser.add_argument("--reflowed", action="append", default=[], metavar="RUN",
+                        help="Skip physical line metrics for this run directory name (repeatable)")
     parser.add_argument("--output", type=Path)
     parser.add_argument('--layout-lines', type=Path, help='OCR JSON with line boxes for native panel receipts')
     args = parser.parse_args()
@@ -175,7 +186,7 @@ def main():
         refs = {f.stem: f.read_text(encoding="utf-8") for f in sorted(args.refs.glob("*.txt"))}
         runs = {d.name: {f.stem: f.read_text(encoding="utf-8") for f in d.glob("*.txt")
                          if f.stem in refs} for d in args.runs}
-        report = benchmark(refs, runs, labels)
+        report = benchmark(refs, runs, labels, reflowed=args.reflowed)
         if args.layout_lines:
             add_layout(report, refs, args.runs, json.loads(args.layout_lines.read_bytes()))
         data = json.dumps(report, indent=2, ensure_ascii=False)

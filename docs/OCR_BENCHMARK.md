@@ -85,7 +85,7 @@ nice -n 19 dart packages/folio_tools/tool/benchmark_page_ocr.dart \
   "$DREY/benchmark/refs" "$DREY/scans" /models/paddleocr-vl-1.8-f16.gguf \
   build/panel/paddle /models/layout-heron-f32.gguf
 python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/paddle \
-  --footnotes tool/drey_notes.json --layout-lines browser.ocr.json \
+  --reflowed paddle --footnotes tool/drey_notes.json --layout-lines browser.ocr.json \
   --output build/panel/paddle-results.json
 ```
 
@@ -94,3 +94,16 @@ Use a separate directory for each configuration. Repeat the first command to res
 The optional layout comparison takes the OCR JSON exported from the browser line edition of the same scans. It checks matching image digests and dimensions. Each observed line is counted once if its centre lies inside a detection. The highest scoring enclosing detection supplies its candidate label. Footnotes use reference lines aligned with the browser text. Coverage measures how often a region encloses observed text. One large region can score high even if it merges paragraphs or confuses the body with notes.
 
 On the eight Bern pages, Heron F32 at threshold 0.5 produced 116 boxes. Suppressing lower-scored boxes sharing a label with at least 0.85 intersection over union left 59. Regions covered 257 of 259 browser line centres. Of 82 matched note lines, 58 were labelled list items, 16 text and eight footnotes. Keep region labels as suggestions. The diplomatic line order remains the recognizer’s.
+
+## Full-page recognition on the Bern panel
+
+The two models below each processed the same eight scans through the native RGB API in CrispEmbed `2fb321e1`. The private Kaggle CPU run used one recognition thread, one persistent context per model, default prompts and no layout model. Times measure the recognition call after initialization. The scan, library, weight and prediction digests were checked for all 16 outputs. These timings apply only to that Linux CPU worker.
+
+| Model | CER | WER | CER folding ſ to s | Punctuation error | Median seconds/page |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PaddleOCR-VL 1.8 F16 | 6.40% | 27.53% | 2.68% | 14.89% | 177 |
+| MiniCPM-OCR 1.0 Q8_0 | 7.20% | 31.75% | 4.39% | 20.57% | 240 |
+
+Both outputs contained zero of the 497 reference ſ characters. PaddleOCR also transcribed the Google digitization credit on six pages. The credit is visible on the scan of page 96 and excluded from the reference. The scores include those extra words. For diplomatic work on this edition, start with the Fraktur line recognizer. PaddleOCR may help check punctuation during review.
+
+Both models joined physical lines into paragraphs. Use `--reflowed NAME` for each such run, where NAME is the last component of the prediction directory. This keeps whole-page metrics and sets alignment and footnote CER to null. The independent layout comparison can still use browser line boxes. Without this option, the line matcher marked all 82 note lines unmatched even though the models transcribed note text.

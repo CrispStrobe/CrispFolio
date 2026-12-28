@@ -33,6 +33,19 @@ class OcrBenchmarkTest(unittest.TestCase):
         self.assertEqual(result["CER"], 1)
         self.assertIsNone(result["greek_CER"])
 
+    def test_reflowed_text_has_no_physical_line_scores(self):
+        refs = {"a": "Body.\nNote ſ"}
+        runs = {"page": {"a": "Body. Note ſ"}, "lines": refs}
+        scores = benchmark(refs, runs, {"a": [[2, 2]]}, reflowed=["page"])["runs"]
+        self.assertEqual(scores["page"]["CER"], 0)
+        self.assertEqual(scores["page"]["total"]["predicted_long_s"], 1)
+        self.assertIsNone(scores["page"]["alignment"])
+        self.assertIsNone(scores["page"]["footnote_CER"])
+        self.assertNotIn("unmatched_lines", scores["page"]["total"])
+        self.assertEqual(scores["lines"]["footnote_CER"], 0)
+        with self.assertRaises(ValueError):
+            benchmark(refs, runs, reflowed=["typo"])
+
     def test_bad_labels(self):
         for labels in [{"a": [[0, 1]]}, {"b": [[1, 1]]}, {"a": [[3, 10]]}]:
             with self.assertRaises(ValueError):
