@@ -3123,8 +3123,8 @@ final List<Collection> collections = [
     title: 'Jewish classics: independently sourced e-texts',
     about: 'Historical Hebrew, Midrash, Jewish thought, mysticism and translations',
     licence: 'CC-BY-4.0',
-    credit: 'Sefaria and the individual contributors named in each edition.',
-    source: 'https://www.sefaria.org',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.',
     ],
@@ -3135,8 +3135,8 @@ final List<Collection> collections = [
     title: 'Jewish classics: optional restricted e-texts',
     about: 'Hebrew e-texts with non-commercial or share-alike grants',
     licence: 'CC-BY-NC-4.0',
-    credit: 'Sefaria and the individual contributors named in each edition.',
-    source: 'https://www.sefaria.org',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Tier B only; excluded from store builds. Respect each individual edition licence.',
     ],

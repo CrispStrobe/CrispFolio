@@ -1,0 +1,28 @@
+# Independent Kaufmann and Judaica witnesses (TC-04/05/06/08)
+
+This follows the 324 published independent Sefaria editions from PR #182. Existing torahcloud_revision.json and all existing reader paths remain immutable. A **separate** judaica_witnesses_revision.json gates this new batch. All sources are independent; no TorahCloud text, alignment, catalogue bundle or AI translation was copied.
+
+## Exact source and conversion
+
+- **Kaufmann Mishnah**: author-issued editable DOCX (2017), Rabbi Dan Be'eri, [source item](https://archive.org/details/MishnaCorrectedKaufman00WHOLE), CC BY-SA 3.0. The independent source explicitly gives this licence even where Sefaria's derivatives are tagged PD. Retain the original DOCX, its SHA-1 and SHA-256, source paragraph ranges, exact source heading text, repeated/qualified labels and all nonempty paragraphs; font/colour/layout omitted in the reader, original attachment preserved. 63 tractates, 4,069 labelled units, 57,841 nonempty paragraphs, 21 repeated occurrences and ten qualified headings. No canonical renumbering or original-manuscript accuracy claim. The edited text includes Be'eri's vocalization, corrections and explanations; not gold training/alignment data. Only Tier B.
+- **Kuntres HaHitpa'alut** by Dovber Schneuri: both text pages listed at the [source index revision](https://he.wikisource.org/w/index.php?oldid=2836291), typed Zolkiew 1831 supplemented from Warsaw 1871, expanded abbreviations. No independent collation.
+- **Netzach Yisrael** by Judah Loew: [full-text revision](https://he.wikisource.org/w/index.php?oldid=2769082), introduction and 63 primary chapter headings. Wikisource community glosses, translations and footnotes included; print source unspecified. Not a claim of the modern Hartman edition or a collated original.
+- **Derech Mitzvotecha** by Tzemach Tzedek: [index revision](https://he.wikisource.org/w/index.php?oldid=2850732), three listed chapters, partial.
+- **Sha'arei Orah (Chabad)**, Dovber Schneuri, [index revision](https://he.wikisource.org/w/index.php?oldid=912298): introduction and ten of forty linked Hanukkah chapter slots. Partial; the Gikatilla homonym already exists in HF. Do not infer identity with the TorahCloud shelf.
+- **Aderet Eliyahu** of Elijah of Vilna (Halberstadt 1860) and **Aderet Eliyahu** of Yosef Hayyim (Livorno 1864): distinct works, independently verified author IDs against Sefaria index APIs, exact unchanged exports and per-version PD grants. Both Tier A. Do not conflate their identity or claim which is the TorahCloud edition.
+
+Hebrew Wikisource siteinfo explicitly identifies [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); source pages and exact revisions, history/attribution, raw wikitext and checksums are retained. The renderer extracts text, including notes, headings and list material; no images or CSS, navigation excluded. Community editions are separately attributed, not proofread by CrispFolio and not automatically identified as public domain. Publisher regenerates from the exact source revisions and fails closed on any derived digest drift. The source registry lists 17 textual page revisions and five source index revision attachments, plus the original DOCX.
+
+## Remaining shelf audit and rights
+
+See tool/torahcloud_residual_audit.json: all nine unresolved and four homonym entries reviewed and assigned updated statuses. Siftei Kohen (Warsaw 1883) has verified live PD metadata and exact export; the source explicitly states transformer **OCR** by Dicta, so hold for OTZ-03 OCR provenance workflow rather than mislabel HQ text or duplicate other ongoing ingestion. Parashat Derakhim Wikisource index explicitly marks OCR conversion (26 sermon pages discovered); defer independent proofreading and rights/source-quality checks. Chomat Anakh 16 scattered redirect/chapter/verse titles require coverage/dedup review; Yalkut Reuveni explicitly incomplete and too sparse. Paaneach Raza and Panim Yafot no suitable exact e-text yet; Torat Chaim and Menorat HaMaor remain identity/edition review. Existing Isaac Aboab direct reader does not establish Alnakawa or a TorahCloud match.
+
+## Reference audit
+
+The audit_kaufmann_romm_correspondence.py script compares the original Hebrew DOCX source-native units to the already pinned Romm e-text after stripping Hebrew marks for comparison only. Repeated/qualified references are abstentions; same-chapter candidates are scored by ordered token coverage and best/runner-up margin. 1,764 high-threshold same-reference lexical candidates, 2,259 weak/tied, 45 ambiguous and one short/missing. No semantic alignment, canonical equivalence or gold labels claimed. Summary: tool/kaufmann_romm_audit.json. This is same-language evidence, not semantic validation of cross-language pairs.
+
+## Verification and publication gate
+
+The mirror_judaica_witnesses.py script regenerates the sources and derivative assets, validates rights, digests and source attachment paths, merges using an optimistic HF parent lease, rejects duplicates, verifies all remote bytes and catalogue tables, then generates a separate reader receipt. Existing 324 pinned rows are untouched.
+
+Local verification: 69 reader editions (2 A, 67 B), 10,920,682 reader bytes and 3,217,677 original-source attachment bytes; 23 attachments. All 69 import through the actual Dart pack importer (10,199 readable passages); five focused Python tests and a live-source regeneration check passed. A catalogue dry run against HF 0e4e12ef426368615ae9f7b24fa078d303dd197d added 69 variants and no duplicates. One new branch-scoped publisher only; do not activate unverified reader rows.

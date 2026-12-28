@@ -778,7 +778,7 @@ def sefaria():
         edition, licence, credit, language, name = SEFARIA[kind]
         if kind == 'Mishnah':
             key = (b['title'], edition, b['json_url'].split('/json/')[1])
-            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unverified'
+            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unknown'
         title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
         whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
         size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]

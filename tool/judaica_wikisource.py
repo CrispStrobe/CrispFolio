@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Revision-pinned, text-only Wikimedia witness extraction with explicit SA attribution.
+
+Only hand-reviewed content page revisions enter the registry. The exact raw
+wikitext is also retained, with a SHA-256. Rendered historical revisions can
+change if templates change; the publisher regenerates and rejects digest drift.
+"""
+from collections import Counter
+import hashlib
+import html as stdhtml
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from concurrent.futures import ThreadPoolExecutor
+from lxml import html
+from kaufmann_mishnah import dump, digest, pointing
+
+BASE="https://he.wikisource.org"
+API=BASE+"/w/api.php"
+LICENCE="CC-BY-SA-4.0"
+LICENSE_URL="https://creativecommons.org/licenses/by-sa/4.0/"
+UA="CrispFolio historical text mirror/1.0; https://github.com/CrispStrobe/CrispFolio"
+SPECS=[
+    dict(author="dovber-schneuri",author_name="Dovber Schneuri of Lubavitch",work="kuntres-ha-hitpaalut",
+         title="Kuntres HaHitpa'alut",heTitle="קונטרס ההתפעלות",categories=["Chassidut"],
+         roots=[(346388,2836291,"קונטרס ההתפעלות")],
+         pages=[(2836290,"קונטרס ההתפעלות/הקדמה מבעל המחבר","Author's introduction"),
+                (2870451,"קונטרס ההתפעלות/קונטרס ההתפעלות","Treatise")],
+         version="Zolkiew 1831, supplemented from Warsaw 1871; Hebrew Wikisource",
+         scope="Both text pages listed by the edition index; source says typed from Zolkiew 1831 with Warsaw 1871 supplementation and expanded abbreviations. No independent collation."),
+    dict(author="judah-loew-ben-bezalel",author_name="Judah Loew ben Bezalel",work="netzach-yisrael",
+         title="Netzach Yisrael",heTitle="נצח ישראל",categories=["Jewish Thought"],
+         roots=[(181171,2769066,"נצח ישראל")],
+         pages=[(2769082,'נצח ישראל (מהר"ל)/כל הספר',"Entire work")],
+         version="Hebrew Wikisource, full-text community edition",
+         scope="Introduction and 63 chapters are present in the source; community glosses, translations and footnotes retained as editorial material. Printed witness unspecified; not the modern Hartman edition or a collated original."),
+    dict(author="menachem-mendel-schneersohn",author_name="Menachem Mendel Schneersohn (Tzemach Tzedek)",work="derech-mitzvotecha",
+         title="Derech Mitzvotecha",heTitle="דרך מצוותיך",categories=["Chassidut"],
+         roots=[(246283,2850732,"דרך מצוותיך")],
+         pages=[(2763473,"דרך מצוותיך - מצות פריה ורביה","Procreation"),
+                (1004026,"דרך מצוותיך - מצות מילה","Circumcision"),
+                (2960725,"דרך מצוותיך - איסור אכילת גיד הנשה","Prohibition of the sciatic nerve")],
+         version="Hebrew Wikisource, three mitzvah chapters (partial)",
+         scope="Three text chapters listed by the edition index; explicitly partial work. Original printed edition not identified; community annotation and summaries retained."),
+    dict(author="dovber-schneuri",author_name="Dovber Schneuri of Lubavitch",work="shaarei-orah-chabad",
+         title="Sha'arei Orah (Chabad)",heTitle="שערי אורה (חב״ד)",categories=["Chassidut"],
+         roots=[(214805,912298,'שערי אורה (חב"ד)'),(216756,526134,'שערי אורה (חב"ד) שער החנוכה')],
+         pages=[(526138,'שערי אורה (חב"ד) הקדמה',"Introduction")]+
+               [(rev,'שערי אורה (חב"ד) שער החנוכה א '+letter,f"Hanukkah discourse I · {i}")
+                for i,(letter,rev) in enumerate(zip("אבגדהוזחטי",[526135,2958908,526147,526146,526145,526144,526143,526141,526140,2958910]),1)],
+         version="Hebrew Wikisource, introduction and ten Hanukkah chapters (partial)",
+         scope="Distinct Chabad work by Dovber Schneuri, not Joseph Gikatilla's homonym. Ten of forty linked Hanukkah chapter slots available plus introduction; other discourses and Purim incomplete. Printed witness unspecified; no claim of TorahCloud identity or completeness.")
+]
+
+def request(params):
+    url=API+"?"+urlencode({"format":"json","formatversion":"2",**params})
+    req=Request(url,headers={"User-Agent":UA})
+    with urlopen(req,timeout=120) as r:
+        if not r.url.startswith(API):
+            raise ValueError("unexpected Wiki API redirect")
+        j=json.load(r)
+    if "error" in j: raise ValueError(j["error"])
+    return j
+
+def rights():
+    j=request(dict(action="query",meta="siteinfo",siprop="rightsinfo"))
+    info=j["query"]["rightsinfo"]
+    if not info.get("url","").startswith(LICENSE_URL):
+        raise ValueError("Wikisource rights changed")
+    return info
+
+def parse_revision(rev):
+    j=request(dict(action="parse",prop="text|wikitext|revid|displaytitle",oldid=rev,
+                   disableeditsection=1,disabletoc=1,disablelimitreport=1))["parse"]
+    if j["revid"]!=rev: raise ValueError("Wikisource revision mismatch")
+    return j
+
+def root_revision(pageid,rev,title):
+    j=request(dict(action="query",prop="revisions",rvprop="ids|content",rvslots="main",revids=rev))
+    p=j["query"]["pages"][0]
+    v=p["revisions"][0]
+    if p["pageid"]!=pageid or p["title"]!=title or v["revid"]!=rev:
+        raise ValueError("index identity changed")
+    return v["slots"]["main"]["content"]
+
+def permanent(rev):return BASE+"/w/index.php?oldid="+str(rev)
+
+def history(title):return BASE+"/w/index.php?"+urlencode(dict(title=title,action="history"))
+
+def clean_text(node):
+    """Preserve text/tails, explicit line breaks and list items; never CSS, scripts or images."""
+    parts=[]
+    def walk(e):
+        tag=e.tag if isinstance(e.tag,str) else ""
+        if tag in ("style","script","figure","img","link","meta"):
+            return
+        if tag=="br": parts.append("\n")
+        if e.text: parts.append(e.text)
+        for child in e:
+            walk(child)
+            if child.tail: parts.append(child.tail)
+        if tag in ("br","p","li","dt","dd","div"):parts.append("\n")
+    walk(node)
+    lines=[re.sub(r"[^\S\n]+"," ",line).strip() for line in "".join(parts).splitlines()]
+    return "\n".join(line for line in lines if line)
+
+def render(parsed, spec, page_label):
+    doc=html.fromstring(parsed["text"])
+    roots=doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," mw-parser-output ")]')
+    if len(roots)!=1: raise ValueError("missing/ambiguous rendered parser output")
+    root=roots[0]
+    chapters={}
+    skipped=Counter()
+    section=page_label
+    main_headings=[]
+    def add(s):
+        if not s:return
+        chapters.setdefault(section,[]).append(stdhtml.escape(s,quote=False).replace("\n","<br>"))
+    for i,node in enumerate(root):
+        tag=node.tag if isinstance(node.tag,str) else ""
+        cls=node.get("class","")
+        if tag=="div" and "mw-heading" in cls:
+            hs=node.xpath("./h2|./h3|./h4|./h5|./h6")
+            if len(hs)!=1:raise ValueError("unclear heading")
+            h=clean_text(hs[0])
+            if hs[0].tag=="h2":
+                section=h;main_headings.append(h)
+            else:
+                add(h) # subheading belongs to the source main chapter
+            continue
+        if tag in ("figure","hr","style","link","meta"):
+            skipped[tag]+=1;continue
+        if tag=="center" and i==0 and spec["work"]=="derech-mitzvotecha":
+            skipped["navigation"]+=1;continue
+        if tag=="div" and i==0 and (spec["work"] in ("derech-mitzvotecha","shaarei-orah-chabad")):
+            # Hand-reviewed first navigation bar, not a textual paragraph.
+            if len(clean_text(node))>150: raise ValueError("unexpected navigation")
+            skipped["navigation"]+=1;continue
+        if tag=="ol" and "references" in cls.split():
+            section=page_label+" · Wikisource editorial notes"
+            for li in node.xpath("./li"):
+                add(clean_text(li))
+            continue
+        if tag not in ("p","dl","ul","ol","div","blockquote","center"):
+            raise ValueError(f"unreviewed rendered block {tag}: {parsed['title']}")
+        add(clean_text(node))
+    if spec["work"]=="netzach-yisrael":
+        if len(main_headings)!=64 or main_headings[0]!="הקדמה" or not all(h.startswith("פרק ") for h in main_headings[1:]):
+            raise ValueError("Netzach chapter inventory drift")
+    if not chapters or sum(len(v) for v in chapters.values())<1:
+        raise ValueError("no text")
+    return chapters,dict(main_headings=main_headings,blocks=sum(len(v) for v in chapters.values()),skipped=dict(skipped))
+
+def source_attachment(out,rev,title,wikitext):
+    raw=wikitext.encode("utf-8")
+    path=f"audit/judaica_witnesses/wikisource-he/{rev}.wikitext"
+    dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+    return dict(revision=rev,title=title,permalink=permanent(rev),history=history(title),path=path,sha256=digest(raw),bytes=len(raw))
+
+def build(out,cache=None,index_cache=None):
+    out=Path(out)
+    # Live rights checked by publisher; cache is only pre-fetched source evidence
+    # for local preparation, never a separate inferred licence.
+    live=rights()
+    revs=sorted({r for spec in SPECS for r,_,_ in spec["pages"]})
+    def parse(r):
+        return json.loads((Path(cache)/f"{r}.json").read_text()) if cache else parse_revision(r)
+    if cache:
+        parsed={r:parse(r) for r in revs}
+    else:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            parsed=dict(zip(revs,pool.map(parse,revs)))
+    rows=[]
+    audits=[]
+    for spec in SPECS:
+        root_records=[]
+        for pageid,rev,title in spec["roots"]:
+            s=root_revision(pageid,rev,title)
+            root_records.append(source_attachment(out,rev,title,s))
+        pages=[]
+        text={}
+        page_audit=[]
+        for rev,title,part in spec["pages"]:
+            p=parsed[rev]
+            if p["revid"]!=rev or p["title"]!=title:
+                raise ValueError("wrong source revision "+title)
+            raw=source_attachment(out,rev,title,p["wikitext"])
+            pages.append(raw)
+            chapters,metrics=render(p,spec,part)
+            if len(spec["pages"])==1:
+                text.update(chapters)
+            else:
+                # A nested map retains page/discourse identity before paragraph
+                # numbering without interpreting it as canonical alignment.
+                text[part]=chapters
+            page_audit.append(dict(revision=rev,title=title,**metrics))
+        source_id="wikisource-he-"+digest(",".join(str(r) for r,_,_ in spec["pages"]).encode())[:12]
+        path=f"authors/{spec['author']}/works/{spec['work']}/{source_id}/he-json.json"
+        payload=dict(title=spec["title"],heTitle=spec["heTitle"],language="he",versionTitle=spec["version"],
+                     licence=LICENCE,sectionNames=["Source page or heading","Paragraph"],text=text,
+                     source_pages=pages,index_pages=root_records,source_scope=spec["scope"],source_note="Text-only extraction; navigation, CSS, images and layout omitted; footnotes/editorial notes retained as separate labelled content.")
+        data=dump(payload)
+        dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+        def strings(n):
+            if isinstance(n,str):yield n
+            elif isinstance(n,list):
+                for v in n:yield from strings(v)
+            elif isinstance(n,dict):
+                for v in n.values():yield from strings(v)
+        leaves=list(strings(text))
+        pointing_stats=pointing({"text":{str(i):s for i,s in enumerate(leaves)}})
+        credit=(f"{spec['author_name']}, {spec['title']}; Hebrew Wikisource contributors, {LICENCE}, {LICENSE_URL}; "
+                +" | ".join(x["permalink"]+"; "+x["history"] for x in pages)
+                +"; extracted text, source headings, notes and paragraph breaks; images, navigation and CSS omitted.")
+        row=dict(id="wiki-he-"+spec["work"],kind="wikisource-he",title=spec["title"],heTitle=spec["heTitle"],
+                 author=spec["author"],author_name=spec["author_name"],work=spec["work"],source_id=source_id,
+                 variant="he-json",language="he",licence=LICENCE,tier="B",path=path,sha256=digest(data),bytes=len(data),
+                 credit=credit,source_url=permanent(spec["roots"][0][1]),version=spec["version"],categories=spec["categories"],
+                 pointing=pointing_stats,nonempty_segments=len(leaves),empty_segments=0,scope=spec["scope"],
+                 source_pages=pages,index_pages=root_records,source_licence_url=LICENSE_URL)
+        rows.append(row)
+        audits.append(dict(id=row["id"],pages=page_audit,source_scope=spec["scope"],source_revisions=[x["revision"] for x in pages],
+                           nonempty_segments=len(leaves)))
+    return rows,dict(wikisource_rights=live,works=audits)
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output",type=Path);parser.add_argument("registry",type=Path);parser.add_argument("audit",type=Path)
+    parser.add_argument("--cache",type=Path)
+    a=parser.parse_args();rows,audit=build(a.output,a.cache)
+    a.registry.write_bytes(dump({"works":rows}));a.audit.write_bytes(dump(audit))
+    for r in rows:print(r["title"],len(r["source_pages"]),"pages",r["nonempty_segments"],"reader segments",r["bytes"],"bytes")

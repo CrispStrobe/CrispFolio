@@ -1,0 +1,3001 @@
+{
+  "schema": 1,
+  "scope": "Independent archive/Wikisource/historical Sefaria witnesses; never TorahCloud assets",
+  "works": [
+    {
+      "id": "kaufmann-2017-mishnah-berakhot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Berakhot",
+      "heTitle": "משנה ברכות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-berakhot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-berakhot/archive-kaufmann-2017/he-json.json",
+      "sha256": "ebfa7d0b7e24d41d1bae4cd1da31581baecfa3f1208f13b98618564ae9ac2f98",
+      "bytes": 63920,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2661,
+        "marked_words": 2158
+      },
+      "nonempty_segments": 54,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-peah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Peah",
+      "heTitle": "משנה פאה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-peah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-peah/archive-kaufmann-2017/he-json.json",
+      "sha256": "ad37ea6f3ff62a545909b1cc507747f0156dfd76e4ddeb837a4fffd6a9638cad",
+      "bytes": 73391,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2938,
+        "marked_words": 2413
+      },
+      "nonempty_segments": 66,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-demai",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Demai",
+      "heTitle": "משנה דמאי",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-demai",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-demai/archive-kaufmann-2017/he-json.json",
+      "sha256": "1a2063c47f63dafe67be6b87c258bbe51d505a626aff8c2f3b45ae50f6e024db",
+      "bytes": 57946,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2258,
+        "marked_words": 1842
+      },
+      "nonempty_segments": 53,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-kilayim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Kilayim",
+      "heTitle": "משנה כלאים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-kilayim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-kilayim/archive-kaufmann-2017/he-json.json",
+      "sha256": "b6b5f4ae1354275eabfba8448676874df122170b18433c11e9ca0bd5fce2efac",
+      "bytes": 87452,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3467,
+        "marked_words": 2885
+      },
+      "nonempty_segments": 77,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-sheviit",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Sheviit",
+      "heTitle": "משנה שביעית",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-sheviit",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-sheviit/archive-kaufmann-2017/he-json.json",
+      "sha256": "7a3523b6dfde940428db7bd008ad2b1cfa59dac2f654f7eb1d461082730771ba",
+      "bytes": 98779,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3816,
+        "marked_words": 3157
+      },
+      "nonempty_segments": 87,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-terumot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Terumot",
+      "heTitle": "משנה תרומות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-terumot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-terumot/archive-kaufmann-2017/he-json.json",
+      "sha256": "042a6393bfdbf978aeefad2b72cf5564d1c5afb334b61e2ea2e5ab4f0bb25b6a",
+      "bytes": 111638,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4307,
+        "marked_words": 3544
+      },
+      "nonempty_segments": 100,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-maasrot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Maasrot",
+      "heTitle": "משנה מעשרות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-maasrot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-maasrot/archive-kaufmann-2017/he-json.json",
+      "sha256": "6875002e3fae271d33507c9373de4a7f3d09af581917a04d85dbf797407ece67",
+      "bytes": 47726,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1824,
+        "marked_words": 1554
+      },
+      "nonempty_segments": 40,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-maaser-sheni",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Maaser Sheni",
+      "heTitle": "משנה מעשר שני",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-maaser-sheni",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-maaser-sheni/archive-kaufmann-2017/he-json.json",
+      "sha256": "e17453adf10ac8dd2e18e94b01af3623a002fa09ffab91aa5202250932c374ee",
+      "bytes": 67570,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2725,
+        "marked_words": 2236
+      },
+      "nonempty_segments": 56,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-challah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Challah",
+      "heTitle": "משנה חלה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-challah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-challah/archive-kaufmann-2017/he-json.json",
+      "sha256": "0532df5ec60e46db57b81af889107735678750de847942766f5a090ab989d958",
+      "bytes": 41997,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1592,
+        "marked_words": 1292
+      },
+      "nonempty_segments": 37,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-orlah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Orlah",
+      "heTitle": "משנה ערלה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-orlah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-orlah/archive-kaufmann-2017/he-json.json",
+      "sha256": "5eae21f2c936d58f9d922b9e5982f8316eb9fa6d64b52f2a6410b7c7374272f9",
+      "bytes": 35366,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1258,
+        "marked_words": 982
+      },
+      "nonempty_segments": 34,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-bikkurim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Bikkurim",
+      "heTitle": "משנה ביכורים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-bikkurim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-bikkurim/archive-kaufmann-2017/he-json.json",
+      "sha256": "17124d50e826497ac9f53192c0ac615a0c6d5d3303d3ed0bcccd92d0baa74a3f",
+      "bytes": 43119,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1623,
+        "marked_words": 1310
+      },
+      "nonempty_segments": 37,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 4,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-shabbat",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Shabbat",
+      "heTitle": "משנה שבת",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-shabbat",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-shabbat/archive-kaufmann-2017/he-json.json",
+      "sha256": "7b49d4c21e26ccc09612fbe5cd01dafccbb465c677e4df1b86870558e41d0834",
+      "bytes": 158733,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 6411,
+        "marked_words": 5314
+      },
+      "nonempty_segments": 136,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-eruvin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Eruvin",
+      "heTitle": "משנה עירובין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-eruvin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-eruvin/archive-kaufmann-2017/he-json.json",
+      "sha256": "7a62fd8bbea8eaa791f41af1445342958115637e3571fa7741d630218f4a0b0c",
+      "bytes": 111593,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4488,
+        "marked_words": 3780
+      },
+      "nonempty_segments": 94,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-pesachim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Pesachim",
+      "heTitle": "משנה פסחים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-pesachim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-pesachim/archive-kaufmann-2017/he-json.json",
+      "sha256": "07249e8a3bb28636aeb9d8a55a0c639e4c3c9de98bef5168d5b629e976962669",
+      "bytes": 105808,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4349,
+        "marked_words": 3637
+      },
+      "nonempty_segments": 86,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-shekalim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Shekalim",
+      "heTitle": "משנה שקלים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-shekalim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-shekalim/archive-kaufmann-2017/he-json.json",
+      "sha256": "7b1ad2109f74d527bf8acf9b9e7cce2f20c5bbacf191bb5b9564c8606ac2a5c5",
+      "bytes": 68812,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2791,
+        "marked_words": 2368
+      },
+      "nonempty_segments": 52,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-yoma",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Yoma",
+      "heTitle": "משנה יומא",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-yoma",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-yoma/archive-kaufmann-2017/he-json.json",
+      "sha256": "5f1bb86b1dfd6ca9cd7954acf4b5fa21c20c1cac4514aa8dd659e9bffac97065",
+      "bytes": 75220,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3205,
+        "marked_words": 2715
+      },
+      "nonempty_segments": 56,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-sukkah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Sukkah",
+      "heTitle": "משנה סוכה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-sukkah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-sukkah/archive-kaufmann-2017/he-json.json",
+      "sha256": "bb966c049fab385ac0a48b14329c436e25766e2f6fb90cf553fb418d8aae59e2",
+      "bytes": 61655,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2488,
+        "marked_words": 2083
+      },
+      "nonempty_segments": 49,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-beitzah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Beitzah",
+      "heTitle": "משנה ביצה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-beitzah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-beitzah/archive-kaufmann-2017/he-json.json",
+      "sha256": "7fb29a862a6525a459bc43e2f0113f5b7c6079d70fd28b088a3869e83144ae59",
+      "bytes": 45357,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1784,
+        "marked_words": 1463
+      },
+      "nonempty_segments": 41,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-rosh-hashanah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Rosh Hashanah",
+      "heTitle": "משנה ראש השנה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-rosh-hashanah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-rosh-hashanah/archive-kaufmann-2017/he-json.json",
+      "sha256": "c90ebe1d098bae86f4575cc8c19778ab57eb52d979f746fafc43bc7aab7c1afd",
+      "bytes": 44139,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1868,
+        "marked_words": 1543
+      },
+      "nonempty_segments": 33,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-ta-anit",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Ta'anit",
+      "heTitle": "משנה תענית",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-ta-anit",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-ta-anit/archive-kaufmann-2017/he-json.json",
+      "sha256": "893e4a88ad11414ee008b9918a14ff71f51b15eb91de1b2c1c5bc59dd7e28199",
+      "bytes": 47338,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2077,
+        "marked_words": 1770
+      },
+      "nonempty_segments": 31,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-megillah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Megillah",
+      "heTitle": "משנה מגילה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-megillah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-megillah/archive-kaufmann-2017/he-json.json",
+      "sha256": "8c7f22f2c35b05f5bb99569283d407bd0a50e77c6ba6712f7a47e3da93e31dd2",
+      "bytes": 39435,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1540,
+        "marked_words": 1280
+      },
+      "nonempty_segments": 32,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-moed-katan",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Moed Katan",
+      "heTitle": "משנה מועד קטן",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-moed-katan",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-moed-katan/archive-kaufmann-2017/he-json.json",
+      "sha256": "2c6a8f51335093fb09af0d4f0e770fc160bdf5a5dede104d9482a383e2abfdbf",
+      "bytes": 25889,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 974,
+        "marked_words": 761
+      },
+      "nonempty_segments": 23,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-chagigah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Chagigah",
+      "heTitle": "משנה חגיגה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-chagigah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-chagigah/archive-kaufmann-2017/he-json.json",
+      "sha256": "819efb55b248d59705586177cac6d0cc91edf825b2db21038ddc4a3ddeb33546",
+      "bytes": 27343,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1049,
+        "marked_words": 861
+      },
+      "nonempty_segments": 23,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-yevamot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Yevamot",
+      "heTitle": "משנה יבמות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-yevamot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-yevamot/archive-kaufmann-2017/he-json.json",
+      "sha256": "f11f2dabd66d3c34ea48a25edc6ed99200bffb2de8c9a1d68c08bfb2f9e6b550",
+      "bytes": 172925,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 7609,
+        "marked_words": 6589
+      },
+      "nonempty_segments": 126,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-ketubot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Ketubot",
+      "heTitle": "משנה כתובות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-ketubot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-ketubot/archive-kaufmann-2017/he-json.json",
+      "sha256": "743b8457cdd325c7f981a4325f9a6dfc521033ba0d3d13042575440c03344499",
+      "bytes": 140319,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5869,
+        "marked_words": 5024
+      },
+      "nonempty_segments": 108,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-nedarim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Nedarim",
+      "heTitle": "משנה נדרים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-nedarim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-nedarim/archive-kaufmann-2017/he-json.json",
+      "sha256": "a2a18fe2ab9e042848f7968753ed60769a84a21a2983775c71b93fc428405792",
+      "bytes": 119844,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5164,
+        "marked_words": 4404
+      },
+      "nonempty_segments": 90,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-nazir",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Nazir",
+      "heTitle": "משנה נזיר",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-nazir",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-nazir/archive-kaufmann-2017/he-json.json",
+      "sha256": "9214f0fac96afe251c4281a10f98d744cc49e1485637a76b53c43ad20ffeb806",
+      "bytes": 82195,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3659,
+        "marked_words": 3137
+      },
+      "nonempty_segments": 59,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-sotah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Sotah",
+      "heTitle": "משנה סוטה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-sotah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-sotah/archive-kaufmann-2017/he-json.json",
+      "sha256": "78f97c644bb33e79062cc4f6b13718ba8214c7bae5b48abbdb8511ec00c5ba70",
+      "bytes": 103226,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4797,
+        "marked_words": 4062
+      },
+      "nonempty_segments": 63,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-gittin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Gittin",
+      "heTitle": "משנה גיטין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-gittin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-gittin/archive-kaufmann-2017/he-json.json",
+      "sha256": "afde9510b8ab1be8e3650aa664cb9829144ca2e73b438d21c32074708e7230e6",
+      "bytes": 98916,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4327,
+        "marked_words": 3728
+      },
+      "nonempty_segments": 72,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-kiddushin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Kiddushin",
+      "heTitle": "משנה קידושין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-kiddushin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-kiddushin/archive-kaufmann-2017/he-json.json",
+      "sha256": "b9d1b8bf93a4c99a604fd309b31f9cd37ed46bd917082cfaec667e7c91a967da",
+      "bytes": 65770,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2792,
+        "marked_words": 2379
+      },
+      "nonempty_segments": 47,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-bava-kamma",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Bava Kamma",
+      "heTitle": "משנה בבא קמא",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-bava-kamma",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-bava-kamma/archive-kaufmann-2017/he-json.json",
+      "sha256": "8aa0925c803625131dce86870d6fae2b35689eebeab9d9b53e104eb87c1a6665",
+      "bytes": 110771,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4991,
+        "marked_words": 4229
+      },
+      "nonempty_segments": 77,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 17,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-bava-metzia",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Bava Metzia",
+      "heTitle": "משנה בבא מציעא",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-bava-metzia",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-bava-metzia/archive-kaufmann-2017/he-json.json",
+      "sha256": "fb20a50140ed068f25a2a24f0449e0b06d38118029e6c18727f2a994bf000cf5",
+      "bytes": 130322,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5708,
+        "marked_words": 4801
+      },
+      "nonempty_segments": 98,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-bava-batra",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Bava Batra",
+      "heTitle": "משנה בבא בתרא",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-bava-batra",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-bava-batra/archive-kaufmann-2017/he-json.json",
+      "sha256": "8f995e3757c708250ec67af609eea10450c83831e9e5f02aed624ae576e25e10",
+      "bytes": 121149,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5464,
+        "marked_words": 4695
+      },
+      "nonempty_segments": 86,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-sanhedrin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Sanhedrin",
+      "heTitle": "משנה סנהדרין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-sanhedrin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-sanhedrin/archive-kaufmann-2017/he-json.json",
+      "sha256": "7b62b2b3c472efc909f200d723c85ab966270e0858d809b18043641639ad1ed8",
+      "bytes": 123286,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5821,
+        "marked_words": 5108
+      },
+      "nonempty_segments": 71,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-makkot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Makkot",
+      "heTitle": "משנה מכות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-makkot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-makkot/archive-kaufmann-2017/he-json.json",
+      "sha256": "8510fb97905708bf8a1c9f7f1f5693d0e7042814986aa25ee1c4c3b472239aed",
+      "bytes": 52828,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2441,
+        "marked_words": 2111
+      },
+      "nonempty_segments": 34,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-shevuot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Shevuot",
+      "heTitle": "משנה שבועות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-shevuot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-shevuot/archive-kaufmann-2017/he-json.json",
+      "sha256": "13fc31f4956417975e56a45324ba8d23dc73f54a072e8711a6620ef6114aaa65",
+      "bytes": 88356,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3874,
+        "marked_words": 3380
+      },
+      "nonempty_segments": 61,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-eduyot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Eduyot",
+      "heTitle": "משנה עדיות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-eduyot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-eduyot/archive-kaufmann-2017/he-json.json",
+      "sha256": "85afa418b60bdc68dc9dac2adde8287dcdfb43d7929845de50f1192bb132e1fb",
+      "bytes": 101012,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4394,
+        "marked_words": 3822
+      },
+      "nonempty_segments": 72,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-avodah-zarah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Avodah Zarah",
+      "heTitle": "משנה עבודה זרה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-avodah-zarah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-avodah-zarah/archive-kaufmann-2017/he-json.json",
+      "sha256": "52e6eeb78f123bc3703cf87b8407e519e9735909acb6aa0947f141a0e96b2c2d",
+      "bytes": 64480,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2724,
+        "marked_words": 2256
+      },
+      "nonempty_segments": 48,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-pirkei-avot",
+      "kind": "kaufmann-docx",
+      "title": "Pirkei Avot",
+      "heTitle": "משנה אבות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-pirkei-avot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-pirkei-avot/archive-kaufmann-2017/he-json.json",
+      "sha256": "7c6b4eabf89a7e075590572c411d520062dcf50f1a06cd044e6a1ca458d59dd8",
+      "bytes": 119255,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5415,
+        "marked_words": 4477
+      },
+      "nonempty_segments": 82,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-horayot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Horayot",
+      "heTitle": "משנה הוריות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-horayot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-horayot/archive-kaufmann-2017/he-json.json",
+      "sha256": "b0f86ae31fe3de187258010b6e6f424b2452ab8c9b9c37055af5c1372ae30460",
+      "bytes": 26662,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1164,
+        "marked_words": 992
+      },
+      "nonempty_segments": 19,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-zevachim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Zevachim",
+      "heTitle": "משנה זבחים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-zevachim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-zevachim/archive-kaufmann-2017/he-json.json",
+      "sha256": "d82c6ce888117b0bb5ed082024bc77ff9f5f74b0ffced109f84fcedc9d8ccb57",
+      "bytes": 137504,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5762,
+        "marked_words": 4966
+      },
+      "nonempty_segments": 101,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-menachot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Menachot",
+      "heTitle": "משנה מנחות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-menachot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-menachot/archive-kaufmann-2017/he-json.json",
+      "sha256": "b06fe62902e1794eb0c522c79cd66687025dcd181cf3cb0ef2453c32fcfbe9b3",
+      "bytes": 134791,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5973,
+        "marked_words": 5224
+      },
+      "nonempty_segments": 86,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-chullin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Chullin",
+      "heTitle": "משנה חולין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-chullin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-chullin/archive-kaufmann-2017/he-json.json",
+      "sha256": "9da9ec8f4d5f4b4c7e81bdde91cb2f9aca5a609309c59ce8aa60c6edfda0be94",
+      "bytes": 101271,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4381,
+        "marked_words": 3749
+      },
+      "nonempty_segments": 71,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 2
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-bekhorot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Bekhorot",
+      "heTitle": "משנה בכורות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-bekhorot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-bekhorot/archive-kaufmann-2017/he-json.json",
+      "sha256": "d8312ba29b8eae852b1cbb6b0c9859448de42c45e1b7498a6ee4ecec3d84d0a1",
+      "bytes": 99599,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4292,
+        "marked_words": 3692
+      },
+      "nonempty_segments": 71,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-arakhin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Arakhin",
+      "heTitle": "משנה ערכין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-arakhin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-arakhin/archive-kaufmann-2017/he-json.json",
+      "sha256": "4291474915158ad075a4721f390af1afc2169b57c4de0e060aea5ff6cf8d36c9",
+      "bytes": 69690,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2999,
+        "marked_words": 2578
+      },
+      "nonempty_segments": 50,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-temurah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Temurah",
+      "heTitle": "משנה תמורה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-temurah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-temurah/archive-kaufmann-2017/he-json.json",
+      "sha256": "f3329579ff77417648c165c14ef6c1d13bf070da4ac0ca4e1157b68c5a27e597",
+      "bytes": 50324,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2147,
+        "marked_words": 1848
+      },
+      "nonempty_segments": 34,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-keritot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Keritot",
+      "heTitle": "משנה כריתות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-keritot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-keritot/archive-kaufmann-2017/he-json.json",
+      "sha256": "27e44a0e7f2ede30b01bf5997d06f2870c8f1fcee8f8e32cfef8557cb3ae3b13",
+      "bytes": 66476,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3127,
+        "marked_words": 2756
+      },
+      "nonempty_segments": 42,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-meilah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Meilah",
+      "heTitle": "משנה מעילה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-meilah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-meilah/archive-kaufmann-2017/he-json.json",
+      "sha256": "5108789422725c095addfbf6f7aa92460f82be86b69e3bc71fff1e466777c321",
+      "bytes": 49515,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2041,
+        "marked_words": 1751
+      },
+      "nonempty_segments": 37,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-tamid",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Tamid",
+      "heTitle": "משנה תמיד",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-tamid",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-tamid/archive-kaufmann-2017/he-json.json",
+      "sha256": "bff5977089e52715416b3b970ecaf7ddd4a0309a8f0f4e7c19177c9e6d39c843",
+      "bytes": 55327,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2423,
+        "marked_words": 2121
+      },
+      "nonempty_segments": 34,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-middot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Middot",
+      "heTitle": "משנה מדות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-middot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-middot/archive-kaufmann-2017/he-json.json",
+      "sha256": "a45b374612f381ffab16134831c7a140e9e3af649721ec65cc1862befe728b9b",
+      "bytes": 57973,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2568,
+        "marked_words": 2255
+      },
+      "nonempty_segments": 33,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-kinnim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Kinnim",
+      "heTitle": "משנה קינים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-kinnim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-kinnim/archive-kaufmann-2017/he-json.json",
+      "sha256": "bf880aa3169c3c030964ba7cc13b8d416763c7e8f4fbc7aa9cccfc0e4c4514eb",
+      "bytes": 23737,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1045,
+        "marked_words": 912
+      },
+      "nonempty_segments": 15,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-kelim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Kelim",
+      "heTitle": "משנה כלים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-kelim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-kelim/archive-kaufmann-2017/he-json.json",
+      "sha256": "327167e1bed822dee408db8920b46d486f78bc80e5ffb60cb41a84ba3e90c23a",
+      "bytes": 304242,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 11787,
+        "marked_words": 9740
+      },
+      "nonempty_segments": 250,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-oholot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Oholot",
+      "heTitle": "משנה אהלות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-oholot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-oholot/archive-kaufmann-2017/he-json.json",
+      "sha256": "f6b2c8aa0b9b41e101c1d532fffb180e0bfd56ebdf76e8a06aa8e32462255533",
+      "bytes": 169213,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 7092,
+        "marked_words": 5999
+      },
+      "nonempty_segments": 132,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-negaim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Negaim",
+      "heTitle": "משנה נגעים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-negaim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-negaim/archive-kaufmann-2017/he-json.json",
+      "sha256": "664190d01279afe0836a34b08d0ef12331b9e19f16ef06a82427b265cbbe7aa6",
+      "bytes": 150770,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 6337,
+        "marked_words": 5399
+      },
+      "nonempty_segments": 113,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-parah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Parah",
+      "heTitle": "משנה פרה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-parah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-parah/archive-kaufmann-2017/he-json.json",
+      "sha256": "6547ea5da5e50862818ee93bfe1fde9b693ac8a6a46e5703397bd5bafc6eaca4",
+      "bytes": 114418,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4558,
+        "marked_words": 3789
+      },
+      "nonempty_segments": 96,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-tahorot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Tahorot",
+      "heTitle": "משנה טהרות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-tahorot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-tahorot/archive-kaufmann-2017/he-json.json",
+      "sha256": "7f5bd8cab25ca0f71930f0979620cb6a4b532335ef6e2c18cbaf362aab7ee90b",
+      "bytes": 109842,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 4438,
+        "marked_words": 3727
+      },
+      "nonempty_segments": 89,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-mikvaot",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Mikvaot",
+      "heTitle": "משנה מקואות",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-mikvaot",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-mikvaot/archive-kaufmann-2017/he-json.json",
+      "sha256": "fbb18d916328a1bee26af1aed9a2465c326a5e0aa053ca7914ec0e65d82c2e42",
+      "bytes": 89913,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3664,
+        "marked_words": 3105
+      },
+      "nonempty_segments": 71,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-niddah",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Niddah",
+      "heTitle": "משנה נדה",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-niddah",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-niddah/archive-kaufmann-2017/he-json.json",
+      "sha256": "e75a591241f21f55af8c7499b685a17faa66f852776f2fc4bd0fb8fa018b743c",
+      "bytes": 89813,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 3679,
+        "marked_words": 3072
+      },
+      "nonempty_segments": 75,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-makhshirin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Makhshirin",
+      "heTitle": "משנה מכשירין",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-makhshirin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-makhshirin/archive-kaufmann-2017/he-json.json",
+      "sha256": "fb291e1930dabf5b22eb7655563242e5950d010dfc6f3e1f4e5d6cb8f598deeb",
+      "bytes": 63178,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 2606,
+        "marked_words": 2202
+      },
+      "nonempty_segments": 53,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-zavim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Zavim",
+      "heTitle": "משנה זבים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-zavim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-zavim/archive-kaufmann-2017/he-json.json",
+      "sha256": "4684e8b9db7b0644af88664f028db624669921758cf7753cafce4f09d57ab6dc",
+      "bytes": 43057,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1819,
+        "marked_words": 1557
+      },
+      "nonempty_segments": 31,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-tevul-yom",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Tevul Yom",
+      "heTitle": "משנה טבול יום",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-tevul-yom",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-tevul-yom/archive-kaufmann-2017/he-json.json",
+      "sha256": "56140f82ca7006dcc364f13f9fbd7c337c1cd14d44ec0ff0852fc8eae53cd6c3",
+      "bytes": 32511,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1307,
+        "marked_words": 1082
+      },
+      "nonempty_segments": 26,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-yadayim",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Yadayim",
+      "heTitle": "משנה ידים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-yadayim",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-yadayim/archive-kaufmann-2017/he-json.json",
+      "sha256": "9a75c7096755cde852014af0c28358ed9628a825085532ade87854b7bb60de72",
+      "bytes": 39084,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1788,
+        "marked_words": 1583
+      },
+      "nonempty_segments": 22,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 0
+      }
+    },
+    {
+      "id": "kaufmann-2017-mishnah-oktzin",
+      "kind": "kaufmann-docx",
+      "title": "Mishnah Oktzin",
+      "heTitle": "משנה עוקצים",
+      "author": "mishnah",
+      "author_name": "Mishnah",
+      "work": "mishnah-oktzin",
+      "source_id": "archive-kaufmann-2017",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-3.0",
+      "tier": "B",
+      "path": "authors/mishnah/works/mishnah-oktzin/archive-kaufmann-2017/he-json.json",
+      "sha256": "7e32f977ea0c66c37e45c888a816bd05a2962ce82b47540d31b600d04155c632",
+      "bytes": 33138,
+      "credit": "Rabbi Dan Be'eri, Mishna Corrected Kaufman 00 WHOLE (2017), https://archive.org/details/MishnaCorrectedKaufman00WHOLE, CC-BY-SA-3.0, https://creativecommons.org/licenses/by-sa/3.0/. Source order and headings retained; DOCX paragraphs grouped into reader units, plain text, typography omitted. Underlying Kaufmann manuscript; editor's corrections and explanations retained as text.",
+      "source_url": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+      "version": "Dan Be'eri, Kaufmann manuscript (2017)",
+      "categories": [
+        "Mishnah",
+        "Kaufmann manuscript"
+      ],
+      "pointing": {
+        "hebrew_script_words": 1243,
+        "marked_words": 1009
+      },
+      "nonempty_segments": 27,
+      "empty_segments": 0,
+      "scope": "Edited and vocalized Kaufmann witness, source-native numbering; repeated labels retained with occurrence suffixes; source typography omitted; no independent proofreading or canonical alignment",
+      "source_document": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_reference_notes": {
+        "repeated_occurrences": 0,
+        "qualified_headings": 1
+      }
+    },
+    {
+      "id": "wiki-he-kuntres-ha-hitpaalut",
+      "kind": "wikisource-he",
+      "title": "Kuntres HaHitpa'alut",
+      "heTitle": "קונטרס ההתפעלות",
+      "author": "dovber-schneuri",
+      "author_name": "Dovber Schneuri of Lubavitch",
+      "work": "kuntres-ha-hitpaalut",
+      "source_id": "wikisource-he-85a82e18f3cf",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "path": "authors/dovber-schneuri/works/kuntres-ha-hitpaalut/wikisource-he-85a82e18f3cf/he-json.json",
+      "sha256": "6bfcd2657ae3c49c99d9c6c543be7277e3ed0417ec6d654276662bac77e87bb5",
+      "bytes": 69470,
+      "credit": "Dovber Schneuri of Lubavitch, Kuntres HaHitpa'alut; Hebrew Wikisource contributors, CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://he.wikisource.org/w/index.php?oldid=2836290; https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94+%D7%9E%D7%91%D7%A2%D7%9C+%D7%94%D7%9E%D7%97%D7%91%D7%A8&action=history | https://he.wikisource.org/w/index.php?oldid=2870451; https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA&action=history; extracted text, source headings, notes and paragraph breaks; images, navigation and CSS omitted.",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2836291",
+      "version": "Zolkiew 1831, supplemented from Warsaw 1871; Hebrew Wikisource",
+      "categories": [
+        "Chassidut"
+      ],
+      "pointing": {
+        "hebrew_script_words": 7204,
+        "marked_words": 0
+      },
+      "nonempty_segments": 23,
+      "empty_segments": 0,
+      "scope": "Both text pages listed by the edition index; source says typed from Zolkiew 1831 with Warsaw 1871 supplementation and expanded abbreviations. No independent collation.",
+      "source_pages": [
+        {
+          "revision": 2836290,
+          "title": "קונטרס ההתפעלות/הקדמה מבעל המחבר",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2836290",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94+%D7%9E%D7%91%D7%A2%D7%9C+%D7%94%D7%9E%D7%97%D7%91%D7%A8&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2836290.wikitext",
+          "sha256": "1bccc0c7ac5e1f77e99f0dc86853da428169bcfac8ca071357e1caeb7dfa9dfb",
+          "bytes": 5915
+        },
+        {
+          "revision": 2870451,
+          "title": "קונטרס ההתפעלות/קונטרס ההתפעלות",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2870451",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2870451.wikitext",
+          "sha256": "ce56b61a2ae967f78ef66411e41fac0734e8463629971d3ed75cb6c1fb6d574c",
+          "bytes": 60660
+        }
+      ],
+      "index_pages": [
+        {
+          "revision": 2836291,
+          "title": "קונטרס ההתפעלות",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2836291",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2836291.wikitext",
+          "sha256": "5fe7d86339c64b262fd5cad3af2aa01cdbc7edf91f9ace7274eef80adc9c9228",
+          "bytes": 1266
+        }
+      ],
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki-he-netzach-yisrael",
+      "kind": "wikisource-he",
+      "title": "Netzach Yisrael",
+      "heTitle": "נצח ישראל",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "work": "netzach-yisrael",
+      "source_id": "wikisource-he-4d82ee1dd4f9",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "path": "authors/judah-loew-ben-bezalel/works/netzach-yisrael/wikisource-he-4d82ee1dd4f9/he-json.json",
+      "sha256": "e6afe20d5026cccf5b7e7370f3eea304bdafefd1a1cc7fb06b29fe6a2d8e2a97",
+      "bytes": 1291850,
+      "credit": "Judah Loew ben Bezalel, Netzach Yisrael; Hebrew Wikisource contributors, CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://he.wikisource.org/w/index.php?oldid=2769082; https://he.wikisource.org/w/index.php?title=%D7%A0%D7%A6%D7%97+%D7%99%D7%A9%D7%A8%D7%90%D7%9C+%28%D7%9E%D7%94%D7%A8%22%D7%9C%29%2F%D7%9B%D7%9C+%D7%94%D7%A1%D7%A4%D7%A8&action=history; extracted text, source headings, notes and paragraph breaks; images, navigation and CSS omitted.",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2769066",
+      "version": "Hebrew Wikisource, full-text community edition",
+      "categories": [
+        "Jewish Thought"
+      ],
+      "pointing": {
+        "hebrew_script_words": 142594,
+        "marked_words": 116
+      },
+      "nonempty_segments": 1136,
+      "empty_segments": 0,
+      "scope": "Introduction and 63 chapters are present in the source; community glosses, translations and footnotes retained as editorial material. Printed witness unspecified; not the modern Hartman edition or a collated original.",
+      "source_pages": [
+        {
+          "revision": 2769082,
+          "title": "נצח ישראל (מהר\"ל)/כל הספר",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2769082",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A0%D7%A6%D7%97+%D7%99%D7%A9%D7%A8%D7%90%D7%9C+%28%D7%9E%D7%94%D7%A8%22%D7%9C%29%2F%D7%9B%D7%9C+%D7%94%D7%A1%D7%A4%D7%A8&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2769082.wikitext",
+          "sha256": "b40df4ff11bbb94f817f36cb6bd7065df54446bc615191f7e070e173db15aef7",
+          "bytes": 1282854
+        }
+      ],
+      "index_pages": [
+        {
+          "revision": 2769066,
+          "title": "נצח ישראל",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2769066",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A0%D7%A6%D7%97+%D7%99%D7%A9%D7%A8%D7%90%D7%9C&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2769066.wikitext",
+          "sha256": "b60ca745dfb2c3552112361ff4468c09ae8232c0eddb5f8ad06702f3347094d2",
+          "bytes": 5611
+        }
+      ],
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki-he-derech-mitzvotecha",
+      "kind": "wikisource-he",
+      "title": "Derech Mitzvotecha",
+      "heTitle": "דרך מצוותיך",
+      "author": "menachem-mendel-schneersohn",
+      "author_name": "Menachem Mendel Schneersohn (Tzemach Tzedek)",
+      "work": "derech-mitzvotecha",
+      "source_id": "wikisource-he-7611828e867f",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "path": "authors/menachem-mendel-schneersohn/works/derech-mitzvotecha/wikisource-he-7611828e867f/he-json.json",
+      "sha256": "cc05ea84ba9b9ca72da8837cf6aab966af2263122f97a927e8744e31ebfc8f05",
+      "bytes": 156117,
+      "credit": "Menachem Mendel Schneersohn (Tzemach Tzedek), Derech Mitzvotecha; Hebrew Wikisource contributors, CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://he.wikisource.org/w/index.php?oldid=2763473; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%A4%D7%A8%D7%99%D7%94+%D7%95%D7%A8%D7%91%D7%99%D7%94&action=history | https://he.wikisource.org/w/index.php?oldid=1004026; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%9E%D7%99%D7%9C%D7%94&action=history | https://he.wikisource.org/w/index.php?oldid=2960725; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%90%D7%99%D7%A1%D7%95%D7%A8+%D7%90%D7%9B%D7%99%D7%9C%D7%AA+%D7%92%D7%99%D7%93+%D7%94%D7%A0%D7%A9%D7%94&action=history; extracted text, source headings, notes and paragraph breaks; images, navigation and CSS omitted.",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2850732",
+      "version": "Hebrew Wikisource, three mitzvah chapters (partial)",
+      "categories": [
+        "Chassidut"
+      ],
+      "pointing": {
+        "hebrew_script_words": 16373,
+        "marked_words": 2
+      },
+      "nonempty_segments": 121,
+      "empty_segments": 0,
+      "scope": "Three text chapters listed by the edition index; explicitly partial work. Original printed edition not identified; community annotation and summaries retained.",
+      "source_pages": [
+        {
+          "revision": 2763473,
+          "title": "דרך מצוותיך - מצות פריה ורביה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2763473",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%A4%D7%A8%D7%99%D7%94+%D7%95%D7%A8%D7%91%D7%99%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2763473.wikitext",
+          "sha256": "1bd02cfe7990fe78bd3b51bec00c5ddad03605a035a3f6b76c6f73339057613e",
+          "bytes": 44021
+        },
+        {
+          "revision": 1004026,
+          "title": "דרך מצוותיך - מצות מילה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=1004026",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%9E%D7%99%D7%9C%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/1004026.wikitext",
+          "sha256": "fa4a735f1574442d45fbe5d389df0bf2c564fca3654dda8af3904535e58f24fa",
+          "bytes": 85211
+        },
+        {
+          "revision": 2960725,
+          "title": "דרך מצוותיך - איסור אכילת גיד הנשה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2960725",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%90%D7%99%D7%A1%D7%95%D7%A8+%D7%90%D7%9B%D7%99%D7%9C%D7%AA+%D7%92%D7%99%D7%93+%D7%94%D7%A0%D7%A9%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2960725.wikitext",
+          "sha256": "c55e21e398b7ddf265e2a4aac10b3761907ab05ac71b0e92e2865914efb89936",
+          "bytes": 24374
+        }
+      ],
+      "index_pages": [
+        {
+          "revision": 2850732,
+          "title": "דרך מצוותיך",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2850732",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2850732.wikitext",
+          "sha256": "d45cde135c21417e56f8ea081ef10199f7fc3f2a850e64a7c4c15cd771d4dd3c",
+          "bytes": 616
+        }
+      ],
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "wiki-he-shaarei-orah-chabad",
+      "kind": "wikisource-he",
+      "title": "Sha'arei Orah (Chabad)",
+      "heTitle": "שערי אורה (חב״ד)",
+      "author": "dovber-schneuri",
+      "author_name": "Dovber Schneuri of Lubavitch",
+      "work": "shaarei-orah-chabad",
+      "source_id": "wikisource-he-e5c3a9c73573",
+      "variant": "he-json",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "path": "authors/dovber-schneuri/works/shaarei-orah-chabad/wikisource-he-e5c3a9c73573/he-json.json",
+      "sha256": "fcbe9405bb393f4447ce67ff6c7f1c26fab3ef2b55a76627fd19de24b7988e82",
+      "bytes": 59964,
+      "credit": "Dovber Schneuri of Lubavitch, Sha'arei Orah (Chabad); Hebrew Wikisource contributors, CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/; https://he.wikisource.org/w/index.php?oldid=526138; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history | https://he.wikisource.org/w/index.php?oldid=526135; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%90&action=history | https://he.wikisource.org/w/index.php?oldid=2958908; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%91&action=history | https://he.wikisource.org/w/index.php?oldid=526147; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%92&action=history | https://he.wikisource.org/w/index.php?oldid=526146; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%93&action=history | https://he.wikisource.org/w/index.php?oldid=526145; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%94&action=history | https://he.wikisource.org/w/index.php?oldid=526144; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%95&action=history | https://he.wikisource.org/w/index.php?oldid=526143; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%96&action=history | https://he.wikisource.org/w/index.php?oldid=526141; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%97&action=history | https://he.wikisource.org/w/index.php?oldid=526140; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%98&action=history | https://he.wikisource.org/w/index.php?oldid=2958910; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%99&action=history; extracted text, source headings, notes and paragraph breaks; images, navigation and CSS omitted.",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=912298",
+      "version": "Hebrew Wikisource, introduction and ten Hanukkah chapters (partial)",
+      "categories": [
+        "Chassidut"
+      ],
+      "pointing": {
+        "hebrew_script_words": 5960,
+        "marked_words": 0
+      },
+      "nonempty_segments": 29,
+      "empty_segments": 0,
+      "scope": "Distinct Chabad work by Dovber Schneuri, not Joseph Gikatilla's homonym. Ten of forty linked Hanukkah chapter slots available plus introduction; other discourses and Purim incomplete. Printed witness unspecified; no claim of TorahCloud identity or completeness.",
+      "source_pages": [
+        {
+          "revision": 526138,
+          "title": "שערי אורה (חב\"ד) הקדמה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526138",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526138.wikitext",
+          "sha256": "0e05bf599d1dab60a8251f3f464651e11d20d31a23d96fc3cfba7328df6df925",
+          "bytes": 16614
+        },
+        {
+          "revision": 526135,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א א",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526135",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%90&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526135.wikitext",
+          "sha256": "226ac4c0e3e33c0e543fc86e9a6c58e109b88bb9d4a9ebf5806182071050ac73",
+          "bytes": 4963
+        },
+        {
+          "revision": 2958908,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ב",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2958908",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%91&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2958908.wikitext",
+          "sha256": "2076622a5e36197be4dd348d5d1669d728d657b48d9f8203e57621d4f6f5a0c8",
+          "bytes": 2342
+        },
+        {
+          "revision": 526147,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ג",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526147",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%92&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526147.wikitext",
+          "sha256": "5f2a6b55b2e4cc417c2ff09711486ee4e2648fd94330a3f3abf786a6b11a43e6",
+          "bytes": 2570
+        },
+        {
+          "revision": 526146,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ד",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526146",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%93&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526146.wikitext",
+          "sha256": "3e3ca0c1043968cf9d7630020f08453b3e4e37939f9662e5d394fae62570cb32",
+          "bytes": 4728
+        },
+        {
+          "revision": 526145,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526145",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526145.wikitext",
+          "sha256": "ddb9fd34eea0a0ba3764be9295b2939697ca00b2db0396e6b707b54ca409b6f6",
+          "bytes": 2972
+        },
+        {
+          "revision": 526144,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ו",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526144",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%95&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526144.wikitext",
+          "sha256": "b3d9d11308797ad1fb939fb8a35520c57b7b01edfaedb81878b251e523aa15ea",
+          "bytes": 4121
+        },
+        {
+          "revision": 526143,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ז",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526143",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%96&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526143.wikitext",
+          "sha256": "937e3001ce9562e5702fe4cd778d27596454ea3d399e23d4a849c71172f87aa6",
+          "bytes": 3819
+        },
+        {
+          "revision": 526141,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ח",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526141",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%97&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526141.wikitext",
+          "sha256": "6ce7651d739910267a3ad1a9f96f0a51b1167c6278b6891e613fe0080abbf70a",
+          "bytes": 2663
+        },
+        {
+          "revision": 526140,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א ט",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526140",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%98&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526140.wikitext",
+          "sha256": "af8111300be3f9a34369813da1d4cc780bb2232e95dad118647fb396a6d86a37",
+          "bytes": 2598
+        },
+        {
+          "revision": 2958910,
+          "title": "שערי אורה (חב\"ד) שער החנוכה א י",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=2958910",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%99&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/2958910.wikitext",
+          "sha256": "fbdbe10d1b3c9800b5b78a7d33814109ee6df2dcdaf891c770554666322f2d6e",
+          "bytes": 4443
+        }
+      ],
+      "index_pages": [
+        {
+          "revision": 912298,
+          "title": "שערי אורה (חב\"ד)",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=912298",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/912298.wikitext",
+          "sha256": "92c61f6f8ed4b53ce4e5982fe906b491237c9b84aabcd1d87290aad8c544949b",
+          "bytes": 925
+        },
+        {
+          "revision": 526134,
+          "title": "שערי אורה (חב\"ד) שער החנוכה",
+          "permalink": "https://he.wikisource.org/w/index.php?oldid=526134",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94&action=history",
+          "path": "audit/judaica_witnesses/wikisource-he/526134.wikitext",
+          "sha256": "cf262e9542f9fb818b93b06ba92973946f24e8fa5362212a6895a50f0823b4a4",
+          "bytes": 3294
+        }
+      ],
+      "source_licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "sefaria-tc-4e83c429fe1d-he",
+      "kind": "sefaria-exact",
+      "title": "Aderet Eliyahu",
+      "display_title": "Aderet Eliyahu (Vilna Gaon)",
+      "author": "vilna-gaon",
+      "author_name": "Elijah of Vilna",
+      "work": "aderet-eliyahu",
+      "source_id": "sefaria-tc-4e83c429fe1d",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "path": "authors/vilna-gaon/works/aderet-eliyahu/sefaria-tc-4e83c429fe1d/he-json.json",
+      "sha256": "e01663ae414cbe436b250903b5c55db97b48dd2a83ab91b49c6d3638dfd8c357",
+      "bytes": 1668366,
+      "credit": "Elijah of Vilna, Aderet Eliyahu; Aderet Eliyahu, Halberstadt, 1860; Sefaria; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001191318 ; https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Aderet%20Eliyahu/Aderet%20Eliyahu/Hebrew/Aderet%20Eliyahu%2C%20Halberstadt%2C%201860.json; source JSON unchanged.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Aderet%20Eliyahu/Aderet%20Eliyahu/Hebrew/Aderet%20Eliyahu%2C%20Halberstadt%2C%201860.json",
+      "version": "Aderet Eliyahu, Halberstadt, 1860",
+      "api": "https://www.sefaria.org/api/texts/versions/Aderet_Eliyahu",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001191318 ",
+      "version_notes": "",
+      "heTitle": "אדרת אליהו",
+      "categories": [
+        "Tanakh",
+        "Acharonim on Tanakh",
+        "Aderet Eliyahu"
+      ],
+      "pointing": {
+        "hebrew_script_words": 177547,
+        "marked_words": 7
+      },
+      "nonempty_segments": 3540,
+      "empty_segments": 0,
+      "scope": "Exact historical-edition export, independently verified author identity. Distinct from other works called Aderet Eliyahu; no assumed TorahCloud match or independent proofreading.",
+      "authors_api": "https://www.sefaria.org/api/v2/raw/index/Aderet_Eliyahu"
+    },
+    {
+      "id": "sefaria-tc-f2d068d7189f-he",
+      "kind": "sefaria-exact",
+      "title": "Aderet Eliyahu (Rabbi Yosef Chaim)",
+      "display_title": "Aderet Eliyahu (Yosef Hayyim)",
+      "author": "yosef-hayyim",
+      "author_name": "Yosef Hayyim",
+      "work": "aderet-eliyahu",
+      "source_id": "sefaria-tc-f2d068d7189f",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "path": "authors/yosef-hayyim/works/aderet-eliyahu/sefaria-tc-f2d068d7189f/he-json.json",
+      "sha256": "21d400ae29c9b1586378d89765a77c5f69202e1ed932d44d5452fad33634ca3b",
+      "bytes": 2327987,
+      "credit": "Yosef Hayyim, Aderet Eliyahu (Rabbi Yosef Chaim); Aderet Eliyahu, Livorno 1864; Sefaria; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001933731&context=L&lang=iw_IL; https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Aderet%20Eliyahu%20%28Rabbi%20Yosef%20Chaim%29/Hebrew/Aderet%20Eliyahu%2C%20Livorno%201864.json; source JSON unchanged.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Aderet%20Eliyahu%20%28Rabbi%20Yosef%20Chaim%29/Hebrew/Aderet%20Eliyahu%2C%20Livorno%201864.json",
+      "version": "Aderet Eliyahu, Livorno 1864",
+      "api": "https://www.sefaria.org/api/texts/versions/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001933731&context=L&lang=iw_IL",
+      "version_notes": "",
+      "heTitle": "אדרת אליהו (ר' יוסף חיים)",
+      "categories": [
+        "Tanakh",
+        "Acharonim on Tanakh"
+      ],
+      "pointing": {
+        "hebrew_script_words": 274806,
+        "marked_words": 69
+      },
+      "nonempty_segments": 1282,
+      "empty_segments": 0,
+      "scope": "Exact historical-edition export, independently verified author identity. Distinct from other works called Aderet Eliyahu; no assumed TorahCloud match or independent proofreading.",
+      "authors_api": "https://www.sefaria.org/api/v2/raw/index/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29"
+    }
+  ],
+  "attachments": [
+    {
+      "path": "audit/judaica_witnesses/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+      "bytes": 1651097,
+      "licence": "CC-BY-SA-3.0",
+      "source_url": "https://archive.org/download/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+      "credit": "Rabbi Dan Be'eri, original editable DOCX, 2017, https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/1004026.wikitext",
+      "sha256": "fa4a735f1574442d45fbe5d389df0bf2c564fca3654dda8af3904535e58f24fa",
+      "bytes": 85211,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=1004026",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=1004026; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%9E%D7%99%D7%9C%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2763473.wikitext",
+      "sha256": "1bd02cfe7990fe78bd3b51bec00c5ddad03605a035a3f6b76c6f73339057613e",
+      "bytes": 44021,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2763473",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2763473; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%9E%D7%A6%D7%95%D7%AA+%D7%A4%D7%A8%D7%99%D7%94+%D7%95%D7%A8%D7%91%D7%99%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2769066.wikitext",
+      "sha256": "b60ca745dfb2c3552112361ff4468c09ae8232c0eddb5f8ad06702f3347094d2",
+      "bytes": 5611,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2769066",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2769066; https://he.wikisource.org/w/index.php?title=%D7%A0%D7%A6%D7%97+%D7%99%D7%A9%D7%A8%D7%90%D7%9C&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2769082.wikitext",
+      "sha256": "b40df4ff11bbb94f817f36cb6bd7065df54446bc615191f7e070e173db15aef7",
+      "bytes": 1282854,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2769082",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2769082; https://he.wikisource.org/w/index.php?title=%D7%A0%D7%A6%D7%97+%D7%99%D7%A9%D7%A8%D7%90%D7%9C+%28%D7%9E%D7%94%D7%A8%22%D7%9C%29%2F%D7%9B%D7%9C+%D7%94%D7%A1%D7%A4%D7%A8&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2836290.wikitext",
+      "sha256": "1bccc0c7ac5e1f77e99f0dc86853da428169bcfac8ca071357e1caeb7dfa9dfb",
+      "bytes": 5915,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2836290",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2836290; https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94+%D7%9E%D7%91%D7%A2%D7%9C+%D7%94%D7%9E%D7%97%D7%91%D7%A8&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2836291.wikitext",
+      "sha256": "5fe7d86339c64b262fd5cad3af2aa01cdbc7edf91f9ace7274eef80adc9c9228",
+      "bytes": 1266,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2836291",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2836291; https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2850732.wikitext",
+      "sha256": "d45cde135c21417e56f8ea081ef10199f7fc3f2a850e64a7c4c15cd771d4dd3c",
+      "bytes": 616,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2850732",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2850732; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2870451.wikitext",
+      "sha256": "ce56b61a2ae967f78ef66411e41fac0734e8463629971d3ed75cb6c1fb6d574c",
+      "bytes": 60660,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2870451",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2870451; https://he.wikisource.org/w/index.php?title=%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA%2F%D7%A7%D7%95%D7%A0%D7%98%D7%A8%D7%A1+%D7%94%D7%94%D7%AA%D7%A4%D7%A2%D7%9C%D7%95%D7%AA&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2958908.wikitext",
+      "sha256": "2076622a5e36197be4dd348d5d1669d728d657b48d9f8203e57621d4f6f5a0c8",
+      "bytes": 2342,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2958908",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2958908; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%91&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2958910.wikitext",
+      "sha256": "fbdbe10d1b3c9800b5b78a7d33814109ee6df2dcdaf891c770554666322f2d6e",
+      "bytes": 4443,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2958910",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2958910; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%99&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/2960725.wikitext",
+      "sha256": "c55e21e398b7ddf265e2a4aac10b3761907ab05ac71b0e92e2865914efb89936",
+      "bytes": 24374,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=2960725",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=2960725; https://he.wikisource.org/w/index.php?title=%D7%93%D7%A8%D7%9A+%D7%9E%D7%A6%D7%95%D7%95%D7%AA%D7%99%D7%9A+-+%D7%90%D7%99%D7%A1%D7%95%D7%A8+%D7%90%D7%9B%D7%99%D7%9C%D7%AA+%D7%92%D7%99%D7%93+%D7%94%D7%A0%D7%A9%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526134.wikitext",
+      "sha256": "cf262e9542f9fb818b93b06ba92973946f24e8fa5362212a6895a50f0823b4a4",
+      "bytes": 3294,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526134",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526134; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526135.wikitext",
+      "sha256": "226ac4c0e3e33c0e543fc86e9a6c58e109b88bb9d4a9ebf5806182071050ac73",
+      "bytes": 4963,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526135",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526135; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%90&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526138.wikitext",
+      "sha256": "0e05bf599d1dab60a8251f3f464651e11d20d31a23d96fc3cfba7328df6df925",
+      "bytes": 16614,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526138",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526138; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526140.wikitext",
+      "sha256": "af8111300be3f9a34369813da1d4cc780bb2232e95dad118647fb396a6d86a37",
+      "bytes": 2598,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526140",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526140; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%98&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526141.wikitext",
+      "sha256": "6ce7651d739910267a3ad1a9f96f0a51b1167c6278b6891e613fe0080abbf70a",
+      "bytes": 2663,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526141",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526141; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%97&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526143.wikitext",
+      "sha256": "937e3001ce9562e5702fe4cd778d27596454ea3d399e23d4a849c71172f87aa6",
+      "bytes": 3819,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526143",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526143; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%96&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526144.wikitext",
+      "sha256": "b3d9d11308797ad1fb939fb8a35520c57b7b01edfaedb81878b251e523aa15ea",
+      "bytes": 4121,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526144",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526144; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%95&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526145.wikitext",
+      "sha256": "ddb9fd34eea0a0ba3764be9295b2939697ca00b2db0396e6b707b54ca409b6f6",
+      "bytes": 2972,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526145",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526145; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%94&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526146.wikitext",
+      "sha256": "3e3ca0c1043968cf9d7630020f08453b3e4e37939f9662e5d394fae62570cb32",
+      "bytes": 4728,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526146",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526146; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%93&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/526147.wikitext",
+      "sha256": "5f2a6b55b2e4cc417c2ff09711486ee4e2648fd94330a3f3abf786a6b11a43e6",
+      "bytes": 2570,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=526147",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=526147; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%95%D7%9B%D7%94+%D7%90+%D7%92&action=history"
+    },
+    {
+      "path": "audit/judaica_witnesses/wikisource-he/912298.wikitext",
+      "sha256": "92c61f6f8ed4b53ce4e5982fe906b491237c9b84aabcd1d87290aad8c544949b",
+      "bytes": 925,
+      "licence": "CC-BY-SA-4.0",
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=912298",
+      "credit": "Hebrew Wikisource contributors; https://he.wikisource.org/w/index.php?oldid=912298; https://he.wikisource.org/w/index.php?title=%D7%A9%D7%A2%D7%A8%D7%99+%D7%90%D7%95%D7%A8%D7%94+%28%D7%97%D7%91%22%D7%93%29&action=history"
+    }
+  ]
+}
