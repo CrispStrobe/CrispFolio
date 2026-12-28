@@ -314,6 +314,8 @@ const frenchMessages = {
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), tous les volumes',
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Les 221 volumes de la Patrologia Latina de J.-P. Migne (1844–1864), numérisations du domaine public, volume par volume',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
+  'Graeco-Arabic Studies': 'Études gréco-arabes',
+  '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn': '15 éditions savantes en TEI de textes arabes : le Fihrist, Aristote, Proclus, Porphyre et Ḥunayn',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), œuvre par œuvre',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Œuvres des Pères grecs et d’auteurs byzantins tirées de 102 volumes et parties, en grec, citées par les colonnes de Migne',
   'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315, avec le latin de la plupart des volumes',
