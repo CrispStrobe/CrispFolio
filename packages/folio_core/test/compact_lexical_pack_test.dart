@@ -21,6 +21,23 @@ void main() {
     expect(await pack.lookup('ar', 'غغغغ'), isEmpty);
     expect(await pack.lookup('grc', 'كتب'), isEmpty);
   });
+  test('a paged root lookup preserves the complete native order and limits', () async {
+    final pack = await CompactLexicalPack.fromBytes(base64Decode(compactFixtureA));
+    const root = CompactLexicalQuery.root;
+    final all = await pack.lookup('ar', 'كتب', field: root);
+    Future<CompactLexicalPage> page(int offset, {int limit = 1}) =>
+        pack.lookupPage('ar', 'كتب', field: root, offset: offset, limit: limit);
+    final first = await page(0), last = await page(1), past = await page(99);
+    expect(first.total, 2);
+    expect(first.hasMore, isTrue);
+    expect(last.hasMore, isFalse);
+    expect(past.entries, isEmpty);
+    expect(past.hasMore, isFalse);
+    expect([...first.entries, ...last.entries], all);
+    expect(() => page(-1), throwsArgumentError);
+    expect(() => page(0, limit: 0), throwsArgumentError);
+    expect(() => page(0, limit: 1001), throwsArgumentError);
+  });
   test('licence gate and truncation fail closed', () async {
     final b = base64Decode(compactFixtureB);
     await expectLater(CompactLexicalPack.fromBytes(b), throwsFormatException);

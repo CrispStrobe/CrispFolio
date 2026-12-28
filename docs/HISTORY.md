@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Offline package checks.** At `d67da227` the CPU run passed 720 tests with three skips. Package analysis and formatting passed. Coverage included both directions of vocabulary review, late gloss attribution, contextual grading and stale IDs.
+- **[Judaica follow-up](https://github.com/CrispStrobe/CrispFolio/actions/runs/52400621446).** The publisher verified 97 files at `5b80c02d`. The 91 new reader variants retain a separate receipt from the original 42.
+- **Historical translations.** The second reviewed group reached 36 witnesses at `a0661b23`. The [independent Davidson publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52399237345) verified the 1887 English text of Bonaventure at `d7ac5dda`, with 69 paragraphs across eight sections. The translation excludes the printed introduction and footnotes.
+
 - **Falaquera.** The pinned Warsaw 1924 edition of *Sefer ha-Mevaqqesh* yielded 31,611 Hebrew words in 1,373 passages. The Hebrew classics collection now contains 401 entries.
 - **Independent Judaica import checks.** The local data checks for #191 covered 91 variants and 85,958 passages, including 20 page-matched pairs. The separate #193 import checked 69 editions and 10,199 readable passages. The 63 Kaufmann tractates retained 21 repeated occurrences among 4,069 labelled units.
 

@@ -54,8 +54,11 @@ def build():
         states[state] += 1
         base = {k: w[k] for k in ('slug', 'language', 'author', 'title', 'work_url')}
         base['catalogue_state'] = state
-        if key in PARTIAL:
-            got, total = PARTIAL[key]
+        coverage = info.get('coverage') or {}
+        if key in PARTIAL or (state == 'published-verified' and coverage.get('scope') == 'partial'
+                              and coverage.get('original_only', 0) > 0):
+            got, total = PARTIAL[key] if key in PARTIAL else (
+                coverage['shared'], coverage['shared'] + coverage['original_only'])
             assert state == 'published-verified', key
             partial.append(dict(base, published_sections=got, original_sections=total,
                                 missing_sections=total-got,

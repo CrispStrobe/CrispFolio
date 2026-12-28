@@ -90,6 +90,11 @@ existing lexical packs or the classical Arabic ranker.
   Compare cold memory with the native dictionary on a phone. Keep the packs
   external and measure accuracy on independently reviewed words.
 
+- **AR-LEX-19** Add a registry for verified CRLEX2 assets. Require a matching
+  size, digest, source identity, manifest and notices. Test streaming reads
+  and offline pagination in the CLI before integrating downloads. Reject
+  missing notices, partial files and mismatched revisions.
+
 ### P0 · Permanent reader checks
 
 Automate these journeys with small fixtures and repeat them against the published
@@ -294,6 +299,13 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 - **Independent witness checkpoint:** [seven locally verified Tier A historical e-text witnesses](docs/NEOPLATONIC-WITNESSES.md), 3,431,274 bytes: Creuzer Greek (13 selected propositions), four Taylor English editions/extracts, Bardenhewer Arabic and Latin (eight propositions each); 13 Greek/English and eight Arabic/Latin structural links plus source-attested reception links. Exact input/output hashes and edition-specific licences pinned; four focused tests pass. Taylor source repeats 75 and omits 76; preserved with distinct internal locators. [One HF publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52386386285) is pending; readback and reader pins remain pending. Independent Greek sample (12, 56, 57, within declared Dodds rights): all 43 normalized lemma tokens agree; proof comparisons have 5, 9 and 38 word edits respectively (12 prefix only), not transcription error rates. Seven focused tests pass. The 146 out-of-scope Dodds propositions remain a rights hold, not a cleared benchmark.
 
+- **VN-12** Review the [withheld editions](docs/VN-WITHHELD-EDITIONS.md)
+  against independent sources. Keep rights holds separate from incomplete
+  exports and exclude unverified supplementary text.
+- Check all 18 witnesses in [the third publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402260579)
+  against the new receipt. Preserve edition and partial coverage labels and
+  review the 463 structural links before suggesting translations.
+
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
@@ -432,6 +444,10 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 | LEARN-07 | Test offline Android speech on a device and evaluate licensed historical pronunciations. | Test missing voices, changing locale and returning from background with networking disabled. Label modern synthetic voices and historical traditions separately. |
 | LEARN-08 | Verify the Moss impression and appendix. Check Souter 1916, Nunn 1920, Blass verb tables and independent bilingual readers. | Verify transcription rights, completeness, attribution and immutable publication receipts. Hold Metzger 1946 until territory-specific rights are documented. |
 | LEARN-09 | Add per-profile preferences and verify native and web persistence against the shared CLI. | Restore sessions offline, explain the next due date and keep private notes out of summaries. |
+
+- Verify the 19 Greek teaching editions against the [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402138598)
+  before registering any Tier B downloads. Hold Beresford/Douglas, Young/Edwards,
+  the Susanna annotations and Heyden Latin until rights and contributors are clear.
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
