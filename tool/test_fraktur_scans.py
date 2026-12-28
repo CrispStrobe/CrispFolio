@@ -24,6 +24,22 @@ def line(top, text, w=28.0, left=100, right=1900):
 
 
 class FrakturScans(unittest.TestCase):
+    def test_what_stands_round_the_text_is_left_out(self):
+        text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
+        for below in (
+            # the first of two lines of notes has lost its mark
+            [line(1800, 'Kol. 1, 12—13. — 2) Iſ. 9, 2. — 3) Iſ. 55, 15.'), line(1870, '4) Röm. 4, 20—21. — 5) Pſ. 85, 9.', 25.0)],
+            # a single note
+            [line(1800, '9 Pf. 35, 7.')],
+            [line(2800, "Auguſtin's ausgew. Schriften V. Bd. 2⁵")],
+        ):
+            self.assertEqual(scan.split(text + below, SIZE, (28.0, 70, 25.0, 60))[1], text)
+        for head in ('286 Chrysostomus . 286', 'Ueber den Gottesſtaat XVII. c. 18. 47⁵'):
+            self.assertEqual(scan.split([line(290, head)] + text[1:], SIZE, (28.0, 70, 25.0, 60))[1], text[1:])
+        # a stroke read as tiny letters, and the short last line of a paragraph
+        L = text + [line(1690, '— —— —— — π—ł1i —— —', 6.9), line(1700, 'ott ſei.', 11.0)]
+        self.assertEqual([l['t'] for l in scan.trim(L, SIZE)[20:]], ['ott ſei.'])
+
     def test_the_notes_are_set_closer_and_smaller(self):
         text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
         notes = [line(1800 + 60 * i, t, 25.0) for i, t in enumerate(['1) So lieſt Oehler.', 'Andere leſen es nicht ſo.', '2) Der Menſch.'])]
@@ -159,6 +175,8 @@ class FrakturScans(unittest.TestCase):
             ]
         )
         self.assertEqual([c[2] for c in C], ['Vom Himmel.', 'Von den Sterndeutern.', 'Die Sonne ist groß.', 'Vom Meere.'])
+        self.assertEqual(tei.joined(['Er iſt erhöht.', 'LXXIII.', 'Joel 2, 28.', 'Ein Pſalm.']), ['Er iſt erhöht.', 'Ein Pſalm.'])
+        self.assertEqual(tei.joined(['Dieſes.', 'Kap. II.', '1. Darum müſſen wir.']), ['Dieſes.', 'Kap. II. 1. Darum müſſen wir.'])
         self.assertEqual([tei.joined([t for _, t in c[3]])[0][:12] for c in C], ['„Im Anfange ', 'Worin besteh', 'Wegen dieser', 'Es ist weit.'])
 
     def test_the_last_line_of_a_heading_and_the_first_of_the_text(self):
@@ -215,6 +233,14 @@ class FrakturScans(unittest.TestCase):
             tei.clean('Beweis, daß I. Mos. 1, 4 von der Scheidung zu verstehen sei.'), 'Beweis, daß I. Mos. 1, 4 von der Scheidung zu verstehen sei.'
         )
         self.assertEqual(tei.clean('Da er sah, 4 daß es gut war.'), 'Da er sah, daß es gut war.')
+        self.assertEqual(
+            tei.clean('Ich denke. daß er. d. b. der Vater, bei Matth. und. so auch 3. B. hier'),
+            'Ich denke, daß er. d. h. der Vater, bei Matth. und so auch z. B. hier',
+        )
+        # the mark that closes a speech, read as a second stop
+        self.assertEqual(tei.clean('Er sprach: „Es werde Brod.. Der aber'), 'Er sprach: „Es werde Brod.“ Der aber')
+        self.assertEqual(tei.clean('Er sprach: „Es werde Licht.?“ Der aber'), 'Er sprach: „Es werde Licht.“ Der aber')
+        self.assertEqual(tei.clean('Darum, m. Br., laßt uns,. da es Zeit ist, gehen.!'), 'Darum, m. Br., laßt uns, da es Zeit ist, gehen.')
 
     def test_sermons_in_two_volumes(self):
         w = {'before': [{'volume': 'a', 'starts': [[1, 5, 'Eins']], 'end': 9}], 'volume': 'b', 'starts': [[2, 3, 'Zwei']], 'end': 7}

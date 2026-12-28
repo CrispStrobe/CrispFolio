@@ -7,7 +7,7 @@ python3 tall.py [VOLUME…]  > LIST     changes the hOCR of the working folder, 
 import sys, os, re, json, gzip, html, difflib, subprocess, statistics as st
 from concurrent.futures import ThreadPoolExecutor
 from hocr import WORK, WORD, data
-from greek import LINE, HAND, picture
+from greek import LINE, LINES, picture
 
 
 def words(s):
@@ -123,7 +123,7 @@ def mend(vol, name, hand, count):
 
 
 def main():
-    with open(HAND, encoding='utf8') as f:
+    with open(LINES, encoding='utf8') as f:
         hand = json.load(f)
     count = data('words', [{}, {}])[0]
     J = [

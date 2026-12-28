@@ -11,9 +11,14 @@ SMALL = set(
     'der die das den dem des ein eine einen einer eines einem und oder aber nicht zu so ist in im von vom mit auf aus an am als wie es er sie wir ihr ich du sich nur auch noch schon für vor bei bis um zum zur durch über unter nach daß wenn wird werden hat haben sind sein seine seinen seiner ihre ihren ihnen ihm ihn wer was man kann kein keine keinen dieser diese dieses denn doch ja ganz sehr da wo'.split()
 )
 CITE = re.compile(
-    r"(?:\W|\d|[öJY½]){0,7}(?:[IVJ1l]{1,3}\. ?)?(?:Vgl\. ?|Vergl\. ?|S\. ?)?(?:Matth?|Mtth|Lu[ck]|Mar[ck]|Joh|Apostelg|Apg|Röm|Rom|[KC]or|Gal|Eph|Ephes|Phil|Philipp|[KC]ol|[KC]oloss|Thess|Tim|Tit|Hebr|Petr|Jak|Jac|Jud|Offenb|Apok|Mos|Gen|Exod|Exodus|Levit|Num|Deut|Pf?s|Ps|Is|Isai|Jes|Jer|Jerem|Ezech|Dan|Os|Amos|Mich|Zach|Mal|Sprüch|Sprichw|Spr|Weish|Sir|Eccl|Ekkli|Pred|Hohel|Job|Hiob|Kön|Sam|Reg|Ebend|Ebendas|Ebd)[a-z]{0,2}[.,]? ?(?:\d|[IVXLC]+[.,]|c\.)"
+    r"(?:\W|\d|[öJY½ı_]){0,7}(?:[IVJ1l]{1,3}\. ?)?(?:Vgl\. ?|Vergl\. ?|S\. ?)?(?:Matth?|Mtth|Lu[ck]|Mar[ck]|Joh|Apostelg|Apg|Röm|Rom|[KC]or|Gal|Eph|Ephes|Phil|Philipp|[KC]ol|[KC]oloss|Thess|Tim|Tit|Hebr|Petr|Jak|Jac|Jud|Offenb|Apok|Mos|Gen|Exod|Exodus|Levit|Num|Deut|Pf?s|Ps|Pf|Is|Isai|Jes|Jer|Jerem|Ezech|Dan|Os|Joel|Amos|Mich|Zach|Mal|Sprüch|Sprichw|Spr|Weish|Sir|Eccl|Ekkli|Pred|Hohel|Job|Hiob|Kön|Sam|Reg|Ebend|Ebendas|Ebd)[a-z]{0,2}[.,]? ?(?:\d|[IVXLC]+[.,]|c\.)"
 )
-SIGN = re.compile(r".{0,60}(?:Schriften|Reden|Bd|Band|Werke|väter)\b.{0,14}\d{1,3}\W*$|[\W\d]{1,8}$")
+SIGN = re.compile(
+    r".{0,60}(?:Schriften|Reden|Bd|Band|Werke|[vV]äter)\b.{0,14}[\d⁰¹²³⁴-⁹]{1,3}\W*$|.{4,28}\b\w{3,6}\. ?Schriften\b.{0,14}$|[\W\d]{1,8}$"
+)
+NOTES = re.compile(r'\d.{0,3}[—-] ?[2-9]\W{0,2} ?(?:[IVX]+\. ?)?[A-ZÖ][a-zäöü]{0,8}[.,]')
+# `286 Chrysostomus 286`, `Ueber den Gottesstaat XVII. c. 18. 475`
+TITLE = re.compile(r'\W*(\d{1,3})\W.{3,70}\W1?\1\W*$|.{5,60}\W[cC4]\. ?\d+[.,]? ?\d+[⁰¹²³⁴-⁹]?\W*$')
 GREEK = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 
 
@@ -26,6 +31,11 @@ def sensible(t):
 def trim(L, size):
     W, H = size
     L = [l for l in L if len(re.findall(r'\w', l['t'])) > 1 and (l['conf'] > 25 or sensible(l['t'])) and l['bot'] > H * 0.02 and l['top'] < H * 0.985]
+    # a stroke or a stain read as a line of tiny letters
+    w = st.median([l['w'] for l in L if len(l['t']) > 20] or [0])
+    L = [
+        l for l in L if l['w'] > 0.4 * w or re.search('[a-zäöüſ]{4}', l['t']) or re.fullmatch(r'(?:[A-Za-zÄÖÜäöüſß]?[a-zäöüſß]+\W{0,3}){1,3}', l['t'])
+    ]
     L.sort(key=lambda l: l['top'])
     out = []
     for l in L:
@@ -49,13 +59,22 @@ def split(L, size, norms=None, sect=False):
     for i in range(max(1, len(b) - 3), len(b)):
         if b[i]['top'] - b[i - 1]['top'] > 2.2 * (norms[1] if norms else 69) and CITE.match(norm(b[i]['t'])):
             return h, b[:i], b[i:] + n
+    # the first line of the notes, `Kol. 1, 12. — 2) Is. 9, 2. — 3) Is. 55, 15.`, when only the second begins with a mark, `4) Röm. 4, 20.`
+    if n and len(b) > 6:
+        for i in range(len(b) - 2, len(b)):
+            t = norm(b[i]['t'])
+            far = b[i]['top'] - b[i - 1]['top'] > 1.5 * (norms[1] if norms else 69)
+            if (NOTES.search(t) or far and CITE.match(t) and re.match(r'\W?[½JY*\dı]', t)) and (
+                i == len(b) - 1 or not re.search(r'[a-zäöüß]{4}', b[i + 1]['t'])
+            ):
+                return h, b[:i], b[i:] + n
     if not n and len(b) > 6:
         for i in range(len(b) * 3 // 5, len(b)):
             t = norm(b[i]['t'])
             cut = re.search(r'¬$', norm(b[i - 1]['t'])) and not re.match('[a-zäöü]', t)
             if re.search(r'[—-] ?\d\)? ?[A-ZÖ]', t) and re.search(r'\d, ?\d', t):
                 return h, b[:i], b[i:]
-            if CITE.match(t) and (re.match(r'\W?\d?\W?\)|[½JY*\d]', t) or cut) or cut and re.match(r'[\d*½]{1,2}\)? ', t):
+            if CITE.match(t) and (re.match(r'\W?\d?\W?\)|_? ?[½JY*\dı]', t) or cut) or cut and re.match(r'[\d*½]{1,2}\)? ', t):
                 return h, b[:i], b[i:]
     return h, b, n
 
@@ -83,9 +102,13 @@ MARK = re.compile(r"\W{0,2}(?:[\dIlJſi*½]{1,2}|\*{1,3})\s?[)“”\"?](?!\w\.)
 def _split(L, size, norms=None, sect=False):
     """The notes are set closer (their lines follow each other faster) and in smaller type: the line is sought after which both change."""
     head = None
+    for i in (1, 0):
+        if len(L) > i + 2 and L[i]['top'] < size[1] * 0.11 and TITLE.match(norm(L[i]['t'])):
+            head, L = L[i], L[i + 1 :]
     # dirt above the head line
     if (
-        len(L) > 2
+        not head
+        and len(L) > 2
         and L[0]['conf'] < 55
         and L[1]['top'] < size[1] * 0.09
         and re.match(r'\W{0,3}\d{1,3}\b.{0,20}$|.{0,45}\D\d{1,3}\W?$', norm(L[1]['t']))
@@ -93,6 +116,7 @@ def _split(L, size, norms=None, sect=False):
         L = L[1:]
     if (
         L
+        and not head
         # on a page that lies low in its picture it is told by its small type
         and L[0]['top'] < size[1] * (0.11 if L[0]['w'] < 0.85 * st.median(l['w'] for l in L) else 0.09)
         and len(L) > 1
@@ -197,7 +221,7 @@ def norm(t):
     # a broken Ü is read as two or three letters
     t = re.sub(r'U?ÜU(?=[a-z])|UÜ(?=[a-z])', 'Ü', t)
     # `Binde⸗ und Löſegewalt` within a line
-    t = re.sub(r'(?<=\w)¬ (?=(?:und|oder|bis|noch|wie)\b)', '- ', t)
+    t = re.sub(r'(?<=\w)¬ (?=(?:und|oder|bis|noch|wie|nicht)\b)', '- ', t)
     # a stain after the hyphen at the end of a line
     t = re.sub(r'(?<=\w)(?=—*[¬-])[¬—-]{2,}\s*$', '¬', t)
     return re.sub(r'\s+', ' ', t).strip()
