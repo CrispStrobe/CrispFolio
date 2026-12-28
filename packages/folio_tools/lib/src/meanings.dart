@@ -7,13 +7,29 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, 
 /// language of the texts. They come from the same place and work alike.
 const _dictionaries = {'grc': 'ubs-greek', 'hbo': 'ubs-hebrew'};
 
+final Map<String, CatalogueEntry> _meaningsById = () {
+  final wanted = {
+    for (final id in _dictionaries.values) ...[
+      id,
+      for (final lang in ubsLanguages.keys)
+        if (lang != 'en') '$id-$lang',
+    ],
+  };
+  final out = <String, CatalogueEntry>{};
+  for (final e in catalogue) {
+    final id = e.info().id;
+    if (wanted.contains(id)) out.putIfAbsent(id, () => e);
+  }
+  return out;
+}();
+
 /// The dictionary that knows what the words of a biblical [text] mean at
 /// their place, if there is one, in the first language of [readers] that has it.
 CatalogueEntry? meaningsFor(PackInfo text, {List<String> readers = const ['en']}) {
   final id = text.references == 'bible' ? _dictionaries[text.language] : null;
   if (id == null) return null;
   final language = readers.where(ubsLanguages.containsKey).firstOrNull ?? 'en';
-  return catalogue.firstWhere((e) => e.info().id == (language == 'en' ? id : '$id-$language'));
+  return _meaningsById[language == 'en' ? id : '$id-$language']!;
 }
 
 /// The language in which a dictionary or commentary explains things.

@@ -481,6 +481,7 @@ class _RowState extends State<_Row> {
           cursor: false,
           colors: rs.colors,
           markedColor: rs.markedColor,
+          textScaler: rs.textScaler,
           sourceStyle: rs.sourceStyle,
           mutedSourceStyle: rs.interlinearMutedSourceStyle,
           smallStyle: rs.interlinearSmallStyle,
