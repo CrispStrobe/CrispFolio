@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
+  nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
+  `speaker=` still asks for the exact name.
+- **The other quotations in Athenaeus.** The 472 set-off quotations that had no name were read again: 241 have one now, so that
+  2,876 of 3,107 are known in Kaibel's edition and 2,721 of 3,053 in Gulick's. Often he only says it afterwards
+  (`φησὶν Ἄλεξις`), or does not name Homer, Euripides or Aristophanes at all; those were found in their works. A check of
+  all names that stand after a quotation showed four old mistakes, now corrected. 28 authors are new, among them Hybrias, Ariphron, Hedyle and
+  Theopompus of Colophon. Lines that only say where a quotation is from are Athenaeus' own. The other 231 stay without a name:
+  proverbs, oracles, epitaphs, drinking songs, and where he doubts himself.
 - **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
   who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
   Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds

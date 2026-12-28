@@ -53,6 +53,53 @@ void main() {
     expect(found('speaker:Athenaeus βολβ*'), hasLength(2));
   });
 
+  test('a line that only says where a quotation is from is by the author of the work', () {
+    final result = importQuotations(
+      '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">'
+      '<div type="textpart" subtype="chapter" n="5"><p><quote rend="blockquote"><l>Ἄμφις δ’ ἐν Πλάνῳ (<bibl>II 244 K</bibl>)·</l>'
+      '<l>πρὸς τοὺς στρατηγούς</l></quote> <quote rend="blockquote"><l>πόσιος ἐξ ἔρον ἕντο (<bibl>Od. 1.150</bibl>)·</l>'
+      '<l>μολπή</l></quote></p></div></div></body></text></TEI>',
+      _info,
+      quotes: {
+        'x': (by: 'Athenaeus', setOff: true, count: 2, authors: {'Amphis': '0', 'Homer': '1'}),
+      },
+    )!;
+    final pack = Pack.open(result.pack.build()), names = pack.layer(speakerLayer)!;
+    final by = <String, String>{};
+    for (var t = 0; t < pack.tokenCount; t++) {
+      by.update(
+        names.value(t),
+        (s) => '$s ${pack.text(t, t + 1)}',
+        ifAbsent: () => pack.text(t, t + 1),
+      );
+    }
+    expect(by['Athenaeus'], startsWith('Ἄμφις'));
+    expect(by['Amphis'], startsWith('πρὸς'));
+    expect(by['Homer'], allOf(startsWith('πόσιος'), contains('μολπή')));
+  });
+
+  test('a part of a name is enough where nobody has it alone', () {
+    final result = importQuotations(
+      _source,
+      _info,
+      quotes: {
+        'x': (
+          by: 'Athenaeus',
+          setOff: true,
+          count: 3,
+          authors: {'Philemon Comicus': '0', 'Philemon Iunior': '1'},
+        ),
+      },
+    )!;
+    final pack = Pack.open(result.pack.build());
+    int found(String query) => Query.parse(query).run(pack).fold(0, (n, h) => n + h.spans.length);
+    expect(found('speaker:Philemon βολβ*'), 2);
+    expect(found('speaker:iunior βολβ*'), 1);
+    expect(found('speaker:"Philemon Comicus" βολβ*'), 1);
+    expect(found('speaker=Philemon βολβ*'), 0);
+    expect(found('speaker:Phil βολβ*'), 0);
+  });
+
   test('a quotation within a speech is by whom it quotes', () {
     final result = importQuotations(
       '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">'
