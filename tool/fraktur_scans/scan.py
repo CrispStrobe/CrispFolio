@@ -17,8 +17,13 @@ SIGN = re.compile(
     r".{0,60}(?:Schriften|Reden|Bd|Band|Werke|[vV]äter)\b.{0,14}[\d⁰¹²³⁴-⁹]{1,3}\W*$|.{4,28}\b\w{3,6}\. ?Schriften\b.{0,14}$|[\W\d]{1,8}$"
 )
 NOTES = re.compile(r'\d.{0,3}[—-] ?[2-9]\W{0,2} ?(?:[IVX]+\. ?)?[A-ZÖ][a-zäöü]{0,8}[.,]')
-# `286 Chrysostomus 286`, `Ueber den Gottesstaat XVII. c. 18. 475`
-TITLE = re.compile(r'\W*(\d{1,3})\W.{3,70}\W1?\1\W*$|.{5,60}\W[cC4]\. ?\d+[.,]? ?\d+[⁰¹²³⁴-⁹]?\W*$')
+# `286 Chrysostomus 286`, `Ueber den Gottesstaat XVII. c. 18. 475`, `28. Brief d. P. an Flavianus v. J. 449. 201`
+TITLE = re.compile(
+    r'\W*(\d{1,3})\W.{3,70}\W1?\1\W*$|.{5,60}\W[cC4]\. ?\d+[.,]? ?\d+[⁰¹²³⁴-⁹]?\W*$'
+    r'|(?=.*(?:\b[du]\. |rief|and\. )).{15,80}\bv\W{1,2}[JIZ3]\. ?\W?\d{3}.{0,22}$'
+    # `XXXVII. Damasus I. (366—384); echte Schreiben.`
+    r'|.{0,14}\b\w{4,14}(?: [IVXl]+\.)? ?\(\d{3} ?\W{1,3} ?\d{2,3}\)\W{1,3}(?:un)?echte S.{0,20}$'
+)
 GREEK = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 
 
@@ -55,6 +60,16 @@ def split(L, size, norms=None, sect=False):
         b, n = b[:i], b[i:] + n
     if b and SIGN.match(norm(b[-1]['t'])) and b[-1]['top'] > 0.8 * size[1]:
         b = b[:-1]
+    # `1) Baller. I. p. 859`, `2) Coustant p. 1019`: where the original is printed
+    if i := next(
+        (
+            i
+            for i, l in enumerate(b)
+            if i and re.match(r'\W{0,3}\w{0,2}\W{0,4}(?:Baller|Coust(?:ant)?|Mansi|Thiel|Cacciari|Hinschius)\b[^a-z]{1,8}(?:p|S)\. ?\d', norm(l['t']))
+        ),
+        0,
+    ):
+        return h, b[:i], b[i:] + n
     # a line of places far below the text
     for i in range(max(1, len(b) - 3), len(b)):
         if b[i]['top'] - b[i - 1]['top'] > 2.2 * (norms[1] if norms else 69) and CITE.match(norm(b[i]['t'])):
@@ -123,7 +138,8 @@ def _split(L, size, norms=None, sect=False):
         and (re.search(r'\d|[⁰-⁹]| [cCe]\. ?[IVXL]', L[0]['t']) or L[1]['top'] - L[0]['top'] > 95)
         # a section that begins with the page
         and not (L[1]['top'] - L[0]['top'] <= 95 and re.match(r'\d{1,3}[.)] [A-ZÄÖÜ„]\S* \S+ \S+ .*[^\W\d]\W?$', norm(L[0]['t'])))
-        and len(L[0]['t']) < 75
+        # `14. Brief d. P. an alle Bischöfe in Lucanien, Bruttium u. Sicilien v. J. 494. 145`
+        and len(L[0]['t']) < (95 if L[0]['w'] < 0.8 * st.median(l['w'] for l in L) else 75)
     ):
         head, L = L[0], L[1:]
     if len(L) < 2:
@@ -347,6 +363,8 @@ def mend(t, spaced=False, sect=False):
         t,
     )
     t = re.sub(r"[‚,]*‚[‚,]*(?=[\s“;:.]|$)", lambda m: ',' if ',' in m[0] else '', t)
+    # the mark of a note read as a letter, `gegeben hat,s wenn`, or as a quotation mark, `der Herr sagt:“ „Wer`
+    t = re.sub(r'(?<=[a-zäöüß]{3})([,.;:!]“?)(?:(?:[a-zJYV«‘]\)?|[/½]\)?)(?=\s|$)|(?<=:)“(?= „))', r'\1', t)
     # what stands alone and is no word
     t = re.sub(r"(?<=\s)(?:[ö*%^|_~=+<>»«]|[?“”]?\)+[,.]?|[b-np-zäöü](?!\.))(?=\s|$)(?! ?\.)", "", t)
     if spaced:
@@ -379,11 +397,11 @@ def mend(t, spaced=False, sect=False):
     return re.sub(r'\s+', ' ', re.sub(r'\s+([.,;:!?])', r'\1', t)).strip()
 
 
-def stream(v, a, b, sect=False, begin=None, plain=False):
-    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph. `begin`: {page: (top, bottom)} of pages of which only a part is wanted. `plain`: the text has no headings, only first lines in spaced type."""
+def stream(v, a, b, sect=False, begin=None, plain=False, near=0):
+    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph. `begin`: {page: (top, bottom)} of pages of which only a part is wanted. `plain`: the text has no headings, only first lines in spaced type. `near`: how many pages before and after tell the usual type, if these are few."""
     out = []
     heads = []
-    N = norms(v, a, b)
+    N = norms(v, max(0, a - near), b + near)
     for n in range(a, b + 1):
         f = place(v, n)
         if not os.path.exists(f):
