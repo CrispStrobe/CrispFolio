@@ -137,7 +137,7 @@ def _split(L, size, norms=None, sect=False):
         and len(L) > 1
         and (re.search(r'\d|[⁰-⁹]| [cCe]\. ?[IVXL]', L[0]['t']) or L[1]['top'] - L[0]['top'] > 95)
         # a section that begins with the page
-        and not (L[1]['top'] - L[0]['top'] <= 95 and re.match(r'\d{1,3}[.)] [A-ZÄÖÜ„]\S* \S+ \S+ .*[^\W\d]\W?$', norm(L[0]['t'])))
+        and not (L[1]['top'] - L[0]['top'] <= 105 and re.match(r'\d{1,3}[.)] [A-ZÄÖÜ„]\S* \S+ \S+ .*[^\W\d]\W?$', norm(L[0]['t'])))
         # `14. Brief d. P. an alle Bischöfe in Lucanien, Bruttium u. Sicilien v. J. 494. 145`
         and len(L[0]['t']) < (95 if L[0]['w'] < 0.8 * st.median(l['w'] for l in L) else 75)
     ):
