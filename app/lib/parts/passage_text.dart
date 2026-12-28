@@ -43,6 +43,7 @@ class PassageText extends StatefulWidget {
     this.markedColor,
     this.textScaler,
     this.selectionColor,
+    this.selectionRegistrar,
   });
 
   final Pack pack;
@@ -103,6 +104,7 @@ class PassageText extends StatefulWidget {
   final Color? markedColor;
   final TextScaler? textScaler;
   final Color? selectionColor;
+  final SelectionRegistrar? selectionRegistrar;
 
   @override
   State<PassageText> createState() => _PassageTextState();
@@ -766,7 +768,7 @@ class _PassageTextState extends State<PassageText> {
           : TextSpan(style: widget.style, children: _spans);
     }
 
-    final registrar = SelectionContainer.maybeOf(context);
+    final registrar = widget.selectionRegistrar ?? SelectionContainer.maybeOf(context);
     final paragraph = RichText(
       text: _rootSpan!,
       textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,

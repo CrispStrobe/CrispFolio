@@ -79,8 +79,10 @@ List<TextLink> linksOf(Pack source, int passage, Pack translation) {
     ]..sort((a, b) => a.word.compareTo(b.word));
   }
   final from = source.start(passage), to = source.end(passage);
+  final others = alongside(source, passage, translation);
+  if (others.isEmpty) return const [];
   return [
-    for (final p in alongside(source, passage, translation))
+    for (final p in others)
       for (final l in _stored(source, translation, p))
         if (l.source >= from && l.source < to) l,
   ];
@@ -251,10 +253,29 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
   final layer = translation.layer(linkLayerBetween(source, translation)!)!;
   if (layer.name == 'strong') return _byNumber(source, translation, passage);
   final start = translation.start(passage), end = translation.end(passage);
-  final tokens = linkPlaces(source, translation, passage);
-  final out = <TextLink>[];
   if (!layer.name.startsWith('link:@')) {
-    final tokenCount = tokens.length;
+    // Fast path: when a single contiguous source passage corresponds to this
+    // translation passage (the normal 1:1 verse case), resolve token offsets
+    // directly without allocating the intermediate [linkPlaces] token list.
+    List<int>? tokens;
+    var base = 0, tokenCount = 0;
+    if (LineGroups.of(translation, source) == null) {
+      final side = alongside(translation, passage, source);
+      if (side.isEmpty) return const [];
+      if (side.length == 1) {
+        final p = side.single;
+        base = source.start(p);
+        tokenCount = source.end(p) - base;
+      } else {
+        tokens = linkPlaces(source, translation, passage);
+        tokenCount = tokens.length;
+      }
+    } else {
+      tokens = linkPlaces(source, translation, passage);
+      tokenCount = tokens.length;
+    }
+    if (tokenCount == 0) return const [];
+    final out = <TextLink>[];
     for (var t = start; t < end; t++) {
       final raw = layer.value(t);
       if (raw.isEmpty) continue;
@@ -279,7 +300,7 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
           i++;
         }
         if (n > 0 && n <= tokenCount && (i == len || raw.codeUnitAt(i) == 0x20)) {
-          out.add((source: tokens[n - 1], word: t, sure: sure));
+          out.add((source: tokens == null ? base + n - 1 : tokens[n - 1], word: t, sure: sure));
         }
         while (i < len && raw.codeUnitAt(i) != 0x20) {
           i++;
@@ -288,6 +309,9 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
     }
     return out;
   }
+
+  final tokens = linkPlaces(source, translation, passage);
+  final out = <TextLink>[];
 
   // Written words of this edition, and the words the translator had.
   final words = <({int from, int to, String form})>[];

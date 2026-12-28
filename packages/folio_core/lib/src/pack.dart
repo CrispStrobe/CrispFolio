@@ -595,7 +595,8 @@ class Pack {
 
   /// Notes, readings and marks that belong to [passage]. Page breaks are not
   /// among them; see [page].
-  List<Annotation> annotationsOf(int passage) => _byPassage[passage] ?? const [];
+  List<Annotation> annotationsOf(int passage) =>
+      annotations.isEmpty ? const [] : (_byPassage[passage] ?? const []);
 
   /// The passage [ref] if there are no words in it, such as a line in which all was deleted. A
   /// remark on it cannot be found by its words, so it says where it belongs.
@@ -765,9 +766,14 @@ class Pack {
 
   /// The source text of tokens [from] up to [to], without trailing space.
   String text(int from, int to) {
+    if (from >= to) return '';
     final text = layer('text')!, after = layer('after')!;
+    if (from + 1 == to) {
+      final word = text.value(from), gap = after.value(from).trimRight();
+      return gap.isEmpty ? word.trimRight() : '$word$gap';
+    }
     final out = StringBuffer();
-    var next = from < to ? passageOf(from) + 1 : passageCount;
+    var next = passageOf(from) + 1;
     for (var i = from; i < to; i++) {
       final gap = after.value(i);
       out

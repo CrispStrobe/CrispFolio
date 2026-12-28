@@ -65,7 +65,7 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_persian_tei.py'
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{aligned,core,facing_columns,line_groups,ocr_comparison,translation,work_identity}_test.dart \
+            packages/folio_core/test/{aligned,core,facing_columns,line_groups,ocr_comparison,spans,translation,work_identity}_test.dart \
             packages/folio_import/test/{carried_speakers,church_fathers,collections,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,work_corpus}_test.dart \
             packages/folio_tools/test/{aids,crisp_nlp,editorial_alignment,parallel_navigation,who_speaks}_test.dart
           cd app
