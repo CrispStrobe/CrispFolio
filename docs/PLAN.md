@@ -148,6 +148,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - ***Maggid Mishneh*** Hebrew Wikisource (CC BY-SA) has 78 chapters with the numbers of the halakhot, mostly on *Shabbat*,
   *Leavened Bread* and *Divorce*, and 16 pages of Ra'avad. Offer them beside the Mishneh Torah as *Kessef Mishneh* is
   (`tool/kessef_mishneh.py`), or find an edition of each with a clear licence that is complete.
+- **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
+  is not known. Look for the edition of *Netzach Yisrael*. The Tosafot of Rid, *Shitah Mekubetzet* and *Yad Ramah* have more
+  tractates than the library has.
 - `tool/sefaria_library_works.json` has 508 of the 512 KB that a file may have. Give the next texts
   from Sefaria a list of their own.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on

@@ -680,6 +680,7 @@ String? _category(PackInfo info) => switch (info.references) {
       'mishnah-commentaries' ||
       'hebrew-law' ||
       'hebrew-responsa' ||
+      'hebrew-wikisource' ||
       'tosefta' ||
       'minor-tractates' ||
       'sefaria' ||
@@ -724,6 +725,7 @@ Map<String, (String, List<String>)> get _groups => {
       'mishneh-torah-commentaries',
       'hebrew-law',
       'hebrew-responsa',
+      'hebrew-wikisource',
       'tosefta',
       'minor-tractates',
       'sefaria',

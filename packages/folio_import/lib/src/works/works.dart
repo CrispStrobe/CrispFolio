@@ -29,6 +29,7 @@ import 'hebrew_law.g.dart' deferred as hebrew_law;
 import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
 import 'hebrew_responsa.g.dart' deferred as hebrew_responsa;
 import 'hebrew_thought.g.dart' deferred as hebrew_thought;
+import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
@@ -269,6 +270,9 @@ Future<String> rowsOf(String collection) async {
     case 'yerushalmi-commentaries':
       await yerushalmi_commentaries.loadLibrary();
       return yerushalmi_commentaries.rows;
+    case 'hebrew-wikisource':
+      await hebrew_wikisource.loadLibrary();
+      return hebrew_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

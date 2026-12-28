@@ -123,6 +123,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
+| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 25 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, 5.1 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -823,6 +824,25 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   ([how, and how often it is right](DESIGN.md#kessef-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
   of the Talmud, 609 of them in *Shoftim*. The import warns of these.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
+
+### Hebrew books from Wikisource
+
+`hebrew-wikisource` has books that Sefaria lacks, or gives only without a clear licence. `python3 tool/hebrew_wikisource.py FOLDER` finds
+their pages in Wikimedia's dump, which it keeps in the folder, and writes `tool/hebrew_wikisource.json`; then run
+`python3 tool/generate_works.py . hebrew-wikisource`. The tool has the pages of each book in the order for reading. The app gets up to a
+hundred pages at once from Hugging Face's interface to the dump, and checks the SHA-256 of the whole book. A paragraph is a
+passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
+
+- **Chosen** are books that are whole or nearly so. Their authors died by 1926; *Meshekh Chokhmah*, the latest, came out in 1927. The books say
+  nothing of another site as their source, and have no notes or brackets of an edition of our time.
+- **Not chosen**, for the time being: the Maharal's *Netzach Yisrael*, which has the brackets of a new edition; Parts 2, 4 and 5 of the *Tanya*, since the points of
+  Part 2 are from Torat Emet, and the page does not say whose those of the other two are; books of Rabbi Nachman's circle from the site
+  breslev.eip.co.il; *Torah Or*, without *Bo*, *Beshalach* and *Yitro*; the Rashba on the Talmud, whose edition is not known.
+- **Gaps in the source**: 47 numbers of *Yalkut Shimoni* have no page (19 of 966 in the Torah, 28 of 1,085 in the Prophets and Writings). Some
+  may be with the section before. *Menorat HaMaor* lacks rule 6 of lamp 3, on marriage, and *Chavot Yair* responsum 34, and *Derekh Chaim* Avot 1:7, 9 and 11 and
+  5:3 and 16. About 4,600 references are lost,
+  since the dump has nothing of what a template makes. The import warns of these.
+- **Left out**: names of categories, tables of contents, and indexes with the pages of a print.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
 
