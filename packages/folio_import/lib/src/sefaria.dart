@@ -251,6 +251,35 @@ ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {int? c
   return result;
 }
 
+/// A file of Sefaria with [sections] of its text added, where it has none. If they are all sections of a chapter,
+/// and the file has fewer, they replace that, since the numbers there are wrong.
+String withSections(String source, Iterable<({int chapter, int section, String text})> sections) {
+  final json = jsonDecode(source) as Map<String, Object?>;
+  final text = [...json['text']! as List<Object?>];
+  final chapters = <int, Map<int, String>>{};
+  for (final (:chapter, :section, text: words) in sections) {
+    (chapters[chapter] ??= {})[section] = words;
+  }
+  for (final MapEntry(key: chapter, value: added) in chapters.entries) {
+    while (text.length < chapter) {
+      text.add(const <Object?>[]);
+    }
+    final had = switch (text[chapter - 1]) {
+      final List<Object?> sections => sections,
+      _ => const <Object?>[],
+    };
+    final whole = had.length < added.length && added.length == added.keys.reduce(math.max);
+    text[chapter - 1] = [
+      for (var i = 1; i <= math.max(had.length, added.keys.reduce(math.max)); i++)
+        switch (had.elementAtOrNull(i - 1)) {
+          final section? when !whole && section.toString().trim().isNotEmpty => section,
+          _ => added[i] ?? '',
+        },
+    ];
+  }
+  return jsonEncode({...json, 'text': text});
+}
+
 /// A commentary on the Bible, or a translation, with one passage for each verse,
 /// `GEN.1.1`, from JSON files. The keys of [books] are codes, or empty for a file
 /// that has several books. Each comment begins a line. Introductions come where

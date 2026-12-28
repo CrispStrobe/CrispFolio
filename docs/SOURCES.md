@@ -779,14 +779,17 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   lines are wrong; Azulai (editions of 1959 and 1960) and Yosef Chaim of Baghdad (2019), which are new; and *Arukh LaNer*, Jacob
   Emden, *Shita Mekubetzet* on Ketubot and others whose licence Sefaria does not know.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
-  Sefaria's file after Wikisource has gaps: chapter 8 of *Damages to Property* and chapter 3 of *Virgin Maiden*, most of chapter 2 of
-  *Vows* and the first section of its other chapters, and a few sections elsewhere. The one complete file, after Torat Emet, is CC BY-NC.
+  Sefaria's copy of Wikisource lacks 86 sections of eight treatises, such as chapter 8 of *Damages to Property*, chapter 3 of *Virgin Maiden* and
+  most of chapter 2 of *Vows*. Inside chapter 8 of *Appraisals* and chapter 17 of *Forbidden Intercourse*, sections are lost, so the numbers after them are
+  wrong. `tool/mishneh_torah_gaps.py` takes these sections and the two chapters from Hebrew Wikisource itself, by Wikimedia's dump of
+  December 2023, and writes them (CC BY-SA 4.0, 127 sections, 6,100 words) to `packages/folio_import/lib/src/mishneh_torah_gaps.g.dart`. The import fills
+  them in.
 - **`mishneh-torah-commentaries`**: `python3 tool/sefaria_maimonides_works.py` chooses them and writes
   `tool/sefaria_maimonides_works.json`; then run `python3 tool/generate_works.py . mishneh-torah-commentaries`. A text for each commentary
   and book, `mishneh-torah-commentaries.migdal-oz.nashim`, with the places of `mishneh-torah`, such as `Divorce.2.5`, and a line for each
   comment. Most files are of Sefaria's “Friedberg Edition”, without the year of a print, so the rules are those of the
   [library](#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria). All 291 were imported: 10.8 million words at 35,048 places,
-  no letters lost. 182 places are not in `mishneh-torah`, mostly in its gaps. Left out are Ra'avad, *Maggid Mishneh*, *Kessef Mishneh* and
+  no letters lost. 24 places are not in `mishneh-torah`, mostly since the prints count the sections otherwise. Left out are Ra'avad, *Maggid Mishneh*, *Kessef Mishneh* and
   *Lechem Mishneh*, which are after Torat Emet or have no known licence; *Even HaAzel*, *Avodat HaMelekh*, *Chemdat Yisrael*, *Ma'asai
   LaMelekh*, *Kevod Melakhim* and *Yekhahen Pe'er*, which are too late; *Yad David* and Zalman of Vilna, whose authors we could not
   tell; and Steinsaltz (CC BY-NC).

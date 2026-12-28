@@ -23,6 +23,7 @@ import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
+import 'mishneh_torah_gaps.g.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
@@ -733,8 +734,25 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 }
 
 /// A file for each treatise, `Repentance=path`.
-Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
-    importMishnah(await _sefariaParts(work, fetch), info);
+Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async {
+  final lacking = <String, List<({int chapter, int section, String text})>>{};
+  for (final row in const LineSplitter().convert(mishnehTorahGaps)) {
+    final [treatise, chapter, section, text] = row.split('\t');
+    (lacking[treatise] ??= []).add((
+      chapter: int.parse(chapter),
+      section: int.parse(section),
+      text: text,
+    ));
+  }
+  final parts = await _sefariaParts(work, fetch);
+  return importMishnah({
+    for (final MapEntry(key: treatise, value: source) in parts.entries)
+      treatise: switch (lacking[treatise]) {
+        final sections? => withSections(source, sections),
+        null => source,
+      },
+  }, info);
+}
 
 /// One file, `=path`, or one for each part, `Berakhot=path`. Beside a commentary on the Shulchan
 /// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places, and beside glosses
@@ -2389,6 +2407,10 @@ final List<Collection> collections = [
     credit: 'Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
+    notes: const [
+      'Sefaria’s copy lacks some sections, such as chapter 8 of Damages to Property. They come from '
+          'Hebrew Wikisource itself.',
+    ],
     build: _sefariaTreatises,
   ),
   Collection(

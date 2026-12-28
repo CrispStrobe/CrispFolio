@@ -122,6 +122,9 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong
+  numbers in two chapters where sections are lost. They now come from Hebrew Wikisource itself. Whoever has *Nashim*, *Kedushah*, *Haflaah*,
+  *Taharah*, *Nezikim* or *Mishpatim* gets them by downloading the book again.
 - **Forty commentaries beside the Mishneh Torah.** `mishneh-torah-commentaries` has 291 texts with 10.8 million words, from *Migdal Oz* and
   *Kiryat Sefer* to *Mishneh LaMelech*, *Sha'ar HaMelekh* and *Ohr Sameach* ([files and rules](SOURCES.md#commentaries-on-the-talmud-and-the-mishneh-torah-from-sefaria)).
   The library lists the later commentaries on the Talmud with the others, too.
