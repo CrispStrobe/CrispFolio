@@ -82,6 +82,14 @@ existing lexical packs or the classical Arabic ranker.
   Generalize lexical queries to Greek, Hebrew, Latin and Persian rather
   than creating a second Arabic-only dictionary engine.
 
+- **AR-LEX-17** (claimed 2026-12-28) Implement an interoperable pure-Dart
+  CRLEX2 reader, matching the [native file-backed format](https://github.com/CrispStrobe/CrispNLP/blob/955a354d6aa98bcf1a2664a34c0ed5fd4eb001f4/LEXICON.md#crlex2-file-backed-binary-packs).
+  Keep exact and conservative Arabic folding identical to the native API; do
+  not reuse Folio's broader search folding. Preserve all typed evidence, use
+  bounded range reads, clear licence gating, and compare actual native JSON.
+  Integrate a verified local source adapter with current lookup/word inspector,
+  not a competing dictionary format or UI. Do not duplicate WN-LMF/Tatoeba work.
+
 Local native generator reference parity is 67/67 queries per profile
 (2,749 analyses), not an independent scholarly accuracy measurement.
 The [combined native dictionary API and CLI](https://github.com/CrispStrobe/CrispNLP/commit/5f76758ecdd6511ace7f84f65d1f311f96d3e4f6) now passes real-data principal-form, weak verb and OOV tests.
