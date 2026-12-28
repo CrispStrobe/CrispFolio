@@ -40,6 +40,8 @@ import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
+import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
+import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
@@ -144,6 +146,12 @@ Future<String> rowsOf(String collection) async {
     case 'ayn-nazar':
       await ayn_nazar.loadLibrary();
       return ayn_nazar.rows;
+    case 'judaica-etext-a':
+      await judaica_etext_a.loadLibrary();
+      return judaica_etext_a.rows;
+    case 'judaica-etext-b':
+      await judaica_etext_b.loadLibrary();
+      return judaica_etext_b.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;

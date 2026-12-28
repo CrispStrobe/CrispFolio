@@ -913,18 +913,29 @@ const frenchMessages = {
   'Latin Text Archive: annotated medieval editions':
       'Latin Text Archive : éditions médiévales annotées',
   'Scholastic, political and theological texts with LTA lexical analysis':
-      'Textes scolastiques, politiques et théologiques avec l’analyse lexicale du LTA',
+      'Textes scolastiques, politiques et théologiques avec analyse lexicale du LTA',
   'Vetera Novis · multilingual editions': 'Vetera Novis · éditions multilingues',
-  'Individually licensed multilingual editions and source section views (Tier A).': 'Éditions multilingues sous licences individuelles et vues des sections des sources (niveau A).',
+  'Individually licensed multilingual editions and source section views (Tier A).':
+      'Éditions multilingues à licence individuelle et vues par section source (niveau A).',
   'Public domain, CC0 or CC BY by edition': 'Domaine public, CC0 ou CC BY selon l’édition',
   'Vetera Novis · multilingual editions (restricted open)':
       'Vetera Novis · éditions multilingues (ouvertes avec restrictions)',
   'Separately cleared optional witnesses, omitted from store builds (Tier B).':
-      'Témoins facultatifs vérifiés séparément, absents des versions des magasins (niveau B).',
+      'Témoins facultatifs vérifiés séparément, exclus des versions boutique (niveau B).',
   'Per-edition open licences with additional restrictions':
-      'Licences ouvertes selon l’édition, avec d’autres restrictions',
-  'Unsupported VN witness kind': 'Type de témoin VN non pris en charge',
-  'Unknown VN language witness label': 'Libellé de témoin VN inconnu',
+      'Licences ouvertes par édition avec restrictions supplémentaires',
+  'Unsupported VN witness kind': 'Type de témoin Vetera Novis non pris en charge',
+  'Unknown VN language witness label': 'Étiquette de langue de témoin Vetera Novis inconnue',
+  'Jewish classics: independently sourced e-texts':
+      'Classiques juifs : textes électroniques de sources indépendantes',
+  'Historical Hebrew, Midrash, Jewish thought, mysticism and translations':
+      'Hébreu historique, Midrash, pensée juive, mystique et traductions',
+  'Jewish classics: optional restricted e-texts':
+      'Classiques juifs : textes électroniques facultatifs avec restrictions',
+  'Hebrew e-texts with non-commercial or share-alike grants':
+      'Textes électroniques hébreux sous licence non commerciale ou partage à l’identique',
+  'Judaica witness language mismatch': 'Incohérence de langue du témoin judaïque',
+  'Unverified mixed Hebrew/Aramaic edition': 'Édition mixte hébreu-araméen non vérifiée',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.
