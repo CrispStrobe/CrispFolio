@@ -1,0 +1,35 @@
+{
+  "scope": "exact structural reference candidates; no reviewed semantic correspondence, no copied TorahCloud alignments",
+  "pairs": [
+    {
+      "title": "Menorat HaMaor",
+      "left": "sefaria-tc-c232ae9fac71-he",
+      "right": "sefaria-tc-198be0dfbaaf-en",
+      "left_language": "he",
+      "right_language": "en",
+      "left_segments": 3663,
+      "right_segments": 14,
+      "common_reference_paths": 14,
+      "left_only": 3649,
+      "right_only": 0,
+      "same_section_names": false,
+      "structurally_identical": false,
+      "review_status": "schema-review-required"
+    },
+    {
+      "title": "Parashat Derakhim",
+      "left": "sefaria-tc-98a2eaae2792-he",
+      "right": "sefaria-tc-d21e0fd7cda5-en",
+      "left_language": "he",
+      "right_language": "en",
+      "left_segments": 1018,
+      "right_segments": 3,
+      "common_reference_paths": 3,
+      "left_only": 1015,
+      "right_only": 0,
+      "same_section_names": false,
+      "structurally_identical": false,
+      "review_status": "schema-review-required"
+    }
+  ]
+}
