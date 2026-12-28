@@ -32,6 +32,133 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
 }
 
 void main() {
+  test('lexical suggestions have evidence and never merge cross-language progress', () {
+    final ids = <String>{};
+    for (final link in learningLinks) {
+      final left = LearningKey(link.language, link.lemma);
+      final right = LearningKey(link.relatedLanguage, link.related);
+      expect(Uri.parse(link.source).scheme, 'https');
+      expect(left.lexicalLinks, contains(link));
+      expect(right.lexicalLinks, contains(link));
+      expect(ids.add('${left.id} ${right.id}'), isTrue);
+      final profile = LearningProfile()..declare(left, true);
+      expect(profile.status(right), LearningStatus.unknown);
+    }
+    expect(learningLinks.map((e) => e.relation).toSet(), LexicalRelation.values.toSet());
+    expect(const LearningKey('grc', 'πατήρ').lexicalLinks.single.related, 'pater');
+    expect(const LearningKey('ar', 'كاتب').lexicalLinks, isEmpty);
+  });
+
+  test('overlapping sections count each passage once and rank absent analyses last', () {
+    final b = PackBuilder(fixture().info)
+      ..passage('1.1.1')
+      ..token('λέγω', layers: {'lemma': 'λέγω'})
+      ..token('?', after: ' ')
+      ..passage('1.1.2')
+      ..token('λέγω', layers: {'lemma': 'λέγω'})
+      ..passage('1.2.1')
+      ..token('?', after: ' ')
+      ..passage('1.3.1')
+      ..token('λόγος', layers: {'lemma': 'λόγος'});
+    final pack = Pack.open(b.build());
+    expect(learningPassages(pack, '1.1.1-2;1.1.2\n1.3.1'), [0, 1, 3]);
+    expect(() => learningPassages(pack, '1.1;invalid'), throwsFormatException);
+    expect(() => learningPassages(pack, ' ; '), throwsFormatException);
+    final profile = LearningProfile()..declare(LearningKey.at(pack, 4)!, true);
+    final sections = learningSections(pack, profile);
+    expect(sections.map((s) => s.label), ['1.3', '1.1', '1.2']);
+    expect(sections.first.coverage.fraction, 0);
+    expect(sections.first.coverage.includingDeclared, 1);
+    expect(sections.last.coverage.fraction, isNull);
+    expect(sections[1].coverage.unanalysed, 1);
+    expect(sections[1].next.single.count, 2);
+    expect(learningSections(pack, profile, depth: 1).single.coverage.total, 5);
+    expect(learningSections(pack, profile, passages: [1, 0, 1]).single.coverage.total, 3);
+  });
+
+  test('overlap, saved lists and schedules respect lexical identities across restarts', () {
+    final a = LearningDeck(fixture(id: 'a', strong: true));
+    final b = LearningDeck(fixture(id: 'b', strong: true));
+    final c = LearningDeck(fixture(id: 'c'));
+    expect(a.overlapWith(b).toJson(), {'shared_types': 1, 'left_tokens': 2, 'right_tokens': 2});
+    expect(a.overlapWith(c).types, 0);
+    final key = a.words.singleWhere((w) => w.key.lemma == 'λόγος').key;
+    final p = LearningProfile()..saveWord(key, true);
+    final restored = LearningProfile.fromJson(p.toJson());
+    final now = DateTime.utc(2026, 1, 1);
+    expect(b.session(restored, now, savedOnly: true).single.key.id, key.id);
+    expect(c.session(restored, now, savedOnly: true), isEmpty);
+    restored.saveWord(key, false);
+    expect(b.session(restored, now, savedOnly: true), isEmpty);
+    expect(() => LearningProfile.fromJson(p.toJson()..['saved'] = ['bad']), throwsFormatException);
+  });
+
+  test('attested conjugation prompts skip ambiguous slots and untagged reconstructions', () {
+    final b = PackBuilder(fixture().info)..passage('1');
+    for (final (base, form) in [
+      ('λύω', 'ἔλυσα'),
+      ('γράφω', 'ἔγραψα'),
+      ('πέμπω', 'ἔπεμψα'),
+      ('λέγω', 'ἔλεξα'),
+      ('λέγω', 'εἶπον'),
+    ]) {
+      b.token(form, layers: {'lemma': base, 'morph': 'V-AAI-1S', 'pos': 'V'});
+    }
+    b.token('λύω', layers: {'lemma': 'λύω', 'morph': 'V-PAI-1S', 'pos': 'V'});
+    final deck = LearningDeck(Pack.open(b.build()));
+    const skill = LearningSkill.principalParts;
+    final q = deck.contextualExercises(skill).toList();
+    expect(q.length, 3);
+    expect(q.map((e) => e.answer), containsAll(['ἔλυσα', 'ἔγραψα', 'ἔπεμψα']));
+    for (final e in q) {
+      expect(e.prompt, contains('III'));
+      expect(e.options, contains(e.answer));
+      expect(e.options.toSet().length, e.options.length);
+      expect(e.ref, '1');
+      expect(e.answer, e.source!.form);
+    }
+    final profile = LearningProfile()..saveWord(q.first.key, true);
+    final typing = deck
+        .contextualSession(
+          profile,
+          DateTime.utc(2026),
+          skill: skill,
+          multipleChoice: false,
+          savedOnly: true,
+        )
+        .single;
+    expect(typing.options, isEmpty);
+    expect(typing.contextId, q.first.contextId);
+    expect(deck.contextualExercises(LearningSkill.inflection), hasLength(3));
+  });
+
+  test('syntax requires an in-passage, non-self governor and a source relation', () {
+    final b = PackBuilder(fixture().info)
+      ..passage('1')
+      ..token('λόγος', layers: {'lemma': 'λόγος', 'head': '1', 'relation': 'nsubj'})
+      ..token('ἦν', layers: {'lemma': 'εἰμί', 'head': '1', 'relation': 'root'})
+      ..passage('2')
+      ..token('πρός', layers: {'lemma': 'πρός', 'head': '1', 'relation': 'case'})
+      ..token('τι', layers: {'lemma': 'τι', 'head': '10', 'relation': 'obj'});
+    final deck = LearningDeck(Pack.open(b.build()));
+    final e = deck.contextualExercises(LearningSkill.syntax).single;
+    expect(e.answer, 'nsubj');
+    expect(e.prompt, contains('λόγος → ἦν'));
+    expect(e.source!.token, 0);
+  });
+
+  test('a successful lapse retry leaves the due queue until the next UTC day', () {
+    final now = DateTime.utc(2026, 1, 1, 23, 30);
+    final r = LearningReview(due: now)..answer(LearningOutcome.incorrect, now);
+    final copy = LearningReview.fromJson(r.toJson());
+    copy.answer(LearningOutcome.correct, now.add(const Duration(minutes: 10)));
+    expect(copy.due, DateTime.utc(2026, 1, 2));
+    expect(copy.streak, 0);
+    expect(copy.easinessFactor, r.easinessFactor);
+    expect(() => LearningReview.fromJson(copy.toJson()..['last_day'] = 1), throwsFormatException);
+    expect(() => copy.answer(LearningOutcome.correct, now), throwsArgumentError);
+  });
+
   test('private profile round-trips review settings and migrates legacy preferences', () {
     final profile = LearningProfile();
     profile.setPreferences(

@@ -1,5 +1,5 @@
 import 'learning_voice_stub.dart'
-    if (dart.library.io) 'learning_voice_native.dart'
+    if (dart.library.io) 'learning_voice_io.dart'
     if (dart.library.js_interop) 'learning_voice_web.dart'
     as platform;
 

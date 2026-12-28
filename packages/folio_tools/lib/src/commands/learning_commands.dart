@@ -5,33 +5,88 @@ const _profile = Param(
   'Private learning profile JSON; omitted for an empty profile',
   table: true,
 );
-const _scope = Param('ref', 'Optional source reference or range');
+const _scope = Param(
+  'ref',
+  'One or more references or ranges in a single edition, separated by semicolons or newlines',
+);
+const _editions = Param('editions', 'Additional comma-separated installed edition IDs');
+const _sameAuthor = Param(
+  'same_author',
+  'Include installed texts with the same named author as the selected text (yes or no). '
+      'With editions, restrict those IDs to the same author.',
+);
+const _learningSkill = Param(
+  'skill',
+  'recognition, production, spelling, diacritics, morphology, inflection, principalParts or syntax',
+);
+
+bool _learningFlag(Json args, String name, {bool fallback = false}) => switch (args[name]) {
+  null => fallback,
+  'yes' => true,
+  'no' => false,
+  _ => throw UserError('Expected yes or no for $name'),
+};
+
+List<int>? _learningPassages(Pack pack, Json args) {
+  final scope = args['ref'] as String?;
+  if (scope == null) return null;
+  try {
+    return learningPassages(pack, scope);
+  } on FormatException catch (error) {
+    throw UserError(error.message);
+  }
+}
 
 Future<LearningVocabulary> _learningVocabulary(Library library, Json args) async {
-  final list = args['editions'] as String?;
-  if (list == null || list.trim().isEmpty) return _learningDeck(library, args);
+  final primary = await openOnce(library, args['text'] as String);
+  final ids =
+      (args['editions'] as String? ?? '')
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toSet()
+        ..remove(primary.info.id);
+  if (_learningFlag(args, 'same_author')) {
+    final author = primary.info.author?.trim();
+    if (author == null ||
+        author.isEmpty ||
+        {'unknown', 'anonymous'}.contains(author.toLowerCase())) {
+      throw UserError('Choose an edition with a named author');
+    }
+    const nonTexts = {'lexicon', 'forms', 'index'};
+    final installed = {for (final info in library.packs) info.id: info};
+    final unknown = ids.difference(installed.keys.toSet());
+    if (unknown.isNotEmpty) throw UserError('Unknown edition: ${unknown.first}');
+    // An explicit list constrains the search even if it contains only the seed.
+    final selected = (args['editions'] as String?)?.trim().isNotEmpty ?? false;
+    final matches = [
+      for (final info in installed.values)
+        if (info.id != primary.info.id &&
+            info.author?.trim() == author &&
+            !nonTexts.contains(info.references) &&
+            (!selected || ids.contains(info.id)))
+          info.id,
+    ]..sort();
+    ids
+      ..clear()
+      ..addAll(matches);
+  }
+  if (ids.isEmpty) return LearningDeck(primary, passages: _learningPassages(primary, args));
   if (args['ref'] != null) throw UserError('Reference scope requires one edition');
-  final packs = <Pack>[];
-  final ids = {
-    args['text'] as String,
-    ...list.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty),
-  };
+  final packs = [primary];
   for (final id in ids) {
     packs.add(await openOnce(library, id));
   }
-  if (packs.isEmpty) throw UserError('Choose at least one edition');
   return LearningCollection(packs);
 }
 
-const _editions = Param('editions', 'Additional comma-separated installed edition IDs');
-
-Future<LearningDeck> _learningDeck(Library library, Json args) async {
-  final pack = await openOnce(library, args['text'] as String);
-  final scope = args['ref'] as String?;
-  if (scope == null) return LearningDeck(pack);
-  final passages = pack.find(scope).toList();
-  if (passages.isEmpty) throw UserError('No passages match "$scope"');
-  return LearningDeck(pack, passages: passages);
+List<Json> _learningOverlaps(LearningCollection collection, String primary) {
+  final seed = collection.editionDeck(primary)!;
+  return [
+    for (final id in collection.editions)
+      if (id != primary)
+        {'left': primary, 'right': id, ...seed.overlapWith(collection.editionDeck(id)!).toJson()},
+  ];
 }
 
 LearningProfile _learningProfile(Json args) => args['profile'] == null
@@ -48,6 +103,7 @@ final _learningCommands = <Command>[
     const [
       _text,
       _editions,
+      _sameAuthor,
       _scope,
       Param('limit', 'Maximum lemmas', type: 'integer', fallback: 100),
     ],
@@ -71,6 +127,7 @@ final _learningCommands = <Command>[
                   {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
               ],
               'roots': w.roots.toList(),
+              'lexical_links': [for (final link in w.key.lexicalLinks) link.toJson()],
               'inflections': [
                 for (final f in w.inflections)
                   {
@@ -92,7 +149,14 @@ final _learningCommands = <Command>[
     'learn-coverage',
     'learning_coverage',
     'Measure learner-specific, token-weighted vocabulary coverage; not a comprehension score',
-    const [_text, _editions, _scope, _profile],
+    const [
+      _text,
+      _editions,
+      _sameAuthor,
+      _scope,
+      _profile,
+      Param('limit', 'Maximum next lemmas', type: 'integer', fallback: 10),
+    ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       return {
@@ -100,8 +164,59 @@ final _learningCommands = <Command>[
         'editions': deck.editions,
         ...deck.coverage(profile).toJson(),
         'review_summary': profile.summary(DateTime.now()),
-        if (deck is LearningCollection)
+        'priorities': [
+          for (final w in deck.priorities(profile).take(args['limit'] as int))
+            {
+              'id': w.key.id,
+              'lemma': w.key.lemma,
+              'gloss': w.gloss,
+              'tokens': w.count,
+              'status': profile.status(w.key).name,
+              'edition': w.attestations.firstOrNull?.edition,
+              'ref': w.attestations.firstOrNull?.ref,
+            },
+        ],
+        if (deck is LearningCollection) ...{
           'by_edition': deck.coverageByEdition(profile).map((id, c) => MapEntry(id, c.toJson())),
+          'overlaps': _learningOverlaps(deck, args['text'] as String),
+        },
+      };
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'learn-sections',
+    'learning_sections',
+    'Rank sections in an edition by vocabulary coverage and show useful next lemmas',
+    const [
+      _text,
+      _scope,
+      _profile,
+      Param(
+        'depth',
+        'Reference components per section (book 1, chapter 2)',
+        type: 'integer',
+        fallback: 2,
+      ),
+      Param('limit', 'Maximum sections', type: 'integer', fallback: 20),
+      Param('suggestions', 'Maximum next lemmas per section', type: 'integer', fallback: 5),
+    ],
+    (library, args) async {
+      final depth = args['depth'] as int;
+      if (depth < 1) throw UserError('Section depth must be positive');
+      final pack = await openOnce(library, args['text'] as String);
+      final sections = learningSections(
+        pack,
+        _learningProfile(args),
+        depth: depth,
+        suggestions: args['suggestions'] as int,
+        passages: _learningPassages(pack, args),
+      );
+      return {
+        'source': _source(pack.info),
+        'depth': depth,
+        'total_sections': sections.length,
+        'sections': [for (final s in sections.take(args['limit'] as int)) s.toJson()],
       };
     },
     (r) => const JsonEncoder.withIndent('  ').convert(r),
@@ -112,7 +227,7 @@ final _learningCommands = <Command>[
     'Return updated private review preferences and profile without library writes',
     const [
       _profile,
-      Param('skill', 'Preferred review skill'),
+      _learningSkill,
       Param('new', 'Preferred new cards (0, 3, 5, 8, 12)', type: 'integer'),
       Param('multiple', 'Multiple choice: yes or no'),
     ],
@@ -126,12 +241,11 @@ final _learningCommands = <Command>[
       if (!LearningPreferences.supportedNewLimits.contains(limit)) {
         throw UserError('Unsupported new-card limit');
       }
-      final multiple = switch (args['multiple']) {
-        null => profile.preferences.multipleChoice,
-        'yes' => true,
-        'no' => false,
-        _ => throw UserError('Expected yes or no for multiple'),
-      };
+      final multiple = _learningFlag(
+        args,
+        'multiple',
+        fallback: profile.preferences.multipleChoice,
+      );
       profile.setPreferences(
         LearningPreferences(skill: skill, newLimit: limit, multipleChoice: multiple),
       );
@@ -146,9 +260,11 @@ final _learningCommands = <Command>[
     const [
       _text,
       _editions,
+      _sameAuthor,
       _scope,
       _profile,
-      Param('skill', 'recognition, production, spelling, diacritics or morphology'),
+      _learningSkill,
+      Param('saved_only', 'Review only words saved in the current profile (yes or no)'),
       Param('new', 'Number of new words (defaults to profile)', type: 'integer'),
       Param('multiple', 'Multiple choice: yes or no (defaults to profile)'),
       Param('limit', 'Maximum exercises', type: 'integer', fallback: 20),
@@ -161,27 +277,39 @@ final _learningCommands = <Command>[
       if (skill == null) throw UserError('Unsupported learning skill');
       final now = DateTime.now(), limit = args['limit'] as int;
       final newLimit = args['new'] as int? ?? profile.preferences.newLimit;
-      final multiple = switch (args['multiple']) {
-        null => profile.preferences.multipleChoice,
-        'yes' => true,
-        'no' => false,
-        _ => throw UserError('Expected yes or no for multiple'),
-      };
+      final multiple = _learningFlag(
+        args,
+        'multiple',
+        fallback: profile.preferences.multipleChoice,
+      );
+      final savedOnly = _learningFlag(args, 'saved_only');
       List<LearningExercise> exercises;
       switch (skill) {
         case LearningSkill.spelling:
         case LearningSkill.diacritics:
         case LearningSkill.morphology:
+        case LearningSkill.inflection:
+        case LearningSkill.principalParts:
+        case LearningSkill.syntax:
           exercises = deck.contextualSession(
             profile,
             now,
             skill: skill,
             limit: limit,
             newLimit: newLimit,
+            savedOnly: savedOnly,
+            multipleChoice: multiple,
           );
         case LearningSkill.recognition:
         case LearningSkill.production:
-          final words = deck.session(profile, now, skill: skill, limit: limit, newLimit: newLimit);
+          final words = deck.session(
+            profile,
+            now,
+            skill: skill,
+            limit: limit,
+            newLimit: newLimit,
+            savedOnly: savedOnly,
+          );
           exercises = words
               .map((w) => LearningExercise.vocabulary(deck, w, skill, multipleChoice: multiple))
               .toList();
@@ -214,13 +342,18 @@ final _learningCommands = <Command>[
     const [
       _text,
       _editions,
+      _sameAuthor,
       _scope,
       _profile,
       Param('id', 'Exact lexical ID from learn-deck or learn-review', required: true),
-      Param('skill', 'recognition, production, spelling, morphology or diacritics'),
-      Param('context', 'Exact context ID for a spelling, morphology or diacritics exercise'),
+      _learningSkill,
+      Param('context', 'Exact context ID returned by learn-review for a contextual exercise'),
       Param('answer', 'Unaided typed answer; empty if assisted/incorrect', fallback: ''),
-      Param('mode', 'typed, assisted, incorrect, declare, undeclare or enroll', fallback: 'typed'),
+      Param(
+        'mode',
+        'typed, assisted, incorrect, declare, undeclare, enroll, save or unsave',
+        fallback: 'typed',
+      ),
     ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
@@ -232,14 +365,14 @@ final _learningCommands = <Command>[
       final mode = args['mode'] as String;
       if (mode == 'declare' || mode == 'undeclare') {
         profile.declare(word.key, mode == 'declare');
+      } else if (mode == 'save' || mode == 'unsave') {
+        profile.saveWord(word.key, mode == 'save');
       } else if (mode == 'enroll') {
         profile.enroll(word.key, DateTime.now());
       } else {
         if (skill == null) throw UserError('Invalid vocabulary skill');
         final LearningExercise exercise;
-        if (skill == LearningSkill.morphology ||
-            skill == LearningSkill.diacritics ||
-            skill == LearningSkill.spelling) {
+        if (skill != LearningSkill.recognition && skill != LearningSkill.production) {
           final context = args['context'] as String?;
           final matches = deck
               .contextualExercises(skill)
@@ -250,9 +383,6 @@ final _learningCommands = <Command>[
           }
           exercise = matches.single;
         } else {
-          if (skill != LearningSkill.recognition && skill != LearningSkill.production) {
-            throw UserError('Invalid vocabulary skill');
-          }
           if (word.gloss.isEmpty) throw UserError('No source gloss');
           if (deck.words
                       .where(
@@ -291,6 +421,7 @@ final _learningCommands = <Command>[
     const [
       _text,
       _editions,
+      _sameAuthor,
       _scope,
       Param('identity', 'basic or stable (first-field lexical ID)', fallback: 'basic'),
     ],
