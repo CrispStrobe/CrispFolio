@@ -468,6 +468,69 @@ class FrakturScans(unittest.TestCase):
         self.assertIn('Leo (sendet) dem Septimus', text)
         self.assertIn('Wir befehlen.', text)
 
+    def test_an_order_of_service(self):
+        rows = [
+            line(200, 'Chryſoſtomus 131', 20.0, 800, 1200),
+            line(300, '1. Bitten.', 33.0, 800, 1200),
+            line(400, 'Der Prieſter wendet ſich zum Volke und', 33.0),
+            line(470, 'ſpricht:', 33.0, 800, 1100),
+            line(570, 'Der Herr ſei mit euch allen, und er erhalte uns in ſeinem', left=200),
+            line(640, 'Frieden, jetzt und immer.', right=900),
+            line(710, 'B. Amen. ö', left=200, right=500),
+            line(810, 'Pſalm 122.', 33.0, 800, 1200),
+            line(910, 'Zu dir erhebe ich meine Augen, der du im Himmel wohneſt,', left=200),
+            line(980, '† o Herr und Gott.“', right=700),
+        ]
+        with mock.patch.object(scan, 'page', lambda f: (SIZE, rows)), mock.patch.object(scan, 'norms', lambda *a: (28.0, 70, 25.0, 60)):
+            got = scan.rites('v', 5, 5, {5: (0, 9**9)}, 1)
+        self.assertEqual(
+            [(k, t) for _, k, t in got],
+            [
+                ('head', '1. Bitten.'),
+                ('p', 'Der Priester wendet sich zum Volke und spricht:'),
+                ('p', 'Der Herr sei mit euch allen, und er erhalte uns in seinem Frieden, jetzt und immer.'),
+                ('p', 'R. Amen.'),
+                ('p', 'Psalm 122.'),
+                ('p', 'Zu dir erhebe ich meine Augen, der du im Himmel wohnest, † o Herr und Gott.'),
+            ],
+        )
+
+    def test_short_answers_at_the_foot_are_no_notes(self):
+        text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
+        answers = [line(1800, 'Das Volk.', 27.0, 800, 1200), line(1900, 'Amen.', 27.0, 200, 400)]
+        self.assertEqual(scan.foot(text + answers, SIZE, (28.0, 70, 25.0, 60)), 22)
+        notes = [line(1800 + 58 * i, t, 24.0) for i, t in enumerate(['1) Das Eileton iſt das Altartuch; in ihm', 'mit den hl. Reliquien.'])]
+        self.assertEqual(scan.foot(text + notes, SIZE, (28.0, 70, 25.0, 60)), 20)
+
+    def test_the_mark_of_a_note_read_as_a_closing_mark(self):
+        self.assertEqual(scan.closed(['Amen.“', 'Er sagt: „Kommet!“ Und sie kamen.“']), ['Amen.', 'Er sagt: „Kommet!“ Und sie kamen.'])
+
+    def test_brackets_and_crosses_at_the_beginning_stay(self):
+        self.assertEqual(tei.clean('[Er spricht leise:] Denn dieß'), '[Er spricht leise:] Denn dieß')
+        self.assertEqual(tei.clean('† Herrschaft, † Ewigkeit'), '† Herrschaft, † Ewigkeit')
+        self.assertEqual(tei.clean('[ Denn dieß'), 'Denn dieß')
+
+    def test_corrected_lines(self):
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(hocr, 'WORK', work):
+            os.mkdir(work + '/pages')
+            with open(work + '/pages/v.json', 'w') as f:
+                json.dump({'0001': [SIZE, [line(300, 'Das Volk. ö'), line(500, 'Das Volk.'), line(700, 'Amen.')]]}, f)
+            right = {'v': {'0001': {'Das Volk.': 'Amen, amen.', 'Amen.': '2. Bitten.\nHerr!'}}}
+            with mock.patch.object(hocr, 'corrections', lambda what: right):
+                L = hocr.volume.__wrapped__(work + '/v')['0001'][1]
+        # the very line before one that only begins like it, and a line above that was not read
+        self.assertEqual([(l['top'], l['t']) for l in L], [(300, 'Das Volk. ö'), (500, 'Amen, amen.'), (590, '2. Bitten.'), (700, 'Herr!')])
+
+    def test_books_of_letters(self):
+        w = {
+            'id': 'x',
+            'books': [{'n': 1, 'letters': {'v': [[1, 'Taufe', 5, 0, 5, 99, 0]]}}, {'n': 2, 'letters': {'v': [[1, 'Weihe', 6, 0, 6, 99, 0]]}}],
+        }
+        self.assertEqual(tei.used(w), ['v'])
+        with mock.patch.object(tei, 'stream', lambda v, a, z, **k: ([(a, 'head', 'Was sie ist'), (a, 'p', f'Seite {a}.')], [])):
+            got = tei.build({**w, 'summed': True})
+        self.assertEqual([(n, [c[2] for c in C]) for n, C in got], [(1, ['Taufe. Was sie ist']), (2, ['Weihe. Was sie ist'])])
+
     def test_only_proofread_pages_of_wikisource_count(self):
         page = '<pagequality level="%d" user="" />\'\'\'Das\'\'\' Thal, die Eßluſt'
         self.assertEqual(wikisource_words.words(page % 3), ['Das', 'Thal', 'die', 'Eßlust'])

@@ -11,7 +11,9 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page; then [page, top] of its end where the next is left out; [page, top] in place of the first top is where its text begins
     opening   of a speech: how the text below the title begins, where it is in the same type
     before    `volume`, `starts` and `end` of an earlier volume, where the sermons run through two
-    letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading. With `cap` they are named, `1. Cap.`
+    letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading. With `cap` they are named, `1. Cap.`; a book of such pieces has them too
+    summed    what a letter says stands in spaced type below its title and becomes part of it
+    rites     of `letters`: an order of service; every rubric, answer and prayer is a paragraph, and the numbered headings begin sections
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
     until     [page, top] where the text ends, if it ends within a page
@@ -36,7 +38,7 @@ sys.path.insert(0, HERE)
 from html import escape as _escape
 from chap import TOKEN, chapters, pick, readings
 from hocr import page, place  # noqa: E402
-from scan import CITE, norm, split, stream, trim
+from scan import CITE, norm, split, rites, stream, trim
 
 ABBREVIATED = 'dergl vergl Vergl griech latein lat hebr resp bezw ausgew Matth Marc Mark Luc Luk Ephes Koloss Philipp Thess Hebr Offenb Apostelg Chron Exod Deut Levit Jerem Ezech Zach Sprüchw Pred Hohel Weish Eccl Homil Katech Kapit Epist Ausg Iphig scil'.split()
 LIST = os.path.join(HERE, '..', 'german_scans_works.json')
@@ -67,6 +69,8 @@ def source(w, volumes):
 def used(w):
     if 'letters' in w:
         return list(w['letters'])
+    if 'letters' in w.get('books', [{}])[0]:
+        return list(dict.fromkeys(v for b in w['books'] for v in b['letters']))
     return list(dict.fromkeys([b.get('volume', w.get('volume')) for b in w.get('books', [*w.get('before', []), {}])]))
 
 
@@ -514,6 +518,17 @@ def letters(w):
     for (n, title, a, top, z, end, last), v in sorted(
         ((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: (int(re.match(r'\d+', str(x[0][0]))[0]), str(x[0][0]))
     ):
+        if 'rites' in w:
+            S = [(None, [])]
+            for _, k, t in rites(v, a, z, {a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)}, last):
+                if k == 'head':
+                    S.append((len(S), [], re.sub(r'^\d+\. ', '', t)))
+                else:
+                    S[-1][1].append(t)
+            if len(S) != last + 1:
+                print('##', w['id'], title, len(S) - 1, 'sections of', last)
+            out.append((n, a, title, [x for x in S if x[1]]))
+            continue
         P, _ = stream(
             v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)}, near=6 if w.get('cap') else 0, plain=n in w.get('plain', ())
         )
@@ -529,6 +544,9 @@ def letters(w):
             S = [(None, [t for _, _, t in P[:i]])] + [(m, [t for _, t in T], re.sub(r'(?<=[a-zäöüß][.!?]) \d+$', '', h)) for m, _, h, T in C]
         elif w.get('cap'):
             S = numbered([t for _, _, t in P])
+        # what it says, in spaced type below its title
+        elif 'summed' in w and P[0][1] == 'head':
+            title, P = f'{title}. {P[0][2]}', P[1:]
         out.append((n, a, title, [s for s in S if s[1]] or [(None, [t for _, _, t in P])]))
     return out
 
@@ -588,7 +606,13 @@ def clean(t):
                 continue
             deep -= 1
         out += c
-    t = re.sub(r'^[\W_]*(?=\w)', lambda m: ''.join(c for c in m[0] if c in '„('), out)
+    # `[er spricht leise:] Denn` and the sign of the cross, `† Herrschaft`
+    keep = '„(†[' if re.match(r'[^\]]*\[[^\[]*\]', out) else '„(†'
+    t = re.sub(
+        r'^[\W_]*(?=\w)',
+        lambda m: re.sub('†(?!$)', '† ', ''.join(c for c in m[0] if c in keep) + ('' if '†' not in m[0] else ' ')).replace('  ', ' '),
+        out,
+    )
     t = re.sub(r'(?<=[.!?“])\s*[ö*·]$', '', t)
     # marks of notes that have lost their bracket, and stains
     t = re.sub(
@@ -673,6 +697,8 @@ def build(w):
     if 'starts' in w:
         # the speeches of earlier volumes have lists of their own
         return [(None, [c for x in [*w.get('before', []), w] for c in speeches(x['volume'], {**w, **x})])]
+    if 'letters' in w['books'][0]:
+        return [(b['n'], letters({**w, **b})) for b in w['books']]
     if 'starts' in w['books'][0]:
         return [(b['n'], speeches(w['volume'], {**w, **b})) for b in w['books']]
     books = [(b.get('n'), book(b.get('volume', w.get('volume')), b, w.get('mark'), w.get('run'))) for b in w['books']]
@@ -737,7 +763,7 @@ def tei(w, books):
                 if k or c is not None and len(S) == 1:
                     parts = divided(T)
                     # a speech without numbers, by its paragraphs
-                    if not k and ('starts' in w or 'letters' in w or many and 'starts' in w['books'][0]) and len(parts) > 1:
+                    if not k and ('starts' in w or 'letters' in w or many and {'starts', 'letters'} & set(w['books'][0])) and len(parts) > 1:
                         k, parts = 'p', [[t] for t in T]
                 for i, part in enumerate(parts):
                     p = ''.join(f'<p>{escape(t)}</p>\n' for t in part)
