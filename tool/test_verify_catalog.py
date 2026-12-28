@@ -20,8 +20,11 @@ class CatalogAudit(unittest.TestCase):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()
                 if key.startswith("vetera-commentaries-")}
-        self.assertEqual(len(rows), 40)
+        self.assertEqual(len(rows), 39)
         for work in reg["works"]:
+            if work["slug"] == "proclus-in-platonis-cratylum" and work["language"] == "en":
+                self.assertFalse(any(key.endswith(".proclus-in-platonis-cratylum-en") for key in rows))
+                continue
             variant = record(work)["variants"]
             reuse = work.get("reuse", {})
             key = "vetera-commentaries-" + variant["tier"].lower() + "." + work["slug"] + "-" + work["language"]
