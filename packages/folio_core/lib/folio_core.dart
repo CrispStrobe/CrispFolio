@@ -35,6 +35,7 @@ export 'src/morphology.dart';
 export 'src/names.dart';
 export 'src/line_groups.dart';
 export 'src/numbering.dart';
+export 'src/ocr_comparison.dart';
 export 'src/ocr_quality.dart';
 export 'src/own_readings.dart';
 export 'src/pack.dart';
