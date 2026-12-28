@@ -726,6 +726,8 @@ def main() -> int:
     restore_alcorpus(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_dcgas_arabic import restore as restore_dcgas
     restore_dcgas(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_scholarly_tei import restore as restore_scholarly
+    restore_scholarly(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.

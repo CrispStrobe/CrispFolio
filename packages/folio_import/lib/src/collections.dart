@@ -2793,6 +2793,31 @@ final List<Collection> collections = [
     build: _hqEdition,
   ),
   Collection(
+    id: 'humarec',
+    title: 'HumaReC trilingual Pauline letters',
+    about:
+        'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians',
+    licence: 'CC-BY-4.0',
+    credit: 'Sara Schulthess, HumaReC, Claire Clivaz and SIB',
+    source: 'https://github.com/humarec/humarec-tei',
+    notes: const [
+      'Original supplied verse references; notes and facsimiles omitted. Missing verses are not filled.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'ayn-nazar',
+    title: 'ʿAyn al-Naẓar (CERES)',
+    about: 'Arabic dialectical logic and aligned English translation; 56 numbered segments',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Walter Edward Young, Frederik Elwert and Center for Religious Studies, Bochum (2019)',
+    source: 'https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds. Arabic pointing is partial.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
     id: 'dcgas',
     title: 'Graeco-Arabic Studies',
     about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
