@@ -90,11 +90,12 @@ def payloads(registry,cache):
     html=zip_members(registry["inputs"]["html"],[f"corpus-html/{i}.html" for i in ids])
     for row in registry["books"]:
         i=row["booknr"]
-        if md[i]!=row["metadata"] or md[i]["translation"]!="FALSE":
+        if md[i]!=row["metadata"] or md[i]["translation"] not in ("FALSE", "TRUE"):
             raise ValueError("book metadata changed")
         h=html[f"corpus-html/{i}.html"]; t=txt[f"corpus-txt/{i}.txt"]
         if hq.sha(h)!=row["html_sha256"] or hq.rights(h)!=row["rights_evidence"]:
             raise ValueError("rights evidence changed")
+        hq.check_translation_title_page(h,row)
         hq.verify(t,row,i)
         if hq.pointing(t.decode("utf-8"))!=row["pointing"]:
             raise ValueError("pointing statistics changed")
