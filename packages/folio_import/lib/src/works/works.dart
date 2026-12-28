@@ -23,6 +23,7 @@ import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'french_thought.g.dart' deferred as french_thought;
 import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
@@ -253,6 +254,9 @@ Future<String> rowsOf(String collection) async {
     case 'german-thought':
       await german_thought.loadLibrary();
       return german_thought.rows;
+    case 'french-thought':
+      await french_thought.loadLibrary();
+      return french_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;
