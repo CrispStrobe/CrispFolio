@@ -1217,7 +1217,13 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                     : reason.toDartString(),
               );
             }
-            final text = txtPtr.toDartString(length: outLen.value);
+            // A byte-token decoder can emit isolated continuation bytes.
+            // Keep the readable text and expose U+FFFD to the proofreader.
+            if (outLen.value < 0) throw StateError('$api returned a negative length');
+            final text = utf8.decode(
+              txtPtr.cast<Uint8>().asTypedList(outLen.value),
+              allowMalformed: true,
+            );
             if (mean != null) return (text, mean(rec));
             final count = arena<Int>();
             final values = tokens!(rec, count);

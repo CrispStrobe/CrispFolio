@@ -399,7 +399,9 @@ Future<TranscriptionSummary> transcribeManuscript(
   String? recName;
 
   bool isDoubtful(HtrLine line) =>
-      line.text.trim().isEmpty || (line.confidence >= 0 && line.confidence < doubtThreshold);
+      line.text.contains('�') ||
+      line.text.trim().isEmpty ||
+      (line.confidence >= 0 && line.confidence < doubtThreshold);
 
   for (var i = 0; i < sources.length; i++) {
     cancel?.throwIfCancelled();
@@ -471,6 +473,7 @@ Future<TranscriptionSummary> transcribeManuscript(
             final newHasText = newLine.text.trim().isNotEmpty;
             final improved =
                 newHasText &&
+                !newLine.text.contains('�') &&
                 (oldLine.text.trim().isEmpty ||
                     newLine.confidence > oldLine.confidence ||
                     newLine.confidence < 0);
