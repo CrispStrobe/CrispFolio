@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
 
@@ -17,6 +18,96 @@ ImportResult importSefaria(String source, PackInfo info, {int? comments}) {
   final result = ImportResult(PackBuilder(info));
   _import(source, result, const [], comments: comments);
   return result;
+}
+
+/// A commentary on [text], a part of the Shulchan Arukh or the Tur that has the number of each comment as a
+/// mark with the [name] of the commentary. Comment 3 on chapter 1 has the place `1.2.3` if its mark
+/// is in section 2, and `1.0.3` if it has none and those around it do not tell the section.
+ImportResult importMarkedCommentary(String source, String text, String name, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  final json = jsonDecode(text) as Map<String, Object?>;
+  _read(
+    jsonDecode(source) as Map<String, Object?>,
+    result,
+    const [],
+    sections: _Marks(json['text'], name, result).of,
+  );
+  return result;
+}
+
+/// Where the marks of one commentary stand in the text that it explains.
+class _Marks {
+  _Marks(Object? text, this.name, this._result) {
+    _chaptersOf(text, const []);
+  }
+
+  void _chaptersOf(Object? node, List<String> path) {
+    switch (node) {
+      case final Map<Object?, Object?> parts:
+        for (final MapEntry(:key, :value) in parts.entries) {
+          final name = '${key ?? ''}'.trim();
+          _chaptersOf(value, [...path, if (name.isNotEmpty) name]);
+        }
+      case final List<Object?> sections when sections.any((s) => s is String):
+        final of = <int, int>{};
+        for (final (i, section) in sections.indexed) {
+          for (final m in _mark.allMatches(section is String ? section : '')) {
+            final number = m[1] != name
+                ? null
+                : int.tryParse(_order.firstMatch(m[2]!)?[1] ?? '') ??
+                      _value(_label.firstMatch(m[2]!)?[1] ?? '');
+            if (number != null) of.putIfAbsent(number, () => i + 1);
+          }
+        }
+        _chapters[path.join('.')] = (sections: sections.length, of: of);
+      case final List<Object?> chapters:
+        for (final (i, chapter) in chapters.indexed) {
+          _chaptersOf(chapter, [...path, '${i + 1}']);
+        }
+    }
+  }
+
+  final String name;
+  final ImportResult _result;
+  final _chapters = <String, ({int sections, Map<int, int> of})>{};
+
+  // Some lack the first quotation mark.
+  static final _mark = RegExp('<i [^>]*data-commentator="?([^"]*)"([^>]*)>');
+  static final _order = RegExp(r'data-order="(\d+)(?:\.\d+)?"'),
+      _label = RegExp('data-label="([^"]*)"');
+
+  static int? _value(String letters) {
+    const values = {
+      'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, //
+      'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300,
+      'ת': 400,
+    };
+    final sum = letters.split('').fold(0, (sum, c) => sum + (values[c] ?? 0));
+    return sum == 0 ? null : sum;
+  }
+
+  /// [place] with the section after the chapter.
+  List<String> of(List<String> place) {
+    var chapter = place.length - 1;
+    while (chapter > 0 && !_chapters.containsKey(place.take(chapter).join('.'))) {
+      chapter--;
+    }
+    if (chapter < 1) return place;
+    final marks = _chapters[place.take(chapter).join('.')]!, number = int.tryParse(place[chapter]);
+    if (number == null) return place;
+    var section = marks.of[number] ?? (marks.sections == 1 ? 1 : 0);
+    if (section == 0) {
+      final before = marks.of.keys.where((n) => n < number),
+          after = marks.of.keys.where((n) => n > number);
+      final around = {
+        if (before.isNotEmpty) marks.of[before.reduce(math.max)]!,
+        if (after.isNotEmpty) marks.of[after.reduce(math.min)]!,
+      };
+      if (before.isNotEmpty && after.isNotEmpty && around.length == 1) section = around.single;
+    }
+    if (section == 0) _result.warn('comment without a mark in the text that it explains');
+    return [...place.take(chapter), '$section', ...place.skip(chapter)];
+  }
 }
 
 /// A commentary on [talmud], a tractate of the Babylonian Talmud, that only says the page of each
@@ -168,12 +259,14 @@ void _import(
 );
 
 /// The places of [json] begin with [above], which has the title of the file above it if [headed].
+/// [sections] gives those of a commentary the section that it explains.
 void _read(
   Map<String, Object?> json,
   ImportResult result,
   List<String> above, {
   int? comments,
   bool headed = false,
+  List<String> Function(List<String> place)? sections,
 }) {
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
   final pack = result.pack;
@@ -181,7 +274,9 @@ void _read(
   void add(List<String> place, Iterable<String> texts, String lines) {
     final notes = <({String n, String text})>[];
     final plain = [for (final text in texts) ?_wordsOf(text, result, notes, lines)];
-    if (plain.isNotEmpty) addNoted(pack, [...above, ...place].join('.'), plain.join('\n'), notes);
+    if (plain.isEmpty) return;
+    final whole = [...above, ...(sections?.call(place) ?? place)];
+    addNoted(pack, whole.join('.'), plain.join('\n'), notes);
   }
 
   /// [node] with a heading above it, if there is one and it has any words.

@@ -1243,8 +1243,8 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
     for w in data['works']:
         if w['collection'] != collection:
             continue
-        # The tractate is read for its lines only.
-        files = {code: f for code, f in w['files'].items() if code != 'Talmud'}
+        # Beside a file without a name, there is only the text that it explains, for the places.
+        files = {'': w['files']['']} if '' in w['files'] else w['files']
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
         few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
         after = ([' Metsudah Publications and others'] if any('Metsudah' in v for v in versions) else []) + (

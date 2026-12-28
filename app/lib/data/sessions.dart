@@ -721,7 +721,8 @@ class SessionStore extends ChangeNotifier {
       final task = _queue[nextIdx];
       _running.add(task.id);
       _queue[nextIdx] = task.copyWith(status: DownloadStatus.downloading, error: null);
-      if (!_disposed) notifyListeners();
+      // Saved, so that a download that the app was closed in comes back paused.
+      unawaited(_save());
       unawaited(_runTask(task.id));
     }
   }
