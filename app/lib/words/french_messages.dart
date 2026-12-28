@@ -346,13 +346,6 @@ const frenchMessages = {
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
-  'HumaReC trilingual Pauline letters': 'HumaReC : épîtres de Paul en trois langues',
-  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Leçons arabes, grecques et latines du manuscrit ; quatre épîtres, dont Romains et 1 Corinthiens en partie',
-  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
-  'Arabic dialectical logic and aligned English translation; 56 numbered segments':
-      'Logique dialectique arabe avec traduction anglaise alignée ; 56 segments numérotés',
-  'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas à celle indiquée',
-  'Invalid scholarly passage row': 'Ligne non valide dans le témoin',
   'English Translations Printed before 1701': 'Traductions anglaises imprimées avant 1701',
   'Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries': 'Pline, Tite-Live, Suétone, Plutarque, Homère, Ovide, Lucrèce, Lucain, Tacite, Thucydide, Josèphe, Sénèque, Diodore de Sicile, Procope, Martial, Héliodore, les Hermetica et d’autres, dans la langue et l’orthographe des XIVe au XVIIe siècles',
   'Ancient and Medieval Works in English (Wikisource)':
@@ -414,6 +407,22 @@ const frenchMessages = {
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Édition de l’Idéalisme allemand',
   'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe et Schiller dans l’Edition Deutscher Idealismus : 305 volumes TEI allemands',
+  'HumaReC trilingual Pauline letters': 'Lettres de Paul en trois langues (HumaReC)',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Lectures de manuscrits en arabe, en grec et en latin ; quatre lettres, dont Romains et 1 Corinthiens en partie seulement',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments':
+      'Logique dialectique arabe et traduction anglaise en regard ; 56 segments numérotés',
+  'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas aux indications',
+  'Invalid scholarly passage row': 'Une ligne de l’édition n’est pas valide',
+  'German philosophy and theology before 1901': 'Philosophie et théologie allemandes avant 1901',
+  'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel et d’autres dans les éditions de leur temps, et le Nouveau Testament de Luther de 1522',
+  'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 ou 2.0, CC BY 4.0 ou CC0',
+  'The spelling, the letters and the errors are those of the prints.':
+      'L’orthographe, les lettres et les fautes sont celles des éditions imprimées.',
+  'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.': 'Les éditions de 1522 n’ont pas de versets : le Deutsches Textarchiv indique où ils commencent.',
+  'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.': 'Les fractions sont écrites sur une ligne, comme m/(c + v). Les formules absentes de la source sont signalées comme lacunes.',
+  'Formulas that the source does not have': 'Formules absentes de la source',
+  'Formulas that are shown in TeX': 'Formules affichées en TeX',
   'Byzantine Greek New Testament (unaccented)': 'Nouveau Testament grec byzantin (sans accents)',
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books':
       'Le texte byzantin de Robinson–Pierpont en grec sans accents ni esprits : les 27 livres',

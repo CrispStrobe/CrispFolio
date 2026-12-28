@@ -50,6 +50,7 @@ void main() {
       expect(fold('ٱلرَّحْمَٰنِ', 'ar'), 'الرحمن');
     });
     test('Latin', () => expect(fold('Jvſtitiæ', 'la'), 'iustitiae'));
+    test('German print', () => expect(fold('gepoꝛn', 'de'), 'geporn'));
     test('German old and new umlauts', () {
       expect(fold('Vernuͤnftig', 'de'), fold('vernünftig', 'de'));
     });

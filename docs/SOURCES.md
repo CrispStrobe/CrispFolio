@@ -106,6 +106,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/authors/.../vetera-novis`) | 238 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/authors/.../vetera-novis`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
 | `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller. 305 DTABf TEI files, 306 MB. Attribution: Giuliano Infantino and the respective edition/version. Tools data are not mirrored |
+| `german-thought` | [Deutsches Textarchiv](https://www.deutschestextarchiv.de), all files of 2026-02-10; copies in `cstr/crispfolio-sources` at `95eae205` | 245 | CC BY-SA 4.0 (166 volumes), 3.0 (31) or 2.0 (2), CC BY 4.0 (2), CC0 1.0 (16); the New Testament CC BY-SA 3.0 | German philosophy (87 volumes) and theology (130) from 1521 to 1900, and Luther's New Testament of 1522 in 27 books with his prefaces; [below](#german-philosophy-and-theology-deutsches-textarchiv) |
 | `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
 | `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -448,6 +449,22 @@ All are public domain in the US and EU/UK. `tool/porete_tei.py` remains as a wra
   order, that of `grc2`. In the prints of *Hermotimus* 26–46, some chapters begin a few sentences earlier or later. The *Comedy* goes by canto and every twelfth line, *Monarchia* by the
   chapters of the Latin, the Eddas by songs and stanzas; Schiller's stanzas are `s1`, `s2`.
 - **Left out**: introductions and notes; Schlegel's Dante, which has summaries between its verses; the *Heliand*, whose translator Wikisource does not name.
+
+### German Philosophy and Theology (Deutsches Textarchiv)
+
+`tool/german_thought.py` takes 217 volumes and Luther's New Testament of September 1522 from the archive's file of all texts, 19.6 million words;
+[`tool/german_thought_works.json`](../tool/german_thought_works.json) says which, with the licence and the SHA-256 of each.
+
+- **Terms.** Each file's header names its licence, and the tool refuses any but CC0, CC BY and CC BY-SA. About 1,560 files of the archive are not for commercial use and were left alone.
+- **How exact.** The archive copied the prints letter by letter, most of them by two people. Spelling, `ſ`, `uͤ` and the printers' errors stay. A search for `geporn` finds `gepoꝛn`.
+- **Places** are the pages of the print and the paragraphs that begin on them. Where the number of a page is misprinted, the right one that the archive gives counts.
+  Some prints number their pages anew in each part, and then a page is there more than once.
+- **Verses of 1522.** The print has none. The archive marks where each begins; 13 places that it leaves out and 3 wrong numbers are set right in `tool/september_testament.py`.
+  Luke 17:36, Mark 11:26 and Revelation 21:26 are not in the print.
+- **Formulas** in TeX become a line of text, as `m/(c + v)`. The archive left 158 formulas empty in eight volumes, 79 of them in the three volumes of *Das Kapital*. They are marked as gaps, and the app says so.
+- **Notes in the margin** that stand within a word of the text come before the word.
+- **Left out**: works that are in the Edition Deutscher Idealismus; Mach's *Mechanik* and Herbart's *Psychologie als Wissenschaft*, which lack hundreds of formulas; prints with many gaps;
+  pamphlets whose author is in doubt; funeral sermons; sets with missing volumes.
 
 ### Church Fathers in German
 

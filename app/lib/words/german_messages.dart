@@ -349,13 +349,6 @@ const germanMessages = {
   'Early Christian and Jewish Writings in English':
       'Frühchristliche und jüdische Schriften auf Englisch',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Ältere Übersetzungen von Pseudepigraphen, apokryphen Apostelakten, Heiligenleben, Chroniken, Kirchenordnungen und Liturgien, viele aus dem Syrischen, Koptischen und Äthiopischen',
-  'HumaReC trilingual Pauline letters': 'HumaReC: Paulusbriefe in drei Sprachen',
-  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Arabische, griechische und lateinische Lesungen der Handschrift; vier Briefe, davon Römer und 1. Korinther nur teilweise',
-  'ʿAyn al-Naẓar (CERES)': 'ʿAyn an-Naẓar (CERES)',
-  'Arabic dialectical logic and aligned English translation; 56 numbered segments': 'Arabische Disputationslogik mit abschnittsweise zugeordneter englischer Übersetzung; 56 gezählte Abschnitte',
-  'Scholarly witness language mismatch':
-      'Die Sprache des Textzeugen stimmt nicht mit der Angabe überein',
-  'Invalid scholarly passage row': 'Ungültige Zeile im Textzeugen',
   'English Translations Printed before 1701': 'Englische Übersetzungen, gedruckt vor 1701',
   'Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries': 'Plinius, Livius, Sueton, Plutarch, Homer, Ovid, Lukrez, Lukan, Tacitus, Thukydides, Josephus, Seneca, Diodorus Siculus, Prokop, Martial, Heliodor, die Hermetica und andere, in Wortlaut und Schreibung des 14. bis 17. Jahrhunderts',
   'Ancient and Medieval Works in English (Wikisource)':
@@ -414,6 +407,23 @@ const germanMessages = {
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',
   'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller in der Edition Deutscher Idealismus: 305 deutsche TEI-Bände',
+  'HumaReC trilingual Pauline letters': 'Paulusbriefe in drei Sprachen (HumaReC)',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Lesungen aus Handschriften auf Arabisch, Griechisch und Lateinisch; vier Briefe, davon Römer und 1. Korinther nur zum Teil',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments': 'Arabische dialektische Logik mit nebenstehender englischer Übersetzung; 56 nummerierte Abschnitte',
+  'Scholarly witness language mismatch':
+      'Die Sprache des Textzeugen stimmt nicht mit den Angaben überein',
+  'Invalid scholarly passage row': 'Eine Zeile der Ausgabe ist ungültig',
+  'German philosophy and theology before 1901': 'Deutsche Philosophie und Theologie vor 1901',
+  'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel und andere in den Drucken ihrer Zeit, dazu Luthers Neues Testament von 1522',
+  'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 oder 2.0, CC BY 4.0 oder CC0',
+  'The spelling, the letters and the errors are those of the prints.':
+      'Schreibung, Buchstaben und Fehler sind die der Drucke.',
+  'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.':
+      'Die Drucke von 1522 haben keine Verse: Wo sie beginnen, sagt das Deutsche Textarchiv.',
+  'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.': 'Brüche stehen in einer Zeile, etwa m/(c + v). Formeln, die in der Quelle fehlen, sind als Lücken bezeichnet.',
+  'Formulas that the source does not have': 'Formeln, die in der Quelle fehlen',
+  'Formulas that are shown in TeX': 'Formeln, die in TeX angezeigt werden',
   'Byzantine Greek New Testament (unaccented)':
       'Byzantinisches griechisches Neues Testament (ohne Akzente)',
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books': 'Der byzantinische Text der Robinson-Pierpont-Ausgabe in unakzentuiertem, unbehauchtem Griechisch: alle 27 Bücher',
