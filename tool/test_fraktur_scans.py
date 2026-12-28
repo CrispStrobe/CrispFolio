@@ -510,6 +510,12 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual(tei.clean('† Herrschaft, † Ewigkeit'), '† Herrschaft, † Ewigkeit')
         self.assertEqual(tei.clean('[ Denn dieß'), 'Denn dieß')
 
+    def test_speeches_of_a_dialogue(self):
+        self.assertEqual(
+            tei.spoken(['A. Ist er Gott? B. Gewiß. A. Und Mensch, wie z. B. Paulus sagt.', 'B. Auch Das. B. Es bleibt so.'], 'AB'),
+            ['A. Ist er Gott?', 'B. Gewiß.', 'A. Und Mensch, wie z. B. Paulus sagt.', 'B. Auch Das. B. Es bleibt so.'],
+        )
+
     def test_corrected_lines(self):
         with tempfile.TemporaryDirectory() as work, mock.patch.object(hocr, 'WORK', work):
             os.mkdir(work + '/pages')
@@ -519,7 +525,7 @@ class FrakturScans(unittest.TestCase):
             with mock.patch.object(hocr, 'corrections', lambda what: right):
                 L = hocr.volume.__wrapped__(work + '/v')['0001'][1]
         # the very line before one that only begins like it, and a line above that was not read
-        self.assertEqual([(l['top'], l['t']) for l in L], [(300, 'Das Volk. ö'), (500, 'Amen, amen.'), (590, '2. Bitten.'), (700, 'Herr!')])
+        self.assertEqual([(l['top'], l['t']) for l in L], [(300, 'Das Volk.'), (500, 'Amen, amen.'), (590, '2. Bitten.'), (700, 'Herr!')])
 
     def test_books_of_letters(self):
         w = {
