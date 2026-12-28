@@ -14,6 +14,16 @@ Completed plan items and lanes, newest first.
 - **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
   See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
+  pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word
+  list links with one there, which shows whether it is the right place, went from 8 % to 26 %.
+- **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
+  from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
+- **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
+  could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
+- **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
   retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
@@ -171,7 +181,10 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
-- **62 more Arabic books from Wikisource**, 12.8 million words, now 139 works with 23.5 million: law and its principles (al-Sarakhsī's *Mabsūṭ*, Ibn Ḥazm, al-Āmidī, al-Shāṭibī),
+- **74 Arabic treatises from Wikisource**, 545,000 words, now 212 works with 24 million: al-Kindī's *On First Philosophy*, al-Ghazālī's *Munqidh*, Averroes' *Decisive Treatise*,
+  Abū Bakr al-Rāzī, logic, religious controversy, creeds, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels. *Kitāb al-zahra* is out again: its poems are missing in the
+  source ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **62 more Arabic books from Wikisource**, 12.8 million words, then 139 works with 23.5 million: law and its principles (al-Sarakhsī's *Mabsūṭ*, Ibn Ḥazm, al-Āmidī, al-Shāṭibī),
   hadith and its scholars (al-Bukhārī's *Tārīkh*, al-Dāraquṭnī, Ibn al-Ṣalāḥ, Ibn Ḥajar), theology and philosophy (al-Ghazālī's *Iḥyāʾ*, al-Fārābī, Averroes, Ibn Taymiyya,
   Ibn al-Qayyim), language, history, al-Battānī's astronomy and Avicenna's *Canon* ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
 - **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right

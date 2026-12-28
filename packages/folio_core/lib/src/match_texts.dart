@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'align.dart';
 import 'align_texts.dart';
+import 'facing_columns.dart' show sameVolume;
 import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
@@ -14,6 +15,12 @@ import 'word_numbers.dart';
 /// side by side. One may hold only a part of the other, such as one gospel. If
 /// not, a [TextMatcher] can divide the translation anew.
 bool dividedAlike(Pack a, Pack b) {
+  // Each volume of Migne numbers its paragraphs for itself. Only the columns say what belongs together there, as
+  // [FacingColumns] has it.
+  if (sameVolume(a.info.id).contains(b.info.id) || sameVolume(b.info.id).contains(a.info.id)) {
+    return false;
+  }
+
   bool fits(Pack one, Pack other) {
     var found = 0, here = 0, there = 0;
     final counted = <int>{};

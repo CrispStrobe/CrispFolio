@@ -35,7 +35,8 @@ bool standTogether(Pack a, Pack b) =>
 
 /// How the Greek columns of a volume of the Patrologia Graeca run beside the Latin ones that translate them, if
 /// two texts have them apart. Migne printed both on each page, line by line at the same height, so that `124.501B`
-/// stands beside `124.502B`.
+/// stands beside `124.502B`; in most volumes of Chrysostom he printed them on pages of their own that face each other
+/// and have the same numbers, so that `53.103` stands beside `53.103`.
 class FacingColumns {
   FacingColumns._(this._stretches, Pack pack, Pack other)
     : _here = _LikeWords(pack),
@@ -66,7 +67,19 @@ class FacingColumns {
     final out = <_Stretch>[];
     for (final MapEntry(key: (volume, column), value: here) in a.entries) {
       // The two columns of a page are 501 and 502, never 502 and 503.
-      final there = b[(volume, column.isOdd ? column + 1 : column - 1)];
+      int facing(int column) => column.isOdd ? column + 1 : column - 1;
+      // In most volumes of Chrysostom whole pages face each other, both with the columns 501 and 502. What is there
+      // around tells which it is; both can be in one volume.
+      var same = 0;
+      for (var n = column - 6; n <= column + 6; n++) {
+        if (!a.containsKey((volume, n))) continue;
+        if (b.containsKey((volume, n))) {
+          same++;
+        } else if (b.containsKey((volume, facing(n)))) {
+          same--;
+        }
+      }
+      final there = b[(volume, same > 0 ? column : facing(column))];
       if (there == null) continue;
       final letters = [
         for (final l in here.keys)
