@@ -17,6 +17,7 @@ import os
 import re
 import runpy
 import sys
+import urllib.parse
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 
@@ -1275,6 +1276,18 @@ def on_maimonides():
     yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
 
 
+def hebrew_wikisource():
+    """The place is `digest;Name=row:number*pages|…`, by the order for reading; see hebrew_wikisource.dart."""
+    kinds = {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law', 'mysticism': 'Kabbalah and Hasidism'}
+    for w in json.loads(read(f'{HERE}/tool/hebrew_wikisource.json'))['works']:
+        parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
+                         for name, at, number, pages in w['parts'])
+        r = row(f"hebrew-wikisource.{w['id']}", 'he', w['bytes'], w['author'], w['title'],
+                'Hebrew Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
+        yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
+               'https://he.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
+
+
 def hadith():
     data = json.loads(read(HERE + '/tool/hadith_works.json'))
     for w in data['works']:
@@ -1450,6 +1463,7 @@ COLLECTIONS = {
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
     'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
+    'hebrew-wikisource': hebrew_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
