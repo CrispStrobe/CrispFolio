@@ -897,31 +897,50 @@ class _PassageDetailsState extends State<_PassageDetails> {
       'deleted' when a.data['kind'] == surplus => tr('Struck out by the editor'),
       _ => _noteTitles[a.type]!,
     };
-    final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
-    final details = [
-      for (final d in a.data.entries)
-        if (a.type == Doubt.mark && d.key == 'why')
-          for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
-        else if (a.type == Doubt.mark && d.key == 'reason')
-          trMessage(d.value)
-        else if (a.type == Doubt.mark && d.key == 'conf' && double.tryParse(d.value) != null)
-          '${(double.parse(d.value) * 100).round()} %'
-        else if (!const {
-          'text',
-          'kind',
-          'shown',
-          'n',
-          'bbox',
-          'folio',
-          'id',
-          'region',
-          noteOf,
-          ...placementKeys,
-        }.contains(d.key))
-          a.type == 'reading' && const {'wit', 'source'}.contains(d.key)
-              ? signsOf(_pack, d.value)
-              : d.value,
-    ].join(', ');
+    final on = a.end > a.start && a.type != 'tatoeba' && a.type != 'wordnet'
+        ? _pack.text(a.start, a.end)
+        : null;
+    final details = switch (a.type) {
+      'tatoeba' => [
+        if ((a.data['id'] ?? '').isNotEmpty) '#${a.data['id']}',
+        if ((a.data['source_id'] ?? '').isNotEmpty)
+          tr('translation of #{0}', [a.data['source_id']!]),
+        if ((a.data['links'] ?? '').isNotEmpty) tr('links #{0}', [a.data['links']!]),
+        if ((a.data['author'] ?? '').isNotEmpty) tr('by {0}', [a.data['author']!]),
+        if ((a.data['licence'] ?? '').isNotEmpty) a.data['licence']!,
+      ].join(' · '),
+      'wordnet' => [
+        if ((a.data['ili'] ?? '').isNotEmpty) 'ILI ${a.data['ili']}',
+        if ((a.data['synset'] ?? '').isNotEmpty) a.data['synset']!,
+        if ((a.data['sense'] ?? '').isNotEmpty) a.data['sense']!,
+        if ((a.data['licence'] ?? '').isNotEmpty) a.data['licence']!,
+        if (a.data['definition_status'] == 'unreviewed') tr('Unreviewed AI-assisted definition'),
+      ].join(' · '),
+      _ => [
+        for (final d in a.data.entries)
+          if (a.type == Doubt.mark && d.key == 'why')
+            for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
+          else if (a.type == Doubt.mark && d.key == 'reason')
+            trMessage(d.value)
+          else if (a.type == Doubt.mark && d.key == 'conf' && double.tryParse(d.value) != null)
+            '${(double.parse(d.value) * 100).round()} %'
+          else if (!const {
+            'text',
+            'kind',
+            'shown',
+            'n',
+            'bbox',
+            'folio',
+            'id',
+            'region',
+            noteOf,
+            ...placementKeys,
+          }.contains(d.key))
+            a.type == 'reading' && const {'wit', 'source'}.contains(d.key)
+                ? signsOf(_pack, d.value)
+                : d.value,
+      ].join(', '),
+    };
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(

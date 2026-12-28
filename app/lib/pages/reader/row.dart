@@ -20,7 +20,8 @@ class _RowStyle {
     colors = theme.colorScheme;
     markedColor = markColor(context);
     selectionColor =
-        DefaultSelectionStyle.of(context).selectionColor ?? colors.primary.withValues(alpha: 0.3);
+        DefaultSelectionStyle.of(context).selectionColor ??
+        colors.primary.withValues(alpha: 0.3);
     numStyle = theme.textTheme.bodyMedium?.copyWith(color: colors.tertiary);
     otherRefStyle = theme.textTheme.bodySmall?.copyWith(color: colors.tertiary);
     gutter = !narrow
@@ -36,16 +37,24 @@ class _RowStyle {
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
     rowPadding = EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3);
-    numberConstraints = BoxConstraints(minWidth: gutter - 8, maxWidth: gutter - 8, minHeight: line);
+    numberConstraints = BoxConstraints(
+      minWidth: gutter - 8,
+      maxWidth: gutter - 8,
+      minHeight: line,
+    );
     numberPadding = EdgeInsets.only(top: math.max(0, (line - 23) / 2));
-    columnGapWidget = narrow ? const SizedBox(width: 12) : const SizedBox(width: 32);
+    columnGapWidget = narrow
+        ? const SizedBox(width: 12)
+        : const SizedBox(width: 32);
     activeNumberDecoration = BoxDecoration(
       color: colors.primaryContainer,
       borderRadius: const BorderRadius.all(Radius.circular(6)),
     );
     inRangeDecoration = BoxDecoration(
       color: colors.primaryContainer.withValues(alpha: 0.22),
-      border: BorderDirectional(start: BorderSide(color: colors.primary, width: 3)),
+      border: BorderDirectional(
+        start: BorderSide(color: colors.primary, width: 3),
+      ),
       borderRadius: const BorderRadius.all(Radius.circular(4)),
     );
     final variant = colors.onSurfaceVariant;
@@ -69,7 +78,12 @@ class _RowStyle {
     sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
     sourceIsArabic = isArabic(pack.info.language);
     if (arabicMetre && sourceIsArabic) {
-      sourceVerseStyle = readingStyle(context, pack.info.language, size, verse: true);
+      sourceVerseStyle = readingStyle(
+        context,
+        pack.info.language,
+        size,
+        verse: true,
+      );
     }
     besideLinked = beside != null && linked(pack, beside);
     if (view == ReadingView.words) {
@@ -79,7 +93,11 @@ class _RowStyle {
         height: 1.35,
       );
       if (beside != null && besideLinked) {
-        final b = readingStyle(context, beside.info.language, size * 0.84).copyWith(height: 1.35);
+        final b = readingStyle(
+          context,
+          beside.info.language,
+          size * 0.84,
+        ).copyWith(height: 1.35);
         interlinearBelowStyle = b;
         interlinearMutedBelowStyle = b.copyWith(color: variant);
       }
@@ -98,8 +116,15 @@ class _RowStyle {
       final arabic = isArabic(p.info.language);
       otherIsArabic[p] = arabic;
       if (arabicMetre && arabic) {
-        final verseBase = readingStyle(context, p.info.language, small, verse: true);
-        otherVerseStyles[p] = below ? verseBase.copyWith(color: variant) : verseBase;
+        final verseBase = readingStyle(
+          context,
+          p.info.language,
+          small,
+          verse: true,
+        );
+        otherVerseStyles[p] = below
+            ? verseBase.copyWith(color: variant)
+            : verseBase;
       }
     }
   }
@@ -153,26 +178,40 @@ class _RowStyle {
 
   bool isDiplomaticOf(Pack pack, bool isSource) => isSource
       ? sourceDiplomatic
-      : (otherDiplomatic[pack] ?? (!showEdition && hasDiplomaticAnnotations(pack)));
+      : (otherDiplomatic[pack] ??
+            (!showEdition && hasDiplomaticAnnotations(pack)));
 
-  bool isArabicOf(Pack pack, bool isSource) =>
-      isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
+  bool isArabicOf(Pack pack, bool isSource) => isSource
+      ? sourceIsArabic
+      : (otherIsArabic[pack] ?? isArabic(pack.info.language));
 
-  TextStyle styleOf(BuildContext context, Pack pack, bool isSource, {required bool verse}) {
+  TextStyle styleOf(
+    BuildContext context,
+    Pack pack,
+    bool isSource, {
+    required bool verse,
+  }) {
     if (verse) {
       final cached = isSource ? sourceVerseStyle : otherVerseStyles[pack];
       if (cached != null) return cached;
-      final base = readingStyle(context, pack.info.language, isSource ? size : small, verse: true);
+      final base = readingStyle(
+        context,
+        pack.info.language,
+        isSource ? size : small,
+        verse: true,
+      );
       return !isSource && !columns
           ? base.copyWith(color: theme.colorScheme.onSurfaceVariant)
           : base;
     }
     return isSource
         ? sourceStyle
-        : (otherStyles[pack] ?? readingStyle(context, pack.info.language, small));
+        : (otherStyles[pack] ??
+              readingStyle(context, pack.info.language, small));
   }
 
-  TextStyle titleStyleOf(BuildContext context, Pack pack, bool isSource) => isSource
+  TextStyle titleStyleOf(BuildContext context, Pack pack, bool isSource) =>
+      isSource
       ? sourceTitleStyle
       : (otherTitleStyles[pack] ??
             readingStyle(
@@ -227,26 +266,36 @@ class _RowLayoutCache {
             ), beside == null ? const [] : partBeside(pack, passage, beside)),
           ];
     if (lines.isEmpty) {
-      lines = [AlignedLine((from: pack.start(passage), to: pack.end(passage)), const [])];
+      lines = [
+        AlignedLine((
+          from: pack.start(passage),
+          to: pack.end(passage),
+        ), const []),
+      ];
     }
     final only = beside == null
         ? const (before: <int>[], after: <int>[])
         : onlyBeside(pack, passage, beside);
     final otherTitles = <String>[
       if (beside != null)
-        for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
+        for (final q in beginningBeside(pack, passage, beside))
+          ..._RowState._titles(beside, q),
     ];
     final units = view == ReadingView.words
         ? interlinear(pack, passage, besideLinked ? beside : null)
         : const <InterlinearUnit>[];
-    final originals = view == ReadingView.words && beside != null && rendersWordsOf(pack, beside)
+    final originals =
+        view == ReadingView.words &&
+            beside != null &&
+            rendersWordsOf(pack, beside)
         ? OriginalWords(pack, passage, beside)
         : null;
     final extraParts = extraColumns.isEmpty
         ? const <Pack, List<Stretch>>{}
         : <Pack, List<Stretch>>{
             ?beside: partBeside(pack, passage, beside),
-            for (final extra in extraColumns) extra: partBeside(pack, passage, extra),
+            for (final extra in extraColumns)
+              extra: partBeside(pack, passage, extra),
           };
 
     if (_entries.length >= _maxEntries) {
@@ -320,7 +369,9 @@ class _RowState extends State<_Row> {
   bool _isHighlighted() {
     final d = widget.controller.detail;
     if (d == null) return false;
-    if (d.word == null && widget.passage >= d.passage && widget.passage <= d.lastPassage) {
+    if (d.word == null &&
+        widget.passage >= d.passage &&
+        widget.passage <= d.lastPassage) {
       return true;
     }
     final word = d.word;
@@ -338,16 +389,19 @@ class _RowState extends State<_Row> {
           }
         }
         for (final q in _arranged.only.before) {
-          if (to > widget.beside!.start(q) && from < widget.beside!.end(q)) return true;
+          if (to > widget.beside!.start(q) && from < widget.beside!.end(q))
+            return true;
         }
         for (final q in _arranged.only.after) {
-          if (to > widget.beside!.start(q) && from < widget.beside!.end(q)) return true;
+          if (to > widget.beside!.start(q) && from < widget.beside!.end(q))
+            return true;
         }
       }
       for (final extra in widget.extraColumns) {
         if (identical(p, extra)) {
           final parts =
-              _arranged.extraParts[extra] ?? partBeside(widget.pack, widget.passage, extra);
+              _arranged.extraParts[extra] ??
+              partBeside(widget.pack, widget.passage, extra);
           for (final part in parts) {
             if (to > part.from && from < part.to) return true;
           }
@@ -358,7 +412,8 @@ class _RowState extends State<_Row> {
     if (cp != null && cp.$2.isNotEmpty) {
       final (cpPack, tokens) = cp;
       if (identical(cpPack, widget.pack)) {
-        final start = widget.pack.start(widget.passage), end = widget.pack.end(widget.passage);
+        final start = widget.pack.start(widget.passage),
+            end = widget.pack.end(widget.passage);
         for (final t in tokens) {
           if (t >= start && t < end) return true;
         }
@@ -402,7 +457,8 @@ class _RowState extends State<_Row> {
   @override
   void dispose() {
     widget.controller.detailChanges.removeListener(_onDetailChanged);
-    if (widget.rows[widget.passage] == context) widget.rows.remove(widget.passage);
+    if (widget.rows[widget.passage] == context)
+      widget.rows.remove(widget.passage);
     super.dispose();
   }
 
@@ -435,7 +491,9 @@ class _RowState extends State<_Row> {
   List<Pack> _shownExtra = const [];
 
   void _arrange(bool bySentence, {required bool besideLinked}) {
-    final pack = widget.pack, beside = widget.beside, extra = widget.extraColumns;
+    final pack = widget.pack,
+        beside = widget.beside,
+        extra = widget.extraColumns;
     final now = (pack, beside, widget.view, bySentence);
     if (now == _shown && listEquals(extra, _shownExtra)) return;
     _shown = now;
@@ -463,11 +521,16 @@ class _RowState extends State<_Row> {
   }
 
   /// Headings that an edition prints above a passage.
-  static List<String> _titles(Pack pack, int passage, [List<Annotation>? notes]) {
+  static List<String> _titles(
+    Pack pack,
+    int passage, [
+    List<Annotation>? notes,
+  ]) {
     final anns = notes ?? pack.annotationsOf(passage);
     List<String>? out;
     for (final a in anns) {
-      if (a.type == 'head' && a.end == a.start) (out ??= []).add(a.data['text'] ?? '');
+      if (a.type == 'head' && a.end == a.start)
+        (out ??= []).add(a.data['text'] ?? '');
     }
     // The Quran does not come with the names of its chapters.
     if (isQuran(pack) && pack.refs[passage].endsWith('.1')) {
@@ -482,13 +545,23 @@ class _RowState extends State<_Row> {
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: Text(
       title,
-      textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: pack.info.rightToLeft
+          ? TextDirection.rtl
+          : TextDirection.ltr,
       textScaler: widget.rowStyle.textScaler,
-      style: widget.rowStyle.titleStyleOf(context, pack, identical(pack, widget.pack)),
+      style: widget.rowStyle.titleStyleOf(
+        context,
+        pack,
+        identical(pack, widget.pack),
+      ),
     ),
   );
 
-  Widget _text(BuildContext context, Stretch part, List<Annotation> sourceNotes) {
+  Widget _text(
+    BuildContext context,
+    Stretch part,
+    List<Annotation> sourceNotes,
+  ) {
     final rs = widget.rowStyle, pack = widget.pack;
     if (widget.view == ReadingView.words) {
       final beside = widget.beside;
@@ -520,7 +593,9 @@ class _RowState extends State<_Row> {
           smallStyle: rs.interlinearSmallStyle,
           belowStyle: rs.interlinearBelowStyle,
           mutedBelowStyle: rs.interlinearMutedBelowStyle,
-          learningProfile: rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
+          learningProfile: rs.shelf.learningOverlay
+              ? rs.shelf.learningProfile
+              : null,
           onWord: (token) => widget.onWord(pack, token),
         ),
       );
@@ -539,10 +614,17 @@ class _RowState extends State<_Row> {
   final _lineSuggestions = <(Pack, Pack, int), List<LineProjection>>{};
 
   List<LineProjection> _suggestedLines(Pack target, int passage) {
-    if (target.info.language == 'grc' || !hasBekkerColumns(target)) return const [];
+    if (target.info.language == 'grc' || !hasBekkerColumns(target))
+      return const [];
     final ref = target.refs[passage];
-    for (final source in [widget.pack, ?widget.beside, ...widget.extraColumns]) {
-      if (source.info.language != 'grc' || !hasBekkerColumns(source) || !linked(source, target)) {
+    for (final source in [
+      widget.pack,
+      ?widget.beside,
+      ...widget.extraColumns,
+    ]) {
+      if (source.info.language != 'grc' ||
+          !hasBekkerColumns(source) ||
+          !linked(source, target)) {
         continue;
       }
       final found = source.find(ref);
@@ -556,12 +638,18 @@ class _RowState extends State<_Row> {
     return const [];
   }
 
-  static bool _stretchHasVowelSigns(Pack pack, int from, int to, {required bool marks}) {
+  static bool _stretchHasVowelSigns(
+    Pack pack,
+    int from,
+    int to, {
+    required bool marks,
+  }) {
     final text = pack.layer('text')!;
     final marked = marks ? pack.layer(markedLayer) : null;
     for (var t = from; t < to; t++) {
       final m = marked?.value(t);
-      if (hasVowelSigns(m != null && m.isNotEmpty ? m : text.value(t))) return true;
+      if (hasVowelSigns(m != null && m.isNotEmpty ? m : text.value(t)))
+        return true;
     }
     return false;
   }
@@ -578,7 +666,9 @@ class _RowState extends State<_Row> {
     final rs = widget.rowStyle;
     final passage =
         knownPassage ??
-        (isSource && part.from == part.to ? widget.passage : pack.passageOf(part.from));
+        (isSource && part.from == part.to
+            ? widget.passage
+            : pack.passageOf(part.from));
     final verse =
         rs.arabicMetre &&
         rs.isArabicOf(pack, isSource) &&
@@ -608,7 +698,9 @@ class _RowState extends State<_Row> {
       scoreLimits: rs.scoreLimits,
       scoreColors: rs.scoreColors,
       scoreLabels: rs.scoreLabels,
-      learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
+      learningProfile: isSource && rs.shelf.learningOverlay
+          ? rs.shelf.learningProfile
+          : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
       caseEndings: verse || rs.showCaseEndings,
       edition: rs.hasEditionOf(pack, isSource),
@@ -637,7 +729,8 @@ class _RowState extends State<_Row> {
         part.from == otherPack.start(passage) &&
         (alone ||
             registeredEditorialAlignment(widget.pack, otherPack) != null ||
-            otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
+            otherPack.info.references == 'bible' &&
+                ref != widget.pack.refs[widget.passage]);
     final doubt = part.to == otherPack.end(passage)
         ? _doubt(rs.theme, otherPack, passage, notes)
         : null;
@@ -666,8 +759,12 @@ class _RowState extends State<_Row> {
               ?doubt,
             ],
           );
-    final dir = otherPack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
-    return dir == parentDirection ? body : Directionality(textDirection: dir, child: body);
+    final dir = otherPack.info.rightToLeft
+        ? TextDirection.rtl
+        : TextDirection.ltr;
+    return dir == parentDirection
+        ? body
+        : Directionality(textDirection: dir, child: body);
   }
 
   /// A stretch of the primary text beside this one, with its number if that is another.
@@ -676,10 +773,21 @@ class _RowState extends State<_Row> {
     Stretch part, {
     required TextDirection parentDirection,
     bool alone = false,
-  }) => _otherOf(context, widget.beside!, part, parentDirection: parentDirection, alone: alone);
+  }) => _otherOf(
+    context,
+    widget.beside!,
+    part,
+    parentDirection: parentDirection,
+    alone: alone,
+  );
 
   /// Why a machine translation or diplomatic transcription may be wrong here.
-  static Widget? _doubt(ThemeData theme, Pack pack, int passage, [List<Annotation>? notes]) {
+  static Widget? _doubt(
+    ThemeData theme,
+    Pack pack,
+    int passage, [
+    List<Annotation>? notes,
+  ]) {
     final anns = notes ?? pack.annotationsOf(passage);
     if (anns.isEmpty) return null;
     Annotation? why;
@@ -692,14 +800,18 @@ class _RowState extends State<_Row> {
     if (why == null) return null;
     final parts = <String>[
       for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason),
-      if (why.data['reason'] case final reason? when reason.isNotEmpty) trMessage(reason),
-      if (double.tryParse(why.data['conf'] ?? '') case final conf?) '${(conf * 100).round()} %',
+      if (why.data['reason'] case final reason? when reason.isNotEmpty)
+        trMessage(reason),
+      if (double.tryParse(why.data['conf'] ?? '') case final conf?)
+        '${(conf * 100).round()} %',
     ];
     if (parts.isEmpty) return null;
     return SelectionContainer.disabled(
       child: Text(
         tr('Perhaps wrong: {0}', [parts.join(', ')]),
-        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.error,
+        ),
       ),
     );
   }
@@ -711,15 +823,21 @@ class _RowState extends State<_Row> {
     final ref = pack.refs[widget.passage];
     final parent = _parent(ref);
     final startsSection =
-        parent != null && (widget.passage == 0 || _parent(pack.refs[widget.passage - 1]) != parent);
+        parent != null &&
+        (widget.passage == 0 ||
+            _parent(pack.refs[widget.passage - 1]) != parent);
     final notes = pack.annotationsOf(widget.passage);
-    final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line');
+    final marks = notes.any(
+      (a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line',
+    );
     _arrange(rs.bySentence, besideLinked: rs.besideLinked);
     _wasHighlighted = _isHighlighted();
     final lines = _arranged.lines;
     final onlyPassages = _arranged.only;
     final columns = rs.columns;
-    final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    final direction = pack.info.rightToLeft
+        ? TextDirection.rtl
+        : TextDirection.ltr;
 
     final narrow = rs.narrow;
     final gutter = rs.gutter;
@@ -727,7 +845,9 @@ class _RowState extends State<_Row> {
     final marked = shelf.markAt(pack.info.id, ref);
     final dot = ref.lastIndexOf('.');
     final rawTail = dot < 0 ? ref : ref.substring(dot + 1);
-    final tail = rawTail.startsWith('head') ? rawTail.replaceFirst(_headRef, '¶') : rawTail;
+    final tail = rawTail.startsWith('head')
+        ? rawTail.replaceFirst(_headRef, '¶')
+        : rawTail;
     final numLabel = Text(
       marks ? '$tail †' : tail,
       maxLines: 1,
@@ -747,7 +867,9 @@ class _RowState extends State<_Row> {
                 children: [
                   numLabel,
                   Icon(
-                    marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
+                    marked.note.isEmpty
+                        ? Icons.bookmark
+                        : Icons.sticky_note_2_outlined,
                     size: 16,
                     color: rs.colors.primary,
                   ),
@@ -756,7 +878,10 @@ class _RowState extends State<_Row> {
       ),
     );
     if (_active) {
-      numberBox = DecoratedBox(decoration: rs.activeNumberDecoration, child: numberBox);
+      numberBox = DecoratedBox(
+        decoration: rs.activeNumberDecoration,
+        child: numberBox,
+      );
     }
     final number = SelectionContainer.disabled(
       child: Semantics(
@@ -765,13 +890,18 @@ class _RowState extends State<_Row> {
         button: true,
         label: marked == null
             ? tr('Details of {0}', [shownRef(ref, pack.info.references)])
-            : tr('Details of {0}, marked', [shownRef(ref, pack.info.references)]),
+            : tr('Details of {0}, marked', [
+                shownRef(ref, pack.info.references),
+              ]),
         excludeSemantics: true,
         onTap: widget.onPassage,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onPassage,
-          child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
+          child: ConstrainedBox(
+            constraints: rs.numberConstraints,
+            child: numberBox,
+          ),
         ),
       ),
     );
@@ -788,7 +918,10 @@ class _RowState extends State<_Row> {
               Expanded(
                 child: second.length == 1
                     ? second.single
-                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: second),
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: second,
+                      ),
               ),
             ],
           )
@@ -798,7 +931,8 @@ class _RowState extends State<_Row> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ?first,
-              for (final s in second) Padding(padding: const EdgeInsets.only(top: 2), child: s),
+              for (final s in second)
+                Padding(padding: const EdgeInsets.only(top: 2), child: s),
             ],
           );
     Widget only(int q) => Padding(
@@ -823,9 +957,10 @@ class _RowState extends State<_Row> {
 
     final sourceDoubt = _doubt(theme, pack, widget.passage, notes);
     Widget lineRow(AlignedLine l) {
-      final child = pair(l.source == null ? null : _text(context, l.source!, notes), [
-        for (final s in l.other) _other(context, s, parentDirection: direct),
-      ]);
+      final child = pair(
+        l.source == null ? null : _text(context, l.source!, notes),
+        [for (final s in l.other) _other(context, s, parentDirection: direct)],
+      );
       return gap == 0.0
           ? child
           : Padding(
@@ -864,7 +999,12 @@ class _RowState extends State<_Row> {
                       for (final s
                           in _arranged.extraParts[otherPack] ??
                               partBeside(pack, widget.passage, otherPack))
-                        _otherOf(context, otherPack, s, parentDirection: direct),
+                        _otherOf(
+                          context,
+                          otherPack,
+                          s,
+                          parentDirection: direct,
+                        ),
                     ],
                   ),
                 ),
@@ -893,7 +1033,10 @@ class _RowState extends State<_Row> {
     final Widget mainRow = widget.inRange
         ? DecoratedBox(
             decoration: rs.inRangeDecoration,
-            child: Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: verseRow),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: verseRow,
+            ),
           )
         : verseRow;
 
@@ -929,7 +1072,9 @@ class _RowState extends State<_Row> {
                         ? null
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [for (final t in titles) _title(context, pack, t)],
+                            children: [
+                              for (final t in titles) _title(context, pack, t),
+                            ],
                           ),
                     [for (final t in otherTitles) _title(context, beside!, t)],
                   ),

@@ -1861,4 +1861,10 @@ const french = {
   "occurrences": "occurrences",
   "Choose editions to study together": "Choisir des éditions à étudier ensemble",
   "Study a collection": "Étudier une collection",
+  'Unreviewed AI-assisted definition': 'Définition assistée par IA non vérifiée',
+  'Tatoeba sentence': 'Phrase Tatoeba',
+  'WordNet sense': 'Sens WordNet',
+  'translation of #{0}': 'traduction de #{0}',
+  'links #{0}': 'liens #{0}',
+  'by {0}': 'par {0}',
 };
