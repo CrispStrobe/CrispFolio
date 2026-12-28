@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, hadithEditions;
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/routes.dart';
 import '../data/sessions.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
@@ -743,6 +745,20 @@ class _SessionCard extends StatelessWidget {
                         ),
                     ],
                   ),
+                ),
+                IconButton(
+                  tooltip: tr('Copy link'),
+                  icon: const Icon(Icons.link, size: 20),
+                  onPressed: () {
+                    final link = readerRouteName(
+                      session.primaryId,
+                      compared: session.comparedIds,
+                      ref: session.ref,
+                      endRef: session.endRef,
+                    );
+                    unawaited(Clipboard.setData(ClipboardData(text: link)));
+                    shelf.notices.say(tr('Link copied'));
+                  },
                 ),
                 IconButton(
                   tooltip: tr('Rename session'),
