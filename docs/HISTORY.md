@@ -157,7 +157,7 @@ Completed plan items and lanes, newest first.
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
 - **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,
   among the Hebrew books from Wikisource ([which](SOURCES.md#hebrew-books-from-wikisource)).
-- **Arabic books from Wikisource.** 62 classical works with 8.7 million words: history from al-Ṭabarī to al-Suyūṭī, Ibn Khaldūn's *Muqaddima*, geography
+- **Arabic books from Wikisource.** 77 classical works or volumes with 10.8 million words: history from al-Ṭabarī to Ibn Kathīr and al-Suyūṭī, Ibn Khaldūn's *Muqaddima*, geography
   and travel, *adab*, grammar and dictionaries, theology, law and philosophy, and science. They can be read in the browser, too, and all but five
   were not in the library in any form ([which, and which not](SOURCES.md#arabic-books-from-wikisource)).
 - **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with

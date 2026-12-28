@@ -147,8 +147,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   have no mark.
 - ***Maggid Mishneh*, Ra'avad and *Lechem Mishneh*** Find editions with a clear licence that are complete. Hebrew Wikisource has only
   some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
-- **More from Arabic Wikisource** (`tool/arabic_wikisource.py`). Ibn Kathīr's *al-Bidāya wa-l-nihāya* has 2,296 pages, some of them
-  twice. Name the printed editions behind the texts, where the page numbers or the wording show them.
+- **More about the texts from Arabic Wikisource** (`tool/arabic_wikisource.py`). Add the 900 words of Ibn Kathīr that only the single pages have.
+  Name the printed editions behind the texts, where the page numbers or the wording show them.
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
   them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition

@@ -191,7 +191,13 @@ final _glued = RegExp(r':[א-ת ]+$');
 /// The paragraphs of an Arabic page and whether each is a heading, without the marks of the typists, the names of the book and
 /// of its categories below the text, and what people of today wrote about the book.
 List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult result) {
-  if (_pageMark.allMatches(text).length case final marks when marks > 0) {
+  final isIbnKathir = title.startsWith('البداية والنهاية/');
+  var marks = _pageMark.allMatches(text).length;
+  if (isIbnKathir) {
+    marks += _pageMarkIbnKathir.allMatches(text).length;
+    text = text.replaceAll(_pageMarkIbnKathir, ' ');
+  }
+  if (marks > 0) {
     result.warn('number of a printed page left out', marks);
   }
   final lines = [
@@ -200,8 +206,9 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
   ];
   final names = {...title.split('/'), ...title.split(' - '), title.split(' (').first};
   bool isName(String line) => names.contains(line) || _belowArabic.contains(line);
+  bool isBelow(String line) => isName(line) || isIbnKathir && _belowIbnKathir.contains(line);
   var kept = lines.length;
-  while (kept > 0 && (isName(lines[kept - 1]) || !_letter.hasMatch(lines[kept - 1]))) {
+  while (kept > 0 && (isBelow(lines[kept - 1]) || !_letter.hasMatch(lines[kept - 1]))) {
     kept--;
   }
   if (kept < lines.length) result.warn('category left out', lines.length - kept);
@@ -233,6 +240,14 @@ final _belowArabic = {
   ...'المزهر في علوم اللغة وأنواعها|<الكامل في اللغة|الكتــاب'.split('|'),
 };
 
+/// Categories below pages of Ibn Kathīr's history. In other books these names can be part of the text.
+final _belowIbnKathir = {
+  'كتاب الفتن والملاحم وأشراط الساعة والأمور العظام يوم القيامة',
+  ...'أبو بكر الصديق|عمر بن الخطاب|عقيل بن أبي طالب|يوم الغدير|دلائل النبوة|مراجع|ملاحظات'.split(
+    '|',
+  ),
+};
+
 /// The beginnings of what the typists or an editor wrote about a book, not its author.
 final _today = RegExp(
   '^(?:يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
@@ -251,6 +266,9 @@ final _verse = RegExp(r' *\t[\t ]*');
 
 /// The number of a volume and page of the print, `(1/204)`, on a line of its own.
 final _pageMark = RegExp(r'^ *(?:\(\d+/\d+\)|<ص \d+>) *$', multiLine: true);
+
+/// The number of a printed page in Ibn Kathīr's history. Elsewhere, and after these two verses, it is a citation of sura 38, Ṣād.
+final _pageMarkIbnKathir = RegExp(r'(?<!من فواق *|من المتكلفين\. *)\[ *ص *: *\d+ *\]');
 
 /// A short line such as "The second chapter on…", without a stop at its end, and not a verse.
 final _heading = RegExp(

@@ -124,7 +124,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 33 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, and eight texts of pointed poems, 5.1 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
-| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 62 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī, al-Bīrūnī and others, 8.7 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
+| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 77 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī, al-Bīrūnī and others, 10.8 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -866,9 +866,13 @@ paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
 - **Not chosen**: books of which Wikisource has only parts, such as Yāqūt's *Muʿǧam al-buldān* (3 of 5), al-Muqaddasī, al-Qazwīnī and
   *ʿUyūn al-anbāʾ*; al-Yaʿqūbī's *History*, full of errors from a scan; texts from a site or a modern editor or translator, such as
   Avicenna's *Naǧāt* and Nāṣir-i Ḫusraw; what the library has already.
+- **Ibn Kathīr's *al-Bidāya wa-l-nihāya*** is in 14 volumes, and the book on the end times is a work of its own. Wikisource has each volume twice, as sections
+  and on a single page; the library takes the sections. About 900 words are only on the single pages, such as the year 537 and some lives of the
+  year 74 and after. The year 317, out of place there, stands between 316 and 318 here.
+  `[ص:401]` is the number of a printed page in this work and is left out; in other books, and twice here, it cites sura 38.
 - **Gaps in the source**: *Kitāb al-zahra* lacks chapters 83 and 84, al-Idrīsī climate 7, part 1, and Ibn Khaldūn his preface. *Fiqh al-luġa* is the first of
   two parts. The blessings after the names of the Prophet and his companions are templates at Wikisource and so are not in the dump; the import
-  warns of about 25,000 places.
+  warns of about 40,000 places.
 - **Left out**, with a warning: the numbers of printed pages, names of categories, and what a typist or a modern editor says of the book, such
   as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*.
 - **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
