@@ -99,15 +99,16 @@ class CatalogAudit(unittest.TestCase):
     def test_digest_first_pins_follow_the_reader(self):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()}
-        pin = json.loads(Path("tool/torahcloud_revision.json").read_text())["revision"]
+        from torahcloud_index import rows as published_rows
         for name in ("dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"):
             lines = (verify_catalog.SRC / "works" / f"{name}.g.dart").read_text().splitlines()
             records = [line.split("\t") for line in lines if "\t" in line]
             self.assertTrue(records)
+            if name.startswith("judaica_etext_"):
+                # The two tiers mix several independently pinned registries.
+                self.assertCountEqual(records, list(published_rows(name.replace("_", "-"))))
             for record in records:
                 path, digest, rev = record[6].split("|")
-                if name.startswith("judaica_etext_"):
-                    self.assertEqual(rev, pin)
                 self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
 
     def test_catalogue_rejects_mismatched_pin_data(self):
