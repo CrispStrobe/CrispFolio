@@ -50,6 +50,7 @@ import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
 import 'study_sections.dart';
+import 'vowel_comparison.dart';
 import 'typed.dart' show directionOf;
 
 part 'details/chapter.dart';
