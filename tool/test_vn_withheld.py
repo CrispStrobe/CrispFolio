@@ -48,7 +48,12 @@ class WithheldRegisterTests(unittest.TestCase):
         for key in [('plotinus-enneades','grc'),('michael-in-ethica-v','grc')]:
             self.assertEqual(self.rows[key]['alternatives'][0]['licence'],'CC-BY-SA-4.0')
         self.assertEqual(self.rows['itinerarium-mentis-in-deum','en']['alternatives'][0]['licence'],'CC-BY-NC-4.0')
-        self.assertEqual(self.rows['michael-in-ethica-v','en']['alternatives'],[])
+        for lang in ('grc', 'en'):
+            lead, = [a for a in self.rows['michael-in-ethica-v',lang]['alternatives']
+                     if 'humanitext.ai' in a.get('url', '')]
+            self.assertEqual(lead['status'], 'link-only-export-pending')
+            self.assertEqual(lead['licence'], 'CC-BY-4.0')
+            self.assertNotIn('reader_id', lead)
         self.assertEqual(self.rows['suarez-disputationes-metaphysicae','la']['alternatives'][0]['status'],'permission-needed')
 
     def test_generated_outputs(self):

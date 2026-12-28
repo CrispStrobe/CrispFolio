@@ -24,8 +24,8 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Tommaso de Vio Cajetan: Commentaria in Analytica Posteriora Aristotelis](https://veteranovis.org/works/cajetan-in-analytica-posteriora-aristotelis) · `en` | access-blocked | HTTP 403 on public export; not retried | Unresolved |
 | [Tommaso de Vio Cajetan: Commentaria in Praedicamenta Aristotelis](https://veteranovis.org/works/cajetan-in-categorias-aristotelis) · `en` | access-blocked | HTTP 403 | Unresolved |
 | [Heinrich Lennerz: De Deo uno](https://veteranovis.org/works/lennerz-de-deo-uno) · `la` | access-blocked | HTTP 403; do not retry | Unresolved |
-| [Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium](https://veteranovis.org/works/michael-in-ethica-v) · `en` | access-blocked | VN commentary inventory records new export blocked; no retries or alternate VN access routes. | Unresolved |
-| [Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium](https://veteranovis.org/works/michael-in-ethica-v) · `grc` | access-blocked | VN commentary inventory records new export blocked; no retries or alternate VN access routes. | existing-reader |
+| [Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium](https://veteranovis.org/works/michael-in-ethica-v) · `en` | access-blocked | VN commentary inventory records new export blocked; no retries or alternate VN access routes. | link-only-export-pending |
+| [Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium](https://veteranovis.org/works/michael-in-ethica-v) · `grc` | access-blocked | VN commentary inventory records new export blocked; no retries or alternate VN access routes. | existing-reader; link-only-export-pending |
 | [Luis de Molina: Concordia liberi arbitrii cum gratiae donis, divina praescientia, providentia, praedestinatione et reprobatione](https://veteranovis.org/works/molina-concordia-liberi-arbitrii) · `en` | access-blocked | HTTP 403 on public export; not retried | Unresolved |
 | [Francisco Suárez: Disputationes metaphysicae](https://veteranovis.org/works/suarez-disputationes-metaphysicae) · `en` | access-blocked | HTTP 403; do not retry | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae](https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae) · `es` | export-invalid | section source not identified: section-8545 | Unresolved |
@@ -113,8 +113,12 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 
 Existing reader items are distinct witnesses, not evidence that the VN edition is cleared. Historical scan/catalogue leads are not HQ digital acquisitions. Verify the precise licence and edition before copying. The existing VN originals preserved in the JSON are **not independent alternatives** and never establish translation rights.
 
+### Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium (en)
+- [link-only-export-pending](https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1); CC-BY-4.0; Humanitext Reader, provisional AI translation, 1,059 aligned English sentences reported.
+
 ### Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium (grc)
 - [existing-reader](https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006); CC-BY-SA-4.0; Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections. Reader: `tlg4034.tlg006.1st1k-grc1`.
+- [link-only-export-pending](https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1); CC-BY-4.0; Humanitext Project, direct transcription of Hayduck 1901 pp. 1–72 from print images.
 
 ### Alan of Lille: De fide catholica (la)
 - [permission-needed](https://mlat.uzh.ch/browser#/11755); rights not newly cleared; Exact Migne PL 210, 305–430 (1855), Corpus Corporum ID 11755, four books and prologue; TEI 347,866 bytes; header names Ph. Roelli 2019 encoding and Jan Ctibor 2023 corrections. Sidecar states noncommercial research use, no licence URL. Official site says its own transcriptions are noncommercial share-alike but third-party material requires separate clearance. Request exact reusable grant and digital-base provenance..
@@ -146,7 +150,7 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 - [existing-related-witness](https://id.salamanca.school/texts/W0025); CC-BY-4.0; Báñez De fide, spe et charitate 1584; related II–II material; compare scope, not a complete replacement. Reader: `salamanca.w0025`.
 
 ### Proclus: Elementatio theologica (grc)
-- [independent-hf-partial-verified](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); CC-BY-4.0; 13 selected propositions (12 and 57 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Reader: `neoplatonic.elements-creuzer`.
+- [independent-hf-partial-verified](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); CC-BY-4.0; 13 selected propositions (12, 57 and 171 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Reader: `neoplatonic.elements-creuzer`.
 
 ### Proclus: In Platonis Cratylum commentaria (en)
 - [independent-hf-partial-verified](https://plato-scroll.com/s/taylor-plato-notes-2/); LicenseRef-Public-Domain; Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Reader: `neoplatonic.cratylus-taylor`.

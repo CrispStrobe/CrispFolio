@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit the two missing Creuzer endings without modifying either witness."""
+"""Audit the missing Creuzer endings without modifying either witness."""
 
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ from verify_neoplatonic_greek_sample import Q, edits, tokens, verify
 SUPPLEMENT = Path(__file__).with_name('creuzer_continuations.json')
 # Page numbers refer to the printed Greek. Leaves identify uncompressed
 # archive members, independent of how a viewer numbers the front matter.
-PAGES = {12: (22, 37), 57: (92, 107)}
+PAGES = {12: (22, 37), 57: (92, 107), 171: (256, 271)}
 
 
 def digest(text):
@@ -45,6 +45,34 @@ def verify_scans(scans, supplements):
             raise ValueError(f'wrong Creuzer image: {image}')
 
 
+def check_boundaries(units, supplements, scans=None):
+    data = json.loads(SUPPLEMENT.with_name('creuzer_boundaries.json').read_bytes())
+    registry = json.loads(SUPPLEMENT.with_name('neoplatonic_witnesses.json').read_bytes())
+    greek, = [w for w in registry['works'] if w['language'] == 'grc']
+    if data['source_sha256'] != greek['sha256']:
+        raise ValueError('wrong Greek release')
+    pages = data['checked_pages']
+    if len(units) != 13 or len(pages) != 20:
+        raise ValueError('incomplete page audit')
+    tails = {s['proposition']: s for s in supplements}
+    for unit, check in zip(units, data['propositions'], strict=True):
+        n = check['n']
+        if (unit['id'] != f'el.{n}' or digest(unit['text']) != check['proof_sha256']
+                or check['last_print_page'] not in check['pages_examined']
+                or not all(str(p) in pages for p in check['pages_examined'])):
+            raise ValueError('wrong proof or page boundary')
+        if check['missing_terminal_words'] != len(tokens(tails.get(n, {}).get('text', ''))):
+            raise ValueError('unexpected continuation length')
+        if n in tails:
+            joined_proof(unit, tails[n])
+            page = pages[str(check['last_print_page'])]
+            if (page['jp2_sha256'], page['leaf']) != (tails[n]['scan_sha256'], tails[n]['leaf']):
+                raise ValueError('supplement scan disagrees with boundary audit')
+    if scans is not None:
+        verify_scans(scans, [dict(leaf=p['leaf'], scan_sha256=p['jp2_sha256'])
+                             for p in pages.values()])
+
+
 def audit(wroot, dodds, scans=None):
     """Read only the three previously identified proposition bodies for comparison."""
     # The earlier audit checks the byte pins, position and Roman head numerals.
@@ -52,9 +80,8 @@ def audit(wroot, dodds, scans=None):
     supplements = json.loads(SUPPLEMENT.read_bytes())['continuations']
     if [s['proposition'] for s in supplements] != list(PAGES):
         raise ValueError('missing or duplicate Creuzer continuation')
-    if scans is not None:
-        verify_scans(scans, supplements)
     units = json.loads(wroot)['passages']['proclus-elements-creuzer-1822']
+    check_boundaries(units, supplements, scans)
     root = ET.fromstring(dodds)
     rows = []
     for n in (12, 56, 57):
@@ -84,6 +111,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('wroot', type=Path)
     parser.add_argument('dodds', type=Path)
-    parser.add_argument('--scans', type=Path, help='Directory with leaf37.jp2 and leaf107.jp2')
+    parser.add_argument('--scans', type=Path, help='Directory with the 20 examined JP2 leaves')
     args = parser.parse_args()
     print(json.dumps(audit(args.wroot.read_bytes(), args.dodds.read_bytes(), args.scans), indent=2))
