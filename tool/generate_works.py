@@ -1291,9 +1291,13 @@ def aristotle():
             edition = v.get('edition') or ''
             if v.get('translator') and v['translator'] not in edition:
                 edition = (edition + '; ' if edition else '') + v['translator']
+            place, source_url = v['file'], ''
+            if v.get('format') == 'peters-tei':
+                place = '|'.join(('peters-tei', v['hf_revision'], v['sha256'], place))
+                source_url = v['source_url']
             yield row(f"{w['base_id']}.{v['pack_suffix']}", v['language'], v['bytes'], w['author'],
-                      w['title'], edition, v['file'], v['licence'], v['credit'],
-                      group=shelf, description=note)
+                      w['title'], edition, place, v['licence'], v['credit'],
+                      group=shelf, description=note, source_url=source_url)
 
 
 PLATO_SHELVES = {
@@ -1349,6 +1353,20 @@ def philosophy_translations():
                   w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
+def political_philosophy():
+    data = json.loads(read(HERE + '/tool/political_philosophy_works.json'))
+    for w in data['works']:
+        yield row('political-philosophy.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def early_modern_thought():
+    data = json.loads(read(HERE + '/tool/early_modern_works.json'))
+    for w in data['works']:
+        yield row('early-modern-thought.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
 def hq_editions(name):
     # The generator also runs under python -I, without tool/ on sys.path.
     return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
@@ -1364,6 +1382,8 @@ COLLECTIONS = {
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
+    'political-philosophy': political_philosophy,
+    'early-modern-thought': early_modern_thought,
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),

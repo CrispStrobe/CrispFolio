@@ -227,4 +227,12 @@ wikisource-fr.galen-de-sectis-ad-eos-qui-introducuntur	fr	59	Galen	De sectis ad 
 wikisource-fr.galen-de-optima-secta-ad-thrasybulum	fr	178	Galen	De optima secta ad Thrasybulum	Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856); tr. Charles Daremberg	wikisource-fr/galen-de-optima-secta-ad-thrasybulum.xml
 wikisource-fr.galen-de-locis-affectis	fr	628	Galen	De locis affectis	Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856); tr. Charles Daremberg	wikisource-fr/galen-de-locis-affectis.xml
 wikisource-fr.galen-ad-glauconem-de-methodo-medendi	fr	200	Galen	Ad Glauconem de methodo medendi	Œuvres anatomiques, physiologiques et médicales de Galien, vol. II (Paris, 1856); tr. Charles Daremberg	wikisource-fr/galen-ad-glauconem-de-methodo-medendi.xml
+wikisource-fr.porete-mirouer-des-simples-ames	fr	362	Marguerite Porete	Le Mirouer des simples ames anienties	Chantilly, Bibliothèque du Musée Condé, Ms 157 (15e siècle)	wikisource-fr/porete-mirouer-des-simples-ames.xml
+wikisource-fr.la-coche-manuscrit-1542	fr	70	Marguerite de Navarre	La Coche (manuscrit 1542)	Chantilly, Bibliothèque du Musée Condé, Ms 522 (1542)	wikisource-fr/la-coche-manuscrit-1542.xml
+wikisource-fr.livre-des-esperitz	fr	16	Anonymous	Le Livre des esperitz	Cambridge, Trinity College, MS O.8.29 (milieu du XVe siècle)	wikisource-fr/livre-des-esperitz.xml
+wikisource-fr.chanson-de-roland-oxford	fr	217	Turold	La Chanson de Roland (manuscrit d’Oxford)	Oxford, Bodleian Library, MS Digby 23, part 2 (12e siècle)	wikisource-fr/chanson-de-roland-oxford.xml
+wikisource-fr.grivoise-du-temps-charoloise	fr	421	Anonymous (attributed to Louise-Anne de Bourbon-Condé)	La Grivoise du temps ou la Charoloise (manuscrit 1747)	Châteauroux, Médiathèque de Châteauroux, manuscrit daté de 1747	wikisource-fr/grivoise-du-temps-charoloise.xml
+wikisource-fr.villard-de-honnecourt-planches	fr	9	Villard de Honnecourt	Carnet de Villard de Honnecourt — liste des planches	Paris, Bibliothèque nationale de France, fr. 19093 (13e siècle)	wikisource-fr/villard-de-honnecourt-planches.xml
+wikisource-fr.vitae-sanctorum-ms149	la	18	Anonymous	Vitae sanctorum (MS 149, partial)	Clermont-Ferrand, Bibliothèque du patrimoine de Clermont Auvergne Métropole, MS 149 (12e-15e siècle)	wikisource-fr/vitae-sanctorum-ms149.xml
+wikisource-fr.langaige-du-bresil	fr	4	Anonymous (attributed to Jehan Lamy)	Le langaige du Bresil	Paris, Bibliothèque nationale de France, fr. 24269, fol. 53r-54r (vers 1540)	wikisource-fr/langaige-du-bresil.xml
 ''';

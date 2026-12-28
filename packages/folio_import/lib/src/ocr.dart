@@ -218,11 +218,13 @@ final _bkvHead = RegExp(
   r'^(?:Source: Bibliothek der Kirchenväter|Text converted from the BKV EPUB|'
   r'Titel Werk: |Titel Version: )',
 );
-final _bkvChapter = RegExp(r'^[IVXLC]+\.? KAPITEL\b');
+final _bkvChapter = RegExp(r'^[IVXLC]+\.?\s+Kapitel\b', caseSensitive: false);
 
 /// The place of a note, as [_placeNotes] writes it, and a page number before a word.
+/// A reference such as "S. 24 f." is not a page marker.
 final _bkvMarks = RegExp(
-  '\u0001(\\d+)\u0001(?: (?=[.,;:!?)”]))?|\\bS\\. ?(\\d+)(?=\\p{L}|[„»(\\[])',
+  '\u0001(\\d+)\u0001(?: (?=[.,;:!?)”]))?|'
+  '\\bS\\. ?(\\d+)(?!\\s*f(?:f)?\\.)(?=\\s*(?:\\p{L}|[„»(\\[]))',
   unicode: true,
 );
 

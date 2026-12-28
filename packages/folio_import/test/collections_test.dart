@@ -84,7 +84,7 @@ void main() {
     for (final (name, count) in [
       ('hq-arabic', 128),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 45),
+      ('arabic-vocalized', 52),
       ('tafsir', 70),
       ('quran-studies', 50),
     ]) {
@@ -1108,8 +1108,10 @@ void main() {
       final life = bonaventure.where((w) => w.title.contains('Life of Christ')).single;
       expect(life.author, 'Pseudo-Bonaventure');
       final publicDomain = await worksOf(named('public-domain'));
-      expect(publicDomain, hasLength(15));
+      expect(publicDomain, hasLength(210));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
+      expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
+      expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
       expect(scta, hasLength(211));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
@@ -1120,6 +1122,105 @@ void main() {
       );
     },
   );
+  test('Political philosophy collection holds its thirteen Project Gutenberg works', () async {
+    final works = await worksOf(named('political-philosophy'));
+    expect(works, hasLength(13));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'political-philosophy.pg1232',
+        'political-philosophy.pg3207',
+        'political-philosophy.pg7370',
+        'political-philosophy.pg3300',
+        'political-philosophy.pg34901',
+        'political-philosophy.pg61',
+        'political-philosophy.pg147',
+        'political-philosophy.pg3420',
+        'political-philosophy.pg10827',
+        'political-philosophy.pg62757',
+        'political-philosophy.pg11224',
+        'political-philosophy.pg67363',
+        'political-philosophy.pg3742',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(
+      named('political-philosophy').entry(works.first).info().licence.id,
+      'LicenseRef-Public-Domain',
+    );
+    expect(works.first.place, contains('/project-gutenberg/'));
+  });
+  test('French Wikisource includes Porete and La Coche from Chantilly manuscripts', () async {
+    final collection = named('wikisource-french');
+    final works = await worksOf(collection);
+    expect(works, hasLength(234));
+    final porete = works.singleWhere((w) => w.id.endsWith('.porete-mirouer-des-simples-ames'));
+    expect(porete.author, 'Marguerite Porete');
+    expect(porete.language, 'fr');
+    expect(porete.title, 'Le Mirouer des simples ames anienties');
+    expect(porete.place, 'wikisource-fr/porete-mirouer-des-simples-ames.xml');
+    expect(collection.entry(porete).info().licence.id, 'LicenseRef-Public-Domain');
+    final coche = works.singleWhere((w) => w.id.endsWith('.la-coche-manuscrit-1542'));
+    expect(coche.author, 'Marguerite de Navarre');
+    expect(coche.language, 'fr');
+    expect(coche.title, 'La Coche (manuscrit 1542)');
+    expect(coche.place, 'wikisource-fr/la-coche-manuscrit-1542.xml');
+    expect(collection.entry(coche).info().licence.id, 'LicenseRef-Public-Domain');
+    final esperitz = works.singleWhere((w) => w.id.endsWith('.livre-des-esperitz'));
+    expect(esperitz.author, 'Anonymous');
+    expect(esperitz.language, 'fr');
+    expect(esperitz.title, 'Le Livre des esperitz');
+    expect(esperitz.place, 'wikisource-fr/livre-des-esperitz.xml');
+    expect(collection.entry(esperitz).info().licence.id, 'LicenseRef-Public-Domain');
+    final roland = works.singleWhere((w) => w.id.endsWith('.chanson-de-roland-oxford'));
+    expect(roland.author, 'Turold');
+    expect(roland.title, 'La Chanson de Roland (manuscrit d’Oxford)');
+    expect(roland.place, 'wikisource-fr/chanson-de-roland-oxford.xml');
+    final grivoise = works.singleWhere((w) => w.id.endsWith('.grivoise-du-temps-charoloise'));
+    expect(grivoise.language, 'fr');
+    expect(grivoise.title, 'La Grivoise du temps ou la Charoloise (manuscrit 1747)');
+    expect(grivoise.place, 'wikisource-fr/grivoise-du-temps-charoloise.xml');
+    expect(collection.entry(grivoise).info().licence.id, 'LicenseRef-Public-Domain');
+    final villard = works.singleWhere((w) => w.id.endsWith('.villard-de-honnecourt-planches'));
+    expect(villard.author, 'Villard de Honnecourt');
+    expect(villard.place, 'wikisource-fr/villard-de-honnecourt-planches.xml');
+    final vitae = works.singleWhere((w) => w.id.endsWith('.vitae-sanctorum-ms149'));
+    expect(vitae.language, 'la');
+    expect(vitae.title, 'Vitae sanctorum (MS 149, partial)');
+    expect(vitae.place, 'wikisource-fr/vitae-sanctorum-ms149.xml');
+    final bresil = works.singleWhere((w) => w.id.endsWith('.langaige-du-bresil'));
+    expect(bresil.language, 'fr');
+    expect(bresil.title, 'Le langaige du Bresil');
+    expect(bresil.place, 'wikisource-fr/langaige-du-bresil.xml');
+  });
+  test('Early modern collection holds its fourteen Project Gutenberg works', () async {
+    final works = await worksOf(named('early-modern-thought'));
+    expect(works, hasLength(14));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'early-modern-thought.pg3600',
+        'early-modern-thought.pg23306',
+        'early-modern-thought.pg70091',
+        'early-modern-thought.pg4650',
+        'early-modern-thought.pg14913',
+        'early-modern-thought.pg9105',
+        'early-modern-thought.pg46921',
+        'early-modern-thought.pg45001',
+        'early-modern-thought.pg64392',
+        'early-modern-thought.pg19690',
+        'early-modern-thought.pg35110',
+        'early-modern-thought.pg24526',
+        'early-modern-thought.pg1911',
+        'early-modern-thought.pg274',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(
+      named('early-modern-thought').entry(works.first).info().licence.id,
+      'LicenseRef-Public-Domain',
+    );
+  });
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
       for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])

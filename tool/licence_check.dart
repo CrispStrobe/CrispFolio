@@ -20,6 +20,43 @@ const _allowed = {
 /// The font files of the app, with their licence beside them.
 const _fonts = 'app/assets/fonts/';
 
+/// The clearance ledger grows with the catalogue. Bound each metadata record
+/// independently, reject missing evidence and keep text files out of the audit.
+bool _clearanceLedger(File file) {
+  final registry = jsonDecode(file.readAsStringSync()) as Object?;
+  if (registry is! Map<String, Object?>) return false;
+  if (registry case {
+    'metadata': final Map<String, Object?> metadata,
+    'items': final List<Object?> items,
+  }) {
+    if (registry.length != 2 || utf8.encode(jsonEncode(metadata)).length > 4096) return false;
+    final seen = <String>{};
+    for (final item in items) {
+      if (item case {
+        'id': final String id,
+        'status': final String status,
+        'mirror': final bool mirror,
+        'rights': final Map<String, Object?> rights,
+        'source': final Map<String, Object?> source,
+      }) {
+        if (id.isEmpty ||
+            !seen.add(id) ||
+            !const {'cleared', 'pending', 'excluded'}.contains(status) ||
+            mirror && status != 'cleared' ||
+            rights.isEmpty ||
+            source.isEmpty ||
+            utf8.encode(jsonEncode(item)).length > 4096) {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    }
+    return items.isNotEmpty;
+  }
+  return false;
+}
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -69,7 +106,9 @@ void main(List<String> arguments) {
     if (path.endsWith('.folio') && !fixture) {
       problems.add('$path: packs are not kept in the repository');
     }
-    if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
+    if (path == 'tool/hf_clearance.json') {
+      if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
+    } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }
   }

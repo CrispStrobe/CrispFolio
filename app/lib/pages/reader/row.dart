@@ -171,6 +171,7 @@ class _Row extends StatefulWidget {
     required this.rows,
     required this.layoutCache,
     required this.rowStyle,
+    required this.controller,
     required this.pack,
     required this.passage,
     required this.view,
@@ -178,9 +179,6 @@ class _Row extends StatefulWidget {
     this.extraColumns = const [],
     required this.marked,
     this.reveal,
-    required this.selected,
-    required this.counterparts,
-    required this.active,
     this.inRange = false,
     required this.onWord,
     required this.onPassage,
@@ -191,6 +189,7 @@ class _Row extends StatefulWidget {
   final Map<int, BuildContext> rows;
   final _RowLayoutCache layoutCache;
   final _RowStyle rowStyle;
+  final ReaderController controller;
   final Pack pack;
   final int passage;
   final ReadingView view;
@@ -198,9 +197,6 @@ class _Row extends StatefulWidget {
   final List<Pack> extraColumns;
   final List<Span> marked;
   final TokenReveal? reveal;
-  final (Pack, int, int)? selected;
-  final (Pack, Set<int>)? counterparts;
-  final bool active;
   final bool inRange;
   final void Function(Pack pack, int token) onWord;
   final VoidCallback onPassage;
@@ -214,14 +210,88 @@ class _Row extends StatefulWidget {
 class _RowState extends State<_Row> {
   static final _headRef = RegExp(r'^head\d*$');
 
+  bool _wasHighlighted = false;
+
+  bool _isHighlighted() {
+    final d = widget.controller.detail;
+    if (d == null) return false;
+    if (d.word == null && widget.passage >= d.passage && widget.passage <= d.lastPassage) {
+      return true;
+    }
+    final word = d.word;
+    if (word != null) {
+      final (p, from, to) = word;
+      if (identical(p, widget.pack) &&
+          to > widget.pack.start(widget.passage) &&
+          from < widget.pack.end(widget.passage)) {
+        return true;
+      }
+      if (widget.beside != null && identical(p, widget.beside)) {
+        for (final s in _arranged.lines) {
+          for (final part in s.other) {
+            if (to > part.from && from < part.to) return true;
+          }
+        }
+        for (final q in [..._arranged.only.before, ..._arranged.only.after]) {
+          if (to > widget.beside!.start(q) && from < widget.beside!.end(q)) return true;
+        }
+      }
+      for (final extra in widget.extraColumns) {
+        if (identical(p, extra)) {
+          for (final part in partBeside(widget.pack, widget.passage, extra)) {
+            if (to > part.from && from < part.to) return true;
+          }
+        }
+      }
+    }
+    final cp = widget.beside == null ? null : widget.controller.counterparts;
+    if (cp != null && cp.$2.isNotEmpty) {
+      final (cpPack, tokens) = cp;
+      if (identical(cpPack, widget.pack)) {
+        final start = widget.pack.start(widget.passage), end = widget.pack.end(widget.passage);
+        for (final t in tokens) {
+          if (t >= start && t < end) return true;
+        }
+      } else if (widget.beside != null && identical(cpPack, widget.beside)) {
+        for (final s in _arranged.lines) {
+          for (final part in s.other) {
+            for (final t in tokens) {
+              if (t >= part.from && t < part.to) return true;
+            }
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  void _onDetailChanged() {
+    final now = _shown != null && _isHighlighted();
+    if (now || _wasHighlighted) {
+      _wasHighlighted = now;
+      if (mounted) setState(() {});
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     widget.rows[widget.passage] = context;
+    widget.controller.detailChanges.addListener(_onDetailChanged);
+  }
+
+  @override
+  void didUpdateWidget(_Row oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.detailChanges.removeListener(_onDetailChanged);
+      widget.controller.detailChanges.addListener(_onDetailChanged);
+    }
   }
 
   @override
   void dispose() {
+    widget.controller.detailChanges.removeListener(_onDetailChanged);
     if (widget.rows[widget.passage] == context) widget.rows.remove(widget.passage);
     super.dispose();
   }
@@ -231,13 +301,23 @@ class _RowState extends State<_Row> {
     return dot < 0 ? null : ref.substring(0, dot);
   }
 
-  Set<int> _counterparts(Pack pack) =>
-      identical(widget.counterparts?.$1, pack) ? widget.counterparts!.$2 : const {};
+  Set<int> _counterparts(Pack pack) {
+    final cp = widget.beside == null ? null : widget.controller.counterparts;
+    return cp != null && identical(cp.$1, pack) ? cp.$2 : const {};
+  }
 
-  (int, int)? _selected(Pack pack) => switch (widget.selected) {
+  (int, int)? _selected(Pack pack) => switch (widget.controller.detail?.word) {
     (final p, final from, final to) when identical(p, pack) => (from, to),
     _ => null,
   };
+
+  bool get _active {
+    final d = widget.controller.detail;
+    return d != null &&
+        d.word == null &&
+        widget.passage >= d.passage &&
+        widget.passage <= d.lastPassage;
+  }
 
   /// What stands together, worked out anew only if something else is shown.
   late _RowArrangement _arranged;
@@ -362,6 +442,7 @@ class _RowState extends State<_Row> {
       citations: isSource ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),
       onCitation: isSource ? widget.onCitation : null,
+      cursor: false,
     );
   }
 
@@ -437,6 +518,7 @@ class _RowState extends State<_Row> {
     final notes = pack.annotationsOf(widget.passage);
     final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line');
     _arrange(rs.bySentence);
+    _wasHighlighted = _isHighlighted();
     final lines = _arranged.lines;
     final onlyPassages = _arranged.only;
     final columns = rs.columns;
@@ -464,36 +546,33 @@ class _RowState extends State<_Row> {
             : tr('Details of {0}, marked', [shownRef(ref, pack.info.references)]),
         excludeSemantics: true,
         onTap: widget.onPassage,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onPassage,
-            child: Container(
-              width: gutter - 8,
-              constraints: BoxConstraints(minHeight: line),
-              padding: EdgeInsets.only(top: math.max(0, (line - 23) / 2)),
-              alignment: Alignment.topCenter,
-              decoration: widget.active
-                  ? BoxDecoration(
-                      color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(6),
-                    )
-                  : null,
-              child: marked == null
-                  ? numLabel
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        numLabel,
-                        Icon(
-                          marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
-                          size: 16,
-                          color: theme.colorScheme.primary,
-                        ),
-                      ],
-                    ),
-            ),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onPassage,
+          child: Container(
+            width: gutter - 8,
+            constraints: BoxConstraints(minHeight: line),
+            padding: EdgeInsets.only(top: math.max(0, (line - 23) / 2)),
+            alignment: Alignment.topCenter,
+            decoration: _active
+                ? BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(6),
+                  )
+                : null,
+            child: marked == null
+                ? numLabel
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      numLabel,
+                      Icon(
+                        marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
+                        size: 16,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -599,14 +678,17 @@ class _RowState extends State<_Row> {
             children: [for (final l in lines) lineRow(l), ?sourceDoubt],
           );
 
-    final Widget verseRow = Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        number,
-        const SizedBox(width: 8),
-        Expanded(child: content),
-        if (narrow) const SizedBox(width: 10),
-      ],
+    final Widget verseRow = MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          number,
+          const SizedBox(width: 8),
+          Expanded(child: content),
+          if (narrow) const SizedBox(width: 10),
+        ],
+      ),
     );
     final Widget mainRow = widget.inRange
         ? Container(

@@ -1,11 +1,19 @@
-"""Start fetching Flutter's required fonts alongside the renderer in release builds."""
+"""Start fetching Flutter's required fonts alongside the renderer and populate the PWA service worker in release builds."""
 
 import json
+import sys
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
 MARKER = "<!-- Flutter startup resources -->"
+SW_VERSION_TOKEN = "__CRISPFOLIO_CACHE_VERSION__"
+SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
+
+# Directories with large optional corpora or on-demand codecs are cached at
+# runtime on first fetch rather than eagerly precached on install.
+_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
+_SKIP_PRECACHE_FILES = {"sw.js", ".nojekyll", "flutter_service_worker.js"}
 
 
 def optimize(site: Path) -> None:
@@ -27,5 +35,47 @@ def optimize(site: Path) -> None:
     html.write_text(source.replace(MARKER, "\n  ".join(hints)), encoding="utf-8")
 
 
+def write_service_worker(site: Path, version: str) -> list[str]:
+    """Stamps the build cache version and precache asset list into sw.js."""
+    sw = site / "sw.js"
+    if not sw.is_file():
+        raise ValueError(f"Missing service worker template {sw}")
+    template = sw.read_text(encoding="utf-8")
+    if SW_VERSION_TOKEN not in template or SW_PRECACHE_MARKER not in template:
+        raise ValueError("Service worker template is missing required placeholders")
+
+    urls = ["./"]
+    for path in sorted(site.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(site)
+        if rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES:
+            continue
+        if rel.name.startswith(".") or rel.suffix == ".symbols" or rel.suffix == ".map":
+            continue
+        # Keep deferred wasm parts out of initial install precache; they are cached on demand.
+        if ".part." in rel.name or rel.name.startswith("main.dart_module"):
+            continue
+        urls.append("./" + "/".join(quote(part) for part in rel.parts))
+
+    prefix, rest = template.split(SW_PRECACHE_MARKER, 1)
+    end_bracket = rest.find("];")
+    if end_bracket < 0:
+        raise ValueError("Malformed precache list placeholder in sw.js")
+    precache_json = json.dumps(urls, indent=2)
+    rendered = (
+        prefix.replace(SW_VERSION_TOKEN, version)
+        + precache_json
+        + ";"
+        + rest[end_bracket + 2 :]
+    )
+    sw.write_text(rendered, encoding="utf-8")
+    return urls
+
+
 if __name__ == "__main__":
-    optimize(Path("app/build/web"))
+    site = Path("app/build/web")
+    if len(sys.argv) >= 3 and sys.argv[1] == "--sw":
+        write_service_worker(site, sys.argv[2])
+    else:
+        optimize(site)

@@ -6,6 +6,7 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, 
 import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
 import '../../data/reading_view.dart';
+import '../../data/reading_workspace.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
 import '../../words/words.dart';
@@ -161,13 +162,13 @@ class ReaderController extends ChangeNotifier {
     if (lo < 0 || hi >= _pack.passageCount) return;
     _citedRange = (start: lo, end: hi);
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void clearCitedRange() {
     if (_citedRange == null) return;
     _citedRange = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void dismissLinkNotices() {
@@ -175,7 +176,7 @@ class ReaderController extends ChangeNotifier {
     _missingCompared = const [];
     _incompatibleCompared = const [];
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   Detail? _detail;
@@ -183,6 +184,31 @@ class ReaderController extends ChangeNotifier {
 
   bool _following = false;
   bool get following => _following;
+
+  /// Incremented on every [detail] or [following] change so only the study pane
+  /// and affected passage rows rebuild when tapping a word or following study.
+  final detailChanges = ValueNotifier<int>(0);
+
+  /// Incremented on structural reader changes (pack, parallel texts, view,
+  /// anchor, cited range, link notices, or opening/closing the detail pane).
+  final layoutChanges = ValueNotifier<int>(0);
+
+  (Pack, Set<int>)? _cachedCounterparts;
+  Detail? _counterpartsDetail;
+  Pack? _counterpartsBeside;
+  Pack? _counterpartsPack;
+
+  void _notifyLayout() {
+    layoutChanges.value++;
+    detailChanges.value++;
+    notifyListeners();
+  }
+
+  void _notifyDetail({required bool structural}) {
+    if (structural) layoutChanges.value++;
+    detailChanges.value++;
+    notifyListeners();
+  }
 
   Detail get currentStudy => Detail.passage(
     _pack,
@@ -193,9 +219,10 @@ class ReaderController extends ChangeNotifier {
   );
 
   void followStudy() {
+    final wasNull = _detail == null;
     _following = true;
     _detail = currentStudy;
-    notifyListeners();
+    _notifyDetail(structural: wasNull);
   }
 
   /// Update after scrolling settles so that intermediate verses do not start
@@ -250,7 +277,7 @@ class ReaderController extends ChangeNotifier {
         _ => null,
       };
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   var _closed = false;
@@ -278,7 +305,7 @@ class ReaderController extends ChangeNotifier {
     if (fresh[shelf.beside[info.id]] == null && fresh.containsKey(shelf.beside[info.id])) {
       shelf.beside.remove(info.id);
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Updates the tracked top visible passage without rebuilding the full reader.
@@ -316,7 +343,7 @@ class ReaderController extends ChangeNotifier {
     current.value = passage;
     if (_following) _detail = currentStudy;
     savePlace();
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Persists the current passage reference and returns it. When [persist] is
@@ -330,9 +357,10 @@ class ReaderController extends ChangeNotifier {
 
   void selectDetail(Detail? detail) {
     if (!_following && identical(_detail, detail)) return;
+    final structural = (_detail == null) != (detail == null);
     _following = false;
     _detail = detail;
-    notifyListeners();
+    _notifyDetail(structural: structural);
   }
 
   void clearDetail() => selectDetail(null);
@@ -408,10 +436,20 @@ class ReaderController extends ChangeNotifier {
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {
+    if (identical(_counterpartsDetail, _detail) &&
+        identical(_counterpartsBeside, _beside) &&
+        identical(_counterpartsPack, _pack)) {
+      return _cachedCounterparts;
+    }
+    _counterpartsDetail = _detail;
+    _counterpartsBeside = _beside;
+    _counterpartsPack = _pack;
     final word = _detail?.word, other = _beside;
-    if (word == null || other == null || !linked(_pack, other)) return null;
+    if (word == null || other == null || !linked(_pack, other)) {
+      return _cachedCounterparts = null;
+    }
     final (sourcePack, from, to) = word;
-    return identical(sourcePack, _pack)
+    return _cachedCounterparts = identical(sourcePack, _pack)
         ? (other, linkedTo(_pack, from, to, other))
         : (_pack, linkedTo(other, from, to, _pack));
   }
@@ -420,7 +458,7 @@ class ReaderController extends ChangeNotifier {
   Future<void> setView(ReadingView view) async {
     shelf.views[info.id] = view;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings();
   }
 
@@ -435,7 +473,7 @@ class ReaderController extends ChangeNotifier {
       _anchor = current.value;
       _beside = null;
       _extraColumns.clear();
-      notifyListeners();
+      _notifyLayout();
       return const BesideCleared();
     }
     // Whoever chooses a text wants to see it.
@@ -449,8 +487,60 @@ class ReaderController extends ChangeNotifier {
     _anchor = current.value;
     _beside = other;
     _extraColumns.removeWhere((p) => p.info.id == other.info.id);
-    notifyListeners();
+    _notifyLayout();
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
+  }
+
+  ReadingWorkspace snapshot(String name, {required bool roomy}) => ReadingWorkspace(
+    name: name.trim(),
+    source: info.id,
+    ref: _pack.refs[current.value],
+    start: citedRangeStartRef,
+    end: citedRangeEndRef,
+    editions: [for (final p in compared) p.info.id, for (final c in requestedCommentaries) c.id],
+    alignments: {for (final p in compared) p.info.id: ?ReadingWorkspace.alignment(info, p.info)},
+    view: viewFor(roomy: roomy),
+    preset: shelf.studyPreset,
+    bySentence: shelf.bySentence,
+  );
+
+  /// Leave the current study untouched if its saved reference no longer resolves.
+  /// Stale columns are cleared even when every requested edition is missing.
+  Future<CompareResult?> restoreWorkspace(ReadingWorkspace item, {required bool roomy}) async {
+    if (item.source != info.id) return null;
+    int? resolve(String? ref) {
+      if (ref == null) return null;
+      final matches = _pack.find(ref);
+      return matches.length == 1 && _pack.refs[matches.single] == ref ? matches.single : null;
+    }
+
+    final at = resolve(item.ref), start = resolve(item.start), end = resolve(item.end);
+    if (at == null || item.start != null && start == null || item.end != null && end == null) {
+      return null;
+    }
+    final result = await compareWith(item.editions, roomy: roomy, replace: true);
+    if (_closed) return null;
+    _citedRange = start == null ? null : (start: start, end: end ?? start);
+    _missingRef = null;
+    _detail = null;
+    _following = false;
+    shelf.studyPreset = item.preset;
+    shelf.bySentence = item.bySentence;
+    if (_beside == null) {
+      shelf.beside.remove(info.id);
+    } else {
+      shelf.beside[info.id] = _beside!.info.id;
+    }
+    shelf.views[info.id] = item.view;
+    if (current.value != at) {
+      _earlier.add(current.value);
+      _later.clear();
+    }
+    _anchor = current.value = at;
+    savePlace(persist: false);
+    notifyListeners();
+    await shelf.saveSettings();
+    return result;
   }
 
   /// Puts the texts with [ids] beside this one, as a link asks for: one in any
@@ -458,7 +548,11 @@ class ReaderController extends ChangeNotifier {
   /// Burnet + Loeb + Jowett, etc.) side by side in columns. Commentaries are
   /// tracked for the study-notes pane, and missing or incompatible editions are
   /// recorded explicitly without silently substituting another edition.
-  Future<CompareResult> compareWith(Iterable<String> ids, {required bool roomy}) async {
+  Future<CompareResult> compareWith(
+    Iterable<String> ids, {
+    required bool roomy,
+    bool replace = false,
+  }) async {
     final others = <Pack>[];
     final commentaries = <PackInfo>[];
     final missing = <String>[];
@@ -493,6 +587,11 @@ class ReaderController extends ChangeNotifier {
         incompatible.add(other.info);
       }
     }
+    if (_closed) return const CompareResult();
+    if (replace) {
+      _beside = null;
+      _extraColumns.clear();
+    }
     _requestedCommentaries = commentaries;
     _missingCompared = missing;
     _incompatibleCompared = incompatible;
@@ -508,7 +607,7 @@ class ReaderController extends ChangeNotifier {
         ..clear()
         ..addAll(others.skip(1));
     }
-    notifyListeners();
+    _notifyLayout();
     return CompareResult(
       opened: others,
       commentaries: commentaries,
@@ -535,7 +634,7 @@ class ReaderController extends ChangeNotifier {
     if (extra != null) {
       _extraColumns.removeWhere((p) => p.info.id == id);
       _anchor = current.value;
-      notifyListeners();
+      _notifyLayout();
       return _beside == null
           ? const BesideCleared()
           : BesideShown(_beside!, isMachine: Shelf.isMachine(_beside!.info.id));
@@ -547,7 +646,7 @@ class ReaderController extends ChangeNotifier {
         await shelf.saveSettings(quiet: true);
         _beside = next;
         _anchor = current.value;
-        notifyListeners();
+        _notifyLayout();
         return BesideShown(next, isMachine: Shelf.isMachine(next.info.id));
       }
       return setBeside(null, roomy: roomy);
@@ -565,7 +664,7 @@ class ReaderController extends ChangeNotifier {
     if (!compared.any((p) => p.info.id == id)) _extraColumns.add(other);
     shelf.views[info.id] = ReadingView.columns;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings(quiet: true);
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
@@ -585,13 +684,15 @@ class ReaderController extends ChangeNotifier {
       _detail = Detail.word(next, d.token!);
     }
     _beside = next;
-    notifyListeners();
+    _notifyLayout();
   }
 
   @override
   void dispose() {
     _closed = true;
     current.dispose();
+    detailChanges.dispose();
+    layoutChanges.dispose();
     super.dispose();
   }
 }

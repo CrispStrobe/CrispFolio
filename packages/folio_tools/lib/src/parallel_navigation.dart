@@ -1,8 +1,11 @@
 /// Read-only suggestions between two installed texts.
 library;
 
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
@@ -10,6 +13,8 @@ import '../division_alignment.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'translation.dart';
+
+part 'parallel_map.dart';
 
 typedef ParallelPreview = ({int passage, int token, String text});
 typedef ParallelSuggestions = ({String method, List<ParallelPreview> choices});
@@ -150,6 +155,10 @@ int? sequenceMatch(List<int> a, int passage, List<int> b) {
 class ParallelIndex {
   ParallelIndex(this.source, this.target);
   final Pack source, target;
+  late final _reference = source.info.references == 'bible' && target.info.references == 'bible';
+  late final _shared =
+      sharesWrootChunks(source.info, target.info) ||
+      hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
   late final _left = passageSizes(source), _right = passageSizes(target);
   late final _plan = divisionPlan(_left, _right) ?? _chaptersPlan(source, target);
   late final _points = landmarks(source, target, _plan!);
@@ -185,7 +194,7 @@ class ParallelIndex {
       return none;
     }
     final token = (source.start(passage) + source.end(passage)) / 2;
-    if (source.info.references == 'bible' && target.info.references == 'bible') {
+    if (_reference) {
       final choices = <ParallelPreview>[];
       for (final i in alongside(source, passage, target)) {
         if (target.end(i) <= target.start(i)) continue;
@@ -194,10 +203,7 @@ class ParallelIndex {
       }
       return (method: 'reference', choices: choices);
     }
-    final shared =
-        sharesWrootChunks(source.info, target.info) ||
-        hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
-    if (shared) {
+    if (_shared) {
       final ref = source.refs[passage];
       final exact = target.find(ref).where((p) => target.refs[p] == ref).toList();
       if (exact.length != 1) return none;
@@ -216,13 +222,20 @@ class ParallelIndex {
         choices: [for (final at in points) (passage: p, token: at, text: _preview(target, p, at))],
       );
     }
+    final prediction = _predict(passage);
+    return prediction == null ? none : _render(prediction);
+  }
+
+  _Prediction? _predict(int passage) {
+    if (source.end(passage) <= source.start(passage)) return null;
+    final token = (source.start(passage) + source.end(passage)) / 2;
     final plan = _plan;
     var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;
     var first = 0, last = target.passageCount;
     var method = 'position';
     if (plan != null) {
       final index = plan.blocks.indexWhere((p) => p.a <= passage && passage < p.b);
-      if (index < 0) return none;
+      if (index < 0) return null;
       final p = plan.blocks[index];
       first = p.c;
       last = p.d;
@@ -256,6 +269,11 @@ class ParallelIndex {
       }
     }
     final estimate = math.min(stop - 1, y + ((token - x) * (stop - y) / (end - x)).round());
+    return (method, estimate, first, last);
+  }
+
+  ParallelSuggestions _render(_Prediction prediction) {
+    final (method, estimate, first, last) = prediction;
     final center = target.passageOf(estimate);
     final choices = <ParallelPreview>[];
     for (final delta in [0, -1, 1, -2, 2]) {

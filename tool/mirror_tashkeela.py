@@ -15,7 +15,15 @@ SOURCE = "https://sourceforge.net/projects/tashkeela/"
 ZIP_SHA = "bfa2353cabaf4f1e8962f411201e4a4f936a70fa4981758d8994b35d7cf37b33"
 COPYING_SHA = "8a8a53252b926e61acfb4fd7dbb63b15ddd56fd169544d74892051c40d066fca"
 REGISTRY = Path(__file__).with_name("tashkeela_works.json")
-AUTO = re.compile(r"مشكول.{0,30}آليا")
+# Separate file preparation from automatic vocalization. Shamela exports
+# often have the former notice even when the marks are source-supplied.
+AUTO = re.compile(r"(?:مشكول|تشكيل).{0,80}(?:آلي|الي|حاسوبي)", re.S)
+MARKS = re.compile(r"[\u064b-\u0652\u0670]")
+
+
+def automatic_notice(raw):
+    header = MARKS.sub("", raw[:15000].decode("utf-8-sig", errors="ignore"))
+    return bool(AUTO.search(header[:2500]))
 
 
 def lines(raw):
@@ -55,7 +63,7 @@ def acquire(path):
             raw = archive.read(member)
             if sha(raw) != item["sha256"]:
                 raise ValueError("member digest mismatch")
-            if AUTO.search(raw[:5000].decode("utf-8-sig", errors="ignore")):
+            if automatic_notice(raw):
                 raise ValueError("explicit upstream automatic vocalization; not admitted to this batch")
             rows = list(lines(raw))
             credit = ("Taha Zerrouki and Amar Balla, Tashkeela v0.3, GPL-2.0-only, "

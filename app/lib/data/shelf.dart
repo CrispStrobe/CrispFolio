@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show compute, kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -17,10 +17,17 @@ import 'diacritics_fonts.dart';
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'reading_workspace.dart';
 import 'secrets.dart';
+import 'sessions.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
+import 'study_preset.dart';
+
+({ParallelSuggestions result, Uint8List? replacement}) _comparePacks(
+  (Pack, int, Pack, Uint8List?) job,
+) => compareWithMap(job.$1, job.$2, job.$3, job.$4);
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
 typedef Linker = Future<Uint8List> Function(
@@ -187,6 +194,14 @@ class Shelf extends ChangeNotifier
   /// Scoped notifier for bookmarks and notes.
   final marksNotifier = MarksNotifier();
 
+  /// Persistent reading/study sessions, favorite assets, and managed download queue.
+  late final SessionStore sessions = SessionStore(
+    persist: (json) => _save('sessions.json', json),
+    hasAsset: has,
+    installEntry: (entry, {cancel}) => install(entry, cancel: cancel),
+    cancelActive: cancelDownload,
+  );
+
   /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
   final progress = TaskProgressNotifier();
 
@@ -203,6 +218,7 @@ class Shelf extends ChangeNotifier
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
+  StudyPreset studyPreset = StudyPreset.automatic;
   final studyLayouts = <String, Map<String, String>>{};
   final _nlpSelections = <String, String>{};
 
@@ -249,6 +265,53 @@ class Shelf extends ChangeNotifier
   /// The text shown beside another one.
   Map<String, String> beside = {};
   final parallelHistory = ParallelHistory();
+
+  Future<ParallelSuggestions> comparePassages(Pack a, int passage, Pack b) async {
+    final name = parallelMapName(a.info.id, b.info.id);
+    Uint8List? cached;
+    try {
+      cached = await _storage.read(name);
+    } catch (_) {
+      // Cache access is optional, including on read-only storage.
+    }
+    final job = (a, passage, b, cached);
+    final match = a.tokenCount + b.tokenCount < 2000
+        ? _comparePacks(job)
+        : await compute(_comparePacks, job);
+    if (match.replacement case final bytes?) {
+      try {
+        await _storage.write(name, bytes);
+      } catch (_) {
+        // A storage quota must not hide an available comparison.
+      }
+    }
+    return match.result;
+  }
+
+  Future<void> forgetComparison(String a, String b) async {
+    parallelHistory.forget(a, b);
+    for (final name in [parallelMapName(a, b), parallelMapName(b, a)]) {
+      try {
+        await _storage.delete(name);
+      } catch (_) {
+        // Disposable files must not prevent edition removal.
+      }
+    }
+  }
+
+  final workspaces = <ReadingWorkspace>[];
+
+  Future<void> saveWorkspace(ReadingWorkspace item) {
+    workspaces.removeWhere((w) => w.source == item.source && w.name == item.name);
+    workspaces.insert(0, item);
+    return saveSettings(quiet: true);
+  }
+
+  Future<void> deleteWorkspace(ReadingWorkspace item) {
+    workspaces.remove(item);
+    return saveSettings(quiet: true);
+  }
+
   // Only hashes live here. The actual links are layers on installed packs.
   final _alignmentCache = <(String, String), (String, String, String)>{};
 
@@ -571,6 +634,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Set<String> installedModels = {};
+  Set<String> storedModels = {};
 
   /// How much is done, for models being downloaded.
   final modelDownloads = <String, double>{};
@@ -655,13 +719,14 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> load() async {
-    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
+    final (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
       _json('index.json'),
       _json('meaning.json'),
       _loadService(),
       _json('marks.json'),
       _json('choices.json'),
       _json('settings.json'),
+      _json('sessions.json'),
     ).wait;
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
@@ -670,6 +735,7 @@ class Shelf extends ChangeNotifier
       for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
     choices = {...?storedChoices?.cast()};
+    sessions.restore(storedSessions);
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
@@ -681,6 +747,7 @@ class Shelf extends ChangeNotifier
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
+      studyPreset = StudyPreset.values.asNameMap()[s['studyPreset']] ?? StudyPreset.automatic;
       studyLayouts.clear();
       if (s['studyLayouts'] case final Json layouts) {
         for (final entry in layouts.entries) {
@@ -706,6 +773,10 @@ class Shelf extends ChangeNotifier
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
       parallelHistory.restore(s['parallelHistory']);
+      workspaces.clear();
+      if (s['workspaces'] case final List<Object?> saved) {
+        workspaces.addAll(saved.map(ReadingWorkspace.parse).whereType<ReadingWorkspace>());
+      }
       _alignmentCache.clear();
       if (s['alignmentCache'] case final List<Object?> entries) {
         for (final entry in entries.take(128)) {
@@ -839,6 +910,10 @@ class Shelf extends ChangeNotifier
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    storedModels = switch (_models) {
+      build.StoredModelFiles(:final storedFiles) => storedFiles,
+      _ => installedModels,
+    };
     _modelsKnown = true;
     await _loadPrepared();
     library.notify();
@@ -1206,10 +1281,12 @@ class Shelf extends ChangeNotifier
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
+      'studyPreset': studyPreset.name,
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
       'parallelHistory': parallelHistory.toJson(),
+      'workspaces': [for (final item in workspaces) item.toJson()],
       'alignmentCache': [
         for (final e in _alignmentCache.entries)
           [e.key.$1, e.key.$2, e.value.$1, e.value.$2, e.value.$3],
@@ -1362,14 +1439,20 @@ class Shelf extends ChangeNotifier
     final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
+    sessions.trackDownloadStart(entry);
     notifyListeners();
+    Object? failure;
+    var cancelled = false;
     try {
       final built = archive != null
           ? await verifiedLocalArchive(entry, archive, cancel: token)
           : await _download(entry.ticket, (bytes) {
               final before = downloads[id] ?? 0;
               downloads[id] = bytes;
-              if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
+              if (bytes ~/ 500000 != before ~/ 500000) {
+                progress.setDownload(id, bytes);
+                sessions.trackDownloadProgress(id, bytes);
+              }
             }, cancel: token);
       token.throwIfCancelled();
       if (archive != null) {
@@ -1395,10 +1478,17 @@ class Shelf extends ChangeNotifier
         await add(await _withOwnReadings(built.bytes));
       }
       return built.warnings;
+    } on CancelledException {
+      cancelled = true;
+      rethrow;
+    } catch (e) {
+      failure = e;
+      rethrow;
     } finally {
       _downloadCancels.remove(id);
       downloads.remove(id);
       progress.setDownload(id, null);
+      sessions.trackDownloadFinished(id, error: failure, cancelled: cancelled);
       notifyListeners();
     }
   }
@@ -2009,6 +2099,9 @@ class Shelf extends ChangeNotifier
     studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
+    for (final partner in parallelHistory.partners(id)) {
+      await forgetComparison(id, partner);
+    }
     parallelHistory.removeEdition(id);
     _alignmentCache.removeWhere((k, v) => k.$1 == id || k.$2 == id || v.$2 == id);
     await _saveIndex();
@@ -2036,6 +2129,7 @@ class Shelf extends ChangeNotifier
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();
+    sessions.dispose();
     progress.dispose();
     super.dispose();
   }

@@ -1,7 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../data/study_preset.dart';
 import '../words/words.dart';
+
+String _name(StudyPreset preset) => switch (preset) {
+  StudyPreset.automatic => tr('Follow the text'),
+  StudyPreset.biblical => tr('Biblical studies'),
+  StudyPreset.quranic => tr('Quranic studies'),
+  StudyPreset.classical => tr('Classical philology'),
+  StudyPreset.historical => tr('Historical texts'),
+  StudyPreset.manuscript => tr('Manuscript research'),
+};
 
 class StudySection {
   const StudySection(this.id, this.title, this.children, {this.collapsed = false});
@@ -13,21 +23,37 @@ class StudySection {
 /// Stable section IDs keep preferences independent of language and edition.
 /// Sections absent for a particular selection keep their previous settings.
 class StudySections extends StatelessWidget {
-  const StudySections(this.scope, this.sections, {super.key, this.focused = false});
+  const StudySections(this.scope, this.sections, {super.key, this.focused = false, this.first});
   final String scope;
   final List<StudySection> sections;
   final bool focused;
+  final String? first;
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final saved = shelf.studyLayouts[scope] ?? const <String, String>{};
+
     final available = {
       for (final section in sections)
         if (section.children.isNotEmpty) section.id: section,
     };
-    final ids = {...saved.keys.where(available.containsKey), ...available.keys}.toList();
-    String mode(String id) => saved[id] ?? (available[id]!.collapsed ? 'closed' : 'open');
+    Map<String, String> layout(StudyPreset preset) {
+      final saved = shelf.studyLayouts[preset.key(scope)];
+      return {
+        for (final id in {
+          ...?saved?.keys,
+          if (preset == StudyPreset.automatic) ?first,
+          ...preset.priority(scope),
+          ...available.keys,
+        })
+          if (available[id] case final section?)
+            id: saved?[id] ?? (section.collapsed || preset.compact(scope, id) ? 'closed' : 'open'),
+      };
+    }
+
+    final active = layout(shelf.studyPreset);
+    final ids = active.keys;
+    String mode(String id) => active[id]!;
     if (focused) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -37,14 +63,23 @@ class StudySections extends StatelessWidget {
     if (ids.isEmpty) return const SizedBox.shrink();
 
     Future<void> customize() async {
-      final order = [...ids];
-      final modes = {for (final id in ids) id: mode(id)};
+      var preset = shelf.studyPreset;
+      var order = [...ids];
+      var modes = {...active};
+      // Switching presets previews the saved order without changing settings.
+      final drafts = <StudyPreset, Map<String, String>>{};
+      void remember() {
+        drafts[preset] = {for (final id in order) id: modes[id]!};
+      }
+
       final result = await showDialog<String>(
         context: context,
         builder: (context) => StatefulBuilder(
           builder: (context, refresh) {
-            void move(int i, int delta) =>
-                refresh(() => order.insert(i + delta, order.removeAt(i)));
+            void move(int i, int delta) => refresh(() {
+              order.insert(i + delta, order.removeAt(i));
+              remember();
+            });
             return AlertDialog(
               title: Text(tr('Customize study pane')),
               insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
@@ -54,6 +89,24 @@ class StudySections extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      DropdownButtonFormField<StudyPreset>(
+                        decoration: InputDecoration(labelText: tr('Study preset')),
+                        initialValue: preset,
+                        isExpanded: true,
+                        items: [
+                          for (final p in StudyPreset.values)
+                            DropdownMenuItem(value: p, child: Text(_name(p))),
+                        ],
+                        onChanged: (p) {
+                          if (p == null || p == preset) return;
+                          refresh(() {
+                            preset = p;
+                            modes = {...(drafts[p] ?? layout(p))};
+                            order = modes.keys.toList();
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 12),
                       for (final (i, id) in order.indexed)
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -77,7 +130,11 @@ class StudySections extends StatelessWidget {
                                       DropdownMenuItem(value: 'hidden', child: Text(tr('Hidden'))),
                                     ],
                                     onChanged: (v) {
-                                      if (v != null) refresh(() => modes[id] = v);
+                                      if (v == null) return;
+                                      refresh(() {
+                                        modes[id] = v;
+                                        remember();
+                                      });
                                     },
                                   ),
                                 ),
@@ -115,17 +172,22 @@ class StudySections extends StatelessWidget {
         ),
       );
       if (result == null) return;
+      shelf.studyPreset = preset;
       if (result == 'reset') {
-        shelf.studyLayouts.remove(scope);
+        shelf.studyLayouts.remove(preset.key(scope));
       } else {
-        final replacements = order.iterator;
-        shelf.studyLayouts[scope] = {
-          for (final key in {...saved.keys, ...ids})
-            if (!available.containsKey(key))
-              key: saved[key]!
-            else if (replacements.moveNext())
-              replacements.current: modes[replacements.current]!,
-        };
+        for (final entry in drafts.entries) {
+          final key = entry.key.key(scope);
+          final saved = shelf.studyLayouts[key] ?? const <String, String>{};
+          final replacements = entry.value.keys.iterator;
+          shelf.studyLayouts[key] = {
+            for (final key in {...saved.keys, ...ids})
+              if (!available.containsKey(key))
+                key: saved[key]!
+              else if (replacements.moveNext())
+                replacements.current: entry.value[replacements.current]!,
+          };
+        }
       }
       await shelf.saveSettings();
     }
@@ -145,7 +207,7 @@ class StudySections extends StatelessWidget {
         for (final id in ids)
           if (mode(id) != 'hidden')
             KeyedSubtree(
-              key: ValueKey((scope, id, mode(id))),
+              key: ValueKey((shelf.studyPreset, scope, id, mode(id))),
               child: mode(id) == 'closed'
                   ? ExpansionTile(
                       tilePadding: EdgeInsets.zero,

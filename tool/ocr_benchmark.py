@@ -102,12 +102,71 @@ def benchmark(refs, runs, footnotes=None):
     return report
 
 
+def layout_coverage(reference, original, receipt, ranges):
+    """Measure coverage of observed line centres, not word or region accuracy."""
+    page = receipt['page']
+    ocr = original['ocr']
+    if (not original.get('sha256') or receipt['identity']['image'] != original['sha256']
+            or any(page[k] != ocr[k] for k in ('width', 'height'))):
+        raise ValueError('Layout and line boxes must refer to the same scan')
+    observed = [line for line in ocr['lines'] if line['text'].strip()]
+    if not observed or any(len(line['bbox']) != 4 or '\n' in line['text'].strip()
+                           for line in observed):
+        raise ValueError('Use an OCR JSON export with physical line boxes')
+    matches, _ = match_lines(lines(reference), [norm(line['text']) for line in observed])
+    notes = {i for first, last in ranges for i in range(first - 1, last)}
+    located = {matches[i] for i in notes if i in matches}
+    counts = dict(observed=len(observed), covered=0, regions=len(page['regions']),
+                  note_lines=len(notes), matched_notes=len(located), note_labels={})
+    regions = sorted(page['regions'], key=lambda r: -r['score'])
+    for i, line in enumerate(observed):
+        x1, y1, x2, y2 = line['bbox']
+        if not (0 <= x1 < x2 <= page['width'] and 0 <= y1 < y2 <= page['height']):
+            raise ValueError('Invalid physical line bounds')
+        x, y = (x1 + x2) / 2, (y1 + y2) / 2
+        label = 'uncovered'
+        for region in regions:
+            left, top, right, bottom = region['bbox']
+            if left <= x <= right and top <= y <= bottom:
+                counts['covered'] += 1
+                label = region['type']
+                break
+        if i in located:
+            labels = counts['note_labels']
+            labels[label] = labels.get(label, 0) + 1
+    return counts
+
+
+def add_layout(report, refs, runs, export):
+    pages = {Path(p['image']).stem: p for p in export['pages']}
+    if len(pages) != len(export['pages']) or refs.keys() - pages.keys():
+        raise ValueError('Missing or repeated scan in OCR JSON')
+    for folder in runs:
+        result = report['runs'][folder.name]
+        total = {}
+        for key, text in refs.items():
+            receipt = json.loads((folder / f'{key}.json').read_bytes())
+            if receipt['text_sha256'] != hashlib.sha256((folder / f'{key}.txt').read_bytes()).hexdigest():
+                raise ValueError(f'Prediction does not match receipt for {key}')
+            data = layout_coverage(text, pages[key], receipt, report['footnotes'].get(key, []))
+            result['pages'][key]['layout'] = data
+            for field, value in data.items():
+                if field == 'note_labels':
+                    counts = total.setdefault(field, {})
+                    for label, count in value.items():
+                        counts[label] = counts.get(label, 0) + count
+                else:
+                    total[field] = total.get(field, 0) + value
+        result['layout'] = total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("refs", type=Path)
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--footnotes", type=Path, help="JSON mapping page stems to line ranges")
     parser.add_argument("--output", type=Path)
+    parser.add_argument('--layout-lines', type=Path, help='OCR JSON with line boxes for native panel receipts')
     args = parser.parse_args()
     if len({d.name for d in args.runs}) != len(args.runs):
         parser.error("Use a distinct directory name for each run")
@@ -116,12 +175,15 @@ def main():
         refs = {f.stem: f.read_text(encoding="utf-8") for f in sorted(args.refs.glob("*.txt"))}
         runs = {d.name: {f.stem: f.read_text(encoding="utf-8") for f in d.glob("*.txt")
                          if f.stem in refs} for d in args.runs}
-        data = json.dumps(benchmark(refs, runs, labels), indent=2, ensure_ascii=False)
+        report = benchmark(refs, runs, labels)
+        if args.layout_lines:
+            add_layout(report, refs, args.runs, json.loads(args.layout_lines.read_bytes()))
+        data = json.dumps(report, indent=2, ensure_ascii=False)
         if args.output:
             args.output.write_text(data + "\n", encoding="utf-8")
         else:
             print(data)
-    except (OSError, ValueError, TypeError) as error:
+    except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
 
 

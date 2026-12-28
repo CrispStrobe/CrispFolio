@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "work": {
+        "author_id": "ibn-hisham-al-ansari",
+        "author": "Ibn Hišām al-Anṣārī",
+        "work_id": "qatr-al-nada",
+        "title": "Qaṭr al-nadā wa-ball al-ṣadā"
+      },
+      "title": "ابن هشام النصاري - قطر الندى وبل الصدى",
+      "revid": 498519,
+      "sha256": "e81e08d20451dd6d11b2194e11126506cc341b9dfda73065a3c7abcb43ecc934",
+      "rendered_token_sha256": "6eb16fe596a630d73bf7e9f788a0e963fcf809ad73bb710c94f1286ce2c5f643",
+      "words": 3940,
+      "marked_words": 1842,
+      "final_mark_words": 1586,
+      "scope": "14th-century grammatical matn. Wikisource standalone electronic transcription with title, closing colophon and author's identification; underlying print edition and vocalization editor not identified. Partially pointed; not independently proofread gold.",
+      "licence": "CC-BY-SA-4.0"
+    }
+  ]
+}

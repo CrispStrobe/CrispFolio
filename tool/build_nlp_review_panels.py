@@ -57,6 +57,24 @@ def catalog():
                    credit="Khayyam. Persian poetry text courtesy of گنجور — ganjoor.net (Habib Hadianfard and contributors), republished under CC-BY-4.0 via sajad2025/ganjoor on GitHub.")
 
 
+def tusi_catalog():
+    revision = "3d29bff05d3692cb4f9c7ec3587015f9fb194475"
+    mirror = f"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/{revision}/"
+    evidence = (
+        "https://github.com/CrispStrobe/CrispFolio/blob/"
+        "044155ae5ab5ad66e037b67726253d327082451a/docs/ARABIC_TUSI.md"
+    )
+    pins = json.loads(Path(__file__).with_name("thaqalayn_volume_hashes.json").read_text())
+    for volume, size in enumerate((1489395, 1261558, 1148419, 1752979), 2):
+        book = volume + 40
+        path = f"authors/al-tusi/works/tahdhib-al-ahkam-vol-{volume}/thaqalayn/source-reports.json"
+        yield dict(lang="ar", genre=f"tahdhib-vol-{volume}", url=mirror + path,
+                   bytes=size, sha256=pins[str(book)], evidence=evidence, license=BY,
+                   credit=f"Al-Ṭūsī, Tahḏīb al-aḥkām, vol. {volume}. Arabic reports via "
+                          f"Stichting Thaqalayn, https://thaqalayn.com/book/{book}.",
+                   book=book)
+
+
 def passages(source):
     for attempt in range(5):
         try:
@@ -74,7 +92,15 @@ def passages(source):
     if len(raw) != source["bytes"] or digest != source.get("sha256", source.get("git_blob")):
         raise ValueError(f"source mismatch {source['url']}")
     suffix = Path(source["url"]).suffix
-    if suffix == ".json":
+    if "book" in source:
+        for report in json.loads(raw):
+            text = report["arabic"]
+            reference = report["reference"]
+            if (not reference.startswith(f"/hadith/{source['book']}/")
+                    or hashlib.sha256(text.encode()).hexdigest() != report["sha256"]):
+                raise ValueError(f"invalid report {reference}")
+            yield reference, text
+    elif suffix == ".json":
         verses = json.loads(raw)["poem"]["verses"]
         if len(verses) != 4 or [v["vOrder"] for v in verses] != [1, 2, 3, 4]:
             raise ValueError("unexpected quatrain structure")
@@ -138,10 +164,13 @@ def main():
     parser.add_argument("--language", choices=["ar", "grc", "he", "la", "fa"])
     parser.add_argument("--exclude", type=Path, nargs="+")
     parser.add_argument("--sample", action="store_true")
+    parser.add_argument("--tahdhib", action="store_true", help="use al-Ṭūsī volumes 2–5 only")
     args = parser.parse_args()
+    if args.tahdhib and args.language != "ar":
+        parser.error("--tahdhib requires --language ar")
     if args.sample and not (args.language and args.exclude):
         parser.error("--sample requires --language and --exclude")
-    sources = [s for s in catalog() if not args.language or s["lang"] == args.language]
+    sources = [s for s in (tusi_catalog() if args.tahdhib else catalog()) if not args.language or s["lang"] == args.language]
     report = dict(use="evaluation_only", status="needs_review", sources=sources)
     if args.sample:
         pool = []

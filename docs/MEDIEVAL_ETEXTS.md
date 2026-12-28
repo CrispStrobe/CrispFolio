@@ -474,3 +474,52 @@ preview now highlights and reveals its proposed target word if the exact
 edition and passage tokens still agree. This improves within-chunk navigation,
 without inferring exact sentence correspondence or persisting a word-level
 share link. Flutter widget verification is pending hosted CI.
+
+
+### Reichenau completeness audit (2026-12-28)
+
+All twelve previously unpaired BLB catalogue records were revisited on their
+individual live bibliographic pages. Each still displays Public Domain Mark
+1.0, but none advertises a plain OCR/ALTO pair. Six are multi-volume *parent*
+records, not new independent text payloads. Five have all explicitly displayed
+child volumes pinned in CrispFolio; Gerson's Opera parent has three of four
+displayed children (part 2 is missing). This is coverage of the digitized
+children linked by BLB, not a claim that every volume of the original
+historical edition survives or is transcribed.
+
+The six individual unpaired prints/volumes are Pseudo-Augustine's Soliloquia
+(7483634), Gerson's Opera part 2 (7489867), Augustine's De quantitate animae
+(7530607), the Lyra Bible part 4 (7538697), Legenda aurea (7568713), and the
+1499 Institutiones with gloss (7727777). Their PDF links and PDM labels do not
+establish the availability of OCR or a human transcription. The displayed
+text page for Soliloquia explicitly has no transcription. No folio images
+were acquired. The parent-to-child mapping and each item URN are captured in
+[`tool/reichenau_unpaired_review.json`](../tool/reichenau_unpaired_review.json).
+
+The read-only [coverage audit](../tool/audit_reichenau.py) checks catalogue
+partitioning, each OCR/ALTO path and digest declaration, all 237 immutable
+reader pins, licence, and parent-child coverage. There are 243 non-parent
+catalogue records, of which 237 (97.5%) have paired text/ALTO files; six still
+lack downloadable pairs. The 474 paired payloads total 7,658,551,552 bytes.
+All 237 eligible pairs are indexed; ALTO is archival only.
+
+An independent HF metadata check on 28 December matched all 547 payload
+paths and exact byte counts (7,904,855,616 bytes) and all 30 receipts at their
+respective immutable revisions, including the 50 earlier TEI files, four
+Leipzig and eight Berlin excerpts and eleven SCTA licence groups. This is a
+new metadata and reader-pin consistency check, not a fresh download and
+SHA-256 calculation of all 7.9 GB. The completed publisher runs already
+performed full SHA-256 read-back. The 50 priority TEI entries resolve via
+the reader's fixed revision constant; the subsequent witness entries carry
+individual revision and digest fields.
+
+The next higher-quality acquisition is the BLB's separate
+[training ground truth v1](https://zenodo.org/records/11046062), credited to
+the Badische Landesbibliothek, Katharina Ost, Annika Stello and Gerrit Heim.
+The deposit's explicit CC BY-SA 4.0 licence is eligible for Tier B, not the
+store-safe Tier A. The three Latin, German and mixed-language ZIPs have
+published MD5s; the corpus consists of corrected training excerpts, not
+complete editions. The archive access returned HTTP 403 in the current
+execution environment, so no ground-truth text or image was acquired in
+this audit. Use a single bounded publication job for the text-only
+extraction and independent immutable read-back once acquisition is possible.

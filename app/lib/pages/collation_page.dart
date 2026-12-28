@@ -9,6 +9,7 @@ import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/edit_reading.dart';
+import '../parts/folio_scan.dart';
 import '../parts/slices.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -74,7 +75,9 @@ class _CollationPageState extends State<CollationPage> {
   bool _showSpelling = true;
 
   /// The result, once there is one, or why there is none.
-  ({CollationReport report, PackInfo witnessInfo, int unrecorded, int lost})? _result;
+  ({CollationReport report, Pack witness, List<FolioPage> witnessPages, int unrecorded, int lost})?
+  _result;
+  late final _pages = folioPagesOf(widget.pack);
   Object? _error;
 
   /// How much of the comparison is done.
@@ -159,7 +162,8 @@ class _CollationPageState extends State<CollationPage> {
           .length;
       final result = (
         report: CollationReport.of(reports),
-        witnessInfo: witness.info,
+        witness: witness,
+        witnessPages: self ? _pages : folioPagesOf(witness),
         unrecorded: count(StateBasis.unrecorded),
         lost: count(StateBasis.lacking),
       );
@@ -198,7 +202,8 @@ class _CollationPageState extends State<CollationPage> {
 
   /// Writes what the text that is compared has otherwise into the apparatus of this one.
   Future<void> _takeOver(Shelf shelf) async {
-    final (:report, :witnessInfo, unrecorded: _, lost: _) = _result!;
+    final witnessInfo = _result!.witness.info;
+    final report = _result!.report;
     final state = await askWitness(context, widget.pack, witnessInfo.shownTitle);
     if (state == null || !mounted) return;
     final readings = ownReadingsIn(widget.pack, report, state.id, spelling: _showSpelling);
@@ -224,11 +229,30 @@ class _CollationPageState extends State<CollationPage> {
   void _jumpToBase(String ref) {
     final onJump = widget.onJump;
     if (onJump == null) return;
-    final found = widget.pack.find(ref);
-    final passage = found.isNotEmpty ? found.first : widget.pack.resolve(ref).firstOrNull;
+    final passage = _passageForRef(widget.pack, ref);
     if (passage == null) return;
     Navigator.of(context).pop();
     onJump(passage);
+  }
+
+  int? _passageForRef(Pack pack, String ref) =>
+      ref.isEmpty ? null : pack.find(ref).firstOrNull ?? pack.resolve(ref).firstOrNull;
+
+  void _compareScans(Pack witness, List<FolioPage> witnessPages, CollationFlag flag) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => FolioComparisonPage(
+            pack: widget.pack,
+            pages: _pages,
+            passage: _passageForRef(widget.pack, flag.baseRef),
+            witness: witness,
+            witnessPages: witnessPages,
+            witnessPassage: _passageForRef(witness, flag.witnessRef),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -389,7 +413,7 @@ class _CollationPageState extends State<CollationPage> {
                         final baseRefLabel = shownRef(flag.baseRef, info.references);
                         final witnessRefLabel = shownRef(
                           flag.witnessRef,
-                          data!.witnessInfo.references,
+                          data!.witness.info.references,
                         );
                         final refHeader = baseRefLabel == witnessRefLabel
                             ? baseRefLabel
@@ -450,13 +474,20 @@ class _CollationPageState extends State<CollationPage> {
                                     ],
                                   ),
                                 ),
+                                if (!isSelf && (_pages.isNotEmpty || data.witnessPages.isNotEmpty))
+                                  IconButton(
+                                    tooltip: tr('Compare folio scans'),
+                                    icon: const Icon(Icons.compare_outlined, size: 18),
+                                    onPressed: () =>
+                                        _compareScans(data.witness, data.witnessPages, flag),
+                                  ),
                                 if (!isSelf)
                                   IconButton(
                                     tooltip: tr('Open witness'),
                                     icon: const Icon(Icons.open_in_new, size: 18),
                                     onPressed: () => openReader(
                                       context,
-                                      data.witnessInfo.id,
+                                      data.witness.info.id,
                                       ref: flag.witnessRef,
                                     ),
                                   ),

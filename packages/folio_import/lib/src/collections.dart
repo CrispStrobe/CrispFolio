@@ -532,6 +532,11 @@ const _allScriptsNote =
 const _scannedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a4f4329270e0c3dede53661faea3568d5609a04/packs';
 
+Uri _additionalSource(String place) => Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+  'fbc832544d963068299f954c716c6456fe219aa9/$place',
+);
+
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
@@ -608,7 +613,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
 /// Where the French translations from Wikisource are.
-const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
+const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
 const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
@@ -757,6 +762,24 @@ Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async {
   if (!info.licence.openCorpus) throw const FormatException('Aristotle edition rights unresolved');
+  if (work.place.startsWith('peters-tei|')) {
+    final fields = work.place.split('|');
+    if (fields.length != 4 ||
+        !RegExp(r'^[0-9a-f]{40}$').hasMatch(fields[1]) ||
+        !RegExp(r'^[0-9a-f]{64}$').hasMatch(fields[2]) ||
+        fields[3] != 'authors/aristotle/works/en/oll-peters-1893/en-tei.xml') {
+      throw const FormatException('Invalid Peters edition pin');
+    }
+    final [_, revision, digest, path] = fields;
+    final bytes = await fetch.bytes(
+      Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path'),
+    );
+    if (sha256.convert(bytes).toString() != digest) {
+      throw const FormatException('Peters edition differs from the verified copy');
+    }
+    info.revision = revision;
+    return importPetersEthics(utf8.decode(bytes), info);
+  }
   final source = await fetch(_catalog(work.place));
   info.revision = _catalogCommit;
   return importAristotle(source, info);
@@ -946,6 +969,50 @@ final List<Collection> collections = [
     build: _philosophy,
   ),
   Collection(
+    id: 'political-philosophy',
+    title: 'Political philosophy in English',
+    about:
+        'Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and '
+        'Engels, Paine and Wollstonecraft',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain texts from Project Gutenberg (PG License retained verbatim); provenance '
+        'and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works and translations are public domain.',
+      'Introductions and editorial notes in the PG editions remain as printed; references are '
+          'editorial, not aligned to modern critical editions.',
+      'All texts here are public domain in the US and EU/UK; see '
+          'cstr/crispfolio-sources/audit/political_philosophy_works.json.',
+    ],
+    build: (info, work, fetch) async =>
+        importGutenberg(await fetch(_additionalSource(work.place)), info),
+  ),
+  Collection(
+    id: 'early-modern-thought',
+    title: 'Early modern philosophy and theology',
+    about:
+        'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther '
+        'in public-domain editions',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain texts and translations from Project Gutenberg (PG License retained '
+        'verbatim); provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works and translations are public domain.',
+      'The collection mixes original-language texts (French, Latin) with English translations; '
+          'each work states its source edition and translator.',
+      'All texts here are public domain in the US and EU/UK; see '
+          'cstr/crispfolio-sources/audit/early_modern_works.json.',
+    ],
+    build: (info, work, fetch) async =>
+        importGutenberg(await fetch(_additionalSource(work.place)), info),
+  ),
+  Collection(
     id: 'aristotle',
     title: 'Aristotle: complete works',
     about:
@@ -973,6 +1040,8 @@ final List<Collection> collections = [
       'German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste '
           'Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and '
           'aligned to the Greek by Bekker column. These are store-safe.',
+      'Peters (1893) is a separate public-domain English edition with its own book, chapter '
+          'and paragraph addresses, printed pages and notes, not Bekker coordinates.',
       'Line milestones are exact for the Greek printed lines and approximate for translations. '
           'For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid.',
     ],
@@ -1491,7 +1560,9 @@ final List<Collection> collections = [
     title: 'Ancient and Medieval Works in French (Wikisource)',
     about:
         'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, '
-        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others',
+        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others, with '
+        'manuscript transcriptions and editions including Porete’s Mirouer des simples ames, La Coche, the Livre des esperitz, '
+        'the Chanson de Roland and La Grivoise du temps',
     licence: 'LicenseRef-Public-Domain',
     credit: 'The volunteers of the French Wikisource; divided and numbered for this program',
     source: 'https://fr.wikisource.org',
@@ -1501,6 +1572,21 @@ final List<Collection> collections = [
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
           'the translation where the original is cited by other numbers.',
       'Of Couat’s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.',
+      'Marguerite Porete’s Mirouer des simples ames is the Middle French original, from Chantilly, Musée Condé, Ms 157; '
+          'its table of contents and chapter rubrics are kept, while modern editorial comments and marginal notes are left out.',
+      'Marguerite de Navarre’s La Coche is from Chantilly, Musée Condé, Ms 522 (1542); its sections are the manuscript folios '
+          '2r–45v and verse lines are kept with line breaks.',
+      'The anonymous Livre des esperitz is from Cambridge, Trinity College, MS O.8.29 (mid-15th century); its eight sections '
+          'are the scan pages p1–p8.',
+      'The Chanson de Roland (MS Oxford) has mixed Wikisource proofreading: 65 pages at level 3 and 78 pages at level 1; '
+          'errors and unverified readings remain.',
+      'La Grivoise du temps ou la Charoloise is an 18th-century manuscript dated 1747, added for manuscript coverage; '
+          'its transcription is at Wikisource level 3 throughout.',
+      'Villard de Honnecourt’s Carnet is only a plate-list finding aid: 66 modern editorial captions are included, but the '
+          'manuscript drawings and Old French captions are not transcribed.',
+      'Vitae sanctorum (Clermont MS 149) is partial: only pages 9–19 transcribed on Latin Wikisource are included '
+          '(11 of 402 pages); the rest is untranscribed.',
+      'Le langaige du Bresil (BnF fr. 24269, c. 1540) is a short French-Tupi vocabulary; its three sections are folios 53r–54r.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(
@@ -1746,7 +1832,8 @@ final List<Collection> collections = [
     title: 'Public-domain theology and classics',
     about:
         'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, '
-        'Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions',
+        'Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der '
+        'Kirchenväter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenväter and '
@@ -1755,7 +1842,8 @@ final List<Collection> collections = [
     notes: const [
       'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
           'underlying translations and editions are public domain.',
-      'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
+      'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source. Page numbers, '
+          'chapter headings and endnotes are kept as marks.',
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
     packs: (
@@ -1767,9 +1855,17 @@ final List<Collection> collections = [
             'written out in the edition text; the others stay as printed, and many of those are misread. The leaves are marks: “vol. 1, fol. 23v”.',
       ],
     ),
-    build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')
-        ? importBkv
-        : importOcr)(await fetch(_mirrored(work.place)), info),
+    build: (info, work, fetch) async {
+      final bkv = work.id.startsWith('public-domain.bkv-');
+      final added =
+          bkv &&
+          !const {
+            'public-domain.bkv-benedict-de-1914',
+            'public-domain.bkv-jacobus-fr-1902',
+          }.contains(work.id);
+      final source = await fetch(added ? _additionalSource(work.place) : _mirrored(work.place));
+      return (bkv ? importBkv : importOcr)(source, info);
+    },
   ),
   Collection(
     id: 'medieval-ocr',

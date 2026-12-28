@@ -9,6 +9,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'build.dart';
+import 'model_catalogue.dart' show browserModelRequirement;
 import 'office_web.dart';
 import 'storage.dart';
 
@@ -151,14 +152,7 @@ class _BrowserModels implements ModelStore {
   /// Converting a model for translation takes more memory than browsers give a
   /// page, and so do large models.
   @override
-  bool canHold(LocalModel model) =>
-      model is! CrispNlpModel &&
-      (!model.convert || model.convertsInPassing) &&
-      model.native == null &&
-      (model.kept < 200 ||
-          // The large word encoder runs in just one worker. Keep the smaller
-          // limit on phones and desktops with little parallel capacity.
-          model is WordLinkModel && model.kept < 300 && spareWorkers > 1);
+  bool canHold(LocalModel model) => browserModelRequirement(model, spareWorkers) == null;
 
   @override
   Future<Set<String>> installed() async {

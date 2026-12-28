@@ -16,7 +16,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
 import 'marks_page.dart';
-import 'ocr_manager.dart';
+import 'model_catalogue_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -120,6 +120,18 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
           ],
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.download_outlined),
+          title: Text(tr('Model catalogue')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              settings: const RouteSettings(name: '/models'),
+              builder: (_) => const ModelCataloguePage(),
+            ),
+          ),
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
@@ -289,9 +301,15 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
             onPressed: () async {
               final choice = await Navigator.push<(OcrWeight, bool)>(
                 context,
-                MaterialPageRoute(
-                  builder: (_) =>
-                      OcrManager(folder, {_rec.text, _compare.text, _layout.text, _seg.text}),
+                MaterialPageRoute<(OcrWeight, bool)>(
+                  settings: const RouteSettings(name: '/models/ocr'),
+                  builder: (_) => ModelCataloguePage(
+                    pickOcr: true,
+                    protectedOcrPaths: {
+                      for (final controller in [_rec, _compare, _layout, _seg])
+                        controller.text.trim(),
+                    },
+                  ),
                 ),
               );
               if (!mounted || choice == null) return;

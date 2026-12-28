@@ -25,6 +25,7 @@ import 'marks_page.dart';
 import 'medieval_sources_page.dart';
 import 'reader_page.dart';
 import 'search_all_page.dart';
+import 'sessions_page.dart';
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
@@ -204,12 +205,13 @@ class _LibraryPageState extends State<LibraryPage> {
       title: 'CrispFolio',
       actions: [
         if (MediaQuery.sizeOf(context).width >= 600) const LanguageMenu(),
+        const SessionsBarAction(),
         // In French the words leave no room for the title on a narrower phone.
         BarAction(
           label: tr('Open files'),
           icon: Icons.file_open_outlined,
           onPressed: openFiles,
-          room: 360,
+          room: 440,
         ),
         const SizedBox(width: 8),
       ],
@@ -345,6 +347,11 @@ class _LibraryPageState extends State<LibraryPage> {
         // Keep local matches reachable before expanding the download results.
         if (q.isNotEmpty) ...offers,
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
+        if (q.isEmpty &&
+            (shelf.sessions.sessions.isNotEmpty ||
+                shelf.sessions.favoriteAssets.isNotEmpty ||
+                shelf.sessions.downloadQueue.isNotEmpty))
+          const SessionsTile(),
         if (resources.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
         for (final group in resources.keys.toList()..sort())
           ExpansionTile(
@@ -460,6 +467,21 @@ class _TextTile extends StatelessWidget {
             ),
           ),
         ),
+        ListenableBuilder(
+          listenable: shelf.sessions,
+          builder: (context, _) {
+            final fav = shelf.sessions.isFavoriteAsset(info.id);
+            return IconButton(
+              tooltip: fav ? tr('Remove favorite') : tr('Mark as favorite'),
+              icon: Icon(
+                fav ? Icons.star : Icons.star_border,
+                size: 20,
+                color: fav ? theme.colorScheme.primary : null,
+              ),
+              onPressed: () => unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
+            );
+          },
+        ),
         IconButton(
           tooltip: tr('Technical metadata'),
           icon: const Icon(Icons.info_outline, size: 20),
@@ -563,6 +585,14 @@ class _TextMenu extends StatelessWidget {
       PopupMenuItem(
         value: () => showAbout(context, info, words: item?.words),
         child: Text(tr('Source and licence')),
+      ),
+      PopupMenuItem(
+        value: () => unawaited(ShelfScope.read(context).sessions.toggleFavoriteAsset(info.id)),
+        child: Text(
+          ShelfScope.read(context).sessions.isFavoriteAsset(info.id)
+              ? tr('Remove favorite')
+              : tr('Mark as favorite'),
+        ),
       ),
       if (_category(info) case 'bible' || 'quran' || 'commentaries' || 'tafsir')
         PopupMenuItem(

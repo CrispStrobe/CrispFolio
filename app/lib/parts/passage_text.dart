@@ -37,6 +37,7 @@ class PassageText extends StatefulWidget {
     this.citations = const [],
     this.onWord,
     this.onCitation,
+    this.cursor = true,
   });
 
   final Pack pack;
@@ -84,6 +85,10 @@ class PassageText extends StatefulWidget {
   final void Function(int token)? onWord;
   final void Function(ResolvedCitation citation)? onCitation;
 
+  /// Whether to wrap interactive text in a [MouseRegion] with a click cursor.
+  /// Callers that already provide a row-level [MouseRegion] can set this false.
+  final bool cursor;
+
   @override
   State<PassageText> createState() => _PassageTextState();
 }
@@ -113,8 +118,6 @@ Map<int, String> _placesIn(Pack pack, int from, int to) {
 final _bekkerLine = RegExp(r'[ab](\d+)$');
 
 class _PassageTextState extends State<PassageText> {
-  BuildContext? _paragraphContext;
-
   /// Where each token starts in the shown text, and its rendered length.
   final _offsets = <int>[];
   final _wordLengths = <int>[];
@@ -167,9 +170,25 @@ class _PassageTextState extends State<PassageText> {
     return s;
   }
 
+  RenderParagraph? _findParagraph() {
+    RenderParagraph? found;
+    void visit(Element e) {
+      if (found != null) return;
+      final ro = e.renderObject;
+      if (ro is RenderParagraph) {
+        found = ro;
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    if (mounted) visit(context as Element);
+    return found;
+  }
+
   void _tap(TapUpDetails details) {
-    final box = _paragraphContext?.findRenderObject();
-    if (box is! RenderParagraph) return;
+    final box = _findParagraph();
+    if (box == null) return;
     final offset = box.getPositionForOffset(details.localPosition).offset;
     if (widget.onCitation != null) {
       for (final range in _citationRanges) {
@@ -244,7 +263,12 @@ class _PassageTextState extends State<PassageText> {
     }
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
-    final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
+    final passageEnd = passage == null ? widget.to : pack.end(passage);
+    final end = passage == null
+        ? widget.to
+        : widget.to <= passageEnd
+        ? passageEnd
+        : pack.end(pack.passageOf(widget.to - 1));
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
     for (final a in annotations) {
       // What the editor holds to be spurious stands back, too.
@@ -587,31 +611,23 @@ class _PassageTextState extends State<PassageText> {
     }
 
     final registrar = SelectionContainer.maybeOf(context);
-    final paragraph = Builder(
-      builder: (paragraphContext) {
-        _paragraphContext = paragraphContext;
-        return RichText(
-          text: _rootSpan!,
-          textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-          textScaler: MediaQuery.textScalerOf(context),
-          selectionRegistrar: registrar,
-          selectionColor: registrar == null
-              ? null
-              : DefaultSelectionStyle.of(context).selectionColor ??
-                    colors.primary.withValues(alpha: 0.3),
-        );
-      },
+    final paragraph = RichText(
+      text: _rootSpan!,
+      textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      selectionRegistrar: registrar,
+      selectionColor: registrar == null
+          ? null
+          : DefaultSelectionStyle.of(context).selectionColor ??
+                colors.primary.withValues(alpha: 0.3),
     );
     if (widget.reveal case final request?
         when request.pending && request.token >= widget.from && request.token < widget.to) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !identical(widget.reveal, request) || !request.pending) return;
-        final box = _paragraphContext?.findRenderObject();
+        final box = _findParagraph();
         final index = request.token - widget.from;
-        if (box is! RenderParagraph ||
-            index < 0 ||
-            index >= _offsets.length ||
-            _wordLengths[index] == 0) {
+        if (box == null || index < 0 || index >= _offsets.length || _wordLengths[index] == 0) {
           return;
         }
         final boxes = box.getBoxesForSelection(
@@ -625,14 +641,14 @@ class _PassageTextState extends State<PassageText> {
     }
     final content = _ranges.isEmpty ? paragraph : ScoreHints(ranges: _ranges, child: paragraph);
     if (widget.onWord == null && widget.onCitation == null) return content;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        // Screen readers reach the words through the details of the passage.
-        excludeFromSemantics: true,
-        onTapUp: _tap,
-        child: content,
-      ),
+    final tappable = GestureDetector(
+      // Screen readers reach the words through the details of the passage.
+      excludeFromSemantics: true,
+      onTapUp: _tap,
+      child: content,
     );
+    return widget.cursor
+        ? MouseRegion(cursor: SystemMouseCursors.click, child: tappable)
+        : tappable;
   }
 }

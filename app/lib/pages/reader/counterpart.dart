@@ -101,8 +101,6 @@ Future<void> _showCounterpart(
   if (ref != null && context.mounted) await openReader(context, id, ref: ref);
 }
 
-ParallelSuggestions _comparePacks((Pack, int, Pack) job) => suggestParallel(job.$1, job.$2, job.$3);
-
 /// Explicitly separate automatic guesses from reviewed edition links.
 Future<void> _chooseParallelText(
   BuildContext context,
@@ -180,7 +178,7 @@ Future<void> _chooseParallelText(
                                   tooltip: tr('Remove from recent comparisons'),
                                   icon: const Icon(Icons.history),
                                   onPressed: () {
-                                    history.forget(source.info.id, p.id);
+                                    unawaited(shelf.forgetComparison(source.info.id, p.id));
                                     update(() => partners.remove(p.id));
                                     unawaited(persist());
                                   },
@@ -212,12 +210,10 @@ Future<void> _chooseParallelText(
   if (!context.mounted) return;
   final ParallelSuggestions result;
   try {
+    final comparison = shelf.comparePassages(source, passage, target);
     result = source.tokenCount + target.tokenCount < 2000
-        ? suggestParallel(source, passage, target)
-        : await shelf.notices.during(
-            tr('Comparing passages…'),
-            compute(_comparePacks, (source, passage, target)),
-          );
+        ? await comparison
+        : await shelf.notices.during(tr('Comparing passages…'), comparison);
   } catch (e) {
     if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
     return;
