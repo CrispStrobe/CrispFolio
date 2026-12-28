@@ -139,6 +139,41 @@ class _PassageDetailsState extends State<_PassageDetails> {
     notices.say(tr('Copied with its reference'));
   }
 
+  Widget _vnReaderButton(String id, String ref, String label, {String? endRef}) {
+    final installed = _shelf.has(id);
+    return TextButton.icon(
+      icon: Icon(installed ? Icons.menu_book_outlined : Icons.download_outlined, size: 18),
+      label: Text(label),
+      onPressed: _shelf.downloads.containsKey(id)
+          ? null
+          : () async {
+              try {
+                if (!_shelf.has(id)) {
+                  final entry = await findEntry(id);
+                  if (entry == null ||
+                      !entry.info().licence.availableInCorpus(
+                        forStore: _shelf.forStore || storeBuild,
+                      ))
+                    return;
+                  await getEntry(_shelf, entry);
+                }
+                if (mounted && _shelf.has(id)) {
+                  final pack = await _shelf.open(id);
+                  if (!mounted) return;
+                  if (!pack.find(ref).any((i) => pack.refs[i] == ref) ||
+                      (endRef != null && !pack.find(endRef).any((i) => pack.refs[i] == endRef))) {
+                    _shelf.notices.say(tr('Reference not present in the installed edition'));
+                    return;
+                  }
+                  await openReader(context, id, ref: ref, endRef: endRef);
+                }
+              } catch (e) {
+                if (mounted) _shelf.notices.say(trMessage(e.toString()));
+              }
+            },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -158,6 +193,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
     final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
+    final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -263,34 +299,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
                     children: [
                       Text('${link.locus} · ${link.section} · Vetera Novis'),
                       for (final edition in link.candidates)
-                        if (shelf.has(edition.id))
-                          TextButton.icon(
-                            icon: const Icon(Icons.menu_book_outlined),
-                            label: Text(
-                              [
-                                trLanguage(edition.language),
-                                if (shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition
-                                    case final label?)
-                                  label,
-                              ].join(' · '),
-                            ),
-                            onPressed: () async {
-                              try {
-                                final pack = await shelf.open(edition.id);
-                                if (!context.mounted) return;
-                                if (!pack
-                                    .find(link.reference)
-                                    .any((i) => pack.refs[i] == link.reference)) {
-                                  shelf.notices.say(
-                                    tr('Reference not present in the installed edition'),
-                                  );
-                                  return;
-                                }
-                                await openReader(context, edition.id, ref: link.reference);
-                              } catch (e) {
-                                if (context.mounted) shelf.notices.say(trMessage(e.toString()));
-                              }
-                            },
+                        if (!edition.id.startsWith('vetera-commentaries-b.') ||
+                            !shelf.forStore && !storeBuild)
+                          _vnReaderButton(
+                            edition.id,
+                            link.reference,
+                            [
+                              trLanguage(edition.language),
+                              if (shelf.packs
+                                      .where((p) => p.id == edition.id)
+                                      .firstOrNull
+                                      ?.shownEdition
+                                  case final label?)
+                                label,
+                            ].join(' · '),
                           ),
                     ],
                   ),
@@ -307,6 +329,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
             ],
           ),
+        if (vnPrimary.isNotEmpty && task == _StudyTask.all)
+          StudySection('vn-primary', trMessage('Source-declared references'), [
+            for (final link in vnPrimary)
+              _vnReaderButton(link.targetId, link.firstColumn, link.locus, endRef: link.lastColumn),
+          ]),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(

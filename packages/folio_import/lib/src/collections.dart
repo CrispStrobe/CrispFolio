@@ -606,19 +606,6 @@ Uri _mirrored(String place) => Uri.parse(
 );
 
 Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) async {
-  // The edition label carries the review status of this particular witness.
-  // Never present a provisional translation as a historical or Greek text.
-  final valid = switch (info.language) {
-    'en' => const {'Provisional AI working translation', 'Historical human translation'},
-    'grc' => const {
-      'Corrected digital Greek edition',
-      'Greek edition; digitization review required',
-    },
-    _ => const <String>{},
-  };
-  if (!valid.contains(info.edition)) {
-    throw const FormatException('Missing or inconsistent commentary edition label');
-  }
   final source = await _verifiedWitness(work, fetch);
   info.revision = work.place.split('|')[1];
   return importVeteraCommentary(source, info);
@@ -2294,7 +2281,7 @@ final List<Collection> collections = [
     id: 'vetera-commentaries-a',
     title: 'Vetera Novis · Greek philosophy in English',
     about:
-        '20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.',
+        '19 English witnesses and one Greek text. One historical translation and 18 provisional AI translations; the supplemented Taylor witness is held for rights review.',
     licence: 'CC-BY-4.0',
     licenceSummary: 'Public domain or CC BY 4.0 by edition',
     credit: 'Vetera Novis',

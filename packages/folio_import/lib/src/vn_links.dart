@@ -1,7 +1,7 @@
 import 'vn_links.g.dart';
 
 /// A source-declared link to a commentary section in Vetera Novis.
-/// Check the exact section in the installed witness before navigating.
+/// Neither an independently checked lemma alignment nor a local edition ref.
 class VeteraCommentaryLink {
   VeteraCommentaryLink._(List<String> cells)
     : targetId = cells[0],
@@ -9,20 +9,24 @@ class VeteraCommentaryLink {
       author = cells[2],
       sectionId = int.parse(cells[3]),
       section = cells[4],
-      locus = cells[5];
+      locus = cells[5],
+      greekEdition = cells[6] == '-' ? null : cells[6],
+      englishEdition = cells[7] == '-' ? null : cells[7];
 
   final String targetId, slug, author, section, locus;
+
+  String get firstColumn => _columnRef(locus.split('-').first);
+  String get lastColumn => _columnRef(locus.split('-').last);
   final int sectionId;
+  final String? greekEdition, englishEdition;
 
-  /// Paired exports use the same source ID in each language. Legacy Greek
-  /// editions have different segmentation and must never be substituted.
-  String get reference => 'section-$sectionId';
+  String get localRef => 'section-$sectionId';
+  String get reference => localRef;
 
+  /// Only exact sections observed at the published pins are candidates.
   Iterable<({String id, String language})> get candidates sync* {
-    for (final tier in ['a', 'b']) {
-      yield (id: 'vetera-commentaries-$tier.$slug-grc', language: 'grc');
-    }
-    yield (id: 'vetera-commentaries-a.$slug-en', language: 'en');
+    if (greekEdition case final id?) yield (id: id, language: 'grc');
+    if (englishEdition case final id?) yield (id: id, language: 'en');
   }
 
   Uri get url => Uri.https('veteranovis.org', '/works/$slug', {'sec': '$sectionId'});
@@ -36,21 +40,20 @@ class VeteraCommentaryLink {
 // A column, never an approximate token offset. Bekker a/b and Stephanus a–e
 // have distinct work IDs. Source line suffixes are deliberately ignored
 // for column intersection, but retained verbatim in the displayed locus.
+String _columnRef(String value) => value.replaceFirst(RegExp(r'(?<=[a-e])\d+$'), '');
+
 int? _column(String value) {
   final m = RegExp(r'^(\d+)([a-e])\d*$').firstMatch(value);
   return m == null ? null : int.parse(m[1]!) * 5 + m[2]!.codeUnitAt(0) - 97;
 }
 
-final _byTarget = _indexLinks();
-
-Map<String, List<VeteraCommentaryLink>> _indexLinks() {
-  final index = <String, List<VeteraCommentaryLink>>{};
-  for (final row in vnLinkRows.trim().split('\n')) {
-    final link = VeteraCommentaryLink._(row.split('\t'));
-    (index[link.targetId] ??= []).add(link);
-  }
-  return index;
-}
+final _byTarget = <String, List<VeteraCommentaryLink>>{
+  for (final id in greekCommentariesByText.keys)
+    id: [
+      for (final row in vnLinkRows.split('\n'))
+        if (row.startsWith('$id\t')) VeteraCommentaryLink._(row.split('\t')),
+    ],
+};
 
 /// Find source links intersecting a selected canonical column or column
 /// range. Refuse editions for which its reference scheme is not established.
@@ -59,7 +62,6 @@ List<VeteraCommentaryLink> veteraCommentariesAt(
   String firstRef, [
   String? lastRef,
 ]) {
-  if (!greekCommentariesByText.containsKey(editionId)) return const [];
   final list = _byTarget[editionId];
   if (list == null) return const [];
   final canonical = RegExp(editionId.contains('.plato-') ? r'^\d+[a-e]$' : r'^\d+[ab]$');
@@ -71,3 +73,12 @@ List<VeteraCommentaryLink> veteraCommentariesAt(
       if (link._bounds.$1 <= last && link._bounds.$2 >= first) link,
   ];
 }
+
+/// Reverse lookup only on exact, byte-verified paired witness section IDs.
+List<VeteraCommentaryLink> veteraPrimaryLinks(String editionId, String sectionRef) => [
+  for (final links in _byTarget.values)
+    for (final link in links)
+      if ((link.greekEdition == editionId || link.englishEdition == editionId) &&
+          link.localRef == sectionRef)
+        link,
+];

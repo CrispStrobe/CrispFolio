@@ -18,7 +18,9 @@ import 'package:folio_import/folio_import.dart'
         stateMark,
         quranMorphologyEdition,
         wrootEvidenceId,
-        veteraCommentariesAt;
+        veteraCommentariesAt,
+        veteraPrimaryLinks,
+        findEntry;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';

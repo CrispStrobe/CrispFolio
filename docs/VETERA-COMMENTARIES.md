@@ -57,3 +57,12 @@ catalogue and manifest records and the audit registry. The eight existing
 Greek files matched their original revision pins. The reader checks each
 file before parsing. The two collections separate the 19 share-alike Greek
 editions from the other 21 witnesses.
+
+## Independent follow-up
+
+See [the 21-entry review](VETERA_NOVIS_COMMENTARIES.md). All 40 pinned witnesses
+were read back independently. The 20-pair publication receipt is preserved,
+but the Taylor composite (historical translation with modern bracketed
+supplements) is held from the reader catalogue pending separate rights
+clarification. The remaining 19 English witnesses and 20 Greek remain.
+The new Michael of Ephesus *Ethics* V pair is not yet mirrored.
