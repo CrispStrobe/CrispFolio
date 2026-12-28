@@ -10,10 +10,25 @@ import 'package:test/test.dart';
 
 void main() {
   test('variants follow language aliases independently of the default', () {
-    expect(crispNlpOptions('hbo').map((m) => m.variant), [null, 'components', 'distilled']);
+    expect(crispNlpOptions('hbo').map((m) => m.variant), [
+      null,
+      'components',
+      'distilled',
+      'biblical',
+    ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled', 'continued']);
     expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
     expect(crispNlpOptions('el'), isEmpty);
+  });
+
+  test('Biblical Hebrew is a distinct optional model with Hebrew runtime input', () {
+    final model = crispNlpFor('he-biblical')!;
+    expect(model.id, 'nlp-he-v3-biblical');
+    expect(model.language, 'he');
+    expect(model.sha256, '5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7');
+    expect(model.address, endsWith('/hebrew-biblical/he_v3_biblical-q8_0.gguf'));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpOptions('he'), contains(model));
   });
 
   test('Arabic model input keeps hamza, punctuation, and exact original byte ranges', () {

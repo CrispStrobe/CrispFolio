@@ -4,11 +4,24 @@ Open a passage and select **Predict word classes with CrispNLP** or use **Dictio
 
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
+## Biblical Hebrew
+
+In a Hebrew passage or in **Analyse text without a book**, open **Choose prediction model** and select **CrispNLP v3 (Biblical Hebrew)**. Approve its separate 9 MB download. The reader keeps the edition's original spelling and reports suggested word classes alongside the text. Standard Hebrew remains available in the same menu.
+
+From the Linux preview directory, try
+
+```sh
+bin/folio get nlp-he-v3-biblical
+printf '%s\n' 'וַיְהִי דְבַר יְהוָה אֶל יוֹנָה' | bin/folio nlp he-biblical
+```
+
+The [Biblical Hebrew evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-biblical/README.md) measured limited stem-tag agreement on pointed Jonah. The model remains experimental. Try the same checkpoint in the [browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical).
+
 ## Linux preview
 
-The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) includes the command line, graphical app, neural parser and Arabic verse scanner. Use a recent Linux x86-64 system with AVX2, GTK 3, libsecret, glibc 2.38+ and GLIBCXX_3.4.32+. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
+The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-3) includes the command line, graphical app, neural parser and Arabic verse scanner. Use an Ubuntu 24.04 x86-64 system with AVX2, GTK 3, and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
 
-Preview 2 includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-2/crispnlp-linux.md) includes package verification and startup commands.
+This preview includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-3/crispnlp-linux.md) includes package verification and startup commands.
 
 ```sh
 bin/folio get nlp-ar-v3-continued

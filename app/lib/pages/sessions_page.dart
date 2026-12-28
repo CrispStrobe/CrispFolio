@@ -557,6 +557,31 @@ class _SessionsTabState extends State<_SessionsTab> {
     );
   }
 
+  Future<void> _downloadMissing(BuildContext context, StudySession session) async {
+    final shelf = ShelfScope.read(context);
+    final missing = shelf.sessions.missingAssets(session);
+    if (missing.isEmpty) return;
+    final resolved = [for (final id in missing) await _resolveAsset(shelf, id)];
+    final downloadable = [
+      for (final asset in resolved)
+        if (asset.entry != null) asset,
+    ];
+    if (downloadable.isEmpty) {
+      shelf.notices.say(tr('Not offered for download'), kind: NoticeKind.warning);
+      return;
+    }
+    for (final asset in downloadable) {
+      await shelf.sessions.enqueue(asset.entry!, sessionId: session.id);
+    }
+    shelf.notices.say(
+      trPlural(
+        downloadable.length,
+        'Added 1 download to the queue',
+        'Added {0} downloads to the queue',
+      ),
+    );
+  }
+
   bool _matches(Shelf shelf, StudySession session, String q) {
     if (q.isEmpty) return true;
     if (session.name.toLowerCase().contains(q)) return true;
@@ -631,6 +656,7 @@ class _SessionsTabState extends State<_SessionsTab> {
             session: session,
             active: store.activeSessionId == session.id,
             onOpen: () => unawaited(openStudySession(context, session)),
+            onDownloadMissing: () => unawaited(_downloadMissing(context, session)),
             onToggleFavorite: () => unawaited(store.toggleSessionFavorite(session.id)),
             onAddAsset: () => unawaited(_addAsset(context, session)),
             onRemoveAsset: (id) => unawaited(store.removeAssetFromSession(session.id, id)),
@@ -648,6 +674,7 @@ class _SessionCard extends StatelessWidget {
     required this.session,
     required this.active,
     required this.onOpen,
+    required this.onDownloadMissing,
     required this.onToggleFavorite,
     required this.onAddAsset,
     required this.onRemoveAsset,
@@ -659,6 +686,7 @@ class _SessionCard extends StatelessWidget {
   final StudySession session;
   final bool active;
   final VoidCallback onOpen;
+  final VoidCallback onDownloadMissing;
   final VoidCallback onToggleFavorite;
   final VoidCallback onAddAsset;
   final ValueChanged<String> onRemoveAsset;
@@ -781,6 +809,12 @@ class _SessionCard extends StatelessWidget {
                   label: Text(tr('Open')),
                   onPressed: onOpen,
                 ),
+                if (missing.isNotEmpty)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.download, size: 18),
+                    label: Text(tr('Download missing')),
+                    onPressed: onDownloadMissing,
+                  ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.add, size: 18),
                   label: Text(tr('Add asset')),
@@ -901,6 +935,12 @@ class _DownloadTaskCard extends StatelessWidget {
       _ => colors.onSurfaceVariant,
     };
 
+    final linkedSession = task.sessionId == null ? null : store.sessionById(task.sessionId!);
+    final canOpenLinkedSession =
+        linkedSession != null &&
+        task.status == DownloadStatus.completed &&
+        store.missingAssets(linkedSession).isEmpty;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: Padding(
@@ -926,7 +966,11 @@ class _DownloadTaskCard extends StatelessWidget {
                     children: [
                       Text(trTitle(task.title), style: theme.textTheme.titleSmall),
                       Text(
-                        '${task.id} · ${_statusLabel(task.status)}',
+                        [
+                          task.id,
+                          _statusLabel(task.status),
+                          if (linkedSession != null) linkedSession.name,
+                        ].join(' · '),
                         style: theme.textTheme.bodySmall?.copyWith(color: statusColor),
                       ),
                     ],
@@ -946,7 +990,13 @@ class _DownloadTaskCard extends StatelessWidget {
                     ),
                     onPressed: () => unawaited(store.restartDownload(task.id)),
                   ),
-                if (task.status == DownloadStatus.completed && shelf.has(task.id))
+                if (canOpenLinkedSession)
+                  IconButton(
+                    tooltip: tr('Open session'),
+                    icon: const Icon(Icons.layers_outlined),
+                    onPressed: () => unawaited(openStudySession(context, linkedSession)),
+                  )
+                else if (task.status == DownloadStatus.completed && shelf.has(task.id))
                   IconButton(
                     tooltip: tr('Read {0}', [trTitle(task.title)]),
                     icon: const Icon(Icons.menu_book_outlined),

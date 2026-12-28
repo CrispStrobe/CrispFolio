@@ -116,6 +116,23 @@ void main() {
   });
 
   group('pack', () {
+    test('a missing verse does not hide chapters, split verses or exact references', () {
+      final text = pack('en', {
+        'JHN.1.1': 'one',
+        'JHN.1.3.a': 'three',
+        'JHN.1.3.b': 'continued',
+        'JHN.2': 'heading',
+        'JHN.2.1': 'four',
+      });
+      expect(text.find('JHN.1.3.c'), isEmpty);
+      expect(text.find('JHN.1.2'), isEmpty);
+      expect(text.find('JHN.1'), [0, 1, 2]);
+      expect(text.find('JHN.1.3'), [1, 2]);
+      expect(text.find('JHN.2'), [3]);
+      expect(text.find('JHN.2.1'), [4]);
+      expect(pack('la', {'1': 'unum'}).find('2'), isEmpty);
+    });
+
     test('returns the source text and finds passages', () {
       final b = PackBuilder(info('de'));
       b.passage('1.1', lead: '„');
