@@ -520,6 +520,7 @@ class _RowState extends State<_Row> {
           smallStyle: rs.interlinearSmallStyle,
           belowStyle: rs.interlinearBelowStyle,
           mutedBelowStyle: rs.interlinearMutedBelowStyle,
+          learningProfile: rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
           onWord: (token) => widget.onWord(pack, token),
         ),
       );

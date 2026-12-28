@@ -1,10 +1,10 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
-Pack fixture() {
+Pack fixture({String id = 'fixture', bool strong = false}) {
   final b = PackBuilder(
     PackInfo(
-      id: 'fixture',
+      id: id,
       title: 'Training',
       language: 'grc',
       licence: Licence.parse('CC0-1.0'),
@@ -18,8 +18,8 @@ Pack fixture() {
   b.token('εἰς', after: ' ', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
   b.token('?', after: ' ');
   b.passage('2');
-  b.token('λόγος', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ'});
-  b.token('λόγοι', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ'});
+  b.token('λόγος', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
+  b.token('λόγοι', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
   return Pack.open(b.build());
 }
 
@@ -92,4 +92,59 @@ void main() {
     profile.setMnemonic(word.key, 'into, with iota');
     expect(LearningProfile.fromJson(profile.toJson()).mnemonic(word.key), 'into, with iota');
   });
+  test('collection shares supplied Strong IDs but isolates unattested homographs', () {
+    final a = fixture(id: 'a', strong: true), b = fixture(id: 'b', strong: true);
+    final collection = LearningCollection([a, b, a]);
+    expect(collection.total, 12);
+    expect(collection.analysed, 10);
+    final logos = collection.words.singleWhere((w) => w.key.lemma == 'λόγος');
+    expect(logos.count, 4);
+    expect(logos.examples.map((e) => e.edition).toSet(), {'a', 'b'});
+    final one = collection.words.where((w) => w.key.lemma == 'εἷς').toList();
+    expect(one, hasLength(2));
+    final profile = LearningProfile()..declare(one.first.key, true);
+    expect(collection.coverage(profile).declared, 1);
+    expect(collection.coverageByEdition(profile).values.map((c) => c.declared).toSet(), {0, 1});
+    expect(() => LearningCollection([a, fixture(id: 'a')]), throwsArgumentError);
+    // Old unqualified IDs stay in exports without leaking to a new edition.
+    profile.declare(const LearningKey('grc', 'εἷς'), true);
+    expect(profile.status(one.last.key), LearningStatus.unknown);
+  });
+
+  test('context queues prioritize due evidence, preserve editions and answer identity', () {
+    final deck = LearningDeck(fixture());
+    final exercises = deck.morphologyExercises();
+    final now = DateTime.utc(2026, 1, 1);
+    final profile = LearningProfile();
+    final last = exercises.last;
+    profile.answer(last, LearningOutcome.incorrect, now);
+    final queue = deck.contextualSession(
+      profile, now.add(const Duration(minutes: 11)), skill: LearningSkill.morphology,
+      limit: 1, newLimit: 1,
+    );
+    expect(queue.single.contextId, last.contextId);
+    expect(queue.single.edition, 'fixture');
+    expect(profile.status(last.key), LearningStatus.unknown);
+    expect(deck.contextualSession(profile, now, skill: LearningSkill.morphology, newLimit: 0),
+        isEmpty);
+  });
+
+  test('WordUniverse-derived ease adapts to unaided days and lapses only', () {
+    final now = DateTime.utc(2026, 1, 1);
+    final review = LearningReview(due: now);
+    review.answer(LearningOutcome.correct, now);
+    final ease = review.easinessFactor, due = review.due;
+    review.answer(LearningOutcome.correct, now.add(const Duration(minutes: 1)));
+    expect(review.easinessFactor, ease);
+    expect(review.due, due);
+    review.answer(LearningOutcome.assisted, now.add(const Duration(minutes: 2)));
+    expect(review.easinessFactor, ease);
+    review.answer(LearningOutcome.incorrect, now.add(const Duration(minutes: 3)));
+    expect(review.easinessFactor, lessThan(ease));
+    expect(review.streak, 0);
+    expect(LearningReview.fromJson(review.toJson()).easinessFactor, review.easinessFactor);
+    final legacy = review.toJson()..remove('ease');
+    expect(LearningReview.fromJson(legacy).easinessFactor, 2.5);
+  });
+
 }

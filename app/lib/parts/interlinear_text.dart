@@ -38,6 +38,7 @@ class InterlinearText extends StatefulWidget {
     this.smallStyle,
     this.belowStyle,
     this.mutedBelowStyle,
+    this.learningProfile,
   });
 
   final Pack pack;
@@ -70,6 +71,7 @@ class InterlinearText extends StatefulWidget {
   /// Whether to wrap the interlinear grid in a [MouseRegion] with a click cursor.
   /// Callers that already provide a row-level [MouseRegion] can set this false.
   final bool cursor;
+  final LearningProfile? learningProfile;
 
   /// Optional precomputed theme/text styles from a shared row style so scrolling
   /// interlinear rows do not repeat [Theme.of] or [readingStyle] lookups.
@@ -268,6 +270,38 @@ class _InterlinearTextState extends State<InterlinearText> {
         }
       }
 
+      // In an interlinear unit containing multiple written tokens, use the
+      // least certain status; selection/search retain their own priority.
+      LearningStatus? learning;
+      if (widget.learningProfile case final profile?) {
+        const severity = {
+          LearningStatus.mastered: 0,
+          LearningStatus.declared: 1,
+          LearningStatus.learning: 2,
+          LearningStatus.unknown: 3,
+          LearningStatus.unanalysed: 4,
+        };
+        for (var t = u.from; t < u.to; t++) {
+          final status = profile.status(LearningKey.at(pack, t));
+          if (learning == null || severity[status]! > severity[learning]!) learning = status;
+        }
+      }
+      final learningColor = switch (learning) {
+        LearningStatus.mastered => Colors.green.withValues(alpha: .18),
+        LearningStatus.declared => Colors.blue.withValues(alpha: .18),
+        LearningStatus.learning => Colors.amber.withValues(alpha: .25),
+        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
+        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+        null => null,
+      };
+      final learningLabel = switch (learning) {
+        LearningStatus.mastered => tr('mastered'),
+        LearningStatus.declared => tr('declared'),
+        LearningStatus.learning => tr('learning'),
+        LearningStatus.unknown => tr('unknown'),
+        LearningStatus.unanalysed => tr('unanalysed'),
+        null => null,
+      };
       final Widget column = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,16 +347,21 @@ class _InterlinearTextState extends State<InterlinearText> {
         ],
       );
       final Widget padded = Padding(padding: _unitPadding, child: column);
-      final Widget box = chosen || found
+      final Widget box = chosen || found || learningColor != null
           ? DecoratedBox(
               decoration: BoxDecoration(
-                color: chosen ? colors.primaryContainer : markedBg,
+                color: chosen ? colors.primaryContainer : (found ? markedBg : learningColor),
                 borderRadius: _highlightRadius,
               ),
               child: padded,
             )
           : padded;
-      final child = Semantics(button: true, onTap: () => widget.onWord(u.from), child: box);
+      final child = Semantics(
+        button: true,
+        label: learningLabel,
+        onTap: () => widget.onWord(u.from),
+        child: box,
+      );
       final request = widget.reveal;
       if (request == null || !request.pending || request.token < u.from || request.token >= u.to) {
         return child;
