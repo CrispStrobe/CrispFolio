@@ -295,6 +295,9 @@ class SessionStore extends ChangeNotifier {
         final task = DownloadTask.fromJson(raw);
         if (_hasAsset(task.id) && task.status != DownloadStatus.completed) {
           _queue.add(task.copyWith(status: DownloadStatus.completed, error: null));
+        } else if (task.status == DownloadStatus.queued) {
+          // Nothing starts by itself with the app, so it would wait for ever.
+          _queue.add(task.copyWith(status: DownloadStatus.paused));
         } else {
           _queue.add(task);
         }
