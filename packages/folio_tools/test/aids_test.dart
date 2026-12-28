@@ -559,4 +559,22 @@ void main() {
       );
     });
   });
+
+  test('aidsFor with kinds filter matches full aidsFor output', () {
+    final sblgnt = catalogue.firstWhere((e) => e.info().id == 'sblgnt').info();
+    final all = aidsFor(sblgnt, readers: const ['de', 'en']);
+    for (final subset in [
+      const {AidKind.dictionary},
+      const {AidKind.commentary, AidKind.crossReferences},
+      const {AidKind.translation, AidKind.machine},
+      const {AidKind.points, AidKind.analysis, AidKind.words},
+    ]) {
+      final filtered = aidsFor(sblgnt, readers: const ['de', 'en'], kinds: subset);
+      final expected = all.where((a) => subset.contains(a.kind)).toList();
+      expect(
+        [for (final a in filtered) (a.kind, a.id)],
+        [for (final a in expected) (a.kind, a.id)],
+      );
+    }
+  });
 }

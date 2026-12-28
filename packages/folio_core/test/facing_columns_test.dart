@@ -152,6 +152,34 @@ void main() {
       expect(word(b, interlinear(a, 8, b)[1].words.single), inLatin(241));
     });
 
+    test(
+      'one that nobody knows is linked if the words around it leave one place, but this is doubtful',
+      () {
+        WordPairs.greekLatin = WordPairs.parse(
+          [
+            for (var n = 0; n < 480; n++)
+              if (n % 10 != 5) '${inGreek(n)} ${inLatin(n)}6070',
+            '',
+          ].join('\n'),
+        );
+        // In the same order, so that a single place is left.
+        final a = greek(), b = told('l', 'la', 502, [for (var n = 0; n < 480; n++) inLatin(n)]);
+        final there = linksOf(a, 8, b).toList(), back = linksOf(b, 8, a).toList();
+        String pair(Pack one, Pack two, ({int source, int word, bool sure}) l) =>
+            '${word(one, l.source)} ${word(two, l.word)} ${l.sure}';
+        expect(there, hasLength(30));
+        for (final n in [245, 255, 265]) {
+          expect([
+            for (final l in there) pair(a, b, l),
+          ], contains('${inGreek(n)} ${inLatin(n)} false'));
+          expect([
+            for (final l in back) pair(b, a, l),
+          ], contains('${inLatin(n)} ${inGreek(n)} false'));
+        }
+        expect(there.where((l) => l.sure), hasLength(27));
+      },
+    );
+
     test('they say where the translation stands', () {
       // How many words the places are off, all in all.
       double off() {

@@ -273,5 +273,43 @@ void main() {
     expect(units[0].sure, isTrue);
     expect(units[1].words, [1]);
     expect(units[1].sure, isFalse);
+
+    // sentenceTree returns null for an all-empty head layer and builds the
+    // dependency tree without redundant binary searches when populated.
+    final emptyHeads = PackBuilder(
+      PackInfo(
+        id: 'empty-heads',
+        title: 'Empty',
+        edition: 'e',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    )..passage('1.1');
+    emptyHeads
+      ..token('a', after: ' ', layers: {'head': ''})
+      ..token('b', after: '.', layers: {'head': ''});
+    expect(sentenceTree(Pack.open(emptyHeads.build()), 0), isNull);
+
+    final withHeads = PackBuilder(
+      PackInfo(
+        id: 'with-heads',
+        title: 'Heads',
+        edition: 'e',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    )..passage('1.1');
+    withHeads
+      ..token('The', after: ' ', layers: {'head': '1', 'relation': 'det'})
+      ..token('word', after: ' ', layers: {'head': '2', 'relation': 'nsubj'})
+      ..token('was', after: '.', layers: {'head': '', 'relation': ''});
+    final tree = sentenceTree(Pack.open(withHeads.build()), 0)!;
+    expect(tree.from, 2);
+    expect(tree.children.map((c) => c.from), [1]);
+    expect(tree.children.single.children.map((c) => c.from), [0]);
   });
 }

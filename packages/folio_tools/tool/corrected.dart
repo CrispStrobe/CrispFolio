@@ -36,7 +36,10 @@ Future<void> main(List<String> arguments) async {
   final works = (all['works'] as Map).cast<String, Map<String, dynamic>>();
   final chosen = [
     for (final id in works.keys)
-      if (arguments.length == 1 || arguments.skip(1).any(id.startsWith)) id,
+      // `migne-graeca.43` is that volume, not `migne-graeca.43.la` as well.
+      if (arguments.length == 1 ||
+          arguments.skip(1).any((a) => works.containsKey(a) ? id == a : id.startsWith(a)))
+        id,
   ];
   final reference = (all['reference'] as Map).cast<String, List<dynamic>>();
   final languages = {

@@ -27,11 +27,12 @@ class SyntaxWord {
 
   String text(Pack pack) {
     final text = pack.text(from, to).trim();
-    return _letter.hasMatch(text) ? text.replaceAll(RegExp(r'[\s,.;·:]+$'), '') : text;
+    return _letter.hasMatch(text) ? text.replaceAll(_trailingPunct, '') : text;
   }
 }
 
 final _letter = RegExp(r'\p{L}', unicode: true);
+final _trailingPunct = RegExp(r'[\s,.;·:]+$');
 
 /// No sentence reaches further than this from its main word.
 const _reach = 400;
@@ -42,11 +43,17 @@ const _reach = 400;
 SyntaxWord? sentenceTree(Pack pack, int token) {
   final heads = pack.layer('head');
   if (heads == null) return null;
+  if (heads.terms.length == 0 || (heads.terms.length == 1 && heads.terms[0].isEmpty)) {
+    return null;
+  }
+  final after = pack.layer('after')!;
   // The parts of a written word stand together, as they do in the text.
   int? above(int from) {
     final (start, end) = pack.writtenWord(from);
     for (var t = start; t < end; t++) {
-      final head = int.tryParse(heads.value(t));
+      final raw = heads.value(t);
+      if (raw.isEmpty) continue;
+      final head = int.tryParse(raw);
       if (head == null || head < 0 || head >= pack.tokenCount) continue;
       final (word, _) = pack.writtenWord(head);
       if (word != start) return word;
@@ -66,7 +73,9 @@ SyntaxWord? sentenceTree(Pack pack, int token) {
     final (start, end) = pack.writtenWord(from);
     var relation = '';
     for (var t = start; t < end && relation.isEmpty; t++) {
-      final head = int.tryParse(heads.value(t));
+      final raw = heads.value(t);
+      if (raw.isEmpty) continue;
+      final head = int.tryParse(raw);
       if (head == null || (head >= start && head < end)) continue;
       relation = relations?.value(t) ?? '';
     }
@@ -75,10 +84,34 @@ SyntaxWord? sentenceTree(Pack pack, int token) {
 
   final below = <int, List<int>>{};
   final last = root + _reach < pack.tokenCount ? root + _reach : pack.tokenCount;
-  for (var t = root > _reach ? pack.writtenWord(root - _reach).$1 : 0; t < last;) {
-    final (_, end) = pack.writtenWord(t);
-    if (above(t) case final head? when t != root) (below[head] ??= []).add(t);
-    t = end;
+  var t = root > _reach ? pack.writtenWord(root - _reach).$1 : 0;
+  if (t < last) {
+    var passage = pack.passageOf(t);
+    var passageEnd = pack.end(passage);
+    while (t < last) {
+      while (t >= passageEnd) {
+        passage++;
+        passageEnd = pack.end(passage);
+      }
+      var end = t + 1;
+      while (end < passageEnd && after.value(end - 1).isEmpty) {
+        end++;
+      }
+      if (t != root) {
+        for (var k = t; k < end; k++) {
+          final raw = heads.value(k);
+          if (raw.isEmpty) continue;
+          final head = int.tryParse(raw);
+          if (head == null || head < 0 || head >= pack.tokenCount) continue;
+          final parent = pack.writtenWord(head).$1;
+          if (parent != t) {
+            (below[parent] ??= []).add(t);
+            break;
+          }
+        }
+      }
+      t = end;
+    }
   }
   final tree = SyntaxWord._(root, pack.writtenWord(root).$2, '');
   final placed = {root};

@@ -569,6 +569,13 @@ class _Linker {
       _move(here, telling);
       _move(there, [for (final (i, j) in telling) (j, i)]..sort((x, y) => x.$1 - y.$1));
     }
+    links = _opposite(
+      _between(links, mine, other, forth, back),
+      a,
+      c,
+      length: mine.length,
+      otherLength: other.length,
+    );
     return (
       links: [
         for (final (i, j, sure) in links)
@@ -583,6 +590,108 @@ class _Linker {
       },
     );
   }
+
+  /// How far a word may be from where the linked words around it say, and how much a link between them has to have.
+  static const _beside = 2.0, _enough = .15;
+
+  /// The [links], and more between them: words that are everywhere, such as καί, are linked if they stand where the
+  /// linked words around them say.
+  static List<(int, int, double)> _between(
+    List<(int, int, double)> links,
+    List<_Word> mine,
+    List<_Word> other,
+    List<List<(int, double)>> forth,
+    List<List<(int, double)>> back,
+  ) {
+    List<(int, double)> best(
+      List<(int, int)> known,
+      List<_Word> words,
+      List<List<(int, double)>> can,
+    ) {
+      final out = List.filled(words.length, (-1, 0.0)), taken = {for (final (_, j) in known) j};
+      var next = 0;
+      for (var i = 0; i < words.length; i++) {
+        while (next < known.length && known[next].$1 < i) {
+          next++;
+        }
+        if (next < known.length && known[next].$1 == i) continue;
+        final around = known.sublist(math.max(0, next - 2), math.min(known.length, next + 2));
+        var sum = words[i].share, most = 0.0, which = -1;
+        for (final (j, likely) in can[i]) {
+          if (taken.contains(j)) continue;
+          var p = 0.0;
+          for (final (x, y) in around) {
+            p += math.exp(-((j - y) - (i - x)).abs() / _beside - (i - x).abs() / _step);
+          }
+          p *= likely / around.length;
+          sum += p;
+          if (p > most) {
+            most = p;
+            which = j;
+          }
+        }
+        if (which >= 0) out[i] = (which, most / sum);
+      }
+      return out;
+    }
+
+    if (links.isEmpty) return links;
+    final to = best([for (final (i, j, _) in links) (i, j)], mine, forth);
+    final fro = best(
+      [for (final (i, j, _) in links) (j, i)]..sort((x, y) => x.$1 - y.$1),
+      other,
+      back,
+    );
+    return [
+      ...links,
+      for (final (i, (j, sure)) in to.indexed)
+        if (j >= 0 && fro[j].$1 == i && sure * fro[j].$2 > _enough) (i, j, sure * fro[j].$2),
+    ]..sort((x, y) => x.$1 - y.$1);
+  }
+
+  /// How sure a link is that only its place tells.
+  static const _placed = .1;
+
+  /// The [links], and one for each Greek word that stands alone between two linked ones, if a single word stands between
+  /// those that they are linked to. Latin has no articles, so these do not count. [here] and [there] are the first
+  /// words of the two parts, the second of which has [length] words.
+  List<(int, int, double)> _opposite(
+    List<(int, int, double)> links,
+    int here,
+    int there, {
+    required int length,
+    required int otherLength,
+  }) {
+    final greek = _first ? _mine : _other, first = _first ? here : there;
+    final words = _first ? length : otherLength;
+    final to = {for (final (i, j, _) in links) _first ? i : j: _first ? j : i};
+    final linked = {...to.values}, out = [...links];
+    bool article(int i) => !to.containsKey(i) && _articles.contains(greek.form(first + i));
+    int? beside(int i, int step) {
+      var k = i + step;
+      while (k >= 0 && k < words && article(k)) {
+        k += step;
+      }
+      return to[k];
+    }
+
+    for (var i = 0; i < words; i++) {
+      if (to.containsKey(i) || article(i)) continue;
+      if ((beside(i, -1), beside(i, 1)) case (
+        final before?,
+        final after?,
+      ) when (after - before).abs() == 2) {
+        final j = (before + after) ~/ 2;
+        if (!linked.contains(j)) out.add(_first ? (i, j, _placed) : (j, i, _placed));
+      }
+    }
+    return out..sort((x, y) => x.$1 - y.$1);
+  }
+
+  static const _articles = {
+    ...{'ο', 'η', 'το', 'οι', 'αι', 'τα', 'του', 'τησ', 'των'},
+    ...{'τω', 'τη', 'τοισ', 'ταισ', 'τον', 'την', 'τουσ', 'τασ'},
+  };
 
   /// For each of [words], which has its place in [places], which of the words that it [can] be linked to explains it
   /// best, or -1, and how sure that is.
@@ -641,6 +750,8 @@ class _Words {
   final Layer _form;
   final int Function(String form) _number;
   final _numbers = <int, int>{}, _count = <int, int>{};
+
+  String form(int token) => _form.value(token);
 
   int number(int token) => _numbers[_form.id(token)] ??= _number(_form.value(token));
 

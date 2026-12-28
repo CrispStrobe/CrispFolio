@@ -374,6 +374,10 @@ class ReaderController extends ChangeNotifier {
     return chosen ?? (roomy ? ReadingView.columns : ReadingView.lines);
   }
 
+  Pack? _othersPack;
+  List<PackInfo>? _othersShelfPacks;
+  List<PackInfo> _cachedOthers = const [];
+
   /// Texts of the same work (or Bibles for a Bible); derived texts come first, and what Migne
   /// printed beside this one.
   /// Unrelated authored works (e.g. Augustine vs Kant) are never offered as
@@ -381,8 +385,14 @@ class ReaderController extends ChangeNotifier {
   /// `la`) come first so scholars can directly compare a translation with its
   /// source.
   List<PackInfo> get others {
+    final packs = shelf.packs;
+    if (identical(_othersPack, _pack) && identical(_othersShelfPacks, packs)) {
+      return _cachedOthers;
+    }
+    _othersPack = _pack;
+    _othersShelfPacks = packs;
     final all = [
-      for (final p in shelf.packs)
+      for (final p in packs)
         if (isParallelCandidate(info, p)) p,
     ];
     if (info.references == 'bible') {
@@ -391,12 +401,12 @@ class ReaderController extends ChangeNotifier {
         if (byRank != 0) return byRank;
         return a.title.compareTo(b.title);
       });
-      return all;
+      return _cachedOthers = all;
     }
     final volumes = sameVolume(info.id);
     bool made(PackInfo p) =>
         volumes.contains(p.id) || p.id.startsWith('${info.id}-') || p.id.endsWith('-as-${info.id}');
-    return [...all.where(made), ...all.where((p) => !made(p))];
+    return _cachedOthers = [...all.where(made), ...all.where((p) => !made(p))];
   }
 
   /// Whether [other] can stand beside this text as it is. A commentary has nothing on many lines,
@@ -404,34 +414,89 @@ class ReaderController extends ChangeNotifier {
   bool _fitsBeside(Pack other) =>
       explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
+  static final Map<String, ({CatalogueEntry entry, bool storeSafe})> _coreBibleEntries = () {
+    const wanted = {
+      'sblgnt',
+      'nestle1904',
+      'wlc',
+      'lxx-swete',
+      'vulgata',
+      'luther',
+      'segond',
+      'kjv',
+    };
+    final out = <String, ({CatalogueEntry entry, bool storeSafe})>{};
+    for (final e in catalogue) {
+      final i = e.info();
+      if (wanted.contains(i.id)) {
+        out.putIfAbsent(i.id, () => (entry: e, storeSafe: i.licence.storeSafe));
+      }
+    }
+    return out;
+  }();
+
+  Pack? _suggestedPack;
+  List<PackInfo>? _suggestedShelfPacks;
+  String? _suggestedLanguage;
+  bool? _suggestedForStore;
+  List<CatalogueEntry> _cachedSuggestedBibles = const [];
+
   /// The original texts and the great versions of the Bible that are not
   /// installed yet, for the menu of texts to compare with. Only those that have
   /// what is read: the Hebrew Bible has no Gospels.
   List<CatalogueEntry> get suggestedBibles {
     if (info.references != 'bible') return const [];
+    final packs = shelf.packs;
+    final lang = appLanguage;
+    final forStore = shelf.forStore;
+    if (identical(_suggestedPack, _pack) &&
+        identical(_suggestedShelfPacks, packs) &&
+        _suggestedLanguage == lang &&
+        _suggestedForStore == forStore) {
+      return _cachedSuggestedBibles;
+    }
+    _suggestedPack = _pack;
+    _suggestedShelfPacks = packs;
+    _suggestedLanguage = lang;
+    _suggestedForStore = forStore;
     final (old, young) = _testaments;
     final core = [
       if (young) ...['sblgnt', 'nestle1904'],
       if (old) ...['wlc', 'lxx-swete'],
       'vulgata',
-      if (appLanguage == 'de') 'luther',
-      if (appLanguage == 'fr') 'segond',
+      if (lang == 'de') 'luther',
+      if (lang == 'fr') 'segond',
       'kjv',
     ];
-    return [
+    return _cachedSuggestedBibles = [
       for (final id in core)
-        for (final e in catalogue)
-          if (e.info().id == id &&
-              !shelf.has(id) &&
-              (!shelf.forStore || e.info().licence.storeSafe))
-            e,
+        if (!shelf.has(id))
+          if (_coreBibleEntries[id] case final found? when !forStore || found.storeSafe)
+            found.entry,
     ];
   }
 
+  Pack? _testamentsPack;
+  (bool, bool) _cachedTestaments = (false, false);
+
   /// Whether the text has books of the Old and of the New Testament.
   (bool, bool) get _testaments {
-    final books = {for (var i = 0; i < _pack.passageCount; i++) _pack.refs[i].split('.').first};
-    return (!books.every(inNewTestament), books.any(inNewTestament));
+    if (identical(_testamentsPack, _pack)) return _cachedTestaments;
+    _testamentsPack = _pack;
+    var hasOld = false, hasNew = false;
+    final count = _pack.passageCount;
+    for (var i = 0; i < count; i++) {
+      final ref = _pack.refs[i];
+      final dot = ref.indexOf('.');
+      final book = dot < 0 ? ref : ref.substring(0, dot);
+      if (inNewTestament(book)) {
+        hasNew = true;
+      } else {
+        hasOld = true;
+      }
+      if (hasOld && hasNew) break;
+    }
+    return _cachedTestaments = (hasOld, hasNew);
   }
 
   /// Words of the other text that correspond to the currently selected word.
