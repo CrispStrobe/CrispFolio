@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:crispfolio/data/routes.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/pages/learn_page.dart';
@@ -38,6 +41,64 @@ Future<void> openStudy(WidgetTester tester, Shelf shelf, {Pack? initial}) async 
 }
 
 void main() {
+  test('legacy progress, named profiles and overlay survive independent shelf loads', () async {
+    final store = MemoryStorage();
+    const key = LearningKey('grc', 'λόγος', 'G3056');
+    final original = LearningProfile()
+      ..setMnemonic(key, 'my own')
+      ..saveWord(key, true);
+    await store.write('learning-profile.json', utf8.encode(jsonEncode(original.toJson())));
+    final a = await shelfWith([], storage: store);
+    expect((await a.openLearningProfile()).saved(key), isTrue);
+    await a.selectLearner('Second');
+    expect(a.learningProfile!.mnemonic(key), isNull);
+    await Future.wait([
+      a.updateLearningProfile((p) => p.declare(key, true)),
+      a.updateLearningProfile(
+        (p) =>
+            p.setPreferences(const LearningPreferences(skill: LearningSkill.syntax, newLimit: 0)),
+      ),
+      a.toggleLearningOverlay(),
+    ]);
+    final b = await shelfWith([], storage: store);
+    expect(b.learningProfiles, ['Default', 'Second']);
+    expect(b.activeLearner, 'Second');
+    expect(b.learningOverlay, isTrue);
+    expect(b.learningProfile!.isDeclared(key), isTrue);
+    expect(b.learningProfile!.preferences.skill, LearningSkill.syntax);
+    await b.selectLearner('Default');
+    expect(b.learningOverlay, isFalse);
+    expect(b.learningProfile!.toJson(), original.toJson());
+    expect(() => b.selectLearner('  '), throwsArgumentError);
+  });
+
+  test('broken profile index does not block reading or replace existing progress', () async {
+    final store = MemoryStorage();
+    await store.write('learning-profiles.json', utf8.encode('{"version":99}'));
+    final shelf = await shelfWith([greek()], storage: store);
+    expect((await shelf.open('gnt')).passageCount, greaterThan(0));
+    await expectLater(shelf.openLearningProfile(), throwsA(anything));
+    await expectLater(shelf.updateLearningProfile((_) {}), throwsA(anything));
+    expect(await store.read('learning-profile.json'), isNull);
+  });
+
+  testWidgets('overlapping passages stay scoped when comparing chapter coverage', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await openStudy(tester, shelf, initial: await shelf.open('gnt'));
+    await tapVisible(tester, find.text('Study a passage'));
+    final field = find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField));
+    await tester.enterText(field, 'John 1:1-2; John 1:2; John 2:1');
+    await tapVisible(tester, find.text('Open'));
+    expect(find.textContaining('3 selected passages'), findsOneWidget);
+    expect(find.textContaining('0/4 mastered running tokens'), findsOneWidget);
+    await tapVisible(tester, find.text('Compare sections'));
+    final row = find.descendant(of: find.byType(AlertDialog), matching: find.byType(ListTile));
+    expect(row, findsNWidgets(2));
+    await tapVisible(tester, row.first);
+    expect(find.textContaining('2 selected passages'), findsOneWidget);
+    expect(find.textContaining('0/3 mastered running tokens'), findsOneWidget);
+  });
+
   test('route parser and formatter handle /learn tab', () {
     expect(parseFolioRoute('/learn'), isA<HomeTabRoute>().having((r) => r.index, 'index', 5));
     expect(parseFolioRoute('#/learn'), isA<HomeTabRoute>().having((r) => r.index, 'index', 5));
@@ -78,9 +139,9 @@ void main() {
     expect(find.text('λόγος'), findsOneWidget);
 
     // Answer correctly via typed input (moves to learning; still not mastered on day 1).
-    await tester.enterText(find.byType(TextField), 'word');
+    await tester.enterText(find.byKey(const ValueKey('learning-answer')), 'word');
     await tapVisible(tester, find.text('Check'));
-    expect(find.text('Correct'), findsOneWidget);
+    expect(find.textContaining('Correct · Next review'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.textContaining('declared known'),
       -200,
@@ -105,7 +166,7 @@ void main() {
     );
 
     // Switch to multiple choice and start a fresh session for remaining words.
-    final toggle = find.byType(SwitchListTile);
+    final toggle = find.widgetWithText(SwitchListTile, 'Multiple choice');
     await tester.ensureVisible(toggle);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
@@ -202,7 +263,17 @@ void main() {
       expect(find.text('Vocabulary status: declared'), findsOneWidget);
       await tapVisible(tester, find.text('Learn this word'));
       expect(find.byType(LearnPage), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('ἀρχή · beginning'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('ἀρχή · beginning'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('1 declared known'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('1 declared known'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {

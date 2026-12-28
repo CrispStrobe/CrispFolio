@@ -1,0 +1,71 @@
+{
+  "repo": "biblicalhumanities/Dodson-Greek-Lexicon",
+  "id": "dodson-greek-lexicon",
+  "title": "Greek–English Lexicon of the New Testament",
+  "author": "John Jeffrey Dodson",
+  "edition": "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML",
+  "credit": "John Jeffrey Dodson, Ulrik Sandborg-Petersen and Biblical Humanities",
+  "source_revision": "74f70358d4acfaf2f980bf2feb58ab7115cbbcbc",
+  "licence": "CC0-1.0",
+  "licence_evidence": "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/LICENSE",
+  "dedication_evidence": "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/README-ulrikp.txt",
+  "note": "A compilation, including material from Souter 1917. This is not a transcription of Souter 1916. The XML file has no Goodrick–Kohlenberger column. Preserve all entries, including repeated numbers 0030 and 0518. The entry label in n and fuller orthography in orth are distinct.",
+  "language": "grc",
+  "entries": 5410,
+  "files": [
+    {
+      "path": "dodson.xml",
+      "blob": "93bdd519bb68db9a4f2969d50d31ee42b2372e06",
+      "bytes": 1315372,
+      "sha256": "39c6cb8053ef0adeffac7bbec1d1bc4f96c69424f8e6668f19b4244d3f234639",
+      "rows": 28048,
+      "filename": "dodson.xml"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "README.md",
+      "blob": "7b6a42b80a098065b2c825ddae52cf13094d46c3",
+      "bytes": 557,
+      "sha256": "eada5184215fba69ddd420438e55690fb4ca0c14fdaa1f04a3f6c555b045e839",
+      "rows": 13,
+      "filename": "README.md"
+    },
+    {
+      "path": "README-ulrikp.txt",
+      "blob": "d7f5f2c3b8b9826d1b769df1dbb7c9e66ae64671",
+      "bytes": 3665,
+      "sha256": "2eea57fcefa555081d2834cdef44af5a1d000d90eb9ba0d58f4e1fe99c305d2c",
+      "rows": 95,
+      "filename": "README-ulrikp.txt"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "3bbbc1ee92562e6a2eebfc6a366f4309d06c7d54",
+      "bytes": 6554,
+      "sha256": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+      "rows": 116,
+      "filename": "LICENSE"
+    }
+  ],
+  "base_sources": [
+    {
+      "source": "George Abbott-Smith (1864–1947), A Manual Greek Lexicon of the New Testament, 1922",
+      "evidence": "https://gutenberg.ca/ebooks/abbottsmith-lexicon/abbottsmith-lexicon-00-p.pdf#page=1"
+    },
+    {
+      "source": "George Ricker Berry (1865–1945), A New Greek-English Lexicon to the New Testament, 1897",
+      "evidence": "https://libraries.mercer.edu/archivesspace/repositories/2/resources/15"
+    },
+    {
+      "source": "Alexander Souter (1873–1949), A Pocket Lexicon to the Greek New Testament, 1917",
+      "evidence": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/582703498",
+      "edition_evidence": "https://openlibrary.org/books/OL7028669M/A_pocket_lexicon_to_the_Greek_New_Testament."
+    },
+    {
+      "source": "James Strong (1822–1894), Strong’s Exhaustive Concordance of the Bible, 1890",
+      "evidence": "https://drew.edu/library/2020/02/20/james-strong-papers/"
+    }
+  ],
+  "tier": "A"
+}
