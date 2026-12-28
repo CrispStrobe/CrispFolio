@@ -285,10 +285,23 @@ void main() {
       expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
       expect(
         authors.keys.toSet().intersection({
-          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
+          'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
           'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
         }),
         isEmpty,
+      );
+      // Ground-truth excerpts deliberately form a collection, not complete works
+      // attributed to named historical authors. No other texts belong here.
+      expect(
+        [
+          for (final w in authors['Reichenau (collection)']!.works)
+            for (final t in w.variants) t.id,
+        ],
+        unorderedEquals([
+          'reichenau-ground-truth.de',
+          'reichenau-ground-truth.la',
+          'reichenau-ground-truth.mul',
+        ]),
       );
       expect(
         ids("Qur'an", "Qur'an"),
