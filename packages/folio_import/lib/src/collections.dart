@@ -222,6 +222,9 @@ class Collection {
             'vetera-commentaries-b',
             'vetera-library-a',
             'vetera-library-b',
+            'otzar-etext-a',
+            'otzar-etext-b',
+            'otzar-dicta',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -721,6 +724,19 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// Original Sefaria exports and Dicta page-indexed JSON, each pinned by digest.
+Future<ImportResult> _otzarEdition(PackInfo info, Work work, Loader fetch) async {
+  final fields = work.place.split('|');
+  if (!info.licence.openCorpus || fields.length != 3 ||
+      !RegExp(r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.json$').hasMatch(fields[0]) ||
+      !RegExp(r'^[a-f0-9]{40}$').hasMatch(fields[1]) ||
+      !RegExp(r'^[a-f0-9]{64}$').hasMatch(fields[2])) {
+    throw const FormatException('Unverified Judaica edition');
+  }
+  return importSefaria(await _verifiedWitness(work, fetch), info);
+}
+
 
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
 const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
@@ -3026,6 +3042,36 @@ final List<Collection> collections = [
       'Philosophy, medicine, mathematics and other historical texts.',
     ],
     build: _hqEdition,
+  ),
+  Collection(
+    id: 'otzar-etext-a',
+    title: 'Independent Judaica e-texts',
+    about: 'Historical philosophy, lexicography, mystical and rabbinic works',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria and edition contributors; individual edition rights and attribution.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Only immutable, verified edition files are listed.'],
+    build: _otzarEdition,
+  ),
+  Collection(
+    id: 'otzar-etext-b',
+    title: 'Independent Judaica e-texts (Tier B)',
+    about: 'Separately downloadable editions with share-alike or non-commercial terms',
+    licence: 'CC-BY-SA-3.0',
+    credit: 'Sefaria and edition contributors; individual edition rights and attribution.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Optional Tier B downloads; not offered in store builds.'],
+    build: _otzarEdition,
+  ),
+  Collection(
+    id: 'otzar-dicta',
+    title: 'Dicta rabbinic texts (OCR)',
+    about: 'Page-matched unpointed and automatically pointed historical Hebrew OCR',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Dicta – Israel Center for Text Analysis, CC BY-SA 4.0.',
+    source: 'https://library.dicta.org.il',
+    notes: const ['Optional Tier B downloads; machine-generated marks, not independently proofread.'],
+    build: _otzarEdition,
   ),
   Collection(
     id: 'hq-hebrew',

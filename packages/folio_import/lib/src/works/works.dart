@@ -60,6 +60,9 @@ import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
 import 'openmgh.g.dart' deferred as openmgh;
+import 'otzar_dicta.g.dart' deferred as otzar_dicta;
+import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
+import 'otzar_etext_b.g.dart' deferred as otzar_etext_b;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -146,6 +149,15 @@ Future<String> rowsOf(String collection) async {
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
+    case 'otzar-etext-a':
+      await otzar_etext_a.loadLibrary();
+      return otzar_etext_a.rows;
+    case 'otzar-etext-b':
+      await otzar_etext_b.loadLibrary();
+      return otzar_etext_b.rows;
+    case 'otzar-dicta':
+      await otzar_dicta.loadLibrary();
+      return otzar_dicta.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
