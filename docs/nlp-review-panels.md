@@ -29,6 +29,19 @@ Adapt the example to include **every** previous train, development and test set,
 
 The builder extracts paragraphs or reports, folds whitespace, segments prose heuristically, retains predominantly target-script passages up to 80 whitespace tokens, and ranks by stable SHA-256. It rejects shared six-word windows after case, combining-mark, spacing and Arabic/Persian letter normalization. Each genre receives up to eight candidates. Empty panels fail. Sampling changes layout and omits selected TEI editorial elements. Consult original source references for boundaries and readings.
 
+## Hadith in al-Ṭūsī
+
+The [Tahḏīb review panel](nlp-panels/tahdhib.review.json) uses the Arabic report bodies from volumes 2–5. It contains eight passages per volume and 1,248 whitespace-delimited tokens before annotation. The report retains individual hadith references, source hashes and [Thaqalayn attribution](ARABIC_TUSI.md#volumes-25). Prepare a blank sheet with `python3 tool/compare_nlp_reviews.py docs/nlp-panels/tahdhib.review.json` or load the panel in `tool/review_nlp.html`.
+
+To reproduce the sample, use the continued Arabic source rows, prepared PADT test rows, PUD surface tokens and the earlier Arabic review passages. Convert the PUD and earlier review passages to JSON Lines with a `words` array. Use the four digests and filenames recorded in the panel.
+
+```sh
+python3 tool/build_nlp_review_panels.py --tahdhib --language ar --sample \
+  --exclude ar.soft.jsonl previous-ar.jsonl padt.jsonl ar-pud-review.jsonl > tahdhib.review.json
+```
+
+Two hosted extractions produced the same SHA-256, `ce4b5b3bd8dae0601c99b8b7b41cfd5a0121c6db2ac712671f0f5ee04978b92f`. The six-word screen covers the four recorded files and the selected passages. It can miss different versions of the same narration or chain. Compare each passage with the full report and check parallels across collections before accepting annotations. These samples are reserved for evaluation.
+
 ## Acceptance
 
 1. Check exclusion receipts, edition provenance, rights and attribution. Record any overlap with previously seen authors, works or translations. Reject suspect passages even when spelling or clitic boundaries evade automatic matching.
