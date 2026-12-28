@@ -28,7 +28,7 @@ Future<void> main(List<String> files) async {
   File('../folio_core/lib/src/greek_latin.g.dart').writeAsStringSync(
     '// Made by packages/folio_tools/tool/word_pairs.dart. Whose texts were counted: see the file NOTICE.\n\n'
     '/// See WordPairs.\n'
-    "const greekLatinWords = r'''\n${lines.join('\n')}\n''';\n",
+    "const greekLatinWords = r'''\n${WordPairs.compact(lines)}\n''';\n",
   );
   print('${lines.length} Greek words');
 }

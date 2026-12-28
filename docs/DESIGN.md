@@ -1324,6 +1324,7 @@ before it if there are several, and the siglum of the book as `witness`).
   of the gain is real. Of names, whose likeness was hidden, 97 to 100 % are linked rightly by each list. The second round of the learning finds no pairs that the first has not
   found, so the first needs all volumes, too: with 14 in the first, the list was shorter than the old one.
   Volumes 36, 82, 88, 104, 108, 149 and 156 are not counted, to measure by.
+  In the code the list is written with numbers for the Latin words (`WordPairs.compact`): 474 KB instead of 901, of which a browser loads 275, and only for a text with its Latin beside it.
 
   Small words such as καί have another one near always, so these two rounds leave most of them out. Two more steps link them: `_between` takes, for a word that is left, the
   partner that stands where the two linked words before and after it say; `_opposite` links a word that stands alone between two linked ones, articles aside, with the single
