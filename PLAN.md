@@ -49,15 +49,19 @@ existing lexical packs or the classical Arabic ranker.
 - **AR-LEX-06/08/12** Audit historical dictionaries per digital edition and
   preserve notices. Existing Arabic ChainBank CC BY 4.0 and Arabic Verb
   Statistics CC BY 4.0 are Tier A; old OMW and Wiktionary/Lane digitizations
-  are Tier B. Import Arabic WordNet v4.1 only after complete OEWN and
-  Princeton redistribution notices are verified (the referenced Princeton
-  licence file is absent in the checked release); flag machine-generated
-  translations and review glosses. Qabas ND is excluded. No new duplicate
+  are Tier B. Arabic WordNet v4.1 now has a [pinned native converter with complete
+  upstream notices](https://github.com/CrispStrobe/CrispNLP/commit/28960df5e18572c162fb8c0b857f6d4914db1838):
+  184,238 senses, 120,630 synsets, 424,366 relation records; preserve both
+  Princeton 3.0 and 3.1 notices, label AI-assisted definitions unreviewed.
+  The existing Dart WN-LMF importer drops source sense/ILI evidence from
+  emitted articles: extend it or consume the shared lexical contract.
+  Compact data and publish a verified external pack before catalogue promotion. Qabas ND is excluded. No new duplicate
   source assets for the existing ChainBank. Distinguish translation language,
   sense, provenance and licence.
 - **AR-LEX-07/11** Reuse concordance; return actual passages with edition,
-  reference, genre, century and tier; add Tatoeba modern examples only with
-  sentence ID, contributor credit and per-sentence licence. Do not fabricate
+  reference, genre, century and tier; extend the existing Tatoeba EN-DE importer before adding Arabic:
+  preserve both sentence IDs, individual contributor credit and per-sentence
+  licence from a pinned attributed export. Do not fabricate
   examples or date a sense based solely on a modern morphology dictionary.
 - **AR-LEX-09/10/15** Check `tool/arabic_camelbert/README.md` before training
   or quantization: the frozen encoder adds 1/49 development correct and
@@ -74,6 +78,7 @@ existing lexical packs or the classical Arabic ranker.
 
 Local native generator reference parity is 67/67 queries per profile
 (2,749 analyses), not an independent scholarly accuracy measurement.
+The [combined native dictionary API and CLI](https://github.com/CrispStrobe/CrispNLP/commit/5f76758ecdd6511ace7f84f65d1f311f96d3e4f6) now passes real-data principal-form, weak verb and OOV tests.
 The native ChainBank index smoke test has 38,883 entries and 63,026
 source-evidenced directed relation records; optimize its cold memory before
 mobile bundling. Keep generated packs external, pin digests, and run no
