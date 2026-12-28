@@ -2,7 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "Export estimated chapter comparisons as documents, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
+  "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
   'Nobody offers the text "{0}" for download.':
@@ -316,6 +316,8 @@ const germanMessages = {
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), alle Bände',
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
+  'Graeco-Arabic Studies': 'Griechisch-arabische Studien',
+  '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn': '15 wissenschaftliche arabische TEI-Ausgaben: der Fihrist, Aristoteles, Proklos, Porphyrios und Ḥunayn',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
   'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0), mit dem Latein der meisten Bände',

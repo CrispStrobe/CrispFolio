@@ -77,9 +77,10 @@ $about### [beginning]  (PDF p. 104)
       ),
     ).keys.toList();
     // Only a part of the work is a page off, or all of it.
-    expect(columns('pg72.in-lucam'), ['524.1', '524.2', '816.1']);
+    expect(columns('pg72.in-lucam'), ['522.1', '524.1', '816.1']);
     expect(columns('pg60.hom-in-acta-38'), ['522.1', '524.1', '814.1']);
     expect(columns('pg53.hom-in-genesim-12'), ['524.1', '526.1', '816.1']);
+    expect(columns('pg82.in-romanos'), ['495.1', '497.1', '787.1']);
   });
 
   test('lines and columns can break words', () {

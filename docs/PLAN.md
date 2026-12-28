@@ -94,15 +94,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **GRC-OCR-1**. Run `--check` on Kaggle, Colab and the Mac (M1, 16 GB) and write down speed and wrong letters. Nobody has run the ways for
   graphics cards yet.
-- **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
-  `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
-- **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each. The owner has approved
-  uploading and offering those of which at least 80 % of the long words are known.
-  Better versions of packs may replace offered ones without asking (2026-12-28).
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better. Their text by the Internet Archive has 83, 83 and only 69 % of
+- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
+  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83, 83 and only 69 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
@@ -261,6 +257,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     provenance. Follow [DIA-01 to DIA-10](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)
     one branch at a time.
 23. **Scholarly reading and comparison**
+    - Independent panes with scroll-end synchronization, bounded sentence
+      refinement, linked-word concordance and comparative TEI are implemented;
+      extend the [Aristotle checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence)
+      to more independent reviewed pairs. Use the existing word confidence,
+      correction, collation and citation features rather than duplicating them.
     - Benchmark the selectable awesome-align and SimAlign methods against gold
       alignments for `grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en` and `hbo-de`.
       Compare the multilingual BERT results with multilingual E5 before
