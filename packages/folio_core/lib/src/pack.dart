@@ -215,7 +215,7 @@ class Section {
 
 /// A text opened for reading and searching.
 class Pack {
-  Pack._(this.info, this.tokenCount, this.layerNames, this.byteLength, this._section);
+  Pack._(this.info, this.tokenCount, this.layerNames, this.bytes, this._section);
 
   factory Pack.open(Uint8List bytes) {
     if (Endian.host != Endian.little) throw UnsupportedError('big-endian host');
@@ -259,7 +259,7 @@ class Pack {
       PackInfo.fromJson(infoJson),
       tokens,
       layersRaw.cast<String>(),
-      data.length,
+      data.asUnmodifiableView(),
       section,
     );
   }
@@ -269,7 +269,10 @@ class Pack {
   final List<String> layerNames;
 
   /// Size of the backing pack buffer in bytes.
-  final int byteLength;
+  int get byteLength => bytes.length;
+
+  /// Read-only encoded pack for content fingerprinting, without a copy.
+  final Uint8List bytes;
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
   late final Set<String> _layerNameSet = layerNames.toSet();

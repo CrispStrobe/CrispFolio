@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show compute, kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -24,6 +24,10 @@ import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
 import 'study_preset.dart';
+
+({ParallelSuggestions result, Uint8List? replacement}) _comparePacks(
+  (Pack, int, Pack, Uint8List?) job,
+) => compareWithMap(job.$1, job.$2, job.$3, job.$4);
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
 typedef Linker = Future<Uint8List> Function(
@@ -261,6 +265,40 @@ class Shelf extends ChangeNotifier
   /// The text shown beside another one.
   Map<String, String> beside = {};
   final parallelHistory = ParallelHistory();
+
+  Future<ParallelSuggestions> comparePassages(Pack a, int passage, Pack b) async {
+    final name = parallelMapName(a.info.id, b.info.id);
+    Uint8List? cached;
+    try {
+      cached = await _storage.read(name);
+    } catch (_) {
+      // Cache access is optional, including on read-only storage.
+    }
+    final job = (a, passage, b, cached);
+    final match = a.tokenCount + b.tokenCount < 2000
+        ? _comparePacks(job)
+        : await compute(_comparePacks, job);
+    if (match.replacement case final bytes?) {
+      try {
+        await _storage.write(name, bytes);
+      } catch (_) {
+        // A storage quota must not hide an available comparison.
+      }
+    }
+    return match.result;
+  }
+
+  Future<void> forgetComparison(String a, String b) async {
+    parallelHistory.forget(a, b);
+    for (final name in [parallelMapName(a, b), parallelMapName(b, a)]) {
+      try {
+        await _storage.delete(name);
+      } catch (_) {
+        // Disposable files must not prevent edition removal.
+      }
+    }
+  }
+
   final workspaces = <ReadingWorkspace>[];
 
   Future<void> saveWorkspace(ReadingWorkspace item) {
@@ -2061,6 +2099,9 @@ class Shelf extends ChangeNotifier
     studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
+    for (final partner in parallelHistory.partners(id)) {
+      await forgetComparison(id, partner);
+    }
     parallelHistory.removeEdition(id);
     _alignmentCache.removeWhere((k, v) => k.$1 == id || k.$2 == id || v.$2 == id);
     await _saveIndex();
