@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_import/src/works/works.dart' as generated_index;
 import 'package:test/test.dart';
 
 /// Gives files by the end of their address, and keeps what was asked for.
@@ -1884,6 +1885,29 @@ void main() {
     }
   });
 
+  test('author expansion is hidden until complete immutable publication', () async {
+    final entries = collections.where((c) => c.id == 'author-expansion').toList();
+    expect(entries.length, generated_index.hasAuthorExpansion ? 1 : 0);
+    if (!generated_index.hasAuthorExpansion) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 42);
+    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 25);
+    expect(works.where((w) => w.id.startsWith('author-expansion.lta-')).length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('wrong source');
+      }), throwsFormatException);
+    }
+  });
+
   test('Reichenau ground truth is pinned, separately labelled and Tier B only', () async {
     final collection = named('reichenau-ground-truth');
     final works = await worksOf(collection);
@@ -1957,6 +1981,37 @@ void main() {
     expect(pack.annotationsOf(2).singleWhere((a) => a.type == 'line').data['id'], 'l-punct');
   });
 
+  test('LTA expansion catalogue appears only after verified reader pins are generated', () async {
+    final available = collections.where((c) => c.id == 'lta-annotated').toList();
+    expect(available.length, generated_index.hasLtaExpansion ? 1 : 0);
+    if (!generated_index.hasLtaExpansion) return;
+    final collection = available.single;
+    final works = await worksOf(collection);
+    expect(works, hasLength(49));
+    for (final work in works) {
+      final entry = collection.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      expect(entry.info().licence.openCorpus, isTrue);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/la-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different edition');
+        }),
+        throwsFormatException,
+      );
+    }
+    expect(works.map((w) => w.id), isNot(contains(anyOf(
+      'lta-annotated.50508-al-inpol',
+      'lta-annotated.50509-aq-sente',
+      'lta-annotated.5905-aq-dereg',
+    ))));
+  });
+
   test('priority TEI preserves the published revision and distribution tiers', () async {
     for (final id in ['medieval-tei', 'medieval-tei-research']) {
       final collection = named(id);
@@ -1975,7 +2030,12 @@ void main() {
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
           expect(path, endsWith('-tei.xml'));
-          expect(entry.info().licence.id, 'CC0-1.0');
+          if (work.id.startsWith('medieval-tei-research.lta-')) {
+            expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+            expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          } else {
+            expect(entry.info().licence.id, 'CC0-1.0');
+          }
           await expectLater(
             entry.build((uri, {range}) async {
               expect(uri.host, 'huggingface.co');

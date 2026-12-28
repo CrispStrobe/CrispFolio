@@ -132,12 +132,29 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 | --- | --- | --- |
 | MED-24 | Reichenau: all 237 eligible OCR/ALTO pairs pinned; [live review of 12 unpaired records](tool/reichenau_unpaired_review.json) found six parent records and six genuinely unpaired prints/volumes. | Run `python tool/audit_reichenau.py` (optional `--hf` immutable metadata audit); recheck the six prints for new transcription downloads. Never count parent records as additional texts. |
 | MED-36 | BLB [Reichenau ground-truth excerpts](https://zenodo.org/records/11046062): six text-only payloads published and SHA-256 verified; 2,207 page excerpts / 125,328 lines in three separately pinned Tier B reader partitions. | Run `python tool/verify_reichenau_ground_truth.py <download-directory>` against the six files in [HF revision 3337cd0](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/3337cd0b839c113415574d74e00b3faf8e927a68); verify PAGE/TEI identity and reader references. No images, no complete-work or held-out evaluation claims. |
-| MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
+| MED-25 | [LTA expansion audit](tool/medieval_lta_expansion_audit.json): 52 downloaded editions individually reviewed; 49 Tier B candidates, 3 upstream-rights holds. | Publish only exact reviewed bytes, independently read back the immutable HF revision, then pin the reader. Preserve automatic lemma status and analytical-edition limitations; identify remaining works and keep NC out of store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
 | MED-29 | Cross-reference [DRCS](https://drcs.zahnd.be/) with SCTA, library shelfmarks and IIIF. Prioritise Hugh of Saint-Cher, Klapwell, Arnold of Seehusen, Marchia, Meyronnes and Ripa. | Track lost, anonymous, unedited, partially edited and published works separately. Verify uncertain matches by incipit and folios. |
 | MED-30 | Trace Eckhart, Tauler and Cusanus through [PiK](https://pik.ku.de/), Cod. Cus. 21 and 96, Aldobrandinus, Proclus, Eriugena and the Dionysian tradition. Locate Paris 1514 vol. II and sermon witnesses. | Separate authentic, attributed and reported readings. Cite marginalia by folio. Link only to ND Acta Cusana. |
 | MED-31 | Build an article and edition register for SIEPM and AHDLMA, starting with Eckhart trial documents, Wisdom commentary, Klapwell and Hugh. Evaluate Richard Rufus, Gloss-e and the Index Thomisticus Treebank. | Record editor, publication, pages, original witness, grant and decision per item. Keep restricted resources as references. |
+
+### Author-focused corpus expansion (MED-37–44)
+
+See the [edition gap audit and rights leads](docs/AUTHOR_EXPANSION.md). Scope the lanes by existing reader witnesses, not only HF filenames.
+
+| ID | Deliverable | Acceptance |
+| --- | --- | --- |
+| MED-37 | Hammer-Purgstall: 25 reviewed Graz correspondence TEI letters; 21 metadata-only holds. Expand historical Orientalist works and translations. | Preserve source sender, addressee, date, editorial notes and multilingual metadata; verify GAMS licence and immutable bytes. Reuse existing Ḥāfiẓ translation. |
+| MED-38 | Scotus and Scotist commentators. | Add cleared Lectura, Reportatio, Metaphysics and other distinct redactions/witnesses; check modern editor/translation grants separately. |
+| MED-39 | Ockham and nominalist commentaries, political and logical texts. | Reuse existing Summa logicae and SCTA; ensure Dialogus pending batch verification; add distinct editions and author citations. |
+| MED-40 | Abaelard and Anselm; two reviewed LTA Anselm editions. | Verify logical/theological redactions and letters, avoiding duplicate work claims; keep original attribution. |
+| MED-41 | Chartres intellectual tradition: 15 reviewed LTA Fulbert/Gilbert editions; extend to William, Thierry, Bernard, Clarembald, Bernardus Silvestris, John of Salisbury. | Distinguish precursors, disputed attribution and school affiliation; four Boethius commentaries plus other reading texts; no modern critical edition without grant. |
+| MED-42 | Henry of Ghent and associated scholastic debates. | Verify existing SCTA readings, add edition-specific cleared critical/manuscript texts, align quaestiones and articles. |
+| MED-43 | Tauler, Seuse and related vernacular mysticism. | Vetter and Bihlmeyer witnesses; PiK transmission links; audit TextGrid child transcription rights; MHG versus Latin translations separated. |
+| MED-44 | Zwingli, Bullinger and early Swiss Reformation. | Audit UZH Corpus Reformatorum text redistribution and e-rara text only; separate software licences from modern translations; preserve Latin/German, letters and disputations. |
+
+Publish MED-37/40/41 in one leased 42-file job (all Tier B), independent read-back and hidden reader catalogue until verified. No folio images or additional CI for catalogue preparation. Keep the prior 49-edition LTA publication independent; do not cancel its queued run.
 
 ### Scholarly reading
 

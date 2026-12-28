@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'lta.dart';
 import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
@@ -208,6 +209,8 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'lta-annotated',
+            'author-expansion',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -651,6 +654,11 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.lta-')) {
+    final source = await _verifiedWitness(work, fetch);
+    info.revision = work.place.split('|')[1];
+    return importLta(source, info);
+  }
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
@@ -2246,9 +2254,50 @@ final List<Collection> collections = [
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
+      'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
     ],
     build: _medievalEtext,
   ),
+  if (index.hasLtaExpansion)
+    Collection(
+      id: 'lta-annotated',
+      title: 'Latin Text Archive: annotated medieval editions',
+      about: 'Scholastic, political and theological texts with LTA lexical analysis',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities',
+      source: 'https://lta.bbaw.de/',
+      notes: const [
+        'Noncommercial only, Tier B. The source TEI and editor credits are preserved.',
+        'Automatic lexical links are not manually verified. Ambiguous links remain in the source.',
+        'PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importLta(source, info);
+      },
+    ),
+  if (index.hasAuthorExpansion)
+    Collection(
+      id: 'author-expansion',
+      title: 'Scholarly correspondence and medieval Latin editions',
+      about: 'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'GAMS, University of Graz; Latin Text Archive, BBAW',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Noncommercial only, Tier B. Original editorial TEI and credits are preserved.',
+        'LTA lexical links are automatic or source-declared, not independently corrected.',
+        'Patrologia Latina source readings are analytical, not modern critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return work.id.startsWith('author-expansion.lta-')
+            ? importLta(source, info)
+            : importTei(source, info, paragraphs: true);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',

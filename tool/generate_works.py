@@ -1127,6 +1127,57 @@ def reichenau_ground_truth():
         raise ValueError('Missing Reichenau reading partition')
 
 
+def lta_annotated():
+    receipt = json.loads(read(HERE + '/tool/medieval_lta_expansion_published.json'))
+    revision = receipt['revision']
+    if (not re.fullmatch(r'[0-9a-f]{40}', revision)
+            or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', receipt['receipt'])):
+        raise ValueError('Unpinned LTA expansion')
+    audit = json.loads(read(HERE + '/tool/medieval_lta_expansion_audit.json'))
+    approved = {'lta-annotated.' + e['id'].lower().replace('_', '-'): e
+                for e in audit['editions'] if e['decision'] == 'publish-tier-b'}
+    if len(receipt['files']) != len(approved) or {w['id'] for w in receipt['files']} != set(approved):
+        raise ValueError('Incomplete LTA expansion receipt')
+    for w in receipt['files']:
+        e = approved[w['id']]
+        if (w['bytes'] != e['bytes'] or w['sha256'] != e['sha256']
+                or w['licence'] != 'CC-BY-NC-4.0'
+                or w['tier'] != 'B' or w['language'] != 'la'
+                or w['quality'] not in ('annotated-analytical-tei', 'annotated-edition-tei')
+                or not w['path'].endswith('/la-tei.xml') or w['bytes'] <= 0
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256'])):
+            raise ValueError('Unverified LTA reader edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  '|'.join((w['path'], revision, w['sha256'])), w['licence'], w['credit'],
+                  description=w['notes'], source_url=w['url'])
+
+def author_expansion():
+    receipt=json.loads(read(HERE+'/tool/author_expansion_published.json'))
+    h=json.loads(read(HERE+'/tool/hammer_correspondence_audit.json'))
+    lta=json.loads(read(HERE+'/tool/medieval_lta_chartres_audit.json'))
+    revision=receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned author expansion')
+    expected={e['path']:e for e in h['editions'] if e['decision']=='publish-tier-b'}
+    for e in lta['editions']:
+        if e['decision']=='publish-tier-b':
+            expected[f"authors/{e['author_id']}/works/{e['work_id']}/lta-{e['id'].replace('_','-')}/la-tei.xml"]=e
+    if len(receipt['files'])!=len(expected) or {v['path'] for v in receipt['files']}!=set(expected):
+        raise ValueError('Incomplete author expansion receipt')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-NC-4.0'
+                or v['tier']!='B' or v['language']!=e.get('language','la') or v['format']!='xml'
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified author edition '+v['path'])
+        is_letter='letter_characters' in e
+        ident=('letter-' if is_letter else 'lta-')+e['id'].replace('_','-')
+        title=v['reader_title']+(' (attributed)' if e['id']=='70585_188_4491' else '')
+        yield row('author-expansion.'+ident,v['language'],v['bytes'],v['reader_author'],title,
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1135,8 +1186,12 @@ def medieval_priority(collection):
         expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
         if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
             raise ValueError('Unverified medieval edition ' + w['id'])
+        # LTA has a separate importer for its source-declared lexical analyses.
+        # Pin its bytes in addition to the immutable revision.
+        place = ('|'.join((w['path'], receipt['revision'], w['sha256']))
+                 if w['id'].startswith('medieval-tei-research.lta-') else w['path'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
-                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+                  place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
 
@@ -1590,6 +1645,9 @@ COLLECTIONS = {
     'medieval-ocr': medieval_ocr,
     'medieval-tei': lambda: medieval_priority('medieval-tei'),
     'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
+    **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
+
+    **({'author-expansion': author_expansion} if os.path.exists(HERE+'/tool/author_expansion_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
@@ -1689,6 +1747,9 @@ def write_library():
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
             f.write(f"import '{file}' deferred as {alias(file)};\n")
+        f.write(f"\nconst hasLtaExpansion = {str(bool(parts.get('lta-annotated'))).lower()};\n")
+
+        f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'
