@@ -77,8 +77,22 @@
       "translators": ["Edward FitzGerald"],
       "source": "A Bird’s-Eye View of Farid-Uddin Attar’s Bird-Parliament, in: Letters and Literary Remains, vol. 2 (London, 1889)",
       "scans": "lettersliteraryr02fitziala, lettersliteraryr0007unse",
+      "compared": "the texts of two printings",
       "table": "bird-parliament-fitzgerald.tsv",
       "form": "retelling"
+    },
+    {
+      "id": "persian-en.ghazali-alchemy-of-happiness-field",
+      "file": "persian/ghazali-alchemy-of-happiness-field.xml",
+      "author": "Al-Ghazali",
+      "title": "The Alchemy of Happiness (Field)",
+      "of": "Kimiya-ye Saʿadat (The Alchemy of Happiness)",
+      "translators": ["Claud Field"],
+      "source": "The Alchemy of Happiness, translated from the Hindustani (London, 1910)",
+      "scans": "alchemyofhappine00algh, in.ernet.dli.2015.536237, in.gov.ignca.20987",
+      "compared": "the text of the scans and a modern typed one",
+      "table": "alchemy-of-happiness-field.tsv",
+      "form": "prose"
     }
  ]
 }

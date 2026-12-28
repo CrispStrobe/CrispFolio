@@ -168,12 +168,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,
   Harkavy, Geiger and Luzzatto and evaluate Hebrew OCR on the scans.
 
-### Persian texts
-
-- English beside Ghazali's *Kimiya-ye Saʿadat* [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): Field's
-  *Alchemy of Happiness* (1910). It is not on Project Gutenberg; it could be read
-  from scans as [the two translations of the *Bustan*](SOURCES.md#persian-poets-in-english-and-german) were.
-
 ### Translations of the Church Fathers
 
 - **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
