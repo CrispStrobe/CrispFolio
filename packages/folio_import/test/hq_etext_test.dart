@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 131), ('hq-hebrew', 14)]) {
+    for (final (id, count) in [('hq-arabic', 140), ('hq-hebrew', 14)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));

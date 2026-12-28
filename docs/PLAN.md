@@ -147,6 +147,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Name the printed editions behind the texts, where the page numbers or the wording show them.
 - **Persian histories** that Wikisource has only in part: Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*, *Nezam al-Tavarikh* and the Persian *Taqvim al-Tavarikh*. Find whole texts of old
   editions with a clear licence.
+- **Greek of the 19th century from Greek Wikisource.** Its dump has old translations into modern Greek that could stand beside the originals: the *Iliad* of Polylas and of Pallis, the *Odyssey* of
+  Eftaliotis, Aeschylus of Gryparis, Aristotle's *Parva naturalia* of Gratsiatos, Lucian. It also has Makrygiannis, Roidis, Vizyinos, Papadiamantis and the *Erotokritos*. Check who died when, and
+  which edition each follows; Venizelos' Thucydides came out in 1940 and is not free everywhere.
 - **More from Latin Wikisource** (`tool/latin_wikisource.py`). Find free editions of Aquinas *De unitate intellectus* and *De regno*, Boccaccio's *De mulieribus claris*, the second part of the
   *Epistolae obscurorum virorum*, Descartes' *Principia* in better form than in `scta`, and the decrees of Trent.
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
