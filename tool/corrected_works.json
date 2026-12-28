@@ -4155,6 +4155,33 @@
    "bytes": 2587418,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.41.la": {
+   "scan": "patrologiaecurs126migngoog",
+   "from": "https://archive.org/download/patrologiaecurs126migngoog/patrologiaecurs126migngoog_djvu.xml",
+   "columns": [
+    "41"
+   ],
+   "bytes": 3370700,
+   "legible": "la"
+  },
+  "migne-graeca.42.la": {
+   "scan": "patrologicursus101migngoog",
+   "from": "https://archive.org/download/patrologicursus101migngoog/patrologicursus101migngoog_djvu.xml",
+   "columns": [
+    "42"
+   ],
+   "bytes": 3509037,
+   "legible": "la"
+  },
+  "migne-graeca.43.la": {
+   "scan": "patrologicursus96migngoog",
+   "from": "https://archive.org/download/patrologicursus96migngoog/patrologicursus96migngoog_djvu.xml",
+   "columns": [
+    "43"
+   ],
+   "bytes": 4845457,
+   "legible": "la"
   }
  }
 }
