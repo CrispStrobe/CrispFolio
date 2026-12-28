@@ -2250,14 +2250,17 @@ void main() {
   test('authors who died by 1925: a text for each longer work, one for the shorter ones', () async {
     final collection = named('ben-yehuda-classics');
     final works = await worksOf(collection);
-    expect(works, hasLength(400));
+    expect(works, hasLength(401));
+    final mevaqqesh = works.singleWhere((w) => w.id == 'ben-yehuda-classics.pby-33347');
+    expect(mevaqqesh.place, 'p1460/m33347|7e8747f50e8597e660264cf9083dca6576a51a4566a355d131336b0bccaeb608');
+    expect(collection.entry(mevaqqesh).info().licence.storeSafe, isTrue);
     final taken = {
       for (final id in ['ben-yehuda', 'ben-yehuda-pointed'])
         for (final w in await worksOf(named(id))) w.id.split('.').last,
     };
     final paths = [for (final w in works) ...w.place.split('|').first.split(',')];
-    expect(paths, hasLength(1281));
-    expect({...paths}, hasLength(1281));
+    expect(paths, hasLength(1282));
+    expect({...paths}, hasLength(1282));
     expect(paths.where((p) => taken.contains('pby-${p.split('/m').last}')), isEmpty);
     for (final w in works) {
       expect(w.place, matches(RegExp(r'^p\d+/m\d+(,p\d+/m\d+)*\|[0-9a-f]{64}$')), reason: w.id);

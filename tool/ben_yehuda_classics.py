@@ -54,7 +54,11 @@ NOT_THEIRS = {52118, 31610}
 # family are by David Kahana (died 1915), Warsaw 1894; Modena's Life of Judah is of Kiev 1911.
 OLD = {
     5160, 11124, 12942, 17480, 17928, 18379, 18394, 21179, 21238, 21664, 25961, 27967, 30440, 31022, 31251, 31508, 32986,
-    33055, 52398, 60137, 66454}
+    33055, 33347, 52398, 60137, 66454}
+# PBY's rights index omits the print year for 33347. The work's own page
+# https://benyehuda.org/read/33347 identifies Warsaw: Traklin, 1924, public
+# domain; the exact text is in the pinned public-domain dump.
+EDITION_OVERRIDES = {33347: "וארשה: טרקלין, 1924"}
 OLD_EDITION = "ווארשא : אחיאסף"
 IBN_EZRA = "אברהם אבן עזרא"
 
@@ -70,6 +74,7 @@ NAMES = {
     "פסח רודרמן": "Pesach Ruderman",
     "שמואל בן שלום": "Samuel ben Shalom",
     "שמואל דוד לוצטו": "Samuel David Luzzatto",
+    "שם טוב בן יוסף אבן פלקירה": "Shem Tov ibn Falaquera",
 }
 
 
@@ -128,7 +133,7 @@ def main() -> None:
         # The import reads them as text, without the mark that some begin with.
         raw = b"".join(texts[r["pby_work_id"]].removeprefix(b"\xef\xbb\xbf") for r in group)
         editions = collections.Counter(
-            re.sub(r"[\s\u200e\u200f\u202a-\u202e]+", " ", r["source_edition"]).strip(" ;:") for r in group)
+            re.sub(r"[\s\u200e\u200f\u202a-\u202e]+", " ", EDITION_OVERRIDES.get(r["pby_work_id"], r["source_edition"])).strip(" ;:") for r in group)
         translators = sorted({english(c) for r in group for c in r["translators"]})
         alone = len(group) == 1
         out.append({
