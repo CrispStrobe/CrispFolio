@@ -74,3 +74,18 @@ quality review stay open.
 ## Publication
 
 First batch published and read back by [workflow 52391382462](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) at [HF revision `0e4e12ef426368615ae9f7b24fa078d303dd197d`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/0e4e12ef426368615ae9f7b24fa078d303dd197d). The receipt covers 48 files (42 variants, five catalogue tables, one audit); 37,674 passages passed the actual Dart reader import.
+
+## Independent alternatives beyond Sefaria and Dicta
+
+The alternative-source register `tool/otzar_alternative_sources.json` records
+positive and held candidates. Project Ben-Yehuda's *Sefer ha-Mevaqqesh* (Falaquera,
+Warsaw 1924) is directly available through the existing Tier A pinned PBY reader;
+exact dump bytes and actual reader import verified (323,200 bytes, 31,611 Hebrew
+words, 1,373 passages). The provider's file grant explicitly states public
+domain, and the work page supplies the 1924 print year absent from the rights
+index. The separate HF mirror is pending, not claimed. The register also
+identifies Ibn Janah's *Riqmah* (1856-based corrected Hebrew Wikisource edition,
+CC BY-SA 4.0; chapter pins still needed), partial Radak *Shorashim* (individual
+letters needed), and held historical editions or manuscript references for
+Abraham bar Hiyya, Abba Mari and Gersonides. No scans or unlicensed modern text
+have been acquired.

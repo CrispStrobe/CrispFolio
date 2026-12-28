@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Falaquera.** The pinned Warsaw 1924 edition of *Sefer ha-Mevaqqesh* yielded 31,611 Hebrew words in 1,373 passages. The Hebrew classics collection now contains 401 entries.
+- **Independent Judaica import checks.** The local data checks for #191 covered 91 variants and 85,958 passages, including 20 page-matched pairs. The separate #193 import checked 69 editions and 10,199 readable passages. The 63 Kaufmann tractates retained 21 repeated occurrences among 4,069 labelled units.
+
 - **Vocabulary study in collections.** Added explicit edition selection, edition-specific identities for ambiguous analyses, skill-specific review intervals, interlinear status labels and filtering for installed Android voices. The quiz, evidence list, command line and TSV export now retain the supporting gloss occurrence even beyond the sample limit. The reader checks the original passage, token and analysis before opening a study example.
 - **[Greek reader](https://github.com/CrispStrobe/CrispFolio/actions/runs/52389799897).** Verified 2,060 lines in 145 sections of Moss at revision `f307b714`. The transcription is CC BY-NC 4.0, available only in Tier B.
 - **Compact lexical reader.** The Dart reader uses a bounded 512 KiB cache and preserves the native Arabic folding rules. The initial comparison matched full native JSON on 96 queries each for ChainBank and WordNet. The compiled JavaScript fixture passed in Node.

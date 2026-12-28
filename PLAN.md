@@ -411,6 +411,10 @@ Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, n
   parallel reading.
 
 - TC-04/05 follow-on (claimed 2026-12-28): import the author-issued 2017 Kaufmann Mishnah independently as Tier B CC BY-SA 3.0, retain source-native numbering and duplicate occurrences, original DOCX and checksum; audit independently licensed Wikisource transcriptions (Kuntres HaHitpa'alut, Netzach Yisrael, Derech Mitzvotecha first). Keep the 324 published Sefaria pins unchanged, publish in a separate receipt and use one consolidated publisher. Hold unverified OCR, homonyms and mismatched licences; do not infer semantic alignment from source references.
+- Verify the [publication receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401184211)
+  and all 69 reader pins before activating [#193](https://github.com/CrispStrobe/CrispFolio/pull/193).
+  Review the eight remaining holds and validate the 1,764 lexical candidates
+  against passage meaning.
 
 ## Corpus-based learning and vocabulary
 
@@ -451,11 +455,9 @@ Claimed for systematic implementation; coordinate with TC-01–08, COR-02, SCH-0
 - Continue individual rights and coverage reviews for edited philosophy,
   lexicography, responsa and early printed texts. Keep scans separate.
 
-Keep free-tier CI minimal; run local tests and use at most one consolidated publication job if direct HF writes cannot be verified. Publish only verified source bytes and receipts, pin immutable reader URLs only after readback and real reader validation. Use independent edition metadata.
+- Mirror the pinned Falaquera edition, verify the chapter revisions of
+  *Riqmah* and audit the individual letters of *Shorashim*. Use the
+  [source register](tool/otzar_alternative_sources.json) to track rights.
 
-- **VN-12 withheld-edition register and independent replacements (2026-12-28):** [edition/language register](docs/VN-WITHHELD-EDITIONS.md), machine-readable `tool/vn_withheld_editions.json`; 15 rights holds, seven blocked exports (including both Michael of Ephesus languages from the earlier commentary audit), five invalid exports, five pending rights reviews, 24 incomplete, two legacy reader holds; two additional partial published translations. 253 untouched candidates remain separately. No retries/bypasses for access-denied exports. Record distinct independently cleared witnesses and gaps; first investigate Plotinus, Michael, Bonaventure, Scotus, Báñez, Suárez and John of St Thomas. Existing Tier B texts retain their original terms. No scan or unlicensed modern text is uploaded as a replacement. Suppress the whole legacy Dodds Greek offer until a separately verified scope-limited witness is available; retain Taylor composite exclusion. Audit active HF catalogue/raw exposure separately without rewriting historical receipts.
-- **VN-05–07 second release verified:** run 52387525697 completed; independent full SHA-256/catalogue/manifest and original section-reference readback at HF `a0661b23e0a4e301b41e8e18dff07d590e34b2db`. Total 36 new verified witnesses (35 A, one B), with 28 separate section views of earlier sources; generated reader 60 A / four B. No new CI job for metadata or catalogue regeneration.
-
-- **VN-12 independent replacements, pass 2:** [source and rights review](docs/VN-INDEPENDENT-REPLACEMENTS.md). Davidson 1887 Bonaventure English (complete translation body, 8 sections/69 paragraphs, without translator's print introduction/footnotes) staged Tier A with canonical and TEI digests, independently compared to digitized-print OCR (97.50% sequence agreement, not gold accuracy). Publish once via dedicated bounded workflow, then verify HF and register reader. Creuzer Greek and Taylor English Cratylus partial replacements independently checksum-read at existing Neoplatonic HF release. Alanus PL 210 exact HQ TEI located from Corpus Corporum but research/NC and unclear digital grant remain; request rights. Berthold English ND excluded, modern Latin permission required. Add exact Suárez and Aquasparta historical-print leads and Spanish Bonaventure rights hold to the register; no OCR substitutions.
-
-- **VN-12 independent Davidson publication:** run `52399237345` succeeded; full independent audit/raw/catalogue/manifest readback at HF `d7ac5dda9c08fac56c1ae105b48ce6b37210310e`. Tier A independent historical translations collection gated on matched immutable registry pin; Davidson reader item distinct from held VN and Wroot. One small CI job for publication, no extra CI for reader metadata.
+Keep CI small. Consolidate publication into one job per batch and check the
+published files against their receipts before enabling new downloads.
