@@ -1264,6 +1264,17 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
                   {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
 
+def on_maimonides():
+    # Karo's commentary comes from Hebrew Wikisource. It is the best known, so it is the first.
+    for slug, book in json.loads(read(f'{HERE}/tool/kessef_mishneh.json')).items():
+        parts = book['treatises']
+        yield row(f'mishneh-torah-commentaries.kessef-mishneh.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
+                  'Joseph Karo', f"Kessef Mishneh on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
+                  '|'.join(f"{name}={p['row']}:{p['sha256']}:{p['text']}" for name, p in parts.items()), 'CC-BY-SA-4.0',
+                  'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
+    yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
+
+
 def hadith():
     data = json.loads(read(HERE + '/tool/hadith_works.json'))
     for w in data['works']:
@@ -1434,7 +1445,7 @@ COLLECTIONS = {
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
     'talmud-acharonim': lambda: sefaria_files('talmud-acharonim', 'sefaria_acharonim_works'),
-    'mishneh-torah-commentaries': lambda: sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works'),
+    'mishneh-torah-commentaries': on_maimonides,
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},

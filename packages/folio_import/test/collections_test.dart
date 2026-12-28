@@ -555,6 +555,71 @@ void main() {
     );
   });
 
+  test('a comment of Karo has the halakhah whose words it quotes', () async {
+    const code = {
+      'text': [
+        [
+          'אחד הנודר מפי עצמו או שהדירו חבירו',
+          'סתם נדרים להחמיר ופירושן להקל',
+          'האומר לחבירו הרי עלי קרבן',
+        ],
+        ['ארבעה דברים יש בין נדרים לשבועות'],
+      ],
+    };
+    const page = '''
+פרק א
+אחד הנודר מפי עצמו וכו'. משנה שם (דף ח':):
+
+ועוד יש לומר דבר אחר:
+
+ומ"ש סתם נדרים להחמיר וכו'. בפרק ב' דנדרים :
+
+פרק ב
+הלכה א
+שם במשנה:
+סליקו הלכות נדרים
+
+נדרים
+''';
+    final problems = ImportResult(PackBuilder(catalogue.first.info()));
+    final comments = jsonDecode(commentsByWords(page, jsonEncode(code), problems)) as Map;
+    expect(comments['text'], [
+      [
+        ["אחד הנודר מפי עצמו וכו'. משנה שם (דף ח':):", 'ועוד יש לומר דבר אחר:'],
+        ['ומ"ש סתם נדרים להחמיר וכו\'. בפרק ב\' דנדרים :'],
+      ],
+      [
+        ['שם במשנה:', 'סליקו הלכות נדרים'],
+      ],
+    ]);
+    expect(problems.warnings, {'reference that the source lacks': 1, 'category left out': 1});
+
+    final karo = (await worksOf(
+      named('mishneh-torah-commentaries'),
+    )).singleWhere((w) => w.id == 'mishneh-torah-commentaries.kessef-mishneh.haflaah');
+    final asked = <Uri>[];
+    await expectLater(
+      named('mishneh-torah-commentaries').entry(karo).build((uri, {range}) async {
+        asked.add(uri);
+        return utf8.encode(
+          jsonEncode(
+            uri.host.startsWith('datasets')
+                ? {
+                    'rows': [
+                      {
+                        'row': {'text': page},
+                      },
+                    ],
+                  }
+                : code,
+          ),
+        );
+      }),
+      throwsFormatException,
+    );
+    expect(asked, hasLength(8));
+  });
+
   test('sections that the Mishneh Torah of Sefaria lacks are from Wikisource', () async {
     final torts = (await worksOf(
       named('mishneh-torah'),

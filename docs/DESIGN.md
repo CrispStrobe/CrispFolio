@@ -1110,6 +1110,17 @@ chapter, partly because some explain all of *Magen Avraham* first and then the T
 Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
 in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
 
+### Kessef Mishneh
+
+Hebrew Wikisource has Joseph Karo's commentary by chapters, without the numbers of the halakhot. But a comment begins with the words of Maimonides
+that it is on: "וכל שליח שאמר וכו'". `commentsByWords` finds these as `TalmudLines` does for the Talmud, in the order of the
+halakhot, after it has taken off "and what our master wrote". A comment whose words are not found goes with the one before it, since most of
+them carry it on.
+
+Sefaria has another copy, with numbers, but only for non-commercial use, so we take nothing from it. For 15,044 comments we
+compared the places with it on our own machine: 93 % are the same, and 98 % at most one halakhah off. Some of the latter are differences of the prints.
+Of the comments with words that were found, 95 % were right; of those that only went with the one before, about two in three.
+
 ### Finished files
 
 Finished packs, our copies of greCy and the directions for the search by meaning are in the

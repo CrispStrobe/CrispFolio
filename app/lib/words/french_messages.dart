@@ -465,7 +465,10 @@ const frenchMessages = {
   'comment that does not tell its place in the text':
       'commentaire qui ne dit pas sa place dans le texte',
   'Commentaries on the Mishneh Torah': 'Commentaires sur le Michné Torah',
-  'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Migdal Oz, Kiryat Sefer, Michné LaMelekh, Chaar HaMelekh, Or Saméah et d’autres, à lire à côté du livre',
+  'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Kessef Michné, Migdal Oz, Kiryat Sefer, Michné LaMelekh, Chaar HaMelekh, Or Saméah et d’autres, à lire à côté du livre',
+  'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some references to pages of the Talmud are missing in our source.': 'Kessef Michné vient de la Wikisource en hébreu (CC BY-SA). Un programme a trouvé la halakha d’après les mots cités par chaque commentaire ; dans un essai, 93 sur 100 étaient justes, et 98 à une près au plus. Quelques renvois aux pages du Talmud manquent dans notre source.',
+  'reference that the source lacks': 'renvoi qui manque dans la source',
+  'category left out': 'catégorie omise',
   'Sefaria’s copy lacks some sections, such as chapter 8 of Damages to Property. They come from Hebrew Wikisource itself.': 'Il manque quelques paragraphes à la copie de Sefaria, comme le chapitre 8 des Dommages aux biens. Ils viennent de la Wikisource en hébreu elle-même.',
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
