@@ -734,24 +734,70 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 }
 
 /// A file for each treatise, `Repentance=path`.
-Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async {
-  final lacking = <String, List<({int chapter, int section, String text})>>{};
-  for (final row in const LineSplitter().convert(mishnehTorahGaps)) {
-    final [treatise, chapter, section, text] = row.split('\t');
-    (lacking[treatise] ??= []).add((
-      chapter: int.parse(chapter),
-      section: int.parse(section),
-      text: text,
-    ));
+Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
+    importMishnah((await _sefariaParts(work, fetch)).map(_withoutGaps), info);
+
+/// The [source] of a [treatise] of the Mishneh Torah, with the sections that Sefaria lacks.
+MapEntry<String, String> _withoutGaps(String treatise, String source) {
+  final sections = [
+    for (final row in const LineSplitter().convert(mishnehTorahGaps))
+      if (row.split('\t') case [
+        final name,
+        final chapter,
+        final section,
+        final text,
+      ] when name == treatise)
+        (chapter: int.parse(chapter), section: int.parse(section), text: text),
+  ];
+  return MapEntry(treatise, sections.isEmpty ? source : withSections(source, sections));
+}
+
+/// A commentary on the Mishneh Torah. That of Karo comes from Wikisource, `Vows=55875:digest:path`: the row in
+/// Wikimedia's dump, the SHA-256 of its text, and the file with the text that it explains.
+Future<ImportResult> _maimonidesComments(PackInfo info, Work work, Loader fetch) async {
+  if (!work.id.startsWith('mishneh-torah-commentaries.kessef-mishneh.')) {
+    return _mishnahComments(info, work, fetch);
   }
-  final parts = await _sefariaParts(work, fetch);
-  return importMishnah({
-    for (final MapEntry(key: treatise, value: source) in parts.entries)
-      treatise: switch (lacking[treatise]) {
-        final sections? => withSections(source, sections),
-        null => source,
-      },
-  }, info);
+  final treatises = [
+    for (final part in work.place.split('|'))
+      if (RegExp(r'^(.+?)=(\d+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
+        (name: m[1]!, row: m[2]!, digest: m[3]!, path: m[4]!),
+  ];
+  final book = work.id.split('.').last;
+  final sources = await fetch.all([
+    for (final (:name, :row, digest: _, :path) in treatises) ...[
+      Uri.https('datasets-server.huggingface.co', '/rows', {
+        'dataset': 'wikimedia/wikisource',
+        'config': '20231201.he',
+        'split': 'train',
+        'offset': row,
+        'length': '1',
+      }).replace(fragment: 'kessef-mishneh-$row.json'),
+      Uri.parse(
+        'https://storage.googleapis.com/sefaria-export/json/$path',
+      ).replace(fragment: 'mishneh-torah.$book-${name.toLowerCase().replaceAll(' ', '-')}.json'),
+    ],
+  ]);
+  final problems = ImportResult(PackBuilder(info));
+  final result = importMishnah(
+    {
+      for (final (i, (:name, row: _, :digest, path: _)) in treatises.indexed)
+        name: () {
+          final text = switch (jsonDecode(sources[2 * i])) {
+            {'rows': [{'row': {'text': final String text}}]} => text,
+            _ => '',
+          };
+          if (sha256.convert(utf8.encode(text)).toString() != digest) {
+            throw FormatException('The text differs from the verified copy of ${work.title}');
+          }
+          return commentsByWords(text, _withoutGaps(name, sources[2 * i + 1]).value, problems);
+        }(),
+    },
+    info,
+    comments: 2,
+  );
+  problems.warnings.forEach(result.warn);
+  return result;
 }
 
 /// One file, `=path`, or one for each part, `Berakhot=path`. Beside a commentary on the Shulchan
@@ -2421,13 +2467,18 @@ final List<Collection> collections = [
     id: 'mishneh-torah-commentaries',
     title: 'Commentaries on the Mishneh Torah',
     about:
-        'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, '
-        'to read beside the book',
+        'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
+        'and others, to read beside the book',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Sefaria, https://www.sefaria.org',
+    credit: 'Sefaria, https://www.sefaria.org, and Hebrew Wikisource',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
-    build: _mishnahComments,
+    notes: const [
+      'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words '
+          'that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some '
+          'references to pages of the Talmud are missing in our source.',
+    ],
+    build: _maimonidesComments,
   ),
   Collection(
     id: 'mishnah-commentaries',

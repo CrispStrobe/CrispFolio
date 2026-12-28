@@ -251,6 +251,86 @@ ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {int? c
   return result;
 }
 
+/// A commentary on [code], a treatise of the Mishneh Torah in a file of Sefaria, as such a file: chapters with the
+/// comments on each halakhah. [page] has it from Wikisource, a paragraph for each comment, which begins with the
+/// words that it explains. The import finds the halakhah by these. A comment whose words are not found goes with
+/// the one before it, or with the first that is found in its chapter.
+String commentsByWords(String page, String code, ImportResult result) {
+  final chapters = [
+    for (final chapter in (jsonDecode(code) as Map<String, Object?>)['text']! as List<Object?>)
+      [
+        if (chapter is List)
+          for (final section in chapter) _strings(section).join(' ').replaceAll(_tag, ' '),
+      ],
+  ];
+  final lines = TalmudLines(chapters);
+  final comments = <int, List<({int? at, String text})>>{};
+  var chapter = 0;
+  int? heading;
+  final paragraphs = [
+    for (final line in page.split('\n'))
+      if (line.trim() case final text when text.isNotEmpty) text,
+  ];
+  for (final (i, text) in paragraphs.indexed) {
+    if (_headed.firstMatch(text) case final m?) {
+      final number = _value(m[2]!)!;
+      if (m[1] == 'פרק') {
+        (chapter, heading) = (number, null);
+      } else {
+        heading = number;
+      }
+    } else if (i > 0 && i == paragraphs.length - 1 && _category.hasMatch(text)) {
+      // The name of its category at Wikisource.
+      result.warn('category left out');
+    } else {
+      final lost = _lost.allMatches(text).length;
+      if (lost > 0) result.warn('reference that the source lacks', lost);
+      (comments[chapter] ??= []).add((at: heading, text: text));
+    }
+  }
+  return jsonEncode({
+    'text': [
+      for (var c = 1; c <= comments.keys.fold(chapters.length, math.max); c++)
+        if (comments[c] case final here?)
+          () {
+            final count = c <= chapters.length ? chapters[c - 1].length : 0;
+            final found = count == 0
+                ? List<int?>.filled(here.length, null)
+                : lines.between(
+                    c - 1,
+                    [for (final comment in here) comment.text.replaceFirst(_said, '')],
+                    0,
+                    count - 1,
+                  );
+            var at = found.nonNulls.firstOrNull ?? 0;
+            final sections = <int, List<String>>{};
+            for (final (i, comment) in here.indexed) {
+              at = comment.at == null ? found[i] ?? at : comment.at! - 1;
+              (sections[at] ??= []).add(comment.text);
+            }
+            return [
+              for (var s = 0; s <= sections.keys.reduce(math.max); s++)
+                sections[s] ?? const <String>[],
+            ];
+          }()
+        else
+          const <Object?>[],
+    ],
+  });
+}
+
+final _category = RegExp('^[א-ת"]+(?: [א-ת"]+){0,4}\$');
+final _tag = RegExp('<[^>]*>');
+final _headed = RegExp('^(פרק|הלכה) ([א-ת"\']{1,4})[:.]?\$');
+
+/// "What our master wrote" before the words of Maimonides.
+final _said = RegExp(
+  '^(?:ו?מ"ש|ומה שכתב|ו?כתב|וכן מ"ש|זה שכתב|וז"ל)[ :.]+(?:רבינו |הרמב"ם |עוד |ז"ל )?',
+);
+
+/// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.
+final _lost = RegExp(r'\S  \S|\S [:.,)]|\( ?\)');
+
 /// A file of Sefaria with [sections] of its text added, where it has none. If they are all sections of a chapter,
 /// and the file has fewer, they replace that, since the numbers there are wrong.
 String withSections(String source, Iterable<({int chapter, int section, String text})> sections) {
