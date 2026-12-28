@@ -4,10 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **107 Greek works have the columns of the print.** The files of clement315 count some of them wrongly, mostly by one page, which has two: all homilies on Acts, those on Romans
-  from the 21st, most of Cyril on Luke, his *Glaphyra* on Exodus to Deuteronomy, seven books of his *On Worship*. The Latin beside them gave it away, and the heads of the
-  scanned pages decided it: 7 of 10 show the corrected number, one in 30 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
-  volume 50 many are off by one column; the heads cannot tell which is right, so they stay.
+- **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
+  Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
+  Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
+  new one and 130 the old one. Theodoret on Paul is at PG 82, 36–877 again, Chrysostom's story of the book of magic at PG 60, 274, where others cite them. So the Latin stands beside
+  the Greek here, too: of the words of Theodoret on Romans, 52 % are linked with their translation instead of 7 %, on Isaiah 42 % instead of 6 %. Works that are off by one column, many
+  of them in volume 50, stay as they are.
 - **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
   have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
   beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
