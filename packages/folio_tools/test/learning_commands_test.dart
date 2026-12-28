@@ -22,6 +22,14 @@ void main() {
           ..token('εἰς', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
     final library = MemoryLibrary([Pack.open(builder.build())]);
     final review = commands.singleWhere((c) => c.name == 'learn-review');
+    final preferences = commands.singleWhere((c) => c.name == 'learn-preferences');
+    final configured = await preferences.call(library, {'skill': 'spelling', 'new': 0});
+    final scheduledOnly = await review.call(library, {
+      'text': 'learning-fixture',
+      'profile': jsonEncode(configured),
+    });
+    expect(scheduledOnly['exercises'], isEmpty);
+    await expectLater(preferences.call(library, {'new': 100}), throwsA(isA<UserError>()));
     final answer = commands.singleWhere((c) => c.name == 'learn-answer');
     final coverage = commands.singleWhere((c) => c.name == 'learn-coverage');
     final deck = await commands.singleWhere((c) => c.name == 'learn-deck').call(library, {
@@ -48,7 +56,7 @@ void main() {
     final updated = await answer.call(library, {
       'text': 'learning-fixture',
       'id': exercise['id'],
-      'skill': 'spelling',
+      'profile': jsonEncode(configured),
       'context': exercise['context'],
       'answer': exercise['answer'],
     });

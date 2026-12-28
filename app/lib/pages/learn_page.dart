@@ -30,10 +30,8 @@ class _LearnPageState extends State<LearnPage> {
   String? _selected;
   int? _passage;
   bool _loading = false, _started = false, _saving = false, _revealed = false;
-  bool _multiple = false;
   Object? _error;
-  int _pace = 5, _generation = 0, _cursor = 0, _correct = 0;
-  LearningSkill _skill = LearningSkill.recognition;
+  int _generation = 0, _cursor = 0, _correct = 0;
   List<LearningExercise> _queue = [];
   List<(PackInfo, LearningCoverage)>? _ranking;
   final _answer = TextEditingController();
@@ -170,17 +168,30 @@ class _LearnPageState extends State<LearnPage> {
   void _start(LearningProfile profile) {
     final deck = _deck!;
     final now = DateTime.now();
+    final preferences = profile.preferences;
+    final skill = preferences.skill;
     List<LearningExercise> queue;
-    switch (_skill) {
+    switch (skill) {
       case LearningSkill.spelling:
       case LearningSkill.diacritics:
       case LearningSkill.morphology:
-        queue = deck.contextualSession(profile, now, skill: _skill, newLimit: _pace, limit: 30);
+        queue = deck.contextualSession(
+          profile,
+          now,
+          skill: skill,
+          newLimit: preferences.newLimit,
+          limit: 30,
+        );
       default:
         queue = deck
-            .session(profile, now, skill: _skill, newLimit: _pace, limit: 30)
+            .session(profile, now, skill: skill, newLimit: preferences.newLimit, limit: 30)
             .map(
-              (word) => LearningExercise.vocabulary(deck, word, _skill, multipleChoice: _multiple),
+              (word) => LearningExercise.vocabulary(
+                deck,
+                word,
+                skill,
+                multipleChoice: preferences.multipleChoice,
+              ),
             )
             .toList();
     }
@@ -205,6 +216,18 @@ class _LearnPageState extends State<LearnPage> {
       if (mounted) _message(explain(e));
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _preferences(Shelf shelf, LearningPreferences preferences) async {
+    await _mutate(shelf, (profile) => profile.setPreferences(preferences));
+    if (mounted) {
+      setState(() {
+        _queue = [];
+        _cursor = _correct = 0;
+        _revealed = false;
+        _answer.clear();
+      });
     }
   }
 
@@ -703,16 +726,12 @@ class _LearnPageState extends State<LearnPage> {
               runSpacing: 4,
               children: [
                 DropdownButton<LearningSkill>(
-                  value: _skill,
+                  value: profile.preferences.skill,
                   onChanged: _saving
                       ? null
                       : (s) {
                           if (s != null) {
-                            setState(() {
-                              _skill = s;
-                              _queue = [];
-                              _cursor = 0;
-                            });
+                            unawaited(_preferences(shelf, profile.preferences.copyWith(skill: s)));
                           }
                         },
                   items: [
@@ -739,24 +758,36 @@ class _LearnPageState extends State<LearnPage> {
                   ],
                 ),
                 DropdownButton<int>(
-                  value: _pace,
+                  value: profile.preferences.newLimit,
                   onChanged: _saving
                       ? null
                       : (n) {
-                          if (n != null) setState(() => _pace = n);
+                          if (n != null) {
+                            unawaited(
+                              _preferences(shelf, profile.preferences.copyWith(newLimit: n)),
+                            );
+                          }
                         },
                   items: [
-                    for (final n in [3, 5, 8, 12])
-                      DropdownMenuItem(value: n, child: Text('$n ${tr('new words')}')),
+                    for (final n in LearningPreferences.supportedNewLimits)
+                      DropdownMenuItem(
+                        value: n,
+                        child: Text(n == 0 ? tr('Due reviews only') : '$n ${tr('new words')}'),
+                      ),
                   ],
                 ),
               ],
             ),
-            if (_skill == LearningSkill.recognition || _skill == LearningSkill.production)
+            if (profile.preferences.skill == LearningSkill.recognition ||
+                profile.preferences.skill == LearningSkill.production)
               SwitchListTile(
                 title: Text(tr('Multiple choice')),
-                value: _multiple,
-                onChanged: _saving ? null : (v) => setState(() => _multiple = v),
+                value: profile.preferences.multipleChoice,
+                onChanged: _saving
+                    ? null
+                    : (v) => unawaited(
+                        _preferences(shelf, profile.preferences.copyWith(multipleChoice: v)),
+                      ),
               ),
             FilledButton(
               onPressed: _saving || deck.analysed == 0 ? null : () => _start(profile),

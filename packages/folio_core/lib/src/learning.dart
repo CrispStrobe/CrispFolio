@@ -709,12 +709,59 @@ class LearningReview {
   }
 }
 
+/// Review settings travel with the private profile, not with a corpus pack.
+class LearningPreferences {
+  const LearningPreferences({
+    this.skill = LearningSkill.recognition,
+    this.newLimit = 5,
+    this.multipleChoice = false,
+  });
+  static const supportedNewLimits = [0, 3, 5, 8, 12];
+  final LearningSkill skill;
+  final int newLimit;
+  final bool multipleChoice;
+
+  LearningPreferences copyWith({LearningSkill? skill, int? newLimit, bool? multipleChoice}) =>
+      LearningPreferences(
+        skill: skill ?? this.skill,
+        newLimit: newLimit ?? this.newLimit,
+        multipleChoice: multipleChoice ?? this.multipleChoice,
+      );
+
+  Map<String, Object?> toJson() => {
+    'skill': skill.name,
+    'new_limit': newLimit,
+    'multiple_choice': multipleChoice,
+  };
+
+  factory LearningPreferences.fromJson(Map<String, Object?> json) {
+    final skill = LearningSkill.values.asNameMap()[json['skill']];
+    final limit = json['new_limit'], multiple = json['multiple_choice'];
+    if (skill == null ||
+        limit is! int ||
+        !supportedNewLimits.contains(limit) ||
+        multiple is! bool) {
+      throw const FormatException('Invalid review preferences');
+    }
+    return LearningPreferences(skill: skill, newLimit: limit, multipleChoice: multiple);
+  }
+}
+
 /// Local, transportable profile. Explicit declaration is not measured mastery.
 /// Unknown/malformed versions fail closed instead of overwriting progress.
 class LearningProfile {
   final Map<String, LearningReview> _reviews = {};
   final Set<String> _declared = {};
   final Map<String, String> _mnemonics = {};
+
+  LearningPreferences _preferences = const LearningPreferences();
+  LearningPreferences get preferences => _preferences;
+  void setPreferences(LearningPreferences value) {
+    if (!LearningPreferences.supportedNewLimits.contains(value.newLimit)) {
+      throw ArgumentError('Unsupported new-card limit');
+    }
+    _preferences = value;
+  }
 
   String? mnemonic(LearningKey key) => _mnemonics[key.id];
   void setMnemonic(LearningKey key, String value) {
@@ -797,6 +844,7 @@ class LearningProfile {
 
   Map<String, Object?> toJson() => {
     'version': 1,
+    'preferences': _preferences.toJson(),
     'declared': _declared.toList()..sort(),
     'mnemonics': {for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key]},
     'reviews': {for (final key in _reviews.keys.toList()..sort()) key: _reviews[key]!.toJson()},
@@ -805,6 +853,11 @@ class LearningProfile {
   factory LearningProfile.fromJson(Map<String, Object?> json) {
     if (json['version'] != 1) throw const FormatException('Unsupported learning profile version');
     final profile = LearningProfile();
+    if (json.containsKey('preferences')) {
+      final preferences = json['preferences'];
+      if (preferences is! Map) throw const FormatException('Invalid review preferences');
+      profile._preferences = LearningPreferences.fromJson(Map<String, Object?>.from(preferences));
+    }
     final declared = json['declared'] as List;
     final reviews = json['reviews'] as Map;
     for (final value in declared) {

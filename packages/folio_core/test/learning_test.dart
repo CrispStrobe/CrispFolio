@@ -32,6 +32,27 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
 }
 
 void main() {
+  test('private profile round-trips review settings and migrates legacy preferences', () {
+    final profile = LearningProfile();
+    profile.setPreferences(
+      const LearningPreferences(skill: LearningSkill.morphology, newLimit: 0, multipleChoice: true),
+    );
+    final restored = LearningProfile.fromJson(profile.toJson());
+    expect(restored.preferences.skill, LearningSkill.morphology);
+    expect(restored.preferences.newLimit, 0);
+    expect(restored.preferences.multipleChoice, isTrue);
+    final legacy = profile.toJson()..remove('preferences');
+    expect(LearningProfile.fromJson(legacy).preferences.newLimit, 5);
+    expect(LearningProfile.fromJson(legacy).preferences.skill, LearningSkill.recognition);
+    final invalid = profile.toJson()
+      ..['preferences'] = {'skill': 'invalid', 'new_limit': 200, 'multiple_choice': true};
+    expect(() => LearningProfile.fromJson(invalid), throwsFormatException);
+    expect(
+      () => profile.setPreferences(const LearningPreferences(newLimit: 200)),
+      throwsArgumentError,
+    );
+  });
+
   test('reviewed namespace-qualified sense IDs separate homographs across editions', () {
     Pack witness(String id, String sense) {
       final b = PackBuilder(fixture(id: id).info)
