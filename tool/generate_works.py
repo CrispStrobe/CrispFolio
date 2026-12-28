@@ -1022,6 +1022,11 @@ def vetera_novis(collection):
         # Some are there in translation only: their files have headings and no text.
         if w['collection'] != collection or w['language'] not in w['available_languages']:
             continue
+        # The Dodds source credit clears only propositions 1–65, but the
+        # historical HF payload contains all 211. No reader offer until a
+        # separately verified scope-limited witness is published (VN-12).
+        if (w['slug'], w['language']) == ('elementatio-theologica-proclus', 'grc'):
+            continue
         credit = w.get('credit') or ''
         if credit in ('', 'Vetera Novis (veteranovis.org)'):
             credit = f"Vetera Novis, {w['work_url']}"
