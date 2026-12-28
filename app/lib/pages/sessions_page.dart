@@ -561,6 +561,7 @@ class _SessionsTab extends StatelessWidget {
             onToggleFavorite: () => unawaited(store.toggleSessionFavorite(session.id)),
             onAddAsset: () => unawaited(_addAsset(context, session)),
             onRemoveAsset: (id) => unawaited(store.removeAssetFromSession(session.id, id)),
+            onPromoteAsset: (id) => unawaited(store.setPrimaryAsset(session.id, id)),
             onRename: () => unawaited(_renameSession(context, session)),
             onDelete: () => unawaited(store.deleteSession(session.id)),
           ),
@@ -577,6 +578,7 @@ class _SessionCard extends StatelessWidget {
     required this.onToggleFavorite,
     required this.onAddAsset,
     required this.onRemoveAsset,
+    required this.onPromoteAsset,
     required this.onRename,
     required this.onDelete,
   });
@@ -587,6 +589,7 @@ class _SessionCard extends StatelessWidget {
   final VoidCallback onToggleFavorite;
   final VoidCallback onAddAsset;
   final ValueChanged<String> onRemoveAsset;
+  final ValueChanged<String> onPromoteAsset;
   final VoidCallback onRename;
   final VoidCallback onDelete;
 
@@ -658,12 +661,18 @@ class _SessionCard extends StatelessWidget {
               children: [
                 for (final id in session.assetIds)
                   InputChip(
+                    selected: id == session.primaryId,
+                    showCheckmark: false,
+                    tooltip: id == session.primaryId
+                        ? tr('Primary asset')
+                        : tr('Make primary asset'),
                     avatar: Icon(
                       missing.contains(id) ? Icons.cloud_off_outlined : Icons.check_circle_outline,
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
                     label: Text(_displayAssetTitle(shelf, id)),
+                    onPressed: id == session.primaryId ? null : () => onPromoteAsset(id),
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
                     onDeleted: () => onRemoveAsset(id),
                   ),

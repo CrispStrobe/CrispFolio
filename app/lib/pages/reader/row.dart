@@ -372,12 +372,18 @@ class _RowState extends State<_Row> {
       .any((a) => a.type == 'head' && a.end == pack.end(passage) && a.end > a.start);
 
   /// Headings that an edition prints above a passage.
-  static List<String> _titles(Pack pack, int passage) => [
-    for (final a in pack.annotationsOf(passage))
-      if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
+  static List<String> _titles(Pack pack, int passage, [List<Annotation>? notes]) {
+    final anns = notes ?? pack.annotationsOf(passage);
+    List<String>? out;
+    for (final a in anns) {
+      if (a.type == 'head' && a.end == a.start) (out ??= []).add(a.data['text'] ?? '');
+    }
     // The Quran does not come with the names of its chapters.
-    if (isQuran(pack) && pack.refs[passage].endsWith('.1')) _named(suraOf(pack, passage)),
-  ];
+    if (isQuran(pack) && pack.refs[passage].endsWith('.1')) {
+      (out ??= []).add(_named(suraOf(pack, passage)));
+    }
+    return out ?? const [];
+  }
 
   static String _named(Sura s) => '${s.number} ${s.name} · ${s.arabic}';
 
@@ -668,7 +674,7 @@ class _RowState extends State<_Row> {
         ),
       ]),
     );
-    final titles = _titles(pack, widget.passage);
+    final titles = _titles(pack, widget.passage, notes);
     final otherTitles = _arranged.otherTitles;
     final gap = beside == null || columns && lines.length == 1 ? 0.0 : 8.0;
     Widget inset(Widget child) => Padding(

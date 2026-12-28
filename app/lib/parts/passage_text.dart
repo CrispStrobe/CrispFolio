@@ -132,6 +132,12 @@ Map<int, String> _placesIn(Pack pack, int from, int to) {
 
 final _bekkerLine = RegExp(r'[ab](\d+)$');
 
+/// Bounded cache of plain-text stretch strings so scrolling back through
+/// recently visited verses skips re-concatenating tokens.
+typedef _PlainKey = (Pack, int, int, String, bool, bool, bool, int);
+final _plainCache = <_PlainKey, String>{};
+const _plainCacheMax = 512;
+
 class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and its rendered length.
   final _offsets = <int>[];
@@ -336,28 +342,46 @@ class _PassageTextState extends State<PassageText> {
       if (_citationRanges.isNotEmpty) _citationRanges.clear();
       _offsetsReady = false;
       _builtEnd = end;
-      final buf = StringBuffer();
-      if (widget.lead.isNotEmpty) buf.write(widget.lead);
       final from = widget.from, to = widget.to;
-      for (var t = from; t < to; t++) {
-        String shown;
-        if (editionLayerRef != null) {
-          final ed = editionLayerRef.value(t);
-          shown = ed.isNotEmpty ? ed : (markedLayerRef?.value(t) ?? '');
-          if (shown.isEmpty) shown = rawText.value(t);
-        } else if (markedLayerRef != null) {
-          final m = markedLayerRef.value(t);
-          shown = m.isEmpty ? rawText.value(t) : m;
-        } else {
-          shown = rawText.value(t);
+      final cacheKey = (
+        pack,
+        from,
+        to,
+        widget.lead,
+        widget.edition,
+        widget.points,
+        widget.caseEndings,
+        end,
+      );
+      var plain = _plainCache[cacheKey];
+      if (plain == null) {
+        final buf = StringBuffer();
+        if (widget.lead.isNotEmpty) buf.write(widget.lead);
+        for (var t = from; t < to; t++) {
+          String shown;
+          if (editionLayerRef != null) {
+            final ed = editionLayerRef.value(t);
+            shown = ed.isNotEmpty ? ed : (markedLayerRef?.value(t) ?? '');
+            if (shown.isEmpty) shown = rawText.value(t);
+          } else if (markedLayerRef != null) {
+            final m = markedLayerRef.value(t);
+            shown = m.isEmpty ? rawText.value(t) : m;
+          } else {
+            shown = rawText.value(t);
+          }
+          if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+          buf.write(shown);
+          var gap = after.value(t);
+          if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
+          buf.write(gap == ' / ' ? '\n' : gap);
         }
-        if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
-        buf.write(shown);
-        var gap = after.value(t);
-        if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
-        buf.write(gap == ' / ' ? '\n' : gap);
+        plain = buf.toString();
+        if (_plainCache.length >= _plainCacheMax) {
+          _plainCache.remove(_plainCache.keys.first);
+        }
+        _plainCache[cacheKey] = plain;
       }
-      _spans = [TextSpan(text: buf.toString())];
+      _spans = [TextSpan(text: plain)];
       _ranges = const [];
       _rootSpan = null;
       _rootStyle = null;
