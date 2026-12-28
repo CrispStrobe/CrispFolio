@@ -32,12 +32,12 @@ SILENT = {'note', 'argument', 'figure', 'pb', 'milestone', 'trailer', 'byline', 
 BLOCKS = {'p', 'l', 'lg', 'q', 'list', 'item', 'table', 'row', 'sp', 'opener', 'closer', 'floatingText', 'body', 'text', 'group', 'div', 'postscript', 'head',
           'argument', 'salute', 'signed', 'date', 'cell', 'label', 'stage', 'speaker'}
 NUMERAL = r'(?:\d+|[ivxlcj]+)'
-ORDINAL = r'(?:first|second|third|fourth|fou?rthe?|fift[he]*|sixt[he]*|seu?venth|seauenth|eight[he]*|nin(?:e|)th|tenthe?|last)'
-NUMBERED = re.compile(rf'(?i)^\W*(?:the\s+)?(?:(?:cap|chap|chapter|capit|capi|chapiter|book|booke|lib|ep|epist|epistle|letter|idyllium|elegie|elegy|eleg|sect|epig)\b[\s.,]*(?:the\s+)?(?:\.?{NUMERAL}\b|{ORDINAL}\b)|{ORDINAL}\s+(?:chapter|booke?|elegie|elegy|epistle)|{NUMERAL}(?=\W*$)|{NUMERAL}\.\s*(?:chap(?:ter)?\b)?)[\s.:,]*')
+ORDINAL = r'(?:first|seconde?|third|thyrde?|fourth|fo[uv]?rthe?|fift[he]*|sixt[he]*|seu?venth|seauenth|eight[he]*|nin(?:e|)th|tenthe?|last)'
+NUMBERED = re.compile(rf'(?i)^\W*(?:the[\s.]+)?(?:(?:cap|chap|chapter|capit|capi|chapiter|book|booke|lib|ep|epist|epistle|letter|idyllium|elegie|elegy|elegia|eleg|ode|epode|sect|epig)\b[\s.,]*(?:the\s+)?(?:\.?{NUMERAL}\b|{ORDINAL}\b)|{ORDINAL}\s+(?:chapter|booke?|elegie|elegy|epistle|acte?)|{NUMERAL}(?=\W*$)|{NUMERAL}\.\s*(?:chap(?:ter)?\b)?)[\s.:,]*')
 ABOVE = {('y', 'e'): 'the', ('y', 't'): 'that', ('Y', 'e'): 'The', ('Y', 't'): 'That', ('y', 'at'): 'that', ('y', 'u'): 'thou', ('w', 't'): 'with', ('w', 'th'): 'with',
          ('w', 'ch'): 'which', ('W', 't'): 'With', ('W', 'ch'): 'Which', ('y', 'm'): 'them', ('y', 'n'): 'then', ('y', 'ē'): 'them', ('y', 'is'): 'this', ('y', 'ou'): 'thou', ('y', 'r'): 'your'}
 LETTERS = {'ſ': 's', 'ꝙ': 'quod', 'ꝑ': 'per', 'ꝓ': 'pro', 'ꝰ': 'us', 'ꝭ': 'es', '❧': '', '¶': '', '☞': '', '❀': '', '⸬': '', '⸫': '', '⁂': '', '†': '', '‡': '', '‖': '',
-           '\u00a0': ' ', '⁎': '', '∣': ''}
+           '\u00a0': ' ', '⁎': '', '∣': '', '`': '', '☉': ''}
 BEGIN = 'The|And|But|He|It|In|For|This|These|They|When|Then|If|So|Now|After|Thus|At|There|Whereupon|Therefore|Yet|She|We|As|Of|To|Upon|What|Who|How|Why'
 LETTERS_OF = [''] + list('bcdefghijklmnopqrstuvwxyz')
 STROKE = '\u0304'
@@ -92,6 +92,10 @@ class Words:
         """I Know and I Ulianus at the beginning, where a large I stands before a second capital: I know, Iulianus."""
         m = re.match('([\x02\x03\\s"“\'(\\[]*)([IAO]) ([A-Z])([a-z]+)', s)
         if not m:
+            # Isuppose, where nothing stands between them.
+            m = re.match('([\x02\x03\\s"“\'(\\[]*)([IO])([a-z]{2,})\\b', s)
+            if m and self.count[(m[2] + m[3]).lower()] < 5 and self.count[m[3]] > 50:
+                return f'{m[1]}{m[2]} {m[3]}{s[m.end():]}'
             return s
         whole, word, name = (m[2] + m[3] + m[4]).lower(), m[3].lower() + m[4], m[3] + m[4]
         if self.count[whole] > 3 * self.count[word]:
@@ -105,7 +109,7 @@ class Words:
             ways = [w + x for w in ways for x in ('nm' if c == STROKE else c)]
         ways.sort(key=lambda w: -self.count[w.lower()])
         best, other = self.count[ways[0].lower()], self.count[ways[1].lower()]
-        return ways[0] if best >= 3 and best >= 20 * other else unicodedata.normalize('NFC', word)
+        return ways[0] if best >= 3 and best >= 20 * other else unicodedata.normalize('NFC', word).replace(STROKE, '')
 
 
 def clean(s, words):
@@ -122,26 +126,29 @@ def clean(s, words):
     # A stop that could not be read: a full stop at the end and before a word that begins a sentence, else it is left out.
     s = re.sub(rf'\s*▪(?=\s*$|\s+(?:{BEGIN})\b)', '.', s).replace('▪', '')
     s = re.sub('\\s+([,;:.?!)])', r'\1', s)
+    # A star points to a note, a row of them is a gap.
+    s = re.sub(r'(?<!\*)(?<!\* )\*(?! ?\*)', '', s)
     s = re.sub('\x02(\\s*)\x03', r'\1', s)
     return re.sub(' {2,}', ' ', s).strip()
 
 
 def initial(s):
     """WHen, THE and VVhen at the beginning of a paragraph, after a large first letter."""
-    m = re.match('([\x02\x03\\s"“\'(\\[]*)([A-Z]{2,})([a-z\u00c0-\u024f]*)(?=([^A-Za-z]*)(\\w*))', s)
+    m = re.match('((?:1\\. )?[\x02\x03\\s"“\'(\\[]*)([A-Z]{2,})([a-z\u00c0-\u024f]*)(?=([^A-Za-z]*)(\\w*))', s)
     if not m or (not m[3] and (m[5].isupper() and len(m[5]) > 1 or re.fullmatch('[IVXLCDM]+', m[2]) and m[2] not in ('I', 'DID', 'MILD'))):
         return s
     word = m[2] + m[3]
     if m[3] and len(m[2]) > 2 and not m[2].startswith('VV'):
         return s
     word = re.sub('^VV', 'W', word)
-    return m[1] + word[0] + word[1:].lower() + s[m.end(3):]
+    # Capitals have V for U, too: MVSES.
+    return m[1] + word[0] + re.sub('v(?![aeiouy])', 'u', word[1:].lower()) + s[m.end(3):]
 
 
 def heading(s):
     """A heading without the number, or nothing if it says no more."""
     s = re.sub('[\x02\x03]', '', s)
-    s = NUMBERED.sub('', s, count=1)
+    s = re.sub(rf'(?i)^\W*the[\s.]+{NUMERAL}[\s.]*$', '', NUMBERED.sub('', s, count=1))
     s = re.sub(rf'(?i)[\s.,]*\b(?:the\s+)?(?:cap|chap|chapter|capit|capi|chapiter)\b[\s.,]*(?:\.?{NUMERAL}\b)?[\s.]*$|\s*\bthe\s+\S+\s+chapter[\s.]*$', '', s)
     s = squeeze(s).strip(' .,:')
     s = re.sub(r'[,;]?(?:\s*\b(?:or|and))?\s*\[…\][\s.]*$', '', s)
@@ -171,8 +178,20 @@ def counting(given):
     return out
 
 
+def picked(root, name, first, last=None, open_=False):
+    """The file with only some of its divisions of a kind, the first being 1: one Life of all the Lives. Where the work is
+    cited by the divisions within one, that one is opened."""
+    found = [x for x in root.iter(T + 'div') if x.get('type') == name][first - 1:last or first]
+    assert len(found) == (last or first) - first + 1, name
+    new = ET.Element(T + 'TEI')
+    body = ET.SubElement(ET.SubElement(new, T + 'text'), T + 'body')
+    body.extend([x for x in found[0] if kind(x) != 'head'] if open_ and not last else found)
+    return new
+
+
 class Work:
     def __init__(self, work, root, words):
+        root = picked(root, *work['pick'], open_=bool(work['by'])) if 'pick' in work else root
         self.work, self.root, self.words, self.found, self.unknown = work, root, words, [], collections.Counter()
         self.out = (OUT | set(work.get('out', []))) - set(work.get('in', []))
         self.by = [set(x.split('|')) for x in work['by']]
@@ -199,12 +218,15 @@ class Work:
                 s = clean(inline(c), self.words)
                 if s and self.work.get('heads') != 'out':
                     out.append(('head', s))
-            elif name in SILENT or name in self.work.get('silent', []) or name == 'epigraph' and name not in self.work.get('in', []):
+            elif name not in self.work.get('in', []) and (name in SILENT or name in self.work.get('silent', []) or name == 'epigraph'):
                 continue
             elif name == 'epigraph':
                 self.blocks(c, out)
             elif name == 'l':
                 out.append(('l', clean(inline(c), self.words)))
+            elif name == 'lg' and self.work.get('leaf') == 'stanzas' and (c.get('n') or '').isdigit():
+                out.append(('stanza', c.get('n')))
+                self.blocks(c, out)
             elif name == 'sp':
                 said = [clean(inline(x), self.words) for x in c if kind(x) == 'speaker']
                 inside = self.blocks([x for x in c if kind(x) != 'speaker'], [])
@@ -264,7 +286,7 @@ class Work:
                     if kind(x) not in ('div', 'head'):
                         self.blocks([x], blocks)
                 if any(re.search(r'\w', s) for k, s in blocks if k != 'div') and not self.work.get('loose') == 'out':
-                    self.found.append((here + ['pr'], blocks))
+                    self.found.append((self.moved(here + ['pr']), blocks))
                 self.walk(c, here, depth + 1)
         elif t in self.work.get('before', []):
             self.leaf(c, ref + ['pr'], self.by[depth])
@@ -286,19 +308,26 @@ class Work:
             together = [x for x in above.iter(T + 'div') if x.get('type') in self.by[depth] and not self.passed(x, above, depth)]
             given = [x.get('n') or '' for x in together]
             given = [int(n) if n.isdigit() else roman(n) if re.fullmatch('(?i)[ivxlc]+', n) else None for n in given]
+            if 'signs' in self.work and depth + 1 == len(self.by):
+                # Verse and prose are counted each for itself: m1, p1.
+                given = [None if x.get('type') != c.get('type') else n for x, n in zip(together, given)]
+                together, given = zip(*[(x, n) for x, n in zip(together, given) if x.get('type') == c.get('type')])
             if depth in self.work.get('counted', []):
                 given = [None] * len(given)
             told = counting(given)
             self.unknown.update(f'{x.get("n")} is {n}' for x, g, n in zip(together, given, told) if g is not None and str(g) != n)
             self.numbers.update(zip(together, told))
-        return (self.work.get('units', [''] * 9)[depth] or '') + self.numbers[c]
+        return (self.work.get('units', [''] * 9)[depth] or '') + self.work.get('signs', {}).get(c.get('type'), '') + self.numbers[c]
 
     def moved(self, ref):
-        """The number in use today, where the old edition counted otherwise: [first, last, by how many] or [old, new]."""
+        """The number in use today, where the old edition counted otherwise: [old, new] or [first, last, by how many]; new
+        names the book, too, if they belong to another one, and there it is a fourth thing in the list."""
         for rule in self.work.get('moved', []):
             first, *above = reversed(rule[0].split('.'))
-            if ref[:-1] == above[::-1] and (len(rule) == 2 and ref[-1] == first or len(rule) == 3 and ref[-1].isdigit() and int(first) <= int(ref[-1]) <= rule[1]):
-                return ref[:-1] + [rule[1] if len(rule) == 2 else str(int(ref[-1]) + rule[2])]
+            if ref[:-1] == above[::-1] and (len(rule) == 2 and ref[-1] == first or len(rule) > 2 and ref[-1].isdigit() and int(first) <= int(ref[-1]) <= rule[1]):
+                if len(rule) == 2:
+                    return rule[1].split('.') if '.' in rule[1] else ref[:-1] + [rule[1]]
+                return (rule[3:] or ref[:-1]) + [str(int(ref[-1]) + rule[2])]
         return ref
 
     def above(self, c, depth):
@@ -354,7 +383,9 @@ class Work:
         for ref, blocks in self.found:
             heads, body, begun = [], [], False
             for k, s in blocks:
-                if k == 'head':
+                if k == 'stanza':
+                    body.append((k, s))
+                elif k == 'head':
                     h = heading(s) if not begun else squeeze(re.sub('[\x02\x03]', '', s))
                     # The title of the book, where the whole book is the division.
                     title = not begun and (self.work.get('untitled') or self.by and 'book' in self.by[-1] and re.search(r'(?i)\bbooke?s?\b|\blib\b', s) or h.isupper() and not self.by)
@@ -368,8 +399,10 @@ class Work:
                     body.append((k, s))
             if self.work.get('marks'):
                 body = unmarked(body)
+            if self.work.get('strokes'):
+                body = [x for k, s in body for x in ([(k, t) for t in at_strokes(s)] if k == 'p' else [(k, s)])]
             way = self.work.get('leaf', 'whole')
-            for n, s in {'whole': whole, 'paragraphs': paragraphs, 'numbered': numbered, 'roman': in_roman, 'verses': verses, 'lines': lines}[way](body):
+            for n, s in {'whole': whole, 'paragraphs': paragraphs, 'flowing': flowing, 'numbered': numbered, 'given': lambda b: given(b, self.work['starts']), 'chapters': chapters, 'roman': in_roman, 'verses': verses, 'lines': lines, 'stanzas': stanzas}[way](body):
                 name = '.'.join(x for x in ref + [n] if x).replace('.+', '')
                 if name in seen:
                     # 15b is the second chapter 15 of the print, and also the second part of a long one.
@@ -378,6 +411,16 @@ class Work:
                 seen.add(name)
                 out.append((name, s))
         return out
+
+
+def at_strokes(s, length=200):
+    """A long paragraph in parts, for the first prints: they have a stroke where later ones have a comma or a full stop."""
+    out = ['']
+    for t in re.split(r'(?<= /) (?=[\x02(]*[A-Z])', s):
+        if len(out[-1].split()) > length:
+            out.append('')
+        out[-1] += (' ' if out[-1] else '') + t
+    return out
 
 
 def unmarked(blocks):
@@ -428,6 +471,20 @@ def paragraphs(blocks):
     return divided([(f'p{i}', s) for i, s in enumerate(out, 1)])
 
 
+def flowing(blocks):
+    """Paragraphs, where one goes on after the verses that it quotes."""
+    out = []
+    for line in shorter(joined(blocks)).split('\n'):
+        said = re.sub('[\x02\x03]', '', re.sub('\x04[^\x05]*\x05', '', line)).strip()
+        if not re.search(r'\w', said):
+            continue
+        if out and (said[0].islower() or LINE in line or not re.search('[.?!][)”"’\']*$', re.sub('[\x02\x03 ]+$', '', out[-1]))):
+            out[-1] += '\n' + line
+        else:
+            out.append(line)
+    return divided([(f'p{i}', s) for i, s in enumerate(out, 1)])
+
+
 def numbered(blocks):
     """Paragraphs with the numbers that the print gives them; what stands before the first is the preface."""
     out = [('pr', [])]
@@ -443,13 +500,34 @@ def numbered(blocks):
         out[-1][1].append((k[0] if k[0] == 'p' else k, s))
     if len(out) == 1:
         return whole(out[0][1])
+    if out[1][0] == '2':
+        out[0] = ('1', out[0][1])
     return [(n + x.strip('+'), s) for n, b in out if b for x, s in whole(b)]
 
 
+def given(blocks, starts):
+    """The same by a list of where each number begins, for a print that numbers only some of its paragraphs: {"13": 14}
+    is the 14th paragraph. It was made from the numbers of the print and by comparing names and lengths with the original."""
+    at = {n: k for k, n in starts.items()}
+    out, count = [], 0
+    for k, s in blocks:
+        if k == 'p':
+            count += 1
+            if count in at:
+                out.append((at[count], []))
+                s = initial(re.sub(r'^\W*\d+\W*', '', s))
+        out[-1][1].append((k, s))
+    return [(n + x.strip('+'), s) for n, b in out for x, s in whole(b)]
+
+
 def in_roman(blocks):
-    """The same where the numbers are Roman: those of chapters, while the originals are cited by the sections in them."""
-    found = numbered([(k, re.sub(r'^([IVXL]+)\. ', lambda m: f'{roman(m[1])}. ', s) if k == 'p' else s) for k, s in blocks])
-    return [('c' + n if n[:1].isdigit() else n, s) for n, s in found]
+    """Those of chapters, while the originals are cited by the sections in them: c1."""
+    return [('c' + n if n[:1].isdigit() else n, s) for n, s in chapters(blocks)]
+
+
+def chapters(blocks):
+    """The same where the numbers are Roman."""
+    return numbered([(k, re.sub(r'^([IVXL]+)\. ', lambda m: f'{roman(m[1])}. ', s) if k == 'p' else s) for k, s in blocks])
 
 
 def verses(blocks, length=30):
@@ -467,6 +545,17 @@ def verses(blocks, length=30):
     out = [joined(x) for x in out]
     out = [s for s in out if re.search(r'\w', re.sub('\x04[^\x05]*\x05', '', s))]
     return [('', out[0])] if len(out) == 1 else [(f'p{i}', s) for i, s in enumerate(out, 1)]
+
+
+def stanzas(blocks):
+    """The stanzas of a poem by their numbers. What stands between or behind them is not of the poet."""
+    out = []
+    for k, s in blocks:
+        if k == 'stanza':
+            out.append((s, []))
+        elif k == 'l' and out:
+            out[-1][1].append((k, re.sub(r'^\d+\s+', '', s) if not out[-1][1] else s))
+    return [(n, joined(b)) for n, b in out if b]
 
 
 def lines(blocks):

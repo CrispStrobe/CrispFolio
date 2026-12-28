@@ -108,7 +108,7 @@ const _names = <String, List<String>>{
   'Benedict of Sant’Andrea': ['Benedictus Sancti Andreae'],
   'Benedict the Levite': ['Benedictus diaconus'],
   'Benedict, canon of Saint Peter’s': ['Benedictus canonicus'],
-  'Benedictus de Spinoza': ['Spinoza'],
+  'Benedictus de Spinoza': ['Spinoza', 'Baruch Spinoza'],
   'Bernard of Clairvaux': ['Bernardus Claraevallensis'],
   'Bernard of Cluny': ['Bernardus Cluniacensis'],
   'Berner of Homblières': ['Bernerus Humolariensis'],

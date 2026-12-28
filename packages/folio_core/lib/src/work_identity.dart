@@ -698,6 +698,8 @@ const _numberOf = {
   'pg36.oratio-29': ('tlg2022', 'tlg009'), // the first speech on the Son
   'pg36.oratio-30': ('tlg2022', 'tlg010'), // the second
   'stoa0249a.stoa001.opp-lat1': ('stoa0249a', 'stoa004'), // Salvian, Ad ecclesiam
+  // Two other works have its title, too, in some of our sources.
+  'eebo.plutarch-apophthegmata-laconica': ('tlg0007', 'tlg082'),
 };
 
 final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})([a-z])?\b');
