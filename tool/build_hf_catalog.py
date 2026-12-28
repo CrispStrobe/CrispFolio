@@ -342,7 +342,10 @@ def main() -> int:
 
     # 2. Vetera Novis mirror.
     vn = json.load(open(os.path.join(ROOT, "tool", "vetera_novis_works.json"), encoding="utf-8"))
+    from vn_legacy_holds import held
     for w in vn["works"]:
+        if held(w):
+            continue
         aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
         path = w["file"]
         size, sha = c.file_info(path)
