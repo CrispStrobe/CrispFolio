@@ -47,7 +47,7 @@ Future<JSAny?> _result(IDBRequest request) {
   return done.future;
 }
 
-class _DatabaseStorage implements ChunkedStorage {
+class _DatabaseStorage implements ChunkedStorage, BatchStorage {
   _DatabaseStorage(this._database);
 
   final IDBDatabase _database;
@@ -78,12 +78,61 @@ class _DatabaseStorage implements ChunkedStorage {
   }
 
   @override
+  Future<Map<String, Uint8List?>> readMany(Iterable<String> names) async {
+    final keys = names.toSet().toList();
+    if (keys.isEmpty) return const {};
+    // Queue all lookups on one readonly transaction before awaiting.
+    final files = _database.transaction(_store.toJS, 'readonly').objectStore(_store);
+    final requests = [for (final name in keys) _result(files.get(name.toJS))];
+    final values = await Future.wait(requests);
+    final out = <String, Uint8List?>{};
+    final chunked = <(String, int)>[];
+    for (var i = 0; i < keys.length; i++) {
+      final name = keys[i];
+      final value = values[i];
+      if (value.isA<JSNumber>()) {
+        final count = (value as JSNumber).toDartInt;
+        if (count > 0) {
+          chunked.add((name, count));
+        } else {
+          out[name] = null;
+        }
+      } else {
+        out[name] = (value as JSUint8Array?)?.toDart;
+      }
+    }
+    if (chunked.isNotEmpty) {
+      final rest = _database.transaction(_store.toJS, 'readonly').objectStore(_store);
+      final groups = [
+        for (final (name, count) in chunked)
+          Future.wait([for (var i = 0; i < count; i++) _result(rest.get(_part(name, i)))]),
+      ];
+      final resolved = await Future.wait(groups);
+      for (var c = 0; c < chunked.length; c++) {
+        final (name, _) = chunked[c];
+        final all = BytesBuilder(copy: false);
+        var ok = true;
+        for (final p in resolved[c]) {
+          if (p == null || !p.isA<JSUint8Array>()) {
+            ok = false;
+            break;
+          }
+          all.add((p as JSUint8Array).toDart);
+        }
+        out[name] = ok ? all.takeBytes() : null;
+      }
+    }
+    return out;
+  }
+
+  @override
   Future<void> write(String name, Uint8List bytes) => _change((files) {
-    _clear(files, name);
     if (bytes.length <= idbChunkSize) {
+      _clearParts(files, name);
       files.put(exactly(bytes), name.toJS);
       return;
     }
+    _clear(files, name);
     final count = (bytes.length / idbChunkSize).ceil();
     for (var i = 0; i < count; i++) {
       final end = (i + 1) * idbChunkSize;
@@ -102,11 +151,16 @@ class _DatabaseStorage implements ChunkedStorage {
   @override
   Future<void> delete(String name) => _change((files) => _clear(files, name));
 
+  /// Deletes all chunked parts of [name], whose names begin with `name/`.
+  static void _clearParts(IDBObjectStore files, String name) {
+    // Upper bound must be open so a sibling key named `${name}0` is not deleted.
+    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS, false, true));
+  }
+
   /// Deletes a file and all its parts, whose names begin with `name/`.
   static void _clear(IDBObjectStore files, String name) {
     files.delete(name.toJS);
-    // Upper bound must be open so a sibling key named `${name}0` is not deleted.
-    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS, false, true));
+    _clearParts(files, name);
   }
 
   /// Waits until the change is stored for good. A request succeeds before that,

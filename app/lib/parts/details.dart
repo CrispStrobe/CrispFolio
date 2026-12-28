@@ -161,6 +161,20 @@ class _DetailViewState extends State<DetailView> {
 
   Detail? _origin;
   int? _resumeWordPassage;
+  ScrollController? _ownController;
+
+  ScrollController get _scrollController =>
+      widget.controller ?? (_ownController ??= ScrollController());
+
+  static Object _detailKey(Detail d) =>
+      (d.pack, d.passage, d.endPassage, d.token, d.commentaryIds?.join(','));
+
+  void _resetScroll() {
+    final controller = widget.controller ?? _ownController;
+    if (controller != null && controller.hasClients && controller.offset > 0) {
+      controller.jumpTo(0);
+    }
+  }
 
   void _word(int token) {
     if (_detail.token == null) _origin = _detail;
@@ -168,6 +182,7 @@ class _DetailViewState extends State<DetailView> {
       widget.onWord!(token);
     } else {
       setState(() => _detail = Detail.word(_detail.pack, token));
+      _resetScroll();
     }
   }
 
@@ -178,13 +193,19 @@ class _DetailViewState extends State<DetailView> {
       widget.onPassage!(passage);
     } else {
       setState(() => _detail = passage);
+      _resetScroll();
     }
   }
 
   @override
   void didUpdateWidget(DetailView old) {
     super.didUpdateWidget(old);
+    if (old.controller == null && widget.controller != null) {
+      _ownController?.dispose();
+      _ownController = null;
+    }
     if (!identical(old.detail, widget.detail)) {
+      final changed = _detailKey(_detail) != _detailKey(widget.detail);
       _detail = widget.detail;
       if (_detail != _origin) _resumeWordPassage = null;
       if (_origin == null ||
@@ -194,76 +215,91 @@ class _DetailViewState extends State<DetailView> {
           _detail.passage > _origin!.lastPassage) {
         _origin = null;
       }
+      if (changed) _resetScroll();
     }
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-    key: ValueKey((
-      _detail.pack,
-      _detail.passage,
-      _detail.endPassage,
-      _detail.token,
-      _detail.commentaryIds?.join(','),
-    )),
-    controller: widget.controller,
-    padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
-    children: [
-      if (widget.onClose != null)
-        Row(
-          children: [
-            if (widget.onFollow != null)
-              Flexible(
-                child: TextButton.icon(
-                  onPressed: widget.onFollow,
-                  icon: Icon(widget.following ? Icons.push_pin_outlined : Icons.sync),
-                  label: Text(widget.following ? tr('Pin passage') : tr('Follow reading')),
+  void dispose() {
+    _ownController?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.read(context);
+    return ListView(
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+      children: [
+        if (widget.onClose != null)
+          Row(
+            children: [
+              if (widget.onFollow != null)
+                Flexible(
+                  child: TextButton.icon(
+                    onPressed: widget.onFollow,
+                    icon: Icon(widget.following ? Icons.push_pin_outlined : Icons.sync),
+                    label: Text(widget.following ? tr('Pin passage') : tr('Follow reading')),
+                  ),
                 ),
+              const Spacer(),
+              IconButton(
+                tooltip: tr('Close'),
+                onPressed: widget.onClose,
+                icon: const Icon(Icons.close),
               ),
-            const Spacer(),
-            IconButton(
-              tooltip: tr('Close'),
-              onPressed: widget.onClose,
-              icon: const Icon(Icons.close),
-            ),
-          ],
-        ),
-      if (_detail.token != null &&
-          (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack)))
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            onPressed: _back,
-            icon: const Icon(Icons.arrow_back),
-            label: Text(_origin == null ? tr('Study current passage') : tr('Back to passage')),
+            ],
           ),
-        ),
-      if (_detail.token == null)
-        _PassageDetails(
-          _detail,
-          key: ObjectKey(ShelfScope.of(context).items),
-          resumeWordPassage: _resumeWordPassage,
-          onWord: _word,
-          onCopyLink: widget.onCopyLink == null ? null : () => widget.onCopyLink!(_detail),
-          task: _task,
-          onTask: _selectTask,
-        )
-      else
-        _WordDetails(
-          _detail,
-          key: ValueKey((_detail.pack, _detail.token)),
-          beside: widget.beside,
-          onLinked: widget.onLinked,
-          onSearch: widget.onSearch,
-          onWord: _word,
-          onVisit: (token) {
-            widget.onVisit?.call(_detail.pack.passageOf(token));
-            _word(token);
-          },
-          onChanged: (pack) => setState(() => _detail = Detail.word(pack, _detail.token!)),
-        ),
-    ],
-  );
+        if (_detail.token != null &&
+            (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack)))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: _back,
+              icon: const Icon(Icons.arrow_back),
+              label: Text(_origin == null ? tr('Study current passage') : tr('Back to passage')),
+            ),
+          ),
+        if (_detail.token == null)
+          ListenableBuilder(
+            listenable: shelf.library,
+            builder: (_, _) => _PassageDetails(
+              _detail,
+              key: ValueKey((
+                _detail.pack,
+                _detail.passage,
+                _detail.endPassage,
+                _detail.commentaryIds?.join(','),
+                shelf.items,
+              )),
+              resumeWordPassage: _resumeWordPassage,
+              onWord: _word,
+              onCopyLink: widget.onCopyLink == null ? null : () => widget.onCopyLink!(_detail),
+              task: _task,
+              onTask: _selectTask,
+            ),
+          )
+        else
+          _WordDetails(
+            _detail,
+            key: ValueKey((_detail.pack, _detail.token)),
+            beside: widget.beside,
+            onLinked: widget.onLinked,
+            onSearch: widget.onSearch,
+            onWord: _word,
+            onVisit: (token) {
+              widget.onVisit?.call(_detail.pack.passageOf(token));
+              _word(token);
+            },
+            onChanged: (pack) {
+              setState(() => _detail = Detail.word(pack, _detail.token!));
+              _resetScroll();
+            },
+          ),
+      ],
+    );
+  }
 }
 
 final _strongPattern = RegExp(r'^[GH]\d+[a-z]?$');

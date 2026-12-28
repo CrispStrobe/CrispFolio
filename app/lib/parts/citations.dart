@@ -18,17 +18,21 @@ class CitationIndex {
 /// What is known about the texts of a shelf: the citations in each, found once,
 /// and the ones that lead from and to a text.
 class _Known {
-  final found = <String, Future<List<_Found>>>{};
+  final found = <String, Future<List<FoundCitation>>>{};
   final outgoing = <String, Future<List<CitationEdge>>>{};
   final incoming = <String, Future<List<_Backlink>>>{};
   final inDictionaries = <String, Future<List<_InDictionary>>>{};
+  List<PackInfo>? rankedPacks;
+  String rankedLanguage = '';
+  final rankedPeers = <String, List<PackInfo>>{};
 }
 
-typedef _Found = ({int passage, String ref, InlineCitation citation});
+typedef FoundCitation = ({int passage, String ref, InlineCitation citation});
 typedef _InDictionary = ({PackInfo info, Map<int, List<DictionaryCitation>> places});
 typedef _Backlink = ({CitationEdge edge, List<int> passages});
 
 final _known = Expando<_Known>();
+final _whitespace = RegExp(r'\s+');
 
 /// Whether [shelf] has at least one other literary text that could be cited by
 /// or cite [pack].
@@ -87,9 +91,9 @@ Future<T> _once<T>(
   return kept[key] = make();
 }
 
-Future<List<_Found>> _citationsOf(Shelf shelf, Pack pack) =>
+Future<List<FoundCitation>> _citationsOf(Shelf shelf, Pack pack) =>
     _once((_known[shelf] ??= _Known()).found, pack, '', () async {
-      final out = <_Found>[], slices = Slices(every: 64);
+      final out = <FoundCitation>[], slices = Slices(every: 64);
       for (var p = 0; p < pack.passageCount; p++) {
         for (final c in findCitations(pack.passageText(p))) {
           out.add((passage: p, ref: pack.refs[p], citation: c));
@@ -99,18 +103,32 @@ Future<List<_Found>> _citationsOf(Shelf shelf, Pack pack) =>
       return out;
     });
 
+List<PackInfo> _rankedPeers(Shelf shelf, PackInfo source, CitationMatcher matcher) {
+  final known = _known[shelf] ??= _Known();
+  final packs = shelf.packs;
+  if (!identical(known.rankedPacks, packs) || known.rankedLanguage != appLanguage) {
+    known.rankedPacks = packs;
+    known.rankedLanguage = appLanguage;
+    known.rankedPeers.clear();
+  }
+  return known.rankedPeers.putIfAbsent(
+    source.id,
+    () => matcher.ranked(_peers(shelf, source)).toList(growable: false),
+  );
+}
+
 /// Finds what [citations] of [source] mean. The texts are read one after the
 /// other, the likeliest first, and only as long as something is missing: often
 /// one Bible is enough.
 Future<List<ResolvedCitation>> _resolve(
   Shelf shelf,
   PackInfo source,
-  List<_Found> citations,
+  List<FoundCitation> citations,
 ) async {
   final matcher = CitationMatcher(source), slices = Slices(every: 64);
   final hits = List<ResolvedCitation?>.filled(citations.length, null);
   var missing = [for (var i = 0; i < citations.length; i++) i];
-  for (final info in matcher.ranked(_peers(shelf, source))) {
+  for (final info in _rankedPeers(shelf, source, matcher)) {
     if (!missing.any((i) => matcher.means(citations[i].citation, info))) continue;
     final target = await _open(shelf, info.id);
     if (target == null) continue;
@@ -122,9 +140,18 @@ Future<List<ResolvedCitation>> _resolve(
       if (slices.next() case final pause?) await pause;
     }
     missing = still;
+    if (missing.isEmpty) break;
   }
   return hits.nonNulls.toList();
 }
+
+/// Resolves already-detected inline [citations] of [source] against the
+/// installed library on [shelf] without re-scanning passage text.
+Future<List<ResolvedCitation>> resolveFoundCitations(
+  Shelf shelf,
+  PackInfo source,
+  List<FoundCitation> citations,
+) async => citations.isEmpty ? const [] : _resolve(shelf, source, citations);
 
 /// Resolves verified inline citations in a single [passage] of [pack] against
 /// the installed library on [shelf]. Returns immediately without opening any
@@ -279,7 +306,7 @@ Future<List<CrossReferencePlace>> crossReferencesOf(Shelf shelf, Pack pack, int 
         ref: text.refs[passages.first],
         text: [for (final p in passages.take(4)) text.passageText(p)]
             .join(' ')
-            .replaceAll(RegExp(r'\s+'), ' ')
+            .replaceAll(_whitespace, ' ')
             .trim(),
       );
     }
@@ -304,7 +331,7 @@ Future<({String text, PackInfo info})?> citationSnippet(
     final found = pack.find(ref);
     final passage = found.isNotEmpty ? found.first : pack.resolve(ref).firstOrNull;
     if (passage == null) return null;
-    final raw = pack.passageText(passage).replaceAll(RegExp(r'\s+'), ' ').trim();
+    final raw = pack.passageText(passage).replaceAll(_whitespace, ' ').trim();
     final clipped = raw.length <= maxChars ? raw : '${raw.substring(0, maxChars - 1).trimRight()}…';
     return (text: clipped, info: pack.info);
   } catch (_) {

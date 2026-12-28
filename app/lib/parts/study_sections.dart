@@ -14,10 +14,56 @@ String _name(StudyPreset preset) => switch (preset) {
 };
 
 class StudySection {
-  const StudySection(this.id, this.title, this.children, {this.collapsed = false});
+  const StudySection(this.id, this.title, this.children, {this.collapsed = false})
+    : _builder = null,
+      _available = null;
+
+  /// Defers constructing [children] until this section is visible or expanded,
+  /// while keeping it registered in the customize dialog when [available].
+  const StudySection.lazy(
+    this.id,
+    this.title, {
+    required bool available,
+    required List<Widget> Function() builder,
+    this.collapsed = false,
+  }) : children = const [],
+       _builder = builder,
+       _available = available;
+
   final String id, title;
   final List<Widget> children;
+  final List<Widget> Function()? _builder;
+  final bool? _available;
   final bool collapsed;
+
+  bool get isAvailable => _available ?? children.isNotEmpty;
+  bool get isLazy => _builder != null;
+
+  List<Widget> buildChildren() => _builder != null ? _builder() : children;
+}
+
+class _LazyExpansionTile extends StatefulWidget {
+  const _LazyExpansionTile({required this.title, required this.buildChildren});
+
+  final String title;
+  final List<Widget> Function() buildChildren;
+
+  @override
+  State<_LazyExpansionTile> createState() => _LazyExpansionTileState();
+}
+
+class _LazyExpansionTileState extends State<_LazyExpansionTile> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    title: Text(widget.title),
+    onExpansionChanged: (open) {
+      if (open && !_expanded) setState(() => _expanded = true);
+    },
+    children: _expanded ? widget.buildChildren() : const [],
+  );
 }
 
 /// Stable section IDs keep preferences independent of language and edition.
@@ -35,7 +81,7 @@ class StudySections extends StatelessWidget {
 
     final available = {
       for (final section in sections)
-        if (section.children.isNotEmpty) section.id: section,
+        if (section.isAvailable) section.id: section,
     };
     Map<String, String> layout(StudyPreset preset) {
       final saved = shelf.studyLayouts[preset.key(scope)];
@@ -57,7 +103,10 @@ class StudySections extends StatelessWidget {
     if (focused) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [for (final s in sections) ...s.children],
+        children: [
+          for (final s in sections)
+            if (s.isAvailable) ...s.buildChildren(),
+        ],
       );
     }
     if (ids.isEmpty) return const SizedBox.shrink();
@@ -230,14 +279,19 @@ class StudySections extends StatelessWidget {
             KeyedSubtree(
               key: ValueKey((shelf.studyPreset, scope, id, mode(id))),
               child: mode(id) == 'closed'
-                  ? ExpansionTile(
-                      tilePadding: EdgeInsets.zero,
-                      title: Text(available[id]!.title),
-                      children: available[id]!.children,
-                    )
+                  ? available[id]!.isLazy
+                        ? _LazyExpansionTile(
+                            title: available[id]!.title,
+                            buildChildren: available[id]!.buildChildren,
+                          )
+                        : ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
+                            title: Text(available[id]!.title),
+                            children: available[id]!.children,
+                          )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: available[id]!.children,
+                      children: available[id]!.buildChildren(),
                     ),
             ),
       ],

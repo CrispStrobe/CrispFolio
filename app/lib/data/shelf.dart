@@ -805,12 +805,14 @@ class Shelf extends ChangeNotifier
   List<ShelfItem>? _indexedItems;
   List<PackInfo> _cachedPacks = const [];
   Set<String> _cachedItemIds = const {};
+  Map<String, ShelfItem> _cachedItemsById = const {};
 
   void _syncItemCache() {
     if (identical(_indexedItems, items)) return;
     _indexedItems = items;
     _cachedPacks = List.unmodifiable([for (final i in items) i.info]);
     _cachedItemIds = {for (final i in items) i.info.id};
+    _cachedItemsById = {for (final i in items) i.info.id: i};
   }
 
   @override
@@ -818,6 +820,13 @@ class Shelf extends ChangeNotifier
     _syncItemCache();
     return _cachedPacks;
   }
+
+  ShelfItem? itemById(String id) {
+    _syncItemCache();
+    return _cachedItemsById[id];
+  }
+
+  PackInfo? packById(String id) => itemById(id)?.info;
 
   /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
   bool has(String id) {
@@ -830,15 +839,36 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> load() async {
-    final (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
-      _json('index.json'),
-      _json('meaning.json'),
-      _loadService(),
-      _json('marks.json'),
-      _json('choices.json'),
-      _json('settings.json'),
-      _json('sessions.json'),
-    ).wait;
+    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions;
+    final TranslationService? storedService;
+    if (_storage case final BatchStorage batch) {
+      final files = await batch.readMany(const [
+        'index.json',
+        'meaning.json',
+        'service.json',
+        'marks.json',
+        'choices.json',
+        'settings.json',
+        'sessions.json',
+      ]);
+      index = _decodeJson(files['index.json']);
+      meaning = _decodeJson(files['meaning.json']);
+      storedService = await _loadServiceFrom(_decodeJson(files['service.json']));
+      storedMarks = _decodeJson(files['marks.json']);
+      storedChoices = _decodeJson(files['choices.json']);
+      s = _decodeJson(files['settings.json']);
+      storedSessions = _decodeJson(files['sessions.json']);
+    } else {
+      (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
+        _json('index.json'),
+        _json('meaning.json'),
+        _loadService(),
+        _json('marks.json'),
+        _json('choices.json'),
+        _json('settings.json'),
+        _json('sessions.json'),
+      ).wait;
+    }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
     service = storedService;
@@ -1005,10 +1035,10 @@ class Shelf extends ChangeNotifier
   Future<void> writeReadingProgress(String id, Json progress) =>
       _save('reading-plan-$id.json', progress);
 
-  Future<Json?> _json(String name) async {
-    final bytes = await _storage.read(name);
-    return bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
-  }
+  static Json? _decodeJson(Uint8List? bytes) =>
+      bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
+
+  Future<Json?> _json(String name) async => _decodeJson(await _storage.read(name));
 
   Future<void> _save(String name, Json value) =>
       _storage.write(name, utf8.encode(jsonEncode(value)));
@@ -1257,8 +1287,10 @@ class Shelf extends ChangeNotifier
   /// The service that may translate, if the user has chosen one.
   TranslationService? service;
 
-  Future<TranslationService?> _loadService() async {
-    final loaded = TranslationService.fromJson(await _json('service.json'));
+  Future<TranslationService?> _loadService() async => _loadServiceFrom(await _json('service.json'));
+
+  Future<TranslationService?> _loadServiceFrom(Json? raw) async {
+    final loaded = TranslationService.fromJson(raw);
     final secrets = _secrets;
     if (loaded == null || secrets == null) return loaded;
     if (loaded.key.isNotEmpty) {

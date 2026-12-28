@@ -140,4 +140,55 @@ void main() {
     expect(again.studyLayouts['passage']!['notes'], 'hidden');
     expect(again.studyLayouts['manuscript/passage'], isNull);
   });
+
+  testWidgets('lazy sections defer building while hidden or collapsed until expanded', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    shelf.studyLayouts['passage'] = {'notes': 'hidden', 'compare': 'closed'};
+    var hiddenBuilds = 0;
+    var collapsedBuilds = 0;
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: StudySections('passage', [
+                StudySection.lazy(
+                  'compare',
+                  'Compare',
+                  available: true,
+                  builder: () {
+                    collapsedBuilds++;
+                    return const [Text('Lazy comparison body')];
+                  },
+                ),
+                StudySection.lazy(
+                  'notes',
+                  'Notes',
+                  available: true,
+                  builder: () {
+                    hiddenBuilds++;
+                    return const [Text('Lazy notes body')];
+                  },
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(hiddenBuilds, 0);
+    expect(collapsedBuilds, 0);
+    expect(find.text('Lazy comparison body'), findsNothing);
+    expect(find.text('Lazy notes body'), findsNothing);
+
+    await tapVisible(tester, find.text('Compare'));
+    expect(collapsedBuilds, greaterThan(0));
+    expect(hiddenBuilds, 0);
+    expect(find.text('Lazy comparison body'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

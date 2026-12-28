@@ -20,6 +20,10 @@ class _SentenceState extends State<_Sentence> {
     final tree = _tree;
     if (tree == null) return const SizedBox.shrink();
     final shelf = ShelfScope.of(context);
+    final theme = Theme.of(context);
+    final wordStyle = shelf.showSentence
+        ? readingStyle(context, widget.pack.info.language, 19).copyWith(height: 1.3)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -38,13 +42,12 @@ class _SentenceState extends State<_Sentence> {
           ),
         ),
         if (shelf.showSentence)
-          for (final (depth, word) in tree.lines) _line(context, depth, word),
+          for (final (depth, word) in tree.lines) _line(theme, wordStyle!, depth, word),
       ],
     );
   }
 
-  Widget _line(BuildContext context, int depth, SyntaxWord word) {
-    final theme = Theme.of(context), info = widget.pack.info;
+  Widget _line(ThemeData theme, TextStyle wordStyle, int depth, SyntaxWord word) {
     final here = widget.token >= word.from && widget.token < word.to;
     final name = relationName(word);
     final relation = name == null ? null : trGrammar(name);
@@ -67,10 +70,7 @@ class _SentenceState extends State<_Sentence> {
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(
-                    text: word.text(widget.pack),
-                    style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
-                  ),
+                  TextSpan(text: word.text(widget.pack), style: wordStyle),
                   if (relation != null)
                     TextSpan(text: '  $relation', style: theme.textTheme.bodySmall),
                 ],

@@ -10,6 +10,7 @@ class _ViewBar extends StatelessWidget {
     required this.others,
     required this.suggestedBibles,
     required this.progress,
+    this.initialProgress,
     required this.onNextReview,
     required this.onView,
     required this.onBeside,
@@ -92,8 +93,11 @@ class _ViewBar extends StatelessWidget {
   /// Core Bible editions from the catalogue not yet installed.
   final List<CatalogueEntry> suggestedBibles;
 
-  /// Progress of active word linking, if running.
-  final double? progress;
+  /// Live progress of active word linking, if running.
+  final ValueListenable<double?>? progress;
+
+  /// Fallback progress value already recorded on [Shelf.linking].
+  final double? initialProgress;
 
   final VoidCallback onNextReview;
   final ValueChanged<ReadingView> onView;
@@ -267,13 +271,7 @@ class _ViewBar extends StatelessWidget {
     final arabic = allOpen.any((p) => isArabic(p.info.language));
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));
     final greek = allOpen.any((p) => isAncientGreek(p.info.language));
-    final needsLink = primary != null && !isLinked && progress == null;
-    final canLinkBetter =
-        primary != null &&
-        hasLinks(pack, primary) &&
-        progress == null &&
-        better != null &&
-        !isLinkedBy(better, pack.info, primary.info);
+    double? currentProgress() => progress?.value ?? initialProgress;
     final hasScores = allOpen.any(
       (p) => p.hasLayer('mt-score') || p.layerNames.any((n) => n.startsWith('link:')),
     );
@@ -290,9 +288,7 @@ class _ViewBar extends StatelessWidget {
         arabic ||
         hebrew ||
         greek ||
-        primary != null ||
-        needsLink ||
-        canLinkBetter;
+        primary != null;
     final compareLabel = activeCompared.isEmpty
         ? (isBible && !byWord ? tr('Compare') : tr('Translation'))
         : activeCompared.length == 1
@@ -441,13 +437,26 @@ class _ViewBar extends StatelessWidget {
                 ),
               ),
 
-              if (byWord && primary != null && progress == null)
-                IconButton(
-                  tooltip: tr('Choose word aligner'),
-                  icon: const Icon(Icons.link, size: 18),
-                  onPressed: onChooseAligner,
-                  visualDensity: VisualDensity.compact,
-                ),
+              if (byWord && primary != null)
+                if (progress case final listenable?)
+                  ValueListenableBuilder<double?>(
+                    valueListenable: listenable,
+                    builder: (_, value, child) =>
+                        (value ?? initialProgress) == null ? child! : const SizedBox.shrink(),
+                    child: IconButton(
+                      tooltip: tr('Choose word aligner'),
+                      icon: const Icon(Icons.link, size: 18),
+                      onPressed: onChooseAligner,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  )
+                else if (initialProgress == null)
+                  IconButton(
+                    tooltip: tr('Choose word aligner'),
+                    icon: const Icon(Icons.link, size: 18),
+                    onPressed: onChooseAligner,
+                    visualDensity: VisualDensity.compact,
+                  ),
               // 3. Display options dropdown (consolidates all former option chips)
               if (hasOptions) ...[
                 const SizedBox(width: 8),
@@ -552,125 +561,140 @@ class _ViewBar extends StatelessWidget {
                         onChooseAligner();
                     }
                   },
-                  itemBuilder: (_) => [
-                    if (hasScores) ...[
-                      _actionItem('nextReview', Icons.arrow_forward, tr('Next passage to review')),
-                      _actionItem('limits', Icons.tune, tr('Word review thresholds')),
-                    ],
-                    if (hasScores || hasLetterScores)
-                      _checkItem(
-                        'scoreColors',
-                        tr('Color words by model confidence'),
-                        shelf.scoreColors,
-                      ),
-                    if (hasScores)
-                      _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
-                    if (latin)
-                      _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
-                    if (glosses)
-                      _checkItem(
-                        'glosses',
-                        "${tr('Glosses')} · ${pack.info.shownTitle}",
-                        shelf.glossEditions.contains(pack.info.id),
-                      ),
-                    if (points)
-                      _checkItem('points', tr('Added points and accents'), shelf.showPoints),
-                    if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
-                    if (places)
-                      _checkItem(
-                        'places',
-                        tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
-                        shelf.showPlaces,
-                      ),
-                    if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
-                    if (arabic) ...[
-                      _checkItem(
-                        'vowels',
-                        tr('Vowel signs by the font'),
-                        shelf.arabicLetters == ArabicLetters.vowels,
-                        badge: 'Tashkeel Kitab',
-                      ),
-                      _checkItem(
-                        'metre',
-                        tr('Metre'),
-                        shelf.arabicLetters == ArabicLetters.metre,
-                        badge: 'Poetry Kitab',
-                      ),
-                    ],
-                    if (hebrew) ...[
-                      _checkItem(
-                        'niqqud',
-                        tr('Niqqud by the font'),
-                        shelf.hebrewLetters == HebrewLetters.niqqud,
-                        badge: 'Niqqud Noto',
-                      ),
-                      if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
+                  itemBuilder: (_) {
+                    final activeProgress = currentProgress();
+                    final needsLink = primary != null && !isLinked && activeProgress == null;
+                    final canLinkBetter =
+                        primary != null &&
+                        hasLinks(pack, primary) &&
+                        activeProgress == null &&
+                        better != null &&
+                        !isLinkedBy(better, pack.info, primary.info);
+                    return [
+                      if (hasScores) ...[
+                        _actionItem(
+                          'nextReview',
+                          Icons.arrow_forward,
+                          tr('Next passage to review'),
+                        ),
+                        _actionItem('limits', Icons.tune, tr('Word review thresholds')),
+                      ],
+                      if (hasScores || hasLetterScores)
                         _checkItem(
-                          'heNoDagesh',
-                          tr('Vowels only (hide dagesh)'),
-                          shelf.hebrewNoDagesh,
-                          badge: 'ss01',
+                          'scoreColors',
+                          tr('Color words by model confidence'),
+                          shelf.scoreColors,
+                        ),
+                      if (hasScores)
+                        _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
+                      if (latin)
+                        _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
+                      if (glosses)
+                        _checkItem(
+                          'glosses',
+                          "${tr('Glosses')} · ${pack.info.shownTitle}",
+                          shelf.glossEditions.contains(pack.info.id),
+                        ),
+                      if (points)
+                        _checkItem('points', tr('Added points and accents'), shelf.showPoints),
+                      if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
+                      if (places)
+                        _checkItem(
+                          'places',
+                          tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
+                          shelf.showPlaces,
+                        ),
+                      if (caseEndings)
+                        _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
+                      if (arabic) ...[
+                        _checkItem(
+                          'vowels',
+                          tr('Vowel signs by the font'),
+                          shelf.arabicLetters == ArabicLetters.vowels,
+                          badge: 'Tashkeel Kitab',
                         ),
                         _checkItem(
-                          'heKnownOnly',
-                          tr('Known lexicon words only'),
-                          shelf.hebrewKnownOnly,
-                          badge: 'ss03',
-                        ),
-                        _checkItem(
-                          'heBareYhwh',
-                          tr('Leave YHWH bare'),
-                          shelf.hebrewBareYhwh,
-                          badge: 'ss04',
-                        ),
-                        _checkItem(
-                          'heMishnah',
-                          tr('Mishnah as in the Kaufmann manuscript'),
-                          shelf.hebrewMishnah,
-                          badge: 'ss06',
+                          'metre',
+                          tr('Metre'),
+                          shelf.arabicLetters == ArabicLetters.metre,
+                          badge: 'Poetry Kitab',
                         ),
                       ],
-                    ],
-                    if (greek) ...[
-                      _checkItem(
-                        'polytonic',
-                        tr('Polytonic accents by the font'),
-                        shelf.greekLetters == GreekLetters.polytonic,
-                        badge: 'Polytonic Gentium',
-                      ),
-                      if (shelf.greekLetters == GreekLetters.polytonic) ...[
+                      if (hebrew) ...[
                         _checkItem(
-                          'grcBreathingsOnly',
-                          tr('Breathings and iota only'),
-                          shelf.greekBreathingsOnly,
-                          badge: 'ss02',
+                          'niqqud',
+                          tr('Niqqud by the font'),
+                          shelf.hebrewLetters == HebrewLetters.niqqud,
+                          badge: 'Niqqud Noto',
                         ),
-                        _checkItem(
-                          'grcAcuteOnly',
-                          tr('Acute instead of grave'),
-                          shelf.greekAcuteOnly,
-                          badge: 'ss06',
-                        ),
-                        _checkItem(
-                          'grcBareOnly',
-                          tr('Leave accented words as they are'),
-                          shelf.greekBareOnly,
-                          badge: 'ss08',
-                        ),
+                        if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
+                          _checkItem(
+                            'heNoDagesh',
+                            tr('Vowels only (hide dagesh)'),
+                            shelf.hebrewNoDagesh,
+                            badge: 'ss01',
+                          ),
+                          _checkItem(
+                            'heKnownOnly',
+                            tr('Known lexicon words only'),
+                            shelf.hebrewKnownOnly,
+                            badge: 'ss03',
+                          ),
+                          _checkItem(
+                            'heBareYhwh',
+                            tr('Leave YHWH bare'),
+                            shelf.hebrewBareYhwh,
+                            badge: 'ss04',
+                          ),
+                          _checkItem(
+                            'heMishnah',
+                            tr('Mishnah as in the Kaufmann manuscript'),
+                            shelf.hebrewMishnah,
+                            badge: 'ss06',
+                          ),
+                        ],
                       ],
-                    ],
-                    if (primary != null) ...[
-                      _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
-                      _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
-                    ],
-                    if (needsLink || canLinkBetter || primary != null && progress == null)
-                      const PopupMenuDivider(),
-                    if (needsLink) _actionItem('link', Icons.link, tr('Link the words')),
-                    if (canLinkBetter)
-                      _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
-                    if (primary != null && progress == null)
-                      _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
-                  ],
+                      if (greek) ...[
+                        _checkItem(
+                          'polytonic',
+                          tr('Polytonic accents by the font'),
+                          shelf.greekLetters == GreekLetters.polytonic,
+                          badge: 'Polytonic Gentium',
+                        ),
+                        if (shelf.greekLetters == GreekLetters.polytonic) ...[
+                          _checkItem(
+                            'grcBreathingsOnly',
+                            tr('Breathings and iota only'),
+                            shelf.greekBreathingsOnly,
+                            badge: 'ss02',
+                          ),
+                          _checkItem(
+                            'grcAcuteOnly',
+                            tr('Acute instead of grave'),
+                            shelf.greekAcuteOnly,
+                            badge: 'ss06',
+                          ),
+                          _checkItem(
+                            'grcBareOnly',
+                            tr('Leave accented words as they are'),
+                            shelf.greekBareOnly,
+                            badge: 'ss08',
+                          ),
+                        ],
+                      ],
+                      if (primary != null) ...[
+                        _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
+                        _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
+                      ],
+                      if (needsLink || canLinkBetter || primary != null && activeProgress == null)
+                        const PopupMenuDivider(),
+                      if (needsLink) _actionItem('link', Icons.link, tr('Link the words')),
+                      if (canLinkBetter)
+                        _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
+                      if (primary != null && activeProgress == null)
+                        _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
+                    ];
+                  },
                   child: _dropdownChip(
                     context,
                     icon: Icons.tune,
@@ -682,20 +706,46 @@ class _ViewBar extends StatelessWidget {
               ],
 
               // Inline linking status (only while linking runs)
-              if (progress != null) ...[
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: short ? 32 : 80,
-                  child: LinearProgressIndicator(value: progress),
-                ),
-                if (onCancelLink != null)
-                  IconButton(
-                    tooltip: tr('Cancel'),
-                    icon: const Icon(Icons.close, size: 18),
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onCancelLink,
+              if (progress != null || initialProgress != null)
+                if (progress case final listenable?)
+                  ValueListenableBuilder<double?>(
+                    valueListenable: listenable,
+                    builder: (_, value, _) {
+                      final active = value ?? initialProgress;
+                      if (active == null) return const SizedBox.shrink();
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(width: 10),
+                          SizedBox(
+                            width: short ? 32 : 80,
+                            child: LinearProgressIndicator(value: active),
+                          ),
+                          if (onCancelLink != null)
+                            IconButton(
+                              tooltip: tr('Cancel'),
+                              icon: const Icon(Icons.close, size: 18),
+                              visualDensity: VisualDensity.compact,
+                              onPressed: onCancelLink,
+                            ),
+                        ],
+                      );
+                    },
+                  )
+                else ...[
+                  const SizedBox(width: 10),
+                  SizedBox(
+                    width: short ? 32 : 80,
+                    child: LinearProgressIndicator(value: initialProgress),
                   ),
-              ],
+                  if (onCancelLink != null)
+                    IconButton(
+                      tooltip: tr('Cancel'),
+                      icon: const Icon(Icons.close, size: 18),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onCancelLink,
+                    ),
+                ],
             ],
           );
         },
