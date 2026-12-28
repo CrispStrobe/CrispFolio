@@ -655,6 +655,14 @@ Uri _catalog(String place) => Uri.parse(
 Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async =>
     importPaged(await fetch(_catalog(work.place)), info);
 
+/// A volume of the Deutsches Textarchiv, or a book of Luther's New Testament of 1522 in verses.
+Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) async {
+  final text = await _verifiedWitness(work, fetch);
+  return work.book == null
+      ? importPaged(text, info)
+      : importTei(text, info, prepare: notesBeforeWords);
+}
+
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
 
@@ -2298,6 +2306,26 @@ final List<Collection> collections = [
     build: _idealismEdition,
   ),
   Collection(
+    id: 'german-thought',
+    title: 'German philosophy and theology before 1901',
+    about:
+        'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, '
+        'Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0',
+    credit:
+        'Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften, '
+        'https://www.deutschestextarchiv.de; each work names its page there',
+    source: 'https://www.deutschestextarchiv.de',
+    notes: const [
+      'The spelling, the letters and the errors are those of the prints.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.',
+      'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.',
+    ],
+    build: _germanThought,
+  ),
+  Collection(
     id: 'byzantine-nt',
     title: 'Byzantine Greek New Testament (unaccented)',
     about:
@@ -2790,6 +2818,31 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'humarec',
+    title: 'HumaReC trilingual Pauline letters',
+    about:
+        'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians',
+    licence: 'CC-BY-4.0',
+    credit: 'Sara Schulthess, HumaReC, Claire Clivaz and SIB',
+    source: 'https://github.com/humarec/humarec-tei',
+    notes: const [
+      'Original supplied verse references; notes and facsimiles omitted. Missing verses are not filled.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'ayn-nazar',
+    title: 'ʿAyn al-Naẓar (CERES)',
+    about: 'Arabic dialectical logic and aligned English translation; 56 numbered segments',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Walter Edward Young, Frederik Elwert and Center for Religious Studies, Bochum (2019)',
+    source: 'https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds. Arabic pointing is partial.',
+    ],
     build: _hqEdition,
   ),
   Collection(

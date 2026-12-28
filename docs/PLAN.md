@@ -183,6 +183,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
   Establish the translators' death dates for Mozley's Statius, which would add
   *Thebaid* 6 to 12, and for Averroes.
+- **Philosophy and theology before 1901, next.** French originals (Descartes, Pascal, Malebranche, Montesquieu, Rousseau) from French Wikisource; English ones (Hooker, Cudworth, Berkeley,
+  Butler) from Early English Books and Project Gutenberg; Latin ones (Spinoza, Leibniz, Wolff). For the German volumes, find the 158 formulas that
+  [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
 - **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
   Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
   May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and
@@ -339,5 +342,5 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### HAFEZ-PD-01 · Independent print witnesses
 
 - Preserve the existing Perseus Clarke/Hammer TEI and credits as CC BY-SA 3.0 US (Tier B), including the work-level origin links. The collection has mixed rights.
-- After the one-off free publisher verifies both Toronto Clarke OCR files at an immutable HF revision, add separately labelled Tier A raw OCR variants, without sharing their passage IDs with the Perseus alignment. Record the revision and hashes. Do not label the OCR as HQ or proofread.
+- Done: both Toronto Clarke OCR files have been verified and registered at HF revision `ae8627801277c4f4b55cc5edad6aaea3f4c880cc` as separate Tier A raw OCR variants with unique passage IDs, not HQ, proofread or verse-aligned. See the source audit and History.
 - Find an independently rights-cleared complete Hammer-Purgstall 1812–13 scan, improve Fraktur OCR independently, and audit sample page/poem boundaries before adding a full Tier A reading. The current [source audit](../tool/hafez_independent_ocr.json) lists restricted, incomplete or low-quality candidates.

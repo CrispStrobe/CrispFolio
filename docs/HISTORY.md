@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **German philosophy and theology before 1901.** 217 volumes and Luther's New Testament of 1522, 19.6 million words, [from the Deutsches Textarchiv](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv):
+  Luther, Arndt, Spener, Thomasius, Wolff, Kant's three *Critiques*, Lambert, Tetens, Mendelssohn, Feuerbach, *Das Kapital*, Nietzsche, Dilthey, Simmel and others. The New Testament has its verses and
+  stands beside the Greek; Kant, the *Manifest* and the 95 Theses stand beside their translations. A comparison of every line with the sources found no lost text.
+- **Independent Clarke print OCR.** Both 1891 Toronto volumes are registered at HF revision
+  `ae8627801277c4f4b55cc5edad6aaea3f4c880cc` (1,866,853 verified source bytes). The actual
+  readback builds into 14,808 and 7,955 reader passages with 178,578 and 97,705 tokens,
+  respectively, with disjoint OCR-specific reference IDs. These are unproofread raw OCR
+  Tier A witnesses, not aligned editions; the two Perseus editions remain Tier B. The
+  German independent witness remains unresolved. Targeted catalogue, provenance and
+  importer tests passed, including real byte-to-pack smoke, plus 13 Persian TEI and two
+  publisher Python tests.
+
 - **Persian edition credits.** The collection now distinguishes historical
   translations from digital editions in English, German and French. The two
   Perseus editions retain their attribution, source links and CC BY-SA 3.0 US

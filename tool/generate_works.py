@@ -1166,6 +1166,34 @@ def idealism_edition():
                   w['author_name'], w['title'], edition, w['file'], 'CC-BY-4.0', w['credit'])
 
 
+def german_thought():
+    data = json.loads(read(HERE + '/tool/german_thought_works.json'))
+    archive = 'Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften, '
+    credit = {n: f'{archive}https://www.deutschestextarchiv.de/{n}'
+              for n in [w['id'] for w in data['works']] + ['luther_septembertestament_1522']}
+
+    def place(w):
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        return f"{w['file']}|{data['revision']}|{w['sha256']}"
+
+    for w in data['works']:
+        yield row('german-thought.' + w['id'], 'de', w['bytes'], w['author'], w['title'], w['edition'],
+                  place(w), w['licence'], credit[w['id']])
+    new = data['testament']
+    greek = json.loads(read(HERE + '/tool/byztxt_works.json'))['works']
+    titles = {w['work_id']: w['title'] for w in greek}
+    for w in new['books']:
+        name = 'german-thought.luther-1522-' + w['id']
+        rights = new['licence'], credit['luther_septembertestament_1522']
+        if w['id'] == 'prefaces':
+            yield row(name, 'de', w['bytes'], 'Martin Luther', 'Vorreden zum Neuen Testament', new['edition'],
+                      place(w), *rights)
+        else:
+            yield row(name, 'de', w['bytes'], 'New Testament', titles[w['id']], new['edition'] + '; tr. Martin Luther',
+                      place(w), *rights, 'bible', GREEK_BOOKS[w['id']])
+
+
 def byztxt():
     data = json.loads(read(HERE + '/tool/byztxt_works.json'))
     for w in data['works']:
@@ -1494,6 +1522,8 @@ COLLECTIONS = {
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
+    'humarec': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('humarec'),
+    'ayn-nazar': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('ayn-nazar'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
@@ -1526,6 +1556,7 @@ COLLECTIONS = {
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
+    'german-thought': german_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,

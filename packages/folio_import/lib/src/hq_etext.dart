@@ -8,6 +8,7 @@ import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
 import 'tei.dart';
+import 'tokenise.dart';
 import 'tustep.dart' show importPlain;
 
 /// Fetch a high-quality text from an immutable HF revision, verify its exact
@@ -30,10 +31,18 @@ Future<ImportResult> importHqEtext(
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid edition path or checksum');
   }
+  final scholarly = RegExp(
+    r'^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\.txt$',
+  ).hasMatch(path);
+  final language = path.split('/').last.split('-').first;
+  final sourceId = path.split('/')[4];
+  if (scholarly && (!sourceId.endsWith('-$language') || language != info.language)) {
+    throw const FormatException('Scholarly witness language mismatch');
+  }
   final languages = switch (path.split('.').last) {
     'xml' => const {'ar', 'la'},
     'json' => const {'he', 'arc'},
-    _ => const {'ar'},
+    _ => scholarly ? {language} : const {'ar'},
   };
   if (!languages.contains(info.language)) {
     throw const FormatException('Edition language does not match the file format');
@@ -55,8 +64,28 @@ Future<ImportResult> importHqEtext(
     throw FormatException('The text differs from the verified copy of ${info.title}');
   }
   final source = utf8.decode(bytes);
+  if (scholarly) return importScholarlyRows(source, info);
   if (path.endsWith('.xml')) return importTei(source, info, paragraphs: true);
   if (path.endsWith('.json')) return importSefaria(source, info);
   if (path.endsWith('.csv')) return importHadith(source, info);
   return importPlain(source, info);
+}
+
+/// Keep the original numbered passages (including holes). Repeated source
+/// references receive a stable local suffix, not a fabricated verse number.
+ImportResult importScholarlyRows(String source, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  final seen = <String, int>{};
+  for (final line in const LineSplitter().convert(source)) {
+    if (line.isEmpty) continue;
+    final m = RegExp(r'^(\d+(?::\d+)?)\t([^\t]+)$').firstMatch(line);
+    if (m == null || m[2]!.trim().isEmpty) {
+      throw const FormatException('Invalid scholarly passage row');
+    }
+    final ref = m[1]!;
+    final occurrence = seen.update(ref, (n) => n + 1, ifAbsent: () => 1);
+    if (occurrence > 1) result.warn('Repeated source reference $ref');
+    addPassage(result.pack, occurrence == 1 ? ref : '$ref.$occurrence', m[2]!);
+  }
+  return result;
 }

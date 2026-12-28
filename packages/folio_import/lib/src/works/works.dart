@@ -4,6 +4,7 @@ import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
+import 'ayn_nazar.g.dart' deferred as ayn_nazar;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
@@ -25,6 +26,7 @@ import 'first1k.g.dart' deferred as first1k;
 import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
+import 'german_thought.g.dart' deferred as german_thought;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'greek_wikisource.g.dart' deferred as greek_wikisource;
@@ -37,6 +39,7 @@ import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
+import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -114,6 +117,12 @@ Future<String> rowsOf(String collection) async {
     case 'dcgas':
       await dcgas.loadLibrary();
       return dcgas.rows;
+    case 'humarec':
+      await humarec.loadLibrary();
+      return humarec.rows;
+    case 'ayn-nazar':
+      await ayn_nazar.loadLibrary();
+      return ayn_nazar.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -207,6 +216,9 @@ Future<String> rowsOf(String collection) async {
     case 'idealism-edition':
       await idealism_edition.loadLibrary();
       return idealism_edition.rows;
+    case 'german-thought':
+      await german_thought.loadLibrary();
+      return german_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;
