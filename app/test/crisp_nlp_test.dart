@@ -72,9 +72,7 @@ void main() {
     expect(reopened.passageModel('hbo'), crispNlpFor('he'));
   });
 
-  testWidgets('Biblical Hebrew can be selected and downloaded in the reader', (
-    tester,
-  ) async {
+  testWidgets('Biblical Hebrew can be selected and downloaded in the reader', (tester) async {
     const source = 'וַיְהִי';
     final builder = PackBuilder(info('book', 'he', 'jonah'))
       ..passage('1.1')
@@ -86,9 +84,7 @@ void main() {
       ShelfScope(
         shelf: shelf,
         child: MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(child: PassageNlp(book, 0)),
-          ),
+          home: Scaffold(body: SingleChildScrollView(child: PassageNlp(book, 0))),
         ),
       ),
     );
