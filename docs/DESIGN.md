@@ -1110,7 +1110,7 @@ chapter, partly because some explain all of *Magen Avraham* first and then the T
 Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
 in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
 
-### Kessef Mishneh
+### Kessef Mishneh and Maggid Mishneh
 
 Hebrew Wikisource has Joseph Karo's commentary by chapters, without the numbers of the halakhot. But a comment begins with the words of Maimonides
 that it is on: "וכל שליח שאמר וכו'". `commentsByWords` finds these as `TalmudLines` does for the Talmud, in the order of the
@@ -1120,6 +1120,10 @@ them carry it on.
 Sefaria has another copy, with numbers, but only for non-commercial use, so we take nothing from it. For 15,044 comments we
 compared the places with it on our own machine: 93 % are the same, and 98 % at most one halakhah off. Some of the latter are differences of the prints.
 Of the comments with words that were found, 95 % were right; of those that only went with the one before, about two in three.
+
+Hebrew Wikisource has 71 chapters of *Maggid Mishneh* with comments, and most of them have the numbers. We hid the numbers of 17 chapters whose comments quote
+the code as those without numbers do: 94 % of 434 comments came to the right place. Eleven other chapters do not quote, so
+a test there says nothing. The page of *Leavened and Unleavened Bread* 6 has the comments on chapter 5; the tool puts it there.
 
 ### Finished files
 

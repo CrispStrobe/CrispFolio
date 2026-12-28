@@ -145,9 +145,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
-- ***Maggid Mishneh*** Hebrew Wikisource (CC BY-SA) has 78 chapters with the numbers of the halakhot, mostly on *Shabbat*,
-  *Leavened Bread* and *Divorce*, and 16 pages of Ra'avad. Offer them beside the Mishneh Torah as *Kessef Mishneh* is
-  (`tool/kessef_mishneh.py`), or find an edition of each with a clear licence that is complete.
+- ***Maggid Mishneh*, Ra'avad and *Lechem Mishneh*** Find editions with a clear licence that are complete. Hebrew Wikisource has only
+  some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
   is not known. Look for the edition of *Netzach Yisrael*. The Tosafot of Rid, *Shitah Mekubetzet* and *Yad Ramah* have more
   tractates than the library has.
