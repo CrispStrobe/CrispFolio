@@ -2,11 +2,16 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
+  "Historical translations sourced independently of Vetera Novis":
+      "Historische Übersetzungen aus von Vetera Novis unabhängigen Quellen",
   "Unverified Judaica edition": "Ungeprüfte Judaica-Ausgabe",
-  "Scholarly correspondence and medieval Latin editions": "Gelehrtenbriefe und mittelalterliche lateinische Editionen",
+  "Scholarly correspondence and medieval Latin editions":
+      "Gelehrtenbriefe und mittelalterliche lateinische Editionen",
   "Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers": "Briefwechsel von Hammer-Purgstall, Anselm von Canterbury, Fulbert von Chartres, Gilbert von Poitiers",
   "Independent Judaica e-texts": "Unabhängige digitale Judaica-Ausgaben",
-  "Historical philosophy, lexicography, mystical and rabbinic works": "Historische Werke der Philosophie, Lexikographie, Mystik und rabbinischen Literatur",
+  "Historical philosophy, lexicography, mystical and rabbinic works":
+      "Historische Werke der Philosophie, Lexikographie, Mystik und rabbinischen Literatur",
   "Independent Judaica e-texts (Tier B)": "Unabhängige digitale Judaica-Ausgaben (Stufe B)",
   "Separately downloadable editions with share-alike or non-commercial terms": "Einzeln herunterladbare Ausgaben mit Weitergabe unter gleichen Bedingungen oder für nichtkommerzielle Nutzung",
   "Dicta rabbinic texts (OCR)": "Rabbinische Texte von Dicta (OCR)",

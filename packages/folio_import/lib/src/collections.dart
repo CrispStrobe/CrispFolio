@@ -735,15 +735,17 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 // Original Sefaria exports and Dicta page-indexed JSON, each pinned by digest.
 Future<ImportResult> _otzarEdition(PackInfo info, Work work, Loader fetch) async {
   final fields = work.place.split('|');
-  if (!info.licence.openCorpus || fields.length != 3 ||
-      !RegExp(r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.json$').hasMatch(fields[0]) ||
+  if (!info.licence.openCorpus ||
+      fields.length != 3 ||
+      !RegExp(
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.json$',
+      ).hasMatch(fields[0]) ||
       !RegExp(r'^[a-f0-9]{40}$').hasMatch(fields[1]) ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(fields[2])) {
     throw const FormatException('Unverified Judaica edition');
   }
   return importSefaria(await _verifiedWitness(work, fetch), info);
 }
-
 
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
 const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
@@ -2321,7 +2323,8 @@ final List<Collection> collections = [
     Collection(
       id: 'author-expansion',
       title: 'Scholarly correspondence and medieval Latin editions',
-      about: 'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers',
+      about:
+          'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers',
       licence: 'CC-BY-NC-4.0',
       credit: 'GAMS, University of Graz; Latin Text Archive, BBAW',
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
@@ -3115,7 +3118,9 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: 'Dicta – Israel Center for Text Analysis, CC BY-SA 4.0.',
     source: 'https://library.dicta.org.il',
-    notes: const ['Optional Tier B downloads; machine-generated marks, not independently proofread.'],
+    notes: const [
+      'Optional Tier B downloads; machine-generated marks, not independently proofread.',
+    ],
     build: _otzarEdition,
   ),
   Collection(
