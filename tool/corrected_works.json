@@ -2440,11 +2440,12 @@
   "migne-graeca.43": {
    "scan": "patrologiae_cursus_completus_gr_vol_043",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_043/patrologiae_cursus_completus_gr_vol_043_djvu.xml",
-   "bytes": 3916308,
+   "bytes": 3837448,
    "columns": [
     "43"
    ],
-   "legible": "grc"
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   },
   "migne-graeca.45.la": {
    "scan": "bim_early-english-books-1641-1700_1858_45",
