@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
+  have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
+  beside one that translates them. In 14 volumes tried, more words are linked in every one: 41 % instead of 17 % in volume 60, 27 % instead of 6 % in volume 26. With the
+  columns of the Latin in reverse, so that nothing is right, 3 to 12 % are.
+- **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
 - **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
   pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
   two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word

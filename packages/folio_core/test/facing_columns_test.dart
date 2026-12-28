@@ -168,6 +168,24 @@ void main() {
       expect(better, lessThan(off() * .6));
     });
 
+    test('columns with wrong numbers are found all the same', () {
+      final a = greek(), b = latin();
+      List<String> renderings(Pack latin) => [
+        for (var n = 130; n < 350; n += 10)
+          shown(latin, FacingColumns.of(a, latin)!.beside(n, n + 10)),
+      ];
+      final right = renderings(b);
+      // The same Latin, but its columns are counted a page further.
+      final words = [for (var t = 0; t < b.tokenCount; t++) word(b, t)];
+      final counted = renderings(told('l', 'la', 504, words));
+      var same = 0;
+      for (final (i, r) in right.indexed) {
+        final other = counted[i].split(' ').toSet();
+        if (r.split(' ').where(other.contains).length * 2 > other.length) same++;
+      }
+      expect(same, greaterThan(right.length * .9));
+    });
+
     test('what stands beside one part ends where that of the next begins', () {
       final a = greek(), b = latin(), facing = FacingColumns.of(a, b)!;
       var end = 0;
