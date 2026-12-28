@@ -11,10 +11,7 @@ Future<void> main(List<String> args) async {
   final file = File(args[0]).openSync();
   try {
     var bytes = 0, calls = 0;
-    final pack = await CompactLexicalPack.open(file.lengthSync(), (
-      offset,
-      length,
-    ) async {
+    final pack = await CompactLexicalPack.open(file.lengthSync(), (offset, length) async {
       calls++;
       bytes += length;
       file.setPositionSync(offset);
@@ -53,11 +50,8 @@ Future<void> main(List<String> args) async {
           ]);
           if (native.exitCode != 0) throw StateError('${native.stderr}');
           // Re-encode to compare JSON structure and stable entry order.
-          if (jsonEncode(got) !=
-              jsonEncode(jsonDecode(native.stdout as String))) {
-            throw StateError(
-              'native/Dart disagreement: $q ${field.name} fold=$fold',
-            );
+          if (jsonEncode(got) != jsonEncode(jsonDecode(native.stdout as String))) {
+            throw StateError('native/Dart disagreement: $q ${field.name} fold=$fold');
           }
           queries++;
           records += got.length;
@@ -65,10 +59,7 @@ Future<void> main(List<String> args) async {
       }
     }
     // Verify that short input and bad headers/lengths fail closed.
-    for (final bad in [
-      Uint8List(20),
-      Uint8List(_min(file.lengthSync(), 200)),
-    ]) {
+    for (final bad in [Uint8List(20), Uint8List(_min(file.lengthSync(), 200))]) {
       try {
         await CompactLexicalPack.fromBytes(bad);
         throw StateError('invalid pack accepted');
