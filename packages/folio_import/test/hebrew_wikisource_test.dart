@@ -232,6 +232,35 @@ void main() {
     });
   });
 
+  test('the Persian books are whole, without what someone put for a translation', () async {
+    final persian = collections.singleWhere((c) => c.id == 'persian-wikisource');
+    final works = await worksOf(persian);
+    expect([for (final work in works) WikisourcePages(work.place).pages.length], [90, 14, 13]);
+    const title = 'تحفه/باب دوم';
+    const text =
+        'باب دوم در مکاید\nفقال لا. ترجمه [...] و پسر او\nترجمه [...]\nکید اول\nکید او این است.';
+    final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+    final pages = WikisourcePages(place, language: 'fa');
+    expect(pages.addresses.single.queryParameters['config'], '20231201.fa');
+    final result = pages.read([
+      jsonEncode({
+        'rows': [
+          {
+            'row_idx': 3,
+            'row': {'title': title, 'text': text},
+          },
+        ],
+      }),
+    ], persian.entry(works.last).info());
+    final pack = Pack.open(result.pack.build());
+    expect(
+      [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)],
+      ['باب دوم در مکاید', 'فقال لا. و پسر او', 'کید اول', 'کید او این است.'],
+    );
+    expect([for (final a in result.pack.annotations) a.start], [0, 0, pack.start(2)]);
+    expect(result.warnings, {'remark of today left out': 2});
+  });
+
   test('a Latin work keeps the additions of its editor, not what Wikisource has around it', () async {
     final latin = collections.singleWhere((c) => c.id == 'latin-wikisource');
     final works = await worksOf(latin);

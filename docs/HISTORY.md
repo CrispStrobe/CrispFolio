@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
+  and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
 - **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
   logicae*, Geoffrey of Monmouth, Dudo, Henry of Huntingdon, Peter Comestor's *Historia scholastica*, thirteen works of Petrarch and three of Boccaccio, six of Nicholas of Cusa, Alberti's *Momus*, Pontano's
   poems, Spinoza's political treatise, Herberstein on Muscovy and Cantemir on Moldavia. See [Sources](SOURCES.md#latin-works-from-wikisource).

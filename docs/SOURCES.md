@@ -125,6 +125,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
 | `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 212 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī's *Iḥyāʾ*, al-Sarakhsī's *Mabsūṭ*, Ibn Ḥajar on the transmitters of hadith, Avicenna's *Canon*, al-Bīrūnī, 74 treatises and others, 24 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
+| `persian-wikisource` | Persian Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 3 works | CC BY-SA 4.0 | *Zinat al-Majales* (1595), Shah Waliallah's *Ezalat al-Khafaʾ* and Shah ʿAbd al-ʿAziz's *Tohfeh-ye Esna ʿAshariyyeh*, 1.09 million words. [Pages and digests](../tool/persian_wikisource.json), see below |
 | `latin-wikisource` | Latin Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 95 works | CC BY-SA 4.0 | Servius on the *Aeneid*, Hyginus' *Fabulae*, Ockham's *Summa logicae*, Geoffrey of Monmouth, Henry of Huntingdon, Peter Comestor, sixteen works of Petrarch and Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza, Herberstein, Cantemir and others, 2.6 million words. [Pages and digests](../tool/latin_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -919,6 +920,18 @@ paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
   as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*, and 28 headings in Averroes' *Decisive Treatise*.
 - **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
   such words, for example *al-Buḫalāʾ*, they stay ordinary lines.
+
+### Persian books from Wikisource
+
+`python3 tool/persian_wikisource.py FOLDER` finds the pages of `persian-wikisource` in the same dump, in its Persian part, and writes
+`tool/persian_wikisource.json`; then run `python3 tool/generate_works.py . persian-wikisource`. `3.12` is paragraph 12 of page 3.
+
+- **Three books**, whole: *Zinat al-Majales* of Majd al-Din Mohammad Hoseyni, called Majdi, in nine parts of ten chapters each; and two Sunni works of controversy from Delhi,
+  *Ezalat al-Khafaʾ* on the caliphs and *Tohfeh-ye Esna ʿAshariyyeh* on the Twelver Shia. Wikisource names no edition. The first lines of *Zinat al-Majales* seem to be out of order there.
+- **Not chosen**: what is here from Ganjoor, such as *Kalileh va Demneh* and Attar's *Tazkerat al-Owliya*; books of which only the first part is there, such as Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*
+  and the *Nezam al-Tavarikh*; and what seem to be editions of our time, with notes, such as *Tafsir-e Qorʾan-e Pak*, the *Taqvim al-Tavarikh* and the Shah's journey to Mazandaran.
+- **Left out**, with a warning: the words "translation […]" that someone put after Arabic quotations in the *Tohfeh*. The blessings after the names of the Prophet and his companions were
+  templates in the *Ezalat al-Khafaʾ* and are missing, in about 5,400 places.
 
 ### Latin works from Wikisource
 

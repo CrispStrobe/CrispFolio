@@ -8,7 +8,7 @@ import 'report.dart';
 import 'tokenise.dart';
 import 'wikisource_latin.dart';
 
-/// The pages of a book in Wikimedia's dump of Hebrew, Arabic or Latin Wikisource, in the order for reading.
+/// The pages of a book in Wikimedia's dump of Hebrew, Arabic, Persian or Latin Wikisource, in the order for reading.
 ///
 /// The place of such a work is `digest;Name=row:number*pages|…`. The first page of `Genesis=72256:1*22` has the
 /// row 72256 and the place `Genesis.1`; the next 21 follow it. A page without a number has only the name, or none if
@@ -57,7 +57,7 @@ class WikisourcePages {
     var above = const <String>[];
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
-      final arabic = language == 'ar';
+      final arabic = language == 'ar' || language == 'fa';
       final latin = language == 'la';
       final series = arabic || latin || poems ? null : _series.firstMatch(title);
       final [book, ...path] = latin
@@ -225,7 +225,7 @@ final _points = RegExp('[\u05b0-\u05bc\u05c1\u05c2\u05c7]');
 /// The heading of the links below a poem, where a template stood between them.
 final _glued = RegExp(r':[א-ת ]+$');
 
-/// The paragraphs of an Arabic page and whether each is a heading, without the marks of the typists, the names of the book and
+/// The paragraphs of an Arabic or Persian page and whether each is a heading, without the marks of the typists, the names of the book and
 /// of its categories below the text, and what people of today wrote about the book.
 List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult result) {
   final isIbnKathir = title.startsWith('البداية والنهاية/');
@@ -239,6 +239,10 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
   if (before >= 0) {
     result.warn('remark of today left out');
     text = text.substring(_aboutLetter.matchAsPrefix(text, before)!.end);
+  }
+  if (_noTranslation.allMatches(text).length case final count when count > 0) {
+    result.warn('remark of today left out', count);
+    text = text.replaceAll(_noTranslation, '');
   }
   // The editor's last words stand in the line of the author's.
   text = text.replaceFirst('تَمَّ دِرَاسَةُ وَتَحْقِيقُ', '\nتَمَّ دِرَاسَةُ وَتَحْقِيقُ');
@@ -302,6 +306,9 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
 
 /// The words before a verse. Where the same follow at once, the verse was in a template, which the dump does not have.
 final _beforeVerse = RegExp(r'(?:وقال آخر|وقال الآخر|قال الشاعر|وقال أيضاً|وأنشدوا|وأنشد)\s*:$');
+
+/// "Translation […]", which someone put after the Arabic quotations in a Persian book.
+final _noTranslation = RegExp(r' ?ترجمه \[\.\.\.\]');
 
 final _aboutLetter = RegExp(r'نبذة عن الرسالة[^\n]*\n[\s\S]{0,300}?\nنص الرسالة[^\n]*\n');
 
@@ -374,7 +381,7 @@ final _typistMark = RegExp(r'(?<!\S)Y(?!\S)');
 /// A short line such as "The second chapter on…", without a stop at its end, and not a verse.
 final _heading = RegExp(
   '^(?=.{1,90}\$)(?!.*(?:\\.\\.|\\*\\*|\u2003))(?:(?:ال)?(?:باب|فصل|مقدمة|خاتمة)|ثم دخلت سنة .*|هذا باب .*|'
-  '(?:ال)?(?:باب|فصل|ذكر|سنة|مقالة|طبقة|خلافة|قسم|كتاب|مسألة|فن|مقدمة|خاتمة|بيان|قول(?! الله)|صفة|نوع)(?: .*[^.،؛:!؟"]|:.*))\$',
+  '(?:ال)?(?:باب|فصل|ذكر|سنة|مقالة|طبقة|خلافة|قسم|كتاب|مسألة|فن|مقدمة|خاتمة|بيان|قول(?! الله)|صفة|نوع|کید|مقصد(?= [اد]و[لم]))(?: .*[^.،؛:!؟"]|:.*))\$',
 );
 
 /// The names of categories, and headings of lists that the dump lacks, if they are the last lines of a page.
