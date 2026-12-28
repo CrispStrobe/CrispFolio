@@ -31,6 +31,9 @@ const frenchMessages = {
   "Unexpected characters after quoted TSV field":
       "Caractères inattendus après un champ TSV entre guillemets",
   "Unterminated quoted TSV field": "Champ TSV entre guillemets non terminé",
+  'Invalid Peters edition pin': 'Référence de version de l’édition Peters non valide',
+  'Peters edition differs from the verified copy':
+      'L’édition Peters diffère de la version vérifiée',
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",

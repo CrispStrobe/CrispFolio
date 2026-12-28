@@ -31,6 +31,9 @@ const germanMessages = {
   "Unexpected characters after quoted TSV field":
       "Unerwartete Zeichen nach TSV-Feld in Anführungszeichen",
   "Unterminated quoted TSV field": "Nicht abgeschlossenes TSV-Feld in Anführungszeichen",
+  'Invalid Peters edition pin': 'Ungültige Versionsreferenz der Peters-Ausgabe',
+  'Peters edition differs from the verified copy':
+      'Die Peters-Ausgabe weicht von der geprüften Fassung ab',
   "Aristotle edition rights unresolved":
       "Nutzungsrechte für diese Aristoteles-Ausgabe sind ungeklärt.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
