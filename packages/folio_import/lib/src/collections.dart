@@ -567,7 +567,7 @@ const _oneScriptNote =
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
-    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
+    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; of most volumes they are a text of their own.';
 
 /// Instead of [_oneScriptNote], of the volumes of Origen of which the Internet Archive has a scan that it read as Greek,
 /// Latin and Hebrew.
