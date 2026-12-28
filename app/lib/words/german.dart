@@ -1,9 +1,11 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
   "Due reviews only": "Nur fällige Wiederholungen",
-  "Export Anki TSV with stable identity and rights": "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",
+  "Export Anki TSV with stable identity and rights":
+      "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",
   "Attested inflections": "Belegte Flexionsformen",
-  "First 20 forms shown; all are available in the CLI.": "Hier stehen die ersten 20 Formen. Die Befehlszeile zeigt alle an.",
+  "First 20 forms shown; all are available in the CLI.":
+      "Hier stehen die ersten 20 Formen. Die Befehlszeile zeigt alle an.",
   "Spelling from context": "Schreibweise im Kontext",
   "Restore the exact source form, including its diacritics.":
       "Gib die genaue Wortform der Quelle mit allen diakritischen Zeichen ein.",
@@ -1872,6 +1874,9 @@ const german = {
   "occurrences": "Vorkommen",
   "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen wählen",
   "Study a collection": "Eine Sammlung lernen",
+  "Arabic script view": "Ansicht in arabischer Schrift",
+  "Arabic script": "Arabische Schrift",
+  "Ambiguous letters": "Mehrdeutige Buchstaben",
   'Unreviewed AI-assisted definition': 'Ungeprüfte KI-gestützte Definition',
   'Tatoeba sentence': 'Tatoeba-Satz',
   'WordNet sense': 'WordNet-Bedeutung',

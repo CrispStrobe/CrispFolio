@@ -10,7 +10,8 @@ const frenchMessages = {
   "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
       "Traductions anglaises de 1901, dont les soixante-sept articles, des lettres et la dispute",
   "Plato · Spanish Wikisource": "Platon · Wikisource en espagnol",
-  "Historical translations by Patricio de Azcárate, optional Tier B.": "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
+  "Historical translations by Patricio de Azcárate, optional Tier B.":
+      "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
   "Invalid review preferences": "Préférences de révision non valides",
   "Compact asset is not Tier A: {0}": "Le fichier compact ne relève pas du niveau A : {0}",
   "Incomplete reviewed file list: {0}": "Liste des fichiers vérifiés incomplète : {0}",

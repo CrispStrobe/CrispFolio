@@ -10,7 +10,8 @@ const germanMessages = {
   "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
       "Englische Übersetzungen von 1901, darunter die 67 Artikel, Briefe und die Disputation",
   "Plato · Spanish Wikisource": "Platon · Spanische Wikisource",
-  "Historical translations by Patricio de Azcárate, optional Tier B.": "Historische Übersetzungen von Patricio de Azcárate, optional in Stufe B.",
+  "Historical translations by Patricio de Azcárate, optional Tier B.":
+      "Historische Übersetzungen von Patricio de Azcárate, optional in Stufe B.",
   "Invalid review preferences": "Ungültige Einstellungen für die Wiederholung",
   "Compact asset is not Tier A: {0}": "Die kompakte Datei gehört nicht zu Stufe A: {0}",
   "Incomplete reviewed file list: {0}": "Die Liste der geprüften Dateien ist unvollständig: {0}",

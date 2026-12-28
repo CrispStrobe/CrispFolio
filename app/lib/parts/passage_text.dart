@@ -33,6 +33,7 @@ class PassageText extends StatefulWidget {
     this.caseEndings = true,
     this.edition = false,
     this.diplomatic = false,
+    this.judaeoArabicScript = false,
     this.places = false,
     this.suggestedLines = const [],
     this.citations = const [],
@@ -81,6 +82,9 @@ class PassageText extends StatefulWidget {
   /// Whether to render EpiDoc/Leiden diplomatic signs (line numbers, gaps,
   /// uncertain underdots, and supplied brackets) from passage annotations.
   final bool diplomatic;
+
+  /// Whether to render Judaeo-Arabic (`jrb`) Hebrew-script tokens in reversible Arabic script.
+  final bool judaeoArabicScript;
 
   /// Whether to show where the columns and leaves of the print begin: `823 B`, `12rb`.
   final bool places;
@@ -138,7 +142,7 @@ final _bekkerLine = RegExp(r'[ab](\d+)$');
 
 /// Bounded cache of plain-text stretch strings so scrolling back through
 /// recently visited verses skips re-concatenating tokens.
-typedef _PlainKey = (int, int, String, bool, bool, bool, int);
+typedef _PlainKey = (int, int, String, bool, bool, bool, bool, int);
 // Let the cache go with its book. A global map keyed by Pack retains all
 // of the book's text and indexes after the shelf evicts the book.
 final _plainCaches = Expando<Map<_PlainKey, String>>();
@@ -179,6 +183,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCaseEndings = true,
       _builtEdition = false,
       _builtDiplomatic = false,
+      _builtJudaeoArabicScript = false,
       _builtPlaces = false;
   List<LineProjection> _builtSuggestedLines = const [];
   List<ResolvedCitation> _builtCitations = const [];
@@ -235,6 +240,7 @@ class _PassageTextState extends State<PassageText> {
     final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
     final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
     final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final toArabicScript = widget.judaeoArabicScript && isJudaeoArabic(pack.info.language);
     final from = widget.from, to = widget.to, end = _builtEnd;
     var length = widget.lead.length;
     for (var t = from; t < to; t++) {
@@ -250,6 +256,7 @@ class _PassageTextState extends State<PassageText> {
         shown = rawText.value(t);
       }
       if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
       _offsets.add(length);
       _wordLengths.add(shown.length);
       length += shown.length;
@@ -316,17 +323,19 @@ class _PassageTextState extends State<PassageText> {
     final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
     final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
     final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final toArabicScript = widget.judaeoArabicScript && isJudaeoArabic(pack.info.language);
     final checkScores = widget.scoreColors || widget.scoreLabels;
     final scoreReader = checkScores ? WordScoreReader.of(pack, widget.scoreSource) : null;
 
     String wordOf(int token, {int? passage, List<Annotation> annotations = const []}) {
       if (editionLayerRef != null) {
         final ed = editionLayerRef.value(token);
-        if (ed.isNotEmpty) return ed;
+        if (ed.isNotEmpty) return toArabicScript ? judaeoArabicToArabic(ed).rendered : ed;
       }
       final marked = markedLayerRef?.value(token) ?? '';
       var shown = marked.isEmpty ? rawText.value(token) : marked;
       if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
       if (widget.diplomatic && passage != null && annotations.isNotEmpty) {
         return formatLeidenToken(pack, passage, token, shown, annotations);
       }
@@ -379,6 +388,7 @@ class _PassageTextState extends State<PassageText> {
         widget.edition,
         widget.points,
         widget.caseEndings,
+        toArabicScript,
         end,
       );
       var plain = cache[cacheKey];
@@ -398,6 +408,7 @@ class _PassageTextState extends State<PassageText> {
             shown = rawText.value(t);
           }
           if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+          if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
           buf.write(shown);
           var gap = after.value(t);
           if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
@@ -432,6 +443,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCaseEndings = widget.caseEndings;
       _builtEdition = widget.edition;
       _builtDiplomatic = widget.diplomatic;
+      _builtJudaeoArabicScript = widget.judaeoArabicScript;
       _builtPlaces = widget.places;
       _builtSuggestedLines = widget.suggestedLines.isEmpty
           ? const []
@@ -760,6 +772,7 @@ class _PassageTextState extends State<PassageText> {
     _builtCaseEndings = widget.caseEndings;
     _builtEdition = widget.edition;
     _builtDiplomatic = widget.diplomatic;
+    _builtJudaeoArabicScript = widget.judaeoArabicScript;
     _builtPlaces = widget.places;
     _builtSuggestedLines = widget.suggestedLines.isEmpty
         ? const []
@@ -796,6 +809,7 @@ class _PassageTextState extends State<PassageText> {
         _builtCaseEndings == widget.caseEndings &&
         _builtEdition == widget.edition &&
         _builtDiplomatic == widget.diplomatic &&
+        _builtJudaeoArabicScript == widget.judaeoArabicScript &&
         _builtPlaces == widget.places &&
         listEquals(_builtSuggestedLines, widget.suggestedLines) &&
         listEquals(_builtCitations, widget.citations) &&
