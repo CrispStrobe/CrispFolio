@@ -2,6 +2,45 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-28
+
+- **Study pane.** Added presets for biblical and Quranic studies, classical philology,
+  historical texts and manuscripts. The automatic setting follows the selection.
+  Each preset stores order, visibility and expansion separately for words,
+  passages and study tools. The editor keeps drafts when previewing another
+  preset. Tests cover cancellation, reset, a missing section, restoration and
+  a narrow right-to-left screen. Automatic mode keeps citations and readings
+  directly accessible. Guessed roots start collapsed.
+- **Reading workspaces.** The reader menu saves a named passage or range with
+  editions, commentary, layout, study preset and alignment information.
+  Reopening resolves references and flags missing editions or changed links.
+  Removing a workspace leaves the underlying texts intact. Added tests for
+  restart, stale references, missing editions and the save and remove dialogs.
+- **Models.** The settings catalogue combines language tools, built-in methods,
+  browser OCR and native weights. It searches by task, model and language,
+  shows the required runtime and separates stored files from usable models.
+  Source links, licences, evaluation notes and revision information appear in
+  the details. `dart tool/model_inventory.dart` exports 78 entries, including
+  23 translation entries and four word alignment methods. Corrected the Qari URL.
+- **Manuscript comparison.** Variants open paired witness regions with linked
+  zoom and pan, independent folio selection and rotation. The scan keeps the
+  selected line when the displayed text changes. Tests cover different image
+  dimensions, phone layouts and returning to the variant.
+- **Sources and review.** Verified SHA-256 digests for 230 new catalogue files
+  in the four collections described below. Added the Peters 1893 English
+  *Nicomachean Ethics* with its own references, page markers and verified file
+  digest. Integrated six optional Arabic editions and an unlabelled set of
+  32 passages for independent review. Added duplicate filtering for OCR layout
+  regions and a benchmark against physical lines.
+- **Web reader.** Added checksums for the app, deferred modules, browser workers,
+  service worker and model inventory. An obsolete worker is discarded before
+  it receives text. Offline caches are scoped to one deployment. Added tests
+  for incomplete installation and cache isolation, plus a browser check for
+  first-click dictionary lookup, model search and an obsolete worker.
+- **Verification.** At `346ad2a6` the combined run passed 1,373 package tests,
+  448 browser tests and 349 app tests. Both web build configurations passed.
+  The subsequent integrations have separate checks.
+
 ## 2026-12-27
 
 - **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,

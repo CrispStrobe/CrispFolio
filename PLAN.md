@@ -6,42 +6,23 @@ Work in the order below. Use this file for priorities, the [field checklists](do
 for detailed procedures and [history](docs/HISTORY.md) for completed work. Move each
 verified item to history with its test evidence. Keep unfinished checks here.
 
-### P0 · Integration and publication
+### P0 · Release and reader checks
 
-- **REL-01** Compare local changes, untracked sources, branches and PR heads with
-  current main. Preserve unique work, identify duplicate patches and generated
-  platform files, and reconcile concurrent edits in an isolated checkout.
-  Verify new corpus entries against editions, licences, download pins and hashes.
-- **REL-02** Check the release commit against the running app and worker, the
-  catalogue and model revisions. Reject missing or stale assets, preserve existing
-  downloads, and test a cached browser upgrading as well as a fresh profile.
-  Check load, memory and disk before builds. Run focused tests locally at low
-  priority, combine CI checks and use one web release per verified revision.
-
-### P0 · Study pane
-
-- **PANE-01** Offer editable presets for biblical studies, Quranic studies,
-  classical philology, historical texts and manuscript research. Make changes
-  reversible and preserve individual choices across selections and restarts.
-  Test absent sections, hidden sections, reset, RTL and a narrow screen.
-- **PANE-02** Respond to a word, passage or open text. Start with form, lemma
-  and morphology, installed dictionary articles, then translations and linked
-  words. Keep occurrences, concordance, commentary, variants, witnesses and
-  facsimiles compact. Collapse guessed roots and experiments. Distinguish
-  editorial evidence, manual corrections and predictions. Put benchmarks,
-  licence, model revision, URL and technical details behind an information
-  button. Check chapter notes before a verse is selected.
-
-### P0 · CrispEmbed and CrispNLP
-
-- **CAP-01** Compare the backends with the actual reader commands and selectors.
-  Generate a machine-readable inventory by task, platform, model and language
-  pair. Test that supported choices remain reachable and unsupported engines
-  explain their requirements. Cover statistical, neural and supervised alignment.
-- **CAP-02** Offer one searchable model catalogue with task, language pair,
-  download size, memory requirements where known, availability, installation,
-  removal, licence and source links. Show evaluation evidence with its scope.
-  Exercise missing helpers, offline use and removal on desktop and web.
+- **REL-02** For each release run `python3 tool/web_release.py SITE --check COMMIT`
+  and `node tool/reader_smoke.mjs SITE COMMIT` with the full commit ID and a
+  shared Chromium. Test a genuine cached upgrade with an existing library,
+  a running second tab and an interrupted download. Reopen offline and check
+  which optional screens need a first online visit.
+- **PANE-02** Review the word, passage and open-text defaults with readers
+  using large text and a screen reader. Keep direct access to citations,
+  variants and chapter commentary. Verify that manual corrections, editorial
+  readings and predictions can be distinguished in all five presets.
+- **CAP-01** Compare new upstream model releases with the reader inventory.
+  Exercise each advertised aligner with one supported pair and a rejected
+  pair, and verify persisted method names after changing the translation.
+- **CAP-02** Measure memory and offline installation, cancellation, retry and
+  removal on a phone, desktop and browser. Verify that the source, revision
+  and evaluation shown for each downloaded model match its exact bytes.
 - **CAP-03** Compare vocalizers on one passage and retain manual corrections.
   Distinguish dictionary morphology, scholarly annotation and model output.
   Test multilingual semantic search and retrieval of parallel passages.
@@ -67,20 +48,18 @@ of routine unit tests. Use the [physical tablet checklist](docs/PLAN.md#scriptur
 
 ### P1 · Parallel reading, facsimiles and lexicography
 
-- **PAR-01** Save named research workspaces with independently selected texts,
-  translations, positions and alignment methods. Restore synchronized columns,
-  tolerate a missing edition and retain citation anchors through layout changes.
-  Pilot an Arabic philosophical text with Hebrew, Latin and modern translations.
+- **PAR-01** Pilot a named workspace for an Arabic philosophical text with Hebrew,
+  Latin and modern translations. Compare saved workspaces with library sessions,
+  reconcile duplicate controls and test independent positions in unequal editions.
+  Offer explicit re-alignment when the saved method has changed.
 - **PAR-02** Highlight both directions, including multiword links. Edit and
   persist links, distinguish editorial, automatic and reviewed correspondences,
   and open occurrences from frequency counts. Verify unequal divisions, stale
   alignments and reinstallation with EVD-01, EVD-02 and EVD-06.
-- **FAC-01** Synchronize facsimile and transcription by folio, side, printed page
-  and region. Switch diplomatic and normalized text without losing position.
-  Review OCR overlays and persist corrections separately from the source.
-- **FAC-02** Compare witnesses side by side with linked zoom and pan. Navigate
-  directly from a variant to its image region and back. Handle absent scans,
-  rotated images, different resolutions and offline files.
+- **FAC-01** Verify printed page, folio side and region offsets against independent
+  facsimiles. Review OCR overlays and persist corrections separately from the source.
+- **FAC-02** Test linked pan and zoom on two physical displays, including rotated
+  scans, missing pages, low memory and a completely offline witness collection.
 - **LEX-01** Review ambiguous roots and clitic segmentation on held-out Arabic
   prose and scripture. Verify headwords and full article boundaries. Measure
   long Lisān translations on a phone and verify redistribution rights before
@@ -196,7 +175,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| ARI-02 | Peters 1893 published and independently verified; pin the separate Tier A reader variant. Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
 | ARI-04 | Reconcile Isagoge coordinates and improve scrolling and alignment within columns. | Reopen pinned packs and test unequal paragraph counts, missing passages and approximate projection labels. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |

@@ -10,7 +10,6 @@ import 'package:crispfolio/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
-import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -26,7 +25,7 @@ CatalogueEntry _fakeEntry(String id, String title, {double mb = 1.5}) => Catalog
     source: 'https://example.invalid/$id',
     references: 'bible',
   ),
-  (_, {cancel}) async => throw UnimplementedError(),
+  (_, _) async => throw UnimplementedError(),
 );
 
 void main() {

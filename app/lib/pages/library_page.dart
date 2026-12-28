@@ -211,7 +211,7 @@ class _LibraryPageState extends State<LibraryPage> {
           label: tr('Open files'),
           icon: Icons.file_open_outlined,
           onPressed: openFiles,
-          room: 360,
+          room: 440,
         ),
         const SizedBox(width: 8),
       ],
