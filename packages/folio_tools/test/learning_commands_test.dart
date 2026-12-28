@@ -24,6 +24,14 @@ void main() {
     final review = commands.singleWhere((c) => c.name == 'learn-review');
     final answer = commands.singleWhere((c) => c.name == 'learn-answer');
     final coverage = commands.singleWhere((c) => c.name == 'learn-coverage');
+    final export = commands.singleWhere((c) => c.name == 'learn-tsv');
+    final stable = await export.call(library, {'text': 'learning-fixture', 'identity': 'stable'});
+    expect(stable['tsv'], contains('CrispFolio ID'));
+    expect(stable['tsv'], contains('CC0-1.0'));
+    await expectLater(
+      export.call(library, {'text': 'learning-fixture', 'identity': 'invalid'}),
+      throwsA(isA<UserError>()),
+    );
     final result = await review.call(library, {'text': 'learning-fixture', 'skill': 'spelling'});
     final exercises = result['exercises']! as List<Json>;
     final exercise = exercises.first;

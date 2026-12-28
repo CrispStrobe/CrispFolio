@@ -797,28 +797,86 @@ class LearningProfile {
   }
 }
 
+const _stableTsvColumns = 'CrispFolio ID\tLemma\tGloss\tEdition\tReference\tLicence\tAttribution';
+
+String _learningTsvId(LearningKey key) =>
+    'cf1:${base64Url.encode(utf8.encode(key.id)).replaceAll('=', '')}';
+String _learningTsvText(String value) => value.replaceAll(RegExp(r'[\t\r\n]'), ' ');
+
+String _learningTsvField(String value) {
+  final text = _learningTsvText(value);
+  return text.contains('"') ? '"${text.replaceAll('"', '""')}"' : text;
+}
+
+/// One TSV record, including Anki's doubled quotes. Exported fields never
+/// span physical lines. Reject malformed quoting instead of guessing fields.
+List<String>? _learningTsvFields(String line) {
+  final fields = <String>[];
+  var i = 0;
+  while (true) {
+    final field = StringBuffer();
+    if (i < line.length && line[i] == '"') {
+      i++;
+      var closed = false;
+      while (i < line.length) {
+        final c = line[i++];
+        if (c == '"') {
+          if (i < line.length && line[i] == '"') {
+            field.write('"');
+            i++;
+          } else {
+            closed = true;
+            break;
+          }
+        } else {
+          field.write(c);
+        }
+      }
+      if (!closed || (i < line.length && line[i] != '\t')) return null;
+    } else {
+      while (i < line.length && line[i] != '\t') {
+        field.write(line[i++]);
+      }
+    }
+    fields.add(field.toString());
+    if (i == line.length) return fields;
+    i++; // tab
+  }
+}
+
 /// Anki-compatible TSV of edition evidence, without exporting personal state.
-/// Tabs/newlines are escaped as spaces; the original ref remains visible.
-String learningDeckTsv(LearningVocabulary deck) {
-  String field(String s) => s.replaceAll(RegExp(r'[\t\r\n]'), ' ');
+/// By default retain the original simple four-field format. Stable-identity
+/// export uses the first note field (not Anki's internal GUID), so homographs
+/// and separate editions cannot overwrite each other. Include source rights.
+String learningDeckTsv(LearningVocabulary deck, {bool stableIdentity = false}) {
+  PackInfo? source(LearningWord word) {
+    final edition = word.glossSource?.edition;
+    if (deck is LearningDeck) return deck.pack.info;
+    if (deck is LearningCollection) return deck._decks[edition]?.pack.info;
+    return null;
+  }
+
   return [
     '#separator:Tab',
     '#html:false',
-    '#columns:Lemma\tGloss\tEdition\tReference',
+    '#columns:${stableIdentity ? _stableTsvColumns : 'Lemma\tGloss\tEdition\tReference'}',
     for (final w in deck.words)
       if (w.gloss.isNotEmpty)
         [
+          if (stableIdentity) _learningTsvId(w.key),
           w.key.lemma,
           w.gloss,
           w.glossSource?.edition ?? '',
           w.glossSource?.ref ?? '',
-        ].map(field).join('\t'),
+          if (stableIdentity) ...[source(w)?.licence.id ?? '', source(w)?.attribution ?? ''],
+        ].map(_learningTsvField).join('\t'),
   ].join('\n');
 }
 
-/// Import a user-provided tab-separated Anki list without treating it as
-/// proof of mastery. Match an exact normalized lemma and source gloss, and
-/// refuse ambiguous lexical IDs; do not strip markup or interpret HTML.
+/// Import user-provided tab-separated vocabulary without treating it as proof
+/// of mastery. A stable-ID export must match the exact lexical ID AND lemma
+/// and attested gloss; never fall back to another homograph. Legacy lists match
+/// only unique lemma/gloss pairs. HTML and multiline records are unsupported.
 ({int enrolled, int unmatched, int ambiguous}) enrollLearningTsv(
   LearningVocabulary deck,
   LearningProfile profile,
@@ -826,21 +884,30 @@ String learningDeckTsv(LearningVocabulary deck) {
   DateTime now,
 ) {
   final byLemma = <String, List<LearningWord>>{};
+  final byId = <String, LearningWord>{};
   for (final word in deck.words) {
     (byLemma[word.key.lemma] ??= []).add(word);
+    byId[_learningTsvId(word.key)] = word;
   }
   var enrolled = 0, unmatched = 0, ambiguous = 0;
   final seen = <String>{};
-  for (final line in const LineSplitter().convert(input)) {
+  final lines = const LineSplitter().convert(input);
+  final stable = lines.contains('#columns:$_stableTsvColumns');
+  String glossKey(String value) => compose(_learningTsvText(value).trim()).toLowerCase();
+  for (final line in lines) {
     if (line.trim().isEmpty || line.startsWith('#')) continue;
-    final fields = line.split('\t');
-    if (fields.length < 2) {
+    final fields = _learningTsvFields(line);
+    if (fields == null || fields.length < (stable ? 3 : 2)) {
       unmatched++;
       continue;
     }
-    final lemma = compose(fields.first.trim()), gloss = compose(fields[1].trim()).toLowerCase();
-    final matches = (byLemma[lemma] ?? const <LearningWord>[])
-        .where((w) => w.glosses.keys.any((g) => compose(g.trim()).toLowerCase() == gloss))
+    final lemma = compose(fields[stable ? 1 : 0].trim());
+    final gloss = glossKey(fields[stable ? 2 : 1]);
+    final candidates = stable ? [?byId[fields[0]]] : byLemma[lemma] ?? const <LearningWord>[];
+    final matches = candidates
+        .where(
+          (word) => word.key.lemma == lemma && word.glosses.keys.any((g) => glossKey(g) == gloss),
+        )
         .toList();
     if (matches.isEmpty) {
       unmatched++;

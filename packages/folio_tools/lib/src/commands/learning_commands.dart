@@ -246,8 +246,24 @@ final _learningCommands = <Command>[
     'learn-tsv',
     'learning_tsv',
     'Export source-attributed vocabulary TSV for Anki',
-    const [_text, _editions, _scope],
-    (library, args) async => {'tsv': learningDeckTsv(await _learningVocabulary(library, args))},
+    const [
+      _text,
+      _editions,
+      _scope,
+      Param('identity', 'basic or stable (first-field lexical ID)', fallback: 'basic'),
+    ],
+    (library, args) async {
+      final identity = args['identity'] as String;
+      if (identity != 'basic' && identity != 'stable') {
+        throw UserError('Invalid TSV identity format');
+      }
+      return {
+        'tsv': learningDeckTsv(
+          await _learningVocabulary(library, args),
+          stableIdentity: identity == 'stable',
+        ),
+      };
+    },
     (r) => r['tsv'] as String,
   ),
 ];

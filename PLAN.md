@@ -447,6 +447,8 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 - Verify independent licence and authorship evidence before including the
   remaining historical teaching texts. Keep the 19 existing editions in Tier B.
 
+- Stable Anki note-level TSV interchange (custom first-field identity, quote handling, source licence/attribution, fail-closed re-enrollment) implemented; 12/12 local learning/CLI tests passed, store-build exclusion verified. Actual Anki `.apkg` schedule transfer remains open.
+
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
 Reconcile candidate titles with existing holdings. Verify each edition, volume, author and source licence independently.
