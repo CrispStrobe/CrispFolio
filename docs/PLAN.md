@@ -1,6 +1,6 @@
-# Plan
+# Field checklists
 
-Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
+Use the [root plan](../PLAN.md) for priorities. Move completed work to [history](HISTORY.md).
 
 GitHub gives this account few runners, and the queue is shared by all its repositories. So open a pull request as a
 draft while you still push to it: checks begin when it is marked as ready. `main` is checked once a day.
