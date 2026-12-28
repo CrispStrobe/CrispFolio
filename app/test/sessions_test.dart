@@ -464,4 +464,37 @@ void main() {
     expect(find.text('No matching sessions'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'session card Download missing queues downloads and offers Open session on completion',
+    (tester) async {
+      tester.view
+        ..physicalSize = desktop
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final offered = catalogue.first;
+      final missingId = offered.info().id;
+      final shelf = await shelfWith([greek()]);
+      await shelf.sessions.createSession(
+        name: 'Direct Queue Session',
+        primaryId: 'gnt',
+        comparedIds: [missingId],
+        ref: 'JHN.1.1',
+      );
+
+      await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/sessions'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Download missing'));
+      await tester.pumpAndSettle();
+      expect(shelf.has(missingId), isTrue);
+
+      await tester.tap(find.textContaining('Download queue'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Direct Queue Session'), findsOneWidget);
+      expect(find.byTooltip('Open session'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
