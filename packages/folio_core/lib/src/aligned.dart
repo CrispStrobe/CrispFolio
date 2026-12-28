@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'editorial_alignment.dart';
 import 'facing_columns.dart';
 import 'interlinear.dart';
 import 'line_groups.dart';
@@ -35,6 +37,14 @@ class AlignedLine {
 /// Of the columns of Migne, those that face each other belong together, whatever the passages are.
 List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   if (other != null) {
+    if (registeredEditorialAlignment(pack, other) case final map?) {
+      // A reviewed chapter is shared; do not pretend its projected cuts are
+      // matched sentences. Reveal only the half-open range for each row.
+      return [
+        for (final span in map.spans(pack.start(passage), pack.end(passage)))
+          AlignedLine((from: span.from, to: span.to), map.beside(other, span.from, span.to)),
+      ];
+    }
     if (FacingColumns.of(pack, other) case final facing?) {
       final from = pack.start(passage), to = pack.end(passage), there = facing.beside(from, to);
       // The line of a scan is short enough.
@@ -46,16 +56,17 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   final parts = other == null ? null : partsBeside(pack, passage, other);
   if (parts == null) {
     // A long paragraph has many groups of lines, each beside its own.
-    if (other != null && LineGroups.of(pack, other) != null) {
+    final groups = other == null ? null : LineGroups.of(pack, other);
+    if (groups != null) {
       final from = pack.start(passage), to = pack.end(passage), out = <AlignedLine>[];
       var done = from;
-      for (final g in LineGroups.of(pack, other)!.within(from, to)) {
+      for (final g in groups.within(from, to)) {
         final a = math.max(g.from, from), b = math.min(g.to, to);
         if (a > done) {
           out.addAll(_align(pack, [passage], null, const [], part: (from: done, to: a)));
         }
         // What renders a line that began in the passage before stands there.
-        final there = g.from < from ? const <Stretch>[] : _byPassages(other, g);
+        final there = g.from < from ? const <Stretch>[] : _byPassages(other!, g);
         out.addAll(_align(pack, [passage], other, there, part: (from: a, to: b)));
         done = b;
       }
@@ -117,6 +128,10 @@ Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<Align
 
 /// The part of [other] that renders [passage] as a whole.
 List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
+    registeredEditorialAlignment(
+      pack,
+      other,
+    )?.beside(other, pack.start(passage), pack.end(passage)) ??
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
     (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
@@ -129,6 +144,12 @@ List<Stretch> _whole(Pack pack, List<int> passages) => [
 
 /// The passages of [other] that begin with [passage], for their headings.
 List<int> beginningBeside(Pack pack, int passage, Pack other) {
+  if (registeredEditorialAlignment(pack, other) case final map?) {
+    return [
+      for (final s in map.beside(other, pack.start(passage), pack.end(passage)))
+        if (other.start(other.passageOf(s.from)) == s.from) other.passageOf(s.from),
+    ];
+  }
   if (FacingColumns.of(pack, other) case final facing?) {
     return [
       for (final s in facing.beside(pack.start(passage), pack.end(passage)))
@@ -178,30 +199,45 @@ List<AlignedLine> _align(
   final verse =
       mine.any((s) => _verse(pack, s)) &&
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
-  final a = [for (final s in mine) ..._sentences(pack, s, verse: verse)];
+  final a = mine.length == 1
+      ? _sentences(pack, mine.first, verse: verse)
+      : [for (final s in mine) ..._sentences(pack, s, verse: verse)];
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
   if (a.length == 1) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
-  final b = [for (final s in whole) ..._sentences(other, s, verse: verse)];
+  final b = whole.length == 1
+      ? _sentences(other, whole.first, verse: verse)
+      : [for (final s in whole) ..._sentences(other, s, verse: verse)];
   if (b.length == 1 || a.length * b.length > 400000) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
 
   // Which sentences share words that are linked, or names and numbers, and how
-  // much that says.
-  final shared = <int, double>{};
+  // much that says. Use a compact flat grid for typical verses to avoid map
+  // allocations and hash lookups.
+  final cells = a.length * b.length;
+  final Float64List? dense = cells <= 256 ? Float64List(cells) : null;
+  final Map<int, double>? sparse = dense == null ? <int, double>{} : null;
+  var anyShared = false;
   void share(int i, int j, double much) {
     final cell = i * b.length + j;
-    shared[cell] = (shared[cell] ?? 0) + much;
+    anyShared = true;
+    if (dense != null) {
+      dense[cell] += much;
+    } else {
+      sparse![cell] = (sparse[cell] ?? 0) + much;
+    }
   }
 
   final isLinked = linked(pack, other);
   if (isLinked) {
-    final ofA = _places(a), ofB = _places(b);
     for (final p in passages) {
       for (final l in linksOf(pack, p, other)) {
-        if ((ofA[l.source], ofB[l.word]) case (final i?, final j?)) share(i, j, l.sure ? 1 : 0.5);
+        final i = _stretchOf(a, l.source);
+        if (i < 0) continue;
+        final j = _stretchOf(b, l.word);
+        if (j >= 0) share(i, j, l.sure ? 1 : 0.5);
       }
     }
   } else {
@@ -223,15 +259,16 @@ List<AlignedLine> _align(
       b,
       [for (final s in a) _letters(pack, s)],
       [for (final s in b) _letters(other, s)],
-      shared,
-      told: isLinked && shared.isNotEmpty,
+      dense,
+      sparse,
+      told: isLinked && anyShared,
       begins: LineGroups.of(pack, other)?.ofLines ?? true
           ? null
           : ([for (final s in a) _beginning(pack, s)], [for (final s in b) _beginning(other, s)]),
     ))
       AlignedLine(
         m.b == m.a ? null : (from: a[m.a].from, to: a[m.b - 1].to),
-        _joined(other, b.sublist(m.c, m.d)),
+        _joinedRange(other, b, m.c, m.d),
       ),
   ];
 }
@@ -250,11 +287,13 @@ _Begins _beginning(Pack pack, Stretch s) {
 /// before it, and those that follow it. Sections that [pack] lacks as a whole
 /// are not among them.
 ({List<int> before, List<int> after}) onlyBeside(Pack pack, int passage, Pack other) {
-  if (FacingColumns.of(pack, other) != null) return const (before: [], after: []);
+  if (registeredEditorialAlignment(pack, other) != null || FacingColumns.of(pack, other) != null) {
+    return const (before: [], after: []);
+  }
   final here = alongside(pack, passage, other);
   if (here.isEmpty) return const (before: [], after: []);
   bool missing(int q) => alongside(other, q, pack).isEmpty;
-  bool near(int q, int to) => _section(other.refs[q]) == _section(other.refs[to]);
+  bool near(int q, int to) => _sameSection(other.refs[q], other.refs[to]);
   var first = here.first, last = first;
   for (var i = 1; i < here.length; i++) {
     final p = here[i];
@@ -290,9 +329,14 @@ _Begins _beginning(Pack pack, Stretch s) {
   return (before: before ?? const [], after: after ?? const []);
 }
 
-String _section(String ref) {
-  final dot = ref.lastIndexOf('.');
-  return dot < 0 ? '' : ref.substring(0, dot);
+bool _sameSection(String a, String b) {
+  final da = a.lastIndexOf('.'), db = b.lastIndexOf('.');
+  if (da != db) return false;
+  if (da < 0) return true;
+  for (var i = 0; i < da; i++) {
+    if (a.codeUnitAt(i) != b.codeUnitAt(i)) return false;
+  }
+  return true;
 }
 
 /// The columns of [interlinear] that begin within [line].
@@ -318,11 +362,13 @@ String stretchText(Pack pack, Stretch s, {bool marks = false, bool caseEndings =
 }
 
 /// Marks that open the word [token], such as a quotation mark.
-String leadBefore(Pack pack, int token) {
-  final passage = pack.passageOf(token);
-  if (token == pack.start(passage)) return pack.lead(passage);
+/// Pass [passage] when already resolved to avoid a binary search.
+String leadBefore(Pack pack, int token, {int? passage}) {
+  final p = passage ?? pack.passageOf(token);
+  if (token == pack.start(p)) return pack.lead(p);
   final gap = pack.layer('after')!.value(token - 1), space = _lastSpace(gap);
-  return space < 0 ? '' : gap.substring(space + 1);
+  if (space < 0 || space + 1 == gap.length) return '';
+  return gap.substring(space + 1);
 }
 
 /// The part of the [gap] behind a word that belongs to it. A stroke between
@@ -471,11 +517,47 @@ List<Stretch> _joined(Pack pack, List<Stretch> pieces) {
   return out;
 }
 
-/// The number of the sentence that each token stands in.
-Map<int, int> _places(List<Stretch> pieces) => {
-  for (final (i, s) in pieces.indexed)
-    for (var t = s.from; t < s.to; t++) t: i,
-};
+/// Joins neighbours in `pieces[from..to)`, without allocating a sublist.
+List<Stretch> _joinedRange(Pack pack, List<Stretch> pieces, int from, int to) {
+  if (from >= to) return const [];
+  if (to == from + 1) return [pieces[from]];
+  final out = <Stretch>[pieces[from]];
+  for (var i = from + 1; i < to; i++) {
+    final p = pieces[i];
+    // A passage may end without a space.
+    if (out.last.to == p.from && pack.start(pack.passageOf(p.from)) != p.from) {
+      out.last = (from: out.last.from, to: p.to);
+    } else {
+      out.add(p);
+    }
+  }
+  return out;
+}
+
+/// The index of the stretch containing [token], or -1 if none.
+int _stretchOf(List<Stretch> pieces, int token) {
+  final n = pieces.length;
+  if (n <= 8) {
+    for (var i = 0; i < n; i++) {
+      final s = pieces[i];
+      if (token >= s.from && token < s.to) return i;
+    }
+    return -1;
+  }
+  var lo = 0, hi = n - 1;
+  while (lo <= hi) {
+    final mid = (lo + hi) >> 1;
+    final s = pieces[mid];
+    if (token < s.from) {
+      hi = mid - 1;
+    } else if (token >= s.to) {
+      lo = mid + 1;
+    } else {
+      return mid;
+    }
+  }
+  return -1;
+}
 
 /// Names and numbers, and the sentences they stand in.
 Map<String, Set<int>> _keys(Pack pack, List<Stretch> pieces) {
@@ -538,19 +620,39 @@ List<({int a, int b, int c, int d})> _match(
   List<Stretch> b,
   List<int> lettersA,
   List<int> lettersB,
-  Map<int, double> shared, {
+  Float64List? dense,
+  Map<int, double>? sparse, {
   required bool told,
   (List<_Begins>, List<_Begins>)? begins,
 }) {
   final n = a.length, m = b.length, width = m + 1;
   const kinds = _kinds;
-  final ratio = lettersB.fold(0, (s, l) => s + l) / math.max(1, lettersA.fold(0, (s, l) => s + l));
-  final inA = List.filled(n, false), inB = List.filled(m, false);
-  for (final cell in shared.keys) {
-    inA[cell ~/ m] = inB[cell % m] = true;
+  var sumA = 0, sumB = 0;
+  for (final l in lettersA) {
+    sumA += l;
   }
-  final best = List.filled((n + 1) * width, double.negativeInfinity)..[0] = 0;
-  final choice = List.filled((n + 1) * width, 0);
+  for (final l in lettersB) {
+    sumB += l;
+  }
+  final ratio = sumB / math.max(1, sumA);
+  final inA = List.filled(n, false), inB = List.filled(m, false);
+  if (dense != null) {
+    for (var i = 0; i < n; i++) {
+      final row = i * m;
+      for (var j = 0; j < m; j++) {
+        if (dense[row + j] > 0) {
+          inA[i] = true;
+          inB[j] = true;
+        }
+      }
+    }
+  } else {
+    for (final cell in sparse!.keys) {
+      inA[cell ~/ m] = inB[cell % m] = true;
+    }
+  }
+  final best = Float64List((n + 1) * width)..fillRange(1, (n + 1) * width, double.negativeInfinity);
+  final choice = Int32List((n + 1) * width);
   for (var i = 0; i <= n; i++) {
     for (var j = i == 0 ? 1 : 0; j <= m; j++) {
       for (final (k, (up, back, cost)) in kinds.indexed) {
@@ -566,14 +668,14 @@ List<({int a, int b, int c, int d})> _match(
             for (var x = i - up; x < i; x++) {
               var any = false;
               for (var y = j - back; y < j && !any; y++) {
-                any = shared.containsKey(x * m + y);
+                any = dense != null ? dense[x * m + y] > 0 : sparse!.containsKey(x * m + y);
               }
               if (!any) value -= 2;
             }
             for (var y = j - back; y < j; y++) {
               var any = false;
               for (var x = i - up; x < i && !any; x++) {
-                any = shared.containsKey(x * m + y);
+                any = dense != null ? dense[x * m + y] > 0 : sparse!.containsKey(x * m + y);
               }
               if (!any) value -= 2;
             }
@@ -582,7 +684,7 @@ List<({int a, int b, int c, int d})> _match(
           for (var x = i - up; x < i; x++) {
             la += lettersA[x] * ratio;
             for (var y = j - back; y < j; y++) {
-              value += shared[x * m + y] ?? 0;
+              value += dense != null ? dense[x * m + y] : (sparse![x * m + y] ?? 0);
             }
           }
           for (var y = j - back; y < j; y++) {
@@ -606,13 +708,13 @@ List<({int a, int b, int c, int d})> _match(
     i -= up;
     j -= back;
   }
-  final beads = out.reversed.toList();
 
   // Only linked words show that a sentence has no counterpart. Otherwise it goes
   // with its neighbour.
   final merged = <({int a, int b, int c, int d})>[];
   var waiting = false;
-  for (final x in beads) {
+  for (var idx = out.length - 1; idx >= 0; idx--) {
+    final x = out[idx];
     final alone = (x.a == x.b || x.c == x.d) && !told;
     if (merged.isNotEmpty && (alone || waiting)) {
       final l = merged.last;

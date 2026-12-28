@@ -28,6 +28,8 @@ Future<void> _showCounterpart(
   final ref = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
     builder: (context) => StatefulBuilder(
       builder: (context, update) {
         final hits = <int, int>{};
@@ -211,9 +213,10 @@ Future<void> _chooseParallelText(
   final ParallelSuggestions result;
   try {
     final comparison = shelf.comparePassages(source, passage, target);
-    result = source.tokenCount + target.tokenCount < 2000
+    final automatic = source.tokenCount + target.tokenCount < 2000
         ? await comparison
         : await shelf.notices.during(tr('Comparing passages…'), comparison);
+    result = history.refine(source, passage, target, automatic);
   } catch (e) {
     if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
     return;
@@ -230,7 +233,9 @@ Future<void> _chooseParallelText(
       .where((m) => m.languages.isEmpty && shelf.installedModels.contains(m.id))
       .firstOrNull;
   List<ParallelPreview>? ranked;
-  var byMeaning = false, busy = false;
+  ParallelRefinement? refinement;
+  ParallelPreview? refined;
+  var byMeaning = false, busy = false, triedRefinement = false, openPanes = false;
   final hit = await showModalBottomSheet<ParallelPreview>(
     context: context,
     showDragHandle: true,
@@ -250,6 +255,25 @@ Future<void> _chooseParallelText(
               update(() {
                 ranked = hits;
                 byMeaning = true;
+              });
+            }
+          } catch (e) {
+            if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
+          } finally {
+            if (context.mounted) update(() => busy = false);
+          }
+        }
+
+        Future<void> refine() async {
+          update(() => busy = true);
+          try {
+            final map = await shelf.refineParallel(source, passage, target, model: model);
+            final token = (source.start(passage) + source.end(passage)) ~/ 2;
+            if (context.mounted) {
+              update(() {
+                refinement = map;
+                refined = map?.preview(target, token);
+                triedRefinement = true;
               });
             }
           } catch (e) {
@@ -280,11 +304,15 @@ Future<void> _chooseParallelText(
               ListTile(
                 title: Text(target.info.shownTitle),
                 subtitle: Text(switch (result.method) {
+                  'anchors' => tr('Unverified suggestions between two saved passage links.'),
                   'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
                   'reference' => tr('Matched by verse numbering.'),
                   'none' => tr('Saved passage links'),
                   'lexical' => tr(
                     'Unverified suggestions from division lengths and recurring words.',
+                  ),
+                  'chapter' => tr(
+                    'Shared book and chapter; estimated position within the chapter.',
                   ),
                   'structure' => tr('Unverified suggestions from division lengths.'),
                   'address' => tr('Same editorial address; estimated position within it.'),
@@ -336,6 +364,30 @@ Future<void> _chooseParallelText(
                   ],
                 ),
               ),
+              ListTile(
+                title: Text(tr('Refine sentence suggestions')),
+                subtitle: Text(model == null ? tr('Statistical matching') : trMessage(model.title)),
+                onTap: busy || triedRefinement ? null : () => unawaited(refine()),
+              ),
+              if (triedRefinement)
+                if (refined case final proposal?)
+                  ListTile(
+                    title: Text(
+                      '${target.refs[proposal.passage]} · ${tr('Proposed sentence match')}',
+                    ),
+                    subtitle: Text(proposal.text),
+                    onTap: () => Navigator.pop(context, proposal),
+                  )
+                else
+                  ListTile(title: Text(tr('No sufficiently supported sentence match.'))),
+              if (target.passageCount > 0)
+                ListTile(
+                  title: Text(tr('Independent parallel panes')),
+                  onTap: () {
+                    openPanes = true;
+                    Navigator.pop(context, refined ?? result.choices.firstOrNull);
+                  },
+                ),
               if (model != null && result.choices.length > 1)
                 ListTile(
                   title: Text(
@@ -384,7 +436,20 @@ Future<void> _chooseParallelText(
       },
     ),
   );
-  if (hit != null && context.mounted) {
+  if (openPanes && context.mounted) {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ParallelPanesPage(
+          source: source,
+          target: target,
+          sourcePassage: passage,
+          targetPassage: hit?.passage ?? 0,
+          refinement: refinement,
+        ),
+      ),
+    );
+  } else if (hit != null && context.mounted) {
     await openReader(
       context,
       id,

@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'migne_columns.dart';
 import 'ocr.dart' show joinLines;
 import 'report.dart';
 import 'tokenise.dart';
@@ -54,7 +55,7 @@ ImportResult importMigneGreek(String source, PackInfo info) {
     piece(m.start);
     from = m.end;
     final number = m[1] ?? m[3];
-    if (number != null) column = '${int.parse(number) + before}';
+    if (number != null) column = '${printedColumn(info.id, int.parse(number) + before)}';
     final title = m[2]?.trim() ?? '';
     if (title.isNotEmpty && !const {'[beginning]', '[continued]'}.contains(title)) {
       heading = heading.isEmpty ? title : '$heading. $title';

@@ -170,3 +170,94 @@ back to the column if no line is recorded. Share links remain passage-level.
 This is one-shot navigation, not continuous synchronized scrolling. Flutter
 widget tests cover the long-passage jump and chapter selection; hosted UI
 verification is still required.
+
+
+### Chapter-anchored parallel reading: Nicomachean Ethics
+
+The pinned Greek column edition and Peters' 1893 English translation have 116
+shared book/chapter identifiers across ten books. The reader now uses these
+edition-local starts to constrain parallel previews and synchronized facing
+rows, even when a Greek column contains more than one chapter or a Peters
+paragraph count differs from the Greek column count. The exact two editions
+and immutable source revisions are required; missing, duplicate or reordered
+anchors withhold structural alignment. Older whole-work projection caches do
+not override the reviewed map. This is a shared scrolling layout, not
+independent pane scroll locking. Existing word links remain separate.
+
+Between chapter starts, half-open proportional token cuts are monotonic and
+partition the complete target text without repeats or gaps. They are **position
+estimates**, not translation units or verified sentence/word correspondence.
+The row layout shows actual edition-local references and the reader labels
+the estimate. Documents carry a comparison note, CSV/JSONL identify the
+estimated alignment, and comparative TEI/TMX are held until they can represent
+distinct source addresses and non-exact correspondence honestly. Single-edition
+TEI remains available. No Bekker coordinates are assigned to Peters.
+
+Reproduced from the pinned Peters XML (SHA-256 above) and Greek JSON (828,752
+bytes, SHA-256 `c2a26d5c998c23a6c36395fa39956d68da8d4d6de6302effa3e92b4fa39c45ce`).
+The actual reopened packs yielded 1,205 English paragraph previews and 176 Greek
+column previews, all inside their structurally corresponding chapter, and
+complete non-repeating target token coverage in both directions. In a separate
+test, alternating chapter anchors were withheld and passage midpoints in those
+chapters were projected using the remaining anchors:
+
+| Direction | Held-out queries | Whole-work proportion | Chapter-anchored interpolation |
+| --- | ---: | ---: | ---: |
+| English → Greek | 581 | 345 (59.4%) | 571 (98.3%) |
+| Greek → English | 91 | 59 (64.8%) | 88 (96.7%) |
+
+This measures correspondence of chapter identifiers, not independently
+judged translation positions. It is not human gold or word-level accuracy.
+Reproduce with `ETHICS_GREEK_JSON` and `PETERS_ETHICS_TEI` pointing to the
+immutable payloads and run
+`dart test packages/folio_tools/test/editorial_alignment_test.dart`.
+No source re-publication was needed. Next: independently annotated semantic
+anchors within chapters, more licence-cleared edition pairs, validation of
+independent-pane synchronization, lexicon integration and safe comparative
+TEI export with distinct references.
+
+### Independent panes, sentence proposals and lexical evidence
+
+The reader can open two independent, lazily rendered edition panes from
+**Compare with an installed text**. Locking follows the last manually scrolled
+pane at scroll end, not at every pixel. Only an editorial/reference match or a
+supported sentence proposal moves the other pane; an unsupported position is
+reported and left alone. Citations and same-language witness collation can be
+opened directly from either pane. The existing detailed reader remains the
+place for word confidence, manual correction and interlinear annotations.
+
+**Refine sentence suggestions** runs the existing sentence matcher within a
+bounded window (at most 6,000 tokens per edition). Registered chapter pairs
+require valid edition identities and remain within their chapter. Shared Wroot chunks and Bekker columns stay within the exact address. Other pairs
+use a small whole work or a local candidate window. If an installed
+multilingual encoder is selected, each piece of an accepted span must prefer
+its counterpart over nearby alternatives in both directions. Otherwise the
+held-out lexical score must be at least .65 and the span must not be doubtful.
+Neither criterion is a calibrated probability or independent gold. The
+direction, token window, algorithm version, both pack digests and pinned model
+digest/prompt guard a disposable device-local cache. Gaps remain unlinked;
+the cache does not modify word layers or saved manual links.
+
+The bilingual concordance looks up a folded form or lemma in the selected
+linked editions, in either direction. Attestations retain edition IDs, actual
+passage references, and token positions; doubt is excluded by default and
+counted separately when requested. A multi-pair core query can filter by
+source author; the reader's current interface is pair-scoped. It performs no
+new word alignment and does not infer a dictionary from chapter boundaries.
+
+On the immutable Greek and Peters payloads above, the existing projection
+check reproduced 571/581 vs 345/581 held-out English-to-Greek chapter matches,
+and 88/91 vs 59/91 in reverse. One statistical refinement window per book
+(10 per direction) yielded 9 English-to-Greek and 55 Greek-to-English
+proposed spans. These are conservative output counts, not accuracy or
+coverage percentages; no real embedding model or independent sentence gold
+was used in this run. Synthetic multilingual model fixtures exercise
+omissions, ambiguous vectors, stale caches and invalid batches.
+
+Comparative TEI for chapter-estimate pairs now preserves the actual reference
+of each edition and links XML fragment identifiers with
+`linkGrp type="chapter-estimate"`. Partial passages are explicitly marked
+as fragments and licences scoped to their editions. It is a reading
+comparison, not a diplomatic export of the secondary edition's apparatus.
+Estimated rows remain unavailable as TMX translation units. Single-edition
+TEI remains independent and retains the original apparatus.

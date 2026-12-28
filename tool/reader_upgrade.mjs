@@ -17,8 +17,34 @@ const types = {
   '.css': 'text/css', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2',
   '.png': 'image/png', '.svg': 'image/svg+xml',
 };
-const worker = await readFile(resolve(root, 'sw.js'), 'utf8');
-assert.match(worker, /const CACHE_VERSION = '[^']+';/);
+// When run by the release workflow, the first reader is the previous
+// published build. A single directory is still useful for local smoke tests.
+const previous = process.argv[3] ? await realpath(process.argv[3]) : root;
+const versionPattern = /const CACHE_VERSION = '([^']+)';/;
+async function describe(dir) {
+  const worker = await readFile(resolve(dir, 'sw.js'), 'utf8');
+  const version = JSON.parse(await readFile(resolve(dir, 'version.json'), 'utf8'));
+  const key = versionPattern.exec(worker)?.[1];
+  assert.ok(key && key.includes(version.gitHash));
+  const list = /const PRECACHE_URLS = (\[[^;]+\]);/.exec(worker)?.[1];
+  assert.ok(list, 'Missing offline asset list in ' + version.commit);
+  for (const entry of JSON.parse(list)) {
+    const name = decodeURIComponent(entry.slice(2)) || 'index.html';
+    const file = await realpath(resolve(dir, name)).catch(() => null);
+    assert.ok(file && file.startsWith(dir + sep) && (await stat(file)).isFile(),
+      'Missing offline asset ' + entry + ' in ' + version.commit);
+  }
+  return {worker, key, commit: version.commit};
+}
+const oldBuild = await describe(previous);
+const newBuild = await describe(root);
+const distinct = oldBuild.commit !== newBuild.commit;
+if (distinct) assert.notEqual(oldBuild.key, newBuild.key);
+const firstKey = distinct ? oldBuild.key : 'first';
+const secondKey = distinct ? newBuild.key : 'second';
+const pack = 'readings/v1/munqidh.folio.gz';
+let truncate = true;
+console.log('Reader upgrade', oldBuild.commit, 'to', newBuild.commit);
 let revision = 'first';
 let interrupted = false;
 let offlineOnly = false;
@@ -34,14 +60,22 @@ const server = createServer(async (req, res) => {
     }
     if (!url.pathname.startsWith(scope)) return fail(404);
     const name = decodeURIComponent(url.pathname.slice(scope.length)) || 'index.html';
-    const file = await realpath(resolve(root, name));
-    if (!file.startsWith(root + sep) || !(await stat(file)).isFile()) return fail(404);
+    const dir = revision === 'first' && name !== pack ? previous : root;
+    const file = await realpath(resolve(dir, name));
+    if (!file.startsWith(dir + sep) || !(await stat(file)).isFile()) return fail(404);
     res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream');
-    // Keep application bytes identical. Change the cache key and mark each
-    // shell so a stale navigation cannot masquerade as an updated reader.
     if (name === 'sw.js') {
-      return res.end(worker.replace(/const CACHE_VERSION = '[^']+';/,
+      const build = revision === 'first' ? oldBuild : newBuild;
+      if (distinct && revision !== 'interrupted') return res.end(build.worker);
+      return res.end(build.worker.replace(versionPattern,
         "const CACHE_VERSION = '" + revision + "';"));
+    }
+    if (name === pack && truncate) {
+      // A transport failure partway through a real book must not leave a
+      // partial object in Cache Storage or interfere with the next attempt.
+      res.setHeader('Content-Length', (await stat(file)).size);
+      res.setHeader('Connection', 'close');
+      return res.end((await readFile(file)).subarray(0, 8192));
     }
     if (name === 'index.html') {
       const html = await readFile(file, 'utf8');
@@ -115,6 +149,35 @@ try {
   await second.getByRole('button', {name: saved}).waitFor({state: 'attached'});
   console.log('Two controlled tabs share the imported text');
 
+  async function cachedVersion(p, key) {
+    return p.evaluate(async ({site, key}) => {
+      const name = 'crispfolio-' + site + '|' + key;
+      if (!await caches.has(name)) return null;
+      const response = await (await caches.open(name)).match(new URL('version.json', site));
+      return response ? (await response.json()).commit : null;
+    }, {site, key});
+  }
+  assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
+  if (process.argv[3]) {
+    const expected = JSON.parse(await readFile(resolve(root, 'readings/v1/manifest.json'), 'utf8'));
+    const readPack = () => first.evaluate(async path => {
+      try {
+        const response = await fetch(path);
+        if (!response.ok) return response.status;
+        const data = await response.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+        return Array.from(digest, v => v.toString(16).padStart(2, '0')).join('');
+      } catch {
+        return 'interrupted';
+      }
+    }, pack);
+    assert.equal(await readPack(), 'interrupted');
+    truncate = false;
+    assert.equal(await readPack(), expected['munqidh.folio.gz'].sha256);
+    assert.equal(await first.evaluate(async path => !!await caches.match(path), pack), false);
+    console.log('Interrupted reading download recovered with the published digest');
+  }
+
   async function update() {
     return first.evaluate(async () => {
       const registration = await navigator.serviceWorker.ready;
@@ -137,6 +200,9 @@ try {
   assert.equal(await update(), 'redundant');
   assert.ok(interrupted);
   assert.equal(await first.evaluate(async () => (await navigator.serviceWorker.ready).waiting), null);
+  assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
+  assert.equal(await first.evaluate(async site =>
+    caches.has('crispfolio-' + site + '|interrupted'), site), false);
   revision = 'second';
   assert.equal(await update(), 'installed');
   await second.reload({waitUntil: 'domcontentloaded'});
@@ -145,18 +211,19 @@ try {
   await second.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
   console.log('Interrupted update rejected, working shell retained while a tab was open');
   await second.close();
-  await monitor.waitForFunction(async scope => {
+  await monitor.waitForFunction(async ({scope, firstKey, secondKey}) => {
     const registration = await navigator.serviceWorker.getRegistration(scope);
     const keys = await caches.keys();
     const prefix = 'crispfolio-' + new URL(scope, location.href).href + '|';
     return registration?.active?.state === 'activated' && !registration.waiting &&
-      keys.includes(prefix + 'second') && !keys.includes(prefix + 'first') &&
+      keys.includes(prefix + secondKey) && !keys.includes(prefix + firstKey) &&
       !keys.includes(prefix + 'interrupted');
-  }, scope);
+  }, {scope, firstKey, secondKey});
   offlineOnly = true;
   await context.setOffline(true);
   const offline = await openReader();
   assert.equal(await shell(offline), 'second');
+  assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
   await tap(offline, saved);
   await checkArabic(offline);
   assert.deepEqual(errors, []);

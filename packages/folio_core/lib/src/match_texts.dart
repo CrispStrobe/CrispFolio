@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'align.dart';
 import 'align_texts.dart';
+import 'facing_columns.dart' show sameVolume;
 import 'line_groups.dart';
 import 'numbering.dart';
 import 'pack.dart';
@@ -14,6 +15,12 @@ import 'word_numbers.dart';
 /// side by side. One may hold only a part of the other, such as one gospel. If
 /// not, a [TextMatcher] can divide the translation anew.
 bool dividedAlike(Pack a, Pack b) {
+  // Each volume of Migne numbers its paragraphs for itself. Only the columns say what belongs together there, as
+  // [FacingColumns] has it.
+  if (sameVolume(a.info.id).contains(b.info.id) || sameVolume(b.info.id).contains(a.info.id)) {
+    return false;
+  }
+
   bool fits(Pack one, Pack other) {
     var found = 0, here = 0, there = 0;
     final counted = <int>{};
@@ -182,6 +189,48 @@ class TextMatcher {
         (from: _from[b.a].from, to: _from[b.b - 1].to, start: _to[b.c].from, end: _to[b.d - 1].to),
   ];
 
+  /// Model-supported spans for navigation. Each constituent piece must prefer
+  /// its proposed counterpart to nearby alternatives in both directions.
+  /// This is a conservative model agreement check, not independent gold or a
+  /// probability of translation equivalence. Tiny pieces abstain.
+  Iterable<({int from, int to, int start, int end})> get semanticMatches sync* {
+    final compare = similarity;
+    if (compare == null) return;
+    bool supported(int i, int from, int to, bool reverse) {
+      final own = reverse ? _to : _from, other = reverse ? _from : _to;
+      if (own[i].letters < 20) return false;
+      double sim(int j) => reverse ? compare(j, i) : compare(i, j);
+      var best = -1.0, alternative = -1.0;
+      var alternatives = 0;
+      for (var j = math.max(0, from - 4); j < math.min(other.length, to + 4); j++) {
+        if (other[j].letters < 20) continue;
+        final score = sim(j);
+        if (!score.isFinite) return false;
+        if (j >= from && j < to) {
+          best = math.max(best, score);
+        } else {
+          alternatives++;
+          alternative = math.max(alternative, score);
+        }
+      }
+      return alternatives > 0 && best >= .18 && best - alternative >= .08;
+    }
+
+    for (final b in _beads) {
+      if (b.a == b.b || b.c == b.d) continue;
+      if ([for (var i = b.a; i < b.b; i++) supported(i, b.c, b.d, false)].contains(false) ||
+          [for (var j = b.c; j < b.d; j++) supported(j, b.a, b.b, true)].contains(false)) {
+        continue;
+      }
+      yield (
+        from: _from[b.a].from,
+        to: _from[b.b - 1].to,
+        start: _to[b.c].from,
+        end: _to[b.d - 1].to,
+      );
+    }
+  }
+
   static List<int> _numbers(Pack pack, Map<String, int> numbers, {required bool lemmas}) {
     final words = WordNumbers(pack, numbers, lemmas: lemmas);
     return [for (var t = 0; t < pack.tokenCount; t++) words[t]];
@@ -291,7 +340,7 @@ class TextMatcher {
   }
 
   /// How often a sentence fits its counterpart better than one nearby, going by
-  /// words learnt from other sentences, by names and by [similarity]: 0.5 if it
+  /// words learnt from other sentences and names: 0.5 if it
   /// is chance, 1 at most.
   double get proof => _proof;
   var _proof = 0.0;

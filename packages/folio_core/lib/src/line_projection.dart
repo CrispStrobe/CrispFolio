@@ -4,6 +4,7 @@ import 'pack.dart';
 /// The indexed editions use one passage per column. A title alone does
 /// not identify the coordinate system of an imported text.
 bool hasBekkerColumns(Pack pack) =>
+    pack.info.source.contains('aristotle.johnhboyer.com') &&
     Uri.tryParse(pack.info.source)?.host == 'aristotle.johnhboyer.com';
 
 /// A suggested translation boundary, not a verified citation. The counters

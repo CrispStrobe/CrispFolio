@@ -4,7 +4,13 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart'
-    show Selectable, SelectionEvent, SelectionResult, SelectionStatus;
+    show
+        ScrollDirection,
+        Selectable,
+        SelectionEvent,
+        SelectionRegistrar,
+        SelectionResult,
+        SelectionStatus;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
@@ -69,6 +75,7 @@ import 'translate_page.dart';
 
 part 'reader/body.dart';
 part 'reader/counterpart.dart';
+part 'reader/parallel_panes.dart';
 part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';

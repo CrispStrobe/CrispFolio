@@ -17,6 +17,7 @@ import os
 import re
 import runpy
 import sys
+import urllib.parse
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 
@@ -52,6 +53,13 @@ def short(s, most=110):
 
 def natural(s):
     return [int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)]
+
+
+def numbered(part):
+    """The rows of a part in Wikimedia's dump, `7`, with the chapter, if each has one, `7*2`."""
+    if 'chapters' not in part:
+        return map(str, part['rows'])
+    return (f'{row}*{chapter}' for row, chapter in zip(part['rows'], part['chapters'], strict=True))
 
 
 def ranges(numbers):
@@ -586,8 +594,9 @@ def early_writings():
 def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
-        yield row(w['id'], language, os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'])
+        perseus = ('CC-BY-SA-3.0-US', 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US') if 'perseus' in w else ()
+        yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], *perseus)
 
 
 def german_fathers():
@@ -833,6 +842,11 @@ def patrologia_latina_migne():
                   f"ia:{w['identifier']}", 'LicenseRef-Public-Domain', '')
 
 
+GREEK_READ = ('J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
+              'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
+              'https://doi.org/10.5281/zenodo.23999544)')
+
+
 def patrologia_graeca_migne():
     data = json.loads(read(HERE + '/tool/migne_graeca_volumes.json'))
     commit = data['clement315']['commit']
@@ -856,13 +870,13 @@ def patrologia_graeca_migne():
             # By the edition a citation finds the columns that are marks.
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
+        if 'read' in CORRECTED.get(id, {}):
+            # The same, but its Greek was read again.
+            credit = GREEK_READ
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
         if (greek := id + '.grc') in CORRECTED and 'read' in CORRECTED[greek]:
             yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
-                      edition, place, licence,
-                      'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
-                      'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
-                      'https://doi.org/10.5281/zenodo.23999544)')
+                      edition, place, licence, GREEK_READ)
         # The Latin columns of a volume whose Greek is there from elsewhere, and further parts.
         parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
         # Of these the Internet Archive has another scan whose Greek is legible.
@@ -904,6 +918,19 @@ MIGNE_NAMES = {
 }
 
 
+def printed_columns(work, columns):
+    """The first and last column of a work as Migne has them, by the list that `importMigneGreek` uses."""
+    line = re.search(rf'^{re.escape(work)} (.+)$', read(HERE + '/packages/folio_import/lib/src/migne_columns.dart'), re.M)
+    out = []
+    for c in map(int, columns.split('-')):
+        for m in re.finditer(r'(?:(\d*)-(\d*):)?([+-]\d+)(?: |$)', line[1] if line else ''):
+            if int(m[1] or 0) <= c <= int(m[2] or 9999):
+                c += int(m[3])
+                break
+        out.append(str(c))
+    return '-'.join(out)
+
+
 def patrologia_graeca_works():
     top = SRC + 'Patrologiae-Graecae-Patris-Migne/texts/'
     for file in sorted(glob.glob(top + 'PG*/works.tsv')):
@@ -928,6 +955,7 @@ def patrologia_graeca_works():
             if folder == 'PG087_2':
                 # The files count from 22, and Migne from 1545, as `importMigneGreek` does.
                 columns = '-'.join(str(int(c) + 1523) for c in columns.split('-'))
+            columns = printed_columns(f'pg{number.replace(".", "-")}.{slug(name)}', columns)
             yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
                       f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 
@@ -1265,14 +1293,51 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
 
 
 def on_maimonides():
-    # Karo's commentary comes from Hebrew Wikisource. It is the best known, so it is the first.
-    for slug, book in json.loads(read(f'{HERE}/tool/kessef_mishneh.json')).items():
-        parts = book['treatises']
-        yield row(f'mishneh-torah-commentaries.kessef-mishneh.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
-                  'Joseph Karo', f"Kessef Mishneh on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
-                  '|'.join(f"{name}={p['row']}:{p['sha256']}:{p['text']}" for name, p in parts.items()), 'CC-BY-SA-4.0',
-                  'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
+    # These two are from Hebrew Wikisource. They are the best known, so they come first.
+    works = json.loads(read(f'{HERE}/tool/wikisource_maimonides.json'))
+    for work, author, title in (('kessef-mishneh', 'Joseph Karo', 'Kessef Mishneh'),
+                                ('maggid-mishneh', 'Vidal of Tolosa', 'Maggid Mishneh, some chapters,')):
+        for slug, book in works[work].items():
+            parts = book['treatises']
+            yield row(f'mishneh-torah-commentaries.{work}.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
+                      author, f"{title} on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
+                      '|'.join(f"{name}={'+'.join(numbered(p))}:{p['sha256']}:{p['text']}"
+                               for name, p in parts.items()), 'CC-BY-SA-4.0',
+                      'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
     yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
+
+
+def wikisource(language, code, kinds):
+    """The place is `digest;Name=row:number*pages|…`, by the order for reading; see wikisource.dart."""
+    for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
+        parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
+                         for name, at, number, pages in w['parts'])
+        r = row(f"{language.lower()}-wikisource.{w['id']}", code, w['bytes'], w['author'], w['title'],
+                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
+        yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
+               f'https://{code}.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
+
+
+def hebrew_wikisource():
+    return wikisource('Hebrew', 'he', {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law',
+                                       'talmud': 'On the Talmud', 'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry',
+                                       'history': 'History'})
+
+
+def arabic_wikisource():
+    return wikisource('Arabic', 'ar', {'history': 'History', 'geography': 'Geography and travel', 'literature': 'Literature',
+                                       'language': 'Language', 'thought': 'Law, theology and philosophy',
+                                       'law': 'Law and its principles', 'hadith': 'Hadith and its scholars',
+                                       'science': 'Science and learning'})
+
+
+def persian_wikisource():
+    return wikisource('Persian', 'fa', {'literature': 'Literature', 'religion': 'Religion'})
+
+
+def latin_wikisource():
+    return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'history': 'History and travel',
+                                      'law': 'Law', 'literature': 'Literature', 'poetry': 'Poetry and drama', 'science': 'Science'})
 
 
 def hadith():
@@ -1397,6 +1462,7 @@ COLLECTIONS = {
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
@@ -1450,6 +1516,10 @@ COLLECTIONS = {
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
     'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
+    'hebrew-wikisource': hebrew_wikisource,
+    'arabic-wikisource': arabic_wikisource,
+    'persian-wikisource': persian_wikisource,
+    'latin-wikisource': latin_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

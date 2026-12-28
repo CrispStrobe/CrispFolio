@@ -5,6 +5,8 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'parallel_navigation.dart';
+
 typedef _Endpoint = (String, String, String);
 typedef _Link = (_Endpoint, _Endpoint);
 
@@ -76,6 +78,30 @@ class ParallelHistory {
       if (found.length == 1 && _point(b, found.single) == other) result.add(found.single);
     }
     return result;
+  }
+
+  /// Apply live confirmations after cache lookup. Never override editorial
+  /// evidence, structural matches, omissions or a direct confirmation.
+  ParallelSuggestions refine(Pack a, int i, Pack b, ParallelSuggestions base) {
+    if (base.method != 'position' || _links.length < 2) return base;
+    final anchors = <(int, int)>[];
+    for (final (x, y) in _links) {
+      final (l, r) = x.$1 == a.info.id ? (x, y) : (y, x);
+      if (l.$1 != a.info.id || r.$1 != b.info.id) continue;
+      if (!_matches(a, l) || !_matches(b, r)) continue;
+      final u = a.find(l.$2).single, v = b.find(r.$2).single;
+      if (u == i) return base;
+      if (a.end(u) > a.start(u) && b.end(v) > b.start(v)) anchors.add((u, v));
+    }
+    anchors.sort((x, y) => x.$1.compareTo(y.$1));
+    // Reject ambiguous endpoints and crossings in either direction.
+    for (var k = 1; k < anchors.length; k++) {
+      final prev = anchors[k - 1], next = anchors[k];
+      if (prev.$1 == next.$1 || prev.$2 >= next.$2) return base;
+    }
+    final k = anchors.indexWhere((p) => p.$1 > i);
+    if (k <= 0) return base;
+    return ParallelIndex(a, b).betweenLinks(i, anchors[k - 1], anchors[k]) ?? base;
   }
 
   // Share only explicit passage anchors. Never include reading history or text.

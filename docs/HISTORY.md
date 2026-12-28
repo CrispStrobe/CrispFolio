@@ -4,24 +4,99 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
-  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
-  supplied names for 241 previously unattributed quotations in Athenaeus.
-- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
-  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
-  to find where Medea says *child*. The importer skips attributions and warns
-  if fewer than 80% of words match in order.
-- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
-  three held-out volumes, coverage grew by one percentage point at comparable
-  precision ([method](DESIGN.md#collections)).
-- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
-  identifies fourteen people across seven books. Search for
-  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
-  and a cue no longer matches, the importer warns and leaves the text unlabelled.
-- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
-  1,353 quotations and speeches of six words or more. Each attribution was
-  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
-  The author index includes 53 fragmentary writers under *Apud Gellium*.
+- **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
+  and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
+- **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
+  logicae*, Geoffrey of Monmouth, Dudo, Henry of Huntingdon, Peter Comestor's *Historia scholastica*, thirteen works of Petrarch and three of Boccaccio, six of Nicholas of Cusa, Alberti's *Momus*, Pontano's
+  poems, Spinoza's political treatise, Herberstein on Muscovy and Cantemir on Moldavia. See [Sources](SOURCES.md#latin-works-from-wikisource).
+- **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
+  Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
+- **The Latin of the Patrologia Graeca is complete.** Volumes 41 to 44, 86 part 2, 87 part 1 and 88 were the last without it: 2.5 million words of Epiphanius, Gregory of Nyssa, Evagrius,
+  Procopius of Gaza and John Climacus, six of them from scans of university copies that the Internet Archive read as Greek and Latin. Of the longer words, 77 to 90 % are in other
+  Latin texts, fewest in volume 43, which has French notes to Nonnus. In volumes 44, 86.2, 87.1 and 88, 28 to 38 % of the Greek words are linked with their translation.
+- **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
+  Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
+  Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
+  new one and 130 the old one. Theodoret on Paul is at PG 82, 36–877 again, Chrysostom's story of the book of magic at PG 60, 274, where others cite them. So the Latin stands beside
+  the Greek here, too: of the words of Theodoret on Romans, 52 % are linked with their translation instead of 7 %, on Isaiah 42 % instead of 6 %. Works that are off by one column, many
+  of them in volume 50, stay as they are.
+- **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
+  have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
+  beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
+  (volume 72) and 40 % instead of 25 % in volume 69. Where the columns were right already, it stays at 33 to 45 %. With the columns of the Latin in reverse, so that nothing is right, 0 to 9 % are.
+- **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
+- **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
+  pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %.
+- **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
+  from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
+- **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
+  could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
+- **Independent scholarly reading.** Separate scroll panes with optional
+  scroll-end lock, bounded sentence proposals with digest-guarded local
+  reuse, bilingual concordance from stored word links, and comparative TEI
+  with edition-local references and estimated links. See the
+  [scope and checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).
+
+- **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
+  retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
+  19.2.40 finds it.
+- **Source checks.** An offline CPU run imported 30 files with 1,526,624
+  tokens. All 15,309 matched translation passages led back to the same
+  passage through the Persian original. Clarke’s Hafez had 4,158 matches,
+  Hammer-Purgstall’s 3,884, Clarke’s Saadi 3,979 and Whinfield’s Rumi 3,288.
+  The run passed 559 tests with two skips. The pinned *Ethics* pair reproduced
+  1,205 English and 176 Greek chapter-bounded previews.
+- **Parallel reading in the *Nicomachean Ethics*.** The Greek and Peters
+  editions use 116 shared book and chapter markers. Facing rows and previews
+  preserve each edition’s references. Positions within a chapter are marked
+  as estimates. See the [edition checks](ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics).
+- **Study pane on narrow screens.** The visibility selector has its own row
+  at large text sizes and on small phones. Reorder and visibility controls
+  carry the section name for screen readers.
+- **Offline updates.** A failed installation releases its partial cache after
+  outstanding writes finish. A reinstall keeps the existing cache. The upgrade
+  check now accepts the previous published reader, interrupts a reading download,
+  verifies its digest on retry and checks the imported text after an offline restart.
+- **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
+  number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
+  3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
+  numbered entries, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
+  text was corrected after the book of 1898.
+- **The whole Divan of Hafez in English and German.** Clarke (1891) and Hammer-Purgstall (1812), from Perseus, now have the numbers of the
+  Persian couplets, 4,158 and 3,884 of them. 219 of the German poems had been given the number of another poem.
+- **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
+  nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
+  `speaker=` still asks for the exact name.
+- **The other quotations in Athenaeus.** The 472 set-off quotations that had no name were read again: 241 have one now, so that
+  2,876 of 3,107 are known in Kaibel's edition and 2,721 of 3,053 in Gulick's. Often he only says it afterwards
+  (`φησὶν Ἄλεξις`), or does not name Homer, Euripides or Aristophanes at all; those were found in their works. A check of
+  all names that stand after a quotation showed four old mistakes, now corrected. 28 authors are new, among them Hybrias, Ariphron, Hedyle and
+  Theopompus of Colophon. Lines that only say where a quotation is from are Athenaeus' own. The other 231 stay without a name:
+  proverbs, oracles, epitaphs, drinking songs, and where he doubts himself.
+- **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
+  who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
+  Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds
+  every form in which Medea says *child*. The names come from the edition of the same work in Perseus: 99.2 % of the words
+  are found there in the same order, and the others get the speaker around them. The two sides at Melos are now
+  `Ἀθηναῖοι` and `Μήλιοι`, no longer `Αθ` and `Μηλ`, in Perseus too.
+- **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
+  speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
+  `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and
+  Praetextatus are one person, and the two Albini are kept apart. As a check, nobody addresses themself. `nameTurns` can do
+  the same for other narrated dialogues; if a text is no longer the one that was read, it gets a warning and no speakers.
+- **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
+  are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
+  says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
+  among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
+  since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
+- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
+  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
@@ -53,7 +128,7 @@ Completed plan items and lanes, newest first.
   not even those of the *Patrologia Graeca*, though the app did.
 - **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
   Persian quatrain that they render, after the analysis of Edward Heron-Allen
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
   divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
   Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
@@ -83,7 +158,7 @@ Completed plan items and lanes, newest first.
   Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
   our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
   4,013 of Rumi. The notes of the translators are there too
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.
@@ -122,8 +197,32 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **74 Arabic treatises from Wikisource**, 545,000 words, now 212 works with 24 million: al-Kindī's *On First Philosophy*, al-Ghazālī's *Munqidh*, Averroes' *Decisive Treatise*,
+  Abū Bakr al-Rāzī, logic, religious controversy, creeds, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels. *Kitāb al-zahra* is out again: its poems are missing in the
+  source ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **62 more Arabic books from Wikisource**, 12.8 million words, then 139 works with 23.5 million: law and its principles (al-Sarakhsī's *Mabsūṭ*, Ibn Ḥazm, al-Āmidī, al-Shāṭibī),
+  hadith and its scholars (al-Bukhārī's *Tārīkh*, al-Dāraquṭnī, Ibn al-Ṣalāḥ, Ibn Ḥajar), theology and philosophy (al-Ghazālī's *Iḥyāʾ*, al-Fārābī, Averroes, Ibn Taymiyya,
+  Ibn al-Qayyim), language, history, al-Battānī's astronomy and Avicenna's *Canon* ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right
+  ([table](DESIGN.md#points-and-accents)). The measuring program no longer gets out of step at a mark without a letter, which had cost al-Ġazālī 6 points.
+- **17 more Hebrew books from Wikisource**, 2.5 million words: Abarbanel on the Torah, *Tochachat Chayim* and *Moed LeKhol Chai* by Chaim Palagi, *Chafetz Chaim on
+  Sifra*, *Tosafot Yeshanim*, *Derashot HaRan*, *Chana Ariel*, *Asarah Maamarot*, *Berit Menuchah*, *Yosher Divrei Emet*, *Ner Mitzvah*, *Mechir Yayin*, Ibn Ezra's *Yesod Mora*,
+  Ibn Gabirol on the moral qualities, *Tzori HaYagon*, *Tzurat HaOlam* and *Megillat Eivah* ([gaps, and what is not chosen](SOURCES.md#hebrew-books-from-wikisource)).
+  What was left of templates and names of categories in *Yalkut Shimoni*, *Shitah Mekubetzet*, *Chavot Yair* and *Kedushat Levi* is gone.
+- ***Shitah Mekubetzet* on Ketubot and Rabbeinu Chananel on Shabbat**, 1.2 million words, among the Hebrew books from Wikisource
+  ([how to cite them](SOURCES.md#hebrew-books-from-wikisource)).
+- **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,
+  among the Hebrew books from Wikisource ([which](SOURCES.md#hebrew-books-from-wikisource)).
+- **Arabic books from Wikisource.** 77 classical works or volumes with 10.8 million words: history from al-Ṭabarī to Ibn Kathīr and al-Suyūṭī, Ibn Khaldūn's *Muqaddima*, geography
+  and travel, *adab*, grammar and dictionaries, theology, law and philosophy, and science. They can be read in the browser, too, and all but five
+  were not in the library in any form ([which, and which not](SOURCES.md#arabic-books-from-wikisource)).
+- **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with
+  vowel points, four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah* and *Kedushat Levi*
+  ([which, and which not](SOURCES.md#hebrew-books-from-wikisource)). They can be had in the browser, too.
+- **Maggid Mishneh beside the Mishneh Torah.** The chapters that Hebrew Wikisource has of Vidal of Tolosa's commentary: 90,000 words, mostly on
+  *Shabbat*, *Leavened Bread*, *Creditor and Debtor*, *Plaintiff and Defendant* and *Inheritances*.
 - **Kessef Mishneh beside the Mishneh Torah.** Joseph Karo's commentary, 1.1 million words from Hebrew Wikisource. The import finds the
-  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh)).
+  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh-and-maggid-mishneh)).
 - **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong
   numbers in two chapters where sections are lost. They now come from Hebrew Wikisource itself. Whoever has *Nashim*, *Kedushah*, *Haflaah*,
   *Taharah*, *Nezikim* or *Mishpatim* gets them by downloading the book again.
@@ -237,8 +336,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 24, 34, 39, 65, 105, 106, 108, 127, 128, 129, 130, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  6,478,879 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 66, 105, 106, 108, 110, 127, 128, 129, 130, 132, 133, 135, 136, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  7,874,555 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

@@ -24,6 +24,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Adamnan of Iona': {
     'Vita sancti Columbae': ['Vita S. Columbae'],
   },
+  'Al-Ghazali': {
+    'Kimiya-ye Saʿadat': ['The Alchemy of Happiness'],
+  },
   'Albert the Great': {
     'Commentarius in Libros Sententiarum': ['Commentarii in I Sententiarum'],
     'Summa Theologica': ['Summa theologiae II'],
@@ -183,6 +186,9 @@ const workTitles = <String, Map<String, List<String>>>{
       'Legatio pro Christianis',
       'A Plea for the Christians',
     ],
+  },
+  'Attar of Nishapur': {
+    'Manteq al-Teyr': ['Bird-Parliament'],
   },
   'Augustine': {
     'Collatio Cum Maximino Arianorum Episcopum': ['Collatio cum Maximino episcopo Arianorum'],
@@ -781,7 +787,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Registri Epistolarum': ['Register of Epistles'],
   },
   'Hafez': {
-    'Divan': ['Poems from the Divan of Hafiz'],
+    'Divan': ['Poems from the Divan of Hafiz', 'The Dīvān', 'Der Diwan'],
   },
   'Hermas': {
     'The Shepherd of Hermas': ['The Pastor of Hermas'],
@@ -1350,6 +1356,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae': ['Epistolae'],
   },
   'Saadi': {
+    'Bustan': ['The Bustan', 'Bostan'],
     'Golestan': ['The Gulistan'],
   },
   'Sallust': {
@@ -1648,6 +1655,7 @@ const textTitles = <String, String>{
   'pg2.clementina-homiliae-xi-xx': 'Homiliae [Sp.]',
   'masnavi-1': 'Masnavi-ye Maʿnavi', // the first of its six books
   'persian-en.rumi-mesnevi-redhouse': 'Masnavi-ye Maʿnavi',
+  'persian-en.rumi-masnavi-whinfield': 'Masnavi-ye Maʿnavi',
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
   'ocp.aristeas-thackeray': 'Aristeae epistula ad Philocratem',

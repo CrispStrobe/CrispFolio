@@ -140,10 +140,12 @@ enum OriginalLine {
 /// number in the verse, because they stand in the order of the translation.
 class OriginalWords {
   OriginalWords(Pack translation, int passage, this.original) {
+    final after = original.layer('after')!;
     var number = 0;
     for (final p in alongside(translation, passage, original)) {
-      for (var t = original.start(p); t < original.end(p);) {
-        final to = original.writtenWord(t).$2;
+      final end = original.end(p);
+      for (var t = original.start(p); t < end;) {
+        final to = _writtenWordEnd(after, t, end);
         number++;
         for (; t < to; t++) {
           _numbers[t] = number;
@@ -229,14 +231,23 @@ String _raised(int? number) {
   return out.toString();
 }
 
+int _writtenWordEnd(Layer after, int start, int passageEnd) {
+  var to = start + 1;
+  while (to < passageEnd && after.value(to - 1).isEmpty) {
+    to++;
+  }
+  return to;
+}
+
 /// Divides [passage] of [source] into columns. With a [translation] whose
 /// words are linked to the source, words that are rendered together share one.
 List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation]) {
   final passageEnd = source.end(passage);
+  final after = source.layer('after')!;
   if (translation == null) {
     final units = <InterlinearUnit>[];
     for (var t = source.start(passage); t < passageEnd;) {
-      final to = source.writtenWord(t).$2;
+      final to = _writtenWordEnd(after, t, passageEnd);
       units.add(InterlinearUnit._(t, to, const [], const [], true));
       t = to;
     }
@@ -251,18 +262,64 @@ List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation])
   final units = <InterlinearUnit>[];
   final shown = <int>{};
   for (var t = source.start(passage); t < passageEnd;) {
-    var to = source.writtenWord(t).$2;
-    final words = {for (var i = t; i < to; i++) ...?byToken[i]};
-    while (to < passageEnd && words.isNotEmpty) {
-      final next = source.writtenWord(to).$2;
-      final more = {for (var i = to; i < next; i++) ...?byToken[i]};
-      if (more.length != words.length || !more.containsAll(words)) break;
+    var to = _writtenWordEnd(after, t, passageEnd);
+    final Set<int>? words;
+    if (to == t + 1) {
+      words = byToken[t];
+    } else {
+      Set<int>? merged;
+      for (var i = t; i < to; i++) {
+        final ws = byToken[i];
+        if (ws != null) (merged ??= <int>{}).addAll(ws);
+      }
+      words = merged;
+    }
+    if (words == null || words.isEmpty) {
+      units.add(InterlinearUnit._(t, to, const [], const [], true));
+      t = to;
+      continue;
+    }
+    while (to < passageEnd) {
+      final next = _writtenWordEnd(after, to, passageEnd);
+      final Set<int>? more;
+      if (next == to + 1) {
+        more = byToken[to];
+      } else {
+        Set<int>? merged;
+        for (var i = to; i < next; i++) {
+          final ws = byToken[i];
+          if (ws != null) (merged ??= <int>{}).addAll(ws);
+        }
+        more = merged;
+      }
+      if (more == null || more.length != words.length || !more.containsAll(words)) break;
       to = next;
     }
     // A word that renders several words of the source stands below the first.
-    final mine = words.where(shown.add).toList()..sort();
-    final again = mine.isEmpty ? (words.toList()..sort()) : const <int>[];
-    units.add(InterlinearUnit._(t, to, mine, again, !mine.any(doubtful.contains)));
+    if (words.length == 1) {
+      final w = words.first;
+      if (shown.add(w)) {
+        units.add(InterlinearUnit._(t, to, [w], const [], !doubtful.contains(w)));
+      } else {
+        units.add(InterlinearUnit._(t, to, const [], [w], true));
+      }
+    } else {
+      final mine = <int>[];
+      var sure = true;
+      for (final w in words) {
+        if (shown.add(w)) {
+          mine.add(w);
+          if (doubtful.contains(w)) sure = false;
+        }
+      }
+      if (mine.isNotEmpty) {
+        if (mine.length > 1) mine.sort();
+        units.add(InterlinearUnit._(t, to, mine, const [], sure));
+      } else {
+        final again = words.toList()..sort();
+        units.add(InterlinearUnit._(t, to, const [], again, true));
+      }
+    }
     t = to;
   }
   return units;

@@ -39,6 +39,7 @@ import 'treebanks.dart';
 import 'turns.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'wikisource.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/hebrew_law.g.dart' as law;
@@ -159,6 +160,8 @@ class Collection {
                   'pack:migne-patrologiae-cursus-completus-series-graeca',
                 ))
                   _allScriptsNote
+                else if (work.place.endsWith('goog') || work.place.endsWith('uoft'))
+                  _bothScriptsNote
                 else
                   note,
             ],
@@ -566,17 +569,21 @@ const _oneScriptNote =
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
-    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
+    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; of most volumes they are a text of their own.';
 
 /// Instead of [_oneScriptNote], of the volumes of Origen of which the Internet Archive has a scan that it read as Greek,
 /// Latin and Hebrew.
 const _allScriptsNote =
     'The program that read the scan knew Greek, Latin and Hebrew letters. The columns in the other language are a text of their own. Many words in the tables of the Hexapla are out of order, and its Hebrew is unreliable.';
 
+/// Instead of [_oneScriptNote], of the scans of the books at universities that the Internet Archive read as Greek and Latin.
+const _bothScriptsNote =
+    'The program that read the scan knew Greek and Latin letters. The columns in the other language are a text of their own.';
+
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65a66e442a7a01a98176216315803bfbbf944a70/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/af166e3107fac0fa7e34b4d9e95c325097cd69f2/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -657,7 +664,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'afb7cbc7bf2215df2004251803847b307389e806';
+const _persianCommit = 'bca55be6e517432251f35267e712a3df83f52ebc';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -752,45 +759,55 @@ MapEntry<String, String> _withoutGaps(String treatise, String source) {
   return MapEntry(treatise, sections.isEmpty ? source : withSections(source, sections));
 }
 
-/// A commentary on the Mishneh Torah. That of Karo comes from Wikisource, `Vows=55875:digest:path`: the row in
-/// Wikimedia's dump, the SHA-256 of its text, and the file with the text that it explains.
+/// A commentary on the Mishneh Torah. *Kessef Mishneh* and *Maggid Mishneh* come from Wikisource,
+/// `Vows=55875:digest:path` or `Fasts=7*1+9*2:digest:path`: the row in Wikimedia's dump, or a row for each chapter, the
+/// SHA-256 of their text, and the file with the text that they explain.
 Future<ImportResult> _maimonidesComments(PackInfo info, Work work, Loader fetch) async {
-  if (!work.id.startsWith('mishneh-torah-commentaries.kessef-mishneh.')) {
-    return _mishnahComments(info, work, fetch);
-  }
   final treatises = [
     for (final part in work.place.split('|'))
-      if (RegExp(r'^(.+?)=(\d+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
-        (name: m[1]!, row: m[2]!, digest: m[3]!, path: m[4]!),
+      if (RegExp(r'^(.+?)=([\d*+]+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
+        (
+          name: m[1]!,
+          rows: [
+            for (final row in m[2]!.split('+'))
+              if ([...row.split('*').map(int.parse)] case [final row, ...final rest])
+                (row: row, chapter: rest.firstOrNull),
+          ],
+          digest: m[3]!,
+          path: m[4]!,
+        ),
   ];
+  if (treatises.isEmpty) return _mishnahComments(info, work, fetch);
   final book = work.id.split('.').last;
+  final addresses = wikisourceAddresses(treatises.expand((t) => t.rows.map((r) => r.row)));
   final sources = await fetch.all([
-    for (final (:name, :row, digest: _, :path) in treatises) ...[
-      Uri.https('datasets-server.huggingface.co', '/rows', {
-        'dataset': 'wikimedia/wikisource',
-        'config': '20231201.he',
-        'split': 'train',
-        'offset': row,
-        'length': '1',
-      }).replace(fragment: 'kessef-mishneh-$row.json'),
+    ...addresses,
+    for (final (:name, rows: _, digest: _, :path) in treatises)
       Uri.parse(
         'https://storage.googleapis.com/sefaria-export/json/$path',
       ).replace(fragment: 'mishneh-torah.$book-${name.toLowerCase().replaceAll(' ', '-')}.json'),
-    ],
   ]);
+  final pages = wikisourceTexts(sources.take(addresses.length));
   final problems = ImportResult(PackBuilder(info));
   final result = importMishnah(
     {
-      for (final (i, (:name, row: _, :digest, path: _)) in treatises.indexed)
+      for (final (i, (:name, :rows, :digest, path: _)) in treatises.indexed)
         name: () {
-          final text = switch (jsonDecode(sources[2 * i])) {
-            {'rows': [{'row': {'text': final String text}}]} => text,
-            _ => '',
-          };
+          final parts = [
+            for (final r in rows) (chapter: r.chapter, text: pages[r.row]?.text ?? ''),
+          ];
+          final text = parts.map((part) => part.text).join('\n');
           if (sha256.convert(utf8.encode(text)).toString() != digest) {
             throw FormatException('The text differs from the verified copy of ${work.title}');
           }
-          return commentsByWords(text, _withoutGaps(name, sources[2 * i + 1]).value, problems);
+          final page = [
+            for (final (:chapter, :text) in parts) ...[if (chapter != null) 'פרק $chapter', text],
+          ].join('\n');
+          return commentsByWords(
+            page,
+            _withoutGaps(name, sources[addresses.length + i]).value,
+            problems,
+          );
         }(),
     },
     info,
@@ -1476,7 +1493,7 @@ final List<Collection> collections = [
     title: 'Patrologia Graeca (Migne), all volumes',
     about:
         'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
-        'and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes',
+        'and clement315’s CC BY 4.0 Greek text, with the Latin of all volumes',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '
@@ -1512,6 +1529,7 @@ final List<Collection> collections = [
       'A program read the printed pages, with an error in every 100 to 200 letters, and more on bad '
           'pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.',
       'The Latin translation, the prefaces and the notes of Migne are left out.',
+      'The files count the columns of some works wrongly. CrispFolio gives them the numbers of the print.',
     ],
     build: (info, work, fetch) async => importMigneGreek(
       await fetch(
@@ -1655,22 +1673,34 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'persian-translations',
-    title: 'Persian Poets in English',
+    title: 'Persian Poets in English and German',
     about:
-        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s '
-        'quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal',
+        'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
+        'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, '
+        'Ghazali’s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
     credit:
-        'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
+        'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
     source: 'https://www.gutenberg.org',
     notes: const [
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
-      'The verses of Hafez are translated freely, a whole ghazal at a time.',
+      'Clarke and Hammer-Purgstall have the whole Divan of Hafez, Bell renders 43 poems freely. In these two and in '
+          'the Bustan, w1, w2 are verses and poems that the Persian edition lacks.',
+      'Programs read the Bustan of Clarke and that of Rückert from scans; a word may still be misread. '
+          'The footnotes are left out.',
+      'Rückert, who worked from the first printed Persian text, lacks 351 of the couplets, among '
+          'them the praise of the Prophet.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
+      'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '
+          'these summaries.',
       'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
+      'His Bird-Parliament retells about a quarter of Attar’s poem in an order of its own. Each passage has the '
+          'number of the tale or of the couplets that it retells, such as 7.2 or 19.2.38-47.',
+      'Field’s Alchemy of Happiness, made from a Hindustani version, has something for one in eight of Ghazali’s '
+          'paragraphs. Each passage has the number of the Persian paragraphs that it renders or sums up.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(
@@ -2463,14 +2493,15 @@ final List<Collection> collections = [
     id: 'mishneh-torah-commentaries',
     title: 'Commentaries on the Mishneh Torah',
     about:
-        'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
+        'Kessef Mishneh, Maggid Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
         'and others, to read beside the book',
     licence: 'LicenseRef-Public-Domain',
     credit: 'Sefaria, https://www.sefaria.org, and Hebrew Wikisource',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     notes: const [
-      'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words '
+      'Kessef Mishneh and Maggid Mishneh are from Hebrew Wikisource (CC BY-SA). Of Maggid Mishneh it has only '
+          'some chapters. Where the numbers of the halakhot are missing, a program found them by the words '
           'that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some '
           'references to pages of the Talmud are missing in our source.',
     ],
@@ -2539,6 +2570,87 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-wikisource',
+    title: 'Hebrew books from Wikisource',
+    about:
+        'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, '
+        'the Rashba’s Torat HaBayit, poems of the Middle Ages and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, poems: work.id.contains('.poems-'));
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. '
+          'Some references, such as those to pages of the Talmud, are missing in our source.',
+      'Of the poems, only the lines with vowel points are taken. The notes and links around them are left out.',
+    ],
+  ),
+  Collection(
+    id: 'arabic-wikisource',
+    title: 'Arabic books from Wikisource',
+    about:
+        'al-Ṭabarī’s and Ibn Kathīr’s histories, Ibn Khaldūn’s Muqaddima, the Fihrist, Sībawayh’s Kitāb, Kalīla wa-Dimna, '
+        'al-Idrīsī, al-Ghazālī, al-Sarakhsī, Avicenna, al-Bīrūnī and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Arabic Wikisource contributors, CC BY-SA 4.0, https://ar.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'ar');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Arabic Wikisource of December 2023. Volunteers put the books there, mostly without naming the printed edition, '
+          'and not all pages are proofread. A program marks the headings.',
+      'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
+          'Wikisource fills in by itself.',
+    ],
+  ),
+  Collection(
+    id: 'persian-wikisource',
+    title: 'Persian books from Wikisource',
+    about:
+        'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'fa');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.',
+      'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.',
+      'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
+          'Wikisource fills in by itself.',
+    ],
+  ),
+  Collection(
+    id: 'latin-wikisource',
+    title: 'Latin works from Wikisource',
+    about:
+        'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, '
+        'Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(
+        work.place,
+        language: 'la',
+        poems: work.group == 'Poetry and drama',
+      );
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, '
+          'and not all pages are proofread. A program marks the headings.',
+      'Words in angle or square brackets are mostly additions of an editor.',
+    ],
   ),
   Collection(
     id: 'midrash',
@@ -2611,6 +2723,20 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'dcgas',
+    title: 'Graeco-Arabic Studies',
+    about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
+    source: 'https://www.graeco-arabic-studies.org/texts',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original TEI, including editions with deliberately removed pointing.',
+    ],
     build: _hqEdition,
   ),
   Collection(

@@ -150,7 +150,7 @@ final _yamlUnsafe = RegExp(r'''(^[\s\-?:,\[\]{}#&*!|>'"%@`]|[\s:]$|:\s|\s#|[\n\r
 /// control characters.
 String _yaml(String s) => s.isEmpty || _yamlUnsafe.hasMatch(s) ? jsonEncode(s) : s;
 
-String _csv(List<Pack> texts, List<_Row> rows) {
+String _csv(List<Pack> texts, List<_Row> rows, Map<String, String> structure) {
   String cell(String s) {
     // A spreadsheet would take these for a formula.
     final safe = RegExp(r'^[=+\-@\t\r]').hasMatch(s) ? ' $s' : s;
@@ -158,19 +158,20 @@ String _csv(List<Pack> texts, List<_Row> rows) {
   }
 
   return [
-    ['ref', ..._columns(texts), 'note'].join(','),
+    ['ref', ..._columns(texts), 'note', if (structure.isNotEmpty) 'alignment'].join(','),
     for (final r in rows)
       [
         r.ref,
         _text(r),
         ...r.others,
         [for (final p in r.pieces) ?p.note].join(' | '),
+        if (structure.isNotEmpty) jsonEncode(structure),
       ].map(cell).join(','),
     '',
   ].join('\r\n');
 }
 
-String _jsonl(List<Pack> texts, List<_Row> rows) {
+String _jsonl(List<Pack> texts, List<_Row> rows, Map<String, String> structure) {
   final names = _columns(texts);
   return [
     for (final r in rows)
@@ -178,6 +179,7 @@ String _jsonl(List<Pack> texts, List<_Row> rows) {
         'ref': r.ref,
         names.first: _text(r),
         for (final (i, o) in r.others.indexed) names[i + 1]: o,
+        if (structure.isNotEmpty) 'alignment': structure,
         if (r.pieces.any((p) => p.note != null))
           'note': [for (final p in r.pieces) ?p.note].join(' | '),
       }),

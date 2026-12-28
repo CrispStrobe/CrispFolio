@@ -2,6 +2,7 @@
 
 import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
+import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
@@ -12,6 +13,7 @@ import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'church_fathers.g.dart' deferred as church_fathers;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
+import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
 import 'early_modern_thought.g.dart' deferred as early_modern_thought;
@@ -29,6 +31,7 @@ import 'hebrew_law.g.dart' deferred as hebrew_law;
 import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
 import 'hebrew_responsa.g.dart' deferred as hebrew_responsa;
 import 'hebrew_thought.g.dart' deferred as hebrew_thought;
+import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
@@ -36,6 +39,7 @@ import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'latin_wikisource.g.dart' deferred as latin_wikisource;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
 import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
@@ -60,6 +64,7 @@ import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
 import 'persian_translations.g.dart' deferred as persian_translations;
+import 'persian_wikisource.g.dart' deferred as persian_wikisource;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
@@ -104,6 +109,9 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'dcgas':
+      await dcgas.loadLibrary();
+      return dcgas.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -269,6 +277,18 @@ Future<String> rowsOf(String collection) async {
     case 'yerushalmi-commentaries':
       await yerushalmi_commentaries.loadLibrary();
       return yerushalmi_commentaries.rows;
+    case 'hebrew-wikisource':
+      await hebrew_wikisource.loadLibrary();
+      return hebrew_wikisource.rows;
+    case 'arabic-wikisource':
+      await arabic_wikisource.loadLibrary();
+      return arabic_wikisource.rows;
+    case 'persian-wikisource':
+      await persian_wikisource.loadLibrary();
+      return persian_wikisource.rows;
+    case 'latin-wikisource':
+      await latin_wikisource.loadLibrary();
+      return latin_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

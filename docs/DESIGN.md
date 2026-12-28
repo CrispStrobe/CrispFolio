@@ -478,6 +478,9 @@ for passages like one in such a text, no model is needed then; for words of one'
   Many translations are divided less finely than their source (Caesar 5.47 for 5.47.1 to 5.47.4).
   `alongside` then gives the larger passage; the parts are divided together, and each shows only what
   renders it.
+  The same holds for a passage that has several numbers: `19.2.38-47` of FitzGerald's Attar stands
+  beside each of these ten couplets (`Pack.spanning`), whatever order the two texts have. The numbers
+  may also be those of sections: `19.2-4` stands beside `19.3.1`.
 - Lines beside groups of lines (`LineGroups`). A prose translation of Homer or of a Greek play has a
   number only every five lines or so, as the reference of a paragraph or as a mark within it. What
   stands from 35 to 40 renders the lines 35 to 39. The numbers that both texts have, in the longest
@@ -817,6 +820,22 @@ is right if all its marks are:
 | `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
 
   The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- On pointed texts from Wikisource, which came later and are of kinds not tested before. "Agreeing" also counts words where the printed text only
+  leaves marks out, such as the sukun in الْ. The Hebrew was tested after `wlc` and `mishnah`, with rules and third model, the Arabic after `vandyck` with
+  `marks-arabic`. None of the Hebrew is in what the third model learnt from; Ichkil may have seen the Arabic books:
+
+| Tested on | Right | Agreeing | Sure | of these right |
+|---|---|---|---|---|
+| Hebrew poems of the Middle Ages (6,671 words) | 73.1 % | 76.4 % | 46 % | 88.3 % |
+| Aboab, *Menorat HaMaor*, every 40th part (7,499 words) | 80.6 % | 82.9 % | 52 % | 93.6 % |
+| al-Ġazālī, *al-Mustaṣfā*, samples (8,475 words) | 88.2 % | 92.1 % | 80 % | 93.5 % |
+| Abū l-ʿArab, *al-Miḥan*, samples (7,558 words) | 83.6 % | 92.1 % | 76 % | 89.2 % |
+| al-Rāzī, *Muḫtār al-Ṣiḥāḥ*, samples (5,699 words) | 83.6 % | 84.1 % | 61 % | 97.0 % |
+| al-Fayyūmī, *al-Miṣbāḥ*, samples (5,891 words) | 80.2 % | 83.6 % | 61 % | 91.9 % |
+
+  Verse is the weak point: rare forms, and endings that only the sense decides. The poems have 63.3 % with the model alone, and 58.6 % with
+  `marks-hebrew`, so the rules matter most here. More context hardly helps: four lines read together instead of one give 65.0 % with the model alone, but 0.2 points with the rules.
+  *Kinnot* to learn from gains nothing, and the prayer book gains 1.1 points, mostly because it has some of these poems.
 - Without the rules it does so as well (`MarkModel.overrules`). Words right on samples, after `wlc` and
   `mishnah` or, for the Mishnah, `wlc` and `rashi`; in brackets with Sefer HaChinukh as well:
 
@@ -1110,7 +1129,7 @@ chapter, partly because some explain all of *Magen Avraham* first and then the T
 Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
 in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
 
-### Kessef Mishneh
+### Kessef Mishneh and Maggid Mishneh
 
 Hebrew Wikisource has Joseph Karo's commentary by chapters, without the numbers of the halakhot. But a comment begins with the words of Maimonides
 that it is on: "וכל שליח שאמר וכו'". `commentsByWords` finds these as `TalmudLines` does for the Talmud, in the order of the
@@ -1120,6 +1139,10 @@ them carry it on.
 Sefaria has another copy, with numbers, but only for non-commercial use, so we take nothing from it. For 15,044 comments we
 compared the places with it on our own machine: 93 % are the same, and 98 % at most one halakhah off. Some of the latter are differences of the prints.
 Of the comments with words that were found, 95 % were right; of those that only went with the one before, about two in three.
+
+Hebrew Wikisource has 71 chapters of *Maggid Mishneh* with comments, and most of them have the numbers. We hid the numbers of 17 chapters whose comments quote
+the code as those without numbers do: 94 % of 434 comments came to the right place. Eleven other chapters do not quote, so
+a test there says nothing. The page of *Leavened and Unleavened Bread* 6 has the comments on chapter 5; the tool puts it there.
 
 ### Finished files
 
@@ -1259,8 +1282,11 @@ before it if there are several, and the siglum of the book as `witness`).
   96 % within sixteen.
 - `FacingColumns` (`facing_columns.dart`) sets the Latin of Migne beside his Greek, without preparation, if one text has
   the columns of one language and the other those of the other. He printed both on a page, line by line at the same
-  height: `124.501B` faces `124.502B`. Within a letter, a word is as far from its beginning as its translation is, in
-  proportion. Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
+  height: `124.501B` faces `124.502B`. In Chrysostom's volumes 47 to 64 whole pages face each other and have the same numbers, `53.103` and `53.103`; the numbers
+  around tell which it is. Within a letter, a word is as far from its beginning as its translation is, in
+  proportion. Before that, `_Linker.follow` corrects the columns: for each 40 words it
+  counts the translations, by `WordPairs`, of words that are not frequent, at each place up to 900 words away, and takes the way with the most of them, where a change of place has its price.
+  Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
   each say it more exactly. Measured in six volumes with one half of those words, while the other half served as fixed points:
   half of them are within 4 to 8 words of the place, three of four within 9 to 22. By the height alone it was 5 to 12, and 10 to 26. What
   is farther off than 150 words was not counted, as it may be another word. Of 40 lines picked at random from ten volumes and read, by the

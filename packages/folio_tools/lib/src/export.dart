@@ -78,6 +78,27 @@ Uint8List exportText(
   bool edition = false,
   Set<OriginalLine> original = const {...OriginalLine.values},
 }) {
+  final structure = {
+    for (final other in beside)
+      if (registeredEditorialAlignment(pack, other) != null) other.info.id: 'chapter-estimate',
+  };
+  // A translation memory would assert translation units for estimated cuts.
+  if (structure.isNotEmpty && format == 'tmx') {
+    throw UserError(
+      'Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.',
+    );
+  }
+  if (structure.isNotEmpty && format == 'tei') {
+    return utf8.encode(
+      _comparisonTei(
+        [pack, ...beside],
+        passages ?? Iterable<int>.generate(pack.passageCount),
+        marks: marks,
+        caseEndings: caseEndings,
+        edition: edition && pack.layerNames.contains(editionLayer),
+      ),
+    );
+  }
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
   final one = beside.length == 1 ? beside.single : null;
@@ -215,8 +236,8 @@ Uint8List exportText(
     'markdown' => utf8.encode(_markdown(texts, rows, credits)),
     'text' => utf8.encode(_plain(texts, rows, credits)),
     // Spreadsheets need the mark at the beginning to see that it is UTF-8.
-    'csv' => utf8.encode('\uFEFF${_csv(texts, rows)}'),
-    'jsonl' => utf8.encode(_jsonl(texts, rows)),
+    'csv' => utf8.encode('\uFEFF${_csv(texts, rows, structure)}'),
+    'jsonl' => utf8.encode(_jsonl(texts, rows, structure)),
     'tmx' => utf8.encode(_tmx(texts, rows, credits)),
     'tei' => utf8.encode(
       _tei(
@@ -313,6 +334,9 @@ String _text(_Row r) => r.pieces.map((p) => p.text).join().trim();
 /// With [marks], also who added the marks of the first text. With [edition],
 /// also how the edition layer was derived.
 List<String> _credits(List<Pack> texts, {bool marks = false, bool edition = false}) => [
+  for (final other in texts.skip(1))
+    if (registeredEditorialAlignment(texts.first, other) != null)
+      '${other.info.id}: shared book and chapter, estimated position within the chapter; not a verified sentence or word alignment.',
   for (final (i, t) in texts.indexed) ...[
     [
       '${t.info.title}${t.info.author == null ? '' : ', ${t.info.author}'}',

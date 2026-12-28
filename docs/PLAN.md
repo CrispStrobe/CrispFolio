@@ -94,15 +94,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **GRC-OCR-1**. Run `--check` on Kaggle, Colab and the Mac (M1, 16 GB) and write down speed and wrong letters. Nobody has run the ways for
   graphics cards yet.
-- **GRC-OCR-2**. Read the 39 volumes in `tool/greek/volumes.json`: 1.26 million lines, longest first. The cloud session of
-  `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
-- **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each. The owner has approved
-  uploading and offering those of which at least 80 % of the long words are known.
-  Better versions of packs may replace offered ones without asking (2026-12-28).
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better. Their text by the Internet Archive has 83, 83 and only 69 % of
+- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
+  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83, 83 and only 69 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
@@ -140,14 +136,31 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Hebrew and Arabic pointing
 
-- **FD-32** Compare sentence-level context with the third Hebrew model on
-  held-out works. Measure errors in choosing between known vocalizations.
+- **FD-32** Measure errors in choosing between known vocalizations. Medieval verse is the weakest kind of Hebrew, with
+  [73 % of the words right](DESIGN.md#points-and-accents), and more context alone does not help it. Look for pointed verse with a clear licence to teach the model.
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
-- ***Maggid Mishneh*** Hebrew Wikisource (CC BY-SA) has 78 chapters with the numbers of the halakhot, mostly on *Shabbat*,
-  *Leavened Bread* and *Divorce*, and 16 pages of Ra'avad. Offer them beside the Mishneh Torah as *Kessef Mishneh* is
-  (`tool/kessef_mishneh.py`), or find an edition of each with a clear licence that is complete.
+- ***Maggid Mishneh*, Ra'avad and *Lechem Mishneh*** Find editions with a clear licence that are complete. Hebrew Wikisource has only
+  some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
+- **More about the texts from Arabic Wikisource** (`tool/arabic_wikisource.py`). Find editions free for all uses for books 29 to 40 of the *Iḥyāʾ* (the whole work is here from OpenITI, not for commercial use), books 2, 4 and 5 of the *Canon*, and *Kitāb al-zahra* with its poems. Add the 900 words of Ibn Kathīr that only the single pages have.
+  Name the printed editions behind the texts, where the page numbers or the wording show them.
+- **Persian histories** that Wikisource has only in part: Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*, *Nezam al-Tavarikh* and the Persian *Taqvim al-Tavarikh*. Find whole texts of old
+  editions with a clear licence.
+- **Greek of the 19th century from Greek Wikisource.** Its dump has old translations into modern Greek that could stand beside the originals: the *Iliad* of Polylas and of Pallis, the *Odyssey* of
+  Eftaliotis, Aeschylus of Gryparis, Aristotle's *Parva naturalia* of Gratsiatos, Lucian. It also has Makrygiannis, Roidis, Vizyinos, Papadiamantis and the *Erotokritos*. Check who died when, and
+  which edition each follows; Venizelos' Thucydides came out in 1940 and is not free everywhere.
+- **More from Latin Wikisource** (`tool/latin_wikisource.py`). Find free editions of Aquinas *De unitate intellectus* and *De regno*, Boccaccio's *De mulieribus claris*, the second part of the
+  *Epistolae obscurorum virorum*, Descartes' *Principia* in better form than in `scta`, and the decrees of Trent.
+- **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
+  them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
+- **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
+  is not known, and Meiri on Eruvin, Berakhot, Shevuot and Makkot likewise. Look for the edition of *Netzach Yisrael*.
+  Find a better text of *Parashat Derakhim*, *Tur Bareket* and *Sefer Karnayim*: in the dump the first has errors from a scan, and the others lack words.
+- **Byzantine authors that the library lacks**: Psellos' *Chronographia*, Skylitzes, Choniates' *History*, Eustathios on the capture of Thessaloniki, the
+  *Chronicle of the Morea*, Machairas, and the lexicon of Hesychius. Greek Wikisource has them, but names no edition, and Hesychius there cites a papyrus published
+  in 1927, so it is a modern edition. Read old ones anew instead: Sathas for Psellos (1874), the Bonn corpus for Skylitzes, Choniates and Eustathios, Schmidt for
+  Hesychius (1858–1868), Schmitt for the *Chronicle* (1904).
 - `tool/sefaria_library_works.json` has 508 of the 512 KB that a file may have. Give the next texts
   from Sefaria a list of their own.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on
@@ -157,14 +170,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
   Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,
   Harkavy, Geiger and Luzzatto and evaluate Hebrew OCR on the scans.
-
-### Persian texts
-
-- More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english): Whinfield's
-  selections from all six books of the *Masnavi*, of which Redhouse has the first, Edwards for
-  the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
-- English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament* and Field's
-  *Alchemy of Happiness*. Neither is on Project Gutenberg.
 
 ### Translations of the Church Fathers
 
@@ -259,6 +264,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     provenance. Follow [DIA-01 to DIA-10](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)
     one branch at a time.
 23. **Scholarly reading and comparison**
+    - Independent panes with scroll-end synchronization, bounded sentence
+      refinement, linked-word concordance and comparative TEI are implemented;
+      extend the [Aristotle checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence)
+      to more independent reviewed pairs. Use the existing word confidence,
+      correction, collation and citation features rather than duplicating them.
     - Benchmark the selectable awesome-align and SimAlign methods against gold
       alignments for `grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en` and `hbo-de`.
       Compare the multilingual BERT results with multilingual E5 before

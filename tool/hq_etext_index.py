@@ -4,6 +4,7 @@ Call rows('hq-arabic'|'hq-hebrew', repository_root) from generate_works.py,
 or directly to emit the two Dart row files. The original TEI is preserved in
 the dataset but the reader lists Galen's checked plain-text reading variant once.
 """
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,19 @@ def rows(collection, root=ROOT):
     if ar:
         r = json.loads((root / "tool/hq_etext_works.json").read_text())
         extra = json.loads((root / "tool/hq_arabic_prose_supplement.json").read_text())
-        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"]
+        registry = (root / "tool/hq_arabic_classical_supplement.json").read_bytes()
+        pin = json.loads((root / "tool/hq_arabic_classical_revision.json").read_text())
+        if (hashlib.sha256(registry).hexdigest() != pin["registry_sha256"] or
+                not re.fullmatch(r"[0-9a-f]{40}", pin["revision"])):
+            raise ValueError("unverified classical Arabic supplement pin")
+        classical = [dict(x, revision=pin["revision"]) for x in json.loads(registry)["books"]]
+        dense_registry = (root / "tool/hq_arabic_dense_supplement.json").read_bytes()
+        dense_pin = json.loads((root / "tool/hq_arabic_dense_revision.json").read_text())
+        if (hashlib.sha256(dense_registry).hexdigest() != dense_pin["registry_sha256"] or
+                not re.fullmatch(r"[0-9a-f]{40}", dense_pin["revision"])):
+            raise ValueError("unverified dense Arabic supplement pin")
+        dense = [dict(x, revision=dense_pin["revision"]) for x in json.loads(dense_registry)["books"]]
+        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical + dense
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
     for x in source:
@@ -30,6 +43,13 @@ def rows(collection, root=ROOT):
                     edition += " · " + x["work_title"]
                 credit = ("Hindawi Foundation; Andreas Hallberg, The Arabic E-Book Corpus v1 (2024), "
                           "https://doi.org/10.5878/7rbh-gy93, CC BY 4.0.")
+                if x["metadata"]["translation"] == "TRUE":
+                    if not x.get("translator") or not x.get("reviewer") or not x.get("credit"):
+                        raise ValueError("reader translation attribution missing")
+                    edition += " · Modern Arabic translation"
+                    credit = x["credit"]
+                elif x.get("credit"):
+                    credit = x["credit"]
                 ident = x["booknr"]
                 group = x["metadata"]["category.main"]
             else:
@@ -51,7 +71,7 @@ def rows(collection, root=ROOT):
             licence, lang, url = "LicenseRef-Public-Domain", x["language"], x["source"]["url"]
             description = x["heTitle"] + ("; predominantly Aramaic, with Hebrew sections." if lang == "arc" else "; version-verified digital edition.")
         cells = [f"{collection}.{ident}", lang, max(1, round(x["bytes"]/1000)), x["author_name"],
-                 title, edition, x["path"]+"|"+x["sha256"], licence, credit,
+                 title, edition, "|".join([x["path"],x["sha256"]]+([x["revision"]] if "revision" in x else [])), licence, credit,
                  "plain", "", "", group, description, url]
         cells = [re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+", " ", str(c)).strip() for c in cells]
         if "'''" in "\t".join(cells):

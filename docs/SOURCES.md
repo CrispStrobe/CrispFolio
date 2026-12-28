@@ -80,7 +80,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 96 offered variants (46 Greek, 47 English, 3 German); one Greek variant held | Greek line corpus CC0 1.0, De Plantis CC BY-SA 4.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); all 47 works have English (Reader primaries where worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other non-PD primaries, and the Reader’s column-aligned public-domain secondaries: Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). Individual licence determines availability; De Plantis Tier B, Rhetorica ad Alexandrum Greek held. Snapshot `tool/aristotle_works.json` |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 30 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan. Finished packs with Migne's columns and letters as marks, which we found by another scan of each volume ([how](DESIGN.md)) |
-| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 16.3, 17 (Latin) and 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d`; the Greek of volumes 10, 18, 19, 24, 34, 39, 40, 65, 105, 106, 108, 127, 128, 129, 130, 131, 132, 133, 135, 137, 138, 140, 142, 143, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160 and 161 read from the pictures of the scans ([how](GREEK_OCR.md)) | 300 works, covering all 161 volumes; the Latin is there of all but 41–44, 86.2, 87.1 and 88, and only in part of 50, 52, 55, 58 and 62–64 | Public domain; clement315 texts CC BY 4.0; Greek read with the [CLLG Polytonic Greek Model](https://doi.org/10.5281/zenodo.23999544), CC BY 4.0, which has to be named | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
+| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 16.3, 17 (Latin), 41–43 and 44, 86.2 and 87.1 (Latin), and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d`; the Greek of volumes 10, 18, 19, 23, 24, 34, 39, 40, 65, 66, 105, 106, 108, 110, 127, 128, 129, 130, 131, 132, 133, 135, 136, 137, 138, 140, 141, 142, 143, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160 and 161 read from the pictures of the scans ([how](GREEK_OCR.md)) | 312 works, covering all 161 volumes, all with their Latin | Public domain; clement315 texts CC BY 4.0; Greek read with the [CLLG Polytonic Greek Model](https://doi.org/10.5281/zenodo.23999544), CC BY 4.0, which has to be named | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
 | `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
 | `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `afb7cbc7` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511); TEI in `cstr/crispfolio-sources` at `afb7cbc7` | 6 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `43effa70` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert and FitzGerald's *Bird-Parliament* and Field's *Alchemy of Happiness* from scans; TEI in `cstr/crispfolio-sources` at `bca55be6` | 13 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -116,13 +116,17 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
-| `mishneh-torah-commentaries` | Sefaria-Export and Hebrew Wikisource | 305 works | 291 public domain, *Kessef Mishneh* CC BY-SA 4.0 | Joseph Karo's *Kessef Mishneh* and forty other commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 11.9 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
+| `mishneh-torah-commentaries` | Sefaria-Export and Hebrew Wikisource | 308 works | 291 public domain, 17 CC BY-SA 4.0 | Joseph Karo's *Kessef Mishneh*, some chapters of *Maggid Mishneh*, and forty other commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 12 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
 | `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
 | `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
+| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
+| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 212 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī's *Iḥyāʾ*, al-Sarakhsī's *Mabsūṭ*, Ibn Ḥajar on the transmitters of hadith, Avicenna's *Canon*, al-Bīrūnī, 74 treatises and others, 24 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
+| `persian-wikisource` | Persian Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 3 works | CC BY-SA 4.0 | *Zinat al-Majales* (1595), Shah Waliallah's *Ezalat al-Khafaʾ* and Shah ʿAbd al-ʿAziz's *Tohfeh-ye Esna ʿAshariyyeh*, 1.09 million words. [Pages and digests](../tool/persian_wikisource.json), see below |
+| `latin-wikisource` | Latin Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 95 works | CC BY-SA 4.0 | Servius on the *Aeneid*, Hyginus' *Fabulae*, Ockham's *Summa logicae*, Geoffrey of Monmouth, Henry of Huntingdon, Peter Comestor, sixteen works of Petrarch and Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza, Herberstein, Cantemir and others, 2.6 million words. [Pages and digests](../tool/latin_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -199,7 +203,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
-| More old translations of the Persian poets (Arnold, Edwards) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
+| More old translations of the Persian poets (Arnold, Edwards) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english-and-german) |
 | Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
@@ -241,29 +245,70 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 - **Left out**: the summaries and tags that programs of Ganjoor made, lists of chapters, and works named after the modern scholar who edited or chose the
   poems, such as Khayyam's quatrains by Mirafzali.
 
-### Persian Poets in English
+### Persian Poets in English and German
 
-`tool/persian_tei.py` makes TEI of six translations that volunteers transcribed for Project Gutenberg;
-`tool/persian_translations_works.json` says which couplet renders which Persian one.
+`tool/persian_tei.py` makes TEI of thirteen translations, six of which volunteers transcribed for Project Gutenberg;
+`tool/persian_translations_works.json` says which couplet renders which Persian one, or names the table that does.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823 and 1883, and FitzGerald's poem in its last form from 1879. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922, Edward FitzGerald in 1883 and Claud Field in 1941; the books are from 1881, 1897, 1920, 1823, 1883, 1898 and 1910, and FitzGerald's *Rubaiyat* in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905, Friedrich Rückert in 1866 and Wilhelm Pertsch, who edited his *Bostan*, in 1899. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
   seemed to fit better. What Redhouse has beyond a Persian couplet stands with the one before; for
   nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
+- **Rumi, *Masnavi*, selections from all six books (Whinfield).** 6,900 verses with 3,289 numbered entries for 3,288 distinct Persian couplets. Two entries share the reference `3.188`.
+  Between them he tells in prose what happens (`1.s1`, `1.s2` and so on, 126 pieces). Somebody typed the edition of 1898 for the Internet Archive. We compared every word with
+  a scan of the printed book and restored its spelling of 74 words and, in 185 places,
+  its wording, headings and marks of notes ([list](../tool/whinfield_masnavi.json)). A language model (LaBSE) proposed the couplets, in the order of the text; each of the 181 sections
+  was then looked for on its own in the whole book, and we read all sections that were found elsewhere, had low values or skipped couplets.
+  Of 60 verses drawn at random 59 have the right couplet, one the next. What the Persian text lacks stands with the couplet before; a motto in book 1
+  and the conclusion by Rumi's son in book 6 are `1.w1` and `6.w1`.
 - **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
   on time (19.26 to 19.43) are not in the edition of 1920.
+- **Hafez, the whole Divan (Clarke, Hammer-Purgstall).** Clarke's literal English of 1891 and the first German Divan, of 1812, the one that Goethe read, were transcribed
+  at Leipzig for the [Perseus Digital Library](https://github.com/PerseusDL/canonical-farsiLit) (Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US). There each poem has the number
+  of a Persian one, but the verses are counted in the order of each book, and 219 of Hammer's 498 poems have the number of another poem. So we looked for all of them again
+  with a language model (LaBSE): for the poems, among those with the same rhyme letter, once by the Persian and once by Clarke's English, which agreed for 481; then for the verses within the poems.
+  We read the poems where the two ways disagreed and all verses with low values. 4,158 of Clarke's 4,625 verses and 3,884 of Hammer's 4,233 have the number of one of
+  the 4,192 Persian couplets; of 40 drawn at random from each, all were right, one of them only in half. What Qazvini and Ghani's text lacks is called `w1` and so on, also 13 poems of Hammer and one of Clarke.
+  Verses that have moved to another poem stand there, as 354.8. The poems keep the order of the books. We corrected some 200 misread places
+  ([Clarke](../tool/clarke_hafez.json), [Hammer](../tool/hammer_hafez.json)) and left out a poem that was there twice. Clarke's notes are not in the transcription.
 - **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
   Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
 - **Saadi, *Golestan* (Ross).** 230 of the 290 tales and maxims; the edition of 1900 leaves out the others and Saadi's preface. In chapters
   1, 4 and 6 its numbers are those of our text; in the others they drift, so we read the beginnings of all tales in both languages. Two tales that Ganjoor lacks are `2.28b` and `3.4b`.
+- **Saadi, *Bustan* (Clarke).** Clarke's literal prose of 1879, a line for each half-verse. Nobody had typed it, so three readings of two scans in the Internet Archive
+  ([Toronto](https://archive.org/details/bstnbyshaikh00sadiuoft), [Digital Library of India](https://archive.org/details/in.ernet.dli.2015.110309)) were compared: for each word the majority
+  counts, and what no dictionary knows was read again, some of it in the image of the page. A wrong word may still stand here and there; the
+  [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bustan-clarke.tsv) names the page for each couplet, so that it can be corrected.
+  Clarke follows Graf's edition of 1858, in nearly the same order as our text. A language model (LaBSE) proposed the couplets and we read the weakest pairs: 3,979 of his 4,092 have the number of
+  one of the 4,015 Persian couplets, and all of 60 drawn at random were right. The other 113 are called `w1` and so on. He left out some couplets that he found indecent. His footnotes and the accents on names are not there.
+- **Saadi, *Bostan* (Rückert).** Friedrich Rückert's German alexandrines, printed from his papers in 1882. Nobody had typed them, so we read the
+  [scan](https://archive.org/details/bostanausdempers00sadiuoft) in Fraktur three times, with two models for the letters and two ways to cut the page. Where the readings differ or no dictionary knows
+  a word we looked again, often in the image. The verse helped: each line has twelve or thirteen syllables and each couplet rhymes, which showed eight lost or broken words
+  that no dictionary could have found. The [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bostan-rueckert.tsv) names the page for each couplet.
+  Rückert's editor says that he used the first printed text, Harington's of Calcutta. A language model proposed the couplets, with Clarke's English as a bridge, and we read the weakest
+  pairs: 3,664 of the 3,895 have the number of a Persian couplet, and all of 60 drawn at random were right. The other 231 are called `w1` and so on, among them whole tales.
+  For 351 Persian couplets he has none, among them the praise of the Prophet and three tales in chapter 7. The notes are left out.
 - **Khayyam, *Quatrains* (Whinfield).** Whinfield translated 500 quatrains from several manuscripts and editions, Ganjoor has the 178 of the selection of Forughi and Ghani. A language model (LaBSE) proposed
   the most similar ones, with the prose of Nicolas as a bridge, and we read every pair: 109 are the same quatrain and have its number; the other 391 follow as `w1` and
   so on, with Whinfield's own numbers. Those that only begin alike or say something similar were not joined.
 - **Khayyam, *Rubaiyat* (FitzGerald).** He made one poem of what he found in Khayyam, so the stanzas keep his order. Edward Heron-Allen's analysis names the Persian
   sources of each stanza, with the numbers of Whinfield, which lead from 45 stanzas to our text. We read them: 41 have the number of a Persian quatrain, the others are
   `f1`, `f2` and so on. Where he names several, or a stanza has more of another quatrain, we took the closest.
+- **Attar, *Bird-Parliament* (FitzGerald).** FitzGerald retold the *Manteq al-Teyr* in 1,438 verses, printed after his death in 1889. Nobody had typed them, so we took the text that
+  programs had read from two printings, [1889](https://archive.org/details/lettersliteraryr02fitziala) and [1903](https://archive.org/details/lettersliteraryr0007unse), and
+  compared them word by word; the first decides. He left out most of the 189 tales, moved others and wrote transitions of his own. We divided his poem into 114 passages and
+  gave each the number of the Persian tale (`7.2`) or couplets (`19.2.38-47`) that it retells; three have no counterpart and are `w1` to `w3`. So 1,198 of the 4,697 couplets have his
+  English beside them. The passages stand in his order, and this [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bird-parliament-fitzgerald.tsv) names the page of
+  each verse. His notes are there, but for the long Latin quotation from Tholuck in the one on the valleys. The assignments are ours, and in the bird's sermon on the vanities of the world, which gathers images from many tales, others could be defended.
+- **Ghazali, *The Alchemy of Happiness* (Field).** Claud Field's book of 1910 is an abridgement of 23,000 words, made from a Hindustani version of the *Kimiya-ye Saʿadat*. We took the
+  text that programs had read from three scans of the printed book ([this one](https://archive.org/details/alchemyofhappine00algh) decides) and a modern typed one, and compared the four word by word.
+  Field divides his text otherwise than the Persian editions, so we cut his 158 paragraphs where the Persian paragraph changes: 261 passages, each with the number of the paragraph
+  (`rokn.2.67.8`) or paragraphs (`onvan.1.8.1-5`) that it renders or sums up. They cover 439 of the 3,355 paragraphs: most of the four preliminary chapters, and from the pillars the chapters on
+  music, marriage, self-examination and the love of God. We set the places by reading, a language model pointed out doubtful ones, and we read these again; all of 45 drawn at random were right. Where he condenses several pages, the
+  limits of a passage could be set otherwise. The passages stand in his order, his 25 footnotes in the text, and this
+  [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/alchemy-of-happiness-field.tsv) names the page of each.
 - **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
 ### Church Fathers in English
@@ -799,11 +844,117 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   tell; and Steinsaltz (CC BY-NC).
 
   *Kessef Mishneh* (14 texts, 1.1 million words) is from Hebrew Wikisource, which has all 83 treatises, by Wikimedia's dump of December
-  2023. The app gets each page from Hugging Face's interface to that dump, and checks its SHA-256. `python3 tool/kessef_mishneh.py`
+  2023. The app gets each page from Hugging Face's interface to that dump, and checks its SHA-256. `python3 tool/wikisource_maimonides.py`
   finds the pages. They have only the chapters, so the import finds the halakhah by the words that a comment quotes
-  ([how, and how often it is right](DESIGN.md#kessef-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
+  ([how, and how often it is right](DESIGN.md#kessef-mishneh-and-maggid-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
   of the Talmud, 609 of them in *Shoftim*. The import warns of these.
+
+  *Maggid Mishneh* (3 texts, 90,000 words) is from there too, but only some chapters: *Shabbat* 1–10, the whole of *Rest on the Tenth of
+  Tishrei*, *Fasts*, *Megillah and Hanukkah*, *Plaintiff and Defendant* and *Inheritances*, *Leavened Bread* 1–5, 7 and 8, *Creditor and Debtor* 1–9,
+  and single chapters of others. Four lines on *Forbidden Intercourse* are left out.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
+
+### Hebrew books from Wikisource
+
+`hebrew-wikisource` has books that Sefaria lacks, or gives only without a clear licence. `python3 tool/hebrew_wikisource.py FOLDER` finds
+their pages in Wikimedia's dump, which it keeps in the folder, and writes `tool/hebrew_wikisource.json`; then run
+`python3 tool/generate_works.py . hebrew-wikisource`. The tool has the pages of each book in the order for reading. The app gets up to a
+hundred pages at once from Hugging Face's interface to the dump, and checks the SHA-256 of the whole book. A paragraph is a
+passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
+
+- **Chosen** are books that are whole or nearly so. Their authors died by 1933; *Meshekh Chokhmah*, the latest, came out in 1927, and *Chafetz Chaim on Sifra* about 1911. The books say
+  nothing of another site as their source, and have no notes or brackets of an edition of our time.
+- **Not chosen**, for the time being: the Maharal's *Netzach Yisrael*, which has the brackets of a new edition; Parts 2, 4 and 5 of the *Tanya*, since the points of
+  Part 2 are from Torat Emet, and the page does not say whose those of the other two are; books of Rabbi Nachman's circle from the site
+  breslev.eip.co.il; *Torah Or*, without *Bo*, *Beshalach* and *Yitro*; the Rashba on the Talmud, whose edition is not known.
+  *Gur Aryeh*, *Magid Meisharim* and *Gevurot Ari* have additions of our time. In *Tur Bareket* and *Sefer Karnayim* Wikisource puts names and quotations into
+  templates, so words are missing in one place of twenty. *Parashat Derakhim* and *Yikkavu HaMayim* are full of errors from a scan. *Midrash LePerushim* has 43 of
+  70 sermons, *Ayil Meshulash* none of its 102 drawings, and the page of the Zohar does not say where its text is from.
+- **Gaps in the source**: 47 numbers of *Yalkut Shimoni* have no page (19 of 966 in the Torah, 28 of 1,085 in the Prophets and Writings). Some
+  may be with the section before. *Menorat HaMaor* lacks rule 6 of lamp 3, on marriage, and *Chavot Yair* responsum 34, and *Derekh Chaim* Avot 1:7, 9 and 11 and
+  5:3 and 16. About 4,600 references are lost,
+  since the dump has nothing of what a template makes. The import warns of these.
+  Abarbanel lacks Genesis 50, Exodus 5, 11, 36 and 37, and Numbers 18, 30, 34 and 36; some of these he may have explained with the chapter before. *Tochachat Chayim* lacks
+  the portions from *Shemot* to *Yitro*, *Chana Ariel* six portions, and *Berit Menuchah* the ninth way. *Asarah Maamarot* has Part 1 only, *Tosafot Yeshanim*
+  Yoma, Keritot and most of Yevamot.
+- **Left out**: names of categories, tables of contents, and indexes with the pages of a print. In *Tzurat HaOlam*, what Wikisource says about its author, too.
+- **On the Talmud**: *Shitah Mekubetzet* on Ketubot (1.1 million words) and Rabbeinu Chananel on Shabbat (103,000), which our copies from Sefaria lack.
+  `Chapter 3 Leaf 39.17` is paragraph 17 of leaf 39; from chapter 9 on there is a page for the chapter only, and the leaf stands in the text. Rabbeinu Chananel
+  passes over some leaves with legends, such as 88b to 90a. Meiri on Eruvin, Berakhot, Shevuot and Makkot is not chosen: no page says which edition it is.
+- **Poems**: 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Simeon ben Zemah Duran, Israel Najara, Shalom
+  Shabazi and five others, 6,700 words. `3.2` is line 2 of poem 3. Each is a page of its own with notes and links around it. These have no points,
+  so the import takes the pointed lines only. *Keter Malkhut*, the dirges, the penitential prayers and those for the feasts are in the library from Sefaria already.
+  Not chosen are songs whose author is not named or not known by date.
+
+### Arabic books from Wikisource
+
+`python3 tool/arabic_wikisource.py FOLDER` finds the pages of `arabic-wikisource` in the same dump, in its Arabic part, and writes
+`tool/arabic_wikisource.json`; then run `python3 tool/generate_works.py . arabic-wikisource`. A paragraph is a passage: `3.12` is
+paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
+
+- **Chosen** are books by authors who died before 1800, whole or nearly so. Six have vowel points throughout: *Muḫtār al-Ṣiḥāḥ*,
+  *al-Miṣbāḥ al-munīr*, *al-Mustaṣfā*, *Kitāb al-miḥan*, al-Ǧaṣṣāṣ's *Fuṣūl* and ʿIzz al-Dīn's *Qawāʿid al-aḥkām*. Others, such as *Fiqh al-luġa* and *al-Muqtaḍab*, have some. Mostly Wikisource does not say which print a text is from.
+- **74 treatises**, 545,000 words, of 1,400 to 15,000 words each: al-Kindī's *On First Philosophy* and three others, al-Ġazālī's *Munqiḏ min al-ḍalāl* and four others,
+  Averroes' *Decisive Treatise*, Abū Bakr al-Rāzī, al-Ḫūnaǧī and Mullā Ṣadrā on logic, al-Samawʾal and Ibn Ḥazm against Judaism, al-Ǧāḥiẓ against Christianity, creeds and
+  letters of Ibn Qudāma, Ibn Taymiyya and others, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels.
+- **Also from elsewhere**: the *Fihrist*, *Miʿyār al-ʿilm*, *Tahāfut al-falāsifa*, *al-Mustaṣfā*, *Bidāyat al-muǧtahid* and the *Iḥyāʾ*, whole, from OpenITI. Those copies may
+  not be used commercially and are not in the versions for app stores; these are free. The *Canon*, al-Battānī's astronomical book and Averroes on the *Prior Analytics* are in `alcorpus` as well.
+- **Not chosen**: books of which Wikisource has only parts, such as Yāqūt's *Muʿǧam al-buldān* (3 of 5), al-Muqaddasī, al-Qazwīnī and
+  *ʿUyūn al-anbāʾ*; al-Yaʿqūbī's *History*, full of errors from a scan; texts from a site or a modern editor or translator, such as
+  Avicenna's *Naǧāt* and Nāṣir-i Ḫusraw; what the library has already.
+  Nor these: *Darʾ taʿāruḍ al-ʿaql*, *al-Ǧawāb al-ṣaḥīḥ* and *Badāʾiʿ al-fawāʾid*, with headings that seem to be of a modern editor; *Taqrīb al-Tahḏīb*, *al-Rūḥ*,
+  *al-Furūsiyya*, *al-ʿUṯmāniyya*, al-Naǧāšī and Ibn Ḥibbān's *Sīra*, with many words that an editor added in brackets; *al-Muġnī*, the *Muṣannaf* of ʿAbd al-Razzāq,
+  *Madāriǧ al-sālikīn*, *Kitāb al-ʿayn*, *al-Tīǧān* and Ibn al-Hayṯam's *Optics*, of which much is missing; *Miftāḥ dār al-saʿāda*, copied from another site.
+  Of the treatises not these: al-Fārābī on politics, *al-Adab al-ṣaġīr*, *ʿAqīdat al-Ṭaḥāwī*, *Lumʿat al-iʿtiqād*, Aḥmad ibn Ḥanbal against the Ǧahmiyya, Ibn Ḥazm's
+  *Nubaḏ* and others, with headings of a modern editor; al-Abharī's *Īsāġūǧī*, al-Ṣābūnī and al-Siǧzī, with an editor's words in brackets.
+- **Verses are missing** where a template held them, since the dump has no templates. For this *Kitāb al-zahra*, an anthology that was here for a short time without its poems, is gone,
+  and Ibn Šuhayd's *al-Tawābiʿ wa-l-zawābiʿ* and al-Sīrāfī on the grammarians of Basra were not taken. The *Iḥyāʾ* lacks about 14 verses. Two arithmetic books, *Ḫulāṣat al-ḥisāb* and
+  *Raqāʾiq al-ḥaqāʾiq*, were not taken either, since tables or numbers are missing.
+- **Ibn Kathīr's *al-Bidāya wa-l-nihāya*** is in 14 volumes, and the book on the end times is a work of its own. Wikisource has each volume twice, as sections
+  and on a single page; the library takes the sections. About 900 words are only on the single pages, such as the year 537 and some lives of the
+  year 74 and after. The year 317, out of place there, stands between 316 and 318 here.
+  `[ص:401]` is the number of a printed page in this work and is left out; in other books, and twice here, it cites sura 38.
+- **Gaps in the source**: al-Idrīsī lacks climate 7, part 1, and Ibn Khaldūn his preface. *Fiqh al-luġa* is the first of
+  two parts. Of al-Ġazālī's *Iḥyāʾ* there are the preface and books 1 to 28 of 40, of Avicenna's *Canon* books 1 and 3 of 5, and of Ibn Isḥāq parts 1 to 4.
+  The manuscript of Ibn Ḫuzayma ends in the book on the pilgrimage. The blessings after the names of the Prophet and his companions are templates at Wikisource and so are not in the dump; the import
+  warns of about 108,000 places.
+- **Left out**, with a warning: the numbers of printed pages (6,100 in *al-Mabsūṭ* and 1,500 in *al-Muwāfaqāt* stand within a sentence; a passage begins there), names of categories, and what a typist or a modern editor says of the book, such
+  as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*, and 28 headings in Averroes' *Decisive Treatise*.
+- **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
+  such words, for example *al-Buḫalāʾ*, they stay ordinary lines.
+
+### Persian books from Wikisource
+
+`python3 tool/persian_wikisource.py FOLDER` finds the pages of `persian-wikisource` in the same dump, in its Persian part, and writes
+`tool/persian_wikisource.json`; then run `python3 tool/generate_works.py . persian-wikisource`. `3.12` is paragraph 12 of page 3.
+
+- **Three books**, whole: *Zinat al-Majales* of Majd al-Din Mohammad Hoseyni, called Majdi, in nine parts of ten chapters each; and two Sunni works of controversy from Delhi,
+  *Ezalat al-Khafaʾ* on the caliphs and *Tohfeh-ye Esna ʿAshariyyeh* on the Twelver Shia. Wikisource names no edition. The first lines of *Zinat al-Majales* seem to be out of order there.
+- **Not chosen**: what is here from Ganjoor, such as *Kalileh va Demneh* and Attar's *Tazkerat al-Owliya*; books of which only the first part is there, such as Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*
+  and the *Nezam al-Tavarikh*; and what seem to be editions of our time, with notes, such as *Tafsir-e Qorʾan-e Pak*, the *Taqvim al-Tavarikh* and the Shah's journey to Mazandaran.
+- **Left out**, with a warning: the words "translation […]" that someone put after Arabic quotations in the *Tohfeh*. The blessings after the names of the Prophet and his companions were
+  templates in the *Ezalat al-Khafaʾ* and are missing, in about 5,400 places.
+
+### Latin works from Wikisource
+
+`python3 tool/latin_wikisource.py FOLDER` finds the pages of `latin-wikisource` in the same dump, in its Latin part, and writes
+`tool/latin_wikisource.json`; then run `python3 tool/generate_works.py . latin-wikisource`. A paragraph is a passage, and so is a verse of
+a poem: `3.12` is paragraph 12 of page 3, and `345` paragraph or verse 345 of a work on a single page.
+
+- **Chosen** are works that the library lacked, by authors who died long ago, whole or as far as they were written or are preserved: four ancient ones, and medieval
+  and early modern philosophy, history, letters, poetry and science up to Linnaeus, and the thesis of Jean Jaurès (1892). Mostly Wikisource does not say which print a text is from.
+- **Not chosen**, since they seem to come from the *Philological Museum*, whose editions are of our time: Polydore Vergil's *Anglica historia*, Bernard André on Henry VII, the trial of Henry
+  Garnet, Campion's epigrams and elegies, Gentili's *Solymeis*, Fletcher's *Locustae*, Buchanan's *Detectio* and other plays and poems. For a like reason not these: Aquinas *De unitate intellectus* and *De regno*, the
+  *Chronica Rotensis*, Xenophon of Ephesus in Latin, the *Summa dictaminis* of Thomas of Capua, and the commentary on *De anima* III published in 2013.
+- **Nor these**: the decrees of Trent, with gaps; Rheticus' *Narratio prima* and the *Compendium maleficarum*, full of errors from a scan; Birgitta's *Revelationes*, whose pages are mostly markup;
+  Boccaccio's *De mulieribus claris*, Salutati *De laboribus Herculis* and *Ysengrimus*, of which there are only parts; Abelard's logic, with many words added in brackets; what `latin-library`,
+  `scta` or the collections from Migne have already.
+- **Gaps in the source**: the *Epistolae obscurorum virorum* are the first part only, and Nestor's chronicle ends in 1050. Rows of dots in Henry of Huntingdon, 82 paragraphs with them, seem to mark what an
+  editor left out, mostly beside words of Bede and Eutropius. Philoponus is the part on *De anima* III 4 to 9 that Moerbeke translated. Hyginus lacks the fables that the manuscript lacked. On a few title pages words run together, where a line ended.
+- **Left out**, with a warning: names of categories and links to Wikisource in other languages, lists of the pages, the numbers of verses in the margin and of printed pages or leaves, and the
+  notes on the editions below Cardano's life and above *De Paulino et Polla*.
+- **Joined lines**: Ockham, Cajetan and two treatises of Grosseteste have the lines of a print or a screen. The import joins them, and words that a hyphen divided.
+- **Headings** are the names of the pages, lines in capitals, numbers alone, and lines that begin with *Liber*, *Caput*, *Ad v.* and the like, or, in Peter Comestor, *De*.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
 

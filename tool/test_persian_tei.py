@@ -1,5 +1,9 @@
+import json
+import os
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 
 import persian_tei
 
@@ -92,6 +96,81 @@ class PersianTei(unittest.TestCase):
         top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
         self.assertEqual([(d.get('n'), d.find(N + 'head').text, [a.text for a in d.iter(N + 'ab')]) for d in top],
                          [('9', '1', ['aI / b', 'c / d']), ('f2', '2', ['aII / b', 'c / d']), ('2', '3', ['aIII / b', 'c / d'])])
+
+
+    def test_selections_have_the_numbers_of_the_verses_and_the_summaries_between_them(self):
+        page = ('<h2>BOOK I</h2><h3>Story I.<br/>The Lion.</h3><p>He tells<sup>l</sup> of a lion.</p><p>And a hare.</p><h4>Trust.</h4>'
+                '<p>a favor,<br/>b<br/><br/>c<sup>2</sup><br/>d,,<br/>e<br/>f<br/>g<br/>h</p><p>NOTES:</p>'
+                '<ol><li>Koran l. I.</li><li>See the Raz, I. 400.</li></ol><h3>Story II.</h3><p>”Tis x” said ’ y’<br/>z</p>')
+        details = {'words': {'favor': 'favour'}, 'books': {'1': {
+            'places': [[7, 1], [9, 5], ['w1', 7], [3, 9]], 'corrections': [['d,,', 'd,'], ['V ”Tis x', 'V ‘Tis x']]}}}
+        with tempfile.TemporaryDirectory() as folder:
+            with open(os.path.join(folder, 'd.json'), 'w', encoding='utf-8') as f:
+                json.dump(details, f)
+            with zipfile.ZipFile(os.path.join(folder, 'b.epub'), 'w') as book:
+                book.writestr('OEBPS/Text/Section0001.xhtml', page)
+            work = {**WORK, 'form': 'selections', 'archive': 'b', 'details': os.path.join(folder, 'd.json')}
+            with zipfile.ZipFile(os.path.join(folder, 'b.epub')) as book:
+                tei = persian_tei.convert(work, book)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual([(e.tag[len(N):], e.get('n'), ' '.join(''.join(e.itertext()).split())) for e in top], [
+            ('head', None, 'Story I. The Lion.'), ('div', 's1', 'He tellsKoran l. 1. of a lion. And a hare.'), ('head', None, 'Trust.'),
+            ('l', '7', 'a favour, / b'), ('l', '8', 'cSee the Raz, l. 400. / d,'), ('l', '9', 'e / f'), ('l', 'w1', 'g / h'),
+            ('head', None, 'Story II.'), ('l', '3', '’Tis x” said ‘y’ / z')])
+        self.assertEqual([n.text for n in top.iter(N + 'note')], ['Koran l. 1.', 'See the Raz, l. 400.'])
+
+    def test_a_divan_has_the_numbers_of_the_persian_poems_and_couplets(self):
+        line = lambda n, *halves: f'<l n="{n}">' + ''.join(f'<seg n="1">{h} ### </seg>' for h in halves) + '</l>'
+        page = ('<div type="textpart" subtype="letter" n="1" xml:id="Alif">'
+                '<div type="textpart" subtype="poem" n="1">' + line(1, 'Ho ! Saki ,', "say : \" Fnd it !\"") + line(2, 'c', 'd') + line(3, 'e', 'f') + '</div>'
+                '<div type="textpart" subtype="poem" n="2">' + line(1, 'g', 'h') + line(2, '', 'i') + line(3, 'j', 'k') + line(4, 'l') + '</div></div>'
+                '<div type="textpart" subtype="letter" n="2" xml:id="Ba"><div type="textpart" subtype="poem" n="1">'
+                + line(1, 'IV. (4)') + line(2, "(0 friend) 1 go, 'Abid 's", 'm') + line(3, 'n', 'o') + '</div>'
+                '<div type="textpart" subtype="poem" n="2">' + line(1, 'g', 'h') + '</div></div></body>')
+        details = {'words': {'Fnd': 'Find'}, 'corrections': [["'Abid 's", "'Abid's"]],
+                   'poems': {'1.1': [7, '2 1 -'], '1.2': [5, '1 7.4 2'], '2.1': ['-', '- -']}}
+        with tempfile.TemporaryDirectory() as folder:
+            with open(os.path.join(folder, 'd.json'), 'w', encoding='utf-8') as f:
+                json.dump(details, f)
+            work = {**WORK, 'form': 'divan', 'perseus': 'p', 'details': os.path.join(folder, 'd.json')}
+            tei = persian_tei.convert(work, page)
+        poems = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual(poems.get('n'), 'ghazal')
+        self.assertEqual([(p.get('n'), [(v.get('n'), v.text) for v in p]) for p in poems], [
+            ('7', [('2', 'Ho! Saki, / say: “Find it!”'), ('1', 'c / d'), ('w1', 'e / f'), ('4', 'i / j')]),
+            ('5', [('1', 'g / h'), ('2', 'k / l')]),
+            ('w1', [('1', '(O friend) I go, ‘Abid’s / m'), ('2', 'n / o')])])
+
+    def test_a_table_has_the_place_of_each_couplet_and_what_the_persian_text_lacks(self):
+        rows = ('place\tpage\tfirst half\tsecond half\n0.1.1\t1\tIn the name\t"of God!\n0.1.-\t1\ta\tb\n0.1.-\t1\tc\td\n'
+                 '1.2.3\t26\te\tf\n1.2.2\t26\tg\th\n1.1.9\t27\ti\tj\n1.2.4\t27\tk\tl\n')
+        work = {**WORK, 'form': 'table', 'table': 't', 'scans': 's'}
+        body = ET.fromstring(persian_tei.convert(work, rows).encode()).find(f'.//{N}body')[0]
+        self.assertEqual([[(s.get('n'), [(v.get('n'), v.text) for v in s]) for s in c] for c in body], [
+            [('1', [('1', 'In the name / “of God!'), ('w1', 'a / b'), ('w2', 'c / d')])],
+            [('2', [('3', 'e / f'), ('2', 'g / h'), ('4', 'k / l')]), ('1', [('9', 'i / j')])]])
+        self.assertIn('from a scan of', persian_tei.header(work))
+        self.assertIn('from two scans of', persian_tei.header({**work, 'scans': 's, t'}))
+
+    def test_a_retelling_has_the_verses_of_a_place_in_one_passage(self):
+        page = 'place\tpage\tline\tnote\n7.2\t1\ta\t\n7.2\t1\tb\tA note.\nw1\t2\tc\t\n5.1.3-8\t2\td\t\n'
+        work = {**WORK, 'form': 'retelling', 'table': 't.tsv', 'scans': 'a, b', 'compared': 'the texts of two printings'}
+        tei = persian_tei.convert(work, page)
+        self.assertEqual(places(tei)[0], {'7.2': 'a / bA note.', 'w1': 'c', '5.1.3-8': 'd'})
+        self.assertIn('<ab>a /\nb<note>A note.</note></ab>', tei)
+        self.assertIn('the texts of two printings that were compared', tei)
+        with self.assertRaises(AssertionError):
+            persian_tei.convert(work, page + '7.2\t3\te\t\n')
+
+    def test_the_pieces_of_prose_have_the_numbers_of_one_or_several_paragraphs(self):
+        page = 'place\tpage\tkind\ttext\n4.1.2-3\t1\ttitle\tOf & Fire\n4.1.2-3\t1\t\tFire{A note.}, then.\n4.1.2-3\t1\t\tNext.\n1.5\t2\t+\tMore.\n'
+        work = {**WORK, 'form': 'prose', 'table': 't.tsv', 'scans': 'a, b'}
+        tei = persian_tei.convert(work, page)
+        self.assertIn('n="2-3">\n<head>Of &amp; Fire</head>\n<p>Fire<note>A note.</note>, then.</p>\n<p>Next.</p>\n</div>', tei)
+        self.assertIn('<div type="textpart" n="1">\n<div type="textpart" n="5">\n<p>More.</p>', tei)
+        self.assertIn('an abridgement in an order of its own', tei)
+        with self.assertRaises(AssertionError):
+            persian_tei.convert(work, page + '4.1.2-3\t3\t\tAgain.\n')
 
 
 if __name__ == '__main__':

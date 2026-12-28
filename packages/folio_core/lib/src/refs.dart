@@ -463,20 +463,20 @@ final _shownHeading = RegExp(
 /// not a heading.
 String? headingOf(String ref) => _shownHeading.firstMatch(ref.trim())?[1];
 
+final _headTail = RegExp(r'\.?\bhead\d*$');
+
 /// A reference for readers: `John 1:1` for `JHN.1.1`, `John 1:1–18` for a
 /// range, in German `Johannes 1,1–18`, in French `Jean 1,1–18`. Other systems
 /// keep their numbers; headings are named as such.
 String displayRef(String ref, String system, {String language = 'en'}) {
   if (!const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
+    if (!ref.contains('head')) return ref;
     final heading = switch (language) {
       'de' => 'Überschrift',
       'fr' => 'titre',
       _ => 'heading',
     };
-    return ref.replaceAllMapped(
-      RegExp(r'\.?\bhead\d*$'),
-      (m) => '${m.start == 0 ? '' : ', '}$heading',
-    );
+    return ref.replaceAllMapped(_headTail, (m) => '${m.start == 0 ? '' : ', '}$heading');
   }
   final colon = language == 'de' || language == 'fr' ? ',' : ':';
   if (!ref.contains('-')) {

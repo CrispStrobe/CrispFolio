@@ -441,6 +441,52 @@ void main() {
       ]);
     });
 
+    test('stay where a digit of the hundreds is misread on every page', () {
+      // 301 to 399 read as 501 to 599, then as they are.
+      List<int> page(int n, {int off = 0}) => [n + off, n + 1 + off];
+      List<List<int>> book(int off, int to) => [
+        for (var n = 201; n < to; n += 2) page(n, off: n > 300 && n < 400 ? off : 0),
+      ];
+      List<int> numbers(int to) => [for (var n = 201; n < to; n += 2) n];
+      expect(columnNumbers(book(200, 500)), numbers(500));
+      expect(columnNumbers(book(-100, 500)), numbers(500));
+      // At the end of a book as well, and the empty pages after it have none.
+      expect(columnNumbers([...book(200, 380), [], [], []]), [...numbers(380), null, null, null]);
+      // Two such mistakes, one after the other.
+      expect(
+        columnNumbers([
+          for (var n = 201; n < 500; n += 2)
+            page(n, off: n < 301 || n > 399 ? 0 : (n < 390 ? 200 : 100)),
+        ]),
+        numbers(500),
+      );
+      // More pages than a hundred has are no such mistake: the book leaves some out.
+      expect(
+        columnNumbers([
+          for (var n = 1; n < 100; n += 2) page(n),
+          for (var n = 301; n < 500; n += 2) page(n),
+        ]),
+        [for (var n = 1; n < 100; n += 2) n, for (var n = 301; n < 500; n += 2) n],
+      );
+    });
+
+    test('stand on two pages each where a page of Latin faces one of Greek', () {
+      // As in most volumes of Chrysostom, after pages with both languages.
+      final book = [
+        for (var n = 1; n < 40; n += 2) [n, n + 1],
+        for (var n = 41; n < 80; n += 2) ...[
+          [n, n + 1],
+          [n, n + 1],
+        ],
+      ];
+      expect(columnNumbers(book), [for (final p in book) p.first]);
+      // Beginning at an odd place, with pages that say nothing.
+      expect(columnNumbers([[], ...book.skip(20).take(9), [], [], ...book.skip(31)]), [
+        null,
+        for (final p in book.skip(20)) p.first,
+      ]);
+    });
+
     test('are none where there are too few', () {
       expect(
         columnNumbers([

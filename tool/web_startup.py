@@ -13,7 +13,11 @@ SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
 _SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
-_SKIP_PRECACHE_FILES = {"sw.js", ".nojekyll", "flutter_service_worker.js"}
+# These manifests are written after the worker. A reused build directory
+# may still have the previous release's copies.
+_SKIP_PRECACHE_FILES = {
+    "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
+}
 
 
 def optimize(site: Path) -> None:
@@ -51,7 +55,8 @@ def write_service_worker(site: Path, version: str) -> list[str]:
         rel = path.relative_to(site)
         if rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES:
             continue
-        if rel.name.startswith(".") or rel.suffix == ".symbols" or rel.suffix == ".map":
+        # Pages can omit hidden directories even when Git tracks their contents.
+        if any(part.startswith(".") for part in rel.parts) or rel.suffix in {".symbols", ".map"}:
             continue
         # Keep deferred wasm parts out of initial install precache; they are cached on demand.
         if ".part." in rel.name or rel.name.startswith("main.dart_module"):

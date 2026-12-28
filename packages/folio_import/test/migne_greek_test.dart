@@ -65,6 +65,24 @@ $about### [beginning]  (PDF p. 104)
     ]);
   });
 
+  test('columns that the files count wrongly have the numbers of the print', () {
+    const source =
+        '$about### [beginning]  (PDF p. 104)\n\n[col. 524] Ἅγιος. [col. 526] Λουκᾶς. [col. 816] Τέλος.';
+    List<String> columns(String id) => passages(
+      Pack.open(
+        importMigneGreek(
+          source,
+          PackInfo.fromJson({...read('').info.toJson(), 'id': id}),
+        ).pack.build(),
+      ),
+    ).keys.toList();
+    // Only a part of the work is a page off, or all of it.
+    expect(columns('pg72.in-lucam'), ['522.1', '524.1', '816.1']);
+    expect(columns('pg60.hom-in-acta-38'), ['522.1', '524.1', '814.1']);
+    expect(columns('pg53.hom-in-genesim-12'), ['524.1', '526.1', '816.1']);
+    expect(columns('pg82.in-romanos'), ['495.1', '497.1', '787.1']);
+  });
+
   test('lines and columns can break words', () {
     final p = read('''
 # Quis dives salvetur
