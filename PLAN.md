@@ -30,6 +30,55 @@ verified item to history with its test evidence. Keep unfinished checks here.
   Test multilingual semantic search and retrieval of parallel passages.
   Follow the [desktop and memory checks](docs/PLAN.md#reader-checks).
 
+
+### AR-LEX · Offline lexical lookup and paradigms (Arabic first)
+
+Coordinate with [CrispNLP AR-LEX](https://github.com/CrispStrobe/CrispNLP/blob/main/PLAN.md#ar-lex-offline-lexical-services-arabic-first-multilingual).
+Do not duplicate the dictionary screen, `folio inspect ar`, root evidence,
+existing lexical packs or the classical Arabic ranker.
+
+- **AR-LEX-05** Connect existing word inspector and lexicon pages to the
+  [new source-scoped lexical contract](https://github.com/CrispStrobe/CrispNLP/blob/c773c83a58687e10f629efd79ce5722244b1d688/LEXICON.md)
+  and [native generation ABI 4](https://github.com/CrispStrobe/CrispEmbed/blob/fac4dc9461d4b44a95ab821d2715f4c689dde5ea/docs/validation/camel-morph-generation-20261228/README.md).
+  Preserve separate readings by lexeme/POS, source-evidenced root families,
+  past/present/imperative, case/voice/person and attested plural/masdar
+  alternatives; distinguish generated forms, predicted roots and attested
+  text. Do not equate root-family membership with a specific sense.
+  Reuse verified Camel Morph CC BY 4.0 noprob/proofing packs; no default SA
+  disambiguator. Gate rollout on mobile, wasm and signed SDK qualification.
+- **AR-LEX-06/08/12** Audit historical dictionaries per digital edition and
+  preserve notices. Existing Arabic ChainBank CC BY 4.0 and Arabic Verb
+  Statistics CC BY 4.0 are Tier A; old OMW and Wiktionary/Lane digitizations
+  are Tier B. Import Arabic WordNet v4.1 only after complete OEWN and
+  Princeton redistribution notices are verified (the referenced Princeton
+  licence file is absent in the checked release); flag machine-generated
+  translations and review glosses. Qabas ND is excluded. No new duplicate
+  source assets for the existing ChainBank. Distinguish translation language,
+  sense, provenance and licence.
+- **AR-LEX-07/11** Reuse concordance; return actual passages with edition,
+  reference, genre, century and tier; add Tatoeba modern examples only with
+  sentence ID, contributor credit and per-sentence licence. Do not fabricate
+  examples or date a sense based solely on a modern morphology dictionary.
+- **AR-LEX-09/10/15** Check `tool/arabic_camelbert/README.md` before training
+  or quantization: the frozen encoder adds 1/49 development correct and
+  0/40 transfer correct versus its linear baseline; the all-feature transfer
+  model gains 1/40. Existing experiment uses NC-SA OpenITI labels, not Tier A.
+  Compare the current compact native model and deterministic candidates on
+  a fresh reviewed licensed panel before promoting a new encoder. Audit
+  training and teacher lineage separately; permit A-only new training.
+- **AR-LEX-13/14/16** Reuse shared transliteration, diacritics and reader
+  learning UI. Preserve original spelling, DMG display and ambiguity;
+  practice only explicitly evidenced or reference-validated forms.
+  Generalize lexical queries to Greek, Hebrew, Latin and Persian rather
+  than creating a second Arabic-only dictionary engine.
+
+Local native generator reference parity is 67/67 queries per profile
+(2,749 analyses), not an independent scholarly accuracy measurement.
+The native ChainBank index smoke test has 38,883 entries and 63,026
+source-evidenced directed relation records; optimize its cold memory before
+mobile bundling. Keep generated packs external, pin digests, and run no
+data-only CI. App integration, independent evaluation and deployment remain open.
+
 ### P0 · Permanent reader checks
 
 Automate these journeys with small fixtures and repeat them against the published
