@@ -212,6 +212,7 @@ class Collection {
             'historical-arabic-judaica',
             'tafsir',
             'quran-studies',
+            'persian-translations',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -1712,17 +1713,25 @@ final List<Collection> collections = [
       'Field’s Alchemy of Happiness, made from a Hindustani version, has something for one in eight of Ghazali’s '
           'paragraphs. Each passage has the number of the Persian paragraphs that it renders or sums up.',
     ],
-    build: (info, work, fetch) async => importTei(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+    build: (info, work, fetch) async {
+      if (work.place.split('|').first.endsWith('-ocr.txt')) {
+        final result = importOcr(await _verifiedWitness(work, fetch), info);
+        // Independent, unaligned print OCR must not acquire the Persian couplet IDs.
+        result.pack.rename((ref) => 'ocr.${work.id}.$ref');
+        return result;
+      }
+      return importTei(
+        await fetch(
+          Uri.https(
+            'huggingface.co',
+            '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+          ),
         ),
-      ),
-      info,
-      cited: true,
-      headingsAbove: true,
-    ),
+        info,
+        cited: true,
+        headingsAbove: true,
+      );
+    },
   ),
   Collection(
     id: 'church-fathers',

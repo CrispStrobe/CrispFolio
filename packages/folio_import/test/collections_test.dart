@@ -57,6 +57,34 @@ void main() {
     expect(bell.attribution, contains('https://www.gutenberg.org/license'));
   });
 
+  test('independent Hafis print OCR verifies bytes and never borrows aligned references', () async {
+    final collection = named('persian-translations');
+    const path = 'authors/hafez/works/divan/test/en-ocr.txt';
+    const revision = '0123456789012345678901234567890123456789';
+    final raw = Uint8List.fromList(utf8.encode('First paragraph.\n\nSecond paragraph.'));
+    final fields = [
+      'persian-en.hafez-divan-clarke-ocr-test',
+      'en',
+      '1',
+      'Hafez',
+      'The Dīvān (Clarke, raw OCR)',
+      'Clarke 1891',
+      '$path|$revision|${sha256.convert(raw)}',
+      'LicenseRef-Public-Domain',
+      'Toronto',
+    ];
+    final entry = collection.entry(Work(fields.join('\t')));
+    expect(entry.info().licence.storeSafe, isTrue);
+    final files = Files({path: raw});
+    final result = await entry.build(files.call);
+    expect(files.asked.single, contains('/resolve/$revision/$path'));
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 2);
+    expect(refsOf(pack).every((ref) => ref.startsWith('ocr.${entry.info().id}.')), isTrue);
+    final corrupt = Files({path: 'corrupted'});
+    await expectLater(entry.build(corrupt.call), throwsFormatException);
+  });
+
   test('private Quran files are checked and stay outside corpus downloads', () {
     for (final id in ['quran', 'bubenheim']) {
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));

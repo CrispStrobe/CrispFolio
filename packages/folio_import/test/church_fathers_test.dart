@@ -95,7 +95,7 @@ void main() {
             if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
       };
       for (final (i, w) in sources.indexed) {
-        expect(works[i].place, endsWith(w['file']! as String));
+        expect(works[i].place.split('|').first, endsWith(w['file']! as String));
         if (w.containsKey('of')) {
           expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
         }

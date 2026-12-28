@@ -595,7 +595,15 @@ def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
         licence = credit = source_url = ''
-        if 'perseus' in w:
+        place = w['file']
+        description = ''
+        if w.get('form') == 'raw-ocr':
+            if not re.fullmatch(r'[a-f0-9]{40}', w['revision']) or not re.fullmatch(r'[a-f0-9]{64}', w['sha256']):
+                raise ValueError(f"Unpinned OCR edition: {w['id']}")
+            place = f"{place}|{w['revision']}|{w['sha256']}"
+            licence, credit, source_url = 'LicenseRef-Public-Domain', w['credit'], w['source_url']
+            description = 'Uncorrected independent print OCR; no Persian passage alignment.'
+        elif 'perseus' in w:
             licence = 'CC-BY-SA-3.0-US'
             credit = 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US'
             source_url = f"https://github.com/PerseusDL/canonical-farsiLit/blob/master/data/hafez/divan/{w['perseus']}.xml"
@@ -608,8 +616,8 @@ def wikisource_translations(file='wikisource_works.json', language='en'):
                 credit = f'Internet Archive, {scans}; public-domain historical translation'
                 source_url = f"https://archive.org/details/{scans.split(',')[0].strip()}"
         yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], licence, credit,
-                  source_url=source_url)
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), place, licence, credit,
+                  description=description, source_url=source_url)
 
 
 def german_fathers():
