@@ -31,8 +31,9 @@ final List<Command> _textCommands = [
     const [_text],
     (library, a) async {
       final provider = LocalPassageProvider(list: () => library.packs, open: library.open);
-      if (!library.packs.any((p) => p.id == a['text']))
+      if (!library.packs.any((p) => p.id == a['text'])) {
         throw UserError('No such installed edition');
+      }
       return (await provider.usage(a['text'] as String)).toJson();
     },
     (r) => const JsonEncoder.withIndent('  ').convert(r),

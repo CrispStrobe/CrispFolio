@@ -1,4 +1,5 @@
 """Generate concise reader link facts from the reviewed VN bibliographic snapshot."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -29,7 +30,34 @@ def column(value, plato):
     return 5*int(m[1])+ord(m[2])-ord('a'),int(m[3] or 0)
 
 
-def generate(snapshot):
+def generate(snapshot, receipt=None):
+    receipt=receipt or json.loads((HERE/"vn_local_link_receipt.json").read_text())
+    pin=json.loads((HERE/"vetera_commentaries_revision.json").read_text())
+    if any(receipt[k]!=pin[k] for k in ("registry_sha256","hf_revision")):
+        raise ValueError("Link receipt does not match edition release")
+    raw=(HERE/'vetera_commentaries.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=pin['registry_sha256']:
+        raise ValueError('Edition registry digest mismatch')
+    published={(p['slug'],p['language']):p for p in json.loads(raw)['works']}
+    if len(receipt['witnesses'])!=len(published):raise ValueError('Incomplete witness receipt')
+    local={}
+    seen_witnesses=set()
+    for witness in receipt["witnesses"]:
+        slug,lang=witness["slug"],witness["language"]
+        key=(slug,lang)
+        p=published[key]; old=p.get('reuse')
+        tier='b' if p['source']['license_code']=='CC-BY-SA-4.0' else 'a'
+        expected=f'vetera-commentaries-{tier}.{slug}-{lang}'
+        if (key in seen_witnesses or witness['edition_id']!=expected or
+                witness['sha256']!=(old or p)['sha256'] or
+                witness['revision']!=(old['revision'] if old else pin['hf_revision']) or
+                witness['sections']!=p['sections']):raise ValueError('Witness receipt mismatch')
+        seen_witnesses.add(key)
+        # Taylor is mixed historical/modern; do not advertise until cleared.
+        if slug=="proclus-in-platonis-cratylum" and lang=="en":continue
+        key=(slug,lang)
+        if key in local:raise ValueError("Duplicate witness")
+        local[key]=witness
     rows=[]
     related={}
     seen=set()
@@ -40,6 +68,7 @@ def generate(snapshot):
         for t in w['targets']:
             key=TARGETS[t]
             related.setdefault(key,set()).update(i for i in w['local_ids'] if not i.startswith('greek-commentary.'))
+            related[key].update(v['edition_id'] for (s,l),v in local.items() if s==slug)
         for x in w['links']:
             target,locus=x['target'].split(':')
             key=TARGETS[target]
@@ -53,6 +82,9 @@ def generate(snapshot):
                 raise ValueError(f'Duplicate section {identity}')
             seen.add(identity)
             row=[key,slug,w['author'],str(x['section_id']),x['section'],locus]
+            for lang in ('grc','en'):
+                v=local.get((slug,lang))
+                row.append(v['edition_id'] if v and x['section_id'] in v['matched_section_ids'] else '-')
             if any('\t' in a or '\n' in a or "'''" in a for a in row):
                 raise ValueError(row)
             rows.append('\t'.join(row))

@@ -1119,7 +1119,7 @@ def reichenau_ground_truth():
                 or lang in seen):
             raise ValueError('Unexpected Reichenau reading edition ' + w['id'])
         seen.add(lang)
-        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], 'Reichenau (collection)',
+        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], '',
                   'Reichenau ground truth: ' + titles[lang] + ' training excerpts',
                   'BLB corrected training pages, v1 (2024)', '|'.join((w['path'], revision, w['sha256'])),
                   w['licence'], w['credit'], description=w['notes'], source_url=w['source_url'])

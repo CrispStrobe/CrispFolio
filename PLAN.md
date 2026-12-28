@@ -191,12 +191,11 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
 | VN-02 | Review future Greek edition changes against the pinned source register. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
 | VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
-| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify publication and readback of the three independent extracts before registration. |
+| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify edition rights and secure independent publication of the historical Taylor extract before registration. |
 
 
 ### Vetera Novis full-catalogue follow-up (VN-05–11, 2026-12-28)
 
-VN-01–04 are tracked separately in PR #178; do not duplicate or replace existing pinned witnesses. This lane owns the additional catalogue/language inventory and clearance pipeline. See [VN licensing and acquisition](docs/VETERA-LICENSING.md) once the inventory is staged.
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
