@@ -293,6 +293,18 @@ Completed plan items and lanes, newest first.
 - **Verification.** At `346ad2a6` the combined run passed 1,373 package tests,
   448 browser tests and 349 app tests. Both web build configurations passed.
   The subsequent integrations have separate checks.
+- **Arrian and Dionysius Thrax in English.** Arrian's *Indica*, chapters 1 to 17, his *Voyage round the Black Sea* and the oldest Greek grammar, from Wikisource, 13,000 words, stand beside the Greek.
+  The *Voyage* has no numbers in the print of 1805; each of its 25 chapters begins where the Greek does.
+- **Megasthenes in English.** The fragments of his book on India, translated by McCrindle, stand beside the Greek and Latin of Müller, who counts them otherwise: they were matched by the ancient authors
+  who quote them. Another 23 that only Schwanbeck has follow.
+- **Misprints in the works from Wikisource.** Some 500 mistakes in 64 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
+  in Cicero, the “Sing” with which *Hero and Leander* begins. See [Sources](SOURCES.md#ancient-and-medieval-works-in-english-wikisource).
+- **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
+  These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.
+  Real brackets and the numbers of articles, `13)`, stay. All 153 volumes were imported before and after; only these and three with broken codes of letters differ.
+- **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
+  See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 
 ## 2026-12-27
 
@@ -338,7 +350,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Vincent of Lérins, Theodoret, Salvian, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Ephrem and other Syrian poets in German.** 298 works, 7,365,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies in German.** 307 works, 7,499,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

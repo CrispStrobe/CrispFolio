@@ -32,6 +32,8 @@ modern restricted apparatus or third-party PDF files are copied.
   volumes are labelled accordingly. Charter corpora use document-order
   reader references where source numbering is absent. Refine individual work and language
   boundaries in a subsequent pass.
+  In ten volumes the source lost the letters of the note marks but kept their brackets and strokes, `nostriʹ)`.
+  The importer (`mgh.dart`) takes them out; the mirrored files stay as they are.
 * **School of Salamanca**: [works and authoritative TEI archive](https://www.salamanca.school/works.html).
   64 TEI documents in the actual download; 63 passed explicit CC BY 4.0,
   complete digital edition declaration and approved/revised status checks.
