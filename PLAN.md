@@ -266,3 +266,6 @@ on free runners and avoid duplicate jobs for data-only changes.
 
 - [x] Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
 - [x] [DCGAS Arabic scholarly witnesses](docs/DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.
+
+- [x] Nine dense-supplement Hallberg/Hindawi books, exact source colophons and contributor attribution; HF revision `8346d7ae9212e6d7517a0836b02aa7cea7e69278` independently reopened, catalog/manifest/audit verified. 140 HQ reader titles, including newly indexed coverage and six explicitly labelled modern translations.
+- [ ] DIA-01 / COR-03: seek separate edition/transcription grants for Maqraah classical primers and The Nahwi Perowne Āǧurrūmiyya; verify Sanadset source-level rights/mark provenance. Prioritize original authored 11th–19th-century prose, independent editorial groups and human-reviewed gold; do not treat modern translations or omitted vowels as classical reference truth.
