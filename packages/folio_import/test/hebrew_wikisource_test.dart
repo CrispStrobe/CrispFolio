@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(33));
+    expect(works, hasLength(35));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);

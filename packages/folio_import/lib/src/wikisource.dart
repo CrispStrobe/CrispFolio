@@ -68,7 +68,11 @@ class WikisourcePages {
             ];
       for (final (i, (paragraph, heading)) in paragraphs.indexed) {
         final first = pack.tokenCount;
-        final gap = arabic ? _blessing : _lost;
+        final gap = arabic
+            ? _blessing
+            : book.startsWith('שיטה מקובצת')
+            ? _lostAtStop
+            : _lost;
         if (poems ? 0 : gap.allMatches(paragraph).length case final lost when lost > 0) {
           result.warn(
             arabic ? 'blessing that the source lacks' : 'reference that the source lacks',
@@ -278,7 +282,8 @@ final _heading = RegExp(
 
 /// The names of categories, and headings of lists that the dump lacks, if they are the last lines of a page.
 final _below = {
-  ...'הערות|הערות שוליים|מראי מקומות|טקסטים מנוקדים|תניא|קבלה|הקדמות|מחלוקות ביהדות'.split('|'),
+  ...'הערות|הערות:|הערות ויקיעורך:|שיטה מקובצת'.split('|'),
+  ...'הערות שוליים|מראי מקומות|טקסטים מנוקדים|תניא|קבלה|הקדמות|מחלוקות ביהדות'.split('|'),
   ...'האר"י|כיבוד אב ואם|אבלות|קדיש|ארץ ישראל|קבורה|נכרי|ברכות הראיה|ברכות|עבודת אלילים|כישוף|שכירות'
       .split('|'),
   ...'עדויות|שחיטה|מס|דיני תערובות|מאכלות אסורות|חלומות|נישואין|בגדים|נדרים|ברית מילה|סת"ם'.split(
@@ -293,6 +298,9 @@ final _spaces = RegExp(r'[^\S\u2003]+');
 
 /// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.
 final _lost = RegExp(r'\S  \S|\S [:.,)]|\( ?\)');
+
+/// The same where the typist often put two blanks between words.
+final _lostAtStop = RegExp(r'\S [:.,)]|\( ?\)');
 
 /// Arabic Wikisource has templates for the blessings after the names of the Prophet and his companions.
 final _blessing = RegExp(r'\S  \S|(?:الله|النبي|رسوله|نبيه) (?:[:،؛)]|\.(?!\.))');
