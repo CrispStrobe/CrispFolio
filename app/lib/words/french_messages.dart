@@ -329,9 +329,10 @@ const frenchMessages = {
   'Persian Digital Library': 'Bibliothèque numérique persane',
   'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
       'Poésie et prose persanes, de Roudaki et Ferdowsi à Hafez, Djami et Iqbal',
+  'Persian Classics from Ganjoor': 'Classiques persans de Ganjoor',
   'Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of the Birds, the Alchemy of Happiness, Beyhaqi’s history, mystics and philosophers': 'Classiques persans absents de la Bibliothèque numérique persane : le Golestan entier, Khayyam, la Conférence des oiseaux, l’Alchimie du bonheur, l’histoire de Beyhaqi, des mystiques et des philosophes',
   'Persian Poets in English': 'Poètes persans en anglais',
-  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, and Iqbal': 'Traductions anciennes à côté du texte persan : le premier livre du Masnavi de Rumi, des poèmes de Hafez, et Iqbal',
+  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Saadi’s Golestan, poems of Hafez, and Iqbal': 'Traductions anciennes à côté du texte persan : le premier livre du Masnavi de Rumi, le Golestan de Saadi, des poèmes de Hafez, et Iqbal',
   'Church Fathers in English': 'Pères de l’Église en anglais',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',

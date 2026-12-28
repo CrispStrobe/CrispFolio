@@ -121,6 +121,7 @@ class Tei:
         self.out = []
         self.open = []
         self.count = {}
+        self.above = []
 
     def enter(self, path):
         """Closes and opens divisions until the one with this path is open."""
@@ -133,10 +134,13 @@ class Tei:
             self.out.append(f'<div type="textpart" n="{escape(n)}">\n')
 
     def head(self, text):
-        if text:
+        """A heading, unless the one right above it says the same."""
+        if text and text not in self.above:
+            self.above.append(text)
             self.out.append(f'<head>{escape(text)}</head>\n')
 
     def unit(self, halves, notes):
+        self.above = []
         path = tuple(self.open)
         self.count[path] = n = self.count.get(path, 0) + 1
         text = escape(' / '.join(halves)) + ''.join(f'<note>{escape(note)}</note>' for note in notes)

@@ -176,6 +176,40 @@ def poems(work, page):
     return out
 
 
+def roman(numeral):
+    values = [{'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100}[c] for c in numeral]
+    return sum(-v if v < after else v for v, after in zip(values, values[1:] + [0]))
+
+
+def tales(work, page):
+    """Chapters of numbered tales, each tale one passage. The runs of a chapter are as in [persian_places], but a tale
+    that the Persian text lacks has a place of its own, `28b`, and a tale may begin within another."""
+    out = []
+    for piece in re.split(r'(?=<h2[^>]*>CHAPTER )', page)[1:]:
+        piece = piece.split('<footer')[0]
+        chapter = roman(re.match(r'<h2[^>]*>CHAPTER ([IVX]+)<', piece)[1])
+        runs, found = work['places'][str(chapter)], {}
+        name, *rest = re.split(r'<h4[^>]*>([IVXLC]+)</h4>', piece)
+        for numeral, text in zip(rest[::2], rest[1::2]):
+            number = roman(numeral)
+            persian, english = [run for run in runs if run[1] <= number][-1]
+            place = persian if isinstance(persian, str) else str(persian + number - english)
+            text, *end = re.split(r'<h2[^>]*>THE CONCLUSION OF THE BOOK</h2>', text)
+            for place, text in [(place, text), *((work['conclusion'], t) for t in end)]:
+                for p in map(plain, re.findall(r'<p[^>]*>(.*?)</p>', text, re.S)):
+                    if set(p) <= set('* '):
+                        continue
+                    place = next((at for start, at in work.get('within', {}).items() if p.startswith(start)), place)
+                    found.setdefault(place, []).append(p)
+        title = plain(re.search(r'<p[^>]*>(.*?)</p>', name, re.S)[1])
+        out.append(f'<div type="textpart" subtype="chapter" n="{chapter}">\n<head>Chapter {chapter}. {escape(title)}</head>\n')
+        for place in sorted(found, key=lambda n: (int(n.rstrip('b')), n)):
+            text = ''.join(f'<p>{escape(p, False)}</p>\n' for p in found[place])
+            out.append(f'<div type="textpart" subtype="tale" n="{place}">\n{text}</div>\n')
+        out.append('</div>\n')
+    return out
+
+
 def header(work):
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -195,7 +229,7 @@ what the translator has beyond the Persian couplet stands with the one before. P
 
 
 def convert(work, page):
-    body = {'story': story, 'chapters': chapters, 'poems': poems}[work['form']](work, page)
+    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 

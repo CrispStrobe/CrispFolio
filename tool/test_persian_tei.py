@@ -62,6 +62,18 @@ class PersianTei(unittest.TestCase):
         self.assertEqual(found, {'ghazal.81': 'a / b', 'poem.2': 'c / bOn it.'})
         self.assertEqual(heads, [('I', 0), ('II', 1)])
 
+    def test_tales_have_the_numbers_of_the_persian_text(self):
+        tale = '<h4 id="x">{}</h4><p id="y">{}</p>'
+        page = ('<h2 id="a">CHAPTER II</h2><p>Of Dervishes</p>' + tale.format('I', 'One.') + tale.format('III', '<i>Three</i>.') + '<p>* * *</p>' +
+                tale.format('IV', 'Not there.') + tale.format('V', 'Five.</p><p>In it six.') +
+                '<h2>THE CONCLUSION OF THE BOOK</h2><p>Done.</p><footer>x</footer>')
+        tei = persian_tei.convert({**WORK, 'form': 'tales', 'conclusion': '9', 'within': {'In it': '5'},
+                                   'places': {'2': [[1, 1], [2, 3], ['2b', 4], [4, 5]]}}, page)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual([(d.get('n'), [p.text for p in d]) for d in top.findall(N + 'div')],
+                         [('1', ['One.']), ('2', ['Three.']), ('2b', ['Not there.']), ('4', ['Five.']), ('5', ['In it six.']), ('9', ['Done.'])])
+        self.assertEqual(top.find(N + 'head').text, 'Chapter 2. Of Dervishes')
+
 
 if __name__ == '__main__':
     unittest.main()

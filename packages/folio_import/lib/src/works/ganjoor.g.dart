@@ -10,7 +10,7 @@ ganjoor.saadi.nasr	fa	106	Saadi	Prose treatises	رسائل نثر، سعدی ش�
 ganjoor.saadi.majales5	fa	78	Saadi	Majales-e Panjganeh	مجالس پنجگانه، سعدی شیرازی	ganjoor/saadi-majales5.xml
 ganjoor.moulavi.fhmfh	fa	596	Jalāl al-Dīn Rūmī	Fihi Ma Fihi	فیه ما فیه، مولوی	ganjoor/moulavi-fhmfh.xml
 ganjoor.moulavi.7m	fa	293	Jalāl al-Dīn Rūmī	Majales-e Sabʿeh	مجالس سبعه، مولوی	ganjoor/moulavi-7m.xml
-ganjoor.attar.manteghotteyr	fa	681	Attar of Nishapur	Manteq al-Teyr (The Conference of the Birds)	منطق‌الطیر، عطار نیشابوری	ganjoor/attar-manteghotteyr.xml
+ganjoor.attar.manteghotteyr	fa	680	Attar of Nishapur	Manteq al-Teyr (The Conference of the Birds)	منطق‌الطیر، عطار نیشابوری	ganjoor/attar-manteghotteyr.xml
 ganjoor.attar.tazkerat-ol-ouliya	fa	2110	Attar of Nishapur	Tazkerat al-Owliya (Lives of the Saints)	تذکرة الأولیاء، عطار نیشابوری	ganjoor/attar-tazkerat-ol-ouliya.xml
 ganjoor.ghazzali.kimia	fa	2680	Al-Ghazali	Kimiya-ye Saʿadat (The Alchemy of Happiness)	کیمیای سعادت، محمد غزالی	ganjoor/ghazzali-kimia.xml
 ganjoor.ghazzali.pandname	fa	54	Al-Ghazali	Pandnameh	پندنامه، محمد غزالی	ganjoor/ghazzali-pandname.xml
@@ -34,7 +34,7 @@ ganjoor.valad.robabname	fa	1343	Sultan Valad	Robabnameh	رباب‌نامه، س
 ganjoor.khajenasir.akhlagh	fa	725	Nasir al-Din Tusi	Akhlaq-e Naseri	اخلاق ناصری، خواجه نصیرالدین طوسی	ganjoor/khajenasir-akhlagh.xml
 ganjoor.khajenasir.osaf	fa	111	Nasir al-Din Tusi	Owsaf al-Ashraf	اوصاف الاشراف، خواجه نصیرالدین طوسی	ganjoor/khajenasir-osaf.xml
 ganjoor.khajenasir.mohtashami	fa	916	Nasir al-Din Tusi	Akhlaq-e Mohtashami	اخلاق محتشمی، خواجه نصیرالدین طوسی	ganjoor/khajenasir-mohtashami.xml
-ganjoor.khajenasir.meyar	fa	310	Nasir al-Din Tusi	Meʿyar al-Ashʿar	معیار الاشعار، خواجه نصیرالدین طوسی	ganjoor/khajenasir-meyar.xml
+ganjoor.khajenasir.meyar	fa	308	Nasir al-Din Tusi	Meʿyar al-Ashʿar	معیار الاشعار، خواجه نصیرالدین طوسی	ganjoor/khajenasir-meyar.xml
 ganjoor.zahiri.sendbad	fa	543	Zahiri Samarqandi	Sendbadnameh	سندبادنامه، ظهیری سمرقندی	ganjoor/zahiri-sendbad.xml
 ganjoor.jami.divanj	fa	2659	Jami	Divan	دیوان اشعار، جامی	ganjoor/jami-divanj.xml
 ganjoor.jami.baharestan	fa	305	Jami	Baharestan	بهارستان، جامی	ganjoor/jami-baharestan.xml

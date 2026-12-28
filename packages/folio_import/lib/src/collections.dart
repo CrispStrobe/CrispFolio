@@ -615,11 +615,9 @@ const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 /// Where the older translations are, as tool/early_tei.py makes them.
 const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
-/// Where the translations of Persian poets are, as tool/persian_tei.py makes them.
-const _persianCommit = '13c4f37834932a96fde72ab515930dd973a739e8';
-
-/// Where the Persian works from Ganjoor are, as tool/ganjoor_tei.py makes them.
-const _ganjoorCommit = 'ba15355fabec8dc8ac9114a010502010b54328cd';
+/// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
+/// and tool/persian_tei.py make them.
+const _persianCommit = '23db8c8aea523f108e6c107b3bf4778835d80302';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1495,7 +1493,7 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'ganjoor',
-    title: 'Ganjoor',
+    title: 'Persian Classics from Ganjoor',
     about:
         'Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of '
         'the Birds, the Alchemy of Happiness, Beyhaqi’s history, mystics and philosophers',
@@ -1510,7 +1508,7 @@ final List<Collection> collections = [
       await fetch(
         Uri.https(
           'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/$_ganjoorCommit/${work.place}',
+          '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
         ),
       ),
       info,
@@ -1522,8 +1520,8 @@ final List<Collection> collections = [
     id: 'persian-translations',
     title: 'Persian Poets in English',
     about:
-        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, '
-        'and Iqbal',
+        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Saadi’s '
+        'Golestan, poems of Hafez, and Iqbal',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
@@ -1533,6 +1531,7 @@ final List<Collection> collections = [
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
       'The verses of Hafez are translated freely, a whole ghazal at a time.',
+      'The English Golestan lacks sixty of the tales and Saadi’s preface.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

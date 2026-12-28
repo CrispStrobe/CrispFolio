@@ -1346,6 +1346,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Ruricius of Limoges': {
     'Epistulae': ['Epistolae'],
   },
+  'Saadi': {
+    'Golestan': ['The Gulistan'],
+  },
   'Sallust': {
     'Catilinae Coniuratio': ['Bellum Catilinae'],
     'Invective Against Cicero': ['pseudo In Ciceronem'],

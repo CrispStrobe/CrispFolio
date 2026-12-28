@@ -57,7 +57,7 @@ class GanjoorTei(unittest.TestCase):
         found, heads, _ = converted({
             '/p/w/_cat': category([poem('/p/w/khateme', 'خاتمه'), poem('/p/w/dibache', 'دیباچه'), poem('/p/w/fehrest', 'فهرست')],
                                   [('/p/w/bab1', 'باب اول')]),
-            '/p/w/bab1/_cat': category([poem('/p/w/bab1/sh1')]),
+            '/p/w/bab1/_cat': category([poem('/p/w/bab1/sh1', 'باب اول')]),
             '/p/w/khateme': PROSE, '/p/w/dibache': PROSE, '/p/w/bab1/sh1': PROSE,
         })
         self.assertEqual(list(found), ['preface.1', '1.1.1', 'end.1'])
