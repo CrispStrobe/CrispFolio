@@ -538,6 +538,11 @@ GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR
 benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
 
+The [Greek commentary refresh](VETERA_NOVIS_COMMENTARIES.md) separately reviews 21 works,
+validates nine existing mirrored Greek payloads, and records the independently sourced
+Hayduck partitions and Taylor extracts pending HF publication. It does not import new
+Vetera Novis full-text exports without authorized access.
+
 ### Augustine in Latin (Latin Wikisource)
 
 The pages marked "(ed. Migne)" have the edition of J.-P. Migne (Paris 1841, public domain), encoded by

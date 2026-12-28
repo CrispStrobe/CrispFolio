@@ -191,7 +191,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
 | VN-02 | Review future Greek edition changes against the pinned source register. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
 | VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
-| VN-04 | Connect commentary passages to the original Aristotle/Plato passages and related commentaries in the existing scholarly reader. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
+| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify publication and readback of the three independent extracts before registration. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 

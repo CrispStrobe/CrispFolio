@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderWrap, WrapParentData;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -236,14 +237,7 @@ class InterlinearText extends StatelessWidget {
               child: padded,
             )
           : padded;
-      final child = Semantics(
-        button: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => onWord(u.from),
-          child: box,
-        ),
-      );
+      final child = Semantics(button: true, onTap: () => onWord(u.from), child: box);
       final request = reveal;
       if (request == null || !request.pending || request.token < u.from || request.token >= u.to) {
         return child;
@@ -262,11 +256,40 @@ class InterlinearText extends StatelessWidget {
       );
     }
 
-    final grid = Wrap(
-      textDirection: direction,
-      spacing: 6,
-      runSpacing: 10,
-      children: [for (final u in units) unit(u)],
+    // One GestureDetector for the whole Wrap instead of one per word: hit-test
+    // RenderWrap's direct children only on tap, avoiding ~25 TapGestureRecognizers
+    // and RenderPointerListeners per interlinear verse.
+    BuildContext? wrapContext;
+    final grid = GestureDetector(
+      excludeFromSemantics: true,
+      behavior: HitTestBehavior.translucent,
+      onTapUp: (details) {
+        final ctx = wrapContext;
+        if (ctx == null || !ctx.mounted) return;
+        final wrap = ctx.findRenderObject();
+        if (wrap is! RenderWrap || !wrap.hasSize) return;
+        final pos = details.localPosition;
+        var child = wrap.firstChild;
+        for (var i = 0; child != null && i < units.length; i++) {
+          final data = child.parentData! as WrapParentData;
+          if (child.hasSize && (data.offset & child.size).contains(pos)) {
+            onWord(units[i].from);
+            return;
+          }
+          child = data.nextSibling;
+        }
+      },
+      child: Builder(
+        builder: (ctx) {
+          wrapContext = ctx;
+          return Wrap(
+            textDirection: direction,
+            spacing: 6,
+            runSpacing: 10,
+            children: [for (final u in units) unit(u)],
+          );
+        },
+      ),
     );
     return cursor ? MouseRegion(cursor: SystemMouseCursors.click, child: grid) : grid;
   }

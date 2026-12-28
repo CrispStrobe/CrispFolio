@@ -341,4 +341,32 @@ void main() {
     final mismatch = await reader.toggleColumn('other', roomy: true);
     expect(mismatch, isA<BesideNeedsMatching>());
   });
+
+  testWidgets('tapping any word column in InterlinearText selects its exact token', (tester) async {
+    final pack = Pack.open(
+      (PackBuilder(info('gr', 'grc', 'bible'))
+            ..passage('JHN.1.1')
+            ..token('ἐν', after: ' ')
+            ..token('ἀρχῇ', after: ' ')
+            ..token('λόγος', after: '.'))
+          .build(),
+    );
+    final tapped = <int>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: InterlinearText(
+            pack: pack,
+            units: interlinear(pack, 0),
+            size: 18,
+            onWord: tapped.add,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('ἐν'));
+    await tester.tap(find.text('archē'));
+    await tester.tap(find.text('λόγος.'));
+    expect(tapped, [0, 1, 2]);
+  });
 }

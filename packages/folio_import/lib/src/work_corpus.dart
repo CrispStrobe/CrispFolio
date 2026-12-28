@@ -6,6 +6,7 @@ import 'church_contents.dart';
 import 'mgh_contents.dart';
 import 'graeca_contents.dart';
 import 'translators.dart';
+import 'vn_links.g.dart';
 
 /// A text to download: one line of a [collection], or an entry of the catalogue.
 /// Or a facsimile of a work, which is only looked at.
@@ -119,7 +120,7 @@ extension Books on WorkGroup<CorpusText> {
   Set<String> get relatedIds {
     final ids = variants.map((t) => t.id).toSet();
     final related = <String>{};
-    for (final entry in commentariesByText.entries) {
+    for (final entry in [...commentariesByText.entries, ...greekCommentariesByText.entries]) {
       if (ids.contains(entry.key)) related.addAll(entry.value);
       if (entry.value.any(ids.contains)) related.add(entry.key);
     }
