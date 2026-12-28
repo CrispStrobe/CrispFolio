@@ -2,7 +2,7 @@
   "edition": "Proclus, Στοιχείωσις θεολογική, ed. Georg Friedrich Creuzer, Initia philosophiae ac theologiae ex Platonicis fontibus ducta III, Frankfurt, 1822.",
   "licence": "LicenseRef-Public-Domain",
   "rights_evidence": "1822 Greek print, editor died 1858. Direct reading of public-domain pages. Joined texts retain the existing Wroot Press CC BY 4.0 credit and notice for the earlier encoding.",
-  "credit": "Georg Friedrich Creuzer (ed.), 1822, pp. 22 and 92. New transcription from print images by CrispFolio (AI-assisted), 2026-12-29.",
+  "credit": "Georg Friedrich Creuzer (ed.), 1822, pp. 22, 92 and 256. New transcription from print images by CrispFolio (AI-assisted), 2026-12-29.",
   "archive_id": "creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822",
   "archive_zip": "Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_jp2.zip",
   "method": "Visual transcription of the Greek body only from the linked 1822 print. Joined words split across printed lines, omitted note calls and apparatus, regularized letter shapes and spacing, encoded in NFC. A paragraph break marks each join. Editorial punctuation is retained where legible.",
@@ -41,6 +41,23 @@
       "joined_text_sha256": "f459f24958e3df2ae86a752333d1109d1db52449fcfa895b7caa09198d68fe24",
       "uncertainties": [
         "The high points and accents have had a single visual reading. The last word split across lines 3 and 4 is joined."
+      ]
+    },
+    {
+      "proposition": 171,
+      "page": 256,
+      "leaf": 271,
+      "scan_url": "https://archive.org/details/creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822/page/n271/mode/1up",
+      "scan_member": "Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_jp2/Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_0271.jp2",
+      "scan_sha256": "4a3fcbac176a5921817ef3e64544b033a6f154e0838778939af1b77340a34d21",
+      "lines": "1–2, before ροβʹ",
+      "base_id": "el.171",
+      "base_text_sha256": "deb10620b9012326aed549ff5fda3175184c56db2f8d0946fe4c4074f8187158",
+      "text": "Εἰ οὖν καὶ πλῆθος ἅπας νοῦς, ἀλλ᾽ ἡνωμένον πλῆθος· πρὸ γὰρ τοῦ διῃρημένου συνεπτυγμένον καὶ ἐγγυτέρω τοῦ ἑνός.",
+      "text_sha256": "2d99ddfd998a085d2b78477b5d2df676ed0729f7515a2c20d6f96e8b35fbee4a",
+      "joined_text_sha256": "784db9d75f9bc64631d73be09192c0212ac7989b9cbd30430676064e30ffcbfa",
+      "uncertainties": [
+        "The small diacritics on διῃρημένου warrant a second reading. The two superscript apparatus calls are omitted."
       ]
     }
   ]

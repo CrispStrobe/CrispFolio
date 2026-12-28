@@ -19,6 +19,16 @@
       "coverage": "Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections",
       "reader_id": "tlg4034.tlg006.1st1k-grc1",
       "url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006"
+    },
+    {
+      "status": "link-only-export-pending",
+      "language": "grc",
+      "licence": "CC-BY-4.0",
+      "coverage": "Humanitext Project, direct transcription of Hayduck 1901 pp. 1–72 from print images",
+      "url": "https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1",
+      "terms": "https://reader.humanitext.ai/en/terms",
+      "checked": "2026-12-29",
+      "action": "Obtain an authorized export, verify attribution, page locators, input bytes and modifications before release. Direct access returned HTTP 403."
     }
   ],
   "itinerarium-mentis-in-deum:en": [
@@ -131,7 +141,7 @@
       "status": "independent-hf-partial-verified",
       "language": "grc",
       "licence": "CC-BY-4.0",
-      "coverage": "13 selected propositions (12 and 57 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back",
+      "coverage": "13 selected propositions (12, 57 and 171 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back",
       "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/",
       "tier": "A",
       "hf_revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1",
@@ -397,6 +407,18 @@
       "language": "la",
       "licence": null,
       "coverage": "Independent medieval Moerbeke Latin needed; modern Meiner Berthold edition rights and 1–34 vs 1–65 scope unresolved. Seek historical print or independently licensed medieval transcription, not the held VN composite."
+    }
+  ],
+  "michael-in-ethica-v:en": [
+    {
+      "status": "link-only-export-pending",
+      "language": "en",
+      "licence": "CC-BY-4.0",
+      "coverage": "Humanitext Reader, provisional AI translation, 1,059 aligned English sentences reported",
+      "url": "https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1",
+      "terms": "https://reader.humanitext.ai/en/terms",
+      "checked": "2026-12-29",
+      "action": "Obtain an authorized export, verify attribution, page locators, input bytes and modifications before release. Direct access returned HTTP 403."
     }
   ]
 }

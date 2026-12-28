@@ -4,7 +4,7 @@ Reviewed 2026-12-28. This is separate from the Vetera Novis 29-language-witness 
 
 | Edition | Scope | Rights and limitations |
 | --- | --- | --- |
-| Proclus, Elements of Theology, Creuzer 1822, Greek | 13 selected propositions (12 and 57 incomplete) | Historical PD text, page-image checked according to Wroot Press; encoding CC BY 4.0, attribution Wilson Pruitt / Wroot Press. No modern English or apparatus. |
+| Proclus, Elements of Theology, Creuzer 1822, Greek | 13 selected propositions (12, 57 and 171 incomplete) | Historical PD text, page-image checked according to Wroot Press; encoding CC BY 4.0, attribution Wilson Pruitt / Wroot Press. No modern English or apparatus. |
 | Proclus, Elements of Theology, Taylor, English | 211 proposition sections | Historical PD; digital source names Thomas Taylor but not exact print edition. Duplicate label 75, absent 76; retain second 75 as 75-2. |
 | Proclus, Timaeus commentary, Taylor, English | Five books, introductions and notes | Historical PD (1820 translation); no independent full collation or claim of scan-complete coverage. |
 | Proclus, First Alcibiades commentary, Taylor, English | Historical 1804 extracts | Historical PD; not the complete commentary. |
@@ -16,7 +16,7 @@ Sources: [Plato Scroll attribution](https://plato-scroll.com/about#licences), [W
 
 ## Alignment
 
-13 manually checked Creuzer/Taylor proposition-level correspondences. All retained Greek headings match Taylor's proposition themes; Greek 12 and 57 are partial. [The independent continuations](CREUZER-VARIANTS.md) appear as attributed reader notes, outside the body and its quotations. Eight Arabic/Latin LdC proposition correspondences use the source's Bardenhewer locators. The Wroot Bardenhewer/Aquinas concordance supplies separate primary and comparison links to the ingested Creuzer propositions; un-ingested endpoints are listed explicitly rather than fabricated. These are structural and reception links, not sentence or word alignment; translator's historical notes remain separate where marked by the source.
+13 manually checked Creuzer/Taylor proposition-level correspondences. All retained Greek headings match Taylor's proposition themes; Greek 12, 57 and 171 are partial. [The independent continuations](CREUZER-VARIANTS.md) appear as attributed reader notes, outside the body and its quotations. Eight Arabic/Latin LdC proposition correspondences use the source's Bardenhewer locators. The Wroot Bardenhewer/Aquinas concordance supplies separate primary and comparison links to the ingested Creuzer propositions; un-ingested endpoints are listed explicitly rather than fabricated. These are structural and reception links, not sentence or word alignment; translator's historical notes remain separate where marked by the source.
 
 ## Rights discrepancy in previous VN Greek release
 
@@ -44,6 +44,8 @@ The publisher verifies exact input and output hashes and validates alignment end
 
 ## Reader navigation
 
-Taylor's Cratylus extract has 13 provisional correspondences to Pasquali Greek paragraphs, also accessible from the matching Greek section view. Greek chapters 5 and 13 are explicitly unmatched in this sample. The 41 prefixed Timaeus references are checked against adjacent columns of both actual Plato packs. They apply only to the marked paragraphs. No intermediate columns are inferred. The English Bury reader is available only in the open build. Run `python tool/neoplatonic_timaeus.py /path/to/verified/timaeus/en-tei.xml` to reproduce those references.
+Taylor’s Cratylus extract has [187 provisional correspondence groups](../tool/vn_taylor_alignment.json), covering 199 of 228 Greek paragraphs and 270 of 273 English body paragraphs. There are 290 paragraph links and 280 distinct links from the corresponding Greek sections. The two sets give access to the same Greek text. The 29 unmatched Greek paragraphs, English paratext at 1 and 273, the transition at 240 and all 121 separate notes remain unlinked. Greek 184.1 and 102.1 appear out of order in Taylor 35 and 36. Taylor 115 repeats part of 36. The matches record shared subject matter, including partial excerpts, without assuming the same order or exact translation.
+
+The 41 prefixed Timaeus references are checked against adjacent columns of both actual Plato packs. They apply only to the marked paragraphs. No intermediate columns are inferred. The English Bury reader is available only in the open build. Run `python tool/neoplatonic_timaeus.py /path/to/verified/timaeus/en-tei.xml` to reproduce those references.
 
 Run `python tool/neoplatonic_index.py --revision 6a0e6c7bdb36030f42cd098a82f91a151082cdf1` for an independent readback and regenerated edition links. The original source-vs-payload registry remains immutable. The page comparison updates its incomplete-coverage note in the reader.

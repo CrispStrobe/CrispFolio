@@ -283,8 +283,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-10 | Generalize alignment of editions and translations using stable source sections. | Separate structural correspondences, source-attested commentary links and inferred lexical/sentence links; support arbitrary languages and abstention. |
 | VN-11 | Evaluate Greek/Latin transcription and English translation quality on independent witnesses. | Independent historical editions, coverage, discrepancy and reviewed samples; no use of VN AI translations as independent gold. |
 
-- **VN-03/08/09/11** Review the two provisional [Creuzer continuations](docs/CREUZER-VARIANTS.md)
-  against pages 22 and 92, then check the remaining Greek selections.
+- **VN-03/08/09/11** Review the three provisional [Creuzer continuations](docs/CREUZER-VARIANTS.md)
+  against pages 22, 92 and 256, then collate the Greek proof texts.
+  Review the 187 provisional Cratylus groups, omissions and transpositions
+  before using any correspondence in an evaluation.
   Verify Volkmann 1883 and the historical English editions independently.
   Resolve the conflicting Dodds coverage for propositions 66–211. Keep the
   two legacy holds and retain share-alike terms on derived transcriptions.
@@ -429,17 +431,17 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
 The [learning guide](docs/LEARNING.md) covers review semantics, attribution,
 licence checks and reproducible measurements. Keep private progress local.
 
-| Lane | Implemented and exercised | Remaining verification |
-| --- | --- | --- |
-| LEARN-01 | Single-edition book, chapter, range and overlapping reference selections. Author and multi-edition selection, saved words, filtering, TSV enrolment. | Broaden author authority matching beyond exact named authors. |
-| LEARN-02 | WordUniverse ease adaptation, distinct UTC days, lapse retry and clock guards. [Anki bridge](docs/LEARNING-ANKI.md) for private recognition or production schedules, tested with Anki 26.11. | Test GUI import on more Anki releases. FSRS state and review histories stay in Anki. |
-| LEARN-03 | Ranked book and section coverage, next words, exact lexical overlap. Full SBLGNT measurement with peak RSS in the guide. | Measure retention and latency on memory-constrained devices. |
-| LEARN-04 | Reader and interlinear overlays follow each learner. Selection and word details remain available. | Manual VoiceOver and TalkBack checks with text selection and parallel columns. |
-| LEARN-05 | 22 cited links for Greek, Latin, Hebrew and Arabic. Explicit sense IDs, source root families and private notes remain independent. | Expand reviewed coverage and acquire independent sense mappings. No automatic transfer from spelling alone. |
-| LEARN-06 | Source cloze, inflection, selected Greek and Latin principal parts, syntax from dependencies and explicit subject references. Reject competing answers for a form slot. | Extend curated grammar sequences and validate pedagogical quality. |
-| LEARN-07 | [Local speech](docs/LEARNING-SPEECH.md) on Android, web, Apple runners and optional Linux system voice. | Apple build and offline handset playback, backgrounding and voice changes. No historical recording claims. |
-| LEARN-08 | Moss, GLTP and Dodson edition registers, checksum enforcement and round-trip tests. See [source status](docs/LEARNING.md#source-and-rights-register-learn-08) for publication and holds. | Check Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending appropriate rights. |
-| LEARN-09 | Named profiles with per-learner review settings, overlay, lists and notes. Local profile reload and corrupt index isolation, next due time and shared CLI/MCP schedule. | Verify real IndexedDB and device restart, interrupted study sessions and large-profile switching. |
+| ID | Next verification |
+| --- | --- |
+| LEARN-01 | Check ambiguous authors against authority records before joining different editions. |
+| LEARN-02 | Test schedule import in additional Anki GUI releases. Leave FSRS state and review histories in Anki. |
+| LEARN-03 | Measure review latency and retention on memory-constrained devices. |
+| LEARN-04 | Check selection, word details and parallel overlays with VoiceOver and TalkBack. |
+| LEARN-05 | Review further derivatives and cognates against independent lexical senses. Keep spelling matches separate. |
+| LEARN-06 | Extend curated grammar sequences and validate the teaching value of cloze, syntax and inflection exercises. |
+| LEARN-07 | Test Apple builds, offline playback, backgrounding and voice changes on a handset. Identify synthetic pronunciations. |
+| LEARN-08 | Check the Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending rights review. |
+| LEARN-09 | Test IndexedDB and device restarts, interrupted sessions and switching large profiles. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 

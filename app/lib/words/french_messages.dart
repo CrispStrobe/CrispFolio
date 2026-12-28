@@ -245,6 +245,9 @@ const frenchMessages = {
       'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
+  "Michael of Ephesus · First1K": "Michel d’Éphèse · First1K",
+  "Michael of Ephesus · Hayduck": "Michel d’Éphèse · Hayduck",
+  "Aristotle": "Aristote",
   "Proclus and the Liber de causis": "Proclus et le Liber de causis",
   "Greek, Arabic and Latin selections with historical English translations by Thomas Taylor":
       "Extraits grecs, arabes et latins et traductions anglaises historiques de Thomas Taylor",
