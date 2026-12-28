@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "inputs": {
+    "humarec-readme": {
+      "cache": "humarec-README.md",
+      "url": "https://raw.githubusercontent.com/humarec/humarec-tei/b847ab365a7289099cd1fac985c008cb0c33bb19/README.md",
+      "bytes": 463,
+      "sha256": "4b8cfa965faf590840155a3ac469ff35cc4abd4dfacfd321cdeec334636ced51"
+    },
+    "B06_Rom_Humarec.xml": {
+      "cache": "humarec-B06_Rom_Humarec.xml",
+      "url": "https://raw.githubusercontent.com/humarec/humarec-tei/b847ab365a7289099cd1fac985c008cb0c33bb19/B06_Rom_Humarec.xml",
+      "bytes": 991572,
+      "sha256": "ba7373bf1f6b4ca344eedbbbf5804add778a11423ee804d03deda79dcf0a9365"
+    },
+    "B07_1Cor_Humarec.xml": {
+      "cache": "humarec-B07_1Cor_Humarec.xml",
+      "url": "https://raw.githubusercontent.com/humarec/humarec-tei/b847ab365a7289099cd1fac985c008cb0c33bb19/B07_1Cor_Humarec.xml",
+      "bytes": 364670,
+      "sha256": "faeef6564f922969025b976f84e7682292316a3f4fc027353283bfb0178dc9b7"
+    },
+    "B09_Gal_Humarec.xml": {
+      "cache": "humarec-B09_Gal_Humarec.xml",
+      "url": "https://raw.githubusercontent.com/humarec/humarec-tei/b847ab365a7289099cd1fac985c008cb0c33bb19/B09_Gal_Humarec.xml",
+      "bytes": 572865,
+      "sha256": "7a1af04e0c2d6aa9677ebecb9ae3995d168d621c86deab79dfe3d7e89b5dc2f9"
+    },
+    "B13_1Thes_Humarec.xml": {
+      "cache": "humarec-B13_1Thes_Humarec.xml",
+      "url": "https://raw.githubusercontent.com/humarec/humarec-tei/b847ab365a7289099cd1fac985c008cb0c33bb19/B13_1Thes_Humarec.xml",
+      "bytes": 358097,
+      "sha256": "34f07e2db96a073fcc8d6d94699b8ba72e4bfe92b1300e6573acd6c28f914419"
+    },
+    "ayn-al-nazar.xml": {
+      "cache": "ayn-al-nazar.xml",
+      "url": "https://git.noc.ruhr-uni-bochum.de/api/v4/projects/1414/repository/files/ayn-al-nazar.xml/raw?ref=bf6d5c01b805fbc8ea3f802809fbdfa1dd37e6de",
+      "bytes": 57832,
+      "sha256": "389c54293f09301345a09574d6ddaf8ebe768a592e41d39eab4bfd692ff7b91a"
+    },
+    "ayn-al-nazar_translation.xml": {
+      "cache": "ayn-al-nazar_translation.xml",
+      "url": "https://git.noc.ruhr-uni-bochum.de/api/v4/projects/1414/repository/files/ayn-al-nazar_translation.xml/raw?ref=bf6d5c01b805fbc8ea3f802809fbdfa1dd37e6de",
+      "bytes": 75667,
+      "sha256": "7b6ce14d1b3c0a52bdf02dd4a96bd57f48ad98641d141b7aea70cb46e603ad78"
+    }
+  },
+  "works": [
+    {
+      "collection": "humarec",
+      "language": "grc",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "romans-marciana",
+      "work_key": "romans",
+      "work_title": "Romans (Marciana Gr. Z. 11)",
+      "source_id": "humarec-grc",
+      "title": "Romans (Marciana Gr. Z. 11) — Greek",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B06_Rom_Humarec.xml",
+      "scope": "Source reading layer; 1:1–9:18 (242 supplied verse rows, 0 duplicate references; 27 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B06_Rom_Humarec.xml",
+      "segments": 242,
+      "audit": {
+        "choice_expan": 194,
+        "choice_ex": 1,
+        "choice_reg": 610,
+        "multiple_reg": 1,
+        "verse_whitespace": 1,
+        "columns": 34,
+        "forthcoming_pages": 27,
+        "verse_rows": 242,
+        "duplicate_refs": 0
+      },
+      "bytes": 48966,
+      "sha256": "1509964a82ad148502eb95db3a9cc0156705647ad9a3e6b9fddc327215135e5b"
+    },
+    {
+      "collection": "humarec",
+      "language": "la",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "romans-marciana",
+      "work_key": "romans",
+      "work_title": "Romans (Marciana Gr. Z. 11)",
+      "source_id": "humarec-la",
+      "title": "Romans (Marciana Gr. Z. 11) — Latin",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B06_Rom_Humarec.xml",
+      "scope": "Source reading layer; 1:1–9:18 (242 supplied verse rows, 0 duplicate references; 27 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B06_Rom_Humarec.xml",
+      "segments": 242,
+      "audit": {
+        "columns": 34,
+        "forthcoming_pages": 27,
+        "verse_rows": 242,
+        "duplicate_refs": 0
+      },
+      "bytes": 27114,
+      "sha256": "e974d575f5362dbd68d4a885dd9f60648cc397329570a043f4a80cc3e0cb008c"
+    },
+    {
+      "collection": "humarec",
+      "language": "ar",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "romans-marciana",
+      "work_key": "romans",
+      "work_title": "Romans (Marciana Gr. Z. 11)",
+      "source_id": "humarec-ar",
+      "title": "Romans (Marciana Gr. Z. 11) — Arabic",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B06_Rom_Humarec.xml",
+      "scope": "Source reading layer; 1:1–9:18 (243 supplied verse rows, 1 duplicate references; 27 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B06_Rom_Humarec.xml",
+      "segments": 243,
+      "audit": {
+        "choice_reg": 227,
+        "verse_whitespace": 1,
+        "columns": 34,
+        "forthcoming_pages": 27,
+        "verse_rows": 243,
+        "duplicate_refs": 1
+      },
+      "bytes": 38196,
+      "sha256": "28d2f5564d17e9f24d34eb965e1ff43ccfb8399c7e3e92a6466f58757933cee0",
+      "pointing": {
+        "arabic_words": 3846,
+        "marked_words": 602
+      }
+    },
+    {
+      "collection": "humarec",
+      "language": "grc",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-corinthians-marciana",
+      "work_key": "1-corinthians",
+      "work_title": "1 Corinthians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-grc",
+      "title": "1 Corinthians (Marciana Gr. Z. 11) — Greek",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B07_1Cor_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:1 (90 supplied verse rows, 0 duplicate references; 47 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B07_1Cor_Humarec.xml",
+      "segments": 90,
+      "audit": {
+        "choice_expan": 52,
+        "choice_reg": 245,
+        "columns": 13,
+        "forthcoming_pages": 47,
+        "verse_rows": 90,
+        "duplicate_refs": 0
+      },
+      "bytes": 18203,
+      "sha256": "5d33a491c41d151219fd9f4744d3cbefa1f8c6ebde26725694100bfb8ad21829"
+    },
+    {
+      "collection": "humarec",
+      "language": "la",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-corinthians-marciana",
+      "work_key": "1-corinthians",
+      "work_title": "1 Corinthians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-la",
+      "title": "1 Corinthians (Marciana Gr. Z. 11) — Latin",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B07_1Cor_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:1 (92 supplied verse rows, 0 duplicate references; 47 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B07_1Cor_Humarec.xml",
+      "segments": 92,
+      "audit": {
+        "columns": 13,
+        "forthcoming_pages": 47,
+        "verse_rows": 92,
+        "duplicate_refs": 0
+      },
+      "bytes": 10209,
+      "sha256": "321eebc420c77db583eaa4bebb7c5947fb71898c77db5f990f1d88e4ea78911b"
+    },
+    {
+      "collection": "humarec",
+      "language": "ar",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-corinthians-marciana",
+      "work_key": "1-corinthians",
+      "work_title": "1 Corinthians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-ar",
+      "title": "1 Corinthians (Marciana Gr. Z. 11) — Arabic",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B07_1Cor_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:1 (90 supplied verse rows, 0 duplicate references; 47 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B07_1Cor_Humarec.xml",
+      "segments": 90,
+      "audit": {
+        "choice_reg": 56,
+        "columns": 13,
+        "forthcoming_pages": 47,
+        "verse_rows": 90,
+        "duplicate_refs": 0
+      },
+      "bytes": 15072,
+      "sha256": "45cebe9e447f31795efda67aa1fa17c17af24108cef6b284934a2c11b87e7738",
+      "pointing": {
+        "arabic_words": 1530,
+        "marked_words": 280
+      }
+    },
+    {
+      "collection": "humarec",
+      "language": "grc",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "galatians-marciana",
+      "work_key": "galatians",
+      "work_title": "Galatians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-grc",
+      "title": "Galatians (Marciana Gr. Z. 11) — Greek",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B09_Gal_Humarec.xml",
+      "scope": "Source reading layer; 1:1–6:18 (149 supplied verse rows, 0 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B09_Gal_Humarec.xml",
+      "segments": 149,
+      "audit": {
+        "choice_reg": 267,
+        "choice_expan": 137,
+        "multiple_reg": 1,
+        "columns": 19,
+        "forthcoming_pages": 0,
+        "verse_rows": 149,
+        "duplicate_refs": 0
+      },
+      "bytes": 28726,
+      "sha256": "bae4fed60e556c872c021ae4d4a6005ed6184ff33068ee813f8a0a21cf7ef9dc"
+    },
+    {
+      "collection": "humarec",
+      "language": "la",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "galatians-marciana",
+      "work_key": "galatians",
+      "work_title": "Galatians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-la",
+      "title": "Galatians (Marciana Gr. Z. 11) — Latin",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B09_Gal_Humarec.xml",
+      "scope": "Source reading layer; 1:1–6:18 (149 supplied verse rows, 1 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B09_Gal_Humarec.xml",
+      "segments": 149,
+      "audit": {
+        "choice_reg": 2,
+        "columns": 19,
+        "forthcoming_pages": 0,
+        "verse_rows": 149,
+        "duplicate_refs": 1
+      },
+      "bytes": 15988,
+      "sha256": "351b191e5943bb5921235d4e616d324668d7b342571079dc3ee37c8c0048bf43"
+    },
+    {
+      "collection": "humarec",
+      "language": "ar",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "galatians-marciana",
+      "work_key": "galatians",
+      "work_title": "Galatians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-ar",
+      "title": "Galatians (Marciana Gr. Z. 11) — Arabic",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B09_Gal_Humarec.xml",
+      "scope": "Source reading layer; 1:1–6:18 (149 supplied verse rows, 0 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B09_Gal_Humarec.xml",
+      "segments": 149,
+      "audit": {
+        "choice_reg": 154,
+        "choice_orig": 1,
+        "columns": 19,
+        "forthcoming_pages": 0,
+        "verse_rows": 149,
+        "duplicate_refs": 0
+      },
+      "bytes": 22354,
+      "sha256": "07ca9ea7543930a049ea5f64992a152b6c7d3524c0d3de89aab08f8e0e4c73b4",
+      "pointing": {
+        "arabic_words": 2230,
+        "marked_words": 248
+      }
+    },
+    {
+      "collection": "humarec",
+      "language": "grc",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-thessalonians-marciana",
+      "work_key": "1-thessalonians",
+      "work_title": "1 Thessalonians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-grc",
+      "title": "1 Thessalonians (Marciana Gr. Z. 11) — Greek",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B13_1Thes_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:28 (89 supplied verse rows, 0 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B13_1Thes_Humarec.xml",
+      "segments": 89,
+      "audit": {
+        "choice_expan": 112,
+        "choice_reg": 140,
+        "choice_orig": 1,
+        "multiple_orig": 1,
+        "columns": 12,
+        "forthcoming_pages": 0,
+        "verse_rows": 89,
+        "duplicate_refs": 0
+      },
+      "bytes": 19323,
+      "sha256": "d3926e919465683cccec5ad067e30245fbd30a2476678f9792482989bcaf8250"
+    },
+    {
+      "collection": "humarec",
+      "language": "la",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-thessalonians-marciana",
+      "work_key": "1-thessalonians",
+      "work_title": "1 Thessalonians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-la",
+      "title": "1 Thessalonians (Marciana Gr. Z. 11) — Latin",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B13_1Thes_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:28 (89 supplied verse rows, 0 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B13_1Thes_Humarec.xml",
+      "segments": 89,
+      "audit": {
+        "columns": 12,
+        "forthcoming_pages": 0,
+        "verse_rows": 89,
+        "duplicate_refs": 0
+      },
+      "bytes": 9948,
+      "sha256": "c264d2f52d67d08b2a6fcf595b6121f5452427359d6729fb3b3a99be113cf996"
+    },
+    {
+      "collection": "humarec",
+      "language": "ar",
+      "author_id": "paul-of-tarsus",
+      "author_name": "Paul of Tarsus",
+      "work_id": "1-thessalonians-marciana",
+      "work_key": "1-thessalonians",
+      "work_title": "1 Thessalonians (Marciana Gr. Z. 11)",
+      "source_id": "humarec-ar",
+      "title": "1 Thessalonians (Marciana Gr. Z. 11) — Arabic",
+      "source_url": "https://github.com/humarec/humarec-tei/blob/b847ab365a7289099cd1fac985c008cb0c33bb19/B13_1Thes_Humarec.xml",
+      "scope": "Source reading layer; 1:1–5:28 (88 supplied verse rows, 0 duplicate references; 0 forthcoming pages omitted). Missing or incomplete verses are not filled. One editorial reading per choice; line breaks become spaces except explicit nonbreaking lines; headings and notes omitted. Not a complete or normalized Bible edition.",
+      "licence": "CC-BY-4.0",
+      "input": "B13_1Thes_Humarec.xml",
+      "segments": 88,
+      "audit": {
+        "choice_reg": 85,
+        "choice_orig": 2,
+        "columns": 12,
+        "forthcoming_pages": 0,
+        "verse_rows": 88,
+        "duplicate_refs": 0
+      },
+      "bytes": 13449,
+      "sha256": "a092a8e3808f286219461a8789d5dad639a847b20b20127be180f358e1bbafac",
+      "pointing": {
+        "arabic_words": 1336,
+        "marked_words": 115
+      }
+    },
+    {
+      "collection": "ayn-nazar",
+      "language": "ar",
+      "author_id": "shams-al-din-al-samarqandi",
+      "author_name": "Shams al-Dīn al-Samarqandī (attributed)",
+      "work_id": "ayn-al-nazar",
+      "work_title": "ʿAyn al-Naẓar fī ʿIlm al-Jadal",
+      "source_id": "ceres-2019-ar",
+      "title": "ʿAyn al-Naẓar — Arabic critical edition",
+      "source_url": "https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar/-/blob/bf6d5c01b805fbc8ea3f802809fbdfa1dd37e6de/ayn-al-nazar.xml",
+      "scope": "56 numbered main-text segments, paired by original TEI IDs; notes, alternate readings, and facsimiles omitted; attribution follows edition.",
+      "licence": "CC-BY-SA-4.0",
+      "input": "ayn-al-nazar.xml",
+      "segments": 56,
+      "audit": {},
+      "bytes": 14619,
+      "sha256": "e82590522d5fccd6a0e756548436fda54afdafe32889d802ff8ff67bb58bcf12",
+      "pointing": {
+        "arabic_words": 1371,
+        "marked_words": 315
+      }
+    },
+    {
+      "collection": "ayn-nazar",
+      "language": "en",
+      "author_id": "shams-al-din-al-samarqandi",
+      "author_name": "Shams al-Dīn al-Samarqandī (attributed)",
+      "work_id": "ayn-al-nazar",
+      "work_title": "ʿAyn al-Naẓar fī ʿIlm al-Jadal",
+      "source_id": "ceres-2019-en",
+      "title": "ʿAyn al-Naẓar — English translation",
+      "source_url": "https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar/-/blob/bf6d5c01b805fbc8ea3f802809fbdfa1dd37e6de/ayn-al-nazar_translation.xml",
+      "scope": "56 numbered main-text segments, paired by original TEI IDs; notes, alternate readings, and facsimiles omitted; attribution follows edition.",
+      "licence": "CC-BY-SA-4.0",
+      "input": "ayn-al-nazar_translation.xml",
+      "segments": 56,
+      "audit": {},
+      "bytes": 18316,
+      "sha256": "18a5a836ba00fa200b87f23eee42df141b7e1550cb7cf3da22d3a35d6b22b2ef"
+    }
+  ]
+}

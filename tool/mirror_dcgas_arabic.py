@@ -144,7 +144,8 @@ def restore(output, tables, registry=REGISTRY):
     return len(expected)
 
 
-def publish(output,rows,audit):
+def publish(output,rows,audit,*,audit_prefix='dcgas-arabic',message='DCGAS 2025 Arabic scholarly TEI (Tier B)'):
+    if not re.fullmatch(r'[a-z0-9-]+',audit_prefix):raise ValueError('invalid audit prefix')
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
     api=HfApi(token=os.environ['HF_TOKEN'])
@@ -155,7 +156,7 @@ def publish(output,rows,audit):
         tables={t:load_jsonl(remote('catalog/'+t+'.jsonl',rev)) for t in TABLES}
         manifest=load_jsonl(remote('manifest.jsonl',rev));merge(tables,manifest,rows)
         payloads={f'catalog/{t}.jsonl':jsonl(tables[t]) for t in TABLES};payloads['manifest.jsonl']=jsonl(manifest)
-        payloads['audit/dcgas-arabic-'+sha(audit)+'.json']=audit
+        payloads['audit/'+audit_prefix+'-'+sha(audit)+'.json']=audit
         for row in rows:
             v=row['variants'];data=(output/v['path']).read_bytes()
             if len(data)!=v['bytes'] or sha(data)!=v['sha256']:raise ValueError('local payload changed')
@@ -167,7 +168,7 @@ def publish(output,rows,audit):
                 if path.startswith(('authors/','audit/')):raise ValueError('immutable remote collision: '+path)
             ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=data))
         try:
-            if ops:rev=api.create_commit(repo_id=REPO,repo_type='dataset',revision='main',parent_commit=rev,operations=ops,commit_message='DCGAS 2025 Arabic scholarly TEI (Tier B)').oid
+            if ops:rev=api.create_commit(repo_id=REPO,repo_type='dataset',revision='main',parent_commit=rev,operations=ops,commit_message=message).oid
             break
         except HfHubHTTPError as err:
             if attempt==2 or err.response is None or err.response.status_code not in (409,412) or api.repo_info(REPO,repo_type='dataset',revision='main').sha==rev:raise
