@@ -107,3 +107,17 @@ The two models below each processed the same eight scans through the native RGB 
 Both outputs contained zero of the 497 reference ſ characters. PaddleOCR also transcribed the Google digitization credit on six pages. The credit is visible on the scan of page 96 and excluded from the reference. The scores include those extra words. For diplomatic work on this edition, start with the Fraktur line recognizer. PaddleOCR may help check punctuation during review.
 
 Both models joined physical lines into paragraphs. Use `--reflowed NAME` for each such run, where NAME is the last component of the prediction directory. This keeps whole-page metrics and sets alignment and footnote CER to null. The independent layout comparison can still use browser line boxes. Without this option, the line matcher marked all 82 note lines unmatched even though the models transcribed note text.
+
+## Reviewing a full-page reading against physical lines
+
+On desktop, configure the Fraktur line model with its segmenter as the first recognizer and PaddleOCR-VL as the comparison model. Select **Compare two recognizers** during local scan import. The proofreader keeps the original boxes and text. It shows an estimated excerpt from the second reading, with changes highlighted. The page annotation retains the full secondary transcript.
+
+**Use punctuation as draft** is available only on an unchanged line when the two readings agree outside a small set of punctuation marks, allowing ſ and s to match. The draft keeps the first model’s letters, spaces and hyphens. Check the image before saving, particularly near line endings. Large or unrelated comparisons can remain unaligned.
+
+For saved browser OCR exports or the native replay tool’s `run.json`, use the page runner’s prediction directory. The report checks scan and prediction digests and writes suggestions without changing the source files.
+
+```sh
+dart packages/folio_tools/tool/compare_page_ocr.dart browser.ocr.json build/panel/paddle > review.json
+```
+
+On the eight Bern pages, applying every proposed punctuation change in memory reduced browser CER from 3.19% to 3.06% and native replay CER from 3.59% to 3.52%. Of 18 browser suggestions, 16 reduced edit distance and two left it unchanged. Of 12 native suggestions, ten reduced edit distance and two left it unchanged. Both trials preserved every original ſ. These are exploratory results on the same panel used to develop the comparison.

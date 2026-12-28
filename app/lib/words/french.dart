@@ -210,6 +210,10 @@ const french = {
   "Restart with {0}": "Redémarrer avec {0}",
   "Export saved transcription": "Exporter la transcription enregistrée",
   "Use for comparison": "Utiliser pour la comparaison",
+  "Use punctuation as draft": "Utiliser la ponctuation comme brouillon",
+  "Estimated line from the second reading": "Ligne estimée à partir de la seconde lecture",
+  "The second reading could not be aligned to these lines.":
+      "Impossible d’aligner la seconde lecture sur ces lignes.",
   "Use as draft": "Utiliser comme brouillon",
   "Discard saved OCR progress": "Supprimer la progression OCR enregistrée",
   "Run local OCR": "Lancer l’OCR locale",
