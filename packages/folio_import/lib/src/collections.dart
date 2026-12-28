@@ -2677,6 +2677,19 @@ final List<Collection> collections = [
     build: _hqEdition,
   ),
   Collection(
+    id: 'dcgas',
+    title: 'Graeco-Arabic Studies',
+    about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
+    source: 'https://www.graeco-arabic-studies.org/texts',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original TEI, including editions with deliberately removed pointing.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
     id: 'alcorpus',
     title: 'Arabic and Latin Corpus',
     about: '53 Arabic and 156 Latin scholarly TEI editions of historical texts',

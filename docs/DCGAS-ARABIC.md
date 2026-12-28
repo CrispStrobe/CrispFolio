@@ -48,17 +48,24 @@ payloads and catalogs. A local replay against the 3,895-entry current manifest
 added exactly 15 variants and re-running was idempotent. No full import job is
 required in ordinary CI.
 
-**Status: source retrieval, byte and metadata checks, and offline catalog
-replay completed; not yet published on HF.** Do not advertise new reader URLs
-until the exact HF revision has been independently reopened and all payloads
-verified. At publication, add a dedicated optional Tier B reading collection,
-revision-pinned TEI entries and Arabic coverage. Publication run 52308727521
-is already queued; do not start a duplicate. Catalog rebuilding now restores
-the exact 15 staged editions from the checksum-named audit and original TEI
-payloads, refusing missing/changed audits, partial payloads, and changed
-rights/metadata. This was tested with all 15 real locally staged editions and
-four offline unit tests. It is an offline safeguard, not evidence that the
-pending HF publication has completed.
+**Status: published and independently verified.** Publication
+[run 52308727521](https://github.com/CrispStrobe/CrispFolio/actions/runs/52308727521)
+completed successfully. All 15 payloads, the immutable audit, four catalogue
+tables and the manifest were reopened at
+[revision `7780b56659e0eac7a17d02d2bcab84089e188b96`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/7780b56659e0eac7a17d02d2bcab84089e188b96)
+and checked against exact bytes and edition-specific metadata. Total XML bytes:
+2,803,622. Publication estimates 255,644 Arabic words and 16,552 marked words;
+the reader's NFC-aware counting convention counts one additional word (255,645).
+No gold-mark claim is made.
+
+The dedicated optional `dcgas` collection pins all 15 SHA-256 digests and the
+immutable revision; the reader's existing checked TEI importer is used.
+The coverage index includes the same 15 reader IDs with Tier B rights,
+marked-word/letter/final counts, and unknown vocalization origin. No Tier B
+store vendoring or model fit. Catalog rebuilding uses the immutable audit
+and validates staged source bytes before restoring records.
+Reproduce offline with `python tool/dcgas_index.py VERIFIED_HF_SNAPSHOT_DIRECTORY`
+then the standard coverage and works generators.
 
 Separately, [Misraj/SadeedDiac-25](https://huggingface.co/datasets/Misraj/SadeedDiac-25)
 is a 1,200-paragraph CC BY-NC-SA-4.0 expert-reviewed evaluation dataset. Crisp

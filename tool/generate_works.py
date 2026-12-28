@@ -1439,6 +1439,7 @@ COLLECTIONS = {
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
