@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/corpus.dart';
 import 'data/routes.dart';
 import 'data/secrets.dart';
 import 'data/shelf.dart';
@@ -9,6 +10,7 @@ import 'data/storage.dart';
 import 'home.dart';
 import 'pages/marks_page.dart';
 import 'pages/reader_page.dart';
+import 'pages/sessions_page.dart';
 import 'parts/status_bar.dart';
 import 'theme.dart';
 import 'words/words.dart';
@@ -86,6 +88,19 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _bindSessionResolver(widget.shelf);
+  }
+
+  @override
+  void didUpdateWidget(FolioApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.shelf, widget.shelf)) {
+      _bindSessionResolver(widget.shelf);
+    }
+  }
+
+  static void _bindSessionResolver(Shelf shelf) {
+    shelf.sessions.entryResolver = (id) async => (await knownText(shelf, id))?.$2?.entry;
   }
 
   @override
@@ -116,6 +131,10 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         settings: const RouteSettings(name: '/marks'),
         builder: (_) => const MarksPage(),
       ),
+      SessionsRoute() => MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/sessions'),
+        builder: (_) => const SessionsPage(),
+      ),
     };
   }
 
@@ -123,7 +142,7 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
     final parsed = parseFolioRoute(initialRouteName);
     return switch (parsed) {
       HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
-      ReadRoute() || MarksRoute() => [
+      ReadRoute() || MarksRoute() || SessionsRoute() => [
         MaterialPageRoute<void>(
           settings: const RouteSettings(name: '/'),
           builder: (_) => const HomePage(),
