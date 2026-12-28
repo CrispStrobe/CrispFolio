@@ -25,7 +25,7 @@ class LearnPage extends StatefulWidget {
 }
 
 class _LearnPageState extends State<LearnPage> {
-  LearningDeck? _deck;
+  LearningVocabulary? _deck;
   String? _selected;
   int? _passage;
   bool _loading = false, _started = false, _saving = false, _revealed = false;
@@ -97,29 +97,82 @@ class _LearnPageState extends State<LearnPage> {
     }
   }
 
+  Future<void> _selectCollection(Shelf shelf) async {
+    final selected = <String>{...?_deck?.editions};
+    final editions = shelf.items.where((i) => isText(i.info) && i.lemmas).toList();
+    final ids = await showDialog<List<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(tr('Choose editions to study together')),
+          content: SizedBox(
+            width: 420,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final item in editions)
+                  CheckboxListTile(
+                    title: Text(item.info.title),
+                    value: selected.contains(item.info.id),
+                    onChanged: (v) => update(() {
+                      if (v == true) {
+                        selected.add(item.info.id);
+                      } else {
+                        selected.remove(item.info.id);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+            FilledButton(
+              onPressed: selected.isEmpty ? null : () => Navigator.pop(context, selected.toList()),
+              child: Text(tr('Open')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || ids == null) return;
+    final generation = ++_generation;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final packs = <Pack>[];
+      for (final id in ids) {
+        packs.add(await shelf.openTransient(id));
+        if (!mounted || generation != _generation) return;
+      }
+      final collection = LearningCollection(packs);
+      setState(() {
+        _selected = null;
+        _passage = null;
+        _deck = collection;
+        _queue = [];
+        _cursor = _correct = 0;
+        _revealed = false;
+        _answer.clear();
+        _ranking = null;
+      });
+    } catch (e) {
+      if (mounted && generation == _generation) setState(() => _error = e);
+    } finally {
+      if (mounted && generation == _generation) setState(() => _loading = false);
+    }
+  }
+
   void _start(LearningProfile profile) {
     final deck = _deck!;
     final now = DateTime.now();
     List<LearningExercise> queue;
     switch (_skill) {
       case LearningSkill.diacritics:
-        queue = deck
-            .diacriticExercises(limit: 100)
-            .where(
-              (e) =>
-                  profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true,
-            )
-            .take(_pace)
-            .toList();
       case LearningSkill.morphology:
-        queue = deck
-            .morphologyExercises(limit: 100)
-            .where(
-              (e) =>
-                  profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true,
-            )
-            .take(_pace)
-            .toList();
+        queue = deck.contextualSession(profile, now, skill: _skill, newLimit: _pace, limit: 30);
       default:
         queue = deck
             .session(profile, now, skill: _skill, newLimit: _pace, limit: 30)
@@ -179,7 +232,8 @@ class _LearnPageState extends State<LearnPage> {
     setState(() => _loading = true);
     final ranking = <(PackInfo, LearningCoverage)>[];
     try {
-      final language = _deck?.pack.info.language;
+      final deck = _deck;
+      final language = deck is LearningDeck ? deck.pack.info.language : null;
       for (final item in shelf.items.where(
         (i) => i.lemmas && (language == null || i.info.language == language) && isText(i.info),
       )) {
@@ -240,7 +294,7 @@ class _LearnPageState extends State<LearnPage> {
     }
   }
 
-  Future<void> _importTsv(Shelf shelf, LearningDeck deck) async {
+  Future<void> _importTsv(Shelf shelf, LearningVocabulary deck) async {
     try {
       final file = await openFile(
         acceptedTypeGroups: [
@@ -292,7 +346,8 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _pronounce(LearningWord word) async {
     final language = word.key.language;
-    final voices = localLearningVoices(language);
+    final voices = await localLearningVoices(language);
+    if (!mounted) return;
     if (voices.isEmpty) {
       _message(tr('No matching offline device voice is available.'));
       return;
@@ -314,9 +369,9 @@ class _LearnPageState extends State<LearnPage> {
                 ListTile(
                   title: Text(label),
                   leading: const Icon(Icons.volume_up),
-                  onTap: () {
-                    final played = speakLearningWord(language, id, word.key.lemma);
+                  onTap: () async {
                     Navigator.pop(context);
+                    final played = await speakLearningWord(language, id, word.key.lemma);
                     if (!played && mounted) {
                       _message(tr('No matching offline device voice is available.'));
                     }
@@ -329,7 +384,7 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
-  Widget _coverage(LearningDeck deck, LearningProfile profile) {
+  Widget _coverage(LearningVocabulary deck, LearningProfile profile) {
     final c = deck.coverage(profile);
     final pct = c.fraction == null ? '—' : '${(100 * c.fraction!).toStringAsFixed(1)}%';
     return Card(
@@ -357,7 +412,7 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
-  Widget _quiz(Shelf shelf, LearningDeck deck) {
+  Widget _quiz(Shelf shelf, LearningVocabulary deck) {
     final e = _exercise;
     if (e == null) {
       return _queue.isEmpty
@@ -377,11 +432,11 @@ class _LearnPageState extends State<LearnPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${_cursor + 1}/${_queue.length} · ${e.ref}',
+              '${_cursor + 1}/${_queue.length} · ${e.edition} · ${e.ref}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 10),
-            Text(e.prompt, style: readingStyle(context, deck.pack.info.language, 27)),
+            Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
             if (e.skill == LearningSkill.morphology)
               Text(tr('Give the edition’s POS and morphology tags.')),
             if (e.skill == LearningSkill.diacritics)
@@ -482,7 +537,7 @@ class _LearnPageState extends State<LearnPage> {
                         Clipboard.setData(
                           ClipboardData(
                             text:
-                                '${deck.pack.info.title} — ${c.mastered}/${c.total} ${tr('mastered running tokens')}; '
+                                '${deck.title} — ${c.mastered}/${c.total} ${tr('mastered running tokens')}; '
                                 '${c.declared} ${tr('declared known')}; ${c.unanalysed} ${tr('unanalysed')}',
                           ),
                         ),
@@ -535,9 +590,16 @@ class _LearnPageState extends State<LearnPage> {
                       if (id != null) unawaited(_select(shelf, id));
                     },
             ),
+          if (editions.isNotEmpty)
+            OutlinedButton(
+              onPressed: _loading || _saving ? null : () => unawaited(_selectCollection(shelf)),
+              child: Text(tr('Study a collection')),
+            ),
           if (_loading) const LinearProgressIndicator(),
           if (deck != null && profile != null) ...[
-            if (_passage != null)
+            if (deck is LearningCollection)
+              Text('${deck.editions.length} · ${deck.title}'),
+            if (deck is LearningDeck && _passage != null)
               TextButton(
                 onPressed: _saving
                     ? null
@@ -547,7 +609,7 @@ class _LearnPageState extends State<LearnPage> {
                       },
                 child: Text(tr('Study the whole edition')),
               ),
-            if (_passage == null && deck.pack.passageCount > 0)
+            if (deck is LearningDeck && _passage == null && deck.pack.passageCount > 0)
               OutlinedButton(
                 onPressed: _saving
                     ? null
@@ -678,7 +740,7 @@ class _LearnPageState extends State<LearnPage> {
               ListTile(
                 title: Text(
                   '${w.key.lemma} · ${w.gloss}',
-                  style: readingStyle(context, deck.pack.info.language, 18),
+                  style: readingStyle(context, w.key.language, 18),
                 ),
                 subtitle: Text(
                   '${w.count} · ${learningStatusLabel(profile.status(w.key))} · ${w.examples.firstOrNull?.ref ?? ''}',
@@ -732,7 +794,7 @@ class _LearnPageState extends State<LearnPage> {
                             Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
                           if (deck.family(w).isNotEmpty)
                             Text(deck.family(w).map((a) => a.key.lemma).join(', ')),
-                          for (final e in w.examples) Text('${e.ref} · ${e.form} · ${e.gloss}'),
+                          for (final e in w.examples) Text('${e.edition} · ${e.ref} · ${e.form} · ${e.gloss}'),
                         ],
                       ),
                     ),
