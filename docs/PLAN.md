@@ -179,10 +179,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).
 - `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
   shifted numbers is divided anew. Verse and texts with even sections need care.
-- **Lines beside groups of lines.** Teach `alongside` to match single lines to
-  numbered ranges in translations. Test line 37 against the group starting
-  at 30 in Greek plays, then check Homer and Seneca. Preserve sentence
-  matching where the ranges are ambiguous.
 
 ### Latin sources
 

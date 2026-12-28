@@ -344,6 +344,9 @@ Completed plan items and lanes, newest first.
   the *Bucolica* of Calpurnius Siculus this concerns six witnesses, among them two collections of excerpts. Verses that an editor strikes out, as at the end of *Iphigenia in Aulis*, stay in the
   text in a lighter colour. Words that were moved have both orders. In the texts of the Online Critical Pseudepigrapha it is recorded which manuscripts agree
   with the text ([how](DESIGN.md#states-of-a-text)).
+- **Lines beside groups of lines.** Prose translations of poems number only every fifth line or so. Line 37 now stands beside the part that begins with 35, in Homer, Pindar, the Greek
+  and Roman plays, Vergil, Horace and Ovid, also where the numbers stand within a long paragraph. Before, most lines had nothing beside them, or the
+  sentences had to be matched by a program first ([how](DESIGN.md#translations)).
 
 ## 2026-12-26
 

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'facing_columns.dart';
 import 'interlinear.dart';
+import 'line_groups.dart';
 import 'links.dart';
 import 'match_texts.dart';
 import 'numbering.dart';
@@ -44,6 +45,25 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   }
   final parts = other == null ? null : partsBeside(pack, passage, other);
   if (parts == null) {
+    // A long paragraph has many groups of lines, each beside its own.
+    if (other != null && LineGroups.of(pack, other) != null) {
+      final from = pack.start(passage), to = pack.end(passage), out = <AlignedLine>[];
+      var done = from;
+      for (final g in LineGroups.of(pack, other)!.within(from, to)) {
+        final a = math.max(g.from, from), b = math.min(g.to, to);
+        if (a > done) {
+          out.addAll(_align(pack, [passage], null, const [], part: (from: done, to: a)));
+        }
+        // What renders a line that began in the passage before stands there.
+        final there = [if (g.from >= from) (from: g.otherFrom, to: g.otherTo)];
+        out.addAll(_align(pack, [passage], other, there, part: (from: a, to: b)));
+        done = b;
+      }
+      if (done < to) {
+        out.addAll(_align(pack, [passage], null, const [], part: (from: done, to: to)));
+      }
+      return out;
+    }
     return _align(
       pack,
       [passage],
@@ -58,11 +78,7 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   if (known != null && identical(known.pack, pack) && known.first == parts.first) {
     lines = known.lines;
   } else {
-    lines = _byPassage(
-      pack,
-      parts,
-      _align(pack, parts, other, _whole(other, alongside(pack, passage, other))),
-    );
+    lines = _byPassage(pack, parts, _align(pack, parts, other, _groupBeside(pack, passage, other)));
     _divided[other] = (pack: pack, first: parts.first, lines: lines);
   }
   return lines[passage] ?? const [];
@@ -102,7 +118,7 @@ Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<Align
 /// The part of [other] that renders [passage] as a whole.
 List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
-    (partsBeside(pack, passage, other) == null
+    (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
         : _joined([for (final l in alignedLines(pack, passage, other)) ...l.other]));
 
@@ -120,12 +136,35 @@ List<int> beginningBeside(Pack pack, int passage, Pack other) {
           if (other.start(q) >= s.from) q,
     ];
   }
+  if (LineGroups.of(pack, other) case final groups?) {
+    final from = pack.start(passage), to = pack.end(passage);
+    return [
+      for (final g in groups.within(from, to))
+        if (g.from >= from)
+          for (var q = other.passageOf(g.otherFrom); q <= other.passageOf(g.otherTo - 1); q++)
+            if (other.start(q) >= g.otherFrom && other.end(q) > other.start(q)) q,
+    ];
+  }
   final parts = partsBeside(pack, passage, other);
   return parts == null || parts.first == passage ? alongside(pack, passage, other) : const [];
 }
 
-List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<Stretch> whole) {
-  final mine = _whole(pack, passages);
+/// What stands beside the passages that [passage] is one of, if these are divided together.
+List<Stretch> _groupBeside(Pack pack, int passage, Pack other) =>
+    switch (LineGroups.of(pack, other)?.within(pack.start(passage), pack.end(passage))) {
+      null => _whole(other, alongside(pack, passage, other)),
+      final groups => [for (final g in groups) (from: g.otherFrom, to: g.otherTo)],
+    };
+
+/// Divides [passages], or only a [part] of them, and the [whole] of the other text that renders them.
+List<AlignedLine> _align(
+  Pack pack,
+  List<int> passages,
+  Pack? other,
+  List<Stretch> whole, {
+  Stretch? part,
+}) {
+  final mine = part == null ? _whole(pack, passages) : [part];
   if (mine.isEmpty) return [if (whole.isNotEmpty) AlignedLine(null, whole)];
 
   // Verses are lines only if both editions print them.
