@@ -46,6 +46,7 @@ import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'latin_wikisource.g.dart' deferred as latin_wikisource;
+import 'lta_annotated.g.dart' deferred as lta_annotated;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
 import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
@@ -99,6 +100,8 @@ import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
+
+const hasLtaExpansion = true;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -208,6 +211,9 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-tei-research':
       await medieval_tei_research.loadLibrary();
       return medieval_tei_research.rows;
+    case 'lta-annotated':
+      await lta_annotated.loadLibrary();
+      return lta_annotated.rows;
     case 'reichenau-ground-truth':
       await reichenau_ground_truth.loadLibrary();
       return reichenau_ground_truth.rows;
