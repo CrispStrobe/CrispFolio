@@ -1288,16 +1288,26 @@ def on_maimonides():
     yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
 
 
-def hebrew_wikisource():
-    """The place is `digest;Name=row:number*pages|…`, by the order for reading; see hebrew_wikisource.dart."""
-    kinds = {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law', 'mysticism': 'Kabbalah and Hasidism'}
-    for w in json.loads(read(f'{HERE}/tool/hebrew_wikisource.json'))['works']:
+def wikisource(language, code, kinds):
+    """The place is `digest;Name=row:number*pages|…`, by the order for reading; see wikisource.dart."""
+    for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
         parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
                          for name, at, number, pages in w['parts'])
-        r = row(f"hebrew-wikisource.{w['id']}", 'he', w['bytes'], w['author'], w['title'],
-                'Hebrew Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
+        r = row(f"{language.lower()}-wikisource.{w['id']}", code, w['bytes'], w['author'], w['title'],
+                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
         yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
-               'https://he.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
+               f'https://{code}.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
+
+
+def hebrew_wikisource():
+    return wikisource('Hebrew', 'he', {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law',
+                                       'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry'})
+
+
+def arabic_wikisource():
+    return wikisource('Arabic', 'ar', {'history': 'History', 'geography': 'Geography and travel', 'literature': 'Literature',
+                                       'language': 'Language', 'thought': 'Law, theology and philosophy',
+                                       'science': 'Science and learning'})
 
 
 def hadith():
@@ -1476,6 +1486,7 @@ COLLECTIONS = {
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
     'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
     'hebrew-wikisource': hebrew_wikisource,
+    'arabic-wikisource': arabic_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

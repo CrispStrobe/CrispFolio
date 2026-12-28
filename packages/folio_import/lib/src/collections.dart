@@ -16,7 +16,6 @@ import 'fragments.dart';
 import 'greek_edition.dart';
 import 'gutenberg.dart';
 import 'hadith.dart';
-import 'hebrew_wikisource.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
@@ -40,6 +39,7 @@ import 'treebanks.dart';
 import 'turns.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
+import 'wikisource.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/hebrew_law.g.dart' as law;
@@ -2567,17 +2567,38 @@ final List<Collection> collections = [
     title: 'Hebrew books from Wikisource',
     about:
         'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, '
-        'the Rashba’s Torat HaBayit and others',
+        'the Rashba’s Torat HaBayit, poems of the Middle Ages and others',
     licence: 'CC-BY-SA-4.0',
     credit: 'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org',
     source: 'https://huggingface.co/datasets/wikimedia/wikisource',
     build: (info, work, fetch) async {
-      final pages = HebrewWikisourcePages(work.place);
+      final pages = WikisourcePages(work.place, poems: work.id.contains('.poems-'));
       return pages.read(await fetch.all(pages.addresses), info);
     },
     notes: const [
       'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. '
           'Some references, such as those to pages of the Talmud, are missing in our source.',
+      'Of the poems, only the lines with vowel points are taken. The notes and links around them are left out.',
+    ],
+  ),
+  Collection(
+    id: 'arabic-wikisource',
+    title: 'Arabic books from Wikisource',
+    about:
+        'al-Ṭabarī’s History, Ibn Khaldūn’s Muqaddima, the Fihrist, Sībawayh’s Kitāb, Kalīla wa-Dimna, al-Idrīsī, al-Ghazālī, '
+        'al-Bīrūnī and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Arabic Wikisource contributors, CC BY-SA 4.0, https://ar.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'ar');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Arabic Wikisource of December 2023. Volunteers put the books there, mostly without naming the printed edition, '
+          'and not all pages are proofread. A program marks the headings.',
+      'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
+          'Wikisource fills in by itself.',
     ],
   ),
   Collection(
