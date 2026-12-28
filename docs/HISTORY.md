@@ -23,6 +23,8 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **The Tur is complete with its commentaries.** *Beit Yosef*, *Bach*, *Drisha* and *Prisha* now stand beside *Choshen Mishpat*, too, and
+  *Darkhei Moshe* beside the other three parts, 16,223 comments ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
 - **A download that the app was closed in comes back paused.** Its state was not saved when it began.
 - **Vowel comparison.** With two compatible models installed, passage study
   offers a read-only comparison. Each preview takes the same unvocalized
