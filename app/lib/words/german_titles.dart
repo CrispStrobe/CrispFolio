@@ -3,6 +3,39 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  if (!storeBuild) ...{
+    "The Greek War of Independence (1821–1827)": "Der griechische Unabhängigkeitskrieg (1821–1827)",
+    "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
+        "London, Swan Sonnenschein, 1906 · korrigierte GLTP-Texterkennung",
+    "Stories in Attic Greek": "Geschichten auf Attisch",
+    "London, Rivingtons, 1883; corrected GLTP transcription":
+        "London, Rivingtons, 1883 · korrigierte GLTP-Transkription",
+    "Tales from Herodotus: with Attic Dialectical Forms":
+        "Erzählungen aus Herodot mit attischen Dialektformen",
+    "Macmillan, London and New York, 1895; GLTP transcription":
+        "Macmillan, London und New York, 1895 · GLTP-Transkription",
+    "Formulae Colloquiorum Puerilium (Greek translation)":
+        "Formulae Colloquiorum Puerilium (griechische Übersetzung)",
+    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh":
+        "Ruland, Augsburg 1556 · moderne Schulausgabe von Fergus Walsh",
+    "1 Clement": "Erster Clemensbrief",
+    "Open Apostolic Fathers (2019), corrected Lake 1912–1913":
+        "Open Apostolic Fathers (2019) · korrigierte Ausgabe nach Lake 1912–1913",
+    "2 Clement": "Zweiter Clemensbrief",
+    "Ignatius to the Ephesians": "Ignatius an die Epheser",
+    "Ignatius to the Magnesians": "Ignatius an die Magnesier",
+    "Ignatius to the Trallians": "Ignatius an die Trallianer",
+    "Ignatius to the Romans": "Ignatius an die Römer",
+    "Ignatius to the Philadelphians": "Ignatius an die Philadelphier",
+    "Ignatius to the Smyrnaeans": "Ignatius an die Smyrnäer",
+    "Ignatius to Polycarp": "Ignatius an Polykarp",
+    "Polycarp to the Philippians": "Polykarp an die Philipper",
+    "Didache": "Didache (Lehre der zwölf Apostel)",
+    "Epistle of Barnabas": "Barnabasbrief",
+    "Shepherd of Hermas": "Der Hirt des Hermas",
+    "Martyrdom of Polycarp": "Martyrium des Polykarp",
+    "Epistle to Diognetus": "Brief an Diognet",
+  },
   if (!storeBuild)
     "Bonaventure: Wroot citation and authority index":
         "Bonaventura: Wroot-Zitat- und Autoritätenregister",

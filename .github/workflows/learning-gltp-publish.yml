@@ -1,0 +1,31 @@
+name: Publish reviewed GLTP learning witnesses
+on:
+  push:
+    branches: [learning-gltp-sources-20261228]
+    paths:
+      - tool/publish_learning_gltp.py
+      - tool/learning_gltp_sources.json
+      - .github/workflows/learning-gltp-publish.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-learning-sources
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/learning-gltp-sources-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Validate, publish, and read back 19 reviewed editions
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/publish_learning_gltp.py --publish

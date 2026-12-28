@@ -11,6 +11,8 @@ import 'package:folio_tools/src/meaning_styles.g.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
+import 'compact_fixture_library.dart';
+
 PackInfo info(String id, String language, String references) => PackInfo(
   id: id,
   title: id,
@@ -53,6 +55,57 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('learning commands preserve context and reject unsupported skills and stale IDs', () async {
+    final deck = await run('learn-deck', {'text': 'gnt'});
+    final words = (deck['words'] as List).cast<Json>();
+    final first = words.first;
+    final example = (first['attestations'] as List).first as Json;
+    expect(example['gloss'], first['gloss']);
+    expect(example['edition'], 'gnt');
+    for (final skill in ['recognition', 'production', 'morphology', 'spelling']) {
+      final result = await run('learn-review', {'text': 'gnt', 'skill': skill});
+      final question = (result['exercises'] as List).cast<Json>().first;
+      expect(question['edition'], 'gnt');
+      final args = <String, Object?>{
+        'text': 'gnt',
+        'skill': skill,
+        'id': question['id'],
+        'answer': question['answer'],
+        'context': question['context'],
+      };
+      final updated = LearningProfile.fromJson(await run('learn-answer', args));
+      final key = LearningDeck(await _library.open('gnt')).word(question['id'] as String)!.key;
+      expect(
+        updated
+            .review(
+              key,
+              LearningSkill.values.byName(skill),
+              contextId: question['context'] as String,
+            )
+            ?.streak,
+        1,
+      );
+      if (skill == 'morphology') {
+        await expectLater(
+          run('learn-answer', {...args, 'context': 'missing'}),
+          throwsA(isA<UserError>()),
+        );
+      }
+    }
+    await expectLater(
+      run('learn-review', {'text': 'gnt', 'skill': 'missing'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run('learn-answer', {'text': 'gnt', 'id': first['id'], 'skill': 'missing'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run('learn-answer', {'text': 'gnt', 'id': '["grc","ἐν",""]', 'mode': 'declare'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('a passage says in which column of Migne it stands', () async {
     final text = PackBuilder(info('policraticus', 'la', 'plain'));
     for (final p in ['1', '2']) {
@@ -1232,7 +1285,7 @@ void main() {
   });
 
   test('every result can be shown and sent as JSON', () async {
-    const arguments = {
+    final arguments = <String, Json>{
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
@@ -1241,6 +1294,7 @@ void main() {
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'states': {'text': 'apparatus', 'state': 'B', 'ref': '1'},
       'arose': {'text': 'apparatus', 'ref': '1', 'reading': 'c', 'from': 'b'},
@@ -1283,13 +1337,13 @@ void main() {
       'learn-coverage': {'text': 'gnt'},
       'learn-review': {'text': 'gnt'},
       'learn-answer': {
-        'text': 'tree',
-        'id': r'["la","arma","[\"edition\",\"tree\",\"NOUN\",\"\"]"]',
+        'text': 'gnt',
+        'id': LearningKey.at(await _library.open('gnt'), 0)!.id,
         'mode': 'declare',
       },
       'learn-tsv': {'text': 'gnt'},
     };
-    final library = MemoryLibrary([
+    final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
       open(

@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Spelling from context": "Orthographe en contexte",
+  "Restore the exact source form, including its diacritics.":
+      "Rétablissez la forme exacte du texte, signes diacritiques compris.",
+  "Edition gloss": "Glose de l’édition",
   "Today’s reading": "Lecture du jour",
   "Copy progress": "Copier la progression",
   "Reading progress copied": "Progression copiée",
@@ -1860,4 +1864,10 @@ const french = {
   "Arabic script view": "Affichage en écriture arabe",
   "Arabic script": "Écriture arabe",
   "Ambiguous letters": "Lettres ambiguës",
+  'Unreviewed AI-assisted definition': 'Définition assistée par IA non vérifiée',
+  'Tatoeba sentence': 'Phrase Tatoeba',
+  'WordNet sense': 'Sens WordNet',
+  'translation of #{0}': 'traduction de #{0}',
+  'links #{0}': 'liens #{0}',
+  'by {0}': 'par {0}',
 };

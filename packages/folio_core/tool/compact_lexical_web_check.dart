@@ -1,7 +1,7 @@
 // Standalone VM and JavaScript smoke test; no dart:io or Flutter.
 import 'dart:convert';
 
-import 'package:folio_core/folio_core.dart';
+import 'package:folio_core/src/compact_lexical_pack.dart';
 import '../test/compact_lexical_fixture.dart';
 
 Future<void> main() async {

@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:folio_core/folio_core.dart';
+import 'package:folio_core/src/compact_lexical_pack.dart';
 
 Future<void> main(List<String> args) async {
   if (args.length != 3) throw ArgumentError('expected PACK NATIVE_CLI LANG');

@@ -268,6 +268,22 @@ final List<Command> _studyCommands = [
     ].join('\n').trimRight(),
   ),
   Command(
+    'compact-define',
+    'look_up_compact_lexicon',
+    'Queries an installed, independently verified compact lexical source without network. '
+        'Root results are derivational families, not equivalent senses. Definitions may be unreviewed.',
+    const [
+      Param('word', 'Written form, lemma, or root', required: true),
+      Param('dictionary', 'Reviewed compact dictionary ID', required: true),
+      Param('field', 'form, lemma or root', fallback: 'lemma'),
+      Param('exact', 'Exact spelling only: yes or no', fallback: 'no'),
+      Param('offset', 'Skip this many matches', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum matches (1..1000)', type: 'integer', fallback: 50),
+    ],
+    _compactDefine,
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
     'variants',
     'find_variant_readings',
     'Lists readings in a critical apparatus, including alternative words outside the base concordance. TAGNT sigla denote editions. Counts are of readings, not manuscripts.',

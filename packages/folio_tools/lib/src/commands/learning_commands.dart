@@ -65,9 +65,10 @@ final _learningCommands = <Command>[
               'lemma': w.key.lemma,
               'gloss': w.gloss,
               'count': w.count,
-              'refs': w.examples.map((e) => e.ref).toSet().toList(),
+              'refs': w.attestations.map((e) => e.ref).toSet().toList(),
               'attestations': [
-                for (final e in w.examples) {'edition': e.edition, 'ref': e.ref},
+                for (final e in w.attestations)
+                  {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
               ],
               'roots': w.roots.toList(),
             },
@@ -87,6 +88,7 @@ final _learningCommands = <Command>[
         if (deck is LearningDeck) 'source': _source(deck.pack.info),
         'editions': deck.editions,
         ...deck.coverage(profile).toJson(),
+        'review_summary': profile.summary(DateTime.now()),
         if (deck is LearningCollection)
           'by_edition': deck.coverageByEdition(profile).map((id, c) => MapEntry(id, c.toJson())),
       };
@@ -102,7 +104,11 @@ final _learningCommands = <Command>[
       _editions,
       _scope,
       _profile,
-      Param('skill', 'recognition, production, diacritics or morphology', fallback: 'recognition'),
+      Param(
+        'skill',
+        'recognition, production, spelling, diacritics or morphology',
+        fallback: 'recognition',
+      ),
       Param('new', 'Number of new words', type: 'integer', fallback: 5),
       Param('limit', 'Maximum exercises', type: 'integer', fallback: 20),
     ],
@@ -113,6 +119,7 @@ final _learningCommands = <Command>[
       final now = DateTime.now(), limit = args['limit'] as int;
       List<LearningExercise> exercises;
       switch (skill) {
+        case LearningSkill.spelling:
         case LearningSkill.diacritics:
         case LearningSkill.morphology:
           exercises = deck.contextualSession(
@@ -134,8 +141,6 @@ final _learningCommands = <Command>[
           exercises = words
               .map((w) => LearningExercise.vocabulary(deck, w, skill, multipleChoice: true))
               .toList();
-        default:
-          throw UserError('Unsupported learning skill');
       }
       return {
         if (deck is LearningDeck) 'source': _source(deck.pack.info),
@@ -168,8 +173,12 @@ final _learningCommands = <Command>[
       _scope,
       _profile,
       Param('id', 'Exact lexical ID from learn-deck or learn-review', required: true),
-      Param('skill', 'recognition, production, morphology or diacritics', fallback: 'recognition'),
-      Param('context', 'Exact context ID for a morphology or diacritics exercise'),
+      Param(
+        'skill',
+        'recognition, production, spelling, morphology or diacritics',
+        fallback: 'recognition',
+      ),
+      Param('context', 'Exact context ID for a spelling, morphology or diacritics exercise'),
       Param('answer', 'Unaided typed answer; empty if assisted/incorrect', fallback: ''),
       Param('mode', 'typed, assisted, incorrect, declare, undeclare or enroll', fallback: 'typed'),
     ],
@@ -186,7 +195,9 @@ final _learningCommands = <Command>[
       } else {
         if (skill == null) throw UserError('Invalid vocabulary skill');
         final LearningExercise exercise;
-        if (skill == LearningSkill.morphology || skill == LearningSkill.diacritics) {
+        if (skill == LearningSkill.morphology ||
+            skill == LearningSkill.diacritics ||
+            skill == LearningSkill.spelling) {
           final context = args['context'] as String?;
           final matches = deck
               .contextualExercises(skill)
@@ -235,8 +246,24 @@ final _learningCommands = <Command>[
     'learn-tsv',
     'learning_tsv',
     'Export source-attributed vocabulary TSV for Anki',
-    const [_text, _editions, _scope],
-    (library, args) async => {'tsv': learningDeckTsv(await _learningVocabulary(library, args))},
+    const [
+      _text,
+      _editions,
+      _scope,
+      Param('identity', 'basic or stable (first-field lexical ID)', fallback: 'basic'),
+    ],
+    (library, args) async {
+      final identity = args['identity'] as String;
+      if (identity != 'basic' && identity != 'stable') {
+        throw UserError('Invalid TSV identity format');
+      }
+      return {
+        'tsv': learningDeckTsv(
+          await _learningVocabulary(library, args),
+          stableIdentity: identity == 'stable',
+        ),
+      };
+    },
     (r) => r['tsv'] as String,
   ),
 ];

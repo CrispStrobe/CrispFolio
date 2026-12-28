@@ -8,32 +8,48 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def rows(collection, root=ROOT):
-    if collection not in ("judaica-etext-a", "judaica-etext-b"):
-        raise ValueError("unknown Judaica tier")
-    registry = (root / "tool/torahcloud_editions.json").read_bytes()
-    receipt_path = root / "tool/torahcloud_revision.json"
+def _verified_rows(root, registry_name, receipt_name):
+    registry_path = root / "tool" / registry_name
+    receipt_path = root / "tool" / receipt_name
     if not receipt_path.exists():
-        return  # no unverified download rows
+        return  # do not activate unverified additions; existing pins are independent
+    registry = registry_path.read_bytes()
     pin = json.loads(receipt_path.read_text())
     if (pin.get("registry_sha256") != hashlib.sha256(registry).hexdigest()
             or not re.fullmatch(r"[a-f0-9]{40}", pin.get("revision", ""))):
-        raise ValueError("unverified Judaica registry receipt")
-    tier = collection[-1].upper()
+        raise ValueError("unverified Judaica registry receipt: " + registry_name)
     for r in json.loads(registry)["works"]:
-        if r["tier"] != tier:
-            continue
-        description = (r["scope"] + "; independent Sefaria edition. "
-                       f'{r["nonempty_segments"]} nonempty source segments; '
-                       f'{r["empty_segments"]} empty segments.')
-        fields = [collection + "." + r["id"], r["language"], max(1, round(r["bytes"]/1000)),
-                  r["author_name"], r.get("display_title", r["title"]), r["version"],
-                  "|".join((r["path"], r["sha256"], pin["revision"])), r["licence"], r["credit"],
-                  "plain", "", "", r["categories"][0], description, r["source_url"]]
-        cells = [re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+", " ", str(c)).strip() for c in fields]
-        if "'''" in "\t".join(cells):
-            raise ValueError("unsafe Dart index row")
-        yield cells
+        yield r, pin["revision"]
+
+
+def rows(collection, root=ROOT):
+    if collection not in ("judaica-etext-a", "judaica-etext-b"):
+        raise ValueError("unknown Judaica tier")
+    tier = collection[-1].upper()
+    receipts = (("torahcloud_editions.json", "torahcloud_revision.json"),
+                ("judaica_witnesses.json", "judaica_witnesses_revision.json"))
+    seen = set()
+    for registry_name, receipt_name in receipts:
+        for r, revision in _verified_rows(root, registry_name, receipt_name):
+            if r["tier"] != tier:
+                continue
+            if r["id"] in seen:
+                raise ValueError("duplicate Judaica reader id")
+            seen.add(r["id"])
+            provider = {"kaufmann-docx": "independent original DOCX-derived witness",
+                        "wikisource-he": "revision-pinned Hebrew Wikisource witness",
+                        "sefaria-exact": ("independent unreviewed Sefaria community translation" if r.get("quality") == "unreviewed-community-translation" else "independent Sefaria edition")}.get(r.get("kind"), "independent Sefaria edition")
+            description = (r["scope"] + "; " + provider + ". "
+                           f'{r["nonempty_segments"]} nonempty source segments; '
+                           f'{r["empty_segments"]} empty segments.')
+            fields = [collection + "." + r["id"], r["language"], max(1, round(r["bytes"]/1000)),
+                      r["author_name"], r.get("display_title", r["title"]), r["version"],
+                      "|".join((r["path"], r["sha256"], revision)), r["licence"], r["credit"],
+                      "plain", "", "", r["categories"][0], description, r["source_url"]]
+            cells = [re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+", " ", str(c)).strip() for c in fields]
+            if "'''" in "\t".join(cells):
+                raise ValueError("unsafe Dart index row")
+            yield cells
 
 
 def main():

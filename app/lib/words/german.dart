@@ -1,5 +1,9 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Spelling from context": "Schreibweise im Kontext",
+  "Restore the exact source form, including its diacritics.":
+      "Gib die genaue Wortform der Quelle mit allen diakritischen Zeichen ein.",
+  "Edition gloss": "Glosse der Ausgabe",
   "Today’s reading": "Heutige Lektüre",
   "Copy progress": "Fortschritt kopieren",
   "Reading progress copied": "Lesefortschritt kopiert",
@@ -1867,4 +1871,10 @@ const german = {
   "Arabic script view": "Ansicht in arabischer Schrift",
   "Arabic script": "Arabische Schrift",
   "Ambiguous letters": "Mehrdeutige Buchstaben",
+  'Unreviewed AI-assisted definition': 'Ungeprüfte KI-gestützte Definition',
+  'Tatoeba sentence': 'Tatoeba-Satz',
+  'WordNet sense': 'WordNet-Bedeutung',
+  'translation of #{0}': 'Übersetzung von #{0}',
+  'links #{0}': 'verknüpft mit #{0}',
+  'by {0}': 'von {0}',
 };

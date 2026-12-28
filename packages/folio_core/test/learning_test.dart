@@ -32,6 +32,116 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
 }
 
 void main() {
+  test('stable Anki IDs disambiguate editions and round-trip safely', () {
+    final deck = LearningCollection([fixture(id: 'a'), fixture(id: 'b')]);
+    final now = DateTime.utc(2026, 1, 1);
+    final legacy = learningDeckTsv(deck), stable = learningDeckTsv(deck, stableIdentity: true);
+    expect(enrollLearningTsv(deck, LearningProfile(), legacy, now).ambiguous, 6);
+    expect(stable, contains('CrispFolio ID'));
+    expect(stable, contains('CC0-1.0'));
+    expect(stable, contains('synthetic'));
+    final profile = LearningProfile();
+    final enrolled = enrollLearningTsv(deck, profile, stable, now);
+    expect(enrolled.enrolled, 6);
+    expect(enrolled.ambiguous, 0);
+    for (final word in deck.words) {
+      expect(profile.status(word.key), LearningStatus.learning);
+      expect(profile.review(word.key, LearningSkill.recognition)!.streak, 0);
+    }
+    final rows = stable.split('\n');
+    final fields = rows[3].split('\t');
+    fields[0] = 'cf1:invalid';
+    final altered = [...rows.take(3), fields.join('\t')].join('\n');
+    expect(enrollLearningTsv(deck, LearningProfile(), altered, now).unmatched, 1);
+    fields[0] = rows[3].split('\t').first;
+    fields[2] = 'unattested';
+    final wrongGloss = [...rows.take(3), fields.join('\t')].join('\n');
+    expect(enrollLearningTsv(deck, LearningProfile(), wrongGloss, now).unmatched, 1);
+  });
+
+  test('Anki export escapes quotes and imports the exact attested gloss', () {
+    final builder = PackBuilder(fixture().info)
+      ..passage('1')
+      ..token('λόγος', layers: {'lemma': 'λόγος', 'gloss': 'a "quoted" word'});
+    final deck = LearningDeck(Pack.open(builder.build()));
+    final tsv = learningDeckTsv(deck, stableIdentity: true);
+    expect(tsv, contains('"a ""quoted"" word"'));
+    final profile = LearningProfile();
+    expect(enrollLearningTsv(deck, profile, tsv, DateTime.utc(2026)).enrolled, 1);
+    final malformed = tsv.replaceAll('"a ""quoted"" word"', '"unterminated');
+    expect(enrollLearningTsv(deck, LearningProfile(), malformed, DateTime.utc(2026)).unmatched, 1);
+  });
+
+  test('the selected gloss keeps its own edition and token past both example limits', () {
+    Pack witness(String id, {String later = '', bool insert = false}) {
+      final b = PackBuilder(fixture(id: id).info);
+      if (insert) {
+        b.passage('JHN.1.0');
+        b.token('?', after: ' ');
+      }
+      void repeat(String gloss, int n) {
+        for (var i = 0; i < n; i++) {
+          b.token(
+            'λόγος',
+            after: ' ',
+            layers: {'lemma': 'λόγος', 'strong': 'G3056', 'gloss': gloss},
+          );
+        }
+      }
+
+      b.passage('JHN.1.1');
+      repeat('word', 6);
+      if (later.isNotEmpty) {
+        b.passage('JHN.1.3');
+        repeat(later, 13);
+      }
+      return Pack.open(b.build());
+    }
+
+    final first = witness('a'), second = witness('b', later: 'speech');
+    final deck = LearningCollection([first, second]);
+    final word = deck.words.single;
+    expect(word.examples, hasLength(12));
+    expect(word.gloss, 'speech');
+    final source = word.attestations.first;
+    expect(source.gloss, 'speech');
+    expect(source.token, 6);
+    for (final skill in [LearningSkill.recognition, LearningSkill.production]) {
+      final e = LearningExercise.vocabulary(deck, word, skill);
+      expect(e.source, same(source));
+      expect(e.edition, 'b');
+      expect(e.ref, 'JHN.1.3');
+      expect(skill == LearningSkill.production ? e.prompt : e.answer, 'speech');
+    }
+    expect(learningDeckTsv(deck), endsWith('λόγος\tspeech\tb\tJHN.1.3'));
+    final moved = witness('b', later: 'speech', insert: true);
+    expect(source.anchor(deck, word.key, moved)?.resolve(moved), 7);
+    expect(source.anchor(deck, word.key, witness('b', later: 'changed')), isNull);
+    expect(source.anchor(deck, word.key, first), isNull);
+    expect(source.anchor(deck, word.key, witness('b')), isNull);
+  });
+
+  test('exact cloze spelling stays separate from recognition and summary is anonymous', () {
+    final deck = LearningDeck(fixture());
+    final profile = LearningProfile();
+    final now = DateTime.utc(2026, 1, 1);
+    final exercise = deck.contextualExercises(LearningSkill.spelling).first;
+    expect(exercise.prompt, contains('____'));
+    expect(exercise.contextId, isNotEmpty);
+    expect(exercise.accepts(exercise.answer), isTrue);
+    expect(exercise.accepts('not the source form'), isFalse);
+    profile.answer(exercise, LearningOutcome.correct, now);
+    expect(profile.review(exercise.key, LearningSkill.recognition), isNull);
+    expect(
+      profile.review(exercise.key, LearningSkill.spelling, contextId: exercise.contextId)!.streak,
+      1,
+    );
+    final skills = profile.summary(now)['skills'] as Map;
+    expect((skills['spelling'] as Map)['scheduled'], 1);
+    expect((skills['recognition'] as Map)['scheduled'], 0);
+    expect(profile.summary(now).toString(), isNot(contains(exercise.key.id)));
+  });
+
   test('exact accents, scope, denominator and source references', () {
     final deck = LearningDeck(fixture());
     expect(deck.total, 6);

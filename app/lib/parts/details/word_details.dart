@@ -1431,6 +1431,8 @@ Map<String, String> get _noteTitles => {
   'supplied': tr('Supplied by the editor'),
   'unclear': tr('Unclear in the source'),
   'gap': tr('Gap in the source'),
+  'tatoeba': tr('Tatoeba sentence'),
+  'wordnet': tr('WordNet sense'),
   Doubt.mark: tr('Perhaps wrong'),
 };
 

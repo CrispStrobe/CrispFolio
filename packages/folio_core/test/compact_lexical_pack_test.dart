@@ -21,6 +21,27 @@ void main() {
     expect(await pack.lookup('ar', 'غغغغ'), isEmpty);
     expect(await pack.lookup('grc', 'كتب'), isEmpty);
   });
+  test('paged lookup has stable totals, order and empty terminal page', () async {
+    final pack = await CompactLexicalPack.fromBytes(base64Decode(compactFixtureA));
+    final all = await pack.lookup('ar', 'كتب', field: CompactLexicalQuery.root);
+    final first = await pack.lookupPage('ar', 'كتب', field: CompactLexicalQuery.root, limit: 1);
+    final last = await pack.lookupPage(
+      'ar',
+      'كتب',
+      field: CompactLexicalQuery.root,
+      offset: 1,
+      limit: 1,
+    );
+    expect(first.total, 2);
+    expect(first.hasMore, isTrue);
+    expect(last.hasMore, isFalse);
+    expect([...first.entries, ...last.entries], all);
+    final beyond = await pack.lookupPage('ar', 'كتب', field: CompactLexicalQuery.root, offset: 999);
+    expect(beyond.entries, isEmpty);
+    expect(beyond.hasMore, isFalse);
+    expect(() => pack.lookupPage('ar', 'كتب', offset: -1), throwsArgumentError);
+    expect(() => pack.lookupPage('ar', 'كتب', limit: 0), throwsArgumentError);
+  });
   test('licence gate and truncation fail closed', () async {
     final b = base64Decode(compactFixtureB);
     await expectLater(CompactLexicalPack.fromBytes(b), throwsFormatException);

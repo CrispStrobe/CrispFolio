@@ -28,6 +28,7 @@ import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'columns.dart';
+import 'compact_lexical_assets.dart';
 import 'corrections.dart';
 import 'lemmas.dart';
 import 'meanings.dart';

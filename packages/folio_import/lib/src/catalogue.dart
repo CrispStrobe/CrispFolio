@@ -35,6 +35,7 @@ part 'catalogue/openiti.dart';
 part 'catalogue/transmission.dart';
 part 'catalogue/ocp.dart';
 part 'catalogue/ocp.g.dart';
+part 'catalogue/learning.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -154,6 +155,7 @@ final List<CatalogueEntry> catalogue = [
     if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
   if (!storeBuild) _wrootEvidence,
   if (!storeBuild) _mossLearningReader,
+  if (!storeBuild) ..._learningGltp,
   _quranEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
