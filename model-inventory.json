@@ -487,6 +487,43 @@
       "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
     },
     {
+      "id": "nlp-ar-v3-tafsir",
+      "title": "CrispNLP v3 (Qurʾanic Arabic)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 14,
+      "storedMegabytes": 14,
+      "credit": "CrispStrobe, CrispNLP v3 Tafsir mixed precision",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir/ar_v3_tafsir-mixed.gguf",
+      "licence": "MIT",
+      "revision": "f6149b46a98e797c736fdaca165c133b1f2ba4a2",
+      "sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
       "id": "wmt21-en-x",
       "title": "WMT21 dense-24-wide en→x (Q4_K, 7 languages, native)",
       "tasks": [
