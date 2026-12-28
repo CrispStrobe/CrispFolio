@@ -447,9 +447,8 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 | LEARN-08 | Verify the Moss impression and appendix. Check Souter 1916, Nunn 1920, Blass verb tables and independent bilingual readers. | Verify transcription rights, completeness, attribution and immutable publication receipts. Hold Metzger 1946 until territory-specific rights are documented. |
 | LEARN-09 | Add per-profile preferences and verify native and web persistence against the shared CLI. | Restore sessions offline, explain the next due date and keep private notes out of summaries. |
 
-- Verify the 19 Greek teaching editions against the [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402138598)
-  before registering any Tier B downloads. Hold Beresford/Douglas, Young/Edwards,
-  the Susanna annotations and Heyden Latin until rights and contributors are clear.
+- **LEARN-08 verified batch:** [HF 66a42196](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/66a42196eb9a4911fad56a3f22ddbbc9df1e4715/learning/tier-b/gltp), 19 optional Tier B reading editions, 20 text files (3,534 rows; 1,451,451 bytes), exact publisher readback and independent HF blob/size checks; pinned catalogue and locally tested all source rows. See [edition and rights register](docs/LEARNING.md). Hold Beresford/Douglas, Young/Edwards, Susanna annotations and Heyden Latin until rights and contributors are clear.
+- **LEARN-02/06/09:** #190 merged; adaptive WordUniverse-derived SRS, exact spelling cloze, skill-specific anonymous progress and CLI/MCP round-trip. Local Dart 10/10 learning tests and 2/2 edition importer tests passed; analyzer clean. Flutter and native device validation, full Anki scheduling, reviewed sense mapping, richer source-attested instructional layers, and remaining edition clearance stay open.
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 

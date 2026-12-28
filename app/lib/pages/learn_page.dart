@@ -17,7 +17,12 @@ import 'reader_page.dart' show openReader;
 /// Local learner workspace. A degree of vocabulary recognition is not
 /// equivalent to comprehension, parsing or translation expertise.
 class LearnPage extends StatefulWidget {
-  const LearnPage({super.key, this.initialPack, this.initialPassage, this.initialKey});
+  const LearnPage({
+    super.key,
+    this.initialPack,
+    this.initialPassage,
+    this.initialKey,
+  });
   final Pack? initialPack;
   final int? initialPassage;
   final LearningKey? initialKey;
@@ -37,7 +42,8 @@ class _LearnPageState extends State<LearnPage> {
   List<LearningExercise> _queue = [];
   List<(PackInfo, LearningCoverage)>? _ranking;
   final _answer = TextEditingController();
-  LearningExercise? get _exercise => _cursor < _queue.length ? _queue[_cursor] : null;
+  LearningExercise? get _exercise =>
+      _cursor < _queue.length ? _queue[_cursor] : null;
 
   @override
   void didChangeDependencies() {
@@ -94,12 +100,15 @@ class _LearnPageState extends State<LearnPage> {
     } catch (e) {
       if (mounted && generation == _generation) setState(() => _error = e);
     } finally {
-      if (mounted && generation == _generation) setState(() => _loading = false);
+      if (mounted && generation == _generation)
+        setState(() => _loading = false);
     }
   }
 
   Future<void> _selectCollection(Shelf shelf) async {
-    final editions = shelf.items.where((i) => isText(i.info) && i.lemmas).toList();
+    final editions = shelf.items
+        .where((i) => isText(i.info) && i.lemmas)
+        .toList();
     final available = editions.map((item) => item.info.id).toSet();
     final selected = <String>{...?_deck?.editions}..retainAll(available);
     final ids = await showDialog<List<String>>(
@@ -128,9 +137,14 @@ class _LearnPageState extends State<LearnPage> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(tr('Cancel')),
+            ),
             FilledButton(
-              onPressed: selected.isEmpty ? null : () => Navigator.pop(context, selected.toList()),
+              onPressed: selected.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, selected.toList()),
               child: Text(tr('Open')),
             ),
           ],
@@ -163,7 +177,8 @@ class _LearnPageState extends State<LearnPage> {
     } catch (e) {
       if (mounted && generation == _generation) setState(() => _error = e);
     } finally {
-      if (mounted && generation == _generation) setState(() => _loading = false);
+      if (mounted && generation == _generation)
+        setState(() => _loading = false);
     }
   }
 
@@ -175,12 +190,23 @@ class _LearnPageState extends State<LearnPage> {
       case LearningSkill.spelling:
       case LearningSkill.diacritics:
       case LearningSkill.morphology:
-        queue = deck.contextualSession(profile, now, skill: _skill, newLimit: _pace, limit: 30);
+        queue = deck.contextualSession(
+          profile,
+          now,
+          skill: _skill,
+          newLimit: _pace,
+          limit: 30,
+        );
       default:
         queue = deck
             .session(profile, now, skill: _skill, newLimit: _pace, limit: 30)
             .map(
-              (word) => LearningExercise.vocabulary(deck, word, _skill, multipleChoice: _multiple),
+              (word) => LearningExercise.vocabulary(
+                deck,
+                word,
+                _skill,
+                multipleChoice: _multiple,
+              ),
             )
             .toList();
     }
@@ -193,10 +219,14 @@ class _LearnPageState extends State<LearnPage> {
     });
   }
 
-  void _message(String message) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  void _message(String message) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(message)));
 
-  Future<void> _mutate(Shelf shelf, void Function(LearningProfile) change) async {
+  Future<void> _mutate(
+    Shelf shelf,
+    void Function(LearningProfile) change,
+  ) async {
     if (_saving) return;
     setState(() => _saving = true);
     try {
@@ -213,7 +243,9 @@ class _LearnPageState extends State<LearnPage> {
     if (e == null || _saving) return;
     setState(() => _saving = true);
     try {
-      await shelf.updateLearningProfile((p) => p.answer(e, outcome, DateTime.now()));
+      await shelf.updateLearningProfile(
+        (p) => p.answer(e, outcome, DateTime.now()),
+      );
       if (!mounted) return;
       setState(() {
         if (outcome == LearningOutcome.correct) _correct++;
@@ -221,7 +253,11 @@ class _LearnPageState extends State<LearnPage> {
         _revealed = false;
         _answer.clear();
       });
-      _message(outcome == LearningOutcome.correct ? tr('Correct') : '${tr('Answer')}: ${e.answer}');
+      _message(
+        outcome == LearningOutcome.correct
+            ? tr('Correct')
+            : '${tr('Answer')}: ${e.answer}',
+      );
     } catch (err) {
       if (mounted) _message(explain(err));
     } finally {
@@ -238,7 +274,10 @@ class _LearnPageState extends State<LearnPage> {
       final deck = _deck;
       final language = deck is LearningDeck ? deck.pack.info.language : null;
       for (final item in shelf.items.where(
-        (i) => i.lemmas && (language == null || i.info.language == language) && isText(i.info),
+        (i) =>
+            i.lemmas &&
+            (language == null || i.info.language == language) &&
+            isText(i.info),
       )) {
         final pack = await shelf.openTransient(item.info.id);
         if (!mounted || generation != _generation) return;
@@ -246,14 +285,17 @@ class _LearnPageState extends State<LearnPage> {
         await Future<void>.delayed(Duration.zero);
       }
       ranking.sort(
-        (a, b) =>
-            (b.$2.includingDeclaredFractionOrZero).compareTo(a.$2.includingDeclaredFractionOrZero),
+        (a, b) => (b.$2.includingDeclaredFractionOrZero).compareTo(
+          a.$2.includingDeclaredFractionOrZero,
+        ),
       );
-      if (mounted && generation == _generation) setState(() => _ranking = ranking);
+      if (mounted && generation == _generation)
+        setState(() => _ranking = ranking);
     } catch (e) {
       if (mounted) _message(explain(e));
     } finally {
-      if (mounted && generation == _generation) setState(() => _loading = false);
+      if (mounted && generation == _generation)
+        setState(() => _loading = false);
     }
   }
 
@@ -278,8 +320,14 @@ class _LearnPageState extends State<LearnPage> {
           title: Text(tr('Replace local vocabulary progress?')),
           content: Text(tr('Export your current profile before replacing it.')),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Replace'))),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(tr('Cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(tr('Replace')),
+            ),
           ],
         ),
       );
@@ -324,19 +372,25 @@ class _LearnPageState extends State<LearnPage> {
   }
 
   Future<void> _editMnemonic(Shelf shelf, LearningWord word) async {
-    final field = TextEditingController(text: shelf.learningProfile?.mnemonic(word.key) ?? '');
+    final field = TextEditingController(
+      text: shelf.learningProfile?.mnemonic(word.key) ?? '',
+    );
     final value = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(tr('Personal memory aid')),
         content: TextField(controller: field, maxLines: 3),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, field.text), child: Text(tr('Save'))),
+          TextButton(
+            onPressed: () => Navigator.pop(context, field.text),
+            child: Text(tr('Save')),
+          ),
         ],
       ),
     );
     field.dispose();
-    if (mounted && value != null) await _mutate(shelf, (p) => p.setMnemonic(word.key, value));
+    if (mounted && value != null)
+      await _mutate(shelf, (p) => p.setMnemonic(word.key, value));
   }
 
   Future<void> _save(String name, String contents) async {
@@ -374,9 +428,15 @@ class _LearnPageState extends State<LearnPage> {
                   leading: const Icon(Icons.volume_up),
                   onTap: () async {
                     Navigator.pop(context);
-                    final played = await speakLearningWord(language, id, word.key.lemma);
+                    final played = await speakLearningWord(
+                      language,
+                      id,
+                      word.key.lemma,
+                    );
                     if (!played && mounted) {
-                      _message(tr('No matching offline device voice is available.'));
+                      _message(
+                        tr('No matching offline device voice is available.'),
+                      );
                     }
                   },
                 ),
@@ -389,7 +449,9 @@ class _LearnPageState extends State<LearnPage> {
 
   Widget _coverage(LearningVocabulary deck, LearningProfile profile) {
     final c = deck.coverage(profile);
-    final pct = c.fraction == null ? '—' : '${(100 * c.fraction!).toStringAsFixed(1)}%';
+    final pct = c.fraction == null
+        ? '—'
+        : '${(100 * c.fraction!).toStringAsFixed(1)}%';
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -429,7 +491,12 @@ class _LearnPageState extends State<LearnPage> {
         _message(tr('Reference not present in the installed edition'));
         return;
       }
-      await openReader(context, example.edition, ref: example.ref, word: anchor);
+      await openReader(
+        context,
+        example.edition,
+        ref: example.ref,
+        word: anchor,
+      );
     } catch (error) {
       if (mounted) _message(explain(error));
     }
@@ -443,7 +510,9 @@ class _LearnPageState extends State<LearnPage> {
           : Card(
               child: ListTile(
                 title: Text(tr('Session complete')),
-                subtitle: Text('$_correct/${_queue.length} ${tr('correct unaided')}'),
+                subtitle: Text(
+                  '$_correct/${_queue.length} ${tr('correct unaided')}',
+                ),
               ),
             );
     }
@@ -460,26 +529,38 @@ class _LearnPageState extends State<LearnPage> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 10),
-            if (e.skill == LearningSkill.recognition || e.skill == LearningSkill.production)
-              Text(tr('Edition gloss'), style: Theme.of(context).textTheme.labelMedium),
+            if (e.skill == LearningSkill.recognition ||
+                e.skill == LearningSkill.production)
+              Text(
+                tr('Edition gloss'),
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
             Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
             if (e.skill == LearningSkill.spelling)
-              Text(tr('Restore the exact source form, including its diacritics.')),
+              Text(
+                tr('Restore the exact source form, including its diacritics.'),
+              ),
             if (e.skill == LearningSkill.morphology)
               Text(tr('Give the edition’s POS and morphology tags.')),
             if (e.skill == LearningSkill.diacritics)
               Text(tr('Restore the exact form in this edition.')),
             const SizedBox(height: 12),
             if (_revealed) ...[
-              SelectableText(e.answer, style: Theme.of(context).textTheme.titleLarge),
+              SelectableText(
+                e.answer,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               if (e.source case final source?)
                 TextButton.icon(
-                  onPressed: () => unawaited(_openExample(shelf, deck, e.key, source)),
+                  onPressed: () =>
+                      unawaited(_openExample(shelf, deck, e.key, source)),
                   icon: const Icon(Icons.menu_book),
                   label: Text(tr('Open source occurrence')),
                 ),
               FilledButton(
-                onPressed: _saving ? null : () => _grade(shelf, LearningOutcome.assisted),
+                onPressed: _saving
+                    ? null
+                    : () => _grade(shelf, LearningOutcome.assisted),
                 child: Text(tr('Continue (assisted)')),
               ),
             ] else if (e.options.isNotEmpty) ...[
@@ -489,7 +570,9 @@ class _LearnPageState extends State<LearnPage> {
                       ? null
                       : () => _grade(
                           shelf,
-                          e.accepts(option) ? LearningOutcome.correct : LearningOutcome.incorrect,
+                          e.accepts(option)
+                              ? LearningOutcome.correct
+                              : LearningOutcome.incorrect,
                         ),
                   child: Text(option),
                 ),
@@ -529,11 +612,14 @@ class _LearnPageState extends State<LearnPage> {
             ],
             if (!_revealed)
               TextButton(
-                onPressed: _saving ? null : () => setState(() => _revealed = true),
+                onPressed: _saving
+                    ? null
+                    : () => setState(() => _revealed = true),
                 child: Text(tr('Show answer')),
               ),
             if (word != null && _revealed) ...[
-              if (shelf.learningProfile?.mnemonic(word.key) case final aid?) Text(aid),
+              if (shelf.learningProfile?.mnemonic(word.key) case final aid?)
+                Text(aid),
               Text('${word.key.lemma} · ${word.count} ${tr('occurrences')}'),
               if (deck.family(word).isNotEmpty)
                 Text(
@@ -561,7 +647,12 @@ class _LearnPageState extends State<LearnPage> {
               onSelected: (action) {
                 switch (action) {
                   case 'profile':
-                    unawaited(_save('crispfolio-learning.json', jsonEncode(profile.toJson())));
+                    unawaited(
+                      _save(
+                        'crispfolio-learning.json',
+                        jsonEncode(profile.toJson()),
+                      ),
+                    );
                   case 'import':
                     unawaited(_importProfile(shelf));
                   case 'summary':
@@ -581,20 +672,37 @@ class _LearnPageState extends State<LearnPage> {
                     if (deck != null) unawaited(_importTsv(shelf, deck));
                   case 'anki':
                     if (deck != null) {
-                      unawaited(_save('crispfolio-vocabulary.tsv', learningDeckTsv(deck)));
+                      unawaited(
+                        _save(
+                          'crispfolio-vocabulary.tsv',
+                          learningDeckTsv(deck),
+                        ),
+                      );
                     }
                 }
               },
               itemBuilder: (_) => [
-                PopupMenuItem(value: 'profile', child: Text(tr('Export private learning profile'))),
-                PopupMenuItem(value: 'import', child: Text(tr('Import learning profile'))),
+                PopupMenuItem(
+                  value: 'profile',
+                  child: Text(tr('Export private learning profile')),
+                ),
+                PopupMenuItem(
+                  value: 'import',
+                  child: Text(tr('Import learning profile')),
+                ),
                 if (deck != null) ...[
-                  PopupMenuItem(value: 'anki', child: Text(tr('Export vocabulary TSV (Anki)'))),
+                  PopupMenuItem(
+                    value: 'anki',
+                    child: Text(tr('Export vocabulary TSV (Anki)')),
+                  ),
                   PopupMenuItem(
                     value: 'import-tsv',
                     child: Text(tr('Enroll matching TSV vocabulary')),
                   ),
-                  PopupMenuItem(value: 'summary', child: Text(tr('Copy progress summary'))),
+                  PopupMenuItem(
+                    value: 'summary',
+                    child: Text(tr('Copy progress summary')),
+                  ),
                 ],
               ],
             ),
@@ -604,18 +712,25 @@ class _LearnPageState extends State<LearnPage> {
         padding: const EdgeInsets.all(16),
         children: [
           if (_error != null) Text(explain(_error!)),
-          if (profile == null && _error == null) const LinearProgressIndicator(),
-          if (editions.isEmpty) Text(tr('Install or import a text to start learning.')),
+          if (profile == null && _error == null)
+            const LinearProgressIndicator(),
+          if (editions.isEmpty)
+            Text(tr('Install or import a text to start learning.')),
           if (editions.isNotEmpty)
             DropdownButton<String>(
               isExpanded: true,
-              value: editions.any((i) => i.info.id == _selected) ? _selected : null,
+              value: editions.any((i) => i.info.id == _selected)
+                  ? _selected
+                  : null,
               hint: Text(tr('Choose an installed text')),
               items: [
                 for (final item in editions)
                   DropdownMenuItem(
                     value: item.info.id,
-                    child: Text(item.info.shownTitle, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      item.info.shownTitle,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
               ],
               onChanged: _loading || _saving
@@ -626,12 +741,15 @@ class _LearnPageState extends State<LearnPage> {
             ),
           if (editions.any((item) => item.lemmas))
             OutlinedButton(
-              onPressed: _loading || _saving ? null : () => unawaited(_selectCollection(shelf)),
+              onPressed: _loading || _saving
+                  ? null
+                  : () => unawaited(_selectCollection(shelf)),
               child: Text(tr('Study a collection')),
             ),
           if (_loading) const LinearProgressIndicator(),
           if (deck != null && profile != null) ...[
-            if (deck is LearningCollection) Text('${deck.editions.length} · ${deck.title}'),
+            if (deck is LearningCollection)
+              Text('${deck.editions.length} · ${deck.title}'),
             if (deck is LearningDeck && _passage != null)
               TextButton(
                 onPressed: _saving
@@ -642,7 +760,9 @@ class _LearnPageState extends State<LearnPage> {
                       },
                 child: Text(tr('Study the whole edition')),
               ),
-            if (deck is LearningDeck && _passage == null && deck.pack.passageCount > 0)
+            if (deck is LearningDeck &&
+                _passage == null &&
+                deck.pack.passageCount > 0)
               OutlinedButton(
                 onPressed: _saving
                     ? null
@@ -654,11 +774,14 @@ class _LearnPageState extends State<LearnPage> {
                             title: Text(tr('Study a passage')),
                             content: TextField(
                               controller: field,
-                              decoration: const InputDecoration(hintText: '1.1'),
+                              decoration: const InputDecoration(
+                                hintText: '1.1',
+                              ),
                             ),
                             actions: [
                               TextButton(
-                                onPressed: () => Navigator.pop(context, field.text),
+                                onPressed: () =>
+                                    Navigator.pop(context, field.text),
                                 child: Text(tr('Open')),
                               ),
                             ],
@@ -678,8 +801,13 @@ class _LearnPageState extends State<LearnPage> {
               ),
             _coverage(deck, profile),
             if (deck.analysed == 0)
-              Text(tr('No supplied lemma layer in this text. Analyse it before vocabulary study.')),
-            if (deck.analysed > 0 && !deck.words.any((word) => word.gloss.isNotEmpty))
+              Text(
+                tr(
+                  'No supplied lemma layer in this text. Analyse it before vocabulary study.',
+                ),
+              ),
+            if (deck.analysed > 0 &&
+                !deck.words.any((word) => word.gloss.isNotEmpty))
               Text(
                 tr(
                   'No gloss layer. Use the existing word meanings tools before translation drills.',
@@ -734,37 +862,51 @@ class _LearnPageState extends State<LearnPage> {
                         },
                   items: [
                     for (final n in [3, 5, 8, 12])
-                      DropdownMenuItem(value: n, child: Text('$n ${tr('new words')}')),
+                      DropdownMenuItem(
+                        value: n,
+                        child: Text('$n ${tr('new words')}'),
+                      ),
                   ],
                 ),
               ],
             ),
-            if (_skill == LearningSkill.recognition || _skill == LearningSkill.production)
+            if (_skill == LearningSkill.recognition ||
+                _skill == LearningSkill.production)
               SwitchListTile(
                 title: Text(tr('Multiple choice')),
                 value: _multiple,
-                onChanged: _saving ? null : (v) => setState(() => _multiple = v),
+                onChanged: _saving
+                    ? null
+                    : (v) => setState(() => _multiple = v),
               ),
             FilledButton(
-              onPressed: _saving || deck.analysed == 0 ? null : () => _start(profile),
+              onPressed: _saving || deck.analysed == 0
+                  ? null
+                  : () => _start(profile),
               child: Text(tr('Start review session')),
             ),
             _quiz(shelf, deck),
             OutlinedButton(
-              onPressed: _loading ? null : () => unawaited(_compare(shelf, profile)),
+              onPressed: _loading
+                  ? null
+                  : () => unawaited(_compare(shelf, profile)),
               child: Text(tr('Compare reading readiness')),
             ),
             if (_ranking case final ranking?)
               for (final (info, c) in ranking)
                 ListTile(
                   title: Text(info.title),
-                  subtitle: Text('${c.mastered}/${c.total} ${tr('mastered running tokens')}'),
+                  subtitle: Text(
+                    '${c.mastered}/${c.total} ${tr('mastered running tokens')}',
+                  ),
                   trailing: Text(
                     c.includingDeclared == null
                         ? '—'
                         : '${(100 * c.includingDeclared!).toStringAsFixed(1)}%',
                   ),
-                  onTap: _loading ? null : () => unawaited(_select(shelf, info.id)),
+                  onTap: _loading
+                      ? null
+                      : () => unawaited(_select(shelf, info.id)),
                 ),
             Text(
               tr('Vocabulary · most frequent first'),
@@ -772,7 +914,9 @@ class _LearnPageState extends State<LearnPage> {
             ),
             for (final w in [
               ?deck.word(widget.initialKey?.id ?? ''),
-              ...deck.words.where((w) => w.key.id != widget.initialKey?.id).take(50),
+              ...deck.words
+                  .where((w) => w.key.id != widget.initialKey?.id)
+                  .take(50),
             ])
               ListTile(
                 title: Text(
@@ -796,9 +940,18 @@ class _LearnPageState extends State<LearnPage> {
                     );
                   },
                   itemBuilder: (_) => [
-                    PopupMenuItem(value: 'review', child: Text(tr('Add to review'))),
-                    PopupMenuItem(value: 'known', child: Text(tr('Declare known'))),
-                    PopupMenuItem(value: 'unknown', child: Text(tr('Remove known declaration'))),
+                    PopupMenuItem(
+                      value: 'review',
+                      child: Text(tr('Add to review')),
+                    ),
+                    PopupMenuItem(
+                      value: 'known',
+                      child: Text(tr('Declare known')),
+                    ),
+                    PopupMenuItem(
+                      value: 'unknown',
+                      child: Text(tr('Remove known declaration')),
+                    ),
                   ],
                 ),
                 onTap: () => showDialog<void>(
@@ -810,7 +963,8 @@ class _LearnPageState extends State<LearnPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(w.gloss),
-                          if (profile.mnemonic(w.key) case final aid?) Text(aid),
+                          if (profile.mnemonic(w.key) case final aid?)
+                            Text(aid),
                           TextButton(
                             onPressed: () {
                               Navigator.pop(context);
@@ -828,9 +982,13 @@ class _LearnPageState extends State<LearnPage> {
                           ),
                           Text(w.forms.keys.join(', ')),
                           if (w.roots.isNotEmpty)
-                            Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
+                            Text(
+                              '${tr('Attested roots')}: ${w.roots.join(', ')}',
+                            ),
                           if (deck.family(w).isNotEmpty)
-                            Text(deck.family(w).map((a) => a.key.lemma).join(', ')),
+                            Text(
+                              deck.family(w).map((a) => a.key.lemma).join(', '),
+                            ),
                           for (final e in w.attestations)
                             TextButton.icon(
                               onPressed: () {
@@ -840,7 +998,8 @@ class _LearnPageState extends State<LearnPage> {
                               icon: const Icon(Icons.menu_book),
                               label: Text(
                                 [
-                                  deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition,
+                                  deck.sourcePack(e.edition)?.info.shownTitle ??
+                                      e.edition,
                                   e.ref,
                                   e.form,
                                   if (e.gloss.isNotEmpty) e.gloss,
@@ -851,7 +1010,10 @@ class _LearnPageState extends State<LearnPage> {
                       ),
                     ),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(tr('Close')),
+                      ),
                     ],
                   ),
                 ),

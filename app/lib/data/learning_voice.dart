@@ -7,5 +7,8 @@ import 'learning_voice_stub.dart'
 /// sent to a service, and an unavailable historical tradition is never faked.
 Future<List<(String, String)>> localLearningVoices(String language) async =>
     platform.localVoices(language);
-Future<bool> speakLearningWord(String language, String voice, String word) async =>
-    platform.speak(language, voice, word);
+Future<bool> speakLearningWord(
+  String language,
+  String voice,
+  String word,
+) async => platform.speak(language, voice, word);
