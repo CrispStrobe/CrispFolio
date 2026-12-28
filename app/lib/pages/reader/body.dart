@@ -1315,6 +1315,31 @@ class _ReaderState extends State<_Reader> {
     final menu = _ReaderMenu([
       [
         (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
+        if (_pack.hasLayer('lemma')) ...[
+          (
+            Icons.school_outlined,
+            tr('Learn vocabulary'),
+            () => unawaited(Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => LearnPage(initialPack: _pack),
+            ))),
+          ),
+          (
+            Icons.color_lens_outlined,
+            shelf.learningOverlay ? tr('Hide vocabulary mastery') : tr('Show vocabulary mastery'),
+            () async {
+              try {
+                await shelf.toggleLearningOverlay();
+                if (mounted && shelf.learningOverlay) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(
+                    tr('Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.'),
+                  )));
+                }
+              } catch (e) {
+                if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(e))));
+              }
+            },
+          ),
+        ],
         if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
           (
             Icons.calendar_today,

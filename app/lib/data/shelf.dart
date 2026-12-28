@@ -145,6 +145,45 @@ class Shelf extends ChangeNotifier
 
   final Storage _storage;
   late final scans = LocalScans(_storage);
+
+  LearningProfile? _learningProfile;
+  LearningProfile? get learningProfile => _learningProfile;
+  Future<LearningProfile>? _learningLoad;
+  Future<void> _learningWrites = Future<void>.value();
+  bool learningOverlay = false;
+
+  /// Load separately: a corrupt learner profile never prevents reading.
+  Future<LearningProfile> openLearningProfile() => _learningLoad ??= () async {
+    final stored = await _json('learning-profile.json');
+    return _learningProfile = stored == null
+        ? LearningProfile() : LearningProfile.fromJson(stored);
+  }();
+
+  Future<void> _writeLearning(LearningProfile Function(LearningProfile) edit) {
+    final write = _learningWrites.then((_) async {
+      final current = await openLearningProfile();
+      final next = edit(LearningProfile.fromJson(current.toJson()));
+      await _save('learning-profile.json', next.toJson());
+      _learningProfile = next;
+      _learningLoad = Future<LearningProfile>.value(next);
+      notifyListeners();
+    });
+    _learningWrites = write.then((_) {}, onError: (_) {});
+    return write;
+  }
+
+  Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
+      _writeLearning((profile) { edit(profile); return profile; });
+
+  Future<void> replaceLearningProfile(LearningProfile profile) =>
+      _writeLearning((_) => LearningProfile.fromJson(profile.toJson()));
+
+  Future<void> toggleLearningOverlay() async {
+    await openLearningProfile();
+    learningOverlay = !learningOverlay;
+    notifyListeners();
+  }
+
   final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;

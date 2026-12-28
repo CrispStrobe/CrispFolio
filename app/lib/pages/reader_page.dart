@@ -67,6 +67,7 @@ import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'reading_plan_dialog.dart';
+import 'learn_page.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
 import 'sessions_page.dart';

@@ -1,0 +1,478 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../data/learning_voice.dart';
+import '../parts/save_file.dart';
+import '../parts/hits.dart' show isText;
+import '../theme.dart';
+import '../words/words.dart';
+
+/// Local learner workspace. A degree of vocabulary recognition is not
+/// equivalent to comprehension, parsing or translation expertise.
+class LearnPage extends StatefulWidget {
+  const LearnPage({super.key, this.initialPack, this.initialPassage, this.initialKey});
+  final Pack? initialPack;
+  final int? initialPassage;
+  final LearningKey? initialKey;
+  @override
+  State<LearnPage> createState() => _LearnPageState();
+}
+
+class _LearnPageState extends State<LearnPage> {
+  LearningDeck? _deck;
+  String? _selected;
+  int? _passage;
+  bool _loading = false, _started = false, _saving = false, _revealed = false;
+  bool _multiple = false;
+  Object? _error;
+  int _pace = 5, _generation = 0, _cursor = 0, _correct = 0;
+  LearningSkill _skill = LearningSkill.recognition;
+  List<LearningExercise> _queue = [];
+  List<(PackInfo, LearningCoverage)>? _ranking;
+  final _answer = TextEditingController();
+  LearningExercise? get _exercise => _cursor < _queue.length ? _queue[_cursor] : null;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final shelf = ShelfScope.of(context);
+    _selected = widget.initialPack?.info.id;
+    _passage = widget.initialPassage;
+    unawaited(_initialise(shelf));
+  }
+
+  Future<void> _initialise(Shelf shelf) async {
+    try {
+      await shelf.openLearningProfile();
+      if (!mounted) return;
+      if (widget.initialPack case final pack?) {
+        _showPack(pack);
+      } else {
+        setState(() {});
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _showPack(Pack pack) {
+    _selected = pack.info.id;
+    _deck = LearningDeck(pack, passages: _passage == null ? null : [_passage!]);
+    _queue = [];
+    _cursor = 0;
+    _correct = 0;
+    _revealed = false;
+    _answer.clear();
+    _ranking = null;
+    setState(() {});
+  }
+
+  Future<void> _select(Shelf shelf, String id) async {
+    final generation = ++_generation;
+    setState(() {
+      _selected = id;
+      _deck = null;
+      _passage = null;
+      _loading = true;
+      _error = null;
+      _queue = [];
+      _cursor = 0;
+      _ranking = null;
+    });
+    try {
+      final pack = await shelf.openTransient(id);
+      if (mounted && generation == _generation) _showPack(pack);
+    } catch (e) {
+      if (mounted && generation == _generation) setState(() => _error = e);
+    } finally {
+      if (mounted && generation == _generation) setState(() => _loading = false);
+    }
+  }
+
+  void _start(LearningProfile profile) {
+    final deck = _deck!;
+    final now = DateTime.now();
+    List<LearningExercise> queue;
+    switch (_skill) {
+      case LearningSkill.diacritics:
+        queue = deck.diacriticExercises(limit: 100).where((e) =>
+            profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true)
+            .take(_pace).toList();
+      case LearningSkill.morphology:
+        queue = deck.morphologyExercises(limit: 100).where((e) =>
+            profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true)
+            .take(_pace).toList();
+      default:
+        queue = deck.session(profile, now, skill: _skill, newLimit: _pace, limit: 30)
+            .map((word) => LearningExercise.vocabulary(deck, word, _skill,
+                multipleChoice: _multiple)).toList();
+    }
+    setState(() {
+      _queue = queue;
+      _cursor = _correct = 0;
+      _revealed = false;
+      _answer.clear();
+      if (queue.isEmpty) _message(tr('No playable reviews due in this scope.'));
+    });
+  }
+
+  void _message(String message) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(message)));
+
+  Future<void> _mutate(Shelf shelf, void Function(LearningProfile) change) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await shelf.updateLearningProfile(change);
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _grade(Shelf shelf, LearningOutcome outcome) async {
+    final e = _exercise;
+    if (e == null || _saving) return;
+    setState(() => _saving = true);
+    try {
+      await shelf.updateLearningProfile((p) => p.answer(e, outcome, DateTime.now()));
+      if (!mounted) return;
+      setState(() {
+        if (outcome == LearningOutcome.correct) _correct++;
+        _cursor++;
+        _revealed = false;
+        _answer.clear();
+      });
+      _message(outcome == LearningOutcome.correct ? tr('Correct') : '${tr('Answer')}: ${e.answer}');
+    } catch (err) {
+      if (mounted) _message(explain(err));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _compare(Shelf shelf, LearningProfile profile) async {
+    if (_loading) return;
+    final generation = ++_generation;
+    setState(() => _loading = true);
+    final ranking = <(PackInfo, LearningCoverage)>[];
+    try {
+      final language = _deck?.pack.info.language;
+      for (final item in shelf.items.where((i) => i.lemmas &&
+          (language == null || i.info.language == language) && isText(i.info))) {
+        final pack = await shelf.openTransient(item.info.id);
+        if (!mounted || generation != _generation) return;
+        ranking.add((item.info, LearningDeck(pack).coverage(profile)));
+        await Future<void>.delayed(Duration.zero);
+      }
+      ranking.sort((a,b) => (b.$2.includingDeclaredFractionOrZero)
+          .compareTo(a.$2.includingDeclaredFractionOrZero));
+      if (mounted && generation == _generation) setState(() => _ranking = ranking);
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    } finally {
+      if (mounted && generation == _generation) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _importProfile(Shelf shelf) async {
+    try {
+      final file = await openFile(acceptedTypeGroups: [
+        const XTypeGroup(label: 'Learning JSON', extensions: ['json']),
+      ]);
+      if (file == null || !mounted) return;
+      if (await file.length() > 10 * 1024 * 1024) throw const FormatException('Profile is too large');
+      final next = LearningProfile.fromJson(
+        Map<String, Object?>.from(jsonDecode(await file.readAsString()) as Map));
+      if (!mounted) return;
+      final replace = await showDialog<bool>(context: context,
+        builder: (context) => AlertDialog(
+          title: Text(tr('Replace local vocabulary progress?')),
+          content: Text(tr('Export your current profile before replacing it.')),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Replace'))),
+          ],
+        ));
+      if (replace != true || !mounted) return;
+      await shelf.replaceLearningProfile(next);
+      if (mounted) setState(() { _queue = []; _cursor = 0; _ranking = null; });
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    }
+  }
+
+  Future<void> _importTsv(Shelf shelf, LearningDeck deck) async {
+    try {
+      final file=await openFile(acceptedTypeGroups: [const XTypeGroup(label:'TSV',extensions:['tsv','txt'])]);
+      if(file==null || !mounted) return;
+      if(await file.length()>5*1024*1024) throw const FormatException('Vocabulary list is too large');
+      final input=await file.readAsString();
+      if(!mounted) return;
+      await _mutate(shelf, (p) {
+        final result=enrollLearningTsv(deck,p,input,DateTime.now());
+        if(mounted) _message('${result.enrolled} ${tr('enrolled')}; ${result.unmatched} ${tr('unmatched')}; ${result.ambiguous} ${tr('ambiguous')}');
+      });
+    } catch(e) { if(mounted) _message(explain(e)); }
+  }
+
+  Future<void> _editMnemonic(Shelf shelf, LearningWord word) async {
+    final field=TextEditingController(text: shelf.learningProfile?.mnemonic(word.key) ?? '');
+    final value=await showDialog<String>(context:context,builder:(context)=>AlertDialog(
+      title:Text(tr('Personal memory aid')),
+      content:TextField(controller:field,maxLines:3),
+      actions:[TextButton(onPressed:()=>Navigator.pop(context,field.text),child:Text(tr('Save')))],
+    ));
+    field.dispose();
+    if(mounted && value!=null) await _mutate(shelf,(p)=>p.setMnemonic(word.key,value));
+  }
+
+  Future<void> _save(String name, String contents) async {
+    try {
+      await saveFile(name, utf8.encode(contents));
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    }
+  }
+
+  Future<void> _pronounce(LearningWord word) async {
+    final language = word.key.language;
+    final voices = localLearningVoices(language);
+    if (voices.isEmpty) {
+      _message(tr('No matching offline device voice is available.'));
+      return;
+    }
+    await showDialog<void>(context: context, builder: (context) => AlertDialog(
+      title: Text(tr('Device pronunciation')),
+      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text(tr('Device voices use modern pronunciation. They are not verified historical reconstructions.')),
+        for (final (id, label) in voices)
+          ListTile(title: Text(label), leading: const Icon(Icons.volume_up),
+            onTap: () {
+              final played = speakLearningWord(language, id, word.key.lemma);
+              Navigator.pop(context);
+              if (!played && mounted) _message(tr('No matching offline device voice is available.'));
+            }),
+      ])),
+    ));
+  }
+
+  Widget _coverage(LearningDeck deck, LearningProfile profile) {
+    final c = deck.coverage(profile);
+    final pct = c.fraction == null ? '—' : '${(100*c.fraction!).toStringAsFixed(1)}%';
+    return Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('${tr('Measured vocabulary coverage')} · $pct', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        if (c.fraction != null) LinearProgressIndicator(value: c.fraction),
+        const SizedBox(height: 8),
+        Text('${c.mastered}/${c.total} ${tr('mastered running tokens')}'),
+        Text('${c.declared} ${tr('declared known')} · ${c.learning} ${tr('learning')} · '
+            '${c.unanalysed} ${tr('unanalysed')} · ${c.unknownTypes} ${tr('unknown lemmas')}'),
+        Text(tr('Vocabulary coverage is not a comprehension score.')),
+      ],
+    )));
+  }
+
+  Widget _quiz(Shelf shelf, LearningDeck deck) {
+    final e = _exercise;
+    if (e == null) {
+      return _queue.isEmpty ? const SizedBox.shrink() : Card(child: ListTile(
+        title: Text(tr('Session complete')),
+        subtitle: Text('$_correct/${_queue.length} ${tr('correct unaided')}'),
+      ));
+    }
+    final word = deck.word(e.key.id);
+    return Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('${_cursor+1}/${_queue.length} · ${e.ref}', style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 10),
+        Text(e.prompt, style: readingStyle(context, deck.pack.info.language, 27)),
+        if (e.skill == LearningSkill.morphology) Text(tr('Give the edition’s POS and morphology tags.')),
+        if (e.skill == LearningSkill.diacritics) Text(tr('Restore the exact form in this edition.')),
+        const SizedBox(height: 12),
+        if (_revealed) ...[
+          SelectableText(e.answer, style: Theme.of(context).textTheme.titleLarge),
+          FilledButton(onPressed: _saving ? null : () => _grade(shelf, LearningOutcome.assisted),
+              child: Text(tr('Continue (assisted)'))),
+        ] else if (e.options.isNotEmpty) ...[
+          for (final option in e.options)
+            OutlinedButton(onPressed: _saving ? null : () => _grade(shelf,
+                e.accepts(option) ? LearningOutcome.correct : LearningOutcome.incorrect),
+                child: Text(option)),
+        ] else ...[
+          TextField(controller: _answer, decoration: InputDecoration(labelText: tr('Your answer')),
+              onSubmitted: (_) { if (!_saving && _answer.text.trim().isNotEmpty) {
+                unawaited(_grade(shelf,e.accepts(_answer.text) ?
+                    LearningOutcome.correct : LearningOutcome.incorrect)); } }),
+          FilledButton(onPressed: _saving ? null : () {
+            if (_answer.text.trim().isEmpty) return;
+            unawaited(_grade(shelf, e.accepts(_answer.text) ? LearningOutcome.correct : LearningOutcome.incorrect));
+          }, child: Text(tr('Check'))),
+        ],
+        if (!_revealed) TextButton(onPressed: _saving ? null : () => setState(() => _revealed = true),
+            child: Text(tr('Show answer'))),
+        if (word != null && _revealed) ...[
+          if (shelf.learningProfile?.mnemonic(word.key) case final aid?) Text(aid),
+          Text('${word.key.lemma} · ${word.count} ${tr('occurrences')}'),
+          if (deck.family(word).isNotEmpty)
+            Text('${tr('Attested root family')}: ${deck.family(word).map((w) => w.key.lemma).take(12).join(', ')}'),
+        ],
+      ],
+    )));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final profile = shelf.learningProfile;
+    final deck = _deck;
+    final editions = shelf.items.where((i) => isText(i.info)).toList();
+    return Scaffold(
+      appBar: AppBar(title: Text(tr('Learn')), actions: [
+        if (profile != null) PopupMenuButton<String>(
+          onSelected: (action) {
+            switch(action) {
+              case 'profile': unawaited(_save('crispfolio-learning.json', jsonEncode(profile.toJson())));
+              case 'import': unawaited(_importProfile(shelf));
+              case 'summary':
+                if (deck != null) {
+                  final c=deck.coverage(profile);
+                  unawaited(Clipboard.setData(ClipboardData(text:
+                    '${deck.pack.info.title} — ${c.mastered}/${c.total} ${tr('mastered running tokens')}; '
+                    '${c.declared} ${tr('declared known')}; ${c.unanalysed} ${tr('unanalysed')}')));
+                }
+              case 'import-tsv':
+                if (deck != null) unawaited(_importTsv(shelf,deck));
+              case 'anki':
+                if (deck != null) unawaited(_save('crispfolio-vocabulary.tsv', learningDeckTsv(deck)));
+            }
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'profile', child: Text(tr('Export private learning profile'))),
+            PopupMenuItem(value: 'import', child: Text(tr('Import learning profile'))),
+            if (deck != null) ...[
+              PopupMenuItem(value: 'anki', child: Text(tr('Export vocabulary TSV (Anki)'))),
+              PopupMenuItem(value: 'import-tsv', child: Text(tr('Enroll matching TSV vocabulary'))),
+              PopupMenuItem(value: 'summary', child: Text(tr('Copy progress summary'))),
+            ],
+          ],
+        ),
+      ]),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        if (_error != null) Text(explain(_error!)),
+        if (profile == null && _error == null) const LinearProgressIndicator(),
+        if (editions.isEmpty) Text(tr('Install or import a text to start learning.')),
+        if (editions.isNotEmpty) DropdownButton<String>(
+          isExpanded: true,
+          value: editions.any((i) => i.info.id == _selected) ? _selected : null,
+          hint: Text(tr('Choose an installed text')),
+          items: [for (final item in editions) DropdownMenuItem(value: item.info.id,
+            child: Text(item.info.title, overflow: TextOverflow.ellipsis))],
+          onChanged: _loading || _saving ? null : (id) { if (id != null) unawaited(_select(shelf,id)); },
+        ),
+        if (_loading) const LinearProgressIndicator(),
+        if (deck != null && profile != null) ...[
+          if (_passage != null) TextButton(onPressed: _saving ? null : () {
+            _passage = null; _showPack(deck.pack);
+          }, child: Text(tr('Study the whole edition'))),
+          if (_passage == null && deck.pack.passageCount > 0) OutlinedButton(
+            onPressed: _saving ? null : () async {
+              final field = TextEditingController();
+              final ref = await showDialog<String>(context: context,
+                builder: (context) => AlertDialog(title: Text(tr('Study a passage')),
+                  content: TextField(controller: field, decoration: const InputDecoration(hintText: '1.1')),
+                  actions: [TextButton(onPressed: () => Navigator.pop(context,field.text),child: Text(tr('Open')))]));
+              field.dispose();
+              if (!mounted || ref == null) return;
+              final matches = deck.pack.find(ref).toList();
+              if (matches.length != 1) { _message(tr('Choose one exact passage reference.')); return; }
+              _passage = matches.single; _showPack(deck.pack);
+            }, child: Text(tr('Study a passage'))),
+          _coverage(deck, profile),
+          if (deck.analysed == 0) Text(tr('No supplied lemma layer in this text. Analyse it before vocabulary study.')),
+          if (deck.analysed > 0 && !deck.words.any((word)=>word.gloss.isNotEmpty))
+            Text(tr('No gloss layer. Use the existing word meanings tools before translation drills.')),
+          Wrap(spacing: 12, runSpacing: 4, children: [
+            DropdownButton<LearningSkill>(
+              value: _skill,
+              onChanged: _saving ? null : (s) { if (s != null) setState(() { _skill=s; _queue=[]; _cursor=0; }); },
+              items: [
+                DropdownMenuItem(value: LearningSkill.recognition, child: Text(tr('Word → meaning'))),
+                DropdownMenuItem(value: LearningSkill.production, child: Text(tr('Meaning → word'))),
+                DropdownMenuItem(value: LearningSkill.diacritics, child: Text(tr('Diacritics'))),
+                DropdownMenuItem(value: LearningSkill.morphology, child: Text(tr('Morphology'))),
+              ]),
+            DropdownButton<int>(value: _pace,
+              onChanged: _saving ? null : (n) { if(n!=null) setState(() => _pace=n); },
+              items: [for (final n in [3,5,8,12])
+                DropdownMenuItem(value:n,child: Text('$n ${tr('new words')}'))]),
+          ]),
+          if (_skill == LearningSkill.recognition || _skill == LearningSkill.production)
+            SwitchListTile(title: Text(tr('Multiple choice')),value: _multiple,
+              onChanged: _saving ? null : (v) => setState(() => _multiple=v)),
+          FilledButton(onPressed: _saving || deck.analysed == 0 ? null : () => _start(profile),
+            child: Text(tr('Start review session'))),
+          _quiz(shelf, deck),
+          OutlinedButton(onPressed: _loading ? null : () => unawaited(_compare(shelf,profile)),
+              child: Text(tr('Compare reading readiness'))),
+          if (_ranking case final ranking?)
+            for (final (info,c) in ranking)
+              ListTile(title: Text(info.title), subtitle: Text('${c.mastered}/${c.total} ${tr('mastered running tokens')}'),
+                trailing: Text(c.includingDeclared == null ? '—' : '${(100*c.includingDeclared!).toStringAsFixed(1)}%'),
+                onTap: _loading ? null : () => unawaited(_select(shelf,info.id))),
+          Text(tr('Vocabulary · most frequent first'), style: Theme.of(context).textTheme.titleMedium),
+          for (final w in [
+            if (deck.word(widget.initialKey?.id ?? '') case final initial?) initial,
+            ...deck.words.where((w) => w.key.id != widget.initialKey?.id).take(50),
+          ])
+            ListTile(
+              title: Text('${w.key.lemma} · ${w.gloss}', style: readingStyle(context, deck.pack.info.language, 18)),
+              subtitle: Text('${w.count} · ${tr(profile.status(w.key).name)} · ${w.examples.firstOrNull?.ref ?? ''}'),
+              trailing: PopupMenuButton<String>(onSelected: (action) {
+                unawaited(_mutate(shelf, (p) {
+                  if (action=='review') { p.declare(w.key,false); p.enroll(w.key,DateTime.now()); }
+                  if (action=='known') p.declare(w.key,true);
+                  if (action=='unknown') p.declare(w.key,false);
+                }));
+              }, itemBuilder: (_) => [
+                PopupMenuItem(value: 'review', child: Text(tr('Add to review'))),
+                PopupMenuItem(value: 'known', child: Text(tr('Declare known'))),
+                PopupMenuItem(value: 'unknown', child: Text(tr('Remove known declaration'))),
+              ]),
+              onTap: () => showDialog<void>(context:context,builder: (context) => AlertDialog(
+                title: Text(w.key.lemma), content: SingleChildScrollView(child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,children: [
+                    Text(w.gloss),
+                    if (profile.mnemonic(w.key) case final aid?) Text(aid),
+                    TextButton(onPressed: () { Navigator.pop(context); unawaited(_editMnemonic(shelf,w)); }, child: Text(tr('Personal memory aid'))),
+                    TextButton.icon(icon: const Icon(Icons.volume_up), label: Text(tr('Device pronunciation')),
+                      onPressed: () { Navigator.pop(context); unawaited(_pronounce(w)); }),
+                    Text(w.forms.keys.join(', ')),
+                    if (w.roots.isNotEmpty) Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
+                    if (deck.family(w).isNotEmpty) Text(deck.family(w).map((a)=>a.key.lemma).join(', ')),
+                    for (final e in w.examples) Text('${e.ref} · ${e.form} · ${e.gloss}'),
+                  ])), actions: [TextButton(onPressed:()=>Navigator.pop(context),child:Text(tr('Close')))],
+              )),
+            ),
+        ],
+      ]),
+    );
+  }
+
+  @override
+  void dispose() { _generation++; _answer.dispose(); super.dispose(); }
+}
+
+extension on LearningCoverage {
+  double get includingDeclaredFractionOrZero => includingDeclared ?? 0;
+}

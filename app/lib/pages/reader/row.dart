@@ -565,6 +565,7 @@ class _RowState extends State<_Row> {
       scoreLimits: rs.scoreLimits,
       scoreColors: rs.scoreColors,
       scoreLabels: rs.scoreLabels,
+      learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
       caseEndings: verse || rs.showCaseEndings,
       edition: rs.hasEditionOf(pack, isSource),

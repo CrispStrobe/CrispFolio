@@ -25,6 +25,7 @@ export 'src/incunabula.dart';
 export 'src/interlinear.dart';
 export 'src/lemmatizer.dart';
 export 'src/lexicon.dart';
+export 'src/learning.dart';
 export 'src/licence.dart';
 export 'src/links.dart';
 export 'src/line_layout.dart';

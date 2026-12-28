@@ -52,6 +52,7 @@ part 'commands/browse.dart';
 part 'commands/editorial.dart';
 part 'commands/text_commands.dart';
 part 'commands/study_commands.dart';
+part 'commands/learning_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -176,7 +177,7 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
-final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands];
+final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands, ..._learningCommands];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 

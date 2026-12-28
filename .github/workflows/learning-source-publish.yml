@@ -1,0 +1,31 @@
+name: Publish cleared Moss learning readings
+on:
+  push:
+    branches: [learning-sources-20261228]
+    paths:
+      - tool/publish_learning_moss.py
+      - tool/learning_moss_source.json
+      - .github/workflows/learning-source-publish.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-learning-sources
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/learning-sources-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Validate, publish, and read back the exact reviewed witness
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/publish_learning_moss.py --publish

@@ -28,6 +28,7 @@ class PassageText extends StatefulWidget {
     this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
     this.scoreLabels = false,
+    this.learningProfile,
     this.points = false,
     this.caseEndings = true,
     this.edition = false,
@@ -68,6 +69,7 @@ class PassageText extends StatefulWidget {
   final String? scoreSource;
   final ScoreLimits scoreLimits;
   final bool scoreColors, scoreLabels;
+  final LearningProfile? learningProfile;
   final bool points;
 
   /// Whether Arabic words keep their final case and mood vowels.
@@ -169,6 +171,7 @@ class _PassageTextState extends State<PassageText> {
   List<int>? _builtCounterparts;
   List<Span> _builtMarked = const [];
   String? _builtScoreSource;
+  LearningProfile? _builtLearningProfile;
   ScoreLimits _builtScoreLimits = const (mt: .5, al: .5);
   bool _builtScoreColors = false,
       _builtScoreLabels = false,
@@ -338,6 +341,7 @@ class _PassageTextState extends State<PassageText> {
         !hasCitations &&
         !widget.diplomatic &&
         scoreReader == null &&
+        widget.learningProfile == null &&
         !isAristotle &&
         !hasPlaces &&
         !doubted) {
@@ -400,6 +404,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCounterparts = null;
       _builtMarked = const [];
       _builtScoreSource = widget.scoreSource;
+      _builtLearningProfile = widget.learningProfile;
       _builtScoreLimits = widget.scoreLimits;
       _builtScoreColors = widget.scoreColors;
       _builtScoreLabels = widget.scoreLabels;
@@ -430,7 +435,17 @@ class _PassageTextState extends State<PassageText> {
       if (hasMarked && widget.marked.any((m) => token >= m.start && token < m.end)) {
         return markedColor;
       }
-      return differing.isNotEmpty && differing.contains(token) ? colors.tertiaryContainer : null;
+      if (differing.isNotEmpty && differing.contains(token)) return colors.tertiaryContainer;
+      final profile = widget.learningProfile;
+      if (profile == null) return null;
+      final status = profile.status(LearningKey.at(pack, token));
+      return switch (status) {
+        LearningStatus.mastered => Colors.green.withValues(alpha: .18),
+        LearningStatus.declared => Colors.blue.withValues(alpha: .18),
+        LearningStatus.learning => Colors.amber.withValues(alpha: .25),
+        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
+        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+      };
     }
 
     for (final a in annotations) {
@@ -710,6 +725,7 @@ class _PassageTextState extends State<PassageText> {
     _builtCounterparts = effectiveCounterparts;
     _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
     _builtScoreSource = widget.scoreSource;
+    _builtLearningProfile = widget.learningProfile;
     _builtScoreLimits = widget.scoreLimits;
     _builtScoreColors = widget.scoreColors;
     _builtScoreLabels = widget.scoreLabels;
@@ -745,6 +761,7 @@ class _PassageTextState extends State<PassageText> {
         listEquals(_builtCounterparts, effectiveCounterparts) &&
         listEquals(_builtMarked, widget.marked) &&
         _builtScoreSource == widget.scoreSource &&
+        identical(_builtLearningProfile, widget.learningProfile) &&
         _builtScoreLimits == widget.scoreLimits &&
         _builtScoreColors == widget.scoreColors &&
         _builtScoreLabels == widget.scoreLabels &&
