@@ -1,4 +1,4 @@
-name: Publish MTP independent Macaulay Herodotus
+name: Publish MTP independent Ambuda Upanishads
 on:
   push:
     branches: [mtp-sarit-20261228]
@@ -29,11 +29,11 @@ jobs:
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
         run: |
           set -euo pipefail
-          python tool/publish_mtp_macaulay.py --output "$RUNNER_TEMP/mtp-macaulay" --publish | tee "$RUNNER_TEMP/mtp-publish.log"
+          python tool/mirror_mtp_ambuda.py --output "$RUNNER_TEMP/mtp-ambuda" --publish | tee "$RUNNER_TEMP/mtp-publish.log"
           rev=$(sed -n 's/^Verified HF revision: //p' "$RUNNER_TEMP/mtp-publish.log")
-          python tool/publish_mtp_macaulay.py --verify-revision "$rev" | tee "$RUNNER_TEMP/mtp_macaulay_revision.json"
+          python tool/mirror_mtp_ambuda.py --verify-revision "$rev" | tee "$RUNNER_TEMP/mtp_ambuda_a01_revision.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: mtp-macaulay-receipt
-          path: ${{ runner.temp }}/mtp_macaulay_revision.json
+          name: mtp-ambuda-receipt
+          path: ${{ runner.temp }}/mtp_ambuda_a01_revision.json
           retention-days: 7
