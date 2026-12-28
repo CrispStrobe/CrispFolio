@@ -1868,4 +1868,10 @@ const german = {
   "occurrences": "Vorkommen",
   "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen wählen",
   "Study a collection": "Eine Sammlung lernen",
+  'Unreviewed AI-assisted definition': 'Ungeprüfte KI-gestützte Definition',
+  'Tatoeba sentence': 'Tatoeba-Satz',
+  'WordNet sense': 'WordNet-Bedeutung',
+  'translation of #{0}': 'Übersetzung von #{0}',
+  'links #{0}': 'verknüpft mit #{0}',
+  'by {0}': 'von {0}',
 };
