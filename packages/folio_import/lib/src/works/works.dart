@@ -63,6 +63,7 @@ import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
+import 'neoplatonic.g.dart' deferred as neoplatonic;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'otzar_dicta.g.dart' deferred as otzar_dicta;
 import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
@@ -156,6 +157,9 @@ Future<String> rowsOf(String collection) async {
     case 'reformed-library-b':
       await reformed_library_b.loadLibrary();
       return reformed_library_b.rows;
+    case 'neoplatonic':
+      await neoplatonic.loadLibrary();
+      return neoplatonic.rows;
     case 'vn-independent-replacements':
       await vn_independent_replacements.loadLibrary();
       return vn_independent_replacements.rows;

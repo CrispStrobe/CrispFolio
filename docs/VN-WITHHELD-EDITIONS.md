@@ -146,10 +146,10 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 - [existing-related-witness](https://id.salamanca.school/texts/W0025); CC-BY-4.0; Báñez De fide, spe et charitate 1584; related II–II material; compare scope, not a complete replacement. Reader: `salamanca.w0025`.
 
 ### Proclus: Elementatio theologica (grc)
-- [independent-hf-partial-verified](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); CC-BY-4.0; 13 selected propositions (one partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane..
+- [independent-hf-partial-verified](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); CC-BY-4.0; 13 selected propositions (12 and 57 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Reader: `neoplatonic.elements-creuzer`.
 
 ### Proclus: In Platonis Cratylum commentaria (en)
-- [independent-hf-partial-verified](https://plato-scroll.com/s/taylor-plato-notes-2/); LicenseRef-Public-Domain; Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane..
+- [independent-hf-partial-verified](https://plato-scroll.com/s/taylor-plato-notes-2/); LicenseRef-Public-Domain; Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Reader: `neoplatonic.cratylus-taylor`.
 
 ### John of St. Thomas: Cursus Theologicus, Tomus II (la)
 - [historical-edition-lead](https://bibliotheque.dominicains.fr/cgi-bin/koha/opac-detail.pl?biblionumber=60903); rights not newly cleared; Vivès 1883 catalogue record; no verified export or digital witness.

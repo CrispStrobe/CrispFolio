@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
 
 import 'biblical.dart';
 import 'church.dart';
@@ -29,6 +30,7 @@ import 'wroot_evidence.dart';
 part 'catalogue/biblical.dart';
 part 'catalogue/church.dart';
 part 'catalogue/critical.dart';
+part 'catalogue/dodson.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
@@ -142,6 +144,7 @@ final List<CatalogueEntry> catalogue = [
   _drey1819(true),
   _drey1819(false),
   _whitakerLa,
+  _dodsonLexicon,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
   _masnavi1,

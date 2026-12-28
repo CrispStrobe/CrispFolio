@@ -131,12 +131,13 @@
       "status": "independent-hf-partial-verified",
       "language": "grc",
       "licence": "CC-BY-4.0",
-      "coverage": "13 selected propositions (one partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "coverage": "13 selected propositions (12 and 57 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back",
       "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/",
       "tier": "A",
-      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "hf_revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1",
       "path": "authors/proclus/elementatio-theologica-proclus/creuzer-1822-wroot/grc-tei.xml",
-      "sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7"
+      "sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7",
+      "reader_id": "neoplatonic.elements-creuzer"
     }
   ],
   "proclus-in-platonis-cratylum:en": [
@@ -144,12 +145,13 @@
       "status": "independent-hf-partial-verified",
       "language": "en",
       "licence": "LicenseRef-Public-Domain",
-      "coverage": "Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "coverage": "Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back",
       "url": "https://plato-scroll.com/s/taylor-plato-notes-2/",
       "tier": "A",
-      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "hf_revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1",
       "path": "authors/proclus/proclus-in-platonis-cratylum/commentary-editions/en-tei.xml",
-      "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55"
+      "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
+      "reader_id": "neoplatonic.cratylus-taylor"
     }
   ],
   "de-fide-catholica:la": [

@@ -25,6 +25,7 @@ import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'mishneh_torah_gaps.g.dart';
+import 'neoplatonic.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
@@ -229,6 +230,7 @@ class Collection {
             'vetera-library-b',
             'reformed-library-a',
             'reformed-library-b',
+            'neoplatonic',
             'vn-independent-replacements',
             'vn-spanish-wikisource',
             'otzar-etext-a',
@@ -2429,6 +2431,21 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'neoplatonic',
+    title: 'Proclus and the Liber de causis',
+    about:
+        'Greek, Arabic and Latin selections with historical English translations by Thomas Taylor',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain or CC BY 4.0 by edition',
+    credit: 'Plato Scroll and Wilson Pruitt / Wroot Press',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importNeoplatonic(source, info);
+    },
   ),
   if (index.hasVnIndependentReplacements)
     Collection(

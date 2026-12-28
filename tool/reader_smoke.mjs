@@ -123,7 +123,13 @@ try {
   await page.keyboard.type('nlp-ar-v3-tafsir-encoder', {delay: 75});
   await expectText('CrispNLP v3 (Qurʾanic Arabic, contextual)');
   await expectText('Requires the CrispNLP helper');
-  console.log('Model search and contextual Arabic helper requirement passed');
+  for (const [variant, label] of [['library', '31 books'], ['broader', 'broader books']]) {
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('nlp-he-v3-biblical-' + variant, {delay: 65});
+    await expectText('CrispNLP v3 (Biblical Hebrew, ' + label + ')');
+    await expectText('Requires the CrispNLP helper');
+  }
+  console.log('Arabic and Biblical Hebrew model search and helper requirements passed');
   // Reading an installed dictionary can happen entirely on the main thread.
   // Check persistence separately from the worker needed to download a pack.
   await page.goto(site, {waitUntil: 'domcontentloaded'});

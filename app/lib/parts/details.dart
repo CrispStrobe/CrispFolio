@@ -20,6 +20,8 @@ import 'package:folio_import/folio_import.dart'
         wrootEvidenceId,
         veteraCommentariesAt,
         veteraPrimaryLinks,
+        neoplatonicLinks,
+        NeoplatonicRelation,
         collections,
         worksOf;
 import 'package:folio_tools/folio_tools.dart';

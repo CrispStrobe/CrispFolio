@@ -90,6 +90,7 @@ export 'src/web_texts.dart';
 export 'src/wiktionary.dart';
 export 'src/wordnet.dart';
 export 'src/work_corpus.dart';
+export 'src/neoplatonic.dart';
 export 'src/vn_links.dart';
 export 'src/words_lexicon.dart';
 export 'src/vetera_novis.dart' show importVeteraNovis;

@@ -8,8 +8,10 @@
   "right": {
     "id": "greek-commentary.proclus-cratylus-taylor",
     "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
-    "refs": "CrispFolio importTei(cited=true, paragraphs=true) passage references",
-    "publication": "prepared, not yet published"
+    "refs": "Numbered Taylor paragraphs and separate notes.N references",
+    "publication": "Verified HF payload, catalogue and manifest",
+    "reader_id": "neoplatonic.cratylus-taylor",
+    "revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1"
   },
   "status": "agent-reviewed excerpt correspondence; no independent human review, no token-level alignment",
   "pairs": [
@@ -141,5 +143,24 @@
       "1"
     ],
     "note": "Omitted Greek chapters in this sample and English heading; all unreviewed passages remain unmatched. No claim of full equivalence or complete coverage."
+  },
+  "section_view": {
+    "id": "vetera-commentaries-a.proclus-in-platonis-cratylum-grc",
+    "refs": {
+      "1.1": "section-93134",
+      "2.1": "section-93135",
+      "3.1": "section-93136",
+      "4.1": "section-93137",
+      "6.1": "section-93139",
+      "7.1": "section-93140",
+      "8.1": "section-93141",
+      "9.1": "section-93142",
+      "10.1": "section-93143",
+      "10.2": "section-93143",
+      "11.1": "section-93144",
+      "12.1": "section-93145",
+      "14.1": "section-93147",
+      "15.1": "section-93148"
+    }
   }
 }
