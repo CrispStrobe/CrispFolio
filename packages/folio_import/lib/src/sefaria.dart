@@ -273,7 +273,8 @@ String commentsByWords(String page, String code, ImportResult result) {
   ];
   for (final (i, text) in paragraphs.indexed) {
     if (_headed.firstMatch(text) case final m?) {
-      final number = _value(m[2]!)!;
+      final digits = m[2] ?? m[3]!;
+      final number = int.tryParse(digits) ?? _value(digits)!;
       if (m[1] == 'פרק') {
         (chapter, heading) = (number, null);
       } else {
@@ -285,6 +286,7 @@ String commentsByWords(String page, String code, ImportResult result) {
     } else {
       final lost = _lost.allMatches(text).length;
       if (lost > 0) result.warn('reference that the source lacks', lost);
+      if (_numbered.firstMatch(text) case final m?) heading = _value(m[1]!);
       (comments[chapter] ??= []).add((at: heading, text: text));
     }
   }
@@ -321,7 +323,12 @@ String commentsByWords(String page, String code, ImportResult result) {
 
 final _category = RegExp('^[א-ת"]+(?: [א-ת"]+){0,4}\$');
 final _tag = RegExp('<[^>]*>');
-final _headed = RegExp('^(פרק|הלכה) ([א-ת"\']{1,4})[:.]?\$');
+final _headed = RegExp(
+  '^"?(?:(פרק|הלכה) +([א-ת"\']{1,4}?|\\d+)(?: *- *[א-ת"\']{1,4})?|הלכות +([א-ת"\']{1,4}?) *- *[א-ת"\']{1,4})[:.]?\$',
+);
+
+/// The number of a halakhah before the first of its comments, `ב'- `.
+final _numbered = RegExp("^([א-ת]{1,2})'- ");
 
 /// "What our master wrote" before the words of Maimonides.
 final _said = RegExp(

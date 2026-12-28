@@ -34,44 +34,12 @@ class HebrewWikisourcePages {
   final String digest;
   final List<({int row, List<String> place})> pages;
 
-  /// Where to get them, at most a hundred with each request.
-  late final List<Uri> addresses = () {
-    final rows = {for (final page in pages) page.row}.toList()..sort();
-    final runs = <(int, int)>[];
-    for (final row in rows) {
-      if (runs.lastOrNull case (
-        final first,
-        final last,
-      ) when row - last <= 20 && row - first < 100) {
-        runs.last = (first, row);
-      } else {
-        runs.add((row, row));
-      }
-    }
-    return [
-      for (final (first, last) in runs)
-        Uri.https('datasets-server.huggingface.co', '/rows', {
-          'dataset': 'wikimedia/wikisource',
-          'config': '20231201.he',
-          'split': 'train',
-          'offset': '$first',
-          'length': '${last - first + 1}',
-        }).replace(fragment: 'hebrew-wikisource-$first-$last.json'),
-    ];
-  }();
+  /// Where to get them.
+  late final List<Uri> addresses = wikisourceAddresses(pages.map((page) => page.row));
 
   /// Imports the pages from the [answers] to [addresses]: a passage for each paragraph.
   ImportResult read(List<String> answers, PackInfo info) {
-    final texts = <int, ({String title, String text})>{
-      for (final answer in answers)
-        if (jsonDecode(answer) case {'rows': final List<Object?> rows})
-          for (final row in rows)
-            if (row case {
-              'row_idx': final int index,
-              'row': {'title': final String title, 'text': final String text},
-            })
-              index: (title: title, text: text),
-    };
+    final texts = wikisourceTexts(answers);
     final all = StringBuffer();
     for (final page in pages) {
       final (:title, :text) = texts[page.row] ?? (title: '', text: '');
@@ -105,6 +73,40 @@ class HebrewWikisourcePages {
     return result;
   }
 }
+
+/// Where to get the pages with these [rows] of the dump, at most a hundred with each request.
+List<Uri> wikisourceAddresses(Iterable<int> rows) {
+  final runs = <(int, int)>[];
+  for (final row in {...rows}.toList()..sort()) {
+    if (runs.lastOrNull case (final first, final last) when row - last <= 20 && row - first < 100) {
+      runs.last = (first, row);
+    } else {
+      runs.add((row, row));
+    }
+  }
+  return [
+    for (final (first, last) in runs)
+      Uri.https('datasets-server.huggingface.co', '/rows', {
+        'dataset': 'wikimedia/wikisource',
+        'config': '20231201.he',
+        'split': 'train',
+        'offset': '$first',
+        'length': '${last - first + 1}',
+      }).replace(fragment: 'hebrew-wikisource-$first-$last.json'),
+  ];
+}
+
+/// The pages in the [answers] by their rows.
+Map<int, ({String title, String text})> wikisourceTexts(Iterable<String> answers) => {
+  for (final answer in answers)
+    if (jsonDecode(answer) case {'rows': final List<Object?> rows})
+      for (final row in rows)
+        if (row case {
+          'row_idx': final int index,
+          'row': {'title': final String title, 'text': final String text},
+        })
+          index: (title: title, text: text),
+};
 
 /// The paragraphs of a page, without its own name and what Wikisource has below the text.
 List<String> _paragraphs(String text, String book, List<String> path, ImportResult result) {
