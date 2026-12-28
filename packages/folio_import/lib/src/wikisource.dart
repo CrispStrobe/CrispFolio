@@ -227,16 +227,32 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
     marks += _pageMarkIbnKathir.allMatches(text).length;
     text = text.replaceAll(_pageMarkIbnKathir, ' ');
   }
+  // The editor's last words stand in the line of the author's.
+  text = text.replaceFirst('تَمَّ دِرَاسَةُ وَتَحْقِيقُ', '\nتَمَّ دِرَاسَةُ وَتَحْقِيقُ');
+  for (final (book, mark) in _pageMarkAtLine) {
+    if (!title.startsWith(book)) continue;
+    marks += mark.allMatches(text).length;
+    text = text.replaceAll(mark, ' ');
+  }
   if (marks > 0) {
     result.warn('number of a printed page left out', marks);
   }
   final lines = [
-    for (final line in text.replaceAll(_pageMark, ' ').replaceAll(_markup, '').split('\n'))
+    for (final line
+        in text
+            .replaceAll(_pageMark, ' ')
+            .replaceAll(_markup, '')
+            .replaceAll(_contents, '')
+            .replaceAllMapped(_linkInText, (m) => m[1]!)
+            .split('\n'))
       if (line.trim() case final line when line.isNotEmpty) line,
   ];
-  final names = {...title.split('/'), ...title.split(' - '), title.split(' (').first};
+  final names = {title, ...title.split('/'), ...title.split(' - '), title.split(' (').first};
   bool isName(String line) => names.contains(line) || _belowArabic.contains(line);
-  bool isBelow(String line) => isName(line) || isIbnKathir && _belowIbnKathir.contains(line);
+  bool isBelow(String line) =>
+      isName(line) ||
+      line.length == 1 && title.startsWith('تهذيب التهذيب/') ||
+      isIbnKathir && _belowIbnKathir.contains(line);
   var kept = lines.length;
   while (kept > 0 && (isBelow(lines[kept - 1]) || !_letter.hasMatch(lines[kept - 1]))) {
     kept--;
@@ -268,6 +284,10 @@ final _belowArabic = {
     '|',
   ),
   ...'المزهر في علوم اللغة وأنواعها|<الكامل في اللغة|الكتــاب'.split('|'),
+  ...'نحو|شعر|فلسفة|رسائل فلسفية|نصوص فلسفية|ابن رشد|الفارابي|أبو بكر الرازي|المرزوقي|البتاني'
+      .split('|'),
+  ...'ابن حجر العسقلاني|عبد الله بن عبد الحكم المصري|زاد المعاد في هدي خير العباد|رسائل'.split('|'),
+  ...'القانون فى الطب|مقدمة لسان الميزان|وضوء|صلاة|إمامة الصلاة|جمعة|صيام|زكاة|مناسك'.split('|'),
 };
 
 /// Categories below pages of Ibn Kathīr's history. In other books these names can be part of the text.
@@ -280,7 +300,7 @@ final _belowIbnKathir = {
 
 /// The beginnings of what the typists or an editor wrote about a book, not its author.
 final _today = RegExp(
-  '^(?:يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
+  '^(?:الرجوع إلى فهرس الكتاب\$|تَمَّ دِرَاسَةُ وَتَحْقِيقُ|\\(الباعث الحثيث\\)|يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
   'كتاب يظهر موضوعه من عنوانه|وهذا الكتاب هو أحد أصول علم الأدب واركانه)',
 );
 
@@ -299,6 +319,13 @@ final _pageMark = RegExp(r'^ *(?:\(\d+/\d+\)|<ص \d+>) *$', multiLine: true);
 
 /// The number of a printed page in Ibn Kathīr's history. Elsewhere, and after these two verses, it is a citation of sura 38, Ṣād.
 final _pageMarkIbnKathir = RegExp(r'(?<!من فواق *|من المتكلفين\. *)\[ *ص *: *\d+ *\]');
+
+/// Other numbers of printed pages, at the beginning of a line. A new passage begins there, since these books have next to no
+/// paragraphs of their own.
+final _pageMarkAtLine = [
+  ('مبسوط السرخسي - ', RegExp(r'^\s*\[ \d+ \]\s*?$', multiLine: true)),
+  ('موافقات الشاطبي - ', RegExp(r'^\d+\t', multiLine: true)),
+];
 
 /// A short line such as "The second chapter on…", without a stop at its end, and not a verse.
 final _heading = RegExp(
@@ -348,6 +375,10 @@ final _todayHebrew = RegExp(
   '^(?:דפוס הענא תעו, דפוס פראג|רבי +חי ופעל רוב ימיו בטולדו|שיטתו התאולוגית כוללת מושגים קבליים)',
 );
 final _markup = RegExp(r'<[a-zA-Z/][^>\n]*>|[\u200e\u200f\u202a-\u202e\ufeff]');
+
+/// A link that was left in an Arabic page, with its words, and a table of contents.
+final _linkInText = RegExp(r'\[\[(?:[^\[\]|\n]*\|)?([^\[\]|\n]*)\]\]');
+final _contents = RegExp(r'\{\{فهرس[^{}]*\}\}');
 final _spaces = RegExp(r'[^\S\u2003]+');
 
 /// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.

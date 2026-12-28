@@ -109,7 +109,7 @@ void main() {
       final pack = Pack.open(result.pack.build());
       return [
         for (var i = 0; i < pack.passageCount; i++) '${pack.refs[i]} ${pack.passageText(i)}',
-        for (final a in result.pack.annotations) '${a.data['text'] ?? '${a.start}-${a.end}'}',
+        for (final a in result.pack.annotations) a.data['text'] ?? '${a.start}-${a.end}',
         '${result.warnings}',
       ].join('\n');
     }
@@ -183,7 +183,7 @@ void main() {
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(77));
+    expect(works, hasLength(139));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -230,5 +230,40 @@ void main() {
       'blessing that the source lacks': 1,
       'part without words left out': 2,
     });
+  });
+
+  test('the number of a printed page within a sentence is not read as text', () async {
+    final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
+    final works = await worksOf(arabic);
+    (List<String>, Map<String, int>) read(String title, String text) {
+      final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+      final result = WikisourcePages(place, language: 'ar').read([
+        jsonEncode({
+          'rows': [
+            {
+              'row_idx': 3,
+              'row': {'title': title, 'text': text},
+            },
+          ],
+        }),
+      ], arabic.entry(works.first).info());
+      final pack = Pack.open(result.pack.build());
+      return ([for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)], result.warnings);
+    }
+
+    const left = 'number of a printed page left out';
+    var (lines, warnings) = read(
+      'موافقات الشاطبي - الجزء الأول',
+      'المباح هو\n158\tأكل كذا\nوله 3 شروط',
+    );
+    expect(lines, ['المباح هو', 'أكل كذا', 'وله 3 شروط']);
+    expect(warnings, {left: 1});
+    (lines, warnings) = read('مبسوط السرخسي - الجزء الأول', 'كلها ثم أدخلها\n[ 80 ]\nفي الخابية');
+    expect(lines, ['كلها ثم أدخلها', 'في الخابية']);
+    expect(warnings, {left: 1});
+    // In another book such a number may be part of the text.
+    (lines, warnings) = read('كتاب', 'قال\n158\tأكل كذا');
+    expect(lines.join(), contains('158'));
+    expect(warnings, isEmpty);
   });
 }
