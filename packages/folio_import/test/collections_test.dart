@@ -629,8 +629,26 @@ void main() {
           ),
         );
     expect(refsOf(Pack.open(bach.pack.build())), ['Orach Chayim.1.2.1.1', 'Orach Chayim.1.2.1.2']);
-    final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
-    expect(commentariesOn(named('hebrew-law').entry(tur).info()), hasLength(4));
+    List<String> onTur(String part) => [
+      for (final e in commentariesOn(
+        named('hebrew-law').entry(law.singleWhere((w) => w.id == 'hebrew-law.tur-$part')).info(),
+      ))
+        e.info().id,
+    ];
+    expect(
+      onTur('orach-chayim'),
+      unorderedEquals([
+        for (final who in ['bach', 'beit-yosef', 'darkhei-moshe', 'drisha', 'prisha'])
+          'hebrew-law.$who-orach-chayim',
+      ]),
+    );
+    expect(
+      onTur('choshen-mishpat'),
+      unorderedEquals([
+        for (final who in ['bach', 'beit-yosef', 'drisha', 'prisha'])
+          'hebrew-law.$who-choshen-mishpat',
+      ]),
+    );
 
     // Mishnah Berurah counts with letters, and the first quotation mark is missing.
     final berurah = importMarkedCommentary(
