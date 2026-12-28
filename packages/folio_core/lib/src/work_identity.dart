@@ -1004,11 +1004,16 @@ bool explains(PackInfo commentary, PackInfo text) {
   if (_onTur.firstMatch(basePackId(commentary.id)) case final m?) {
     return basePackId(text.id) == 'hebrew-law.tur-${m[1]}';
   }
+  if (_onMaimonides.firstMatch(basePackId(commentary.id)) case final m?) {
+    return basePackId(text.id) == 'mishneh-torah.${m[1]}';
+  }
   final other = _onJerusalem.firstMatch(basePackId(commentary.id))?[1];
   if (other != null) return basePackId(text.id) == 'sefaria.yerushalmi.$other';
   final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
   return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
 }
+
+final _onMaimonides = RegExp(r'^mishneh-torah-commentaries\.[a-z-]+\.([a-z]+)$');
 
 // Yachin and Boaz have numbers of their own.
 final _onMishnah = RegExp(r'^mishnah-commentaries\.(?!yachin$|boaz$)');

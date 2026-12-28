@@ -116,6 +116,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
+| `mishneh-torah-commentaries` | Sefaria-Export | 291 works | Public domain | Forty commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 10.8 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
 | `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
@@ -800,6 +801,20 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   lines are wrong; Azulai (editions of 1959 and 1960) and Yosef Chaim of Baghdad (2019), which are new; and *Arukh LaNer*, Jacob
   Emden, *Shita Mekubetzet* on Ketubot and others whose licence Sefaria does not know.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
+  Sefaria's copy of Wikisource lacks 86 sections of eight treatises, such as chapter 8 of *Damages to Property*, chapter 3 of *Virgin Maiden* and
+  most of chapter 2 of *Vows*. Inside chapter 8 of *Appraisals* and chapter 17 of *Forbidden Intercourse*, sections are lost, so the numbers after them are
+  wrong. `tool/mishneh_torah_gaps.py` takes these sections and the two chapters from Hebrew Wikisource itself, by Wikimedia's dump of
+  December 2023, and writes them (CC BY-SA 4.0, 127 sections, 6,100 words) to `packages/folio_import/lib/src/mishneh_torah_gaps.g.dart`. The import fills
+  them in.
+- **`mishneh-torah-commentaries`**: `python3 tool/sefaria_maimonides_works.py` chooses them and writes
+  `tool/sefaria_maimonides_works.json`; then run `python3 tool/generate_works.py . mishneh-torah-commentaries`. A text for each commentary
+  and book, `mishneh-torah-commentaries.migdal-oz.nashim`, with the places of `mishneh-torah`, such as `Divorce.2.5`, and a line for each
+  comment. Most files are of Sefaria's “Friedberg Edition”, without the year of a print, so the rules are those of the
+  [library](#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria). All 291 were imported: 10.8 million words at 35,048 places,
+  no letters lost. 24 places are not in `mishneh-torah`, mostly since the prints count the sections otherwise. Left out are Ra'avad, *Maggid Mishneh*, *Kessef Mishneh* and
+  *Lechem Mishneh*, which are after Torat Emet or have no known licence; *Even HaAzel*, *Avodat HaMelekh*, *Chemdat Yisrael*, *Ma'asai
+  LaMelekh*, *Kevod Melakhim* and *Yekhahen Pe'er*, which are too late; *Yad David* and Zalman of Vilna, whose authors we could not
+  tell; and Steinsaltz (CC BY-NC).
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
