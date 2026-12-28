@@ -73,6 +73,11 @@ Future<Json> _define(Library library, Json a) async {
       if (found.isEmpty) continue;
       for (final p in found) {
         final start = pack.start(p), text = pack.text(start + 1, pack.end(p));
+        final wnSenses = [
+          for (final ann in pack.annotationsOf(p))
+            if (ann.type == 'wordnet') ann.data,
+        ];
+        final unreviewed = wnSenses.any((s) => s['definition_status'] == 'unreviewed');
         entries[word]!.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
@@ -80,6 +85,8 @@ Future<Json> _define(Library library, Json a) async {
           'gloss': ?_firstMeanings(pack, p),
           'text': text,
           ..._lexicalEvidence(pack, start, text),
+          if (wnSenses.isNotEmpty) 'senses': wnSenses,
+          if (unreviewed) 'unreviewed': true,
           if (fallbacks != null) 'matched': word,
           if (a['places'] == 'yes') 'places': _placesOf(pack, p),
           'licence': info.licence.id,

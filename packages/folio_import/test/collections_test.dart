@@ -79,6 +79,33 @@ void main() {
     expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
   });
 
+  test(
+    'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
+    () async {
+      for (final (tier, expectedCount) in [('a', 65), ('b', 7)]) {
+        final collection = named('reformed-library-$tier');
+        final works = await worksOf(collection);
+        expect(works, hasLength(expectedCount), reason: collection.id);
+        for (final work in works) {
+          final entry = collection.entry(work);
+          final info = entry.info();
+          final [path, revision, digest] = work.place.split('|');
+          expect(info.licence.availableInCorpus(forStore: true), tier == 'a', reason: work.id);
+          expect(info.licence.availableInCorpus(forStore: false), isTrue, reason: work.id);
+          if (tier == 'b') {
+            expect(info.licence.id, 'CC-BY-SA-4.0');
+          }
+          expect(info.notes, contains(work.description));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+          final files = Files({path: 'corrupt'});
+          await expectLater(entry.build(files.call), throwsFormatException);
+          expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+        }
+      }
+    },
+  );
+
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
     final works = await worksOf(collection);
@@ -1678,7 +1705,7 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(211));
+      expect(scta, hasLength(215));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -1870,7 +1897,7 @@ void main() {
         continue;
       }
       final [path, revision, digest] = work.place.split('|');
-      expect(path, endsWith('/la-tei.xml'));
+      expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
       expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
@@ -1914,8 +1941,8 @@ void main() {
     expect(entries.length, generated_index.hasAuthorExpansion ? 1 : 0);
     if (!generated_index.hasAuthorExpansion) return;
     final works = await worksOf(entries.single);
-    expect(works.length, 42);
-    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 25);
+    expect(works.length, 97);
+    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 80);
     expect(works.where((w) => w.id.startsWith('author-expansion.lta-')).length, 17);
     for (final work in works) {
       final entry = entries.single.entry(work);
@@ -1932,6 +1959,47 @@ void main() {
         }),
         throwsFormatException,
       );
+    }
+  });
+
+  test('ReF diplomatic collection requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'ref-transcriptions').toList();
+    expect(entries.length, generated_index.hasRefTranscriptions ? 1 : 0);
+    if (!generated_index.hasRefTranscriptions) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('wrong source');
+      }), throwsFormatException);
+    }
+  });
+
+  test('Zwingli historical translation requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'zwingli-oll').toList();
+    expect(entries.length, generated_index.hasZwingliOll ? 1 : 0);
+    if (!generated_index.hasZwingliOll) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 5);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.storeSafe, isTrue);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('wrong source');
+      }), throwsFormatException);
     }
   });
 

@@ -11,6 +11,8 @@ import 'package:folio_tools/src/meaning_styles.g.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
+import 'compact_fixture_library.dart';
+
 PackInfo info(String id, String language, String references) => PackInfo(
   id: id,
   title: id,
@@ -1292,6 +1294,7 @@ void main() {
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'states': {'text': 'apparatus', 'state': 'B', 'ref': '1'},
       'arose': {'text': 'apparatus', 'ref': '1', 'reading': 'c', 'from': 'b'},
@@ -1332,6 +1335,7 @@ void main() {
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
       'learn-coverage': {'text': 'gnt'},
+      'learn-preferences': {'skill': 'spelling', 'new': 0, 'multiple': 'no'},
       'learn-review': {'text': 'gnt'},
       'learn-answer': {
         'text': 'gnt',
@@ -1340,7 +1344,7 @@ void main() {
       },
       'learn-tsv': {'text': 'gnt'},
     };
-    final library = MemoryLibrary([
+    final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
       open(

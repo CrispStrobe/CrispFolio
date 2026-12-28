@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
 import '../../folio_core/test/compact_lexical_fixture.dart';
+import 'compact_fixture_library.dart';
 
 void main() {
   final files = {
@@ -75,8 +75,7 @@ void main() {
     }
   });
   test('shared command accepts explicit query field and enforces capability and source', () async {
-    final pack = await CompactLexicalPack.fromBytes(base64Decode(compactFixtureA));
-    final library = _QueryLibrary(pack);
+    final library = await CompactFixtureLibrary.openFixture();
     final command = commands.firstWhere((c) => c.name == 'compact-define');
     final args = {
       'word': 'كتب',
@@ -98,30 +97,4 @@ void main() {
     );
     await expectLater(command(library, {...args, 'field': 'unknown'}), throwsA(isA<UserError>()));
   });
-}
-
-class _QueryLibrary extends MemoryLibrary implements CompactLexicalLibrary {
-  _QueryLibrary(this.pack) : super([]);
-  final CompactLexicalPack pack;
-  String? sourceId;
-  @override
-  Future<CompactLexicalResult> lookupCompact(
-    CompactLexicalAsset asset,
-    String word, {
-    required CompactLexicalQuery field,
-    required bool fold,
-    required int offset,
-    required int limit,
-  }) async {
-    sourceId = asset.id;
-    final page = await pack.lookupPage(
-      'ar',
-      word,
-      field: field,
-      fold: fold,
-      offset: offset,
-      limit: limit,
-    );
-    return (source: pack.source, page: page);
-  }
 }

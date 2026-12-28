@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from mirror_mtp_sarit import REGISTRY, validate, Q
 
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-REF = re.compile(r"\.sū\.(\d+\.\d+)\Z")
+REF = re.compile(r"\.sū\.(\d+\.\d+)\.?\Z")
 
 
 def index(root, tag, types=None):
@@ -48,7 +48,7 @@ def report(cache):
     entries = json.loads(REGISTRY.read_bytes())["works"]
     docs = {r["file"]:validate(r,(cache/r["file"]).read_bytes()) for r in entries
             if r["file"] in ("patanjalayogasastra.xml","bhoja-rajamartanda.xml")}
-    return compare(index(docs["patanjalayogasastra.xml"],"quote"),
+    return compare(index(docs["patanjalayogasastra.xml"],"quote",{"sutra","base-text"}),
                    index(docs["bhoja-rajamartanda.xml"],"div",{"sūtra","sutra"}))
 
 

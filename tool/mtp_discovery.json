@@ -1,0 +1,992 @@
+{
+  "aggregate_by_section": {
+    "aeschines": {
+      "credit_candidate": 3
+    },
+    "aeschylus": {
+      "credit_candidate": 6,
+      "credit_year_candidate": 9,
+      "identifier": 1,
+      "other_witness": 25,
+      "unresolved": 7
+    },
+    "aesop": {
+      "unresolved": 3
+    },
+    "amaru": {
+      "unresolved": 2
+    },
+    "apastamba": {
+      "unresolved": 2
+    },
+    "apollodorus": {
+      "credit_candidate": 1
+    },
+    "apollonius-of-rhodes": {
+      "unresolved": 3
+    },
+    "appian": {
+      "unresolved": 2
+    },
+    "apuleius": {
+      "unresolved": 1
+    },
+    "aristophanes": {
+      "other_witness": 9,
+      "unresolved": 2
+    },
+    "aristotle": {
+      "credit_candidate": 4,
+      "identifier": 2,
+      "other_witness": 12,
+      "unresolved": 3
+    },
+    "arrian": {
+      "unresolved": 3
+    },
+    "aryabhata": {
+      "unresolved": 3
+    },
+    "ashtavakra": {
+      "unresolved": 3
+    },
+    "ashvaghosha": {
+      "unresolved": 3
+    },
+    "babrius": {
+      "unresolved": 1
+    },
+    "badarayana": {
+      "unresolved": 3
+    },
+    "bhartrihari": {
+      "held": 3,
+      "unresolved": 8
+    },
+    "bhasa": {
+      "unresolved": 3
+    },
+    "bilhana": {
+      "unresolved": 4
+    },
+    "boethius": {
+      "credit_year_candidate": 1,
+      "other_witness": 2
+    },
+    "caesar": {
+      "credit_candidate": 1,
+      "credit_year_candidate": 1,
+      "identifier": 1,
+      "other_witness": 3,
+      "unresolved": 2
+    },
+    "cassius-dio": {
+      "unresolved": 2
+    },
+    "chanakya": {
+      "held": 1,
+      "unresolved": 2
+    },
+    "cicero": {
+      "identifier": 19,
+      "identifier_review": 21,
+      "other_witness": 20,
+      "unresolved": 20
+    },
+    "dandin": {
+      "unresolved": 2
+    },
+    "demosthenes": {
+      "credit_candidate": 21,
+      "identifier": 2,
+      "other_witness": 32
+    },
+    "diogenes-laertius": {
+      "unresolved": 1
+    },
+    "epictetus": {
+      "identifier": 4,
+      "other_witness": 6
+    },
+    "epicurus": {
+      "unresolved": 4
+    },
+    "euripides": {
+      "credit_candidate": 13,
+      "credit_year_candidate": 14,
+      "identifier": 2,
+      "other_witness": 40,
+      "unresolved": 9
+    },
+    "gaudapada": {
+      "unresolved": 2
+    },
+    "gautama": {
+      "unresolved": 3
+    },
+    "gautama-akshapada": {
+      "unresolved": 3
+    },
+    "harsha": {
+      "unresolved": 2
+    },
+    "herodotus": {
+      "credit_candidate": 1,
+      "held": 1,
+      "identifier": 1,
+      "other_witness": 3
+    },
+    "hesiod": {
+      "credit_candidate": 3,
+      "other_witness": 9
+    },
+    "homer": {
+      "credit_candidate": 3,
+      "credit_year_candidate": 1,
+      "identifier": 2,
+      "other_witness": 11,
+      "unresolved": 2
+    },
+    "horace": {
+      "other_witness": 1,
+      "unresolved": 5
+    },
+    "hyperides": {
+      "other_witness": 2
+    },
+    "isaeus": {
+      "credit_candidate": 12
+    },
+    "ishvarakrishna": {
+      "unresolved": 5
+    },
+    "isocrates": {
+      "credit_candidate": 13,
+      "identifier": 2,
+      "other_witness": 5
+    },
+    "jayadeva": {
+      "unresolved": 3
+    },
+    "josephus": {
+      "credit_candidate": 2,
+      "other_witness": 2,
+      "unresolved": 4
+    },
+    "kalidasa": {
+      "unresolved": 17
+    },
+    "kanada": {
+      "unresolved": 3
+    },
+    "livy": {
+      "identifier": 3,
+      "other_witness": 1
+    },
+    "longus": {
+      "other_witness": 1
+    },
+    "lucan": {
+      "unresolved": 4
+    },
+    "lucian": {
+      "credit_candidate": 8,
+      "unresolved": 59
+    },
+    "lucretius": {
+      "credit_candidate": 1,
+      "other_witness": 2
+    },
+    "lysias": {
+      "credit_year_candidate": 68,
+      "held": 34,
+      "other_witness": 18
+    },
+    "madhva": {
+      "unresolved": 16
+    },
+    "mahayana-sutras": {
+      "unresolved": 7
+    },
+    "mahidhara": {
+      "unresolved": 1
+    },
+    "marcus-aurelius": {
+      "credit_candidate": 1,
+      "credit_year_candidate": 2,
+      "held": 1,
+      "other_witness": 3
+    },
+    "nagarjuna": {
+      "unresolved": 2
+    },
+    "narayana": {
+      "unresolved": 5
+    },
+    "ovid": {
+      "identifier": 1,
+      "other_witness": 3
+    },
+    "patanjali": {
+      "credit_year_candidate": 1,
+      "unresolved": 5
+    },
+    "petronius": {
+      "credit_year_candidate": 1
+    },
+    "phaedrus": {
+      "credit_candidate": 1,
+      "other_witness": 1
+    },
+    "plato": {
+      "credit_candidate": 14,
+      "credit_year_candidate": 36,
+      "held": 43,
+      "identifier": 36,
+      "other_witness": 60,
+      "unresolved": 14
+    },
+    "plautus": {
+      "other_witness": 6,
+      "unresolved": 16
+    },
+    "pliny-the-younger": {
+      "unresolved": 2
+    },
+    "plotinus": {
+      "other_witness": 1
+    },
+    "plutarch": {
+      "credit_candidate": 21,
+      "credit_year_candidate": 70,
+      "held": 1,
+      "identifier": 109,
+      "other_witness": 46,
+      "unresolved": 24
+    },
+    "polybius": {
+      "credit_year_candidate": 1,
+      "other_witness": 1
+    },
+    "procopius": {
+      "other_witness": 1
+    },
+    "quintilian": {
+      "unresolved": 2
+    },
+    "quintus-smyrnaeus": {
+      "unresolved": 1
+    },
+    "ramatirtha": {
+      "unresolved": 1
+    },
+    "rangaramanuja": {
+      "unresolved": 6
+    },
+    "sallust": {
+      "identifier": 2,
+      "other_witness": 6
+    },
+    "sayana": {
+      "unresolved": 2
+    },
+    "seneca": {
+      "credit_candidate": 1,
+      "other_witness": 1,
+      "unresolved": 24
+    },
+    "shankara": {
+      "unresolved": 27
+    },
+    "shankarananda": {
+      "unresolved": 2
+    },
+    "shantideva": {
+      "unresolved": 2
+    },
+    "sophocles": {
+      "credit_candidate": 10,
+      "other_witness": 25,
+      "unresolved": 16
+    },
+    "suetonius": {
+      "unresolved": 5
+    },
+    "tacitus": {
+      "credit_candidate": 2,
+      "other_witness": 4,
+      "unresolved": 9
+    },
+    "terence": {
+      "other_witness": 1,
+      "unresolved": 5
+    },
+    "theophrastus": {
+      "unresolved": 1
+    },
+    "thucydides": {
+      "identifier": 2,
+      "identifier_review": 2,
+      "other_witness": 1
+    },
+    "umasvati": {
+      "unresolved": 2
+    },
+    "upanishads": {
+      "held": 1,
+      "unresolved": 61
+    },
+    "uvata": {
+      "unresolved": 1
+    },
+    "vedanta-desika": {
+      "unresolved": 1
+    },
+    "velleius-paterculus": {
+      "other_witness": 2
+    },
+    "vidura": {
+      "held": 1,
+      "unresolved": 3
+    },
+    "virgil": {
+      "credit_candidate": 4,
+      "credit_year_candidate": 1,
+      "identifier": 2,
+      "other_witness": 7
+    },
+    "vyasa": {
+      "unresolved": 6
+    },
+    "xenophon": {
+      "credit_candidate": 11,
+      "identifier": 17,
+      "other_witness": 32
+    }
+  },
+  "distinct_matched_id_language_pairs": 625,
+  "editions": 1564,
+  "identifier_review": [
+    {
+      "compare": [
+        "phi0474.phi055.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/on-duties/miller/",
+      "missing": [
+        "phi0474.phi055.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi051.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/on-old-age/falconer/",
+      "missing": [
+        "phi0474.phi051.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi053.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/on-divination/falconer/",
+      "missing": [
+        "phi0474.phi053.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi031.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-milone/yonge/",
+      "missing": [
+        "phi0474.phi031.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi024.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-caelio/yonge/",
+      "missing": [
+        "phi0474.phi024.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi022.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-sestio/yonge/",
+      "missing": [
+        "phi0474.phi022.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi057.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/letters-to-atticus/shuckburgh/",
+      "missing": [
+        "phi0474.phi057.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi056.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/letters-to-his-friends/shuckburgh/",
+      "missing": [
+        "phi0474.phi056.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi058.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/letters-to-quintus/shuckburgh/",
+      "missing": [
+        "phi0474.phi058.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi059.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/letters-to-brutus/shuckburgh/",
+      "missing": [
+        "phi0474.phi059.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi020.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/de-domo-sua/yonge/",
+      "missing": [
+        "phi0474.phi020.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi021.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/de-haruspicum-responsis/yonge/",
+      "missing": [
+        "phi0474.phi021.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi023.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/against-vatinius/yonge/",
+      "missing": [
+        "phi0474.phi023.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi025.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/consular-provinces/yonge/",
+      "missing": [
+        "phi0474.phi025.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi026.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-balbo/yonge/",
+      "missing": [
+        "phi0474.phi026.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi028.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-plancio/yonge/",
+      "missing": [
+        "phi0474.phi028.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi029.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-scauro/yonge/",
+      "missing": [
+        "phi0474.phi029.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi030.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-rabirio-postumo/yonge/",
+      "missing": [
+        "phi0474.phi030.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi032.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-marcello/yonge/",
+      "missing": [
+        "phi0474.phi032.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi033.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-ligario/yonge/",
+      "missing": [
+        "phi0474.phi033.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "phi0474.phi034.perseus-eng2"
+      ],
+      "link": "https://moderntranslationproject.com/cicero/pro-deiotaro/yonge/",
+      "missing": [
+        "phi0474.phi034.perseus-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "tlg0003.tlg001.1st1k-eng1",
+        "tlg0003.tlg001.1st1k-eng2",
+        "tlg0003.tlg001.perseus-eng4",
+        "tlg0003.tlg001.perseus-eng6"
+      ],
+      "link": "https://moderntranslationproject.com/thucydides/peloponnesian-war/smith/",
+      "missing": [
+        "tlg0003.tlg001.1st1K-eng1"
+      ]
+    },
+    {
+      "compare": [
+        "tlg0003.tlg001.1st1k-eng1",
+        "tlg0003.tlg001.1st1k-eng2",
+        "tlg0003.tlg001.perseus-eng4",
+        "tlg0003.tlg001.perseus-eng6"
+      ],
+      "link": "https://moderntranslationproject.com/thucydides/peloponnesian-war/dale/",
+      "missing": [
+        "tlg0003.tlg001.1st1K-eng2"
+      ]
+    }
+  ],
+  "inputs": {
+    "reader_files": 113,
+    "reader_sha256": "941451b6f7f89365ab38ed430281c8e949140037cd59ad58a524f361f82d3425",
+    "sources.html": "992be054b72de3f057c293a251c4c16898003e9e59494a15ee9dd5d5c49ee59e",
+    "translations.jsonl": "ecef99c70cb77ce1f1adf92d150b85e5309260808a6f6530b10c4c4876573d29",
+    "variants.jsonl": "4f4f2d90df8a85094aaafd202244aa87d4c8932da4ce28abdd680480dfe28263"
+  },
+  "kind": {
+    "en": 1264,
+    "grc": 126,
+    "la": 1,
+    "protected": 86,
+    "sa": 87
+  },
+  "matching_index_nonexclusive": {
+    "reader": 562,
+    "translations": 352,
+    "variants": 44
+  },
+  "outcomes": {
+    "credit_candidate": 157,
+    "credit_year_candidate": 206,
+    "held": 86,
+    "identifier": 208,
+    "identifier_review": 23,
+    "other_witness": 405,
+    "unresolved": 479
+  },
+  "protected_links_only": [
+    "https://moderntranslationproject.com/bhartrihari/niti-shataka/modern/",
+    "https://moderntranslationproject.com/bhartrihari/shringara-shataka/modern/",
+    "https://moderntranslationproject.com/bhartrihari/vairagya-shataka/modern/",
+    "https://moderntranslationproject.com/chanakya/chanakya-niti/modern/",
+    "https://moderntranslationproject.com/herodotus/histories/modern/",
+    "https://moderntranslationproject.com/lysias/accusation-of-calumny/modern/",
+    "https://moderntranslationproject.com/lysias/against-agoratus/modern/",
+    "https://moderntranslationproject.com/lysias/against-alcibiades-2/modern/",
+    "https://moderntranslationproject.com/lysias/against-alcibiades-desertion/modern/",
+    "https://moderntranslationproject.com/lysias/against-andocides/modern/",
+    "https://moderntranslationproject.com/lysias/against-diogeiton/modern/",
+    "https://moderntranslationproject.com/lysias/against-epicrates/modern/",
+    "https://moderntranslationproject.com/lysias/against-eratosthenes/modern/",
+    "https://moderntranslationproject.com/lysias/against-ergocles/modern/",
+    "https://moderntranslationproject.com/lysias/against-evandros/modern/",
+    "https://moderntranslationproject.com/lysias/against-nicomachus/modern/",
+    "https://moderntranslationproject.com/lysias/against-pancleon/modern/",
+    "https://moderntranslationproject.com/lysias/against-philocrates/modern/",
+    "https://moderntranslationproject.com/lysias/against-philon/modern/",
+    "https://moderntranslationproject.com/lysias/against-simon/modern/",
+    "https://moderntranslationproject.com/lysias/against-the-corn-dealers/modern/",
+    "https://moderntranslationproject.com/lysias/against-the-exchequer/modern/",
+    "https://moderntranslationproject.com/lysias/against-theomnestus-2/modern/",
+    "https://moderntranslationproject.com/lysias/against-theomnestus/modern/",
+    "https://moderntranslationproject.com/lysias/defence-on-a-charge-of-bribery/modern/",
+    "https://moderntranslationproject.com/lysias/defence-on-a-charge-of-subverting-the-democracy/modern/",
+    "https://moderntranslationproject.com/lysias/for-callias/modern/",
+    "https://moderntranslationproject.com/lysias/for-mantitheus/modern/",
+    "https://moderntranslationproject.com/lysias/for-polystratus/modern/",
+    "https://moderntranslationproject.com/lysias/for-the-soldier/modern/",
+    "https://moderntranslationproject.com/lysias/funeral-oration/modern/",
+    "https://moderntranslationproject.com/lysias/olympic-oration/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-ancient-constitution/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-murder-of-eratosthenes/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-olive-stump/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-property-of-aristophanes/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-property-of-the-brother-of-nicias/modern/",
+    "https://moderntranslationproject.com/lysias/on-the-refusal-of-a-pension/modern/",
+    "https://moderntranslationproject.com/lysias/on-wounding-with-intent/modern/",
+    "https://moderntranslationproject.com/marcus-aurelius/meditations/modern/",
+    "https://moderntranslationproject.com/plato/alcibiades-1/modern/",
+    "https://moderntranslationproject.com/plato/alcibiades-2/modern/",
+    "https://moderntranslationproject.com/plato/apology/modern/",
+    "https://moderntranslationproject.com/plato/axiochus/modern/",
+    "https://moderntranslationproject.com/plato/charmides/modern/",
+    "https://moderntranslationproject.com/plato/cleitophon/modern/",
+    "https://moderntranslationproject.com/plato/cratylus/modern/",
+    "https://moderntranslationproject.com/plato/critias/modern/",
+    "https://moderntranslationproject.com/plato/crito/modern/",
+    "https://moderntranslationproject.com/plato/definitions/modern/",
+    "https://moderntranslationproject.com/plato/demodocus/modern/",
+    "https://moderntranslationproject.com/plato/epinomis/modern/",
+    "https://moderntranslationproject.com/plato/eryxias/modern/",
+    "https://moderntranslationproject.com/plato/euthydemus/modern/",
+    "https://moderntranslationproject.com/plato/euthyphro/modern/",
+    "https://moderntranslationproject.com/plato/gorgias/modern/",
+    "https://moderntranslationproject.com/plato/hipparchus/modern/",
+    "https://moderntranslationproject.com/plato/hippias-major/modern/",
+    "https://moderntranslationproject.com/plato/hippias-minor/modern/",
+    "https://moderntranslationproject.com/plato/ion/modern/",
+    "https://moderntranslationproject.com/plato/laches/modern/",
+    "https://moderntranslationproject.com/plato/laws/modern/",
+    "https://moderntranslationproject.com/plato/letters/modern/",
+    "https://moderntranslationproject.com/plato/lovers/modern/",
+    "https://moderntranslationproject.com/plato/lysis/modern/",
+    "https://moderntranslationproject.com/plato/menexenus/modern/",
+    "https://moderntranslationproject.com/plato/meno/modern/",
+    "https://moderntranslationproject.com/plato/minos/modern/",
+    "https://moderntranslationproject.com/plato/on-justice/modern/",
+    "https://moderntranslationproject.com/plato/on-virtue/modern/",
+    "https://moderntranslationproject.com/plato/parmenides/modern/",
+    "https://moderntranslationproject.com/plato/phaedo/modern/",
+    "https://moderntranslationproject.com/plato/phaedrus/modern/",
+    "https://moderntranslationproject.com/plato/philebus/modern/",
+    "https://moderntranslationproject.com/plato/protagoras/modern/",
+    "https://moderntranslationproject.com/plato/republic/modern/",
+    "https://moderntranslationproject.com/plato/sisyphus/modern/",
+    "https://moderntranslationproject.com/plato/sophist/modern/",
+    "https://moderntranslationproject.com/plato/statesman/modern/",
+    "https://moderntranslationproject.com/plato/symposium/modern/",
+    "https://moderntranslationproject.com/plato/theaetetus/modern/",
+    "https://moderntranslationproject.com/plato/theages/modern/",
+    "https://moderntranslationproject.com/plato/timaeus/modern/",
+    "https://moderntranslationproject.com/plutarch/lives/modern/",
+    "https://moderntranslationproject.com/upanishads/isha/modern/",
+    "https://moderntranslationproject.com/vidura/vidura-niti/modern/"
+  ],
+  "records": {
+    "reader": 24438,
+    "translations": 4950,
+    "variants": 4971
+  },
+  "sample": [
+    {
+      "date": "1920–25",
+      "editor_or_author": null,
+      "independent_lead": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/home.html",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/herodotus/histories/godley/",
+      "matches": [
+        {
+          "id": "tlg0016.tlg001.perseus-eng2",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        },
+        {
+          "id": "tlg0016.tlg001.perseus-eng2",
+          "index": "translations",
+          "licence": "CC-BY-SA-4.0",
+          "quality": null
+        }
+      ],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_candidate",
+      "territory": null,
+      "translator": "A. D. Godley",
+      "volume": null
+    },
+    {
+      "date": "1890",
+      "editor_or_author": null,
+      "independent_lead": "https://gutenberg.pglaf.org/2/7/0/2707/",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/herodotus/histories/macaulay/",
+      "matches": [],
+      "other_ids": [
+        "tlg0016.tlg001.perseus-eng2"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "other_witness",
+      "territory": null,
+      "translator": "G. C. Macaulay",
+      "volume": null
+    },
+    {
+      "date": "1778",
+      "editor_or_author": null,
+      "independent_lead": "https://archive.org/details/bim_eighteenth-century_the-orations-of-lysias-a_lysias_1778",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/lysias/funeral-oration/gillies/",
+      "matches": [],
+      "other_ids": [
+        "tlg0540.tlg002.perseus-eng2"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "other_witness",
+      "territory": null,
+      "translator": "John Gillies",
+      "volume": null
+    },
+    {
+      "date": "1930",
+      "editor_or_author": null,
+      "independent_lead": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0540/tlg002/",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/lysias/funeral-oration/lamb/",
+      "matches": [
+        {
+          "id": "tlg0540.tlg002.perseus-eng2",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        },
+        {
+          "id": "tlg0540.tlg002.perseus-eng2",
+          "index": "translations",
+          "licence": "CC-BY-SA-4.0",
+          "quality": null
+        }
+      ],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_year_candidate",
+      "territory": null,
+      "translator": "W. R. M. Lamb",
+      "volume": null
+    },
+    {
+      "date": "1930",
+      "editor_or_author": "Greek text, ed. W. R. M. Lamb (1930)",
+      "independent_lead": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0540/tlg002/",
+      "language": "grc",
+      "link": "https://moderntranslationproject.com/lysias/funeral-oration/greek/",
+      "matches": [
+        {
+          "id": "tlg0540.tlg002.perseus-grc2",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        }
+      ],
+      "other_ids": [
+        "diorisis.0540-002"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_year_candidate",
+      "territory": null,
+      "translator": null,
+      "volume": null
+    },
+    {
+      "date": "1862",
+      "editor_or_author": null,
+      "independent_lead": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/marcus-aurelius/meditations/long/",
+      "matches": [
+        {
+          "id": "philosophy-translations.pg6920",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        },
+        {
+          "id": "philosophy-translations.pg6920",
+          "index": "translations",
+          "licence": "LicenseRef-Public-Domain",
+          "quality": null
+        }
+      ],
+      "other_ids": [
+        "eebo.marcus-aurelius-meditations-casaubon",
+        "marcus-aurelius/meditations/project-gutenberg/en-pg6920"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_candidate",
+      "territory": null,
+      "translator": "George Long",
+      "volume": null
+    },
+    {
+      "date": "1904",
+      "editor_or_author": "Sanskrit text, ed. Kashinatha Shastri Agashe (1904)",
+      "independent_lead": "https://archive.org/details/patanjaliyoga",
+      "language": "sa",
+      "link": "https://moderntranslationproject.com/patanjali/yoga-sutras/sanskrit/",
+      "matches": [
+        {
+          "id": "patanjali/yogasutra-with-bhasya/sarit-1eac9ee0b055/sa-tei",
+          "index": "variants",
+          "licence": "CC-BY-SA-3.0",
+          "quality": "edited-transcription"
+        }
+      ],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_year_candidate",
+      "territory": null,
+      "translator": null,
+      "volume": null
+    },
+    {
+      "date": "1871",
+      "editor_or_author": null,
+      "independent_lead": "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/plato/euthyphro/jowett/",
+      "matches": [
+        {
+          "id": "tlg0059.tlg001.plato-jowett",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        },
+        {
+          "id": "tlg0059.tlg001.plato-jowett",
+          "index": "translations",
+          "licence": "CC-BY-SA-4.0",
+          "quality": null
+        },
+        {
+          "id": "plato/euthyphro/plato-reader/jowett",
+          "index": "variants",
+          "licence": "CC-BY-SA-4.0",
+          "quality": "aligned-transcription"
+        }
+      ],
+      "other_ids": [
+        "plato/euthyphro/plato-reader/eng",
+        "tlg0059.tlg001.perseus-eng2",
+        "tlg0059.tlg001.plato-eng"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "credit_candidate",
+      "territory": null,
+      "translator": "Benjamin Jowett",
+      "volume": null
+    },
+    {
+      "date": "1914",
+      "editor_or_author": null,
+      "independent_lead": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg001/tlg0059.tlg001.perseus-eng2.xml",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/plato/euthyphro/fowler/",
+      "matches": [
+        {
+          "id": "tlg0059.tlg001.perseus-eng2",
+          "index": "reader",
+          "licence": null,
+          "quality": null
+        },
+        {
+          "id": "tlg0059.tlg001.perseus-eng2",
+          "index": "translations",
+          "licence": "CC-BY-SA-4.0",
+          "quality": null
+        }
+      ],
+      "other_ids": [
+        "plato/euthyphro/plato-reader/eng",
+        "plato/euthyphro/plato-reader/jowett",
+        "tlg0059.tlg001.plato-eng",
+        "tlg0059.tlg001.plato-jowett"
+      ],
+      "reviser": null,
+      "source_licence": null,
+      "status": "identifier",
+      "territory": null,
+      "translator": "Harold North Fowler",
+      "volume": null
+    },
+    {
+      "date": "1854",
+      "editor_or_author": null,
+      "independent_lead": "https://archive.org/details/worksofplatonewl06platiala",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/plato/eryxias/burges/",
+      "matches": [],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "unresolved",
+      "territory": null,
+      "translator": "George Burges",
+      "volume": null
+    },
+    {
+      "date": "1907",
+      "editor_or_author": "Greek text, ed. John Burnet (1907)",
+      "independent_lead": "https://archive.org/details/p2platonisopera05platuoft",
+      "language": "grc",
+      "link": "https://moderntranslationproject.com/plato/eryxias/greek/",
+      "matches": [],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "unresolved",
+      "territory": null,
+      "translator": null,
+      "volume": null
+    },
+    {
+      "date": "1879",
+      "editor_or_author": null,
+      "independent_lead": "https://archive.org/details/upanishads01mluoft/page/n424",
+      "language": "en",
+      "link": "https://moderntranslationproject.com/upanishads/isha/max-muller/",
+      "matches": [],
+      "other_ids": [],
+      "reviser": null,
+      "source_licence": null,
+      "status": "unresolved",
+      "territory": null,
+      "translator": "F. Max Müller",
+      "volume": null
+    }
+  ],
+  "sections": 95,
+  "works": 582
+}

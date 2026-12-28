@@ -1,5 +1,17 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Switch edition at this passage": "An dieser Stelle die Ausgabe wechseln",
+  "No unique corresponding passage in this edition.":
+      "Diese Stelle lässt sich in der gewählten Ausgabe nicht eindeutig zuordnen.",
+  "About {0} min at 180 words per minute": "Etwa {0} Min. bei 180 Wörtern pro Minute",
+  "Edition note {0}": "Anmerkung der Ausgabe {0}",
+  "Same reference \u00b7 unreviewed": "Gleiche Stellenangabe · ungeprüft",
+  "Same chapter \u00b7 unreviewed": "Gleiches Kapitel · ungeprüft",
+  "Open at {0}": "Bei {0} öffnen",
+  "Due reviews only": "Nur fällige Wiederholungen",
+  "Export Anki TSV with stable identity and rights": "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",
+  "Attested inflections": "Belegte Flexionsformen",
+  "First 20 forms shown; all are available in the CLI.": "Hier stehen die ersten 20 Formen. Die Befehlszeile zeigt alle an.",
   "Spelling from context": "Schreibweise im Kontext",
   "Restore the exact source form, including its diacritics.":
       "Gib die genaue Wortform der Quelle mit allen diakritischen Zeichen ein.",
@@ -1868,4 +1880,10 @@ const german = {
   "occurrences": "Vorkommen",
   "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen wählen",
   "Study a collection": "Eine Sammlung lernen",
+  'Unreviewed AI-assisted definition': 'Ungeprüfte KI-gestützte Definition',
+  'Tatoeba sentence': 'Tatoeba-Satz',
+  'WordNet sense': 'WordNet-Bedeutung',
+  'translation of #{0}': 'Übersetzung von #{0}',
+  'links #{0}': 'verknüpft mit #{0}',
+  'by {0}': 'von {0}',
 };

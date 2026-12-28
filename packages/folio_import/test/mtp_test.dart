@@ -1,0 +1,119 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/src/collections.dart';
+import 'package:folio_import/src/mtp.dart';
+import 'package:test/test.dart';
+
+Pack _read(String id, String body) {
+  final info = PackInfo(
+    id: id,
+    title: 'Test',
+    language: id.startsWith('mtp-') ? 'sa' : 'en',
+    licence: Licence.parse('CC0-1.0'),
+    source: 'fixture',
+    attribution: 'fixture',
+  );
+  final result = importMtp(
+    '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>$body</body></text></TEI>',
+    info,
+  );
+  return Pack.open(result.pack.build());
+}
+
+void main() {
+  test('Macaulay preserves the preface and notes without inventing sections', () {
+    final pack = _read('tlg0016.tlg001.macaulay-eng1', '''
+      <div type="preface"><p>Preface.</p></div>
+      <div n="7"><div n="34"><p>First<note n="8"><p>Gloss</p></note>.</p>
+      <p>Second paragraph.</p></div><div n="36"><p>Third.</p></div></div>''');
+    expect(pack.passageText(0), contains('Preface'));
+    final p = pack.find('7.34').single;
+    expect(pack.passageText(p), contains('Second paragraph'));
+    expect(pack.passageText(p), isNot(contains('Gloss')));
+    expect(pack.annotationsOf(p).singleWhere((a) => a.type == 'note').data['text'], 'Gloss');
+    expect(pack.find('7.35'), isEmpty);
+  });
+
+  test('Sanskrit keeps commentary apart from explicit unique base references', () {
+    final pack = _read('mtp-sanskrit-b.bhoja.rajamartanda', '''
+      <div n="1"><div type="sūtra" xml:id="b.sū.1.1."><p>atha</p></div>
+      <div type="commentary"><p>vṛttiḥ</p></div>
+      <div type="sūtra" xml:id="b.sū.1.4"><p>eka</p></div>
+      <div type="sutra" xml:id="b.sū.1.4."><p>dvi</p></div></div>''');
+    expect(pack.passageCount, 4);
+    expect(pack.passageText(pack.find('ys.1.1').single), contains('atha'));
+    expect(pack.find('ys.1.4'), isEmpty);
+    expect(
+      pack.annotations.singleWhere((a) => a.type == 'source-reference').data['id'],
+      'b.sū.1.1.',
+    );
+    final base = _read('mtp-sanskrit-b.patanjali.yogasutra-with-bhasya', '''
+      <quote type="base-text" xml:id="p.sū.1.1"><p>atha</p></quote>
+      <quote><p>bhāṣya</p></quote>''');
+    expect(base.find('ys.1.1'), [0]);
+    expect(base.passageCount, 2);
+    expect(_read('mtp-sanskrit-a.test', '<p>शान्तिः</p>').passageText(0), contains('शान्तिः'));
+  });
+
+  test('catalogue resolves immutable paths and rejects altered downloads', () async {
+    final groups = collections.where((c) => c.id.startsWith('mtp-'));
+    expect(groups.any((c) => c.id.endsWith('-b')), !storeBuild);
+    for (final c in groups) {
+      final works = await worksOf(c);
+      expect(works, isNotEmpty);
+      for (final w in works) {
+        final [path, rev, digest] = w.place.split('|');
+        expect(rev, matches(r'^[a-f0-9]{40}$'));
+        expect(digest, matches(r'^[a-f0-9]{64}$'));
+        final entry = c.entry(w);
+        expect(entry.info().licence.storeSafe, c.id.endsWith('-a'));
+        if (w.id == 'tlg0016.tlg001.macaulay-eng1') {
+          expect(entry.info().translator, 'George Campbell Macaulay');
+        }
+        await expectLater(
+          entry.build((uri, {range}) async {
+            expect(
+              uri.toString(),
+              'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$rev/$path',
+            );
+            return Uint8List.fromList(utf8.encode('different'));
+          }),
+          throwsFormatException,
+        );
+      }
+    }
+  });
+
+  final dir = Platform.environment['FOLIO_MTP_STAGE'];
+  if (dir != null) {
+    test('build all downloaded packs from exact original bytes', () async {
+      final yoga = <Set<String>>[];
+      var count = 0;
+      for (final c in collections.where((c) => c.id.startsWith('mtp-'))) {
+        for (final w in await worksOf(c)) {
+          final [path, rev, digest] = w.place.split('|');
+          final raw = await File('$dir/$path').readAsBytes();
+          expect(sha256.convert(raw).toString(), digest);
+          final result = await c.entry(w).build((uri, {range}) async => raw);
+          final pack = Pack.open(result.pack.build());
+          expect(pack.tokenCount, greaterThan(0));
+          expect(pack.info.revision, rev);
+          if (c.id == 'mtp-classics-a') {
+            expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1454));
+            expect(pack.find('7.35'), isEmpty);
+            expect(pack.find('9.122'), hasLength(1));
+          }
+          final refs = result.pack.places.keys.where((r) => r.startsWith('ys.')).toSet();
+          if (refs.isNotEmpty) yoga.add(refs);
+          count++;
+        }
+      }
+      if (!storeBuild) expect(yoga.first.intersection(yoga.last), hasLength(183));
+      expect(count, greaterThan(0));
+    }, timeout: const Timeout(Duration(minutes: 3)));
+  }
+}

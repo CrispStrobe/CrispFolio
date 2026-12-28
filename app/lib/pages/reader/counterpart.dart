@@ -458,3 +458,136 @@ Future<void> _chooseParallelText(
     );
   }
 }
+
+/// Compare only locally installed witnesses. Each excerpt and its notes come
+/// from its own pack, including when a whole chapter replaces one section.
+Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int passage) async {
+  final editions = shelf.packs.where((p) => canSwitchEdition(source.info, p)).toList();
+  final id = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(tr('Switch edition at this passage')),
+            subtitle: Text('${source.info.shownTitle} · ${source.refs[passage]}'),
+          ),
+          for (final edition in editions)
+            ListTile(
+              title: Text('${edition.shownTitle} · ${edition.language}'),
+              subtitle: Text(edition.translator ?? edition.edition ?? edition.id),
+              trailing: const Icon(Icons.compare_arrows),
+              onTap: () => Navigator.pop(context, edition.id),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (id == null || !context.mounted) return;
+  final Pack target;
+  try {
+    target = await shelf.openTransient(id);
+  } catch (_) {
+    if (context.mounted) {
+      shelf.notices.say(tr('Could not open the parallel edition.'), kind: NoticeKind.warning);
+    }
+    return;
+  }
+  if (!context.mounted) return;
+  final match = editionPassages(source, passage, target);
+  if (match == null) {
+    shelf.notices.say(tr('No unique corresponding passage in this edition.'));
+    return;
+  }
+  final parts = match.passages;
+  final first = target.refs[parts.first];
+  final last = parts.length > 1 ? target.refs[parts.last] : null;
+  final original = match.exact
+      ? [passage]
+      : editionPassages(target, parts.first, source)?.passages ?? [passage];
+  final open = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) {
+      Widget excerpt(Pack pack, List<int> positions) {
+        final words = positions.fold<int>(0, (n, p) => n + pack.end(p) - pack.start(p));
+        final minutes = ReadingDay(
+          pack.refs[positions.first],
+          pack.refs[positions.last],
+          words,
+        ).minutes();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '${pack.info.shownTitle} · ${pack.info.language}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(pack.info.translator ?? pack.info.edition ?? pack.info.id),
+            Text(tr('About {0} min at 180 words per minute', [minutes])),
+            for (final p in positions) ...[
+              const SizedBox(height: 12),
+              SelectableText('${pack.refs[p]}  ${pack.passageText(p)}'),
+              for (final note in pack.annotationsOf(p))
+                if (note.type == 'note' && note.data['text']?.isNotEmpty == true)
+                  ExpansionTile(
+                    title: Text(tr('Edition note {0}', [note.data['n'] ?? ''])),
+                    children: [SelectableText(note.data['text']!)],
+                  ),
+            ],
+          ],
+        );
+      }
+
+      final left = excerpt(source, original);
+      final right = excerpt(target, parts);
+      return SafeArea(
+        child: FractionallySizedBox(
+          heightFactor: .85,
+          child: Column(
+            children: [
+              ListTile(
+                title: Text(
+                  match.exact ? tr('Same reference · unreviewed') : tr('Same chapter · unreviewed'),
+                ),
+                subtitle: Text(match.reference),
+              ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, bounds) => ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    children: [
+                      if (bounds.maxWidth < 640) ...[
+                        left,
+                        const Divider(height: 32),
+                        right,
+                      ] else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: left),
+                            const SizedBox(width: 24),
+                            Expanded(child: right),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(tr('Open at {0}', [last == null ? first : '$first–$last'])),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+  if (open == true && context.mounted) {
+    await openReader(context, id, ref: first, endRef: last);
+  }
+}

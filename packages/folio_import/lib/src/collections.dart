@@ -25,6 +25,7 @@ import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'mishneh_torah_gaps.g.dart';
+import 'mtp.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
@@ -211,6 +212,8 @@ class Collection {
             'medieval-tei-research',
             'lta-annotated',
             'author-expansion',
+            'ref-transcriptions',
+            'zwingli-oll',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -225,7 +228,13 @@ class Collection {
             'judaica-etext-b',
             'vetera-library-a',
             'vetera-library-b',
+            'reformed-library-a',
+            'reformed-library-b',
+            'mtp-classics-a',
+            'mtp-sanskrit-a',
+            'mtp-sanskrit-b',
             'vn-independent-replacements',
+            'vn-spanish-wikisource',
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
@@ -773,6 +782,12 @@ const _germanScansCommit = '4cda81b289f9a4f4d8954a5df548acf05c67c4dc';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
+
+Future<ImportResult> _mtpWitness(PackInfo info, Work work, Loader fetch) async {
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importMtp(source, info);
+}
 
 Future<String> _verifiedWitness(Work work, Loader fetch) {
   final [path, revision, digest] = work.place.split('|');
@@ -2341,6 +2356,45 @@ final List<Collection> collections = [
             : importTei(source, info, paragraphs: true);
       },
     ),
+  if (index.hasRefTranscriptions)
+    Collection(
+      id: 'ref-transcriptions',
+      title: 'ReF: diplomatic German theology and mysticism excerpts',
+      about:
+          'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Referenzkorpus Frühneuhochdeutsch (ReF), v1.0.1',
+      source: 'https://linguistics.rub.de/ref/',
+      notes: const [
+        'Tier B: CC BY-SA 4.0. Diplomatic reading-text PDF exports, not OCR or complete works.',
+        'Source reference blocks retained in order; repeated references have occurrence suffixes.',
+        'PDF text-layer extraction and whitespace normalization; glyph mapping has not been manually proofread.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info);
+      },
+    ),
+  if (index.hasZwingliOll)
+    Collection(
+      id: 'zwingli-oll',
+      title: 'Zwingli and Swiss Reformation: selected historical translations',
+      about:
+          '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)',
+      source: 'https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli',
+      notes: const [
+        'Public-domain historical text and notes; the 1972 introduction and publisher materials are not included.',
+        'Collective and recorded proceedings have distinct attribution; not all are solely by Zwingli.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',
@@ -2386,6 +2440,36 @@ final List<Collection> collections = [
     ],
     build: _medievalEtext,
   ),
+  if (index.hasMtpClassicsA)
+    Collection(
+      id: 'mtp-classics-a',
+      title: 'Herodotus · Macaulay',
+      about: 'Historical English translation with section references and translator’s notes.',
+      licence: 'CC0-1.0',
+      credit: 'G. C. Macaulay and Standard Ebooks contributors',
+      source: 'https://standardebooks.org',
+      build: _mtpWitness,
+    ),
+  if (index.hasMtpSanskritA)
+    Collection(
+      id: 'mtp-sanskrit-a',
+      title: 'Sanskrit philosophy · Ambuda',
+      about: 'Devanagari texts from historical editions. First proofing pass.',
+      licence: 'CC0-1.0',
+      credit: 'Ambuda contributors and credited print editors',
+      source: 'https://ambuda.org/texts/downloads/',
+      build: _mtpWitness,
+    ),
+  if (index.hasMtpSanskritB && !storeBuild)
+    Collection(
+      id: 'mtp-sanskrit-b',
+      title: 'Sanskrit philosophy · SARIT',
+      about: 'IAST editions with original commentary. Optional Tier B downloads.',
+      licence: 'CC-BY-SA-3.0',
+      credit: 'SARIT and per-edition editors',
+      source: 'https://github.com/sarit/SARIT-corpus',
+      build: _mtpWitness,
+    ),
   if (index.hasVnIndependentReplacements)
     Collection(
       id: 'vn-independent-replacements',
@@ -2396,6 +2480,25 @@ final List<Collection> collections = [
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
       notes: const [
         'Historical body texts; edition and coverage limits are stated separately. Not word-alignment gold.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
+  if (index.hasVnSpanishWikisource)
+    Collection(
+      id: 'vn-spanish-wikisource',
+      title: 'Plato · Spanish Wikisource',
+      about:
+          'Historical translations by Patricio de Azcárate, optional Tier B.',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
+      source: 'https://es.wikisource.org',
+      notes: const [
+        'Historical Spanish body, including notes and print-page locators where supplied. '
+            'Not independent translation or alignment gold. CC BY-SA digital witness.',
       ],
       build: (info, work, fetch) async {
         final source = await _verifiedWitness(work, fetch);
@@ -2428,6 +2531,48 @@ final List<Collection> collections = [
       'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
     ],
     build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'reformed-library-a',
+    title: 'Reformed & Puritan Library',
+    about:
+        'Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).',
+    licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit:
+        'Reformed Books Online and Early English Books Online Text Creation Partnership; '
+        'attribution is recorded for each edition',
+    source: 'https://reformedbooksonline.com',
+    notes: const [
+      'Every edition was individually rights-verified; CC BY-ND editions are excluded.',
+      'EEBO-TCP editions preserve original early-modern spelling with long s and end-of-line hyphens normalized.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
+  ),
+  Collection(
+    id: 'reformed-library-b',
+    title: 'Cotton Mather · Biblia Americana',
+    about:
+        'Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Cotton Mather (1693–1728), eds. Reiner Smolinski, Jan Stievermann, Kenneth P. Minkema, '
+        'Harry Clark Maddux and Robert E. Brown; Mohr Siebeck, CC BY-SA 4.0',
+    source: 'https://reformedbooksonline.com/exclusive-books-to-rbo/',
+    notes: const [
+      'Optional Tier B downloads under CC BY-SA 4.0 (licensed since 05/2026); omitted from store builds.',
+      'Part 2 (Mather’s commentary text and scholarly notes), segmented by publisher chapter bookmarks. '
+          'Publisher reserves text and data mining under § 44b UrhG.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
   ),
   Collection(
     id: 'vetera-commentaries-a',
@@ -3128,8 +3273,8 @@ final List<Collection> collections = [
     title: 'Jewish classics: independently sourced e-texts',
     about: 'Historical Hebrew, Midrash, Jewish thought, mysticism and translations',
     licence: 'CC-BY-4.0',
-    credit: 'Sefaria and the individual contributors named in each edition.',
-    source: 'https://www.sefaria.org',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.',
     ],
@@ -3140,8 +3285,8 @@ final List<Collection> collections = [
     title: 'Jewish classics: optional restricted e-texts',
     about: 'Hebrew e-texts with non-commercial or share-alike grants',
     licence: 'CC-BY-NC-4.0',
-    credit: 'Sefaria and the individual contributors named in each edition.',
-    source: 'https://www.sefaria.org',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Tier B only; excluded from store builds. Respect each individual edition licence.',
     ],
@@ -3186,18 +3331,20 @@ final List<Collection> collections = [
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
-      'Only works that SCTA marks for offline reading are offered; works marked download:false are left out.',
+      'Live API reading is limited to offline-enabled works; separately distributed TEI is included only with a reviewed component grant and immutable source.',
       'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
           'the corpus CC BY-NC-SA 4.0 notice.',
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
-    build: (info, work, fetch) async => importScta(
-      work.place.startsWith('authors/')
+    build: (info, work, fetch) async {
+      final pinned = work.place.startsWith('authors/');
+      final source = pinned
           ? await _verifiedWitness(work, fetch)
           : await fetch(
               Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
-            ),
-      info,
-    ),
+            );
+      if (pinned) info.revision = work.place.split('|')[1];
+      return importScta(source, info);
+    },
   ),
 ];

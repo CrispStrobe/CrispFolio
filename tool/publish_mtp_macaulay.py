@@ -117,7 +117,7 @@ def rows(root=REGISTRY.parent):
         raise ValueError("Missing immutable Macaulay receipt")
     reg=json.loads(raw)
     v=next(r["variants"] for r in records(reg) if r["variants"]["format"]=="xml")
-    cells=["mtp-classics-a.herodotus.macaulay","en",max(1,round(v["bytes"]/1000)),
+    cells=["tlg0016.tlg001.macaulay-eng1","en",max(1,round(v["bytes"]/1000)),
         "Herodotus","Histories",reg["edition"],"|".join((v["path"],rev,v["sha256"])),
         v["licence"],v["credit"],"plain","","","",v["notes"],reg["source_url"]]
     yield [re.sub(r"\s+"," ",str(cell)).strip() for cell in cells]

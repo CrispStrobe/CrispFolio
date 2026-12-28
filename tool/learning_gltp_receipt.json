@@ -1,0 +1,14 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "revision": "66a42196eb9a4911fad56a3f22ddbbc9df1e4715",
+  "path": "learning/tier-b/gltp",
+  "publish_run": 52402138598,
+  "editions": 19,
+  "files": 58,
+  "source_files": 20,
+  "source_bytes": 1451451,
+  "source_rows": 3534,
+  "verification": "Publisher byte-for-byte readback at immutable revision; independent HF connector confirmed every path and all 20 text Git blob SHA-1 and byte lengths; local import reopened every source row and preserved raw text/after layers.",
+  "licence": "CC-BY-SA-4.0",
+  "tier": "B"
+}

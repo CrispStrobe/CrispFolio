@@ -1,5 +1,17 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Switch edition at this passage": "Changer d’édition à ce passage",
+  "No unique corresponding passage in this edition.":
+      "Aucun passage correspondant sans ambiguïté dans cette édition.",
+  "About {0} min at 180 words per minute": "Environ {0} min à 180 mots par minute",
+  "Edition note {0}": "Note de l’édition {0}",
+  "Same reference \u00b7 unreviewed": "Même référence · à vérifier",
+  "Same chapter \u00b7 unreviewed": "Même chapitre · à vérifier",
+  "Open at {0}": "Ouvrir au passage {0}",
+  "Due reviews only": "Révisions dues uniquement",
+  "Export Anki TSV with stable identity and rights": "Exporter un TSV Anki avec identifiant stable et droits",
+  "Attested inflections": "Formes fléchies attestées",
+  "First 20 forms shown; all are available in the CLI.": "Les 20 premières formes sont affichées. Toutes sont disponibles en ligne de commande.",
   "Spelling from context": "Orthographe en contexte",
   "Restore the exact source form, including its diacritics.":
       "Rétablissez la forme exacte du texte, signes diacritiques compris.",
@@ -1861,4 +1873,10 @@ const french = {
   "occurrences": "occurrences",
   "Choose editions to study together": "Choisir des éditions à étudier ensemble",
   "Study a collection": "Étudier une collection",
+  'Unreviewed AI-assisted definition': 'Définition assistée par IA non vérifiée',
+  'Tatoeba sentence': 'Phrase Tatoeba',
+  'WordNet sense': 'Sens WordNet',
+  'translation of #{0}': 'traduction de #{0}',
+  'links #{0}': 'liens #{0}',
+  'by {0}': 'par {0}',
 };

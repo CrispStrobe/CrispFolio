@@ -2,6 +2,35 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "ReF: diplomatic German theology and mysticism excerpts":
+      "ReF · Extraits diplomatiques de théologie et de mystique allemandes",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",
+  "Zwingli and Swiss Reformation: selected historical translations":
+      "Zwingli et la Réforme suisse · Choix de traductions historiques",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
+      "Traductions anglaises de 1901, dont les soixante-sept articles, des lettres et la dispute",
+  "Plato · Spanish Wikisource": "Platon · Wikisource en espagnol",
+  "Historical translations by Patricio de Azcárate, optional Tier B.": "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
+  "Invalid review preferences": "Préférences de révision non valides",
+  "Compact asset is not Tier A: {0}": "Le fichier compact ne relève pas du niveau A : {0}",
+  "Incomplete reviewed file list: {0}": "Liste des fichiers vérifiés incomplète : {0}",
+  "Missing or wrong size: {0}": "Fichier absent ou taille incorrecte : {0}",
+  "SHA-256 mismatch: {0}": "Somme de contrôle SHA-256 incorrecte : {0}",
+  "Compact source metadata mismatch: {0}": "Les métadonnées de la source compacte diffèrent : {0}",
+  "Short asset read": "Lecture partielle du fichier",
+  "Unexpected response for {0}/{1}": "Réponse inattendue pour {0}/{1}",
+  "Oversized lexical asset": "Le fichier du dictionnaire est trop volumineux",
+  "Truncated lexical asset": "Le fichier du dictionnaire est incomplet",
+  "Compact lexical source was installed concurrently":
+      "Le dictionnaire compact a été installé simultanément par une autre opération",
+  "Unverified GLTP source: {0}": "Source GLTP non vérifiée : {0}",
+  "Incomplete GLTP source: {0}": "Source GLTP incomplète : {0}",
+  "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
+  "Incomplete GLTP edition": "Édition GLTP incomplète",
+  "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
+  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
+  "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
+  "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Independent historical translations": "Traductions historiques indépendantes",
   "Historical translations sourced independently of Vetera Novis":
       "Traductions historiques provenant de sources indépendantes de Vetera Novis",

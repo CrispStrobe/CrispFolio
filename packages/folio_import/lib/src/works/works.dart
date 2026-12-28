@@ -63,6 +63,7 @@ import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
+import 'mtp_sanskrit_b.g.dart' deferred as mtp_sanskrit_b;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'otzar_dicta.g.dart' deferred as otzar_dicta;
 import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
@@ -83,6 +84,9 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'ref_transcriptions.g.dart' deferred as ref_transcriptions;
+import 'reformed_library_a.g.dart' deferred as reformed_library_a;
+import 'reformed_library_b.g.dart' deferred as reformed_library_b;
 import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
@@ -109,6 +113,13 @@ import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
+import 'zwingli_oll.g.dart' deferred as zwingli_oll;
+
+const hasMtpClassicsA = false;
+
+const hasMtpSanskritA = false;
+
+const hasMtpSanskritB = true;
 
 const hasLtaExpansion = true;
 
@@ -116,9 +127,18 @@ const hasAuthorExpansion = true;
 
 const hasVnIndependentReplacements = true;
 
+const hasVnSpanishWikisource = false;
+
+const hasRefTranscriptions = true;
+
+const hasZwingliOll = true;
+
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'mtp-sanskrit-b':
+      await mtp_sanskrit_b.loadLibrary();
+      return mtp_sanskrit_b.rows;
     case 'arabic-vocalized':
       await arabic_vocalized.loadLibrary();
       return arabic_vocalized.rows;
@@ -140,6 +160,12 @@ Future<String> rowsOf(String collection) async {
     case 'vetera-library-b':
       await vetera_library_b.loadLibrary();
       return vetera_library_b.rows;
+    case 'reformed-library-a':
+      await reformed_library_a.loadLibrary();
+      return reformed_library_a.rows;
+    case 'reformed-library-b':
+      await reformed_library_b.loadLibrary();
+      return reformed_library_b.rows;
     case 'vn-independent-replacements':
       await vn_independent_replacements.loadLibrary();
       return vn_independent_replacements.rows;
@@ -254,6 +280,12 @@ Future<String> rowsOf(String collection) async {
     case 'author-expansion':
       await author_expansion.loadLibrary();
       return author_expansion.rows;
+    case 'ref-transcriptions':
+      await ref_transcriptions.loadLibrary();
+      return ref_transcriptions.rows;
+    case 'zwingli-oll':
+      await zwingli_oll.loadLibrary();
+      return zwingli_oll.rows;
     case 'reichenau-ground-truth':
       await reichenau_ground_truth.loadLibrary();
       return reichenau_ground_truth.rows;
