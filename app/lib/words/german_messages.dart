@@ -79,6 +79,7 @@ const germanMessages = {
   'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (Biblisches Hebräisch)',
+  'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
   'CrispNLP v3 (Persian)': 'CrispNLP v3 (Persisch)',

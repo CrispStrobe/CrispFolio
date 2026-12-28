@@ -80,6 +80,7 @@ const frenchMessages = {
       'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (arabe)',
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (hébreu biblique)',
+  'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (arabe coranique)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
   'CrispNLP v3 (Persian)': 'CrispNLP v3 (persan)',
