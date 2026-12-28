@@ -173,11 +173,15 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Translations of the Church Fathers
 
 - **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
-  for Procopius from 2027. Theophrastus' *On the Senses* is not there; the
+  for Dewing's Procopius from 2027. Theophrastus' *On the Senses* is not there; the
   rest of Arrian's *Indica*, chapters 18 to 43, is only begun, in Vincent's translation.
-  Look for proofread replacements for raw OCR such as
-  Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
-  establish the translators' death dates for Statius and Averroes.
+  Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
+  Establish the translators' death dates for Mozley's Statius, which would add
+  *Thebaid* 6 to 12, and for Averroes.
+- **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
+  Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
+  May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and
+  English books of their own time: More, Agrippa, Calvin, Luther, Machiavelli.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check

@@ -24,6 +24,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Adamnan of Iona': {
     'Vita sancti Columbae': ['Vita S. Columbae'],
   },
+  'Aelian': {
+    'Varia Historia': ['Various History'],
+  },
   'Al-Ghazali': {
     'Kimiya-ye Saʿadat': ['The Alchemy of Happiness'],
   },
@@ -324,6 +327,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Enchiridion': ['The Enchiridion'],
     'De Consensu Evangelistarum': ['The Harmony of the Gospels'],
     'Soliloquiorum Libri Duo': ['Two Books of Soliloquies'],
+    'Meditationum [Incertus]': ['Meditations [Incertus]'],
+    'Soliloquiorum Animae Ad Deum [Incertus]': ['Soliloquies of the Soul to God [Incertus]'],
+    'Manuale [Incertus]': ['Manual [Incertus]'],
   },
   'Ausonius, Decimus Magnus': {
     'D. Magni Ausonii Opuscula': ['Opera quae exstant praefatunculae'],
@@ -335,6 +341,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Barnabae Epistula': {
     'The Epistle of Barnabas': ['Epistola catholica S. Barnabae'],
+  },
+  'Bartholomaeus Anglicus': {
+    'De proprietatibus rerum': ['On the Properties of Things'],
   },
   'Basil of Caesarea': {
     'De legendis gentilium libris': ['Homilia XXII ad adolescentes'],
@@ -435,6 +444,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Cato, Marcus Porcius': {
     'De agricultura': ['De Agri Cvltvra'],
   },
+  'Cebes': {
+    'Cebetis tabula': ['The Table of Cebes'],
+  },
   'Censorinus': {
     'De die natali': ['de Die Natali Liber'],
   },
@@ -530,7 +542,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Constitutiones apostolicae': ['Constitutions of the Holy Apostles'],
   },
   'Curtius Rufus': {
-    'Historiarum Alexandri Magni': ['Historiae Alexandri Magni'],
+    'Historiarum Alexandri Magni': ['Historiae Alexandri Magni', 'History of Alexander the Great'],
   },
   'Cyprian': {
     'De exhortatione martyrii ad Fortunatum': [
@@ -572,6 +584,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Dio Chrysostom': {
     'Orationes': ['Discourses'],
   },
+  'Dionysius Periegetes': {
+    'Orbis Descriptio': ['Description of the World'],
+  },
   'Domingo de Soto': {
     'De natura et gratia': ['De natura et gratia libri III, cum Apologia contra Catharinum'],
   },
@@ -606,6 +621,9 @@ const workTitles = <String, Map<String, List<String>>>{
       'Eugippii Vita Severini',
     ],
   },
+  'Eunapius': {
+    'Vitae Sophistarum': ['Lives of the Philosophers and Sophists'],
+  },
   'Eunomius': {
     'Liber apologeticus': ['The First Apology'],
   },
@@ -618,6 +636,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Historia Ecclesiastica': ['Ecclesiastical History'],
     'Vita Constantini': ['De vita Constantini'],
   },
+  'Eutropius': {
+    'Breviarium historiae romanae': ['Breviary of Roman History'],
+  },
   'Fakhr al-Dīn al-Rāzī': {
     'Mafātīḥ al-ghayb': ['Mafātīḥ al-ġayb'],
   },
@@ -626,7 +647,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae': ['Epistulae.', 'Epistolae'],
   },
   'Florus, Lucius Annaeus': {
-    'Epitome Rerum Romanorum': ['Epitome', 'Epitome of Roman Wars'],
+    'Epitome Rerum Romanorum': ['Epitome', 'Epitome of Roman Wars', 'Epitome of Roman History'],
   },
   'Francis of Mayronis': {
     'In quatuor libros Sententiarum; quodlibeta; tractatus': [
@@ -641,6 +662,7 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Frontinus': {
     'De Aquis': ['De aquaeductu urbis Romae'],
+    'Strategemata': ['Stratagems'],
   },
   'Fulgentius of Ruspe': {
     'Ad Felicem Notarium De Trinitate Liber Unus': ['De Trinitate ad Felicem'],
@@ -778,7 +800,7 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Gregory the Great': {
-    'Dialogi': ['Dialogorum Libri IV De Vita Et Miraculis Patrum Italicorum'],
+    'Dialogi': ['Dialogorum Libri IV De Vita Et Miraculis Patrum Italicorum', 'Dialogues'],
     'Expositio in psalmos paenitentiales': ['In Septem Pslamos Poenitentiales Expositio'],
     'Expositio super Cantica canticorum': ['Super Cantica Canticorum Expositio'],
     'Homiliae in Evangelia': ['Homiliarum In Evangelia Libri Duo'],
@@ -789,8 +811,14 @@ const workTitles = <String, Map<String, List<String>>>{
   'Hafez': {
     'Divan': ['Poems from the Divan of Hafiz', 'The Dīvān', 'Der Diwan'],
   },
+  'Heliodorus': {
+    'Aethiopica': ['An Ethiopian Story'],
+  },
   'Hermas': {
     'The Shepherd of Hermas': ['The Pastor of Hermas'],
+  },
+  'Herodian': {
+    'Ab excessu divi Marci': ['History of the Roman Emperors'],
   },
   'Hilary of Poitiers': {
     'Hilarii epistola ad Abram filiam suam': ['Epistula ad Abram filiam'],
@@ -1131,6 +1159,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Nemesianus': {
     'Eclogae': ['Eclogues'],
   },
+  'Nemesius of Emesa': {
+    'De natura hominis': ['On the Nature of Man'],
+  },
   'Nepos, Cornelius': {
     'Agesilaus': ['Life of Agesilaus'],
     'Alcibiades': ['Life of Alcibiades'],
@@ -1245,6 +1276,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Phaedrus': {
     'The Fables of Phaedrus': ['Fabulae'],
   },
+  'Phalaridis Epistulae': {
+    'Epistulae': ['Epistles'],
+  },
   'Philastrius of Brescia': {
     'Diversarum hereseon liber': ['De haeresibus'],
   },
@@ -1253,8 +1287,14 @@ const workTitles = <String, Map<String, List<String>>>{
       'About the Contemplative Life or the Fourth Book of the Treatise Concerning Virtues',
     ],
   },
+  'Philostratus the Athenian': {
+    'Vita Apollonii': ['Life of Apollonius of Tyana, Books 1–2'],
+  },
   'Pliny, the Elder': {
     'Naturalis Historia': ['Natural History', 'Natural History, Preface'],
+  },
+  'Pliny, the Younger': {
+    'Panegyricus': ['Panegyric to Trajan'],
   },
   'Plutarch': {
     'Agis and Cleomenes': ['Agis et Cleomenes', 'Agis', 'Cleomenes'],
@@ -1274,6 +1314,9 @@ const workTitles = <String, Map<String, List<String>>>{
       'Epistle to the Philippians',
     ],
   },
+  'Pomponius Mela': {
+    'De chorographia': ['Description of the World'],
+  },
   'Pontius the Deacon': {
     'Vita Caecilii Cypriani': ['De vita et passione Cypriani'],
   },
@@ -1282,6 +1325,10 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Proba': {
     'Cento': ['Centones Virgiliani Ad Testimonium Veteris Et Novi Testamenti'],
+  },
+  'Procopius': {
+    'De Bellis': ['History of the Wars'],
+    'Historia Arcana': ['Secret History'],
   },
   'Prosper of Aquitaine': {
     'De Gratia Dei Et Libero Voluntatis Arbitrio': ['Epistola ad Rufinum'],
@@ -1301,6 +1348,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Pseudo-Arrianus': {
     'Periplus maris Erythraei': ['Anonymi (Arriani, ut fertur) periplus maris Erythraei'],
+  },
+  'Pseudo-Aurelius Victor': {
+    'De viris illustribus': ['Lives of the Illustrious Romans'],
   },
   'Pseudo-Boethius': {
     'De disciplina scholarium': ['De Disciplina Scholarum'],
@@ -1327,6 +1377,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Ptolemy': {
     'Tetrabiblos': ['The Four Books'],
+  },
+  'Quintilian': {
+    'Declamatio Maior': ['Major Declamations'],
   },
   'Regino of Prüm': {
     'Chronicon': ['Reginonis abbatis Prumiensis Chronicon cum continuatione Treverensi'],
@@ -1370,6 +1423,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'In Parabolas Salomonis Expositio Mystica': ['Expositio mystica in Parabolas Salomonis'],
   },
   'Salvian': {
+    'De Gubernatione Dei': ['On the Government of God'],
     'Epistulae': ['Epistolae'],
   },
   'Sedulius': {
@@ -1384,8 +1438,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Providentia': ['On Providence'],
     'De Tranquillitate Animi': ['On Tranquility of the Mind'],
     'De Vita Beata': ['On the Good Life'],
-    'Epistulae': ['Epistulae Morales', 'Letters'],
+    'Epistulae': ['Epistulae Morales', 'Letters', 'Letters to Lucilius'],
     'Hercules Oetaeus': ['Hercules'],
+    'Quaestiones Naturales': ['Natural Questions'],
     'Troades': ['Troades Furens'],
   },
   'Simplicius': {
@@ -1394,10 +1449,13 @@ const workTitles = <String, Map<String, List<String>>>{
   'Socrates Scholasticus': {
     'Ecclesiastical history': ['Historia ecclesiastica'],
   },
+  'Solinus': {
+    'Collectanea rerum memorabilium': ['Polyhistor'],
+  },
   'Statius': {
     'Achilleis': ['Achilleid'],
     'Silvae': ['Silvae 1'],
-    'Thebais': ['Thebaid'],
+    'Thebais': ['Thebaid', 'Thebaid, Books 1–5'],
   },
   'Suetonius': {
     'Caligula': ['suet.cal'],
@@ -1484,6 +1542,12 @@ const workTitles = <String, Map<String, List<String>>>{
       'Thegan, Die Taten Kaiser Ludwigs. Astronomus, Das Leben Kaiser Ludwigs',
     ],
   },
+  'Theocritus': {
+    'Εἰδύλλια': ['Idylls'],
+  },
+  'Theodoret of Cyrus': {
+    'De providentia orationes X': ['On Providence, Extracts'],
+  },
   'Theophilus Antiochenus': {
     'Ad Autolycum libri III': ['To Autolycus'],
   },
@@ -1516,13 +1580,23 @@ const workTitles = <String, Map<String, List<String>>>{
   'Valerian of Cimiez': {
     'Homiliae XX': ['Homiliae'],
   },
+  'Valerius Maximus': {
+    'Facta et Dicta Memorabilia': ['Memorable Deeds and Sayings'],
+  },
   'Varro': {
     'De lingua Latina': ['Lingua Latina', 'Lingua Latina, Fragmenta'],
     'Res rusticae': ['de Re Rustica', 'De Agri Cultura', 'Res rusticae, Liber III'],
   },
+  'Vegetius': {
+    'Epitoma rei militaris': ['Epitome of Military Science'],
+  },
+  'Velleius Paterculus': {
+    'Historia Romana': ['Roman History'],
+  },
   'Victor of Vita': {
     'Historia persecutionis Africanae provinciae': [
       'Victoris Vitensis Historia persecutionis Africanae provinciae sub Geiserico et Hunirico regibus Wandalorum',
+      'History of the Vandal Persecution',
     ],
   },
   'Vigilius of Thapsus': {
@@ -1552,6 +1626,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Res gestae Saxonicae': [
       'Die Sachsengeschichte des Widukind von Korvei [Anhang: Die Schrift über die Herkunft der Schwaben]',
     ],
+  },
+  'Zosimus': {
+    'Historia Nova': ['New History'],
   },
 };
 

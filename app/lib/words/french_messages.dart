@@ -342,6 +342,8 @@ const frenchMessages = {
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
+  'English Translations Printed before 1701': 'Traductions anglaises imprimées avant 1701',
+  'Diodorus Siculus, Procopius, Seneca’s Letters, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodorus, the Hermetica, Bartholomaeus Anglicus and others, in the words and the spelling of the 16th and 17th centuries': 'Diodore de Sicile, Procope, les Lettres de Sénèque, Silius, Stace, Martial, Ovide, Quinte-Curce, Justin, Végèce, Héliodore, les Hermetica, Barthélemy l’Anglais et d’autres, dans la langue et l’orthographe des XVIe et XVIIe siècles',
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
   'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',

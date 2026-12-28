@@ -669,6 +669,9 @@ const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = 'e44c6ef81fdf5fd3e9e8394f27f9f99262d08dee';
 
+/// Where the translations printed before 1701 are, as tool/early_english_tei.py makes them.
+const _earlyEnglishCommit = '03203283c34a5a73d03768cb27f36a6c0dcdc63c';
+
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
 const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
@@ -1764,6 +1767,37 @@ final List<Collection> collections = [
         Uri.https(
           'huggingface.co',
           '/datasets/cstr/crispfolio-sources/resolve/$_earlyCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
+    id: 'early-english-books',
+    title: 'English Translations Printed before 1701',
+    about:
+        'Diodorus Siculus, Procopius, Seneca’s Letters, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodorus, '
+        'the Hermetica, Bartholomaeus Anglicus and others, in the words and the spelling of the 16th and 17th centuries',
+    licence: 'CC0-1.0',
+    credit:
+        'Early English Books Online Text Creation Partnership; divided and numbered for this program',
+    source: 'https://textcreationpartnership.org',
+    notes: const [
+      'Typed by hand from the prints. The spelling is theirs; the long s, vv for w and most abbreviations are written out. '
+          'A dot (•) is a letter that could not be read, […] a word or more.',
+      'The old translators often shorten, add or work from a French or Latin version: read them beside the original, not in its place.',
+      'Prefaces, summaries and notes of the translators are left out. Jones prints his histories between the verses of the Ibis; they are kept.',
+      'Not whole: Diodorus (books 6–10 and 21–40 are lost; their fragments are a text of their own), Statius’ Thebaid (books 1–5), Philostratus (1–2), Martial (a choice), Theodoret (extracts).',
+      'p1, p2 are paragraphs or groups of verses, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 '
+          'are chapters of the translation where the original is cited by other numbers.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_earlyEnglishCommit/${work.place}',
         ),
       ),
       info,

@@ -16,6 +16,7 @@ import 'csel.g.dart' deferred as csel;
 import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
+import 'early_english_books.g.dart' deferred as early_english_books;
 import 'early_modern_thought.g.dart' deferred as early_modern_thought;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
@@ -322,6 +323,9 @@ Future<String> rowsOf(String collection) async {
     case 'early-writings':
       await early_writings.loadLibrary();
       return early_writings.rows;
+    case 'early-english-books':
+      await early_english_books.loadLibrary();
+      return early_english_books.rows;
     case 'wikisource-translations':
       await wikisource_translations.loadLibrary();
       return wikisource_translations.rows;
