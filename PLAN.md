@@ -84,9 +84,15 @@ existing lexical packs or the classical Arabic ranker.
 
 ### AR-LEX-20 · Arabic dictionary in the reader
 
-- Extend the existing lookup and word detail screens and the Library download controls. Keep the two reviewed sources separate. Show exact and folded matches, paginated root families, unreviewed definitions, direct maṣdar candidates, and cited passages from installed texts. Add attributed Tatoeba Arabic pairs where the export and licence evidence permit.
-- Build a versioned external table of generated forms from the verified Camel Morph proofing database and matching ChainBank entries. Keep alternatives and explicit gaps, provide reverse lookup, retain both sets of notices, and preserve desktop compatibility with the first release. No network during lookup.
-- Test local and browser storage, interruption, cancellation, offline reopen, changed selections, rights gates, narrow layouts and app localization. Qualify handset performance separately. Publish new data only after validating the exact output. Recheck concurrent changes before integrating.
+- Check the [reader implementation](docs/ARABIC-LEXICAL-SOURCES.md#reader-release)
+  in the next deployed build and on Android and iOS hardware. Measure cold
+  open, memory, switching selections, narrow layouts and interrupted downloads.
+  Keep desktop installations compatible with the original compact release.
+- Review generated weak verb and plural alternatives with a speaker and
+  independently check direct maṣdar candidates against lexicalized nouns.
+  Of 11,320 verbs, 9,010 have three generated inflections, 5,668 a possible
+  maṣdar, and 5,050 both. Extend classical coverage only with documented
+  evidence. Keep spelling matches in examples separate from sense assignments.
 
 ### P0 · Permanent reader checks
 

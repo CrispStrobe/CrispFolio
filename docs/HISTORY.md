@@ -4,6 +4,17 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **AR-LEX-20 · Arabic dictionaries and examples.** Linked the reader to
+  [CrispNLP's portable exporter](https://github.com/CrispStrobe/CrispNLP/commit/706e7fe0342e3de8f2f759cd5d86c8438796a43b).
+  [Nine files verified](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406547740)
+  at HF `f6386aedea224dd6841c7654f9348eeb32c6523b`. The table covers 28,230
+  of 38,883 ChainBank IDs. All 57,851 generated field variants passed inverse
+  analysis. 22,730 credited Tatoeba pairs cover 21,796 distinct Arabic
+  sentences. Both compact sources passed Chromium IndexedDB cancellation,
+  retry, fresh offline reopening and removal with a local mirror. Direct Dart
+  checks passed for seven principal form tests, twelve example tests and
+  seventeen download tests. See [licences and limits](ARABIC-LEXICAL-SOURCES.md#reader-release).
+
 - **VN-05–08/10/12.** [The shared publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291) removed the two held Proclus files and their active catalogue entries. Both paths were independently confirmed absent. Pinned nine [English working translations](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a8bc601cc0a0d6154d0a2e401e31c196aeeb5bd4) by contributors to Vetera Novis, with nine original Latin section views and 387 matching IDs. The translations remain provisional. Nine [Spanish Wikisource dialogues](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e26ce106939007233e729e1b2820de901bcc96fc) by Azcárate are available only in the open build. The separate VN Spanish releases remain held. Independent readback verified all 18 TEIs, audit files, catalogue and manifest tables, and the nine prior Latin originals.
 
 - **Integrated package checks.** The offline CPU run at `b813867e` passed 775 tests and skipped six. Package analysis passed and all 758 Dart files passed formatting. The 32 focused source checks covered edition receipts, historical correspondences, omitted readings and the commentary references. Both language files passed checks for the ten new labels and their placeholders.

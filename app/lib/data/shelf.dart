@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
 import 'arabic_letters.dart';
+import 'arabic_study.dart';
+import 'compact_dictionaries.dart';
 import 'build.dart' as build;
 import 'diacritics_fonts.dart';
 import 'mark.dart';
@@ -144,6 +146,7 @@ class Shelf extends ChangeNotifier
   final bool forStore;
 
   final Storage _storage;
+  late final arabicStudy = ArabicStudy(CompactDictionaries(_storage));
   late final scans = LocalScans(_storage);
 
   LearningProfile? _learningProfile;
@@ -2364,6 +2367,7 @@ class Shelf extends ChangeNotifier
     ]) {
       t.cancel();
     }
+    arabicStudy.dispose();
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();

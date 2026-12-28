@@ -204,6 +204,10 @@ const frenchTitles = {
   'Knesset protocols with syntax and named entities':
       'Procès-verbaux de la Knesset avec syntaxe et entités nommées',
   'Tatoeba English and German': 'Tatoeba, anglais et allemand',
+  'Tatoeba Arabic and German': 'Tatoeba, arabe et allemand',
+  'Tatoeba Arabic and English': 'Tatoeba, arabe et anglais',
+  'Tatoeba linked Arabic and German sentences': 'Phrases arabes et allemandes alignées de Tatoeba',
+  'Tatoeba linked Arabic and English sentences': 'Phrases arabes et anglaises alignées de Tatoeba',
   'Tatoeba: linked English and German sentences':
       'Tatoeba : phrases anglaises et allemandes alignées',
   'Masnavi-ye Maʿnavi, book 1': 'Masnavi-ye Maʿnavi, livre 1',

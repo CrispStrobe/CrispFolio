@@ -29,6 +29,31 @@ const german = {
   "Compound element": "Bestandteil des Kompositums",
   "Cognate": "Verwandtes Wort",
   "Which word is the subject of the marked form?": "Welches Wort ist das Subjekt der markierten Form?",
+  "Search as root": "Als Wurzel suchen",
+  "Arabic dictionaries and examples": "Arabische Wörterbücher und Beispiele",
+  "Roots, glosses and generated forms": "Wurzeln, Glossen und generierte Formen",
+  "AI-assisted definitions, unreviewed": "Mit KI erstellte Definitionen, ungeprüft",
+  "Download ChainBank for roots and verb forms.":
+      "Laden Sie ChainBank für Wurzeln und Verbformen herunter.",
+  "No matching entries.": "Keine passenden Einträge.",
+  "Edition lemma · {0}": "Lemma der Ausgabe · {0}",
+  "Unreviewed glosses. Generated forms and maṣdars are candidates.":
+      "Ungeprüfte Glossen. Generierte Formen und Maṣdar-Angaben sind Vorschläge.",
+  "Previous": "Zurück",
+  "Next": "Weiter",
+  "Past": "Perfekt",
+  "Present": "Imperfekt",
+  "Imperative": "Imperativ",
+  "Plural": "Plural",
+  "Matched a generated form": "Treffer über eine generierte Form",
+  "Diacritics ignored": "Ohne Berücksichtigung der Vokalzeichen",
+  "No gloss. This entry may be hypothetical.":
+      "Keine Glosse. Dieser Eintrag ist möglicherweise hypothetisch.",
+  "Possible maṣdar": "Mögliches Maṣdar",
+  "Source evidence": "Quellenbelege",
+  "Past and present use he, imperative uses you (masculine singular). Plurals are indefinite nominatives. A dash means no supported form.": "Perfekt und Imperfekt in der 3. Person, Imperativ in der 2. Person, jeweils maskulin Singular. Plurale stehen im unbestimmten Nominativ. Ein Strich bedeutet, dass keine Form belegt ist.",
+  "No example found in the texts searched. Download Tatoeba for linked sentences.":
+      "Kein Beispiel in den durchsuchten Texten. Laden Sie Tatoeba für Satzpaare herunter.",
   "Due reviews only": "Nur fällige Wiederholungen",
   "Export Anki TSV with stable identity and rights":
       "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",

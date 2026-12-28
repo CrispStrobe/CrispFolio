@@ -782,6 +782,14 @@ them. Neither changes the text. To search Arabic texts, type Arabic in Latin let
 
 ## Arabic morphology and dictionaries
 
+For offline lookup, open **Dictionaries → On this device → Arabic dictionaries
+and examples**. Download ChainBank for roots, plural candidates, verb forms
+and possible maṣdars. Search **يستغفر** or **كُتُبٌ** and tap the root to browse
+related entries. Arabic WordNet 4.1 adds unreviewed modern definitions.
+Optional Arabic–English and Arabic–German Tatoeba packs supply credited
+examples. Tap a citation to open the passage. See the [coverage, source
+licences and offline checks](docs/ARABIC-LEXICAL-SOURCES.md#reader-release).
+
 Arabic readers can install **Lane’s Arabic–English Lexicon**, **Lisān al-ʿArab**,
 **Arabic ChainBank**, **Arabic WordNet**, and **Arabic
 Verb Tables** under **More dictionaries**. ChainBank shows derivational families,

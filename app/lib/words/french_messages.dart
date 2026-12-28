@@ -2,6 +2,23 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Invalid principal forms header": "En-tête des formes principales incorrect",
+  "Invalid principal form or duplicate identifier":
+      "Forme principale incorrecte ou identifiant en double",
+  "Empty or non-Arabic form": "Forme vide ou non arabe",
+  "Empty principal forms": "Aucune forme principale",
+  "Forms and dictionary disagree": "Les formes ne correspondent pas au dictionnaire",
+  "Missing parent in dictionary": "Entrée de base absente du dictionnaire",
+  "Unsupported compact licence for {0}":
+      "Licence non prise en charge pour le dictionnaire compact {0}",
+  "Download failed for {0} (HTTP {1})": "Échec du téléchargement de {0} (HTTP {1})",
+  "Oversized file {0}": "Fichier {0} trop volumineux",
+  "Truncated file {0}": "Fichier {0} tronqué",
+  "Dictionary is not installed: {0}": "Le dictionnaire {0} n’est pas installé",
+  "Missing or truncated data for {0}": "Données absentes ou tronquées pour {0}",
+  "Stored data changed for {0}": "Les données enregistrées de {0} ont changé",
+  "Range outside {0}": "Plage en dehors de {0}",
+  "Expected ChainBank v1.3 and a valid page": "ChainBank v1.3 et une page valide sont requis",
   "ReF: diplomatic German theology and mysticism excerpts":
       "ReF · Extraits diplomatiques de théologie et de mystique allemandes",
   "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",

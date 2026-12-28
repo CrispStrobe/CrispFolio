@@ -29,6 +29,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/arabic_letters.dart' show isArabic;
 import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
@@ -46,6 +47,7 @@ import '../pages/search_page.dart';
 import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
+import 'arabic_dictionary.dart';
 import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';
