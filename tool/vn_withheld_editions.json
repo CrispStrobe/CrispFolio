@@ -5,22 +5,23 @@
   "inventory_rows": 694,
   "inventory_states": {
     "access-denied": 7,
-    "candidate": 253,
+    "candidate": 225,
     "existing-original": 309,
     "existing-paired": 40,
     "export-error": 5,
-    "hold": 15,
+    "hold": 25,
     "incomplete": 24,
     "published-verified": 36,
+    "reviewed-for-publication": 18,
     "rights-review": 5
   },
-  "uninspected_candidates": 253,
+  "uninspected_candidates": 225,
   "counts": {
     "access-blocked": 7,
     "export-invalid": 5,
     "incomplete": 24,
     "legacy-reader-hold": 2,
-    "rights-hold": 15,
+    "rights-hold": 25,
     "rights-review": 5
   },
   "records": [
@@ -980,6 +981,45 @@
       "alternative_status": "leads-recorded"
     },
     {
+      "slug": "elementatio-theologica-proclus",
+      "language": "la",
+      "author": "Proclus",
+      "title": "Elementatio theologica",
+      "work_url": "https://veteranovis.org/works/elementatio-theologica-proclus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "The declared source is modern Meiner Berthold (1984–2001); title specifies Moerbeke proofs 1–34, source ID and actual export specify 1–65. Public-domain medieval wording does not establish modern edition rights; obtain specific rights and scope. Greek companion is also held.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-meiner-1984-2001-berthold-expositio-proclus-lemmata-1-65",
+          "title": "Berthold von Moosburg, Expositio super Elementationem theologicam Procli, ed. M. R. Pagnoni-Sturlese and L. Sturlese, Hamburg, Meiner, 1984-2001 (CPTMA VI,1-3): the proofs of Proclus's propositions 1-34 in Moerbeke's translation as Berthold quotes them",
+          "url": "https://portal.dnb.de/opac.htm?query=Berthold+Moosburg+Expositio+super+Elementationem+theologicam+Procli&method=simpleSearch",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "public_domain_edition",
+          "credit": "William of Moerbeke's Latin translation of Proclus, Elementatio theologica, as quoted in Berthold von Moosburg, Expositio super Elementationem theologicam Procli, ed. M. R. Pagnoni-Sturlese and L. Sturlese, Hamburg, Meiner, 1984-2001 (CPTMA VI,1-3). Digitized by Vetera Novis (veteranovis.org)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-4.0",
+        "file": "authors/proclus/works/elementatio-theologica-proclus/vetera-novis/grc-tei.xml",
+        "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "historical-edition-lead",
+          "language": "la",
+          "licence": null,
+          "coverage": "Independent medieval Moerbeke Latin needed; modern Meiner Berthold edition rights and 1–34 vs 1–65 scope unresolved. Seek historical print or independently licensed medieval transcription, not the held VN composite."
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
       "slug": "itinerarium-mentis-in-deum",
       "language": "en",
       "author": "Bonaventure",
@@ -1070,6 +1110,366 @@
           "licence": null,
           "coverage": "Spanish digital PDF available, no identified historical translator or downstream grant confirmed; do not import merely because Latin work is PD.",
           "url": "https://www.documentacatholicaomnia.eu/03d/1221-1274%2C_Bonaventura%2C_Itinerarium_Mentis_in_Deum%2C_ES.pdf"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-alcibiades-1",
+      "language": "es",
+      "author": "Plato",
+      "title": "Alcibiades 1",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-1",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-alcibiades-1",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-alcibiades-1",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc01117.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-1/vetera-novis/grc-tei.xml",
+        "sha256": "a3f04854a329343e1566883a4f78c5c945f1ed01ce6cb363aff8938b55b3d5a2",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Primer Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-alcibiades-2",
+      "language": "es",
+      "author": "Plato",
+      "title": "Alcibiades 2",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-2",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-alcibiades-2",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-alcibiades-2",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc11039.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-2/vetera-novis/grc-tei.xml",
+        "sha256": "a07b02a5f28d8e846f2fee305c10d227add091c1073492653bd1c3d0133e8411",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue El segundo Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-cleitophon",
+      "language": "es",
+      "author": "Plato",
+      "title": "Cleitophon",
+      "work_url": "https://veteranovis.org/works/plato-cleitophon",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-cleitophon",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-cleitophon",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc11195.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-cleitophon/vetera-novis/grc-tei.xml",
+        "sha256": "dbbdbd98ed75ec11c1900fb693696fa3a1c774ca9788eddfdc442eed3dc24096",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Clitofón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-crito",
+      "language": "es",
+      "author": "Plato",
+      "title": "Crito",
+      "work_url": "https://veteranovis.org/works/plato-crito",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-crito",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-crito",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc01091.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-crito/vetera-novis/grc-tei.xml",
+        "sha256": "72e39680c1b55febbe7b2fa0a91e4b6218e8fbd3d95e45339bec9f99c90e5e25",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Critón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Crit%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-euthyphro",
+      "language": "es",
+      "author": "Plato",
+      "title": "Euthyphro",
+      "work_url": "https://veteranovis.org/works/plato-euthyphro",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-euthyphro",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-euthyphro",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc01009.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-euthyphro/vetera-novis/grc-tei.xml",
+        "sha256": "d6b0eb5d1dbff1df78e5f14143b147873bb178dda29cd95d65979a256981d237",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Eutifrón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-ion",
+      "language": "es",
+      "author": "Plato",
+      "title": "Ion",
+      "work_url": "https://veteranovis.org/works/plato-ion",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-ion",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-ion",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc02187.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-ion/vetera-novis/grc-tei.xml",
+        "sha256": "8412ea507d457a71d20d8df60b51fc385f5c8addeec0703c5060580a5a6cb5e6",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Ion and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-laches",
+      "language": "es",
+      "author": "Plato",
+      "title": "Laches",
+      "work_url": "https://veteranovis.org/works/plato-laches",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-laches",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-laches",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc01259.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-laches/vetera-novis/grc-tei.xml",
+        "sha256": "693420a6ae7b7c84808b6f2bdc3f94a7f1dc7b9f622717ee9945b96b19890ad5",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Laques and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-phaedrus",
+      "language": "es",
+      "author": "Plato",
+      "title": "Phaedrus",
+      "work_url": "https://veteranovis.org/works/plato-phaedrus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-phaedrus",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-phaedrus",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc02261.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-phaedrus/vetera-novis/grc-tei.xml",
+        "sha256": "f515d15b5dd43eb12a63cc8d87461e01a659fe0eab6afadfc6bdfcbb0715feeb",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Fedro and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-philebus",
+      "language": "es",
+      "author": "Plato",
+      "title": "Philebus",
+      "work_url": "https://veteranovis.org/works/plato-philebus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-azcarate-1872-philebus",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-azcarate-1872-philebus",
+          "title": "Obras Completas de Platón, traducción de Patricio de Azcárate (11 volúmenes, Medina y Navarro, Madrid, 1871-1872)",
+          "url": "https://www.filosofia.org/cla/pla/azc03019.htm",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-philebus/vetera-novis/grc-tei.xml",
+        "sha256": "1d9c9ec14d3927e61960c7dad4d2a9ae08ec354fa623a6f8546c8c5f2bf7410b",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-etext-lead",
+          "language": "es",
+          "licence": null,
+          "coverage": "Spanish Wikisource author index links the separate dialogue Filebo and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+          "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
         }
       ],
       "alternative_status": "leads-recorded"

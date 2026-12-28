@@ -85,3 +85,16 @@ downloads pinned bytes, tests actual reader import, performs an additive
 parent-leased HF commit and reads back the new payloads, catalogue tables and
 registry audit. Only then is `otzar_followup_revision.json` written and the
 combined index regenerated. The initial 42 reader pins remain immutable.
+
+## Publication checkpoint
+
+The [single publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52400621446)
+succeeded and returned a 97-file readback-verified receipt for immutable HF
+revision `5b80c02da41c3074e8b9d6c62952dbba4d87b460`. The registry SHA-256 and
+all 91 remote source/variant catalogue rows were independently checked against
+that receipt. A second full local payload download was interrupted by an HTTP
+403; full byte verification is therefore based on the successful publisher
+readback, not a second local download. The 42 earlier reader pins are unchanged.
+The 75 current collection tests passed; the follow-up unit suite passed (7/7).
+Exact source-path reconciliation now matches 386 of 6,915 candidate version paths
+at the pinned HF revision; 6,525 remain unreconciled, not necessarily absent.
