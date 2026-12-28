@@ -4,6 +4,60 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
+  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
+  supplied names for 241 previously unattributed quotations in Athenaeus.
+- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
+  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
+  to find where Medea says *child*. The importer skips attributions and warns
+  if fewer than 80% of words match in order.
+- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
+  three held-out volumes, coverage grew by one percentage point at comparable
+  precision ([method](DESIGN.md#collections)).
+- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
+  identifies fourteen people across seven books. Search for
+  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
+  and a cue no longer matches, the importer warns and leaves the text unlabelled.
+- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
+  1,353 quotations and speeches of six words or more. Each attribution was
+  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
+  The author index includes 53 fragmentary writers under *Apud Gellium*.
+- **Parallel reading.** Reopening a workspace shows which editions changed
+  their word links, with the saved and current methods side by side. Keep the
+  current links or choose an aligner for one edition, including an extra column.
+  Malformed and out-of-range word numbers are ignored.
+- **Sessions and downloads.** Copy a session's reading link with its editions
+  and passage range. Download missing favorites together. Batch actions keep
+  paused downloads paused and count each newly queued text once. Hadith
+  editions can resume after restarting the app.
+- **OCR review.** Compare full-page recognition with physical lines. Suggested
+  punctuation preserves historical spelling, numeric groups and combining marks.
+  Review reasons are available in German and French.
+- **Qurʾanic Arabic.** Added the optional CrispNLP model to the desktop helper
+  and CLI. Verified the pinned 13,985,472-byte file. General Arabic remains
+  the default.
+- **Release verification.** Checked all 169 files and 79 model records published
+  for `dcc3b199`. A controlled browser test used two tabs, an interrupted update
+  and an offline restart. The offline CPU checks for `15499ed4` imported 292
+  source files with 16,967,026 tokens, including 55 Persian works, six English
+  translations and a volume of German sermons. 227 tests passed and two skipped.
+- **Who says what in Schleiermacher's Plato.** 25 dialogues in German can be searched by speaker, as the Greek
+  can: what Sokrates says of virtue, or Kallikles. The scan often has the names misread (`Sox.`, `Kırr.`, `Tir.`) or
+  not at all, so they are found by the order of the speakers in the Greek, and put right in the text. Each work
+  has a speaker for 84 to 100 % of its words, and the rest none ([how](DESIGN.md#who-speaks-in-a-scanned-translation)).
+- **Works in the collective volumes of the MGH are found by their names.** 276 more works in 45 volumes of
+  openMGH stand under their authors and titles, with the page where each begins: Agnellus' *Liber
+  pontificalis* of Ravenna, Peter Damian's *Liber gratissimus*, Humbert against the simoniacs, Manegold and
+  the other *Libelli de lite*, 100 lives of saints, the *Annolied*. The volumes were only known by their own titles
+  ([how](MEDIEVAL_ETEXTS.md#works-in-the-volumes-of-the-mgh)). `folio corpus` did not find works within volumes at all,
+  not even those of the *Patrologia Graeca*, though the app did.
+- **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
+  Persian quatrain that they render, after the analysis of Edward Heron-Allen
+  ([how](SOURCES.md#persian-poets-in-english)).
+- **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
+  divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
+  Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
+  Qur'an, Naser Khosrow, Nasir al-Din Tusi, Jami and others ([how](SOURCES.md#persian-classics-from-ganjoor)).
 - **Biblical Hebrew.** Added the optional CrispNLP checkpoint to the
   desktop reader and CLI. Verified the pinned 9,336,480-byte file against
   the catalogue digest. General Hebrew remains the default.
@@ -24,10 +78,12 @@ Completed plan items and lanes, newest first.
   also track changes between methods without model notes.
 
 - **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
-  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
-  Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each
-  couplet got the number of the one it renders: 4,111 of Redhouse for 4,013 of Rumi. The notes of the
-  translators are there too ([how](SOURCES.md#persian-poets-in-english)).
+  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920), 43 poems of Hafez by Gertrude
+  Bell (1897), Saadi's *Golestan* by James Ross (1823) and 109 of Khayyam's quatrains by Edward
+  Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
+  our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
+  4,013 of Rumi. The notes of the translators are there too
+  ([how](SOURCES.md#persian-poets-in-english)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.
@@ -171,8 +227,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  5,414,135 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 24, 34, 39, 65, 105, 106, 108, 127, 128, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  5,677,311 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

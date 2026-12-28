@@ -19,6 +19,7 @@ import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
 import 'glaux.g.dart' deferred as glaux;
@@ -285,6 +286,9 @@ Future<String> rowsOf(String collection) async {
     case 'persian':
       await persian.loadLibrary();
       return persian.rows;
+    case 'ganjoor':
+      await ganjoor.loadLibrary();
+      return ganjoor.rows;
     case 'persian-translations':
       await persian_translations.loadLibrary();
       return persian_translations.rows;

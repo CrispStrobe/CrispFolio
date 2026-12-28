@@ -69,6 +69,21 @@ void main() {
     expect(alongside(h, 1, t), [0]);
   });
 
+  test('untranslated words retain supplied glosses and transliteration without a translation', () {
+    final s = pack(
+      info('q', 'ar'),
+      {'1.1': 'بسم الله'},
+      layers: {
+        0: {'gloss': 'in the name', 'translit': 'bismi-'},
+        1: {'translit': 'Allāh:'},
+      },
+    );
+    final units = interlinear(s, 0);
+    expect(units.map((u) => u.transliteration(s)), ['bismi', 'Allāh']);
+    expect(units.map((u) => u.gloss(s)), ['in the name', null]);
+    expect(units.every((u) => u.words.isEmpty && u.again.isEmpty), isTrue);
+  });
+
   group('links', () {
     test('by Strong’s numbers, with repeated words and articles', () {
       final s = pack(
@@ -93,6 +108,24 @@ void main() {
         [for (final u in interlinear(s, 0, t)) u.translationText(t)],
         ['war', '', 'das Wort', 'und', '', 'das Wort'],
       );
+    });
+
+    test('a replacement pack gets its own links and corrupt numbers never link a word', () {
+      final s = pack(info('s', 'grc'), {'JHN.1.1': 'ἐν ἀρχῇ'});
+      final old = pack(info('t', 'de'), {'JHN.1.1': 'Anfang'});
+      expect(linkLayerBetween(s, old), isNull);
+      final replacement = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'Anfang'},
+        layers: {
+          0: {'link:s': '  0  3  1x  2??  18446744073709551617  2?  1 '},
+        },
+      );
+      expect(linksOf(s, 0, replacement), [
+        (source: 1, word: 0, sure: false),
+        (source: 0, word: 0, sure: true),
+      ]);
+      expect(linkLayerBetween(s, old), isNull);
     });
 
     test('by number, with doubt', () {

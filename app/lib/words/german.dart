@@ -1,5 +1,13 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Already downloaded or in the queue": "Bereits heruntergeladen oder in der Warteschlange",
+  "Low recognition confidence": "Unsichere Texterkennung",
+  "Readings differ": "Abweichende Lesarten",
+  "No text recognized": "Kein Text erkannt",
+  "Check punctuation": "Zeichensetzung prüfen",
+  "No matching line": "Keine passende Zeile",
+  "Saved alignment · {0}": "Gespeicherte Zuordnung · {0}",
+  "Keep current links": "Aktuelle Zuordnung behalten",
   "No word links yet": "Noch keine Wortzuordnungen",
   "Links supplied with the edition": "Wortzuordnungen der Ausgabe",
   "Method not recorded": "Methode nicht vermerkt",
@@ -210,6 +218,10 @@ const german = {
   "Restart with {0}": "Mit {0} neu starten",
   "Export saved transcription": "Gespeicherte Transkription exportieren",
   "Use for comparison": "Zum Vergleich verwenden",
+  "Use punctuation as draft": "Zeichensetzung als Entwurf übernehmen",
+  "Estimated line from the second reading": "Geschätzte Zeile aus der zweiten Lesung",
+  "The second reading could not be aligned to these lines.":
+      "Die zweite Lesung ließ sich diesen Zeilen nicht zuordnen.",
   "Use as draft": "Als Entwurf übernehmen",
   "Discard saved OCR progress": "Gespeicherten OCR-Fortschritt verwerfen",
   "Run local OCR": "Lokale OCR starten",

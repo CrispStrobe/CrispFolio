@@ -551,6 +551,13 @@ def persian():
                   f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
 
 
+def ganjoor():
+    """What the Persian Digital Library lacks, from Ganjoor, made into TEI by tool/ganjoor_tei.py."""
+    for w in json.loads(read(HERE + '/tool/ganjoor_works.json'))['works']:
+        yield row(w['id'], 'fa', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  f"{w['persian_title']}، {w['persian_author']}", w['file'])
+
+
 def church_fathers():
     """The English Church Fathers of Philip Schaff's volumes, made into TEI by tool/fathers_tei.py."""
     series = {'ANF': ('Ante-Nicene Fathers', 'Roberts, Donaldson and Coxe'),
@@ -1437,6 +1444,7 @@ COLLECTIONS = {
     'latin-library': latin_library,
     'papyri': papyri,
     'persian': persian,
+    'ganjoor': ganjoor,
     'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,

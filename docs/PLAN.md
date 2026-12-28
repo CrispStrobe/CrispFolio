@@ -104,9 +104,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
 - **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better. Their text by the Internet Archive has 83, 83 and only 69 % of
   the Greek words right as far as other texts have them.
-- **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
-  again with `word_pairs.dart` when some ten more volumes are read, and compare
-  with the figures there.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
@@ -136,8 +133,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Corpus identity and attribution
 
-- Identify the remaining anonymous quotations in Athenaeus and extend
-  speaker attribution to Gellius, Macrobius, GLAUx and Schleiermacher's Plato.
 - Match new Arabic, Hebrew and early modern works to existing editions.
   Check the four charter volumes for remnants of inline note markers.
 
@@ -169,9 +164,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Persian texts
 
 - More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english): Whinfield's
-  selections from all six books of the *Masnavi*, of which Redhouse has the first, Arnold and Ross for the *Golestan*, Edwards for
+  selections from all six books of the *Masnavi*, of which Redhouse has the first, Edwards for
   the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
-- The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
+- English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament* and Field's
+  *Alchemy of Happiness*. Neither is on Project Gutenberg.
 
 ### Translations of the Church Fathers
 

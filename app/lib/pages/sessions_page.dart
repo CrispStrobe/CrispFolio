@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, hadithEditions;
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/routes.dart';
 import '../data/sessions.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
@@ -28,6 +30,24 @@ class _ResolvedAsset {
   final String title;
   final CatalogueEntry? entry;
   final double megabytes;
+}
+
+Future<void> _queueResolved(
+  Shelf shelf,
+  Iterable<_ResolvedAsset> assets, {
+  String? sessionId,
+}) async {
+  final entries = assets.map((asset) => asset.entry).whereType<CatalogueEntry>();
+  if (entries.isEmpty) {
+    shelf.notices.say(tr('Not offered for download'), kind: NoticeKind.warning);
+    return;
+  }
+  final added = await shelf.sessions.enqueueMissing(entries, sessionId: sessionId);
+  shelf.notices.say(
+    added == 0
+        ? tr('Already downloaded or in the queue')
+        : trPlural(added, 'Added 1 download to the queue', 'Added {0} downloads to the queue'),
+  );
 }
 
 Future<_ResolvedAsset> _resolveAsset(Shelf shelf, String id) async {
@@ -188,16 +208,7 @@ Future<void> openStudySession(BuildContext context, StudySession session) async 
     );
     if (!context.mounted || action == null || action == _MissingAssetAction.cancel) return;
     if (action == _MissingAssetAction.download) {
-      for (final asset in downloadable) {
-        await shelf.sessions.enqueue(asset.entry!, sessionId: session.id);
-      }
-      shelf.notices.say(
-        trPlural(
-          downloadable.length,
-          'Added 1 download to the queue',
-          'Added {0} downloads to the queue',
-        ),
-      );
+      await _queueResolved(shelf, downloadable, sessionId: session.id);
       if (!context.mounted) return;
       if (!canOpenInstalled) {
         await openSessionsPage(context, initialTab: 1);
@@ -562,24 +573,7 @@ class _SessionsTabState extends State<_SessionsTab> {
     final missing = shelf.sessions.missingAssets(session);
     if (missing.isEmpty) return;
     final resolved = [for (final id in missing) await _resolveAsset(shelf, id)];
-    final downloadable = [
-      for (final asset in resolved)
-        if (asset.entry != null) asset,
-    ];
-    if (downloadable.isEmpty) {
-      shelf.notices.say(tr('Not offered for download'), kind: NoticeKind.warning);
-      return;
-    }
-    for (final asset in downloadable) {
-      await shelf.sessions.enqueue(asset.entry!, sessionId: session.id);
-    }
-    shelf.notices.say(
-      trPlural(
-        downloadable.length,
-        'Added 1 download to the queue',
-        'Added {0} downloads to the queue',
-      ),
-    );
+    await _queueResolved(shelf, resolved, sessionId: session.id);
   }
 
   bool _matches(Shelf shelf, StudySession session, String q) {
@@ -743,6 +737,21 @@ class _SessionCard extends StatelessWidget {
                         ),
                     ],
                   ),
+                ),
+                IconButton(
+                  tooltip: tr('Copy link'),
+                  icon: const Icon(Icons.link, size: 20),
+                  onPressed: () async {
+                    final link = readerRouteName(
+                      session.primaryId,
+                      compared: session.comparedIds,
+                      ref: session.ref,
+                      endRef: session.endRef,
+                    );
+                    await Clipboard.setData(ClipboardData(text: link));
+                    if (!context.mounted) return;
+                    shelf.notices.say(tr('Link copied'));
+                  },
                 ),
                 IconButton(
                   tooltip: tr('Rename session'),
@@ -1083,11 +1092,21 @@ class _FavoritesTab extends StatelessWidget {
     }
   }
 
+  Future<void> _downloadAllMissingFavorites(BuildContext context, List<String> missingIds) async {
+    final shelf = ShelfScope.read(context);
+    final resolved = [for (final id in missingIds) await _resolveAsset(shelf, id)];
+    await _queueResolved(shelf, resolved);
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final store = shelf.sessions;
     final favAssets = store.favoriteAssets.toList()..sort();
+    final missingFavorites = [
+      for (final id in favAssets)
+        if (!shelf.has(id)) id,
+    ];
     final favSessions = [
       for (final s in store.sessions)
         if (s.favorite) s,
@@ -1105,6 +1124,12 @@ class _FavoritesTab extends StatelessWidget {
               label: Text(tr('Add favorite asset')),
               onPressed: () => unawaited(_addFavorite(context)),
             ),
+            if (missingFavorites.isNotEmpty)
+              OutlinedButton.icon(
+                icon: const Icon(Icons.download),
+                label: Text(tr('Download missing')),
+                onPressed: () => unawaited(_downloadAllMissingFavorites(context, missingFavorites)),
+              ),
           ],
         ),
         if (favSessions.isNotEmpty) ...[

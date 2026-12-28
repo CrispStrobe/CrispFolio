@@ -113,12 +113,7 @@ class LocalScans {
           final pair = await recognize(i, bytes, hash);
           final page = pair.primary;
           final rows = printedLines(page);
-          final alternatives = pair.second == null
-              ? null
-              : alignReadings(rows, printedLines(pair.second!));
-          final evidence = [
-            for (final (j, row) in rows.indexed) lineEvidence(row, pair, alternatives?[j]),
-          ];
+          final evidence = reviewEvidence(rows, pair);
           if (evidence.any((e) => e.containsKey('reason'))) pages[n]!['uncertain'] = true;
           var paragraph = 0;
           for (var j = 0; j < rows.length; j++) {

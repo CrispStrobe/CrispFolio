@@ -28,14 +28,29 @@ String wordLinkLayer(String language) => 'link:@$language';
 /// word that renders nothing.
 String correctedLinkLayer(String id) => 'link:=$id';
 
+final _linkLayerCache = Expando<Expando<(String?,)>>();
+
 /// How the words of [translation] are linked to those of [source]: by the name
 /// of a layer, or null. The layer `strong` links them if both texts have it,
 /// because the same number stands for the same word of the source.
 String? linkLayerBetween(Pack source, Pack translation) {
-  for (final name in [linkLayer(source.info.id), wordLinkLayer(source.info.language)]) {
-    if (translation.hasLayer(name)) return name;
+  final byTranslation = _linkLayerCache[source] ??= Expando<(String?,)>();
+  final cached = byTranslation[translation];
+  if (cached != null) return cached.$1;
+  String? found;
+  final direct = linkLayer(source.info.id);
+  if (translation.hasLayer(direct)) {
+    found = direct;
+  } else {
+    final byLang = wordLinkLayer(source.info.language);
+    if (translation.hasLayer(byLang)) {
+      found = byLang;
+    } else if (source.hasLayer('strong') && translation.hasLayer('strong')) {
+      found = 'strong';
+    }
   }
-  return source.hasLayer('strong') && translation.hasLayer('strong') ? 'strong' : null;
+  byTranslation[translation] = (found,);
+  return found;
 }
 
 /// Whether people linked the words of [translation] to those of [source], and
@@ -239,13 +254,36 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
   final tokens = linkPlaces(source, translation, passage);
   final out = <TextLink>[];
   if (!layer.name.startsWith('link:@')) {
+    final tokenCount = tokens.length;
     for (var t = start; t < end; t++) {
-      for (final item in layer.value(t).split(' ')) {
-        if (item.isEmpty) continue;
-        final sure = !item.endsWith('?');
-        final n = int.parse(sure ? item : item.substring(0, item.length - 1));
-        // The source may have been replaced by another version since.
-        if (n <= tokens.length) out.add((source: tokens[n - 1], word: t, sure: sure));
+      final raw = layer.value(t);
+      if (raw.isEmpty) continue;
+      final len = raw.length;
+      var i = 0;
+      while (i < len) {
+        while (i < len && raw.codeUnitAt(i) == 0x20) {
+          i++;
+        }
+        if (i >= len) break;
+        var n = 0;
+        while (i < len) {
+          final c = raw.codeUnitAt(i);
+          if (c < 0x30 || c > 0x39) break;
+          // A stale or malformed index must never wrap onto a real word.
+          if (n <= tokenCount) n = n * 10 + (c - 0x30);
+          i++;
+        }
+        var sure = true;
+        if (i < len && raw.codeUnitAt(i) == 0x3F) {
+          sure = false;
+          i++;
+        }
+        if (n > 0 && n <= tokenCount && (i == len || raw.codeUnitAt(i) == 0x20)) {
+          out.add((source: tokens[n - 1], word: t, sure: sure));
+        }
+        while (i < len && raw.codeUnitAt(i) != 0x20) {
+          i++;
+        }
       }
     }
     return out;
@@ -362,13 +400,18 @@ final _sentenceEnd = RegExp(r'[.;:?!·]');
 ///
 /// What has the same number comes first, and then the rest of a group of lines ([LineGroups]). So links from
 /// before such groups were known still mean the same words.
-List<int> linkPlaces(Pack source, Pack translation, int passage) => [
-  for (final p in {
-    if (LineGroups.of(translation, source) != null) ...besideByNumber(translation, passage, source),
-    ...alongside(translation, passage, source),
-  })
-    for (var t = source.start(p); t < source.end(p); t++) t,
-];
+List<int> linkPlaces(Pack source, Pack translation, int passage) {
+  final Iterable<int> passages = LineGroups.of(translation, source) == null
+      ? alongside(translation, passage, source)
+      : {
+          ...besideByNumber(translation, passage, source),
+          ...alongside(translation, passage, source),
+        };
+  return [
+    for (final p in passages)
+      for (var t = source.start(p); t < source.end(p); t++) t,
+  ];
+}
 
 /// For each word of [passage] of [translation], the places of the words with
 /// the same Strong's number among those of the source, from 0.

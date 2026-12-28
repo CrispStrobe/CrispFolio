@@ -498,7 +498,7 @@ class ReaderController extends ChangeNotifier {
     start: citedRangeStartRef,
     end: citedRangeEndRef,
     editions: [for (final p in compared) p.info.id, for (final c in requestedCommentaries) c.id],
-    alignments: {for (final p in compared) p.info.id: ?ReadingWorkspace.alignment(_pack, p)},
+    alignments: {for (final p in compared) p.info.id: ReadingWorkspace.alignment(_pack, p)},
     view: viewFor(roomy: roomy),
     preset: shelf.studyPreset,
     bySentence: shelf.bySentence,
@@ -673,17 +673,24 @@ class ReaderController extends ChangeNotifier {
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) =>
       toggleColumn(id, roomy: roomy);
 
-  /// Takes the text beside anew after links were added to it. The page stays
-  /// where it is.
-  Future<void> renewBeside() async {
-    final id = _beside?.info.id;
-    if (id == null || !shelf.has(id)) return;
+  /// Refresh only the column whose word links changed. Never resurrect an
+  /// edition removed while the aligner or the shelf was busy.
+  Future<void> renewBeside({Pack? column, String? linkedId}) async {
+    final previous = column ?? _beside;
+    if (previous == null || !compared.contains(previous)) return;
+    final id = linkedId ?? previous.info.id;
+    if (!shelf.has(id)) return;
     final next = await shelf.open(id);
-    if (_beside?.info.id != id || identical(_beside, next)) return;
-    if (_detail case final d? when d.token != null && identical(d.pack, _beside)) {
-      _detail = Detail.word(next, d.token!);
+    if (_closed || identical(previous, next) || !compared.contains(previous)) return;
+    if (id != previous.info.id && compared.any((p) => p.info.id == id)) return;
+    if (_detail case final d? when d.token != null && identical(d.pack, previous)) {
+      _detail = id == previous.info.id ? Detail.word(next, d.token!) : null;
     }
-    _beside = next;
+    if (identical(_beside, previous)) {
+      _beside = next;
+    } else {
+      _extraColumns[_extraColumns.indexOf(previous)] = next;
+    }
     _notifyLayout();
   }
 

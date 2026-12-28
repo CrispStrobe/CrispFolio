@@ -79,6 +79,7 @@ const germanMessages = {
   'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.': 'crisp-arud im PATH installieren oder CRISP_ARUD_EXECUTABLE auf den vollständigen Pfad setzen.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (Biblisches Hebräisch)',
+  'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
   'CrispNLP v3 (Persian)': 'CrispNLP v3 (Persisch)',
@@ -332,8 +333,10 @@ const germanMessages = {
   'Persian Digital Library': 'Persische Digitale Bibliothek',
   'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
       'Persische Dichtung und Prosa von Rudaki und Firdausi bis Hafis, Dschami und Iqbal',
+  'Persian Classics from Ganjoor': 'Persische Klassiker von Ganjoor',
+  'Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of the Birds, the Alchemy of Happiness, Beyhaqi’s history, mystics and philosophers': 'Persische Klassiker, die der Persischen Digitalen Bibliothek fehlen: der ganze Golestan, Chayyam, die Konferenz der Vögel, das Elixier der Glückseligkeit, Beyhaqis Geschichtswerk, Mystiker und Philosophen',
   'Persian Poets in English': 'Persische Dichter auf Englisch',
-  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, and Iqbal': 'Ältere Übersetzungen neben dem persischen Text: das erste Buch von Rumis Masnavi, Gedichte von Hafis und Iqbal',
+  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal': 'Ältere Übersetzungen neben dem persischen Text: das erste Buch von Rumis Masnavi, Khayyams Vierzeiler, Saadis Golestan, Gedichte von Hafis und Iqbal',
   'Church Fathers in English': 'Kirchenväter auf Englisch',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'Von Clemens von Rom bis zu Gregor dem Großen, in den Übersetzungen, die Philip Schaff und andere herausgaben',
   'Early Christian and Jewish Writings in English':

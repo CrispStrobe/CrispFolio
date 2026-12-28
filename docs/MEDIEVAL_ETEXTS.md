@@ -523,3 +523,15 @@ complete editions. The archive access returned HTTP 403 in the current
 execution environment, so no ground-truth text or image was acquired in
 this audit. Use a single bounded publication job for the text-only
 extraction and independent immutable read-back once acquisition is possible.
+
+## Works in the volumes of the MGH
+
+Many volumes of openMGH hold several works, which their titles do not name. `mghContents` in
+`packages/folio_import/lib/src/mgh_contents.dart` is a table of contents for 45 of them: place, author and title, or the id of
+another text of the same work. The edition has the names, but short ones (`Agnelli lib. pont. eccl. Rav.`), so the
+full titles were written by hand after reading how each work begins. The places are those of the headings in our packs.
+
+`worksWithin` has the works of which we have another text. These were found by their words. We compared
+the works in the volumes with 115 likely texts again: a life by Hucbald or Notger can have the title of an
+older one in the MGH and be another work, so nothing is linked by its title. Left out are appendices, excerpts and
+the volumes of charters. Works by nobody known have the author `Anonymous`, and there the same title must mean the same work.

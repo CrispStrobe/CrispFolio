@@ -364,6 +364,7 @@ class _Test {
         companion == null ? spaced : [for (final v in spaced) _fold(v, language)],
         language,
         exact: companion == null,
+        names: layer == speakerLayer && !exact,
         numbers: layer == 'strong' && !exact,
         parts:
             const {'sense', 'domain'}.contains(layer) ||
@@ -438,6 +439,7 @@ class _Matches {
     bool exact = false,
     bool parts = false,
     bool numbers = false,
+    bool names = false,
     this._where,
   }) {
     final terms = _layer.terms;
@@ -482,6 +484,21 @@ class _Matches {
         if (!terms[i].startsWith(prefix)) break;
         if (terms[i].isNotEmpty && (simple || regex.hasMatch(terms[i]))) _ids.add(i);
       }
+    }
+    if (names && _ids.isEmpty) {
+      for (final pattern in patterns) {
+        _ids.addAll(_partOfNames(terms, pattern, language));
+      }
+    }
+  }
+
+  /// Nobody has to know that Phrynichus is `Phrynichus Comicus` here, or how Σωκράτης is accented. Only asked
+  /// if no name is the same, so that Σωκράτης is not the younger Socrates as well.
+  static Iterable<int> _partOfNames(Strings terms, String pattern, String language) sync* {
+    final wanted = fold(pattern, language).trim();
+    if (wanted.isEmpty || pattern.contains(RegExp('[*?]'))) return;
+    for (var i = 0; i < terms.length; i++) {
+      if (' ${fold(terms[i], language)} '.contains(' $wanted ')) yield i;
     }
   }
 

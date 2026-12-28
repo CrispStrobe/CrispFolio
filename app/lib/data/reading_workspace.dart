@@ -29,7 +29,17 @@ class ReadingWorkspace {
   final bool bySentence;
   final Map<String, String> alignments;
 
-  static String? alignment(Pack source, Pack other) => ActiveAlignment.of(source, other).saved;
+  static String alignment(Pack source, Pack other) =>
+      ActiveAlignment.of(source, other).saved ?? AlignmentSource.none.name;
+
+  /// Old workspaces only recorded model credits. An absent key in such a
+  /// workspace is not evidence that a supplied or statistical link changed.
+  bool hasChanged(Pack text, Pack edition) {
+    final recorded = alignments[edition.info.id];
+    final current = ActiveAlignment.of(text, edition);
+    if (recorded == null) return current.source == AlignmentSource.model;
+    return recorded != (current.saved ?? AlignmentSource.none.name);
+  }
 
   Json toJson() => {
     'name': name,

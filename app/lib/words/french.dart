@@ -1,5 +1,13 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Already downloaded or in the queue": "Déjà téléchargé ou dans la file d’attente",
+  "Low recognition confidence": "Reconnaissance incertaine",
+  "Readings differ": "Lectures divergentes",
+  "No text recognized": "Aucun texte reconnu",
+  "Check punctuation": "Vérifier la ponctuation",
+  "No matching line": "Aucune ligne correspondante",
+  "Saved alignment · {0}": "Alignement enregistré · {0}",
+  "Keep current links": "Conserver les liens actuels",
   "No word links yet": "Aucun alignement de mots",
   "Links supplied with the edition": "Alignement fourni avec l’édition",
   "Method not recorded": "Méthode non précisée",
@@ -210,6 +218,10 @@ const french = {
   "Restart with {0}": "Redémarrer avec {0}",
   "Export saved transcription": "Exporter la transcription enregistrée",
   "Use for comparison": "Utiliser pour la comparaison",
+  "Use punctuation as draft": "Utiliser la ponctuation comme brouillon",
+  "Estimated line from the second reading": "Ligne estimée à partir de la seconde lecture",
+  "The second reading could not be aligned to these lines.":
+      "Impossible d’aligner la seconde lecture sur ces lignes.",
   "Use as draft": "Utiliser comme brouillon",
   "Discard saved OCR progress": "Supprimer la progression OCR enregistrée",
   "Run local OCR": "Lancer l’OCR locale",
