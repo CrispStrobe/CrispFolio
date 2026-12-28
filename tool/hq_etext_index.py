@@ -25,7 +25,13 @@ def rows(collection, root=ROOT):
                 not re.fullmatch(r"[0-9a-f]{40}", pin["revision"])):
             raise ValueError("unverified classical Arabic supplement pin")
         classical = [dict(x, revision=pin["revision"]) for x in json.loads(registry)["books"]]
-        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical
+        dense_registry = (root / "tool/hq_arabic_dense_supplement.json").read_bytes()
+        dense_pin = json.loads((root / "tool/hq_arabic_dense_revision.json").read_text())
+        if (hashlib.sha256(dense_registry).hexdigest() != dense_pin["registry_sha256"] or
+                not re.fullmatch(r"[0-9a-f]{40}", dense_pin["revision"])):
+            raise ValueError("unverified dense Arabic supplement pin")
+        dense = [dict(x, revision=dense_pin["revision"]) for x in json.loads(dense_registry)["books"]]
+        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical + dense
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
     for x in source:
@@ -37,6 +43,13 @@ def rows(collection, root=ROOT):
                     edition += " · " + x["work_title"]
                 credit = ("Hindawi Foundation; Andreas Hallberg, The Arabic E-Book Corpus v1 (2024), "
                           "https://doi.org/10.5878/7rbh-gy93, CC BY 4.0.")
+                if x["metadata"]["translation"] == "TRUE":
+                    if not x.get("translator") or not x.get("reviewer") or not x.get("credit"):
+                        raise ValueError("reader translation attribution missing")
+                    edition += " · Modern Arabic translation"
+                    credit = x["credit"]
+                elif x.get("credit"):
+                    credit = x["credit"]
                 ident = x["booknr"]
                 group = x["metadata"]["category.main"]
             else:
