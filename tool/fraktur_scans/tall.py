@@ -34,8 +34,6 @@ def tall(R):
 
 
 def read(im, box, k):
-    from PIL import Image, ImageStat
-
     if box[3] - box[1] < 20 or box[2] - box[0] < 20:
         return []
     from PIL import Image, ImageStat
