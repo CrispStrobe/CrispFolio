@@ -125,11 +125,54 @@ class ReadingProgress {
       return null;
     }
     final start = DateTime.tryParse(json['start'] as String);
-    if (start == null) return null;
-    return ReadingProgress(plan, start, {
-      for (final e in (json['completed'] as Map<String, Object?>).entries)
-        if (int.tryParse(e.key) != null && e.value is int) int.parse(e.key): e.value as int,
-    });
+    if (start == null ||
+        !start.isUtc ||
+        start.toIso8601String() != json['start'] ||
+        start != DateTime.utc(start.year, start.month, start.day))
+      return null;
+    final counts = <int, int>{};
+    for (final e in (json['completed'] as Map<String, Object?>).entries) {
+      final day = int.tryParse(e.key);
+      final count = e.value;
+      if (day == null ||
+          day < 0 ||
+          day >= plan.days.length ||
+          day.toString() != e.key ||
+          count is! int ||
+          count < 1 ||
+          count > 2147483647)
+        return null;
+      counts[day] = count;
+    }
+    return ReadingProgress(plan, start, counts);
+  }
+
+  /// Reconstruct the schedule from the local edition before accepting any
+  /// imported progress. A copied reference cannot redirect the reader.
+  static ReadingProgress? fromExport(Pack pack, String fingerprint, Object? data) {
+    if (data is! Map<String, Object?>) return null;
+    final progress = data['progress'];
+    final schedule = data['plan'];
+    if (progress is! Map<String, Object?> ||
+        schedule is! Map<String, Object?> ||
+        schedule['edition'] != pack.info.id ||
+        schedule['fingerprint'] != fingerprint)
+      return null;
+    final days = progress['days'];
+    final entries = schedule['days'];
+    if (days is! int || days < 1 || days > 366 || entries is! List || entries.length != days)
+      return null;
+    final local = ReadingPlan.forPack(pack, days, fingerprint);
+    if (local.days.length != days) return null;
+    for (final (i, day) in local.days.indexed) {
+      final row = entries[i];
+      if (row is! Map<String, Object?> ||
+          row['first'] != day.first ||
+          row['last'] != day.last ||
+          row['words'] != day.words)
+        return null;
+    }
+    return restore(local, progress);
   }
 }
 

@@ -1,7 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
-import 'package:crispfolio/pages/thematic_dossier_page.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/reading_plan_dialog.dart';
+import 'package:crispfolio/pages/thematic_dossier_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';

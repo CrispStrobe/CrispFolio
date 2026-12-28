@@ -50,5 +50,10 @@ rather than the headings or a guessed word/paragraph alignment. Editorial
 notes are retained in the original TEI but excluded from the reading
 passages. The new importer rejects a mismatched language or missing/duplicate
 section identifier. Two Dart regression tests and the full source-to-pack
-smoke test passed. The pin and catalogue entries remain disabled until HF
-publication and independent readback pass.
+smoke test passed. The reader uses
+`tool/vetera_commentaries_revision.json`. Readback at
+`d251dcac5ef948d13eeb98cd08a8b87f946ce2c0` matched all 32 new files, the
+catalogue and manifest records and the audit registry. The eight existing
+Greek files matched their original revision pins. The reader checks each
+file before parsing. The two collections separate the 19 share-alike Greek
+editions from the other 21 witnesses.

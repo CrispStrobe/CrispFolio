@@ -8,12 +8,14 @@ with the checkbox or use the repeat button to record another reading.
 The progress bar shows where you are in a section. Minutes remaining are an
 estimate based on word count. Only the checkbox and repeat button record
 completion. The plan stays on this device. **Copy progress** places a copy
-on the clipboard. Replacing an edition with different bytes invalidates its
+on the clipboard. Open **Import progress** on the receiving device, paste
+the copy and check the number of completed days before choosing **Replace**.
+The app checks both the edition and every day’s passage range. Replacing an edition with different bytes invalidates its
 progress, even if the title matches.
 
 **Comparative reading topics** groups Bible and Quran passages under
 creation, mercy, justice, hospitality and flood. Each citation uses the
-numbering of the named edition. These suggestions identify a subject for
+numbering of the named edition. Selecting a missing edition shows the size and licence before download. These suggestions identify a subject for
 comparison. They make no claim of historical influence.
 
 Edition information shows how the recorded licence relates to each use.

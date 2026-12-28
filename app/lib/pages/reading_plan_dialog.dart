@@ -63,6 +63,68 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
     }
   }
 
+  Future<void> _import() async {
+    String input = '';
+    final text = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(tr('Import progress')),
+        scrollable: true,
+        content: SizedBox(
+          width: 440,
+          child: TextField(
+            maxLines: 5,
+            autocorrect: false,
+            enableSuggestions: false,
+            onChanged: (value) => input = value,
+            decoration: InputDecoration(labelText: tr('Paste the copied plan and progress')),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(dialog, input), child: Text(tr('Import'))),
+        ],
+      ),
+    );
+    if (!mounted || text == null) return;
+    ReadingProgress? imported;
+    if (text.length <= 1024 * 1024) {
+      try {
+        imported = ReadingProgress.fromExport(widget.pack, _fingerprint, jsonDecode(text));
+      } on FormatException {
+        // Unreadable clipboard data is handled just like a mismatched edition.
+      } on ArgumentError {
+        // The local edition cannot supply a unique plan.
+      }
+    }
+    final next = imported;
+    if (next == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(tr('Invalid progress or a different edition. Your plan is unchanged.')),
+        ),
+      );
+      return;
+    }
+    final accept = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(tr('Import progress')),
+        content: Text(
+          tr('Replace this plan with {0} of {1} reading days completed?', [
+            next.completed,
+            next.plan.days.length,
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(tr('Replace'))),
+        ],
+      ),
+    );
+    if (mounted && accept == true) await _save(next);
+  }
+
   Future<void> _start() async {
     try {
       await _save(ReadingProgress(_plan(_requested), DateTime.now()));
@@ -178,6 +240,7 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
         ),
       ),
       actions: [
+        TextButton(onPressed: _loading ? null : _import, child: Text(tr('Import progress'))),
         if (progress != null)
           TextButton(
             onPressed: _loading

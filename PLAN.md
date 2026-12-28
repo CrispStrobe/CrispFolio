@@ -184,28 +184,14 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | ARI-06 | Bounded statistical/model sentence suggestions and digest-guarded local cache implemented; independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
 | ARI-07 | Comparative TEI preserves distinct edition-local refs and estimated links; validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
-### Vetera Novis Greek commentary refresh (VN-01–04, 2026-12-28)
-
-The [Vetera Novis library](https://veteranovis.org/) advertises a growing set
-of Greek commentaries on Aristotle and Plato with English. Reconcile its
-current public catalogue with our Dec 25 snapshot (`tool/vetera_novis_works.json`)
-and the existing [source register](docs/SOURCES.md). This is an edition-level
-delta, not a bulk reimport: a work already in First1K Greek or CAG can still
-benefit from an independently corrected edition. The advertised set of 20
-requires a complete inventory before claiming parity. Coordinate with ARI-04–07
-for shared alignment, citation and parallel-reader mechanisms.
+### Greek commentary follow-up
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| VN-01 | Inventory the live Greek Aristotle/Plato commentary set and compare work, edition and language coverage against both generated Vetera Novis catalogues and First1K/CAG. Start with Alexander of Aphrodisias (*Metaphysics*, *De anima*, *Mantissa*), Themistius (*De anima*), Asclepius (*Metaphysics* I–VII), Michael of Ephesus/Pseudo-Alexander (VI–XIV), Philoponus, Simplicius, Ammonius, Syrianus and Proclus. | Record canonical work/edition IDs, source and edition dates, editor/translator, language, completeness, corrected-text status, available rights evidence, and whether each is already present, an edition delta or missing. Resolve attribution and book boundaries; distinguish complete texts from excerpts. Do not equate public readability with redistribution rights. |
-| VN-02 | Acquire cleared high-quality Greek edition deltas first, including correction-rich witnesses; retain existing independent editions. | Verify text and transcription rights individually; Tier A for permissive/PD, Tier B for eligible restricted open terms under project policy; exclude ND, research-only and unverified rights. Respect site robots/access conditions (use authorised export or permission when needed). Preserve source attribution, revision, references and checksums; upload cleared artefacts to HF, verify bytes and generated reader URLs before cataloguing. Link-only otherwise. |
-| VN-03 | Add Greek–English parallel editions only where translation redistribution is independently established; seek suitable public-domain historical English editions as alternatives. | Identify translator, edition and translation-specific licence, and disclose machine-assisted versus human translation and review status. Reuse ARI-06 alignment with edition-local citations, confidence and abstention; no fabricated complete or verified translation alignment. |
+| VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
+| VN-02 | Review future Greek edition changes against the pinned source register. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
+| VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
 | VN-04 | Connect commentary passages to the original Aristotle/Plato passages and related commentaries in the existing scholarly reader. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
-
-Do not merge modern copyrighted base editions or English renderings solely
-on the strength of the website's availability. Track acquisition/review
-evidence in the source register; keep corpus-only changes free of redundant
-CI runs and reuse existing test jobs for reader changes.
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
@@ -287,7 +273,6 @@ on free runners and avoid duplicate jobs for data-only changes.
 
 ## Edition verification
 
-- [ ] VETERA-20. [Greek commentary pairs](docs/VETERA-COMMENTARIES.md): 20 complete Greek/English works; per-language source/rights clearance, 40 verified exports, matching section IDs and paragraph counts, 8 unchanged Greek witnesses reused from prior HF pin, 32 new TEI files (35,388,767 bytes). Publish one job on corpus/vetera-commentaries-1, verify all payloads and catalogue at its HF revision, then add reader pins and stable section-based parallel references. Distinguish two historical human English translations from 18 provisional working translations. Existing First1K Greek editions are not independent gold; no duplicate text uploads or unverified OCR.
 - [ ] DIA-01 / COR-03: seek separate edition/transcription grants for Maqraah classical primers and The Nahwi Perowne Āǧurrūmiyya; verify Sanadset source-level rights/mark provenance. Prioritize original authored 11th–19th-century prose, independent editorial groups and human-reviewed gold; do not treat modern translations or omitted vowels as classical reference truth.
 
 ## Scripture and comparative reading
@@ -295,7 +280,7 @@ on free runners and avoid duplicate jobs for data-only changes.
 | Priority | Task | Acceptance |
 | --- | --- | --- |
 | P0 | PARITY-01 · Provider permissions | Require reviewed edition-specific grants, reporting and expiry rules before enabling a remote provider. Test missing and revoked permissions. |
-| P0 | PARITY-02 · Plan continuity | Round-trip exported progress on another device. Reject malformed, mismatched and stale data without overwriting a valid plan. Verify large type and interrupted saves. |
+| P0 | PARITY-02 · Plan continuity | Verify round trips between a phone and desktop with large type, interrupted saves and a replacement edition. Confirm cancellation preserves the receiving device’s saved plan. |
 | P1 | PARITY-03 · Topic evidence | Verify all 15 anchors against full edition files. Have a second reader review each rationale. Link reviewed topics from related passages and distinguish quotation, reception and shared topic. |
 | P1 | PARITY-04 · Passage requests | Exercise incomplete responses, cross-chapter gaps, offline policy and expired caches with a fixture provider. Keep credentials server-side and require explicit edition selection. |
 | P1 | PARITY-05 · Recorded reading | Pilot a cleared recording with narrator credit, revision and digest. Test cue-based seeking, background playback and independent removal of offline audio. |

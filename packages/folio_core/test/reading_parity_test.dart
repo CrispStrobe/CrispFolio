@@ -88,6 +88,34 @@ void main() {
     expect(() => restored.mark(3), throwsRangeError);
   });
 
+  test('portable reading progress checks every endpoint and rejects partial corruption', () {
+    final pack = fixture();
+    final plan = ReadingPlan.forPack(pack, 2, digest);
+    final original = ReadingProgress(plan, DateTime(2026, 12, 28)).mark(1).mark(1);
+    final data = {'plan': plan.toJson(), 'progress': original.toJson()};
+    ReadingProgress? load() =>
+        ReadingProgress.fromExport(pack, digest, jsonDecode(jsonEncode(data)));
+    expect(load()!.completions, {1: 2});
+    expect(ReadingProgress.fromExport(pack, '0' * 64, data), isNull);
+    final progress = data['progress']!;
+    for (final invalid in [
+      {'0': 1, '2': 1},
+      {'00': 1},
+      {'0': -1},
+      {'0': '1'},
+    ]) {
+      progress['completed'] = invalid;
+      expect(load(), isNull);
+    }
+    progress['completed'] = {'1': 2};
+    progress['start'] = '2026-02-31T00:00:00.000Z';
+    expect(load(), isNull);
+    progress['start'] = original.start.toIso8601String();
+    expect(load(), isNotNull);
+    (data['plan']!['days'] as List).first['first'] = 'EXO.99.99';
+    expect(load(), isNull);
+  });
+
   test('rights keep corpus tier, conditions and AI separately', () {
     UsageStatus status(String licence, UsagePurpose purpose) =>
         UsageReport(info(licence)).decisions[purpose]!.status;

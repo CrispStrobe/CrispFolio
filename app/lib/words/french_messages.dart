@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (arabe coranique, contextuel)',
   "Vetera Novis · Greek philosophy in English": "Vetera Novis · Philosophie grecque en anglais",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 commentaires en anglais et un texte grec. Deux traductions historiques et 18 traductions provisoires par IA.",
   "Public domain or CC BY 4.0 by edition": "Domaine public ou CC BY 4.0 selon l’édition",
