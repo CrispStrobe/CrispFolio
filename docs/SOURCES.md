@@ -107,6 +107,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/authors/.../vetera-novis`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
 | `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller. 305 DTABf TEI files, 306 MB. Attribution: Giuliano Infantino and the respective edition/version. Tools data are not mirrored |
 | `german-thought` | [Deutsches Textarchiv](https://www.deutschestextarchiv.de), all files of 2026-02-10; copies in `cstr/crispfolio-sources` at `95eae205` | 245 | CC BY-SA 4.0 (166 volumes), 3.0 (31) or 2.0 (2), CC BY 4.0 (2), CC0 1.0 (16); the New Testament CC BY-SA 3.0 | German philosophy (87 volumes) and theology (130) from 1521 to 1900, and Luther's New Testament of 1522 in 27 books with his prefaces; [below](#german-philosophy-and-theology-deutsches-textarchiv) |
+| `french-thought` | [French Wikisource](https://fr.wikisource.org), Wikimedia dump of 2026-12-01; copies in `cstr/crispfolio-sources` at `550e14d1` | 254 volumes | Public domain | French philosophy and theology from Montaigne to Bergson and older translations into French, whole volumes with their pages and notes; [below](#french-philosophy-and-theology-wikisource) |
 | `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
 | `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -465,6 +466,22 @@ All are public domain in the US and EU/UK. `tool/porete_tei.py` remains as a wra
 - **Notes in the margin** that stand within a word of the text come before the word.
 - **Left out**: works that are in the Edition Deutscher Idealismus; Mach's *Mechanik* and Herbart's *Psychologie als Wissenschaft*, which lack hundreds of formulas; prints with many gaps;
   pamphlets whose author is in doubt; funeral sermons; sets with missing volumes.
+
+### French Philosophy and Theology (Wikisource)
+
+`tool/french_thought.py` makes TEI of 254 scanned volumes from the [dump](https://dumps.wikimedia.org) of French Wikisource of 1 December 2026: 18.7 million words, and the notes besides.
+[`tool/french_thought_works.json`](../tool/french_thought_works.json) says which, with the name of the scan, the pages left out and the SHA-256 of each. Test: `python3 tool/test_french_thought.py`.
+
+- **Terms.** Authors, translators and editors died by 1955, most of them by 1925, and the latest prints are from 1929. A volume whose translator could not be dated was left out, such as Lasvignes' Stirner, Remy's Marx of 1900
+  and Tremesaygues' Kant. The preface to Ménard's *Rêveries* and Boulenger's study of Francis de Sales were left out for the same reason, but not the texts.
+- **How exact.** The volunteers compared the pages with the scans; nine pages are not compared yet. The spelling is that of the prints, `ſ` included, and what the volunteers marked as a misprint is set right as they propose.
+  A comparison of every page found no lost text. Left out are running heads, pictures, a musical example, the tables of contents, and what the scanner read of covers and booksellers' lists.
+- **Places** are the pages of the print and the paragraphs that begin on them. The numbers come from the running heads; where several are misprinted, as 335 for 435, the right ones count. Some prints number their pages anew in each part.
+- **Notes** of the authors, translators and old editors are at their words, also those that go on under the next page. 31 pieces of notes begin on a page that is not there or has no sign for them; they stand as notes of their own.
+- **Facing pages.** Of Spinoza's *Éthique* and Tertullian's *Prescription* only the French pages are here; the Latin of both is in `latin-library`. Kant's antinomies stand in two columns, as printed.
+- **Not complete:** Diderot (volumes 2 and 4), Descartes (1 and 5), Hume (without 2), Bacon (1 and 15), Leibniz (1), Genoude's *Pères de l'Église* (without 4), Ozanam (without 3), Montaigne (books 2 and 3 of the Bordeaux copy).
+  Volumes with more than three missing pages in a row were left out, with four exceptions.
+- **Not taken:** the *Manuel d'Épictète* of 1875, which `wikisource-french` has already.
 
 ### Church Fathers in German
 

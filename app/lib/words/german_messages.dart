@@ -3,14 +3,16 @@
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
-  "Vetera Novis · Greek philosophy in English": "Vetera Novis · Griechische Philosophie auf Englisch",
+  "Vetera Novis · Greek philosophy in English":
+      "Vetera Novis · Griechische Philosophie auf Englisch",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 englische Kommentare und ein griechischer Text. Zwei historische Übersetzungen und 18 vorläufige KI-Übersetzungen.",
   "Public domain or CC BY 4.0 by edition": "Je nach Ausgabe gemeinfrei oder CC BY 4.0",
   "Vetera Novis · Greek commentaries": "Vetera Novis · Griechische Kommentare",
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 griechische Ausgaben mit entsprechenden englischen Abschnittsnummern. Optionaler Download außerhalb der Store-Versionen.",
   "Unsupported commentary language": "Nicht unterstützte Kommentarsprache",
   "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
-  "Missing or repeated commentary section ID": "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Missing or repeated commentary section ID":
+      "Fehlende oder doppelte Abschnittskennung im Kommentar",
   "Empty commentary section": "Leerer Kommentarabschnitt",
   "No commentary sections": "Keine Kommentarabschnitte",
   "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",
@@ -33,18 +35,13 @@ const germanMessages = {
       "Quelle, Urheberangabe oder Lizenz ungeklärt.",
   "The recorded licence excludes commercial use.":
       "Die erfasste Lizenz schließt kommerzielle Nutzung aus.",
-  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
-      "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
-  "AI use requires separate review of text, annotation, provider and data terms.":
-      "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
-  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
-      "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
-  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
-      "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.": "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
+  "AI use requires separate review of text, annotation, provider and data terms.": "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.": "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.": "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
   "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
       "Urheberangabe und Lizenz erhalten; geltende Share-Alike- oder Copyleft-Pflichten erfüllen.",
-  "Retain required credit, notices and licence; verify edition and provider terms.":
-      "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
+  "Retain required credit, notices and licence; verify edition and provider terms.": "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
   "Opening of the creation narrative.": "Beginn der Schöpfungserzählung.",
   "Creation in the Johannine prologue.": "Schöpfung im Johannesprolog.",
   "Heaven and earth in a discourse about divine signs.":
@@ -476,6 +473,11 @@ const germanMessages = {
   'Scholarly witness language mismatch':
       'Die Sprache des Textzeugen stimmt nicht mit den Angaben überein',
   'Invalid scholarly passage row': 'Eine Zeile der Ausgabe ist ungültig',
+  'French philosophy and theology before 1901': 'Französische Philosophie und Theologie vor 1901',
+  'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations': 'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson und andere, dazu Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche und Kirchenväter in älteren Übersetzungen',
+  'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.': 'Die Freiwilligen haben die Scans der Drucke abgeschrieben und Seite für Seite verglichen. Neun Seiten sind noch nicht verglichen.',
+  'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.': 'Auch die Anmerkungen und Einleitungen der alten Herausgeber und Übersetzer sind enthalten; Kolumnentitel, Bilder und Inhaltsverzeichnisse fehlen.',
+  'Some sets are not complete: only the volumes that the volunteers have finished are here.': 'Einige Ausgaben sind nicht vollständig: Enthalten sind nur die Bände, die die Freiwilligen abgeschlossen haben.',
   'German philosophy and theology before 1901': 'Deutsche Philosophie und Theologie vor 1901',
   'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel und andere in den Drucken ihrer Zeit, dazu Luthers Neues Testament von 1522',
   'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 oder 2.0, CC BY 4.0 oder CC0',

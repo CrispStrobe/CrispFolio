@@ -1,0 +1,3205 @@
+{
+ "source": "https://dumps.wikimedia.org/frwikisource/20261201/",
+ "revision": "550e14d12081074e71839955f3b436b9e8e9f63b",
+ "works": [
+  {
+   "id": "tocqueville-democratie-1",
+   "author": "Alexis de Tocqueville",
+   "title": "De la démocratie en Amérique, tome 1",
+   "edition": "Paris: Pagnerre, 1848",
+   "file": "french-thought/tocqueville-democratie-1.xml",
+   "index": "Alexis de Tocqueville - De la démocratie en Amérique, Pagnerre, 1848, tome 1.djvu",
+   "pagelist": "1to3=- 4=1 4to7=roman 8=1",
+   "bytes": 620172,
+   "sha256": "f8bddb7a2ce9bc384660ccea179bc556371b2533b4e57b7b9152d53b59e56736"
+  },
+  {
+   "id": "tocqueville-democratie-2",
+   "author": "Alexis de Tocqueville",
+   "title": "De la démocratie en Amérique, tome 2",
+   "edition": "Paris: Pagnerre, 1848",
+   "file": "french-thought/tocqueville-democratie-2.xml",
+   "index": "Alexis de Tocqueville - De la démocratie en Amérique, Pagnerre, 1848, tome 2.djvu",
+   "pagelist": "1to3=- 4=1 424to426=TdM",
+   "bytes": 731628,
+   "sha256": "5e41c655d16938829d84ecbcdb3d318eddabaa0b69974aedcc0c76b4a2b41e26"
+  },
+  {
+   "id": "tocqueville-democratie-3",
+   "author": "Alexis de Tocqueville",
+   "title": "De la démocratie en Amérique, tome 3",
+   "edition": "Paris: Pagnerre, 1848",
+   "file": "french-thought/tocqueville-democratie-3.xml",
+   "index": "Alexis de Tocqueville - De la démocratie en Amérique, Pagnerre, 1848, tome 3.djvu",
+   "pagelist": "1to4=- 5=1 5to9=roman 10=1 340to342=TdM",
+   "bytes": 378878,
+   "sha256": "373483408fe8db7a9913173883d4517251a385be516f531ad55e5406c15f9256"
+  },
+  {
+   "id": "tocqueville-democratie-4",
+   "author": "Alexis de Tocqueville",
+   "title": "De la démocratie en Amérique, tome 4",
+   "edition": "Paris: Pagnerre, 1848",
+   "file": "french-thought/tocqueville-democratie-4.xml",
+   "index": "Alexis de Tocqueville - De la démocratie en Amérique, Pagnerre, 1848, tome 4.djvu",
+   "pagelist": "1to3=- 4=1 390to39=TdM",
+   "bytes": 483336,
+   "sha256": "c9ad86485931313b41ca68377e5f50847c9694e0861a24a0b7b26011731a9bdc"
+  },
+  {
+   "id": "tocqueville-ancien-regime",
+   "author": "Alexis de Tocqueville",
+   "title": "L’Ancien Régime et la Révolution",
+   "edition": "7e éd. Paris: Michel Lévy frères, 1866",
+   "file": "french-thought/tocqueville-ancien-regime.xml",
+   "index": "Alexis de Tocqueville - L'Ancien Régime et la Révolution, Lévy, 1866.djvu",
+   "pagelist": "1to6 =\"—\" 7= \"Titre\" 8=\"—\" 9=\"Couv\" 10=\"—\" 11=1 11to24=roman 25=1 467to470=TdM 471=som 472to476=\"—\"",
+   "bytes": 701639,
+   "sha256": "f922d18b206693d057eea8d050594ac1e16fd1138bca096f788302ded9d90536"
+  },
+  {
+   "id": "espinas-philosophie-sociale",
+   "author": "Alfred Espinas",
+   "title": "La Philosophie sociale du XVIIIe siècle et la Révolution",
+   "edition": "Paris: Félix Alcan, 1898",
+   "file": "french-thought/espinas-philosophie-sociale.xml",
+   "index": "Espinas - La Philosophie sociale du XVIIIe siècle et la Révolution.djvu",
+   "pagelist": "1to8=- 9=1 423=TdM 424to428=-",
+   "bytes": 841071,
+   "sha256": "85b2732b69160a1bcf4c11a1f56b3366e07a732b48fcf8b36a1e28409cdb358e"
+  },
+  {
+   "id": "fouillee-descartes",
+   "author": "Alfred Fouillée",
+   "title": "Descartes",
+   "edition": "Paris: Hachette, 1893",
+   "file": "french-thought/fouillee-descartes.xml",
+   "index": "Fouillée - Descartes, 1893.djvu",
+   "pagelist": "1to6=- 7=1 9to10=np 11=3 216to223=- 215=TdM",
+   "bytes": 325647,
+   "sha256": "f23b984a382ec97ff3bf0486c2e461772ae7c00a2909d9e26e69200a28d688cd"
+  },
+  {
+   "id": "arnauld-nicole-logique",
+   "author": "Antoine Arnauld and Pierre Nicole",
+   "title": "La Logique, ou l’Art de penser",
+   "edition": "Paris: Belin, 1878; ed. Alfred Fouillée",
+   "file": "french-thought/arnauld-nicole-logique.xml",
+   "index": "Arnauld et Nicole - Logique de Port-Royal, Belin, 1878.djvu",
+   "pagelist": "1to24=\"roman\" 1=1 25=1 478to480=TDM",
+   "editors": [
+    "Alfred Fouillée"
+   ],
+   "bytes": 1259402,
+   "sha256": "bda1a02bca9c2157171a257a43ca1b00aa032e593f9958d537944f124a4fccf3"
+  },
+  {
+   "id": "arnauld-lancelot-grammaire",
+   "author": "Antoine Arnauld and Claude Lancelot",
+   "title": "Grammaire générale et raisonnée",
+   "edition": "Paris: Pierre le Petit, 1660",
+   "file": "french-thought/arnauld-lancelot-grammaire.xml",
+   "index": "Arnauld, Lancelot - Grammaire de Port-Royale, 1660.djvu",
+   "pagelist": "1to6=\"—\" 5=\"Titre\" 7=\"3\" 154to156=\"TdM\" 157=\"Errata\" 158=\"Privilège Roy\" 10=\"—\" 9=\"Titre2\" 11=\"5\"",
+   "bytes": 216170,
+   "sha256": "d071e36f3c2630430d80493b897d118a4c3b732a895eaff2a0184ba56d201e7f"
+  },
+  {
+   "id": "destutt-de-tracy-ideologie-1",
+   "author": "Antoine Destutt de Tracy",
+   "title": "Élémens d’idéologie, première partie: Idéologie proprement dite",
+   "edition": "Paris: Mme Ve Courcier, 1817",
+   "file": "french-thought/destutt-de-tracy-ideologie-1.xml",
+   "index": "Destutt de Tracy - Élémens d’idéologie, première partie.djvu",
+   "pagelist": "1to4=- from=1 to=8 5=1 5to8=roman",
+   "bytes": 568570,
+   "sha256": "02c284c82d8298bf635b9a19907a69bb033fe0cfea9f5beb96d2e5c66c22c5f8"
+  },
+  {
+   "id": "destutt-de-tracy-principes-logiques",
+   "author": "Antoine Destutt de Tracy",
+   "title": "Principes logiques",
+   "edition": "Paris: Mme Ve Courcier, 1817",
+   "file": "french-thought/destutt-de-tracy-principes-logiques.xml",
+   "index": "Destutt de Tracy - Principes logiques.djvu",
+   "pagelist": "1to6=— 7to8=Avert. 9to10=TdM 11=1 112to116=—",
+   "bytes": 102081,
+   "sha256": "691ace5df6893681759532f95457f1842e3d6fd10e7e650e8d532cf0eb193150"
+  },
+  {
+   "id": "destutt-de-tracy-morale-chez-un-peuple",
+   "author": "Antoine Destutt de Tracy",
+   "title": "Quels sont les moyens de fonder la morale chez un peuple ?",
+   "edition": "Paris: H. Agasse, an VI (1797–1798)",
+   "file": "french-thought/destutt-de-tracy-morale-chez-un-peuple.xml",
+   "index": "Destutt de Tracy - Quels sont les moyens de fonder la morale chez un peuple ?.djvu",
+   "pagelist": "",
+   "bytes": 58865,
+   "sha256": "17e0363d88fd9791d112714ec8ec1ccb9ae03252a69f70bc64a1012c9019af16"
+  },
+  {
+   "id": "schopenhauer-monde-1",
+   "author": "Arthur Schopenhauer",
+   "title": "Le Monde comme volonté et comme représentation, tome 1",
+   "edition": "6e éd. Paris: Félix Alcan, 1912; tr. Auguste Burdeau",
+   "file": "french-thought/schopenhauer-monde-1.xml",
+   "index": "Schopenhauer - Le Monde comme volonté et comme représentation, Burdeau, tome 1, 1912.djvu",
+   "pagelist": "1=1 1to23=roman 24=2",
+   "translators": [
+    "Auguste Burdeau"
+   ],
+   "bytes": 1335547,
+   "sha256": "cfd653fa33c52157d6dc70f4fcbabd4cd7ed2a668879b480090023f1cd0513fd"
+  },
+  {
+   "id": "schopenhauer-monde-2",
+   "author": "Arthur Schopenhauer",
+   "title": "Le Monde comme volonté et comme représentation, tome 2",
+   "edition": "Paris: Félix Alcan, 1913; tr. Auguste Burdeau",
+   "file": "french-thought/schopenhauer-monde-2.xml",
+   "index": "Schopenhauer - Le Monde comme volonté et comme représentation, Burdeau, tome 2, 1913.djvu",
+   "pagelist": "1to5=- 6=3 329=-",
+   "translators": [
+    "Auguste Burdeau"
+   ],
+   "bytes": 965656,
+   "sha256": "8ad7329ca1f84e5e8b4562a4f0bdec7fff84db6d7aa180ceb55d62f1dd2972e0"
+  },
+  {
+   "id": "schopenhauer-monde-3",
+   "author": "Arthur Schopenhauer",
+   "title": "Le Monde comme volonté et comme représentation, tome 3",
+   "edition": "Paris: Félix Alcan, 1909; tr. Auguste Burdeau",
+   "file": "french-thought/schopenhauer-monde-3.xml",
+   "index": "Schopenhauer - Le Monde comme volonté et comme représentation, Burdeau, tome 3, 1909.djvu",
+   "pagelist": "1=T 2to4=— 5=2",
+   "translators": [
+    "Auguste Burdeau"
+   ],
+   "bytes": 1365409,
+   "sha256": "ea5ccb0211e1df5450fc82827045d6061ccfd769ac5c9c4268d92399f3fc3c13"
+  },
+  {
+   "id": "schopenhauer-sciences-occultes",
+   "author": "Arthur Schopenhauer",
+   "title": "Mémoires sur les sciences occultes",
+   "edition": "Paris: Paul Leymarie, 1912; tr. Georges Platon",
+   "file": "french-thought/schopenhauer-sciences-occultes.xml",
+   "index": "Schopenhauer - Mémoires sur les sciences occultes.djvu",
+   "pagelist": "1=1 1to35=roman 36=1 328=TdM 329to330=-",
+   "translators": [
+    "Georges Platon"
+   ],
+   "bytes": 443989,
+   "sha256": "431dc0329421066939e763bff071f6cb345707478a620bc684aa14373156c6f0"
+  },
+  {
+   "id": "schopenhauer-aphorismes",
+   "author": "Arthur Schopenhauer",
+   "title": "Aphorismes sur la sagesse dans la vie",
+   "edition": "Paris: Germer Baillière, 1880; tr. Jean Alexandre Cantacuzène",
+   "file": "french-thought/schopenhauer-aphorismes.xml",
+   "index": "Schopenhauer - Aphorismes sur la sagesse dans la vie, 1880, trad. Cantacuzène.djvu",
+   "pagelist": "1to8=— 9=1 9to16=roman 17=1 318to320=np 321=1 353=-",
+   "translators": [
+    "Jean Alexandre Cantacuzène"
+   ],
+   "bytes": 538455,
+   "sha256": "5991121e40272cfbfb08b0662595fb87e7a521c3a7092b23b96a50372f07c6f9"
+  },
+  {
+   "id": "schopenhauer-ethique-droit-politique",
+   "author": "Arthur Schopenhauer",
+   "title": "Éthique, Droit et Politique",
+   "edition": "Paris: Félix Alcan, 1909; tr. Auguste Dietrich",
+   "file": "french-thought/schopenhauer-ethique-droit-politique.xml",
+   "index": "Schopenhauer - Éthique, Droit et Politique, 1909, trad. Dietrich.djvu",
+   "pagelist": "1to5=np 6=1 193=TdM",
+   "translators": [
+    "Auguste Dietrich"
+   ],
+   "bytes": 348236,
+   "sha256": "787ca0249f3ff40bad3fa02ba58cf27e656dffb9b15306f21d28577ab4422170"
+  },
+  {
+   "id": "schopenhauer-quadruple-racine",
+   "author": "Arthur Schopenhauer",
+   "title": "De la quadruple racine du principe de la raison suffisante",
+   "edition": "Paris: Germer Baillière, 1882; tr. Jean Alexandre Cantacuzène",
+   "file": "french-thought/schopenhauer-quadruple-racine.xml",
+   "index": "Schopenhauer - De la quadruple racine, 1882, trad. Cantacuzène.djvu",
+   "pagelist": "1to5=- 6to7=np 8=1 8to17=roman 18=1 310to316=-",
+   "translators": [
+    "Jean Alexandre Cantacuzène"
+   ],
+   "bytes": 523649,
+   "sha256": "7c0ddf97268294d7fdbf89e729ac5665b11333779de852800a4c8c42cd59347b"
+  },
+  {
+   "id": "schopenhauer-ecrivains-et-style",
+   "author": "Arthur Schopenhauer",
+   "title": "Écrivains et Style",
+   "edition": "Paris: Félix Alcan, 1905; tr. Auguste Dietrich",
+   "file": "french-thought/schopenhauer-ecrivains-et-style.xml",
+   "index": "Schopenhauer - Écrivains et Style, 1905, trad. Dietrich.djvu",
+   "pagelist": "1to17=\"—\" 18=\"1\" 208=\"TdM\" 209to217=\"—\" 1=\"Google\" 8=\"Cv.\" 12=\"Ft.\" 14=\"Gt.\" 16=\"Déd.\"",
+   "translators": [
+    "Auguste Dietrich"
+   ],
+   "bytes": 359243,
+   "sha256": "ff51583d59dcd96e4da4aed388bc4e11d5360b544dfd9e2c70866d8e3d4a77bd"
+  },
+  {
+   "id": "schopenhauer-libre-arbitre",
+   "author": "Arthur Schopenhauer",
+   "title": "Essai sur le libre arbitre",
+   "edition": "2e éd. Paris: Germer Baillière, 1880; tr. Salomon Reinach",
+   "file": "french-thought/schopenhauer-libre-arbitre.xml",
+   "index": "Schopenhauer - Essai sur le libre arbitre, 1880, trad. Reinach.djvu",
+   "pagelist": "1to12=— 13=T 14=— 15=5 15to18=roman 19=1 228to230=TdM",
+   "translators": [
+    "Salomon Reinach"
+   ],
+   "bytes": 348960,
+   "sha256": "ae3feb79cd4d48b02f234987593cc29e1b29c267c8628a06e286c84bc3e69c7f"
+  },
+  {
+   "id": "schopenhauer-fondement-de-la-morale",
+   "author": "Arthur Schopenhauer",
+   "title": "Le Fondement de la morale",
+   "edition": "Paris: Germer Baillière, 1879; tr. Auguste Burdeau",
+   "file": "french-thought/schopenhauer-fondement-de-la-morale.xml",
+   "index": "Schopenhauer - Le Fondement de la morale, traduction Burdeau, 1879.djvu",
+   "pagelist": "1to6=— 7=T 8=2 2to12=roman 13=1 208=TdM 209to229=—",
+   "translators": [
+    "Auguste Burdeau"
+   ],
+   "bytes": 485641,
+   "sha256": "651a886063c2052214de9509a971927e5d1d99f3481a36c2ae8c0c461b86e159"
+  },
+  {
+   "id": "schopenhauer-sur-la-religion",
+   "author": "Arthur Schopenhauer",
+   "title": "Sur la religion",
+   "edition": "Paris: Félix Alcan, 1906; tr. Auguste Dietrich",
+   "file": "french-thought/schopenhauer-sur-la-religion.xml",
+   "index": "Schopenhauer - Sur la religion, 1906.djvu",
+   "pagelist": "",
+   "translators": [
+    "Auguste Dietrich"
+   ],
+   "bytes": 359006,
+   "sha256": "44ba6b9d403170d9943862519b02dce5f6a26777e9d8d96f46064deff3e0fa6f"
+  },
+  {
+   "id": "comte-esprit-positif",
+   "author": "Auguste Comte",
+   "title": "Discours sur l’esprit positif",
+   "edition": "Paris: Schleicher, 1909",
+   "file": "french-thought/comte-esprit-positif.xml",
+   "index": "Comte - Discours sur l’esprit positif.djvu",
+   "pagelist": "1to8=NP 9=1",
+   "bytes": 226641,
+   "sha256": "424e63c772969a4a3e7fb04eeb24b1a3ed85c7f2dd19211cec00a660508355ec"
+  },
+  {
+   "id": "calmet-apparitions-1",
+   "author": "Augustin Calmet",
+   "title": "Traité sur les apparitions des esprits, tome 1",
+   "edition": "Paris: Debure l’aîné, 1751",
+   "file": "french-thought/calmet-apparitions-1.xml",
+   "index": "Calmet - Traité sur les apparitions des esprits, tome 1, 1751.djvu",
+   "pagelist": "",
+   "bytes": 643682,
+   "sha256": "8f2eecf4049e7d1c4124e30938e58b89e9e9146ccd56a1a5b5d9b21680d87777"
+  },
+  {
+   "id": "calmet-apparitions-2",
+   "author": "Augustin Calmet",
+   "title": "Traité sur les apparitions des esprits, tome 2",
+   "edition": "Paris: Debure l’aîné, 1751",
+   "file": "french-thought/calmet-apparitions-2.xml",
+   "index": "Calmet - Traité sur les apparitions des esprits, tome 2, 1751.djvu",
+   "pagelist": "",
+   "bytes": 631674,
+   "sha256": "d03be517fcc57f6640be8bf106ea1ae6cd5de1ab1cd0189e3ec024b2ce923c1c"
+  },
+  {
+   "id": "gracian-homme-de-cour",
+   "author": "Baltasar Gracián",
+   "title": "L’Homme de cour",
+   "edition": "Paris: Veuve Martin et J. Boudot, 1684; tr. Nicolas Amelot de la Houssaye",
+   "file": "french-thought/gracian-homme-de-cour.xml",
+   "index": "Baltasar Gracián - L’Homme de cour.djvu",
+   "pagelist": "",
+   "translators": [
+    "Nicolas Amelot de la Houssaye"
+   ],
+   "bytes": 251832,
+   "sha256": "23b692c3072593a86b7b8341b5698d79033a3f8c98d29a91feb76186e8f5b3bf"
+  },
+  {
+   "id": "spinoza-ethique",
+   "author": "Benedictus de Spinoza",
+   "title": "Éthique",
+   "edition": "Paris: Garnier frères, 1913; tr. Charles Appuhn",
+   "file": "french-thought/spinoza-ethique.xml",
+   "index": "Spinoza - Éthique, trad. Appuhn, 1913.djvu",
+   "pagelist": "1=T 2=np 3=T 4=np 5=1",
+   "translators": [
+    "Charles Appuhn"
+   ],
+   "bytes": 840816,
+   "sha256": "6566ab7918ecce6bc594561607c5d3339ecc95db4d6988727e836e7322ae23d7"
+  },
+  {
+   "id": "spinoza-court-traite",
+   "author": "Benedictus de Spinoza",
+   "title": "Court traité sur Dieu, l’homme et la béatitude",
+   "edition": "Paris: Germer Baillière, 1878; tr. Paul Janet",
+   "file": "french-thought/spinoza-court-traite.xml",
+   "index": "Spinoza - Court traité sur Dieu, l’homme et la béatitude.djvu",
+   "pagelist": "1to5=- 6=1 6to56=roman 57=1 191to192=TDM",
+   "translators": [
+    "Paul Janet"
+   ],
+   "skip": [
+    [
+     2,
+     5
+    ]
+   ],
+   "bytes": 365169,
+   "sha256": "2b8c1cb0b016021c20eea3c5a4c789dd166dc882f18b5544ae322d5a96240829"
+  },
+  {
+   "id": "basil-aux-jeunes-gens",
+   "author": "Basilius Caesariensis",
+   "title": "Homilia XXII ad adolescentes (de legendis libris gentilium)",
+   "edition": "Homélie aux jeunes gens. Paris: Hachette, 1894; tr. Édouard Sommer",
+   "file": "french-thought/basil-aux-jeunes-gens.xml",
+   "index": "Basile de Cesarée - De la lecture des auteurs profanes, 1894.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 48226,
+   "sha256": "2834282379c09482b13d3608537de2c29889aaed3a2a18caa380ef99764e5195"
+  },
+  {
+   "id": "basil-observe-toi",
+   "author": "Basilius Caesariensis",
+   "title": "Homilia III in illud: Attende tibi ipsi",
+   "edition": "Homélie sur le précepte Observe-toi toi-même. Paris: Hachette, 1880; tr. Édouard Sommer",
+   "file": "french-thought/basil-observe-toi.xml",
+   "index": "Basile de Cesarée - Homélie sur le précepte Observe-toi toi-même, 1880.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 36463,
+   "sha256": "473a4a76241169bcb34d8e1fe9c3e85c2e4b2e8081b0bd2dac545c0b448dd086"
+  },
+  {
+   "id": "basil-usure",
+   "author": "Basilius Caesariensis",
+   "title": "Homilia II in psalmum XIV (contra feneratores)",
+   "edition": "Homélie contre ceux qui font l’usure. Paris: Hachette, 1853; tr. Édouard Sommer",
+   "file": "french-thought/basil-usure.xml",
+   "index": "Basile de Cesarée - Homélie contre les usuriers, 1853.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 29338,
+   "sha256": "0392a4faf23377a1d2df74e7f6add8aba40d9f60c23053d7782392044d2ffb60"
+  },
+  {
+   "id": "gregory-of-nazianzus-machabees",
+   "author": "Gregorius Nazianzenus",
+   "title": "Oratio XV: In laudem Machabaeorum",
+   "edition": "Homélie sur les Machabées. Paris: Hachette, 1900; tr. Édouard Sommer",
+   "file": "french-thought/gregory-of-nazianzus-machabees.xml",
+   "index": "Grégoire de Nazianze - Homélie sur les Machabées, 1900.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 35282,
+   "sha256": "95f1722f19f18c65901d458b475ca9c9777bec420d863719058b0812910966de"
+  },
+  {
+   "id": "gregory-of-nazianzus-cesaire",
+   "author": "Gregorius Nazianzenus",
+   "title": "Oratio VII: In laudem Caesarii fratris",
+   "edition": "Éloge funèbre de Césaire. Paris: Hachette, 1853; tr. Édouard Sommer",
+   "file": "french-thought/gregory-of-nazianzus-cesaire.xml",
+   "index": "Grégoire de Nazianze - Éloge funèbre de Césaire, 1853.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 56856,
+   "sha256": "191304dd39e905ac16bfd641af6653a1a5b6ebd245d4f752c116553e42448f01"
+  },
+  {
+   "id": "gregory-of-nyssa-usuriers",
+   "author": "Gregorius Nyssenus",
+   "title": "Contra usurarios",
+   "edition": "Homélie contre les usuriers. Paris: Hachette, 1853; tr. Édouard Sommer",
+   "file": "french-thought/gregory-of-nyssa-usuriers.xml",
+   "index": "Grégoire de Nysse - Homélie contre les usuriers, 1853.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 33494,
+   "sha256": "b35044509ed4f004ded20e728c8e8997cde77f5fe29f420ff3a06bdea9f2690b"
+  },
+  {
+   "id": "gregory-of-nyssa-melece",
+   "author": "Gregorius Nyssenus",
+   "title": "Oratio funebris in Meletium episcopum",
+   "edition": "Éloge funèbre de saint Mélèce. Paris: Hachette, 1853; tr. Édouard Sommer",
+   "file": "french-thought/gregory-of-nyssa-melece.xml",
+   "index": "Grégoire de Nysse - Éloge funèbre de saint Mélèce, 1853.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 27485,
+   "sha256": "7f515c7123c0d61986f61107df9d96d50cc84aef90efc24ecb61572bb289bc9b"
+  },
+  {
+   "id": "gregory-of-nyssa-discours-catechetique",
+   "author": "Gregorius Nyssenus",
+   "title": "Oratio catechetica magna",
+   "edition": "Discours catéchétique. Paris: Alphonse Picard, 1908; tr. Louis Méridier; ed. Hippolyte Hemmer and Paul Lejay",
+   "file": "french-thought/gregory-of-nyssa-discours-catechetique.xml",
+   "index": "Grégoire de Nysse - Discours catéchétique, 1908.djvu",
+   "pagelist": "1to6=- 7to10=np 11=1 11to96=roman 97=1 312to320=-",
+   "translators": [
+    "Louis Méridier"
+   ],
+   "editors": [
+    "Hippolyte Hemmer",
+    "Paul Lejay"
+   ],
+   "bytes": 179809,
+   "sha256": "cca0f2284191c07f907e2617590e61ed5d09b2594f9ab322b8201e8991569bdc"
+  },
+  {
+   "id": "chrysostom-flavien",
+   "author": "Joannes Chrysostomus",
+   "title": "Ad populum Antiochenum homilia XXI (De statuis)",
+   "edition": "Homélie sur le retour de l’évêque Flavien. Paris: Hachette, 1853; tr. Édouard Sommer",
+   "file": "french-thought/chrysostom-flavien.xml",
+   "index": "Jean Chrysostome - Homélie sur le retour de l’évêque Flavien, 1853.djvu",
+   "pagelist": "1to4=np 5=1",
+   "translators": [
+    "Édouard Sommer"
+   ],
+   "bytes": 47801,
+   "sha256": "2ceee3e4685142e8f30ce31c9dfa7ef36e2a615ca7d61d1a0f410ae476b1583c"
+  },
+  {
+   "id": "constant-esprit-de-conquete",
+   "author": "Benjamin Constant",
+   "title": "De l’esprit de conquête",
+   "edition": "Paris: Ficker, 1914",
+   "file": "french-thought/constant-esprit-de-conquete.xml",
+   "index": "Constant - De l'esprit de conquête, Ficker, 1914.djvu",
+   "pagelist": "",
+   "bytes": 86511,
+   "sha256": "13817bebf7298f60ff2c7b37671d368d5a07c0cbb357dfdc8b8709c3d559fbe9"
+  },
+  {
+   "id": "constant-oeuvres-politiques",
+   "author": "Benjamin Constant",
+   "title": "Œuvres politiques",
+   "edition": "Paris: Charpentier, 1874; ed. Charles Louandre",
+   "file": "french-thought/constant-oeuvres-politiques.xml",
+   "index": "Constant - Œuvres politiques, 1874.djvu",
+   "pagelist": "from=1 to=32 1to4=\"-\" 5=1 5to32=\"roman\"",
+   "editors": [
+    "Charles Louandre"
+   ],
+   "bytes": 834859,
+   "sha256": "4d1677a97892336bc2022bf7581fd0e7b5cbba258fb535015e09921a9139b2cc"
+  },
+  {
+   "id": "benedict-regle",
+   "author": "Benedict of Nursia",
+   "title": "Regula",
+   "edition": "La Règle de saint Benoît. Paris: Rusand, 1824; tr. a Benedictine monk",
+   "file": "french-thought/benedict-regle.xml",
+   "index": "Regle de saint Benoit 1689 - Rusand, 1824.djvu",
+   "pagelist": "1to6=\"—\" 7=\"t\" 8=\"—\" 9=5 263to266=\"—\"",
+   "translators": [
+    "a Benedictine monk"
+   ],
+   "bytes": 204269,
+   "sha256": "0437609ab2a1340924a1b2ceba7e06d72cdac9759caa9fc70589cf4de778afd1"
+  },
+  {
+   "id": "mandeville-abeilles-1",
+   "author": "Bernard Mandeville",
+   "title": "La Fable des abeilles, tome 1",
+   "edition": "Londres: Jean Nourse, 1740; tr. Jean Bertrand",
+   "file": "french-thought/mandeville-abeilles-1.xml",
+   "index": "Bernard Mandeville, La Fable des abeilles, ou les Fripons devenus honnêtes gens, avec le commentaire où l'on prouve que les vices des particuliers tendent à l'avantage du public (par Mandeville), t. 1, Jean Nourse, 1740.pdf",
+   "pagelist": "1to5=— 6=1 6to27=roman 28to29=— 30=1 363=\"TDM des 4 tomes\"",
+   "translators": [
+    "Jean Bertrand"
+   ],
+   "bytes": 519763,
+   "sha256": "313f12d989702d3e68c1d5d7155a66a9a839059fda16bac53b15b8397f4998d6"
+  },
+  {
+   "id": "mandeville-abeilles-2",
+   "author": "Bernard Mandeville",
+   "title": "La Fable des abeilles, tome 2",
+   "edition": "Londres: Jean Nourse, 1740; tr. Jean Bertrand",
+   "file": "french-thought/mandeville-abeilles-2.xml",
+   "index": "Bernard Mandeville, La Fable des abeilles, ou les Fripons devenus honnêtes gens, avec le commentaire où l'on prouve que les vices des particuliers tendent à l'avantage du public (par Mandeville), t. 2, Jean Nourse, 1740.pdf",
+   "pagelist": "1=— 2=pg-tit 3=— 4=1 271=—",
+   "translators": [
+    "Jean Bertrand"
+   ],
+   "bytes": 386959,
+   "sha256": "ec5122b3167504442381c28114f6a0c351bd241775682a0ceabf4147ae935ae8"
+  },
+  {
+   "id": "mandeville-abeilles-3",
+   "author": "Bernard Mandeville",
+   "title": "La Fable des abeilles, tome 3",
+   "edition": "Londres: Jean Nourse, 1740; tr. Jean Bertrand",
+   "file": "french-thought/mandeville-abeilles-3.xml",
+   "index": "Bernard Mandeville, La Fable des abeilles, ou les Fripons devenus honnêtes gens, avec le commentaire où l'on prouve que les vices des particuliers tendent à l'avantage du public (par Mandeville), t. 3, Jean Nourse, 1740.pdf",
+   "pagelist": "1to7=— 8=pag-tit 9=— 10=1 9to57=roman 58=1 340to345=—",
+   "translators": [
+    "Jean Bertrand"
+   ],
+   "bytes": 473511,
+   "sha256": "95d0459745233cff3afe1a9673552cd60db26fed798056cba719add6da14c4e1"
+  },
+  {
+   "id": "mandeville-abeilles-4",
+   "author": "Bernard Mandeville",
+   "title": "La Fable des abeilles, tome 4",
+   "edition": "Londres: Jean Nourse, 1740; tr. Jean Bertrand",
+   "file": "french-thought/mandeville-abeilles-4.xml",
+   "index": "Bernard Mandeville, La Fable des abeilles, ou les Fripons devenus honnêtes gens, avec le commentaire où l'on prouve que les vices des particuliers tendent à l'avantage du public (par Mandeville), t. 4, Jean Nours.pdf",
+   "pagelist": "1=— 2=pag-tit 3=— 4=1",
+   "translators": [
+    "Jean Bertrand"
+   ],
+   "bytes": 401880,
+   "sha256": "824b73852562e95ac1231a428386a4ea171920cc17cf92a536a1f26be0bcf062"
+  },
+  {
+   "id": "pascal-pensees-1",
+   "author": "Blaise Pascal",
+   "title": "Pensées, tome 1",
+   "edition": "Œuvres de Blaise Pascal, tome 12. Paris: Hachette, 1925; ed. Léon Brunschvicg",
+   "file": "french-thought/pascal-pensees-1.xml",
+   "index": "Œuvres de Blaise Pascal, XII.djvu",
+   "pagelist": "1to10=- 11to14=np 15=titre 16=- 17to326=roman 17=1 327=titre 328=- 329=1 430=- 431to432=TdM 433to440=-",
+   "editors": [
+    "Léon Brunschvicg"
+   ],
+   "bytes": 1054808,
+   "sha256": "baa217b94d65ef15b5ba32b90d9324a36d4b011b7455f2ac727a0424a413304b"
+  },
+  {
+   "id": "pascal-pensees-2",
+   "author": "Blaise Pascal",
+   "title": "Pensées, tome 2",
+   "edition": "Œuvres de Blaise Pascal, tome 13. Paris: Hachette, 1921; ed. Léon Brunschvicg",
+   "file": "french-thought/pascal-pensees-2.xml",
+   "index": "Œuvres de Blaise Pascal, XIII.djvu",
+   "pagelist": "1to10=- 11to16=np 15=titre 17=1 460to468=-",
+   "editors": [
+    "Léon Brunschvicg"
+   ],
+   "bytes": 931505,
+   "sha256": "5c629a22a9fd482da0f3374189b48514ef1de67c4460a1d4f3d0225e97e72116"
+  },
+  {
+   "id": "pascal-pensees-3",
+   "author": "Blaise Pascal",
+   "title": "Pensées, tome 3",
+   "edition": "Œuvres de Blaise Pascal, tome 14. Paris: Hachette, 1921; ed. Léon Brunschvicg",
+   "file": "french-thought/pascal-pensees-3.xml",
+   "index": "Œuvres de Blaise Pascal, XIV.djvu",
+   "pagelist": "1to10=- 11to16=np 15=titre 17=1 442to452=-",
+   "editors": [
+    "Léon Brunschvicg"
+   ],
+   "bytes": 843124,
+   "sha256": "18a3e7e0d189bd9af1eed4f872bf5e256eec08962ff146c3bb9dabc753f460c1"
+  },
+  {
+   "id": "boethius-consolation",
+   "author": "Boethius",
+   "title": "De consolatione philosophiae",
+   "edition": "La Consolation philosophique. Paris: Hachette, 1861; tr. Louis Judicis de Mirandol",
+   "file": "french-thought/boethius-consolation.xml",
+   "index": "Boethius - Consolation 1865.djvu",
+   "pagelist": "1=\"-\" 2=\"-\" 3=titre 4=\"-\" 5=1 5to84=roman 85=1 493=TdM",
+   "translators": [
+    "Louis Judicis de Mirandol"
+   ],
+   "bytes": 621171,
+   "sha256": "3fc022f88f7c8f884b9a62dcd2aa1e62c387aafd8d29d6da116b37536c0047ac"
+  },
+  {
+   "id": "beccaria-delits-et-peines",
+   "author": "Cesare Beccaria",
+   "title": "Des délits et des peines",
+   "edition": "Paris: Brière, 1822; tr. Collin de Plancy",
+   "file": "french-thought/beccaria-delits-et-peines.xml",
+   "index": "Beccaria - Des délits et des peines, traduction CY, Brière, 1822.djvu",
+   "pagelist": "from=1 to=2 1to2=—",
+   "translators": [
+    "Collin de Plancy"
+   ],
+   "bytes": 528364,
+   "sha256": "fc161ea421660a38dc2469489003fa43dae83cf106f2b2f9b4b094768ea54873"
+  },
+  {
+   "id": "fourier-esprit-irreligieux",
+   "author": "Charles Fourier",
+   "title": "Sur l’esprit irréligieux des modernes et dernières analogies",
+   "edition": "Paris: Librairie phalanstérienne, 1850",
+   "file": "french-thought/fourier-esprit-irreligieux.xml",
+   "index": "Fourier - Sur l'esprit irréligieux des modernes et dernières analogies 1850.djvu",
+   "pagelist": "1to4=- 5=1 69to72=-",
+   "bytes": 177783,
+   "sha256": "3888d8600912eb9a6f8cd9a021e7fcde4a8da1a5ff1e822994e1aa50898a6203"
+  },
+  {
+   "id": "secretan-droits-de-l-humanite",
+   "author": "Charles Secrétan",
+   "title": "Les Droits de l’humanité",
+   "edition": "Paris: Félix Alcan; Lausanne: Payot, 1912",
+   "file": "french-thought/secretan-droits-de-l-humanite.xml",
+   "index": "Secrétan – Les Droits de l’humanité, 1912.djvu",
+   "pagelist": "1to6=- 7=t 8=np 9=T 10=np 11=i 12=ii 13=iii 14=- 15=1 365=TDM 366to370=-",
+   "bytes": 341200,
+   "sha256": "3203a31f6315e9ade8f5914f7e53d132ba1c93f18379c9a247d59efafb44fe0a"
+  },
+  {
+   "id": "dupuis-origine-des-cultes",
+   "author": "Charles-François Dupuis",
+   "title": "Abrégé de l’origine de tous les cultes",
+   "edition": "Paris: chez tous les libraires, 1847",
+   "file": "french-thought/dupuis-origine-des-cultes.xml",
+   "index": "Dupuis - Abrégé de l’origine de tous les cultes, 1847.djvu",
+   "pagelist": "1to14=- 15=1 533to534=TdM 535to539=-",
+   "bytes": 852363,
+   "sha256": "6bca255a61981033d9b52484eae554e05b808c6562e796507b030bf7b8772a3e"
+  },
+  {
+   "id": "bernard-science-experimentale",
+   "author": "Claude Bernard",
+   "title": "La Science expérimentale",
+   "edition": "Paris: J.-B. Baillière et fils, 1878",
+   "file": "french-thought/bernard-science-experimentale.xml",
+   "index": "Bernard - La science expérimentale.djvu",
+   "pagelist": "1=— 2=1 443to478=—",
+   "bytes": 473855,
+   "sha256": "af6f88b7ee0f2190de8bf351d1fbcbaf5ccce87ec727b054047ed20d1494c082"
+  },
+  {
+   "id": "bernard-medecine-experimentale",
+   "author": "Claude Bernard",
+   "title": "Introduction à l’étude de la médecine expérimentale",
+   "edition": "Paris: J. B. Baillière, 1865",
+   "file": "french-thought/bernard-medecine-experimentale.xml",
+   "index": "Bernard - Introduction à l’étude de la médecine expérimentale, Baillière, 1865.djvu",
+   "pagelist": "1to10=- 11=5 403to406=TDM 407to412=-",
+   "bytes": 676434,
+   "sha256": "68e383f55d9105b1ab455c9612633d8d93bef357a7e67456b632af11aec55862"
+  },
+  {
+   "id": "helvetius-1",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 1: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-1.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 1.djvu",
+   "pagelist": "1to4=- 3=frontispice 5=5 5to10=roman 11=1 198=- 199=188 200=- 201=189 1298to299=-",
+   "bytes": 223177,
+   "sha256": "b737ce7eb6c6705d596fdbc45f3156a10d0e39f8ec6945fdcd086afd53877be5"
+  },
+  {
+   "id": "helvetius-2",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 2: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-2.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 2.djvu",
+   "pagelist": "1to2=- 3=1",
+   "bytes": 244092,
+   "sha256": "c781919e0bd7d2be597548df3fba6ef2a5c9eeceacb8497484dfd0b362f44b6c"
+  },
+  {
+   "id": "helvetius-3",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 3: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-3.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 3.djvu",
+   "pagelist": "1to2=- 3=1",
+   "bytes": 244366,
+   "sha256": "9cc3ebf81ed34fe0ba17dd873204381e5158e1570584f385f59a8fa2c0f7fd31"
+  },
+  {
+   "id": "helvetius-4",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 4: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-4.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 4.djvu",
+   "pagelist": "1to2=- 3=1",
+   "bytes": 231710,
+   "sha256": "fee59663f579f90a284fc5dfb7fa70f1f25e5f1ee80ea94b50443cce24d0a919"
+  },
+  {
+   "id": "helvetius-5",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 5: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-5.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 5.djvu",
+   "pagelist": "1to2=- 3=1",
+   "bytes": 223227,
+   "sha256": "683d387396dc1e9c4e86d3198c03ab25ab11739c1375bb7f0f0ad61996e29fb9"
+  },
+  {
+   "id": "helvetius-6",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 6: De l’esprit",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-6.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 6.djvu",
+   "pagelist": "1to2=- 3=1 210to238=TdM",
+   "bytes": 181283,
+   "sha256": "0b2cceb85ba5f4b64060e5592f10fe5fe5940dac4915ebd28a416fa254c9073c"
+  },
+  {
+   "id": "helvetius-7",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 7: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-7.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 7.djvu",
+   "pagelist": "1to3=- 4=7 4to15=roman 16=1",
+   "bytes": 213979,
+   "sha256": "a3740b2d9ff64799a1df733f7a431a73643075e9cc1c6ae47265b9b318d974a6"
+  },
+  {
+   "id": "helvetius-8",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 8: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-8.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 8.djvu",
+   "pagelist": "1to3=- 4=1",
+   "bytes": 242552,
+   "sha256": "394b2030f42320dba57e4e3fbd9d32a5ce423cc41ebcf48f6798376a401c9eeb"
+  },
+  {
+   "id": "helvetius-9",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 9: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-9.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 9.djvu",
+   "pagelist": "1to3=- 4=1",
+   "bytes": 214682,
+   "sha256": "445ebe26f5e47c2171f7171fe23728a4db2cfeae262e5505cf33c37429059cd2"
+  },
+  {
+   "id": "helvetius-10",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 10: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-10.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 10.djvu",
+   "pagelist": "1to3=- 4=7",
+   "bytes": 194217,
+   "sha256": "10e504aa4d833b4f7ff0e4249b2f8ea0639a3309e49a2b81fc5aab3a6780e3ce"
+  },
+  {
+   "id": "helvetius-11",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 11: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-11.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 11.djvu",
+   "pagelist": "1to3=- 4=1",
+   "bytes": 190223,
+   "sha256": "15b8a701992dcbcd49ce1e894e0c7e017a9b7f9abe00a0a808024869121e8da3"
+  },
+  {
+   "id": "helvetius-12",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 12: De l’homme",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-12.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 12.djvu",
+   "pagelist": "1=frontispice 2=5 169=Sommaire",
+   "bytes": 137993,
+   "sha256": "501bac5b92017c41fde3c48ce555ce8b95d840096a15dcbde85cad8c95e93fce"
+  },
+  {
+   "id": "helvetius-13",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 13",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-13.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 13.djvu",
+   "pagelist": "1to3=- 4=9",
+   "bytes": 231355,
+   "sha256": "a59bd83b75d19c817a7f0c1ec2a7cf6dcc96f9b417b1b7979a29aa5d76777c8f"
+  },
+  {
+   "id": "helvetius-14",
+   "author": "Claude-Adrien Helvétius",
+   "title": "Œuvres complètes, tome 14: Lettres",
+   "edition": "Paris: P. Didot l’aîné, an III (1795)",
+   "file": "french-thought/helvetius-14.xml",
+   "index": "Helvétius - Œuvres complètes d’Helvétius, tome 14.djvu",
+   "pagelist": "1to3=- 4=7",
+   "bytes": 148989,
+   "sha256": "07df02fcdd8561c36e08ad50361d8d40d2939530073d71c4e89f1c3f0f58e853"
+  },
+  {
+   "id": "genoude-peres-1",
+   "author": "Church Fathers",
+   "title": "Les Pères de l’Église, tome 1",
+   "edition": "Paris: Sapia, 1837; ed. Antoine-Eugène de Genoude",
+   "file": "french-thought/genoude-peres-1.xml",
+   "index": "Genoude - Les Pères de l'Eglise, vol. 1.djvu",
+   "pagelist": "1to28=roman 29=1",
+   "editors": [
+    "Antoine-Eugène de Genoude"
+   ],
+   "bytes": 988936,
+   "sha256": "cbc95858d740dc9181d153aede9c9cd2a9321306cd86723450da0a11afc4641d"
+  },
+  {
+   "id": "genoude-peres-2",
+   "author": "Church Fathers",
+   "title": "Les Pères de l’Église, tome 2",
+   "edition": "Paris: Sapia, 1838; ed. Antoine-Eugène de Genoude",
+   "file": "french-thought/genoude-peres-2.xml",
+   "index": "Genoude - Les Pères de l'Eglise, vol. 2.djvu",
+   "pagelist": "1to4=- 5=1 5to32=roman 33=1",
+   "editors": [
+    "Antoine-Eugène de Genoude"
+   ],
+   "bytes": 1130904,
+   "sha256": "72e341700ece9d98153d0119d0b25dbeb05ec74e44d6a8d8e1f9c3186214cc95"
+  },
+  {
+   "id": "genoude-peres-3",
+   "author": "Church Fathers",
+   "title": "Les Pères de l’Église, tome 3: Contre les hérésies",
+   "edition": "Paris: Sapia, 1838; ed. Antoine-Eugène de Genoude",
+   "file": "french-thought/genoude-peres-3.xml",
+   "index": "Genoude - Les Pères de l'Eglise, vol. 3.djvu",
+   "pagelist": "1to4=- 5=1 5to56=roman 57=1",
+   "editors": [
+    "Antoine-Eugène de Genoude"
+   ],
+   "bytes": 1431117,
+   "sha256": "3f5838325fe33abf372bc2d4ad9725a12bb2314789525785f79acbac354d77f0"
+  },
+  {
+   "id": "genoude-peres-5",
+   "author": "Church Fathers",
+   "title": "Les Pères de l’Église, tome 5: Les Stromates",
+   "edition": "Paris: Sapia, 1839; ed. Antoine-Eugène de Genoude",
+   "file": "french-thought/genoude-peres-5.xml",
+   "index": "Genoude - Les Pères de l'Eglise, vol. 5.djvu",
+   "pagelist": "1to4=- 5=1 687to688=Errata 689=TdM",
+   "editors": [
+    "Antoine-Eugène de Genoude"
+   ],
+   "bytes": 1544384,
+   "sha256": "08d5e97e2e92d43e365543c97c004a4ccb05675a70cb45602f78c400b93639d2"
+  },
+  {
+   "id": "hume-oeuvres-1",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 1: Essais sur l’entendement humain",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-1.xml",
+   "index": "Hume - Œuvres philosophiques, tome 1, 1788.djvu",
+   "pagelist": "from=1 to=272 1to4=- 5=np 6=- 7=Titre 8=- 9=1 271=TdM 272=-",
+   "bytes": 572563,
+   "sha256": "033faa76668b0aa06614b76048e88439adc5e99f6b84425c7d99e88934cb0de4"
+  },
+  {
+   "id": "hume-oeuvres-3",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 3: Histoire naturelle de la religion",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-3.xml",
+   "index": "Hume - Œuvres philosophiques, tome 3, 1788.djvu",
+   "pagelist": "1to4=- 5=np 6=- 7=Titre 8=- 9=1 208=TdM 209to212=-",
+   "bytes": 233404,
+   "sha256": "55e0641f84f7dc362afe79ea534e02bd809fee441aeea76333f1d05c84681c7a"
+  },
+  {
+   "id": "hume-oeuvres-4",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 4: Dissertations",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-4.xml",
+   "index": "Hume - Œuvres philosophiques, tome 4, 1788.djvu",
+   "pagelist": "1to4=- 5=np 6=- 7=Titre 8=- 9=1 144=TdM 145to148=-",
+   "bytes": 149675,
+   "sha256": "52c2d60bd23166dd726199524fd7f80994414ab5bd1657fa4344d5d1520af4d9"
+  },
+  {
+   "id": "hume-oeuvres-5",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 5: Recherches sur les principes de la morale",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-5.xml",
+   "index": "Hume - Œuvres philosophiques, tome 5, 1788.djvu",
+   "pagelist": "1to4=- 5=np 6=- 7=Titre 8=- 9=1 326to327=TdM 328to332=-",
+   "bytes": 377638,
+   "sha256": "e4493ed919b5d51870be88fdc0463333577b87f8722ad74453973df0c0d75622"
+  },
+  {
+   "id": "hume-oeuvres-6",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 6: Essais moraux et politiques",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-6.xml",
+   "index": "Hume - Œuvres philosophiques, tome 6, 1788.djvu",
+   "pagelist": "1to4=- 5=titre 6=- 7=couv. 8=- 9=1 424=TdM 425to428=-",
+   "bytes": 492228,
+   "sha256": "4cabc0b1bec44f3e7c596167b86ac444c91ebb0335d29fb6a3c2f3a2a84dff16"
+  },
+  {
+   "id": "hume-oeuvres-7",
+   "author": "David Hume",
+   "title": "Œuvres philosophiques, tome 7: Essais sur le commerce",
+   "edition": "Londres, 1788",
+   "file": "french-thought/hume-oeuvres-7.xml",
+   "index": "Hume - Œuvres philosophiques, tome 7, 1788.djvu",
+   "pagelist": "1to8=— 5=T 9=1 277=TdM",
+   "bytes": 306656,
+   "sha256": "fbbbf1ee8b57fda405717f33d17ad4d39589ac5cd2cdc191cd17ef3774ed538c"
+  },
+  {
+   "id": "hume-dialogues",
+   "author": "David Hume",
+   "title": "Dialogues sur la religion naturelle",
+   "edition": "Édimbourg, 1779",
+   "file": "french-thought/hume-dialogues.xml",
+   "index": "Hume - Dialogues sur la religion naturelle, 1779.djvu",
+   "pagelist": "1to4=- 5=FT 6=- 7=Titre 8=- 9to12=\"roman\" 9=1 13=1 305to307=- 308=TdM",
+   "bytes": 276875,
+   "sha256": "b2d99194dc4e74348e56cabdb63da626495e31f406a6a475aa9cbf0da84d2f18"
+  },
+  {
+   "id": "diderot-neveu-de-rameau",
+   "author": "Denis Diderot",
+   "title": "Le Neveu de Rameau",
+   "edition": "Paris: Poulet-Malassis, 1862; ed. Charles Asselineau",
+   "file": "french-thought/diderot-neveu-de-rameau.xml",
+   "index": "Diderot - Le Neveu de Rameau.djvu",
+   "pagelist": "1=1",
+   "editors": [
+    "Charles Asselineau"
+   ],
+   "bytes": 202988,
+   "sha256": "c2ee4521286e62e156fd120eb220e1e08fa62bd0c74696ccb6e53521c3add050"
+  },
+  {
+   "id": "diderot-oeuvres-2",
+   "author": "Denis Diderot",
+   "title": "Œuvres complètes, tome 2: Philosophie",
+   "edition": "Paris: Garnier frères, 1875; ed. Jules Assézat and Maurice Tourneux",
+   "file": "french-thought/diderot-oeuvres-2.xml",
+   "index": "Diderot - Œuvres complètes, éd. Assézat, II.djvu",
+   "pagelist": "1to6=- 7to10=np 11=1 541to548=-",
+   "editors": [
+    "Jules Assézat",
+    "Maurice Tourneux"
+   ],
+   "bytes": 1166177,
+   "sha256": "4836f6d85fa36b8be77571bd372b8f5ef209bb9dabf9cdba52d4fc18a51bbfef"
+  },
+  {
+   "id": "diderot-oeuvres-4",
+   "author": "Denis Diderot",
+   "title": "Œuvres complètes, tome 4: Philosophie, romans",
+   "edition": "Paris: Garnier frères, 1875; ed. Jules Assézat and Maurice Tourneux",
+   "file": "french-thought/diderot-oeuvres-4.xml",
+   "index": "Diderot - Œuvres complètes, éd. Assézat, IV.djvu",
+   "pagelist": "1to10=\"—\" 503to506=\"tdm\" 507to512=\"—\" 11=1",
+   "editors": [
+    "Jules Assézat",
+    "Maurice Tourneux"
+   ],
+   "bytes": 1087549,
+   "sha256": "d3247b4fb9b105887fda50ac7bf85419732b1bbd36aa90b9c891a846396372f9"
+  },
+  {
+   "id": "burke-sublime",
+   "author": "Edmund Burke",
+   "title": "Recherche philosophique sur l’origine de nos idées du sublime et du beau",
+   "edition": "Paris: Pichon et Depierreux, 1803; tr. E. Lagentie de Lavaïsse",
+   "file": "french-thought/burke-sublime.xml",
+   "index": "Burke Edmund - Recherche philosophique sur l origine de nos idees du sublime et du beau - 1803.djvu",
+   "pagelist": "1to4=- 5to7=np 8=- 9to43=roman 9=5 44=Err 45=21 349to352=-",
+   "translators": [
+    "E. Lagentie de Lavaïsse"
+   ],
+   "bytes": 404421,
+   "sha256": "2081f1595d5d60f3a38b18ddae1c1ae332584bbfd58cc5602c43ba6138e2ac26"
+  },
+  {
+   "id": "burke-revolution",
+   "author": "Edmund Burke",
+   "title": "Réflexions sur la révolution de France",
+   "edition": "Paris: Adrien Égron, 1819; tr. J. A. A.",
+   "file": "french-thought/burke-revolution.xml",
+   "index": "Réflexions sur la révolution de France.pdf",
+   "pagelist": "1to9=- 10=couv. 11=- 12=5 12to37=roman 38=1",
+   "translators": [
+    "J. A. A."
+   ],
+   "bytes": 817813,
+   "sha256": "4b3352c10bc82d201f4c702e04f63d29fedc280cb97798273344de799a37d237"
+  },
+  {
+   "id": "kant-raison-pure-introduction",
+   "author": "Immanuel Kant",
+   "title": "Critique de la raison pure, introduction du traducteur",
+   "edition": "Paris: Germer Baillière, 1869; tr. Jules Barni",
+   "file": "french-thought/kant-raison-pure-introduction.xml",
+   "index": "Kant - Critique de la raison pure, I-Intro.djvu",
+   "pagelist": "from=1 to=6 1to6=-",
+   "translators": [
+    "Jules Barni"
+   ],
+   "bytes": 409431,
+   "sha256": "fa1e25feef1497330948b1203a42ae5142418aceb9585d1ef8a5c43455e05dc9"
+  },
+  {
+   "id": "kant-raison-pure-1",
+   "author": "Immanuel Kant",
+   "title": "Critique de la raison pure, tome 1",
+   "edition": "Paris: Germer Baillière, 1869; tr. Jules Barni",
+   "file": "french-thought/kant-raison-pure-1.xml",
+   "index": "Kant - Critique de la raison pure, I.djvu",
+   "pagelist": "from=1 to=4 1=1",
+   "translators": [
+    "Jules Barni"
+   ],
+   "bytes": 769083,
+   "sha256": "a90f87da3ca627aef8b5b9adfbe14e46817456296bedfca9128765ba067e3794"
+  },
+  {
+   "id": "kant-raison-pure-2",
+   "author": "Immanuel Kant",
+   "title": "Critique de la raison pure, tome 2",
+   "edition": "Paris: Germer Baillière, 1869; tr. Jules Barni",
+   "file": "french-thought/kant-raison-pure-2.xml",
+   "index": "Kant - Critique de la raison pure, II.djvu",
+   "pagelist": "from=1 to=13 1to13=-",
+   "translators": [
+    "Jules Barni"
+   ],
+   "bytes": 916043,
+   "sha256": "a6020550d3415ef53b708338f3443207137ab27e7a4e8afa1188df112c771347"
+  },
+  {
+   "id": "kant-raison-pratique",
+   "author": "Immanuel Kant",
+   "title": "Critique de la raison pratique",
+   "edition": "Paris: Ladrange, 1848; tr. Jules Barni",
+   "file": "french-thought/kant-raison-pratique.xml",
+   "index": "Kant-Critique de la raison pratique, trad. Barni, 1848.djvu",
+   "pagelist": "from=1 to=11 1to111=-",
+   "translators": [
+    "Jules Barni"
+   ],
+   "bytes": 677442,
+   "sha256": "fcbc7842b51b8227cd8a46899127fcb816b9a5d7e827d979fdebf44d64684ff9"
+  },
+  {
+   "id": "kant-prolegomenes",
+   "author": "Immanuel Kant",
+   "title": "Prolégomènes à toute métaphysique future",
+   "edition": "Paris: Ladrange, 1865; tr. Joseph Tissot",
+   "file": "french-thought/kant-prolegomenes.xml",
+   "index": "Kant - Prolégomènes à toute métaphysique future, trad. Tissot, 1865.djvu",
+   "pagelist": "from=1 to=4 1=1_",
+   "translators": [
+    "Joseph Tissot"
+   ],
+   "bytes": 804942,
+   "sha256": "bb1a8eaa74d942c8c7ce002d74886e11d2c1a61ca5731cba7c8f1d5d646327ae"
+  },
+  {
+   "id": "kant-doctrine-de-la-vertu",
+   "author": "Immanuel Kant",
+   "title": "Doctrine de la vertu",
+   "edition": "Paris: Auguste Durand, 1855; tr. Jules Barni",
+   "file": "french-thought/kant-doctrine-de-la-vertu.xml",
+   "index": "Kant - Doctrine de la vertu.djvu",
+   "pagelist": "from=1 to=10 1to10=-",
+   "translators": [
+    "Jules Barni"
+   ],
+   "bytes": 801172,
+   "sha256": "469d9cc79aefea152c1fc308b64ff5836ac611b375e112866d5233637a004406"
+  },
+  {
+   "id": "kant-pedagogie",
+   "author": "Immanuel Kant",
+   "title": "Traité de pédagogie",
+   "edition": "Paris: Félix Alcan, 1886; tr. Jules Barni; ed. Raymond Thamin",
+   "file": "french-thought/kant-pedagogie.xml",
+   "index": "Kant-Traité de pédagogie (trad. Barni), 1886.pdf",
+   "pagelist": "",
+   "translators": [
+    "Jules Barni"
+   ],
+   "editors": [
+    "Raymond Thamin"
+   ],
+   "bytes": 250324,
+   "sha256": "5b39b2a19405b9cf1f686668ae0b1be771ad62c824238931287b25fe39c75206"
+  },
+  {
+   "id": "hello-plateaux-de-la-balance",
+   "author": "Ernest Hello",
+   "title": "Les Plateaux de la balance",
+   "edition": "Paris: Perrin, 1923",
+   "file": "french-thought/hello-plateaux-de-la-balance.xml",
+   "index": "Hello-Les Plateaux de la balance, Perrin, 1923.djvu",
+   "pagelist": "1to10=\"—\" 11=titre 12=\"—\" 13=titre 14=\"—\" 15=1 15to26=roman 22=— 26=— 27=1 52=— 166=— 178=— 202=— 234=— 252=— 253=DBL 254=— 262=— 282=— 290=— 360=— 371to376=\"—\"",
+   "bytes": 499383,
+   "sha256": "d5ad8d0862f01415df17e815439527dad3b7366fec960bb16a8869231a970d62"
+  },
+  {
+   "id": "renan-vie-de-jesus",
+   "author": "Ernest Renan",
+   "title": "Vie de Jésus",
+   "edition": "24e éd. Paris: Calmann Lévy, 1895",
+   "file": "french-thought/renan-vie-de-jesus.xml",
+   "index": "Renan - Vie de Jesus, edition revue, 1895.djvu",
+   "pagelist": "1to10=\"—\" 11=\"T\" 12=\"—\" 13to120=roman 13=1 121=1 673to680=\"—\"",
+   "bytes": 1017031,
+   "sha256": "b0b6f155688ff2c2ff3702915778ec9a9ab82c739b810dcb648b039cad242de9"
+  },
+  {
+   "id": "renan-jesus",
+   "author": "Ernest Renan",
+   "title": "Jésus",
+   "edition": "Paris: Michel Lévy frères, 1864",
+   "file": "french-thought/renan-jesus.xml",
+   "index": "Renan - Jesus, Levy, 1864.djvu",
+   "pagelist": "1to16=\"—\" 17=\"T\" 18=\"—\" 19=1 19to28=roman 29=1 291to296=\"—\"",
+   "bytes": 377402,
+   "sha256": "944568d731b88c7fa70bcbeecbe5b41d385041592b0ca0a5813d1ca083077d45"
+  },
+  {
+   "id": "renan-apotres",
+   "author": "Ernest Renan",
+   "title": "Les Apôtres",
+   "edition": "Paris: Michel Lévy frères, 1866",
+   "file": "french-thought/renan-apotres.xml",
+   "index": "Renan - Histoire des origines du christianisme - 2 Les Apotres, Levy, 1866.djvu",
+   "pagelist": "1to6=\"—\" 7=\"T\" 8=\"—\" 9=1 9to72=roman 73=1 459to460=TdM 462to466=\"—\"",
+   "bytes": 692331,
+   "sha256": "47b443924200333280672174737359aac302169438fad68e216af1065d8a0cbe"
+  },
+  {
+   "id": "renan-saint-paul",
+   "author": "Ernest Renan",
+   "title": "Saint Paul",
+   "edition": "Paris: Michel Lévy frères, 1869",
+   "file": "french-thought/renan-saint-paul.xml",
+   "index": "Renan - Histoire des origines du christianisme - 3 Saint Paul, Levy, 1869.djvu",
+   "pagelist": "1to8=\"—\" 9=T 10=\"—\" 11=1 11to87=roman 88to90=\"—\" 91=1 661to662=\"TdM\"",
+   "bytes": 1017516,
+   "sha256": "2208d9b2a3d088992c584078da0e4449037c974426e1a8e9a12692ecd36bca08"
+  },
+  {
+   "id": "renan-antechrist",
+   "author": "Ernest Renan",
+   "title": "L’Antéchrist",
+   "edition": "Paris: Michel Lévy frères, 1873",
+   "file": "french-thought/renan-antechrist.xml",
+   "index": "Renan - Histoire des origines du christianisme - 4 Antechrist, Levy, 1873.djvu",
+   "pagelist": "1to12=\"—\" 13=\"T\" 14=\"—\" 15=1 15to66=roman 67=1 637to638=\"TdM\" 639to648=\"—\"",
+   "bytes": 1003453,
+   "sha256": "d39509bca3afc49b2a5a0a7ea9ca33136073fde77ea8d4624b0e28c6683be549"
+  },
+  {
+   "id": "renan-evangiles",
+   "author": "Ernest Renan",
+   "title": "Les Évangiles et la seconde génération chrétienne",
+   "edition": "Paris: Calmann Lévy, 1877",
+   "file": "french-thought/renan-evangiles.xml",
+   "index": "Renan - Histoire des origines du christianisme - 5 Evangiles, Levy, 1877.djvu",
+   "pagelist": "1to8=\"—\" 9=\"Titre\" 10=\"—\" 11=1 11to45=roman 46=\"—\" 47=1 597to598=\"TdM\" 599to604=\"—\"",
+   "bytes": 953282,
+   "sha256": "938385e036961bba6c5c4464bc53601cb4ff71b46f329f03185b828bd158ae8b"
+  },
+  {
+   "id": "renan-eglise-chretienne",
+   "author": "Ernest Renan",
+   "title": "L’Église chrétienne",
+   "edition": "Paris: Calmann Lévy, 1879",
+   "file": "french-thought/renan-eglise-chretienne.xml",
+   "index": "Renan - Histoire des origines du christianisme - 6 Eglise chretienne, Levy, 1879.djvu",
+   "pagelist": "1to8=\"—\" 9=\"Titre\" 10=\"—\" 11=1 12=4 11to15=roman 16=\"—\" 17=1 579to580=\"TdM\" 581to586=\"—\"",
+   "bytes": 946363,
+   "sha256": "68e2f1d269db30825aa601a68ee6f0bb5f2fc0d8a52bd4336f07bae8fe17f8ab"
+  },
+  {
+   "id": "renan-marc-aurele",
+   "author": "Ernest Renan",
+   "title": "Marc-Aurèle et la fin du monde antique",
+   "edition": "Paris: Calmann-Lévy, 1882",
+   "file": "french-thought/renan-marc-aurele.xml",
+   "index": "Renan - Marc-Aurèle et la Fin du monde antique.djvu",
+   "pagelist": "1to10=\"–\" 9=\"T\" 11to18=roman 11=1 18=- 19=1 664=- 665to666=\"TdM\" 667to672=-",
+   "bytes": 1067590,
+   "sha256": "a582d4d3538862f07311d204b4a3dfc89e18739d9ddaac9b198cdf681ac153a1"
+  },
+  {
+   "id": "renan-cantique",
+   "author": "Ernest Renan",
+   "title": "Le Cantique des cantiques",
+   "edition": "5e éd. Paris: Calmann Lévy, 1884",
+   "file": "french-thought/renan-cantique.xml",
+   "index": "Ernest Renan - Cantique des cantiques, Calmann-Levy, 1884.djvu",
+   "pagelist": "1to10=\"—\" 11=\"Titre\" 12=\"—\" 13to26=\"roman\" 13=1 27=\"Étude\" 28=\"—\" 29=1 176=\"—\" 177=\"Trad.\" 178=\"—\" 204=\"—\" 205=\"Trad.\" 206=\"—\" 239=\"TdM\" 240to246=\"—\"",
+   "bytes": 223431,
+   "sha256": "20324669b27c134a4dc0bfa4097a357e6bc2037d7ff52bdd49921b94283e0dfe"
+  },
+  {
+   "id": "renan-job",
+   "author": "Ernest Renan",
+   "title": "Le Livre de Job",
+   "edition": "Paris: Calmann-Lévy, [after 1860]",
+   "file": "french-thought/renan-job.xml",
+   "index": "Ernest Renan - Le livre de Job, Calmann-Levy, 1860.djvu",
+   "pagelist": "1to8=\"-\" 9=\"T\" 10=\"-\" 11=1 11to102=roman 103=1 303to308=\"-\"",
+   "skip": [
+    [
+     295,
+     303
+    ]
+   ],
+   "bytes": 264561,
+   "sha256": "0e2302f2e7870b3ac86bcfd8d91b52eac1d4d4e50b9ec819eb98657e4ef4bc2a"
+  },
+  {
+   "id": "renan-nation",
+   "author": "Ernest Renan",
+   "title": "Qu’est-ce qu’une nation ?",
+   "edition": "Paris: Calmann Lévy, 1882",
+   "file": "french-thought/renan-nation.xml",
+   "index": "Renan - Qu’est-ce qu’une nation ?.djvu",
+   "pagelist": "1=NP 2=NP 3=1",
+   "bytes": 46203,
+   "sha256": "81f36ab02d7fb281bc80f8d1adc37dcb3a1dfc3b42a42558815da63da9a46ce0"
+  },
+  {
+   "id": "renan-peuples-semitiques",
+   "author": "Ernest Renan",
+   "title": "De la part des peuples sémitiques dans l’histoire de la civilisation",
+   "edition": "Paris: Michel Lévy frères, 1862",
+   "file": "french-thought/renan-peuples-semitiques.xml",
+   "index": "Renan - De la part des peuples sémitiques dans l’histoire de la civilisation.djvu",
+   "pagelist": "1=1 1to6=roman 7=7 31to32=-",
+   "bytes": 44396,
+   "sha256": "f8a15078f2107f3fced5882b9fe452d5d3f85ebdb10d847122845b554e67d1ce"
+  },
+  {
+   "id": "renan-avenir-de-la-science",
+   "author": "Ernest Renan",
+   "title": "L’Avenir de la science",
+   "edition": "Paris: Calmann Lévy, 1890",
+   "file": "french-thought/renan-avenir-de-la-science.xml",
+   "index": "Renan - L’Avenir de la science, pensées de 1848.djvu",
+   "pagelist": "1=\"Table\" 2to5=- 6=\"Titre\" 7=1 7to26=roman 27=1",
+   "bytes": 1089372,
+   "sha256": "c47d020ec71a7d0f1eadb477e5fb27355349f3ad168b67e3a0dbec97e384e91c"
+  },
+  {
+   "id": "renan-souvenirs",
+   "author": "Ernest Renan",
+   "title": "Souvenirs d’enfance et de jeunesse",
+   "edition": "Paris: Calmann-Lévy, 1883",
+   "file": "french-thought/renan-souvenirs.xml",
+   "index": "Renan - Souvenirs d’enfance et de jeunesse.djvu",
+   "pagelist": "1to10=- 11=\"Titre\" 12=- 13to35=roman 13=1 36=- 37=1 448=- 449=TdM 450to458=-",
+   "bytes": 507616,
+   "sha256": "f10fcd8b04350dd018452e79a10d79065cab7e20a6229e0af96f6df1772e3954"
+  },
+  {
+   "id": "renan-judaisme",
+   "author": "Ernest Renan",
+   "title": "Le Judaïsme comme race et comme religion",
+   "edition": "Paris: Calmann-Lévy, 1883",
+   "file": "french-thought/renan-judaisme.xml",
+   "index": "Renan - Le Judaisme comme race et comme religion, 1883.djvu",
+   "pagelist": "1to10=\"—\" 11=\"T\" 12=\"—\" 13=1 43to44=\"—\" 45=\"T\" 46=\"—\" 47=1 72to92=\"—\"",
+   "bytes": 84501,
+   "sha256": "a3df0e13a6cd17233f057c30404f3c2f41834bb9814d8dc75d60ba6f0f172a41"
+  },
+  {
+   "id": "morelly-code-de-la-nature",
+   "author": "Étienne-Gabriel Morelly",
+   "title": "Code de la nature",
+   "edition": "Paris: Paul Masgana, 1841; ed. François Villegardelle",
+   "file": "french-thought/morelly-code-de-la-nature.xml",
+   "index": "Etienne-Gabriel Morelly - Code De La Nature.djvu",
+   "pagelist": "1=\"T\" 2=\"—\" 36=\"—\" 38=\"—\" 40=\"—\" 148=\"—\" 178=\"—\" 180=\"—\" 208=\"—\" 214to252=\"—\"",
+   "editors": [
+    "François Villegardelle"
+   ],
+   "bytes": 369340,
+   "sha256": "58f4cee3d5edaed95f9faaa0efe2afee680309a228a49117cd5cb59fe1ca3cf8"
+  },
+  {
+   "id": "bacon-oeuvres-1",
+   "author": "Francis Bacon",
+   "title": "Œuvres, tome 1: De la dignité et de l’accroissement des sciences",
+   "edition": "Dijon: L. N. Frantin; Paris: Ant. Aug. Renouard, an VIII (1799); tr. Antoine de La Salle",
+   "file": "french-thought/bacon-oeuvres-1.xml",
+   "index": "Bacon - Œuvres, tome 1.djvu",
+   "pagelist": "from=1 to=7 1to3=- 4=Titre 5=np 6=Illustr. 7=Titre 8to107=roman 8=1 108=1",
+   "translators": [
+    "Antoine de La Salle"
+   ],
+   "bytes": 543955,
+   "sha256": "8e2ba0aaa1196a5b8c312664bb57edfb0533d20b770a8778490633299454afa7"
+  },
+  {
+   "id": "bacon-oeuvres-15",
+   "author": "Francis Bacon",
+   "title": "Œuvres, tome 15: De la sagesse des anciens",
+   "edition": "Dijon: L. N. Frantin; Paris: Ant. Aug. Renouard, an XI (1803); tr. Antoine de La Salle",
+   "file": "french-thought/bacon-oeuvres-15.xml",
+   "index": "Bacon - Œuvres, tome 15.djvu",
+   "pagelist": "from =1 to=5 1=- 2=- 3=Titre 4=np 5=Titre",
+   "translators": [
+    "Antoine de La Salle"
+   ],
+   "bytes": 549043,
+   "sha256": "5e9b7aeebf2f44bb129b8de5ec9b4420e674b7dd06cfab75e880d32fdd40665c"
+  },
+  {
+   "id": "poullain-egalite",
+   "author": "François Poullain de La Barre",
+   "title": "De l’égalité des deux sexes",
+   "edition": "2e éd. Paris: Antoine Dezallier, 1679",
+   "file": "french-thought/poullain-egalite.xml",
+   "index": "Poullain de La Barre - De l’égalité des deux sexes, seconde édition.djvu",
+   "pagelist": "17=1",
+   "bytes": 229515,
+   "sha256": "170a79c112138618d80da5e829d44889284a4dacc8658724d6ea581d3c03498a"
+  },
+  {
+   "id": "la-mothe-le-vayer-soliloques",
+   "author": "François de La Mothe Le Vayer",
+   "title": "Soliloques sceptiques",
+   "edition": "Paris: Thomas Jolly, 1670",
+   "file": "french-thought/la-mothe-le-vayer-soliloques.xml",
+   "index": "La Mothe Le Vayer - Soliloques sceptiques, 1670.djvu",
+   "pagelist": "1to8=\"—\" 7=\"Gt.\" 8=\"Ex.\" 9=\"3\" 99to108=\"—\" 101=\"(TdM)\"",
+   "bytes": 63211,
+   "sha256": "f64bf7c278637898b387e109e87a428b45eebf23f46d5c48e6a553420e6747f9"
+  },
+  {
+   "id": "la-rochefoucauld-maximes",
+   "author": "François de La Rochefoucauld",
+   "title": "Maximes et réflexions morales",
+   "edition": "Paris: Ménard et Desenne, 1817",
+   "file": "french-thought/la-rochefoucauld-maximes.xml",
+   "index": "La Rochefoucauld - Maximes et Réflexions morales, Ménard, 1817.djvu",
+   "pagelist": "1to6=- 7=t 8=- 9=T 10=- 11=5 11to36=roman 37=1 154to166=TDM 167to172=-",
+   "bytes": 135816,
+   "sha256": "017c50de4f1a3076bbf486d63e989613492e928b4f81f9b3246b0aae0c66b158"
+  },
+  {
+   "id": "francis-de-sales-vie-devote",
+   "author": "Francis de Sales",
+   "title": "Introduction à la vie dévote",
+   "edition": "Paris: Vve Ch. Poussielgue, 1909; ed. Fernand Boulenger",
+   "file": "french-thought/francis-de-sales-vie-devote.xml",
+   "index": "De Sales - Introduction à la vie dévote, 1619, édition Boulenger, 1909.pdf",
+   "pagelist": "1to10=— 2=som 9=T 11=5 11to42=roman 43=1 418to424=—",
+   "editors": [
+    "Fernand Boulenger"
+   ],
+   "skip": [
+    [
+     11,
+     32
+    ]
+   ],
+   "bytes": 605689,
+   "sha256": "c8dd3ea3c3773308c75c0b3afafa3d6f24f1bf7a88658a38b3d59e6f0b79b73a"
+  },
+  {
+   "id": "nietzsche-zarathoustra",
+   "author": "Friedrich Nietzsche",
+   "title": "Ainsi parlait Zarathoustra",
+   "edition": "Paris: Mercure de France, 1903; tr. Henri Albert",
+   "file": "french-thought/nietzsche-zarathoustra.xml",
+   "index": "Nietzsche - Ainsi parlait Zarathoustra (trad. Albert, 1903).djvu",
+   "pagelist": "1=1 6=- 30=- 32=- 112=- 214=- 216=- 340=- 484=- 485to487=TdM 488=np",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 669094,
+   "sha256": "398a27ff69049abbfd430ece1efe7fbc95bcd75714711d3d0f20f40bdc836831"
+  },
+  {
+   "id": "nietzsche-genealogie",
+   "author": "Friedrich Nietzsche",
+   "title": "La Généalogie de la morale",
+   "edition": "Paris: Mercure de France, 1900; tr. Henri Albert",
+   "file": "french-thought/nietzsche-genealogie.xml",
+   "index": "Nietzsche - La Généalogie de la morale.djvu",
+   "pagelist": "1to5=-- 6=7 23=- 25=- 83=- 161=- 287to288=-",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 383392,
+   "sha256": "7e3d04fa93188d23d951f515e473860dfd4326b45bf4389f4d09f4127f161c87"
+  },
+  {
+   "id": "nietzsche-gai-savoir",
+   "author": "Friedrich Nietzsche",
+   "title": "Le Gai Savoir",
+   "edition": "Paris: Mercure de France, 1901; tr. Henri Albert",
+   "file": "french-thought/nietzsche-gai-savoir.xml",
+   "index": "Nietzsche - Le Gai Savoir, 1901.djvu",
+   "pagelist": "1=Titre 2=np 3=Titre 4=Tirage 5=np 6=5 17=- 101=- 161=- 231=- 299=- 389=- 403=- 407=- 415=TdM 416=-",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 628501,
+   "sha256": "8afcd4359c99c63c197c9fc8d92e5ec64c756bba14df0418bbc247b29ab5a2fd"
+  },
+  {
+   "id": "nietzsche-humain-1",
+   "author": "Friedrich Nietzsche",
+   "title": "Humain, trop humain, première partie",
+   "edition": "Paris: Mercure de France, 1906; tr. Alexandre-Marie Desrousseaux",
+   "file": "french-thought/nietzsche-humain-1.xml",
+   "index": "Nietzsche - Humain, trop humain (1ère partie).djvu",
+   "pagelist": "from=1 to=264 1=Couv 2to4=- 5=titre 6=np 7=5 136=- 184=-",
+   "translators": [
+    "Alexandre-Marie Desrousseaux"
+   ],
+   "bytes": 670303,
+   "sha256": "cee9c0cb881b5a060c66358c6255ef73872e937993b8dac274b13e707b2fddea"
+  },
+  {
+   "id": "nietzsche-humain-2",
+   "author": "Friedrich Nietzsche",
+   "title": "Humain, trop humain, deuxième partie",
+   "edition": "Paris: Mercure de France, 1902; tr. Henri Albert",
+   "file": "french-thought/nietzsche-humain-2.xml",
+   "index": "Nietzsche - Humain, trop humain (2ème partie).djvu",
+   "pagelist": "1=np 2=np 3=Titre 4=np 5=np 6=- 18=- 20=- 208=- 430=- 446=np",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 665927,
+   "sha256": "13d1fad5d908f69ada5bf8e0f56ec090ebe7089d5c7589cf1642b80b85c688e4"
+  },
+  {
+   "id": "nietzsche-bien-et-mal",
+   "author": "Friedrich Nietzsche",
+   "title": "Par delà le bien et le mal",
+   "edition": "Paris: Mercure de France, 1913; tr. Henri Albert",
+   "file": "french-thought/nietzsche-bien-et-mal.xml",
+   "index": "Nietzsche - Par delà le bien et le mal.djvu",
+   "pagelist": "1=Titre 2=np 3=Titre 4=np 5=Avant-propos 9=ch.I 10=- 48=- 49=ch.II 50=- 84=- 85=ch.III 86=- 115=ch.IV 116=- 140=- 141=ch.V 142=- 177=ch.VI 178=- 209=ch.VII 210=- 250=- 251=ch.VIII 252=- 291=ch.IX 292=- 343=Epilogue 344=- 344=- 349=Notes 354=- 355=TdM 356=np",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 483062,
+   "sha256": "c9e069eaa417c9813469a4cabedb3285d6a3a90e92c81b30912fb0b833af2574"
+  },
+  {
+   "id": "nietzsche-crepuscule",
+   "author": "Friedrich Nietzsche",
+   "title": "Le Crépuscule des idoles · Le Cas Wagner · Nietzsche contre Wagner · L’Antéchrist",
+   "edition": "Paris: Mercure de France, 1908; tr. Henri Albert",
+   "file": "french-thought/nietzsche-crepuscule.xml",
+   "index": "Nietzsche - Le Crépuscule des Idoles - Le Cas Wagner - Nietzsche contre Wagner - L'Antéchrist (1908, Mercure de France).djvu",
+   "pagelist": "1=Titre 2=- 3=Titre 4=np 5=Titre 6=np 7=\"'''Le Cas Wagner'''\" 8=- 12=- 65=\"'''Nietzsche{{lié}}contre{{lié}}Wagner'''\" 66=- 68=- 102=- 103=\"'''Le{{lié}}Crépuscule{{lié}}des{{lié}}Idoles'''\" 104=- 236=- 239=\"'''L’Antéchrist'''\" 240=- 356=- 357to358=TdM 359=np",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 570941,
+   "sha256": "3a4f7db08fcadbf69b1bd90e947abdf3bd6fcc068fc086f7a72dc4c5955b2fdc"
+  },
+  {
+   "id": "nietzsche-aurore",
+   "author": "Friedrich Nietzsche",
+   "title": "Aurore",
+   "edition": "Paris: Mercure de France, 1901; tr. Henri Albert",
+   "file": "french-thought/nietzsche-aurore.xml",
+   "index": "Nietzsche - Aurore.djvu",
+   "pagelist": "",
+   "translators": [
+    "Henri Albert"
+   ],
+   "bytes": 658447,
+   "sha256": "cc769883b50272e8622cb4c900df80be517121d93c660f5da7ad9ee4e98de7de"
+  },
+  {
+   "id": "nietzsche-wagner-a-bayreuth",
+   "author": "Friedrich Nietzsche",
+   "title": "Richard Wagner à Bayreuth",
+   "edition": "Schloss-Chemnitz: Ernest Schmeitzner, 1877; tr. Marie Baumgartner",
+   "file": "french-thought/nietzsche-wagner-a-bayreuth.xml",
+   "index": "Nietzsche - Richard Wagner à Bayreuth (trad. Baumgartner).djvu",
+   "pagelist": "1to2=np 3=1 202=-",
+   "translators": [
+    "Marie Baumgartner"
+   ],
+   "bytes": 183713,
+   "sha256": "1f20cd621e74b89e905bf16ca70ee021c7203f218f8aef87b1a145b25c470535"
+  },
+  {
+   "id": "schelling-bruno",
+   "author": "Friedrich Wilhelm Joseph Schelling",
+   "title": "Bruno, ou Du principe divin et naturel des choses",
+   "edition": "Paris: Ladrange, 1845; tr. Claude Husson",
+   "file": "french-thought/schelling-bruno.xml",
+   "index": "Schelling - Bruno, 1845, trad. Husson.djvu",
+   "pagelist": "1to8=- 9to14=np 15=T 16=np 17=1 17to20=roman 21=1 280to286=np 287=-",
+   "translators": [
+    "Claude Husson"
+   ],
+   "bytes": 275130,
+   "sha256": "245f58c55bdc052e8d67e7f8b5d012a49f80cc9e670afec81cbd23d192c2c9a3"
+  },
+  {
+   "id": "schelling-philosophie-de-cousin",
+   "author": "Friedrich Wilhelm Joseph Schelling",
+   "title": "Jugement sur la philosophie de M. Cousin",
+   "edition": "Paris; Strasbourg: F. G. Levrault, 1835; tr. J. Willm",
+   "file": "french-thought/schelling-philosophie-de-cousin.xml",
+   "index": "Schelling - Jugement sur la philosophie de M. Cousin, 1835, trad. Willm.djvu",
+   "pagelist": "1=- 2=Titre 3to4=- 5=6 5to42=roman 43=1",
+   "translators": [
+    "J. Willm"
+   ],
+   "bytes": 114366,
+   "sha256": "5f6c3862ce855ef8d5adaa667e10643a8c5e9e74eb6cd504427927a9a944f2ea"
+  },
+  {
+   "id": "lange-materialisme-1",
+   "author": "Friedrich Albert Lange",
+   "title": "Histoire du matérialisme, tome 1",
+   "edition": "Paris: C. Reinwald, 1877; tr. B. Pommerol",
+   "file": "french-thought/lange-materialisme-1.xml",
+   "index": "Lange - Histoire du matérialisme, Pommerol, 1877, tome 1.djvu",
+   "pagelist": "1to6=- 3=Titre 5=Dédicace 7=3 7to56=roman 56=- 57=1 208=- 494=- 589to594=tdm 595=- 596=-",
+   "translators": [
+    "B. Pommerol"
+   ],
+   "bytes": 1297920,
+   "sha256": "feebc93b33b860c610d210309c6673bae2de9e6c98790d253ae97a56ff1e6df2"
+  },
+  {
+   "id": "lange-materialisme-2",
+   "author": "Friedrich Albert Lange",
+   "title": "Histoire du matérialisme, tome 2",
+   "edition": "Paris: C. Reinwald, 1879; tr. B. Pommerol",
+   "file": "french-thought/lange-materialisme-2.xml",
+   "index": "Lange - Histoire du matérialisme, Pommerol, 1879, tome 2.djvu",
+   "pagelist": "1to4=- 3=Titre 5=5 5to7=roman 8=- 9=1 146=- 608=- 701to712=ta 713to719=tdm 720=errata",
+   "translators": [
+    "B. Pommerol"
+   ],
+   "bytes": 1610133,
+   "sha256": "562ce6d382f9a07a8bb8d84e81403d9eae3904177fcf6d9030d05989f2032efb"
+  },
+  {
+   "id": "ozanam-oeuvres-1",
+   "author": "Frédéric Ozanam",
+   "title": "La Civilisation au cinquième siècle, tome 1",
+   "edition": "Œuvres complètes, 2e éd., tome 1. Paris: Lecoffre, 1862",
+   "file": "french-thought/ozanam-oeuvres-1.xml",
+   "index": "Ozanam - Œuvres complètes, 2e éd, tome 01.djvu",
+   "pagelist": "1to14=— 15=1 15to48=roman 49=1 445=tdm 446to452=—",
+   "bytes": 685290,
+   "sha256": "3f32a1bfe149c1240d5978b07dba724194727b1f58580b9d832d6f6b838351b9"
+  },
+  {
+   "id": "ozanam-oeuvres-2",
+   "author": "Frédéric Ozanam",
+   "title": "La Civilisation au cinquième siècle, tome 2",
+   "edition": "Œuvres complètes, 3e éd., tome 2. Paris: Lecoffre, 1873",
+   "file": "french-thought/ozanam-oeuvres-2.xml",
+   "index": "Ozanam - Œuvres complètes, 3e éd, tome 2.djvu",
+   "pagelist": "1to3=- 4=1 468=tdm",
+   "bytes": 692783,
+   "sha256": "27337a453072a4607244a446577f1574d617530bbdb0cd85038e8666ed437cc5"
+  },
+  {
+   "id": "ozanam-oeuvres-4",
+   "author": "Frédéric Ozanam",
+   "title": "La Civilisation chrétienne chez les Francs",
+   "edition": "Œuvres complètes, 3e éd., tome 4. Paris: Lecoffre, 1872",
+   "file": "french-thought/ozanam-oeuvres-4.xml",
+   "index": "Ozanam - Œuvres complètes, 3e éd, tome 4.djvu",
+   "pagelist": "1to3=— 2=som 4=1 608to614=tdm",
+   "bytes": 1042938,
+   "sha256": "fbd0accb847b9c32f1b5fd0f5e5666b3beb3f7d987ff749be288432dd98a4010"
+  },
+  {
+   "id": "ozanam-oeuvres-5",
+   "author": "Frédéric Ozanam",
+   "title": "Les Poètes franciscains en Italie au treizième siècle",
+   "edition": "Œuvres complètes, 3e éd., tome 5. Paris: Lecoffre, 1870",
+   "file": "french-thought/ozanam-oeuvres-5.xml",
+   "index": "Ozanam - Œuvres complètes, 3e éd, tome 5.djvu",
+   "pagelist": "1to2=- 3=Titre 4=1 17=- 363=- 375=- 506to508=tdm",
+   "bytes": 771169,
+   "sha256": "3b5eb69339aad685642f3e8505c7c60ab175c74ec08dbd02827b5f975980ea5e"
+  },
+  {
+   "id": "ravaisson-habitude",
+   "author": "Félix Ravaisson",
+   "title": "De l’habitude",
+   "edition": "Paris: H. Fournier, 1838",
+   "file": "french-thought/ravaisson-habitude.xml",
+   "index": "Ravaisson - De l’habitude, 1838.djvu",
+   "pagelist": "1to6=\"—\" 7=\"1\" 55to58=\"—\"",
+   "bytes": 100503,
+   "sha256": "9bfdc4bea84d8ad864cf5054006b5ffb07c39a342511481d2092d97413a9d730"
+  },
+  {
+   "id": "hegel-logique-subjective",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "La Logique subjective",
+   "edition": "Paris: Ladrange, 1854; tr. Henry Sloman and Jean Wallon",
+   "file": "french-thought/hegel-logique-subjective.xml",
+   "index": "Hegel - La Logique subjective, Ladrange, 1854.djvu",
+   "pagelist": "1to6=-- 7to10=np 11=1 11to18=roman 19=1 158to164=--",
+   "translators": [
+    "Henry Sloman and Jean Wallon"
+   ],
+   "bytes": 219963,
+   "sha256": "ba7660069a5d14e68863572c1b6fb9b04f99e0f467e46ceecbb6504ec43398a4"
+  },
+  {
+   "id": "hegel-esthetique-1",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "Cours d’esthétique, tome 1",
+   "edition": "Paris: Aimé André, Hachette, Joubert; Nancy: Grimblot, Raybois et Cie, 1840; tr. Charles Bénard",
+   "file": "french-thought/hegel-esthetique-1.xml",
+   "index": "Hegel Cours d'Esthétique Tome I.djvu",
+   "pagelist": "1=\"Couverture\" 1to4=\"-\" 3=\"Couverture\" 5=\"1\" 5to12=\"roman\" 13=\"1\" 356to357=\"-\" 357to360=\"TdM\"",
+   "translators": [
+    "Charles Bénard"
+   ],
+   "bytes": 449343,
+   "sha256": "4878516bb4e2bec477fc96cf97608842b864e287776dcd2309776b4dbea391b2"
+  },
+  {
+   "id": "hegel-esthetique-2",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "Cours d’esthétique, tome 2",
+   "edition": "Paris: Hachette, 1843; tr. Charles Bénard",
+   "file": "french-thought/hegel-esthetique-2.xml",
+   "index": "HEGEL - Cours-d'Esthétique, Tome II.djvu",
+   "pagelist": "1=\"Couverture\" 2to4=\"-\" 3=\"Couverture\" 5=\"1\" 5to8=\"roman\" 8=\"-\" 9=\"1\" 541to546=\"TdM\"",
+   "translators": [
+    "Charles Bénard"
+   ],
+   "bytes": 812968,
+   "sha256": "cd2f5caed294ab3ed9e3fe19608cbca1ad4a5d24547fa0dcfd251b4dfbd8bcbe"
+  },
+  {
+   "id": "hegel-beaux-arts-1",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "Système des beaux-arts, tome 1",
+   "edition": "Paris: Ladrange, 1860; tr. Charles Bénard",
+   "file": "french-thought/hegel-beaux-arts-1.xml",
+   "index": "Hegel - Système des beaux-arts, t. 1, trad. Bénard, 1860.djvu",
+   "pagelist": "1to7=- 8=1 16=3 510to514=- 8to15=roman",
+   "translators": [
+    "Charles Bénard"
+   ],
+   "bytes": 761340,
+   "sha256": "33633532b8aba0538fe0f021382e8142b2385061a262fcb97b32797f964f10ee"
+  },
+  {
+   "id": "hegel-beaux-arts-2",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "Système des beaux-arts, tome 2",
+   "edition": "Paris: Ladrange, 1860; tr. Charles Bénard",
+   "file": "french-thought/hegel-beaux-arts-2.xml",
+   "index": "Hegel - Système des beaux-arts, t. 2, trad. Bénard, 1860.djvu",
+   "pagelist": "1to7=- 8to11=np 12=1 400to404=-",
+   "translators": [
+    "Charles Bénard"
+   ],
+   "bytes": 620556,
+   "sha256": "fc7cbcc8332ba1d382130a615ced21def97104539b9ed46f04401c79cf885604"
+  },
+  {
+   "id": "hegel-beaux-arts-3",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "title": "Système des beaux-arts, tome 3",
+   "edition": "Paris: Ladrange, 1860; tr. Charles Bénard",
+   "file": "french-thought/hegel-beaux-arts-3.xml",
+   "index": "Hegel - Système des beaux-arts, t. 3, trad. Bénard, 1860.djvu",
+   "pagelist": "1to7=- 8to13=np 14=1 522to526=-",
+   "translators": [
+    "Charles Bénard"
+   ],
+   "bytes": 916548,
+   "sha256": "9f86cb9b0063b09678e14f705b7e02f170e79713f74a3f3495efb36c5df0b798"
+  },
+  {
+   "id": "vico-oeuvres",
+   "author": "Giambattista Vico",
+   "title": "Principes de la philosophie de l’histoire et autres écrits",
+   "edition": "Œuvres complètes de J. Michelet. Paris: Flammarion, [1894]; tr. Jules Michelet",
+   "file": "french-thought/vico-oeuvres.xml",
+   "index": "Michelet - Œuvres complètes Vico.djvu",
+   "pagelist": "1=- 2=- 3=np 4=np 5=titre 6=- 7=1 649=TdM 653to656=-",
+   "translators": [
+    "Jules Michelet"
+   ],
+   "bytes": 1214880,
+   "sha256": "9ef0c0759188744eb35d9e37273fd223f019313afe58e0ec5c8e71637b81f636"
+  },
+  {
+   "id": "leibniz-refutation-de-spinoza",
+   "author": "Gottfried Wilhelm Leibniz",
+   "title": "Réfutation inédite de Spinoza",
+   "edition": "Paris: E. Brière, 1854; ed. Louis-Alexandre Foucher de Careil",
+   "file": "french-thought/leibniz-refutation-de-spinoza.xml",
+   "index": "Leibniz - Réfutation inédite de Spinoza.djvu",
+   "pagelist": "1to9=np 10=1 10to119=roman 120=1",
+   "editors": [
+    "Louis-Alexandre Foucher de Careil"
+   ],
+   "bytes": 183328,
+   "sha256": "78647eabb68ea050a389f6aa2921145a9401758d47285e381a47d234bd05570d"
+  },
+  {
+   "id": "leibniz-monadologie",
+   "author": "Gottfried Wilhelm Leibniz",
+   "title": "La Monadologie",
+   "edition": "Paris: Eugène Belin, 1886; ed. Alexis Bertrand",
+   "file": "french-thought/leibniz-monadologie.xml",
+   "index": "Leibniz - La Monadologie, éd. Bertrand, 1886.djvu",
+   "pagelist": "1=- 2=1",
+   "editors": [
+    "Alexis Bertrand"
+   ],
+   "bytes": 361984,
+   "sha256": "ef107b78a73bbe935adc57c814720a2fdcf8df5b2ba98da93102a2821e3cf9fe"
+  },
+  {
+   "id": "leibniz-oeuvres-1",
+   "author": "Gottfried Wilhelm Leibniz",
+   "title": "Œuvres philosophiques, tome 1",
+   "edition": "Paris: Félix Alcan, 1900; ed. Paul Janet",
+   "file": "french-thought/leibniz-oeuvres-1.xml",
+   "index": "Œuvres philosophiques de Leibniz, Alcan, 1900, tome 1.djvu",
+   "pagelist": "1=- 2=\"iv\" 3to4=- 5=5 5to28=roman 29=1 845to848=TDM",
+   "editors": [
+    "Paul Janet"
+   ],
+   "bytes": 2189056,
+   "sha256": "aa664914871274860b1f4e345be468ee6c113d07c6d9530c08d01ae9af282ef1"
+  },
+  {
+   "id": "lessing-laocoon",
+   "author": "Gotthold Ephraim Lessing",
+   "title": "Du Laocoon, ou Des limites respectives de la poésie et de la peinture",
+   "edition": "Paris: Antoine-Augustin Renouard, 1802; tr. Charles Vanderbourg",
+   "file": "french-thought/lessing-laocoon.xml",
+   "index": "Lessing - Du Laocoon, 1802, trad. Vanderbourg.djvu",
+   "pagelist": "1to6=- 7to12=np 13=5 13to24=roman 25=1 409=TDM 410to414=-",
+   "translators": [
+    "Charles Vanderbourg"
+   ],
+   "bytes": 533146,
+   "sha256": "ad8a25204f7b2be02e8ec48db5f941875e776f01d7ddc151682ee2437ae63925"
+  },
+  {
+   "id": "bergson-donnees-immediates",
+   "author": "Henri Bergson",
+   "title": "Essai sur les données immédiates de la conscience",
+   "edition": "6e éd. Paris: Félix Alcan, 1908",
+   "file": "french-thought/bergson-donnees-immediates.xml",
+   "index": "Bergson - Essai sur les données immédiates de la conscience.djvu",
+   "pagelist": "1to10=- 11=7 11to12=roman 13=1 197=TdM 198to202=-",
+   "bytes": 383183,
+   "sha256": "6c02aba1610cea4b9589e93bd8bf6316f3a75483aea1d5012c45916672edba9a"
+  },
+  {
+   "id": "bergson-matiere-et-memoire",
+   "author": "Henri Bergson",
+   "title": "Matière et mémoire",
+   "edition": "25e éd. Paris: Félix Alcan, 1929",
+   "file": "french-thought/bergson-matiere-et-memoire.xml",
+   "index": "Bergson - Matière et mémoire.djvu",
+   "pagelist": "1to12=- 13=1 13to24=roman 25=1 304=TdM 305to319=cat 320to329=-",
+   "bytes": 550748,
+   "sha256": "5e5e6d6b2e3946e7d4c6675997fba4c796f2b4f59253b2c1154320637e27f9bb"
+  },
+  {
+   "id": "taine-positivisme-anglais",
+   "author": "Hippolyte Taine",
+   "title": "Le Positivisme anglais",
+   "edition": "Paris: Germer Baillière, 1864",
+   "file": "french-thought/taine-positivisme-anglais.xml",
+   "index": "Taine - Le Positivisme anglais, 1864.djvu",
+   "pagelist": "1to7=- 8=1 8to15=roman 16=1 173to175=np 176=1 186to191=-",
+   "bytes": 156990,
+   "sha256": "5d2210108b2c0a0e9b16de09b52f40b35a3013f47c7a6c95e8f1d6cf9d42eff3"
+  },
+  {
+   "id": "taine-philosophes-classiques",
+   "author": "Hippolyte Taine",
+   "title": "Les Philosophes classiques du XIXe siècle en France",
+   "edition": "3e éd. Paris: Hachette, 1868",
+   "file": "french-thought/taine-philosophes-classiques.xml",
+   "index": "Taine - Les Philosophes classiques du XIXe siècle en France, 1868.djvu",
+   "pagelist": "1to4=- 5to8=np 9=1 9to18=roman 19to20=- 21=1 398to399=np 400to404=-",
+   "bytes": 545604,
+   "sha256": "12225f49764dc03250c363515ebc878c4d1e6cf52993098fd2b14349e5316eea"
+  },
+  {
+   "id": "marechal-catechisme",
+   "author": "Sylvain Maréchal",
+   "title": "Catéchisme du curé Meslier",
+   "edition": "1790",
+   "file": "french-thought/marechal-catechisme.xml",
+   "index": "Catéchisme du curé Meslier.djvu",
+   "pagelist": "",
+   "bytes": 60977,
+   "sha256": "6e60c1c02ee9e3f6e531e33604a77f8a9dafac740917e11ac9658e369cf8c917"
+  },
+  {
+   "id": "meslier-testament-1",
+   "author": "Jean Meslier",
+   "title": "Le Testament, tome 1",
+   "edition": "Amsterdam: Librairie étrangère, 1864; ed. Rudolf Charles",
+   "file": "french-thought/meslier-testament-1.xml",
+   "index": "Le Testament de Jean Meslier - Tome 1, 1864.pdf",
+   "pagelist": "from=1 to=11 1to7=NP 8=Titre 9=NP 10=Titre 11=NP",
+   "editors": [
+    "Rudolf Charles"
+   ],
+   "bytes": 724214,
+   "sha256": "998b2c9c671add385c8ed6d344e7c51660e3ac25bbbe08d4e7db056f4f948577"
+  },
+  {
+   "id": "meslier-voltaire-testament",
+   "author": "Jean Meslier",
+   "title": "Testament (extrait de Voltaire)",
+   "edition": "Genève: Cramer, 1762",
+   "file": "french-thought/meslier-voltaire-testament.xml",
+   "index": "Meslier - Testament, 1762.djvu",
+   "pagelist": "1=- 2=1",
+   "bytes": 112478,
+   "sha256": "15480da4458f42e8e146afb40f6bd986f17ef831c520e789ad0584f69773e058"
+  },
+  {
+   "id": "john-of-the-cross-1",
+   "author": "John of the Cross",
+   "title": "Les Œuvres spirituelles, tome 1",
+   "edition": "Paris, 1834; tr. Jean Maillard",
+   "file": "french-thought/john-of-the-cross-1.xml",
+   "index": "Les Œuvres spirituelles du Bienheureux Jean de la Croix, 1834, tome 1.djvu",
+   "pagelist": "1to4=- 5=T 6=- 7=T 8=- 9=5 128=- 401to408=TdM 409to414=-",
+   "translators": [
+    "Jean Maillard"
+   ],
+   "bytes": 600057,
+   "sha256": "e7b40926a2d93982ffac449816f1cbd259c625424a7aa5ba82935871e880c6fb"
+  },
+  {
+   "id": "john-of-the-cross-2",
+   "author": "John of the Cross",
+   "title": "Les Œuvres spirituelles, tome 2",
+   "edition": "Paris, 1834; tr. Jean Maillard",
+   "file": "french-thought/john-of-the-cross-2.xml",
+   "index": "Les Œuvres spirituelles du Bienheureux Jean de la Croix, 1834, tome 2.djvu",
+   "pagelist": "1to4=- 5=T 6=- 7=T 8=- 9=5 372to380=TdM 381to384=-",
+   "translators": [
+    "Jean Maillard"
+   ],
+   "bytes": 563539,
+   "sha256": "49bae0c41f05a8480addefe97488c191a0316689ea26657a84162d1aa53ef5cf"
+  },
+  {
+   "id": "john-of-the-cross-3",
+   "author": "John of the Cross",
+   "title": "Les Œuvres spirituelles, tome 3",
+   "edition": "Paris, 1834; tr. Jean Maillard",
+   "file": "french-thought/john-of-the-cross-3.xml",
+   "index": "Les Œuvres spirituelles du Bienheureux Jean de la Croix, 1834, tome 3.djvu",
+   "pagelist": "1to4=- 5=T 6=- 7=T 8=- 9to12=roman 9=5 13=1 122=- 124=- 368to370=TdM 371to374=-",
+   "translators": [
+    "Jean Maillard"
+   ],
+   "bytes": 533931,
+   "sha256": "5b50c19d5c9941d70c99e9be5c02d7ffe6e8c3dbca9bca420f99055151f5161b"
+  },
+  {
+   "id": "rousseau-contrat-social",
+   "author": "Jean-Jacques Rousseau",
+   "title": "Du contrat social",
+   "edition": "Amsterdam: Marc Michel Rey, 1762",
+   "file": "french-thought/rousseau-contrat-social.xml",
+   "index": "Rousseau - Du contrat social 1762a.djvu",
+   "pagelist": "to=332 1=np 2=- 3=titre 4=- 5=1 5to12=roman 13=1",
+   "bytes": 290442,
+   "sha256": "228367e4e1c6f1aa3d5b1eb0377c44b1b62767e9258508c4c18f743ca89e2d27"
+  },
+  {
+   "id": "rousseau-emile-1",
+   "author": "Jean-Jacques Rousseau",
+   "title": "Émile, ou De l’éducation, tome 1",
+   "edition": "Collection complète des œuvres, tome 4. Genève, 1782",
+   "file": "french-thought/rousseau-emile-1.xml",
+   "index": "Rousseau - Collection complète des œuvres t4.djvu",
+   "pagelist": "1to10=- 7=np 9=titre 11=1 11to18=roman 19=1 504to514=-",
+   "bytes": 908849,
+   "sha256": "eb71d75494d540a03ed04023acfe873ce862ec710473573e2dc0ed3c7164135d"
+  },
+  {
+   "id": "rousseau-pensees",
+   "author": "Jean-Jacques Rousseau",
+   "title": "Pensées d’un esprit droit",
+   "edition": "Paris: Fournier-Favreux, 1826",
+   "file": "french-thought/rousseau-pensees.xml",
+   "index": "Rousseau - Pensées d’un esprit droit, 1826.djvu",
+   "pagelist": "1to5=- 6=1 101=- 102=couv. 103to104=- 105=couv. 106to108=-",
+   "bytes": 61072,
+   "sha256": "7460fde58e1c5d5b8a9cebdc2dbd78b5c994d41f10f70aa682b142966c8aa07f"
+  },
+  {
+   "id": "guyau-education-et-heredite",
+   "author": "Jean-Marie Guyau",
+   "title": "Éducation et Hérédité",
+   "edition": "Paris: Germer Baillière et Cie, 1889",
+   "file": "french-thought/guyau-education-et-heredite.xml",
+   "index": "Guyau - Éducation et Hérédité.djvu",
+   "pagelist": "1to8=- 9=titre 10=Œuvres 11=TITRE 12=- 13=info 14=- 15=7 15to23=roman 24=- 25=1 196=- 216=- 230=- 236=- 248=- 250=- 252=- 254=- 262=- 288=- 294=- 302=- 312=- 325to328=TdM 329to336=-",
+   "bytes": 739694,
+   "sha256": "f72bda129e000272a970df51f576a4d0be274719a48b017019d212c33d40af90"
+  },
+  {
+   "id": "guyau-esquisse",
+   "author": "Jean-Marie Guyau",
+   "title": "Esquisse d’une morale sans obligation ni sanction",
+   "edition": "6e éd. Paris: Félix Alcan, 1903",
+   "file": "french-thought/guyau-esquisse.xml",
+   "index": "Guyau - Esquisse d’une morale sans obligation ni sanction.djvu",
+   "pagelist": "1to6=- 7=titre 8=- 9=TITRE 10=- 11=1 12=- 18=- 92=- 263to264=TdM 265to272=-",
+   "bytes": 494444,
+   "sha256": "d072b2746ed8003cd20619f9c631a1ed8cbb9ab8abd8fbc9d08d26430b094237"
+  },
+  {
+   "id": "guyau-idee-de-temps",
+   "author": "Jean-Marie Guyau",
+   "title": "La Genèse de l’idée de temps",
+   "edition": "Paris: Félix Alcan, 1890",
+   "file": "french-thought/guyau-idee-de-temps.xml",
+   "index": "Guyau - La Genèse de l’idée de temps.djvu",
+   "pagelist": "1to8=- 9to10=np 11=TITRE 12=- 13=np 14=- 15to41=\"roman\" 15=9 42=- 43to45=\"roman\" 43=1 46=- 47=5 58=- 70=- 100=- 164=- 182=- 183to184=TdM 185to192=-",
+   "bytes": 210930,
+   "sha256": "a558905600d20bdd8b7abb2fb311fc2c64ff435751340b8d7566bd9d5e2ccb4b"
+  },
+  {
+   "id": "guyau-morale-d-epicure",
+   "author": "Jean-Marie Guyau",
+   "title": "La Morale d’Épicure",
+   "edition": "Paris: Germer Baillière, 1878",
+   "file": "french-thought/guyau-morale-d-epicure.xml",
+   "index": "Guyau - La Morale d’Épicure et ses rapports avec les doctrines contemporaines.djvu",
+   "pagelist": "1to4=— 5=1 293=tdm 294=tdm 295to300=—",
+   "bytes": 732848,
+   "sha256": "cd0330ec4030d858dcb86e9db113e4dfa4353e9d25ea066e4f3e0dbde0b549ee"
+  },
+  {
+   "id": "guyau-esthetique",
+   "author": "Jean-Marie Guyau",
+   "title": "Les Problèmes de l’esthétique contemporaine",
+   "edition": "Paris: Félix Alcan, 1884",
+   "file": "french-thought/guyau-esthetique.xml",
+   "index": "Guyau - Les Problèmes de l’esthétique contemporaine.djvu",
+   "pagelist": "1to6=- 7=Titre 8=np 9=Titre 10=- 11=\"'''Préface'''\" 12to14=roman 12=6 15=\"'''Livre I'''\" 16=- 17=3 101=\"'''Livre II'''\" 102=- 182=- 183=\"'''Livre III'''\" 184=- 272=- 273=TdM 274=TdM 275to280=-",
+   "bytes": 436443,
+   "sha256": "47d88311592f03c632cca6adb87389f35e75bf52971044904f5fd9f9edb06ce6"
+  },
+  {
+   "id": "guyau-irreligion",
+   "author": "Jean-Marie Guyau",
+   "title": "L’Irréligion de l’avenir",
+   "edition": "Paris: Félix Alcan, 1906",
+   "file": "french-thought/guyau-irreligion.xml",
+   "index": "Guyau - L’Irréligion de l’avenir.djvu",
+   "pagelist": "1to6=- 7=Titre 8=- 9=Titre 10=- 11to38=roman 11=1 39=1 518=TdM 519to524=-",
+   "bytes": 1334263,
+   "sha256": "40346ff6a08af977495071fe135743d2326beb9801f1722ddfdaaf0eae0c6ada"
+  },
+  {
+   "id": "languet-catechisme",
+   "author": "Jean-Joseph Languet de Gergy",
+   "title": "Catéchisme du diocèse de Sens",
+   "edition": "Québec: Brown & Gilmore, 1765",
+   "file": "french-thought/languet-catechisme.xml",
+   "index": "Languet - Catéchisme du diocèse de Sens, 1765.djvu",
+   "pagelist": "1=couv 2=\"—\" 3=3 178to180=tdm",
+   "bytes": 317807,
+   "sha256": "de71052afec7569296672de3253497374b1323133fffafc18dde8dfe35894b0f"
+  },
+  {
+   "id": "fichte-guerre-legitime",
+   "author": "Johann Gottlieb Fichte",
+   "title": "De l’idée d’une guerre légitime",
+   "edition": "Lyon: Louis Babeuf, 1831; tr. Pierre Lortet",
+   "file": "french-thought/fichte-guerre-legitime.xml",
+   "index": "Fichte - De l’idée d’une guerre légitime, 1831, trad. Lortet.djvu",
+   "pagelist": "1to4=- 5to7=np 8=1 8to23=roman 24=1 74=- 75=TDM 76to77=-",
+   "translators": [
+    "Pierre Lortet"
+   ],
+   "bytes": 93488,
+   "sha256": "003dbacad371fb4156825c47c2126030ccc084a67420a6beb08f56c8ef6b4fc6"
+  },
+  {
+   "id": "fichte-destination-du-savant",
+   "author": "Johann Gottlieb Fichte",
+   "title": "De la destination du savant et de l’homme de lettres",
+   "edition": "Paris: Ladrange, 1838; tr. Michel Nicolas",
+   "file": "french-thought/fichte-destination-du-savant.xml",
+   "index": "Fichte - De la destination du savant et de l’homme de lettres, 1838, trad. Nicolas.djvu",
+   "pagelist": "1to4=- 5=Ft. 6=np 7=Gt. 8=np 9=1 114=- 115to130=cat. 131to134=-",
+   "translators": [
+    "Michel Nicolas"
+   ],
+   "bytes": 123312,
+   "sha256": "5bca2b428e14b6757201c1f603a20da56fcf5d1f812915e6a8cad7921ffd16e7"
+  },
+  {
+   "id": "fichte-destination-de-l-homme",
+   "author": "Johann Gottlieb Fichte",
+   "title": "Destination de l’homme",
+   "edition": "Paris: Paulin, 1832; tr. Auguste Barchou de Penhoën",
+   "file": "french-thought/fichte-destination-de-l-homme.xml",
+   "index": "Johann Gottlieb Fichte - Destination de l’homme, trad. Barchou de Penhoën, 1832.pdf",
+   "pagelist": "1to2=- 3=Ft. 4=- 5=1 17=Titre 18=- 19=np 20=- 21=13 404=- 405=TDM",
+   "translators": [
+    "Auguste Barchou de Penhoën"
+   ],
+   "bytes": 386972,
+   "sha256": "7ed9f67cc4b97102781299b6027c117a7a4ba784f8fdc7560992ccbbf400d2fa"
+  },
+  {
+   "id": "locke-entendement",
+   "author": "John Locke",
+   "title": "Essai philosophique concernant l’entendement humain",
+   "edition": "Amsterdam: Pierre Mortier, 1735; tr. Pierre Coste",
+   "file": "french-thought/locke-entendement.xml",
+   "index": "Locke - Essai sur l’entendement humain.djvu",
+   "pagelist": "1to3=- 4=Titre 5=4 5to41=roman 42to43=Tdm 44=1 645=Index 661=Errata 662=Som 663to664=-",
+   "translators": [
+    "Pierre Coste"
+   ],
+   "bytes": 2580914,
+   "sha256": "d7cd2a72144885d3064ab0ae9bc2debaa5df48bbce132cf6be6abf8ebd95e30c"
+  },
+  {
+   "id": "locke-gouvernement-civil",
+   "author": "John Locke",
+   "title": "Du gouvernement civil",
+   "edition": "Paris: Royez, 1795; tr. David Mazel",
+   "file": "french-thought/locke-gouvernement-civil.xml",
+   "index": "Locke - Du gouvernement civil, 1795.djvu",
+   "pagelist": "from=1 to=10 1to7=— 8=2 8to10=roman",
+   "translators": [
+    "David Mazel"
+   ],
+   "bytes": 480422,
+   "sha256": "29d07d497be881d740d136b1ab7da2ecea01a37c0276b97ba3995c2df69cf20d"
+  },
+  {
+   "id": "darby-saint-esprit",
+   "author": "John Nelson Darby",
+   "title": "De la présence et de l’action du Saint-Esprit dans l’Église",
+   "edition": "Valence: J. Marc Aurel, 1844",
+   "file": "french-thought/darby-saint-esprit.xml",
+   "index": "Darby - De la présence et de l’action du Saint-Esprit dans l’église 1844.djvu",
+   "pagelist": "1to2=- 3=3 3to8=roman 9=1 189to191=TDM 192=Errata 193to194=np",
+   "bytes": 292735,
+   "sha256": "e3a32e4a06bdd77abe4799d1b81134080cb556b4db88e40cd94ab0191e53a75c"
+  },
+  {
+   "id": "darby-attente-actuelle",
+   "author": "John Nelson Darby",
+   "title": "L’Attente actuelle de l’Église",
+   "edition": "Genève: Georges Kaufmann, 1840",
+   "file": "french-thought/darby-attente-actuelle.xml",
+   "index": "Darby - L'attente actuelle de l'église 1840.djvu",
+   "pagelist": "1to2=- 3=5 3to4=roman 230=TdM",
+   "bytes": 271652,
+   "sha256": "545afd981c3d9ca7386bc2c04be7a9d775dcb5d69ebeeaf962f3a5e54d566bd6"
+  },
+  {
+   "id": "darby-eglise-selon-la-parole",
+   "author": "John Nelson Darby",
+   "title": "L’Église selon la Parole",
+   "edition": "Montpellier: Imprimerie de Boehm, 1850",
+   "file": "french-thought/darby-eglise-selon-la-parole.xml",
+   "index": "Darby - L’Église selon la Parole, 1850.djvu",
+   "pagelist": "1to5=- 6=1 73to79=-",
+   "bytes": 99051,
+   "sha256": "bd98589a8bcc79c23636e100ba365839636fd8898b00f78c04e9e97e4402105d"
+  },
+  {
+   "id": "darby-anciens",
+   "author": "John Nelson Darby",
+   "title": "Vues scripturaires sur la question des anciens",
+   "edition": "Genève: Georges Kaufmann, 1849",
+   "file": "french-thought/darby-anciens.xml",
+   "index": "Darby - Vues Scripturaires sur la Question des Anciens.djvu",
+   "pagelist": "1 = T 2 = -",
+   "bytes": 122809,
+   "sha256": "275b1b82d120828871aa8021fdc03c871bf72ff1ef2a9e0d56e3730038b45c7c"
+  },
+  {
+   "id": "darby-wesleyens",
+   "author": "John Nelson Darby",
+   "title": "De la doctrine des Wesleyens à l’égard de la perfection",
+   "edition": "Lausanne: Imprimerie et Librairie de Marc Ducloux, 1840",
+   "file": "french-thought/darby-wesleyens.xml",
+   "index": "Darby - De la doctrine des Wesleyens à l’égard de la perfection.djvu",
+   "pagelist": "1=Titre 2=-",
+   "bytes": 119813,
+   "sha256": "ecfacf921ce2db815571035fdbdcb0aa2ea4b1be51b2d0286065d9c0b190837b"
+  },
+  {
+   "id": "darby-developpements",
+   "author": "John Nelson Darby",
+   "title": "Quelques développements nouveaux sur les principes de la formation des Églises",
+   "edition": "Genève: E. Pelletier, 1841",
+   "file": "french-thought/darby-developpements.xml",
+   "index": "Darby - Quelques développements nouveaux sur les principes émis dans la brochure intitulée - de la formation des églises.djvu",
+   "pagelist": "1 = T 2 = -",
+   "bytes": 133545,
+   "sha256": "20a64d59359ba056940bec123a163de24b600c35dd81f1d844c6355695677aed"
+  },
+  {
+   "id": "darby-culte",
+   "author": "John Nelson Darby",
+   "title": "Le Culte selon la Parole",
+   "edition": "Paris: Ad. Cherbuliez; Genève: Georges Kaufmann, 1851",
+   "file": "french-thought/darby-culte.xml",
+   "index": "Darby - Le Culte selon la parole.djvu",
+   "pagelist": "1 = T 2 = T 3 = - 4 = 1",
+   "bytes": 104677,
+   "sha256": "20b6f39acbf4ffe7108e36d0da6c4a02d5e736ed2c3686a6b8f7669eb46965ac"
+  },
+  {
+   "id": "darby-resurrection",
+   "author": "John Nelson Darby",
+   "title": "La Résurrection, vérité fondamentale de l’Évangile",
+   "edition": "Genève: Kaufmann, 1841",
+   "file": "french-thought/darby-resurrection.xml",
+   "index": "Darby - La Résurrection, vérité fondamentale de l’Évangile.djvu",
+   "pagelist": "1=T 2=-",
+   "bytes": 69453,
+   "sha256": "69ef1e6ede39dd8658c3607e032eec8c60319f87febfebc04dace73d6e6fe69b"
+  },
+  {
+   "id": "mill-utilitarisme",
+   "author": "John Stuart Mill",
+   "title": "L’Utilitarisme",
+   "edition": "2e éd. Paris: Félix Alcan, 1889; tr. P.-L. Le Monnier",
+   "file": "french-thought/mill-utilitarisme.xml",
+   "index": "Mill - L'Utilitarisme.djvu",
+   "pagelist": "1to3=- 4=1 130='tdm'",
+   "translators": [
+    "P.-L. Le Monnier"
+   ],
+   "bytes": 170666,
+   "sha256": "2e8e40457a5609d6594afba409bcce17964c32d65991c28c9c8939e728549114"
+  },
+  {
+   "id": "mill-assujettissement-des-femmes",
+   "author": "John Stuart Mill",
+   "title": "De l’assujettissement des femmes",
+   "edition": "1869; tr. Émile Cazelles",
+   "file": "french-thought/mill-assujettissement-des-femmes.xml",
+   "index": "John Stuart Mill - De l’assujettissement des Femmes.djvu",
+   "pagelist": "1=7",
+   "translators": [
+    "Émile Cazelles"
+   ],
+   "bytes": 284939,
+   "sha256": "0f7545438e65482afc3881e4f90186310215a00a2700059dee6ffa7cb45d3abc"
+  },
+  {
+   "id": "solovyov-idee-russe",
+   "author": "Vladimir Solovyov",
+   "title": "L’Idée russe",
+   "edition": "Paris: Perrin, 1888",
+   "file": "french-thought/solovyov-idee-russe.xml",
+   "index": "Soloviev - L'Idée russe.djvu",
+   "pagelist": "",
+   "bytes": 69155,
+   "sha256": "df7243fa190a6cb4106ac507448eac335dfd2a7f3b4c0a4c6be341a1d1bac622"
+  },
+  {
+   "id": "solovyov-eglise-universelle",
+   "author": "Vladimir Solovyov",
+   "title": "La Russie et l’Église universelle",
+   "edition": "Paris: Stock, 1922",
+   "file": "french-thought/solovyov-eglise-universelle.xml",
+   "index": "Vladimir Soloviev - La Russie et l Eglise Universelle, Stock, 1922.djvu",
+   "pagelist": "1to8=\"—\" 9=T 10=\"—\" 11=5 11to13=TdM 14to74=roman 75=1 411to 416=\"—\"",
+   "bytes": 588988,
+   "sha256": "a7703d9208243bae42ff7e46b073907a84f26112a8ab17a243c1babc2ff0f1da"
+  },
+  {
+   "id": "volney-oeuvres-choisies",
+   "author": "Volney",
+   "title": "Œuvres choisies: Les Ruines",
+   "edition": "Paris: Lebigre, 1836",
+   "file": "french-thought/volney-oeuvres-choisies.xml",
+   "index": "Volney - Œuvres choisies, Lebigre, 1836.djvu",
+   "pagelist": "1to8=- 9to10=np 11=1 11to59=\"roman\" 60to64=np 65=1 560to562=-",
+   "bytes": 482142,
+   "sha256": "8c88d74aee0657bd5c495fd3a6205325eb454a2b8c1be654527a29bb0f3585da"
+  },
+  {
+   "id": "la-boetie-servitude-volontaire",
+   "author": "Étienne de La Boétie",
+   "title": "Discours de la servitude volontaire",
+   "edition": "Paris: Bossard, 1922; ed. Paul Bonnefon",
+   "file": "french-thought/la-boetie-servitude-volontaire.xml",
+   "index": "La Boétie - Discours de la servitude volontaire.djvu",
+   "pagelist": "1to8=- 9to14=np 15=9 222to228=-",
+   "editors": [
+    "Paul Bonnefon"
+   ],
+   "bytes": 284202,
+   "sha256": "0d1a147d7cb16c565a2a36fd8b29ad1fdefded13fb16786bcf79a7fbecef9575"
+  },
+  {
+   "id": "simon-liberte-de-conscience",
+   "author": "Jules Simon",
+   "title": "La Liberté de conscience",
+   "edition": "5e éd. Paris: Hachette, 1872",
+   "file": "french-thought/simon-liberte-de-conscience.xml",
+   "index": "Jules Simon - La liberte de conscience, 1872.djvu",
+   "pagelist": "1to8=- 9=Titre 10=- 11=PdT 12=- 13=1 425to427=TdM 428to434=-",
+   "bytes": 892613,
+   "sha256": "0751075a6bffb24709b95c634298efe1b3818dc488157ca491d4a03b92a78b63"
+  },
+  {
+   "id": "simon-liberte-civile",
+   "author": "Jules Simon",
+   "title": "La Liberté civile",
+   "edition": "4e éd. Paris: Hachette, 1872",
+   "file": "french-thought/simon-liberte-civile.xml",
+   "index": "Simon - La liberte civile (4e edition), 1872.djvu",
+   "pagelist": "1to4=- 5=Titre 6=- 7=PdT 8=- 9=Préface 10=- 11=1 429to430=TdM 431to432=-",
+   "bytes": 919090,
+   "sha256": "d20fb2a674bf3f96987d4d677039a43c31083948b8499fe5106f06bcb00f15fc"
+  },
+  {
+   "id": "la-mettrie-oeuvres-3",
+   "author": "Julien Offray de La Mettrie",
+   "title": "Œuvres philosophiques, tome 3",
+   "edition": "Berlin: Charles Tutot, 1796",
+   "file": "french-thought/la-mettrie-oeuvres-3.xml",
+   "index": "La Mettrie - Œuvres philosophiques, éd. de Berlin, Tome troisième, 1796.djvu",
+   "pagelist": "from=1 to=8 1to4=- 5=Titre 6=- 7=Titre 8=-",
+   "bytes": 361225,
+   "sha256": "ca4b7f9930b5127352a0abc84865437e59bb81c6b421826d90df9c384b8293be"
+  },
+  {
+   "id": "la-mettrie-homme-machine",
+   "author": "Julien Offray de La Mettrie",
+   "title": "L’Homme machine",
+   "edition": "Leyde: Élie Luzac fils, 1748",
+   "file": "french-thought/la-mettrie-homme-machine.xml",
+   "index": "La Mettrie - L'homme machine, 1748.djvu",
+   "pagelist": "from=1 to=7 7=Titre 1to6=- 2=TdM",
+   "bytes": 147739,
+   "sha256": "11ec790d64c0f7cdb033dd61115b6f9eee531af5abd5a5c06e19835805039f60"
+  },
+  {
+   "id": "la-mettrie-art-de-jouir",
+   "author": "Julien Offray de La Mettrie",
+   "title": "L’Art de jouir",
+   "edition": "À Cythère [Berlin], 1751",
+   "file": "french-thought/la-mettrie-art-de-jouir.xml",
+   "index": "La Mettrie - L’art de joüir, 1751.djvu",
+   "pagelist": "",
+   "bytes": 83773,
+   "sha256": "43c074bd453087cb85dd5d35028cd7c059ab355ef532e1aea6e4b025ba698946"
+  },
+  {
+   "id": "marx-capital",
+   "author": "Karl Marx",
+   "title": "Le Capital",
+   "edition": "Paris: Maurice Lachâtre, 1872; tr. Joseph Roy",
+   "file": "french-thought/marx-capital.xml",
+   "index": "Marx - Le Capital, Lachâtre, 1872.djvu",
+   "pagelist": "1=2 to=11",
+   "translators": [
+    "Joseph Roy"
+   ],
+   "bytes": 2305841,
+   "sha256": "067a081dd8d9d9fc0aee2925e5297449990cdd915386c41bf1afa0ee9c55bfa1"
+  },
+  {
+   "id": "marx-economie-politique",
+   "author": "Karl Marx",
+   "title": "Contribution à la critique de l’économie politique",
+   "edition": "Paris: V. Giard et E. Brière, 1909; tr. Laura Lafargue; ed. Alfred Bonnet",
+   "file": "french-thought/marx-economie-politique.xml",
+   "index": "Marx - Contribution à la critique de l’économie politique.djvu",
+   "pagelist": "1=- 2=1 354to355=TdM",
+   "translators": [
+    "Laura Lafargue"
+   ],
+   "editors": [
+    "Alfred Bonnet"
+   ],
+   "bytes": 600965,
+   "sha256": "ffc27bdb83ced3ada0d342c4ca3dcd5502b34d5426c37b0e85b3680c2ad647ae"
+  },
+  {
+   "id": "marx-salaires-prix-profits",
+   "author": "Karl Marx",
+   "title": "Salaires, prix, profits",
+   "edition": "Paris: V. Giard et E. Brière, 1912; tr. Charles Longuet",
+   "file": "french-thought/marx-salaires-prix-profits.xml",
+   "index": "Marx - Salaires, prix, profits.djvu",
+   "pagelist": "",
+   "translators": [
+    "Charles Longuet"
+   ],
+   "bytes": 154205,
+   "sha256": "0aa7156eddd2adab2cff4acf9d397b4d363f473e5c11a7e44e0413ce60dc3f6a"
+  },
+  {
+   "id": "marx-misere-de-la-philosophie",
+   "author": "Karl Marx",
+   "title": "Misère de la philosophie",
+   "edition": "Paris: V. Giard et E. Brière, 1896",
+   "file": "french-thought/marx-misere-de-la-philosophie.xml",
+   "index": "Marx - Misère de la philosophie.djvu",
+   "pagelist": "1to4=- 5=1 296=TdM 297to300=-",
+   "bytes": 422681,
+   "sha256": "98759ed52630321e8db63dabdb6f81d5d051aa8e520fdffea00853b4556fdaa1"
+  },
+  {
+   "id": "marx-engels-manifeste",
+   "author": "Karl Marx and Friedrich Engels",
+   "title": "Le Manifeste communiste",
+   "edition": "Paris: Georges Bellais, 1901; tr. Charles Andler",
+   "file": "french-thought/marx-engels-manifeste.xml",
+   "index": "Marx et Engels - Le manifeste communiste, I.djvu",
+   "pagelist": "1to8=- 9=5 102=- 103=TdM",
+   "translators": [
+    "Charles Andler"
+   ],
+   "bytes": 150193,
+   "sha256": "cf69393e1f41afdf8cf7284de93e470b21ce9bb0ef991cb13a335054524548a7"
+  },
+  {
+   "id": "scupoli-combat-spirituel",
+   "author": "Lorenzo Scupoli",
+   "title": "Le Combat spirituel",
+   "edition": "Paris: Paul Chevalier, 1703; tr. Jean Brignon",
+   "file": "french-thought/scupoli-combat-spirituel.xml",
+   "index": "Scupoli - Le Combat spirituel, traduction Brignon, 1703.djvu",
+   "pagelist": "1to6=— 5=T 7=3 369to375=TdM 376to380=—",
+   "translators": [
+    "Jean Brignon"
+   ],
+   "bytes": 374200,
+   "sha256": "6f6fb2a545bc455cb38b6c099f90b3b8db4cb3c191f0d5eda729774def4eaeec"
+  },
+  {
+   "id": "menard-catechisme",
+   "author": "Louis Ménard",
+   "title": "Catéchisme religieux des libres-penseurs",
+   "edition": "Paris: Hurtau, 1875",
+   "file": "french-thought/menard-catechisme.xml",
+   "index": "Ménard - Catéchisme religieux des libres-penseurs, 1875.djvu",
+   "pagelist": "1=- 2=1",
+   "bytes": 113893,
+   "sha256": "0ec69bde5a8574cd8fe3d3e3e4498e2f084efa9aa5485fc78c290394f9ed81c3"
+  },
+  {
+   "id": "menard-exegese",
+   "author": "Louis Ménard",
+   "title": "Exégèse biblique et symbolique chrétienne",
+   "edition": "Paris: Librairie de l’art indépendant, 1894",
+   "file": "french-thought/menard-exegese.xml",
+   "index": "Ménard - Exégèse biblique et Symbolique chrétienne, 1894.djvu",
+   "pagelist": "1to7=np 8=1 43to44=-",
+   "bytes": 54595,
+   "sha256": "3db7e25a92e125bfa1e17fbf91b0528c94b8a711fd34dcd85573a0d51e9b4bfa"
+  },
+  {
+   "id": "menard-reveries",
+   "author": "Louis Ménard",
+   "title": "Rêveries d’un païen mystique",
+   "edition": "Paris: Georges Crès, 1911",
+   "file": "french-thought/menard-reveries.xml",
+   "index": "Ménard - Rêveries d’un païen mystique, 1911.djvu",
+   "pagelist": "1to8=- 9to16=np 17=1 53to54=np 55=37 249to256=-",
+   "skip": [
+    [
+     9,
+     52
+    ]
+   ],
+   "bytes": 223321,
+   "sha256": "7f298a8d5c30e423ad695948158fd458975b092cf25e359b517792032644e0ae"
+  },
+  {
+   "id": "montfort-vraie-devotion",
+   "author": "Louis-Marie Grignion de Montfort",
+   "title": "Traité de la vraie dévotion à la sainte Vierge",
+   "edition": "Paris: Gaume frères, 1859",
+   "file": "french-thought/montfort-vraie-devotion.xml",
+   "index": "Grignion de Montfort - Traité de la vraie dévotion à la Sainte Vierge, 1859.djvu",
+   "pagelist": "",
+   "bytes": 302054,
+   "sha256": "ad4567d883cb2961cc57d57ba2ed5e3865fecbb1b61970da5dd8c3b08970d717"
+  },
+  {
+   "id": "feuerbach-christianisme",
+   "author": "Ludwig Feuerbach",
+   "title": "Essence du christianisme",
+   "edition": "Paris: A. Lacroix, Verboeckhoven et Cie, 1864; tr. Joseph Roy",
+   "file": "french-thought/feuerbach-christianisme.xml",
+   "index": "Feuerbach - Essence du Christianisme, 1864.pdf",
+   "pagelist": "from=1 to=11 1to11=NP 6=Titre 8=Titre 10=Titre",
+   "translators": [
+    "Joseph Roy"
+   ],
+   "bytes": 712609,
+   "sha256": "6947b2f3c7d2f0f016cfb3fe00b53ad9551b6559ef94ed2293ed9e9431064568"
+  },
+  {
+   "id": "feuerbach-religion",
+   "author": "Ludwig Feuerbach",
+   "title": "La Religion",
+   "edition": "Paris: A. Lacroix, Verboeckhoven et Cie, 1864; tr. Joseph Roy",
+   "file": "french-thought/feuerbach-religion.xml",
+   "index": "Feuerbach - La Religion,1864.pdf",
+   "pagelist": "from=1 to=9 1to9=NP 6=Titre 8=Titre",
+   "translators": [
+    "Joseph Roy"
+   ],
+   "bytes": 641132,
+   "sha256": "e363c21e02cb265b4ab8749bb3cb8d1bdff7c1dbfae750182ab915266b72c094"
+  },
+  {
+   "id": "montaigne-essais-2",
+   "author": "Michel de Montaigne",
+   "title": "Essais, livre 2",
+   "edition": "Exemplaire de Bordeaux",
+   "file": "french-thought/montaigne-essais-2.xml",
+   "index": "Montaigne - Essais, Éd de Bordeaux, 2.djvu",
+   "pagelist": "1=\"137\" 2=\"137v\" 3=\"138\" 4=\"138v\" 5=\"139\" 6=\"139v\" 7=\"140\" 8=\"140v\" 9=\"141\" 10=\"141v\" 11=\"142\" 12=\"142v\" 13=\"143\" 14=\"143v\" 15=\"144\" 16=\"144v\" 17=\"145\" 18=\"145v\" 19=\"146\" 20=\"146v\" 21=\"147\" 22=\"147v\" 23=\"148\" 24=\"148v\" 25=\"149\" 26=\"149v\" 27=\"150\" 28=\"150v\" 29=\"151\" 30=\"151v\" 31=\"152\" 32=\"152v\" 33=\"153\" 34=\"153v\" 35=\"154\" 36=\"154v\" 37=\"155\" 38=\"155v\" 39=\"156\" 40=\"156v\" 41=\"157\" 42=\"157v\" 43=\"158\" 44=\"158v\" 45=\"159\" 46=\"159v\" 47=\"160\" 48=\"160v\" 49=\"161\" 50=\"161v\" 51=\"162\" 52=\"162v\" 53=\"163\" 54=\"163v\" 55=\"164\" 56=\"164v\" 57=\"165\" 58=\"165v\" 59=\"166\" 60=\"166v\" 61=\"167\" 62=\"167v\" 63=\"168\" 64=\"168v\" 65=\"169\" 66=\"169v\" 67=\"170\" 68=\"170v\" 69=\"171\" 70=\"171v\" 71=\"172\" 72=\"172v\" 73=\"173\" 74=\"173v\" 75=\"174\" 76=\"174v\" 77=\"175\" 78=\"175v\" 79=\"176\" 80=\"176v\" 81=\"177\" 82=\"177v\" 83=\"178\" 84=\"178v\" 85=\"179\" 86=\"179v\" 87=\"180\" 88=\"180v\" 89=\"181\" 90=\"181v\" 91=\"182\" 92=\"182v\" 93=\"183\" 94=\"183v\" 95=\"176\" 96=\"176v\" 97=\"177\" 98=\"177v\" 99=\"178\" 100=\"178v\" 101=\"179\" 102=\"179v\" 103=\"180\" 104=\"180v\" 105=\"181\" 106=\"181v\" 107=\"182\" 108=\"182v\" 109=\"183\" 110=\"183v\" 111=\"184\" 112=\"184v\" 113=\"185\" 114=\"185v\" 115=\"186\" 116=\"186v\" 117=\"187\" 118=\"187v\" 119=\"188\" 120=\"188v\" 121=\"189\" 122=\"189v\" 123=\"190\" 124=\"190v\" 125=\"191\" 126=\"191v\" 127=\"192\" 128=\"192v\" 129=\"193\" 130=\"193v\" 131=\"194\" 132=\"194v\" 133=\"195\" 134=\"195v\" 135=\"196\" 136=\"196v\" 137=\"197\" 138=\"197v\" 139=\"198\" 140=\"198v\" 141=\"199\" 142=\"199v\" 143=\"200\" 144=\"200v\" 145=\"201\" 146=\"201v\" 147=\"202\" 148=\"202v\" 149=\"203\" 150=\"203v\" 151=\"204\" 152=\"204v\" 153=\"205\" 154=\"205v\" 155=\"206\" 156=\"206v\" 157=\"207\" 158=\"207v\" 159=\"208\" 160=\"208v\" 161=\"209\" 162=\"209v\" 163=\"210\" 164=\"210v\" 165=\"211\" 166=\"211v\" 167=\"212\" 168=\"212v\" 169=\"213\" 170=\"213v\" 171=\"214\" 172=\"214v\" 173=\"215\" 174=\"215v\" 175=\"216\" 176=\"216v\" 177=\"217\" 178=\"217v\" 179=\"218\" 180=\"218v\" 181=\"219\" 182=\"219v\" 183=\"220\" 184=\"220v\" 185=\"221\" 186=\"221v\" 187=\"222\" 188=\"222v\" 189=\"223\" 190=\"223v\" 191=\"224\" 192=\"224v\" 193=\"225\" 194=\"225v\" 195=\"226\" 196=\"226v\" 197=\"227\" 198=\"227v\" 199=\"228\" 200=\"228v\" 201=\"229\" 202=\"229v\" 203=\"230\" 204=\"230v\" 205=\"231\" 206=\"231v\" 207=\"232\" 208=\"232v\" 209=\"233\" 210=\"233v\" 211=\"234\" 212=\"234v\" 213=\"235\" 214=\"235v\" 215=\"236\" 216=\"236v\" 217=\"237\" 218=\"237v\" 219=\"238\" 220=\"238v\" 221=\"239\" 222=\"239v\" 223=\"240\" 224=\"240v\" 225=\"241\" 226=\"241v\" 227=\"242\" 228=\"242v\" 229=\"243\" 230=\"243v\" 231=\"244\" 232=\"244v\" 233=\"245\" 234=\"245v\" 235=\"246\" 236=\"246v\" 237=\"247\" 238=\"247v\" 239=\"248\" 240=\"248v\" 241=\"249\" 242=\"249v\" 243=\"250\" 244=\"250v\" 245=\"251\" 246=\"251v\" 247=\"252\" 248=\"252v\" 249=\"253\" 250=\"253v\" 251=\"254\" 252=\"254v\" 253=\"255\" 254=\"255v\" 255=\"256\" 256=\"256v\" 257=\"257\" 258=\"257v\" 259=\"258\" 260=\"258v\" 261=\"259\" 262=\"259v\" 263=\"260\" 264=\"260v\" 265=\"261\" 266=\"261v\" 267=\"262\" 268=\"262v\" 269=\"263\" 270=\"263v\" 271=\"264\" 272=\"264v\" 273=\"265\" 274=\"265v\" 275=\"266\" 276=\"266v\" 277=\"267\" 278=\"267v\" 279=\"268\" 280=\"268v\" 281=\"269\" 282=\"269v\" 283=\"270\" 284=\"270v\" 285=\"271\" 286=\"271v\" 287=\"272\" 288=\"272v\" 289=\"273\" 290=\"273v\" 291=\"274\" 292=\"274v\" 293=\"275\" 294=\"275v\" 295=\"276\" 296=\"276v\" 297=\"277\" 298=\"277v\" 299=\"278\" 300=\"278v\" 301=\"279\" 302=\"279v\" 303=\"280\" 304=\"280v\" 305=\"281\" 306=\"281v\" 307=\"282\" 308=\"282v\" 309=\"283\" 310=\"283v\" 311=\"284\" 312=\"284v\" 313=\"285\" 314=\"285v\" 315=\"286\" 316=\"286v\" 317=\"287\" 318=\"287v\" 319=\"288\" 320=\"288v\" 321=\"289\" 322=\"289v\" 323=\"290\" 324=\"290v\" 325=\"291\" 326=\"291v\" 327=\"292\" 328=\"292v\" 329=\"293\" 330=\"293v\" 331=\"294\" 332=\"294v\" 333=\"295\" 334=\"295v\" 335=\"296\" 336=\"296v\" 337=\"297\" 338=\"297v\" 339=\"298\" 340=\"298v\" 341=\"299\" 342=\"299v\" 343=\"300\" 344=\"300v\" 345=\"301\" 346=\"301v\" 347=\"302\" 348=\"302v\" 349=\"303\" 350=\"303v\" 351=\"304\" 352=\"304v\" 353=\"305\" 354=\"305v\" 355=\"306\" 356=\"306v\" 357=\"307\" 358=\"307v\" 359=\"308\" 360=\"308v\" 361=\"309\" 362=\"309v\" 363=\"310\" 364=\"310v\" 365=\"311\" 366=\"311v\" 367=\"312\" 368=\"312v\" 369=\"313\" 370=\"313v\" 371=\"314\" 372=\"314v\" 373=\"315\" 374=\"315v\" 375=\"316\" 376=\"316v\" 377=\"317\" 378=\"317v\" 379=\"318\" 380=\"318v\" 381=\"319\" 382=\"319v\" 383=\"320\" 384=\"320v\" 385=\"321\" 386=\"321v\" 387=\"322\" 388=\"322v\" 389=\"323\" 390=\"323v\" 391=\"324\" 392=\"324v\" 393=\"325\" 394=\"325v\" 395=\"326\" 396=\"326v\" 397=\"327\" 398=\"327v\" 399=\"328\" 400=\"328v\" 401=\"329\" 402=\"329v\" 403=\"330\" 404=\"330v\" 405=\"331\" 406=\"331v\" 407=\"332\" 408=\"332v\" 409=\"333\" 410=\"333v\" 411=\"334\" 412=\"334v\" 413=\"335\" 414=\"335v\" 415=\"336\" 416=\"336v\" 417=\"337\" 418=\"337v\" 419=\"338\" 420=\"338v\" 421=\"339\" 422=\"339v\" 423=\"340\" 424=\"340v\" 425=\"341\" 426=\"341v\" 427=\"342\" 428=\"342v\" 429=\"343\" 430=\"343v\" 431=tdm 432=tdm",
+   "bytes": 1093385,
+   "sha256": "64f10b82188a9f0b346213954e4ce895e1e9f9a8e487c53904694131830f0cd9"
+  },
+  {
+   "id": "montaigne-essais-3",
+   "author": "Michel de Montaigne",
+   "title": "Essais, livre 3",
+   "edition": "Exemplaire de Bordeaux",
+   "file": "french-thought/montaigne-essais-3.xml",
+   "index": "Montaigne - Essais, Éd de Bordeaux, 3.djvu",
+   "pagelist": "1=\"344\" 2=\"344v\" 3=\"345\" 4=\"345v\" 5=\"346\" 6=\"346v\" 7=\"347\" 8=\"347v\" 9=\"348\" 10=\"348v\" 11=\"349\" 12=\"349v\" 13=\"350\" 14=\"350v\" 15=\"351\" 16=\"351v\" 17=\"352\" 18=\"352v\" 19=\"353\" 20=\"353v\" 21=\"354\" 22=\"354v\" 23=\"355\" 24=\"355v\" 25=\"356\" 26=\"356v\" 27=\"357\" 28=\"357v\" 29=\"358\" 30=\"358v\" 31=\"359\" 32=\"359v\" 33=\"360\" 34=\"360v\" 35=\"361\" 36=\"361v\" 37=\"362\" 38=\"362v\" 39=\"363\" 40=\"363v\" 41=\"364\" 42=\"364v\" 43=\"365\" 44=\"365v\" 45=\"366\" 46=\"366v\" 47=\"367\" 48=\"367v\" 49=\"368\" 50=\"368v\" 51=\"369\" 52=\"369v\" 53=\"370\" 54=\"370v\" 55=\"371\" 56=\"371v\" 57=\"372\" 58=\"372v\" 59=\"373\" 60=\"373v\" 61=\"374\" 62=\"374v\" 63=\"375\" 64=\"375v\" 65=\"376\" 66=\"376v\" 67=\"377\" 68=\"377v\" 69=\"378\" 70=\"378v\" 71=\"379\" 72=\"379v\" 73=\"380\" 74=\"380v\" 75=\"381\" 76=\"381v\" 77=\"382\" 78=\"382v\" 79=\"383\" 80=\"383v\" 81=\"384\" 82=\"384v\" 83=\"385\" 84=\"385v\" 85=\"386\" 86=\"386v\" 87=\"387\" 88=\"387v\" 89=\"388\" 90=\"388v\" 91=\"389\" 92=\"389v\" 93=\"390\" 94=\"390v\" 95=\"391\" 96=\"391v\" 97=\"392\" 98=\"392v\" 99=\"393\" 100=\"393v\" 101=\"394\" 102=\"394v\" 103=\"395\" 104=\"395v\" 105=\"396\" 106=\"396v\" 107=\"397\" 108=\"397v\" 109=\"398\" 110=\"398v\" 111=\"399\" 112=\"399v\" 113=\"400\" 114=\"400v\" 115=\"401\" 116=\"401v\" 117=\"402\" 118=\"402v\" 119=\"403\" 120=\"403v\" 121=\"404\" 122=\"404v\" 123=\"405\" 124=\"405v\" 125=\"406\" 126=\"406v\" 127=\"407\" 128=\"407v\" 129=\"408\" 130=\"408v\" 131=\"409\" 132=\"409v\" 133=\"410\" 134=\"410v\" 135=\"411\" 136=\"411v\" 137=\"412\" 138=\"412v\" 139=\"413\" 140=\"413v\" 141=\"414\" 142=\"414v\" 143=\"415\" 144=\"415v\" 145=\"416\" 146=\"416v\" 147=\"417\" 148=\"417v\" 149=\"418\" 150=\"418v\" 151=\"419\" 152=\"419v\" 153=\"420\" 154=\"420v\" 155=\"421\" 156=\"421v\" 157=\"422\" 158=\"422v\" 159=\"423\" 160=\"423v\" 161=\"424\" 162=\"424v\" 163=\"425\" 164=\"425v\" 165=\"426\" 166=\"426v\" 167=\"427\" 168=\"427v\" 169=\"428\" 170=\"428v\" 171=\"429\" 172=\"429v\" 173=\"430\" 174=\"430v\" 175=\"431\" 176=\"431v\" 177=\"432\" 178=\"432v\" 179=\"433\" 180=\"433v\" 181=\"434\" 182=\"434v\" 183=\"435\" 184=\"435v\" 185=\"436\" 186=\"436v\" 187=\"437\" 188=\"437v\" 189=\"438\" 190=\"438v\" 191=\"439\" 192=\"439v\" 193=\"440\" 194=\"440v\" 195=\"441\" 196=\"441v\" 197=\"442\" 198=\"442v\" 199=\"443\" 200=\"443v\" 201=\"444\" 202=\"444v\" 203=\"445\" 204=\"445v\" 205=\"446\" 206=\"446v\" 207=\"447\" 208=\"447v\" 209=\"448\" 210=\"448v\" 211=\"449\" 212=\"449v\" 213=\"450\" 214=\"450v\" 215=\"451\" 216=\"451v\" 217=\"452\" 218=\"452v\" 219=\"453\" 220=\"453v\" 221=\"454\" 222=\"454v\" 223=\"455\" 224=\"455v\" 225=\"456\" 226=\"456v\" 227=\"457\" 228=\"457v\" 229=\"458\" 230=\"458v\" 231=\"459\" 232=\"459v\" 233=\"460\" 234=\"460v\" 235=\"461\" 236=\"461v\" 237=\"462\" 238=\"462v\" 239=\"463\" 240=\"463v\" 241=\"464\" 242=\"464v\" 243=\"465\" 244=\"465v\" 245=\"466\" 246=\"466v\" 247=\"467\" 248=\"467v\" 249=\"468\" 250=\"468v\" 251=\"469\" 252=\"469v\" 253=\"470\" 254=\"470v\" 255=\"471\" 256=\"471v\" 257=\"472\" 258=\"472v\" 259=\"473\" 260=\"473v\" 261=\"474\" 262=\"474v\" 263=\"475\" 264=\"475v\" 265=\"476\" 266=\"476v\" 267=\"477\" 268=\"477v\" 269=\"478\" 270=\"478v\" 271=\"479\" 272=\"479v\" 273=\"480\" 274=\"480v\" 275=\"481\" 276=\"481v\" 277=\"482\" 278=\"482v\" 279=\"483\" 280=\"483v\" 281=\"484\" 282=\"484v\" 283=\"485\" 284=\"485v\" 285=\"486\" 286=\"486v\" 287=\"487\" 288=\"487v\" 289=\"488\" 290=\"488v\" 291=\"489\" 292=\"489v\" 293=\"490\" 294=\"490v\" 295=\"491\" 296=\"491v\" 297=\"492\" 298=\"492v\" 299=\"493\" 300=\"493v\" 301=\"494\" 302=\"494v\" 303=\"495\" 304=\"495v\" 305=\"496\" 306=\"496v\" 307=\"497\"",
+   "bytes": 796495,
+   "sha256": "9d39cf878726637e382785a443a63103d869be0ace42df909dd1f6f85a210d6d"
+  },
+  {
+   "id": "montesquieu-lettres-persanes-1",
+   "author": "Montesquieu",
+   "title": "Lettres persanes, tome 1",
+   "edition": "Paris: Alphonse Lemerre, 1873; ed. André Lefèvre",
+   "file": "french-thought/montesquieu-lettres-persanes-1.xml",
+   "index": "Montesquieu - Lettres persanes I, 1873.djvu",
+   "pagelist": "1to3=- 4=1 4to19=roman 20=1 224to229=TdM 230=-",
+   "editors": [
+    "André Lefèvre"
+   ],
+   "bytes": 360308,
+   "sha256": "9cf601aaced2e338bfac84fc40890fae6bc8866a7bcf0bf36796392cdd7bd074"
+  },
+  {
+   "id": "montesquieu-lettres-persanes-2",
+   "author": "Montesquieu",
+   "title": "Lettres persanes, tome 2",
+   "edition": "Paris: Alphonse Lemerre, 1873; ed. André Lefèvre",
+   "file": "french-thought/montesquieu-lettres-persanes-2.xml",
+   "index": "Montesquieu - Lettres persanes II, 1873.djvu",
+   "pagelist": "1to3=— 4=1 213=— 220to225=TdM",
+   "editors": [
+    "André Lefèvre"
+   ],
+   "bytes": 261188,
+   "sha256": "96785731dcfe66b459efd3d0a7d47daec7050868673f7608d7568d6b07df0f98"
+  },
+  {
+   "id": "montesquieu-esprit-des-lois-1",
+   "author": "Montesquieu",
+   "title": "De l’esprit des lois, tome 1",
+   "edition": "Londres, 1777",
+   "file": "french-thought/montesquieu-esprit-des-lois-1.xml",
+   "index": "Montesquieu Esprit des Lois 1777 Garnier 1.djvu",
+   "pagelist": "1=C 2=g 3=g 4to6=. 7=at 8=2 9=T 8to172=roman 149=TDM 172=. 173=np 174=. 175=1 605to613=-",
+   "bytes": 661154,
+   "sha256": "45b22ae7fe01abe02fb0778ea1747c14307da8cb95cbf0c2025c96439906952e"
+  },
+  {
+   "id": "montesquieu-esprit-des-lois-2",
+   "author": "Montesquieu",
+   "title": "De l’esprit des lois, tome 2",
+   "edition": "Londres, 1777",
+   "file": "french-thought/montesquieu-esprit-des-lois-2.xml",
+   "index": "Montesquieu Esprit des Lois 1777 Garnier 2.djvu",
+   "pagelist": "1to6=- 7=1 7to32=roman 33=1",
+   "bytes": 415993,
+   "sha256": "4f5d91205ba9826973a0ce3e211575347d60b8db7b6efd73869d98eb6aa92af7"
+  },
+  {
+   "id": "montesquieu-esprit-des-lois-3",
+   "author": "Montesquieu",
+   "title": "De l’esprit des lois, tome 3",
+   "edition": "Londres, 1777",
+   "file": "french-thought/montesquieu-esprit-des-lois-3.xml",
+   "index": "Montesquieu Esprit des Lois 1777 Garnier 3.djvu",
+   "pagelist": "1to6=- 7=1 7to30=roman 31=1",
+   "bytes": 534053,
+   "sha256": "ea71b453b11382b3ea5eead9e6863b3e3a4ae2833e706a57f21de161274528d2"
+  },
+  {
+   "id": "montesquieu-esprit-des-lois-4",
+   "author": "Montesquieu",
+   "title": "De l’esprit des lois, tome 4",
+   "edition": "Londres, 1777",
+   "file": "french-thought/montesquieu-esprit-des-lois-4.xml",
+   "index": "Montesquieu Esprit des Lois 1777 Garnier 4.djvu",
+   "pagelist": "1to7=- 7=1 7to18=roman 19=1",
+   "bytes": 1009765,
+   "sha256": "b9f2a9fd0f51dc7d2a857c7e68286b247aa4e01145017c3b18cfc51ef225a9cb"
+  },
+  {
+   "id": "montesquieu-oeuvres-2",
+   "author": "Montesquieu",
+   "title": "Œuvres complètes, tome 2: Le Temple de Gnide, Grandeur et décadence des Romains",
+   "edition": "Paris: Garnier frères, 1876; ed. Édouard Laboulaye",
+   "file": "french-thought/montesquieu-oeuvres-2.xml",
+   "index": "Montesquieu - Œuvres complètes, éd. Laboulaye, t2.djvu",
+   "pagelist": "1to8=- 9to16=np 17=1 467to470=np 471to480=-",
+   "editors": [
+    "Édouard Laboulaye"
+   ],
+   "bytes": 822690,
+   "sha256": "d7bd6e3fde19fbfb05248ba6894a71c1abfd6593c086fd0b099e66a9ad19a2bb"
+  },
+  {
+   "id": "machiavelli-oeuvres-politiques",
+   "author": "Niccolò Machiavelli",
+   "title": "Œuvres politiques: Le Prince, Discours sur Tite-Live",
+   "edition": "Paris: Charpentier, 1855; tr. Jean Vincent Périès; ed. Charles Louandre",
+   "file": "french-thought/machiavelli-oeuvres-politiques.xml",
+   "index": "Œuvres politiques de Machiavel.djvu",
+   "pagelist": "1to3=- 4to30=roman 4=6 31=1 187=181 199=157 211=193 223=169 235=205 611to620=tdm",
+   "translators": [
+    "Jean Vincent Périès"
+   ],
+   "editors": [
+    "Charles Louandre"
+   ],
+   "bytes": 1221189,
+   "sha256": "3c13b32ae37bc1320b664c0ef9298b5ee9e30a34eaaf890fd154824f710e4942"
+  },
+  {
+   "id": "malebranche-recherche-de-la-verite",
+   "author": "Nicolas Malebranche",
+   "title": "De la recherche de la vérité",
+   "edition": "Paris: Charpentier, 1842; ed. Jules Simon",
+   "file": "french-thought/malebranche-recherche-de-la-verite.xml",
+   "index": "Malebranche - De la recherche de la vérité.djvu",
+   "pagelist": "1to9=— 10=1 10to21=roman 22=1 629=— 630to633=TdM 634to639=—",
+   "editors": [
+    "Jules Simon"
+   ],
+   "bytes": 1743281,
+   "sha256": "85f49e4ee84978c1678071ddc19abe7fb58cc635adde0655be1434a3894e5b92"
+  },
+  {
+   "id": "malebranche-philosophe-chinois",
+   "author": "Nicolas Malebranche",
+   "title": "Entretien d’un philosophe chrétien et d’un philosophe chinois",
+   "edition": "Paris: Michel David, 1708",
+   "file": "french-thought/malebranche-philosophe-chinois.xml",
+   "index": "Malebranche - Entretien d’un philosophe chrétien et d’un philosophe chinois, II, 1708.djvu",
+   "pagelist": "3=1",
+   "bytes": 89695,
+   "sha256": "c3de129465f7c477e7bbe74488586d640ee36e0d2e9bcead6d5c465d001cef9a"
+  },
+  {
+   "id": "condorcet-esquisse",
+   "author": "Condorcet",
+   "title": "Esquisse d’un tableau historique des progrès de l’esprit humain",
+   "edition": "Paris: Agasse, an III (1794–1795)",
+   "file": "french-thought/condorcet-esquisse.xml",
+   "index": "Condorcet Esquisse d’un tableau historique des progrès de l’esprit humain.djvu",
+   "pagelist": "from=1 to=397 1=Titre 2=- 3=Titre 4=- 5to8=roman 9=1 394=-",
+   "bytes": 430989,
+   "sha256": "96132ba6ccb07fb5eb2147d69c8120829bac5a05dc2e2c3977209a685ffe578e"
+  },
+  {
+   "id": "janet-cerveau-et-pensee",
+   "author": "Paul Janet",
+   "title": "Le Cerveau et la pensée",
+   "edition": "Paris: Germer Baillière, 1867",
+   "file": "french-thought/janet-cerveau-et-pensee.xml",
+   "index": "Janet - Le cerveau et la pensee, 1867.djvu",
+   "pagelist": "1to7=— 8=Titre 9=— 10=PdT 11=— 12=1 191=Tdm 192to209=—",
+   "bytes": 257829,
+   "sha256": "1ca5d7dd90181cd8ae37873eeef92ee8e90962dde5ce76fd811c358d65d165eb"
+  },
+  {
+   "id": "holbach-theologie-portative",
+   "author": "Paul-Henri Thiry d’Holbach",
+   "title": "Théologie portative",
+   "edition": "Londres, 1768",
+   "file": "french-thought/holbach-theologie-portative.xml",
+   "index": "Bernier - Théologie portative, 1768.djvu",
+   "pagelist": "from=1 to=2 1=Titre 2=NP",
+   "bytes": 292373,
+   "sha256": "52decd0d08969eed7f906dfc768564464e56427011d6b7237337ea525f336e98"
+  },
+  {
+   "id": "trois-imposteurs",
+   "author": "Anonymous",
+   "title": "Traité des trois imposteurs",
+   "edition": "Londres, 1777",
+   "file": "french-thought/trois-imposteurs.xml",
+   "index": "Holbach - Traité des trois imposteurs, ed. de Londres, 1777.djvu",
+   "pagelist": "136=TdM",
+   "bytes": 181121,
+   "sha256": "728a8d7eae87b1541c15ee002da6671398d053faeb60c886ee3e2a705254a454"
+  },
+  {
+   "id": "cabanis-rapports-1",
+   "author": "Pierre-Jean-Georges Cabanis",
+   "title": "Rapports du physique et du moral de l’homme, tome 1",
+   "edition": "Paris: Crapelet, 1805",
+   "file": "french-thought/cabanis-rapports-1.xml",
+   "index": "Cabanis - Rapports du physique et du moral de l’homme, 1805, tome 1.djvu",
+   "pagelist": "1to8=- 9=5 9to48=roman 49=1 618to624=-",
+   "bytes": 745640,
+   "sha256": "dccaa6547693030dac28da636dd8f50ea9bdceb02da0985ba519d904a48db0d6"
+  },
+  {
+   "id": "cabanis-rapports-2",
+   "author": "Pierre-Jean-Georges Cabanis",
+   "title": "Rapports du physique et du moral de l’homme, tome 2",
+   "edition": "Paris: Crapelet, 1805",
+   "file": "french-thought/cabanis-rapports-2.xml",
+   "index": "Cabanis - Rapports du physique et du moral de l’homme, 1805, tome 2.djvu",
+   "pagelist": "from=1 to=566 1to8=- 9=1 565to566=TDM",
+   "bytes": 1017174,
+   "sha256": "f90d798cad85c625928b13e1422c9b93f0eea7862d53d311512c1646514e2ffd"
+  },
+  {
+   "id": "boutroux-contingence",
+   "author": "Émile Boutroux",
+   "title": "De la contingence des lois de la nature",
+   "edition": "9e éd. Paris: Félix Alcan, 1921",
+   "file": "french-thought/boutroux-contingence.xml",
+   "index": "Boutroux - De la contingence des lois de la nature.djvu",
+   "pagelist": "1to10=- 9=frontispice 11=1 181=tdm 182to188=-",
+   "bytes": 329885,
+   "sha256": "af6fabbc4ab6b94139118d904c158d424f64a214262bb7fd8e65bf3ea820c875"
+  },
+  {
+   "id": "durkheim-methode",
+   "author": "Émile Durkheim",
+   "title": "Les Règles de la méthode sociologique",
+   "edition": "Paris: Alcan, 1919",
+   "file": "french-thought/durkheim-methode.xml",
+   "index": "Durkheim - Les Règles de la méthode sociologique.djvu",
+   "pagelist": "27=1",
+   "bytes": 372259,
+   "sha256": "3e45042432e74993d7ad13d8ef9692a310ebd761e63d47f2b7f770b15e70326f"
+  },
+  {
+   "id": "durkheim-division-du-travail",
+   "author": "Émile Durkheim",
+   "title": "De la division du travail social",
+   "edition": "Paris: Félix Alcan, 1893",
+   "file": "french-thought/durkheim-division-du-travail.xml",
+   "index": "Durkheim - De la division du travail social.djvu",
+   "pagelist": "1to6=- 7=np 8=np 9=- 10=np 11=Dedicace 12=Errata 13=1 13to21=roman 22=- 23=1 483to493=tdm 494to500=-",
+   "bytes": 1008443,
+   "sha256": "12d737a7e4d50b3774d383f3eb205eb7ca9d6b25db8c682583efa116e78d801e"
+  },
+  {
+   "id": "proudhon-propriete",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Qu’est-ce que la propriété ?",
+   "edition": "Paris: Garnier frères, 1849",
+   "file": "french-thought/proudhon-propriete.xml",
+   "index": "Proudhon - Qu’est-ce que la propriété.djvu",
+   "pagelist": "from=1 to=8 1to4=- 5=Titre 6=NP 7=Titre 8=-",
+   "bytes": 613763,
+   "sha256": "72631081b79fb0f3ddd02bdca555bb35ec1ad54f83871ef683dad41a71757d61"
+  },
+  {
+   "id": "proudhon-probleme-social",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Solution du problème social",
+   "edition": "Paris: Pilhes, 1848",
+   "file": "french-thought/proudhon-probleme-social.xml",
+   "index": "Solution du problème social.djvu",
+   "pagelist": "1to4=- 5=T 6=— 7=1 126=som 127=-",
+   "bytes": 186319,
+   "sha256": "77d2615066fc06c22c68f595c1afb86dfbcedf9a4ca723ba0e4ec4779dfb71d4"
+  },
+  {
+   "id": "proudhon-contradictions-1",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Système des contradictions économiques, tome 1",
+   "edition": "Paris: Garnier frères, 1850",
+   "file": "french-thought/proudhon-contradictions-1.xml",
+   "index": "Proudhon - Systeme des contradictions economiques Tome 1, Garnier, 1850.djvu",
+   "pagelist": "1to8=— 3=som 7=T 9=1 408=tdm",
+   "bytes": 958523,
+   "sha256": "fefe9f74a556a28387fd3fbe56953b334cba31f8a1acb1e4f7216d8f18ae7d76"
+  },
+  {
+   "id": "proudhon-contradictions-2",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Système des contradictions économiques, tome 2",
+   "edition": "Paris: Garnier frères, 1850",
+   "file": "french-thought/proudhon-contradictions-2.xml",
+   "index": "Proudhon - Systeme des contradictions economiques Tome 2, Garnier, 1850.djvu",
+   "pagelist": "1to8=— 7=T 9=1 408=tdm 409to412=—",
+   "bytes": 1066064,
+   "sha256": "3472e3c2c67e611baf9cc3232e518abb223ccf0b290bee1586c776bcd507491a"
+  },
+  {
+   "id": "proudhon-confessions",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Les Confessions d’un révolutionnaire",
+   "edition": "Paris: Garnier frères, 1851",
+   "file": "french-thought/proudhon-confessions.xml",
+   "index": "Proudhon - Les Confessions d'un révolutionnaire.djvu",
+   "pagelist": "1to8=- 9=titre 10=- 11=titre 12=- 13=5 294=288 387=tdm 388to390=-",
+   "bytes": 784678,
+   "sha256": "2d749d15df523737c9b2424d1c47e61965630ef9ace14610df4a5dde310e67fd"
+  },
+  {
+   "id": "proudhon-revolution",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Idée générale de la révolution au dix-neuvième siècle",
+   "edition": "Paris: Garnier frères, 1851",
+   "file": "french-thought/proudhon-revolution.xml",
+   "index": "Proudhon - Idée générale de la Révolution au dix-neuvième siècle.djvu",
+   "pagelist": "1=titre 2=- 3=Titre 4=- 5to11=roman 5=1 12=- 13=1 363to364=TdM 365to368=-",
+   "bytes": 659595,
+   "sha256": "915bb04f47848c9c0760d166cccbe1570baf05902f235f43023ebe6e41eb5fb8"
+  },
+  {
+   "id": "proudhon-justice-1",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "De la justice dans la révolution et dans l’Église, tome 1",
+   "edition": "Paris: Garnier frères, 1858",
+   "file": "french-thought/proudhon-justice-1.xml",
+   "index": "Proudhon - De la justice dans la Révolution et dans l’Église, tome 1.djvu",
+   "pagelist": "1to7=— 8=som 9=titre 10=- 11=Titre 12=- 13=1 529to532=TdM 533to538=-",
+   "bytes": 1044233,
+   "sha256": "732fb29ff327b6ef8b4f7ee97ae4ace113f95a477c5bf10cd9006c0d3c319075"
+  },
+  {
+   "id": "proudhon-justice-2",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "De la justice dans la révolution et dans l’Église, tome 2",
+   "edition": "Paris: Garnier frères, 1858",
+   "file": "french-thought/proudhon-justice-2.xml",
+   "index": "Proudhon - De la justice dans la Révolution et dans l’Église, tome 2.djvu",
+   "pagelist": "1to6=- 7=titre 8=- 9=Titre 10=- 11=1 551to554=TdM 555to560=-",
+   "bytes": 1073255,
+   "sha256": "042d7446f56fe70743edec24d62599682fd6304d51e895dc8e730e9f79398462"
+  },
+  {
+   "id": "proudhon-justice-3",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "De la justice dans la révolution et dans l’Église, tome 3",
+   "edition": "Paris: Garnier frères, 1858",
+   "file": "french-thought/proudhon-justice-3.xml",
+   "index": "Proudhon - De la justice dans la Révolution et dans l’Église, tome 3.djvu",
+   "pagelist": "1to8=- 9=titre 10=- 11=Titre 12=- 13=1 621to624=TdM 625to630=-",
+   "bytes": 1246414,
+   "sha256": "be1a2ec95f9751720995d68b0d03129e3ce333254bb3398fc895ca98d42c1775"
+  },
+  {
+   "id": "proudhon-principe-federatif",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "Du principe fédératif",
+   "edition": "Paris: E. Dentu, 1863",
+   "file": "french-thought/proudhon-principe-federatif.xml",
+   "index": "Proudhon - Du Principe fédératif.djvu",
+   "pagelist": "1to7=- 8=Titre 9=- 10=Titre 11=- 12=5 12to25=roman 26=19 330to331=Tdm 332to339=-",
+   "bytes": 556558,
+   "sha256": "9c9ef011e3ebac5dfdddfb38fcc7c843bea2cbe797ffb041a9fa78a2a1584d1f"
+  },
+  {
+   "id": "proudhon-capacite",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "De la capacité politique des classes ouvrières",
+   "edition": "Paris: E. Dentu, 1865",
+   "file": "french-thought/proudhon-capacite.xml",
+   "index": "Proudhon - De la Capacité politique des classes ouvrières.djvu",
+   "pagelist": "1to7=- 8=titre 9=- 10=titre 11=- 12to13=roman 12=5 14=5 461=- 462to464=tdm 465to471=-",
+   "bytes": 821468,
+   "sha256": "84711f2de18ae10f0391b9c881ee7fe7efa0d95de9b26a87c90c26d08eb80725"
+  },
+  {
+   "id": "proudhon-guerre-et-paix-1",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "La Guerre et la Paix, tome 1",
+   "edition": "Paris: Lacroix, Verboeckhoven et Cie, 1869",
+   "file": "french-thought/proudhon-guerre-et-paix-1.xml",
+   "index": "Proudhon - La Guerre et la Paix, Tome 1, 1869.djvu",
+   "pagelist": "1to11=— 7=som 9=T 12=1 332=tdm 334to337=—",
+   "bytes": 609575,
+   "sha256": "66f9ac7354f25466fad5afc3c053f576419b03508c38916c9623f50003e62f4a"
+  },
+  {
+   "id": "proudhon-guerre-et-paix-2",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "La Guerre et la Paix, tome 2",
+   "edition": "Paris: Lacroix, Verboeckhoven et Cie, 1869",
+   "file": "french-thought/proudhon-guerre-et-paix-2.xml",
+   "index": "Proudhon - La Guerre et la Paix, Tome 2, 1869.djvu",
+   "pagelist": "1to12=— 10=T 13=1 343=TdM 346to352=—",
+   "bytes": 635498,
+   "sha256": "579cc87c9bbb7a148540ea12b4aaf5fc31b512a06c3b219362c60295b16fe210"
+  },
+  {
+   "id": "proudhon-creation-de-l-ordre",
+   "author": "Pierre-Joseph Proudhon",
+   "title": "De la création de l’ordre dans l’humanité",
+   "edition": "Paris: A. Lacroix et Cie, 1873",
+   "file": "french-thought/proudhon-creation-de-l-ordre.xml",
+   "index": "Proudhon - De la création de l’ordre dans l’humanité.djvu",
+   "pagelist": "1to8=- 9=Titre 10=- 11=titre 12=- 13=Titre 14=- 15=1 407to408=TdM 409to416=-",
+   "bytes": 1132327,
+   "sha256": "41ef22274188a26a664c9cfc6a24b0b8fd6f54d3a16c1777b1da9d7a0a7a3ffd"
+  },
+  {
+   "id": "ballanche-hebal",
+   "author": "Pierre-Simon Ballanche",
+   "title": "Vision d’Hébal",
+   "edition": "Paris: Jules Didot, 1831",
+   "file": "french-thought/ballanche-hebal.xml",
+   "index": "Ballanche - Vision d’Hébal.djvu",
+   "pagelist": "1to4=\"—\" 5to6=roman 7=7",
+   "bytes": 105417,
+   "sha256": "6ea75b67728c55ad0367bb56e203e294c7929c12efc061379c6d19ddce4d13a6"
+  },
+  {
+   "id": "ballanche-pensees",
+   "author": "Pierre-Simon Ballanche",
+   "title": "Pensées et fragments",
+   "edition": "Paris: Bloud, 1909; ed. Paul Vulliaud",
+   "file": "french-thought/ballanche-pensees.xml",
+   "index": "Ballanche - Pensées et Fragments, éd. Vulliaud, 1907.djvu",
+   "pagelist": "1to4=- 5=1 68to69=- 70=couv.",
+   "editors": [
+    "Paul Vulliaud"
+   ],
+   "bytes": 95865,
+   "sha256": "76c113bee5fbd9127821234c53bcf7da2771d8848f036e87390f997af2c6345b"
+  },
+  {
+   "id": "laplace-probabilites",
+   "author": "Pierre-Simon Laplace",
+   "title": "Essai philosophique sur les probabilités",
+   "edition": "Paris: Bachelier, 1840",
+   "file": "french-thought/laplace-probabilites.xml",
+   "index": "Laplace - Essai philosophique sur les probabilités.djvu",
+   "pagelist": "1=Titre 2=- 3=Titre 4=- 5to7=TdM 8=- 9=1",
+   "bytes": 388673,
+   "sha256": "de0837e4bec6b4cda581d96e65abddfd3a3f8689943c78bfd54ca6896bff7a69"
+  },
+  {
+   "id": "emerson-societe-et-solitude",
+   "author": "Ralph Waldo Emerson",
+   "title": "Société et solitude",
+   "edition": "Paris: Armand Colin, 1911; tr. Marie Dugard",
+   "file": "french-thought/emerson-societe-et-solitude.xml",
+   "index": "Emerson - Société et solitude, trad. Dugard.djvu",
+   "pagelist": "1=\"Sup.\" 2=\"Ft.\" 3=\"—\" 4=\"Gt.\" 5=\"—\" 6=\"7\" 6to7=\"roman\" 8=\"1\" 302=\"TdM\" 303to304=\"—\"",
+   "translators": [
+    "Marie Dugard"
+   ],
+   "bytes": 468304,
+   "sha256": "eddb8ffe2c25e8a1b12f823c162c6c3ad70e5894e75de472f4c7727d499f6eba"
+  },
+  {
+   "id": "descartes-oeuvres-1",
+   "author": "René Descartes",
+   "title": "Œuvres, tome 1: Discours de la méthode, Méditations",
+   "edition": "Paris: F. G. Levrault, 1824; ed. Victor Cousin",
+   "file": "french-thought/descartes-oeuvres-1.xml",
+   "index": "Œuvres de Descartes, éd. Cousin, tome I.djvu",
+   "pagelist": "7=1 1to6=-- 510=TdM",
+   "editors": [
+    "Victor Cousin"
+   ],
+   "bytes": 737382,
+   "sha256": "e13fbee21f95827474df94d2d1abe8d6eaef4a8eda0d234590893894f22463c5"
+  },
+  {
+   "id": "descartes-oeuvres-5",
+   "author": "René Descartes",
+   "title": "Œuvres, tome 5: La Dioptrique, Les Météores, La Géométrie",
+   "edition": "Paris: F. G. Levrault, 1824; ed. Victor Cousin",
+   "file": "french-thought/descartes-oeuvres-5.xml",
+   "index": "Œuvres de Descartes, éd. Cousin, tome V.djvu",
+   "pagelist": "1to4=— 5=1 508=som",
+   "editors": [
+    "Victor Cousin"
+   ],
+   "skip": [
+    [
+     549,
+     559
+    ]
+   ],
+   "bytes": 880208,
+   "sha256": "a5408e760f2e51e80e9f4342a40999d86a39eb4b49afe0d7074de81f2839fc8a"
+  },
+  {
+   "id": "seneca-oeuvres-1",
+   "author": "Seneca, Lucius Annaeus",
+   "title": "Œuvres complètes, tome 1",
+   "edition": "Paris: Hachette, 1914; tr. Joseph Baillard",
+   "file": "french-thought/seneca-oeuvres-1.xml",
+   "index": "Sénèque - Œuvres complètes, trad. Baillard, tome I.djvu",
+   "pagelist": "1to5=- 6=1 6to37=roman 38=1 598to599=TdM 600=som 601to603=—",
+   "translators": [
+    "Joseph Baillard"
+   ],
+   "bytes": 1532828,
+   "sha256": "c3a551838c16ae33dc2bbe1066fc6ad103b750985cd5598ea5eb6cd873e7a89c"
+  },
+  {
+   "id": "seneca-oeuvres-2",
+   "author": "Seneca, Lucius Annaeus",
+   "title": "Œuvres complètes, tome 2: Lettres à Lucilius",
+   "edition": "Paris: Hachette, 1914; tr. Joseph Baillard",
+   "file": "french-thought/seneca-oeuvres-2.xml",
+   "index": "Sénèque - Œuvres complètes, trad. Baillard, tome II.djvu",
+   "pagelist": "1to3=- 4=acces 5=som 6=1 6to10=roman 11=1",
+   "translators": [
+    "Joseph Baillard"
+   ],
+   "bytes": 1795686,
+   "sha256": "40dcff492173d9a6dae67b0911aa1905c93371396d04f5bdca0a28cec0d95d1f"
+  },
+  {
+   "id": "tertullian-prescription",
+   "author": "Tertullian",
+   "title": "De Praescriptione Haereticorum",
+   "edition": "Traité de la prescription contre les hérétiques. Paris: Alphonse Picard et Fils, 1907; tr. Pierre de Labriolle; ed. Pierre de Labriolle",
+   "file": "french-thought/tertullian-prescription.xml",
+   "index": "Tertullien - De praescriptione haereticorum, trad de Labriolle, 1907.djvu",
+   "pagelist": "1=\"Sup.\" 2to6=\"—\" 7=\"Ft.\" 8=\"—\" 9=\"Gt.\" 10=\"—\" 11to74=\"roman\" 11=\"5\" 75=\"1\" 172=\"—\" 189=\"(TdM)\" 190to191=\"—\"",
+   "translators": [
+    "Pierre de Labriolle"
+   ],
+   "editors": [
+    "Pierre de Labriolle"
+   ],
+   "bytes": 255066,
+   "sha256": "7984fae8e4af3891174d22e293861dc049c6585b30a1bab1f81bc48d88f58b6d"
+  },
+  {
+   "id": "hobbes-nature-humaine",
+   "author": "Thomas Hobbes",
+   "title": "De la nature humaine",
+   "edition": "Londres, 1772; tr. Paul Henri Thiry d’Holbach",
+   "file": "french-thought/hobbes-nature-humaine.xml",
+   "index": "Hobbes - De la nature humaine (Trad. Thiry d’Holbach), 1772.djvu",
+   "pagelist": "9=Titre 10=Av. 11=1 11to14=roman 15=1",
+   "translators": [
+    "Paul Henri Thiry d’Holbach"
+   ],
+   "bytes": 173240,
+   "sha256": "b97d5c661a7aaab1446d3da45fbb83f04077d234ba16f04060c3ff4fa06a13cb"
+  },
+  {
+   "id": "more-utopie",
+   "author": "Thomas More",
+   "title": "L’Utopie",
+   "edition": "Paris: Paulin, 1842; tr. Victor Stouvenel",
+   "file": "french-thought/more-utopie.xml",
+   "index": "More - L’Utopie, trad. Stouvenel, 1842.djvu",
+   "pagelist": "1to4=- 5=1 315=TdM",
+   "translators": [
+    "Victor Stouvenel"
+   ],
+   "bytes": 344038,
+   "sha256": "e9c8e866d9a587a845f0b13959b319910be34b68d800825df59ae012fc89c65d"
+  },
+  {
+   "id": "kempis-imitation",
+   "author": "Thomas à Kempis",
+   "title": "L’Imitation de Jésus-Christ",
+   "edition": "Paris: Maison de la Bonne Presse, 1890; tr. Félicité Robert de Lamennais; ed. M. Pagès",
+   "file": "french-thought/kempis-imitation.xml",
+   "index": "Kempis - L Imitation de Jesus Christ, traduction Lammenais, edition Pages, 1890.djvu",
+   "pagelist": "1to12=— 9=T 11=image 13=9 338=TdM 342=index 357=som 358to360=—",
+   "translators": [
+    "Félicité Robert de Lamennais"
+   ],
+   "editors": [
+    "M. Pagès"
+   ],
+   "bytes": 720739,
+   "sha256": "c608f2de2d68f7eb8289c9a92bff8007bbd7b3f787ed126b9890e0a1b7cc301f"
+  },
+  {
+   "id": "ribot-volonte",
+   "author": "Théodule Ribot",
+   "title": "Les Maladies de la volonté",
+   "edition": "Paris: Félix Alcan, 1909",
+   "file": "french-thought/ribot-volonte.xml",
+   "index": "Ribot - Les Maladies de la volonté.djvu",
+   "pagelist": "1to4=- 5=couv. 6to10=- 11=1 202=- 193to194=tdm 195to201=- 202=couv.",
+   "bytes": 257524,
+   "sha256": "0ea1a3cee3d29258ce93d2b3ad2b7b4e5a61714125aa9bd70c8c8e28cc434d5b"
+  },
+  {
+   "id": "du-chatelet-doutes",
+   "author": "Émilie du Châtelet",
+   "title": "Doutes sur les religions révélées",
+   "edition": "Paris, 1792",
+   "file": "french-thought/du-chatelet-doutes.xml",
+   "index": "Du Châtelet - Doutes sur les religions révélées, 1792.djvu",
+   "pagelist": "",
+   "bytes": 93903,
+   "sha256": "1828ddedccf858d6382eab5a9a50875429fc41184dc9ab649b39209fcac1c7d7"
+  },
+  {
+   "id": "epictetus-manuel",
+   "author": "Epictetus",
+   "title": "The Handbook",
+   "edition": "Manuel. Paris: Hachette, 1889; tr. Jean-François Thurot; ed. Charles Thurot",
+   "file": "french-thought/epictetus-manuel.xml",
+   "index": "Manuel d’Épictète, trad. Thurot, 1889.pdf",
+   "pagelist": "1o10=- 11=1 11to42=roman 43=1",
+   "translators": [
+    "Jean-François Thurot"
+   ],
+   "editors": [
+    "Charles Thurot"
+   ],
+   "bytes": 129968,
+   "sha256": "a62c0725442d2765db5bb475f34c92c7fe6ee870660849fd72ecb6dfdb588bd2"
+  },
+  {
+   "id": "erasmus-folie",
+   "author": "Erasmus",
+   "title": "Éloge de la folie",
+   "edition": "Paris: Bibliothèque nationale, 1899; tr. Gustave Lejeal",
+   "file": "french-thought/erasmus-folie.xml",
+   "index": "Érasme - Éloge de la folie.djvu",
+   "pagelist": "149=TdM",
+   "translators": [
+    "Gustave Lejeal"
+   ],
+   "bytes": 239783,
+   "sha256": "4e0d48add350061347283cde9883ea4bf524f41d8013e244010f7df6281b08d6"
+  },
+  {
+   "id": "athanasius-antoine",
+   "author": "Athanasius Alexandrinus",
+   "title": "Vita S. Antonii",
+   "edition": "Vie de saint Antoine. Mâcon: Émile Protat, 1874; tr. Charles de Rémondange",
+   "file": "french-thought/athanasius-antoine.xml",
+   "index": "Athanase d’Alexandrie - Vie de saint Antoine, trad Rémondange.djvu",
+   "pagelist": "1to3=- 4=1",
+   "translators": [
+    "Charles de Rémondange"
+   ],
+   "bytes": 141237,
+   "sha256": "440f4e7bd1054f9e933bf9f7c936a5945650861679b359ff087e9a61c7f5a59b"
+  },
+  {
+   "id": "lactantius-persecuteurs",
+   "author": "Lactantius",
+   "title": "De mortibus persecutorum",
+   "edition": "De la mort des persécuteurs de l’Église. Bruxelles: De Ram, 1850; tr. Jean-François Godescard",
+   "file": "french-thought/lactantius-persecuteurs.xml",
+   "index": "Lactance - De la mort des persécuteurs de l’Église, 1850.djvu",
+   "pagelist": "",
+   "translators": [
+    "Jean-François Godescard"
+   ],
+   "bytes": 312252,
+   "sha256": "f78b4a8d45d963865d2482156fc61a604537add46e1f509fb711cb4011d5b77e"
+  },
+  {
+   "id": "wollstonecraft-defense",
+   "author": "Mary Wollstonecraft",
+   "title": "Défense des droits des femmes",
+   "edition": "Paris: Buisson; Lyon: Bruyset, 1792",
+   "file": "french-thought/wollstonecraft-defense.xml",
+   "index": "Mary Wollstonecraft - Défense des droits des femmes (1792).djvu",
+   "pagelist": "from=1 to=332 1to6=- 7=T1 8=- 9=1 9to24=1 25=1 25to39=1 25to39=1 40=- 41=1 41to331=1 332=-",
+   "bytes": 654158,
+   "sha256": "8f98f0c805ee5b61856fa794f887e4ab1c95488a56993f672f18e7bad328e388"
+  }
+ ]
+}

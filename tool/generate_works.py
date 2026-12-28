@@ -1119,7 +1119,7 @@ def reichenau_ground_truth():
                 or lang in seen):
             raise ValueError('Unexpected Reichenau reading edition ' + w['id'])
         seen.add(lang)
-        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], 'Reichenau (collection)',
+        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], 'Anonymous',
                   'Reichenau ground truth: ' + titles[lang] + ' training excerpts',
                   'BLB corrected training pages, v1 (2024)', '|'.join((w['path'], revision, w['sha256'])),
                   w['licence'], w['credit'], description=w['notes'], source_url=w['source_url'])
@@ -1219,6 +1219,17 @@ def german_thought():
         else:
             yield row(name, 'de', w['bytes'], 'New Testament', titles[w['id']], new['edition'] + '; tr. Martin Luther',
                       place(w), *rights, 'bible', GREEK_BOOKS[w['id']])
+
+
+def french_thought():
+    data = json.loads(read(HERE + '/tool/french_thought_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        page = 'https://fr.wikisource.org/wiki/Livre:' + w['index'].replace(' ', '_')
+        yield row('french-thought.' + w['id'], 'fr', w['bytes'], w['author'], w['title'], w['edition'],
+                  f"{w['file']}|{data['revision']}|{w['sha256']}", 'LicenseRef-Public-Domain',
+                  'The volunteers of the French Wikisource, ' + page)
 
 
 def byztxt():
@@ -1587,6 +1598,7 @@ COLLECTIONS = {
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
     'german-thought': german_thought,
+    'french-thought': french_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,

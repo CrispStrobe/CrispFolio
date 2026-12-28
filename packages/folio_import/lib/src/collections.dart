@@ -674,6 +674,10 @@ Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) asyn
       : importTei(text, info, prepare: notesBeforeWords);
 }
 
+/// A printed volume from French Wikisource, as tool/french_thought.py makes it.
+Future<ImportResult> _frenchThought(PackInfo info, Work work, Loader fetch) async =>
+    importPaged(await _verifiedWitness(work, fetch), info);
+
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
 
@@ -2374,6 +2378,22 @@ final List<Collection> collections = [
       'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.',
     ],
     build: _germanThought,
+  ),
+  Collection(
+    id: 'french-thought',
+    title: 'French philosophy and theology before 1901',
+    about:
+        'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the French Wikisource; each work names its page there',
+    source: 'https://fr.wikisource.org',
+    notes: const [
+      'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.',
+      'Some sets are not complete: only the volumes that the volunteers have finished are here.',
+    ],
+    build: _frenchThought,
   ),
   Collection(
     id: 'byzantine-nt',

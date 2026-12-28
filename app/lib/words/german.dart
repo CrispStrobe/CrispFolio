@@ -6,11 +6,14 @@ const german = {
   "Section position: {0}% · about {1} min left":
       "Abschnittsposition: {0}% · ca. {1} Min. verbleibend",
   "{0}% position in text, {1} words in all": "{0}% Textposition, insgesamt {1} Wörter",
-  "This edition has ambiguous passage references.": "Die Stellenangaben dieser Ausgabe sind nicht eindeutig.",
+  "This edition has ambiguous passage references.":
+      "Die Stellenangaben dieser Ausgabe sind nicht eindeutig.",
   "Import progress": "Fortschritt importieren",
   "Paste the copied plan and progress": "Kopierten Plan mit Lesefortschritt einfügen",
-  "Invalid progress or a different edition. Your plan is unchanged.": "Ungültiger Lesefortschritt oder andere Ausgabe. Ihr Plan bleibt unverändert.",
-  "Replace this plan with {0} of {1} reading days completed?": "Plan ersetzen und {0} von {1} Lesetagen als abgeschlossen übernehmen?",
+  "Invalid progress or a different edition. Your plan is unchanged.":
+      "Ungültiger Lesefortschritt oder andere Ausgabe. Ihr Plan bleibt unverändert.",
+  "Replace this plan with {0} of {1} reading days completed?":
+      "Plan ersetzen und {0} von {1} Lesetagen als abgeschlossen übernehmen?",
   "Reading plan": "Leseplan",
   "Commercial use": "Kommerzielle Nutzung",
   "Offline storage": "Offline-Speicherung",
@@ -21,8 +24,7 @@ const german = {
       "Nur Lizenzmetadaten; Ausgabe, Gebiet und Anbieterbedingungen separat prüfen.",
   "Could not save or load reading progress: {0}":
       "Lesefortschritt konnte nicht gespeichert oder geladen werden: {0}",
-  "Starting a new plan replaces previous progress; changed editions cannot reuse it.":
-      "Ein neuer Plan ersetzt den bisherigen Fortschritt; geänderte Ausgaben können ihn nicht übernehmen.",
+  "Starting a new plan replaces previous progress; changed editions cannot reuse it.": "Ein neuer Plan ersetzt den bisherigen Fortschritt; geänderte Ausgaben können ihn nicht übernehmen.",
   "Read the sections present in this edition, in source order.":
       "Lesen Sie die vorhandenen Abschnitte dieser Ausgabe in ihrer Reihenfolge.",
   "{0} days": "{0} Tage",
@@ -34,8 +36,7 @@ const german = {
   "Mark as read again ({0})": "Erneut als gelesen markieren ({0})",
   "New plan": "Neuer Plan",
   "Comparative reading topics": "Themen vergleichender Lektüre",
-  "Editorial candidates for shared topics, not claims of historical influence or equivalence.":
-      "Editorische Vorschläge zu gemeinsamen Themen, keine Behauptungen historischer Abhängigkeit oder Gleichwertigkeit.",
+  "Editorial candidates for shared topics, not claims of historical influence or equivalence.": "Editorische Vorschläge zu gemeinsamen Themen, keine Behauptungen historischer Abhängigkeit oder Gleichwertigkeit.",
   "Edition not installed": "Ausgabe nicht installiert",
   "Reference not present in the installed edition":
       "Stelle in der installierten Ausgabe nicht vorhanden",
