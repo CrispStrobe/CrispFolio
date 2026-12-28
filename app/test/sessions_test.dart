@@ -72,6 +72,12 @@ void main() {
     expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
 
+    // A companion dictionary cannot take the place of the last reading text.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'lex');
+    await shelf.sessions.removeAssetFromSession(s1.id, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
+
     // Rename & favorite assets.
     await shelf.sessions.renameSession(s1.id, 'Vulgate & Lexicon');
     await shelf.sessions.toggleFavoriteAsset('gnt');

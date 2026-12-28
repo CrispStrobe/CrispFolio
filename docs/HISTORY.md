@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Session texts and favourites.** Readers can make a parallel text
+  primary and mark catalogue entries as favourites before downloading.
+  Dictionaries stay separate from the texts. Each book now has a bounded
+  cache of plain passages that can be reclaimed with the book.
+- **Pages checks at `bd2d8677`.** Verified the release files, the first
+  Lane lookup for الرحمن, both worker revisions and model search. The
+  restart test needed a more specific target for the imported text.
+
 - **Reader and sessions.** Plain passages defer word offsets until needed.
   Rows share their text styles. Readers can update a saved session in
   place and see download progress. After reopening, unfinished downloads

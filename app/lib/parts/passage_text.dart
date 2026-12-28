@@ -134,9 +134,11 @@ final _bekkerLine = RegExp(r'[ab](\d+)$');
 
 /// Bounded cache of plain-text stretch strings so scrolling back through
 /// recently visited verses skips re-concatenating tokens.
-typedef _PlainKey = (Pack, int, int, String, bool, bool, bool, int);
-final _plainCache = <_PlainKey, String>{};
-const _plainCacheMax = 512;
+typedef _PlainKey = (int, int, String, bool, bool, bool, int);
+// Let the cache go with its book. A global map keyed by Pack retains all
+// of the book's text and indexes after the shelf evicts the book.
+final _plainCaches = Expando<Map<_PlainKey, String>>();
+const _plainCacheMax = 128;
 
 class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and its rendered length.
@@ -343,8 +345,8 @@ class _PassageTextState extends State<PassageText> {
       _offsetsReady = false;
       _builtEnd = end;
       final from = widget.from, to = widget.to;
+      final cache = _plainCaches[pack] ??= <_PlainKey, String>{};
       final cacheKey = (
-        pack,
         from,
         to,
         widget.lead,
@@ -353,7 +355,7 @@ class _PassageTextState extends State<PassageText> {
         widget.caseEndings,
         end,
       );
-      var plain = _plainCache[cacheKey];
+      var plain = cache[cacheKey];
       if (plain == null) {
         final buf = StringBuffer();
         if (widget.lead.isNotEmpty) buf.write(widget.lead);
@@ -376,10 +378,10 @@ class _PassageTextState extends State<PassageText> {
           buf.write(gap == ' / ' ? '\n' : gap);
         }
         plain = buf.toString();
-        if (_plainCache.length >= _plainCacheMax) {
-          _plainCache.remove(_plainCache.keys.first);
+        if (cache.length >= _plainCacheMax) {
+          cache.remove(cache.keys.first);
         }
-        _plainCache[cacheKey] = plain;
+        cache[cacheKey] = plain;
       }
       _spans = [TextSpan(text: plain)];
       _ranges = const [];

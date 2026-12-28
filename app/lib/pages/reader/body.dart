@@ -1647,9 +1647,8 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
               IconButton(

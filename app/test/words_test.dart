@@ -97,6 +97,10 @@ const _translations = [
 void main() {
   tearDown(() => appLanguage = 'en');
 
+  test('a quoted title cannot inject a second translation placeholder', () {
+    expect(const FolioWords('en').tr('{0} / {1}', ['Book {1}', 'Part']), 'Book {1} / Part');
+  });
+
   test('all words of the app are there in German and French, and no others', () {
     final told = {
       for (final code in _code('lib')) ..._told(code),

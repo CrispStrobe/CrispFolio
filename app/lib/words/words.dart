@@ -180,7 +180,7 @@ String trPlural(
 String _fill(String text, List<Object?> values) => switch (values.length) {
   0 => text,
   1 => text.replaceAll('{0}', '${values[0]}'),
-  2 => text.replaceAll('{0}', '${values[0]}').replaceAll('{1}', '${values[1]}'),
+  // Substitutions can themselves contain braces. Expand a pattern only once.
   _ => text.replaceAllMapped(_place, (m) => '${values[int.parse(m[1]!)]}'),
 };
 

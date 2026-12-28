@@ -450,20 +450,15 @@ class SessionStore extends ChangeNotifier {
     final idx = _sessions.indexWhere((s) => s.id == sessionId);
     if (idx < 0 || assetId.isEmpty) return;
     final s = _sessions[idx];
-    if (s.primaryId == assetId || !s.assetIds.contains(assetId)) return;
+    if (s.primaryId == assetId || !s.comparedIds.contains(assetId)) return;
     final nextCompared = <String>[
       s.primaryId,
       for (final id in s.comparedIds)
         if (id != assetId) id,
     ];
-    final nextExtra = <String>[
-      for (final id in s.extraAssetIds)
-        if (id != assetId) id,
-    ];
     _sessions[idx] = s.copyWith(
       primaryId: assetId,
       comparedIds: List.unmodifiable(nextCompared),
-      extraAssetIds: List.unmodifiable(nextExtra),
       updatedAt: DateTime.now().toUtc(),
     );
     await _save();
@@ -484,12 +479,8 @@ class SessionStore extends ChangeNotifier {
           updatedAt: DateTime.now().toUtc(),
         );
       } else if (remainingExtra.isNotEmpty) {
-        final nextPrimary = remainingExtra.removeAt(0);
-        _sessions[idx] = s.copyWith(
-          primaryId: nextPrimary,
-          extraAssetIds: remainingExtra,
-          updatedAt: DateTime.now().toUtc(),
-        );
+        // A dictionary or notes file cannot stand in for the last reading text.
+        return;
       } else {
         // Cannot leave a session with zero assets; remove the session itself.
         _sessions.removeAt(idx);
