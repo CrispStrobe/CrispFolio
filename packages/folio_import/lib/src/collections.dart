@@ -675,7 +675,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = '42f29d84643d646d18365ec60cd6f128318a3d4b';
+const _germanScansCommit = 'd10f9a34119456c4b275c21f252eb9dc059376f4';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1901,7 +1901,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Irenaeus, Clement of Alexandria, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, Ephrem and other Syrian poets',
+        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Vincent of Lérins, Theodoret, Salvian, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Ephrem and other Syrian poets',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',
@@ -2608,6 +2608,48 @@ final List<Collection> collections = [
           'and not all pages are proofread. A program marks the headings.',
       'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
           'Wikisource fills in by itself.',
+    ],
+  ),
+  Collection(
+    id: 'persian-wikisource',
+    title: 'Persian books from Wikisource',
+    about:
+        'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'fa');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.',
+      'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.',
+      'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
+          'Wikisource fills in by itself.',
+    ],
+  ),
+  Collection(
+    id: 'latin-wikisource',
+    title: 'Latin works from Wikisource',
+    about:
+        'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, '
+        'Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(
+        work.place,
+        language: 'la',
+        poems: work.group == 'Poetry and drama',
+      );
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, '
+          'and not all pages are proofread. A program marks the headings.',
+      'Words in angle or square brackets are mostly additions of an editor.',
     ],
   ),
   Collection(

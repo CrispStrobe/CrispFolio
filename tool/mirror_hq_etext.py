@@ -186,6 +186,57 @@ def payloads(registry, cache):
         yield row, content
 
 
+TRANSLATION_RIGHTS = ("والترجمة العربية لنص هذا الكتاب مرخصة بموجب رخصة المشاع الإبداعي: "
+                      "نسب المصنف، الإصدار ٤٫٠.")
+
+
+def translation_credit(row):
+    """Require the actual translation grant, not merely original-work PD."""
+    if row["metadata"]["translation"] != "TRUE":
+        if row.get("translator") or row.get("reviewer"):
+            raise ValueError("unexpected translator for original work")
+        return HALLBERG_CREDIT
+    if (TRANSLATION_RIGHTS not in row["rights_evidence"] or
+            not row["rights_evidence"].endswith(PD_PHRASE) or
+            not row.get("translator") or not row.get("reviewer")):
+        raise ValueError("translation rights or contributor evidence missing")
+    credit = (f"Hindawi Foundation; Arabic translation: {row['translator']}; "
+              f"reviewer: {row['reviewer']}; Andreas Hallberg, The Arabic E-Book Corpus, "
+              f"v1 (2024), University of Gothenburg, {DOI}, CC BY 4.0. "
+              "Plain text as supplied, without edits.")
+    if row.get("credit") != credit:
+        raise ValueError("translation credit mismatch")
+    return credit
+
+
+def check_translation_title_page(html_bytes, row):
+    translation_credit(row)
+    if row["metadata"]["translation"] != "TRUE":
+        return
+    class TitlePage(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.pages = []
+            self.current = None
+        def handle_starttag(self, tag, attrs):
+            if tag == "section" and set(("title", "fp")) <= set(dict(attrs).get("class", "").split()):
+                self.current = []
+                self.pages.append(self.current)
+        def handle_endtag(self, tag):
+            if tag == "section":
+                self.current = None
+        def handle_data(self, data):
+            if self.current is not None:
+                self.current.append(data)
+    parser = TitlePage()
+    parser.feed(html_bytes.decode("utf-8"))
+    parser.close()
+    pages = [normalize(" ".join(x)) for x in parser.pages]
+    if not any(normalize("ترجمة " + row["translator"]) in page and
+               normalize("مراجعة " + row["reviewer"]) in page for page in pages):
+        raise ValueError("translator or reviewer title-page mismatch")
+
+
 def records(row):
     a, w, s, v = (row[k] for k in ("author", "work", "source", "variant"))
     ident = f"{a}/{w}/{s}/{v}"
@@ -195,7 +246,7 @@ def records(row):
     if any(not re.fullmatch("[a-z0-9][a-z0-9-]*", k) for k in (a, w, s, v)):
         raise ValueError("unsafe catalog ID")
     hindawi = "booknr" in row
-    credit = HALLBERG_CREDIT if hindawi else GALEN_CREDIT
+    credit = translation_credit(row) if hindawi else GALEN_CREDIT
     quality = "born-digital-edition" if hindawi else "scholarly-edition"
     notes = ("Publisher EPUB converted by the corpus compiler; may include editorial material. "
              "Marked-word fraction is not full-vocalization accuracy." if hindawi else
@@ -212,6 +263,12 @@ def records(row):
     if hindawi:
         src["original_title"] = row["metadata"]["title"]
         src["original_publication_metadata"] = row["metadata"]["origpubdate.full"]
+        if row["metadata"]["translation"] == "TRUE":
+            src["translator"] = row["translator"]
+            src["reviewer"] = row["reviewer"]
+            src["original_language"] = row["metadata"]["origlang"]
+            src["original_title"] = row["metadata"]["origtitle"]
+            src["translation_status"] = "modern Arabic translation"
     variant = dict(id=ident, author=a, work=w, source=s, variant=v, path=row["path"],
                    language="ar", format=row["format"], licence="CC-BY-4.0", credit=credit,
                    bytes=row["bytes"], sha256=row["sha256"], quality=quality, notes=notes,

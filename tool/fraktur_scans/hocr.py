@@ -74,7 +74,7 @@ def volume(d):
         out = {**json.load(f), **by_hand(vol)}
     for n, L in corrections('lines').get(vol, {}).items():
         for read, right in L.items():
-            l = next(l for l in out[n][1] if l['t'].startswith(read))
+            l = next((l for l in out[n][1] if l['t'] == read), None) or next(l for l in out[n][1] if l['t'].startswith(read))
             l['t'] = right.removeprefix('# ')  # empty: a note or a stain
             l['conf'] = 99
             if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one

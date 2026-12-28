@@ -9,6 +9,11 @@ Completed plan items and lanes, newest first.
   the place alone are marked as doubtful.
 - **Better Greek of volume 43 of the Patrologia Graeca.** Epiphanius and Nonnus have been read again from the pictures: 69 % of the longer Greek words are in two other texts at least, before
   64 %. It is lower than in other volumes since Nonnus writes in the words of Homer. `tool/corrected.dart` with the name of one work makes that one only, not those whose names begin with it.
+- **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
+  and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
+- **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
+  logicae*, Geoffrey of Monmouth, Dudo, Henry of Huntingdon, Peter Comestor's *Historia scholastica*, thirteen works of Petrarch and three of Boccaccio, six of Nicholas of Cusa, Alberti's *Momus*, Pontano's
+  poems, Spinoza's political treatise, Herberstein on Muscovy and Cantemir on Moldavia. See [Sources](SOURCES.md#latin-works-from-wikisource).
 - **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
   Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
 - **The Latin of the Patrologia Graeca is complete.** Volumes 41 to 44, 86 part 2, 87 part 1 and 88 were the last without it: 2.5 million words of Epiphanius, Gregory of Nyssa, Evagrius,
@@ -329,7 +334,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo and other popes, Gregory the Great, Ephrem and other Syrian poets in German.** 279 works, 6,379,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Vincent of Lérins, Theodoret, Salvian, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Ephrem and other Syrian poets in German.** 298 works, 7,365,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

@@ -461,16 +461,29 @@ class _ReadingAidsState extends State<ReadingAids> {
   bool _asked = false;
   CatalogueEntry? _edition;
 
+  static const _modelKinds = {
+    AidKind.points,
+    AidKind.analysis,
+    AidKind.names,
+    AidKind.machine,
+    AidKind.search,
+  };
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_asked) return;
     _asked = true;
-    analysedEdition(widget.pack.info).then((found) {
-      if (mounted && found != null) setState(() => _edition = found);
-    }).ignore();
-    final shelf = ShelfScope.of(context);
-    WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+    final kinds = widget.kinds;
+    if (kinds == null || kinds.contains(AidKind.edition)) {
+      analysedEdition(widget.pack.info).then((found) {
+        if (mounted && found != null) setState(() => _edition = found);
+      }).ignore();
+    }
+    if (kinds == null || kinds.any(_modelKinds.contains)) {
+      final shelf = ShelfScope.of(context);
+      WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+    }
   }
 
   @override
@@ -482,10 +495,9 @@ class _ReadingAidsState extends State<ReadingAids> {
         readers: shelf.readers,
         canHold: shelf.canHold,
         edition: _edition,
+        kinds: widget.kinds,
       ))
-        if ((widget.kinds?.contains(a.kind) ?? true) &&
-            (!shelf.forStore ||
-                (a.entry?.info().licence.storeSafe ?? a.model?.storeSafe ?? true)) &&
+        if ((!shelf.forStore || a.storeSafe) &&
             !(widget.missing && shelf.has(a.id)) &&
             isOffered(a, widget.pack))
           a,
