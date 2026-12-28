@@ -6,8 +6,9 @@ import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
 import 'tokenise.dart';
+import 'wikisource_latin.dart';
 
-/// The pages of a book in Wikimedia's dump of Hebrew or Arabic Wikisource, in the order for reading.
+/// The pages of a book in Wikimedia's dump of Hebrew, Arabic or Latin Wikisource, in the order for reading.
 ///
 /// The place of such a work is `digest;Name=row:number*pages|…`. The first page of `Genesis=72256:1*22` has the
 /// row 72256 and the place `Genesis.1`; the next 21 follow it. A page without a number has only the name, or none if
@@ -34,7 +35,7 @@ class WikisourcePages {
   final String digest;
   final String language;
 
-  /// Whether the pages are pointed poems between notes without points, which are left out.
+  /// Whether the pages are poems: in Hebrew pointed ones between notes without points, which are left out.
   final bool poems;
   final List<({int row, List<String> place})> pages;
 
@@ -57,8 +58,11 @@ class WikisourcePages {
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
       final arabic = language == 'ar';
-      final series = arabic || poems ? null : _series.firstMatch(title);
-      final [book, ...path] = poems
+      final latin = language == 'la';
+      final series = arabic || latin || poems ? null : _series.firstMatch(title);
+      final [book, ...path] = latin
+          ? ['', ...title.split('/').skip(1).where((name) => name.contains(_latin))]
+          : poems
           ? ['', title]
           : series != null
           ? [series[1]!, series[2]!]
@@ -66,6 +70,8 @@ class WikisourcePages {
       final at = pack.tokenCount, heads = pack.annotations.length;
       final paragraphs = arabic
           ? _arabicParagraphs(text, title, result)
+          : latin
+          ? latinParagraphs(text, title, poems, result)
           : [
               for (final paragraph
                   in poems ? _verses(text, result) : _paragraphs(text, book, path, result))
@@ -78,7 +84,7 @@ class WikisourcePages {
             : book.startsWith('שיטה מקובצת')
             ? _lostAtStop
             : _lost;
-        if (poems ? 0 : gap.allMatches(paragraph).length case final lost when lost > 0) {
+        if (poems || latin ? 0 : gap.allMatches(paragraph).length case final lost when lost > 0) {
           result.warn(
             arabic ? 'blessing that the source lacks' : 'reference that the source lacks',
             lost,
@@ -212,6 +218,7 @@ List<String> _verses(String text, ImportResult result) {
   return out;
 }
 
+final _latin = RegExp('[A-Za-z]');
 final _hebrew = RegExp('[א-ת]');
 final _points = RegExp('[\u05b0-\u05bc\u05c1\u05c2\u05c7]');
 

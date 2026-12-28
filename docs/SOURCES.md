@@ -125,6 +125,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
 | `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 212 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī's *Iḥyāʾ*, al-Sarakhsī's *Mabsūṭ*, Ibn Ḥajar on the transmitters of hadith, Avicenna's *Canon*, al-Bīrūnī, 74 treatises and others, 24 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
+| `latin-wikisource` | Latin Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 95 works | CC BY-SA 4.0 | Servius on the *Aeneid*, Hyginus' *Fabulae*, Ockham's *Summa logicae*, Geoffrey of Monmouth, Henry of Huntingdon, Peter Comestor, sixteen works of Petrarch and Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza, Herberstein, Cantemir and others, 2.6 million words. [Pages and digests](../tool/latin_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -918,6 +919,27 @@ paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
   as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*, and 28 headings in Averroes' *Decisive Treatise*.
 - **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
   such words, for example *al-Buḫalāʾ*, they stay ordinary lines.
+
+### Latin works from Wikisource
+
+`python3 tool/latin_wikisource.py FOLDER` finds the pages of `latin-wikisource` in the same dump, in its Latin part, and writes
+`tool/latin_wikisource.json`; then run `python3 tool/generate_works.py . latin-wikisource`. A paragraph is a passage, and so is a verse of
+a poem: `3.12` is paragraph 12 of page 3, and `345` paragraph or verse 345 of a work on a single page.
+
+- **Chosen** are works that the library lacked, by authors who died long ago, whole or as far as they were written or are preserved: four ancient ones, and medieval
+  and early modern philosophy, history, letters, poetry and science up to Linnaeus, and the thesis of Jean Jaurès (1892). Mostly Wikisource does not say which print a text is from.
+- **Not chosen**, since they seem to come from the *Philological Museum*, whose editions are of our time: Polydore Vergil's *Anglica historia*, Bernard André on Henry VII, the trial of Henry
+  Garnet, Campion's epigrams and elegies, Gentili's *Solymeis*, Fletcher's *Locustae*, Buchanan's *Detectio* and other plays and poems. For a like reason not these: Aquinas *De unitate intellectus* and *De regno*, the
+  *Chronica Rotensis*, Xenophon of Ephesus in Latin, the *Summa dictaminis* of Thomas of Capua, and the commentary on *De anima* III published in 2013.
+- **Nor these**: the decrees of Trent, with gaps; Rheticus' *Narratio prima* and the *Compendium maleficarum*, full of errors from a scan; Birgitta's *Revelationes*, whose pages are mostly markup;
+  Boccaccio's *De mulieribus claris*, Salutati *De laboribus Herculis* and *Ysengrimus*, of which there are only parts; Abelard's logic, with many words added in brackets; what `latin-library`,
+  `scta` or the collections from Migne have already.
+- **Gaps in the source**: the *Epistolae obscurorum virorum* are the first part only, and Nestor's chronicle ends in 1050. Rows of dots in Henry of Huntingdon, 82 paragraphs with them, seem to mark what an
+  editor left out, mostly beside words of Bede and Eutropius. Philoponus is the part on *De anima* III 4 to 9 that Moerbeke translated. Hyginus lacks the fables that the manuscript lacked. On a few title pages words run together, where a line ended.
+- **Left out**, with a warning: names of categories and links to Wikisource in other languages, lists of the pages, the numbers of verses in the margin and of printed pages or leaves, and the
+  notes on the editions below Cardano's life and above *De Paulino et Polla*.
+- **Joined lines**: Ockham, Cajetan and two treatises of Grosseteste have the lines of a print or a screen. The import joins them, and words that a hyphen divided.
+- **Headings** are the names of the pages, lines in capitals, numbers alone, and lines that begin with *Liber*, *Caput*, *Ad v.* and the like, or, in Peter Comestor, *De*.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
 
