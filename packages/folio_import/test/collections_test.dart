@@ -84,7 +84,7 @@ void main() {
     for (final (name, count) in [
       ('hq-arabic', 128),
       ('hq-hebrew', 14),
-      ('arabic-vocalized', 51),
+      ('arabic-vocalized', 52),
       ('tafsir', 70),
       ('quran-studies', 50),
     ]) {
