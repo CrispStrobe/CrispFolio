@@ -94,9 +94,18 @@ void main() {
           for (final w in a.works)
             if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
       };
+      final together = {
+        for (final a in corpus.authors)
+          for (final w in a.works)
+            for (final t in w.variants) t.id: {for (final o in w.variants) o.id},
+      };
       for (final (i, w) in sources.indexed) {
         expect(works[i].place.split('|').first, endsWith(w['file']! as String));
-        if (w.containsKey('of')) {
+        final of = w['of'];
+        if (of is String && of.startsWith(prefix)) {
+          // Two translations of one work in the same collection.
+          expect(together[w['id']], contains(of), reason: '${w['id']} stands without $of');
+        } else if (of != null) {
           expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
         }
       }
