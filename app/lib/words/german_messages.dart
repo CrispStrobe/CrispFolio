@@ -2,6 +2,15 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Unverified Judaica edition": "Ungeprüfte Judaica-Ausgabe",
+  "Scholarly correspondence and medieval Latin editions": "Gelehrtenbriefe und mittelalterliche lateinische Editionen",
+  "Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers": "Briefwechsel von Hammer-Purgstall, Anselm von Canterbury, Fulbert von Chartres, Gilbert von Poitiers",
+  "Independent Judaica e-texts": "Unabhängige digitale Judaica-Ausgaben",
+  "Historical philosophy, lexicography, mystical and rabbinic works": "Historische Werke der Philosophie, Lexikographie, Mystik und rabbinischen Literatur",
+  "Independent Judaica e-texts (Tier B)": "Unabhängige digitale Judaica-Ausgaben (Stufe B)",
+  "Separately downloadable editions with share-alike or non-commercial terms": "Einzeln herunterladbare Ausgaben mit Weitergabe unter gleichen Bedingungen oder für nichtkommerzielle Nutzung",
+  "Dicta rabbinic texts (OCR)": "Rabbinische Texte von Dicta (OCR)",
+  "Page-matched unpointed and automatically pointed historical Hebrew OCR": "Seitenweise zugeordnete OCR historischer hebräischer Texte ohne und mit automatischer Vokalisierung",
   "Profile is too large": "Das Profil ist zu groß",
   "Vocabulary list is too large": "Die Vokabelliste ist zu groß",
   "Unsupported learning profile version": "Diese Version des Lernprofils wird nicht unterstützt",
