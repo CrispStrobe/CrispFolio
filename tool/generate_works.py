@@ -918,6 +918,19 @@ MIGNE_NAMES = {
 }
 
 
+def printed_columns(work, columns):
+    """The first and last column of a work as Migne has them, by the list that `importMigneGreek` uses."""
+    line = re.search(rf'^{re.escape(work)} (.+)$', read(HERE + '/packages/folio_import/lib/src/migne_columns.dart'), re.M)
+    out = []
+    for c in map(int, columns.split('-')):
+        for m in re.finditer(r'(?:(\d*)-(\d*):)?([+-]\d+)(?: |$)', line[1] if line else ''):
+            if int(m[1] or 0) <= c <= int(m[2] or 9999):
+                c += int(m[3])
+                break
+        out.append(str(c))
+    return '-'.join(out)
+
+
 def patrologia_graeca_works():
     top = SRC + 'Patrologiae-Graecae-Patris-Migne/texts/'
     for file in sorted(glob.glob(top + 'PG*/works.tsv')):
@@ -942,6 +955,7 @@ def patrologia_graeca_works():
             if folder == 'PG087_2':
                 # The files count from 22, and Migne from 1545, as `importMigneGreek` does.
                 columns = '-'.join(str(int(c) + 1523) for c in columns.split('-'))
+            columns = printed_columns(f'pg{number.replace(".", "-")}.{slug(name)}', columns)
             yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
                       f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 
@@ -1444,6 +1458,7 @@ COLLECTIONS = {
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,

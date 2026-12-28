@@ -179,10 +179,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Reconcile Isagoge coordinates, extend reviewed edition pairs and test independently scrolled panes. | Keep each edition’s references and label estimated positions. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
-| ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
-| ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Validate comparison exports, add distinct edition-local references in comparative TEI, and add a review step for corrections. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-04 | Independent panes and scroll-end lock implemented; reconcile Isagoge, extend reviewed pairs, benchmark physical phone/tablet and continuous synchronization. | Keep each edition’s references and label estimated positions. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
+| ARI-05 | Pair-scoped bilingual concordance and multi-pair author-filter core implemented; extend search UI to installed library and pre-index large works. | Folded form/lemma lookup, distinct doubtful counts, exact attestations; test author filters and stable frequency sorting. |
+| ARI-06 | Bounded statistical/model sentence suggestions and digest-guarded local cache implemented; independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
+| ARI-07 | Comparative TEI preserves distinct edition-local refs and estimated links; validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
@@ -261,3 +261,8 @@ for suspected omissions. Compare review time and errors with colouring off.
 Keep raw model scores labelled as evidence until calibrated. Preserve existing
 packs and private corrections. Run targeted local tests, consolidate code CI
 on free runners and avoid duplicate jobs for data-only changes.
+
+## HQ classical Arabic publication follow-up
+
+- [x] Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
+- [x] [DCGAS Arabic scholarly witnesses](docs/DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.

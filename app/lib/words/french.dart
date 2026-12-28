@@ -1,5 +1,30 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Bilingual concordance": "Concordance bilingue",
+  "Reverse lookup direction": "Inverser le sens de recherche",
+  "No stored word links for these editions.": "Aucun lien de mots enregistré pour ces éditions.",
+  "Search form or lemma": "Rechercher une forme ou un lemme",
+  "Include doubtful links": "Inclure les liens incertains",
+  "Link confidence is not human verification.":
+      "La confiance des liens ne signifie pas une vérification humaine.",
+  "No linked renderings found.": "Aucun rendu lié trouvé.",
+  "Sure: {0}; doubtful: {1}": "Sûrs : {0} ; incertains : {1}",
+  "Open source occurrence": "Ouvrir l’occurrence source",
+  "Open target occurrence": "Ouvrir l’occurrence cible",
+  "No sufficiently supported sentence match.":
+      "Aucune correspondance de phrase suffisamment étayée.",
+  "Proposed sentence match": "Correspondance de phrases proposée",
+  "Statistical matching": "Appariement statistique",
+  "Refine sentence suggestions": "Affiner les suggestions de phrases",
+  "Open passage in reader": "Ouvrir le passage dans le lecteur",
+  "Synchronized by proposed sentence match.":
+      "Synchronisé selon la correspondance de phrases proposée.",
+  "Synchronized by editorial position.": "Synchronisé selon la position éditoriale.",
+  "No supported counterpart at this position.":
+      "Aucun passage correspondant suffisamment étayé à cet endroit.",
+  "Each pane can scroll independently.": "Chaque volet peut défiler indépendamment.",
+  "Synchronize after scrolling": "Synchroniser après le défilement",
+  "Independent parallel panes": "Volets de lecture parallèles indépendants",
   "Already downloaded or in the queue": "Déjà téléchargé ou dans la file d’attente",
   "Low recognition confidence": "Reconnaissance incertaine",
   "Readings differ": "Lectures divergentes",
@@ -580,6 +605,8 @@ const french = {
       'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
   'Unverified suggestions from division lengths.':
       'Suggestions non vérifiées selon la longueur des sections.',
+  'Unverified suggestions between two saved passage links.':
+      'Suggestions non vérifiées entre deux liens de passages enregistrés.',
   'Unverified suggestions by relative position in the whole text.':
       'Suggestions non vérifiées selon la position relative dans le texte entier.',
   'Restore original order': 'Rétablir l’ordre initial',
