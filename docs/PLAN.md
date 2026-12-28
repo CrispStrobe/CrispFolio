@@ -187,8 +187,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Hobbes's Thucydides, Grimeston's Polybius and Norton's Calvin the chapters and sections of the originals, as was done
   for Suetonius. Then see which other books of the Text Creation Partnership are worth adding: Sylvester's Du Bartas,
   Rabelais, Agrippa's *Vanity of Sciences*, Bullinger, Luther on Galatians, Paracelsus, Comenius.
-- **Philosophy and theology before 1901, next.** French originals (Descartes, Pascal, Malebranche, Montesquieu, Rousseau) from French Wikisource; English ones (Hooker, Cudworth, Berkeley,
-  Butler) from Early English Books and Project Gutenberg; Latin ones (Spinoza, Leibniz, Wolff). For the German volumes, find the 158 formulas that
+- **Philosophy and theology before 1901, next.** English originals (Hooker, Cudworth, Berkeley, Butler) from Early English Books and Project Gutenberg; Latin ones (Leibniz, Wolff).
+  For the [French volumes](SOURCES.md#french-philosophy-and-theology-wikisource): Bayle's *Dictionnaire*, 7 of 16 volumes of which are proofread, needs its remarks and columns kept apart; look again in a later dump
+  for the volumes that the volunteers have not finished. For the German volumes, find the 158 formulas that
   [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; seventy are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,

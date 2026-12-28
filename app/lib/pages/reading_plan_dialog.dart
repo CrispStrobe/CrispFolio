@@ -253,9 +253,10 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
                         ).convert({'plan': progress.plan.toJson(), 'progress': progress.toJson()}),
                       ),
                     );
-                    if (context.mounted)
+                    if (context.mounted) {
                       ScaffoldMessenger.of(context)
                           .showSnackBar(SnackBar(content: Text(tr('Reading progress copied'))));
+                    }
                   },
             child: Text(tr('Copy progress')),
           ),

@@ -1221,6 +1221,17 @@ def german_thought():
                       place(w), *rights, 'bible', GREEK_BOOKS[w['id']])
 
 
+def french_thought():
+    data = json.loads(read(HERE + '/tool/french_thought_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        page = 'https://fr.wikisource.org/wiki/Livre:' + w['index'].replace(' ', '_')
+        yield row('french-thought.' + w['id'], 'fr', w['bytes'], w['author'], w['title'], w['edition'],
+                  f"{w['file']}|{data['revision']}|{w['sha256']}", 'LicenseRef-Public-Domain',
+                  'The volunteers of the French Wikisource, ' + page)
+
+
 def byztxt():
     data = json.loads(read(HERE + '/tool/byztxt_works.json'))
     for w in data['works']:
@@ -1587,6 +1598,7 @@ COLLECTIONS = {
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
     'german-thought': german_thought,
+    'french-thought': french_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,

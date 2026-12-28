@@ -2,11 +2,14 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  "Missing or inconsistent commentary edition label": "Mention d’édition du commentaire absente ou incohérente",
-  "Reichenau incunabula: corrected training excerpts": "Incunables de Reichenau · extraits corrigés pour l’entraînement",
+  "Missing or inconsistent commentary edition label":
+      "Mention d’édition du commentaire absente ou incohérente",
+  "Reichenau incunabula: corrected training excerpts":
+      "Incunables de Reichenau · extraits corrigés pour l’entraînement",
   "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Transcriptions PAGE de la BLB corrigées à la main et regroupées en latin, allemand et textes multilingues",
   "Malformed Reichenau TEI: {0}": "Document TEI de Reichenau mal formé : {0}",
-  "Missing or duplicate Reichenau source ID": "Identifiant de source de Reichenau absent ou en double",
+  "Missing or duplicate Reichenau source ID":
+      "Identifiant de source de Reichenau absent ou en double",
   "Missing Reichenau page identifier": "Identifiant de page de Reichenau absent",
   "Invalid Reichenau source line": "Ligne source de Reichenau invalide",
   "No readable Reichenau ground-truth lines": "Aucune ligne de référence lisible de Reichenau",
@@ -18,7 +21,8 @@ const frenchMessages = {
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 éditions grecques avec renvois aux sections anglaises correspondantes. Téléchargement facultatif hors des versions des boutiques.",
   "Unsupported commentary language": "Langue du commentaire non prise en charge",
   "Wrong commentary witness language": "Langue de l’édition du commentaire incorrecte",
-  "Missing or repeated commentary section ID": "Identifiant de section manquant ou répété dans le commentaire",
+  "Missing or repeated commentary section ID":
+      "Identifiant de section manquant ou répété dans le commentaire",
   "Empty commentary section": "Section de commentaire vide",
   "No commentary sections": "Aucune section de commentaire",
   "Provisional AI working translation": "Traduction de travail provisoire par IA",
@@ -41,18 +45,12 @@ const frenchMessages = {
       "Source, attribution ou licence non résolue.",
   "The recorded licence excludes commercial use.":
       "La licence enregistrée exclut l’usage commercial.",
-  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
-      "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
-  "AI use requires separate review of text, annotation, provider and data terms.":
-      "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
-  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
-      "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
-  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
-      "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
-  "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
-      "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
-  "Retain required credit, notices and licence; verify edition and provider terms.":
-      "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.": "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
+  "AI use requires separate review of text, annotation, provider and data terms.": "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.": "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.": "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
+  "Retain credit and licence; meet applicable share-alike or copyleft obligations.": "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
+  "Retain required credit, notices and licence; verify edition and provider terms.": "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
   "Opening of the creation narrative.": "Ouverture du récit de la création.",
   "Creation in the Johannine prologue.": "Création dans le prologue johannique.",
   "Heaven and earth in a discourse about divine signs.":
@@ -486,6 +484,14 @@ const frenchMessages = {
       'Logique dialectique arabe et traduction anglaise en regard ; 56 segments numérotés',
   'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas aux indications',
   'Invalid scholarly passage row': 'Une ligne de l’édition n’est pas valide',
+  'Training excerpts, not complete works or continuous editions. Not independent evaluation data.': 'Extraits d’entraînement, et non des œuvres complètes ou des éditions suivies. Ce ne sont pas des données d’évaluation indépendantes.',
+  'Page and line references follow the source archive order, not a reconstruction of reading order.': 'Les pages et les lignes suivent l’ordre de l’archive source, et non un ordre de lecture reconstitué.',
+  'CC BY-SA 4.0 (Tier B); omitted from store-safe distribution. Original PAGE XML is kept separately.': 'CC BY-SA 4.0 (niveau B) ; absent des versions pour les boutiques. Le PAGE XML d’origine est conservé séparément.',
+  'French philosophy and theology before 1901': 'Philosophie et théologie en français avant 1901',
+  'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations': 'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson et d’autres, avec Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche et des Pères de l’Église dans des traductions anciennes',
+  'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.': 'Les volontaires ont transcrit les fac-similés et les ont comparés page par page. Neuf pages n’ont pas encore été comparées.',
+  'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.': 'Les notes et introductions des anciens éditeurs et traducteurs y sont aussi ; les titres courants, les images et les tables des matières sont omis.',
+  'Some sets are not complete: only the volumes that the volunteers have finished are here.': 'Certaines éditions sont incomplètes : seuls les volumes achevés par les volontaires y figurent.',
   'German philosophy and theology before 1901': 'Philosophie et théologie allemandes avant 1901',
   'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel et d’autres dans les éditions de leur temps, et le Nouveau Testament de Luther de 1522',
   'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 ou 2.0, CC BY 4.0 ou CC0',
