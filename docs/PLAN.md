@@ -97,8 +97,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
-  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83, 83 and only 69 % of
+- **GRC-OCR-7**. Read the Greek of volumes 41 and 42 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
+  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
@@ -178,7 +178,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
-- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-six are in.
+- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).

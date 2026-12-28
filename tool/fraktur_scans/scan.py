@@ -542,6 +542,97 @@ def stream(v, a, b, sect=False, begin=None, plain=False, near=0):
     return rows, heads
 
 
+NOTE = r'\W{0,2}[\dIl]?\W{0,2}\)\W{0,2} ?[^\W\d]'
+
+
+def foot(L, size, N):
+    """Where the notes of a page begin: a block at its foot whose lines stand closer. Short answers there are no notes."""
+    found = split(L, size, N)[2]
+    if found and re.match(NOTE, found[0]['t']):
+        L = L[: L.index(found[0])]
+    for i in range(1, len(L)):
+        R = L[i:]
+        gaps = [y['top'] - x['top'] for x, y in zip(R, R[1:])]
+        marked = re.match(NOTE, R[0]['t'])
+        above, small = L[i]['top'] - L[i - 1]['top'], st.median(x['w'] for x in R) < 0.97 * N[0]
+        near = not gaps or st.median(gaps) < 0.95 * N[1]
+        if (
+            marked
+            and small
+            and near
+            or gaps
+            and above > 1.15 * N[1]
+            and small
+            and max(gaps[0], st.median(gaps)) < 0.92 * N[1]
+            and max(gaps) < 1.3 * N[1]
+        ):
+            return i
+    return len(L)
+
+
+def closed(P):
+    """The closing marks “ without an opening one before them are the marks of notes, read wrong."""
+    n, out = 0, []
+    for t in P:
+        line = ''
+        for c in t:
+            if c == '“' and not n:
+                continue
+            n += (c == '„') - (c == '“')
+            line += c
+        out.append(line)
+    return out
+
+
+def rites(v, a, b, begin, last=0):
+    """The orders of service: like `stream`, but whatever has space above it, a rubric, an answer or a prayer, is a paragraph of its own; only the lines `1. Weihrauchgebet.` to `last` in the middle of the page are headings."""
+    out = []
+    N = norms(v, a - 6, b + 6)
+    was = None
+    for n in range(a, b + 1):
+        size, L = page(place(v, n))
+        L = trim(L, size)
+        if not L:
+            continue
+        # without the head of the page
+        L = [l for i, l in enumerate(L) if i or l['w'] > 0.85 * N[0] and not re.search(r'(?<!Psalm )(?<!\d)\d', norm(l['t']))]
+        body = [l for l in L[: foot(L, size, N)] if l['w'] > 0.76 * N[0] and not re.fullmatch(r'\d+\W', l['t'])]
+        full = [l for l in body if l['right'] - l['left'] > size[0] * 0.4 and len(l['t']) > 40]
+        left = st.median(l['left'] for l in full) if full else 0
+        right = st.median(l['right'] for l in full) if full else size[0]
+        top = None
+        for l in body:
+            if n in begin and not begin[n][0] <= l['top'] < begin[n][1]:
+                continue
+            t = re.sub(r'^\W?ö (?=\w)|(?<=\W) [ö0]\W*$', '', norm(l['t']))
+            # the sign of the response, a crossed R
+            t = re.sub(r'(?:^|(?<=[.!?:;“)] ))[BHZ][.] ?(?=[A-ZÄÖÜ][a-zäöü])', 'R. ', t)
+            # a stain or an ornament
+            if not re.search(r'[A-Za-zäöüß]{2}|u\. s\. w', t):
+                continue
+            ind, short = l['left'] - left, right - l['right']
+            spaced = l['w'] > 1.1 * N[0]
+            centred = ind > 90 and short > 90
+            far = top is not None and l['top'] - top > 1.28 * N[1]
+            top = l['top']
+            k = sum(x[1] == 'head' for x in out) + 1
+            ended = not was or re.search(r'[.!?:;)“*]\W*$', was['t'])
+            if (centred or spaced) and k <= last and re.match(rf'{k}\. ', t):
+                out.append([n, 'head', t])
+            elif (
+                out
+                and not re.fullmatch(r'Psalm \d+\.', t)
+                and (not ended or was['short'] < 60 and not far and not 45 < ind < 260 and spaced == was['spaced'])
+            ):
+                p = out[-1][2]
+                out[-1][2] = p[:-1] + t if re.search(r'¬$|[a-zäöüß]{2}—$', p) and re.match('[a-zäöüß]', t) else p + ' ' + t
+            else:
+                out.append([n, 'spaced' if spaced or centred else 'p', t])
+            was = {'t': t, 'short': short, 'spaced': spaced}
+    text = closed([mend(t.replace('¬ ', '').replace('¬', '-'), k != 'p') for _, k, t in out])
+    return [(n, 'head' if k == 'head' else 'p', t) for (n, k, _), t in zip(out, text)]
+
+
 if __name__ == '__main__':
     P, H = stream(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))
     for x in P:

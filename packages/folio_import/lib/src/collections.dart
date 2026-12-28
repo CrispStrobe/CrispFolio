@@ -565,7 +565,7 @@ const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
 const _oneScriptNote =
-    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
+    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 and 42 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
@@ -583,7 +583,7 @@ const _bothScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/af166e3107fac0fa7e34b4d9e95c325097cd69f2/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f18686683be034eb1564f943e91fae4b97eb4093/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -675,7 +675,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = 'd10f9a34119456c4b275c21f252eb9dc059376f4';
+const _germanScansCommit = '0cd28fd0d3b15db23e6a4c5c409ed11b564bcb86';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -1901,7 +1901,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Vincent of Lérins, Theodoret, Salvian, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Ephrem and other Syrian poets',
+        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',

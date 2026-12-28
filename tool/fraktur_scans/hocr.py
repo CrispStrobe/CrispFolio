@@ -79,6 +79,9 @@ def volume(d):
             l['conf'] = 99
             if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
                 l['w'] *= 1.3
+            if '\n' in right:  # a line above it that was not read
+                above, l['t'] = l['t'].split('\n')
+                out[n][1].insert(out[n][1].index(l), dict(l, t=above, top=l['top'] - 110, bot=l['bot'] - 110))
         out[n][1] = [l for l in out[n][1] if l['t']]
     with open(os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json', encoding='utf8') as f:
         for a, b in json.load(f)['volumes'].get(vol, {}).get('twice', []):
