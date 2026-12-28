@@ -8329,6 +8329,26 @@
    "sha256": "ff7282b5a15a3a1b6cb3293c62d3566e9269e7a6abdf9e26313e8cfde0f02285"
   },
   {
+   "id": "pby-33347",
+   "title": "ספר המבקש",
+   "authors": [
+    "Shem Tov ibn Falaquera"
+   ],
+   "translators": [],
+   "deaths": [
+    1290
+   ],
+   "editions": [
+    "וארשה: טרקלין, 1924"
+   ],
+   "paths": [
+    "p1460/m33347"
+   ],
+   "words": 31611,
+   "bytes": 323200,
+   "sha256": "7e8747f50e8597e660264cf9083dca6576a51a4566a355d131336b0bccaeb608"
+  },
+  {
    "id": "pby-1315",
    "title": "הצלב",
    "authors": [
