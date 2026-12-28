@@ -158,7 +158,7 @@ class FrakturScans(unittest.TestCase):
 
         def kinds(**k):
             with mock.patch.multiple(
-                scan, place=lambda v, n: __file__, page=lambda f: (SIZE, [dict(l) for l in L]), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
+                scan, place=lambda v, n: __file__, even=lambda v, n: (SIZE, [dict(l) for l in L], 1), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
             ):
                 return [(k, t[:7]) for _, k, t in scan.stream('v', 1, 1, **k)[0]]
 
@@ -192,7 +192,7 @@ class FrakturScans(unittest.TestCase):
             *text,
         ]
         with mock.patch.object(scan, 'norms', lambda *_: (28.0, 70, 25.0, 60)), mock.patch.object(scan, 'place', lambda *_: __file__):
-            with mock.patch.object(scan, 'page', lambda _: (SIZE, body)):
+            with mock.patch.object(scan, 'even', lambda *_: (SIZE, body, 1)):
                 rows = scan.stream('v', 1, 1)[0]
         self.assertEqual(rows[0][1:], ('head', '8. Christus wird im Glanze der Majestät zum Gerichte kommen und nicht nach Menschenart richten.'))
         self.assertEqual((rows[1][1], rows[1][2][:11]), ('p', '„Von dannen'))
@@ -359,11 +359,40 @@ class FrakturScans(unittest.TestCase):
         L = [line(100, 'Briefe. 17')] + [line(300 + 60 * i, 'Der Papst ermahnt den Biſchof zu', 25.0) for i in range(24)]
         L += [line(1900 + 70 * i, 'Wir haben Deinen Brief mit Freude') for i in range(12)]
         with mock.patch.multiple(
-            scan, place=lambda v, n: __file__, page=lambda f: (SIZE, [dict(l) for l in L]), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
+            scan, place=lambda v, n: __file__, even=lambda v, n: (SIZE, [dict(l) for l in L], 1), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
         ):
             P, _ = scan.stream('v', 1, 1, begin={1: (1890, 9**9)})
         self.assertEqual(' '.join(t for _, _, t in P).count('Wir haben Deinen Brief'), 12)
         self.assertNotIn('Papst', str(P))
+
+    def test_two_lines_of_a_letter_at_the_foot_of_a_page(self):
+        L = [line(100, 'Briefe. 17'), line(1900, 'Wir haben Deinen Brief mit Freude'), line(1970, 'und mit Dank empfangen, wie es')]
+        with mock.patch.multiple(
+            scan, place=lambda v, n: __file__, even=lambda v, n: (SIZE, [dict(l) for l in L], 1), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
+        ):
+            P, _ = scan.stream('v', 1, 1, begin={1: (1890, 9**9)})
+        self.assertIn('Deinen Brief mit Freude und mit Dank', ' '.join(t for _, _, t in P))
+
+    def test_pages_scanned_at_two_scales(self):
+        def rows(k):
+            return [line(round((300 + 70 * i) * k), 'Wir haben Deinen Brief mit Freude', 28.0 * k, 0, round(1000 * k)) for i in range(12)]
+
+        pages = {f'{n:04}': [SIZE, rows(0.8 if n == 3 else 1)] for n in range(1, 6)}
+        pages['0006'] = [SIZE, rows(1)[:3]]
+        with tempfile.TemporaryDirectory() as work:
+            for uneven in (True, False):
+                hocr.scales.cache_clear()
+                with open(work + '/works.json', 'w') as f:
+                    json.dump({'volumes': {'v': {'uneven': uneven}}}, f)
+                with mock.patch.multiple(hocr, LIST=work + '/works.json', volume=lambda d: pages, page=lambda f: pages[f[-12:-8]]):
+                    self.assertEqual(hocr.scales('v'), {3: 1.25} if uneven else {})
+                    size, L, k = hocr.even('v', 3)
+                    self.assertEqual((k, L[1]['top'], L[1]['right']), (1.25, 370, 1000) if uneven else (1, 296, 800))
+                    self.assertEqual(hocr.even('v', 1)[2], 1)
+        hocr.scales.cache_clear()
+
+    def test_the_abbreviation_of_holy(self):
+        self.assertEqual(scan.mend('auch der bl. Geist und bl. Weihen'), 'auch der hl. Geist und hl. Weihen')
 
     def test_a_note_that_runs_on_from_the_page_before(self):
         text = [line(300 + 70 * i, 'Wir haben Deinen Brief mit Freude') for i in range(20)]
@@ -386,7 +415,7 @@ class FrakturScans(unittest.TestCase):
     def test_texts_with_a_beginning_and_an_end_of_their_own(self):
         asked = []
 
-        def stream(v, a, b, begin=None):
+        def stream(v, a, b, begin=None, near=0):
             asked.append((a, b, begin))
             return [(a, 'p', 'Ein Satz.')], []
 

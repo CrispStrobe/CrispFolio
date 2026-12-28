@@ -443,7 +443,7 @@ def speeches(v, w):
             part[a] = (top[1], 9**9)
         if nx[3:]:  # the next one begins on the same page
             part[nx[1]] = (part.get(nx[1], (0,))[0], nx[3])
-        P, _ = stream(v, a, nx[1] if nx[3:] else nx[1] - 1, begin=part)
+        P, _ = stream(v, a, nx[1] if nx[3:] else nx[1] - 1, begin=part, near=6 if w.get('summaries') else 0)
         T = []
         begun = False
         for pg, k, t in P:
