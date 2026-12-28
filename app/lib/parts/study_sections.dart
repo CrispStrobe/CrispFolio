@@ -67,14 +67,18 @@ class StudySections extends StatelessWidget {
       var order = [...ids];
       var modes = {...active};
       // Switching presets previews the saved order without changing settings.
-      var edited = false;
+      final drafts = <StudyPreset, Map<String, String>>{};
+      void remember() {
+        drafts[preset] = {for (final id in order) id: modes[id]!};
+      }
+
       final result = await showDialog<String>(
         context: context,
         builder: (context) => StatefulBuilder(
           builder: (context, refresh) {
             void move(int i, int delta) => refresh(() {
               order.insert(i + delta, order.removeAt(i));
-              edited = true;
+              remember();
             });
             return AlertDialog(
               title: Text(tr('Customize study pane')),
@@ -97,9 +101,8 @@ class StudySections extends StatelessWidget {
                           if (p == null || p == preset) return;
                           refresh(() {
                             preset = p;
-                            modes = layout(p);
+                            modes = {...(drafts[p] ?? layout(p))};
                             order = modes.keys.toList();
-                            edited = false;
                           });
                         },
                       ),
@@ -130,7 +133,7 @@ class StudySections extends StatelessWidget {
                                       if (v == null) return;
                                       refresh(() {
                                         modes[id] = v;
-                                        edited = true;
+                                        remember();
                                       });
                                     },
                                   ),
@@ -170,19 +173,21 @@ class StudySections extends StatelessWidget {
       );
       if (result == null) return;
       shelf.studyPreset = preset;
-      final key = preset.key(scope);
       if (result == 'reset') {
-        shelf.studyLayouts.remove(key);
-      } else if (edited) {
-        final saved = shelf.studyLayouts[key] ?? const <String, String>{};
-        final replacements = order.iterator;
-        shelf.studyLayouts[key] = {
-          for (final key in {...saved.keys, ...ids})
-            if (!available.containsKey(key))
-              key: saved[key]!
-            else if (replacements.moveNext())
-              replacements.current: modes[replacements.current]!,
-        };
+        shelf.studyLayouts.remove(preset.key(scope));
+      } else {
+        for (final entry in drafts.entries) {
+          final key = entry.key.key(scope);
+          final saved = shelf.studyLayouts[key] ?? const <String, String>{};
+          final replacements = entry.value.keys.iterator;
+          shelf.studyLayouts[key] = {
+            for (final key in {...saved.keys, ...ids})
+              if (!available.containsKey(key))
+                key: saved[key]!
+              else if (replacements.moveNext())
+                replacements.current: entry.value[replacements.current]!,
+          };
+        }
       }
       await shelf.saveSettings();
     }

@@ -23,8 +23,12 @@ const _fonts = 'app/assets/fonts/';
 /// The clearance ledger grows with the catalogue. Bound each metadata record
 /// independently, reject missing evidence and keep text files out of the audit.
 bool _clearanceLedger(File file) {
-  final registry = jsonDecode(file.readAsStringSync());
-  if (registry case {'metadata': final Map metadata, 'items': final List items}) {
+  final registry = jsonDecode(file.readAsStringSync()) as Object?;
+  if (registry is! Map<String, Object?>) return false;
+  if (registry case {
+    'metadata': final Map<String, Object?> metadata,
+    'items': final List<Object?> items,
+  }) {
     if (registry.length != 2 || utf8.encode(jsonEncode(metadata)).length > 4096) return false;
     final seen = <String>{};
     for (final item in items) {
@@ -32,8 +36,8 @@ bool _clearanceLedger(File file) {
         'id': final String id,
         'status': final String status,
         'mirror': final bool mirror,
-        'rights': final Map rights,
-        'source': final Map source,
+        'rights': final Map<String, Object?> rights,
+        'source': final Map<String, Object?> source,
       }) {
         if (id.isEmpty ||
             !seen.add(id) ||
@@ -41,8 +45,9 @@ bool _clearanceLedger(File file) {
             mirror && status != 'cleared' ||
             rights.isEmpty ||
             source.isEmpty ||
-            utf8.encode(jsonEncode(item)).length > 4096)
+            utf8.encode(jsonEncode(item)).length > 4096) {
           return false;
+        }
       } else {
         return false;
       }

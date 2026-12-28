@@ -46,6 +46,11 @@ void main() {
       expect(isQuran(pack), isTrue);
       expect(pack.passageCount, 6236);
       expect(pack.tokenCount, 128219);
+      final mercy = pack.start(pack.find('1.3').single);
+      expect(pack.token(mercy)['location'], '1:3:1:1');
+      expect(pack.token(mercy + 1)['location'], '1:3:1:2');
+      expect(pack.token(mercy + 1)['root'], 'رحم');
+      expect(pack.writtenWord(mercy + 1), (mercy, mercy + 2));
       final t = pack.start(pack.find('112.1').single);
       expect(pack.token(t)['root'], 'قول');
       expect(pack.token(t)['location'], '112:1:1:1');
