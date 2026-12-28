@@ -115,3 +115,70 @@ class _WorkspacesState extends State<_Workspaces> {
     );
   }
 }
+
+String _alignmentLabel(ActiveAlignment active) => switch (active.source) {
+  AlignmentSource.none => tr('No word links yet'),
+  AlignmentSource.supplied => tr('Links supplied with the edition'),
+  AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
+  AlignmentSource.statistical => tr('Statistical alignment'),
+  AlignmentSource.other => tr('Method not recorded'),
+  AlignmentSource.model =>
+    active.model == null
+        ? active.credit!
+        : [trMessage(active.model!.title), ?active.method?.name].join(' · '),
+};
+
+class _ChangedAlignments extends StatelessWidget {
+  const _ChangedAlignments(this.workspace, this.source, this.changed);
+
+  final ReadingWorkspace workspace;
+  final Pack source;
+  final List<Pack> changed;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    return AlertDialog(
+      title: Text(workspace.name),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(tr('The word alignment has changed since this workspace was saved.')),
+              for (final edition in changed) ...[
+                const SizedBox(height: 16),
+                Text(edition.info.shownTitle, style: Theme.of(context).textTheme.titleSmall),
+                Credit(
+                  tr('Saved alignment · {0}', [
+                    _alignmentLabel(
+                      ActiveAlignment.fromSaved(workspace.alignments[edition.info.id]),
+                    ),
+                  ]),
+                ),
+                Credit(
+                  tr('Current alignment · {0}', [
+                    _alignmentLabel(ActiveAlignment.of(source, edition)),
+                  ]),
+                ),
+                if (shelf.has(edition.info.id))
+                  TextButton.icon(
+                    icon: const Icon(Icons.tune),
+                    label: Text(tr('Choose word aligner')),
+                    onPressed: shelf.linking.containsKey((source.info.id, edition.info.id))
+                        ? null
+                        : () => Navigator.pop(context, edition),
+                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Keep current links'))),
+      ],
+    );
+  }
+}

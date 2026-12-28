@@ -7,6 +7,7 @@ import 'package:crispfolio/data/sessions.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -260,6 +261,40 @@ void main() {
     );
     expect(shelf.sessions.activeSessionId, session.id);
     expect(tester.takeException(), isNull);
+  });
+
+  test('bulk downloads honor pauses and restored hadith downloads find their edition', () async {
+    final installed = {'installed'};
+    final attempts = <String>[];
+    SessionStore makeStore() => SessionStore(
+      persist: (_) async {},
+      hasAsset: installed.contains,
+      installEntry: (entry, {cancel}) async {
+        final id = entry.info().id;
+        attempts.add(id);
+        installed.add(id);
+        return const {};
+      },
+      cancelActive: (_) {},
+    );
+    final store = makeStore();
+    addTearDown(store.dispose);
+    final edition = hadithEditions.first;
+    await store.enqueue(edition, sessionId: 'original', startNow: false);
+    final restored = makeStore()..restore(store.toJson());
+    addTearDown(restored.dispose);
+    final other = _fakeEntry('edition', 'Other');
+    final batch = [edition, _fakeEntry('installed', 'Local'), other, other];
+    expect(await restored.enqueueMissing(batch, sessionId: 'new'), 1);
+    expect(await restored.enqueueMissing(batch, sessionId: 'new'), 0);
+    await Future<void>.delayed(Duration.zero);
+    expect(attempts, ['edition']);
+    final paused = restored.downloadQueue.singleWhere((t) => t.id == edition.info().id);
+    expect(paused.status, DownloadStatus.paused);
+    expect(paused.sessionId, 'original');
+    await restored.restartDownload(paused.id);
+    await Future<void>.delayed(Duration.zero);
+    expect(attempts, ['edition', paused.id]);
   });
 
   test('a download that is paused and started again at once goes on', () async {
@@ -528,6 +563,45 @@ void main() {
     await tester.tap(find.text('Download missing'));
     await tester.pumpAndSettle();
     expect(shelf.has(missingId), isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('session card Copy link copies canonical deep link', (tester) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+
+    final shelf = await shelfWith([greek(), latin()]);
+    await shelf.sessions.createSession(
+      name: 'Shareable Session',
+      primaryId: 'gnt',
+      comparedIds: ['vulgate'],
+      ref: 'JHN.1.1',
+    );
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/sessions'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Copy link'));
+    await tester.pumpAndSettle();
+    expect(copied, '/read/gnt,vulgate/JHN.1.1');
     expect(tester.takeException(), isNull);
   });
 }

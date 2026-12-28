@@ -755,6 +755,26 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    List<TextSpan> changes(List<DiffSegment> diff) => [
+      for (final seg in diff)
+        TextSpan(
+          text: seg.text,
+          style: switch (seg.kind) {
+            DiffKind.equal => null,
+            DiffKind.delete => TextStyle(
+              backgroundColor: colors.errorContainer,
+              color: colors.onErrorContainer,
+              decoration: TextDecoration.lineThrough,
+            ),
+            DiffKind.insert => TextStyle(
+              backgroundColor: colors.secondaryContainer,
+              color: colors.onSecondaryContainer,
+              fontWeight: FontWeight.w600,
+            ),
+          },
+        ),
+    ];
+
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final summary = _summary;
     final history = _pack.passageCount == 0
@@ -777,6 +797,19 @@ class _ProofreadPageState extends State<ProofreadPage> {
         .where((a) => a.type == 'line' && a.data.containsKey('model'))
         .firstOrNull
         ?.data;
+    final projected = evidence?['projection'] == 'page';
+    final original = evidence?['original'] ?? '';
+    final alternative = evidence?['alternative'] ?? '';
+    final draft = projected
+        ? (_editor.text == original ? ocrPunctuationDraft(original, alternative) : null)
+        : alternative;
+    final comparisonDiff =
+        alternative.isNotEmpty &&
+            alternative != original &&
+            original.length * alternative.length <= 1000000 &&
+            original.length + alternative.length <= 4000
+        ? proofreadDiff(original, alternative)
+        : const <DiffSegment>[];
     final scanPane =
         proof?.localId != null && selected != null && evidence != null && _folios.isNotEmpty
         ? _StoredPage(
@@ -1077,34 +1110,46 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 evidence['model'],
                 if (double.tryParse(evidence['conf'] ?? '') case final conf? when conf.isFinite)
                   '${(conf * 100).round()} %',
-                evidence['reason'],
+                switch (evidence['reason']) {
+                  'confidence' => tr('Low recognition confidence'),
+                  'disagreement' => tr('Readings differ'),
+                  'empty' => tr('No text recognized'),
+                  'punctuation' => tr('Check punctuation'),
+                  'unaligned' => tr('No matching line'),
+                  final other => other,
+                },
               ].nonNulls.join(' · '),
             ),
             initiallyExpanded: evidence.containsKey('reason'),
             key: ValueKey((_pack.info.id, _passage)),
             children: [
-              SelectableText(evidence['original']!),
+              SelectableText(original),
+              if (evidence['projection'] == 'unavailable')
+                Text(tr('The second reading could not be aligned to these lines.')),
               if (evidence['comparison'] case final model?
                   when evidence.containsKey('alternative')) ...[
                 Text(model),
-                SelectableText(evidence['alternative']!),
-                if (evidence['alternative']!.trim().isNotEmpty &&
-                    evidence['alternative'] != _editor.text)
+                if (projected) Text(tr('Estimated line from the second reading')),
+                if (comparisonDiff.isEmpty)
+                  SelectableText(alternative)
+                else
+                  SelectableText.rich(TextSpan(children: changes(comparisonDiff))),
+                if (draft != null && draft.trim().isNotEmpty && draft != _editor.text)
                   TextButton(
                     onPressed: _dirty || _saving || _runningOcr
                         ? null
                         : () => setState(() {
-                            _editor.text = evidence['alternative']!;
+                            _editor.text = draft;
                             _status = ProofreadStatus.unproofread;
                             _pendingRuns.add({
                               'model': model,
                               'text': _editor.text,
-                              'backend': 'comparison',
+                              'backend': projected ? 'punctuation' : 'comparison',
                               'utc': DateTime.now().toUtc().toIso8601String(),
                             });
                             _dirty = true;
                           }),
-                    child: Text(tr('Use as draft')),
+                    child: Text(projected ? tr('Use punctuation as draft') : tr('Use as draft')),
                   ),
               ],
               if (_pack.info.language == 'ar' && evidence.containsKey('reason'))
@@ -1227,25 +1272,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   shelf.textSize * 0.88,
                   typed: true,
                 ),
-                children: [
-                  for (final seg in diff)
-                    TextSpan(
-                      text: seg.text,
-                      style: switch (seg.kind) {
-                        DiffKind.equal => null,
-                        DiffKind.delete => TextStyle(
-                          backgroundColor: colors.errorContainer,
-                          color: colors.onErrorContainer,
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                        DiffKind.insert => TextStyle(
-                          backgroundColor: colors.secondaryContainer,
-                          color: colors.onSecondaryContainer,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      },
-                    ),
-                ],
+                children: changes(diff),
               ),
             ),
           ),

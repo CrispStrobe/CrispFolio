@@ -23,6 +23,22 @@ class ActiveAlignment {
   /// Keep model notes compatible with workspaces from earlier releases.
   String? get saved => credit ?? (source == AlignmentSource.none ? null : source.name);
 
+  /// Interpret old credit-only notes as well as explicitly saved built-in methods.
+  factory ActiveAlignment.fromSaved(String? value, {bool corrected = false}) {
+    if (value == null) return const ActiveAlignment(AlignmentSource.other);
+    final kind = AlignmentSource.values.asNameMap()[value];
+    if (kind != null && kind != AlignmentSource.model) {
+      return ActiveAlignment(kind, corrected: corrected);
+    }
+    return ActiveAlignment(
+      AlignmentSource.model,
+      credit: value,
+      model: linkModels.where((m) => value.startsWith('${m.credit.split(',').first},')).firstOrNull,
+      method: WordMatching.values.where((m) => value.endsWith(' · ${m.name}')).firstOrNull,
+      corrected: corrected,
+    );
+  }
+
   factory ActiveAlignment.of(Pack text, Pack translation) {
     // Match linksOf's precedence, including reverse and language-wide links.
     for (final (a, b) in [(text, translation), (translation, text)]) {
@@ -36,14 +52,7 @@ class ActiveAlignment {
       final prefix = linkNote(a.info.id);
       final note = b.info.notes.where((n) => n.startsWith(prefix)).firstOrNull;
       if (note != null) {
-        final credit = note.substring(prefix.length);
-        return ActiveAlignment(
-          AlignmentSource.model,
-          credit: credit,
-          model: linkModels.where((m) => isLinkedBy(m, a.info, b.info)).firstOrNull,
-          method: WordMatching.values.where((m) => credit.endsWith(' · ${m.name}')).firstOrNull,
-          corrected: corrected,
-        );
+        return ActiveAlignment.fromSaved(note.substring(prefix.length), corrected: corrected);
       }
       // Older and imported pack-specific links may have no provenance.
       if (!b.hasLayer('alignment-score:${a.info.id}')) {

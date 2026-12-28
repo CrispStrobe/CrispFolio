@@ -38,6 +38,31 @@ HtrPageResult page(List<String> labels, {String model = 'one'}) => HtrPageResult
 );
 
 void main() {
+  test('page comparisons preserve physical lines and isolate punctuation', () {
+    final primary = page(['Das iſt', 'ſein Werk.', 'Ende']);
+    final secondary = page(['Das ist sein Werk! Endo'], model: 'two');
+    final json = secondary.toJson();
+    final line = (json['lines'] as List<Object?>).single as Map<String, Object?>;
+    line['type'] = 'page';
+    final rows = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: HtrPageResult.fromJson(json),
+    ));
+    expect(rows.map((r) => r['original']), ['Das iſt', 'ſein Werk.', 'Ende']);
+    expect(rows.map((r) => r['alternative']), ['Das ist', 'sein Werk!', 'Endo']);
+    expect(rows.map((r) => r['reason']), [null, 'punctuation', 'disagreement']);
+    expect(rows[1]['bbox'], '1.0,60.0,99.0,40.0');
+    line['text'] = 'unrelated contents';
+    final rejected = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: HtrPageResult.fromJson(json),
+    ));
+    expect(
+      rejected.every((e) => e['projection'] == 'unavailable' && !e.containsKey('alternative')),
+      isTrue,
+    );
+  });
+
   test('checkpoints bind both input and settings and survive restart', () async {
     final storage = MemoryStorage();
     int calls = 0;

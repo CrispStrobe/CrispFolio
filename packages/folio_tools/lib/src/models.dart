@@ -356,6 +356,7 @@ const meaningModels = [
 const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
 const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
 const _biblicalPath = 'a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical';
+const _tafsirPath = 'f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
@@ -365,10 +366,14 @@ class CrispNlpModel extends LocalModel {
         id: variant == null ? 'nlp-$language-v3' : 'nlp-$language-v3-$variant',
         title: label,
         licence: 'MIT',
-        credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
+        credit: variant == 'tafsir'
+            ? 'CrispStrobe, CrispNLP v3 Tafsir mixed precision'
+            : 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                   '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
+            : variant == 'tafsir'
+            ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/$_tafsirPath/ar_v3_tafsir-mixed.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                   '${variant == "continued"
                       ? _continuedPath
@@ -483,6 +488,14 @@ const _biblicalHebrew = CrispNlpModel(
   variant: 'biblical',
 );
 
+const _tafsirArabic = CrispNlpModel(
+  'ar',
+  'CrispNLP v3 (Qurʾanic Arabic)',
+  14,
+  '99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05',
+  variant: 'tafsir',
+);
+
 final crispNlpModels = List<CrispNlpModel>.unmodifiable([
   for (final m in _originalNlpModels)
     (useContinuedNlp ? _continued[m.language] : null) ??
@@ -493,6 +506,7 @@ final crispNlpModels = List<CrispNlpModel>.unmodifiable([
 
 CrispNlpModel? crispNlpFor(String language) {
   if (language.toLowerCase() == 'he-biblical') return _biblicalHebrew;
+  if (language.toLowerCase() == 'ar-tafsir') return _tafsirArabic;
   final base = language.toLowerCase().split('-').first;
   final code =
       const {
@@ -525,6 +539,7 @@ final allModels = List<LocalModel>.unmodifiable([
   ..._distilled.values,
   ..._continued.values,
   _biblicalHebrew,
+  _tafsirArabic,
   ...models,
   ...meaningModels,
   ...analysisModels,

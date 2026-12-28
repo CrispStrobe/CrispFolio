@@ -95,6 +95,24 @@ void main() {
       );
     });
 
+    test('a replacement pack gets its own links and corrupt numbers never link a word', () {
+      final s = pack(info('s', 'grc'), {'JHN.1.1': 'ἐν ἀρχῇ'});
+      final old = pack(info('t', 'de'), {'JHN.1.1': 'Anfang'});
+      expect(linkLayerBetween(s, old), isNull);
+      final replacement = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'Anfang'},
+        layers: {
+          0: {'link:s': '  0  3  1x  2??  18446744073709551617  2?  1 '},
+        },
+      );
+      expect(linksOf(s, 0, replacement), [
+        (source: 1, word: 0, sure: false),
+        (source: 0, word: 0, sure: true),
+      ]);
+      expect(linkLayerBetween(s, old), isNull);
+    });
+
     test('by number, with doubt', () {
       final s = pack(info('s', 'grc'), {'JHN.1.1': 'ἐν ἀρχῇ ἦν ὁ λόγος'});
       final t = pack(

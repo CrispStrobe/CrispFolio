@@ -14,6 +14,25 @@ Completed plan items and lanes, newest first.
   says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
   among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
   since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
+- **Parallel reading.** Reopening a workspace shows which editions changed
+  their word links, with the saved and current methods side by side. Keep the
+  current links or choose an aligner for one edition, including an extra column.
+  Malformed and out-of-range word numbers are ignored.
+- **Sessions and downloads.** Copy a session's reading link with its editions
+  and passage range. Download missing favorites together. Batch actions keep
+  paused downloads paused and count each newly queued text once. Hadith
+  editions can resume after restarting the app.
+- **OCR review.** Compare full-page recognition with physical lines. Suggested
+  punctuation preserves historical spelling, numeric groups and combining marks.
+  Review reasons are available in German and French.
+- **Qurʾanic Arabic.** Added the optional CrispNLP model to the desktop helper
+  and CLI. Verified the pinned 13,985,472-byte file. General Arabic remains
+  the default.
+- **Release verification.** Checked all 169 files and 79 model records published
+  for `dcc3b199`. A controlled browser test used two tabs, an interrupted update
+  and an offline restart. The offline CPU checks for `15499ed4` imported 292
+  source files with 16,967,026 tokens, including 55 Persian works, six English
+  translations and a volume of German sermons. 227 tests passed and two skipped.
 - **Who says what in Schleiermacher's Plato.** 25 dialogues in German can be searched by speaker, as the Greek
   can: what Sokrates says of virtue, or Kallikles. The scan often has the names misread (`Sox.`, `Kırr.`, `Tir.`) or
   not at all, so they are found by the order of the speakers in the Greek, and put right in the text. Each work

@@ -16,7 +16,12 @@ void main() {
       'distilled',
       'biblical',
     ]);
-    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled', 'continued']);
+    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
+      null,
+      'distilled',
+      'continued',
+      'tafsir',
+    ]);
     expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
     expect(crispNlpOptions('el'), isEmpty);
   });
@@ -29,6 +34,16 @@ void main() {
     expect(model.address, endsWith('/hebrew-biblical/he_v3_biblical-q8_0.gguf'));
     expect(crispNlpFor('he'), isNot(same(model)));
     expect(crispNlpOptions('he'), contains(model));
+  });
+
+  test('Qurʾanic Arabic is a distinct optional Arabic model', () {
+    final model = crispNlpFor('ar-tafsir')!;
+    expect(model.id, 'nlp-ar-v3-tafsir');
+    expect(model.language, 'ar');
+    expect(model.sha256, '99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05');
+    expect(model.address, endsWith('/arabic-tafsir/ar_v3_tafsir-mixed.gguf'));
+    expect(crispNlpFor('ar'), isNot(same(model)));
+    expect(crispNlpOptions('ar'), contains(model));
   });
 
   test('Arabic model input keeps hamza, punctuation, and exact original byte ranges', () {

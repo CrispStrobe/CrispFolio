@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/reading_workspace.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/word_alignment.dart';
+import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -79,6 +80,66 @@ void main() {
     expect(ActiveAlignment.of(a, add(supplied, correctedLinkLayer('gr'))).corrected, isTrue);
     expect(ActiveAlignment.of(add(a, 'strong'), add(b, 'strong')).source, AlignmentSource.strong);
     expect(ActiveAlignment.of(a, add(b, linkLayer('gr'))).source, AlignmentSource.other);
+  });
+
+  test('refreshing an extra column preserves its neighbours, passage and selection', () async {
+    final shelf = await shelfWith(texts());
+    addTearDown(shelf.dispose);
+    final gr = await shelf.open('gr');
+    final reader = ReaderController(pack: gr, shelf: shelf);
+    addTearDown(reader.dispose);
+    await reader.compareWith(['en', 'de'], roomy: true);
+    final before = reader.snapshot('Compare', roomy: true);
+    final german = reader.extraColumns.single;
+    final primary = reader.beside;
+    expect(before.alignments['de'], 'none');
+    await shelf.linkWords('gr', 'de');
+    await reader.renewBeside(column: german);
+    expect(reader.beside, same(primary));
+    expect(reader.compared.map((p) => p.info.id), ['en', 'de']);
+    expect(reader.current.value, 0);
+    final changed = reader.extraColumns.single;
+    expect(before.hasChanged(gr, changed), isTrue);
+    expect(before.hasChanged(gr, primary!), isFalse);
+    final legacy = ReadingWorkspace.parse({...before.toJson(), 'alignments': <String, Object?>{}})!;
+    expect(legacy.hasChanged(gr, changed), isFalse);
+    await reader.compareWith(['en'], roomy: true, replace: true);
+    await reader.renewBeside(column: changed);
+    expect(reader.extraColumns, isEmpty);
+  });
+
+  testWidgets('changed workspace links are reviewed before relinking the selected edition', (
+    tester,
+  ) async {
+    final shelf = await shelfWith(texts());
+    shelf.linkAlone = false;
+    final gr = await shelf.open('gr');
+    final reader = ReaderController(pack: gr, shelf: shelf);
+    await reader.compareWith(['en', 'de'], roomy: true);
+    await shelf.saveWorkspace(reader.snapshot('Parallel John', roomy: true));
+    reader.dispose();
+    await shelf.getModel(linkModels[1]);
+    await shelf.linkWords('gr', 'de', model: linkModels[1].withMatching(WordMatching.itermax));
+    await show(tester, shelf, desktop, route: '/read/gr/JHN.1.1');
+    Future<void> reopen() async {
+      await tapVisible(tester, find.byTooltip('Menu'));
+      await tapVisible(tester, find.text('Reading workspaces'));
+      await tapVisible(tester, find.text('Parallel John'));
+    }
+
+    await reopen();
+    expect(find.text('Saved alignment · No word links yet'), findsOneWidget);
+    expect(find.textContaining('Current alignment · UGARIT'), findsOneWidget);
+    await tapVisible(tester, find.text('Keep current links'));
+    expect(ActiveAlignment.of(gr, await shelf.open('de')).method, WordMatching.itermax);
+    await reopen();
+    await tapVisible(tester, find.text('Choose word aligner'));
+    expect(find.text('Title of gr → Title of de'), findsOneWidget);
+    await tapVisible(tester, find.text('Statistical (built-in, offline)'));
+    expect(ActiveAlignment.of(gr, await shelf.open('de')).source, AlignmentSource.statistical);
+    expect(ActiveAlignment.of(gr, await shelf.open('en')).source, AlignmentSource.none);
+    expect(shelf.workspaces.single.editions, ['en', 'de']);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the dialog distinguishes active links from a proposed change', (tester) async {

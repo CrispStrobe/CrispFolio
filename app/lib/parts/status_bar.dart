@@ -201,7 +201,6 @@ class _NoticeLine extends StatelessWidget {
   NoticeKind.error => (Icons.error_outline, theme.colorScheme.tertiary),
 };
 
-/// The way back to messages that have left the bar.
 class _QueueStatusButton extends StatelessWidget {
   const _QueueStatusButton();
 
@@ -218,16 +217,19 @@ class _QueueStatusButton extends StatelessWidget {
         final label = active > 0
             ? trPlural(active, '1 active download', '{0} active downloads')
             : '${tr('Download queue')} · ${tr('Paused')}';
-        return TextButton.icon(
-          icon: Icon(active > 0 ? Icons.downloading : Icons.pause_circle_outline, size: 16),
-          label: Text(label),
-          onPressed: () => unawaited(openSessionsPage(context, initialTab: 1)),
-        );
+        final icon = Icon(active > 0 ? Icons.downloading : Icons.pause_circle_outline, size: 16);
+        void openQueue() => unawaited(openSessionsPage(context, initialTab: 1));
+        if (MediaQuery.sizeOf(context).width < 1000 ||
+            MediaQuery.textScalerOf(context).scale(14) > 18) {
+          return IconButton(tooltip: label, icon: icon, onPressed: openQueue);
+        }
+        return TextButton.icon(icon: icon, label: Text(label), onPressed: openQueue);
       },
     );
   }
 }
 
+/// The way back to messages that have left the bar.
 class _PastNotices extends StatelessWidget {
   const _PastNotices();
 
