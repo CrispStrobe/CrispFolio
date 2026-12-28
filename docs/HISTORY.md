@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
+  divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
+  Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
+  Qur'an, Naser Khosrow, Nasir al-Din Tusi, Jami and others ([how](SOURCES.md#persian-classics-from-ganjoor)).
 - **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
   (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
   Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each

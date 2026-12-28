@@ -89,6 +89,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `ba15355f` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
 | `persian-translations` | Redhouse, Nicholson and Bell from Project Gutenberg (61724, 57317, 74883); TEI in `cstr/crispfolio-sources` at `13c4f378` | 3 | Public domain | English beside the Persian of `persian`, see [below](#persian-poets-in-english) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
@@ -215,7 +216,7 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
 
 - **Two files of one work.** 58 of the works are there twice: with punctuation and signs such as `ۀ`, and without. We take the first.
 - **Left out**: Shahriar, Rahi Moʿayyeri and Khalili, who died in 1988, 1968 and 1987. Attar's *Conference of the Birds*,
-  Khayyam and the divans of Saadi, Jabali and Kesayi have a folder there, but no text.
+  Khayyam and the divans of Saadi, Jabali and Kesayi have a folder there, but no text. Attar, Khayyam and Saadi come [from Ganjoor](#persian-classics-from-ganjoor).
 - **Only the verses of the *Golestan*** are in its file, so it is called that. Amir Khusrow's masnavis are the selections that Ganjoor
   had. The titles of single poems and sections are not in the files.
 - **Order.** The three prose works have their sections in the order of the alphabet (1, 10, 11, 2), and *Kalileh va Demneh* its
@@ -224,6 +225,20 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
   Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
   `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
   so they stand side by side.
+
+### Persian Classics from Ganjoor
+
+[Ganjoor](https://ganjoor.net) publishes its data as a repository under CC BY-NC-SA 4.0. `tool/ganjoor_tei.py` makes one TEI file for each of 55 works
+that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
+
+- **Terms.** Not for commercial use, so builds for app stores leave them out. The Persian Digital Library has other texts of Ganjoor under CC BY-SA.
+- **Which edition.** Ganjoor seldom says. It names who gave it each text, mostly the free library *Wikidorj* and an online library of Sufism, and
+  the file says so.
+- **Places** are chapter, section and passage as Ganjoor divides the works: `1.2.3` in the *Golestan* is the third paragraph or couplet of the second tale in
+  chapter 1. In Meybodi's commentary the first number is the sura. Divans count the poems within their kind: `ghazal.22.3`.
+- **The *Golestan* is there twice**, whole and, in the other collection, only its verses. Their numbers mean different things, so the two do not stand beside each other.
+- **Left out**: the summaries and tags that programs of Ganjoor made, lists of chapters, and works named after the modern scholar who edited or chose the
+  poems, such as Khayyam's quatrains by Mirafzali.
 
 ### Persian Poets in English
 

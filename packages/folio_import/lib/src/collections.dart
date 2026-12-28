@@ -618,6 +618,9 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 /// Where the translations of Persian poets are, as tool/persian_tei.py makes them.
 const _persianCommit = '13c4f37834932a96fde72ab515930dd973a739e8';
 
+/// Where the Persian works from Ganjoor are, as tool/ganjoor_tei.py makes them.
+const _ganjoorCommit = 'ba15355fabec8dc8ac9114a010502010b54328cd';
+
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
@@ -1489,6 +1492,31 @@ final List<Collection> collections = [
         ],
       );
     },
+  ),
+  Collection(
+    id: 'ganjoor',
+    title: 'Ganjoor',
+    about:
+        'Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of '
+        'the Birds, the Alchemy of Happiness, Beyhaqi’s history, mystics and philosophers',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Ganjoor, https://ganjoor.net, CC BY-NC-SA 4.0',
+    source: 'https://github.com/ganjoor/ganjoor-data',
+    notes: const [
+      'Sections and chapters are those of Ganjoor. Paragraphs and couplets are counted within them.',
+      'The source seldom says which printed edition a text follows. The files name who gave it to Ganjoor.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_ganjoorCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
   ),
   Collection(
     id: 'persian-translations',
