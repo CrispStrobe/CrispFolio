@@ -13,7 +13,8 @@ The local route sends no scan to an OCR service. Model downloads contact Hugging
 | Arabic print | Qari 2B Q4_K | 1.73 GB, full page |
 | Independent experimental reading | MiniCPM-OCR 1.0 Q8 | 1.53 GB, enable MiniCPM at launch |
 | Layout regions | Heron F32 | 169 MB, optional alongside a full-page recognizer |
-| Small line recognizers | Tesseract LSTM GGUF | Kraken BLLA segmenter for whole pages or pre-existing line boxes |
+| Historical print, above all Fraktur | Eynollah text lines and OCR GGUF | 128 MB, convert it yourself |
+| Small line recognizers | Tesseract LSTM GGUF | Kraken BLLA or Eynollah segmenter for whole pages or pre-existing line boxes |
 
 Sizes cover weights only. Leave room for the rendered page, working memory, the model cache and the OS. Use a single smaller model first on memory-constrained hardware. Downloads stream into a temporary file. Only a pinned byte count and SHA-256 match allows installation. Locally selected custom files are user-managed. Remove an unselected managed copy from its model card. Permissions and licences for source scans remain separate.
 
@@ -38,12 +39,18 @@ python3 ../CrispEmbed/tools/prepare_historical_lines.py /models/lines deu_latf l
 folio transcribe scans/ --id=fraktur --recognizer=/models/lines/deu_latf.gguf --segmenter=/models/blla.gguf
 ```
 
+Eynollah, the segmentation and reading program of the OCR-D project, had 0.7 % wrong characters on four pages of 1819 where Tesseract's `deu_latf` had 8.8 %. [Convert its two models](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/eynollah.md), then choose the text line model as segmenter and the OCR model as recognizer. It finds the columns itself, keeps `ſ` and gives every line an outline and a baseline. It needs a CrispEmbed library newer than the one `native/build.sh` pins today: set `CRISPEMBED_SOURCE` to a newer checkout to build one.
+
+```sh
+folio transcribe scans/ --id=print --segmenter=/models/textline.gguf --recognizer=/models/ocr.gguf
+```
+
 ## Resuming and checking
 
 Stop takes effect between pages. For a retry, open the same scans in the same order with the same options. One interrupted batch is retained per storage location. Its local checkpoints contain raw recognized text, geometry and model names. Successfully importing a local batch clears them. Discard saved OCR progress removes them without deleting imported editions. Matching uses page bytes, slot, engine configuration and local file metadata. Discard progress if externally replacing a model while preserving metadata.
 
 Select a second recognizer in Settings and enable comparison in Batch OCR. The first model finishes all pages before the second loads. The comparison keeps differing readings and insertions for review. Alignment follows line order and can be ambiguous if segmentation differs. Use Next doubtful to inspect disagreements, empty lines and low-confidence lines. Confidence below 0.8 is a review heuristic. Approve only after checking the scan. Use as draft replaces the current editor contents and requires saving. Arabic root hints are estimates.
 
-Edit lines, in the scan controls of the proofreading view, corrects where the lines of a page stand. Drag the points of a baseline, or of the outline. Divide, join, add or delete lines, change what kind of region they belong to and tap them in reading order. Divided lines share their text at the nearest space, so check it afterwards. Local OCR can then read a single line again. The reading text made from a batch does not change with the lines.
+Edit lines, in the scan controls of the proofreading view, corrects where the lines of a page stand. Drag the points of a baseline, or of the outline. Divide, join, add or delete lines, change what kind of region they belong to and tap them in reading order. Divided lines share their text at the nearest space, so check it afterwards. Local OCR can then read a single line again. It follows the outline and baseline you set with Eynollah and with Kraken models, and takes the box around the line with all others. On the command line, `--crop=baseline` does the same for whole pages. The reading text made from a batch does not change with the lines.
 
 The proofreading export menu uses the saved diplomatic text. JSON preserves full engine records, original readings and alternatives. TEI, ALTO and PAGE XML support interchange. PAGE XML keeps regions, their kind and the reading order, and Kraken can [train on it](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/kraken-fine-tuning.md). Full-page transcripts can lack true line boxes. Heron regions are independent layout observations and cannot establish where each word was printed. Keep the original scans separately. See the [Drey comparison](OCR_BENCHMARK.md) for measured accuracy and limitations.

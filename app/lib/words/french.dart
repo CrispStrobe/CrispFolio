@@ -1546,8 +1546,8 @@ const french = {
   'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':
       'GGUF de reconnaissance (ppocrv6, TrOCR, Qwen3.5 / Medusa)',
   'Replace with': 'Remplacer par',
-  'Segmenter GGUF (Kraken BLLA, optional for line boxes)':
-      'GGUF de segmentation (Kraken BLLA, facultatif avec boîtes de lignes)',
+  'Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)':
+      'GGUF de segmentation (Kraken BLLA ou Eynollah, facultatif avec boîtes de lignes)',
   'Whole words only': 'Mots entiers uniquement',
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',

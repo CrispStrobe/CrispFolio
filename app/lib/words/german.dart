@@ -1547,8 +1547,8 @@ const german = {
   'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':
       'Erkenner-GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)',
   'Replace with': 'Ersetzen durch',
-  'Segmenter GGUF (Kraken BLLA, optional for line boxes)':
-      'Segmentierer-GGUF (Kraken BLLA, optional bei Zeilenboxen)',
+  'Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)':
+      'Segmentierer-GGUF (Kraken BLLA oder Eynollah, optional bei Zeilenboxen)',
   'Whole words only': 'Nur ganze Wörter',
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',

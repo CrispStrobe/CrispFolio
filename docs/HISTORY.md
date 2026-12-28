@@ -6,6 +6,8 @@ Completed plan items and lanes, newest first.
 
 - **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
   their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
+- **Eynollah reads old print in Folio.** Its text line model can be the segmenter and its OCR model the recognizer, in the app and in `folio transcribe`. Lines come with outline, baseline, region
+  and reading order. A line whose outline was corrected is read by that outline, with Kraken models straightened along the baseline. Both need a CrispEmbed newer than the pinned one.
 - **PAGE XML with regions.** The export writes one region for lines that belong together, with its own outline and kind, and the reading order. Before, all lines of a page
   stood in one region as large as the page.
 - **More Greek words linked with their Latin.** Small words such as καί, and a word that stands alone between two linked ones, now have their translation, too. Against links made by hand

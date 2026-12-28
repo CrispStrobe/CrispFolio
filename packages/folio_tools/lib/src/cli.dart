@@ -225,24 +225,24 @@ final _own = {
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',
-    'folio transcribe <image, folder or iiif-manifest>… --id=<id> [--segmenter=<blla.gguf>] --recognizer=<GGUF or alias>\n\n'
+    'folio transcribe <image, folder or iiif-manifest>… --id=<id> [--segmenter=<GGUF>] --recognizer=<GGUF or alias>\n\n'
         'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
         'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
-        'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, medieval TrOCR, or\n'
-        'Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
+        'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, Eynollah, medieval\n'
+        'TrOCR, or Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
         'Two-pass LLM OCR:\n'
         '  folio transcribe <images> --id=<id> --engine=llm --service=<service> [--ocr-model=…] [--review-model=…]\n'
         '  Uses a configured OpenAI-compatible service (for example OpenRouter) for Qwen3-VL page OCR\n'
         '  followed by DeepSeek V4.1 Flash page-grounded LLM review. No human review step.\n\n'
         '  --id         pack id for the transcribed manuscript (required)\n'
-        '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
+        '  --segmenter  Kraken BLLA or Eynollah text line GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
         '  --layout-model  Heron GGUF path for full-page region annotations (no --segmenter)\n'
         '  --recognizer GGUF path or cached Lector alias (or \$FOLIO_HTR_RECOGNIZER)\n'
         '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
         '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
         '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
-        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, lector2b,\n'
-        '               lector4b, paddleocr-vl, minicpm, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
+        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, eynollah,\n'
+        '               lector2b, lector4b, paddleocr-vl, minicpm, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
         '  --service    configured service to use with --engine=llm (default: service)\n'
         '  --ocr-model  OCR model for --engine=llm (qwen/qwen3-vl-235b-a22b-instruct)\n'
         '  --review-model review model for --engine=llm (deepseek/deepseek-v4.1-flash-1214)\n'
@@ -250,7 +250,7 @@ final _own = {
         '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
         '  --folios     folio range to select, e.g. 1r-10v,12r; a number is a position\n'
         '               if no folio has it as its name\n'
-        '  --crop       band (default) or polygon-mask\n'
+        '  --crop       band (default), polygon-mask, or baseline (straightened as Kraken does)\n'
         '  --doubt      confidence threshold below which lines are marked doubtful (0.75)\n'
         '  --redo       nothing (default), doubtful (re-recognize doubtful lines only), or all\n'
         '  --threads    CPU threads for native inference (4)\n'
@@ -820,11 +820,12 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'qwen2vl' ||
   'qari' ||
   'qari-ocr' => HtrRecognizerKind.qwen2vl,
+  'eynollah' || 'eynollah_ocr' => HtrRecognizerKind.eynollah,
   'tesseract' || 'fraktur' || 'frk' => HtrRecognizerKind.tesseract,
   'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
   'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
   _ => throw UserError(
-    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, lighton4b, or lector2b)',
+    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, eynollah, lighton4b, or lector2b)',
   ),
 };
 
@@ -888,7 +889,8 @@ Future<int> _transcribe(
   final cropMode = switch (cropArg) {
     'band' => HtrCropMode.band,
     'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
-    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+    'baseline' => HtrCropMode.baseline,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band, polygon-mask or baseline)'),
   };
   final redoArg = (parsed.option('redo') ?? (parsed.flag('again') ? 'all' : 'nothing'))
       .toLowerCase();
@@ -989,7 +991,9 @@ Future<int> _transcribe(
     );
     final kind = NativeHtrEngine.resolveKind(recognizerKind, path);
     if (seg.isEmpty && !kind.isFullPageVlm && redoMode != HtrRedoMode.doubtful) {
-      throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
+      throw UserError(
+        'Give --segmenter=<blla or eynollah textline GGUF> or set FOLIO_HTR_SEGMENTER',
+      );
     }
     engine = openNativeHtrEngine(
       libraryPath: parsed.option('library'),
@@ -1090,7 +1094,8 @@ Future<int> _expand(
   final cropMode = switch (cropArg) {
     'band' => HtrCropMode.band,
     'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
-    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+    'baseline' => HtrCropMode.baseline,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band, polygon-mask or baseline)'),
   };
   final threads = int.tryParse(parsed.option('threads') ?? '4') ?? 4;
 

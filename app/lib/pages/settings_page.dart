@@ -362,7 +362,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         TextField(
           controller: _seg,
           decoration: InputDecoration(
-            labelText: tr('Segmenter GGUF (Kraken BLLA, optional for line boxes)'),
+            labelText: tr('Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)'),
             suffixIcon: IconButton(
               tooltip: tr('Choose file'),
               icon: const Icon(Icons.folder_open_outlined),
@@ -398,6 +398,10 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
             const DropdownMenuItem(
               value: HtrRecognizerKind.tesseract,
               child: Text('Tesseract LSTM (Fraktur frk/GT4HistOCR, ara, grc)'),
+            ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.eynollah,
+              child: Text('Eynollah (historical print, Fraktur)'),
             ),
             const DropdownMenuItem(
               value: HtrRecognizerKind.ppocrv6,
