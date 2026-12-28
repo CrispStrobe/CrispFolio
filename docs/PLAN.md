@@ -107,9 +107,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
   again with `word_pairs.dart` when some ten more volumes are read, and compare
   with the figures there.
-- **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
-  with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
-  against the scans in both languages.
+- **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
+  The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
 ### Next verification
 
