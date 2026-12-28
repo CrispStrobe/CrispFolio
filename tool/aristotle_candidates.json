@@ -130,7 +130,7 @@
       "translation": "peters",
       "edition": "F. H. Peters (Kegan Paul, rev. ed. 1893)",
       "slot": "overlay",
-      "status": "source-prepared",
+      "status": "published-verified",
       "reason": "Exact 1893 fifth edition; OLL title-specific text declaration public domain. The EPUB includes modern publisher/branding material excluded from conversion. Original Peters paragraph numbering is not Bekker line numbering.",
       "source_review": {
         "url": "https://dev.oll.libertyfund.org/titles/peters-the-nicomachean-ethics/read",
@@ -155,7 +155,12 @@
           "marginalia": 4,
           "page_markers": 353,
           "omitted_figures": 1,
-          "status": "locally converted and verified; HF connector denied direct and PR commit; not published or pinned"
+          "status": "published via repository HF_TOKEN; independently verified immutable payload and receipt",
+          "hf_revision": "0282c8ffd368230fd484a3d506320cf0bf39681a",
+          "path": "authors/aristotle/works/en/oll-peters-1893/en-tei.xml",
+          "receipt": "audit/peters_1893_ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef.json",
+          "receipt_sha256": "366dae36c3f9358670bbdcd54cc641fcc0ce53e4f9f40889f74bfceaaa699d2f",
+          "publication_run": 52234659569
         }
       }
     },

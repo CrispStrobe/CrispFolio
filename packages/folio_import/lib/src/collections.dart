@@ -762,6 +762,24 @@ Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async {
   if (!info.licence.openCorpus) throw const FormatException('Aristotle edition rights unresolved');
+  if (work.place.startsWith('peters-tei|')) {
+    final fields = work.place.split('|');
+    if (fields.length != 4 ||
+        !RegExp(r'^[0-9a-f]{40}$').hasMatch(fields[1]) ||
+        !RegExp(r'^[0-9a-f]{64}$').hasMatch(fields[2]) ||
+        fields[3] != 'authors/aristotle/works/en/oll-peters-1893/en-tei.xml') {
+      throw const FormatException('Invalid Peters edition pin');
+    }
+    final [_, revision, digest, path] = fields;
+    final bytes = await fetch.bytes(
+      Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path'),
+    );
+    if (sha256.convert(bytes).toString() != digest) {
+      throw const FormatException('Peters edition differs from the verified copy');
+    }
+    info.revision = revision;
+    return importPetersEthics(utf8.decode(bytes), info);
+  }
   final source = await fetch(_catalog(work.place));
   info.revision = _catalogCommit;
   return importAristotle(source, info);
@@ -1022,6 +1040,8 @@ final List<Collection> collections = [
       'German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste '
           'Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and '
           'aligned to the Greek by Bekker column. These are store-safe.',
+      'Peters (1893) is a separate public-domain English edition with its own book, chapter '
+          'and paragraph addresses, printed pages and notes, not Bekker coordinates.',
       'Line milestones are exact for the Greek printed lines and approximate for translations. '
           'For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid.',
     ],

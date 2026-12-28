@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "books": 10,
+    "chapters": 116,
+    "footnotes": 261,
+    "marginalia": 4,
+    "milestones": 1205,
+    "omitted_figures": 1,
+    "pages": 353
+  },
+  "download": "https://media.oll.libertyfund.org/uploads/Aristotle_The_Nicomachean_Ethics_e_Pub_f2b4329ec5.epub",
+  "edition": "F. H. Peters, 1893 fifth edition",
+  "files": [
+    {
+      "bytes": 657155,
+      "path": "authors/aristotle/works/en/oll-peters-1893/en-tei.xml",
+      "sha256": "ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef"
+    }
+  ],
+  "licence": "LicenseRef-Public-Domain",
+  "reading_member": "Aristotle_0328.html",
+  "reading_member_sha256": "8d3b2bb866d5f5dad3c88779419298ccb2c6e50849949460222c728eb58585c2",
+  "references": "Peters book.chapter.paragraph; not Bekker",
+  "rights_basis": "Online Library of Liberty title-specific public-domain declaration; historical reading text only, not modern publisher branding, front/back matter or images.",
+  "source": "https://dev.oll.libertyfund.org/titles/peters-the-nicomachean-ethics/read",
+  "source_bytes": 315587,
+  "source_sha256": "207580a4643b45c0d6f140cffea6b041510907bd5d130a1af24d8161811e7f96"
+}

@@ -148,6 +148,31 @@ class Catalog:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+
+def add_peters_edition(c, aid, wid, sid, v, size, digest):
+    """Do not label Peters' historical TEI as Gutenberg or Bekker-aligned JSON."""
+    if (size, digest) != (v["bytes"], v["sha256"]):
+        raise ValueError("Peters TEI differs from verified publication receipt")
+    c.add_source(aid, wid, sid, {
+        "title": v["source"],
+        "publisher": "Online Library of Liberty",
+        "year": "1893",
+        "translator": v["translator"],
+        "licence": v["licence"],
+        "credit": v["credit"],
+        "url": v["source_url"],
+        "notes": "Historical reading text, fifth edition; edition-local book.chapter.paragraph references, not Bekker.",
+    })
+    c.add_variant(aid, wid, sid, "en-tei", {
+        "path": v["file"], "language": v["language"], "format": "xml",
+        "licence": v["licence"], "credit": v["credit"],
+        "bytes": size, "sha256": digest, "quality": "tei",
+        "edition": v["edition"], "translator": v["translator"],
+        "notes": "Peters milestones, printed page markers, original notes; no inferred Bekker correspondence.",
+        "rights_basis": v["rights_basis"], "source_url": v["source_url"],
+        "revision": v["hf_revision"], "receipt": v["receipt"],
+    })
+
 def add_medieval_editions(c: Catalog) -> int:
     """Retain the complete TEI and each readable volume in a staged rebuild."""
     from mirror_medieval_etexts import REGISTRY, TABLES, append_catalog
@@ -626,6 +651,9 @@ def main() -> int:
             parts = path.split("/")
             sid = parts[4] if len(parts) > 5 else "aristotle-reader"
             size, sha = c.file_info(path)
+            if v.get("format") == "peters-tei":
+                add_peters_edition(c, aid, wid, sid, v, size, sha)
+                continue
             if sid == "aristotle-reader":
                 source_meta = {
                     "title": "The Aristotle Reader (aligned corpus)",

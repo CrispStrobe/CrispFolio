@@ -196,7 +196,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| ARI-02 | Finish the source review and publish Peters 1893 when write access is available. Verify the remote digest before pinning. | Deduplicate against existing editions and verify licence, source and digest. |
+| ARI-02 | Peters 1893 published and independently verified; pin the separate Tier A reader variant. Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
 | ARI-04 | Reconcile Isagoge coordinates and improve scrolling and alignment within columns. | Reopen pinned packs and test unequal paragraph counts, missing passages and approximate projection labels. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
