@@ -53,15 +53,21 @@ existing lexical packs or the classical Arabic ranker.
   upstream notices](https://github.com/CrispStrobe/CrispNLP/commit/28960df5e18572c162fb8c0b857f6d4914db1838):
   184,238 senses, 120,630 synsets, 424,366 relation records; preserve both
   Princeton 3.0 and 3.1 notices, label AI-assisted definitions unreviewed.
-  The existing Dart WN-LMF importer drops source sense/ILI evidence from
-  emitted articles: extend it or consume the shared lexical contract.
-  Compact data and publish a verified external pack before catalogue promotion. Qabas ND is excluded. No new duplicate
+  The Dart WN-LMF importer (`packages/folio_import/lib/src/wordnet.dart`) now
+  preserves `Sense`/`Synset`/`LexicalEntry` IDs, valid Collaborative Interlingual
+  Index (`ili`, ignoring placeholder `ili="in"`), lexicon/source/licence metadata,
+  unreviewed AI-assisted definition flags, and multilingual cross-link labels in
+  structured `wordnet` annotations. Compact data and publish a verified external
+  pack before catalogue promotion. Qabas ND is excluded. No new duplicate
   source assets for the existing ChainBank. Distinguish translation language,
   sense, provenance and licence.
 - **AR-LEX-07/11** Reuse concordance; return actual passages with edition,
-  reference, genre, century and tier; extend the existing Tatoeba EN-DE importer before adding Arabic:
-  preserve both sentence IDs, individual contributor credit and per-sentence
-  licence from a pinned attributed export. Do not fabricate
+  reference, genre, century and tier; `packages/folio_import/lib/src/tatoeba.dart`
+  now parses detailed attributed exports (`sentences_detailed.csv` and
+  `sentences_CC0.tsv`), preserves both source and translation sentence IDs,
+  individual contributor credit and per-sentence licence in `tatoeba` annotations,
+  and supports fail-closed licence and attribution filtering; pin an attributed
+  EN-DE / AR export before promoting Arabic Tatoeba packs. Do not fabricate
   examples or date a sense based solely on a modern morphology dictionary.
 - **AR-LEX-09/10/15** Check `tool/arabic_camelbert/README.md` before training
   or quantization: the frozen encoder adds 1/49 development correct and
@@ -426,3 +432,6 @@ Claimed for systematic implementation; coordinate with TC-01–08, COR-02, SCH-0
 **OTZ checkpoint (2026-12-28):** [PR #187](https://github.com/CrispStrobe/CrispFolio/pull/187) stages 42 editions/variants (30 A, 12 B), including five historical Dicta page-matched pairs. Exact edition registry, source hashes and attribution; 5 Python tests, 37,674 actual reader passages, dry-run additive HF merge against the verified TorahCloud revision `ddcf663e4f587f1bc68b7afded43efefb72e6622` pass. No exact duplicate against the concurrent 324-entry TC registry. One [publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) queued; no confirmed HF receipt yet; keep reader rows gated and integrate main's concurrent Judaica collection registrations before merging. Remaining candidate editions still require individual rights and coverage review; no bulk approval, no scans.
 
 Keep free-tier CI minimal; run local tests and use at most one consolidated publication job if direct HF writes cannot be verified. Publish only verified source bytes and receipts, pin immutable reader URLs only after readback and real reader validation. Do not copy SeferFit's interface or catalogue as a whole.
+
+- **VN-12 withheld-edition register and independent replacements (2026-12-28):** [edition/language register](docs/VN-WITHHELD-EDITIONS.md), machine-readable `tool/vn_withheld_editions.json`; 15 rights holds, seven blocked exports (including both Michael of Ephesus languages from the earlier commentary audit), five invalid exports, five pending rights reviews, 24 incomplete, two legacy reader holds; two additional partial published translations. 253 untouched candidates remain separately. No retries/bypasses for access-denied exports. Record distinct independently cleared witnesses and gaps; first investigate Plotinus, Michael, Bonaventure, Scotus, Báñez, Suárez and John of St Thomas. Existing Tier B texts retain their original terms. No scan or unlicensed modern text is uploaded as a replacement. Suppress the whole legacy Dodds Greek offer until a separately verified scope-limited witness is available; retain Taylor composite exclusion. Audit active HF catalogue/raw exposure separately without rewriting historical receipts.
+- **VN-05–07 second release verified:** run 52387525697 completed; independent full SHA-256/catalogue/manifest and original section-reference readback at HF `a0661b23e0a4e301b41e8e18dff07d590e34b2db`. Total 36 new verified witnesses (35 A, one B), with 28 separate section views of earlier sources; generated reader 60 A / four B. No new CI job for metadata or catalogue regeneration.

@@ -2,9 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "registry_sha256": "089cc66f39d2b6bc618e1e135b2711a003819cc038158ad3a716eec6b98e6f76",
+      "hf_revision": "a0661b23e0a4e301b41e8e18dff07d590e34b2db",
+      "verification": "publisher SHA-256 readback; independent remote byte/catalogue/manifest verification"
+    },
+    {
       "registry_sha256": "b885cfd2f9d0312bf819fb89fc8107a5c2b186b9e6cc17c8a7d86086fef6afa7",
       "hf_revision": "52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
-      "verification": "publisher SHA-256 readback, independent remote byte/catalogue/manifest verification, plus independent object identity and size checks"
+      "verification": "publisher SHA-256 readback; independent remote byte/catalogue/manifest verification, plus independent object identity and size checks"
     }
   ]
 }

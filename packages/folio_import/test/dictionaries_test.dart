@@ -273,10 +273,94 @@ void main() {
       other: Wordnet(net('en', 'e', 'house', 'building')),
     );
     final pack = Pack.open(result.pack.build());
-    final house = pack.passageText(pack.find('Haus').single);
+    final houseIdx = pack.find('Haus').single;
+    final house = pack.passageText(houseIdx);
     expect(house, contains('D1 & more'));
     expect(house, contains('Oberbegriffe: Bau'));
     expect(house, contains('Englisch: house'));
     expect(pack.passageText(pack.find('Bau').single), contains('Unterbegriffe: Haus'));
+
+    // Structured WN-LMF sense/synset/ILI provenance is preserved non-destructively
+    // without triggering biblical UBS listsPlaces.
+    expect(listsPlaces(pack), isFalse);
+    final wn = pack.annotations
+        .where((a) => a.type == 'wordnet' && pack.passageOf(a.start) == houseIdx)
+        .single;
+    expect(wn.data['sense'], 's1');
+    expect(wn.data['synset'], 'd-1');
+    expect(wn.data['ili'], 'i1');
+    expect(wn.data['entry'], 'e1');
+    expect(wn.data['pos'], 'n');
+    expect(wn.data['lexicon'], 'd');
+    expect(wn.data['version'], '1');
+    expect(wn.data['other_language'], 'en');
+    expect(wn.data['other_lexicon'], 'e');
+    expect(wn.data['other_synsets'], 'e-1');
   });
+
+  test(
+    'wordnet preserves Arabic-English cross-links, notices, unreviewed definitions, and ignores ili="in"',
+    () {
+      const arabicXml = '''
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+<Lexicon id="awn" label="Arabic WordNet" language="ar" version="4.1" license="https://creativecommons.org/licenses/by/4.0/">
+  <LexicalEntry id="awn-e1">
+    <Lemma writtenForm="بيت" partOfSpeech="n"/>
+    <Sense id="awn-s1" synset="awn-syn-1" dc:source="AWN 4.1"/>
+    <Sense id="awn-s2" synset="awn-syn-2"/>
+  </LexicalEntry>
+  <Synset id="awn-syn-1" ili="i54779" partOfSpeech="n">
+    <Definition dc:source="AI-assisted" note="unreviewed">مكان للسكن</Definition>
+  </Synset>
+  <Synset id="awn-syn-2" ili="in" partOfSpeech="n">
+    <Definition>شطر من الشعر</Definition>
+  </Synset>
+</Lexicon>
+</LexicalResource>''';
+      const englishXml = '''
+<LexicalResource>
+<Lexicon id="oewn" label="Open English WordNet" language="en" version="2024" license="https://creativecommons.org/licenses/by/4.0/">
+  <LexicalEntry id="e1"><Lemma writtenForm="house" partOfSpeech="n"/><Sense id="es1" synset="en-1"/></LexicalEntry>
+  <LexicalEntry id="e2"><Lemma writtenForm="dwelling" partOfSpeech="n"/><Sense id="es2" synset="en-2"/></LexicalEntry>
+  <LexicalEntry id="e3"><Lemma writtenForm="unrelated" partOfSpeech="n"/><Sense id="es3" synset="en-3"/></LexicalEntry>
+  <Synset id="en-1" ili="i54779" partOfSpeech="n"><Definition>a dwelling</Definition></Synset>
+  <Synset id="en-2" ili="i54779" partOfSpeech="n"><Definition>a habitation</Definition></Synset>
+  <Synset id="en-3" ili="in" partOfSpeech="n"><Definition>proposed new concept</Definition></Synset>
+</Lexicon>
+</LexicalResource>''';
+
+      final awn = Wordnet(arabicXml), oewn = Wordnet(englishXml);
+      expect(awn.lexiconId, 'awn');
+      expect(awn.version, '4.1');
+      expect(awn.license, 'https://creativecommons.org/licenses/by/4.0/');
+      expect(oewn.wordsFor('i54779'), ['house', 'dwelling']);
+      expect(oewn.wordsFor('in'), isEmpty);
+
+      final result = importWordnet(awn, _info('ar'), other: oewn);
+      final pack = Pack.open(result.pack.build());
+      final idx = pack.find('بيت').single;
+      final article = pack.passageText(idx);
+      expect(article, contains('مكان للسكن [unreviewed]'));
+      expect(article, contains('English: house, dwelling'));
+      expect(article, isNot(contains('German:')));
+      expect(article, isNot(contains('unrelated')));
+
+      final senses = pack.annotations
+          .where((a) => a.type == 'wordnet' && pack.passageOf(a.start) == idx)
+          .toList();
+      expect(senses, hasLength(2));
+      expect(senses[0].data['sense'], 'awn-s1');
+      expect(senses[0].data['synset'], 'awn-syn-1');
+      expect(senses[0].data['ili'], 'i54779');
+      expect(senses[0].data['licence'], 'https://creativecommons.org/licenses/by/4.0/');
+      expect(senses[0].data['definition_status'], 'unreviewed');
+      expect(senses[0].data['other_language'], 'en');
+      expect(senses[0].data['other_synsets'], 'en-1 en-2');
+      expect(senses[1].data['sense'], 'awn-s2');
+      expect(senses[1].data['synset'], 'awn-syn-2');
+      expect(senses[1].data.containsKey('ili'), isFalse);
+      expect(senses[1].data.containsKey('definition_status'), isFalse);
+      expect(senses[1].data.containsKey('other_language'), isFalse);
+    },
+  );
 }

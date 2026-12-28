@@ -2080,7 +2080,8 @@ void main() {
 
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
-    expect(safe, hasLength(241));
+    expect(safe, hasLength(240));
+    expect(safe.any((w) => w.id == 'vetera-novis.elementatio-theologica-proclus'), isFalse);
     // There in English only, so that the Latin has headings and no text.
     expect(safe.any((w) => w.id == 'vetera-novis.confessions'), isFalse);
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
