@@ -80,80 +80,101 @@ class StudySections extends StatelessWidget {
               order.insert(i + delta, order.removeAt(i));
               remember();
             });
+            final stacked =
+                MediaQuery.sizeOf(context).width < 400 ||
+                MediaQuery.textScalerOf(context).scale(14) > 18;
+
+            Widget controls(int i, String id) {
+              final title = available[id]!.title;
+              final display = Semantics(
+                label: title,
+                child: DropdownButton<String>(
+                  value: modes[id],
+                  isExpanded: true,
+                  itemHeight: null,
+                  items: [
+                    DropdownMenuItem(value: 'open', child: Text(tr('Expanded'))),
+                    DropdownMenuItem(value: 'closed', child: Text(tr('Collapsed'))),
+                    DropdownMenuItem(value: 'hidden', child: Text(tr('Hidden'))),
+                  ],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    refresh(() {
+                      modes[id] = v;
+                      remember();
+                    });
+                  },
+                ),
+              );
+              final arrows = Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Semantics(
+                    label: title,
+                    child: IconButton(
+                      tooltip: tr('Move up'),
+                      icon: const Icon(Icons.arrow_upward),
+                      onPressed: i == 0 ? null : () => move(i, -1),
+                    ),
+                  ),
+                  Semantics(
+                    label: title,
+                    child: IconButton(
+                      tooltip: tr('Move down'),
+                      icon: const Icon(Icons.arrow_downward),
+                      onPressed: i == order.length - 1 ? null : () => move(i, 1),
+                    ),
+                  ),
+                ],
+              );
+              return stacked
+                  ? Column(crossAxisAlignment: CrossAxisAlignment.end, children: [display, arrows])
+                  : Row(
+                      children: [
+                        Expanded(child: display),
+                        arrows,
+                      ],
+                    );
+            }
+
             return AlertDialog(
+              scrollable: true,
               title: Text(tr('Customize study pane')),
               insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
               content: SizedBox(
                 width: 440,
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      DropdownButtonFormField<StudyPreset>(
-                        decoration: InputDecoration(labelText: tr('Study preset')),
-                        initialValue: preset,
-                        isExpanded: true,
-                        items: [
-                          for (final p in StudyPreset.values)
-                            DropdownMenuItem(value: p, child: Text(_name(p))),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DropdownButtonFormField<StudyPreset>(
+                      decoration: InputDecoration(labelText: tr('Study preset')),
+                      initialValue: preset,
+                      isDense: false,
+                      itemHeight: null,
+                      isExpanded: true,
+                      items: [
+                        for (final p in StudyPreset.values)
+                          DropdownMenuItem(value: p, child: Text(_name(p))),
+                      ],
+                      onChanged: (p) {
+                        if (p == null || p == preset) return;
+                        refresh(() {
+                          preset = p;
+                          modes = {...(drafts[p] ?? layout(p))};
+                          order = modes.keys.toList();
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    for (final (i, id) in order.indexed)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(available[id]!.title, style: Theme.of(context).textTheme.titleSmall),
+                          controls(i, id),
                         ],
-                        onChanged: (p) {
-                          if (p == null || p == preset) return;
-                          refresh(() {
-                            preset = p;
-                            modes = {...(drafts[p] ?? layout(p))};
-                            order = modes.keys.toList();
-                          });
-                        },
                       ),
-                      const SizedBox(height: 12),
-                      for (final (i, id) in order.indexed)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              available[id]!.title,
-                              style: Theme.of(context).textTheme.titleSmall,
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: DropdownButton<String>(
-                                    value: modes[id],
-                                    isExpanded: true,
-                                    items: [
-                                      DropdownMenuItem(value: 'open', child: Text(tr('Expanded'))),
-                                      DropdownMenuItem(
-                                        value: 'closed',
-                                        child: Text(tr('Collapsed')),
-                                      ),
-                                      DropdownMenuItem(value: 'hidden', child: Text(tr('Hidden'))),
-                                    ],
-                                    onChanged: (v) {
-                                      if (v == null) return;
-                                      refresh(() {
-                                        modes[id] = v;
-                                        remember();
-                                      });
-                                    },
-                                  ),
-                                ),
-                                IconButton(
-                                  tooltip: tr('Move up'),
-                                  icon: const Icon(Icons.arrow_upward),
-                                  onPressed: i == 0 ? null : () => move(i, -1),
-                                ),
-                                IconButton(
-                                  tooltip: tr('Move down'),
-                                  icon: const Icon(Icons.arrow_downward),
-                                  onPressed: i == order.length - 1 ? null : () => move(i, 1),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
               ),
               actions: [

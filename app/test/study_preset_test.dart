@@ -2,6 +2,7 @@ import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/study_preset.dart';
 import 'package:crispfolio/parts/study_sections.dart';
+import 'package:crispfolio/words/words.dart' show appLanguage;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,6 +48,49 @@ void main() {
     await tapVisible(tester, find.text('Reset'));
     expect(shelf.studyLayouts.containsKey('passage'), isFalse);
     expect(find.text('Translation body'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('large German labels and reorder controls fit on a narrow phone', (tester) async {
+    tester.view
+      ..physicalSize = const Size(340, 640)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    final previous = appLanguage;
+    appLanguage = 'de';
+    addTearDown(() => appLanguage = previous);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.7)),
+            child: child!,
+          ),
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              child: StudySections('word', [
+                StudySection('articles', 'Wörterbuchartikel', [Text('Eintrag')]),
+                StudySection('roots', 'Mögliche Wortwurzel', [Text('Vermutung')]),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tapVisible(tester, find.byTooltip('Studienbereich anpassen'));
+    final display = find.byType(DropdownButton<String>).first;
+    final down = find.byTooltip('Nach unten').first;
+    expect(tester.getSize(display).width, greaterThan(200));
+    expect(tester.getTopLeft(down).dy, greaterThanOrEqualTo(tester.getBottomLeft(display).dy));
+    await tapVisible(tester, display);
+    await tapVisible(tester, find.text('Ausgeblendet').last);
+    await tapVisible(tester, down);
+    await tapVisible(tester, find.text('Speichern'));
+    expect(shelf.studyLayouts['word']!.keys.toList(), ['roots', 'articles']);
+    expect(find.text('Eintrag'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

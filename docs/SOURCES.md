@@ -252,8 +252,8 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
   seemed to fit better. What Redhouse has beyond a Persian couplet stands with the one before; for
   nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
-- **Rumi, *Masnavi*, selections from all six books (Whinfield).** 6,900 verses, two for a Persian couplet, which render 3,289 of the 25,635 couplets;
-  between them he tells in prose what happens (`1.s1`, `1.s2` and so on, 126 pieces). Somebody typed the edition of 1898 for the Internet Archive. We compared every word with
+- **Rumi, *Masnavi*, selections from all six books (Whinfield).** 6,900 verses with 3,289 numbered entries for 3,288 distinct Persian couplets. Two entries share the reference `3.188`.
+  Between them he tells in prose what happens (`1.s1`, `1.s2` and so on, 126 pieces). Somebody typed the edition of 1898 for the Internet Archive. We compared every word with
   a scan of the printed book and restored its spelling of 74 words and, in 185 places,
   its wording, headings and marks of notes ([list](../tool/whinfield_masnavi.json)). A language model (LaBSE) proposed the couplets, in the order of the text; each of the 181 sections
   was then looked for on its own in the whole book, and we read all sections that were found elsewhere, had low values or skipped couplets.

@@ -7,7 +7,7 @@ import {runInNewContext} from 'node:vm';
 const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
 const scope = 'https://reader.example/library/';
 
-function setup(missing) {
+function setup(missing, existing = false) {
   const handlers = {}, added = [], removed = [], fetched = [];
   const cache = {
     add: async request => {
@@ -23,6 +23,7 @@ function setup(missing) {
     addEventListener: (key, fn) => {handlers[key] = fn;}
   };
   const caches = {
+    has: async () => existing,
     open: async () => cache,
     keys: async () => ['crispfolio-' + scope + '|old', 'crispfolio-https://reader.example/other/|v1'],
     delete: key => removed.push(key),
@@ -46,6 +47,13 @@ function setup(missing) {
 
 test('failed shell install rejects the upgrade', async () => {
   const state = setup('./index.html');
+  await assert.rejects(state.dispatch('install'), /Cannot install/);
+  assert.deepEqual(state.removed, ['crispfolio-' + scope + '|__CRISPFOLIO_CACHE_VERSION__']);
+  assert.ok(!state.added.includes('./flutter_bootstrap.js'));
+});
+
+test('a failed reinstall never removes an existing reader cache', async () => {
+  const state = setup('./manifest.json', true);
   await assert.rejects(state.dispatch('install'), /Cannot install/);
   assert.deepEqual(state.removed, []);
 });

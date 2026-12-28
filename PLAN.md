@@ -10,9 +10,9 @@ verified item to history with its test evidence. Keep unfinished checks here.
 
 - **REL-02** For each release run `python3 tool/web_release.py SITE --check COMMIT`
   and `node tool/reader_smoke.mjs SITE COMMIT` with the full commit ID and a
-  shared Chromium. Test two consecutive production releases with an existing
-  library, a second open tab and an interrupted text download. Reopen offline and check
-  which optional screens need a first online visit.
+  shared Chromium. Check which optional screens need a first online visit.
+  Test retrying an interrupted install from the library on a phone with
+  little free storage. Verify that only complete editions appear on the shelf.
 - **PANE-02** Review the word, passage and open-text defaults with readers
   using large text and a screen reader. Keep direct access to citations,
   variants and chapter commentary. Verify that manual corrections, editorial
@@ -179,10 +179,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Chapter-anchored facing rows and previews for the pinned Greek/Peters Ethics pair implemented; next reconcile Isagoge coordinates, extend reviewed edition pairs and validate independently scrollable pane synchronization. | [116 anchors, held-out structural evaluation and actual pack coverage](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics); retain edition-local addresses and explicitly estimated positions. |
+| ARI-04 | Reconcile Isagoge coordinates, extend reviewed edition pairs and test independently scrolled panes. | Keep each edition’s references and label estimated positions. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Validate comparison exports, add distinct edition-local references in comparative TEI, and add a review step for corrections. | Label estimates; do not export estimated rows as verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-07 | Validate comparison exports, add distinct edition-local references in comparative TEI, and add a review step for corrections. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 

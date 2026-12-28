@@ -12,17 +12,28 @@ const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    const existing = await caches.has(CACHE_NAME);
     const cache = await caches.open(CACHE_NAME);
     // Keep the last working shell if this deployment is incomplete. Limit
     // concurrent requests on a slow link. Optional resources load on demand.
     const queue = PRECACHE_URLS.slice();
+    let failure;
     async function fill() {
-      while (queue.length) {
+      while (queue.length && !failure) {
         const path = queue.shift();
-        await cache.add(new Request(path, {cache: 'reload'}));
+        try {
+          await cache.add(new Request(path, {cache: 'reload'}));
+        } catch (error) {
+          failure = error;
+        }
       }
     }
+    // Finish any outstanding writes before reclaiming a failed installation.
     await Promise.all([fill(), fill(), fill()]);
+    if (failure) {
+      if (!existing) await caches.delete(CACHE_NAME);
+      throw failure;
+    }
   })());
   // An old reader can still be editing a transcription or using deferred
   // modules. Switch versions together once those tabs have closed.
