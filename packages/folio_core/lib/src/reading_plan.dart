@@ -128,8 +128,9 @@ class ReadingProgress {
     if (start == null ||
         !start.isUtc ||
         start.toIso8601String() != json['start'] ||
-        start != DateTime.utc(start.year, start.month, start.day))
+        start != DateTime.utc(start.year, start.month, start.day)) {
       return null;
+    }
     final counts = <int, int>{};
     for (final e in (json['completed'] as Map<String, Object?>).entries) {
       final day = int.tryParse(e.key);
@@ -140,8 +141,9 @@ class ReadingProgress {
           day.toString() != e.key ||
           count is! int ||
           count < 1 ||
-          count > 2147483647)
+          count > 2147483647) {
         return null;
+      }
       counts[day] = count;
     }
     return ReadingProgress(plan, start, counts);
@@ -156,12 +158,14 @@ class ReadingProgress {
     if (progress is! Map<String, Object?> ||
         schedule is! Map<String, Object?> ||
         schedule['edition'] != pack.info.id ||
-        schedule['fingerprint'] != fingerprint)
+        schedule['fingerprint'] != fingerprint) {
       return null;
+    }
     final days = progress['days'];
     final entries = schedule['days'];
-    if (days is! int || days < 1 || days > 366 || entries is! List || entries.length != days)
+    if (days is! int || days < 1 || days > 366 || entries is! List || entries.length != days) {
       return null;
+    }
     final local = ReadingPlan.forPack(pack, days, fingerprint);
     if (local.days.length != days) return null;
     for (final (i, day) in local.days.indexed) {
@@ -169,8 +173,9 @@ class ReadingProgress {
       if (row is! Map<String, Object?> ||
           row['first'] != day.first ||
           row['last'] != day.last ||
-          row['words'] != day.words)
+          row['words'] != day.words) {
         return null;
+      }
     }
     return restore(local, progress);
   }

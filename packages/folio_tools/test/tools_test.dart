@@ -1234,6 +1234,9 @@ void main() {
   test('every result can be shown and sent as JSON', () async {
     const arguments = {
       'texts': <String, Object?>{},
+      'themes': <String, Object?>{},
+      'usage': {'text': 'gnt'},
+      'plan': {'text': 'gnt'},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},

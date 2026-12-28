@@ -2,11 +2,14 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  "Missing or inconsistent commentary edition label": "Mention d’édition du commentaire absente ou incohérente",
-  "Reichenau incunabula: corrected training excerpts": "Incunables de Reichenau · extraits corrigés pour l’entraînement",
+  "Missing or inconsistent commentary edition label":
+      "Mention d’édition du commentaire absente ou incohérente",
+  "Reichenau incunabula: corrected training excerpts":
+      "Incunables de Reichenau · extraits corrigés pour l’entraînement",
   "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Transcriptions PAGE de la BLB corrigées à la main et regroupées en latin, allemand et textes multilingues",
   "Malformed Reichenau TEI: {0}": "Document TEI de Reichenau mal formé : {0}",
-  "Missing or duplicate Reichenau source ID": "Identifiant de source de Reichenau absent ou en double",
+  "Missing or duplicate Reichenau source ID":
+      "Identifiant de source de Reichenau absent ou en double",
   "Missing Reichenau page identifier": "Identifiant de page de Reichenau absent",
   "Invalid Reichenau source line": "Ligne source de Reichenau invalide",
   "No readable Reichenau ground-truth lines": "Aucune ligne de référence lisible de Reichenau",
@@ -18,7 +21,8 @@ const frenchMessages = {
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 éditions grecques avec renvois aux sections anglaises correspondantes. Téléchargement facultatif hors des versions des boutiques.",
   "Unsupported commentary language": "Langue du commentaire non prise en charge",
   "Wrong commentary witness language": "Langue de l’édition du commentaire incorrecte",
-  "Missing or repeated commentary section ID": "Identifiant de section manquant ou répété dans le commentaire",
+  "Missing or repeated commentary section ID":
+      "Identifiant de section manquant ou répété dans le commentaire",
   "Empty commentary section": "Section de commentaire vide",
   "No commentary sections": "Aucune section de commentaire",
   "Provisional AI working translation": "Traduction de travail provisoire par IA",
@@ -41,18 +45,12 @@ const frenchMessages = {
       "Source, attribution ou licence non résolue.",
   "The recorded licence excludes commercial use.":
       "La licence enregistrée exclut l’usage commercial.",
-  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
-      "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
-  "AI use requires separate review of text, annotation, provider and data terms.":
-      "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
-  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
-      "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
-  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
-      "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
-  "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
-      "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
-  "Retain required credit, notices and licence; verify edition and provider terms.":
-      "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.": "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
+  "AI use requires separate review of text, annotation, provider and data terms.": "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.": "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.": "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
+  "Retain credit and licence; meet applicable share-alike or copyleft obligations.": "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
+  "Retain required credit, notices and licence; verify edition and provider terms.": "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
   "Opening of the creation narrative.": "Ouverture du récit de la création.",
   "Creation in the Johannine prologue.": "Création dans le prologue johannique.",
   "Heaven and earth in a discourse about divine signs.":
