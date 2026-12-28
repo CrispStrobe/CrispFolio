@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Interlinear selection.** Column hit testing now shares one gesture detector per verse. Each word retains its own accessibility action.
+- **Edition metadata.** The reader checks Greek and English commentary labels before download. Added German and French text for Reichenau excerpts and import errors, plus revision and digest checks for all three partitions.
+
 - **Contextual Quranic Arabic.** Added the optional CrispNLP contextual model alongside the existing models. Checked the 13,985,472-byte file against the release SHA-256. Analysis needs the desktop helper. Reduced repeated shelf updates and interlinear layout work.
 - **Reading plans and topics.** Added explicit progress import and confirmation with schedule, revision and completion checks. Missing editions can be downloaded from a topic. The reader checks the requested passage before opening it.
 - **[Greek and English commentary pairs](VETERA-COMMENTARIES.md).** Added 20 pairs with shared source section IDs. Verified the registry, catalogue, manifest and checksums for 32 files at `d251dcac5ef948d13eeb98cd08a8b87f946ce2c0` and eight Greek files at earlier pins. Edition labels distinguish two historical English translations from 18 provisional AI translations.

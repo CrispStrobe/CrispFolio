@@ -2,6 +2,14 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Missing or inconsistent commentary edition label": "Mention d’édition du commentaire absente ou incohérente",
+  "Reichenau incunabula: corrected training excerpts": "Incunables de Reichenau · extraits corrigés pour l’entraînement",
+  "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Transcriptions PAGE de la BLB corrigées à la main et regroupées en latin, allemand et textes multilingues",
+  "Malformed Reichenau TEI: {0}": "Document TEI de Reichenau mal formé : {0}",
+  "Missing or duplicate Reichenau source ID": "Identifiant de source de Reichenau absent ou en double",
+  "Missing Reichenau page identifier": "Identifiant de page de Reichenau absent",
+  "Invalid Reichenau source line": "Ligne source de Reichenau invalide",
+  "No readable Reichenau ground-truth lines": "Aucune ligne de référence lisible de Reichenau",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (arabe coranique, contextuel)',
   "Vetera Novis · Greek philosophy in English": "Vetera Novis · Philosophie grecque en anglais",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 commentaires en anglais et un texte grec. Deux traductions historiques et 18 traductions provisoires par IA.",
