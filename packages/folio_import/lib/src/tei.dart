@@ -722,6 +722,9 @@ class _TeiWalker {
   String? _part;
   bool _space = true, _join = false;
 
+  /// The name of a speaker that stands above the paragraph it belongs to.
+  XmlElement? _name;
+
   String? _facsId(String? facs) {
     if (facs == null) return null;
     final trimmed = facs.trim();
@@ -839,6 +842,14 @@ class _TeiWalker {
     // Perseus has the names of speakers in prose as labels.
     final speaks = name == 'speaker' || name == 'label' && e.parentElement?.localName == 'said';
     if (_part != null && speaks) _line();
+    if (_part == null && name == 'label' && speaks && !identical(e, _name)) {
+      // `<label>Soc.</label> <p>Yes.</p>` is one paragraph.
+      final next = e.nextElementSibling?.localName;
+      if ((next == 'p' || next == 'ab') && !_insideUnit(e)) {
+        _name = e;
+        return;
+      }
+    }
     if (_part != null && name != 'head' && _units.contains(name)) {
       _write(' ');
       _children(e);
@@ -858,6 +869,11 @@ class _TeiWalker {
       final unitStart = _text.length;
       final unitFacs = e.getAttribute('facs');
       final unitZone = zones[_facsId(unitFacs)];
+      if (_name case final above?) {
+        _known(above, 'label');
+        _name = null;
+        _write(' ');
+      }
       _children(e);
       if (unitZone != null && _text.length > unitStart) {
         _mark('line', unitStart, {'id': unitZone.id, 'facs': ?unitFacs, 'bbox': unitZone.bbox});

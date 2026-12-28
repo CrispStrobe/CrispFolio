@@ -486,6 +486,21 @@ for passages like one in such a text, no model is needed then; for words of one'
   words of the *Iliad* and the *Odyssey* into their own five lines, and nearly all others into the
   next ones; with the marks, all stand there. Links between words count the words of the passage with
   the same number first and then the rest of the group (`linkPlaces`), so older links stay right.
+- Paragraphs within sections (`LineGroups` too). Prose is often cited by sections, and only the import
+  numbers the paragraphs in them. If a section has seven in one text and eight in the other, the third
+  need not render the third. Then the section is one group, and the comparison of sentences divides it;
+  it may cut at the end of a paragraph more easily than within one. Headings and names of speakers that
+  only one text has do not count as paragraphs. With the paragraphs of a section put together in one
+  text, 98.3 % of the words of works that were not used for tuning stand beside their own paragraph,
+  and 51.3 % by the numbers alone.
+- Numbers that are off. An edition may leave out a number, so that all sections from 40 to 60 are one
+  too high. The lengths show it: a neighbour fits clearly better than what has the same number, or a
+  row of twelve fits hardly better than if it were shuffled. Such a stretch becomes one group as well.
+  Of the words in stretches that were shifted for a test, 94.4 % stand beside their translation, and
+  5.4 % by number; around them it is 99.4 %. Texts whose sections all have much the same length keep
+  their numbers, as do those where one text lacks many of them.
+- `dividedAlike` holds if such groups cover more than 70 % of both texts. Otherwise a text is matched
+  anew, sentence by sentence.
 - `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds

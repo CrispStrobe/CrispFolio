@@ -18,7 +18,7 @@ bool dividedAlike(Pack a, Pack b) {
     var found = 0, here = 0, there = 0;
     final counted = <int>{};
     for (var p = 0; p < one.passageCount; p++) {
-      final same = alongside(one, p, other);
+      final same = besideByNumber(one, p, other);
       if (same.isEmpty) continue;
       found++;
       here += one.end(p) - one.start(p);
@@ -31,7 +31,17 @@ bool dividedAlike(Pack a, Pack b) {
     return found * 2 >= one.passageCount && there * 3 > here && here * 3 > there;
   }
 
-  return LineGroups.of(a, b) != null || fits(a, b) || fits(b, a);
+  final groups = LineGroups.of(a, b);
+  if (groups != null) {
+    if (groups.ofLines) return true;
+    var here = 0, there = 0;
+    for (final g in groups.all) {
+      here += g.to - g.from;
+      there += g.otherTo - g.otherFrom;
+    }
+    if (here > a.tokenCount * 0.7 && there > b.tokenCount * 0.7) return true;
+  }
+  return fits(a, b) || fits(b, a);
 }
 
 /// What names and numbers have in common in two languages, once written in the

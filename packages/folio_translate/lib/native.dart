@@ -1560,8 +1560,9 @@ List<HtrRegion> _distinctLayoutRegions(List<HtrRegion> candidates) {
     if (!candidate.score.isFinite ||
         box.any((v) => !v.isFinite) ||
         box[2] <= box[0] ||
-        box[3] <= box[1])
+        box[3] <= box[1]) {
       continue;
+    }
     if (!kept.any((r) => duplicate(candidate, r))) kept.add(candidate);
   }
   return candidates.where(kept.contains).toList();

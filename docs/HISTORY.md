@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Paragraphs and shifted numbers.** Where a section has more paragraphs in one text than in the
+  other, or where the lengths show that the numbers are off for a while, the sentences are compared
+  instead of trusting the number. 98.3 % of the words stand beside their own paragraph in works that
+  were not used for tuning, 51.3 % before. In stretches with shifted numbers it is 94.4 %, 5.4 % before.
+  In TEI files whose speakers are named above the paragraph, as in the English Plato of Perseus, the
+  name now begins the paragraph.
 - **Session texts and favourites.** Readers can make a parallel text
   primary and mark catalogue entries as favourites before downloading.
   Dictionaries stay separate from the texts. Each book now has a bounded
