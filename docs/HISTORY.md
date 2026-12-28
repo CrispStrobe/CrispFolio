@@ -20,6 +20,8 @@ Completed plan items and lanes, newest first.
   says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
   among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
   since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
+- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
+  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
@@ -225,8 +227,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  5,414,135 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 24, 34, 39, 65, 105, 106, 108, 127, 128, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  5,677,311 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

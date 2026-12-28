@@ -12,7 +12,7 @@ import 'package:folio_core/folio_core.dart';
 /// It is the first model of IBM (Brown and others 1993) in both directions: every word is rendered by one near its
 /// place, at first by any, then by those that often stand there. The places come from [FacingColumns] and are
 /// corrected by the links as soon as there are some. Each volume learns by itself, which finds the first words, and
-/// then all go through once more with what they know together. Eighteen volumes take some ten minutes.
+/// then all go through once more with what they know together. Forty-five volumes take half an hour.
 Future<void> main(List<String> files) async {
   if (files.isEmpty || files.length.isOdd) {
     stderr.writeln('dart run tool/word_pairs.dart greek latin [greek latin …]');
@@ -79,7 +79,7 @@ class _Counts {
   }
 
   /// The lines that [WordPairs.parse] reads: pairs of which one stands for the other in a fifth of all cases, and at
-  /// least three times.
+  /// least five times.
   Iterable<String> lines() sync* {
     double share(
       Map<String, Map<String, double>> all,
@@ -99,8 +99,8 @@ class _Counts {
     for (final g in pairs.keys.toList()..sort()) {
       final line = <String>[];
       for (final l in pairs[g]!.toList()..sort()) {
-        // What was there once or twice may be misread, and helps nowhere.
-        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 3) continue;
+        // What was there a few times only may be misread, and helps hardly anywhere.
+        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 5) continue;
         final a = share(greek, greekWords, g, l), b = share(latin, latinWords, l, g);
         if (math.max(a, b) >= .2) line.add('$l${two(a)}${two(b)}');
       }

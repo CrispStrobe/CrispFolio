@@ -1232,8 +1232,8 @@ before it if there are several, and the siglum of the book as `witness`).
   height alone, 31 have their translation there or within a line. The others are farther off, mostly near
   footnotes, or the scans are too bad to tell.
 
-  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 12,000 beginnings of Greek words with the
-  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of twenty-four
+  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 14,000 beginnings of Greek words with the
+  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of forty-five
   volumes themselves, by the first model of IBM in both directions; a word is known by what stays of it without its ending (`pairStem`). When a page is shown, each
   word is explained by those near its place, two that explain each other best are linked, and the links correct the places. That takes
   a few milliseconds for a letter of a column, so nothing is prepared or stored. A reader cannot correct these links, as they are in no file.
@@ -1245,6 +1245,9 @@ before it if there are several, and the siglum of the book as `witness`).
   instead of length (8, 18 and 34 words for the half, three quarters and nine tenths either way), and to let fewer or more neighbours decide a place.
   Until then a word was known by its first six letters. Without endings instead, 35 % of the Greek words are linked where it was 31 %, and 16 % in
   volume 134 where it was 13 %. Of the held-out ones among them 92 to 94 % are right instead of 95 or 96 %, but more in number. Learned from eight volumes, measured in three others.
+  With words from forty-five volumes instead of twenty-four, one Greek word in a hundred more is linked, just as reliably: 31, 26 and 20 % in
+  volumes 108, 149 and 156, which were in neither. Pairs that stand together fewer than five times are left out; to leave out those below eight
+  costs links of names.
   Articles, particles and καί are mostly not linked, since there is always another one near.
 
   `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
