@@ -1291,9 +1291,13 @@ def aristotle():
             edition = v.get('edition') or ''
             if v.get('translator') and v['translator'] not in edition:
                 edition = (edition + '; ' if edition else '') + v['translator']
+            place, source_url = v['file'], ''
+            if v.get('format') == 'peters-tei':
+                place = '|'.join(('peters-tei', v['hf_revision'], v['sha256'], place))
+                source_url = v['source_url']
             yield row(f"{w['base_id']}.{v['pack_suffix']}", v['language'], v['bytes'], w['author'],
-                      w['title'], edition, v['file'], v['licence'], v['credit'],
-                      group=shelf, description=note)
+                      w['title'], edition, place, v['licence'], v['credit'],
+                      group=shelf, description=note, source_url=source_url)
 
 
 PLATO_SHELVES = {
