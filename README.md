@@ -73,6 +73,24 @@ The app speaks English, French and German, as the device does or as chosen in th
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
 
+## Reading plans and comparative topics
+
+Open the reader menu to create a private reading plan in the installed
+edition's source order or browse comparative reading topics. Mark each day
+complete yourself; repeat readings count separately. The section progress
+indicator estimates time remaining from the current passage, not time spent
+reading. Edition information now includes usage screening for commercial,
+offline, redistribution and AI uses, with unknown/conditional decisions
+rather than a blanket licence grant.
+
+```sh
+./folio usage sblgnt
+./folio plan sblgnt --days=30
+./folio themes creation
+```
+
+See the [comparison and remaining work](docs/SCRIPTURE_PARITY.md).
+
 ## From a passage to its evidence
 
 Open **Texts → Browse → Religious scriptures and sources**. Expand a source

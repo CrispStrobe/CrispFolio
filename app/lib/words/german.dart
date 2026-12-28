@@ -1,5 +1,86 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Source, credit or applicable licence is unresolved.":
+      "Quelle, Urheberangabe oder Lizenz ungeklärt.",
+  "The recorded licence excludes commercial use.":
+      "Die erfasste Lizenz schließt kommerzielle Nutzung aus.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
+      "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
+  "AI use requires separate review of text, annotation, provider and data terms.":
+      "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
+      "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
+      "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
+  "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
+      "Urheberangabe und Lizenz erhalten; geltende Share-Alike- oder Copyleft-Pflichten erfüllen.",
+  "Retain required credit, notices and licence; verify edition and provider terms.":
+      "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
+  "Opening of the creation narrative.": "Beginn der Schöpfungserzählung.",
+  "Creation in the Johannine prologue.": "Schöpfung im Johannesprolog.",
+  "Heaven and earth in a discourse about divine signs.":
+      "Himmel und Erde im Zusammenhang göttlicher Zeichen.",
+  "Divine self-description and compassion.": "Göttliche Selbstbeschreibung und Erbarmen.",
+  "An injunction to be merciful.": "Aufforderung zur Barmherzigkeit.",
+  "Moses narrative and the scope of mercy.": "Mose-Erzählung und Reichweite der Barmherzigkeit.",
+  "Justice in the appointment of judges.": "Gerechtigkeit bei der Einsetzung von Richtern.",
+  "Justice, mercy and faith in a critique of conduct.":
+      "Gerechtigkeit, Barmherzigkeit und Glaube in einer Verhaltenskritik.",
+  "Witnessing justly even against personal interests.":
+      "Gerechtes Zeugnis auch gegen eigene Interessen.",
+  "Abraham encounters three visitors.": "Abraham begegnet drei Besuchern.",
+  "Hospitality and the reception of strangers.": "Gastfreundschaft und Aufnahme Fremder.",
+  "Opening of the account of Abraham’s honoured guests.":
+      "Beginn der Erzählung von Abrahams geehrten Gästen.",
+  "Announcement of the flood to Noah.": "Ankündigung der Flut an Noach.",
+  "Noah’s days in an eschatological comparison.": "Die Tage Noachs im eschatologischen Vergleich.",
+  "Noah instructed to build the ark.": "Noach erhält den Auftrag zum Bau der Arche.",
+  "Today’s reading": "Heutige Lektüre",
+  "Copy progress": "Fortschritt kopieren",
+  "Reading progress copied": "Lesefortschritt kopiert",
+  "Section position: {0}% · about {1} min left":
+      "Abschnittsposition: {0}% · ca. {1} Min. verbleibend",
+  "{0}% position in text, {1} words in all": "{0}% Textposition, insgesamt {1} Wörter",
+  "Reading plan": "Leseplan",
+  "Commercial use": "Kommerzielle Nutzung",
+  "Offline storage": "Offline-Speicherung",
+  "Redistribution": "Weiterverbreitung",
+  "AI prompts": "KI-Eingaben",
+  "AI training": "KI-Training",
+  "allowed": "zulässig",
+  "conditional": "unter Bedingungen",
+  "prohibited": "nicht zulässig",
+  "unknown": "ungeklärt",
+  "Licence metadata only; check edition, territory and provider terms separately.":
+      "Nur Lizenzmetadaten; Ausgabe, Gebiet und Anbieterbedingungen separat prüfen.",
+  "Could not save or load reading progress: {0}":
+      "Lesefortschritt konnte nicht gespeichert oder geladen werden: {0}",
+  "Starting a new plan replaces previous progress; changed editions cannot reuse it.":
+      "Ein neuer Plan ersetzt den bisherigen Fortschritt; geänderte Ausgaben können ihn nicht übernehmen.",
+  "Read the sections present in this edition, in source order.":
+      "Lesen Sie die vorhandenen Abschnitte dieser Ausgabe in ihrer Reihenfolge.",
+  "{0} days": "{0} Tage",
+  "Start reading plan": "Leseplan beginnen",
+  "{0} of {1} reading days completed": "{0} von {1} Lesetagen abgeschlossen",
+  "Continue reading": "Weiterlesen",
+  "Day {0}: {1}": "Tag {0}: {1}",
+  "{0} words · about {1} min": "{0} Wörter · ca. {1} Min.",
+  "Mark as read again ({0})": "Erneut als gelesen markieren ({0})",
+  "New plan": "Neuer Plan",
+  "Comparative reading topics": "Themen vergleichender Lektüre",
+  "Editorial candidates for shared topics, not claims of historical influence or equivalence.":
+      "Editorische Vorschläge zu gemeinsamen Themen, keine Behauptungen historischer Abhängigkeit oder Gleichwertigkeit.",
+  "Edition not installed": "Ausgabe nicht installiert",
+  "Reference not present in the installed edition":
+      "Stelle in der installierten Ausgabe nicht vorhanden",
+  "Creation": "Schöpfung",
+  "Mercy": "Barmherzigkeit",
+  "Justice": "Gerechtigkeit",
+  "Hospitality": "Gastfreundschaft",
+  "Flood": "Sintflut",
+  "Hebrew Bible": "Hebräische Bibel",
+  "New Testament": "Neues Testament",
+  "Quran": "Koran",
   "Bilingual concordance": "Zweisprachige Konkordanz",
   "Reverse lookup direction": "Suchrichtung umkehren",
   "No stored word links for these editions.":

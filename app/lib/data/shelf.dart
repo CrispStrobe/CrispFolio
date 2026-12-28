@@ -960,6 +960,12 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Reading progress belongs to the exact installed edition and stays local.
+  Future<Json?> readReadingProgress(String id) => _json('reading-plan-$id.json');
+
+  Future<void> writeReadingProgress(String id, Json progress) =>
+      _save('reading-plan-$id.json', progress);
+
   Future<Json?> _json(String name) async {
     final bytes = await _storage.read(name);
     return bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;

@@ -288,3 +288,17 @@ Comparison sources: [Bible SDK](https://github.com/cameronapak/bible-sdk) (MIT-0
 | P2 | PARITY-08 · Privacy and optional daily study | Audit all network exits including AI, update/download calls and feedback, provide explicit offline-only switch (fail closed across web/native); optional local reading reminders/daily passage and portable user-owned progress, no unsolicited sync or analytics. Defer collaborative/sync service until scoped threat model, deletion/export and consent. |
 
 Claim PARITY-01–03 first; then provider and audio foundations. Keep source review separate from app changes, consolidate tests/CI, free tiers only. Do not mark parity complete until the reader journeys and rights gates are verified.
+
+
+### First implementation batch
+
+- PARITY-01: metadata-only per-use reports in core, CLI/MCP and edition information; unknown AI rights remain unknown. Still review and enforce provider-specific grants, reporting and privacy.
+- PARITY-02: plan generator, edition-byte SHA-256 identity, explicit completion/re-read counts, local calendar and clipboard progress export; reader restart and replacement widget test. Still verify physical devices and add portable import and reminders.
+- PARITY-03: five independent editorial topics / 15 exact Bible and Quran anchors; CLI/MCP and reader menu. Still verify each against installed editions, add independent reviews, traditions and related-passage integration.
+- PARITY-04: local provider boundary and bounded exact endpoints. Remote adapters, capability negotiation and expiry policy pending rights review.
+- PARITY-05: cue/recording manifest and timestamp lookup with edition and recording digest validation. Import, playback, download, background audio and real alignment trials pending.
+- PARITY-06: actual-token section position and rough remaining minutes; existing reader navigation retained. External embeds and accessibility/continuous scroll checks pending.
+- PARITY-07: [initial corpus comparison](docs/SCRIPTURE_PARITY.md); edition-level acquisition and reception dossiers remain.
+- PARITY-08: today's local plan navigation and explicit progress export; offline-only network switch, import, reminders and collaboration not yet implemented.
+
+No new CI workflow. Verify the app against the existing single consolidated CI run and keep incomplete lanes open.

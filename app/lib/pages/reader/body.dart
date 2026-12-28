@@ -1315,6 +1315,27 @@ class _ReaderState extends State<_Reader> {
     final menu = _ReaderMenu([
       [
         (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
+        if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
+          (
+            Icons.calendar_today,
+            tr('Reading plan'),
+            () async {
+              final pack = _pack;
+              final ref = await showReadingPlan(context, shelf, pack);
+              if (!mounted || ref == null || !identical(pack, _pack)) return;
+              final target = pack.find(ref).where((p) => pack.refs[p] == ref).firstOrNull;
+              if (target != null) _jump(target);
+            },
+          ),
+        (
+          Icons.topic_outlined,
+          tr('Comparative reading topics'),
+          () => unawaited(
+            Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+          ),
+        ),
         if (_info.id.startsWith('sefaria.bavli.'))
           (
             Icons.link,
