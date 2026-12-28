@@ -615,6 +615,9 @@ const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 /// Where the older translations are, as tool/early_tei.py makes them.
 const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
+/// Where the translations of Persian poets are, as tool/persian_tei.py makes them.
+const _persianCommit = '13c4f37834932a96fde72ab515930dd973a739e8';
+
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
@@ -1486,6 +1489,34 @@ final List<Collection> collections = [
         ],
       );
     },
+  ),
+  Collection(
+    id: 'persian-translations',
+    title: 'Persian Poets in English',
+    about:
+        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, '
+        'and Iqbal',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
+          'texts: some may be one couplet off.',
+      'Where a translator has more couplets than the Persian text, they stand with the one before.',
+      'The verses of Hafez are translated freely, a whole ghazal at a time.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
   ),
   Collection(
     id: 'church-fathers',

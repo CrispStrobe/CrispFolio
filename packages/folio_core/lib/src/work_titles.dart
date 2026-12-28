@@ -780,6 +780,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Regula pastoralis': ['Regulae Pastoralis Liber', 'The Book of Pastoral Rule'],
     'Registri Epistolarum': ['Register of Epistles'],
   },
+  'Hafez': {
+    'Divan': ['Poems from the Divan of Hafiz'],
+  },
   'Hermas': {
     'The Shepherd of Hermas': ['The Pastor of Hermas'],
   },
@@ -1115,6 +1118,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Minucius Felix': {
     'Octavius': ['The Octavius'],
+  },
+  'Muhammad Iqbal': {
+    'Asrar-e Khodi': ['The Secrets of the Self'],
   },
   'Nemesianus': {
     'Eclogae': ['Eclogues'],
@@ -1635,6 +1641,7 @@ const textTitles = <String, String>{
   'pg2.clementina-homiliae-i-x': 'Homiliae [Sp.]',
   'pg2.clementina-homiliae-xi-xx': 'Homiliae [Sp.]',
   'masnavi-1': 'Masnavi-ye Maʿnavi', // the first of its six books
+  'persian-en.rumi-mesnevi-redhouse': 'Masnavi-ye Maʿnavi',
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
   'ocp.aristeas-thackeray': 'Aristeae epistula ad Philocratem',

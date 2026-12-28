@@ -4,6 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
+  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
+  Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each
+  couplet got the number of the one it renders: 4,111 of Redhouse for 4,013 of Rumi. The notes of the
+  translators are there too ([how](SOURCES.md#persian-poets-in-english)).
+- **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
+  couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
+  *Masnavi* had no translation beside them for that reason, now one.
+- **Who speaks in Plato.** The 29 dialogues of the Plato Reader that name their speakers now have the
+  layer `speaker`, in Greek and in English: `speaker:Socrates virtue` finds only his own words. A short
+  table of the persons of each dialogue tells what `ΚΡ.` or `Pol.` stands for. In 26 of them at least
+  99 % of the words agree with the names in the editions of Perseus, except for the English *Laws* with
+  97.5 %, whose source lacks some names, and the *Epinomis*, where Perseus spells Clinias otherwise.
+  Where one person tells the rest, as in the *Protagoras*, the *Euthydemus* and the *Symposium*, all of
+  it is said by whoever tells it. So are exchanges that have only dashes. Texts that are installed
+  already get the layer when they are downloaded again.
 - **Paragraphs and shifted numbers.** Where a section has more paragraphs in one text than in the
   other, or where the lengths show that the numbers are off for a while, the sentences are compared
   instead of trusting the number. 98.3 % of the words stand beside their own paragraph in works that
