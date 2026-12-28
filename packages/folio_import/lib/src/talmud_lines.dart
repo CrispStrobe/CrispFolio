@@ -99,6 +99,62 @@ class TalmudLines {
     return found;
   }
 
+  /// The lines of [page] from [first] to [last] for each of [comments], which follow their order, or null
+  /// where its words are not found or two lines have them alike.
+  List<int?> between(int page, List<String> comments, int first, int last) {
+    final lines = _pages[page].sublist(first, min(last + 1, _pages[page].length));
+    final fits = [
+      for (final comment in comments)
+        if (_openings(comment) case final openings)
+          [
+            for (final line in lines)
+              openings.fold<double>(
+                0,
+                (most, words) => max(most, _fit(words.map(_key).toList(), line)),
+              ),
+          ].map((fit) => fit < _enough ? 0.0 : fit).toList(),
+    ];
+    // The best sum for the comments up to each and the lines up to each, and from there on.
+    List<List<double>> sums(
+      Iterable<List<double>> fits,
+      Iterable<double> Function(List<double>) order,
+    ) {
+      var best = List<double>.filled(lines.length, 0);
+      return [
+        for (final fit in fits)
+          () {
+            var most = 0.0;
+            final (now, old) = (order(fit).toList(), best);
+            return best = [for (final (j, f) in now.indexed) (most = max(most, old[j] + f))];
+          }(),
+      ];
+    }
+
+    final before = sums(fits, (fit) => fit);
+    final after = sums(fits.reversed, (fit) => fit.reversed);
+    return [
+      for (final (i, fit) in fits.indexed)
+        () {
+          int? at;
+          var most = 0.0, twice = false;
+          for (var j = 0; j < lines.length; j++) {
+            if (fit[j] == 0) continue;
+            final sum =
+                fit[j] +
+                (i == 0 ? 0 : before[i - 1][j]) +
+                (i == fits.length - 1 ? 0 : after[fits.length - 2 - i][lines.length - 1 - j]);
+            if (sum > most + 1e-9) {
+              (at, most, twice) = (j, sum, false);
+            } else if (sum > most - 1e-9) {
+              twice = true;
+            }
+          }
+          // It may only stand where the others allow it.
+          return at == null || twice || most + 1e-9 < before.last.last ? null : first + at;
+        }(),
+    ];
+  }
+
   /// By chance, 2 to 4 % of the comments reach this.
   static const _enough = 0.3;
 

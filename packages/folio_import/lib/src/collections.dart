@@ -735,12 +735,23 @@ Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) a
     importMishnah(await _sefariaParts(work, fetch), info);
 
 /// One file, `=path`, or one for each part, `Berakhot=path`. Beside a commentary on the Shulchan
-/// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places.
+/// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places, and beside glosses
+/// on it, `Glosses=path` or, if they are on one of its commentaries, `Glosses on Magen Avraham=path`.
 Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) async =>
     switch (await _sefariaParts(work, fetch)) {
       {'': final source} && final files => switch (files.entries.where((f) => f.key != '')) {
         Iterable(isEmpty: true) => importSefaria(source, info),
-        final texts => importMarkedCommentary(source, texts.single.value, texts.single.key, info),
+        final texts => switch (texts.single) {
+          MapEntry(key: 'Glosses', value: final text) => importGlosses(source, text, info),
+          MapEntry(:final key, value: final text) when key.startsWith('Glosses on ') =>
+            importGlosses(source, text, info, on: key.substring('Glosses on '.length)),
+          MapEntry(:final key, value: final text) => importMarkedCommentary(
+            source,
+            text,
+            key,
+            info,
+          ),
+        },
       },
       final parts => importMishnah(parts, info),
     };
@@ -2399,6 +2410,11 @@ final List<Collection> collections = [
     licence: 'LicenseRef-Public-Domain',
     credit: 'Sefaria, https://www.sefaria.org',
     source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const [
+      'Akiva Eiger and other glosses on the Shulchan Arukh say at their beginning what they explain. '
+          'A program found the section by that, or by the words that they quote; a test had 96 of '
+          '100 of the latter right. Where it found none, the place has a 0.',
+    ],
     closedToBrowsers: true,
     build: _sefariaLibrary,
   ),

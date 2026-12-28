@@ -461,6 +461,11 @@ const germanMessages = {
   'Later commentaries on the Babylonian Talmud': 'Spätere Kommentare zum babylonischen Talmud',
   'Maharsha on the laws, Maharam, Penei Yehoshua, Akiva Eiger, Chatam Sofer, Rashash and others, who also explain Rashi and the Tosafists, to read beside the tractate': 'Der Maharscha zu den Gesetzen, Maharam, Pnei Jehoschua, Akiva Eger, Chatam Sofer, Raschasch und andere, die auch Raschi und die Tosafisten erklären, zum Lesen neben dem Traktat',
   'The editions only give the page of the Talmud. A program found the line, by the words that a comment begins with, in the Talmud, Rashi or the Tosafists. Beside the places that Sefaria gives, 93 of 100 were at most one line off. A comment whose words were not found stands with the one before it.': 'Die Ausgaben nennen nur die Seite des Talmuds. Ein Programm fand die Zeile an den ersten Worten des Kommentars, im Talmud, bei Raschi oder bei den Tosafisten. Verglichen mit den Stellen, die Sefaria angibt, lagen 93 von 100 höchstens eine Zeile daneben. Ein Kommentar, dessen Worte nicht gefunden wurden, steht beim vorigen.',
+  'Akiva Eiger and other glosses on the Shulchan Arukh say at their beginning what they explain. A program found the section by that, or by the words that they quote; a test had 96 of 100 of the latter right. Where it found none, the place has a 0.': 'Akiva Eger und andere Glossen zum Schulchan Aruch nennen am Anfang, was sie erklären. Ein Programm fand daran den Abschnitt oder an den Worten, die sie anführen; davon waren in einem Test 96 von 100 richtig. Wo es keinen fand, steht in der Stelle eine 0.',
+  'comment without a mark in the text that it explains':
+      'Kommentar ohne Zeichen in dem Text, den er erklärt',
+  'comment that does not tell its place in the text':
+      'Kommentar, der seine Stelle im Text nicht nennt',
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
       'Kommentar ohne gefundene Zeile zum vorigen gestellt',

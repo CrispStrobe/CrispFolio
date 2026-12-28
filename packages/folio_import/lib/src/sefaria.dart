@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
 
+import 'glosses.dart';
 import 'report.dart';
 import 'talmud_lines.dart';
 import 'tokenise.dart';
@@ -35,56 +36,113 @@ ImportResult importMarkedCommentary(String source, String text, String name, Pac
   return result;
 }
 
-/// Where the marks of one commentary stand in the text that it explains.
-class _Marks {
-  _Marks(Object? text, this.name, this._result) {
-    _chaptersOf(text, const []);
-  }
-
-  void _chaptersOf(Object? node, List<String> path) {
+/// Glosses on [text], a part of the Shulchan Arukh, and on its commentaries, which say at their beginning what
+/// they explain. They have places as in [importMarkedCommentary]. If they are on one commentary, [on] is its name.
+ImportResult importGlosses(String source, String text, PackInfo info, {String? on}) {
+  final result = ImportResult(PackBuilder(info));
+  final json = jsonDecode(source) as Map<String, Object?>;
+  final chapters = _codeChapters((jsonDecode(text) as Map<String, Object?>)['text']);
+  final numbers = {for (final (i, path) in chapters.keys.indexed) path: i};
+  final glosses = Glosses([...chapters.values], on: on);
+  final sections = <String, List<int>>{};
+  void walk(Object? node, List<String> path) {
     switch (node) {
       case final Map<Object?, Object?> parts:
         for (final MapEntry(:key, :value) in parts.entries) {
           final name = '${key ?? ''}'.trim();
-          _chaptersOf(value, [...path, if (name.isNotEmpty) name]);
+          walk(value, [...path, if (name.isNotEmpty) name]);
         }
-      case final List<Object?> sections when sections.any((s) => s is String):
-        final of = <int, int>{};
-        for (final (i, section) in sections.indexed) {
-          for (final m in _mark.allMatches(section is String ? section : '')) {
-            final number = m[1] != name
-                ? null
-                : int.tryParse(_order.firstMatch(m[2]!)?[1] ?? '') ??
-                      _value(_label.firstMatch(m[2]!)?[1] ?? '');
-            if (number != null) of.putIfAbsent(number, () => i + 1);
-          }
-        }
-        _chapters[path.join('.')] = (sections: sections.length, of: of);
+      case final List<Object?> comments when numbers[path.join('.')] != null:
+        sections[path.join('.')] = [
+          for (final place in glosses.of(numbers[path.join('.')]!, [
+            for (final comment in comments) _strings(comment).join('\n'),
+          ]))
+            place?.section ?? 0,
+        ];
       case final List<Object?> chapters:
         for (final (i, chapter) in chapters.indexed) {
-          _chaptersOf(chapter, [...path, '${i + 1}']);
+          walk(chapter, [...path, '${i + 1}']);
         }
     }
   }
 
-  final String name;
-  final ImportResult _result;
-  final _chapters = <String, ({int sections, Map<int, int> of})>{};
+  walk(json['text'], const []);
+  _read(
+    json,
+    result,
+    const [],
+    sections: (place) {
+      for (var chapter = place.length - 1; chapter > 0; chapter--) {
+        if (sections[place.take(chapter).join('.')] case final of?) {
+          final section = of[int.parse(place[chapter]) - 1];
+          if (section == 0) result.warn('comment that does not tell its place in the text');
+          return [...place.take(chapter), '$section', ...place.skip(chapter)];
+        }
+      }
+      return place;
+    },
+  );
+  return result;
+}
 
-  // Some lack the first quotation mark.
-  static final _mark = RegExp('<i [^>]*data-commentator="?([^"]*)"([^>]*)>');
-  static final _order = RegExp(r'data-order="(\d+)(?:\.\d+)?"'),
-      _label = RegExp('data-label="([^"]*)"');
-
-  static int? _value(String letters) {
-    const values = {
-      'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, //
-      'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300,
-      'ת': 400,
-    };
-    final sum = letters.split('').fold(0, (sum, c) => sum + (values[c] ?? 0));
-    return sum == 0 ? null : sum;
+/// The chapters of a code by their places, such as `Seder HaGet` or `12`.
+Map<String, CodeChapter> _codeChapters(Object? text) {
+  final chapters = <String, CodeChapter>{};
+  void walk(Object? node, List<String> path) {
+    switch (node) {
+      case final Map<Object?, Object?> parts:
+        for (final MapEntry(:key, :value) in parts.entries) {
+          final name = '${key ?? ''}'.trim();
+          walk(value, [...path, if (name.isNotEmpty) name]);
+        }
+      case final List<Object?> sections when sections.any((s) => s is String):
+        final notes = <String, Map<int, int>>{};
+        for (final (i, section) in sections.indexed) {
+          for (final m in _mark.allMatches(section is String ? section : '')) {
+            final number =
+                int.tryParse(_order.firstMatch(m[2]!)?[1] ?? '') ??
+                _value(_label.firstMatch(m[2]!)?[1] ?? '');
+            if (number != null) (notes[m[1]!] ??= {}).putIfAbsent(number, () => i + 1);
+          }
+        }
+        chapters[path.join('.')] = CodeChapter([
+          for (final section in sections) section is String ? section : '',
+        ], notes);
+      case final List<Object?> parts:
+        for (final (i, chapter) in parts.indexed) {
+          walk(chapter, [...path, '${i + 1}']);
+        }
+    }
   }
+
+  walk(text, const []);
+  return chapters;
+}
+
+// Some lack the first quotation mark.
+final _mark = RegExp('<i [^>]*data-commentator="?([^"]*)"([^>]*)>');
+final _order = RegExp(r'data-order="(\d+)(?:\.\d+)?"'), _label = RegExp('data-label="([^"]*)"');
+
+int? _value(String letters) {
+  const values = {
+    'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, //
+    'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300,
+    'ת': 400,
+  };
+  final sum = letters.split('').fold(0, (sum, c) => sum + (values[c] ?? 0));
+  return sum == 0 ? null : sum;
+}
+
+/// Where the marks of one commentary stand in the text that it explains.
+class _Marks {
+  _Marks(Object? text, String name, this._result)
+    : _chapters = {
+        for (final MapEntry(:key, value: chapter) in _codeChapters(text).entries)
+          key: (sections: chapter.sections.length, of: chapter.notes[name] ?? const {}),
+      };
+
+  final ImportResult _result;
+  final Map<String, ({int sections, Map<int, int> of})> _chapters;
 
   /// [place] with the section after the chapter.
   List<String> of(List<String> place) {

@@ -459,6 +459,11 @@ const frenchMessages = {
   'Later commentaries on the Babylonian Talmud': 'Commentaires plus tardifs du Talmud de Babylone',
   'Maharsha on the laws, Maharam, Penei Yehoshua, Akiva Eiger, Chatam Sofer, Rashash and others, who also explain Rashi and the Tosafists, to read beside the tractate': 'Le Maharcha sur les lois, le Maharam, le Pnei Yehochoua, Akiva Eiger, le Hatam Sofer, le Rachach et d’autres, qui expliquent aussi Rachi et les tossafistes, à lire à côté du traité',
   'The editions only give the page of the Talmud. A program found the line, by the words that a comment begins with, in the Talmud, Rashi or the Tosafists. Beside the places that Sefaria gives, 93 of 100 were at most one line off. A comment whose words were not found stands with the one before it.': 'Les éditions ne donnent que la page du Talmud. Un programme a trouvé la ligne d’après les premiers mots du commentaire, dans le Talmud, chez Rachi ou chez les tossafistes. Par rapport aux places que donne Sefaria, 93 sur 100 étaient à une ligne près au plus. Un commentaire dont les mots n’ont pas été trouvés se trouve avec le précédent.',
+  'Akiva Eiger and other glosses on the Shulchan Arukh say at their beginning what they explain. A program found the section by that, or by the words that they quote; a test had 96 of 100 of the latter right. Where it found none, the place has a 0.': 'Akiva Eiger et d’autres gloses du Choulhan Aroukh disent au début ce qu’elles expliquent. Un programme a trouvé le paragraphe d’après cela, ou d’après les mots cités ; dans un essai, 96 sur 100 de ces derniers étaient justes. Quand il n’en a pas trouvé, la référence a un 0.',
+  'comment without a mark in the text that it explains':
+      'commentaire sans signe dans le texte qu’il explique',
+  'comment that does not tell its place in the text':
+      'commentaire qui ne dit pas sa place dans le texte',
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
       'commentaire sans ligne trouvée placé avec le précédent',
