@@ -739,6 +739,8 @@ def main() -> int:
     restore_neoplatonic(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_replacements import restore as restore_vn_replacements
     restore_vn_replacements(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_sarit import restore as restore_mtp_sarit
+    restore_mtp_sarit(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
