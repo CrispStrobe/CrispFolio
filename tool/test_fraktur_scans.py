@@ -61,6 +61,18 @@ class FrakturScans(unittest.TestCase):
         S = tei.sections(['1. Eins ist der Anfang.', '2. Zwei folgt darauf. 3. Drei steht im Absatz.', 'Noch ein Absatz.', '4. Vier.'], '.')
         self.assertEqual([(n, len(T)) for n, T in S], [(1, 1), (2, 1), (3, 2), (4, 1)])
 
+    def test_a_wrong_greatest_number_does_not_draw_the_others_up(self):
+        T = [f'{n}. Und so weiter.' for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)] + [
+            '71. Und eine Auferstehung.',
+            '72. Und ein ewiges Leben.',
+            '13. Bewahret sie.',
+        ]
+        self.assertEqual([n for n, _ in tei.sections(T, '.')], list(range(1, 14)))
+        # the canons of Basil's third letter go on from the second
+        self.assertEqual(
+            [n for n, _ in tei.sections(['Vorwort.'] + [f'{n}. Canon. Und so weiter.' for n in range(51, 60)], '.')], [None, *range(51, 60)]
+        )
+
     def test_the_only_missing_number_may_be_misread(self):
         S = tei.sections(['1. Eins ist der Anfang.', 'Zwei folgt darauf. I2. Drei steht im Absatz.', '3. Drei.'], '.')
         self.assertEqual([n for n, _ in S], [1, 2, 3])
@@ -79,6 +91,22 @@ class FrakturScans(unittest.TestCase):
     def test_a_stain_after_the_hyphen_and_a_note_with_a_misread_mark(self):
         self.assertEqual([scan.norm(t) for t in ('das geheimniß⸗—', 'un-—', 'er kam—', 'er kam —')], ['das geheimniß¬', 'un¬', 'er kam—', 'er kam —'])
         self.assertEqual(tei.clean('von Ewigkeit zu Ewigkeit. men.'), 'von Ewigkeit zu Ewigkeit. Amen.')
+
+    def test_speakers_and_plain_texts_have_no_headings(self):
+        L = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches') for i in range(12)]
+        L[3] = line(510, 'dem Tode. Zweck des ganzen Buches.', 38.0, 500, 1500)
+        L[2]['t'] = 'Hier endet nun der Text dieſes Buches.'
+        L[4] = line(580, 'Gregor. Wundere dich nicht, o Petrus, darüber daß', 38.0, 200)
+        L[3]['t'] = '7. Zweck des ganzen Buches.'
+
+        def kinds(**k):
+            with mock.patch.multiple(
+                scan, place=lambda v, n: __file__, page=lambda f: (SIZE, [dict(l) for l in L]), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
+            ):
+                return [(k, t[:7]) for _, k, t in scan.stream('v', 1, 1, **k)[0]]
+
+        self.assertEqual(kinds(), [('p', 'Und so '), ('head', '7. Zwec'[:7]), ('p', 'Gregor.')])
+        self.assertEqual([k for k, _ in kinds(plain=True)], ['p', 'p', 'p'])
 
     def test_a_verse_after_the_heading_is_text(self):
         C = tei.parted(

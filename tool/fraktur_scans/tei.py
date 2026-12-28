@@ -96,8 +96,8 @@ def fits(said, want):
     return said.endswith(want) or len(want) == 2 and said == want[1] or bool(within)
 
 
-def sections(paras, mark, last=None):
-    """[(number, [texts])] of paragraphs that begin with a number and `mark`; what stands before the first has the number None."""
+def sections(paras, mark, last=None, skips=False):
+    """[(number, [texts])] of paragraphs that begin with a number and `mark`; what stands before the first has the number None. `skips`: many numbers are left out."""
     Q = []
     for t in paras:
         m = re.match(r"\W{0,3}(\w{1,4})(?: ?\w)?\s?\W?" + re.escape(mark), t)
@@ -111,7 +111,11 @@ def sections(paras, mark, last=None):
         m = re.match(r"(?:\W{1,3}|[öü&]) *(?=[A-ZÄÖÜ])", t)
         Q.append((0, 'any', t[m.end() :]) if m and not re.match(r'[„(\[—–]', t) else (0, 'x', t))
     top = last or min(400, max([1] + [n for _, k, t in Q if k == 'p' for m in [TOKEN.match(t)] if m for n, s in readings(m[1]).items() if s >= 2]))
-    at = {i: (n, r) for i, n, r in pick(Q, top, wild=False)}
+    best = pick(Q, top, wild=False)
+    # a wrong greatest number draws the others up: 12, 71, 72, 73 for 12, 11, 12, 13
+    if not last and not skips and any(y[1] - x[1] > 9 for x, y in zip(best, best[1:])):
+        best = pick(Q, top, wild=False, tail=0)
+    at = {i: (n, r) for i, n, r in best}
     out = []
     for i, t in enumerate(paras):
         if i in at:
@@ -287,7 +291,7 @@ def book(v, b, mark, run):
     if b.get('until'):
         z, end = b['until']
         part[z] = (part.get(z, (0,))[0], end)
-    P, H = stream(v, a, z, mark == ')', begin=part)
+    P, H = stream(v, a, z, mark == ')', begin=part, plain=b.get('plain', False))
     limits = None
     first = b.get('from', 1)
     out = []
@@ -359,7 +363,11 @@ def book(v, b, mark, run):
                     c[0],
                     c[1],
                     c[2],
-                    [(n, [t for _, t in T]) for n, T in sections([t for _, t in c[3]], mark)] if mark else [(None, [t for _, t in c[3]])],
+                    (
+                        [(n, [t for _, t in T]) for n, T in sections([t for _, t in c[3]], mark, skips=bool(b.get('psalms')))]
+                        if mark
+                        else [(None, [t for _, t in c[3]])]
+                    ),
                 )
             )
     return out

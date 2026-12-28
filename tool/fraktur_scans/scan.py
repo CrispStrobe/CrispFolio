@@ -187,7 +187,7 @@ def part(w, spaced):
         if spaced and KNOWN.get(a, 0) >= 30 and len(a) > 1 and a.lower() in SMALL and b not in KNOWN and (p := part(b, True)) != b and not best:
             best = (0, a + ' ' + p)
             continue
-        if KNOWN.get(a, 0) < lim or KNOWN.get(b, 0) < lim or b[0].isupper() and not (a in SMALL or spaced):
+        if b in ('est', 'sten') or KNOWN.get(a, 0) < lim or KNOWN.get(b, 0) < lim or b[0].isupper() and not (a in SMALL or spaced):
             continue
         if not (
             a.lower() in SMALL and len(a) > 2 or b in SMALL and len(b) > 2 or spaced and min(len(a), len(b)) > 2 or spaced and {a.lower(), b} & SMALL
@@ -265,8 +265,8 @@ def mend(t, spaced=False, sect=False):
     return re.sub(r'\s+', ' ', re.sub(r'\s+([.,;:!?])', r'\1', t)).strip()
 
 
-def stream(v, a, b, sect=False, begin=None):
-    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph. `begin`: {page: (top, bottom)} of pages of which only a part is wanted."""
+def stream(v, a, b, sect=False, begin=None, plain=False):
+    """[(page, kind, text)]: kind `head` is centred or spaced, `p` a paragraph. `begin`: {page: (top, bottom)} of pages of which only a part is wanted. `plain`: the text has no headings, only first lines in spaced type."""
     out = []
     heads = []
     N = norms(v, a, b)
@@ -292,7 +292,7 @@ def stream(v, a, b, sect=False, begin=None):
         right = st.median(l['right'] for l in full)
         wide = N[0] if N else st.median(l['w'] for l in full)
         for i, l in enumerate(body):
-            t = norm(l['t'])
+            t = re.sub(r'^ö (?=\w)', '', norm(l['t']))
             ind = l['left'] - left
             # a stain before the number of a chapter
             if m := re.match(r'[ö„‚·] (?=\d{1,3}\. [A-ZÄÖÜ„])', t):
@@ -302,12 +302,15 @@ def stream(v, a, b, sect=False, begin=None):
             centred = ind > 60 and short > 60 and abs(ind - short) < 0.35 * (ind + short)
             # `2) Eine Note`, but `2). Ueberschrift`
             kind = 'head' if not re.match(r'\W?\d+\)(?!\.)', t) and (spaced and (len(t) > 12 or centred)) or (centred and short > 90) else 'p'
+            # the speakers of Gregory's Dialogues begin the text after a heading
+            if plain or re.match(r'(Gregor|Petrus)\. ?[A-ZÄÖÜ]', t):
+                kind = 'p'
             prev = out[-1] if out else None
             new = (
                 not prev
                 or prev[1] != kind
                 or (kind == 'p' and 45 < ind < 260 and (prev[3] or True))
-                or (kind == 'p' and ind > 20 and re.match(r'\d{1,3}\. [A-ZÄÖÜ„]', t) and re.search(r'[.!?]\W{0,3}$', prev[2]))
+                or (kind == 'p' and (ind > 20 or prev[3]) and re.match(r'\d{1,3}\. [A-ZÄÖÜ„]', t) and re.search(r'[.!?]\W{0,3}$', prev[2]))
                 # a number at the top of a page, after the end of a sentence
                 or (kind == 'p' and i == 0 and re.match(r'\d{1,2}\)?\. [A-ZÄÖÜ„]', t) and re.search(r'[a-zäöüß]{5}[.!?]\W{0,3}$', prev[2]))
                 or (kind == 'head' and re.match(r'\d+\)?\.|[IVXLC]+\.|\W?[CE]a[pv]\.', t))
@@ -358,7 +361,15 @@ def stream(v, a, b, sect=False, begin=None):
         if re.match(r'Dru\w{2}fehler|Berichtigung', t):
             res = res[:i]
             break
-    return [(n, k, x) for n, k, t in res if re.search(r'\w\w', x := mend(t.replace('¬ ', '').replace('¬', '-'), k == 'head', sect))], heads
+    rows = []
+    for i, (n, k, t) in enumerate(res):
+        # the second half of a word, `Ge¬` and `beine`, is not a word to be put right
+        half = re.match(r'[a-zäöüß]+', t) if i and res[i - 1][2].endswith('¬') else None
+        x = mend(t[half.end() if half else 0 :].replace('¬ ', '').replace('¬', '-'), k == 'head', sect)
+        x = (half[0] if half else '') + (' ' if half and x[:1].isalnum() else '') + x
+        if re.search(r'\w\w', x):
+            rows.append((n, k, x))
+    return rows, heads
 
 
 if __name__ == '__main__':
