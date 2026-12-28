@@ -1,0 +1,338 @@
+{
+  "use": "evaluation_only",
+  "status": "needs_review",
+  "sources": [
+    {
+      "lang": "ar",
+      "genre": "tahdhib-vol-2",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+      "bytes": 1489395,
+      "sha256": "971bea57a8e70890d69612715ce162f63a687a39552ec6628a032d9f21e6ec3b",
+      "evidence": "https://github.com/CrispStrobe/CrispFolio/blob/044155ae5ab5ad66e037b67726253d327082451a/docs/ARABIC_TUSI.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Al-Ṭūsī, Tahḏīb al-aḥkām, vol. 2. Arabic reports via Stichting Thaqalayn, https://thaqalayn.com/book/42.",
+      "book": 42
+    },
+    {
+      "lang": "ar",
+      "genre": "tahdhib-vol-3",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+      "bytes": 1261558,
+      "sha256": "e8e8dff84205773a126ad6103678f6cb8d2b38eaa3774bcd2a816b8fd7cf396a",
+      "evidence": "https://github.com/CrispStrobe/CrispFolio/blob/044155ae5ab5ad66e037b67726253d327082451a/docs/ARABIC_TUSI.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Al-Ṭūsī, Tahḏīb al-aḥkām, vol. 3. Arabic reports via Stichting Thaqalayn, https://thaqalayn.com/book/43.",
+      "book": 43
+    },
+    {
+      "lang": "ar",
+      "genre": "tahdhib-vol-4",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+      "bytes": 1148419,
+      "sha256": "04a0def8d7c3876079052a5271cd7922754024044fcef81247bf20b390bbaa73",
+      "evidence": "https://github.com/CrispStrobe/CrispFolio/blob/044155ae5ab5ad66e037b67726253d327082451a/docs/ARABIC_TUSI.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Al-Ṭūsī, Tahḏīb al-aḥkām, vol. 4. Arabic reports via Stichting Thaqalayn, https://thaqalayn.com/book/44.",
+      "book": 44
+    },
+    {
+      "lang": "ar",
+      "genre": "tahdhib-vol-5",
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+      "bytes": 1752979,
+      "sha256": "441df8afd99ec6cc45bb13a74608f10e94aadc058dd42f95f2320b96d1e86fb4",
+      "evidence": "https://github.com/CrispStrobe/CrispFolio/blob/044155ae5ab5ad66e037b67726253d327082451a/docs/ARABIC_TUSI.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Al-Ṭūsī, Tahḏīb al-aḥkām, vol. 5. Arabic reports via Stichting Thaqalayn, https://thaqalayn.com/book/45.",
+      "book": 45
+    }
+  ],
+  "exclusions": [
+    {
+      "file": "ar.soft.jsonl",
+      "sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "usable_rows": 46829
+    },
+    {
+      "file": "previous-ar.jsonl",
+      "sha256": "85147a3b1f5a8d5ae01e037baf5027d2e50600b68dd30535422d6827defa99f3",
+      "usable_rows": 16
+    },
+    {
+      "file": "padt.jsonl",
+      "sha256": "490276a4a3b3ad842c950420e55037fa20e009cec893cc2e5ef2e61eea5e9c29",
+      "usable_rows": 634
+    },
+    {
+      "file": "ar-pud-review.jsonl",
+      "sha256": "51a7a75d9031b1f2b85b052746c0ba8d943b7662d0311a4c4794bdab95b5f615",
+      "usable_rows": 976
+    }
+  ],
+  "panels": {
+    "tahdhib-vol-2": [
+      {
+        "id": "00043ec7375800cab58c7247da35a19923860eb10f87ebb1507e749e69b8f75d",
+        "ref": "/hadith/42/1/15/55",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ مُوسَى بْنِ عُمَرَ عَنِ اَلْحَسَنِ بْنِ فَضَّالٍ عَنِ اِبْنِ بُكَيْرٍ وَ ثَعْلَبَةَ عَنْ بُرَيْدٍ عَنْ أَبِي جَعْفَرٍ عَلَيْهِ اَلسَّلاَمُ قَالَ: «اَلْجَبْهَةُ إِلَى اَلْأَنْفِ أَيُّ ذَلِكَ أَصَبْتَ بِهِ اَلْأَرْضَ فِي اَلسُّجُودِ أَجْزَأَكَ وَ اَلسُّجُودُ عَلَيْهِ كُلِّهِ أَفْضَلُ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "001474ac677694b27d40dddbb3077b0fdcf8c826ccea95885c3b6ad1cf83f11d",
+        "ref": "/hadith/42/1/15/245",
+        "segment": 1,
+        "text": "فقال قبل طلوع الفجر فإذا طلع الفجر فقد دخل وقت الغداة",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "002c960936421e658e6f123a02a07a3133019ef6c88de71145aeaa32a67be3eb",
+        "ref": "/hadith/42/1/17/2",
+        "segment": 0,
+        "text": "سَعْدٌ عَنْ أَحْمَدَ بْنِ مُحَمَّدٍ عَنِ اَلْحَسَنِ بْنِ مَحْبُوبٍ عَنْ رِفَاعَةَ قَالَ: سَأَلْتُ أَبَا اَلْحَسَنِ عَلَيْهِ اَلسَّلاَمُ عَنِ اَلْمُخْتَضِبِ إِذَا تَمَكَّنَ مِنَ اَلسُّجُودِ وَ اَلْقِرَاءَةِ أَيْضاً أَ يُصَلِّي فِي حِنَّائِهِ قَالَ« نَعَمْ إِذَا كَانَ خِرْقَتُهُ طَاهِرَةً وَ كَانَ مُتَوَضِّئاً»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "00a3bb7dd679b9191d95a45e443e01c60c37c44df88e93e5e7d9d4b3202dc56d",
+        "ref": "/hadith/42/1/8/3",
+        "segment": 0,
+        "text": "وَ عَنْهُ عَنِ اِبْنِ أَبِي نَجْرَانَ عَنْ صَفْوَانَ بْنِ مِهْرَانَ اَلْجَمَّالِ قَالَ: رَأَيْتُ أَبَا عَبْدِ اَللَّهِ عَلَيْهِ اَلسَّلاَمُ إِذَا كَبَّرَ فِي اَلصَّلاَةِ يَرْفَعُ يَدَيْهِ حَتَّى تَكَادَ تَبْلُغُ أُذُنَيْهِ",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "00c16e8380f5839a270d878f2895b5044ea5c4fd0492ce96a610c820d46295a4",
+        "ref": "/hadith/42/1/14/32",
+        "segment": 0,
+        "text": "مُحَمَّدُ بْنُ عَلِيِّ بْنِ مَحْبُوبٍ عَنْ مُحَمَّدِ بْنِ اَلْحُسَيْنِ عَنْ مُحَمَّدِ بْنِ حَسَّانَ عَنْ عِيسَى بْنِ عَبْدِ اَللَّهِ عَنْ أَبِيهِ عَنْ جَدِّهِ عَنْ عَلِيٍّ عَلَيْهِ اَلسَّلاَمُ قَالَ قَالَ رَسُولُ اَللَّهِ صَلَّى اَللَّهُ عَلَيْهِ وَآلِهِ لِلْمُؤَذِّنِ فِيمَا بَيْنَ اَلْأَذَانِ وَاَلْإِقَامَةِ مِثْلُ أَجْرِ اَلشَّهِيدِ اَلْمُتَشَحِّطِ بِدَمِهِ فِي سَبِيلِ اَللَّهِ» قَالَ قُلْتُ يَا رَسُولَ اَللَّهِ إِنَّهُمْ يَجْتَلِدُونَ عَلَى اَلْأَذَانِ قَالَ كَلاَّ إِنَّهُ يَأْتِي عَلَى اَلنَّاسِ زَمَانٌ يَطْرَحُونَ اَلْأَذَانَ عَلَى ضُعَفَائِهِمْ وَتِلْكَ لُحُومٌ حَرَّمَهَا اَللَّهُ عَلَى اَلنَّارِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "02fd8854575390ab4d118e617eeb0b466053c433136b06496ce42a719f012f64",
+        "ref": "/hadith/42/1/7/20",
+        "segment": 0,
+        "text": "وَ عَنْهُ عَنْ سُلَيْمَانَ بْنِ جَعْفَرٍ اَلْجَعْفَرِيِّ قَالَ سَمِعْتُهُ يَقُولُ: « اُفْرُقْ بَيْنَ اَلْأَذَانِ وَ اَلْإِقَامَةِ بِجُلُوسٍ أَوْ بِرَكْعَتَيْنِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "03df589ebbffade679416a223d161a174a4c8d97508582277c240cb0afff7797",
+        "ref": "/hadith/42/1/3/3",
+        "segment": 0,
+        "text": "وَ عَنْهُ عَنْ مُحَمَّدِ بْنِ يَحْيَى عَنْ حَمَّادِ بْنِ سُلَيْمَانَ عَنْ سَعْدِ بْنِ سَعْدٍ عَنْ مُقَاتِلِ بْنِ مُقَاتِلٍ عَنْ أَبِي اَلْحَارِثِ قَالَ: سَأَلْتُهُ يَعْنِي اَلرِّضَا عَلَيْهِ اَلسَّلاَمُ عَنِ اَلْأَرْبَعِ رَكَعَاتٍ بَعْدَ اَلْمَغْرِبِ فِي اَلسَّفَرِ يُعْجِلُنِي اَلْجَمَّالُ فَلاَ يُمْكِنُنِي اَلصَّلاَةُ عَلَى اَلْأَرْضِ هَلْ أُصَلِّيهَا فِي اَلْمَحْمِلِ قَالَ« نَعَمْ صَلِّهَا فِي اَلْمَحْمِلِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      },
+      {
+        "id": "046369b48135e50d76b5a9b1f160c87c18f8dfa965e9581f0e563079b4756637",
+        "ref": "/hadith/42/1/10/63",
+        "segment": 0,
+        "text": "أَحْمَدُ بْنُ مُحَمَّدٍ عَنْ مُحَمَّدِ بْنِ خَالِدٍ عَنِ اَلْحَسَنِ بْنِ عَلِيٍّ عَنْ مُعَاذِ بْنِ مُسْلِمٍ عَنْ عَمَّارِ بْنِ مُوسَى اَلسَّابَاطِيِّ قَالَ قَالَ أَبُو عَبْدِ اَللَّهِ عَلَيْهِ اَلسَّلاَمُ:« كُلَّمَا دَخَلَ عَلَيْكَ مِنَ اَلشَّكِّ فِي صَلاَتِكَ فَاعْمَلْ عَلَى اَلْأَكْثَرِ» قَالَ« فَإِذَا اِنْصَرَفْتَ فَأَتِمَّ مَا ظَنَنْتَ أَنَّكَ نَقَصْتَ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-2"
+      }
+    ],
+    "tahdhib-vol-3": [
+      {
+        "id": "01d92224318199fa5ca2afbca256fb95c77908da57b19189f04d278bcb77b4bd",
+        "ref": "/hadith/43/2/3/61",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ آبَائِهِ عَلَيْهِمُ اَلسَّلاَمُ: « أَنَّ اَلنَّبِيَّ صَلَّى اَللَّهُ عَلَيْهِ وَ آلِهِ أَبْصَرَ رَجُلاً يَخْذِفُ بِحَصَاةٍ فِي اَلْمَسْجِدِ فَقَالَ« مَا زَالَتْ تَلْعَنُ حَتَّى وَقَعَتْ»» ثُمَّ قَالَ« اَلْخَذْفُ فِي اَلنَّادِي مِنْ أَخْلاَقِ قَوْمِ لُوطٍ» ثُمَّ تَلاَ عَلَيْهِ اَلسَّلاَمُ«« وَ تَأْتُونَ فِي نٰادِيكُمُ اَلْمُنْكَرَ»» قَالَ« هُوَ اَلْخَذْفُ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "045d35449c0a5133eed90f0fca2ac228405b2234787bde889758e904d1271cf3",
+        "ref": "/hadith/43/2/2/44",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ مُحَمَّدِ بْنِ اَلْحُسَيْنِ عَنِ اَلْحَسَنِ بْنِ عَلِيِّ بْنِ يُوسُفَ عَنْ مُعَاذِ بْنِ ثَابِتٍ عَنْ عَمْرِو بْنِ جُمَيْعٍ رَفَعَهُ عَنْ عَلِيٍّ عَلَيْهِ اَلسَّلاَمُ قَالَ: « مِنَ اَلسُّنَّةِ إِذَا صَعِدَ اَلْإِمَامُ اَلْمِنْبَرَ أَنْ يُسَلِّمَ إِذَا اِسْتَقْبَلَ اَلنَّاسَ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "04d0a56534747fdee120b56755f2c0f8e8eadde894dd40baf211a65ab5694a05",
+        "ref": "/hadith/43/1/1/34",
+        "segment": 0,
+        "text": "مُحَمَّدُ بْنُ يَعْقُوبَ عَنْ مُحَمَّدِ بْنِ يَحْيَى وَ غَيْرِهِ عَنْ سَهْلِ بْنِ زِيَادٍ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ قَالَ قَالَ أَبُو اَلْحَسَنِ عَلَيْهِ اَلسَّلاَمُ:« اَلصَّلاَةُ اَلنَّافِلَةُ يَوْمَ اَلْجُمُعَةِ سِتُّ رَكَعَاتٍ صَدْرَ اَلنَّهَارِ وَ رَكْعَتَانِ إِذَا زَالَتِ اَلشَّمْسُ ثُمَّ صَلِّ اَلْفَرِيضَةَ ثُمَّ صَلِّ بَعْدَهَا سِتَّ رَكَعَاتٍ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "04e6b3cd99d1b80604eec1473d89b8cb31dc552485be6bd9a58d74ddf6ae404c",
+        "ref": "/hadith/43/2/1/103",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ مُحَمَّدِ بْنِ عِيسَى اَلْعُبَيْدِيِّ عَنْ سُلَيْمَانَ بْنِ حَفْصٍ اَلْمَرْوَزِيِّ قَالَ قَالَ اَلْفَقِيهُ اَلْعَسْكَرِيُّ عَلَيْهِ اَلسَّلاَمُ: « يَجِبُ عَلَى اَلْمُسَافِرِ أَنْ يَقُولَ فِي دُبُرِ كُلِّ صَلاَةٍ يُقَصِّرُ فِيهَا سُبْحَانَ اَللَّهِ وَ اَلْحَمْدُ لِلَّهِ وَ لاَ إِلَهَ إِلاَّ اَللَّهُ وَ اَللَّهُ أَكْبَرُ ثَلاَثِينَ مَرَّةً لِتَمَامِ اَلصَّلاَةِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "056600fcc0c9e5948fe0c1be4718ddc5b48c7f7b2007a7a3d0795eccabae1547",
+        "ref": "/hadith/43/2/2/16",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ فَضَالَةَ عَنْ أَبَانِ بْنِ عُثْمَانَ عَنِ اَلْفَضْلِ بْنِ عَبْدِ اَلْمَلِكِ قَالَ سَمِعْتُ أَبَا عَبْدِ اَللَّهِ عَلَيْهِ اَلسَّلاَمُ يَقُولُ: « إِذَا كَانَ قَوْمٌ فِي قَرْيَةٍ صَلَّوْا أَرْبَعَ رَكَعَاتٍ فَإِنْ كَانَ لَهُمْ مَنْ يَخْطُبُ بِهِمْ جَمَّعُوا إِذَا كَانُوا خَمْسَةَ نَفَرٍ وَ إِنَّمَا جُعِلَتْ رَكْعَتَيْنِ لِمَكَانِ اَلْخُطْبَتَيْنِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "06a28c623a8429400bb9ceb049665966a4c010d69a906e9bd0dfd02eadcfa9dc",
+        "ref": "/hadith/43/1/3/85",
+        "segment": 0,
+        "text": "وَ سَأَلَ عَلِيُّ بْنُ جَعْفَرٍ أَخَاهُ مُوسَى بْنَ جَعْفَرٍ عَلَيْهِمَا اَلسَّلاَمُ:",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "06edea7cb148ea3930f901b3e07d4c5ce1a61c48e402010a2bd82fa65c03ec8c",
+        "ref": "/hadith/43/2/10/46",
+        "segment": 0,
+        "text": "مُحَمَّدُ بْنُ يَحْيَى عَنِ اَلْعَمْرَكِيِّ بْنِ عَلِيٍّ عَنْ عَلِيِّ بْنِ جَعْفَرٍ عَلَيْهِ اَلسَّلاَمُ عَنْ أَخِيهِ مُوسَى بْنِ جَعْفَرٍ عَلَيْهِمَا اَلسَّلاَمُ قَالَ: سَأَلْتُهُ عَنْ قَوْمٍ كَبَّرُوا عَلَى جِنَازَةٍ تَكْبِيرَةً أَوِ اِثْنَتَيْنِ وَ وُضِعَتْ مَعَهَا أُخْرَى كَيْفَ يَصْنَعُونَ قَالَ« إِنْ شَاءُوا تَرَكُوا اَلْأُولَى حَتَّى يَفْرُغُوا مِنَ اَلتَّكْبِيرِ عَلَى اَلْأَخِيرَةِ وَ إِنْ شَاءُوا رَفَعُوا اَلْأُولَى فَأَتَمُّوا مَا بَقِيَ عَلَى اَلْأَخِيرَةِ كُلُّ ذَلِكَ لاَ بَأْسَ بِهِ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      },
+      {
+        "id": "0824be2ca40aa9e1c296a188b129844554c5c7ed0c53dd2163410c5ce91264cd",
+        "ref": "/hadith/43/2/1/101",
+        "segment": 0,
+        "text": "عَنْهُ عَنْ أَبِيهِ عَنْ حَمَّادٍ عَنْ حَرِيزٍ عَمَّنْ ذَكَرَهُ عَنْ أَبِي جَعْفَرٍ عَلَيْهِ اَلسَّلاَمُ: « أَنَّهُ لَمْ يَكُنْ يَرَى بَأْساً أَنْ يُصَلِّيَ اَلْمَاشِي وَ هُوَ يَمْشِي وَ لَكِنْ لاَ يَسُوقُ اَلْإِبِلَ»",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-3"
+      }
+    ],
+    "tahdhib-vol-4": [
+      {
+        "id": "003f169eb9f6ca112a4d809541d7063a781e53e95e798de66c504a2b030c0829",
+        "ref": "/hadith/44/1/25/10",
+        "segment": 0,
+        "text": "إِبْرَاهِيمُ بْنُ إِسْحَاقَ اَلْأَحْمَرِيُّ عَنْ عَبْدِ اَللَّهِ بْنِ حَمَّادٍ عَنْ إِسْمَاعِيلَ بْنِ سَهْلٍ عَنْ حَمَّادٍ وَ بُرَيْدٍ وَ مُحَمَّدِ بْنِ مُسْلِمٍ عَنْ أَبِي جَعْفَرٍ وَ أَبِي عَبْدِ اَللَّهِ عَلَيْهِمَا اَلسَّلاَمُ قَالُوا: سَأَلْنَاهُمَا عَلَيْهِمَا اَلسَّلاَمُ عَنْ زَكَاةِ اَلْفِطْرَةِ قَالاَ» صَاعٌ مِنْ تَمْرٍ أَوْ زَبِيبٍ أَوْ شَعِيرٍ أَوْ نِصْفُ ذَلِكَ كُلُّهُ حِنْطَةٌ أَوْ دَقِيقٌ أَوْ سَوِيقٌ أَوْ ذُرَةٌ أَوْ سُلْتٌ عَنِ اَلصَّغِيرِ وَ اَلْكَبِيرِ وَ اَلذَّكَرِ وَ اَلْأُنْثَى وَاَلْبَالِغِ وَ مَنْ تَعُولُ فِي ذَلِكَ سَوَاءٌ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "01e4f64a1f40d616225ca9c1fece6a1555c8f11295510a31ba7e13c4cf9f754b",
+        "ref": "/hadith/44/2/29/4",
+        "segment": 0,
+        "text": "مُحَمَّدُ بْنُ يَعْقُوبَ عَنِ اَلْحُسَيْنِ بْنِ مُحَمَّدٍ عَنْ مُحَمَّدِ بْنِ عِمْرَانَ عَنْ زِيَادٍ اَلْقَنْدِيِّ عَنْ عَبْدِ اَللَّهِ بْنِ سِنَانٍ قَالَ قَالَ لِي أَبُو عَبْدِ اَللَّهِ عَلَيْهِ اَلسَّلاَمُ: » إِذَا كَانَ فِي أَوَّلِ اَلشَّهْرِ خَمِيسَانِ فَصُمْ أَوَّلَهُمَا فَإِنَّهُ أَفْضَلُ وَ إِذَا كَانَ فِي آخِرِهِ خَمِيسَانِ فَصُمْ آخِرَهُمَا فَإِنَّهُ أَفْضَلُ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "0459ffac017e3463a44ad57652a95818a6a35554d869f87d6cbb742a2f47c848",
+        "ref": "/hadith/44/2/33/62",
+        "segment": 0,
+        "text": "هَارُونُ بْنُ مُسْلِمٍ عَنْ مَسْعَدَةَ بْنِ صَدَقَةَ عَنْ جَعْفَرٍ عَنْ أَبِيهِ عَنْ آبَائِهِ عَلَيْهِمُ اَلسَّلاَمُ: أَنَّ عَلِيّاً عَلَيْهِ اَلسَّلاَمُ سُئِلَ عَنِ اَلذُّبَابِ يَدْخُلُ فِي حَلْقِ اَلصَّائِمِ قَالَ» لَيْسَ عَلَيْهِ قَضَاءٌ إِنَّهُ لَيْسَ بِطَعَامٍ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "052db622d8ba8235d41af1e0c28e91b1851e9a3a645373a9b009a16291df353a",
+        "ref": "/hadith/44/2/15/3",
+        "segment": 0,
+        "text": "وَ رَوَى اَلْحُسَيْنُ بْنُ سَعِيدٍ عَنْ عُثْمَانَ بْنِ عِيسَى عَنْ سَمَاعَةَ قَالَ: سَأَلْتُهُ عَنْ رَجُلٍ كَذَبَ فِي شَهْرِ رَمَضَانَ فَقَالَ »قَدْ أَفْطَرَ وَ عَلَيْهِ قَضَاؤُهُ وَ هُوَ صَائِمٌ يَقْضِي صَوْمَهُ وَ وُضُوءَهُ إِذَا تَعَمَّدَ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "09a6e4d83fcdd03a527ab70396d165ce218299a5570c260ec00bce814ce6f0b1",
+        "ref": "/hadith/44/2/29/5",
+        "segment": 0,
+        "text": "وَ اَلَّذِي رَوَاهُ مُحَمَّدُ بْنُ أَحْمَدَ بْنِ يَحْيَى عَنِ اَلْحُسَيْنِ بْنِ مُحَمَّدٍ عَنْ عِمْرَانَ اَلْأَشْعَرِيِّ عَنْ زُرْعَةَ عَنْ سَمَاعَةَ عَنْ أَبِي بَصِيرٍ قَالَ: سَأَلْتُهُ عَنْ صَوْمِ ثَلاَثَةِ أَيَّامٍ فِي اَلشَّهْرِ فَقَالَ» فِي كُلِّ عَشَرَةِ أَيَّامٍ يَوْمٌ خَمِيسٌ وَ أَرْبِعَاءُ وَ خَمِيسٌ وَ اَلشَّهْرِ اَلَّذِي يَلِيهِ أَرْبِعَاءُ وَ خَمِيسٌ وَ أَرْبِعَاءُ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "0c8265758bec000c89e776dc6461981b06df2bdf81dc02a60d9aadad2d0e29a4",
+        "ref": "/hadith/44/1/21/7",
+        "segment": 0,
+        "text": "مَا رَوَاهُ اَلْحُسَيْنُ بْنُ سَعِيدٍ عَنْ صَفْوَانَ عَنِ إِسْحَاقَ بْنِ اَلْمُبَارَكِ قَالَ: قُلْتُ لِأَبِي إِبْرَاهِيمَ عَلَيْهِ اَلسَّلاَمُ عَلَى اَلرَّجُلِ اَلْمُحْتَاجِ زَكَاةُ اَلْفِطْرَةِ فَقَالَ» لَيْسَ عَلَيْهِ فِطْرَةٌ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "0d12a1b2a1ac5942523ab21cf1ae58cd757360b14bb5200c174dd61844b65607",
+        "ref": "/hadith/44/1/35/8",
+        "segment": 0,
+        "text": "اَلْحُسَيْنُ بْنُ سَعِيدٍ عَنِ اِبْنِ أَبِي عُمَيْرٍ عَنْ سَيْفِ بْنِ عَمِيرَةَ عَنْ أَبِي بَكْرٍ اَلْحَضْرَمِيِّ عَنِ اَلْمُعَلَّى قَالَ: » خُذْ مَالَ اَلنَّاصِبِ حَيْثُ مَا وَجَدْتَهُ وَاِبْعَثْ إِلَيْنَا بِالْخُمُسِ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      },
+      {
+        "id": "0e4f96864fc95f1d0438ffbc927f1d52899087a3c7a3c13131dc322a60093ed5",
+        "ref": "/hadith/44/2/27/26",
+        "segment": 0,
+        "text": "وَ فِي رِوَايَةٍ أُخْرَى: » لَيْسَ عَلَى اَلْمَرِيضِ ذَلِكَ«.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-4"
+      }
+    ],
+    "tahdhib-vol-5": [
+      {
+        "id": "003d7035efa96f1d8192027123650c1ab1e03d4b8ea50fb8dda485910231dfba",
+        "ref": "/hadith/45/1/9/111",
+        "segment": 0,
+        "text": "سَعْدُ بْنُ عَبْدِ اَللَّهِ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ عِيسَى عَنِ اَلْعَبَّاسِ بْنِ مَعْرُوفٍ وَ اَلْحُسَيْنِ بْنِ سَعِيدٍ عَنْ صَفْوَانَ بْنِ يَحْيَى عَنْ إِسْحَاقَ بْنِ عَمَّارٍ عَنْ سَمَاعَةَ بْنِ مِهْرَانَ عَنْ أَبِي اَلْحَسَنِ اَلْمَاضِي عَلَيْهِ اَلسَّلاَمُ قَالَ: سَأَلْتُهُ عَنْ رَجُلٍ طَافَ طَوَافَ اَلْحَجِّ وَ طَوَافَ اَلنِّسَاءِ قَبْلَ أَنْ يَسْعَى بَيْنَ اَلصَّفَا وَ اَلْمَرْوَةِ فَقَالَ «لاَ يَضُرُّهُ يَطُوفُ بَيْنَ اَلصَّفَا وَ اَلْمَرْوَةِ وَ قَدْ فَرَغَ مِنْ حَجِّهِ» .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "0099d3512dbfa215a17c43b105285d527ef2df0c862e45116547f2402ef5ff08",
+        "ref": "/hadith/45/1/1/43",
+        "segment": 0,
+        "text": "وَ عَنْهُ عَنِ اَلنَّضْرِ بْنِ سُوَيْدٍ عَنْ عَاصِمِ بْنِ حُمَيْدٍ عَنْ مُحَمَّدِ بْنِ مُسْلِمٍ قَالَ: سَأَلْتُ أَبَا جَعْفَرٍ عَلَيْهِ اَلسَّلاَمُ عَنْ رَجُلٍ مَاتَ وَ لَمْ يَحُجَّ حَجَّةَ اَلْإِسْلاَمِ يُحَجُّ عَنْهُ قَالَ «نَعَمْ» .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "01850b876c2cebfb9875ee3a7c6860a7aaaab22ad355a99b9250a033664a68cd",
+        "ref": "/hadith/45/1/26/156",
+        "segment": 0,
+        "text": "وعنه عن يونس بن يعقوب قال : سمعت ابا عبد الله عليهالسلام يقول : كان علي عليهالسلام يقول : لكل شهر عمرة.",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "01f8be369cee781fb17ca133625dc1dd31a04406151444573a06c33f2f8e70af",
+        "ref": "/hadith/45/1/7/84",
+        "segment": 0,
+        "text": "وَ عَنْهُ عَنْ صَفْوَانَ وَ اِبْنِ أَبِي عُمَيْرٍ عَنْ عَبْدِ اَللَّهِ بْنِ مُسْكَانَ عَنْ عَلِيِّ بْنِ عَبْدِ اَلْعَزِيزِ قَالَ: اِغْتَسَلَ أَبُو عَبْدِ اَللَّهِ عَلَيْهِ اَلسَّلاَمُ لِلْإِحْرَامِ - بِذِي اَلْحُلَيْفَةِ ثُمَّ قَالَ لِغِلْمَانِهِ «هَاتُوا مَا عِنْدَكُمْ مِنَ اَلصَّيْدِ حَتَّى نَأْكُلَهُ» فَأُتِيَ بِحَجَلَتَيْنِ فَأَكَلَهُمَا .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "021da8d24418984b5b282ae3cd645ab9192fb70b884f19568a1eb6d541912f3c",
+        "ref": "/hadith/45/1/6/37",
+        "segment": 0,
+        "text": "مُوسَى بْنُ اَلْقَاسِمِ عَنْ جَمِيلِ بْنِ دَرَّاجٍ عَنْ بَعْضِ أَصْحَابِنَا عَنْ أَحَدِهِمَا عَلَيْهِمَا اَلسَّلاَمُ : فِي مَرِيضٍ أُغْمِيَ عَلَيْهِ فَلَمْ يَعْقِلْ حَتَّى أَتَى اَلْمَوْقِفَ قَالَ «يُحْرِمُ عَنْهُ رَجُلٌ» .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "025e58a4836164ad0a8d987b7d003e597ef710302433ed39eec56e9fff92a452",
+        "ref": "/hadith/45/1/9/65",
+        "segment": 0,
+        "text": "قَالَ وَ رَوَى إِسْحَاقُ بْنُ عَمَّارٍ : «وَ تُقْضَى لَهُ سِتَّةُ آلاَفِ حَاجَةٍ وَ لَقَضَاءُ حَاجَةِ عَبْدٍ مُؤْمِنٍ خَيْرٌ مِنْ طَوَافٍ وَ طَوَافٍ حَتَّى عَدَّ عَشَرَةَ أَسَابِيعَ» فَقُلْتُ لَهُ جُعِلْتُ فِدَاكَ أَ فَرِيضَةٌ أَوْ نَافِلَةٌ فَقَالَ «يَا أَبَانُ إِنَّمَا يَسْأَلُ اَللَّهُ اَلْعِبَادَ - عَنِ اَلْفَرَائِضِ لاَ عَنِ اَلنَّوَافِلِ» .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "02aa533fe4d3eae837d3b5aeb5634322d3fb86b966334957665b8f6f1996bd22",
+        "ref": "/hadith/45/1/26/166",
+        "segment": 0,
+        "text": "وَ رَوَى مُحَمَّدُ بْنُ اَلْحَسَنِ اَلصَّفَّارُ عَنْ مُحَمَّدِ بْنِ اَلْحُسَيْنِ عَنْ وُهَيْبِ بْنِ حَفْصٍ عَنْ عَلِيٍّ قَالَ: سَأَلَهُ أَبُو بَصِيرٍ وَ أَنَا حَاضِرٌ عَمَّنْ أَهَلَّ بِالْعُمْرَةِ فِي أَشْهُرِ اَلْحَجِّ لَهُ أَنْ يَرْجِعَ قَالَ «لَيْسَ فِي أَشْهُرِ اَلْحَجِّ عُمْرَةٌ يَرْجِعُ مِنْهَا إِلَى أَهْلِهِ وَ لَكِنَّهُ يُحْتَبَسُ بِمَكَّةَ حَتَّى يَقْضِيَ حَجَّهُ لِأَنَّهُ إِنَّمَا أَحْرَمَ لِذَلِكَ» .",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      },
+      {
+        "id": "02c146a05c69d1e085e6f733ecbe692393cd63736d039e50d68d39fedb08f8e2",
+        "ref": "/hadith/45/1/7/29",
+        "segment": 0,
+        "text": "مُوسَى بْنُ اَلْقَاسِمِ عَنْ عَاصِمٍ عَنْ أَبِي بَصِيرٍ عَنْ أَبِي جَعْفَرٍ: «يُكْرَهُ لِلْمُحْرِمِ أَنْ يَنَامَ عَلَى اَلْفِرَاشِ اَلْأَصْفَرِ وَ اَلْمِرْفَقَةِ اَلصَّفْرَاءِ».",
+        "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3d29bff05d3692cb4f9c7ec3587015f9fb194475/authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/source-reports.json",
+        "genre": "tahdhib-vol-5"
+      }
+    ]
+  }
+}
