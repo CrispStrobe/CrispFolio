@@ -28,5 +28,11 @@ void main() {
     expect(ocrPunctuationDraft('Druck-', 'Druck'), isNull);
     expect(ocrPunctuationDraft('𐀀،', '𐀀؟'), '𐀀؟');
     expect(ocrPunctuationDraft('', '...'), isNull);
+    expect(ocrPunctuationDraft('Joh 1:12', 'Joh 11:2'), isNull);
+    expect(ocrPunctuationDraft('١،٥', '١٥'), isNull);
+    expect(ocrPunctuationDraft('١،٥', '١،٥؟'), '١،٥؟');
+    expect(ocrPunctuationDraft('عَلَم', 'ع،َلَم'), isNull);
+    expect(ocrPunctuationDraft('ὁ λόγος', 'ὁ λόγος.'), 'ὁ λόγος.');
+    expect(ocrPunctuationDraft('𐀀ſ', '𐀀s.'), '𐀀ſ.');
   });
 }

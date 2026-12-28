@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Low recognition confidence": "Reconnaissance incertaine",
+  "Readings differ": "Lectures divergentes",
+  "No text recognized": "Aucun texte reconnu",
+  "Check punctuation": "Vérifier la ponctuation",
+  "No matching line": "Aucune ligne correspondante",
   "Saved alignment · {0}": "Alignement enregistré · {0}",
   "Keep current links": "Conserver les liens actuels",
   "No word links yet": "Aucun alignement de mots",

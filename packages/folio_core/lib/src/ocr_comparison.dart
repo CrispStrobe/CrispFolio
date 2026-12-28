@@ -5,10 +5,17 @@ import 'dart:typed_data';
 /// slices are review evidence only. They never assign coordinates to page text.
 /// Reject unrelated pages and bound traceback memory on large imports.
 List<String>? projectOcrPage(List<String> lines, String page) {
+  // A page may be a pasted volume. Check input sizes before allocating the
+  // rune and offset arrays, independently of the traceback limit below.
+  const inputLimit = 200000;
+  if (page.length > inputLimit || lines.length > inputLimit) return null;
+  var remaining = inputLimit;
   final a = <int>[], ends = <int>[];
   final space = RegExp(r'\s+', unicode: true);
   int fold(int c) => c == 0x17f ? 115 : c;
   for (final line in lines) {
+    remaining -= line.length;
+    if (remaining < 0) return null;
     a.addAll(line.replaceAll(space, '').runes.map(fold));
     ends.add(a.length);
   }
@@ -81,13 +88,24 @@ List<String>? projectOcrPage(List<String> lines, String page) {
 /// A reflowed comparison may suggest punctuation only when every other
 /// character agrees, including spaces, case, combining marks and hyphens.
 String? ocrPunctuationDraft(String original, String other) {
-  final punctuation = RegExp(r'[,.;:!?،؛؟]');
+  if (original == other) return null;
+  // A decimal separator or verse reference belongs to the number. Likewise
+  // a punctuation mark must not move inside a letter with combining marks.
+  final numbers = RegExp(r'\p{Nd}+(?:[,.;:!?،؛؟]+\p{Nd}+)*', unicode: true);
+  String numericText(String s) => numbers.allMatches(s).map((m) => m[0]!).join(' ');
+  if (numericText(original) != numericText(other)) return null;
+  final splitMark = RegExp(r'[,.;:!?،؛؟]\p{M}', unicode: true);
+  if (splitMark.hasMatch(other) || splitMark.hasMatch(original)) return null;
+  final punctuation = RegExp(r'[,.;:!?،؛؟]', unicode: true);
   final base = original.replaceAll(punctuation, '');
   if (base.trim().isEmpty ||
       base.replaceAll('ſ', 's') != other.replaceAll(punctuation, '').replaceAll('ſ', 's')) {
     return null;
   }
-  var index = 0;
-  final result = other.replaceAllMapped(RegExp(r'[^,.;:!?،؛؟]'), (_) => base[index++]);
+  final letters = base.runes.iterator;
+  final result = other.replaceAllMapped(RegExp(r'[^,.;:!?،؛؟]', unicode: true), (_) {
+    letters.moveNext();
+    return String.fromCharCode(letters.current);
+  });
   return result == original ? null : result;
 }

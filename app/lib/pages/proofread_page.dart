@@ -1110,7 +1110,14 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 evidence['model'],
                 if (double.tryParse(evidence['conf'] ?? '') case final conf? when conf.isFinite)
                   '${(conf * 100).round()} %',
-                evidence['reason'],
+                switch (evidence['reason']) {
+                  'confidence' => tr('Low recognition confidence'),
+                  'disagreement' => tr('Readings differ'),
+                  'empty' => tr('No text recognized'),
+                  'punctuation' => tr('Check punctuation'),
+                  'unaligned' => tr('No matching line'),
+                  final other => other,
+                },
               ].nonNulls.join(' · '),
             ),
             initiallyExpanded: evidence.containsKey('reason'),

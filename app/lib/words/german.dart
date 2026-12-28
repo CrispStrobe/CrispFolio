@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Low recognition confidence": "Unsichere Texterkennung",
+  "Readings differ": "Abweichende Lesarten",
+  "No text recognized": "Kein Text erkannt",
+  "Check punctuation": "Zeichensetzung prüfen",
+  "No matching line": "Keine passende Zeile",
   "Saved alignment · {0}": "Gespeicherte Zuordnung · {0}",
   "Keep current links": "Aktuelle Zuordnung behalten",
   "No word links yet": "Noch keine Wortzuordnungen",
