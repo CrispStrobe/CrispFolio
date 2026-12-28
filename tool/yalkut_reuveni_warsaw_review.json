@@ -1,0 +1,53 @@
+{
+  "status": "review-only",
+  "work": "Yalkut Reuveni",
+  "edition": "Warsaw 1889, vol. 2, printed p. 3 (ב)",
+  "source": {
+    "holding": "University of Illinois Urbana-Champaign",
+    "metadata": "https://archive.org/metadata/yalkutreubeni02unse",
+    "viewer": "https://archive.org/details/yalkutreubeni02unse/page/n6/mode/1up",
+    "viewer_index": 6,
+    "image": "https://iiif.archive.org/image/iiif/3/yalkutreubeni02unse%2Fyalkutreubeni02unse_jp2.zip%2Fyalkutreubeni02unse_jp2%2Fyalkutreubeni02unse_0007.jp2/full/1800,/0/default.jpg",
+    "image_sha256": "5e8170f2db3cfe5736b38a37226151a6e4610827f39b769d9637130565a595fe"
+  },
+  "scope": "Model visual transcription of six additional complete paragraphs. Spaces and Hebrew quotation marks normalized. Review body and source sigla against print. Paragraph numbers count displayed blocks on this page only. The first four overlap a different digital witness. Block 11 is cut off. Neither these drafts nor their inferred anchor belong to the released packs or training sets.",
+  "anchor_candidate": "LEV.1.1",
+  "paragraphs": [
+    {
+      "block": 5,
+      "body": "ידוע שיש ק״ך צרופי אלה״ים ומשה לא היה יכול להמתיק רק קי״ט צירופים וכמנין מע״ט שנא׳ ותחסרהו מע״ט מאלהים וז״ש ויקרא אל משה וגו׳ מאהל מו״עד בגי׳ ק״ך וא׳ זעירא להיות א׳ שחסר מן הצרופים",
+      "source": "מג״ע",
+      "source_status": "provisional"
+    },
+    {
+      "block": 6,
+      "body": "רב המנונא סבא היה גילגול מר״עה גם רש״בי היה דוגמא מר״עה אבל לא בעיקר אור הזוהר שלו שהיה לו בלוחות אחרונים שהרי נתמעטו ממנו אלף חלקים שהוא א׳ זעירא דויקרא",
+      "source": "מדרם",
+      "source_status": "uncertain"
+    },
+    {
+      "block": 7,
+      "body": "למה א׳ זעירא משום דמשה היה שלם בכל צד רק חסרון מעט היה לו לפי שפירש מאשתו",
+      "source": "זוהר",
+      "source_status": "provisional"
+    },
+    {
+      "block": 8,
+      "body": "עוד ט״א לפי שהקב״ה כשהוא שורה למעלה הוא מלך עילאה וכיון דנחית לתתא מלך איהו אבל לאו עילאה כבקדמייתא בג״כ א׳ זעירא משל למלך כשהוא יושב בכסא וכתרו עליו אקרי מלך עילאה וכד נחית ואזיל לבי עבדא מלך זוטא אקרי : עוד טעם א׳ בגין דקריאה זו לא הוי בשלימו דהוה במשכנא ולא במקדשא גם הוי בארעא נוכראה",
+      "source": null,
+      "source_status": "absent"
+    },
+    {
+      "block": 9,
+      "body": "ויקרא אלף זעירא שהוא מטטר״ון ש״ר הפנ״ים בגי׳ אלף חסר חד אל משה שזכה משה למטטרון",
+      "source": "מג״ע אופן רכ״ב",
+      "source_status": "uncertain"
+    },
+    {
+      "block": 10,
+      "body": "מן אותו עת שירדה איקונין של יעקב למטה מאותו עת מתחלת הנבואה שנקראת יק״ר ודבר זה נרמז במל׳ ויקרא אלף זעירא קרי ביה ויקר שהיא הנבואה",
+      "source": "אופן ת״ח",
+      "source_status": "uncertain"
+    }
+  ]
+}

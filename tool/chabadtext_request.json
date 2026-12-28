@@ -1,0 +1,105 @@
+{
+  "site": "https://text.chabadpedia.com/index.php",
+  "export_title": "מיוחד:ייצוא",
+  "policy": {
+    "title": "חב\"דטקסט:זכויות יוצרים",
+    "oldid": 211393,
+    "contributor_licence": "CC-BY-NC-SA-4.0",
+    "notes": "The licence of each imported work and modern editorial layer requires separate review. Preserve credit, source, history, changes and licence. Exclude modern additions without a grant. No automatic publication."
+  },
+  "groups": [
+    {
+      "title": "תורת חיים",
+      "oldid": 294632,
+      "id": "torat-chaim",
+      "indexes": [
+        {
+          "title": "תורת חיים בראשית",
+          "oldid": 296296
+        },
+        {
+          "title": "תורת חיים שמות",
+          "oldid": 296377
+        }
+      ],
+      "pages": [
+        {
+          "title": "תורת חיים/בראשית ברא כו' יהי רקיע בתוך המים",
+          "oldid": 30584
+        },
+        {
+          "title": "תורת חיים/בראשית ברא אלקים",
+          "oldid": 30563
+        },
+        {
+          "title": "תורת חיים/וייצר ה' אלקים",
+          "oldid": 30577
+        },
+        {
+          "title": "תורת חיים/והנחש היה ערום",
+          "oldid": 30547
+        },
+        {
+          "title": "תורת חיים/ותלד עדה את יבל",
+          "oldid": 29036
+        },
+        {
+          "title": "תורת חיים/אלה תולדות נח (א)",
+          "oldid": 30541
+        },
+        {
+          "title": "תורת חיים/אלה תולדות נח (ב)",
+          "oldid": 30460
+        },
+        {
+          "title": "תורת חיים/ויהי כל הארץ שפה אחת",
+          "oldid": 25720
+        }
+      ]
+    },
+    {
+      "title": "שערי אורה",
+      "oldid": 294628,
+      "id": "shaarei-orah",
+      "indexes": [],
+      "pages": [
+        {
+          "title": "שערי אורה/הקדמה",
+          "oldid": 22784
+        },
+        {
+          "title": "שערי אורה/בכ\"ה כסלו",
+          "oldid": 24561
+        },
+        {
+          "title": "שערי אורה/רני ושמחי",
+          "oldid": 24563
+        },
+        {
+          "title": "שערי אורה/כתיב כי אתה נרי",
+          "oldid": 24572
+        },
+        {
+          "title": "שערי אורה/כי עמך מקור חיים",
+          "oldid": 24571
+        },
+        {
+          "title": "שערי אורה/יביאו לבוש מלכות",
+          "oldid": 24580
+        },
+        {
+          "title": "שערי אורה/וקבל היהודים",
+          "oldid": 24578
+        }
+      ]
+    },
+    {
+      "title": "דרך מצותיך",
+      "oldid": 294623,
+      "id": "derech-mitzvotecha",
+      "indexes": [],
+      "pages": [],
+      "notes": "Index only. A separate independent Kehot witness is available."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Verify and publish independent Judaica witnesses
+on:
+  push:
+    branches: [corpus/tc-residual-sources]
+    paths:
+      - .github/workflows/tc-residual-publish.yml
+      - tool/chabadtext_witnesses.json
+      - tool/tc_dicta_ocr_editions.json
+      - tool/publish_tc_residual.py
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-hf-hq-etext-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tool -p test_torahcloud_discovery.py
+          python -m unittest discover -s tool -p 'test_tc_*.py'
+          python tool/chabadtext_witnesses.py "$RUNNER_TEMP/verified"
+          python tool/tc_dicta_ocr.py --output "$RUNNER_TEMP/verified"
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - run: python tool/publish_tc_residual.py --output "$RUNNER_TEMP/verified" --commit-dir "$RUNNER_TEMP/commit" --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - name: Record verified publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/tc_dicta_ocr_revision.json tool/chabadtext_witnesses_revision.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Pin verified independent Judaica and OCR witnesses [skip ci]"
+          git push origin HEAD:corpus/tc-residual-sources
