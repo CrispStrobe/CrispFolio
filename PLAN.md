@@ -18,8 +18,9 @@ verified item to history with its test evidence. Keep unfinished checks here.
   variants and chapter commentary. Verify that manual corrections, editorial
   readings and predictions can be distinguished in all five presets.
 - **CAP-01** Compare new upstream model releases with the reader inventory.
-  Exercise each advertised aligner with one supported pair and a rejected
-  pair, and verify persisted method names after changing the translation.
+  Compare real model output on reviewed supported and experimental pairs.
+  Verify the native and browser matchers against the same examples and
+  quantify the effect of clitic segmentation on the Arabic pairs.
 - **CAP-02** Measure memory and offline installation, cancellation, retry and
   removal on a phone, desktop and browser. Verify that the source, revision
   and evaluation shown for each downloaded model match its exact bytes.

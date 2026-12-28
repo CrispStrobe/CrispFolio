@@ -62,13 +62,14 @@ jobs:
         if: inputs.verify_reader
         run: |
           node --test tool/test_reader_cache.mjs
+          python3 -B -m unittest discover -s tool -p 'test_persian_tei.py'
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{aligned,facing_columns,line_groups,work_identity}_test.dart \
-            packages/folio_import/test/{collections,scanned_columns,speakers}_test.dart \
+            packages/folio_core/test/{aligned,core,facing_columns,line_groups,work_identity}_test.dart \
+            packages/folio_import/test/{church_fathers,collections,plato,scanned_columns,speakers}_test.dart \
             packages/folio_tools/test/aids_test.dart
           cd app
-          nice -n 10 flutter test --no-pub -j 2 test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation}_test.dart
+          nice -n 10 flutter test --no-pub -j 2 test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation,translate,word_alignment}_test.dart
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -95,7 +96,7 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify the deployed reader
         if: inputs.verify_reader && steps.publish.outputs.published == 'true'
-        timeout-minutes: 7
+        timeout-minutes: 9
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -105,6 +106,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
           nice -n 10 node tool/reader_smoke.mjs "$READER_URL" "$GITHUB_SHA"
+          nice -n 10 node tool/reader_upgrade.mjs app/build/web
 
   cli:
     name: Build CLI (${{ matrix.target }})

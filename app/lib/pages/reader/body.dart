@@ -793,9 +793,10 @@ class _ReaderState extends State<_Reader> {
       AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
       AlignmentSource.statistical => tr('Statistical alignment'),
       AlignmentSource.other => tr('Method not recorded'),
-      AlignmentSource.model => active.model == null
-          ? active.credit!
-          : [trMessage(active.model!.title), ?active.method?.name].join(' · '),
+      AlignmentSource.model =>
+        active.model == null
+            ? active.credit!
+            : [trMessage(active.model!.title), ?active.method?.name].join(' · '),
     };
     final support = {
       for (final m in linkModels)
@@ -823,7 +824,8 @@ class _ReaderState extends State<_Reader> {
                   if (active.corrected) Credit(tr('Your corrections take precedence.')),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    selected: active.source == AlignmentSource.statistical ||
+                    selected:
+                        active.source == AlignmentSource.statistical ||
                         active.source == AlignmentSource.strong,
                     title: Text(tr('Statistical (built-in, offline)')),
                     subtitle: Text(
@@ -881,8 +883,8 @@ class _ReaderState extends State<_Reader> {
                         onPressed: () => showModelAbout(context, m),
                       ),
                       onTap: switch (support[m]!) {
-                        AlignerSupport.supported || AlignerSupport.experimental =>
-                          () => Navigator.pop(context, m.id),
+                        AlignerSupport.supported ||
+                        AlignerSupport.experimental => () => Navigator.pop(context, m.id),
                         _ => null,
                       },
                     ),

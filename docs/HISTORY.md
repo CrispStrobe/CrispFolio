@@ -4,6 +4,21 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Imported collections.** All 230 files in the four-collection validation
+  bundle passed their digest checks and opened as nonempty reading packs.
+  The 13 political works, 14 early modern works, eight French texts and
+  195 public-domain volumes yielded 10,348,429 tokens. The offline CPU run
+  also passed 83 package tests.
+- **Reader and sessions.** Interlinear layout reuses word styles. A search
+  narrows saved sessions by name, reference and title. Readers can queue
+  missing session downloads together and open the session after completion.
+  A lookup for a missing verse can skip constructing a whole prefix index.
+- **Word links.** The aligner dialog identifies the links in the selected
+  translation, including the matching method when recorded. It distinguishes
+  links supplied with the edition, shared Strong’s numbers, statistical
+  links and models. Manual corrections take precedence. Saved workspaces
+  also track changes between methods without model notes.
+
 - **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
   (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
   Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each

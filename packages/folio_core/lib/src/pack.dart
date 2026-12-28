@@ -445,8 +445,7 @@ class Pack {
       ];
     }
     // Both ends are there, but the wrong way round.
-    final ends = ref.split(RegExp('[-–]'));
-    if (ends case [
+    if (ref.split(RegExp('[-–]')) case [
       final a,
       final b,
     ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
