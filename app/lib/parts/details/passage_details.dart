@@ -330,10 +330,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ],
           ),
         if (vnPrimary.isNotEmpty && task == _StudyTask.all)
-          StudySection('vn-primary', trMessage('Source-declared references'), [
-            for (final link in vnPrimary)
-              _vnReaderButton(link.targetId, link.firstColumn, link.locus, endRef: link.lastColumn),
-          ]),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(trMessage('Source-declared references')),
+            children: [
+              for (final link in vnPrimary)
+                _vnReaderButton(
+                  link.targetId,
+                  link.firstColumn,
+                  link.locus,
+                  endRef: link.lastColumn,
+                ),
+            ],
+          ),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(
