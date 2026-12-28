@@ -1862,4 +1862,6 @@ const german = {
   "Answer": "Antwort",
   "Check": "Prüfen",
   "occurrences": "Vorkommen",
+  "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen wählen",
+  "Study a collection": "Eine Sammlung lernen",
 };

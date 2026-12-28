@@ -296,9 +296,10 @@ abstract class LearningVocabulary {
     due.sort((a, b) {
       final n = profile.review(a.key, skill)!.due.compareTo(profile.review(b.key, skill)!.due);
       if (n != 0) return n;
-      final ease = profile.review(a.key, skill)!.easinessFactor.compareTo(
-        profile.review(b.key, skill)!.easinessFactor,
-      );
+      final ease = profile
+          .review(a.key, skill)!
+          .easinessFactor
+          .compareTo(profile.review(b.key, skill)!.easinessFactor);
       if (ease != 0) return ease;
       final frequency = b.count.compareTo(a.count);
       return frequency == 0 ? a.key.id.compareTo(b.key.id) : frequency;
@@ -311,9 +312,13 @@ abstract class LearningVocabulary {
   List<LearningWord> family(LearningWord word) => word.roots.isEmpty
       ? const []
       : words
-          .where((w) =>
-              w != word && w.key.language == word.key.language && w.roots.any(word.roots.contains))
-          .toList();
+            .where(
+              (w) =>
+                  w != word &&
+                  w.key.language == word.key.language &&
+                  w.roots.any(word.roots.contains),
+            )
+            .toList();
 
   /// Inspect every playable representative once, keep overdue reviews ahead
   /// of fresh prompts, and avoid returning already reviewed future cards.
@@ -498,7 +503,7 @@ class LearningReview {
           };
           due = now.add(Duration(days: days));
         }
-        // Repeated same-day successes cannot increase ease or postpone review.
+      // Repeated same-day successes cannot increase ease or postpone review.
       case LearningOutcome.incorrect:
         failures++;
         _adjustEase(1);
@@ -542,7 +547,8 @@ class LearningReview {
       ..lastDay = json['last_day'] as int?
       ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
     if (review.streak > review.successes ||
-        !review.easinessFactor.isFinite || review.easinessFactor < 1.3) {
+        !review.easinessFactor.isFinite ||
+        review.easinessFactor < 1.3) {
       throw const FormatException('Invalid review evidence');
     }
     return review;

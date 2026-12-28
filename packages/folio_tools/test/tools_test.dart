@@ -1282,7 +1282,11 @@ void main() {
       'learn-deck': {'text': 'gnt'},
       'learn-coverage': {'text': 'gnt'},
       'learn-review': {'text': 'gnt'},
-      'learn-answer': {'text': 'tree', 'id': '["la","arma",""]', 'mode': 'declare'},
+      'learn-answer': {
+        'text': 'tree',
+        'id': r'["la","arma","[\"edition\",\"tree\",\"NOUN\",\"\"]"]',
+        'mode': 'declare',
+      },
       'learn-tsv': {'text': 'gnt'},
     };
     final library = MemoryLibrary([

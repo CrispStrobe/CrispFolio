@@ -8,7 +8,6 @@ const germanMessages = {
   "Invalid vocabulary ID": "Ungültige Vokabelkennung",
   "Invalid mnemonic": "Ungültige Merkhilfe",
   "Invalid review ID": "Ungültige Wiederholungskennung",
-  "Invalid streak": "Ungültige Trefferserie",
   "Moss reader payload differs from the verified edition":
       "Die Daten des Moss-Lesebuchs weichen von der geprüften Ausgabe ab",
   "Unexpected Moss reading row": "Unerwartete Zeile im Moss-Lesebuch",
@@ -974,6 +973,22 @@ const germanMessages = {
       'Hebräische E-Texte mit nichtkommerziellen oder Share-Alike-Lizenzen',
   'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
   'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
+  'Scholarly correspondence and medieval Latin editions':
+      'Gelehrtenbriefwechsel und mittelalterliche lateinische Ausgaben',
+  'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers': 'Briefwechsel Hammer-Purgstalls, Anselm von Canterbury, Fulbert von Chartres, Gilbert von Poitiers',
+  'Independent historical translations': 'Unabhängige historische Übersetzungen',
+  'Historical translations sourced independently of Vetera Novis':
+      'Unabhängig von Vetera Novis bezogene historische Übersetzungen',
+  'Independent Judaica e-texts': 'Unabhängige Judaica-E-Texte',
+  'Historical philosophy, lexicography, mystical and rabbinic works':
+      'Historische Philosophie, Lexikographie, mystische und rabbinische Werke',
+  'Independent Judaica e-texts (Tier B)': 'Unabhängige Judaica-E-Texte (Stufe B)',
+  'Separately downloadable editions with share-alike or non-commercial terms':
+      'Gesondert herunterladbare Ausgaben mit Share-Alike- oder nichtkommerziellen Bedingungen',
+  'Dicta rabbinic texts (OCR)': 'Rabbinische Texte von Dicta (OCR)',
+  'Page-matched unpointed and automatically pointed historical Hebrew OCR':
+      'Seitenabgeglichene unvokalisierte und automatisch vokalisierte historische hebräische OCR',
+  'Unverified Judaica edition': 'Ungeprüfte Judaica-Ausgabe',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

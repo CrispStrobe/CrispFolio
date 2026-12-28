@@ -597,8 +597,7 @@ class _LearnPageState extends State<LearnPage> {
             ),
           if (_loading) const LinearProgressIndicator(),
           if (deck != null && profile != null) ...[
-            if (deck is LearningCollection)
-              Text('${deck.editions.length} · ${deck.title}'),
+            if (deck is LearningCollection) Text('${deck.editions.length} · ${deck.title}'),
             if (deck is LearningDeck && _passage != null)
               TextButton(
                 onPressed: _saving
@@ -794,7 +793,8 @@ class _LearnPageState extends State<LearnPage> {
                             Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
                           if (deck.family(w).isNotEmpty)
                             Text(deck.family(w).map((a) => a.key.lemma).join(', ')),
-                          for (final e in w.examples) Text('${e.edition} · ${e.ref} · ${e.form} · ${e.gloss}'),
+                          for (final e in w.examples)
+                            Text('${e.edition} · ${e.ref} · ${e.form} · ${e.gloss}'),
                         ],
                       ),
                     ),

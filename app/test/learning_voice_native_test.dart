@@ -14,7 +14,10 @@ void main() {
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
       if (call.method == 'voices') {
-        return [{'id': 'local-el', 'label': 'Device Greek'}, {'id': 42}];
+        return [
+          {'id': 'local-el', 'label': 'Device Greek'},
+          {'id': 42},
+        ];
       }
       return true;
     });

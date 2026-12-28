@@ -1855,4 +1855,6 @@ const french = {
   "Answer": "Réponse",
   "Check": "Vérifier",
   "occurrences": "occurrences",
+  "Choose editions to study together": "Choisir des éditions à étudier ensemble",
+  "Study a collection": "Étudier une collection",
 };

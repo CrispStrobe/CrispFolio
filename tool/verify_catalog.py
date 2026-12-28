@@ -17,6 +17,7 @@ HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "
 # order. Keep the two formats explicit so a missing digest cannot pass.
 WITNESS_PREFIXES = (
     "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "vn-independent-replacements.",
+    "author-expansion.", "otzar-etext-a.", "otzar-etext-b.", "otzar-dicta.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "lta-annotated.", "medieval-tei-research.lta-",
@@ -25,7 +26,8 @@ DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_ete
 CHECK_LICENCE = HQ | DIGEST_FIRST | {
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
     "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
-    "vn_independent_replacements",
+    "vn_independent_replacements", "author_expansion", "otzar_etext_a", "otzar_etext_b",
+    "otzar_dicta",
 }
 
 

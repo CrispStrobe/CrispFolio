@@ -8,7 +8,6 @@ const frenchMessages = {
   "Invalid vocabulary ID": "Identifiant de vocabulaire invalide",
   "Invalid mnemonic": "Aide-mémoire invalide",
   "Invalid review ID": "Identifiant de révision invalide",
-  "Invalid streak": "Série de réussites invalide",
   "Moss reader payload differs from the verified edition":
       "Les données du manuel de Moss diffèrent de l’édition vérifiée",
   "Unexpected Moss reading row": "Ligne inattendue dans le manuel de Moss",
@@ -971,6 +970,21 @@ const frenchMessages = {
       'Textes électroniques hébreux sous licence non commerciale ou partage à l’identique',
   'Judaica witness language mismatch': 'Incohérence de langue du témoin judaïque',
   'Unverified mixed Hebrew/Aramaic edition': 'Édition mixte hébreu-araméen non vérifiée',
+  'Scholarly correspondence and medieval Latin editions':
+      'Correspondance savante et éditions latines médiévales',
+  'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers': 'Correspondance de Hammer-Purgstall, Anselme de Cantorbéry, Fulbert de Chartres, Gilbert de Poitiers',
+  'Independent historical translations': 'Traductions historiques indépendantes',
+  'Historical translations sourced independently of Vetera Novis':
+      'Traductions historiques issues de sources indépendantes de Vetera Novis',
+  'Independent Judaica e-texts': 'Textes électroniques judaïques indépendants',
+  'Historical philosophy, lexicography, mystical and rabbinic works':
+      'Philosophie historique, lexicographie, œuvres mystiques et rabbiniques',
+  'Independent Judaica e-texts (Tier B)': 'Textes électroniques judaïques indépendants (niveau B)',
+  'Separately downloadable editions with share-alike or non-commercial terms': 'Éditions téléchargeables séparément sous conditions partage à l’identique ou non commerciales',
+  'Dicta rabbinic texts (OCR)': 'Textes rabbiniques de Dicta (OCR)',
+  'Page-matched unpointed and automatically pointed historical Hebrew OCR':
+      'OCR historique hébraïque alignée par page, non vocalisée et vocalisée automatiquement',
+  'Unverified Judaica edition': 'Édition judaïque non vérifiée',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

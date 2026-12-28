@@ -18,8 +18,16 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
   b.token('εἰς', after: ' ', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
   b.token('?', after: ' ');
   b.passage('2');
-  b.token('λόγος', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
-  b.token('λόγοι', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
+  b.token(
+    'λόγος',
+    after: ' ',
+    layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'},
+  );
+  b.token(
+    'λόγοι',
+    after: ' ',
+    layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'},
+  );
   return Pack.open(b.build());
 }
 
@@ -119,14 +127,19 @@ void main() {
     final last = exercises.last;
     profile.answer(last, LearningOutcome.incorrect, now);
     final queue = deck.contextualSession(
-      profile, now.add(const Duration(minutes: 11)), skill: LearningSkill.morphology,
-      limit: 1, newLimit: 1,
+      profile,
+      now.add(const Duration(minutes: 11)),
+      skill: LearningSkill.morphology,
+      limit: 1,
+      newLimit: 1,
     );
     expect(queue.single.contextId, last.contextId);
     expect(queue.single.edition, 'fixture');
     expect(profile.status(last.key), LearningStatus.unknown);
-    expect(deck.contextualSession(profile, now, skill: LearningSkill.morphology, newLimit: 0),
-        isEmpty);
+    expect(
+      deck.contextualSession(profile, now, skill: LearningSkill.morphology, newLimit: 0),
+      isEmpty,
+    );
   });
 
   test('WordUniverse-derived ease adapts to unaided days and lapses only', () {
@@ -146,5 +159,4 @@ void main() {
     final legacy = review.toJson()..remove('ease');
     expect(LearningReview.fromJson(legacy).easinessFactor, 2.5);
   });
-
 }
