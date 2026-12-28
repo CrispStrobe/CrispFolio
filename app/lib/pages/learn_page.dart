@@ -170,6 +170,7 @@ class _LearnPageState extends State<LearnPage> {
     final now = DateTime.now();
     List<LearningExercise> queue;
     switch (_skill) {
+      case LearningSkill.spelling:
       case LearningSkill.diacritics:
       case LearningSkill.morphology:
         queue = deck.contextualSession(profile, now, skill: _skill, newLimit: _pace, limit: 30);
@@ -437,6 +438,8 @@ class _LearnPageState extends State<LearnPage> {
             ),
             const SizedBox(height: 10),
             Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
+            if (e.skill == LearningSkill.spelling)
+              Text(tr('Restore the exact source form, including its diacritics.')),
             if (e.skill == LearningSkill.morphology)
               Text(tr('Give the edition’s POS and morphology tags.')),
             if (e.skill == LearningSkill.diacritics)
@@ -677,6 +680,10 @@ class _LearnPageState extends State<LearnPage> {
                     DropdownMenuItem(
                       value: LearningSkill.production,
                       child: Text(tr('Meaning → word')),
+                    ),
+                    DropdownMenuItem(
+                      value: LearningSkill.spelling,
+                      child: Text(tr('Spelling from context')),
                     ),
                     DropdownMenuItem(
                       value: LearningSkill.diacritics,

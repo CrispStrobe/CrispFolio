@@ -146,6 +146,7 @@ class LearningDeck extends LearningVocabulary {
   @override
   Iterable<LearningExercise> contextualExercises(LearningSkill skill) => switch (skill) {
     LearningSkill.diacritics => _diacriticExercises(),
+    LearningSkill.spelling => _clozeExercises(),
     LearningSkill.morphology => _morphologyExercises(),
     _ => const [],
   };
@@ -196,6 +197,52 @@ class LearningDeck extends LearningVocabulary {
           edition: pack.info.id,
         );
       }
+    }
+  }
+
+  /// Restore the exact attested surface form in a bounded context. Identical
+  /// displayed prompts with conflicting source answers are excluded, rather
+  /// than presenting a potentially ambiguous exercise as a spelling test.
+  Iterable<LearningExercise> _clozeExercises() sync* {
+    final candidates = <LearningExercise>[];
+    final answers = <String, Set<String>>{};
+    final text = pack.layer('text');
+    if (text == null) return;
+    for (final word in words) {
+      for (final example in word.examples) {
+        final answer = compose(example.form);
+        if (answer.isEmpty) continue;
+        final passage = pack.passageOf(example.token);
+        final start = pack.start(passage), end = pack.end(passage);
+        final visible = [
+          for (
+            var i = math.max(start, example.token - 6);
+            i < math.min(end, example.token + 7);
+            i++
+          )
+            i == example.token ? '____' : text.value(i),
+        ];
+        if (visible.length < 2) continue;
+        final prompt = [visible.join(' '), example.gloss, example.pos, example.morph]
+            .where((s) => s.isNotEmpty)
+            .join(' · ');
+        (answers[prompt] ??= {}).add(answer);
+        candidates.add(
+          LearningExercise(
+            word.key,
+            LearningSkill.spelling,
+            prompt,
+            answer,
+            example.ref,
+            const [],
+            contextId: _context(example, example.token - start, answer),
+            edition: pack.info.id,
+          ),
+        );
+      }
+    }
+    for (final exercise in candidates) {
+      if (answers[exercise.prompt]!.length == 1) yield exercise;
     }
   }
 
@@ -601,6 +648,38 @@ class LearningProfile {
     final id = _id(exercise.key, exercise.skill, exercise.contextId);
     final state = _reviews.putIfAbsent(id, () => LearningReview(due: now.toUtc()));
     state.answer(outcome, now);
+  }
+
+  /// Aggregate private review progress without leaking lexical IDs or notes.
+  /// A contextual card is counted separately from vocabulary recognition.
+  Map<String, Object?> summary(DateTime now) {
+    final skills = <String, Object?>{};
+    for (final skill in LearningSkill.values) {
+      var scheduled = 0, due = 0, mastered = 0, correct = 0, missed = 0;
+      var assisted = 0, selfAssessed = 0;
+      for (final entry in _reviews.entries) {
+        final parts = jsonDecode(entry.key) as List;
+        if (parts[1] != skill.name) continue;
+        final review = entry.value;
+        scheduled++;
+        if (!review.due.isAfter(now)) due++;
+        if (review.mastered) mastered++;
+        correct += review.successes;
+        missed += review.failures;
+        assisted += review.assisted;
+        selfAssessed += review.selfAssessed;
+      }
+      skills[skill.name] = {
+        'scheduled': scheduled,
+        'due': due,
+        'mastered': mastered,
+        'correct': correct,
+        'incorrect': missed,
+        'assisted': assisted,
+        'self_assessed': selfAssessed,
+      };
+    }
+    return {'skills': skills, 'declared': _declared.length};
   }
 
   Map<String, Object?> toJson() => {
