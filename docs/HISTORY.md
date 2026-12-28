@@ -4,6 +4,45 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-27
 
+- **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,
+  *La Grivoise*, Villard and *Vitae sanctorum*.** Generalized the Porete conversion into
+  `tool/wikisource_manuscripts.py`, driven by `tool/wikisource_manuscripts_works.json`:
+  proofread-page fetching, page-quality checks, manuscript-template expansion, chaptered
+  prose, verse with folio references, page-by-page prose, gallery lists and output digests.
+  Reproduces the Porete TEI byte for byte (SHA-256 `8ce862f0…`). Added Marguerite de
+  Navarre’s *La Coche* from Chantilly, Musée Condé, Ms 522 (1542): 88 folio sections
+  (2r–45v), 1,402 verse lines. Also added the anonymous *Livre des esperitz* from Cambridge,
+  Trinity College, MS O.8.29 (mid-15th century): eight page sections; Turold’s *Chanson de
+  Roland* from Oxford MS Digby 23 (143 folio sections, mixed Wikisource quality);
+  *La Grivoise du temps ou la Charoloise* (1747 manuscript, 610 page sections);
+  Villard de Honnecourt’s 66-caption plate list (finding aid only); and a partial Latin
+  *Vitae sanctorum* (Clermont MS 149, 11 pages only). Also added *Le langaige du Bresil*
+  (BnF fr. 24269, c. 1540), a three-folio French-Tupi vocabulary. Published at `418596a`.
+
+- **Marguerite Porete, *Mirouer des simples ames*.** Added the full Middle French TEI
+  (table of contents, opening poem, Prologue and 138 chapters, closing poem) to the
+  `wikisource-french` collection, made from the proofread pages of the Chantilly
+  manuscript scan on French Wikisource. Tool `tool/porete_tei.py`; published in
+  `cstr/crispfolio-sources` at `6e345ad`.
+
+- **Early modern philosophy and theology.** Added the `early-modern-thought` collection
+  with 14 public-domain Project Gutenberg works: Montaigne, Descartes (Latin and English),
+  Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther.
+
+- **Political philosophy from Project Gutenberg.** Added the `political-philosophy` collection
+  with 13 public-domain English texts: Machiavelli, Hobbes, Locke, Adam Smith, Mill, Marx and
+  Engels, Paine and Wollstonecraft. Snapshot `tool/political_philosophy_works.json`; PG files
+  verbatim with their licence.
+
+- **Bibliothek der Kirchenväter batch.** `tool/import_bkv.py` converts the
+  downloaded BKV EPUBs with the same text extraction as the HF aggregation,
+  audits translators per item and adds 195 cleared works to `public-domain`
+  (197 BKV works in the collection); 59 are held pending (Stegmann, Mitterer,
+  Eberhard and missing years). `importBkv` now reads mixed-case `Kapitel`
+  headings and spaced page markers (`S. 8 Text`) while leaving `S. 24 f.`
+  citations alone. `tool/download_bkv.py` fetches EPUBs with 11-second waits. Published in
+  `cstr/crispfolio-sources` at `e0a79e9` (137 new files, 139 BKV works total); a further commit `ae8b9c7` adds the 8 political-philosophy works; `a9fb42f` adds the next BKV batch (172 new files); `805ebda` adds 12 more BKV texts and 5 more political-philosophy works (13 total); `ca67c33` adds the next BKV batch (8 files); `fbc8325` adds the `early-modern-thought` collection (14 works) and 3 more BKV files.
+
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).

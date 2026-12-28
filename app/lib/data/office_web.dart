@@ -72,7 +72,18 @@ class Desk {
   void _hear(Worker worker, Completer<Worker?> ready, JSArray<JSAny?> message) {
     final parts = message.toDart;
     if (parts.length == 1) {
-      if (!ready.isCompleted) ready.complete(_closed ? null : worker);
+      if (ready.isCompleted) return;
+      const revision = String.fromEnvironment('GIT_HASH_FULL');
+      if (revision.isNotEmpty && (parts.single as JSString).toDart != 'ready:$revision') {
+        // A cached worker may use a different job format. Run this page's
+        // matching implementation locally before sending any text or files.
+        worker.terminate();
+        _worker = null;
+        _fallback = true;
+        ready.complete(null);
+        return;
+      }
+      ready.complete(_closed ? null : worker);
       return;
     }
     final id = (parts[0] as JSNumber).toDartInt, job = _open[id];

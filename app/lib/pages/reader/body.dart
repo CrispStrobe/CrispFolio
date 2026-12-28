@@ -233,6 +233,47 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
+  ReadingWorkspace? _restored;
+
+  Future<void> _workspaces() async {
+    final item = await showDialog<ReadingWorkspace>(
+      context: context,
+      builder: (_) => _Workspaces(_controller!, roomy: _roomy),
+    );
+    if (item != null && mounted) await _restoreWorkspace(item);
+  }
+
+  Future<void> _restoreWorkspace(ReadingWorkspace item) async {
+    final controller = _controller!;
+    try {
+      final result = await controller.restoreWorkspace(item, roomy: _roomy);
+      if (!mounted) return;
+      if (result == null) {
+        _shelf!.notices.say(
+          tr('The saved passage no longer matches this edition.'),
+          kind: NoticeKind.warning,
+        );
+        return;
+      }
+      _restored = item;
+      _clearTokenReveal();
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      if (result.opened.any(
+        (p) => item.alignments[p.info.id] != ReadingWorkspace.alignment(_info, p.info),
+      )) {
+        _shelf!.notices.say(
+          tr('The word alignment has changed since this workspace was saved.'),
+          kind: NoticeKind.warning,
+        );
+      }
+      if (result.opened.any((p) => Shelf.isMachine(p.info.id))) _warn();
+      _maybeOpenInitialDetail();
+      _syncRouteUrl();
+    } on Exception catch (e) {
+      if (mounted) _shelf!.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   /// Fetches the texts that a link wants beside this one, and shows them all.
   Future<void> _downloadCompared(List<String> ids) async {
     final shelf = _shelf!;
@@ -248,7 +289,12 @@ class _ReaderState extends State<_Reader> {
       }
       if (!mounted) return;
     }
-    if (ids.any(shelf.has)) await _openCompared(widget.compared);
+    if (!ids.any(shelf.has)) return;
+    if (_restored case final item?) {
+      await _restoreWorkspace(item);
+    } else {
+      await _openCompared(widget.compared);
+    }
   }
 
   Future<void> _openCompared(List<String> ids) async {
@@ -1192,6 +1238,7 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
         if (_info.id.startsWith('sefaria.bavli.'))
           (
             Icons.link,

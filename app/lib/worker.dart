@@ -69,5 +69,6 @@ Future<void> main() async {
     final kind = (parts[1] as JSString).toDart, given = (parts[2] as JSArray<JSAny?>).toDart;
     last = last.then((_) => work(id, kind, given));
   }).toJS;
-  scope.postMessage(['ready'.toJS].toJS);
+  const revision = String.fromEnvironment('GIT_HASH_FULL');
+  scope.postMessage(['ready:$revision'.toJS].toJS);
 }

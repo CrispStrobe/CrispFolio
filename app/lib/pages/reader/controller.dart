@@ -6,6 +6,7 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, 
 import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
 import '../../data/reading_view.dart';
+import '../../data/reading_workspace.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
 import '../../words/words.dart';
@@ -453,12 +454,67 @@ class ReaderController extends ChangeNotifier {
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 
+  ReadingWorkspace snapshot(String name, {required bool roomy}) => ReadingWorkspace(
+    name: name.trim(),
+    source: info.id,
+    ref: _pack.refs[current.value],
+    start: citedRangeStartRef,
+    end: citedRangeEndRef,
+    editions: [for (final p in compared) p.info.id, for (final c in requestedCommentaries) c.id],
+    alignments: {for (final p in compared) p.info.id: ?ReadingWorkspace.alignment(info, p.info)},
+    view: viewFor(roomy: roomy),
+    preset: shelf.studyPreset,
+    bySentence: shelf.bySentence,
+  );
+
+  /// Leave the current study untouched if its saved reference no longer resolves.
+  /// Stale columns are cleared even when every requested edition is missing.
+  Future<CompareResult?> restoreWorkspace(ReadingWorkspace item, {required bool roomy}) async {
+    if (item.source != info.id) return null;
+    int? resolve(String? ref) {
+      if (ref == null) return null;
+      final matches = _pack.find(ref);
+      return matches.length == 1 && _pack.refs[matches.single] == ref ? matches.single : null;
+    }
+
+    final at = resolve(item.ref), start = resolve(item.start), end = resolve(item.end);
+    if (at == null || item.start != null && start == null || item.end != null && end == null) {
+      return null;
+    }
+    final result = await compareWith(item.editions, roomy: roomy, replace: true);
+    _citedRange = start == null ? null : (start: start, end: end ?? start);
+    _missingRef = null;
+    _detail = null;
+    _following = false;
+    shelf.studyPreset = item.preset;
+    shelf.bySentence = item.bySentence;
+    if (_beside == null) {
+      shelf.beside.remove(info.id);
+    } else {
+      shelf.beside[info.id] = _beside!.info.id;
+    }
+    shelf.views[info.id] = item.view;
+    if (current.value != at) {
+      _earlier.add(current.value);
+      _later.clear();
+    }
+    _anchor = current.value = at;
+    savePlace(persist: false);
+    notifyListeners();
+    await shelf.saveSettings();
+    return result;
+  }
+
   /// Puts the texts with [ids] beside this one, as a link asks for: one in any
   /// view that shows two, and several compatible editions (Bibles, Plato
   /// Burnet + Loeb + Jowett, etc.) side by side in columns. Commentaries are
   /// tracked for the study-notes pane, and missing or incompatible editions are
   /// recorded explicitly without silently substituting another edition.
-  Future<CompareResult> compareWith(Iterable<String> ids, {required bool roomy}) async {
+  Future<CompareResult> compareWith(
+    Iterable<String> ids, {
+    required bool roomy,
+    bool replace = false,
+  }) async {
     final others = <Pack>[];
     final commentaries = <PackInfo>[];
     final missing = <String>[];
@@ -492,6 +548,10 @@ class ReaderController extends ChangeNotifier {
       } else {
         incompatible.add(other.info);
       }
+    }
+    if (replace) {
+      _beside = null;
+      _extraColumns.clear();
     }
     _requestedCommentaries = commentaries;
     _missingCompared = missing;

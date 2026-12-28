@@ -40,7 +40,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) =>
 
 ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
 
-class _FolderModels implements ModelStore, Closeable {
+class _FolderModels implements ModelStore, StoredModelFiles, Closeable {
   _FolderModels(this._folder);
 
   final String _folder;
@@ -54,6 +54,12 @@ class _FolderModels implements ModelStore, Closeable {
 
   @override
   Future<Set<String>> installed() async => _library.installedModels;
+
+  @override
+  Set<String> get storedFiles => {
+    for (final m in allModels)
+      if (_library.modelFile(m.id).existsSync()) m.id,
+  };
 
   @override
   Future<void> get(

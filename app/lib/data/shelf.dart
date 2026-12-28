@@ -17,10 +17,12 @@ import 'diacritics_fonts.dart';
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'reading_workspace.dart';
 import 'secrets.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
+import 'study_preset.dart';
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
 typedef Linker = Future<Uint8List> Function(
@@ -203,6 +205,7 @@ class Shelf extends ChangeNotifier
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
+  StudyPreset studyPreset = StudyPreset.automatic;
   final studyLayouts = <String, Map<String, String>>{};
   final _nlpSelections = <String, String>{};
 
@@ -249,6 +252,19 @@ class Shelf extends ChangeNotifier
   /// The text shown beside another one.
   Map<String, String> beside = {};
   final parallelHistory = ParallelHistory();
+  final workspaces = <ReadingWorkspace>[];
+
+  Future<void> saveWorkspace(ReadingWorkspace item) {
+    workspaces.removeWhere((w) => w.source == item.source && w.name == item.name);
+    workspaces.insert(0, item);
+    return saveSettings(quiet: true);
+  }
+
+  Future<void> deleteWorkspace(ReadingWorkspace item) {
+    workspaces.remove(item);
+    return saveSettings(quiet: true);
+  }
+
   // Only hashes live here. The actual links are layers on installed packs.
   final _alignmentCache = <(String, String), (String, String, String)>{};
 
@@ -571,6 +587,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Set<String> installedModels = {};
+  Set<String> storedModels = {};
 
   /// How much is done, for models being downloaded.
   final modelDownloads = <String, double>{};
@@ -681,6 +698,7 @@ class Shelf extends ChangeNotifier
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
+      studyPreset = StudyPreset.values.asNameMap()[s['studyPreset']] ?? StudyPreset.automatic;
       studyLayouts.clear();
       if (s['studyLayouts'] case final Json layouts) {
         for (final entry in layouts.entries) {
@@ -706,6 +724,10 @@ class Shelf extends ChangeNotifier
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
       parallelHistory.restore(s['parallelHistory']);
+      workspaces.clear();
+      if (s['workspaces'] case final List<Object?> saved) {
+        workspaces.addAll(saved.map(ReadingWorkspace.parse).whereType<ReadingWorkspace>());
+      }
       _alignmentCache.clear();
       if (s['alignmentCache'] case final List<Object?> entries) {
         for (final entry in entries.take(128)) {
@@ -839,6 +861,10 @@ class Shelf extends ChangeNotifier
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    storedModels = switch (_models) {
+      build.StoredModelFiles(:final storedFiles) => storedFiles,
+      _ => installedModels,
+    };
     _modelsKnown = true;
     await _loadPrepared();
     library.notify();
@@ -1206,10 +1232,12 @@ class Shelf extends ChangeNotifier
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
+      'studyPreset': studyPreset.name,
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
       'parallelHistory': parallelHistory.toJson(),
+      'workspaces': [for (final item in workspaces) item.toJson()],
       'alignmentCache': [
         for (final e in _alignmentCache.entries)
           [e.key.$1, e.key.$2, e.value.$1, e.value.$2, e.value.$3],

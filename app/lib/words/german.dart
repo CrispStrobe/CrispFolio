@@ -1,5 +1,110 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  // Model catalogue
+  "Model catalogue": "Modellkatalog",
+  "Search models": "Modelle suchen",
+  "Model task": "Modellaufgabe",
+  "All tasks": "Alle Aufgaben",
+  "No matching models": "Keine passenden Modelle",
+  "Arabic word inspection": "Arabische Wortanalyse",
+  "CrispNLP passage prediction": "CrispNLP-Analyse einer Textstelle",
+  "Passage alignment": "Stellenabgleich",
+  "Word alignment": "Wortabgleich",
+  "Morphology": "Morphologie",
+  "Vocalization": "Vokalisierung",
+  "OCR": "OCR",
+  "Page layout": "Seitenlayout",
+  "Statistical alignment": "Statistischer Abgleich",
+  "Neural alignment": "Neuronaler Abgleich",
+  "Supervised alignment": "Überwachter Abgleich",
+  "Many languages": "Viele Sprachen",
+  "Languages": "Sprachen",
+  "Language pairs": "Sprachpaare",
+  "Bible only": "Nur Bibeltexte",
+  "Download size": "Downloadgröße",
+  "Stored size": "Speicherbedarf",
+  "Estimated memory per worker": "Geschätzter Arbeitsspeicher pro Worker",
+  "Memory": "Arbeitsspeicher",
+  "Evaluation": "Auswertung",
+  "Evaluation report": "Auswertungsbericht",
+  "{0} and {1} more": "{0} und {1} weitere",
+  "Available to download": "Zum Download verfügbar",
+  "Available offline": "Offline verfügbar",
+  "Available only to existing installations": "Nur bei vorhandener Installation verfügbar",
+  "Available in the browser app": "In der Browser-App verfügbar",
+  "Loaded by the browser during OCR": "Wird bei der Texterkennung im Browser geladen",
+  "Selected in OCR settings": "In den OCR-Einstellungen ausgewählt",
+  "Choose a local GGUF in OCR settings": "In den OCR-Einstellungen eine lokale GGUF-Datei wählen",
+  "Licence unavailable in this distribution": "Lizenz für diese Ausgabe nicht verfügbar",
+  "Exceeds the browser model size limit": "Überschreitet die Modellgrößengrenze des Browsers",
+  "Requires at least two browser workers": "Erfordert mindestens zwei Browser-Worker",
+  "Requires desktop conversion of translation weights":
+      "Erfordert die Konvertierung des Übersetzungsmodells auf dem Desktop",
+  "Requires CrispASR in the desktop app": "Erfordert CrispASR in der Desktop-App",
+  "Requires CrispEmbed in the native app": "Erfordert CrispEmbed in der nativen App",
+  "Requires the CrispASR library (CRISPASR_LIBRARY)":
+      "Erfordert die CrispASR-Bibliothek (CRISPASR_LIBRARY)",
+  "Requires the CrispEmbed OCR library (CRISPEMBED_LIBRARY)":
+      "Erfordert die CrispEmbed-OCR-Bibliothek (CRISPEMBED_LIBRARY)",
+  "Requires the CrispNLP helper (CRISPNLP_EXECUTABLE)":
+      "Erfordert das CrispNLP-Hilfsprogramm (CRISPNLP_EXECUTABLE)",
+  "Requires the CrispNLP helper in the desktop app":
+      "Erfordert das CrispNLP-Hilfsprogramm in der Desktop-App",
+  "OCR needs working memory in addition to the model weights.":
+      "Für die Texterkennung wird zusätzlich zu den Modellgewichten Arbeitsspeicher benötigt.",
+  "Uses shared Strong’s numbers or co-occurrence from the two texts. Arabic uses clitic stemming.": "Verwendet gemeinsame Strong-Nummern oder gemeinsame Vorkommen in beiden Texten. Für Arabisch werden Klitika bei der Stammfindung berücksichtigt.",
+  "Small reference samples with German and English translations of Arabic, Ancient Greek, Latin and Hebrew.": "Kleine Referenzstichproben mit deutschen und englischen Übersetzungen aus dem Arabischen, Altgriechischen, Lateinischen und Hebräischen.",
+  "Uses rules for possible roots, clitics and word forms when the edition lacks annotation.": "Nutzt Regeln für mögliche Wurzeln, Klitika und Wortformen, wenn die Ausgabe keine Annotation enthält.",
+  "Browser OCR loads language data from the app’s origin when first used.":
+      "Bei der ersten Texterkennung lädt der Browser die Sprachdaten vom Server der App.",
+  "Browser OCR results for historical print and Fraktur on the report’s scan samples.": "OCR-Ergebnisse des Browsers für historischen Druck und Fraktur anhand der Scanstichproben im Bericht.",
+  "Passage matching is offered for editions with different divisions.":
+      "Der Stellenabgleich steht für unterschiedlich gegliederte Ausgaben zur Verfügung.",
+  "The reader allows experimental use outside the listed pairs.":
+      "Im Lesemodus ist die experimentelle Nutzung mit anderen Sprachpaaren möglich.",
+  "Held-out POS and span scores on the treebanks and model revisions listed in the report.": "Wortarten- und Segmentgrenzenwerte auf zurückgehaltenen Daten aus den im Bericht genannten Baumbanken und Modellrevisionen.",
+  "Source checkpoint report: 1.4% character error on 249 held-out Latin print pages; long-s F1 0.996.": "Bericht zum Ausgangsmodell mit 1,4 % Zeichenfehlern auf 249 zurückgehaltenen lateinischen Druckseiten und F1 0,996 für das lange s.",
+  "Word confidence calibrated on WikiNews.":
+      "Konfidenz der Wortvorhersagen auf WikiNews kalibriert.",
+  "Word confidence calibrated on the Nakdimon test texts.":
+      "Konfidenz der Wortvorhersagen auf den Nakdimon-Testtexten kalibriert.",
+  "Experimental model with uncalibrated confidence.":
+      "Experimentelles Modell mit unkalibrierter Konfidenz.",
+  "Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print.": "Kompakte Qwen3.5-2B-Feinabstimmung für neuere lateinische Drucke, darunter Ausgaben aus dem 19. und 20. Jahrhundert.",
+  "Qwen2-VL-2B Arabic OCR preserving vocalization/tashkeel and classical typography.": "Arabische Texterkennung mit Qwen2-VL-2B, die Vokalzeichen und klassische Typografie bewahrt.",
+  "2-4 MB GGUF for 15th-19th c. German Fraktur & Early Modern print; preserves long s.": "2–4 MB großes GGUF für deutsche Fraktur und frühneuzeitliche Drucke des 15. bis 19. Jahrhunderts. Das lange s bleibt erhalten.",
+  "Ultra-lightweight 3 MB LSTM GGUF for 19th-20th c. German Fraktur.":
+      "Kompaktes LSTM-GGUF mit 3 MB für deutsche Fraktur aus dem 19. und 20. Jahrhundert.",
+  "Lightweight CPU Arabic line OCR GGUF.":
+      "Kompaktes GGUF für arabische Zeilenerkennung auf der CPU.",
+  "Compare folio scans": "Blattaufnahmen vergleichen",
+  "Link zoom and pan": "Zoom und Bildausschnitt koppeln",
+  "Choose comparison witness": "Textzeugen zum Vergleich wählen",
+  "Same witness": "Derselbe Textzeuge",
+  "No folio scans available": "Keine Blattaufnahmen verfügbar",
+  "Scan unavailable": "Aufnahme nicht verfügbar",
+  "Rotate clockwise": "Im Uhrzeigersinn drehen",
+  "Center selected line": "Ausgewählte Zeile zentrieren",
+  "Select folio": "Blatt wählen",
+  "Scan controls": "Bildsteuerung",
+  "Reading workspaces": "Leseumgebungen",
+  "Remove workspace “{0}”?": "Leseumgebung „{0}“ entfernen?",
+  "Your editions, notes and word links will be kept.":
+      "Ausgaben, Notizen und Wortverknüpfungen bleiben erhalten.",
+  "Workspace name": "Name der Leseumgebung",
+  "Reopen a saved layout": "Gespeicherte Ansicht öffnen",
+  "Remove workspace": "Leseumgebung entfernen",
+  "The saved passage no longer matches this edition.":
+      "Die gespeicherte Stelle passt nicht mehr zu dieser Ausgabe.",
+  "The word alignment has changed since this workspace was saved.":
+      "Die Wortzuordnung hat sich seit dem Speichern dieser Leseumgebung geändert.",
+  "Follow the text": "Dem Text folgen",
+  "Study preset": "Studienprofil",
+  "Biblical studies": "Bibelwissenschaft",
+  "Quranic studies": "Koranwissenschaft",
+  "Classical philology": "Klassische Philologie",
+  "Historical texts": "Historische Texte",
+  "Manuscript research": "Handschriftenkunde",
   "Same editorial address; approximate sentence match.":
       "Gleiche Editionsstelle; ungefähre Satzzuordnung.",
   "Same editorial address; estimated position within it.":

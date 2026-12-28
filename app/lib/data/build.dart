@@ -15,6 +15,11 @@ export 'build_io.dart'
 
 typedef VerseScanner = Future<List<Json>> Function(String text, CancellationToken cancel);
 
+/// Native weights can still be removed after uninstalling their runtime.
+abstract interface class StoredModelFiles {
+  Set<String> get storedFiles;
+}
+
 /// Models on this device.
 abstract interface class ModelStore {
   /// Whether this device can take [model] in.

@@ -1,0 +1,81 @@
+"""Write a digest list for the web reader and check a staged or published release."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.request import urlopen
+
+
+REQUIRED = {
+    'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'main.dart.wasm',
+    'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs',
+    'model-inventory.json', 'version.json',
+}
+
+
+def validate_inventory(data):
+    entries = json.loads(data)['models']
+    ids = set()
+    for entry in entries:
+        name = entry['id']
+        if not name or name in ids or not all(entry[k] for k in ('tasks', 'source', 'licence')):
+            raise ValueError(f'Incomplete or duplicate model {name}')
+        if 'sha256' in entry and not re.fullmatch('[a-f0-9]{64}', entry['sha256']):
+            raise ValueError(f'Invalid model digest for {name}')
+        ids.add(name)
+    if not {'statistical', 'links', 'links-ugarit', 'links-awesome'} <= ids:
+        raise ValueError('Missing word alignment methods')
+    return len(ids)
+
+
+def make(site):
+    commit = json.loads((site / 'version.json').read_bytes())['commit']
+    names = REQUIRED | {p.name for p in site.glob('main.dart*') if p.is_file()}
+    manifest = {'commit': commit, 'models': validate_inventory((site / 'model-inventory.json').read_bytes())}
+    digests = manifest['sha256'] = {}
+    for name in sorted(names):
+        data = (site / name).read_bytes()
+        if not data:
+            raise ValueError(f'Empty release file {name}')
+        digests[name] = hashlib.sha256(data).hexdigest()
+    (site / 'reader-release.json').write_text(json.dumps(manifest, indent=2) + '\n')
+
+
+def check(read, commit):
+    version = json.loads(read('version.json'))
+    manifest = json.loads(read('reader-release.json'))
+    if version['commit'] != commit or manifest['commit'] != commit:
+        raise ValueError('Different reader revision')
+    if not REQUIRED <= set(manifest['sha256']):
+        raise ValueError('Incomplete release')
+    for name, digest in manifest['sha256'].items():
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.', '..'):
+            raise ValueError('Invalid asset name')
+        data = read(name)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f'Stale or damaged asset {name}')
+        if name == 'model-inventory.json' and validate_inventory(data) != manifest['models']:
+            raise ValueError('Model inventory changed')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('site', help='Build directory or deployed HTTPS site')
+    parser.add_argument('--check', metavar='COMMIT', help='Verify against a full commit ID')
+    args = parser.parse_args()
+    if args.check:
+        if not re.fullmatch('[0-9a-f]{40}', args.check):
+            parser.error('Supply a full commit ID')
+
+        def read(name):
+            if args.site.startswith('https://'):
+                with urlopen(f"{args.site.rstrip('/')}/{name}?v={args.check}", timeout=60) as response:
+                    return response.read()
+            return (Path(args.site) / name).read_bytes()
+
+        check(read, args.check)
+        print(f'Checked web assets and catalogue for {args.check}')
+    else:
+        make(Path(args.site))

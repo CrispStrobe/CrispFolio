@@ -262,108 +262,123 @@ class _WordDetailsState extends State<_WordDetails> {
                 style: theme.textTheme.bodySmall,
               ),
             ),
-        StudySections('word', [
-          if (_served)
-            StudySection('articles', tr('Dictionary articles'), [
-              Later<List<Json>>(
-                _entries,
-                key: ObjectKey(_entries),
-                explain: explain,
-                (entries) => entries.isNotEmpty
-                    ? Entries([
-                        if (_arabic) ...entries.where((e) => e['dictionary'] == 'lane-ar'),
-                        ...entries.where((e) => !_arabic || e['dictionary'] != 'lane-ar'),
-                      ])
-                    : Message(tr('No dictionary article found for this form.')),
-              ),
-            ]),
-          StudySection('word', tr('Word study'), [
-            ?_points(context, word.$2),
-            if (dafReading case (final language, final root))
-              Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
-            if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
-            if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
-              OutlinedButton.icon(
-                icon: const Icon(Icons.download),
-                label: Text(tr('Download CAMeL Morph readings')),
-                onPressed: _shelf.downloads.containsKey(info.id)
-                    ? null
-                    : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
-              ),
-            if (widget.beside?.call(_pack) case final other? when linked(_pack, other)) ...[
-              _Counterparts(
-                _pack,
-                word.$2,
-                word.$3,
-                other,
-                key: ValueKey((word.$2, other.info.id)),
-                onChanged: widget.onLinked,
-              ),
-              _Renderings(_pack, word.$2, other, key: ValueKey(('all', word.$2, other.info.id))),
-            ],
-            if (_pack.layerNames.contains('segment')) ...[
-              SourceCredit(info),
-              Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
-            ],
-            for (final (i, part) in _parts.indexed)
-              _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
-            if (canEditReadings(_shelf, _pack))
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: Text(tr('Add a reading of a witness…')),
-                  onPressed: () => editReading(context, _pack, words: (word.$2, word.$3)),
+        StudySections(
+          'word',
+          [
+            if (_served)
+              StudySection('articles', tr('Dictionary articles'), [
+                Later<List<Json>>(
+                  _entries,
+                  key: ObjectKey(_entries),
+                  explain: explain,
+                  (entries) => entries.isNotEmpty
+                      ? Entries([
+                          if (_arabic) ...entries.where((e) => e['dictionary'] == 'lane-ar'),
+                          ...entries.where((e) => !_arabic || e['dictionary'] != 'lane-ar'),
+                        ])
+                      : Message(tr('No dictionary article found for this form.')),
                 ),
-              ),
-          ]),
-          StudySection('sentence', tr('Translation'), [
-            _Sentence(_pack, word.$2, onWord: widget.onWord),
-            if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
-          ]),
-          StudySection('sources', tr('More dictionaries'), [
-            if (!kIsWeb && daf != null && dafReading == null)
-              TextButton(
-                onPressed: () => dafWord(context, daf, shownHeadline),
-                child: Text(tr('Send word to talmud.dev · Language and root')),
-              ),
-            if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
-              ReadingAids(
-                _pack,
-                kinds: {
-                  if (!_served && !_arabic) AidKind.dictionary,
-                  if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
-                },
-              ),
-            if (_served || _arabic)
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
-                children: [
-                  if (_arabic) ..._arabicDictionaries(),
-                  ReadingAids(_pack, kinds: const {AidKind.dictionary}),
-                ],
-              ),
-            if (info.language.startsWith('de'))
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.travel_explore),
-                  label: Text(tr('Look up in Grimm and other dictionaries')),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+              ]),
+            StudySection('word', tr('Word study'), [
+              ?_points(context, word.$2),
+              if (dafReading case (final language, final root))
+                Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
+              if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
+              if (info.id == 'munqidh' &&
+                  !_shelf.forStore &&
+                  _pack.layer('camelCandidates') == null)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.download),
+                  label: Text(tr('Download CAMeL Morph readings')),
+                  onPressed: _shelf.downloads.containsKey(info.id)
+                      ? null
+                      : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
+                ),
+              if (_pack.layerNames.contains('segment')) ...[
+                SourceCredit(info),
+                Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
+              ],
+              for (final (i, part) in _parts.indexed)
+                _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
+              if (canEditReadings(_shelf, _pack))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.edit_outlined, size: 18),
+                    label: Text(tr('Add a reading of a witness…')),
+                    onPressed: () => editReading(context, _pack, words: (word.$2, word.$3)),
+                  ),
+                ),
+            ]),
+            StudySection('sentence', tr('Translation'), [
+              if (widget.beside?.call(_pack) case final other? when linked(_pack, other)) ...[
+                _Counterparts(
+                  _pack,
+                  word.$2,
+                  word.$3,
+                  other,
+                  key: ValueKey((word.$2, other.info.id)),
+                  onChanged: widget.onLinked,
+                ),
+                _Renderings(_pack, word.$2, other, key: ValueKey(('all', word.$2, other.info.id))),
+              ],
+              _Sentence(_pack, word.$2, onWord: widget.onWord),
+              if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
+            ]),
+            StudySection('sources', tr('More dictionaries'), [
+              if (!kIsWeb && daf != null && dafReading == null)
+                TextButton(
+                  onPressed: () => dafWord(context, daf, shownHeadline),
+                  child: Text(tr('Send word to talmud.dev · Language and root')),
+                ),
+              if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
+                ReadingAids(
+                  _pack,
+                  kinds: {
+                    if (!_served && !_arabic) AidKind.dictionary,
+                    if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
+                  },
+                ),
+              if (_served || _arabic)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
+                  children: [
+                    if (_arabic) ..._arabicDictionaries(),
+                    ReadingAids(_pack, kinds: const {AidKind.dictionary}),
+                  ],
+                ),
+              if (info.language.startsWith('de'))
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.travel_explore),
+                    label: Text(tr('Look up in Grimm and other dictionaries')),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ]),
-          if (_arabic && (_morphs.any((m) => m != null) || _evidence.any((e) => e != null)))
-            StudySection('guesses', tr('Suggested analyses'), [
-              for (final (i, part) in _parts.indexed)
-                _part(context, part, i, word.$2 + i, alone: _parts.length == 1, suggestions: true),
-            ], collapsed: true),
-        ]),
+            ]),
+            if (_arabic && (_morphs.any((m) => m != null) || _evidence.any((e) => e != null)))
+              StudySection('guesses', tr('Suggested analyses'), [
+                for (final (i, part) in _parts.indexed)
+                  _part(
+                    context,
+                    part,
+                    i,
+                    word.$2 + i,
+                    alone: _parts.length == 1,
+                    suggestions: true,
+                  ),
+              ], collapsed: true),
+          ],
+          first: _parts.any((p) => p['guess'] == null && (p['lemma'] != null || p['morph'] != null))
+              ? 'word'
+              : null,
+        ),
         const SizedBox(height: 12),
         Text(
           '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.shownTitle}',

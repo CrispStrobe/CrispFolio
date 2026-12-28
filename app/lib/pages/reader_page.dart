@@ -25,6 +25,7 @@ import '../data/parsha.dart';
 import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/reading_workspace.dart';
 import '../data/routes.dart';
 import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
@@ -72,6 +73,7 @@ part 'reader/row.dart';
 part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
+part 'reader/workspaces.dart';
 
 /// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the
 /// reader left it. [compared] opens parallel editions alongside it; [query]
