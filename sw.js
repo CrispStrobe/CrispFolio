@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-822aa7ea';
+const CACHE_VERSION = '0.2.0+2-b4c41834';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
