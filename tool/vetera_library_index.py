@@ -76,6 +76,8 @@ def parallel_origins(path,reg,root=ROOT):
     for r in reg['works']:
         if r['language']==r['original_language']:continue
         a=by[(r['slug'],r['language'])];o=old[r['slug']];coverage=r['coverage']
+        from vn_legacy_holds import held
+        if held(o):raise ValueError('held legacy original cannot be a parallel companion')
         if (a['old_file'],a['old_sha256'],a['original_language'],a['new_sha256'])!=(o['file'],o['sha256'],o['language'],r['metadata']['sha256']) or not REV.fullmatch(a['old_revision']):raise ValueError('invalid original alignment pin')
         if (len(a['shared']),len(a['left_only']),len(a['right_only']),a['ordered'])!=(coverage['shared'],coverage['original_only'],coverage['translation_only'],coverage['ordered']):raise ValueError('alignment coverage mismatch')
         yield r,o,a

@@ -57,6 +57,8 @@ def validated(row, raw):
 
 
 def record(row):
+    from vn_legacy_holds import held
+    if held(row):raise ValueError('held legacy VN witness')
     a,w,lang=map(slug,(row['author_id'],row['slug'],row['language']))
     m=row['metadata'];lic=m['licence'];t=tier(lic)
     if m['holds'] or not row.get('review') or t not in ('A','B'):

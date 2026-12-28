@@ -97,7 +97,8 @@ def build():
             'policy': 'Per-language exclusions. Incomplete and unreviewed are not a finding of copyright restriction. No blocked access bypass; no new use of uncertain rights. Alternative leads are not acquisition permits.',
             'inventory_rows': len(seen), 'inventory_states': dict(sorted(states.items())),
             'uninspected_candidates': states['candidate'], 'counts': counts,
-            'records': records, 'partial_published': partial}
+            'records': records, 'partial_published': partial,
+            'legacy_exposure': load('vn_legacy_exposure.json')}
 
 
 def esc(value):
@@ -139,7 +140,7 @@ def markdown(d):
     for r in d['partial_published']:
         lines.append(f"| {esc(r['title'])} ({r['language']}) | {r['published_sections']}/{r['original_sections']} | {r['missing_sections']} |")
     lines += ['', '## Historical raw HF exposure', '',
-              'Two previously published composites/scope-mismatched witnesses are recorded as legacy reader holds. Both are excluded from generated reader offers. The historical HF bytes/receipts are not deleted or rewritten here. Review current dataset catalogue exposure and rights with the repository maintainer; obtain explicit clearance or a new independently verified replacement. Do not treat an immutable historical URL as permission to redistribute.', '',
+              'Two previously published composites/scope-mismatched witnesses are recorded as legacy reader holds. Both are excluded from generated reader offers. The exact two legacy files and their variant/manifest records were confirmed active at HF revision 5b80c02da41c3074e8b9d6c62952dbba4d87b460. See tool/vn_legacy_exposure.json. The rebuild and reacquisition guards exclude them; python tool/vn_legacy_holds.py --publish is prepared for the next VN job to remove only these exact active paths and catalogue entries with digest/parent checks. Remote quarantine is pending; historical immutable receipts remain intact. Do not treat an immutable historical URL as permission to redistribute.', '',
               'See `tool/vn_withheld_editions.json` for machine-readable reasons, reported source declarations, prior original references, alternative leads, and per-edition next actions.', '']
     return '\n'.join(lines)
 
