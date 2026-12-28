@@ -4192,6 +4192,42 @@
    ],
    "bytes": 4845457,
    "legible": "la"
+  },
+  "migne-graeca.44.la": {
+   "scan": "patrologiaecursu44mignuoft",
+   "from": "https://archive.org/download/patrologiaecursu44mignuoft/patrologiaecursu44mignuoft_djvu.xml",
+   "columns": [
+    "44"
+   ],
+   "bytes": 0,
+   "legible": "la"
+  },
+  "migne-graeca.86.2.la": {
+   "scan": "patrologicursus59migngoog",
+   "from": "https://archive.org/download/patrologicursus59migngoog/patrologicursus59migngoog_djvu.xml",
+   "columns": [
+    "86"
+   ],
+   "bytes": 4551356,
+   "legible": "la"
+  },
+  "migne-graeca.87.1.la": {
+   "scan": "patrologiaecurs267unkngoog",
+   "from": "https://archive.org/download/patrologiaecurs267unkngoog/patrologiaecurs267unkngoog_djvu.xml",
+   "columns": [
+    "87"
+   ],
+   "bytes": 4139999,
+   "legible": "la"
+  },
+  "migne-graeca.88.la": {
+   "scan": "bim_early-english-books-1641-1700_1860_88",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1860_88/bim_early-english-books-1641-1700_1860_88_djvu.xml",
+   "columns": [
+    "88"
+   ],
+   "bytes": 4795489,
+   "legible": "la"
   }
  }
 }

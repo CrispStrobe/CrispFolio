@@ -160,7 +160,7 @@ class Collection {
                   'pack:migne-patrologiae-cursus-completus-series-graeca',
                 ))
                   _allScriptsNote
-                else if (work.place.endsWith('migngoog'))
+                else if (work.place.endsWith('goog') || work.place.endsWith('uoft'))
                   _bothScriptsNote
                 else
                   note,
@@ -576,7 +576,7 @@ const _greekReadNote =
 const _allScriptsNote =
     'The program that read the scan knew Greek, Latin and Hebrew letters. The columns in the other language are a text of their own. Many words in the tables of the Hexapla are out of order, and its Hebrew is unreliable.';
 
-/// Instead of [_oneScriptNote], of the scans by Google that the Internet Archive read as Greek and Latin.
+/// Instead of [_oneScriptNote], of the scans of the books at universities that the Internet Archive read as Greek and Latin.
 const _bothScriptsNote =
     'The program that read the scan knew Greek and Latin letters. The columns in the other language are a text of their own.';
 
