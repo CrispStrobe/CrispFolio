@@ -19,14 +19,16 @@ The [Biblical Hebrew evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/
 
 ## Qurʾanic Arabic
 
-Choose **CrispNLP v3 (Qurʾanic Arabic)** from the Arabic model picker in the reader or in **Analyse text without a book**. Approve the separate 14 MB download. For general Arabic, choose the standard Arabic model.
+Choose **CrispNLP v3 (Qurʾanic Arabic, contextual)** from the Arabic model picker in the reader or in **Analyse text without a book**, then approve its 14 MB download. The contextual release was validated with the runtime bundled in the Linux preview. For general Arabic, choose the standard Arabic model.
 
 ```sh
-bin/folio get nlp-ar-v3-tafsir
-printf '%s\n' 'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ' | bin/folio nlp ar-tafsir
+folio get nlp-ar-v3-tafsir-encoder
+printf '%s\n' 'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ' | folio nlp ar-tafsir-encoder
 ```
 
-The [Tafsir Center evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-tafsir/README.md) measures coarse stem agreement on words from reserved surahs. See the [browser example](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir).
+The [contextual model release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-tafsir-encoder) reports 87.79% coarse nominal and finite-verb agreement on 8,560 pointed targets across 22 reserved surahs. The earlier Tafsir model scored 77.10% on those targets.
+
+The earlier **CrispNLP v3 (Qurʾanic Arabic)** remains available in the picker and through `folio get nlp-ar-v3-tafsir` and `folio nlp ar-tafsir`. See the [earlier Tafsir Center evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-tafsir/README.md).
 
 ## Linux preview
 

@@ -121,3 +121,31 @@ dart packages/folio_tools/tool/compare_page_ocr.dart browser.ocr.json build/pane
 ```
 
 On the eight Bern pages, applying every proposed punctuation change in memory reduced browser CER from 3.19% to 3.06% and native replay CER from 3.59% to 3.52%. Of 18 browser suggestions, 16 reduced edit distance and two left it unchanged. Of 12 native suggestions, ten reduced edit distance and two left it unchanged. Both trials preserved every original ſ. These are exploratory results on the same panel used to develop the comparison.
+
+## Drey 1819 validation on 50 other pages
+
+The sample was fixed before recognition. It excludes the original eight Bern pages. Each consecutive group of 51 numbered pages contributes ten, including the three with the most note lines and both Greek-bearing pages where applicable. Remaining slots use ascending SHA-256 of UTF-8 `drey28-<page>`. The references are from the existing edited diplomatic transcription, which used other OCR models and editorial review. The scores measure agreement with that edition. Independent human transcripts are still needed to estimate absolute accuracy.
+
+The 50 pages have 83,117 normalized characters, 1,619 nonblank lines, 394 note lines on 35 pages and 3,079 long ſ characters. Page numbers count as line one. The two line recognizers share the 1,670 boxes from Tesseract.js 7 under Node on Kaggle CPU. The native run used the same CrispEmbed revision and German Fraktur weights as the eight-page trial. The native crops use four pixels of padding. These runs do not measure browser or Mac performance.
+
+| Reading | CER | WER | Note CER | Count of ſ |
+| --- | ---: | ---: | ---: | ---: |
+| Tesseract.js, fast deu_latf | 8.96% | 35.50% | 13.74% | 2,924 |
+| With all proposed punctuation | 8.91% | 35.22% | 13.69% | 2,924 |
+| CrispEmbed, best deu_latf | 10.67% | 40.27% | 17.04% | 2,898 |
+| With all proposed punctuation | 10.64% | 40.08% | 17.02% | 2,898 |
+| PaddleOCR-VL 1.8 F16 | 5.20% | 26.12% | unavailable | 333 |
+
+The two simulated revisions retained all original letters. Of 41 Wasm proposals, 39 reduced page edit distance, one was neutral and one increased it. Of 28 native proposals, 27 reduced distance and one increased it. Native pages 54 and 148 could not be aligned and remain unchanged in the totals. Four full-page outputs had a single invalid UTF-8 byte each (23, 178, 233 and 251). Each counts as one replacement character. Preserve the raw file when checking a receipt.
+
+**Review decisions**
+
+* On 125 both models proposed a period in “Wiſſenſchaft, Künſte”. Keep the comma. On 28 deleting the mark after “wandeln” was neutral by edit distance. The scan calls for a period. Check each suggestion against the image.
+* On 148 automatic segmentation reversed lines in a note. The order warning identifies the jump at OCR line 14. Tesseract single-block mode helped on that page but raised overall Wasm CER to 10.84% and native CER to 12.84%. Keep automatic segmentation as the starting point.
+* The edited Greek readings are ευσεβεια (7) and βιβλια νοθα (94). Both German-only models missed them. Adding grc to every page produced 700 Greek letters on 48 pages against 18 on two pages in the edition and raised Wasm CER to 9.54%. Greek-only crops and PaddleOCR also missed at least part of each reading. Review both passages on the scan.
+
+To evaluate a review JSON, supply the matching original line export. Keep the references and note ranges separate from the recognizers. The tool measures each proposal against the unchanged page, then scores all proposals together, including pages that could not be aligned.
+
+```sh
+python3 tool/score_ocr_review.py refs/ lines.json review.json --footnotes notes.json > scores.json
+```

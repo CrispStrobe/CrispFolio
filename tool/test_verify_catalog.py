@@ -14,6 +14,29 @@ class CatalogAudit(unittest.TestCase):
         self.assertTrue(any(key.startswith("vetera-novis.") and key.endswith(".la")
                             for _, key, *_ in rows))
 
+    def test_commentaries_preserve_the_language_specific_source_and_pin(self):
+        from vetera_commentaries_index import registry, record
+        reg, pin = registry()
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()
+                if key.startswith("vetera-commentaries-")}
+        self.assertEqual(len(rows), 40)
+        for work in reg["works"]:
+            variant = record(work)["variants"]
+            reuse = work.get("reuse", {})
+            key = "vetera-commentaries-" + variant["tier"].lower() + "." + work["slug"] + "-" + work["language"]
+            self.assertEqual(rows[key], (
+                reuse.get("revision", pin["hf_revision"]), reuse.get("file", variant["path"]),
+                reuse.get("sha256", variant["sha256"]), variant["licence"]))
+
+    def test_clarke_ocr_revisions_and_digests(self):
+        rows = {key: (rev, path, digest) for rev, key, path, digest, _ in verify_catalog.entries()}
+        works = json.loads(Path("tool/persian_translations_works.json").read_text())["works"]
+        witnesses = [work for work in works if work["id"].startswith("persian-en.hafez-divan-clarke-ocr-")]
+        self.assertEqual(len(witnesses), 2)
+        for work in witnesses:
+            self.assertEqual(rows[work["id"]], (work["revision"], work["file"], work["sha256"]))
+
     def test_medieval_witness_pins_agree_with_receipt(self):
         rows = {key: (rev, path, digest) for rev, key, path, digest, _ in verify_catalog.entries()}
         batches = json.loads(Path("tool/medieval_witness_published.json").read_text())

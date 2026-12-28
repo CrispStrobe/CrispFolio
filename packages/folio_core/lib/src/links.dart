@@ -67,9 +67,25 @@ bool linked(Pack a, Pack b) => hasLinks(a, b) || (FacingColumns.of(a, b)?.linksW
 /// Whether one of these texts has links to the other in it, which can be corrected.
 bool hasLinks(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
 
+final _linksOfCache = Expando<Expando<Map<int, List<TextLink>>>>();
+const _linksOfCacheMax = 64;
+
 /// Links between the words of [passage] of [source] and those of
 /// [translation], in the order of the translation.
 List<TextLink> linksOf(Pack source, int passage, Pack translation) {
+  final byTranslation = _linksOfCache[source] ??= Expando<Map<int, List<TextLink>>>();
+  final cache = byTranslation[translation] ??= <int, List<TextLink>>{};
+  final cached = cache[passage];
+  if (cached != null) return cached;
+  final computed = _computeLinksOf(source, passage, translation);
+  final result = computed.isEmpty ? const <TextLink>[] : List<TextLink>.unmodifiable(computed);
+  if (cache.length >= _linksOfCacheMax) {
+    cache.remove(cache.keys.first);
+  }
+  return cache[passage] = result;
+}
+
+List<TextLink> _computeLinksOf(Pack source, int passage, Pack translation) {
   final name = linkLayerBetween(source, translation);
   if (name == null) {
     if (linkLayerBetween(translation, source) == null) return _facing(source, passage, translation);

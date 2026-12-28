@@ -36,7 +36,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
     if (_asked) return;
     _asked = true;
     final shelf = ShelfScope.of(context);
-    WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+    WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());
   }
 
   Future<void> _translate(Shelf shelf, Machine machine, String target) async {

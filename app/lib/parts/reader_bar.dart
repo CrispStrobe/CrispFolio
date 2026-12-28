@@ -60,6 +60,8 @@ class _ReaderBarState extends State<ReaderBar> {
   // instead of rebuilding the whole StatusBar and all navigation buttons.
   late final _place = ValueNotifier<String>('');
   late final _share = ValueNotifier<int>(0);
+  late var _sectionIndex = ReadingSectionIndex(widget.pack);
+  final _section = ValueNotifier<({double fraction, int minutes})>((fraction: 0, minutes: 0));
   late final _sliderValue = ValueNotifier<double>(0);
   late final _canBegin = ValueNotifier<bool>(false);
   late final _canEnd = ValueNotifier<bool>(false);
@@ -76,6 +78,7 @@ class _ReaderBarState extends State<ReaderBar> {
   @override
   void didUpdateWidget(ReaderBar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack)) _sectionIndex = ReadingSectionIndex(widget.pack);
     if (oldWidget.current != widget.current) {
       oldWidget.current.removeListener(_syncFromCurrent);
       widget.current.addListener(_syncFromCurrent);
@@ -88,6 +91,7 @@ class _ReaderBarState extends State<ReaderBar> {
     widget.current.removeListener(_syncFromCurrent);
     _place.dispose();
     _share.dispose();
+    _section.dispose();
     _sliderValue.dispose();
     _canBegin.dispose();
     _canEnd.dispose();
@@ -103,6 +107,8 @@ class _ReaderBarState extends State<ReaderBar> {
     final number = shownRef(widget.pack.refs[shown], info.references);
     _place.value = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
     _share.value = last == 0 ? 100 : (100 * shown / last).round();
+    final section = _sectionIndex.at(shown);
+    _section.value = (fraction: section.fraction, minutes: section.estimatedMinutesLeft);
     if (_held case final held?) {
       _sliderValue.value = held;
     } else if (last <= 500 || passage == 0 || passage == last) {
@@ -192,6 +198,19 @@ class _ReaderBarState extends State<ReaderBar> {
               valueListenable: _place,
               builder: (_, place, _) => Text(place, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
+            ValueListenableBuilder<({double fraction, int minutes})>(
+              valueListenable: _section,
+              builder: (_, section, _) => Tooltip(
+                message: tr('Section position: {0}% · about {1} min left', [
+                  (section.fraction * 100).round(),
+                  section.minutes,
+                ]),
+                child: SizedBox(
+                  width: 90,
+                  child: LinearProgressIndicator(value: section.fraction, minHeight: 2),
+                ),
+              ),
+            ),
             if (!wide && widget.machine)
               Text(
                 tr('Machine translation'),
@@ -222,7 +241,16 @@ class _ReaderBarState extends State<ReaderBar> {
               PopupMenuItem(
                 enabled: false,
                 child: Text(
-                  tr('{0} % read, {1} words in all', [
+                  tr('Section position: {0}% · about {1} min left', [
+                    (_section.value.fraction * 100).round(),
+                    _section.value.minutes,
+                  ]),
+                ),
+              ),
+              PopupMenuItem(
+                enabled: false,
+                child: Text(
+                  tr('{0}% position in text, {1} words in all', [
                     _share.value,
                     grouped(widget.pack.tokenCount),
                   ]),

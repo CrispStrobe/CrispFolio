@@ -340,10 +340,14 @@ bool _sameSection(String a, String b) {
 }
 
 /// The columns of [interlinear] that begin within [line].
-List<InterlinearUnit> unitsOf(List<InterlinearUnit> units, Stretch line) => [
-  for (final u in units)
-    if (u.from >= line.from && u.from < line.to) u,
-];
+List<InterlinearUnit> unitsOf(List<InterlinearUnit> units, Stretch line) {
+  if (units.isEmpty) return const [];
+  if (units.first.from >= line.from && units.last.from < line.to) return units;
+  return [
+    for (final u in units)
+      if (u.from >= line.from && u.from < line.to) u,
+  ];
+}
 
 /// The text of [s] as it stands alone: with the marks that open its first word
 /// and without those that open the next. With [marks], its words have the

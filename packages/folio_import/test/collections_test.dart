@@ -34,6 +34,38 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('commentaries preserve both edition pins, translator status and store limits', () async {
+    final pairs = <String, Map<String, PackInfo>>{};
+    final kinds = <String>[];
+    for (final tier in ['a', 'b']) {
+      final collection = named('vetera-commentaries-$tier');
+      final works = await worksOf(collection);
+      expect(works, hasLength(tier == 'a' ? 20 : 19));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.availableInCorpus(forStore: true), tier == 'a');
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final slug = path.split('/')[3];
+        (pairs[slug] ??= {})[info.language] = info;
+        if (info.language == 'en') kinds.add(info.edition!);
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
+    }
+    expect(pairs, hasLength(20));
+    expect(pairs['proclus-in-platonis-cratylum']!.keys, ['grc']);
+    for (final pair in pairs.values.where((p) => p.containsKey('en'))) {
+      expect(isSameWork(pair['grc']!, pair['en']!), isTrue, reason: pair['en']!.title);
+    }
+    expect(kinds.where((s) => s.startsWith('Historical human')), hasLength(1));
+    expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
+  });
+
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
     final works = await worksOf(collection);
@@ -1838,6 +1870,85 @@ void main() {
         throwsFormatException,
       );
     }
+  });
+
+  test(
+    'Reichenau ground truth is pinned, separately labelled and Tier B only',
+    () async {
+      final collection = named('reichenau-ground-truth');
+      final works = await worksOf(collection);
+      expect(
+        works.map((w) => w.language),
+        unorderedEquals(['la', 'de', 'mul']),
+      );
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+        expect(entry.info().licence.storeSafe, isFalse);
+        expect(entry.info().licence.openCorpus, isTrue);
+        expect(entry.info().notes.join(' '), contains('not complete works'));
+        final [path, revision, digest] = work.place.split('|');
+        expect(path, endsWith('/${work.language}-tei.xml'));
+        expect(revision, '3337cd0b839c113415574d74e00b3faf8e927a68');
+        expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+        await expectLater(
+          entry.build((uri, {range}) async {
+            expect(
+              uri.path,
+              '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+            );
+            return utf8.encode('Different transcription');
+          }),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+
+  test('Reichenau preserves source lines, page IDs and punctuation without joining', () async {
+    final collection = named('reichenau-ground-truth');
+    const revision = '3337cd0b839c113415574d74e00b3faf8e927a68';
+    const path = 'test/la-tei.xml';
+    const raw =
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<note>Not continuous text.</note>'
+        '<div type="page-excerpt" xml:id="p-one"><pb n="scan.jpg"/>'
+        '<l xml:id="l-one" n="l1">  In princi-</l>'
+        '<l xml:id="l-two" n="l2">pio, erat.  </l><l xml:id="l-punct" n="l3">…</l></div>'
+        '<div type="page-excerpt" xml:id="p-two"><pb n="scan.jpg"/>'
+        '<l xml:id="l-three" n="l1">Ein Wort.</l></div></body></text></TEI>';
+    final bytes = utf8.encode(raw);
+    final work = Work(
+      [
+        'reichenau-ground-truth.la',
+        'la',
+        '1',
+        'BLB',
+        'Training excerpt',
+        'v1',
+        '$path|$revision|${sha256.convert(bytes)}',
+        'CC-BY-SA-4.0',
+      ].join('\t'),
+    );
+    final entry = collection.entry(work);
+    final result = await entry.build(Files({path: raw}).call);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.info.revision, revision);
+    expect(refsOf(pack), ['1.1', '1.2', '1.3', '2.1']);
+    expect(
+      [for (var i = 0; i < 4; i++) pack.passageText(i)],
+      ['  In princi-', 'pio, erat.', '…', 'Ein Wort.'],
+    );
+    expect(
+      pack.annotations.where((a) => a.type == 'page').map((a) => a.data['id']),
+      ['p-one', 'p-two'],
+    );
+    expect(
+      pack.annotations.where((a) => a.type == 'line').map((a) => a.data['id']),
+      ['l-one', 'l-two', 'l-punct', 'l-three'],
+    );
+    expect(pack.layer('after')!.value(pack.end(1) - 1), '.  ');
+    expect(pack.annotationsOf(2).singleWhere((a) => a.type == 'line').data['id'], 'l-punct');
   });
 
   test('priority TEI preserves the published revision and distribution tiers', () async {

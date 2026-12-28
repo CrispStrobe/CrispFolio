@@ -139,6 +139,36 @@ class _PassageDetailsState extends State<_PassageDetails> {
     notices.say(tr('Copied with its reference'));
   }
 
+  Widget _vnReaderButton(String id, String ref, String label, {String? endRef}) {
+    final installed = _shelf.has(id);
+    return TextButton.icon(
+      icon: Icon(installed ? Icons.menu_book_outlined : Icons.download_outlined, size: 18),
+      label: Text(label),
+      onPressed: _shelf.downloads.containsKey(id)
+          ? null
+          : () async {
+              if (!_shelf.has(id)) {
+                final entry = await findEntry(id);
+                if (entry == null ||
+                    !entry.info().licence.availableInCorpus(
+                      forStore: _shelf.forStore || storeBuild,
+                    ))
+                  return;
+                await getEntry(_shelf, entry);
+              }
+              if (mounted && _shelf.has(id)) {
+                final pack = await _shelf.open(id);
+                if (!mounted) return;
+                if (pack.find(ref).isEmpty) {
+                  _shelf.notices.say(tr('Could not open source index. Try again'));
+                  return;
+                }
+                await openReader(context, id, ref: ref, endRef: endRef);
+              }
+            },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -158,6 +188,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
     final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
+    final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -255,20 +286,40 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ),
             children: [
               for (final link in vnLinks)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(link.author),
-                  subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
-                  trailing: const Icon(Icons.open_in_new),
-                  onTap: () async {
-                    if (!await launchUrl(link.url, mode: LaunchMode.externalApplication) &&
-                        mounted) {
-                      _shelf.notices.say(tr('Could not open source index. Try again'));
-                    }
-                  },
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(link.author),
+                      subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () async {
+                        if (!await launchUrl(link.url, mode: LaunchMode.externalApplication) &&
+                            mounted) {
+                          _shelf.notices.say(tr('Could not open source index. Try again'));
+                        }
+                      },
+                    ),
+                    Wrap(
+                      children: [
+                        if (link.greekEdition case final id?
+                            when !id.startsWith('vetera-commentaries-b.') ||
+                                !shelf.forStore && !storeBuild)
+                          _vnReaderButton(id, link.localRef, trLanguage('grc')),
+                        if (link.englishEdition case final id?)
+                          _vnReaderButton(id, link.localRef, trLanguage('en')),
+                      ],
+                    ),
+                  ],
                 ),
             ],
           ),
+        if (vnPrimary.isNotEmpty && task == _StudyTask.all)
+          StudySection('vn-primary', tr('Source-declared references'), [
+            for (final link in vnPrimary)
+              _vnReaderButton(link.targetId, link.firstColumn, link.locus, endRef: link.lastColumn),
+          ]),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(

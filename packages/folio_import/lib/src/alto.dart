@@ -532,11 +532,13 @@ ImportResult importManuscriptPages(
             if (line.confidence case final c?) 'conf': c.toStringAsFixed(3),
           }),
         );
-        if (line.confidence case final c? when c < doubtThreshold) {
+        final damaged = line.text.contains('�');
+        final confidence = line.confidence;
+        if (damaged || (confidence != null && confidence < doubtThreshold)) {
           pack.annotations.add(
             Annotation('doubt', from, to, {
-              'conf': c.toStringAsFixed(3),
-              'reason': 'low recognition confidence',
+              if (confidence != null) 'conf': confidence.toStringAsFixed(3),
+              'reason': damaged ? 'unreadable character' : 'low recognition confidence',
             }),
           );
         }

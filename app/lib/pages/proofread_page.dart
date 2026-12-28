@@ -1148,8 +1148,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   'empty' => tr('No text recognized'),
                   'punctuation' => tr('Check punctuation'),
                   'unaligned' => tr('No matching line'),
+                  'order' => null,
+                  'encoding' => tr('Check unreadable character'),
                   final other => other,
                 },
+                if (evidence['orderWarning'] == 'true') tr('Check line order'),
               ].nonNulls.join(' · '),
             ),
             initiallyExpanded: evidence.containsKey('reason'),
@@ -1166,7 +1169,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   SelectableText(alternative)
                 else
                   SelectableText.rich(TextSpan(children: changes(comparisonDiff))),
-                if (draft != null && draft.trim().isNotEmpty && draft != _editor.text)
+                if (draft != null &&
+                    !draft.contains('�') &&
+                    draft.trim().isNotEmpty &&
+                    draft != _editor.text)
                   TextButton(
                     onPressed: _dirty || _saving || _runningOcr
                         ? null

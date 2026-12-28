@@ -131,7 +131,7 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
 | MED-24 | Reichenau: all 237 eligible OCR/ALTO pairs pinned; [live review of 12 unpaired records](tool/reichenau_unpaired_review.json) found six parent records and six genuinely unpaired prints/volumes. | Run `python tool/audit_reichenau.py` (optional `--hf` immutable metadata audit); recheck the six prints for new transcription downloads. Never count parent records as additional texts. |
-| MED-36 | Acquire the BLB's [Reichenau ground-truth excerpts](https://zenodo.org/records/11046062) as a separate Tier B text-only corpus. | Validate the three versioned ZIP MD5s and CC BY-SA 4.0, retain original PAGE XML and provenance, omit all images, distinguish training excerpts from complete editions and held-out evaluation samples, and publish only verified text payloads. |
+| MED-36 | BLB [Reichenau ground-truth excerpts](https://zenodo.org/records/11046062): six text-only payloads published and SHA-256 verified; 2,207 page excerpts / 125,328 lines in three separately pinned Tier B reader partitions. | Run `python tool/verify_reichenau_ground_truth.py <download-directory>` against the six files in [HF revision 3337cd0](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/3337cd0b839c113415574d74e00b3faf8e927a68); verify PAGE/TEI identity and reader references. No images, no complete-work or held-out evaluation claims. |
 | MED-25 | Extend the [LTA rights review](tool/medieval_lta_rights_audit.json) beyond the pilot. | Compare licences, edition IDs, hashes and coverage. Identify partial volumes and duplicates. Exclude NC files from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
@@ -184,32 +184,16 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | ARI-06 | Bounded statistical/model sentence suggestions and digest-guarded local cache implemented; independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
 | ARI-07 | Comparative TEI preserves distinct edition-local refs and estimated links; validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
-### Vetera Novis Greek commentary refresh (VN-01–04, 2026-12-28)
+### Greek commentary follow-up
 
-The [Vetera Novis library](https://veteranovis.org/) advertises a growing set
-of Greek commentaries on Aristotle and Plato with English. Reconcile its
-current public catalogue with our Dec 25 snapshot (`tool/vetera_novis_works.json`)
-and the existing [source register](docs/SOURCES.md). This is an edition-level
-delta, not a bulk reimport: a work already in First1K Greek or CAG can still
-benefit from an independently corrected edition. The advertised set of 20
-requires a complete inventory before claiming parity. The [2026-12-28 review](docs/VETERA_NOVIS_COMMENTARIES.md)
-now identifies 21 entries (19 explicit commentary relationships), verifies nine existing
-HF Greek witnesses, prepares three independent witnesses and records 531 source-declared
-references. New VN exports remain blocked pending authorized access; the three prepared
-witnesses require verified HF publication before catalogue registration. Coordinate with ARI-04–07
-for shared alignment, citation and parallel-reader mechanisms.
+The [published edition register](docs/VETERA-COMMENTARIES.md) pins 20 Greek and English pairs (32 new payloads, eight reused). The independent [21-entry review](docs/VETERA_NOVIS_COMMENTARIES.md) adds source-declared commentary navigation and flags the newly listed Michael of Ephesus *Ethics V* pair and mixed-rights Taylor supplements for follow-up.
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
-| VN-01 | Inventory the live Greek Aristotle/Plato commentary set and compare work, edition and language coverage against both generated Vetera Novis catalogues and First1K/CAG. Start with Alexander of Aphrodisias (*Metaphysics*, *De anima*, *Mantissa*), Themistius (*De anima*), Asclepius (*Metaphysics* I–VII), Michael of Ephesus/Pseudo-Alexander (VI–XIV), Philoponus, Simplicius, Ammonius, Syrianus and Proclus. | Record canonical work/edition IDs, source and edition dates, editor/translator, language, completeness, corrected-text status, available rights evidence, and whether each is already present, an edition delta or missing. Resolve attribution and book boundaries; distinguish complete texts from excerpts. Do not equate public readability with redistribution rights. |
-| VN-02 | Acquire cleared high-quality Greek edition deltas first, including correction-rich witnesses; retain existing independent editions. | Verify text and transcription rights individually; Tier A for permissive/PD, Tier B for eligible restricted open terms under project policy; exclude ND, research-only and unverified rights. Respect site robots/access conditions (use authorised export or permission when needed). Preserve source attribution, revision, references and checksums; upload cleared artefacts to HF, verify bytes and generated reader URLs before cataloguing. Link-only otherwise. |
-| VN-03 | Add Greek–English parallel editions only where translation redistribution is independently established; seek suitable public-domain historical English editions as alternatives. | Identify translator, edition and translation-specific licence, and disclose machine-assisted versus human translation and review status. Reuse ARI-06 alignment with edition-local citations, confidence and abstention; no fabricated complete or verified translation alignment. |
-| VN-04 | Connect commentary passages to the original Aristotle/Plato passages and related commentaries in the existing scholarly reader. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
-
-Do not merge modern copyrighted base editions or English renderings solely
-on the strength of the website's availability. Track acquisition/review
-evidence in the source register; keep corpus-only changes free of redundant
-CI runs and reuse existing test jobs for reader changes.
+| VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
+| VN-02 | Review future Greek edition changes against the pinned source register; obtain an authorized export of Michael of Ephesus, Ethics V. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
+| VN-03 | Seek historical English editions for the 18 provisional translations; resolve the Taylor composite rights and publish the independent historical extract. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
+| VN-04 | Source-declared column navigation implemented (531 references, 518 pinned Greek sections, 350 eligible English sections); independently review lemma/line boundaries and extend coverage. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
@@ -289,29 +273,19 @@ Keep raw model scores labelled as evidence until calibrated. Preserve existing
 packs and private corrections. Run targeted local tests, consolidate code CI
 on free runners and avoid duplicate jobs for data-only changes.
 
-## HQ classical Arabic publication follow-up
+## Edition verification
 
-- [x] Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
-- [x] [DCGAS Arabic scholarly witnesses](docs/DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.
-
-- [x] Nine dense-supplement Hallberg/Hindawi books, exact source colophons and contributor attribution; HF revision `8346d7ae9212e6d7517a0836b02aa7cea7e69278` independently reopened, catalog/manifest/audit verified. 140 HQ reader titles, including newly indexed coverage and six explicitly labelled modern translations.
-- [x] [HumaReC and CERES scholarly e-texts](docs/SCHOLARLY-TEI.md): 14 non-OCR witnesses (300,483 bytes), HF `28c0237b6077a7f6321ed44fddd5b1fbfd0e802a`; all payloads, catalogue/manifest/audit verified. Reader pins and five Arabic pointing counts; Tier A/B separation, source verse/segment references, partial-witness labelling and catalogue rebuild preservation.
 - [ ] DIA-01 / COR-03: seek separate edition/transcription grants for Maqraah classical primers and The Nahwi Perowne Āǧurrūmiyya; verify Sanadset source-level rights/mark provenance. Prioritize original authored 11th–19th-century prose, independent editorial groups and human-reviewed gold; do not treat modern translations or omitted vowels as classical reference truth.
 
+## Scripture and comparative reading
 
-## Scripture and comparative reading parity (PARITY-01–08, 2026-12-28)
-
-Comparison sources: [Bible SDK](https://github.com/cameronapak/bible-sdk) (MIT-0 code, independently licensed content), [Numa Bible](https://numabible.com/), and [Verses Across release notes](https://versesacross.com/whats-new) ([AGPL app and separate content terms](https://versesacross.com/about)). Implement independently in Dart; do not copy Verses Across code, branding, layouts, proprietary data or Numa content. Existing parallel reading, local/offline packs, interlinear morphology, cross-reference previews, lexica, edition apparatus, church fathers, personal notes and semantic search are not new lanes. Coordinate with BIB-09, SCH-05, PAR-01/02 and EVD-06.
-
-| Priority | Lane | Scope and acceptance |
+| Priority | Task | Acceptance |
 | --- | --- | --- |
-| P0 | PARITY-01 · Usage decisions | Extend existing Licence/PackInfo with a conservative, purpose-specific rights report: commercial reading, offline, redistribution, AI prompt/training and attribution; distinguish conditional and unknown, keep licence and source/revision, never treat corpus tier as a grant for every use. Unit-test unknown, ND, NC, SA, PD and missing provenance. Expose report in reader/CLI; online providers require reviewed edition-specific overrides before opening. |
-| P0 | PARITY-02 · Reading plans | Generate edition-local chapter/section plans in source order for any scripture or classical pack; configurable duration, no invented missing chapters, stable anchors, private explicit completion and progress after restart. Test uneven sections, partial editions, re-reading and revision drift. Add a reader-accessible workflow; daily reading uses local date, never implies a plan is complete from opening a link. |
-| P1 | PARITY-03 · Thematic dossier | Independent, citable, multilingual cross-tradition thematic entry points (pilot creation, mercy, justice, hospitality, flood); distinguish shared topic, explicit quotation, reception and merely similar wording. Include exact edition-local references, independent review status, no asserted equivalence across traditions; integrate with installed library and related passages, test missing editions and alternate numbering. |
-| P1 | PARITY-04 · Scripture provider boundary | Prototype provider-neutral edition discovery, passage/range requests, capabilities, distinct version IDs, credit and cache expiry; first local pack adapter, then independently reviewed public API adapter (AO Lab, fetch.bible). Test cross-chapter coverage, partial/gapped responses, no cross-provider fallback, offline/cache policy and server-only credentials. Exclude YouVersion/API.Bible integration until usage/account terms and reporting are cleared. |
-| P1 | PARITY-05 · Read-along audio | Edition- and recording-specific audio manifests, duration, verse/word cue alignment, recording rights, narrator and digest; support local/imported recording playback, offline text/audio separately, seeking and background playback. Pilot public-domain recordings only after checking recording rights; invalid/nonmonotonic cue tests; no fabricated timings, no unlicensed recordings. |
-| P1 | PARITY-06 · Reader ergonomics | Explicit chapter progress and estimated minutes, optional continuous chapter transitions, first-class reference navigation from search, shareable credited passage links/snippets, accessible inline reference previews. Reuse existing deep links, citations and reading presets; distinguish estimated reading time from observed reading. |
-| P2 | PARITY-07 · Library and reception audit | Inventory Numa's advertised classics/commentaries/lexica/hymns and Verses Across traditions versus installed metadata; acquire only genuinely missing, edition-level cleared HQ e-texts; compare commentary notes vs works, link only to restricted sources, no blanket grants or competitor scraping. Add curated church-father reception links with source citations and separate historical interpretation. |
-| P2 | PARITY-08 · Privacy and optional daily study | Audit all network exits including AI, update/download calls and feedback, provide explicit offline-only switch (fail closed across web/native); optional local reading reminders/daily passage and portable user-owned progress, no unsolicited sync or analytics. Defer collaborative/sync service until scoped threat model, deletion/export and consent. |
-
-Claim PARITY-01–03 first; then provider and audio foundations. Keep source review separate from app changes, consolidate tests/CI, free tiers only. Do not mark parity complete until the reader journeys and rights gates are verified.
+| P0 | PARITY-01 · Provider permissions | Require reviewed edition-specific grants, reporting and expiry rules before enabling a remote provider. Test missing and revoked permissions. |
+| P0 | PARITY-02 · Plan continuity | Verify round trips between a phone and desktop with large type, interrupted saves and a replacement edition. Confirm cancellation preserves the receiving device’s saved plan. |
+| P1 | PARITY-03 · Topic evidence | Verify all 15 anchors against full edition files. Have a second reader review each rationale. Link reviewed topics from related passages and distinguish quotation, reception and shared topic. |
+| P1 | PARITY-04 · Passage requests | Exercise incomplete responses, cross-chapter gaps, offline policy and expired caches with a fixture provider. Keep credentials server-side and require explicit edition selection. |
+| P1 | PARITY-05 · Recorded reading | Pilot a cleared recording with narrator credit, revision and digest. Test cue-based seeking, background playback and independent removal of offline audio. |
+| P1 | PARITY-06 · Navigation | Verify progress and chapter transitions under zoom and touch. Test accessible inline previews and portable passage links with attribution. |
+| P2 | PARITY-07 · Edition review | Check Haydock, Spurgeon and patristic reception citations against the catalogue. Record original-language coverage, editors, numbering and distribution terms separately for each proposed addition. |
+| P2 | PARITY-08 · Privacy | Audit network requests and provide an offline-only switch for web and native builds. Make reminders opt-in and device-local. |
