@@ -2294,7 +2294,7 @@ final List<Collection> collections = [
     id: 'vetera-commentaries-a',
     title: 'Vetera Novis · Greek philosophy in English',
     about:
-        '20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.',
+        '19 English witnesses and one Greek text. One historical translation and 18 provisional AI translations.',
     licence: 'CC-BY-4.0',
     licenceSummary: 'Public domain or CC BY 4.0 by edition',
     credit: 'Vetera Novis',

@@ -7,16 +7,14 @@ import 'package:test/test.dart';
 void main() {
   test('a source section offers only the exact paired witnesses', () async {
     final link = veteraCommentariesAt('tlg0086.tlg025.reader-grc', '980a').first;
-    expect(link.reference, 'section-122039');
+    expect(link.localRef, 'section-122039');
     final ids = <String>{
       for (final c in collections.where((c) => c.id.startsWith('vetera-commentaries-')))
         for (final work in await worksOf(c)) work.id,
     };
-    expect(
-      link.candidates.where((candidate) => ids.contains(candidate.id)).map((c) => c.language),
-      ['grc', 'en'],
-    );
-    expect(link.candidates.any((c) => c.id.startsWith('vetera-novis.')), isFalse);
+    expect(ids, contains(link.greekEdition));
+    expect(ids, contains(link.englishEdition));
+    expect(ids.any((id) => id.endsWith('proclus-in-platonis-cratylum-en')), isFalse);
   });
 
   test('multiple Categories commentators; exact edition and source URLs', () {
@@ -52,6 +50,29 @@ void main() {
     expect(veteraCommentariesAt('tlg0086.tlg002.reader-grc', '403b', '402a'), isEmpty);
     expect(veteraCommentariesAt('tlg0086.tlg002.reader-grc', 'book.1'), isEmpty);
     expect(veteraCommentariesAt('tlg0086.tlg002.reader-grc', '402c'), isEmpty);
+  });
+
+  test('verified paired witness IDs support exact reverse navigation', () {
+    final links = veteraCommentariesAt('tlg0086.tlg002.reader-grc', '402a');
+    final link = links.firstWhere((l) => l.slug == 'philoponus-in-de-anima');
+    expect(link.greekEdition, 'vetera-commentaries-b.philoponus-in-de-anima-grc');
+    expect(link.englishEdition, 'vetera-commentaries-a.philoponus-in-de-anima-en');
+    expect(veteraPrimaryLinks(link.greekEdition!, link.localRef).single, same(link));
+    expect(veteraPrimaryLinks(link.englishEdition!, link.localRef).single, same(link));
+    expect(veteraPrimaryLinks(link.englishEdition!, 'section-0'), isEmpty);
+    expect(veteraPrimaryLinks('earlier-edition', link.localRef), isEmpty);
+    expect(link.firstColumn, matches(RegExp(r'^\d+[ab]$')));
+    expect(link.lastColumn, matches(RegExp(r'^\d+[ab]$')));
+    final michael = veteraCommentariesAt('tlg0086.tlg010.reader-grc', '1129a');
+    expect(michael.where((l) => l.slug == 'michael-in-ethica-v'), isNotEmpty);
+    expect(
+      michael
+          .where((l) => l.slug == 'michael-in-ethica-v')
+          .every((l) => l.greekEdition == null && l.englishEdition == null),
+      isTrue,
+    );
+    final proclus = veteraCommentariesAt('tlg0059.tlg005.plato-grc', '383b');
+    expect(proclus.every((l) => l.greekEdition != null && l.englishEdition == null), isTrue);
   });
 
   test('Stephanus has five columns and preserves source ranges', () {

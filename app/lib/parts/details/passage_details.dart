@@ -139,6 +139,75 @@ class _PassageDetailsState extends State<_PassageDetails> {
     notices.say(tr('Copied with its reference'));
   }
 
+  Widget _vnReaderButton(String id, String ref, String label, {String? endRef}) {
+    final shelf = _shelf;
+    final installed = shelf.packs.where((p) => p.id == id).firstOrNull;
+    final status = installed?.shownEdition;
+    return TextButton.icon(
+      icon: Icon(installed != null ? Icons.menu_book_outlined : Icons.download_outlined, size: 18),
+      label: Text(status == null ? label : '$label · $status'),
+      onPressed: shelf.downloads.containsKey(id)
+          ? null
+          : () async {
+              try {
+                if (!shelf.has(id)) {
+                  // A link already identifies its collection. Avoid loading the
+                  // rest of the catalogue just to offer one edition.
+                  final collectionId = id.startsWith('vetera-commentaries-')
+                      ? id.split('.').first
+                      : id.contains('.plato-')
+                      ? 'plato'
+                      : 'aristotle';
+                  final collection = collections.firstWhere((c) => c.id == collectionId);
+                  final work = (await worksOf(collection)).where((w) => w.id == id).firstOrNull;
+                  if (!mounted || work == null) return;
+                  final entry = collection.entry(work);
+                  if (!entry.info().licence.availableInCorpus(
+                    forStore: shelf.forStore || storeBuild,
+                  )) {
+                    return;
+                  }
+                  final accepted = await showDialog<bool>(
+                    context: context,
+                    builder: (dialog) => AlertDialog(
+                      scrollable: true,
+                      title: Text(label),
+                      content: SizedBox(
+                        width: 460,
+                        child: OfferTile(
+                          entry,
+                          language: true,
+                          onGet: () => Navigator.pop(dialog, true),
+                          onRead: () => Navigator.pop(dialog, true),
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(dialog),
+                          child: Text(tr('Cancel')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (!mounted || accepted != true) return;
+                  if (!shelf.has(id)) await getEntry(shelf, entry);
+                }
+                if (!mounted || !shelf.has(id)) return;
+                final pack = await shelf.open(id);
+                if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+                bool exact(String r) => pack.find(r).any((i) => pack.refs[i] == r);
+                if (!exact(ref) || endRef != null && !exact(endRef)) {
+                  shelf.notices.say(tr('Reference not present in the installed edition'));
+                  return;
+                }
+                await openReader(context, id, ref: ref, endRef: endRef);
+              } catch (e) {
+                if (mounted) shelf.notices.say(trMessage(e.toString()));
+              }
+            },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -158,6 +227,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
     final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
+    final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -246,67 +316,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
         if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
-        if (vnLinks.isNotEmpty && task == _StudyTask.all)
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: Text(trMessage('Commentaries and apparatus')),
-            subtitle: Text(
-              'Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}',
-            ),
-            children: [
-              for (final link in vnLinks)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(link.author),
-                  subtitle: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('${link.locus} · ${link.section} · Vetera Novis'),
-                      for (final edition in link.candidates)
-                        if (shelf.has(edition.id))
-                          TextButton.icon(
-                            icon: const Icon(Icons.menu_book_outlined),
-                            label: Text(
-                              [
-                                trLanguage(edition.language),
-                                if (shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition
-                                    case final label?)
-                                  label,
-                              ].join(' · '),
-                            ),
-                            onPressed: () async {
-                              try {
-                                final pack = await shelf.open(edition.id);
-                                if (!context.mounted) return;
-                                if (!pack
-                                    .find(link.reference)
-                                    .any((i) => pack.refs[i] == link.reference)) {
-                                  shelf.notices.say(
-                                    tr('Reference not present in the installed edition'),
-                                  );
-                                  return;
-                                }
-                                await openReader(context, edition.id, ref: link.reference);
-                              } catch (e) {
-                                if (context.mounted) shelf.notices.say(trMessage(e.toString()));
-                              }
-                            },
-                          ),
-                    ],
-                  ),
-                  trailing: const Icon(Icons.open_in_new),
-                  onTap: () async {
-                    if (!await launchUrl(
-                          link.url,
-                          mode: LaunchMode.externalApplication,
-                        ).catchError((_) => false) &&
-                        mounted) {
-                      _shelf.notices.say(tr('Could not open source index. Try again'));
-                    }
-                  },
-                ),
-            ],
-          ),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(
@@ -581,6 +590,51 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
               ),
           ]),
+          if (vnLinks.isNotEmpty && task == _StudyTask.all)
+            StudySection('vn-commentaries', trMessage('Commentaries and apparatus'), [
+              Text('Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}'),
+              for (final link in vnLinks)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(link.author),
+                      subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () async {
+                        if (!await launchUrl(
+                              link.url,
+                              mode: LaunchMode.externalApplication,
+                            ).catchError((_) => false) &&
+                            mounted) {
+                          _shelf.notices.say(tr('Could not open source index. Try again'));
+                        }
+                      },
+                    ),
+                    Wrap(
+                      children: [
+                        if (link.greekEdition case final id?
+                            when !id.startsWith('vetera-commentaries-b.') ||
+                                !shelf.forStore && !storeBuild)
+                          _vnReaderButton(id, link.localRef, trLanguage('grc')),
+                        if (link.englishEdition case final id?)
+                          _vnReaderButton(id, link.localRef, trLanguage('en')),
+                      ],
+                    ),
+                  ],
+                ),
+            ], collapsed: true),
+          if (vnPrimary.isNotEmpty && task == _StudyTask.all)
+            StudySection('vn-primary', trMessage('Source-declared references'), [
+              for (final link in vnPrimary)
+                _vnReaderButton(
+                  link.targetId,
+                  link.firstColumn,
+                  link.locus,
+                  endRef: link.lastColumn,
+                ),
+            ]),
           StudySection('related', tr('Related passages'), [
             if (!_isRange && show(_StudyTask.related)) ...[
               _CrossReferences(_pack, passage),

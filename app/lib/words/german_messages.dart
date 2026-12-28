@@ -12,7 +12,7 @@ const germanMessages = {
   "No readable Reichenau ground-truth lines": "Keine lesbaren Reichenauer Referenzzeilen",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
   "Vetera Novis · Greek philosophy in English": "Vetera Novis · Griechische Philosophie auf Englisch",
-  "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 englische Kommentare und ein griechischer Text. Zwei historische Übersetzungen und 18 vorläufige KI-Übersetzungen.",
+  "19 English witnesses and one Greek text. One historical translation and 18 provisional AI translations.": "19 englische Textzeugen und ein griechischer Text. Eine historische Übersetzung und 18 vorläufige KI-Übersetzungen.",
   "Public domain or CC BY 4.0 by edition": "Je nach Ausgabe gemeinfrei oder CC BY 4.0",
   "Vetera Novis · Greek commentaries": "Vetera Novis · Griechische Kommentare",
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 griechische Ausgaben mit entsprechenden englischen Abschnittsnummern. Optionaler Download außerhalb der Store-Versionen.",

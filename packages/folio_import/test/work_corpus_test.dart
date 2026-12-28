@@ -38,7 +38,15 @@ void main() {
   });
 
   test('Greek commentaries lead to the primary work and do not become translations', () async {
-    const ids = {'aristotle', 'plato', 'first1k', 'vetera-novis', 'vetera-novis-sa'};
+    const ids = {
+      'aristotle',
+      'plato',
+      'first1k',
+      'vetera-novis',
+      'vetera-novis-sa',
+      'vetera-commentaries-a',
+      'vetera-commentaries-b',
+    };
     final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
     final byId = {
       for (final author in corpus.authors)
@@ -46,7 +54,12 @@ void main() {
           for (final text in work.variants) text.id: work,
     };
     final primary = byId['tlg0086.tlg002.reader-grc']!;
-    for (final id in ['tlg4015.tlg008.1st1k-grc1', 'tlg2001.tlg040.1st1k-grc1']) {
+    for (final id in [
+      'tlg4015.tlg008.1st1k-grc1',
+      'tlg2001.tlg040.1st1k-grc1',
+      'vetera-commentaries-b.philoponus-in-de-anima-grc',
+      'vetera-commentaries-a.philoponus-in-de-anima-en',
+    ]) {
       expect(primary.relatedIds, contains(id));
       expect(byId[id]!.relatedIds, contains('tlg0086.tlg002.reader-grc'));
       expect(primary, isNot(same(byId[id])));

@@ -15,6 +15,9 @@ def registry(root=ROOT):
 def rows(collection,root=ROOT):
     reg,pin=registry(root)
     for p in reg['works']:
+        # The published declaration marks Taylor PD but credits modern supplements.
+        # Keep the immutable release receipt; hold this composite from reader offers.
+        if p['slug']=='proclus-in-platonis-cratylum' and p['language']=='en':continue
         rec=record(p);v=rec['variants'];s=rec['sources']
         if s['collection']!=collection:continue
         old=p.get('reuse')
