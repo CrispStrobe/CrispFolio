@@ -318,7 +318,11 @@ class FrakturScans(unittest.TestCase):
 
     def test_a_section_that_begins_the_page_is_no_running_head(self):
         text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
-        for first, top, head in [('46. Warum alſo, ſagſt du mir das', 230, None), ('46 Über den Gottesſtaat', 230, '46 Über den Gottesſtaat')]:
+        for first, top, head in [
+            ('46. Warum alſo, ſagſt du mir das', 230, None),
+            ('48. Warum alſo, ſagſt du mir das', 202, None),
+            ('46 Über den Gottesſtaat', 230, '46 Über den Gottesſtaat'),
+        ]:
             got = scan.split([line(top, first)] + text, SIZE, (28.0, 70, 25.0, 60))[0]
             self.assertEqual(got and got['t'], head)
 
@@ -404,6 +408,19 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual(tei.unopened('Er sagt „vorher“ und nachher.'), ('Er sagt „vorher“ und nachher.', 0))
         # opened in the paragraph before
         self.assertEqual(tei.unopened('und den Sohn“ hat er gesagt.', 1), ('und den Sohn“ hat er gesagt.', 0))
+
+    def test_number_of_a_chapter_within_a_paragraph(self):
+        C = [[30, 80, '', [('p', 'Er ist zu verdammen. 31. Ferner dürfte man sich wundern.'), ('p', 'Weiter.')]], [32, 83, '', [('p', 'Doch wir.')]]]
+        self.assertEqual(
+            tei.hidden(C, 32),
+            [
+                [30, 80, '', [('p', 'Er ist zu verdammen.')]],
+                [31, 80, '', [('p', 'Ferner dürfte man sich wundern.'), ('p', 'Weiter.')]],
+                [32, 83, '', [('p', 'Doch wir.')]],
+            ],
+        )
+        C = [[1, 5, '', [('p', 'Am Ende. 2. Mos. 4, 5 steht das. 3. Kap.')]], [2, 6, '', [('p', 'Gut.')]]]
+        self.assertEqual(tei.hidden(C, 2), C)
 
     def test_a_mark_of_a_note_read_as_a_letter(self):
         self.assertEqual(scan.mend('lange bewahrt hat,s wenn er sagt:“ „Wer will.“'), 'lange bewahrt hat, wenn er sagt: „Wer will.“')
