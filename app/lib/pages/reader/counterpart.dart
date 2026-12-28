@@ -211,9 +211,10 @@ Future<void> _chooseParallelText(
   final ParallelSuggestions result;
   try {
     final comparison = shelf.comparePassages(source, passage, target);
-    result = source.tokenCount + target.tokenCount < 2000
+    final automatic = source.tokenCount + target.tokenCount < 2000
         ? await comparison
         : await shelf.notices.during(tr('Comparing passages…'), comparison);
+    result = history.refine(source, passage, target, automatic);
   } catch (e) {
     if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
     return;
@@ -280,6 +281,7 @@ Future<void> _chooseParallelText(
               ListTile(
                 title: Text(target.info.shownTitle),
                 subtitle: Text(switch (result.method) {
+                  'anchors' => tr('Unverified suggestions between two saved passage links.'),
                   'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
                   'reference' => tr('Matched by verse numbering.'),
                   'none' => tr('Saved passage links'),

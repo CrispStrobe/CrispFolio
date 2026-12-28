@@ -168,3 +168,7 @@ To reproduce, use a local directory with the following fixtures. The benchmark v
 dart run packages/folio_tools/tool/benchmark_parallel_navigation.dart /path/to/fixtures
 dart test packages/folio_tools/test/parallel_history_test.dart
 ```
+
+### Using saved links as bounds
+
+When the only suggestion is based on whole-text position, two saved links can narrow the search. The reader estimates the corresponding token by relative length inside the nearest surrounding links. It excludes both endpoints and never extrapolates. Crossing or ambiguous links disable interpolation. Changed endpoints are ignored. These estimates remain unverified and are recalculated after cache lookup, so removing a link takes effect on the next comparison.
