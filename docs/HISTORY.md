@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
+  Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
 - **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
   Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
   Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
