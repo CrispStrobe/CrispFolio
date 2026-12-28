@@ -1100,6 +1100,33 @@ def medieval_witnesses(collection):
                       place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
+def reichenau_ground_truth():
+    receipt = json.loads(read(HERE + '/tool/reichenau_ground_truth_published.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Unpinned Reichenau ground truth')
+    titles = {'de': 'German', 'mul': 'Latin–German', 'la': 'Latin'}
+    seen = set()
+    for w in receipt['files']:
+        lang = w['language']
+        if (lang not in titles or w['licence'] != 'CC-BY-SA-4.0' or w['tier'] != 'B'
+                or w['quality'] != 'ground-truth-excerpts'
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
+            raise ValueError('Unverified Reichenau ground truth ' + w['id'])
+        if w['variant'] == lang + '-page-xml':
+            continue  # Preserve source PAGE separately; do not make a duplicate reader entry.
+        if (w['variant'] != lang + '-tei' or not w['path'].endswith('/' + lang + '-tei.xml')
+                or lang in seen):
+            raise ValueError('Unexpected Reichenau reading edition ' + w['id'])
+        seen.add(lang)
+        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], 'Reichenau (collection)',
+                  'Reichenau ground truth: ' + titles[lang] + ' training excerpts',
+                  'BLB corrected training pages, v1 (2024)', '|'.join((w['path'], revision, w['sha256'])),
+                  w['licence'], w['credit'], description=w['notes'], source_url=w['source_url'])
+    if seen != set(titles):
+        raise ValueError('Missing Reichenau reading partition')
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1552,6 +1579,7 @@ COLLECTIONS = {
     'medieval-ocr': medieval_ocr,
     'medieval-tei': lambda: medieval_priority('medieval-tei'),
     'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
+    'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),

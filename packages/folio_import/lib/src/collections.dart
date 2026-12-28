@@ -28,6 +28,7 @@ import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
 import 'quotations.dart';
+import 'reichenau_ground_truth.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'paged_tei.dart';
@@ -207,6 +208,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
             'arabic-vocalized',
@@ -2229,6 +2231,24 @@ final List<Collection> collections = [
       'The original XML preserves the apparatus. Draft readings require verification.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'reichenau-ground-truth',
+    title: 'Reichenau incunabula: corrected training excerpts',
+    about: 'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Badische Landesbibliothek; Katharina Ost; Annika Stello; Gerrit Heim (2024)',
+    source: 'https://zenodo.org/records/11046062',
+    notes: const [
+      'Training excerpts, not complete works or continuous editions. Not independent evaluation data.',
+      'Page and line references follow the source archive order, not a reconstruction of reading order.',
+      'CC BY-SA 4.0 (Tier B); omitted from store-safe distribution. Original PAGE XML is kept separately.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importReichenauGroundTruth(source, info);
+    },
   ),
   Collection(
     id: 'openmgh',

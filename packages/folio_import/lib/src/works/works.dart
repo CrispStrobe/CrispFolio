@@ -75,6 +75,7 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
@@ -206,6 +207,9 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-tei-research':
       await medieval_tei_research.loadLibrary();
       return medieval_tei_research.rows;
+    case 'reichenau-ground-truth':
+      await reichenau_ground_truth.loadLibrary();
+      return reichenau_ground_truth.rows;
     case 'historical-arabic-judaica':
       await historical_arabic_judaica.loadLibrary();
       return historical_arabic_judaica.rows;

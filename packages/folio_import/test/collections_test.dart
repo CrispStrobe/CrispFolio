@@ -1871,6 +1871,85 @@ void main() {
     }
   });
 
+  test(
+    'Reichenau ground truth is pinned, separately labelled and Tier B only',
+    () async {
+      final collection = named('reichenau-ground-truth');
+      final works = await worksOf(collection);
+      expect(
+        works.map((w) => w.language),
+        unorderedEquals(['la', 'de', 'mul']),
+      );
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+        expect(entry.info().licence.storeSafe, isFalse);
+        expect(entry.info().licence.openCorpus, isTrue);
+        expect(entry.info().notes.join(' '), contains('not complete works'));
+        final [path, revision, digest] = work.place.split('|');
+        expect(path, endsWith('/${work.language}-tei.xml'));
+        expect(revision, '3337cd0b839c113415574d74e00b3faf8e927a68');
+        expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+        await expectLater(
+          entry.build((uri, {range}) async {
+            expect(
+              uri.path,
+              '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+            );
+            return utf8.encode('Different transcription');
+          }),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+
+  test('Reichenau preserves source lines, page IDs and punctuation without joining', () async {
+    final collection = named('reichenau-ground-truth');
+    const revision = '3337cd0b839c113415574d74e00b3faf8e927a68';
+    const path = 'test/la-tei.xml';
+    const raw =
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<note>Not continuous text.</note>'
+        '<div type="page-excerpt" xml:id="p-one"><pb n="scan.jpg"/>'
+        '<l xml:id="l-one" n="l1">  In princi-</l>'
+        '<l xml:id="l-two" n="l2">pio, erat.  </l><l xml:id="l-punct" n="l3">…</l></div>'
+        '<div type="page-excerpt" xml:id="p-two"><pb n="scan.jpg"/>'
+        '<l xml:id="l-three" n="l1">Ein Wort.</l></div></body></text></TEI>';
+    final bytes = utf8.encode(raw);
+    final work = Work(
+      [
+        'reichenau-ground-truth.la',
+        'la',
+        '1',
+        'BLB',
+        'Training excerpt',
+        'v1',
+        '$path|$revision|${sha256.convert(bytes)}',
+        'CC-BY-SA-4.0',
+      ].join('\t'),
+    );
+    final entry = collection.entry(work);
+    final result = await entry.build(Files({path: raw}).call);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.info.revision, revision);
+    expect(refsOf(pack), ['1.1', '1.2', '1.3', '2.1']);
+    expect(
+      [for (var i = 0; i < 4; i++) pack.passageText(i)],
+      ['  In princi-', 'pio, erat.', '…', 'Ein Wort.'],
+    );
+    expect(
+      pack.annotations.where((a) => a.type == 'page').map((a) => a.data['id']),
+      ['p-one', 'p-two'],
+    );
+    expect(
+      pack.annotations.where((a) => a.type == 'line').map((a) => a.data['id']),
+      ['l-one', 'l-two', 'l-punct', 'l-three'],
+    );
+    expect(pack.layer('after')!.value(pack.end(1) - 1), '.  ');
+    expect(pack.annotationsOf(2).singleWhere((a) => a.type == 'line').data['id'], 'l-punct');
+  });
+
   test('priority TEI preserves the published revision and distribution tiers', () async {
     for (final id in ['medieval-tei', 'medieval-tei-research']) {
       final collection = named(id);
