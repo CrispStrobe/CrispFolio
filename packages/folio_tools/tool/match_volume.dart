@@ -12,14 +12,13 @@
 /// `--no-page-numbers` leaves out the numbers of pages and sheets that were read as text.
 /// `--correct` puts right what a program misread in the volume, by the words of other
 /// texts in its language and spelling. `--speakers` does so with the names in front of
-/// what is said: the file is like tool/schleiermacher_works.json.
+/// what is said, and tells who says it: the file is like tool/schleiermacher_works.json.
 /// `--out` is for the finished texts. With `--as=schleiermacher-deu`, that beside
 /// `tlg0059.tlg012.plato-grc` is called `tlg0059.tlg012.schleiermacher-deu`, so
 /// that the two are known to be one work; if a collection has a text of that name,
 /// its title, edition and source are taken from there. The texts are in `$FOLIO_HOME`.
 library;
 
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
@@ -30,6 +29,7 @@ import 'package:folio_tools/io.dart';
 import 'src/kept_encoder.dart';
 import 'src/page_marks.dart';
 import 'src/speakers.dart';
+import 'src/who_speaks.dart';
 
 typedef _Found = ({String id, int from, int to, String told});
 
@@ -60,10 +60,9 @@ Future<void> main(List<String> arguments) async {
     ].length;
     stdout.writeln('Corrected $n of ${volume.tokenCount} words');
   }
-  final speakers = <String, List<String>>{
+  final speakers = {
     if (option('speakers') case final file?)
-      for (final w in (jsonDecode(File(file).readAsStringSync()) as Map)['works'] as List)
-        if ((w as Map)['speakers'] case final List<Object?> names) '.tlg${w['tlg']}.': names.cast(),
+      for (final MapEntry(:key, :value) in personsIn(File(file)).entries) '.tlg$key.': value,
   };
   final model = option('semantic') == null ? null : meaningModel(option('semantic')!);
   final encoder = model == null ? null : KeptEncoder(await library.encoder(model), option('keep'));
@@ -89,12 +88,12 @@ Future<void> main(List<String> arguments) async {
           '${[for (final d in best.doubtful) '${_ref(source, d.from)}–${_ref(source, d.to - 1)}'].join(', ')}',
     ));
     if (out != null) {
-      final names = [
-        for (final MapEntry(:key, :value) in speakers.entries)
-          if (id.contains(key)) ...value,
-      ];
       var made = Pack.open(links.pack);
-      if (names.isNotEmpty) made = nameSpeakers(made, names);
+      for (final MapEntry(:key, value: persons) in speakers.entries) {
+        if (!id.contains(key)) continue;
+        made = nameSpeakers(made, [for (final p in persons.values) p.sign]);
+        if (source.layerNames.contains(speakerLayer)) made = whoSpeaks(made, source, persons);
+      }
       final name = option('as');
       final as = name == null ? made.info.id : '${id.substring(0, id.lastIndexOf('.'))}.$name';
       final known = (await findEntry(as))?.info();

@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Who says what in Schleiermacher's Plato.** 25 dialogues in German can be searched by speaker, as the Greek
+  can: what Sokrates says of virtue, or Kallikles. The scan often has the names misread (`Sox.`, `Kırr.`, `Tir.`) or
+  not at all, so they are found by the order of the speakers in the Greek, and put right in the text. Each work
+  has a speaker for 84 to 100 % of its words, and the rest none ([how](DESIGN.md#who-speaks-in-a-scanned-translation)).
+- **Works in the collective volumes of the MGH are found by their names.** 276 more works in 45 volumes of
+  openMGH stand under their authors and titles, with the page where each begins: Agnellus' *Liber
+  pontificalis* of Ravenna, Peter Damian's *Liber gratissimus*, Humbert against the simoniacs, Manegold and
+  the other *Libelli de lite*, 100 lives of saints, the *Annolied*. The volumes were only known by their own titles
+  ([how](MEDIEVAL_ETEXTS.md#works-in-the-volumes-of-the-mgh)). `folio corpus` did not find works within volumes at all,
+  not even those of the *Patrologia Graeca*, though the app did.
 - **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
   Persian quatrain that they render, after the analysis of Edward Heron-Allen
   ([how](SOURCES.md#persian-poets-in-english)).

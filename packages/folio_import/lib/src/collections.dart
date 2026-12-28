@@ -958,7 +958,7 @@ final List<Collection> collections = [
     ],
     build: _plato,
     packs: (
-      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/066d5d9515562025b5a72de3976db9941b8fbd29/packs',
+      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f3eebb63b9d06259b1a764ec6292b8cfcdf96638/packs',
       notes: const [
         'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. A '
             'program corrected many misread words, and each keeps what had been read. No person has '

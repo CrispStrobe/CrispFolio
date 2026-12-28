@@ -467,7 +467,9 @@ class Corpus<T> {
           author = known(part.author ?? '');
           key = _keyOf(
             (
-              id: '',
+              // The title alone tells a work of nobody known. Whoever lists what is in the
+              // volumes sees to it that the same title is the same work.
+              id: 'within:${plainName(title)}',
               author: author,
               title: title,
               language: part.language ?? 'grc',

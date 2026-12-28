@@ -2,7 +2,7 @@ import 'package:folio_core/folio_core.dart';
 
 /// What programs take small capitals for.
 const _alike = {
-  'h': ['u', 'n', 'r', 'm', 'ı', 'i', 'ır', 'iı', 'ıi'],
+  'h': ['u', 'n', 'r', 'm', 'ı', 'i', 'ır', 'ir', 'iı', 'ıi', 'il'],
   'k': ['x', 'r', 'xk', 'xr', 'rk', 'kr'],
   't': ['r', 'ı', 'rt', 'tr'],
   'l': ['r', 'ı', 'i', 'll'],
@@ -17,7 +17,7 @@ const _alike = {
 };
 
 /// How far what was read is from the name of a speaker.
-double _distance(String read, String name) {
+double misreadDistance(String read, String name) {
   final rows = [for (var i = 0; i <= name.length; i++) List.filled(read.length + 1, 99.0)];
   rows[0][0] = 0;
   for (var i = 0; i <= name.length; i++) {
@@ -58,7 +58,8 @@ Pack nameSpeakers(Pack pack, List<String> speakers) {
     if (!begins.hasMatch(words[t + 1])) continue;
     if (again ? (often[word] ?? 0) < 3 : t > 0 && !ends.hasMatch(after.value(t - 1))) continue;
     final near = [
-      for (final s in speakers) (name: s, far: _distance(word.toLowerCase(), s.toLowerCase())),
+      for (final s in speakers)
+        (name: s, far: misreadDistance(word.toLowerCase(), s.toLowerCase())),
     ]..sort((a, b) => a.far.compareTo(b.far));
     if (near.first.far > near.first.name.length * .45) continue;
     if (near.length > 1 && near[1].far - near.first.far < .3) continue;

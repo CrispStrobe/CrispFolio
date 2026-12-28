@@ -516,6 +516,24 @@ for passages like one in such a text, no model is needed then; for words of one'
   know a language only from Bibles are offered for Bibles alone: given Plato, they make up
   verses.
 
+### Who speaks in a scanned translation
+
+`tool/src/who_speaks.dart` gives a translation the layer `speaker` by the original's. In Schleiermacher's Plato the
+names before what is said are in spaced small capitals, which the scan read in hundreds of ways, and some it left out.
+
+- What could be a name is set beside the turns of the original, so that as many as possible fit in the same order, and
+  in the same section or up to three away. How alike two names are is told by the letters that this scan confuses.
+  A word that also occurs in small letters (`Also.`, `Freilich.`) is no name.
+- From one name to the next is one turn only if the two follow each other in the original. If one
+  between them is missing, only the first sentence is sure, and where the original has one speaker in this section and in
+  those beside it, the whole of it (a funeral speech goes on for 13 pages). The rest has no
+  speaker, which counts as anybody's: a wrong name would be worse.
+- A misread name is put right in the text, and `misread` keeps what was read.
+
+A check that does not depend on the names: nobody calls to himself. Of 523 times that someone is called by name (`o
+Sokrates`) in the 20 dialogues without a narrator, 484 are said by another, 30 have no speaker, and 9 are in the mouth of
+the one called: all of them quote what somebody else says or might say.
+
 ## Analysis
 
 `folio_analysis` opens the packages of spaCy pipelines (`.whl`) as they are published and

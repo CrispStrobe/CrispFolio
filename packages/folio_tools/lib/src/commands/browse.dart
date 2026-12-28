@@ -23,10 +23,7 @@ Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
     ],
     (_CorpusItem t) => t.facts,
     translatorOf: (t) => t.offered?.translator ?? (t.own == null ? null : translatorOfPack(t.own!)),
-    within: worksInGraeca([
-      for (final t in offered)
-        if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
-    ]),
+    within: volumeContents(offered),
   );
   _corpusMade = (key, corpus);
   return corpus;

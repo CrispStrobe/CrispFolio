@@ -1162,6 +1162,9 @@ void main() {
       {'Friedrich Schleiermacher'},
     );
     expect(showCorpus(ion), contains('\nde\n translated by Friedrich Schleiermacher\n'));
+    // A work in a collective volume, with the place where it begins.
+    final agnellus = await run('corpus', {'query': 'agnellus liber pontificalis'});
+    expect(showCorpus(agnellus), contains('from 265'));
     // Whoever is no author, and in no title, may be a translator.
     final scorso = await run('corpus', {'query': 'francesco scorso'});
     expect(showCorpus(scorso), contains('Theophanes Cerameus'));

@@ -20,7 +20,7 @@ import 'package:folio_import/folio_import.dart'
         worksOf,
         worksWith,
         translatorOfPack,
-        worksInGraeca;
+        volumeContents;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
