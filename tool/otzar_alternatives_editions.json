@@ -1,0 +1,1229 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "id": "sefer-ha-riqmah-wikisource",
+      "author": "jonah-ibn-janah",
+      "author_name": "Jonah ibn Janah (Hebrew transl. Judah ibn Tibbon)",
+      "work": "sefer-ha-riqmah",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Sefer ha-Riqmah",
+      "heTitle": "ספר הרקמה",
+      "version": "Frankfurt 1856; revised Hebrew Wikisource transcription",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Grammar and lexicography"
+      ],
+      "scope": "All 46 gates and both prefaces listed by the source; source marks text complete. Not independently proofread.",
+      "edition_review": "Index explicitly identifies Frankfurt 1856, manuscript corrections, re-edited quotations, punctuation and paragraphs; source CC BY-SA 4.0. No rights inference from medieval authorship.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94&oldid=3088294",
+      "index_title": "ספר הרקמה",
+      "index_revision": 3088294,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Jonah ibn Janah (Hebrew transl. Judah ibn Tibbon); Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94&oldid=3088294. Individual revision and history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "ספר הרקמה/הקדמת המתרגם",
+          "revision": 2947327,
+          "key": "הקדמת המתרגם",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%AA%D7%A8%D7%92%D7%9D&oldid=2947327",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%AA%D7%A8%D7%92%D7%9D&action=history",
+          "blocks": 15,
+          "words": 1383,
+          "sha256": "724eca90f963c7c55c73231ae07b7218fb31bec4d9cdaaad092c16a21296ea65"
+        },
+        {
+          "title": "ספר הרקמה/הקדמת המחבר",
+          "revision": 2947542,
+          "key": "הקדמת המחבר",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%97%D7%91%D7%A8&oldid=2947542",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%97%D7%91%D7%A8&action=history",
+          "blocks": 53,
+          "words": 5709,
+          "sha256": "614f73bfea91723aa5f3e99c04f7936d0cb1066543b0716e4721a7c10abaa6da"
+        },
+        {
+          "title": "ספר הרקמה/שער א",
+          "revision": 2947328,
+          "key": "שער א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%90&oldid=2947328",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%90&action=history",
+          "blocks": 26,
+          "words": 2224,
+          "sha256": "fb8aa053fa684c6c5fe48f0094aa41714ef6a9fe765bce522beed0fd88f677d0"
+        },
+        {
+          "title": "ספר הרקמה/שער ב",
+          "revision": 2947329,
+          "key": "שער ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%91&oldid=2947329",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%91&action=history",
+          "blocks": 12,
+          "words": 1158,
+          "sha256": "1248b518243de127875c490f25cf7d89619767a2a4f5d4c2ea706a5632b5e121"
+        },
+        {
+          "title": "ספר הרקמה/שער ג",
+          "revision": 2947330,
+          "key": "שער ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%92&oldid=2947330",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%92&action=history",
+          "blocks": 4,
+          "words": 320,
+          "sha256": "25a13d9a204770db5a779de31d7059f478ecd77d1faf9db3ff1e4df88cd7938a"
+        },
+        {
+          "title": "ספר הרקמה/שער ד",
+          "revision": 2947331,
+          "key": "שער ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%93&oldid=2947331",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%93&action=history",
+          "blocks": 5,
+          "words": 1249,
+          "sha256": "1ad409b878958749c515c07877c952cc2e713b1a45ef9204dfec6c7d1c28132d"
+        },
+        {
+          "title": "ספר הרקמה/שער ה",
+          "revision": 2947332,
+          "key": "שער ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%94&oldid=2947332",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%94&action=history",
+          "blocks": 8,
+          "words": 913,
+          "sha256": "038a736c64822d726ea44ba5e4ded86a3f18c6c0c06ac887d4b333070422883b"
+        },
+        {
+          "title": "ספר הרקמה/שער ו",
+          "revision": 3088299,
+          "key": "שער ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%95&oldid=3088299",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%95&action=history",
+          "blocks": 63,
+          "words": 18082,
+          "sha256": "962c522dd3ae464572cde91dc864e9ade6e0de336fb089d2dccf6af963f80005"
+        },
+        {
+          "title": "ספר הרקמה/שער ז",
+          "revision": 2947334,
+          "key": "שער ז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%96&oldid=2947334",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%96&action=history",
+          "blocks": 50,
+          "words": 3614,
+          "sha256": "197e324e033d85f4183ec86e83e4a2cfba6e2ab87049dcd8b9c9bc5546967b29"
+        },
+        {
+          "title": "ספר הרקמה/שער ח",
+          "revision": 2947337,
+          "key": "שער ח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%97&oldid=2947337",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%97&action=history",
+          "blocks": 8,
+          "words": 1389,
+          "sha256": "585f88bf789740d0cc15d7125b5b33993db4e191766ab3719a0d2958b9d68716"
+        },
+        {
+          "title": "ספר הרקמה/שער ט",
+          "revision": 2947338,
+          "key": "שער ט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98&oldid=2947338",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98&action=history",
+          "blocks": 3,
+          "words": 308,
+          "sha256": "a3e8da77fb41cc60b00c5013c618a6d1538dc2951354436d1350c5569e4658a4"
+        },
+        {
+          "title": "ספר הרקמה/שער י",
+          "revision": 2947339,
+          "key": "שער י",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99&oldid=2947339",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99&action=history",
+          "blocks": 6,
+          "words": 1051,
+          "sha256": "e2e5407bcc87757c9cf40ffe229076cad826dbf2a4a66ba893ac79955f7ec0b4"
+        },
+        {
+          "title": "ספר הרקמה/שער יא",
+          "revision": 2947340,
+          "key": "שער יא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%90&oldid=2947340",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%90&action=history",
+          "blocks": 126,
+          "words": 10241,
+          "sha256": "afb6f01b0c23e1c188407200bfb65ee0a6d9fc5f805e0df621c787690a96c89f"
+        },
+        {
+          "title": "ספר הרקמה/שער יב",
+          "revision": 2947341,
+          "key": "שער יב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%91&oldid=2947341",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%91&action=history",
+          "blocks": 6,
+          "words": 682,
+          "sha256": "2552564cfcf9a4be3bf615248b31a48e1115368909dcad61b8289b75243c0d65"
+        },
+        {
+          "title": "ספר הרקמה/שער יג",
+          "revision": 2947342,
+          "key": "שער יג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%92&oldid=2947342",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%92&action=history",
+          "blocks": 4,
+          "words": 644,
+          "sha256": "660d8905624f43f275a9f345840c126ec236a8b397c6d126b29c279e034f6bad"
+        },
+        {
+          "title": "ספר הרקמה/שער יד",
+          "revision": 2947343,
+          "key": "שער יד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%93&oldid=2947343",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%93&action=history",
+          "blocks": 37,
+          "words": 11398,
+          "sha256": "8fb451ba4d06f41bb465ae988b27e58afad602d0431db3572b140323800ef7dc"
+        },
+        {
+          "title": "ספר הרקמה/שער טו",
+          "revision": 2947350,
+          "key": "שער טו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98%D7%95&oldid=2947350",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98%D7%95&action=history",
+          "blocks": 17,
+          "words": 5204,
+          "sha256": "46bd44fb41f55195b3c286bdf8cb418890105f9a68d26bcd1d5d70277214fe49"
+        },
+        {
+          "title": "ספר הרקמה/שער טז",
+          "revision": 2947348,
+          "key": "שער טז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98%D7%96&oldid=2947348",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%98%D7%96&action=history",
+          "blocks": 4,
+          "words": 1005,
+          "sha256": "0dbc1ff9cc0167d41d82580389cd9188189a6d7e31c8b858302839b31708a18f"
+        },
+        {
+          "title": "ספר הרקמה/שער יז",
+          "revision": 2947346,
+          "key": "שער יז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%96&oldid=2947346",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%96&action=history",
+          "blocks": 17,
+          "words": 4861,
+          "sha256": "e1435547e38b7af5ae961ec31944a22a4f7f06c08761920b2b8620a1291382d2"
+        },
+        {
+          "title": "ספר הרקמה/שער יח",
+          "revision": 2947344,
+          "key": "שער יח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%97&oldid=2947344",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%97&action=history",
+          "blocks": 3,
+          "words": 953,
+          "sha256": "ca69270f5f964139d82be73bb242ceb5504571e57e56a145c9e25eed6c5a4a38"
+        },
+        {
+          "title": "ספר הרקמה/שער יט",
+          "revision": 2947541,
+          "key": "שער יט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%98&oldid=2947541",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%99%D7%98&action=history",
+          "blocks": 65,
+          "words": 7998,
+          "sha256": "831d6c5afea4f99639ddd1a3482aa7d074caaca95f05b7fd96a11c9c6b8d49c1"
+        },
+        {
+          "title": "ספר הרקמה/שער כ",
+          "revision": 2947540,
+          "key": "שער כ",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B&oldid=2947540",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B&action=history",
+          "blocks": 14,
+          "words": 1298,
+          "sha256": "82761b1ea7765f8c8aa6cabaff45ff20330c8228207b0cb83b5dd1872aa84dd8"
+        },
+        {
+          "title": "ספר הרקמה/שער כא",
+          "revision": 2947650,
+          "key": "שער כא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%90&oldid=2947650",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%90&action=history",
+          "blocks": 11,
+          "words": 1927,
+          "sha256": "92ef9b0c3d9fbfbcf2362afde72724ad66c68c5590bbdf92aef30d9064cff833"
+        },
+        {
+          "title": "ספר הרקמה/שער כב",
+          "revision": 2956816,
+          "key": "שער כב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%91&oldid=2956816",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%91&action=history",
+          "blocks": 19,
+          "words": 3923,
+          "sha256": "ce928114a4036a6d3eef6914195e783e5a22011a969446b9671ac7d34e84e957"
+        },
+        {
+          "title": "ספר הרקמה/שער כג",
+          "revision": 2956817,
+          "key": "שער כג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%92&oldid=2956817",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%92&action=history",
+          "blocks": 3,
+          "words": 378,
+          "sha256": "13c891ccb8b52e7b75601ba9ee174052806cccdd0775d8a58a1c42ab3d035ccd"
+        },
+        {
+          "title": "ספר הרקמה/שער כד",
+          "revision": 2956996,
+          "key": "שער כד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%93&oldid=2956996",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%93&action=history",
+          "blocks": 3,
+          "words": 590,
+          "sha256": "08c9c8e2ccfd015eb2aa81fb4ded64a83b208d3722f2e647706d52169ed518e9"
+        },
+        {
+          "title": "ספר הרקמה/שער כה",
+          "revision": 2957302,
+          "key": "שער כה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%94&oldid=2957302",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%94&action=history",
+          "blocks": 10,
+          "words": 9976,
+          "sha256": "cbf502266753bd248232a60e0ea81eb476578c30b4b431481d1eb18cf9112bdb"
+        },
+        {
+          "title": "ספר הרקמה/שער כו",
+          "revision": 2957423,
+          "key": "שער כו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%95&oldid=2957423",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%95&action=history",
+          "blocks": 8,
+          "words": 4003,
+          "sha256": "6c69b2479c47945a4f0b934bf39a74e5393195b702e44bbcabd362e68074360a"
+        },
+        {
+          "title": "ספר הרקמה/שער כז",
+          "revision": 2957427,
+          "key": "שער כז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%96&oldid=2957427",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%96&action=history",
+          "blocks": 3,
+          "words": 657,
+          "sha256": "252070819837c1be4ac0c25f3aeeda70bff7ac08f3fbfc091d2cc151fa62bd31"
+        },
+        {
+          "title": "ספר הרקמה/שער כח",
+          "revision": 2983559,
+          "key": "שער כח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%97&oldid=2983559",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%97&action=history",
+          "blocks": 49,
+          "words": 7786,
+          "sha256": "e49481dabeae04b3ca1a327c892d84c5b2cb36cd5d0f57745889488151501ce3"
+        },
+        {
+          "title": "ספר הרקמה/שער כט",
+          "revision": 2983791,
+          "key": "שער כט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%98&oldid=2983791",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9B%D7%98&action=history",
+          "blocks": 5,
+          "words": 771,
+          "sha256": "e9f3614fcf272a328063ac6c119f029cbd748868d478c1bb7d58cd70d4e140e8"
+        },
+        {
+          "title": "ספר הרקמה/שער ל",
+          "revision": 2992132,
+          "key": "שער ל",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C&oldid=2992132",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C&action=history",
+          "blocks": 30,
+          "words": 4773,
+          "sha256": "e2f16092e4dffeeb00fcc021edbb9fa227b73b9c1beb37fddfa5c50e79206841"
+        },
+        {
+          "title": "ספר הרקמה/שער לא",
+          "revision": 2900861,
+          "key": "שער לא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%90&oldid=2900861",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%90&action=history",
+          "blocks": 4,
+          "words": 661,
+          "sha256": "45f03efc47d37158d89d9d12ad7774ef784dd695d0ac35cc2332927077b9231a"
+        },
+        {
+          "title": "ספר הרקמה/שער לב",
+          "revision": 3088295,
+          "key": "שער לב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%91&oldid=3088295",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%91&action=history",
+          "blocks": 13,
+          "words": 1632,
+          "sha256": "dc738fc5b1c825b2d5140a2b5c4655080e10d6b1d3edcd872fb725cf1969bdf3"
+        },
+        {
+          "title": "ספר הרקמה/שער לג",
+          "revision": 3017557,
+          "key": "שער לג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%92&oldid=3017557",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%92&action=history",
+          "blocks": 4,
+          "words": 1228,
+          "sha256": "ca78435fae80addb714927ae553314f2246cbfa12e2bc4084e7006d119f972d9"
+        },
+        {
+          "title": "ספר הרקמה/שער לד",
+          "revision": 3017747,
+          "key": "שער לד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%93&oldid=3017747",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%93&action=history",
+          "blocks": 19,
+          "words": 2168,
+          "sha256": "fe93003a3d070df7fe2f99505e9448c454525005e6333f75e36386cad1aa6582"
+        },
+        {
+          "title": "ספר הרקמה/שער לה",
+          "revision": 3017748,
+          "key": "שער לה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%94&oldid=3017748",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%94&action=history",
+          "blocks": 3,
+          "words": 1467,
+          "sha256": "0045957b7615254c2403ced9c3287fd9c56bc5ac608bea603240f2169e6cb718"
+        },
+        {
+          "title": "ספר הרקמה/שער לו",
+          "revision": 3017749,
+          "key": "שער לו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%95&oldid=3017749",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%95&action=history",
+          "blocks": 3,
+          "words": 434,
+          "sha256": "e4cb00f982393c89e0ceda1d74787b9f94759c3f525d195a7326827f39307099"
+        },
+        {
+          "title": "ספר הרקמה/שער לז",
+          "revision": 3017750,
+          "key": "שער לז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%96&oldid=3017750",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%96&action=history",
+          "blocks": 3,
+          "words": 1389,
+          "sha256": "66b4d02c36c0ad308d913a922e0815db550164fb45183e201ab796bcab22df92"
+        },
+        {
+          "title": "ספר הרקמה/שער לח",
+          "revision": 3017970,
+          "key": "שער לח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%97&oldid=3017970",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%97&action=history",
+          "blocks": 6,
+          "words": 2501,
+          "sha256": "eccd93c7a8bd1ee2e65106215aba4c17964c3ecc5ea701e588c59f3b1c7ac27c"
+        },
+        {
+          "title": "ספר הרקמה/שער לט",
+          "revision": 3018374,
+          "key": "שער לט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%98&oldid=3018374",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9C%D7%98&action=history",
+          "blocks": 3,
+          "words": 605,
+          "sha256": "048077797e474d81461bb0e3348328b5ec2b6b1661e8432a614879d3552bce2d"
+        },
+        {
+          "title": "ספר הרקמה/שער מ",
+          "revision": 3018378,
+          "key": "שער מ",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E&oldid=3018378",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E&action=history",
+          "blocks": 3,
+          "words": 362,
+          "sha256": "d64d78da3ed848e4ce6b301377bc3660bf56e9665a99676df6100ac19d5aae56"
+        },
+        {
+          "title": "ספר הרקמה/שער מא",
+          "revision": 3018379,
+          "key": "שער מא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%90&oldid=3018379",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%90&action=history",
+          "blocks": 4,
+          "words": 252,
+          "sha256": "3cc02a7811e1b128bdd1cbe61c6ad101abe989b72bc7bac857c28acadab9d554"
+        },
+        {
+          "title": "ספר הרקמה/שער מב",
+          "revision": 3018380,
+          "key": "שער מב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%91&oldid=3018380",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%91&action=history",
+          "blocks": 3,
+          "words": 262,
+          "sha256": "8dcedd7e4f5bfd74d5808d9c1989b507fa82004907f21c081a5aa1127b43b240"
+        },
+        {
+          "title": "ספר הרקמה/שער מג",
+          "revision": 3018381,
+          "key": "שער מג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%92&oldid=3018381",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%92&action=history",
+          "blocks": 4,
+          "words": 188,
+          "sha256": "2457d20d35771cadc95c59ff4d95eec698256645c581859e2142e7ab048f13ad"
+        },
+        {
+          "title": "ספר הרקמה/שער מד",
+          "revision": 3018112,
+          "key": "שער מד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%93&oldid=3018112",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%93&action=history",
+          "blocks": 7,
+          "words": 2792,
+          "sha256": "a467ac3ddfb51779284bb16b06cdea85e0fc92edde6297a73822c691b99f9a27"
+        },
+        {
+          "title": "ספר הרקמה/שער מה",
+          "revision": 2981981,
+          "key": "שער מה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%94&oldid=2981981",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%94&action=history",
+          "blocks": 6,
+          "words": 351,
+          "sha256": "3b86d1861ca6036ba2e4da45df3a8d341981522ab7e3059f82e9c64b390279b3"
+        },
+        {
+          "title": "ספר הרקמה/שער מו",
+          "revision": 3088105,
+          "key": "שער מו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%95&oldid=3088105",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A8%D7%A7%D7%9E%D7%94%2F%D7%A9%D7%A2%D7%A8+%D7%9E%D7%95&action=history",
+          "blocks": 4,
+          "words": 281,
+          "sha256": "efa406e0aa53a3dedab95a4a558fc7526212b51a71e1121c46fdbd96bd585996"
+        }
+      ],
+      "held_pages": [],
+      "pointing": {
+        "hebrew_script_words": 133041,
+        "marked_vowel_words": 33366,
+        "meteg_words": 40,
+        "cantillation_words": 134
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "reader_passages": 776,
+      "nonempty_segments": 776,
+      "empty_segments": 0,
+      "path": "authors/jonah-ibn-janah/works/sefer-ha-riqmah/hewikisource-otz/he-json.json",
+      "sha256": "bd5b507decf6571386806e264dfb8cf17352a1516d2a3568fd3fdb8570927e51",
+      "bytes": 1439868
+    },
+    {
+      "id": "mikhlol-wikisource",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "mikhlol",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Sefer Mikhlol",
+      "heTitle": "ספר מכלול",
+      "version": "Venice 1545 with other-edition corrections; Hebrew Wikisource",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Grammar and lexicography"
+      ],
+      "scope": "All 35 topical pages in the source contents, including publisher and author introductions. Source marks text complete. Parallel folio presentation omitted to avoid duplicate text; not independently proofread.",
+      "edition_review": "Index identifies Venice 1545 as textual basis, corrections and supplements from other editions; the folio view uses Lyck 1862. Re-edited punctuation, vocalization and layout are covered by source CC BY-SA 4.0.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29&oldid=2975807",
+      "index_title": "ספר מכלול (רד\"ק)",
+      "index_revision": 2975807,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "David Kimhi; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29&oldid=2975807. Individual revision and history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "ספר מכלול (רד\"ק)/הקדמת המדפיס",
+          "revision": 2854385,
+          "key": "הקדמת המדפיס",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%93%D7%A4%D7%99%D7%A1&oldid=2854385",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%AA+%D7%94%D7%9E%D7%93%D7%A4%D7%99%D7%A1&action=history",
+          "blocks": 7,
+          "words": 591,
+          "sha256": "b3f2e4abfc082bd7ef157e365eb270798ef4eda9ec1a9717d474e79465bf6838"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/הקדמה",
+          "revision": 2901693,
+          "key": "הקדמה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&oldid=2901693",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history",
+          "blocks": 8,
+          "words": 510,
+          "sha256": "9e7233b61eba240dee1d946a24c5109c042053d9b6c8f00473863a6e704a840f"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור א",
+          "revision": 2901831,
+          "key": "פעלים – טור א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%90&oldid=2901831",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%90&action=history",
+          "blocks": 264,
+          "words": 12507,
+          "sha256": "cbd965e6a7f294570f6cd5fa379e169557cf7aa7f62bbcee88bbebbdaf594574"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ב",
+          "revision": 2901842,
+          "key": "פעלים – טור ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%91&oldid=2901842",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%91&action=history",
+          "blocks": 5,
+          "words": 588,
+          "sha256": "241c61df640492b20ef6a98b70c13252026c711604da6c68e6177108d80e19dc"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ג",
+          "revision": 2901843,
+          "key": "פעלים – טור ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%92&oldid=2901843",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%92&action=history",
+          "blocks": 3,
+          "words": 137,
+          "sha256": "9379cf46a18d99cf34389a54685acc195b08da5cc2b64268694b8dbf1f3eadec"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ד",
+          "revision": 2901845,
+          "key": "פעלים – טור ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%93&oldid=2901845",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%93&action=history",
+          "blocks": 3,
+          "words": 123,
+          "sha256": "f6db17b5a4c3e10ba17fd06eddf5e7b4d7c4f0af4b5290a43cdd28c5aaf95371"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ה",
+          "revision": 2901846,
+          "key": "פעלים – טור ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%94&oldid=2901846",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%94&action=history",
+          "blocks": 3,
+          "words": 47,
+          "sha256": "18b441fd90deef1c6c8db38e54806592984d191002a8db4fa2adbbf381ead44c"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ו",
+          "revision": 2901847,
+          "key": "פעלים – טור ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%95&oldid=2901847",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%95&action=history",
+          "blocks": 2,
+          "words": 35,
+          "sha256": "0874da8b8a648976cde29cc0a53055772407a604282238303fd1fdd8a8702579"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ז",
+          "revision": 2901848,
+          "key": "פעלים – טור ז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%96&oldid=2901848",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%96&action=history",
+          "blocks": 5,
+          "words": 99,
+          "sha256": "eec4d866f432812dd596fe6a01df40c1d444ce05176b6fb86e3ff66cd0b15e4c"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/טור ח",
+          "revision": 2901849,
+          "key": "פעלים – טור ח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%97&oldid=2901849",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%98%D7%95%D7%A8+%D7%97&action=history",
+          "blocks": 21,
+          "words": 663,
+          "sha256": "1396304e02cdd67194391d3ade56ef95489139c6f863087e84e85ff3ce04800a"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור א",
+          "revision": 2902369,
+          "key": "פעלים – פיתוחי טור א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%90&oldid=2902369",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%90&action=history",
+          "blocks": 229,
+          "words": 8297,
+          "sha256": "c42a49a0a017fb1906440e5f373f772b21e94a4d5f5b76a6dc8396e1c5c1e23f"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/המשך טור א",
+          "revision": 2902489,
+          "key": "פעלים – המשך טור א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%94%D7%9E%D7%A9%D7%9A+%D7%98%D7%95%D7%A8+%D7%90&oldid=2902489",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%94%D7%9E%D7%A9%D7%9A+%D7%98%D7%95%D7%A8+%D7%90&action=history",
+          "blocks": 146,
+          "words": 9032,
+          "sha256": "bdb9576dc6fe379fd6096f2dc53ddc7fa41c9d8d45823d61fac22a356c351d38"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/סיום טור א",
+          "revision": 2902501,
+          "key": "פעלים – סיום טור א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A1%D7%99%D7%95%D7%9D+%D7%98%D7%95%D7%A8+%D7%90&oldid=2902501",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A1%D7%99%D7%95%D7%9D+%D7%98%D7%95%D7%A8+%D7%90&action=history",
+          "blocks": 27,
+          "words": 2776,
+          "sha256": "5aab2c42faae46508703ab19d6117e9b5c254ecbb00cfcd00d98fdfb229b4f23"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ב",
+          "revision": 2902502,
+          "key": "פעלים – פיתוחי טור ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%91&oldid=2902502",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%91&action=history",
+          "blocks": 40,
+          "words": 2367,
+          "sha256": "f78db942edc695eead5ee5562db295ffd617325ccaf1294b3b9ccb69ca6b79c3"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ג",
+          "revision": 2902503,
+          "key": "פעלים – פיתוחי טור ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%92&oldid=2902503",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%92&action=history",
+          "blocks": 42,
+          "words": 3019,
+          "sha256": "45d6cd87879f80f1f67fb72ec6f795d319cf490fba4562147481d224ed6a6fad"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ד",
+          "revision": 2902509,
+          "key": "פעלים – פיתוחי טור ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%93&oldid=2902509",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%93&action=history",
+          "blocks": 21,
+          "words": 985,
+          "sha256": "9d1a6818a1b42e0c0e3c157ea303c2b4e061ba611f7fd7a12f1092cfbca33831"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ה",
+          "revision": 2902756,
+          "key": "פעלים – פיתוחי טור ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%94&oldid=2902756",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%94&action=history",
+          "blocks": 41,
+          "words": 2417,
+          "sha256": "de4b92ce42a812d22e747754ceffe5b114bfdd3000ef1ad232776ed1e7ceea7f"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ו",
+          "revision": 2902757,
+          "key": "פעלים – פיתוחי טור ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%95&oldid=2902757",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%95&action=history",
+          "blocks": 11,
+          "words": 394,
+          "sha256": "7a8ec2f34c4b7410338da0ac8e94b1478d818173b9b68b114a90f3a75af48c9a"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ז",
+          "revision": 2902758,
+          "key": "פעלים – פיתוחי טור ז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%96&oldid=2902758",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%96&action=history",
+          "blocks": 16,
+          "words": 440,
+          "sha256": "8d4afcc949bfc5a96587e71352da238ff83409b1e44b1e39f466cf0a734a9537"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פיתוחי טור ח",
+          "revision": 2902762,
+          "key": "פעלים – פיתוחי טור ח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%97&oldid=2902762",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%99%D7%AA%D7%95%D7%97%D7%99+%D7%98%D7%95%D7%A8+%D7%97&action=history",
+          "blocks": 33,
+          "words": 1706,
+          "sha256": "cb8490e87af04e54ec586fc5d94809a10c03d3715ca7e351e5c82cd6aaf6cd7f"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פתיחה לגזרות החסרים",
+          "revision": 2902780,
+          "key": "פעלים – פתיחה לגזרות החסרים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%AA%D7%99%D7%97%D7%94+%D7%9C%D7%92%D7%96%D7%A8%D7%95%D7%AA+%D7%94%D7%97%D7%A1%D7%A8%D7%99%D7%9D&oldid=2902780",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%AA%D7%99%D7%97%D7%94+%D7%9C%D7%92%D7%96%D7%A8%D7%95%D7%AA+%D7%94%D7%97%D7%A1%D7%A8%D7%99%D7%9D&action=history",
+          "blocks": 29,
+          "words": 1873,
+          "sha256": "3d19f56b33e900fbea739620d835ff1690e2ce113e8d83a0ecd6afc89f1601c0"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/חסרי הפ'",
+          "revision": 2903347,
+          "key": "פעלים – חסרי הפ'",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%97%D7%A1%D7%A8%D7%99+%D7%94%D7%A4%27&oldid=2903347",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%97%D7%A1%D7%A8%D7%99+%D7%94%D7%A4%27&action=history",
+          "blocks": 116,
+          "words": 2948,
+          "sha256": "2fa9eec8335ded65964b88e73d26e7120ae4f7449a974a42193952736b4a8ff7"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/אותיות או\"י",
+          "revision": 2975033,
+          "key": "פעלים – אותיות או\"י",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%90%D7%95%D7%AA%D7%99%D7%95%D7%AA+%D7%90%D7%95%22%D7%99&oldid=2975033",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%90%D7%95%D7%AA%D7%99%D7%95%D7%AA+%D7%90%D7%95%22%D7%99&action=history",
+          "blocks": 39,
+          "words": 3508,
+          "sha256": "b28fdedcb11dc50072e009306726a9e63c8397bb4991ff75bac2af212777a97f"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/נחי פ\"א",
+          "revision": 3005361,
+          "key": "פעלים – נחי פ\"א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A4%22%D7%90&oldid=3005361",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A4%22%D7%90&action=history",
+          "blocks": 34,
+          "words": 1927,
+          "sha256": "e3d1dc30f9c0a562dc40264a679c649aef97ce3204591ba5703223d269260469"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/נחי פ\"י",
+          "revision": 2869802,
+          "key": "פעלים – נחי פ\"י",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A4%22%D7%99&oldid=2869802",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A4%22%D7%99&action=history",
+          "blocks": 100,
+          "words": 8144,
+          "sha256": "7e1dfea63cc908b91fee681982c72288a276bc0e907816120085108fce873059"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/נחי עי\"ו",
+          "revision": 2869805,
+          "key": "פעלים – נחי עי\"ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A2%D7%99%22%D7%95&oldid=2869805",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%A2%D7%99%22%D7%95&action=history",
+          "blocks": 117,
+          "words": 8019,
+          "sha256": "01ca886ad9c4ad7086f0a0da75fdd2f2c9ea7382c5e95fbe0b8ec301a4367966"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/נחי ל\"ה",
+          "revision": 2871309,
+          "key": "פעלים – נחי ל\"ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%9C%22%D7%94&oldid=2871309",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%9C%22%D7%94&action=history",
+          "blocks": 114,
+          "words": 8789,
+          "sha256": "397d98ed8ef8cbecd4dbbb671ffba965cad250e7064ab7595d9f26ff13842abc"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/נחי ל\"א",
+          "revision": 2869978,
+          "key": "פעלים – נחי ל\"א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%9C%22%D7%90&oldid=2869978",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A0%D7%97%D7%99+%D7%9C%22%D7%90&action=history",
+          "blocks": 25,
+          "words": 2071,
+          "sha256": "2c54880dce0230a1d8a52c120d2c3f5ae262a0d21ee9be8a12c3a18a5b7f4330"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/פעלים/פעלי הכפל",
+          "revision": 2870765,
+          "key": "פעלים – פעלי הכפל",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%A2%D7%9C%D7%99+%D7%94%D7%9B%D7%A4%D7%9C&oldid=2870765",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A4%D7%A2%D7%9C%D7%99%D7%9D%2F%D7%A4%D7%A2%D7%9C%D7%99+%D7%94%D7%9B%D7%A4%D7%9C&action=history",
+          "blocks": 75,
+          "words": 5393,
+          "sha256": "bcd7a291db077c0dc849e7a1a72af2bc948064dd680185f825b50d4e7fe0bd8c"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/שמות/ניקוד",
+          "revision": 2871781,
+          "key": "שמות – ניקוד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A0%D7%99%D7%A7%D7%95%D7%93&oldid=2871781",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A0%D7%99%D7%A7%D7%95%D7%93&action=history",
+          "blocks": 15,
+          "words": 1245,
+          "sha256": "ca9e379d1b66f3cddb2218a0289743eb26f4ca5a429d5ee3bb8f2238f07f4e04"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/שמות/שווא",
+          "revision": 2871784,
+          "key": "שמות – שווא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A9%D7%95%D7%95%D7%90&oldid=2871784",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A9%D7%95%D7%95%D7%90&action=history",
+          "blocks": 10,
+          "words": 1204,
+          "sha256": "e28d7bd9b04d0c66b84c43c6f2d3246cb776cdab7cde4e66f9a683898eb0cded"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/שמות/פתיחה לשמות",
+          "revision": 2871779,
+          "key": "שמות – פתיחה לשמות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A4%D7%AA%D7%99%D7%97%D7%94+%D7%9C%D7%A9%D7%9E%D7%95%D7%AA&oldid=2871779",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%A4%D7%AA%D7%99%D7%97%D7%94+%D7%9C%D7%A9%D7%9E%D7%95%D7%AA&action=history",
+          "blocks": 9,
+          "words": 1425,
+          "sha256": "a6aa624e097a3bfbc6953a1a4f83deff73d938ade58b8015f3346d8e82b36749"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/שמות/משקלים",
+          "revision": 3087421,
+          "key": "שמות – משקלים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%9E%D7%A9%D7%A7%D7%9C%D7%99%D7%9D&oldid=3087421",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%9E%D7%A9%D7%A7%D7%9C%D7%99%D7%9D&action=history",
+          "blocks": 478,
+          "words": 28970,
+          "sha256": "c0282c69c53d6dc7c543abddfc791b136df11636df1f08291c89b049107d2433"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/שמות/מספרים",
+          "revision": 2877694,
+          "key": "שמות – מספרים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&oldid=2877694",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%A9%D7%9E%D7%95%D7%AA%2F%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&action=history",
+          "blocks": 21,
+          "words": 2064,
+          "sha256": "9bc51b9eda8d36c0bc583a35f2cb38f002d6b56fc1b666d2a69ee98feab75df8"
+        },
+        {
+          "title": "ספר מכלול (רד\"ק)/מלים",
+          "revision": 2867436,
+          "key": "מלים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%9E%D7%9C%D7%99%D7%9D&oldid=2867436",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%9E%D7%9B%D7%9C%D7%95%D7%9C+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%9E%D7%9C%D7%99%D7%9D&action=history",
+          "blocks": 67,
+          "words": 4315,
+          "sha256": "de6ef01cbdda1a8783f74c1fdedd347fe33c2d9068b33c03220c25b3f23de3be"
+        }
+      ],
+      "held_pages": [],
+      "pointing": {
+        "hebrew_script_words": 128628,
+        "marked_vowel_words": 38126,
+        "meteg_words": 314,
+        "cantillation_words": 1239
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "reader_passages": 2176,
+      "nonempty_segments": 2176,
+      "empty_segments": 0,
+      "path": "authors/david-kimhi/works/mikhlol/hewikisource-otz/he-json.json",
+      "sha256": "b16a01e118b83dbc67ff79d64366145d886ed7897fc143ec2432cd6183b30e13",
+      "bytes": 1442304
+    },
+    {
+      "id": "sefer-ha-shorashim-wikisource",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "sefer-ha-shorashim",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Sefer ha-Shorashim (partial transcription)",
+      "heTitle": "ספר השרשים",
+      "version": "Hebrew Wikisource; source print not established",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Grammar and lexicography"
+      ],
+      "scope": "Explicitly partial lexicon. Letter coverage uneven; empty-entry template notices removed. Do not treat letter-page coverage as root coverage or use as proofread gold.",
+      "edition_review": "Index reproduces Venice 1546–48 title page and links other historical prints; base print not established. Wikisource CC BY-SA 4.0; no modern edition copied.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29&oldid=2891115",
+      "index_title": "ספר השרשים (רד\"ק)",
+      "index_revision": 2891115,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "David Kimhi; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29&oldid=2891115. Individual revision and history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "ספר השרשים (רד\"ק)/הקדמה",
+          "revision": 3099194,
+          "key": "הקדמה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&oldid=3099194",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history",
+          "blocks": 4,
+          "words": 434,
+          "sha256": "714ca40e3d50d550c5a705f6d01973a8c192fd8c6d5eade9499552b2fb74bbca"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות האלף",
+          "revision": 2891171,
+          "key": "אות האלף",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%90%D7%9C%D7%A3&oldid=2891171",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%90%D7%9C%D7%A3&action=history",
+          "blocks": 570,
+          "words": 23793,
+          "sha256": "35a1934d5d78719dac84b4ec6009c558e20f6e0658655432f0ebd78ac1fcd04c"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הבית",
+          "revision": 2891172,
+          "key": "אות הבית",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%91%D7%99%D7%AA&oldid=2891172",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%91%D7%99%D7%AA&action=history",
+          "blocks": 8,
+          "words": 77,
+          "sha256": "98d55e69fbe19b8c08e0bc919178e788a982bd1f1f8de0abb6169693de2bb9e4"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הגימל",
+          "revision": 2891173,
+          "key": "אות הגימל",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%92%D7%99%D7%9E%D7%9C&oldid=2891173",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%92%D7%99%D7%9E%D7%9C&action=history",
+          "blocks": 5,
+          "words": 276,
+          "sha256": "56f8217223c79fbb70279656a95e228248a2b8d38d6baac97a574622f438e188"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הדלת",
+          "revision": 2891174,
+          "key": "אות הדלת",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%93%D7%9C%D7%AA&oldid=2891174",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%93%D7%9C%D7%AA&action=history",
+          "blocks": 10,
+          "words": 655,
+          "sha256": "74a55ee320f19fc3d79afa6b872afda180abedd68162cfa831d300ee9cf549d7"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות ההא",
+          "revision": 2891175,
+          "key": "אות ההא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%94%D7%90&oldid=2891175",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%94%D7%90&action=history",
+          "blocks": 5,
+          "words": 44,
+          "sha256": "cba7f72c758d6a2556cd8ee8bcd37e2a23890ef515ade66d918092307d01c66b"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הוו",
+          "revision": 2891176,
+          "key": "אות הוו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%95%D7%95&oldid=2891176",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%95%D7%95&action=history",
+          "blocks": 8,
+          "words": 87,
+          "sha256": "35f9a76dc368b7ea6c0c326dd9fd1c7ea0f7db8071cb5522f52fdf50fb2959b4"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הזין",
+          "revision": 2891177,
+          "key": "אות הזין",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%96%D7%99%D7%9F&oldid=2891177",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%96%D7%99%D7%9F&action=history",
+          "blocks": 7,
+          "words": 56,
+          "sha256": "8d8b5ec9181c7d04145b0bc8a9437ef5c0998a9b07825cf5677aef8a812e30e6"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות החית",
+          "revision": 2891178,
+          "key": "אות החית",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%97%D7%99%D7%AA&oldid=2891178",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%97%D7%99%D7%AA&action=history",
+          "blocks": 13,
+          "words": 219,
+          "sha256": "c19168fc0f2d962c129607e379a9c526451620ecf18e98b8e854e540a8ea7ecd"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הטית",
+          "revision": 2891179,
+          "key": "אות הטית",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%98%D7%99%D7%AA&oldid=2891179",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%98%D7%99%D7%AA&action=history",
+          "blocks": 3,
+          "words": 23,
+          "sha256": "9cfe498050afc4d51e2b585b4b64383d3564398a8e937774dc11cb3bd3f98041"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות היוד",
+          "revision": 2891180,
+          "key": "אות היוד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%99%D7%95%D7%93&oldid=2891180",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%99%D7%95%D7%93&action=history",
+          "blocks": 13,
+          "words": 500,
+          "sha256": "3341449498eb7e040599791449c6a5702213393ea2d709b98639145eb62360ba"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הכף",
+          "revision": 2891181,
+          "key": "אות הכף",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9B%D7%A3&oldid=2891181",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9B%D7%A3&action=history",
+          "blocks": 12,
+          "words": 421,
+          "sha256": "9bb03b5e627f6a78e72becafe9ddcb1420c797827db5146629aa1bda6bcc6fb2"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הלמד",
+          "revision": 2891182,
+          "key": "אות הלמד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9C%D7%9E%D7%93&oldid=2891182",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9C%D7%9E%D7%93&action=history",
+          "blocks": 15,
+          "words": 330,
+          "sha256": "8c5999a9aa92c9aa84393875c794a19e9c79f4d086a6a4209c8ffc56c40b6723"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות המם",
+          "revision": 2891183,
+          "key": "אות המם",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9E%D7%9D&oldid=2891183",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%9E%D7%9D&action=history",
+          "blocks": 11,
+          "words": 302,
+          "sha256": "aae071df8fc8eb8cb86a99ff57218e0dfc7845f317ca27c53e695c1ff9466100"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הנון",
+          "revision": 2891184,
+          "key": "אות הנון",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A0%D7%95%D7%9F&oldid=2891184",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A0%D7%95%D7%9F&action=history",
+          "blocks": 8,
+          "words": 155,
+          "sha256": "9977e01e2f827d7771444314fb4f99bf71b110eea133f0ffd97f92758f4d5aee"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הסמך",
+          "revision": 2891185,
+          "key": "אות הסמך",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A1%D7%9E%D7%9A&oldid=2891185",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A1%D7%9E%D7%9A&action=history",
+          "blocks": 6,
+          "words": 155,
+          "sha256": "2ebc925c7d3ae2ee64689702dcf79d12be9865b976077157151035e01906b490"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות העין",
+          "revision": 2891186,
+          "key": "אות העין",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A2%D7%99%D7%9F&oldid=2891186",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A2%D7%99%D7%9F&action=history",
+          "blocks": 9,
+          "words": 185,
+          "sha256": "1e31627dba3ce424ede7a33bd9fb381862b566b0478f8787689cf282dac90e51"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הפא",
+          "revision": 2891187,
+          "key": "אות הפא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A4%D7%90&oldid=2891187",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A4%D7%90&action=history",
+          "blocks": 25,
+          "words": 507,
+          "sha256": "4a29ec06264d8dd3a7c8a47fa79bcde405425446478feabf6a01596b22376139"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הצדי",
+          "revision": 2891188,
+          "key": "אות הצדי",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A6%D7%93%D7%99&oldid=2891188",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A6%D7%93%D7%99&action=history",
+          "blocks": 3,
+          "words": 54,
+          "sha256": "efe47b3ef79196c8dcf598e3333bb3d42c2aa6b90b5fc2233af9552228d5fbee"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הקוף",
+          "revision": 2891189,
+          "key": "אות הקוף",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A7%D7%95%D7%A3&oldid=2891189",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A7%D7%95%D7%A3&action=history",
+          "blocks": 13,
+          "words": 316,
+          "sha256": "d32c52d6772c3ee9323a7db12927fa16933905c2b3c5d64aa9ebd049b8d34afb"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות הריש",
+          "revision": 2891190,
+          "key": "אות הריש",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A8%D7%99%D7%A9&oldid=2891190",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A8%D7%99%D7%A9&action=history",
+          "blocks": 6,
+          "words": 67,
+          "sha256": "19b0202a777c22da0baf4fe3b17183f6dcd1714deb4c3fe27a000f5208bc1b20"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות השין",
+          "revision": 2891191,
+          "key": "אות השין",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A9%D7%99%D7%9F&oldid=2891191",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%A9%D7%99%D7%9F&action=history",
+          "blocks": 14,
+          "words": 539,
+          "sha256": "648989be4b86f2010ca9666bb6f1f604733d48166ae8c20d007a852e111c6d6b"
+        },
+        {
+          "title": "ספר השרשים (רד\"ק)/אות התיו",
+          "revision": 2891192,
+          "key": "אות התיו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%AA%D7%99%D7%95&oldid=2891192",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%A9%D7%A8%D7%A9%D7%99%D7%9D+%28%D7%A8%D7%93%22%D7%A7%29%2F%D7%90%D7%95%D7%AA+%D7%94%D7%AA%D7%99%D7%95&action=history",
+          "blocks": 3,
+          "words": 30,
+          "sha256": "78b0f1ac948f2e7f9865e76342aafc211b7b7f42d054c987f2c269f9a66ce82b"
+        }
+      ],
+      "held_pages": [],
+      "pointing": {
+        "hebrew_script_words": 29225,
+        "marked_vowel_words": 2524,
+        "meteg_words": 274,
+        "cantillation_words": 15
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "reader_passages": 769,
+      "nonempty_segments": 771,
+      "empty_segments": 0,
+      "path": "authors/david-kimhi/works/sefer-ha-shorashim/hewikisource-otz/he-json.json",
+      "sha256": "72bea48edf340369cc9abf699e04d6d6bb9598c15907ffaf0b3f79172cabadd4",
+      "bytes": 299758
+    },
+    {
+      "id": "pby-33347-mirror",
+      "author": "shem-tov-ibn-falaquera",
+      "author_name": "Shem Tov ibn Falaquera",
+      "work": "sefer-ha-mevaqqesh",
+      "source_id": "project-ben-yehuda-1924",
+      "variant": "he-plain",
+      "title": "Sefer ha-Mevaqqesh",
+      "heTitle": "ספר המבקש",
+      "version": "Warsaw: Traklin, 1924",
+      "edition_year": 1924,
+      "provider": "pby",
+      "language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "quality": "transcription",
+      "categories": [
+        "Philosophy"
+      ],
+      "scope": "Verbatim public-domain dump; existing PBY direct reader retained (1,373 passages), HF mirror only, no duplicate reader entry.",
+      "edition_review": "Exact PBY work page https://benyehuda.org/read/33347 names Warsaw Traklin 1924; source dump Public Domain grant and PBY rights index agree on public-domain source and Israel; rights index leaves US unknown owing to blank year; 1924 print verified separately.",
+      "source_url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p1460/m33347.txt",
+      "rights_evidence": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/LICENSE",
+      "reader_registered": "ben-yehuda-classics.pby-33347",
+      "credit": "Shem Tov ibn Falaquera; Project Ben-Yehuda volunteers, https://benyehuda.org/read/33347; Public Domain.",
+      "pointing": {
+        "hebrew_script_words": 31625,
+        "marked_vowel_words": 53,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source transcription",
+      "nonempty_segments": 1373,
+      "empty_segments": 0,
+      "path": "authors/shem-tov-ibn-falaquera/works/sefer-ha-mevaqqesh/project-ben-yehuda-1924/he-plain.txt",
+      "sha256": "7e8747f50e8597e660264cf9083dca6576a51a4566a355d131336b0bccaeb608",
+      "bytes": 323200
+    }
+  ]
+}

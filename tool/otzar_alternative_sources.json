@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "candidates": [
     {
       "author": "Shem Tov ibn Falaquera",
@@ -24,7 +24,7 @@
       "edition": "Frankfurt 1856, Wikisource revised transcription",
       "source": "https://he.wikisource.org/w/index.php?title=ספר_הרקמה&oldid=3088294",
       "source_licence": "CC-BY-SA-4.0",
-      "status": "Tier B candidate; individual chapter revision and payload audit remaining",
+      "status": "staged Tier B; source title and all 48 exact pages reviewed, publication pending",
       "notes": "The title page identifies the underlying 1856 print, manuscript corrections, re-edited quotations, punctuation and paragraphs; title page marks the transcription complete. Header revision is not a pin for included chapter texts. Acquire each chapter's exact revision and contributors; retain editorial changes and attribution; do not treat as Tier A or declare text independently proofread."
     },
     {
@@ -33,7 +33,7 @@
       "source": "https://he.wikisource.org/w/index.php?title=ספר_השרשים_(רד%22ק)&oldid=2891115",
       "aggregate": "https://he.wikisource.org/w/index.php?title=ספר_השרשים_(רד%22ק)/הכל&oldid=2891113",
       "source_licence": "CC-BY-SA-4.0",
-      "status": "Tier B candidate; partial source; individual letter/subpage audits remain",
+      "status": "staged Tier B partial witness; 23 pinned letter/preface pages; publication pending",
       "notes": "Title page reproduces Venice 1546–48 title-page wording and links an 1847 Berlin print. Do not infer the base edition or completeness from those links. Combined page is marked unreviewed and incomplete, with template inclusion limits; pin and audit letters separately; never count placeholders or template errors as full text."
     },
     {
@@ -54,8 +54,18 @@
       "author": "Gersonides",
       "work": "Milhamot ha-Shem",
       "source": "https://www.bialik-publishing.co.il/index.php?cs=5336&dir=site&op=item&page=catalog",
-      "status": "held: modern edition for sale; no redistribution clearance established",
-      "notes": "Find an independent historical transcription rather than reuse this modern critical edition."
+      "status": "already present: Sefaria Leipzig 1866 PD edition verified in HF; modern edition withheld",
+      "notes": "Find an independent historical transcription rather than reuse this modern critical edition. Wikisource index has 6 articles but fifth is incomplete and sixth absent; no duplicate acquisition now.",
+      "existing_hf_path": "authors/levi-ben-gerson/works/wars-of-the-lord/sefaria-print/he-json.json"
+    },
+    {
+      "author": "David Kimhi",
+      "work": "Sefer Mikhlol",
+      "edition": "Venice 1545 with other-edition corrections, Hebrew Wikisource",
+      "source": "https://he.wikisource.org/w/index.php?title=ספר_מכלול_(רד%22ק)&oldid=2975807",
+      "source_licence": "CC-BY-SA-4.0",
+      "status": "staged Tier B; 35 topical page revisions pinned; publication pending",
+      "notes": "Full topical table of contents (not duplicated page-number view); Wikisource marks text complete. Transcription not independently proofread; revised punctuation and vocalization."
     }
   ]
 }

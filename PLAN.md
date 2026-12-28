@@ -466,9 +466,7 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
 - Continue individual rights and coverage reviews for edited philosophy,
   lexicography, responsa and early printed texts. Keep scans separate.
 
-- Mirror the pinned Falaquera edition, verify the chapter revisions of
-  *Riqmah* and audit the individual letters of *Shorashim*. Use the
-  [source register](tool/otzar_alternative_sources.json) to track rights.
+- **OTZ-04/07 third acquisition (2026-12-29):** stage 106 exact Wikisource page revisions for *Riqmah*, *Mikhlol* and an explicitly partial *Shorashim* (all Tier B), plus the pinned public-domain Falaquera HF mirror (Tier A; existing direct reader retained). 3,721 new reader passages verified; source attribution and normalized-text hashes preserved. Gersonides Leipzig 1866 already present. Remaining holds recorded in the [source register](tool/otzar_alternative_sources.json); [batch audit](docs/OTZAR_ALTERNATIVES.md). Single narrow publication job, separate receipt.
 
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.
