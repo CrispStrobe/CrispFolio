@@ -8,9 +8,11 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fraktur_scans'))
 import chap  # noqa: E402
+import greek  # noqa: E402
 import hocr  # noqa: E402
 import roman  # noqa: E402
 import scan  # noqa: E402
+import tall  # noqa: E402
 import tei  # noqa: E402
 
 SIZE = [2000, 3100]
@@ -34,6 +36,31 @@ class FrakturScans(unittest.TestCase):
     def test_long_s_and_umlauts(self):
         self.assertEqual(scan.norm('ſo ſchoͤn  iſt es'), 'so schön ist es')
         self.assertEqual(scan.norm('die Binde⸗ und Löſe⸗'), 'die Binde- und Löse¬')
+
+    def test_a_capital_umlaut_read_twice(self):
+        self.assertEqual(scan.norm('das UÜbrige und die ÜUberſetzung'), 'das Übrige und die Übersetzung')
+
+    def test_a_note_of_the_translator_in_square_brackets(self):
+        self.assertEqual(
+            scan.mend('an die Hand der Mutter ld. i. der Kirche! zurückgeführt.'), 'an die Hand der Mutter [d. i. der Kirche] zurückgeführt.'
+        )
+
+    def test_sections_numbered_in_the_margin(self):
+        T = tei.beside(['⟦3⟧ Er sagt es.', '4. So wie er uns erwählt hat.', 'Und weiter.'])
+        self.assertEqual(T, ['3. Er sagt es.', tei.VERSE + '4. So wie er uns erwählt hat.', 'Und weiter.'])
+
+    def test_a_first_word_as_tall_as_two_lines(self):
+        def words(top, *W):
+            return [([100 + 120 * i, top, 200 + 120 * i, top + (90 if t == 'Aenir' else 30)], 80, t, (0, 0)) for i, t in enumerate(W)]
+
+        lines = [words(300, 'Er', 'kam', 'zu', 'uns'), words(370, 'Aenir', 'jetzt', 'und', 'immer'), words(420, 'men.')]
+        self.assertEqual([(u[0][2], l[0][2]) for u, l in tall.tall(lines)], [('Aenir', 'men.')])
+        self.assertEqual(tall.beginning(['Herrſchaft,', 'jetzt', 'und'], ['jetzt', 'und', 'immer']), 'Herrſchaft,')
+        self.assertEqual(tall.beginning(['Etwas', 'Anderes'], ['jetzt', 'und']), '')
+
+    def test_words_that_may_be_greek(self):
+        self.assertTrue(greek.doubtful('6önee', 20))
+        self.assertFalse(greek.doubtful('Gnade', 95))
 
     def test_marks_of_notes_are_taken_out(self):
         self.assertEqual(scan.mend('Der Herr war eingedenk,) und hat 2) uns gesegnet.'), 'Der Herr war eingedenk, und hat uns gesegnet.')
@@ -306,6 +333,24 @@ class FrakturScans(unittest.TestCase):
             P, _ = scan.stream('v', 1, 1, begin={1: (1890, 9**9)})
         self.assertEqual(' '.join(t for _, _, t in P).count('Wir haben Deinen Brief'), 12)
         self.assertNotIn('Papst', str(P))
+
+    def test_a_note_that_runs_on_from_the_page_before(self):
+        text = [line(300 + 70 * i, 'Wir haben Deinen Brief mit Freude') for i in range(20)]
+        rest = [
+            line(1860 + 60 * i, t, 25.0)
+            for i, t in enumerate(['wollte. Cornelius erklärt dieſes Verhalten', 'aber durch ſeine Furcht vor der Strafe.'])
+        ]
+        norms = (28.0, 70, 25.0, 60)
+        self.assertEqual(scan.run_on(text + rest, SIZE, norms), 20)
+        # after a gap of one line the text goes on
+        self.assertIsNone(scan.run_on(text + [line(1800 + 70 * i, 'Sehr viele Jahre hindurch lebte ſie') for i in range(3)], SIZE, norms))
+
+    def test_a_short_last_line_that_was_doubted(self):
+        with mock.patch.object(scan, 'KNOWN', {'entgegen', 'dem', 'Herrn'}):
+            self.assertTrue(scan.sensible('entgegen.“)'))
+            self.assertFalse(scan.sensible('eutgcgcn.“)'))
+        self.assertIn('Freude.“ Denn', scan.mend('mit Freude.“ Y) Denn er kam.'))
+        self.assertEqual(scan.mend('das ewige Leben. ½⁵ Und was'), 'das ewige Leben. Und was')
 
     def test_texts_with_a_beginning_and_an_end_of_their_own(self):
         asked = []

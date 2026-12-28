@@ -17,9 +17,15 @@ SIGN = re.compile(r".{0,60}(?:Schriften|Reden|Bd|Band|Werke|väter)\b.{0,14}\d{1
 GREEK = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 
 
+def sensible(t):
+    """The short last line of a paragraph, `entgegen.“)`, whose mark of a note made the program doubt all of it."""
+    m = re.fullmatch(r'([a-zäöüß]{4,} )?([A-Za-zÄÖÜäöüß][a-zäöüß]{3,})[.!?¬]\W*Y?', norm(t))
+    return bool(m) and m[2] in KNOWN and (not m[1] or m[1].strip() in KNOWN)
+
+
 def trim(L, size):
     W, H = size
-    L = [l for l in L if len(re.findall(r'\w', l['t'])) > 1 and l['conf'] > 25 and l['bot'] > H * 0.02 and l['top'] < H * 0.985]
+    L = [l for l in L if len(re.findall(r'\w', l['t'])) > 1 and (l['conf'] > 25 or sensible(l['t'])) and l['bot'] > H * 0.02 and l['top'] < H * 0.985]
     L.sort(key=lambda l: l['top'])
     out = []
     for l in L:
@@ -35,6 +41,8 @@ def trim(L, size):
 def split(L, size, norms=None, sect=False):
     """(head line, body, notes); `sect`: the text itself has numbers like those of notes, 2) 3)."""
     h, b, n = _split(L, size, norms, sect)
+    if norms and (i := run_on(b, size, norms)):
+        b, n = b[:i], b[i:] + n
     if b and SIGN.match(norm(b[-1]['t'])) and b[-1]['top'] > 0.8 * size[1]:
         b = b[:-1]
     # a line of places far below the text
@@ -50,6 +58,23 @@ def split(L, size, norms=None, sect=False):
             if CITE.match(t) and (re.match(r'\W?\d?\W?\)|[½JY*\d]', t) or cut) or cut and re.match(r'[\d*½]{1,2}\)? ', t):
                 return h, b[:i], b[i:]
     return h, b, n
+
+
+def run_on(b, size, norms):
+    """Where a note begins that runs on from the page before, without a mark of its own: below a wide gap, at the left margin, set closer than the text or in smaller type."""
+    W, P = norms[:2]
+    for i in range(max(2, len(b) // 3), len(b)):
+        l, R = b[i], b[i:]
+        gap = (l['top'] - b[i - 1]['top']) / P
+        within = re.match('(?!ö )[a-zäöüſ]', l['t'])
+        if gap < (2.15 if within else 2.35) or l['top'] < 0.45 * size[1] or len(R) > 14 or len(R) < 2:
+            continue
+        if l['left'] - min(x['left'] for x in R) > 60 or l['w'] > 1.2 * W:
+            continue
+        w = st.median([x['w'] for x in R if x['right'] - x['left'] > 0.6 * size[0]] or [W]) / W
+        p = st.median(y['top'] - x['top'] for x, y in zip(R, R[1:])) / P
+        if min(w, p) < 0.95 and w + p < 1.97 or within and (w + p < 2.02 or w < 1 and gap > 2.7):
+            return i
 
 
 MARK = re.compile(r"\W{0,2}(?:[\dIlJſi*½]{1,2}|\*{1,3})\s?[)“”\"?](?!\w\.)|[\W\d]{0,2}\)")
@@ -100,6 +125,9 @@ def _split(L, size, norms=None, sect=False):
         t = L[i]['t']
         m = MARK.match(t)
         if gap < (0.93 if m else 1.05) or re.match(r'\W?[\dIVXL]+\. ', t) and not m:
+            continue
+        # the short last line of a paragraph
+        if not m and gap < 1.7 and re.fullmatch(r'[a-zäöüſß]{2,}\W{1,3}', t):
             continue
         pp = like[i] - pace(pitch[i - 1])
         s = -2 * (pp + sum(like[i + 1 :])) + (4 if m else 2.5) * max(0, min(gap - 1, 2))
@@ -165,6 +193,8 @@ def norm(t):
         .replace('- —', '—')
         .replace("''", '“')
     )
+    # a broken Ü is read as two or three letters
+    t = re.sub(r'U?ÜU(?=[a-z])|UÜ(?=[a-z])', 'Ü', t)
     # `Binde⸗ und Löſegewalt` within a line
     t = re.sub(r'(?<=\w)¬ (?=(?:und|oder|bis|noch|wie)\b)', '- ', t)
     # a stain after the hyphen at the end of a line
@@ -263,6 +293,9 @@ def mend(t, spaced=False, sect=False):
         t = re.sub(r'(?<=[.!?“”’)—]) (\d{1,2})\s?\)\s?(?=[„(\[]?[A-ZÄÖÜ])', r' ⟦\1⟧ ', t)
     # brackets that were read as letters and signs, `lund Vater!` for `[und Vater]`
     t = brackets(t)
+    # and `ld. i. der Kirche! zurückgeführt`
+    t = re.sub(r'(?<![\w\[(„])l(?=(?:d\. ?[ih]|z\. ?B)\.)', '[', t)
+    t = re.sub(r'(\[d\. ?[ih]\.[^()\[\]!]{2,240})!\]?(?= [a-zäöü]|[,;])(?![^()\[\]]{0,80}\])', r'\1]', t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
     # `([Leo! beschwört`, and `[der Stadt! waren`
     t = re.sub(r'[(\[]{2}([^()\[\]!]{2,60})(?:!\]?|\])(?=[ ,;:.“])(?!\))', r'[\1]', t)
@@ -277,6 +310,8 @@ def mend(t, spaced=False, sect=False):
     # marks of the notes: 1) ) ?) “) 2)
     t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", mark, t)
     t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", mark, t)
+    t = re.sub(r'(?<=“) Y\)*(?= )', '', t)
+    t = re.sub(r'(?<=[“.,;:!?)]) ?(?:Y|\d ?)?½[\d⁰-⁹]?[./]?(?= |$)|(?<=[a-zäöüß]) (?:\d ?)?½(?= [A-ZÄÖÜ„]|$)', '', t)
     t = re.sub(r'\bPf\. ?(?=\d)', 'Ps. ', t)
     t = re.sub(r'\bff(?=[a-zäöü]{2})', 'f', t)
     t = re.sub(r'^ö (?=\w)', '', t)

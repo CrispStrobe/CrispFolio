@@ -58,6 +58,7 @@ def volume(d):
             for read, right in L.items():
                 l = next(l for l in out[n][1] if l['t'].startswith(read))
                 l['t'] = right.removeprefix('# ')  # empty: a note or a stain
+                l['conf'] = 99
                 if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
                     l['w'] *= 1.3
             out[n][1] = [l for l in out[n][1] if l['t']]
