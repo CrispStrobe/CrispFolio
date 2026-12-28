@@ -594,9 +594,22 @@ def early_writings():
 def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
-        perseus = ('CC-BY-SA-3.0-US', 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US') if 'perseus' in w else ()
+        licence = credit = source_url = ''
+        if 'perseus' in w:
+            licence = 'CC-BY-SA-3.0-US'
+            credit = 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US'
+            source_url = f"https://github.com/PerseusDL/canonical-farsiLit/blob/master/data/hafez/divan/{w['perseus']}.xml"
+        elif file == 'persian_translations_works.json':
+            if 'gutenberg' in w:
+                credit = f"Project Gutenberg eBook {w['gutenberg']}; public-domain historical translation; see https://www.gutenberg.org/license for the Gutenberg terms"
+                source_url = f"https://www.gutenberg.org/ebooks/{w['gutenberg']}"
+            elif 'archive' in w or 'scans' in w:
+                scans = w.get('archive') or w['scans']
+                credit = f'Internet Archive, {scans}; public-domain historical translation'
+                source_url = f"https://archive.org/details/{scans.split(',')[0].strip()}"
         yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], *perseus)
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], licence, credit,
+                  source_url=source_url)
 
 
 def german_fathers():

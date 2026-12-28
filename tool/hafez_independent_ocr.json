@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-28",
+  "edition": "The Dīvān, H. Wilberforce Clarke, 1891",
+  "records": [
+    {
+      "id": "thedivan01hafiuoft",
+      "volume": 1,
+      "bytes": 1211395,
+      "sha1": "831b722e4ae1115c4f2e203df64bf47a5626f238",
+      "sha256": "ff0642a51eb193c474965f9929faf8d60e0c419648eaab9a0ce5e65c9dba00f8",
+      "source": "https://archive.org/details/thedivan01hafiuoft",
+      "rightsEvidence": "https://archive.org/metadata/thedivan01hafiuoft",
+      "download": "https://archive.org/download/thedivan01hafiuoft/thedivan01hafiuoft_djvu.txt",
+      "path": "authors/hafez/works/divan/ia-thedivan01hafiuoft/en-ocr.txt",
+      "rights": "Public domain historical translation; IA item possible-copyright-status NOT_IN_COPYRIGHT; no separate licenceurl, rights or access restriction declared.",
+      "quality": "raw OCR, not proofread or verse aligned",
+      "credit": "Robarts Library, University of Toronto; Internet Archive; H. Wilberforce Clarke (1840–1905), Calcutta 1891."
+    },
+    {
+      "id": "thedivan02hafiuoft",
+      "volume": 2,
+      "bytes": 655458,
+      "sha1": "e60470df7f60bd70d7c704a1e8464d5562d155e2",
+      "sha256": "ac0ea92c5f128363b68976af266210f18b34fefc1b81882a20b75e3df86c0399",
+      "source": "https://archive.org/details/thedivan02hafiuoft",
+      "rightsEvidence": "https://archive.org/metadata/thedivan02hafiuoft",
+      "download": "https://archive.org/download/thedivan02hafiuoft/thedivan02hafiuoft_djvu.txt",
+      "path": "authors/hafez/works/divan/ia-thedivan02hafiuoft/en-ocr.txt",
+      "rights": "Public domain historical translation; IA item possible-copyright-status NOT_IN_COPYRIGHT; no separate licenceurl, rights or access restriction declared.",
+      "quality": "raw OCR, not proofread or verse aligned",
+      "credit": "Robarts Library, University of Toronto; Internet Archive; H. Wilberforce Clarke (1840–1905), Calcutta 1891."
+    }
+  ],
+  "held": [
+    {
+      "edition": "Hammer-Purgstall, Der Diwan 1812–13",
+      "source": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10250658/manifest",
+      "note": "BSB volume 1 and 2 manifests have NoC-NC 1.0; excluded from Tier A."
+    },
+    {
+      "source": "https://haab-digital.klassik-stiftung.de/viewer/image/82057239X/2/",
+      "note": "HAAB volumes 82057239X and 820572071 display In Copyright and moving wall; fulltext/ALTO endpoints empty. No download of images."
+    },
+    {
+      "source": "https://archive.org/details/bub_gb_Z34ViYIaITMC",
+      "note": "Naples/Google volume 1 OCR PDM, matches SHA-1 2f7a5b356f0a46f7bb54876c76ea39a08738cedf; severe Fraktur errors and only volume 1. Do not promote as complete or HQ."
+    },
+    {
+      "source": "https://archive.org/details/derdiwanvonmoha00goog",
+      "note": "Harvard/Google combined volumes marked NOT_IN_COPYRIGHT, but Google introduction requests noncommercial use; OCR poor in sampled pages. Retain lead, do not treat as cleared Tier A digitization."
+    },
+    {
+      "source": "https://opendata.uni-halle.de/handle/1981185920/99725",
+      "note": "Halle volume 1 at 99725, volume 2 at 101249; challenge blocks item rights check, metadata only."
+    }
+  ]
+}

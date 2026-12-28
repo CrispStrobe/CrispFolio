@@ -34,6 +34,29 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('Persian translation provenance and Hafis tiers follow the edition', () async {
+    final collection = named('persian-translations');
+    final works = await worksOf(collection);
+    expect(collection.licenceSummary, contains('CC BY-SA 3.0 US'));
+    for (final (id, suffix) in [
+      ('persian-en.hafez-divan-clarke', 'hafez.divan.perseus-eng1.xml'),
+      ('persian-de.hafez-divan-hammer', 'hafez.divan.perseus-ger1.xml'),
+    ]) {
+      final info = collection.entry(works.singleWhere((w) => w.id == id)).info();
+      expect(info.licence.id, 'CC-BY-SA-3.0-US');
+      expect(info.licence.availableInCorpus(forStore: true), isFalse);
+      expect(info.licence.availableInCorpus(forStore: false), isTrue);
+      expect(info.attribution, contains('Maryam Foradi and Saeed Majidi'));
+      expect(info.source, endsWith(suffix));
+    }
+    final bell = collection
+        .entry(works.singleWhere((w) => w.id == 'persian-en.hafez-poems-bell'))
+        .info();
+    expect(bell.licence.storeSafe, isTrue);
+    expect(bell.source, 'https://www.gutenberg.org/ebooks/74883');
+    expect(bell.attribution, contains('https://www.gutenberg.org/license'));
+  });
+
   test('private Quran files are checked and stay outside corpus downloads', () {
     for (final id in ['quran', 'bubenheim']) {
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));
