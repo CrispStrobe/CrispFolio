@@ -4,6 +4,7 @@ import re, gzip, html, json, os, glob, functools, statistics as st
 
 WORK = os.environ.get('SCANS', '.')
 HAND = WORK + '/by_hand'  # from the dataset `cstr/crispfolio-sources`, folder fathers-de-scans-by-hand
+LIST = os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json'
 WORD = re.compile(r"<span class='ocrx_word'[^>]*?bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)[^>]*>(.*?)</span>", re.S)
 
 
@@ -87,7 +88,9 @@ def volume(d):
         for l in L:
             # a speck after the last word
             l['t'] = re.sub(r'(?<=[.,?!:;ꝰ“]) ö$', '', l['t'])
-    with open(os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json', encoding='utf8') as f:
+            # half a hyphen at the end of the line
+            l['t'] = re.sub(r'(?<=[A-Za-zÄÖÜäöüſß][a-zäöüſß]) ?·$', '⸗', l['t'])
+    with open(LIST, encoding='utf8') as f:
         for a, b in json.load(f)['volumes'].get(vol, {}).get('twice', []):
             for n in range(a, b + 1):
                 out[f'{n:04}'][1] = []
@@ -103,6 +106,35 @@ def larger(size, L):
 def page(f):
     size, L = volume(os.path.dirname(f))[os.path.basename(f)[:4]]
     return size, [dict(l) for l in L]
+
+
+@functools.lru_cache(4)
+def scales(v):
+    """{page: factor} for a volume whose pages were scanned at two scales, `uneven` in german_scans_works.json: the printed lines are all of one length."""
+    with open(LIST, encoding='utf8') as f:
+        if not json.load(f)['volumes'].get(v, {}).get('uneven'):
+            return {}
+    long = {}
+    for n, (_, L) in volume(f'{WORK}/ocr/{v}').items():
+        x = [l['right'] - l['left'] for l in L if len(l['t']) > 25]
+        if len(x) > 7:
+            long[int(n)] = st.median(x)
+    usual = max(long.values(), key=lambda x: sum(abs(x - y) < 0.03 * x for y in long.values()))
+    # only the larger differences: a page of short lines says nothing
+    return {n: usual / x for n, x in long.items() if 0.03 < abs(usual / x - 1) < 0.45}
+
+
+def even(v, n):
+    """A page as `page` gives it, at the scale of the others, and the factor."""
+    size, L = page(place(v, n))
+    k = scales(v).get(n, 1)
+    if k == 1:
+        return size, L, 1
+    return (
+        [round(x * max(k, 1)) for x in size],
+        [dict(l, w=l['w'] * k, **{x: round(l[x] * k) for x in ('top', 'bot', 'left', 'right')}) for l in L],
+        k,
+    )
 
 
 def place(v, n):

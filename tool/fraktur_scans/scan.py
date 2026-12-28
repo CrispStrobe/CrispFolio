@@ -3,7 +3,7 @@
 import re, statistics as st, sys, os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hocr import page, place, data
+from hocr import even, page, place, data
 
 FIX, KNOWN, BAD, SEEN = data('fix', {}), data('known', {}), set(data('bad', [])), set(data('seen', []))
 OFTEN = data('words', [{}])[0]
@@ -195,7 +195,7 @@ def norms(v, a, b):
         f = place(v, n)
         if not os.path.exists(f):
             continue
-        size, L = page(f)
+        size, L, _ = even(v, n)
         L = trim(L, size)[1:]
         k = len(L) // 2 + 1
         full = [l for l in L[:k] if l['right'] - l['left'] > 0.6 * size[0]]
@@ -210,7 +210,7 @@ def norms(v, a, b):
         f = place(v, n)
         if not os.path.exists(f):
             continue
-        size, L = page(f)
+        size, L, _ = even(v, n)
         L = trim(L, size)
         i = next((i for i in range(len(L) // 2, len(L)) if L[i]['top'] - L[i - 1]['top'] > 1.6 * P and re.match(r'\W?[1Il]\)', L[i]['t'])), None)
         if i:
@@ -354,6 +354,7 @@ def mend(t, spaced=False, sect=False):
     t = re.sub(r'(?<=“)(?: ?[YNLtsnle½⁵]|[1l])\)*(?=[.,;:?!]?(?: |$))', '', t)
     t = re.sub(r'(?<=[“.,;:!?)]) ?(?:Y|\d ?)?½[\d⁰-⁹]?[./]?(?= |$)|(?<=[a-zäöüß]) (?:\d ?)?½(?= [A-ZÄÖÜ„]|$)', '', t)
     t = re.sub(r'\bPf\. ?(?=\d)', 'Ps. ', t)
+    t = re.sub(r'\bbl\. ?(?=[A-Za-zÄÖÜäöü])', 'hl. ', t)
     t = re.sub(r'\bff(?=[a-zäöü]{2})', 'f', t)
     t = re.sub(r'^ö (?=\w)', '', t)
     # a note of a line that stands in the text
@@ -407,23 +408,30 @@ def stream(v, a, b, sect=False, begin=None, plain=False, near=0):
         f = place(v, n)
         if not os.path.exists(f):
             continue
-        size, L = page(f)
+        size, L, k = even(v, n)
+        part = tuple(x * k for x in begin[n]) if begin and n in begin else None
         L = trim(L, size)
         if not L:
             heads.append(None)
             continue
+        # the width of the page's lines, where they are nearly as many as on a page of text; its margins may be wide
+        long = [l['right'] - l['left'] for l in L if len(l['t']) > 25]
+        least = min(size[0] * 0.68, 0.9 * st.median(long)) if len(long) > 9 else size[0] * 0.68
         # what stands above the beginning, a summary in smaller type, would make the text a note
-        if begin and n in begin and begin[n][0] > 0.4 * size[1]:
-            L = L[:1] + [l for l in L[1:] if l['top'] >= begin[n][0]]
+        if part and part[0] > 0.4 * size[1]:
+            L = L[:1] + [l for l in L[1:] if l['top'] >= part[0]]
         head, body, notes = split(L, size, N, sect)
+        if part and not any(l['top'] >= part[0] for l in body) and part[0] > 0.7 * size[1] and len(L) > 1 and not re.match(NOTE, L[1]['t']):
+            # two or three lines at the foot of a page
+            head, body = L[0], [l for l in L[1:] if not SIGN.match(norm(l['t']))]
         heads.append(head and head['t'])
-        if begin and n in begin:
-            body = [l for l in body if begin[n][0] <= l['top'] < begin[n][1]]
+        if part:
+            body = [l for l in body if part[0] <= l['top'] < part[1]]
         # a note whose first mark is misread, `9 Ps. 142, 10. — 2) Ps. 50, 11.`
         body = [l for l in body if not re.match(r'\W?\w{1,2}\W{0,2} ?[A-Z]\S{0,9} \S*\d.*[—–] ?[2-9]\)', norm(l['t']))]
         if not body:
             continue
-        full = [l for l in body if l['right'] - l['left'] > size[0] * 0.68]
+        full = [l for l in body if l['right'] - l['left'] > least]
         if not full:
             out.append([n, 'title', ' '.join(norm(l['t']) for l in body), False])
             continue

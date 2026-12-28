@@ -52,7 +52,7 @@ void main() {
     for (final tier in ['a', 'b']) {
       final collection = named('vetera-commentaries-$tier');
       final works = await worksOf(collection);
-      expect(works, hasLength(tier == 'a' ? 21 : 19));
+      expect(works, hasLength(tier == 'a' ? 20 : 19));
       for (final work in works) {
         final entry = collection.entry(work);
         final info = entry.info();
@@ -70,10 +70,11 @@ void main() {
       }
     }
     expect(pairs, hasLength(20));
-    for (final pair in pairs.values) {
+    expect(pairs['proclus-in-platonis-cratylum']!.keys, ['grc']);
+    for (final pair in pairs.values.where((p) => p.containsKey('en'))) {
       expect(isSameWork(pair['grc']!, pair['en']!), isTrue, reason: pair['en']!.title);
     }
-    expect(kinds.where((s) => s.startsWith('Historical human')), hasLength(2));
+    expect(kinds.where((s) => s.startsWith('Historical human')), hasLength(1));
     expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
   });
 
@@ -1889,6 +1890,7 @@ void main() {
     expect(works.map((w) => w.language), unorderedEquals(['la', 'de', 'mul']));
     for (final work in works) {
       final entry = collection.entry(work);
+      expect(entry.info().author, isNull);
       expect(entry.info().licence.id, 'CC-BY-SA-4.0');
       expect(entry.info().licence.storeSafe, isFalse);
       expect(entry.info().licence.openCorpus, isTrue);
