@@ -8,6 +8,11 @@ verified item to history with its test evidence. Keep unfinished checks here.
 
 ### P0 · Release and reader checks
 
+- **REL-03** Include post-`b4c41834` additions in the next verified Pages
+  build. Check the Hebrew grammar, Kaufmann and early German editions, review
+  preferences and offline reading. Run the read-only Arabic check if the
+  timing script changes without an app release.
+
 - **REL-02** For each release run `python3 tool/web_release.py SITE --check COMMIT`
   and `node tool/reader_smoke.mjs SITE COMMIT` with the full commit ID and a
   shared Chromium. Check which optional screens need a first online visit.
@@ -421,15 +426,9 @@ Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, n
   passage meaning for the nine structurally matched pairs before suggesting
   parallel reading.
 
-- TC-04/05 follow-on (claimed 2026-12-28): import the author-issued 2017 Kaufmann Mishnah independently as Tier B CC BY-SA 3.0, retain source-native numbering and duplicate occurrences, original DOCX and checksum; audit independently licensed Wikisource transcriptions (Kuntres HaHitpa'alut, Netzach Yisrael, Derech Mitzvotecha first). Keep the 324 published Sefaria pins unchanged, publish in a separate receipt and use one consolidated publisher. Hold unverified OCR, homonyms and mismatched licences; do not infer semantic alignment from source references.
-- TC-04/05/06/08 first-pass progress: 69 reader editions (2 A, 67 B: all 63 Kaufmann tractates, four cleared Wikisource titles/partial witnesses, two distinct historical Aderet Eliyahu editions) plus 23 original-source attachments verified locally. Superseded by the 81-edition published batch below.
-- TC-04/06 residual discovery follow-on (claimed 2026-12-28): verify and acquire Alnakawa's distinct Menorat HaMaor (Enelow 1929–1934, Sefaria PD), Parashat Derakhim (Jerusalem 2005, Sefaria CC BY-NC, Tier B), and explicitly partial CC0 community translations of these and Paaneach Raza/Chomat Anakh. Deduplicate revision-pinned Hebrew Wikisource Chomat Anakh verse pages and preserve editorial notes separately. Explore ChabadText Torat Chaim, Derech Mitzvotecha, Sha'arei Orah (CC BY-NC-SA 4.0); site serves an access challenge, defer until an authorized machine-readable export is available. Continue withholding unknown-licence Hebrew versions; coordinate Siftei Kohen OCR with OTZ-03. Reuse queued publisher only if safely possible; no extra CI for discovery.
-- TC-04/05/06/08 implementation complete for this batch: [PR #196](https://github.com/CrispStrobe/CrispFolio/pull/196) code and audit merged (`e49eeb040914f4fc6d98b017df9cb50d767ecaaa`); [PR #193](https://github.com/CrispStrobe/CrispFolio/pull/193) verified receipt and reader pins merged (`f37aba280affc6fc9998bdf9975c04007ddb9ac1`). [HF revision e0f17ffb](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e0f17ffb30d3973de8d2925b1138ec380753521b): 81 new reader editions (12 A, 69 B), 38 exact original-source attachments. Single publisher succeeded (full remote asset verification); independent registry hash, 81 catalogue/manifest records and 30 payload samples confirmed. Seven Python tests passed, real Dart import 81/81 = 14,939 passages, generated reader tables reproduced byte-for-byte; all 324 existing rows unchanged. Real Dart store-safety gate: 283 A / 122 B now active. No extra CI runs requested. [Second-pass evidence](docs/TORAHCLOUD_WITNESSES.md). Remaining work: ChabadText authorized export, unknown-licence Hebrew and OCR/facsimile holds and translation semantic review.
 - TC-04/05/06/08 follow-up (2026-12-29). Check the official ChabadText offline archive separately from the live site. Acquire Dicta’s Panim Yafot (Genesis) and five Siftei Kohen volumes as explicitly labelled OCR and generated niqqud through the optional OTZ-03 reader. Check each release against current HF and GitHub work. Add conservative bidirectional reference navigation in the reader, including Kaufmann–Romm lexical candidates, tractate references, and a passage-level review of the 17 Alnakawa and Rosanes overlaps. Suppress unsupported matches and retain the existing immutable receipts.
-- Verify the [publication receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401184211)
-  and all 69 reader pins before activating [#193](https://github.com/CrispStrobe/CrispFolio/pull/193).
-  Review the eight remaining holds and validate the 1,764 lexical candidates
-  against passage meaning.
+- Review the eight remaining holds and validate the 1,764 lexical candidates
+  against passage meaning. Preserve repeated labels in the Kaufmann text.
 
 ## Corpus-based learning and vocabulary
 
@@ -451,11 +450,9 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 - Verify independent licence and authorship evidence before including the
   remaining historical teaching texts. Keep the 19 existing editions in Tier B.
 
-- Stable Anki note-level TSV interchange (custom first-field identity, quote handling, source licence/attribution, fail-closed re-enrollment) implemented; 12/12 local learning/CLI tests passed, store-build exclusion verified. Actual Anki `.apkg` schedule transfer remains open.
-
-- Reviewed namespace-qualified `learningSense` identity support and attested form/POS/morphology index (frequency, first edition/ref, late forms, CLI and reader) implemented. Local 14/14 learning + CLI tests, analyzer clean. No production sense mappings or inferred principal parts have been fabricated; curated grammars and reviewed mappings still require acquisition and validation. Targeted remote #52402931551 ran old PR head: package tests passed, Flutter analysis stopped on formatting-induced brace lints; app formatting restored to 100 columns locally, full Flutter/device rerun remains pending.
-
-- **LEARN-09 settings:** skill, review-only / new-card quota, and multiple-choice preference now persist with the private profile, with backward-compatible v1 loading and fail-closed validation; shared `learn-preferences` CLI/MCP and due queue defaults. 15/15 focused local learning/CLI tests, analyzer clean. Multiple user profile management and native/browser restart tests remain open.
+- Extend TSV interchange to scheduling in Anki packages. Test strict identity
+  matching, separate profile management and native and browser restarts.
+- Verify sense mappings and grammatical evidence before adding them to editions.
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
@@ -512,13 +509,13 @@ AR-LEX-19 final desktop download receipt: both real `folio get` source installs 
 - Test local and browser storage, interruption, cancellation, offline reopen, changed selections, rights gates, narrow layouts and app localization. Qualify handset performance separately. Publish new data only after validating the exact output. Recheck concurrent changes before integrating.
 
 
-- **MED-43/44 checkpoint (2026-12-28):** [ReF diplomatic transcriptions](docs/REF_TRANSCRIPTIONS.md): 17 edition-specific German witnesses (7,587 source reference blocks, 41 duplicate labels retained), including Seuse, Tauler, Merswin, Bucer, Luther, Neumarkt and pre-/post-Reformation devotional and polemical texts. The corpus grant is CC BY-SA 4.0 (Tier B). Extracted from the project's born-digital diplomatic reading-text PDFs, not OCR; only actual exported excerpts counted. Source and converted hashes, exact extent, full metadata, attribution and reader receipt gate in place. One publication workflow only; no scans. ReM M340 and corpus XML archives remain access-blocked here; Zwingli's historical 1901 public-domain English edition was then acquired from the official EPUB; five texts including all 67 articles staged in the same CI job. Continue the Scotist, nominalist, Chartres, Henry of Ghent and original Zwingli text lanes.
+### Follow-up on historical editions
 
-- **MED-44 Zwingli:** [1901 OLL edition audit](docs/Zwingli_OLL.md): five historical English selections from the public-domain text and notes (not the 1972 introduction), 368 source paragraphs and 468 reader passages; all 67 consecutive articles resolved by explicit reader references. Two sole-author texts, one collective petition, one set of disputation proceedings, one council ordinance. Tier A; source/derivative hashes and receipt gate. Shared single publication run with ReF. Original-language editions still a separate rights/acquisition lane.
-
-- **MED-43/44 verified release:** ReF 17 texts at HF `094226faa55a86aa9bd9499e5a6a690be80343a8`; five historical Zwingli selections at HF `e32bae7736adff2257cb84bd42f738c44b33afed`. [The single publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401187399) passed, all 22 payloads and receipts independently checked locally, reader entries pinned. Original-language Zwingli acquisition and complete higher-quality medieval German editions remain open.
+- Acquire original-language Zwingli witnesses and complete German editions
+  with independently verified rights. Keep early prints distinct from
+  manuscript readings. Recheck access for ReM M340 and corpus XML.
 
 - **VN-05–08/10 batch four (2026-12-29):** 28 further English candidates inspected, nine individually approved Tier A working translations (seven CC BY, two CC0; 3,528,420 bytes, 387 ordered exact section IDs against older independently read Latin receipts), 19 withheld due to missing bibliography/attribution, undefined base or modern edition components. Includes Alan of Lille, Albertus Magnus, Aquinas historic Leonine Aristotle commentaries and Parma Liber de causis commentary; no new lexical gold. Six additional base-edition review holds (d'Alverny 1965, two unknown-provenance Latin originals, Gauthier 1969/1984/1985): do not create new reader companions or derived translation offers before source rights are proven. Earlier originals require separate review, not a finding of infringement. 197 English candidates remain. Prepare one serialized HF job including the precise old Proclus quarantine, B04 and independent Spanish release.
 - **VN-12 independent Spanish Plato (2026-12-29):** All nine previously withheld VN Spanish dialogue editions have separate Spanish Wikisource witnesses staged, Tier B CC BY-SA 4.0; historical Azcárate 1871–72, death 1886. Seven standalone revision-pinned pages; Eutifrón and Critón are 57 proofread (not validated) scan-page transcriptions, with exact component revision hashes, historical Argumento and source notes retained. Digital printed-edition comparator reference-token coverage 99.58–100%; comparator text not included in payload, same source lineage possible, no independent gold. One malformed Eutifrón speaker markup normalized, Clitofón header year corrected to documented vol XI 1872. TEI output and provenance pins in tool/vn_spanish_works.json. New Tier B reader offer gated on independent immutable HF readback; use the existing shared VN publication job, not extra CI.
-- **VN-05–07 batch three verified:** job 52402260579 succeeded, HF 22b86619d938f76a9a00659d67c31ba400098999; independent full raw TEI/audit/catalogue/manifest and old original section reference readback passed for all 18. Enable exact revision/digest reader offers with separate tiered original companions and three partial Latin witnesses explicitly listed. No broad CI for reader metadata.
-- Local pack smoke: 51 B03/B04 witnesses (new translations and old section views) imported with exact section references, 1,606 passages / 1,372,256 tokens; all nine independent Spanish TEIs imported, 5,495 passages / 101,091 reader tokens. Tier B Spanish collection remains disabled until its immutable HF pin.
+- Keep the three partial Latin witnesses explicitly labelled in the reader.
+- Verify the independent Spanish translations against a published receipt before enabling downloads.

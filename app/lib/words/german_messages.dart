@@ -2,6 +2,13 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "ReF: diplomatic German theology and mysticism excerpts": "ReF: diplomatische Auszüge aus deutscher Theologie und Mystik",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Lesarten aus Handschriften und frühen Drucken, unter anderem von Seuse, Tauler, Merswin, Bucer und Luther",
+  "Zwingli and Swiss Reformation: selected historical translations": "Zwingli und die Schweizer Reformation: ausgewählte historische Übersetzungen",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation": "Englische Übersetzungen von 1901 mit den 67 Artikeln, Briefen und der Disputation",
+  "Plato · Spanish Wikisource": "Platon · Spanische Wikisource",
+  "Historical translations by Patricio de Azcárate, optional Tier B.": "Historische Übersetzungen von Patricio de Azcárate, optional in Stufe B.",
+  "Invalid review preferences": "Ungültige Einstellungen für die Wiederholung",
   "Compact asset is not Tier A: {0}": "Die kompakte Datei gehört nicht zu Stufe A: {0}",
   "Incomplete reviewed file list: {0}": "Die Liste der geprüften Dateien ist unvollständig: {0}",
   "Missing or wrong size: {0}": "Datei fehlt oder hat die falsche Größe: {0}",

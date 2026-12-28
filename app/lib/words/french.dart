@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Due reviews only": "Révisions dues uniquement",
+  "Export Anki TSV with stable identity and rights": "Exporter un TSV Anki avec identifiant stable et droits",
+  "Attested inflections": "Formes fléchies attestées",
+  "First 20 forms shown; all are available in the CLI.": "Les 20 premières formes sont affichées. Toutes sont disponibles en ligne de commande.",
   "Spelling from context": "Orthographe en contexte",
   "Restore the exact source form, including its diacritics.":
       "Rétablissez la forme exacte du texte, signes diacritiques compris.",
