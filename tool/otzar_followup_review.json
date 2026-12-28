@@ -1,0 +1,605 @@
+{
+  "source": "Official Sefaria raw index author topics; compared individually with named historical attributions. Author topic IDs are metadata, no copied descriptions.",
+  "notes": [
+    "The source titled On Resurrection of the Dead is by Menasseh ben Israel, not Maimonides; its 2021 licensed translations do not satisfy the Maimonidean treatise request.",
+    "Sefer Yesodei HaTorah is by Samuel David Luzzatto, not Ibn Ezra.",
+    "Reuse established HF author ID moses-maimonides.",
+    "No claim that title matching or publication date proves completeness or typographic accuracy.",
+    "Maimonides’ resurrection treatise is present as a distinct Maamar Tekhiyat HaMetim node (12 nonempty source passages) in the 1859 Iggerot HaRambam export; retain original volume and expose the section rather than conflating it with Menasseh."
+  ],
+  "authors": [
+    {
+      "title": "Eight Chapters",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Eight_Chapters",
+      "authors": [
+        "rambam"
+      ],
+      "claimed": "Moses Maimonides",
+      "status": "ok",
+      "corrected_attribution": "Moses Maimonides",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Sefer HaBachur",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sefer_HaBachur",
+      "authors": [
+        "elias-levita"
+      ],
+      "claimed": "Elijah Levita",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Sefat Yeter",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sefat_Yeter",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Hafla'ah ShebaArakhin on Sefer HeArukh",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Hafla%27ah_ShebaArakhin_on_Sefer_HeArukh",
+      "authors": [
+        "isaiah-berlin"
+      ],
+      "claimed": "Isaiah Berlin (Pick)",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Derashot HaRan",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Derashot_HaRan",
+      "authors": [
+        "nissim-of-gerona-(ran)"
+      ],
+      "claimed": "Nissim of Gerona",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Epistle of Rav Sherira Gaon",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Epistle_of_Rav_Sherira_Gaon",
+      "authors": [
+        "sherira-gaon"
+      ],
+      "claimed": "Sherira Gaon",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Iggerot HaRambam",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Iggerot_HaRambam",
+      "authors": [
+        "rambam"
+      ],
+      "claimed": "Moses Maimonides",
+      "status": "ok",
+      "corrected_attribution": "Moses Maimonides",
+      "discovery": "direct SeferFit Sefaria link",
+      "reader_title": "Iggerot HaRambam (including Treatise on Resurrection)",
+      "required_sections": {
+        "Maamar Tekhiyat HaMetim": 12
+      },
+      "scope_append": " Includes Maamar Tekhiyat HaMetim (Treatise on Resurrection), 12 nonempty source passages under the original node."
+    },
+    {
+      "title": "On Resurrection of the Dead",
+      "source": "https://www.sefaria.org/api/v2/raw/index/On_Resurrection_of_the_Dead",
+      "authors": [
+        "menasseh-ben-israel"
+      ],
+      "claimed": "Moses Maimonides",
+      "status": "ok",
+      "corrected_attribution": "Menasseh ben Israel",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Sefer Yesodei HaTorah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sefer_Yesodei_HaTorah",
+      "authors": [
+        "samuel-david-luzzatto"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "corrected_attribution": "Samuel David Luzzatto",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Kuzari",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Kuzari",
+      "authors": [
+        "yehuda-halevi"
+      ],
+      "claimed": "Judah Halevi",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Ohr Hashem",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ohr_Hashem",
+      "authors": [
+        "hasdai-ben-avraham-crescas"
+      ],
+      "claimed": "Hasdai Crescas",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "HaEmunot veHaDeot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/HaEmunot_veHaDeot",
+      "authors": [
+        "saadia-gaon"
+      ],
+      "claimed": "Saadia Gaon",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Duties of the Heart (abridged)",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Duties_of_the_Heart_%28abridged%29",
+      "authors": [
+        "bachya-ibn-pekuda"
+      ],
+      "claimed": "Bahya ibn Paquda",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Shem HaGedolim, Maarekhet Sefarim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Shem_HaGedolim%2C_Maarekhet_Sefarim",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "claimed": "Hayyim Joseph David Azulai",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ibn Ezra on Isaiah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ibn_Ezra_on_Isaiah",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Saadia Gaon on Ezra",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Saadia_Gaon_on_Ezra",
+      "authors": [],
+      "claimed": "Saadia Gaon",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Saadia Gaon on Nehemiah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Saadia_Gaon_on_Nehemiah",
+      "authors": [
+        "saadia-gaon"
+      ],
+      "claimed": "Saadia Gaon",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Radak on Psalms",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Psalms",
+      "authors": [
+        "radak"
+      ],
+      "claimed": "David Kimhi",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot HaRashbash",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_HaRashbash",
+      "authors": [
+        "shlomo-ben-shimon-duran"
+      ],
+      "claimed": "Solomon ben Simon Duran",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Maharach Or Zarua Responsa",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Maharach_Or_Zarua_Responsa",
+      "authors": [
+        "maharach-ohr-zarua"
+      ],
+      "claimed": "Hayyim Eliezer ben Isaac (Maharach Or Zarua)",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Avkat Rokhel",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Avkat_Rokhel",
+      "authors": [
+        "joseph-karo"
+      ],
+      "claimed": "Joseph Karo",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba part I",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_part_I",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba part IV",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_part_IV",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba part V",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_part_V",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba part VI",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_part_VI",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba part VII",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_part_VII",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Teshuvot haRashba Meyuchas LehaRamban",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Teshuvot_haRashba_Meyuchas_LehaRamban",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret (attributed to Nahmanides)",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Rashba on Gittin",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Rashba_on_Gittin",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Rashba on Menachot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Rashba_on_Menachot",
+      "authors": [
+        "rashba1"
+      ],
+      "claimed": "Solomon ibn Adret",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Midbar Kedemot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Midbar_Kedemot",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "claimed": "Hayyim Joseph David Azulai",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ayin Zokher",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ayin_Zokher",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "claimed": "Hayyim Joseph David Azulai",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Devash LeFi",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Devash_LeFi",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "claimed": "Hayyim Joseph David Azulai",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Asarah Perakim LeRamchal",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Asarah_Perakim_LeRamchal",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "claimed": "Moses Hayyim Luzzatto",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "HaGra on Sefer Yetzirah Gra Version",
+      "source": "https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version",
+      "authors": [
+        "vilna-gaon"
+      ],
+      "claimed": "Elijah of Vilna",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ketem Paz on Zohar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ketem_Paz_on_Zohar",
+      "authors": [
+        "shimon-lavi"
+      ],
+      "claimed": "Simeon Lavi",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Mikdash Melekh on Zohar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Mikdash_Melekh_on_Zohar",
+      "authors": [
+        "shalom-buzaglo"
+      ],
+      "claimed": "Shalom Buzaglo",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Mikdash Melekh, RaMaZ Commentary on Zohar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar",
+      "authors": null,
+      "claimed": "Moses Zacuto",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ohr HaChammah on Zohar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ohr_HaChammah_on_Zohar",
+      "authors": [
+        "abraham-azulai"
+      ],
+      "claimed": "Abraham Azulai",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Pri Etz Chaim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Pri_Etz_Chaim",
+      "authors": [
+        "chaim-vital"
+      ],
+      "claimed": "Hayyim Vital",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Peri Etz Hadar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Peri_Etz_Hadar",
+      "authors": [],
+      "claimed": "Anonymous",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Derech Etz Chayim (Ramchal)",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Derech_Etz_Chayim_%28Ramchal%29",
+      "authors": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ],
+      "claimed": "Moses Hayyim Luzzatto",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Gan Naul (Abulafia)",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Gan_Naul_%28Abulafia%29",
+      "authors": [
+        "abraham-ben-samuel-abulafia"
+      ],
+      "claimed": "Abraham Abulafia",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Get HaShemot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Get_HaShemot",
+      "authors": [
+        "abraham-ben-samuel-abulafia"
+      ],
+      "claimed": "Abraham Abulafia",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ohr HaSekhel",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ohr_HaSekhel",
+      "authors": [
+        "abraham-ben-samuel-abulafia"
+      ],
+      "claimed": "Abraham Abulafia",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Moreh Nevukhei HaZeman",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Moreh_Nevukhei_HaZeman",
+      "authors": [
+        "nachman-krochmal"
+      ],
+      "claimed": "Nahman Krochmal",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ibn Ezra HaKatzar on Exodus",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ibn_Ezra_HaKatzar_on_Exodus",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Ibn Ezra on Esther",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ibn_Ezra_on_Esther",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Second Version of Ibn Ezra on Esther",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Second_Version_of_Ibn_Ezra_on_Esther",
+      "authors": [
+        "ibn-ezra"
+      ],
+      "claimed": "Abraham ibn Ezra",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Radak on Genesis",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Genesis",
+      "authors": [
+        "radak"
+      ],
+      "claimed": "David Kimhi",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Abudarham",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Abudarham",
+      "authors": [
+        "abudarham"
+      ],
+      "claimed": "David Abudarham",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Admat Kodesh",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Admat_Kodesh",
+      "authors": [
+        "nissim-chaim-moshe-mizrachi"
+      ],
+      "claimed": "Nissim Hayyim Moses Mizrahi",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Divrei Rivot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Divrei_Rivot",
+      "authors": [
+        "yitzchak-adarbi"
+      ],
+      "claimed": "Isaac Adarbi",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Be'er Sheva",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Be%27er_Sheva",
+      "authors": [
+        "yissachar-eilenburg"
+      ],
+      "claimed": "Issachar Baer Eilenburg",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Be'er Yitzchak",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Be%27er_Yitzchak",
+      "authors": [],
+      "claimed": "Isaac Elhanan Spektor",
+      "status": "ok",
+      "discovery": "related independent edition expansion"
+    },
+    {
+      "title": "Binyan Tziyon",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Binyan_Tziyon",
+      "authors": [
+        "yaakov-ettlinger"
+      ],
+      "claimed": "Jacob Ettlinger",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Havot Yair",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Havot_Yair",
+      "authors": [
+        "yair-chaim-bacharach"
+      ],
+      "claimed": "Yair Hayyim Bacharach",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    },
+    {
+      "title": "Halakhot Ketanot",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Halakhot_Ketanot",
+      "authors": [
+        "yisrael-yaakov-ben-shmuel-chagiz"
+      ],
+      "claimed": "Jacob Hagiz",
+      "status": "ok",
+      "discovery": "direct SeferFit Sefaria link"
+    }
+  ],
+  "hold": [
+    {
+      "title": "Sefer HaBachur",
+      "version": "Sefer ha-Bahur, Prague, 1789.",
+      "reason": "Only 7 nonempty source segments; identify scope before import."
+    },
+    {
+      "title": "Teshuvot haRashba part I",
+      "version": "Teshuvot haRashba I, Wien 1812",
+      "reason": "Only 3 source segments; not represented as full volume."
+    },
+    {
+      "title": "Rashba on Gittin",
+      "version": "Chidushei HaRashba. Warsaw 1883.",
+      "reason": "Only 7 source segments; verify separate fragment identity."
+    },
+    {
+      "title": "Radak on Genesis",
+      "version": "Ha-Techiyah vol. ii, Berlin, 1857",
+      "reason": "Only 38 source segments; verify precise partial witness and relation to existing Radak versions."
+    }
+  ]
+}

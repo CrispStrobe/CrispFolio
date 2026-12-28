@@ -41,6 +41,15 @@ Future<void> main(List<String> args) async {
         throw StateError('OCR page references shifted: ${r['id']}');
       }
     }
+    if (r['required_sections'] case final Map sections) {
+      for (final section in sections.entries) {
+        final count = List.generate(pack.refs.length, (i) => pack.refs[i])
+            .where((ref) => ref.startsWith('${section.key}.')).length;
+        if (count != section.value) {
+          throw StateError('Required source section missing or shifted: ${section.key} ($count)');
+        }
+      }
+    }
     passages += pack.passageCount;
     stdout.writeln('PASS ${r['id']} ${pack.passageCount}');
   }
