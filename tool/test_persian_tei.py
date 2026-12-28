@@ -119,6 +119,28 @@ class PersianTei(unittest.TestCase):
             ('head', None, 'Story II.'), ('l', '3', '’Tis x” said ‘y’ / z')])
         self.assertEqual([n.text for n in top.iter(N + 'note')], ['Koran l. 1.', 'See the Raz, l. 400.'])
 
+    def test_a_divan_has_the_numbers_of_the_persian_poems_and_couplets(self):
+        line = lambda n, *halves: f'<l n="{n}">' + ''.join(f'<seg n="1">{h} ### </seg>' for h in halves) + '</l>'
+        page = ('<div type="textpart" subtype="letter" n="1" xml:id="Alif">'
+                '<div type="textpart" subtype="poem" n="1">' + line(1, 'Ho ! Saki ,', "say : \" Fnd it !\"") + line(2, 'c', 'd') + line(3, 'e', 'f') + '</div>'
+                '<div type="textpart" subtype="poem" n="2">' + line(1, 'g', 'h') + line(2, '', 'i') + line(3, 'j', 'k') + line(4, 'l') + '</div></div>'
+                '<div type="textpart" subtype="letter" n="2" xml:id="Ba"><div type="textpart" subtype="poem" n="1">'
+                + line(1, 'IV. (4)') + line(2, "(0 friend) 1 go, 'Abid 's", 'm') + line(3, 'n', 'o') + '</div>'
+                '<div type="textpart" subtype="poem" n="2">' + line(1, 'g', 'h') + '</div></div></body>')
+        details = {'words': {'Fnd': 'Find'}, 'corrections': [["'Abid 's", "'Abid's"]],
+                   'poems': {'1.1': [7, '2 1 -'], '1.2': [5, '1 7.4 2'], '2.1': ['-', '- -']}}
+        with tempfile.TemporaryDirectory() as folder:
+            with open(os.path.join(folder, 'd.json'), 'w', encoding='utf-8') as f:
+                json.dump(details, f)
+            work = {**WORK, 'form': 'divan', 'perseus': 'p', 'details': os.path.join(folder, 'd.json')}
+            tei = persian_tei.convert(work, page)
+        poems = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual(poems.get('n'), 'ghazal')
+        self.assertEqual([(p.get('n'), [(v.get('n'), v.text) for v in p]) for p in poems], [
+            ('7', [('2', 'Ho! Saki, / say: “Find it!”'), ('1', 'c / d'), ('w1', 'e / f'), ('4', 'i / j')]),
+            ('5', [('1', 'g / h'), ('2', 'k / l')]),
+            ('w1', [('1', '(O friend) I go, ‘Abid’s / m'), ('2', 'n / o')])])
+
 
 if __name__ == '__main__':
     unittest.main()

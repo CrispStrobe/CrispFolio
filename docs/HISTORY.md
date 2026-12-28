@@ -5,8 +5,10 @@ Completed plan items and lanes, newest first.
 ## 2026-12-28
 
 - **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
-  couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english). The typed
+  couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
   text was corrected after the book of 1898.
+- **The whole Divan of Hafez in English and German.** Clarke (1891) and Hammer-Purgstall (1812), from Perseus, now have the numbers of the
+  Persian couplets, 4,158 and 3,884 of them. 219 of the German poems had been given the number of another poem.
 - **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
   nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
   `speaker=` still asks for the exact name.
@@ -65,7 +67,7 @@ Completed plan items and lanes, newest first.
   not even those of the *Patrologia Graeca*, though the app did.
 - **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
   Persian quatrain that they render, after the analysis of Edward Heron-Allen
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
   divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
   Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
@@ -95,7 +97,7 @@ Completed plan items and lanes, newest first.
   Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
   our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
   4,013 of Rumi. The notes of the translators are there too
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.

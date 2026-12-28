@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Makes TEI of old English translations of Persian poets, with the numbers of the Persian couplets.
+"""Makes TEI of old translations of Persian poets, with the numbers of the Persian couplets.
 
-The input is a folder with the HTML files of Project Gutenberg (<number>.html) and an EPUB of the Internet Archive
-(<name>.epub); the works are listed in persian_translations_works.json. The translators number their own couplets, if
+The input is a folder with the HTML files of Project Gutenberg (<number>.html), an EPUB of the Internet Archive
+(<name>.epub) and TEI files of the Perseus Digital Library (<name>.xml); the works are listed in persian_translations_works.json. The translators number their own couplets, if
 any, and divide the text otherwise than the Persian editions; `places` says which couplet of the translation renders
 which Persian one. It was found with a list of words or a language model and then read through.
 
@@ -341,28 +341,126 @@ def selections(work, book):
     return out
 
 
+def tidied(text, german):
+    """[text] with the blanks and the quotation marks of a printed book, for those that somebody typed or read."""
+    text = re.sub(r'[*^~]', '', html.unescape(text)).replace("'", '’').replace('\x92', '’').replace('\x96', '–')
+    if not german:
+        text = re.sub(r'(?<![\w’,;])’(?!(?:[Tt]is|[Tt]was)\b)(?=\w)', '‘', text)
+        # Where a zero stands for the letter, and a one.
+        text = re.sub(r'(?<![\w.])0(?= [a-zA-Z])', 'O', re.sub(r'(?<![\w.])1(?= [a-z])', 'I', text))
+        text = re.sub(r'(?<=[a-z])\. (?=[a-z])', ' ', text)
+    opening, closing = '„“' if german else '“”'
+    out, inside = [], False
+    for i, c in enumerate(text):
+        if c == '"':
+            before, after = text[:i].rstrip(' '), text[i + 1:].lstrip(' ')
+            if not before or before[-1] in ':(–—/' or not re.match(r'[\w(‘’„]', after):
+                inside = not before or before[-1] in ':(–—/' and bool(after)
+            else:
+                inside = not inside
+            c = opening if inside else closing
+        out.append(c)
+    text = re.sub(rf' +(?=[!?;:,.){closing}])', '', ''.join(out))
+    return re.sub(rf'(?<=[({opening}]) +', '', re.sub(r'\s+', ' ', text)).strip()
+
+
+def divan(work, page):
+    """The poems of a Divan, from TEI that has a line for each couplet, in the order and with the numbers of the printed
+    book. `poems` in the details says which Persian poem each of them renders, and which of its couplets each line:
+    `4`, or `354.4` if it is in another poem. What is `-` there is not in the Persian text and has a place of its own,
+    `w1`, as have whole poems."""
+    with open(os.path.join(HERE, work['details']), encoding='utf-8') as f:
+        details = json.load(f)
+    german, lines = work.get('language') == 'de', {}
+    for letter in re.split(r'<div [^>]*subtype="letter" ', page)[1:]:
+        number = re.match(r'n="(\w+)"', letter)[1]
+        for piece in re.split(r'<div [^>]*subtype="poem" ', letter)[1:]:
+            verses = [[re.sub(r'\s+', ' ', re.sub(r'<[^>]+>|###|\*\*\*', '', v)).strip() for v in re.findall(r'<seg[^>]*>(.*?)</seg>', b, re.S)]
+                      for b in re.findall(r'<l n="[^"]+">(.*?)</l>', piece, re.S)]
+            # The number of the poem in the book, which only one of them has kept.
+            verses = [v for v in verses if not re.fullmatch(r'[IVXLC]+\. \(\d+\)', ''.join(v))]
+            if any(v == '' for verse in verses for v in verse):
+                # An empty half has moved all that come after it.
+                halves = [v for verse in verses for v in verse if v]
+                verses = [halves[i:i + 2] for i in range(0, len(halves), 2)]
+            lines[number + '.' + re.match(r'n="(\w+)"', piece)[1]] = verses
+    text = '\n'.join(f'{name}\t' + '\t'.join(v) for name, verses in lines.items() for v in verses)
+    for wrong, right in details['corrections']:
+        assert text.count(wrong) == 1, (wrong, text.count(wrong))
+        text = text.replace(wrong, right)
+    for word, right in details['words'].items():
+        assert re.search(rf'\b{word}\b', text), word
+        text = re.sub(rf'\b{word}\b', right, text)
+    found = {}
+    for row in text.split('\n'):
+        name, *halves = row.split('\t')
+        found.setdefault(name, []).append(' / '.join(tidied(v, german) for v in halves))
+    assert set(details['poems']) <= set(found), set(details['poems']) - set(found)
+    out, own, other = {}, 0, {}
+    for name, verses in found.items():
+        if name not in details['poems']:
+            continue  # the same poem once more
+        poem, places = details['poems'][name]
+        if poem == '-':
+            own += 1
+            poem = f'w{own}'
+            places = ' '.join(str(i) for i in range(1, len(verses) + 1)) if set(places) <= set('- ') else places
+        places = places.split()
+        assert len(places) == len(verses), (name, len(places), len(verses))
+        here = out.setdefault(str(poem), [])
+        for place, verse in zip(places, verses):
+            if '.' in place:
+                elsewhere, place = place.split('.')
+                other.setdefault(elsewhere, []).append((place, verse))
+            else:
+                here.append((place, verse))
+    result = []
+    for poem, verses in out.items():
+        verses += other.pop(poem, [])
+        extra, seen = 0, set()
+        result.append(f'<div type="textpart" subtype="poem" n="{poem}">\n')
+        for place, verse in verses:
+            if place == '-':
+                extra += 1
+                place = f'w{extra}'
+            assert place not in seen, (poem, place)
+            seen.add(place)
+            result.append(f'<l n="{place}">{escape(verse, False)}</l>\n')
+        result.append('</div>\n')
+    assert not other, other
+    # The Persian text calls its poems so: ghazal.1.
+    return ['<div type="textpart" subtype="genre" n="ghazal">\n', *result, '</div>\n']
+
+
 def header(work):
-    source = (f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
+    german = work.get('language') == 'de'
+    licence = ('<licence target="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</licence>' if 'perseus' in work
+               else '<licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence>')
+    beyond = ('what the translator has beyond the Persian text has numbers with a w. The poems stand in his order.' if 'perseus' in work
+              else 'what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.')
+    source = (f"the Perseus Digital Library has it ({work['perseus']}.xml in PerseusDL/canonical-farsiLit),\n"
+              'prepared by Maryam Foradi and Saeed Majidi, with some errors corrected' if 'perseus' in work
+              else f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
               else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
 <teiHeader><fileDesc>
 <titleStmt><title>{escape(work['title'])}</title><author>{escape(work['author'])}</author>{people}</titleStmt>
-<publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
+<publicationStmt><availability>{licence}</availability></publicationStmt>
 <sourceDesc><bibl>{escape(work['source'])}</bibl></sourceDesc>
 </fileDesc>
 <encodingDesc><p>Made by tool/persian_tei.py of CrispFolio from the text as {source}. The numbers are those of the Persian text of this program, not of the book:
-what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.</p></encodingDesc>
+{beyond}</p></encodingDesc>
 </teiHeader>
-<text xml:lang="eng"><body>
-<div type="translation" xml:lang="eng">
+<text xml:lang="{'deu' if german else 'eng'}"><body>
+<div type="translation" xml:lang="{'deu' if german else 'eng'}">
 '''
 
 
 def convert(work, page):
     body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas,
-            'selections': selections}[work['form']](work, page)
+            'selections': selections, 'divan': divan}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 
@@ -377,7 +475,8 @@ def main():
             with zipfile.ZipFile(os.path.join(folder, f"{work['archive']}.epub")) as book:
                 tei = convert(work, book)
         else:
-            with open(os.path.join(folder, f"{work['gutenberg']}.html"), encoding='utf-8') as f:
+            name = f"{work['perseus']}.xml" if 'perseus' in work else f"{work['gutenberg']}.html"
+            with open(os.path.join(folder, name), encoding='utf-8') as f:
                 tei = convert(work, f.read())
         ET.fromstring(tei.encode())
         path = os.path.join(target, work['file'])

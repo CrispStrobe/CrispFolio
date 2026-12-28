@@ -586,8 +586,9 @@ def early_writings():
 def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
-        yield row(w['id'], language, os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'])
+        perseus = ('CC-BY-SA-3.0-US', 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US') if 'perseus' in w else ()
+        yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], *perseus)
 
 
 def german_fathers():

@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `cb624e6d` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`); TEI in `cstr/crispfolio-sources` at `cb624e6d` | 7 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `58fec8d4` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`; TEI in `cstr/crispfolio-sources` at `58fec8d4` | 9 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -198,7 +198,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
-| More old translations of the Persian poets (Arnold, Edwards) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
+| More old translations of the Persian poets (Arnold, Edwards) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english-and-german) |
 | Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
@@ -240,12 +240,12 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 - **Left out**: the summaries and tags that programs of Ganjoor made, lists of chapters, and works named after the modern scholar who edited or chose the
   poems, such as Khayyam's quatrains by Mirafzali.
 
-### Persian Poets in English
+### Persian Poets in English and German
 
-`tool/persian_tei.py` makes TEI of seven translations, six of which volunteers transcribed for Project Gutenberg;
+`tool/persian_tei.py` makes TEI of nine translations, six of which volunteers transcribed for Project Gutenberg;
 `tool/persian_translations_works.json` says which couplet renders which Persian one.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
@@ -260,6 +260,14 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   and the conclusion by Rumi's son in book 6 are `1.w1` and `6.w1`.
 - **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
   on time (19.26 to 19.43) are not in the edition of 1920.
+- **Hafez, the whole Divan (Clarke, Hammer-Purgstall).** Clarke's literal English of 1891 and the first German Divan, of 1812, the one that Goethe read, were transcribed
+  at Leipzig for the [Perseus Digital Library](https://github.com/PerseusDL/canonical-farsiLit) (Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US). There each poem has the number
+  of a Persian one, but the verses are counted in the order of each book, and 219 of Hammer's 498 poems have the number of another poem. So we looked for all of them again
+  with a language model (LaBSE): for the poems, among those with the same rhyme letter, once by the Persian and once by Clarke's English, which agreed for 481; then for the verses within the poems.
+  We read the poems where the two ways disagreed and all verses with low values. 4,158 of Clarke's 4,625 verses and 3,884 of Hammer's 4,233 have the number of one of
+  the 4,192 Persian couplets; of 40 drawn at random from each, all were right, one of them only in half. What Qazvini and Ghani's text lacks is called `w1` and so on, also 13 poems of Hammer and one of Clarke.
+  Verses that have moved to another poem stand there, as 354.8. The poems keep the order of the books. We corrected some 200 misread places
+  ([Clarke](../tool/clarke_hafez.json), [Hammer](../tool/hammer_hafez.json)) and left out a poem that was there twice. Clarke's notes are not in the transcription.
 - **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
   Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
 - **Saadi, *Golestan* (Ross).** 230 of the 290 tales and maxims; the edition of 1900 leaves out the others and Saadi's preface. In chapters

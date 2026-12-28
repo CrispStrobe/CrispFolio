@@ -781,7 +781,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Registri Epistolarum': ['Register of Epistles'],
   },
   'Hafez': {
-    'Divan': ['Poems from the Divan of Hafiz'],
+    'Divan': ['Poems from the Divan of Hafiz', 'The Dīvān', 'Der Diwan'],
   },
   'Hermas': {
     'The Shepherd of Hermas': ['The Pastor of Hermas'],

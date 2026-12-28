@@ -13,6 +13,31 @@
       "form": "selections",
       "details": "whinfield_masnavi.json"
     },
+    {
+      "id": "persian-en.hafez-divan-clarke",
+      "file": "persian/hafez-divan-clarke.xml",
+      "author": "Hafez",
+      "title": "The Dīvān (Clarke)",
+      "of": "Divan",
+      "translators": ["Henry Wilberforce Clarke"],
+      "source": "The Dīvān, written in the fourteenth century (Calcutta, 1891)",
+      "perseus": "hafez.divan.perseus-eng1",
+      "form": "divan",
+      "details": "clarke_hafez.json"
+    },
+    {
+      "id": "persian-de.hafez-divan-hammer",
+      "file": "persian/hafez-divan-hammer.xml",
+      "author": "Hafez",
+      "title": "Der Diwan (Hammer-Purgstall)",
+      "of": "Divan",
+      "language": "de",
+      "translators": ["Joseph von Hammer-Purgstall"],
+      "source": "Der Diwan von Mohammed Schemsed-din Hafis, aus dem Persischen zum erstenmal ganz übersetzt (Stuttgart und Tübingen, 1812–1813)",
+      "perseus": "hafez.divan.perseus-ger1",
+      "form": "divan",
+      "details": "hammer_hafez.json"
+    },
     {"id": "persian-en.iqbal-secrets-of-the-self-nicholson", "file": "persian/iqbal-secrets-of-the-self-nicholson.xml", "author": "Muhammad Iqbal", "title": "The Secrets of the Self (Nicholson)", "of": "Asrar-e Khodi", "translators": ["Reynold Alleyne Nicholson"], "source": "The Secrets of the Self (Asrár-i Khudí) (London, 1920)", "gutenberg": 57317, "form": "chapters", "places": {"2": [[2, 1]], "10": [[1, 1], [15, 16]], "19": [[1, 1], [44, 26]]}, "captions": {"11": [35, 80]}, "broken": [["Why does the mind strive after new", "discoveries and scale the heavens?"]]},
   {"id": "persian-en.hafez-poems-bell", "file": "persian/hafez-poems-bell.xml", "author": "Hafez", "title": "Poems from the Divan of Hafiz (Bell)", "of": "Divan", "translators": ["Gertrude Lowthian Bell"], "source": "Poems from the Divan of Hafiz (London, 1897)", "gutenberg": 74883, "form": "poems", "ghazals": [1, 81, 90, 75, 3, 268, 79, 25, 11, null, 65, 2, 22, 134, 261, 74, 80, 195, 145, 248, 151, 163, 216, 490, 166, 101, null, 204, 255, 279, 164, 254, 213, 184, 103, null, 264, 233, 225, 288, null, 169, 336]},
   {"id": "persian-en.saadi-gulistan-ross", "file": "persian/saadi-gulistan-ross.xml", "author": "Saadi", "title": "The Gulistan (Ross)", "of": "Golestan", "translators": ["James Ross"], "source": "The Gulistan, or Flower-Garden (1823), in: The Persian Literature, vol. 2 (New York, 1900)", "gutenberg": 13060, "form": "tales", "places": {"1": [[1, 1]], "2": [[1, 1], [11, 10], ["28b", 28], [29, 29], [31, 30], [33, 33]], "3": [[1, 1], ["4b", 5], [5, 6], [9, 11], [18, 19]], "4": [[1, 1]], "5": [[1, 1], [13, 12], [21, 20]], "6": [[1, 1]], "7": [[1, 1], [9, 10], [12, 13]], "8": [[1, 1], [14, 15], [15, 16], [61, 34], [33, 36], [38, 42], [42, 46], [45, 50], [46, 51], [46, 52], [48, 55], [51, 57], [53, 60], [54, 61], [54, 62], [55, 63], [56, 65], [57, 66], [57, 67], [59, 69], [64, 74], [71, 81], [73, 84], [73, 85], [74, 86], [77, 89], [78, 91], [79, 92], [85, 98], [88, 101], [99, 113], [100, 114], [107, 121]]}, "within": {"In like manner a traveller": "17"}, "conclusion": "109"},
