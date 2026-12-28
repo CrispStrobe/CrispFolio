@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(35));
+    expect(works, hasLength(52));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -88,6 +88,44 @@ void main() {
       expect(books.entry(work).info().source, startsWith('https://he.wikisource.org/wiki/'));
     }
     expect(WikisourcePages(works.first.place).pages, hasLength(2020));
+  });
+
+  test('a book whose pages have no path', () async {
+    final info = books.entry((await worksOf(books)).first).info();
+    String read(List<(String, String)> texts) {
+      final all = [for (final (title, text) in texts) '$title\n$text\n'].join();
+      final place = '${sha256.convert(utf8.encode(all))};Genesis=1:1*${texts.length}';
+      final result = WikisourcePages(place).read([
+        jsonEncode({
+          'rows': [
+            for (final (i, (title, text)) in texts.indexed)
+              {
+                'row_idx': i + 1,
+                'row': {'title': title, 'text': text},
+              },
+          ],
+        }),
+      ], info);
+      final pack = Pack.open(result.pack.build());
+      return [
+        for (var i = 0; i < pack.passageCount; i++) '${pack.refs[i]} ${pack.passageText(i)}',
+        for (final a in result.pack.annotations) '${a.data['text'] ?? '${a.start}-${a.end}'}',
+        '${result.warnings}',
+      ].join('\n');
+    }
+
+    expect(
+      read([
+        ('אברבנאל על בראשית א', 'פסוק א\n{{דה מפרש|בראשית}} ברא:\nאברבנאל על בראשית'),
+        ('אברבנאל על בראשית ב', 'ויכלו\nב\nקישורים חיצוניים\nראו באתר אחר'),
+      ]),
+      'Genesis.1.1 פסוק א\nGenesis.1.2 בראשית ברא:\nGenesis.2.1 ויכלו\n'
+      'בראשית א\n0-2\nבראשית ב\n{category left out: 4}',
+    );
+    expect(
+      read([('ספר ברית מנוחה הקדמה', 'צריך כל\nאיש\n\nלנהוג')]),
+      'Genesis.1.1 צריך כל איש\nGenesis.1.2 לנהוג\nהקדמה\n{}',
+    );
   });
 
   test('of a poem only the pointed lines are taken', () async {
