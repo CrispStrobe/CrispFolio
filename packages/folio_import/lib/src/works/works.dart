@@ -2,6 +2,7 @@
 
 import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
+import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
@@ -273,6 +274,9 @@ Future<String> rowsOf(String collection) async {
     case 'hebrew-wikisource':
       await hebrew_wikisource.loadLibrary();
       return hebrew_wikisource.rows;
+    case 'arabic-wikisource':
+      await arabic_wikisource.loadLibrary();
+      return arabic_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;
