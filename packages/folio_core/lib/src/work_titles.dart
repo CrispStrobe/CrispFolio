@@ -24,6 +24,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Adamnan of Iona': {
     'Vita sancti Columbae': ['Vita S. Columbae'],
   },
+  'Al-Ghazali': {
+    'Kimiya-ye Saʿadat': ['The Alchemy of Happiness'],
+  },
   'Albert the Great': {
     'Commentarius in Libros Sententiarum': ['Commentarii in I Sententiarum'],
     'Summa Theologica': ['Summa theologiae II'],

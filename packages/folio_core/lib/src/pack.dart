@@ -435,13 +435,18 @@ class Pack {
     return out;
   }();
 
-  /// The passage that has several numbers, among them [ref]: `19.2.38-47` for `19.2.40`. Null if there is none.
+  /// The passage that has several numbers, among them [ref] or a section that it is in: `19.2.38-47` for `19.2.40`, and
+  /// `19.2-4` for `19.3.1`. Null if there is none.
   int? spanning(String ref) {
     if (_spans.isEmpty) return null;
-    final dot = ref.lastIndexOf('.'), number = int.tryParse(ref.substring(dot + 1));
-    if (number == null) return null;
-    for (final s in _spans[dot < 0 ? '' : ref.substring(0, dot)] ?? const <Never>[]) {
-      if (s.from <= number && number <= s.to) return s.passage;
+    for (var end = ref.length; end > 0;) {
+      final dot = ref.lastIndexOf('.', end - 1);
+      if (int.tryParse(ref.substring(dot + 1, end)) case final number?) {
+        for (final s in _spans[dot < 0 ? '' : ref.substring(0, dot)] ?? const <Never>[]) {
+          if (s.from <= number && number <= s.to) return s.passage;
+        }
+      }
+      end = dot;
     }
     return null;
   }

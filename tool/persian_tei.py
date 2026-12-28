@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes TEI of old translations of Persian poets, with the numbers of the Persian couplets.
+"""Makes TEI of old translations of Persian works, with the numbers of the Persian couplets and paragraphs.
 
 The input is a folder with the HTML files of Project Gutenberg (<number>.html), an EPUB of the Internet Archive
 (<name>.epub), TEI files of the Perseus Digital Library (<name>.xml) and tables of couplets read from scans (<name>.tsv); the works are listed in persian_translations_works.json. The translators number their own couplets, if
@@ -470,17 +470,37 @@ def retelling(work, page):
         yield '<ab>' + ' /\n'.join(lines) + '</ab>\n' + '</div>\n' * len(levels)
 
 
+def prose(work, page):
+    """A prose work in the translator's order, from a table with a piece in each row: the place in the Persian text, the
+    page of the book, `title` for a heading or `+` if the piece goes on in the printed paragraph before, and the text with
+    its notes in braces. A place is a paragraph, `rokn.2.67.8`, or several, `onvan.1.8.1-5`. The pieces of a place are one
+    passage."""
+    found, last = {}, None
+    for row in page.rstrip('\n').split('\n')[1:]:
+        place, _, kind, text = row.split('\t')
+        assert place == last or place not in found, place
+        assert kind in ('', '+', 'title') and '{' not in re.sub(r'{[^{}]*}', '', text), row
+        last = place
+        text = re.sub(r'{([^{}]*)}', r'<note>\1</note>', escape(text, False))
+        found.setdefault(place, []).append(f"<{'head' if kind == 'title' else 'p'}>{text}</{'head' if kind == 'title' else 'p'}>\n")
+    for place, pieces in found.items():
+        levels = place.split('.')
+        yield from (f'<div type="textpart" n="{n}">\n' for n in levels)
+        yield ''.join(pieces) + '</div>\n' * len(levels)
+
+
 def header(work):
     german = work.get('language') == 'de'
     licence = ('<licence target="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</licence>' if 'perseus' in work
                else '<licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence>')
     beyond = ('what the translator has beyond the Persian text has numbers with a w. The poems stand in his order.' if 'perseus' in work
               else 'he retells it in an order of his own, and what is not in it has numbers with a w.' if work['form'] == 'retelling'
+              else 'the translation is an abridgement in an order of its own, and a passage may have the numbers of several paragraphs. The preface is left out.' if work['form'] == 'prose'
               else 'what the translator has beyond the Persian text has numbers with a w. Preface and footnotes are left out.' if 'table' in work
               else 'what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.')
     source = (f"the Perseus Digital Library has it ({work['perseus']}.xml in PerseusDL/canonical-farsiLit),\n"
               'prepared by Maryam Foradi and Saeed Majidi, with some errors corrected' if 'perseus' in work
-              else f"programs read it from {'two scans' if ',' in work['scans'] else 'a scan'} of the printed book in the Internet Archive\n({work['scans']}), {'the texts of two printings' if work['form'] == 'retelling' else 'three readings'} that were compared word by word" if 'table' in work
+              else f"programs read it from {['a scan', 'two scans', 'three scans'][work['scans'].count(',')]} of the printed book in the Internet Archive\n({work['scans']}), {work.get('compared', 'three readings')} that were compared word by word" if 'table' in work
               else f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
               else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
@@ -501,7 +521,7 @@ def header(work):
 
 def convert(work, page):
     body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas,
-            'selections': selections, 'divan': divan, 'table': table, 'retelling': retelling}[work['form']](work, page)
+            'selections': selections, 'divan': divan, 'table': table, 'retelling': retelling, 'prose': prose}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 

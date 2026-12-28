@@ -26,6 +26,14 @@ async function describe(dir) {
   const version = JSON.parse(await readFile(resolve(dir, 'version.json'), 'utf8'));
   const key = versionPattern.exec(worker)?.[1];
   assert.ok(key && key.includes(version.gitHash));
+  const list = /const PRECACHE_URLS = (\[[^;]+\]);/.exec(worker)?.[1];
+  assert.ok(list, 'Missing offline asset list in ' + version.commit);
+  for (const entry of JSON.parse(list)) {
+    const name = decodeURIComponent(entry.slice(2)) || 'index.html';
+    const file = await realpath(resolve(dir, name)).catch(() => null);
+    assert.ok(file && file.startsWith(dir + sep) && (await stat(file)).isFile(),
+      'Missing offline asset ' + entry + ' in ' + version.commit);
+  }
   return {worker, key, commit: version.commit};
 }
 const oldBuild = await describe(previous);

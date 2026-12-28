@@ -113,7 +113,9 @@ jobs:
           previous=()
           if [[ -n "$PREVIOUS" ]] && git cat-file -e "$PREVIOUS:version.json"; then
             mkdir -p "$RUNNER_TEMP/previous-reader"
-            git archive "$PREVIOUS" -- . ':(exclude)readings' ':(exclude)sources' ':(exclude).github' |
+            # An older worker can refer to files under .github. Keep all
+            # shell files in this loopback-only archive of the previous build.
+            git archive "$PREVIOUS" -- . ':(exclude)readings' ':(exclude)sources' |
               tar -xf - -C "$RUNNER_TEMP/previous-reader"
             previous+=("$RUNNER_TEMP/previous-reader")
           fi
