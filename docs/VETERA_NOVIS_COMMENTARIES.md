@@ -27,9 +27,9 @@ coverage, and publication status.
   access was blocked. Do not circumvent that restriction.
 * The independently prepared Hayduck CAG I (1891) First1K partitions (books
   1–5 Alexander; 6–14 Pseudo-Alexander) preserve header, page and line marks.
-  They duplicate the scope of the published corrected witnesses; defer their
-  publication rather than add redundant Greek payloads. Original combined
-  First1K remains available.
+  The partitions were published at HF `42032d83d280002cab0f7e75977af9192cde07cd`.
+  The combined First1K and corrected reader witnesses cover these books,
+  so no duplicate reader offers are added.
 
 ## English
 
@@ -63,11 +63,12 @@ is offered again. Do not treat it as exclusively historical translation or gold.
 
 `tool/prepare_vn_commentaries.py` prepares three independent TEI files with
 pinned input digests. `tool/vn_commentary_editions.json` is the locally
-validated receipt. The one independent publication attempt failed at an
-upstream HTTP 503; no HF upload was verified. The redundant job is retired
-rather than consuming more CI. The independent all-historical Taylor extract
-is still a useful future addition. Do not advertise a new reader ID before
-immutable HF publication verification.
+validated receipt. Both Hayduck partitions and the historical Cratylus
+extract match the immutable files at HF `42032d83d280002cab0f7e75977af9192cde07cd`.
+The [independent historical reader](NEOPLATONIC-WITNESSES.md) pins
+the identical Taylor bytes once as `neoplatonic.cratylus-taylor` at
+`6a0e6c7bdb36030f42cd098a82f91a151082cdf1`. The supplemented VN edition
+remains withheld.
 
 ## Commentary links
 
@@ -83,9 +84,10 @@ also expose an English link; the 168 Proclus links are Greek-only during the
 Taylor hold. Reverse navigation uses only the exact pinned local edition and
 section ID, not text similarity. Work-level related titles use existing local
 editions in both directions. No inferred lemma alignments or guessed ranges
-are claimed. A starter [Taylor alignment receipt](../tool/vn_taylor_alignment.json)
+are claimed. The [Taylor alignment receipt](../tool/vn_taylor_alignment.json)
 records 13 agent-reviewed excerpt correspondences with actual imported
-Greek and English references and both source digests, including explicitly
+Greek and English references and both source digests. Reader links use both
+Greek paragraph and section entry points and preserve explicitly
 unmatched Greek chapters 5 and 13. It is not a verified translation memory
 or a word-level alignment. Independent checking of lemma relations and
 sentence/word-level alignment remains open.

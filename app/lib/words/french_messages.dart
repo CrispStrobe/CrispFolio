@@ -245,6 +245,22 @@ const frenchMessages = {
       'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
+  "Proclus and the Liber de causis": "Proclus et le Liber de causis",
+  "Greek, Arabic and Latin selections with historical English translations by Thomas Taylor":
+      "Extraits grecs, arabes et latins et traductions anglaises historiques de Thomas Taylor",
+  "Parallel proposition": "Proposition parallèle",
+  "Source correspondence": "Source correspondante",
+  "Compare passages": "Passages à comparer",
+  "Historical extract · provisional correspondence":
+      "Extrait historique · correspondance provisoire",
+  "Creuzer proof differs from the checked selection":
+      "La démonstration grecque diffère de la sélection vérifiée",
+  "Unknown historical witness": "Témoin historique inconnu",
+  "Mismatched witness language": "Langue du témoin incohérente",
+  "Wrong TEI language": "Langue TEI incorrecte",
+  "Missing or duplicate historical reference": "Référence historique absente ou répétée",
+  "Empty proposition": "Proposition vide",
+  "Empty historical witness": "Témoin historique vide",
   'Source-declared references': 'Références déclarées par la source',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
