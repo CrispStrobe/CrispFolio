@@ -71,6 +71,17 @@ final _learningCommands = <Command>[
                   {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
               ],
               'roots': w.roots.toList(),
+              'inflections': [
+                for (final f in w.inflections)
+                  {
+                    'form': f.form,
+                    'pos': f.pos,
+                    'morph': f.morph,
+                    'count': f.count,
+                    'edition': f.source.edition,
+                    'ref': f.source.ref,
+                  },
+              ],
             },
         ],
       };

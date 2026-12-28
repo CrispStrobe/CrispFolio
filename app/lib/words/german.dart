@@ -1879,4 +1879,7 @@ const german = {
   'by {0}': 'von {0}',
   'Export Anki TSV with stable identity and rights':
       'Anki-TSV mit stabiler Kennung und Rechten exportieren',
+  'Attested inflections': 'Belegte Flexionsformen',
+  'First 20 forms shown; all are available in the CLI.':
+      'Die ersten 20 Formen werden angezeigt; alle sind über die CLI verfügbar.',
 };

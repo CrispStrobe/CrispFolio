@@ -844,6 +844,32 @@ class _LearnPageState extends State<LearnPage> {
                             },
                           ),
                           Text(w.forms.keys.join(', ')),
+                          if (w.inflections.isNotEmpty)
+                            ExpansionTile(
+                              title: Text(
+                                '${tr('Attested inflections')} (${w.inflections.length})',
+                              ),
+                              children: [
+                                for (final f in w.inflections.take(20))
+                                  ListTile(
+                                    title: Text(f.form),
+                                    subtitle: Text(
+                                      [
+                                        f.pos,
+                                        f.morph,
+                                        '${f.source.edition} ${f.source.ref}',
+                                      ].where((part) => part.isNotEmpty).join(' · '),
+                                    ),
+                                    trailing: Text('${f.count}'),
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                      unawaited(_openExample(shelf, deck, w.key, f.source));
+                                    },
+                                  ),
+                                if (w.inflections.length > 20)
+                                  Text(tr('First 20 forms shown; all are available in the CLI.')),
+                              ],
+                            ),
                           if (w.roots.isNotEmpty)
                             Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
                           if (deck.family(w).isNotEmpty)

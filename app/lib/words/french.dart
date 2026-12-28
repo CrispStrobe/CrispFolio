@@ -1872,4 +1872,7 @@ const french = {
   'by {0}': 'par {0}',
   'Export Anki TSV with stable identity and rights':
       'Exporter le TSV Anki avec identifiant stable et droits',
+  'Attested inflections': 'Formes fléchies attestées',
+  'First 20 forms shown; all are available in the CLI.':
+      'Les 20 premières formes sont affichées ; toutes sont disponibles en ligne de commande.',
 };

@@ -88,3 +88,5 @@ export 'src/usage_rights.dart';
 export 'src/thematic_dossier.dart';
 export 'src/passage_provider.dart';
 export 'src/read_along.dart';
+export 'src/manuscript_apparatus.dart';
+export 'src/term_concordance.dart';

@@ -32,6 +32,58 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
 }
 
 void main() {
+  test('reviewed namespace-qualified sense IDs separate homographs across editions', () {
+    Pack witness(String id, String sense) {
+      final b = PackBuilder(fixture(id: id).info)
+        ..passage('1')
+        ..token(
+          'λόγος',
+          layers: {'lemma': 'λόγος', 'strong': 'G3056', 'learningSense': sense, 'gloss': 'word'},
+        );
+      return Pack.open(b.build());
+    }
+
+    final a = witness('a', 'reviewed:word'),
+        b = witness('b', 'reviewed:word'),
+        c = witness('c', 'reviewed:reason'),
+        d = witness('d', 'unqualified'),
+        e = witness('e', 'unqualified');
+    final deck = LearningCollection([a, b, c, d, e]);
+    expect(deck.words.map((word) => word.count), [2, 1, 1, 1]);
+    expect(LearningKey.at(a, 0)!.id, LearningKey.at(b, 0)!.id);
+    expect(LearningKey.at(a, 0)!.id, isNot(LearningKey.at(c, 0)!.id));
+    expect(LearningKey.at(d, 0)!.id, isNot(LearningKey.at(e, 0)!.id));
+    expect(LearningKey.at(d, 0)!.lexicalId, isNot('G3056'));
+  });
+
+  test('inflection index retains late forms, exact tags and collection frequencies', () {
+    Pack witness(String id) {
+      final b = PackBuilder(fixture(id: id).info)..passage('1');
+      for (var i = 0; i < 8; i++) {
+        b.token(
+          'λόγος',
+          layers: {'lemma': 'λόγος', 'strong': 'G3056', 'pos': 'N', 'morph': 'NOM.SG'},
+        );
+      }
+      b.passage('2');
+      b.token(
+        'λόγοι',
+        layers: {'lemma': 'λόγος', 'strong': 'G3056', 'pos': 'N', 'morph': 'NOM.PL'},
+      );
+      return Pack.open(b.build());
+    }
+
+    final a = witness('a'), b = witness('b');
+    final single = LearningDeck(a), collection = LearningCollection([a, b]);
+    expect(single.words.single.examples, hasLength(6));
+    expect(collection.words.single.inflections.map((f) => f.count), [16, 2]);
+    final plural = single.words.single.inflections.last;
+    expect(plural.form, 'λόγοι');
+    expect(plural.morph, 'NOM.PL');
+    expect(plural.source.ref, '2');
+    expect(single.morphologyExercises().map((e) => e.answer), contains('N · NOM.PL'));
+  });
+
   test('stable Anki IDs disambiguate editions and round-trip safely', () {
     final deck = LearningCollection([fixture(id: 'a'), fixture(id: 'b')]);
     final now = DateTime.utc(2026, 1, 1);
