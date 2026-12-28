@@ -1,0 +1,20 @@
+{
+  "checked": "2026-12-28",
+  "catalogue": "https://digital.blb-karlsruhe.de/blbtra/topic/view/7530707",
+  "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "Individual live BLB bibliographic records, Files or Tomes lists and item-level Public Domain Mark. No item below advertised an OCR/ALTO pair. Children are only the volumes explicitly linked in the displayed Tomes list, not a reconstruction of the complete historical edition.",
+  "records": [
+    {"id":"7483634","title":"Pseudo-Augustinus, Soliloquia","urn":"urn:nbn:de:bsz:31-300450","kind":"unpaired-print","note":"PDF only; first displayed text page 7834807 explicitly says no Transcription yet."},
+    {"id":"7483637","title":"Biblia, deutsch (1485), Teile 1–2","urn":"urn:nbn:de:bsz:31-300486","kind":"parent","children":["7481495","7483636"]},
+    {"id":"7489865","title":"Jean Gerson, Opera (1488), parts 1–3 and Inventarium","urn":"urn:nbn:de:bsz:31-300749","kind":"parent","children":["7489866","7489867","7489868","7489869"]},
+    {"id":"7489867","title":"Jean Gerson, Opera, part 2 (1488)","urn":"urn:nbn:de:bsz:31-300764","kind":"unpaired-print","note":"PDF only; part 2 of 7489865."},
+    {"id":"7530607","title":"Augustinus, De quantitate animae","urn":"urn:nbn:de:bsz:31-303643","kind":"unpaired-print","note":"PDF only; constituent print of bound volume D̄ḡ 18,1/3."},
+    {"id":"7538697","title":"Biblia latina with Nicolaus de Lyra and other commentaries, part 4","urn":"urn:nbn:de:bsz:31-304059","kind":"unpaired-print","note":"PDF only."},
+    {"id":"7568713","title":"Jacobus de Voragine, Legenda aurea sanctorum (1481)","urn":"urn:nbn:de:bsz:31-306710","kind":"unpaired-print","note":"PDF only."},
+    {"id":"7603619","title":"Astesanus de Ast, Summa de casibus conscientiae (1478)","urn":"urn:nbn:de:bsz:31-333511","kind":"parent","children":["7592869","7592870"]},
+    {"id":"7670879","title":"Nicolaus de Tudeschis, Lectura super quinque libros Decretalium (1480–81)","urn":"urn:nbn:de:bsz:31-315887","kind":"parent","children":["7670880","7670881"],"note":"Two digitized parts explicitly listed, not a claim that the complete six-part historical edition is held."},
+    {"id":"7674068","title":"Giovanni Bertachini, Repertorium iuris utriusque (1494), parts 1–3","urn":"urn:nbn:de:bsz:31-316427","kind":"parent","children":["7674065","7674066","7674067"]},
+    {"id":"7727777","title":"Corpus iuris civilis: Institutiones with the Glossa ordinaria (1499)","urn":"urn:nbn:de:bsz:31-322830","kind":"unpaired-print","note":"PDF only."},
+    {"id":"7857215","title":"Bonaventure, Sentences commentary, Koberger edition","urn":"urn:nbn:de:bsz:31-332923","kind":"parent","children":["7857216","7857217","7857218"],"note":"Two digitized volumes and index explicitly listed; not a claim of complete four-book coverage."}
+  ]
+}
