@@ -910,6 +910,21 @@ const frenchMessages = {
       'Le tableau ne dit pas quel témoin a quels mots',
   'No witness is called "{0}". There are: {1}': 'Aucun témoin ne s’appelle « {0} ». Il y a : {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Ce n’est pas une collation. Il faut pour chaque témoin une colonne avec son sigle au-dessus, ou une ligne avec son sigle devant',
+  'Latin Text Archive: annotated medieval editions':
+      'Latin Text Archive : éditions médiévales annotées',
+  'Scholastic, political and theological texts with LTA lexical analysis':
+      'Textes scolastiques, politiques et théologiques avec l’analyse lexicale du LTA',
+  'Vetera Novis · multilingual editions': 'Vetera Novis · éditions multilingues',
+  'Individually licensed multilingual editions and source section views (Tier A).': 'Éditions multilingues sous licences individuelles et vues des sections des sources (niveau A).',
+  'Public domain, CC0 or CC BY by edition': 'Domaine public, CC0 ou CC BY selon l’édition',
+  'Vetera Novis · multilingual editions (restricted open)':
+      'Vetera Novis · éditions multilingues (ouvertes avec restrictions)',
+  'Separately cleared optional witnesses, omitted from store builds (Tier B).':
+      'Témoins facultatifs vérifiés séparément, absents des versions des magasins (niveau B).',
+  'Per-edition open licences with additional restrictions':
+      'Licences ouvertes selon l’édition, avec d’autres restrictions',
+  'Unsupported VN witness kind': 'Type de témoin VN non pris en charge',
+  'Unknown VN language witness label': 'Libellé de témoin VN inconnu',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

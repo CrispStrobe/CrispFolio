@@ -32,7 +32,7 @@ def entries():
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
             if key.startswith(("reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.",
-                               "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-")):
+                               "wroot-bonaventure.", "lta-annotated.", "medieval-tei-research.lta-", "persian-en.hafez-divan-clarke-ocr-")):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
@@ -54,7 +54,7 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name in {"scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a", "vetera_commentaries_b", "vetera_library_a", "vetera_library_b"} else None
+            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name in {"scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a", "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated"} else None
 
 
 def audit(cache):

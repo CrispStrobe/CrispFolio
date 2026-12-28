@@ -914,6 +914,22 @@ const germanMessages = {
       'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
   'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
+  'Latin Text Archive: annotated medieval editions':
+      'Latin Text Archive: ausgezeichnete mittelalterliche Ausgaben',
+  'Scholastic, political and theological texts with LTA lexical analysis':
+      'Scholastische, politische und theologische Texte mit der Wortanalyse des LTA',
+  'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
+  'Individually licensed multilingual editions and source section views (Tier A).':
+      'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten der Quellenabschnitte (Stufe A).',
+  'Public domain, CC0 or CC BY by edition': 'Je nach Ausgabe gemeinfrei, CC0 oder CC BY',
+  'Vetera Novis · multilingual editions (restricted open)':
+      'Vetera Novis · mehrsprachige Ausgaben (offen mit Einschränkungen)',
+  'Separately cleared optional witnesses, omitted from store builds (Tier B).':
+      'Gesondert geprüfte, wählbare Textzeugen, in den Store-Versionen nicht enthalten (Stufe B).',
+  'Per-edition open licences with additional restrictions':
+      'Je nach Ausgabe offene Lizenzen mit weiteren Einschränkungen',
+  'Unsupported VN witness kind': 'Art des VN-Textzeugen wird nicht unterstützt',
+  'Unknown VN language witness label': 'Unbekannte Bezeichnung eines VN-Textzeugen',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
