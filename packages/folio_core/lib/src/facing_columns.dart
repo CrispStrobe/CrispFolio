@@ -58,19 +58,20 @@ class FacingColumns {
     final out = <_Stretch>[];
     // The two columns of a page are 501 and 502, never 502 and 503.
     int across(int column) => column.isOdd ? column + 1 : column - 1;
-    // In most volumes of Chrysostom whole pages face each other, both with the columns 501 and 502. What is there
-    // around tells which it is; both can be in one volume.
+    int words(Map<String, (int, int)>? parts) =>
+        parts?.values.fold(0, (sum, p) => sum! + p.$2 - p.$1) ?? 0;
+    final mine = {for (final e in a.entries) e.key: words(e.value)},
+        theirs = {for (final e in b.entries) e.key: words(e.value)};
+    // In most volumes of Chrysostom whole pages face each other, both with the columns 501 and 502. Then as many
+    // words stand in 501 as in 502, in both languages. Else there are a few at most, from notes or headings.
     int facing(String volume, int column) {
-      var same = 0;
+      var same = 0, beside = 0;
       for (var n = column - 6; n <= column + 6; n++) {
-        if (!a.containsKey((volume, n))) continue;
-        if (b.containsKey((volume, n))) {
-          same++;
-        } else if (b.containsKey((volume, across(n)))) {
-          same--;
-        }
+        final here = mine[(volume, n)] ?? 0;
+        same += math.min(here, theirs[(volume, n)] ?? 0);
+        beside += math.min(here, theirs[(volume, across(n))] ?? 0);
       }
-      return same > 0 ? column : across(column);
+      return same * 2 > beside ? column : across(column);
     }
 
     final faced = <(String, int)>{};

@@ -1523,6 +1523,7 @@ final List<Collection> collections = [
       'A program read the printed pages, with an error in every 100 to 200 letters, and more on bad '
           'pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.',
       'The Latin translation, the prefaces and the notes of Migne are left out.',
+      'In 107 works CrispFolio corrected the numbers of columns that the files count wrongly, mostly by one page.',
     ],
     build: (info, work, fetch) async => importMigneGreek(
       await fetch(

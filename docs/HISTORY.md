@@ -4,15 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **107 Greek works have the columns of the print.** The files of clement315 count some of them wrongly, mostly by one page, which has two: all homilies on Acts, those on Romans
+  from the 21st, most of Cyril on Luke, his *Glaphyra* on Exodus to Deuteronomy, seven books of his *On Worship*. The Latin beside them gave it away, and the heads of the
+  scanned pages decided it: 7 of 10 show the corrected number, one in 25 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
+  volume 50 many are off by one column; the heads cannot tell which is right, so they stay.
 - **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
   have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
-  beside one that translates them. In 14 volumes tried, more words are linked in every one: 41 % instead of 17 % in volume 60, 27 % instead of 6 % in volume 26. With the
-  columns of the Latin in reverse, so that nothing is right, 3 to 12 % are.
+  beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
+  (volume 72) and 40 % instead of 25 % in volume 69. Where the columns were right already, it stays at 33 to 45 %. With the columns of the Latin in reverse, so that nothing is right, 0 to 9 % are.
 - **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
 - **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
   pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
-  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word
-  list links with one there, which shows whether it is the right place, went from 8 % to 26 %.
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %.
 - **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
   from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
 - **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
