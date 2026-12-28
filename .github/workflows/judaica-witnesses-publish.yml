@@ -8,6 +8,7 @@ on:
       - tool/mirror_judaica_witnesses.py
       - tool/kaufmann_mishnah.py
       - tool/judaica_wikisource.py
+      - tool/residual_sefaria.py
 permissions:
   contents: write
 concurrency:

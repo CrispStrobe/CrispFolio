@@ -16,7 +16,8 @@ from kaufmann_mishnah import (build as build_kaufmann,digest,dump,ITEM,DOCX,SOUR
 from judaica_wikisource import build as build_wiki,LICENSE_URL as WIKI_LICENCE_URL
 from mirror_hq_etext import TABLES,REPO,jsonl,load_jsonl,verify
 from mirror_hq_hebrew import get,stats
-from mirror_torahcloud_discovery import checked,segments,records as sefaria_records
+from mirror_torahcloud_discovery import checked,segments,records as sefaria_records,validate_row
+from residual_sefaria import build as build_residual
 
 ROOT=Path(__file__).resolve().parent
 REGISTRY=ROOT/"judaica_witnesses.json"
@@ -99,7 +100,7 @@ def build(out,source_cache=None,wiki_cache=None):
     raw=(Path(source_cache)/DOCX).read_bytes() if source_cache else get_archive(SOURCE)
     rows,ka=build_kaufmann(raw,json.loads(BASE.read_text())["works"],out)
     wiki,wa=build_wiki(out,wiki_cache)
-    rows+=wiki+sefaria_rows(out,source_cache)
+    rows+=wiki+sefaria_rows(out,source_cache)+build_residual(out)
     registry=dict(schema=1,scope="Independent archive/Wikisource/historical Sefaria witnesses; never TorahCloud assets",works=rows,
                   attachments=attachments(rows,out))
     assert len({r["path"] for r in rows})==len(rows)==len({r["sha256"] for r in rows})
@@ -112,8 +113,16 @@ def validate(r):
     a,w,s,v=(r[k] for k in keys)
     if r["path"]!=f"authors/{a}/works/{w}/{s}/{v}.json":
         raise ValueError("invalid path")
-    allowed={"kaufmann-docx":(KLICENCE,"B"),"wikisource-he":("CC-BY-SA-4.0","B"),"sefaria-exact":(LICENSE_PD,"A")}
-    if allowed.get(r["kind"])!=(r["licence"],r["tier"]) or not r["credit"] or not r["scope"]:
+    allowed={"kaufmann-docx":(KLICENCE,"B"),"wikisource-he":("CC-BY-SA-4.0","B")}
+    if not r["credit"] or not r["scope"]:
+        raise ValueError("missing provenance")
+    if r["kind"]=="sefaria-exact":
+        validate_row(r)
+        if (r["language"],r["source_license"]) not in {("he","Public Domain"),("he","CC-BY-NC"),("en","CC0")}:
+            raise ValueError("unapproved residual edition grant")
+        if r["language"]=="en" and (r["version"]!="Sefaria Community Translation" or r.get("quality")!="unreviewed-community-translation"):
+            raise ValueError("translation quality/provenance mismatch")
+    elif allowed.get(r["kind"])!=(r["licence"],r["tier"]):
         raise ValueError("rights mismatch")
     if r["kind"]=="kaufmann-docx" and (r["source_sha256"]!=SOURCE_SHA or r["source_document"]!=ATTACHMENT):
         raise ValueError("Kaufmann provenance mismatch")
@@ -123,6 +132,14 @@ def records(r):
     if r["kind"]=="sefaria-exact":
         rec=sefaria_records(r)
         rec["sources"]["collection"]="independent-judaica-witnesses"
+        if r.get("quality"):
+            for t in ("sources","variants"):
+                rec[t]["quality"]=r["quality"]
+            rec["variants"]["word_count"]=r["word_count"]
+            rec["sources"]["rights"]["authors_api"]=r["authors_api"]
+            if r["language"]=="en":
+                rec["sources"]["translation_review"]="unreviewed; method and translator identities not established"
+                rec["variants"]["translation_review"]="unreviewed"
         return rec
     a,w,s,v=(r[k] for k in ("author","work","source_id","variant"))
     directory=f"authors/{a}/works/{w}"

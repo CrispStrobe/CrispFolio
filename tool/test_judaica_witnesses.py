@@ -37,13 +37,37 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(len(k),63)
         self.assertEqual(sum(r["nonempty_segments"] for r in k),4069)
         self.assertEqual(sum(r["source_reference_notes"]["repeated_occurrences"] for r in k),21)
-        self.assertEqual(sum(r["tier"]=="A" for r in all_rows),2)
-        self.assertEqual(len(all_rows),69)
+        self.assertEqual(sum(r["tier"]=="A" for r in all_rows),12)
+        self.assertEqual(len(all_rows),81)
         for r in all_rows:validate(r)
         self.assertTrue(all(r["licence"]=="CC-BY-SA-3.0" and r["source_sha256"]==SOURCE_SHA for r in k))
-        self.assertEqual(len({r["sha256"] for r in all_rows}),69)
+        self.assertEqual(len({r["sha256"] for r in all_rows}),81)
         self.assertTrue(any(x["path"]==ATTACHMENT for x in reg["attachments"]))
         with self.assertRaises(ValueError):validate(dict(k[0],licence="LicenseRef-Public-Domain",tier="A"))
+
+    def test_residual_translation_and_noncommercial_gates(self):
+        registry=json.loads(REGISTRY.read_text())
+        rows=registry["works"]
+        english=[r for r in rows if r.get("quality")=="unreviewed-community-translation"]
+        self.assertEqual(len(english),9)
+        self.assertTrue(all(r["tier"]=="A" and r["licence"]=="CC0-1.0" and "incomplete" in r["scope"] for r in english))
+        parashat=next(r for r in rows if r["title"]=="Parashat Derakhim" and r["language"]=="he")
+        self.assertEqual((parashat["licence"],parashat["tier"]),("CC-BY-NC-4.0","B"))
+        with self.assertRaises(ValueError):validate(dict(parashat,tier="A"))
+        with self.assertRaises(ValueError):validate(dict(english[0],quality="transcription"))
+        chomat=next(r for r in rows if r["kind"]=="wikisource-he" and r["work"]=="chomat-anakh")
+        self.assertEqual(len(chomat["source_pages"]),12)
+        self.assertEqual(len({p["revision"] for p in chomat["source_pages"]}),12)
+        self.assertEqual(len(registry["attachments"]),38)
+
+    def test_chomat_drops_template_but_retains_notes(self):
+        parsed={"title":"Test","text":'<div class="mw-parser-output"><div>חומת אנך navigation</div><div>על פסוק זה</div><p>Scripture label</p><center>template verse</center><p>commentary <style>css</style> text</p><div>חומת אנך navigation</div><ol class="references"><li>editor note</li></ol></div>'}
+        text,audit=render(parsed,{"work":"chomat-anakh"},"I Samuel 21:1")
+        self.assertEqual(text,{"I Samuel 21:1":["commentary text"],"I Samuel 21:1 · Wikisource editorial notes":["editor note"]})
+        self.assertEqual(audit["skipped"]["template-navigation-or-verse"],4)
+        self.assertEqual(audit["skipped"]["navigation"],1)
+        with self.assertRaises(ValueError):
+            render({"title":"Test","text":'<div class="mw-parser-output"><p>changed layout</p></div>'},{"work":"chomat-anakh"},"x")
 
     def test_merge_idempotent_and_collision(self):
         reg=json.loads(REGISTRY.read_text())["works"]
@@ -70,7 +94,7 @@ class WitnessTests(unittest.TestCase):
             with self.assertRaises(ValueError):list(rows("judaica-etext-b",root))
             pin.write_text(json.dumps({"revision":"b"*40,"registry_sha256":hashlib.sha256(REGISTRY.read_bytes()).hexdigest()}))
             a=list(rows("judaica-etext-a",root));b=list(rows("judaica-etext-b",root))
-            self.assertEqual((len(a),len(b)),(273,120))
+            self.assertEqual((len(a),len(b)),(283,122))
             self.assertEqual(a[:271],old_a);self.assertEqual(b[:53],old_b)
             self.assertTrue(all(r[6].endswith("|"+"b"*40) for r in a[271:]+b[53:]))
 

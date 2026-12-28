@@ -867,6 +867,143 @@
           2958910
         ],
         "nonempty_segments": 29
+      },
+      {
+        "id": "wiki-he-chomat-anakh",
+        "pages": [
+          {
+            "revision": 2746598,
+            "title": "חומת אנך על שמואל א כא א",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746579,
+            "title": "חומת אנך על שמואל א כא ב",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746582,
+            "title": "חומת אנך על שמואל א כא ה",
+            "main_headings": [],
+            "blocks": 3,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "alternate-display-link": 1,
+              "navigation": 1,
+              "hr": 1
+            }
+          },
+          {
+            "revision": 2746587,
+            "title": "חומת אנך על שמואל א כא ט",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746590,
+            "title": "חומת אנך על שמואל א כא י",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746593,
+            "title": "חומת אנך על שמואל א כא יא",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746596,
+            "title": "חומת אנך על שמואל א כא יד",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746221,
+            "title": "חומת אנך על שיר השירים ה א",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746212,
+            "title": "חומת אנך על שיר השירים ה ב",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746219,
+            "title": "חומת אנך על שיר השירים ה י",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746216,
+            "title": "חומת אנך על שיר השירים ה יד",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2758232,
+            "title": "חומת אנך על שיר השירים ו ג",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          }
+        ],
+        "source_scope": "Twelve unique verse pages: seven in I Samuel 21, four in Song of Songs 5, one in Song of Songs 6. Exclude the redirect and transcluded chapter pages to avoid duplicates. Template-displayed Biblical verses/navigation omitted; commentary and editorial footnotes retained. Unknown print witness; no complete work or source collation claim.",
+        "source_revisions": [
+          2746598,
+          2746579,
+          2746582,
+          2746587,
+          2746590,
+          2746593,
+          2746596,
+          2746221,
+          2746212,
+          2746219,
+          2746216,
+          2758232
+        ],
+        "nonempty_segments": 16
       }
     ]
   }

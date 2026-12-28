@@ -51,7 +51,18 @@ SPECS=[
                [(rev,'שערי אורה (חב"ד) שער החנוכה א '+letter,f"Hanukkah discourse I · {i}")
                 for i,(letter,rev) in enumerate(zip("אבגדהוזחטי",[526135,2958908,526147,526146,526145,526144,526143,526141,526140,2958910]),1)],
          version="Hebrew Wikisource, introduction and ten Hanukkah chapters (partial)",
-         scope="Distinct Chabad work by Dovber Schneuri, not Joseph Gikatilla's homonym. Ten of forty linked Hanukkah chapter slots available plus introduction; other discourses and Purim incomplete. Printed witness unspecified; no claim of TorahCloud identity or completeness.")
+         scope="Distinct Chabad work by Dovber Schneuri, not Joseph Gikatilla's homonym. Ten of forty linked Hanukkah chapter slots available plus introduction; other discourses and Purim incomplete. Printed witness unspecified; no claim of TorahCloud identity or completeness."),
+    dict(author="hayyim-joseph-david-azulai",author_name="Hayyim Joseph David Azulai (Chida)",work="chomat-anakh",
+         title="Chomat Anakh (Wikisource excerpts)",heTitle="חומת אנך",categories=["Tanakh"],
+         roots=[(368021,2746202,"חומת אנך על שיר השירים"),(368010,2746207,"חומת אנך על שיר השירים ה"),
+                (382490,2746574,"חומת אנך על שמואל א כא")],
+         pages=[(rev,"חומת אנך על שמואל א כא "+letter,f"I Samuel 21:{verse}")
+                for rev,letter,verse in [(2746598,"א",1),(2746579,"ב",2),(2746582,"ה",5),(2746587,"ט",9),(2746590,"י",10),(2746593,"יא",11),(2746596,"יד",14)]]+
+               [(rev,"חומת אנך על שיר השירים "+chapter+" "+letter,f"Song of Songs {c}:{v}")
+                for rev,chapter,letter,c,v in [(2746221,"ה","א",5,1),(2746212,"ה","ב",5,2),(2746219,"ה","י",5,10),(2746216,"ה","יד",5,14),(2758232,"ו","ג",6,3)]],
+         version="Hebrew Wikisource, twelve verse-commentary excerpts (partial)",
+         scope="Twelve unique verse pages: seven in I Samuel 21, four in Song of Songs 5, one in Song of Songs 6. Exclude the redirect and transcluded chapter pages to avoid duplicates. Template-displayed Biblical verses/navigation omitted; commentary and editorial footnotes retained. Unknown print witness; no complete work or source collation claim.")
+
 ]
 
 def request(params):
@@ -118,8 +129,24 @@ def render(parsed, spec, page_label):
     def add(s):
         if not s:return
         chapters.setdefault(section,[]).append(stdhtml.escape(s,quote=False).replace("\n","<br>"))
+    chomat = spec["work"]=="chomat-anakh"
+    if chomat:
+        # Exact reviewed per-verse page shape: two navigation bars, source
+        # verse label, and template-displayed Biblical verse. Do not copy
+        # chapter transclusions or misidentify template verse as commentary.
+        if [x.tag for x in root[:4]] != ["div","div","p","center"] or "חומת אנך" not in clean_text(root[0]) or "על פסוק זה" not in clean_text(root[1]):
+            raise ValueError("Chomat Anakh verse page layout drift")
     for i,node in enumerate(root):
         tag=node.tag if isinstance(node.tag,str) else ""
+        if chomat:
+            if i<4:
+                skipped["template-navigation-or-verse"]+=1;continue
+            if tag=="div":
+                if "חומת אנך" not in clean_text(node) or len(clean_text(node))>150:
+                    raise ValueError("unreviewed Chomat Anakh trailing template")
+                skipped["navigation"]+=1;continue
+            if tag=="p" and clean_text(node).startswith("(דף זה גם קיים"):
+                skipped["alternate-display-link"]+=1;continue
         cls=node.get("class","")
         if tag=="div" and "mw-heading" in cls:
             hs=node.xpath("./h2|./h3|./h4|./h5|./h6")

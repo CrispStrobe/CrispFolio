@@ -13,14 +13,15 @@
     },
     {
       "title": "Derech Mitzvotecha",
-      "status": "cleared-partial-three-chapters",
-      "witness_id": "wiki-he-derech-mitzvotecha"
+      "status": "cleared-partial-three-chapters-chabadtext-candidate",
+      "witness_id": "wiki-he-derech-mitzvotecha",
+      "evidence": "Current Wikisource witness has three chapters; ChabadText lists many more mitzvah chapters with site NC-SA rights, but direct programmatic access challenged. Authorized export required."
     },
     {
       "title": "Sha'arei Orah",
-      "status": "distinct-identity-partial",
+      "status": "distinct-identity-partial-chabadtext-candidate",
       "witness_id": "wiki-he-shaarei-orah-chabad",
-      "evidence": "Dovber Schneuri, Chabad, separate from Joseph Gikatilla already in HF; introduction and ten of forty linked Hanukkah chapter slots. TorahCloud identity not asserted."
+      "evidence": "Dovber Schneuri, Chabad, separate from Gikatilla in HF; introduction and ten of forty linked Hanukkah chapter slots on Wikisource. ChabadText lists Hanukkah and Purim discourses, but access challenge blocks direct acquisition. TorahCloud identity not asserted."
     },
     {
       "title": "Aderet Eliyahu",
@@ -33,8 +34,8 @@
     },
     {
       "title": "Parashat Derakhim",
-      "status": "defer-ocr-quality-review",
-      "evidence": "Wikisource index explicitly labels OCR conversion; 26 sermon page titles found. Do not conflate digitization with proofread transcription.",
+      "status": "cleared-separate-modern-nc-edition",
+      "evidence": "Sefaria Jerusalem 2005 export and exact CC-BY-NC grant verified; 1,018 Hebrew segments, 145,362 whitespace-delimited words. 3 CC0 English community segments, 964 words. Wikisource OCR remains a distinct deferred witness.",
       "source_revision": 944817,
       "source_url": "https://he.wikisource.org/w/index.php?oldid=944817"
     },
@@ -54,35 +55,35 @@
     },
     {
       "title": "Chomat Anakh",
-      "status": "partial-discovery-only",
-      "evidence": "16 Wikisource page titles including redirects, chapter transclusions and verse subpages; avoid double counting. Seek a full independent e-text."
+      "status": "cleared-partial-wikisource-and-english",
+      "evidence": "12 unique Hebrew Wikisource verse-commentary pages, 16 paragraphs incl editorial notes; chapter transclusions/redirect excluded. 35 Sefaria Hebrew editions Jerusalem 1965 labelled unknown; withhold them. Six separately CC0 partial English exports (25 source segments) independently acquired."
     },
     {
       "title": "Yalkut Reuveni",
-      "status": "too-sparse",
-      "evidence": "Wikisource index marked incomplete; Vayikra page contains one short text block. No complete source located.",
+      "status": "too-sparse-hq-scan-candidate",
+      "evidence": "Wikisource remains incomplete: only one short Vayikra text. Commons has historical scan, not HQ transcription. Withhold until a usable cleared e-text or separately reviewed OCR witness.",
       "source_revision": 3086109,
       "source_url": "https://he.wikisource.org/w/index.php?oldid=3086109"
     },
     {
       "title": "Paaneach Raza",
-      "status": "no-acquirable-exact-etext",
-      "evidence": "Bibliography only; zero exact Wikisource title-prefix matches."
+      "status": "hebrew-withheld-english-fragment-cleared",
+      "evidence": "Sefaria Warsaw 1932 Hebrew version explicitly unknown; Or Breslev has online text/Word/PDF but no established redistribution grant. One 113-word CC0 community English segment independently acquired."
     },
     {
       "title": "Panim Yafot",
-      "status": "no-acquirable-exact-etext",
-      "evidence": "No exact Wikisource title-prefix match; unrelated Penei Yehoshua results are not matches."
+      "status": "no-cleared-hq-etext",
+      "evidence": "NLI historical print scans exist (example record NNL_ALEPH990018805800205171 has noncommercial depositor restriction), not a cleared high-quality e-text. No exact Sefaria title. Defer OCR/facsimile lane."
     },
     {
       "title": "Torat Chaim",
-      "status": "identity-review",
-      "evidence": "No exact Wikisource main-title match; multiple homonymous works. Chassidut shelf suggests Dovber's work, not enough to assert identity."
+      "status": "identity-resolved-candidate-source-blocked",
+      "evidence": "Dovber Schneuri of Lubavitch candidate identified independently in ChabadText; no asserted exact TorahCloud edition. ChabadText site licence CC BY-NC-SA 4.0, historical book-copy notice, but HTTP 403 challenge for page and API; await authorized export."
     },
     {
       "title": "Menorat HaMaor",
-      "status": "identity-review-and-existing-reader",
-      "evidence": "Isaac Aboab (56 Wikisource page titles; existing local reader registry) and Israel Alnakawa are different works. Verify author and each modern editor/transcription grant before claiming a shelf match."
+      "status": "alnakawa-distinct-edition-cleared",
+      "evidence": "Sefaria exact author yisrael-ben-yosef-alnaqua; H.G. Enelow ed. N.Y. 1929–1934, version-level Public Domain label; 3,663 Hebrew segments, 381,915 words; 14 partial CC0 community English segments. Distinct from existing Isaac Aboab reader; no asserted TorahCloud identity."
     }
   ],
   "wikisource_title_prefix_inventory": {
@@ -585,5 +586,6 @@
         "title": "מנורת המאור (אבוהב)/חתימה"
       }
     ]
-  }
+  },
+  "second_pass_evidence": "tool/torahcloud_residual_sources_v2.json"
 }
