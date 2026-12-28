@@ -1976,10 +1976,13 @@ void main() {
       expect(path, endsWith('-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(entry.build((uri, {range}) async {
-        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
-        return utf8.encode('wrong source');
-      }), throwsFormatException);
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
     }
   });
 
@@ -1996,10 +1999,13 @@ void main() {
       expect(path, endsWith('-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(entry.build((uri, {range}) async {
-        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
-        return utf8.encode('wrong source');
-      }), throwsFormatException);
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
     }
   });
 

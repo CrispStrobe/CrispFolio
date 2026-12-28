@@ -8,9 +8,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/src/tei.dart';
 
 Future<void> main(List<String> args) async {
-  final registry = jsonDecode(
-    File('tool/zwingli_oll_audit.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final registry =
+      jsonDecode(File('tool/zwingli_oll_audit.json').readAsStringSync()) as Map<String, dynamic>;
   var passages = 0;
   for (final e in registry['editions'] as List<dynamic>) {
     final id = e['id'] as String;
