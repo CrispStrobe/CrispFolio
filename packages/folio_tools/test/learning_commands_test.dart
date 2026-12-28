@@ -24,6 +24,15 @@ void main() {
     final review = commands.singleWhere((c) => c.name == 'learn-review');
     final answer = commands.singleWhere((c) => c.name == 'learn-answer');
     final coverage = commands.singleWhere((c) => c.name == 'learn-coverage');
+    final deck = await commands.singleWhere((c) => c.name == 'learn-deck').call(library, {
+      'text': 'learning-fixture',
+    });
+    final words = deck['words']! as List<Json>;
+    final noun = words.singleWhere((word) => word['lemma'] == 'λόγος');
+    final inflection = (noun['inflections']! as List<Json>).single;
+    expect(inflection['form'], 'λόγοι');
+    expect(inflection['pos'], 'N');
+    expect(inflection['ref'], '1');
     final export = commands.singleWhere((c) => c.name == 'learn-tsv');
     final stable = await export.call(library, {'text': 'learning-fixture', 'identity': 'stable'});
     expect(stable['tsv'], contains('CrispFolio ID'));

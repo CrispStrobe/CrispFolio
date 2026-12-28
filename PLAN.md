@@ -452,6 +452,8 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 
 - Stable Anki note-level TSV interchange (custom first-field identity, quote handling, source licence/attribution, fail-closed re-enrollment) implemented; 12/12 local learning/CLI tests passed, store-build exclusion verified. Actual Anki `.apkg` schedule transfer remains open.
 
+- Reviewed namespace-qualified `learningSense` identity support and attested form/POS/morphology index (frequency, first edition/ref, late forms, CLI and reader) implemented. Local 14/14 learning + CLI tests, analyzer clean. No production sense mappings or inferred principal parts have been fabricated; curated grammars and reviewed mappings still require acquisition and validation. Targeted remote #52402931551 ran old PR head: package tests passed, Flutter analysis stopped on formatting-induced brace lints; app formatting restored to 100 columns locally, full Flutter/device rerun remains pending.
+
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
 Reconcile candidate titles with existing holdings. Verify each edition, volume, author and source licence independently.
