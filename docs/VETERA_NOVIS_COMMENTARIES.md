@@ -62,8 +62,7 @@ atomically, checks the immutable commit bytes, and never overwrites divergent
 or partially present files. The one narrow publication job is
 [available here](https://github.com/CrispStrobe/CrispFolio/actions/workflows/vn-commentary-publish.yml).
 The three proposed local IDs must not be advertised as HF reader entries before
-the immutable HF revision is verified. Full new Vetera Novis text acquisition
-remains blocked until authorized export (not a rights assumption).
+the immutable HF revision is verified. The [paired commentary release](VETERA-COMMENTARIES.md) has its own source register and verified files.
 
 ## Commentary links
 
@@ -72,7 +71,10 @@ commentary entries; 11 primary works). Source-local section IDs, canonical
 loci and full ranges remain separate. `tool/generate_vn_links.py` validates
 and generates the in-app index. The current reader finds intersecting
 Bekker/Stephanus **columns**, not token-level matches, on the explicit Greek
-primary edition IDs and opens the upstream work at the source section.
+primary edition IDs. The source link opens the original section. When
+installed, the paired witnesses also open locally after an exact section
+check. Of 531 references, 518 match section IDs in both language exports.
+The 13 references to Michael on *Ethics* V remain source links.
 Work-level related titles use existing local editions, in both directions;
 they are not translations or replacements for the primary text. There are
 no guessed ranges for sections with no explicit source relation. The
@@ -83,4 +85,4 @@ records 13 agent-reviewed excerpt correspondences with actual imported
 Greek and English references and both source digests, including explicitly
 unmatched Greek chapters 5 and 13. It is not a verified translation memory
 or a word-level alignment. Full bilingual alignment of the new English
-editions and independent checking of the source reference metadata remain open. 
+editions and independent checking of the source reference metadata remain open.

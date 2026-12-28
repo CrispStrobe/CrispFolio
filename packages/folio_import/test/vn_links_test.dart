@@ -5,6 +5,20 @@ import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a source section offers only the exact paired witnesses', () async {
+    final link = veteraCommentariesAt('tlg0086.tlg025.reader-grc', '980a').first;
+    expect(link.reference, 'section-122039');
+    final ids = <String>{
+      for (final c in collections.where((c) => c.id.startsWith('vetera-commentaries-')))
+        for (final work in await worksOf(c)) work.id,
+    };
+    expect(
+      link.candidates.where((candidate) => ids.contains(candidate.id)).map((c) => c.language),
+      ['grc', 'en'],
+    );
+    expect(link.candidates.any((c) => c.id.startsWith('vetera-novis.')), isFalse);
+  });
+
   test('multiple Categories commentators; exact edition and source URLs', () {
     final links = veteraCommentariesAt('tlg0086.tlg006.reader-grc', '1a');
     expect(

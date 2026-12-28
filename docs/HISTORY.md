@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **[Commentary navigation](VETERA_NOVIS_COMMENTARIES.md).** Indexed 531 source references across 11 Greek primary works. For 518 references we found matching section IDs in both language files. The passage pane offers installed editions with their translation status and checks each section before opening it.
+
 - **Interlinear selection.** Column hit testing now shares one gesture detector per verse. Each word retains its own accessibility action.
 - **Edition metadata.** The reader checks Greek and English commentary labels before download. Added German and French text for Reichenau excerpts and import errors, plus revision and digest checks for all three partitions.
 

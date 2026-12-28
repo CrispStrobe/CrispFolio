@@ -249,19 +249,57 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (vnLinks.isNotEmpty && task == _StudyTask.all)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
-            title: Text(tr('Commentaries and apparatus')),
+            title: Text(trMessage('Commentaries and apparatus')),
             subtitle: Text(
-              'Vetera Novis · ${vnLinks.length} · ${tr('Source-declared references')}',
+              'Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}',
             ),
             children: [
               for (final link in vnLinks)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(link.author),
-                  subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${link.locus} · ${link.section} · Vetera Novis'),
+                      for (final edition in link.candidates)
+                        if (shelf.has(edition.id))
+                          TextButton.icon(
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: Text(
+                              [
+                                trLanguage(edition.language),
+                                if (shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition
+                                    case final label?)
+                                  label,
+                              ].join(' · '),
+                            ),
+                            onPressed: () async {
+                              try {
+                                final pack = await shelf.open(edition.id);
+                                if (!context.mounted) return;
+                                if (!pack
+                                    .find(link.reference)
+                                    .any((i) => pack.refs[i] == link.reference)) {
+                                  shelf.notices.say(
+                                    tr('Reference not present in the installed edition'),
+                                  );
+                                  return;
+                                }
+                                await openReader(context, edition.id, ref: link.reference);
+                              } catch (e) {
+                                if (context.mounted) shelf.notices.say(trMessage(e.toString()));
+                              }
+                            },
+                          ),
+                    ],
+                  ),
                   trailing: const Icon(Icons.open_in_new),
                   onTap: () async {
-                    if (!await launchUrl(link.url, mode: LaunchMode.externalApplication) &&
+                    if (!await launchUrl(
+                          link.url,
+                          mode: LaunchMode.externalApplication,
+                        ).catchError((_) => false) &&
                         mounted) {
                       _shelf.notices.say(tr('Could not open source index. Try again'));
                     }

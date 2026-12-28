@@ -1,7 +1,7 @@
 import 'vn_links.g.dart';
 
 /// A source-declared link to a commentary section in Vetera Novis.
-/// Neither an independently checked lemma alignment nor a local edition ref.
+/// Check the exact section in the installed witness before navigating.
 class VeteraCommentaryLink {
   VeteraCommentaryLink._(List<String> cells)
     : targetId = cells[0],
@@ -13,6 +13,17 @@ class VeteraCommentaryLink {
 
   final String targetId, slug, author, section, locus;
   final int sectionId;
+
+  /// Paired exports use the same source ID in each language. Legacy Greek
+  /// editions have different segmentation and must never be substituted.
+  String get reference => 'section-$sectionId';
+
+  Iterable<({String id, String language})> get candidates sync* {
+    for (final tier in ['a', 'b']) {
+      yield (id: 'vetera-commentaries-$tier.$slug-grc', language: 'grc');
+    }
+    yield (id: 'vetera-commentaries-a.$slug-en', language: 'en');
+  }
 
   Uri get url => Uri.https('veteranovis.org', '/works/$slug', {'sec': '$sectionId'});
 
@@ -30,13 +41,16 @@ int? _column(String value) {
   return m == null ? null : int.parse(m[1]!) * 5 + m[2]!.codeUnitAt(0) - 97;
 }
 
-final _byTarget = <String, List<VeteraCommentaryLink>>{
-  for (final id in greekCommentariesByText.keys)
-    id: [
-      for (final row in vnLinkRows.trim().split('\n'))
-        if (row.startsWith('$id\t')) VeteraCommentaryLink._(row.split('\t')),
-    ],
-};
+final _byTarget = _indexLinks();
+
+Map<String, List<VeteraCommentaryLink>> _indexLinks() {
+  final index = <String, List<VeteraCommentaryLink>>{};
+  for (final row in vnLinkRows.trim().split('\n')) {
+    final link = VeteraCommentaryLink._(row.split('\t'));
+    (index[link.targetId] ??= []).add(link);
+  }
+  return index;
+}
 
 /// Find source links intersecting a selected canonical column or column
 /// range. Refuse editions for which its reference scheme is not established.
@@ -45,6 +59,7 @@ List<VeteraCommentaryLink> veteraCommentariesAt(
   String firstRef, [
   String? lastRef,
 ]) {
+  if (!greekCommentariesByText.containsKey(editionId)) return const [];
   final list = _byTarget[editionId];
   if (list == null) return const [];
   final canonical = RegExp(editionId.contains('.plato-') ? r'^\d+[a-e]$' : r'^\d+[ab]$');
