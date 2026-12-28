@@ -64,6 +64,7 @@ import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
 import 'persian_translations.g.dart' deferred as persian_translations;
+import 'persian_wikisource.g.dart' deferred as persian_wikisource;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
@@ -282,6 +283,9 @@ Future<String> rowsOf(String collection) async {
     case 'arabic-wikisource':
       await arabic_wikisource.loadLibrary();
       return arabic_wikisource.rows;
+    case 'persian-wikisource':
+      await persian_wikisource.loadLibrary();
+      return persian_wikisource.rows;
     case 'latin-wikisource':
       await latin_wikisource.loadLibrary();
       return latin_wikisource.rows;
