@@ -479,7 +479,8 @@ for passages like one in such a text, no model is needed then; for words of one'
   `alongside` then gives the larger passage; the parts are divided together, and each shows only what
   renders it.
   The same holds for a passage that has several numbers: `19.2.38-47` of FitzGerald's Attar stands
-  beside each of these ten couplets (`Pack.spanning`), whatever order the two texts have.
+  beside each of these ten couplets (`Pack.spanning`), whatever order the two texts have. The numbers
+  may also be those of sections: `19.2-4` stands beside `19.3.1`.
 - Lines beside groups of lines (`LineGroups`). A prose translation of Homer or of a Greek play has a
   number only every five lines or so, as the reference of a paragraph or as a mark within it. What
   stands from 35 to 40 renders the lines 35 to 39. The numbers that both texts have, in the longest
