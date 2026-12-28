@@ -72,6 +72,44 @@ void main() {
     expect(reopened.passageModel('hbo'), crispNlpFor('he'));
   });
 
+  testWidgets('Biblical Hebrew can be selected and downloaded in the reader', (
+    tester,
+  ) async {
+    const source = 'וַיְהִי';
+    final builder = PackBuilder(info('book', 'he', 'jonah'))
+      ..passage('1.1')
+      ..token(source, after: '');
+    final book = Pack.open(builder.build());
+    final shelf = await shelfWith([]);
+    final biblical = crispNlpFor('he-biblical')!;
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: PassageNlp(book, 0)),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(shelf.passageModel('he'), isNot(biblical));
+    await tester.tap(find.byTooltip('Choose prediction model'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == biblical,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(shelf.passageModel('he'), biblical);
+    expect(shelf.installedModels, isEmpty);
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {biblical.id});
+    expect(book.passageText(0), source);
+  });
+
   testWidgets('Arabic passage prediction compares the original spelling with supplied tags', (
     tester,
   ) async {

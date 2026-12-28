@@ -355,6 +355,7 @@ const meaningModels = [
 
 const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
 const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
+const _biblicalPath = 'a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
@@ -373,6 +374,8 @@ class CrispNlpModel extends LocalModel {
                       ? _continuedPath
                       : variant == "distilled"
                       ? _distilledPath
+                      : variant == "biblical"
+                      ? _biblicalPath
                       : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
@@ -472,6 +475,14 @@ const _distilled = {
   ),
 };
 
+const _biblicalHebrew = CrispNlpModel(
+  'he',
+  'CrispNLP v3 (Biblical Hebrew)',
+  9,
+  '5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7',
+  variant: 'biblical',
+);
+
 final crispNlpModels = List<CrispNlpModel>.unmodifiable([
   for (final m in _originalNlpModels)
     (useContinuedNlp ? _continued[m.language] : null) ??
@@ -481,6 +492,7 @@ final crispNlpModels = List<CrispNlpModel>.unmodifiable([
 ]);
 
 CrispNlpModel? crispNlpFor(String language) {
+  if (language.toLowerCase() == 'he-biblical') return _biblicalHebrew;
   final base = language.toLowerCase().split('-').first;
   final code =
       const {
@@ -512,6 +524,7 @@ final allModels = List<LocalModel>.unmodifiable([
   ..._alternatives.values,
   ..._distilled.values,
   ..._continued.values,
+  _biblicalHebrew,
   ...models,
   ...meaningModels,
   ...analysisModels,
