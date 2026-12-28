@@ -183,13 +183,13 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
   Establish the translators' death dates for Mozley's Statius, which would add
   *Thebaid* 6 to 12, and for Averroes.
+- **[Prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Give North's Plutarch,
+  Hobbes's Thucydides, Grimeston's Polybius and Norton's Calvin the chapters and sections of the originals, as was done
+  for Suetonius. Then see which other books of the Text Creation Partnership are worth adding: Sylvester's Du Bartas,
+  Rabelais, Agrippa's *Vanity of Sciences*, Bullinger, Luther on Galatians, Paracelsus, Comenius.
 - **Philosophy and theology before 1901, next.** French originals (Descartes, Pascal, Malebranche, Montesquieu, Rousseau) from French Wikisource; English ones (Hooker, Cudworth, Berkeley,
   Butler) from Early English Books and Project Gutenberg; Latin ones (Spinoza, Leibniz, Wolff). For the German volumes, find the 158 formulas that
   [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
-- **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
-  Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
-  May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and
-  English books of their own time: More, Agrippa, Calvin, Luther, Machiavelli.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check

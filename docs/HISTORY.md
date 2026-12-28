@@ -345,6 +345,24 @@ Completed plan items and lanes, newest first.
 - **Numbers were checked** by the names in each chapter. That showed what the headings do not: Martial's poems off by one in eight books, four lives too many in *De viris illustribus*,
   one letter of *Ex Ponto* printed as two, and a thirteenth book of "Martial" that is by the translator and his friends.
 
+### 223 more English translations printed before 1701
+
+- **The collection now has 284 works and 13.3 million words.** New are Holland's Pliny, Livy, Suetonius, *Moralia*, Ammianus and *Cyropaedia*; North's Plutarch, each life by itself; Homer by Chapman
+  and by Hobbes; the *Metamorphoses* by Golding and by Sandys, Marlowe's *Amores*, Heywood's *Ars*; Douglas's and Surrey's *Aeneid*, Creech's Lucretius and Horace, May's Lucan, Dryden's Juvenal and Persius,
+  the *Ten Tragedies* of Seneca; Hobbes's Thucydides, Grimeston's Polybius, Golding's Caesar, Grenewey's and Savile's Tacitus, Wilson's Demosthenes, Lodge's Josephus; Hanmer's Eusebius,
+  Socrates and Evagrius, Watts's *Confessions*, Stapleton's Bede, Boethius by Chaucer and by Preston, Casaubon's Marcus Aurelius, Thomas à Kempis and others.
+- **Chapters by comparison.** Holland numbers only some chapters of Suetonius, and Hanmer's Eusebius counts them otherwise than editions of today. A program that compares names, long words and lengths with
+  the original found where each one begins. The first Lives had been in lumps of 26 chapters. The *Placita*, Tertullian and, but for one chapter, Bede proved right as they were.
+- **Fewer stray marks.** Stars and letters that point to notes that are not there, and strokes that the typists put over the wrong letter, are gone from the first 61 works, too.
+
+### 35 medieval and early modern books in old English translations
+
+- **The collection now has 319 works and 19.3 million words.** New are More's *Utopia* by Robinson, Erasmus' *Folly* by Chaloner, Calvin's *Institutes* by Norton, Luther by Coverdale and Newton;
+  Machiavelli's *Prince*, *Discourses*, *Castruccio* and *Florentine Histories*; the *Decameron* of 1620, Tasso by Fairfax and Ariosto by Harington with their stanzas, Castiglione by Hoby,
+  Montaigne by Florio, *Don Quixote* by Shelton; Agrippa, Bodin, Lipsius, Grotius, Campanella, Vives; Descartes with Hobbes's objections, Spinoza's *Theological-Political Treatise*, Pascal, Böhme, Harvey;
+  Caxton's *Golden Legend*, Trevisa's Higden, Marco Polo, Leo Africanus, Innocent III, Polydore Vergil.
+- **Spinoza is one author.** He stood in the library twice, as Baruch and as Benedictus.
+
 ## 2026-12-27
 
 - **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,
