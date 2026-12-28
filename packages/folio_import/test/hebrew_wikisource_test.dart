@@ -361,7 +361,7 @@ void main() {
         Pack.open(result.pack.build()),
         [
           for (final a in result.pack.annotations)
-            if (a.type == 'head') (a.data['text'] as String?) ?? '${a.start}-${a.end}',
+            if (a.type == 'head') a.data['text'] ?? '${a.start}-${a.end}',
         ],
         result.warnings,
       );
