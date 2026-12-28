@@ -658,7 +658,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'bca55be6e517432251f35267e712a3df83f52ebc';
+const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1774,7 +1774,7 @@ final List<Collection> collections = [
     credit: 'The volunteers of Wikisource; divided and numbered for this program',
     source: 'https://en.wikisource.org',
     notes: const [
-      'The volunteers compared 80 of the 118 works with the printed pages, but only half of the Anabasis. The others can '
+      'The volunteers compared 79 of the 117 works with the printed pages, but only half of the Anabasis. The others can '
           'have more mistakes.',
       'Introductions and notes of the editors are left out.',
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '

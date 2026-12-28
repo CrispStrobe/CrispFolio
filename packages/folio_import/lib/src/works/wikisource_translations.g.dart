@@ -115,7 +115,6 @@ wikisource.euripides-rhesus	en	65	Euripides	Rhesus	The Tragedies of Euripides (L
 wikisource.pseudo-arrianus-periplus-maris-erythraei	en	51	Pseudo-Arrianus	Periplus maris Erythraei	The Periplus of the Erythræan Sea (New York, 1912); tr. Wilfred Harvey Schoff	wikisource/pseudo-arrianus-periplus-maris-erythraei.xml
 wikisource.hanno-periplus-hannonis	en	7	Hanno	Periplus Hannonis	The Periplus of Hanno (Philadelphia, 1913); tr. Wilfred Harvey Schoff	wikisource/hanno-periplus-hannonis.xml
 wikisource.al-ghazali-confessions	en	75	Abū Ḥāmid al-Ghazālī	al-Munqidh min al-ḍalāl	The Confessions of Al Ghazzali (London, 1909); tr. Claud Field	wikisource/al-ghazali-confessions.xml
-wikisource.al-ghazali-alchemy-of-happiness-field	en	135	Abū Ḥāmid al-Ghazālī	The Alchemy of Happiness	The Alchemy of Happiness (London, 1910); tr. Claud Field	wikisource/al-ghazali-alchemy-of-happiness-field.xml
 wikisource.al-ghazali-alchemy-of-happiness-homes	en	209	Abū Ḥāmid al-Ghazālī	The Alchemy of Happiness	The Alchemy of Happiness (Albany, 1873), from the Turkish; tr. Henry Augustus Homes	wikisource/al-ghazali-alchemy-of-happiness-homes.xml
 wikisource.kalevala	en	1011	Kalevala	Kalevala	Kalevala: The Land of the Heroes (London, 1907); tr. William Forsell Kirby	wikisource/kalevala.xml
 wikisource.snorri-sturluson-heimskringla	en	2087	Snorri Sturluson	Heimskringla	The Heimskringla; or, Chronicle of the Kings of Norway (London, 1844); tr. Samuel Laing	wikisource/snorri-sturluson-heimskringla.xml
