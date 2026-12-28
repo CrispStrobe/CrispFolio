@@ -1,4 +1,7 @@
 import hashlib
+import json
+from register_hafez_ocr import entries, with_entries
+from publish_hafez_ocr import REGISTRY
 import unittest
 from publish_hafez_ocr import check_metadata, check_bytes
 
@@ -19,6 +22,20 @@ class HafisAudit(unittest.TestCase):
         meta['files'][0]['private'] = True
         with self.assertRaises(ValueError):
             check_metadata(row, meta)
+
+    def test_registration_is_pinned_and_idempotent(self):
+        data = json.loads(REGISTRY.read_bytes())
+        with self.assertRaises(ValueError):
+            entries(data, 'main')
+        new = entries(data, 'a' * 40)
+        self.assertEqual(len(new), 2)
+        self.assertTrue(all(w['form'] == 'raw-ocr' and w['revision'] == 'a' * 40 for w in new))
+        original = json.dumps({'works': [{'id': 'existing'}]}, indent=2)
+        updated = with_entries(original, new)
+        self.assertEqual(len(json.loads(updated)['works']), 3)
+        self.assertEqual(with_entries(updated, new), updated)
+        with self.assertRaises(ValueError):
+            with_entries(updated, entries(data, 'b' * 40))
 
 
 if __name__ == '__main__':
