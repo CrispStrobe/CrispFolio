@@ -1799,7 +1799,8 @@ const german = {
   "Vocabulary status": "Wortschatzstand",
   "Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.": "Wortschatz: Grün beherrscht, Blau als bekannt markiert, Gelb in Arbeit, Rot unbekannt, Grau nicht analysiert. Antippen für den Status.",
   "Choose an installed text": "Installierten Text auswählen",
-  "Install or import a text to start learning.": "Installieren oder importieren Sie einen Text zum Lernen.",
+  "Install or import a text to start learning.":
+      "Installieren oder importieren Sie einen Text zum Lernen.",
   "Study the whole edition": "Ganze Ausgabe lernen",
   "Study a passage": "Textstelle lernen",
   "Choose one exact passage reference.": "Wählen Sie eine genaue Textstellenangabe.",
@@ -1811,9 +1812,12 @@ const german = {
   "learning": "in Arbeit",
   "unanalysed": "nicht analysiert",
   "unknown lemmas": "unbekannte Lemmata",
-  "Vocabulary coverage is not a comprehension score.": "Wortschatzabdeckung ist kein Maß für das Textverständnis.",
-  "No supplied lemma layer in this text. Analyse it before vocabulary study.": "Dieser Text hat keine Lemmaschicht. Analysieren Sie ihn vor dem Wortschatzlernen.",
-  "No gloss layer. Use the existing word meanings tools before translation drills.": "Keine Glossenschicht. Ergänzen Sie Wortbedeutungen vor Übersetzungsübungen.",
+  "Vocabulary coverage is not a comprehension score.":
+      "Wortschatzabdeckung ist kein Maß für das Textverständnis.",
+  "No supplied lemma layer in this text. Analyse it before vocabulary study.":
+      "Dieser Text hat keine Lemmaschicht. Analysieren Sie ihn vor dem Wortschatzlernen.",
+  "No gloss layer. Use the existing word meanings tools before translation drills.":
+      "Keine Glossenschicht. Ergänzen Sie Wortbedeutungen vor Übersetzungsübungen.",
   "Word → meaning": "Wort → Bedeutung",
   "Meaning → word": "Bedeutung → Wort",
   "Diacritics": "Diakritika",
@@ -1821,7 +1825,8 @@ const german = {
   "Multiple choice": "Multiple Choice",
   "Session complete": "Lerneinheit abgeschlossen",
   "correct unaided": "ohne Hilfe richtig",
-  "Give the edition’s POS and morphology tags.": "Geben Sie die Wortart- und Morphologietags der Ausgabe an.",
+  "Give the edition’s POS and morphology tags.":
+      "Geben Sie die Wortart- und Morphologietags der Ausgabe an.",
   "Restore the exact form in this edition.": "Ergänzen Sie die genaue Form dieser Ausgabe.",
   "Continue (assisted)": "Weiter (mit Hilfe)",
   "Your answer": "Ihre Antwort",
@@ -1837,17 +1842,24 @@ const german = {
   "Export private learning profile": "Privates Lernprofil exportieren",
   "Import learning profile": "Lernprofil importieren",
   "Replace local vocabulary progress?": "Lokalen Wortschatzfortschritt ersetzen?",
-  "Export your current profile before replacing it.": "Exportieren Sie das aktuelle Profil vor dem Ersetzen.",
+  "Export your current profile before replacing it.":
+      "Exportieren Sie das aktuelle Profil vor dem Ersetzen.",
   "Export vocabulary TSV (Anki)": "Wortschatz als TSV (Anki) exportieren",
   "Enroll matching TSV vocabulary": "Passende TSV-Vokabeln aufnehmen",
   "Copy progress summary": "Fortschrittsübersicht kopieren",
   "Device pronunciation": "Geräteaussprache",
-  "No matching offline device voice is available.": "Keine passende Offline-Gerätestimme verfügbar.",
-  "Device voices use modern pronunciation. They are not verified historical reconstructions.": "Gerätestimmen verwenden moderne Aussprache, keine geprüfte historische Rekonstruktion.",
+  "No matching offline device voice is available.":
+      "Keine passende Offline-Gerätestimme verfügbar.",
+  "Device voices use modern pronunciation. They are not verified historical reconstructions.":
+      "Gerätestimmen verwenden moderne Aussprache, keine geprüfte historische Rekonstruktion.",
   "enrolled": "aufgenommen",
   "unmatched": "ohne Zuordnung",
   "ambiguous": "mehrdeutig",
   "mastered": "beherrscht",
   "declared": "als bekannt markiert",
   "unknown": "unbekannt",
+  "Correct": "Richtig",
+  "Answer": "Antwort",
+  "Check": "Prüfen",
+  "occurrences": "Vorkommen",
 };

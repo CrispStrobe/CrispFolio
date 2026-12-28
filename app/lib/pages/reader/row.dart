@@ -245,7 +245,7 @@ class _RowLayoutCache {
     final extraParts = extraColumns.isEmpty
         ? const <Pack, List<Stretch>>{}
         : <Pack, List<Stretch>>{
-            if (beside != null) beside: partBeside(pack, passage, beside),
+            ?beside: partBeside(pack, passage, beside),
             for (final extra in extraColumns) extra: partBeside(pack, passage, extra),
           };
 

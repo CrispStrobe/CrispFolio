@@ -11,8 +11,9 @@ workspace:
 dependencies:
   folio_core: ^0.1.0
 dev_dependencies:
-  # For tool/grecy_pack.dart and tool/benchmark_aligners.dart.
+  # For tool/grecy_pack.dart, tool/benchmark_aligners.dart, and tool/verify_albert.dart.
   archive: ^4.0.0
+  folio_import: ^0.1.0
   folio_tools: ^0.1.0
   folio_translate: ^0.1.0
   crypto: ^3.0.0

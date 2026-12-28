@@ -17,16 +17,23 @@ void main() {
     expect(entry.info().licence.corpusTier, CorpusTier.b);
     expect(entry.info().licence.availableInCorpus(forStore: true), isFalse);
     final visited = <Uri>[];
-    await expectLater(entry.build((uri, {range}) async {
-      visited.add(uri);
-      return utf8.encode('1.1\tλόγος\n');
-    }), throwsFormatException);
-    expect(visited.single.toString(), 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-        'f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0/learning/tier-b/moss-first-greek-reader/readings.tsv');
+    await expectLater(
+      entry.build((uri, {range}) async {
+        visited.add(uri);
+        return utf8.encode('1.1\tλόγος\n');
+      }),
+      throwsFormatException,
+    );
+    expect(
+      visited.single.toString(),
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+      'f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0/learning/tier-b/moss-first-greek-reader/readings.tsv',
+    );
   });
   final fixture = Platform.environment['MOSS_READER_TSV'];
   test('reopen verified exact edition, preserving each source line', () async {
-    final result = await catalogue.singleWhere((entry) => entry.info().id == id)
+    final result = await catalogue
+        .singleWhere((entry) => entry.info().id == id)
         .build((uri, {range}) => File(fixture!).readAsBytes());
     final pack = Pack.open(result.pack.build());
     final lines = await File(fixture!).readAsLines();

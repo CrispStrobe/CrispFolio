@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Profile is too large": "Le profil est trop volumineux",
+  "Vocabulary list is too large": "La liste de vocabulaire est trop volumineuse",
+  "Unsupported learning profile version": "Version du profil d’apprentissage non prise en charge",
+  "Invalid vocabulary ID": "Identifiant de vocabulaire invalide",
+  "Invalid mnemonic": "Aide-mémoire invalide",
+  "Invalid review ID": "Identifiant de révision invalide",
+  "Invalid streak": "Série de réussites invalide",
+  "Moss reader payload differs from the verified edition":
+      "Les données du manuel de Moss diffèrent de l’édition vérifiée",
+  "Unexpected Moss reading row": "Ligne inattendue dans le manuel de Moss",
+  "Incomplete Moss reader": "Manuel de Moss incomplet",
   "Sefaria and the individual contributors named in each edition.":
       "Sefaria et les contributeurs mentionnés dans chaque édition.",
   "Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.": "Catégorie A avec crédits et droits propres à chaque édition. Les sections originales sont conservées. Aucune vérification indépendante de l’intégralité ni des alignements.",

@@ -1807,9 +1807,12 @@ const french = {
   "learning": "en cours",
   "unanalysed": "non analysé",
   "unknown lemmas": "lemmes inconnus",
-  "Vocabulary coverage is not a comprehension score.": "La couverture lexicale ne mesure pas la compréhension.",
-  "No supplied lemma layer in this text. Analyse it before vocabulary study.": "Ce texte ne contient pas de lemmes. Analysez-le avant l’apprentissage.",
-  "No gloss layer. Use the existing word meanings tools before translation drills.": "Aucune glose. Ajoutez les sens des mots avant les exercices de traduction.",
+  "Vocabulary coverage is not a comprehension score.":
+      "La couverture lexicale ne mesure pas la compréhension.",
+  "No supplied lemma layer in this text. Analyse it before vocabulary study.":
+      "Ce texte ne contient pas de lemmes. Analysez-le avant l’apprentissage.",
+  "No gloss layer. Use the existing word meanings tools before translation drills.":
+      "Aucune glose. Ajoutez les sens des mots avant les exercices de traduction.",
   "Word → meaning": "Mot → sens",
   "Meaning → word": "Sens → mot",
   "Diacritics": "Diacritiques",
@@ -1817,7 +1820,8 @@ const french = {
   "Multiple choice": "Choix multiple",
   "Session complete": "Séance terminée",
   "correct unaided": "corrects sans aide",
-  "Give the edition’s POS and morphology tags.": "Donnez les étiquettes morphologiques de l’édition.",
+  "Give the edition’s POS and morphology tags.":
+      "Donnez les étiquettes morphologiques de l’édition.",
   "Restore the exact form in this edition.": "Rétablissez la forme exacte de cette édition.",
   "Continue (assisted)": "Continuer (avec aide)",
   "Your answer": "Votre réponse",
@@ -1833,7 +1837,8 @@ const french = {
   "Export private learning profile": "Exporter le profil d’apprentissage privé",
   "Import learning profile": "Importer le profil d’apprentissage",
   "Replace local vocabulary progress?": "Remplacer la progression locale ?",
-  "Export your current profile before replacing it.": "Exportez le profil actuel avant de le remplacer.",
+  "Export your current profile before replacing it.":
+      "Exportez le profil actuel avant de le remplacer.",
   "Export vocabulary TSV (Anki)": "Exporter le vocabulaire TSV (Anki)",
   "Enroll matching TSV vocabulary": "Inscrire le vocabulaire TSV correspondant",
   "Copy progress summary": "Copier le résumé de progression",
@@ -1846,4 +1851,8 @@ const french = {
   "mastered": "maîtrisé",
   "declared": "déclaré connu",
   "unknown": "inconnu",
+  "Correct": "Correct",
+  "Answer": "Réponse",
+  "Check": "Vérifier",
+  "occurrences": "occurrences",
 };

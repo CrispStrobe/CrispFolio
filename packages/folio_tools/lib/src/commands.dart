@@ -177,7 +177,12 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
-final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands, ..._learningCommands];
+final List<Command> commands = [
+  ..._textCommands,
+  ..._studyCommands,
+  ..._inspectionCommands,
+  ..._learningCommands,
+];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 

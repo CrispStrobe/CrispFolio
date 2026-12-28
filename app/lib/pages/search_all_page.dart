@@ -79,10 +79,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
 
   List<PackInfo> _texts(Shelf shelf) => switch (widget.books) {
     null => shelf.packs.where(isText).toList(),
-    final books => [
-      for (final id in books.ids)
-        if (shelf.packById(id) case final pack?) pack,
-    ],
+    final books => [for (final id in books.ids) ?shelf.packById(id)],
   };
 
   static Future<_Found> _search(Shelf shelf, Query query, List<PackInfo> from) async {

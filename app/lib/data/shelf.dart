@@ -155,8 +155,7 @@ class Shelf extends ChangeNotifier
   /// Load separately: a corrupt learner profile never prevents reading.
   Future<LearningProfile> openLearningProfile() => _learningLoad ??= () async {
     final stored = await _json('learning-profile.json');
-    return _learningProfile = stored == null
-        ? LearningProfile() : LearningProfile.fromJson(stored);
+    return _learningProfile = stored == null ? LearningProfile() : LearningProfile.fromJson(stored);
   }();
 
   Future<void> _writeLearning(LearningProfile Function(LearningProfile) edit) {
@@ -173,7 +172,10 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
-      _writeLearning((profile) { edit(profile); return profile; });
+      _writeLearning((profile) {
+        edit(profile);
+        return profile;
+      });
 
   Future<void> replaceLearningProfile(LearningProfile profile) =>
       _writeLearning((_) => LearningProfile.fromJson(profile.toJson()));
@@ -878,19 +880,21 @@ class Shelf extends ChangeNotifier
     choices = {...?storedChoices?.cast()};
     sessions.restore(storedSessions);
     if (s != null) {
-      theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
-      textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
+      final settings = s;
+      theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
+      textSize = (settings['textSize'] as num?)?.toDouble() ?? textSize;
       Set<String> installed(String key) =>
-          (s[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
+          (settings[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
       final readable = {
         for (final p in packs)
           if (const {'plain', 'bible'}.contains(p.references)) p.id,
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
-      studyPreset = StudyPreset.values.asNameMap()[s['studyPreset']] ?? StudyPreset.automatic;
+      studyPreset =
+          StudyPreset.values.asNameMap()[settings['studyPreset']] ?? StudyPreset.automatic;
       studyLayouts.clear();
-      if (s['studyLayouts'] case final Json layouts) {
+      if (settings['studyLayouts'] case final Json layouts) {
         for (final entry in layouts.entries) {
           if (entry.value case final Json rows) {
             studyLayouts[entry.key] = {
@@ -902,24 +906,24 @@ class Shelf extends ChangeNotifier
         }
       }
       _nlpSelections.clear();
-      if (s['nlpSelections'] case final Json choices) {
+      if (settings['nlpSelections'] case final Json choices) {
         for (final m in allModels.whereType<CrispNlpModel>()) {
           if (choices[m.language] == m.id) _nlpSelections[m.language] = m.id;
         }
       }
       studyTasks = {
-        for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
+        for (final e in (settings['studyTasks'] as Json? ?? const {}).entries)
           if (has(e.key) && e.value is String) e.key: e.value as String,
       };
-      places = {...?(s['places'] as Json?)?.cast()};
-      beside = {...?(s['beside'] as Json?)?.cast()};
-      parallelHistory.restore(s['parallelHistory']);
+      places = {...?(settings['places'] as Json?)?.cast()};
+      beside = {...?(settings['beside'] as Json?)?.cast()};
+      parallelHistory.restore(settings['parallelHistory']);
       workspaces.clear();
-      if (s['workspaces'] case final List<Object?> saved) {
+      if (settings['workspaces'] case final List<Object?> saved) {
         workspaces.addAll(saved.map(ReadingWorkspace.parse).whereType<ReadingWorkspace>());
       }
       _alignmentCache.clear();
-      if (s['alignmentCache'] case final List<Object?> entries) {
+      if (settings['alignmentCache'] case final List<Object?> entries) {
         for (final entry in entries.take(128)) {
           if (entry case [
             final String a,
@@ -935,21 +939,21 @@ class Shelf extends ChangeNotifier
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
-        for (final id in s['interlinear'] as List? ?? const <Object?>[])
+        for (final id in settings['interlinear'] as List? ?? const <Object?>[])
           id! as String: ReadingView.words,
         for (final MapEntry(:key, :value)
-            in ((s['views'] as Json?) ?? const <String, Object?>{}).entries)
+            in ((settings['views'] as Json?) ?? const <String, Object?>{}).entries)
           key: ?byName[value],
       };
-      bySentence = s['bySentence'] as bool? ?? true;
-      linkAlone = s['linkAlone'] as bool? ?? true;
-      showTransliteration = s['transliteration'] as bool? ?? true;
+      bySentence = settings['bySentence'] as bool? ?? true;
+      linkAlone = settings['linkAlone'] as bool? ?? true;
+      showTransliteration = settings['transliteration'] as bool? ?? true;
       glossEditions
         ..clear()
-        ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
-      showPoints = s['points'] as bool? ?? true;
+        ..addAll((settings['glossEditions'] as List? ?? const []).whereType<String>());
+      showPoints = settings['points'] as bool? ?? true;
       double limit(String key) {
-        final n = s[key];
+        final n = settings[key];
         return n is num && n >= 0.05 && n <= 0.95 ? n.toDouble() : .5;
       }
 

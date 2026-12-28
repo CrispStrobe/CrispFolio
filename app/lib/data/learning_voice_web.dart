@@ -1,7 +1,8 @@
 import 'dart:js_interop';
+
 import 'package:web/web.dart';
 
-String _voiceLanguage(String language) => switch(language.split('-').first) {
+String _voiceLanguage(String language) => switch (language.split('-').first) {
   'grc' => 'el',
   'hbo' => 'he',
   final code => code,
@@ -9,8 +10,11 @@ String _voiceLanguage(String language) => switch(language.split('-').first) {
 
 List<SpeechSynthesisVoice> _matching(String language) {
   final lang = _voiceLanguage(language);
-  return window.speechSynthesis.getVoices().toDart.where((v) =>
-      v.localService && v.lang.toLowerCase().split('-').first == lang).toList();
+  return window.speechSynthesis
+      .getVoices()
+      .toDart
+      .where((v) => v.localService && v.lang.toLowerCase().split('-').first == lang)
+      .toList();
 }
 
 List<(String, String)> localVoices(String language) {

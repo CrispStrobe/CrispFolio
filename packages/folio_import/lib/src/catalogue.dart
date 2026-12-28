@@ -185,7 +185,8 @@ final _wrootEvidence = CatalogueEntry(
 
 // Optional NC reading witness, never offered by store builds.
 const _mossRevision = 'f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0';
-const _mossSource = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+const _mossSource =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     '$_mossRevision/learning/tier-b/moss-first-greek-reader';
 final _mossLearningReader = CatalogueEntry(
   0.191,
@@ -220,8 +221,10 @@ final _mossLearningReader = CatalogueEntry(
     final seen = <String>{};
     for (final (i, line) in lines.indexed) {
       final fields = line.split('\t');
-      if (fields.length != 2 || !fields[0].endsWith('.' + (i + 1).toString()) ||
-          fields[1].isEmpty || !seen.add(fields[0])) {
+      if (fields.length != 2 ||
+          !fields[0].endsWith('.${i + 1}') ||
+          fields[1].isEmpty ||
+          !seen.add(fields[0])) {
         throw const FormatException('Unexpected Moss reading row');
       }
       addPassage(pack, fields[0], fields[1]);

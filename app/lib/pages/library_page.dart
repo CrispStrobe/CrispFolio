@@ -373,9 +373,9 @@ class _LibraryPageState extends State<LibraryPage> {
               title: Text(label),
               leading: const Icon(Icons.menu_book_outlined),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
             ),
           if (allTexts.isNotEmpty)
             ListTile(

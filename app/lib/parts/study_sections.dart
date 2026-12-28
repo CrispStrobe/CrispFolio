@@ -23,12 +23,10 @@ class StudySection {
   const StudySection.lazy(
     this.id,
     this.title, {
-    required bool available,
-    required List<Widget> Function() builder,
+    required bool this._available,
+    required List<Widget> Function() this._builder,
     this.collapsed = false,
-  }) : children = const [],
-       _builder = builder,
-       _available = available;
+  }) : children = const [];
 
   final String id, title;
   final List<Widget> children;
