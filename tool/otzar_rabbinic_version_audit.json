@@ -1,0 +1,1076 @@
+{
+  "checked": "2026-12-29",
+  "titles": 61,
+  "editions": [
+    {
+      "title": "Responsa of Rema",
+      "authors": [
+        "moses-isserles-(rema)"
+      ],
+      "version": "Sheelot uTeshuvut Remah, Warsaw, 1883",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011757680205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20of%20Rema/Hebrew/Sheelot%20uTeshuvut%20Remah%2C%20Warsaw%2C%201883.json",
+      "sha256": "c199f951218f69841595575a8a60226cce2ee393e79d03430b16828dda14f6bc",
+      "bytes": 2118123,
+      "nonempty_segments": 696
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 4",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%204/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "61d1de50851bd6f1bb5e4b3bd742cfcb9ff1ad05758ca023a8b7d791e58baa3d",
+      "bytes": 1815369,
+      "nonempty_segments": 680
+    },
+    {
+      "title": "Teshuvot Maharik",
+      "authors": [
+        "joseph-colon"
+      ],
+      "version": "Responsa Maharik, Warsaw 1884",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002053424",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharik/Hebrew/Responsa%20Maharik%2C%20Warsaw%201884.json",
+      "sha256": "ee71c3c7a8cf3748e18610adcf090c09570f07e8f8b22f0826339ad5ca27fd46",
+      "bytes": 3093280,
+      "nonempty_segments": 286
+    },
+    {
+      "title": "Ohev Yisrael",
+      "authors": [
+        "avraham-yehoshua-heshel"
+      ],
+      "version": "Ohev Yisrael, Zhitomir, 1863.",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001091554",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Ohev%20Yisrael/Hebrew/Ohev%20Yisrael%2C%20Zhitomir%2C%201863..json",
+      "sha256": "c9decb61f7179f68e0d7b56b19292eabfed1d48305c801f2a713b07ca31465dd",
+      "bytes": 1703382,
+      "nonempty_segments": 699
+    },
+    {
+      "title": "Maggid Devarav leYaakov",
+      "authors": [
+        "dov-baer-of-mezeritch-(maggid-of-mezeritch)"
+      ],
+      "version": "Maggid Devarav leYa'akov, Koretz, 1781",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001870067",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Maggid%20Devarav%20leYaakov/Hebrew/Maggid%20Devarav%20leYa%27akov%2C%20Koretz%2C%201781.json",
+      "sha256": "b4701bbcebe77724b08040713b6f42f49ec37ecef91416624ebf813a7dc43dc8",
+      "bytes": 541296,
+      "nonempty_segments": 277
+    },
+    {
+      "title": "Noda BiYehudah I",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "version": "Noda BeYehuda Warsaw 1880",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001983501",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Noda%20BiYehudah%20I/Hebrew/Noda%20BeYehuda%20Warsaw%201880.json",
+      "sha256": "22813b6532077f16f0fd79233a650792da0eec5c6399e2cd3d692f4164d07ab8",
+      "bytes": 5246114,
+      "nonempty_segments": 3168
+    },
+    {
+      "title": "Teshuvot HaRambam",
+      "authors": [
+        "rambam"
+      ],
+      "version": "Leipzig: H.L. Shnuis, 1859",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001362227",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "no unambiguous exact export",
+      "export": null
+    },
+    {
+      "title": "Tiferet Shlomo",
+      "authors": [
+        "shlomo-hakohen-rabinowicz"
+      ],
+      "version": "Tiferet Shlomo, Warsaw, 1867",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990020679460205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Tiferet%20Shlomo/Hebrew/Tiferet%20Shlomo%2C%20Warsaw%2C%201867.json",
+      "sha256": "848dcb215f3236852edded1272f38271ff99ba93531c15cd4cd659e23ff472e8",
+      "bytes": 3882190,
+      "nonempty_segments": 1628
+    },
+    {
+      "title": "Noda BiYehudah II",
+      "authors": [
+        "yehezkel-landau"
+      ],
+      "version": "Noda Bi-Yehudah Part II; Warsaw, 1880",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001983501",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Noda%20BiYehudah%20II/Hebrew/Noda%20Bi-Yehudah%20Part%20II%3B%20Warsaw%2C%201880.json",
+      "sha256": "5e12005d2dce250a82915f3f2bce020004dc852ca8c5bb7326d550473c398ce5",
+      "bytes": 6250739,
+      "nonempty_segments": 4372
+    },
+    {
+      "title": "Peri HaAretz",
+      "authors": [
+        "menachem-mendel-of-vitebsk"
+      ],
+      "version": "Pri Haaretz, Kopyst 1814",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002007733 ",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Peri%20HaAretz/Hebrew/Pri%20Haaretz%2C%20Kopyst%201814.json",
+      "sha256": "67750384c41afe6c1dc43f64c9bebaa0b958b722377971cbe4a1a6d1397fa9dc",
+      "bytes": 248882,
+      "nonempty_segments": 68
+    },
+    {
+      "title": "Peri HaAretz",
+      "authors": [
+        "menachem-mendel-of-vitebsk"
+      ],
+      "version": "Pri Haaretz -- wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%A4%D7%A8%D7%99_%D7%94%D7%90%D7%A8%D7%A5",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: upstream Wikisource share-alike conflicts with PD label",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Peri%20HaAretz/Hebrew/Pri%20Haaretz%20--%20wikisource.json"
+    },
+    {
+      "title": "Teshuvot Maharit",
+      "authors": [
+        "yosef-trani"
+      ],
+      "version": "Teshuvot Maharit, Lemberg 1861",
+      "source": "https://beta.nli.org.il/he/books/NNL_ALEPH001919195/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Maharit/Hebrew/Teshuvot%20Maharit%2C%20Lemberg%201861.json",
+      "sha256": "f59345908eebc177572221b1e1e11cbc6e792714b8e6f9efd95e062ce63e2d88",
+      "bytes": 6663236,
+      "nonempty_segments": 2186
+    },
+    {
+      "title": "Teshuvot HaRan",
+      "authors": [
+        "nissim-of-gerona-(ran)"
+      ],
+      "version": "Warsaw, 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990012762670205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "ocr",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRan/Hebrew/Warsaw%2C%201882.json",
+      "sha256": "7d1f9c81782e627584603c9accb046b4039963133f078cc87fb696340e78c4ba",
+      "bytes": 643127,
+      "nonempty_segments": 385
+    },
+    {
+      "title": "Teshuva MeAhava Part I",
+      "authors": [
+        "elazar-fleckeles"
+      ],
+      "version": "Teshuva Me-Ahava, Part I, Prague, 1809",
+      "source": "https://www.nli.org.il/he/books/NNLALL",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuva%20MeAhava%20Part%20I/Hebrew/Teshuva%20Me-Ahava%2C%20Part%20I%2C%20Prague%2C%201809.json",
+      "sha256": "7cf3e07ea01ca9387783565258fffa3c070a7f1ab7dff5ee4d393ca592fb4103",
+      "bytes": 1815734,
+      "nonempty_segments": 1105
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 1",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%201/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "4ccd8dea98c56f65a4a86d63a20362249097a8768194533270682c5acbfc11cc",
+      "bytes": 2330000,
+      "nonempty_segments": 1358
+    },
+    {
+      "title": "Teshuvot Bayit Chadash",
+      "authors": [
+        "yoel-ben-shmuel-sirkes"
+      ],
+      "version": "Frankfurt am Main, 1697",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001929859/NLI",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: Only 45 nonempty segments / 4,678 Hebrew words versus 922 segments in selected Ostroh witness; scope not identified.",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Bayit%20Chadash/Hebrew/Frankfurt%20am%20Main%2C%201697.json"
+    },
+    {
+      "title": "Teshuvot Bayit Chadash",
+      "authors": [
+        "yoel-ben-shmuel-sirkes"
+      ],
+      "version": "Jerusalem, 1959",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001929863/NLI",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: historical edition not established or later print; prioritize earlier witnesses",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Bayit%20Chadash/Hebrew/Jerusalem%2C%201959.json"
+    },
+    {
+      "title": "Teshuvot Bayit Chadash",
+      "authors": [
+        "yoel-ben-shmuel-sirkes"
+      ],
+      "version": "Ostroh, 1843",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001929854/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Bayit%20Chadash/Hebrew/Ostroh%2C%201843.json",
+      "sha256": "703cff12e64f597433887cebcc0c2b77e90d4fbfa74ab72f0291a742b6cd07a3",
+      "bytes": 2251941,
+      "nonempty_segments": 922
+    },
+    {
+      "title": "Sha'arei Tzedek",
+      "authors": [
+        "yosef-giqatillah"
+      ],
+      "version": "Shaarei Tzedek",
+      "source": "http://www.hebrew.grimoar.cz/gikatalia/saare_cedek.htm",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Sha%27arei%20Tzedek/Hebrew/Shaarei%20Tzedek.json"
+    },
+    {
+      "title": "Ya'arot Devash II",
+      "authors": [
+        "jonathan-eybeschutz"
+      ],
+      "version": "Józefów, 1866",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011676280205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ya%27arot%20Devash%20II/Hebrew/J%C3%B3zef%C3%B3w%2C%201866.json",
+      "sha256": "7e77c3e38f2eae82e99daeb250467ed74f9805b37b4d342979c19c2432a6ccc4",
+      "bytes": 1493404,
+      "nonempty_segments": 1308
+    },
+    {
+      "title": "Horeb",
+      "authors": [
+        "samson-raphael-hirsch"
+      ],
+      "version": "Vilna, 1895",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001855379/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Horeb/Hebrew/Vilna%2C%201895.json"
+    },
+    {
+      "title": "Teshuvot Min HaShamayim",
+      "authors": [
+        "jacob-of-marvege"
+      ],
+      "version": "Sheʾelot u-teshuvot Min ha-shamayim, Königsberg, 1858.",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001937870",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Min%20HaShamayim/Hebrew/She%CA%BEelot%20u-teshuvot%20Min%20ha-shamayim%2C%20K%C3%B6nigsberg%2C%201858..json",
+      "sha256": "898247eb27e60f8ba39490b536925d1205b989d5226a3ec9b8b34b205f8c37da",
+      "bytes": 60282,
+      "nonempty_segments": 135
+    },
+    {
+      "title": "Teshuvot Maharil",
+      "authors": [
+        "yaakov-levi-moelin"
+      ],
+      "version": "She'elot uTeshuvot Maharil. Krakow, 1881",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001988574",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharil/Hebrew/She%27elot%20uTeshuvot%20Maharil.%20Krakow%2C%201881.json",
+      "sha256": "57d814fe19b41180945bac736a9e83bcc922307edb509a42e97ebc834835f047",
+      "bytes": 812735,
+      "nonempty_segments": 710
+    },
+    {
+      "title": "Teshuvot Rabbi Akiva Eiger",
+      "authors": [
+        "akiva-eiger"
+      ],
+      "version": "Warsaw, 1901",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011675480205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "ocr",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Rabbi%20Akiva%20Eiger/Hebrew/Warsaw%2C%201901.json",
+      "sha256": "5b55141189970cf08013e4f6061b6502b78609a1ed6fc1bea20e7cf8356c0c54",
+      "bytes": 3048596,
+      "nonempty_segments": 2502
+    },
+    {
+      "title": "Beit Aharon",
+      "authors": [
+        "aaron-ben-asher-perlow-of-karlin"
+      ],
+      "version": "Beit Aharon, Brody, 1875.",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001124498",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Beit%20Aharon/Hebrew/Beit%20Aharon%2C%20Brody%2C%201875..json",
+      "sha256": "f723aa2906b81cfb8e2e63a663ff4365b806f3181bbc3acc0d85101d298382c2",
+      "bytes": 2198055,
+      "nonempty_segments": 2388
+    },
+    {
+      "title": "Ma'arekhet HaElokut",
+      "authors": [],
+      "version": "Sefer Maarechet ha-Elohut",
+      "source": "http://www.hebrew.grimoar.cz/anonym/maarechet_ha-elokut.htm",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Ma%27arekhet%20HaElokut/Hebrew/Sefer%20Maarechet%20ha-Elohut.json"
+    },
+    {
+      "title": "Terumat HaDeshen",
+      "authors": [
+        "israel-isserlin"
+      ],
+      "version": "Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001175907",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Terumat%20HaDeshen/Hebrew/Warsaw%201882.json",
+      "sha256": "6ec68569fbadc42fa7b092ab6553468e88dfa753686d89e9980ab1ae467440f7",
+      "bytes": 2332690,
+      "nonempty_segments": 1572
+    },
+    {
+      "title": "Zera Kodesh",
+      "authors": [
+        "naftali-tzvi-horowitz"
+      ],
+      "version": "Lʹviv, 1868",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001741731",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Zera%20Kodesh/Hebrew/L%CA%B9viv%2C%201868.json",
+      "sha256": "ef7585c27c104885ceae8b0b96ce0069af9ec40b655df10c52b7fa696c513941",
+      "bytes": 2574967,
+      "nonempty_segments": 1253
+    },
+    {
+      "title": "Toldot Yaakov Yosef",
+      "authors": [
+        "jacob-joseph-of-polonne"
+      ],
+      "version": "Eichen edition. Jerusalem, 2011",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH003027478/NLI",
+      "source_licence": "CC-BY-NC",
+      "quality": "digitized; method not specified",
+      "status": "Tier B or unknown: not in this historical Tier A batch",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Toldot%20Yaakov%20Yosef/Hebrew/Eichen%20edition.%20Jerusalem%2C%202011.json"
+    },
+    {
+      "title": "Toldot Yaakov Yosef",
+      "authors": [
+        "jacob-joseph-of-polonne"
+      ],
+      "version": "Toldot Yaakov Yosef, Korets, 1780",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001845343",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Early%20Works/Toldot%20Yaakov%20Yosef/Hebrew/Toldot%20Yaakov%20Yosef%2C%20Korets%2C%201780.json",
+      "sha256": "861e47a91b3d8bf8f9ee156c7b8c9a7ac734663bfde673fe4e9ce3f114ab84ca",
+      "bytes": 3857028,
+      "nonempty_segments": 2969
+    },
+    {
+      "title": "Seder HaDorot",
+      "authors": [
+        "yechiel-heilprin"
+      ],
+      "version": "Warsaw, 1878-1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990017909520205171/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Reference/Encyclopedic%20Works/Seder%20HaDorot/Hebrew/Warsaw%2C%201878-1882.json"
+    },
+    {
+      "title": "Chakham Tzvi",
+      "authors": [
+        "zvi-ashkenazi"
+      ],
+      "version": "Debrecen, 1942",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001835712/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Chakham%20Tzvi/Hebrew/Debrecen%2C%201942.json"
+    },
+    {
+      "title": "Chakham Tzvi",
+      "authors": [
+        "zvi-ashkenazi"
+      ],
+      "version": "Hakham Tzvi, Lviv, 1900",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001835624 ",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Chakham%20Tzvi/Hebrew/Hakham%20Tzvi%2C%20Lviv%2C%201900.json"
+    },
+    {
+      "title": "Degel Machaneh Ephraim",
+      "authors": [
+        "moshe-chaim-ephraim-of-sudilkov"
+      ],
+      "version": "Degel Machaneh Ephraim, Korets, 1810",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001129557 ",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Degel%20Machaneh%20Ephraim/Hebrew/Degel%20Machaneh%20Ephraim%2C%20Korets%2C%201810.json",
+      "sha256": "3e70b422edef57f7c6a51811f617c52901558a381d8b446450a61d0d14c7e2cc",
+      "bytes": 1392524,
+      "nonempty_segments": 875
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "authors": [
+        "rosh"
+      ],
+      "version": "She'elot u'Teshuvot haRosh, Vilna, 1881",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001245525 ",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRosh/Hebrew/She%27elot%20u%27Teshuvot%20haRosh%2C%20Vilna%2C%201881.json",
+      "sha256": "9244116705bdb4a5d2f425aba2a4afc915a9e0106f0b2940bcecbe3b0b4a5f70",
+      "bytes": 3039959,
+      "nonempty_segments": 2032
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "authors": [
+        "rosh"
+      ],
+      "version": "Teshuvot HaRosh, Vilna, 1885 -- typed",
+      "source": "https://www.sefaria.org",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: Only 37 nonempty segments / 2,618 Hebrew words; excerpt scope unresolved.",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRosh/Hebrew/Teshuvot%20HaRosh%2C%20Vilna%2C%201885%20--%20typed.json"
+    },
+    {
+      "title": "Teshuvot HaRosh",
+      "authors": [
+        "rosh"
+      ],
+      "version": "Teshuvot HaRosh, Venice, 1607",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001835968",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: Only two segments / 100 Hebrew words; tiny excerpt.",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRosh/Hebrew/Teshuvot%20HaRosh%2C%20Venice%2C%201607.json"
+    },
+    {
+      "title": "Divrei Emet",
+      "authors": [
+        "jacob-isaac-horowitz"
+      ],
+      "version": "Divrei Emet, Zalkowa 1801",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001881071",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Divrei%20Emet/Hebrew/Divrei%20Emet%2C%20Zalkowa%201801.json",
+      "sha256": "1c134707b47af9ab41ae93fb8ccf262aab2b0e6d47714067487f598d002d4d7b",
+      "bytes": 746217,
+      "nonempty_segments": 561
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 5",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%205/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "137911960084c46326c7b71dbfe1d401ebdcedfe622da0571b45aad309fbefa7",
+      "bytes": 1326173,
+      "nonempty_segments": 600
+    },
+    {
+      "title": "Teshuvot Maharam",
+      "authors": [
+        "maharam-of-rothenburg"
+      ],
+      "version": "Sefer She'elot uTeshuvot, Kremonah, 1557",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001298067",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharam/Hebrew/Sefer%20She%27elot%20uTeshuvot%2C%20Kremonah%2C%201557.json",
+      "sha256": "0ffc8a1e09ab07ba91bbf30d84bf80fb331cd1df98338eb501a36167b32ba986",
+      "bytes": 793944,
+      "nonempty_segments": 400
+    },
+    {
+      "title": "Teshuvot Maharam",
+      "authors": [
+        "maharam-of-rothenburg"
+      ],
+      "version": "Teshuvot Maharam bar Barukh, Lemberg, 1860",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001298071",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharam/Hebrew/Teshuvot%20Maharam%20bar%20Barukh%2C%20Lemberg%2C%201860.json",
+      "sha256": "8513941661671926484ae1ab1fdb2a5007e033ae85f8e88603615236cc29d513",
+      "bytes": 1067017,
+      "nonempty_segments": 450
+    },
+    {
+      "title": "Teshuvot Maharam",
+      "authors": [
+        "maharam-of-rothenburg"
+      ],
+      "version": "Shaarei Teshuvot, Maharam bar Barukh, Berlin, 1891",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001298074",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharam/Hebrew/Shaarei%20Teshuvot%2C%20Maharam%20bar%20Barukh%2C%20Berlin%2C%201891.json",
+      "sha256": "952688fddc23f1b2455f002a08baeaafd26a0792b61ccc1b455be08747670c20",
+      "bytes": 1074665,
+      "nonempty_segments": 1334
+    },
+    {
+      "title": "Teshuvot Maharam",
+      "authors": [
+        "maharam-of-rothenburg"
+      ],
+      "version": "Teshuvot Maharam bar Barukh, Budapest, 1895",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001298073",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20Maharam/Hebrew/Teshuvot%20Maharam%20bar%20Barukh%2C%20Budapest%2C%201895.json",
+      "sha256": "40f352019ce155d1d36134ceb0136ee7845c21f355a875d8e3cb77f5370ff5fc",
+      "bytes": 2053478,
+      "nonempty_segments": 1191
+    },
+    {
+      "title": "Teshuvot HaRi Migash",
+      "authors": [
+        "joseph-ibn-migash"
+      ],
+      "version": "R. Yosef Ibn Migash Responsa, Warsaw, 1870",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001092109 ",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRi%20Migash/Hebrew/R.%20Yosef%20Ibn%20Migash%20Responsa%2C%20Warsaw%2C%201870.json",
+      "sha256": "0d9814475e9908f53a89faa63d47b0a76f8688775fd770402ecff611dcf43fe6",
+      "bytes": 579747,
+      "nonempty_segments": 452
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 2",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%202/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "d5dd4426d57aba614423b3aa2f47a1c1f545a6c95074a5e7aabf2e25a5ccce01",
+      "bytes": 1146025,
+      "nonempty_segments": 589
+    },
+    {
+      "title": "Sefer HaYirah",
+      "authors": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "version": "Sefer HaYirah, Vilna 1886",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH997009165661505171/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sefer%20HaYirah/Hebrew/Sefer%20HaYirah%2C%20Vilna%201886.json"
+    },
+    {
+      "title": "Peri Tzadik",
+      "authors": [
+        "tzadok-hakohen-of-lublin"
+      ],
+      "version": "Pri Tzaddik, Lublin, 1901",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/R%27%20Tzadok%20HaKohen/Peri%20Tzadik/Hebrew/Pri%20Tzaddik%2C%20Lublin%2C%201901.json",
+      "sha256": "f043f3993f38d0a7eaba6c9c16137d0ab7c9ff4d7791a0d0e3ad59977537ad69",
+      "bytes": 9175609,
+      "nonempty_segments": 1890
+    },
+    {
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "authors": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ],
+      "version": "Avodat HaKodesh",
+      "source": "http://www.hebrew.grimoar.cz/ben_gabbai/avodat_hakodes.htm",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Avodat%20HaKodesh%20%28Ibn%20Gabbai%29/Hebrew/Avodat%20HaKodesh.json"
+    },
+    {
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "authors": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ],
+      "version": "Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%A2%D7%91%D7%95%D7%93%D7%AA_%D7%94%D7%A7%D7%93%D7%A9_(%D7%90%D7%91%D7%9F_%D7%92%D7%91%D7%90%D7%99)/%D7%94%D7%A7%D7%93%D7%9E%D7%94",
+      "source_licence": "",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Avodat%20HaKodesh%20%28Ibn%20Gabbai%29/Hebrew/Wikisource.json"
+    },
+    {
+      "title": "Responsa Maharashdam",
+      "authors": [
+        "samuel-de-medina"
+      ],
+      "version": "She'elot uTeshuvot Maharashdam, Lemberg, 1862",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001987189",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20Maharashdam/Hebrew/She%27elot%20uTeshuvot%20Maharashdam%2C%20Lemberg%2C%201862.json",
+      "sha256": "942c1c776f5518cb0eba8dbaeda2679817487f03fc6c948c252da2012f0f15ef",
+      "bytes": 10476379,
+      "nonempty_segments": 2782
+    },
+    {
+      "title": "Teshuvot HaRivash",
+      "authors": [
+        "isaac-ben-sheshet-perfet"
+      ],
+      "version": "Rivash Responsa, Vilna, 1879",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001291364",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Teshuvot%20HaRivash/Hebrew/Rivash%20Responsa%2C%20Vilna%2C%201879.json",
+      "sha256": "1faf3d2060949070770abf02e868eababd4a0888a38d8796f2536aed5af2c701",
+      "bytes": 5205342,
+      "nonempty_segments": 1572
+    },
+    {
+      "title": "Teshuvot HaGeonim",
+      "authors": [],
+      "version": "Teshuvot HaGeonim, Nathan Coronel, 1871",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001014411",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Geonim/Teshuvot%20HaGeonim/Hebrew/Teshuvot%20HaGeonim%2C%20Nathan%20Coronel%2C%201871.json",
+      "sha256": "bc6aeb0a69331c0521e1f6c9d5e74402f2a134742ffc38770e51a67cb0e42ee3",
+      "bytes": 122232,
+      "nonempty_segments": 119
+    },
+    {
+      "title": "Teshuvot Maharshal",
+      "authors": [
+        "maharshal"
+      ],
+      "version": "Teshuvot Maharshal, Fürth, 1768",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001978912 ",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: Only eight nonempty segments / 685 Hebrew words; excerpt scope unresolved.",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Maharshal/Hebrew/Teshuvot%20Maharshal%2C%20F%C3%BCrth%2C%201768.json"
+    },
+    {
+      "title": "Teshuvot Maharshal",
+      "authors": [
+        "maharshal"
+      ],
+      "version": "Teshuvot Maharshal, Lublin, 1574",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001259362",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Teshuvot%20Maharshal/Hebrew/Teshuvot%20Maharshal%2C%20Lublin%2C%201574.json",
+      "sha256": "106bf706f8dc99643bcdb1cda320f352734550d4efff01f21e18abf67432baaa",
+      "bytes": 1210462,
+      "nonempty_segments": 473
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 3",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%203/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "7d9fe382200bcc0a0dd0ef56b75dc92b51a370fa424311f87eff62f094237d6d",
+      "bytes": 1598704,
+      "nonempty_segments": 647
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 3",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "(With paragraph breaks)",
+      "source": "Sefaria",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "no unambiguous exact export",
+      "export": null
+    },
+    {
+      "title": "Maor VaShemesh",
+      "authors": [
+        "kalonymus-kalman-epstein"
+      ],
+      "version": "Maor Vashemesh, Breslau, 1842",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001799135",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Maor%20VaShemesh/Hebrew/Maor%20Vashemesh%2C%20Breslau%2C%201842.json",
+      "sha256": "77a0697f4768adbe05a94df804e330661c1e8a17e9d5093aae7810f55727e281",
+      "bytes": 3485979,
+      "nonempty_segments": 917
+    },
+    {
+      "title": "Responsa Rav Pealim",
+      "authors": [
+        "yosef-hayyim"
+      ],
+      "version": "Rav Pealim, Jerusalem 1901-1912",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001933708&context=L",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20Rav%20Pealim/Hebrew/Rav%20Pealim%2C%20Jerusalem%201901-1912.json",
+      "sha256": "c38e2498b2a321827a076bc3c082712fb16793b7f207acc2939c7b3a927a7a9d",
+      "bytes": 7759910,
+      "nonempty_segments": 6400
+    },
+    {
+      "title": "Shevet Musar",
+      "authors": [
+        "eliyahu-hakohen-haitamri"
+      ],
+      "version": "Shevet Musar, Wilhermsdorf 1738",
+      "source": "https://he.wikisource.org/wiki/%D7%A9%D7%91%D7%98_%D7%9E%D7%95%D7%A1%D7%A8",
+      "source_licence": "CC-BY-SA",
+      "quality": "digitized; method not specified",
+      "status": "Tier B or unknown: not in this historical Tier A batch",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shevet%20Musar/Hebrew/Shevet%20Musar%2C%20Wilhermsdorf%201738.json"
+    },
+    {
+      "title": "Shevet Musar",
+      "authors": [
+        "eliyahu-hakohen-haitamri"
+      ],
+      "version": "Shevet Musar, Fiyorda, 1761",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001188109",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Shevet%20Musar/Hebrew/Shevet%20Musar%2C%20Fiyorda%2C%201761.json",
+      "sha256": "9c10a87336797620b027ac6ed2daa7eaf605d2c1a825e2319bab67a233394e75",
+      "bytes": 790337,
+      "nonempty_segments": 198
+    },
+    {
+      "title": "Responsa Maharam of Padua",
+      "authors": [
+        "maharam-of-padua"
+      ],
+      "version": "Krakow, 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990017414510205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "ocr",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20Maharam%20of%20Padua/Hebrew/Krakow%2C%201882.json",
+      "sha256": "869056d4414f7e532632d9753eed0d2913d95d4ba60852bcf287b2580b1aa9ee",
+      "bytes": 744208,
+      "nonempty_segments": 140
+    },
+    {
+      "title": "Shomer Emunim",
+      "authors": [
+        "joseph-ben-emanuel-ergas1"
+      ],
+      "version": "Vilna, 1875",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011794490205171/NLI",
+      "source_licence": "",
+      "quality": "ocr",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Other%20Kabbalah%20Works/Shomer%20Emunim/Hebrew/Vilna%2C%201875.json"
+    },
+    {
+      "title": "Responsa Chatam Sofer",
+      "authors": [
+        "moses-sofer"
+      ],
+      "version": "Pressburg, 1855-1864",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002036631",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20Chatam%20Sofer/Hebrew/Pressburg%2C%201855-1864.json",
+      "sha256": "b4877af5239cddbc9be233a2452e55351d67881218a9a24e738de7f7887ee7b6",
+      "bytes": 14833043,
+      "nonempty_segments": 11182
+    },
+    {
+      "title": "Responsa Chatam Sofer",
+      "authors": [
+        "moses-sofer"
+      ],
+      "version": "Pressburg, 1855 [typed]",
+      "source": "https://www.sefaria.org",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: Only nine nonempty segments / 835 Hebrew words; excerpt scope unresolved.",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Responsa%20Chatam%20Sofer/Hebrew/Pressburg%2C%201855%20%5Btyped%5D.json"
+    },
+    {
+      "title": "Yesod VeShoresh HaAvodah",
+      "authors": [
+        "alexander-ziskind-of-grodno"
+      ],
+      "version": "Warsaw, 1875",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH990011988730205171/NLI",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Yesod%20VeShoresh%20HaAvodah/Hebrew/Warsaw%2C%201875.json",
+      "sha256": "4c04c14eb92aa356917f44e7255bb98def11c8ff96f64425348b0f61fcbb701a",
+      "bytes": 1704975,
+      "nonempty_segments": 864
+    },
+    {
+      "title": "Sheilat Yaavetz",
+      "authors": [
+        "yaakov-emden"
+      ],
+      "version": "Sheilat Yaavetz, Altona, 1738-1759",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001282387/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Sheilat%20Yaavetz/Hebrew/Sheilat%20Yaavetz%2C%20Altona%2C%201738-1759.json"
+    },
+    {
+      "title": "Tzidkat HaTzadik",
+      "authors": [
+        "tzadok-hakohen-of-lublin"
+      ],
+      "version": "Tzidkat HaTzadick, Lublin, 1913",
+      "source": "https://www.nli.org.il/he/books/NNL_ARCHIVE_AL001986680",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/R%27%20Tzadok%20HaKohen/Tzidkat%20HaTzadik/Hebrew/Tzidkat%20HaTzadick%2C%20Lublin%2C%201913.json",
+      "sha256": "acacda289e3562f01e888509927c480cb7b7f814d21fdbfbe472af94fb79cf44",
+      "bytes": 711111,
+      "nonempty_segments": 271
+    },
+    {
+      "title": "Cheshbon HaNefesh",
+      "authors": [
+        "menachem-mendel-lefin"
+      ],
+      "version": "Warsaw, 1894",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001984112/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Cheshbon%20HaNefesh/Hebrew/Warsaw%2C%201894.json"
+    },
+    {
+      "title": "Ahavat David",
+      "authors": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "version": "Ahavat David, Livorno 1799",
+      "source": "https://beta.nli.org.il/he/books/NNL_ALEPH001156938/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ahavat%20David/Hebrew/Ahavat%20David%2C%20Livorno%201799.json"
+    },
+    {
+      "title": "Avodat Yisrael",
+      "authors": [
+        "israel-hopstein-of-kozhnitz"
+      ],
+      "version": "Avodat Yisrael; Konigsberg, c. 1860.",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001945066",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Avodat%20Yisrael/Hebrew/Avodat%20Yisrael%3B%20Konigsberg%2C%20c.%201860..json",
+      "sha256": "3501c5516c900d0541d7c6d426d6e98c03443dcbc804c5e150054636bdac4cf9",
+      "bytes": 1473990,
+      "nonempty_segments": 739
+    },
+    {
+      "title": "Teshuvot HaRadbaz Volume 6",
+      "authors": [
+        "david-ben-solomon-ibn-(abi)-zimra"
+      ],
+      "version": "Teshuvot HaRadbaz, Warsaw 1882",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001909530",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Radbaz/Teshuvot%20HaRadbaz%20Volume%206/Hebrew/Teshuvot%20HaRadbaz%2C%20Warsaw%201882.json",
+      "sha256": "6bfdfbcaf5c3e70b018047cc3ce42d66ea0a3766f333c3eeea73cd241b75f013",
+      "bytes": 957081,
+      "nonempty_segments": 562
+    },
+    {
+      "title": "Matteh Dan",
+      "authors": [
+        "david-nieto"
+      ],
+      "version": "Warsaw, 1865",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002002507/NLI",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Matteh%20Dan/Hebrew/Warsaw%2C%201865.json"
+    },
+    {
+      "title": "Sefer HaTashbetz",
+      "authors": [
+        "shimon-ben-tzemach-duran"
+      ],
+      "version": "Sefer ha-tashbetz, Lemberg, 1891",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001306177",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Sefer%20HaTashbetz/Hebrew/Sefer%20ha-tashbetz%2C%20Lemberg%2C%201891.json",
+      "sha256": "3b25b96df2fb950d88a220ac071dd3426b917a5964cffca7f67dbe14a100a82d",
+      "bytes": 7734521,
+      "nonempty_segments": 3136
+    },
+    {
+      "title": "Sefer HaTashbetz",
+      "authors": [
+        "shimon-ben-tzemach-duran"
+      ],
+      "version": "Sefer Ha-Tashbetz, Amsterdam, 1738-174",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH001280400",
+      "source_licence": "unknown",
+      "quality": "digitized; method not specified",
+      "status": "held: explicit source licence missing",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Sefer%20HaTashbetz/Hebrew/Sefer%20Ha-Tashbetz%2C%20Amsterdam%2C%201738-174.json"
+    },
+    {
+      "title": "Sha'arei Kedusha",
+      "authors": [
+        "chaim-vital"
+      ],
+      "version": "Shaarei Kedusha",
+      "source": "http://www.hebrew.grimoar.cz/vital/saare_kedusa.htm",
+      "source_licence": "Public Domain",
+      "quality": "digitized; method not specified",
+      "status": "held: historical edition not established or later print; prioritize earlier witnesses",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Arizal%20and%20Chaim%20Vital/Sha%27arei%20Kedusha/Hebrew/Shaarei%20Kedusha.json"
+    },
+    {
+      "title": "Shivchei HaBesht",
+      "authors": [
+        "dov-ber-ben-samuel"
+      ],
+      "version": "Shivchei HaBesht, Kopyst 1815",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002074799",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shivchei%20HaBesht/Hebrew/Shivchei%20HaBesht%2C%20Kopyst%201815.json",
+      "sha256": "e2addedab9e29c69257e6b22cb06555b1a89c2a4aa02d32b79a893eb9bf13b51",
+      "bytes": 470116,
+      "nonempty_segments": 342
+    },
+    {
+      "title": "Yismach Moshe",
+      "authors": [
+        "moshe-teitelbaum-of-ujhel"
+      ],
+      "version": "Yismach Moshe, Sighet, 1898",
+      "source": "https://www.sefaria.org",
+      "source_licence": "Public Domain",
+      "quality": "transcription",
+      "status": "staged; exact source and live licence verified",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Yismach%20Moshe/Hebrew/Yismach%20Moshe%2C%20Sighet%2C%201898.json",
+      "sha256": "2c4c17dd4063670491e7e04c5f5b0502f7a244c353aeadeae26aa2d66d08a5aa",
+      "bytes": 6152485,
+      "nonempty_segments": 2012
+    }
+  ]
+}

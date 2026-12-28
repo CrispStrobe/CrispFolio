@@ -3,7 +3,7 @@ import hashlib, json, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
-BATCHES=("otzar","otzar_followup","otzar_alternatives")
+BATCHES=("otzar","otzar_followup","otzar_alternatives","otzar_rabbinic")
 def rows(collection,root=ROOT):
     if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
     seen=set()
@@ -27,7 +27,10 @@ def batch_rows(collection,records,pin):
         typ="otzar-dicta" if r["provider"]=="dicta" else "otzar-etext-"+r["tier"].lower()
         if typ!=collection:continue
         point=r["pointing"];total=point["hebrew_script_words"]
-        description=f"{r['scope']} Quality: {r['quality']}; niqqud: {r['pointing_provenance']}. "
+        ocr=r["provider"]=="sefaria" and bool(re.search(r"\bOCR\b",r.get("version_notes",""),re.I))
+        quality="ocr" if ocr else r["quality"]
+        pointing="source-supplied OCR; not independently reviewed" if ocr else r["pointing_provenance"]
+        description=f"{r['scope']} Quality: {quality}; niqqud: {pointing}. "
         if total:description+=f"Vowel-marked Hebrew-script words: {point['marked_vowel_words']}/{total} ({100*point['marked_vowel_words']/total:.2f}%)."
         if r["provider"]=="dicta":description+=f" {r['source_pages']} source pages; generated marks are not reference gold."
         edition=r["version"]+(" · "+("pointed" if r["pointed"] else "unpointed") if r["provider"]=="dicta" else "")

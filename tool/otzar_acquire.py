@@ -162,7 +162,7 @@ def stage(inputs,output,repo,batch=None):
     exclusions={(r["title"],r["version"]):r["reason"] for r in review["hold"]}
     books=json.loads((inputs/"sefaria-books.json").read_text())["books"]
     remote=source_paths([inputs/"sources.jsonl",inputs/"variants.jsonl"])
-    local=source_paths(p for p in repo.glob("*.json") if p.name not in {stem+"editions.json",stem+"coverage.json"})
+    local=source_paths(p for p in repo.glob("*.json") if p.name not in {stem+"editions.json",stem+"coverage.json",stem+"version_audit.json"})
     pending=source_paths([inputs/"tc.json"])
     coverage=catalog_coverage((inputs/"otzar.html").read_text(),books,local,remote,pending)
     d=json.loads((inputs/"dicta.json").read_text())
@@ -202,6 +202,10 @@ def stage(inputs,output,repo,batch=None):
                      credit=f"{name}; {title}; {v['versionTitle']}; Sefaria and edition contributors; {lic}; {v.get('versionSource')}; {b['json_url']}",
                      rights_evidence=LICENSE_MAP,scope="Edition as supplied; no independent proofreading or completeness claim.")
             row.update(verified_sefaria(row,raw,vv))
+            if batch=="rabbinic" and re.search(r"\bOCR\b",row["version_notes"],re.I):
+                row["quality"]="ocr"
+                row["pointing_provenance"]="source supplied OCR; not independent reference gold"
+                row["scope"]="Source version notes identify OCR; explicit PD release for this edition, not the general Dicta download licence. No independent proofreading."
             return row,raw
         except Exception as e:return {"title":title,"version":b["versionTitle"],"status":str(e)[:250]},None
     with ThreadPoolExecutor(max_workers=5) as executor:results=list(executor.map(acquire,jobs))
@@ -273,12 +277,12 @@ def stage(inputs,output,repo,batch=None):
     coverage["held"]=held
     coverage["hf_parent_reviewed"]=(inputs/"hf-rev").read_text().strip()
     coverage["staged"]={"editions":len(rows),"tier_counts":dict(Counter(r["tier"] for r in rows)),"bytes":sum(r["bytes"] for r in rows)}
-    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows}))
+    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows,**({"quality_corrections":review["quality_corrections"]} if review.get("quality_corrections") else {})}))
     (repo/(stem+"coverage.json")).write_bytes(dump(coverage))
     print(json.dumps({k:v for k,v in coverage.items() if k!="held"},ensure_ascii=False,indent=2))
     print("held",len(held),flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--inputs",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--repo",type=Path,default=ROOT)
-    p.add_argument("--batch",choices=["followup"])
+    p.add_argument("--batch",choices=["followup","rabbinic"])
     a=p.parse_args();stage(a.inputs,a.output,a.repo,a.batch)

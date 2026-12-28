@@ -109,12 +109,14 @@ def records(r):
             "original_title":r["heTitle"],"edition":r["version"],"publisher":publisher,
             "licence":r["licence"],"credit":source_credit,"url":url,"notes":r["scope"],
             "quality":r["quality"],"collection":"otzar-independent-"+provider,
+            **({"quality_evidence":r["version_notes"]} if provider=="sefaria" and r["quality"]=="ocr" else {}),
             **({"source_author_topics":r["source_author_topics"],"author_evidence":r["author_evidence"],"discovery":r["discovery"]} if r.get("author_evidence") else {}),
             "rights":{"pass":True,"evidence":r["rights_evidence"],"label":r["licence"],"tier":r["tier"],
                       "basis":r["edition_review"] if provider!="sefaria" else "exact export and live version licence"}},
         "variants":{"id":ident,"author":a,"work":w,"source":s,"variant":v,"language":r["language"],"format":"txt" if provider=="pby" else "json",
             "path":r["path"],"licence":r["licence"],"credit":r["credit"],"bytes":r["bytes"],"sha256":r["sha256"],
             "quality":r["quality"],"notes":r["scope"],"source_url":r["source_url"],"tier":r["tier"],
+            **({"quality_evidence":r["version_notes"]} if provider=="sefaria" and r["quality"]=="ocr" else {}),
             "pointing":r["pointing"],"pointing_provenance":r["pointing_provenance"],
             "nonempty_segments":r["nonempty_segments"],"empty_segments":r["empty_segments"],
             **({"source_pages":r["pages"],"rights_evidence":r["rights_evidence"]} if provider=="wikisource" else {}),
@@ -142,10 +144,28 @@ def merge(tables,manifest,rows):
         manifest[k]=nested;shas[r["sha256"]]=k;paths[r["path"]]=k
         if canonical(r["source_url"]):urls[canonical(r["source_url"])]=k
 
+def apply_quality_corrections(tables,manifest,corrections):
+    """Update only catalogue quality labels, never earlier immutable bytes/pins.
+
+    Each correction must name the exact existing variant digest and a prior
+    explicit source OCR note. Re-running is idempotent.
+    """
+    for c in corrections:
+        k=c["id"];v=tables["variants"][k];sid=v["id"].rsplit("/",1)[0];source=tables["sources"][sid]
+        if (v["sha256"]!=c["sha256"] or v.get("source_url")!=c["source_url"] or
+            not re.search(r"\bOCR\b",c["evidence"],re.I) or c["quality"]!="ocr" or
+            v.get("quality") not in {"transcription","ocr"} or source.get("quality") not in {"transcription","ocr"}):
+            raise ValueError("quality correction identity mismatch "+k)
+        if sum(x["id"].rsplit("/",1)[0]==sid for x in tables["variants"].values())!=1:raise ValueError("shared source needs separate review")
+        for record in (v,source,manifest[k]["source"],manifest[k]["variant"]):
+            if record.get("quality_evidence") not in (None,c["evidence"]):raise ValueError("conflicting quality evidence")
+            record["quality"]="ocr";record["quality_evidence"]=c["evidence"]
+
 def prepare(rows,output,remote,commit_dir,registry=REG):
     tables={t:read_table(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest=read_table(remote("manifest.jsonl"))
     merge(tables,manifest,rows)
+    apply_quality_corrections(tables,manifest,json.loads(registry.read_bytes()).get("quality_corrections",[]))
     out={f"catalog/{t}.jsonl":table_bytes(tables[t]) for t in TABLES}
     out["manifest.jsonl"]=table_bytes(manifest)
     audit=registry.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit
