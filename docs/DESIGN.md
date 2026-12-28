@@ -1309,7 +1309,15 @@ before it if there are several, and the siglum of the book as `witness`).
   With words from forty-five volumes instead of twenty-four, one Greek word in a hundred more is linked, just as reliably: 31, 26 and 20 % in
   volumes 108, 149 and 156, which were in neither. Pairs that stand together fewer than five times are left out; to leave out those below eight
   costs links of names.
-  Articles, particles and καί are mostly not linked, since there is always another one near.
+  Small words such as καί have another one near always, so these two rounds leave most of them out. Two more steps link them: `_between` takes, for a word that is left, the
+  partner that stands where the two linked words before and after it say; `_opposite` links a word that stands alone between two linked ones, articles aside, with the single
+  word between their partners, whatever the two are. Such a link is a doubtful one (`sure` .1): the app marks it, and `Renderings` does not count it.
+
+  Measured by the Greek New Testament and the Vulgate, linked by hand in the PROIEL treebank (CC BY-NC-SA, so not in this repository), where 68 % of the Greek words have a partner:
+  the links found went from 64 % to 71 % by `_between` and to 78.5 % by `_opposite`, and 96 % of the links are right before and after. The words left over may not be more than
+  one: with two or three in a row fewer are right. Migne's Latin is freer. In five works, with the likeness of names hidden from the
+  program, 98 to 100 % of the links by known words and 68 of 85 by place alone are right. 59 % of the words of Theodoret on Romans are linked, 51 % in Chrysostom's tenth homily on
+  Romans, 42 % in Cosmas, 26 % in Agathias. All of them can never be: every seventh word is an article, which Latin does not have.
 
   `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
   together, by lemmas or without endings, leaves out small words such as articles, and looks at 400 places of a frequent word in the app.
