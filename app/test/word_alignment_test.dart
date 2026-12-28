@@ -95,8 +95,14 @@ void main() {
     await tapVisible(tester, find.byTooltip('Choose word aligner'));
     expect(find.textContaining('Current alignment · UGARIT'), findsOneWidget);
     expect(find.text('SimAlign · itermax'), findsOneWidget);
-    expect(find.text('Unsupported language pair'), findsOneWidget);
-    expect(find.text('Experimental for this language pair'), findsOneWidget);
+    ListTile modelWith(String warning) {
+      final subtitle = find.textContaining(warning);
+      expect(subtitle, findsOneWidget);
+      return tester.widget<ListTile>(find.ancestor(of: subtitle, matching: find.byType(ListTile)));
+    }
+
+    expect(modelWith('Unsupported language pair').onTap, isNull);
+    expect(modelWith('Experimental for this language pair').onTap, isNotNull);
     await tapVisible(tester, find.byTooltip('Matching method'));
     await tapVisible(tester, find.text('SimAlign · inter').last);
     expect(find.textContaining('multilingual) · itermax'), findsOneWidget);
