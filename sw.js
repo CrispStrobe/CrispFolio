@@ -1,10 +1,9 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-a71dfdd7e';
+const CACHE_VERSION = '0.2.0+2-069be8e4';
 const PREFIX = 'crispfolio-' + self.registration.scope + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
 const PRECACHE_URLS = [
   "./",
-  "./.github/workflows/pages.yml",
   "./assets/AssetManifest.bin",
   "./assets/AssetManifest.bin.json",
   "./assets/FontManifest.json",
@@ -68,10 +67,8 @@ const PRECACHE_URLS = [
   "./main.dart.mjs",
   "./main.dart.wasm",
   "./manifest.json",
-  "./model-inventory.json",
   "./ocr_browser.mjs",
   "./privacy.html",
-  "./reader-release.json",
   "./scan_document.mjs",
   "./version.json",
   "./worker.js",
@@ -83,17 +80,28 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    const existing = await caches.has(CACHE_NAME);
     const cache = await caches.open(CACHE_NAME);
     // Keep the last working shell if this deployment is incomplete. Limit
     // concurrent requests on a slow link. Optional resources load on demand.
     const queue = PRECACHE_URLS.slice();
+    let failure;
     async function fill() {
-      while (queue.length) {
+      while (queue.length && !failure) {
         const path = queue.shift();
-        await cache.add(new Request(path, {cache: 'reload'}));
+        try {
+          await cache.add(new Request(path, {cache: 'reload'}));
+        } catch (error) {
+          failure = error;
+        }
       }
     }
+    // Finish any outstanding writes before reclaiming a failed installation.
     await Promise.all([fill(), fill(), fill()]);
+    if (failure) {
+      if (!existing) await caches.delete(CACHE_NAME);
+      throw failure;
+    }
   })());
   // An old reader can still be editing a transcription or using deferred
   // modules. Switch versions together once those tabs have closed.
