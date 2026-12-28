@@ -27,7 +27,13 @@ class LearningKey {
     if (lemma.isEmpty) return null;
     final guess = pack.layer('guess')?.value(token).trim() ?? '';
     if (guess.isNotEmpty && guess != 'false' && guess != '0') return null;
-    final lexicalId = pack.layer('strong')?.value(token).trim() ?? '';
+    final strong = pack.layer('strong')?.value(token).trim() ?? '';
+    // A single supplied Strong ID can cross edition boundaries. A missing
+    // or ambiguous ID cannot: retain edition and POS evidence instead.
+    final portable = RegExp(r'^[GH][0-9]+[a-z]?$').hasMatch(strong);
+    final lexicalId = portable
+        ? strong
+        : jsonEncode(['edition', pack.info.id, pack.layer('pos')?.value(token) ?? '', strong]);
     return LearningKey(pack.info.language, compose(lemma), lexicalId);
   }
 }
@@ -41,9 +47,10 @@ class LearningExample {
     this.gloss,
     this.pos,
     this.morph,
-    this.root,
-  );
-  final String ref, form, gloss, pos, morph, root;
+    this.root, {
+    this.edition = '',
+  });
+  final String ref, form, gloss, pos, morph, root, edition;
   final int token;
 }
 
@@ -94,7 +101,7 @@ class LearningCoverage {
 
 /// Count one exact witness; scope uses source passage indices, not silently
 /// merged editions. Missing lemma tokens are in the denominator, not mastered.
-class LearningDeck {
+class LearningDeck extends LearningVocabulary {
   LearningDeck(this.pack, {Iterable<int>? passages}) {
     final selected = (passages ?? Iterable<int>.generate(pack.passageCount)).toSet().toList()
       ..sort();
@@ -114,7 +121,16 @@ class LearningDeck {
         if (root.isNotEmpty) word.roots.add(root);
         if (word.examples.length < 6) {
           word.examples.add(
-            LearningExample(pack.refs[p], t, form, gloss, value('pos'), value('morph'), root),
+            LearningExample(
+              pack.refs[p],
+              t,
+              form,
+              gloss,
+              value('pos'),
+              value('morph'),
+              root,
+              edition: pack.info.id,
+            ),
           );
         }
       }
@@ -122,6 +138,97 @@ class LearningDeck {
   }
 
   final Pack pack;
+  @override
+  String get title => pack.info.title;
+  @override
+  List<String> get editions => [pack.info.id];
+
+  @override
+  Iterable<LearningExercise> contextualExercises(LearningSkill skill) => switch (skill) {
+    LearningSkill.diacritics => _diacriticExercises(),
+    LearningSkill.morphology => _morphologyExercises(),
+    _ => const [],
+  };
+
+  List<LearningExercise> diacriticExercises({int limit = 30}) =>
+      limit <= 0 ? const [] : _diacriticExercises().take(limit).toList();
+
+  List<LearningExercise> morphologyExercises({int limit = 30}) =>
+      limit <= 0 ? const [] : _morphologyExercises().take(limit).toList();
+
+  // Binding to the exact supplied answer prevents changed annotations from
+  // inheriting mastery of an earlier exercise.
+  String _context(LearningExample e, int offset, String answer) =>
+      jsonEncode([pack.info.id, e.ref, offset, e.form, answer]);
+
+  /// Same unmarked spelling, different actual edition forms. Exact attested
+  /// forms are the answers, not a judgement of every possible grammatical form.
+  Iterable<LearningExercise> _diacriticExercises() sync* {
+    final groups = <String, Map<String, LearningExample>>{};
+    for (final w in words) {
+      for (final e in w.examples) {
+        final exact = compose(e.form);
+        if (exact.isEmpty) continue;
+        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
+        groups.putIfAbsent(unmarked, () => {})[exact] = e;
+      }
+    }
+    for (final w in words) {
+      for (final e in w.examples) {
+        final exact = compose(e.form);
+        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
+        final alternatives = groups[unmarked];
+        if (alternatives == null || alternatives.length < 2) continue;
+        final p = pack.passageOf(e.token);
+        final before = pack.start(p), after = pack.end(p);
+        final prompt = [
+          for (var i = math.max(before, e.token - 6); i < math.min(after, e.token + 7); i++)
+            i == e.token ? '____' : pack.layer('text')!.value(i),
+        ].join(' ');
+        yield LearningExercise(
+          w.key,
+          LearningSkill.diacritics,
+          prompt,
+          exact,
+          e.ref,
+          alternatives.keys.toList()..sort(),
+          contextId: _context(e, e.token - before, exact),
+          edition: pack.info.id,
+        );
+      }
+    }
+  }
+
+  /// Source-attested parsing prompts. Keep the token context and exact tag;
+  /// grammar review never promotes vocabulary mastery.
+  Iterable<LearningExercise> _morphologyExercises() sync* {
+    for (final word in words) {
+      for (final e in word.examples) {
+        if (e.morph.isEmpty && e.pos.isEmpty) continue;
+        final p = pack.passageOf(e.token);
+        final answer = [e.pos, e.morph].where((s) => s.isNotEmpty).join(' · ');
+        final start = pack.start(p);
+        yield LearningExercise(
+          word.key,
+          LearningSkill.morphology,
+          '${e.form} — ${pack.passageText(p)}',
+          answer,
+          e.ref,
+          const [],
+          contextId: _context(e, e.token - start, answer),
+          edition: pack.info.id,
+        );
+      }
+    }
+  }
+}
+
+/// Shared vocabulary operations for one edition or an explicit collection.
+abstract class LearningVocabulary {
+  String get title;
+  List<String> get editions;
+  Iterable<LearningExercise> contextualExercises(LearningSkill skill);
+
   int total = 0, analysed = 0;
   final Map<String, LearningWord> _words = {};
   late final List<LearningWord> words = List.unmodifiable(
@@ -163,8 +270,9 @@ class LearningDeck {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
     final due = <LearningWord>[], fresh = <LearningWord>[];
     final glossCounts = <String, int>{}, lemmaCounts = <String, int>{};
+    String lemmaKey(LearningWord w) => jsonEncode([w.key.language, w.key.lemma]);
     for (final w in words) {
-      lemmaCounts.update(w.key.lemma, (n) => n + 1, ifAbsent: () => 1);
+      lemmaCounts.update(lemmaKey(w), (n) => n + 1, ifAbsent: () => 1);
     }
     if (skill == LearningSkill.production) {
       for (final w in words) {
@@ -173,7 +281,7 @@ class LearningDeck {
       }
     }
     for (final word in words) {
-      if (word.gloss.isEmpty || lemmaCounts[word.key.lemma] != 1) continue;
+      if (word.gloss.isEmpty || lemmaCounts[lemmaKey(word)] != 1) continue;
       if (skill == LearningSkill.production &&
           glossCounts[compose(word.gloss.trim()).toLowerCase()] != 1) {
         continue;
@@ -188,6 +296,10 @@ class LearningDeck {
     due.sort((a, b) {
       final n = profile.review(a.key, skill)!.due.compareTo(profile.review(b.key, skill)!.due);
       if (n != 0) return n;
+      final ease = profile.review(a.key, skill)!.easinessFactor.compareTo(
+        profile.review(b.key, skill)!.easinessFactor,
+      );
+      if (ease != 0) return ease;
       final frequency = b.count.compareTo(a.count);
       return frequency == 0 ? a.key.id.compareTo(b.key.id) : frequency;
     });
@@ -198,78 +310,91 @@ class LearningDeck {
   /// a similar stem is not by itself evidence of historical derivation.
   List<LearningWord> family(LearningWord word) => word.roots.isEmpty
       ? const []
-      : words.where((w) => w != word && w.roots.any(word.roots.contains)).toList();
+      : words
+          .where((w) =>
+              w != word && w.key.language == word.key.language && w.roots.any(word.roots.contains))
+          .toList();
 
-  /// Same unmarked spelling, different actual edition forms. Exact attested
-  /// forms are the answers, not a judgement of every possible grammatical form.
-  List<LearningExercise> diacriticExercises({int limit = 30}) {
-    if (limit <= 0) return const [];
-    final groups = <String, Map<String, LearningExample>>{};
-    for (final w in words) {
-      for (final e in w.examples) {
-        final exact = compose(e.form);
-        if (exact.isEmpty) continue;
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
-        groups.putIfAbsent(unmarked, () => {})[exact] = e;
+  /// Inspect every playable representative once, keep overdue reviews ahead
+  /// of fresh prompts, and avoid returning already reviewed future cards.
+  List<LearningExercise> contextualSession(
+    LearningProfile profile,
+    DateTime now, {
+    required LearningSkill skill,
+    int limit = 20,
+    int newLimit = 5,
+  }) {
+    if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
+    final due = <LearningExercise>[], fresh = <LearningExercise>[];
+    final seen = <String>{};
+    LearningReview? review(LearningExercise e) =>
+        profile.review(e.key, e.skill, contextId: e.contextId);
+    for (final e in contextualExercises(skill)) {
+      if (!seen.add(jsonEncode([e.key.id, e.contextId]))) continue;
+      final r = review(e);
+      if (r == null) {
+        if (fresh.length < newLimit) fresh.add(e);
+      } else if (!r.due.isAfter(now)) {
+        due.add(e);
       }
     }
-    final result = <LearningExercise>[];
-    for (final w in words) {
-      for (final e in w.examples) {
-        final exact = compose(e.form);
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
-        final alternatives = groups[unmarked];
-        if (alternatives == null || alternatives.length < 2) continue;
-        final p = pack.passageOf(e.token);
-        final before = pack.start(p), after = pack.end(p);
-        final prompt = [
-          for (var i = math.max(before, e.token - 6); i < math.min(after, e.token + 7); i++)
-            i == e.token ? '____' : pack.layer('text')!.value(i),
-        ].join(' ');
-        result.add(
-          LearningExercise(
-            w.key,
-            LearningSkill.diacritics,
-            prompt,
-            exact,
-            e.ref,
-            alternatives.keys.toList()..sort(),
-            contextId: '${pack.info.id}:${e.ref}:${e.token - before}',
-          ),
-        );
-        if (result.length >= limit) return result;
+    due.sort((a, b) {
+      final n = review(a)!.due.compareTo(review(b)!.due);
+      if (n != 0) return n;
+      final ease = review(a)!.easinessFactor.compareTo(review(b)!.easinessFactor);
+      if (ease != 0) return ease;
+      return a.contextId.compareTo(b.contextId);
+    });
+    return [...due, ...fresh].take(limit).toList();
+  }
+}
+
+/// Distinct selected editions remain distinct witnesses in the denominator.
+/// Portable lexical IDs share one review card.
+class LearningCollection extends LearningVocabulary {
+  LearningCollection(Iterable<Pack> packs) {
+    for (final pack in packs) {
+      if (_decks.containsKey(pack.info.id)) {
+        if (!identical(_decks[pack.info.id]!.pack, pack)) {
+          throw ArgumentError('Choose only one installed version of each edition');
+        }
+        continue;
+      }
+      final deck = LearningDeck(pack);
+      _decks[pack.info.id] = deck;
+      total += deck.total;
+      analysed += deck.analysed;
+      for (final word in deck.words) {
+        final target = _words.putIfAbsent(word.key.id, () => LearningWord(word.key));
+        target.count += word.count;
+        for (final e in word.glosses.entries) {
+          target.glosses.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
+        }
+        for (final e in word.forms.entries) {
+          target.forms.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
+        }
+        target.roots.addAll(word.roots);
+        target.examples.addAll(word.examples.take(math.max(0, 12 - target.examples.length)));
       }
     }
-    return result;
+    if (_decks.isEmpty) throw ArgumentError('Select at least one edition');
   }
 
-  /// Source-attested parsing prompts. Keep the token context and exact tag;
-  /// grammar review never promotes vocabulary mastery.
-  List<LearningExercise> morphologyExercises({int limit = 30}) {
-    if (limit <= 0) return const [];
-    final out = <LearningExercise>[];
-    for (final word in words) {
-      for (final e in word.examples) {
-        if (e.morph.isEmpty && e.pos.isEmpty) continue;
-        final p = pack.passageOf(e.token);
-        final answer = [e.pos, e.morph].where((s) => s.isNotEmpty).join(' · ');
-        final start = pack.start(p);
-        out.add(
-          LearningExercise(
-            word.key,
-            LearningSkill.morphology,
-            '${e.form} — ${pack.passageText(p)}',
-            answer,
-            e.ref,
-            const [],
-            contextId: '${pack.info.id}:${e.ref}:${e.token - start}',
-          ),
-        );
-        if (out.length >= limit) return out;
-      }
+  final _decks = <String, LearningDeck>{};
+  @override
+  List<String> get editions => List.unmodifiable(_decks.keys);
+  @override
+  String get title => _decks.values.map((d) => d.title).join(' · ');
+  @override
+  Iterable<LearningExercise> contextualExercises(LearningSkill skill) sync* {
+    for (final deck in _decks.values) {
+      yield* deck.contextualExercises(skill);
     }
-    return out;
   }
+
+  Map<String, LearningCoverage> coverageByEdition(LearningProfile profile) => {
+    for (final e in _decks.entries) e.key: e.value.coverage(profile),
+  };
 }
 
 class LearningExercise {
@@ -281,10 +406,11 @@ class LearningExercise {
     this.ref,
     this.options, {
     this.contextId = '',
+    this.edition = '',
   });
   final LearningKey key;
   final LearningSkill skill;
-  final String prompt, answer, ref, contextId;
+  final String prompt, answer, ref, contextId, edition;
   final List<String> options;
 
   bool accepts(String input) {
@@ -294,7 +420,7 @@ class LearningExercise {
   }
 
   static LearningExercise vocabulary(
-    LearningDeck deck,
+    LearningVocabulary deck,
     LearningWord word,
     LearningSkill skill, {
     bool multipleChoice = false,
@@ -307,6 +433,7 @@ class LearningExercise {
       final seen = {compose(answer).toLowerCase()};
       for (final other in deck.words) {
         if (other == word ||
+            other.key.language != word.key.language ||
             other.gloss.isEmpty ||
             other.glosses.keys.any(word.glosses.containsKey) ||
             other.key.lemma == word.key.lemma) {
@@ -324,6 +451,7 @@ class LearningExercise {
       answer,
       word.examples.firstOrNull?.ref ?? '',
       multipleChoice && options.length >= 2 ? (options.toList()..sort()) : const [],
+      edition: word.examples.firstOrNull?.edition ?? '',
     );
   }
 }
@@ -336,7 +464,18 @@ class LearningReview {
   int successes = 0, failures = 0, assisted = 0, selfAssessed = 0, streak = 0;
   int? lastDay;
   DateTime? lastAttempt;
+  double easinessFactor = 2.5;
   bool get mastered => streak >= 5;
+
+  // SM-2 ease update adapted from our WordUniverse SriService._recordResponse
+  // (1a22b8effbd65f4093481159ee28d970c6f4527c). The stricter five-distinct-day
+  // evidence rule and ten-minute lapse retry remain CrispFolio-specific.
+  void _adjustEase(int quality) {
+    easinessFactor = math.max(
+      1.3,
+      easinessFactor + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02),
+    );
+  }
 
   void answer(LearningOutcome outcome, DateTime time) {
     final now = time.toUtc(), today = _day(time);
@@ -349,13 +488,20 @@ class LearningReview {
     switch (outcome) {
       case LearningOutcome.correct:
         successes++;
-        if (first) streak++;
-        // Later same-day successes never shorten a successful interval.
-        final days = 1 << (streak - 1).clamp(0, 6).toInt();
-        final next = now.add(Duration(days: days));
-        if (due.isBefore(next)) due = next;
+        if (first) {
+          streak++;
+          _adjustEase(5);
+          final days = switch (streak) {
+            1 => 1,
+            2 => 3,
+            _ => math.min(30, (streak - 1) * easinessFactor.round()),
+          };
+          due = now.add(Duration(days: days));
+        }
+        // Repeated same-day successes cannot increase ease or postpone review.
       case LearningOutcome.incorrect:
         failures++;
+        _adjustEase(1);
         streak = 0;
         due = now.add(const Duration(minutes: 10));
       case LearningOutcome.assisted:
@@ -374,6 +520,7 @@ class LearningReview {
     'assisted': assisted,
     'self_assessed': selfAssessed,
     'streak': streak,
+    'ease': easinessFactor,
     'last_day': lastDay,
     'last': lastAttempt?.toIso8601String(),
   };
@@ -391,9 +538,13 @@ class LearningReview {
       ..assisted = count('assisted')
       ..selfAssessed = count('self_assessed')
       ..streak = count('streak')
+      ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
       ..lastDay = json['last_day'] as int?
       ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
-    if (review.streak > review.successes) throw const FormatException('Invalid streak');
+    if (review.streak > review.successes ||
+        !review.easinessFactor.isFinite || review.easinessFactor < 1.3) {
+      throw const FormatException('Invalid review evidence');
+    }
     return review;
   }
 }
@@ -507,7 +658,7 @@ class LearningProfile {
 
 /// Anki-compatible TSV of edition evidence, without exporting personal state.
 /// Tabs/newlines are escaped as spaces; the original ref remains visible.
-String learningDeckTsv(LearningDeck deck) {
+String learningDeckTsv(LearningVocabulary deck) {
   String field(String s) => s.replaceAll(RegExp(r'[\t\r\n]'), ' ');
   return [
     '#separator:Tab',
@@ -518,7 +669,7 @@ String learningDeckTsv(LearningDeck deck) {
         [
           w.key.lemma,
           w.gloss,
-          deck.pack.info.id,
+          w.examples.firstOrNull?.edition ?? '',
           w.examples.firstOrNull?.ref ?? '',
         ].map(field).join('\t'),
   ].join('\n');
@@ -528,7 +679,7 @@ String learningDeckTsv(LearningDeck deck) {
 /// proof of mastery. Match an exact normalized lemma and source gloss, and
 /// refuse ambiguous lexical IDs; do not strip markup or interpret HTML.
 ({int enrolled, int unmatched, int ambiguous}) enrollLearningTsv(
-  LearningDeck deck,
+  LearningVocabulary deck,
   LearningProfile profile,
   String input,
   DateTime now,
