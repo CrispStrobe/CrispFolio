@@ -197,6 +197,7 @@ final _own = {
     'Reads one UTF-8 passage from stdin and writes local CrispNLP predictions as JSON',
     'folio nlp <ar|grc|he|fa|la> [--without-vowels]\n'
         'For Arabic, --without-vowels keeps original UTF-8 token offsets.\nInstall the selected weights with folio get ${crispNlpModels.map((m) => m.id).join(' ')}. '
+        'For Biblical Hebrew, run folio get nlp-he-v3-biblical and use folio nlp he-biblical.\n'
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'import': (
