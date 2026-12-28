@@ -90,8 +90,8 @@ class PersianTei(unittest.TestCase):
         page = '<a id="ANALYSIS_OF">' + one.format('I') + one.format('II') + one.format('III') + '<a id="APPENDIX">'
         tei = persian_tei.convert({**WORK, 'form': 'stanzas', 'persian': {'1': 9, '3': 2}}, page)
         top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
-        self.assertEqual([(d.get('n'), d.find(N + 'head').text, d.find(N + 'ab').text) for d in top],
-                         [('9', '1', 'aI / b\n'), ('f2', '2', 'aII / b\n'), ('2', '3', 'aIII / b\n')])
+        self.assertEqual([(d.get('n'), d.find(N + 'head').text, [a.text for a in d.iter(N + 'ab')]) for d in top],
+                         [('9', '1', ['aI / b', 'c / d']), ('f2', '2', ['aII / b', 'c / d']), ('2', '3', ['aIII / b', 'c / d'])])
 
 
 if __name__ == '__main__':

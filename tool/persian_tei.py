@@ -210,6 +210,13 @@ def tales(work, page):
     return out
 
 
+def couplets(lines, note=''):
+    """The four lines of a quatrain as its two couplets."""
+    halves = [' / '.join(escape(v, False) for v in half) for half in (lines[:2], lines[2:])]
+    halves[1] += f'<note>{escape(note, False)}</note>' if note else ''
+    return ''.join(f'<div type="textpart" subtype="couplet" n="{i}">\n<ab>{h}</ab>\n</div>\n' for i, h in enumerate(halves, 1))
+
+
 def quatrains(work, page):
     """Quatrains of two couplets, first those of the Persian text by its numbers, then the others as `w` and the translator's
     number, which is above each of them."""
@@ -218,9 +225,7 @@ def quatrains(work, page):
         lines = [plain(v) for v in re.findall(r'<span class="i\d+">(.*?)</span>', piece.split('</div>')[0], re.S)]
         assert len(lines) == 4, number
         note = re.search(r'<p class="small"><a id="NOTE_WHIN\d+"></a>[\d. ]*(.*?)</p>', piece, re.S)
-        halves = [' / '.join(escape(v, False) for v in half) for half in (lines[:2], lines[2:])]
-        halves[1] += f'<note>{escape(plain(note[1]), False)}</note>' if note else ''
-        found[int(number)] = ''.join(f'<div type="textpart" subtype="couplet" n="{i}">\n<ab>{h}</ab>\n</div>\n' for i, h in enumerate(halves, 1))
+        found[int(number)] = couplets(lines, plain(note[1]) if note else '')
     persian = work['persian']
     places = [*persian.items(), *((f'w{n}', n) for n in sorted(found.keys() - persian.values()))]
     assert len({n for _, n in places}) == len(places)
@@ -236,8 +241,8 @@ def stanzas(work, page):
         piece = re.sub(r'<a [^>]*class="fnanchor.*?</a>', '', piece.split('</div>')[0], flags=re.S)
         lines = [plain(v) for v in re.findall(r'<span class="i\d+">(.*?)</span>', piece, re.S)]
         assert len(lines) == 4, n
-        text = '\n<lb/>'.join(' / '.join(escape(v, False) for v in half) for half in (lines[:2], lines[2:]))
-        out.append(f'<div type="textpart" subtype="quatrain" n="{work["persian"].get(str(n), f"f{n}")}">\n<head>{n}</head>\n<ab>{text}</ab>\n</div>\n')
+        place = work['persian'].get(str(n), f'f{n}')
+        out.append(f'<div type="textpart" subtype="quatrain" n="{place}">\n<head>{n}</head>\n{couplets(lines)}</div>\n')
     return out
 
 
