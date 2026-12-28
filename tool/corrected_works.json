@@ -4105,6 +4105,16 @@
    "bytes": 2445188,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.39.grc": {
+   "scan": "bim_early-english-books-1641-1700_1858_39",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1858_39/bim_early-english-books-1641-1700_1858_39_djvu.xml",
+   "columns": [
+    "39"
+   ],
+   "bytes": 2607639,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   }
  }
 }
