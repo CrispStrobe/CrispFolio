@@ -30,16 +30,16 @@ for w in bad:
         continue
     # a misreading that is frequent itself, `beiligen`, needs a right word that is much more so
     L = [v for v in alike(w) if c[v] >= max(12 if len(w) < 8 else 5, (12 if k <= 60 else 30) * k)]
-    if k > 60 and not L:
-        continue
     # letters that are much alike: a frequent word needs less to win
     if not L and len(w) > 5:
         L = [
             v
             for a, b in ('fs', 'sf', 'bh', 'hb', 'SG')
             for v in {w[: m.start()] + b + w[m.end() :] for m in re.finditer(a, w)}
-            if v not in bad and c[v] >= max(15, 4 * k)
+            if v not in bad and c[v] >= max(15, (4 if k <= 60 else 12) * k)
         ]
+    if k > 60 and not L:
+        continue
     if not L and len(w) > 5:
         L = [v for x in alike(w) for v in alike(x) if c[v] >= max(20, 20 * k)]
     # a capital before the word: AUnd
@@ -48,7 +48,7 @@ for w in bad:
     if L:
         fix[w] = max(L, key=lambda v: c[v])
 NOT = set(
-    '''vernähmen Mahn Veste haltest ächt Auktorität bekömmt daten beigibt Bischofe Neisse Niedner Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott Läßt eigner vollbrächte geheimnißvollem äusserem Tödte Vergil erbar Bekennet Befreiet Taufet Taufer Bereiter feistem hafter ausstand Rade hieben gewahre voraufgegangen Caius Korinthiern konnt'''.split()
+    '''vernähmen Mahn Veste haltest ächt Auktorität bekömmt daten beigibt Bischofe Neisse Niedner Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott Läßt eigner vollbrächte geheimnißvollem äusserem Tödte Vergil erbar Bekennet Befreiet Taufet Taufer Bereiter feistem hafter ausstand Rade hieben gewahre voraufgegangen voraufgegangenen Forschet Korh Leidensjahre ausfuhr Caius Korinthiern konnt'''.split()
 )
 fix = {w: v for w, v in fix.items() if w not in NOT and (len(w) > 3 or c[v] > 400)}
 for _ in range(3):
@@ -56,7 +56,8 @@ for _ in range(3):
 fix = {w: v for w, v in fix.items() if w != v and (v not in bad or c[v] >= 60)}
 # misread so often, in the running heads of his volumes, that it seems to be a word
 fix = {w: 'Eusebius' if v == 'Eusebins' else v for w, v in fix.items()} | {'Eusebins': 'Eusebius'}
-known = sorted(w for w in c if len(w) > 1 and (c[w] >= 25 and w not in bad or good[w] > 1))
+# scraps of words, `em` and `ch`, are frequent in so much text
+known = sorted(w for w in c if len(w) > 1 and (c[w] >= (25 if len(w) > 2 else 200) and w not in bad or good[w] > 1))
 seen = sorted(w for w in c if len(w) > 3 and c[w] > 1 and w not in bad)
 json.dump(seen, open(WORK + '/seen.json', 'w'), ensure_ascii=False)
 json.dump(fix, open(WORK + '/fix.json', 'w'), ensure_ascii=False)
