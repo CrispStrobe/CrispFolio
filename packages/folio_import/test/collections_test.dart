@@ -1982,11 +1982,18 @@ void main() {
         throwsFormatException,
       );
     }
-    expect(works.map((w) => w.id), isNot(contains(anyOf(
-      'lta-annotated.50508-al-inpol',
-      'lta-annotated.50509-aq-sente',
-      'lta-annotated.5905-aq-dereg',
-    ))));
+    expect(
+      works.map((w) => w.id),
+      isNot(
+        contains(
+          anyOf(
+            'lta-annotated.50508-al-inpol',
+            'lta-annotated.50509-aq-sente',
+            'lta-annotated.5905-aq-dereg',
+          ),
+        ),
+      ),
+    );
   });
 
   test('priority TEI preserves the published revision and distribution tiers', () async {

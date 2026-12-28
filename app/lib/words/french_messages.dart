@@ -2,6 +2,40 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Provisional AI working translation (partial)":
+      "Traduction de travail provisoire par IA (extrait)",
+  "Latin Text Archive: annotated medieval editions":
+      "Latin Text Archive · Éditions médiévales annotées",
+  "Scholastic, political and theological texts with LTA lexical analysis":
+      "Textes scolastiques, politiques et théologiques avec analyse lexicale du LTA",
+  "Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities":
+      "Latin Text Archive, Académie des sciences et des lettres de Berlin-Brandebourg",
+  "Noncommercial only, Tier B. The source TEI and editor credits are preserved.": "Usage non commercial uniquement (niveau B). La source TEI et les mentions des éditeurs sont conservées.",
+  "Automatic lexical links are not manually verified. Ambiguous links remain in the source.": "Les liens lexicaux automatiques n’ont pas été vérifiés manuellement. Les liens ambigus restent dans la source.",
+  "PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.": "Les textes de lecture tirés de la Patrologia Latina omettent une partie de la ponctuation imprimée. Ce ne sont ni des éditions diplomatiques ni des éditions critiques intégrales.",
+  "LTA lemma links are source-declared automatic analyses, not manually verified readings.": "Le LTA indique que les liens vers les lemmes sont automatiques. Ils n’ont pas été vérifiés manuellement.",
+  "Vetera Novis · multilingual editions": "Vetera Novis · Éditions multilingues",
+  "Individually licensed multilingual editions and source section views (Tier A).": "Éditions multilingues et vues par section des sources, chacune sous licence distincte (niveau A).",
+  "Public domain, CC0 or CC BY by edition": "Selon l’édition, domaine public, CC0 ou CC BY",
+  "Vetera Novis; attribution is recorded for each witness":
+      "Vetera Novis · Attribution indiquée pour chaque témoin",
+  "Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.": "Les traductions provisoires facilitent la lecture et n’ont pas fait l’objet d’une expertise indépendante. Les références précises aux sections ne fournissent pas d’alignement mot à mot.",
+  "Vetera Novis · multilingual editions (restricted open)":
+      "Vetera Novis · Éditions multilingues à usage restreint",
+  "Separately cleared optional witnesses, omitted from store builds (Tier B).": "Témoins facultatifs autorisés séparément, absents des versions distribuées en boutique (niveau B).",
+  "Per-edition open licences with additional restrictions":
+      "Licences ouvertes avec restrictions propres à chaque édition",
+  "Respect the exact per-edition licence, including share-alike or noncommercial restrictions.": "Respectez la licence de chaque édition, notamment les clauses de partage dans les mêmes conditions ou d’usage non commercial.",
+  "Unknown VN language witness label": "Libellé de version linguistique inconnu dans Vetera Novis",
+  "Unsupported VN witness kind": "Type de témoin non pris en charge dans Vetera Novis",
+  "Historical digital edition; transcription unreviewed":
+      "Édition numérique historique, transcription non vérifiée",
+  "Historical digital edition; transcription unreviewed (section view)":
+      "Édition numérique historique, transcription non vérifiée (vue par section)",
+  "Historical translation; transcription unreviewed":
+      "Traduction historique, transcription non vérifiée",
+  "Historical translation; transcription unreviewed (partial)":
+      "Traduction historique, transcription non vérifiée (extrait)",
   "Missing or inconsistent commentary edition label":
       "Mention d’édition du commentaire absente ou incohérente",
   "Reichenau incunabula: corrected training excerpts":

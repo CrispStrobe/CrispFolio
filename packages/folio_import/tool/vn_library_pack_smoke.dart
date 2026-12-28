@@ -28,9 +28,7 @@ void main(List<String> args) {
       final refs = (row['refs'] as List).cast<String>();
       if (pack.passageCount != refs.length ||
           refs.asMap().entries.any((x) => pack.refs[x.key] != x.value))
-        throw FormatException(
-          'Reference mismatch: ${pack.passageCount}/${refs.length}',
-        );
+        throw FormatException('Reference mismatch: ${pack.passageCount}/${refs.length}');
       tokens += pack.tokenCount;
       passages += pack.passageCount;
       print('OK ${row['name']} ${pack.passageCount} ${pack.tokenCount}');
@@ -39,8 +37,6 @@ void main(List<String> args) {
       stderr.writeln('FAIL ${row['name']}: $e');
     }
   }
-  print(
-    'Witnesses ${rows.length - failed}/${rows.length}, $passages passages, $tokens tokens',
-  );
+  print('Witnesses ${rows.length - failed}/${rows.length}, $passages passages, $tokens tokens');
   if (failed > 0) exitCode = 1;
 }

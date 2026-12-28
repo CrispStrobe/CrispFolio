@@ -349,7 +349,8 @@ void main() {
     // _code intentionally excludes generated sources and translation tables.
     final editions = <String>{
       for (final collection in collections)
-        if (collection.id.startsWith('vetera-commentaries-'))
+        if (collection.id.startsWith('vetera-commentaries-') ||
+            collection.id.startsWith('vetera-library-'))
           for (final work in await worksOf(collection)) ?work.edition,
     };
     expect(editions, isNotEmpty);

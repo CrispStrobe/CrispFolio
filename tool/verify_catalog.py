@@ -13,6 +13,20 @@ SRC = Path("packages/folio_import/lib/src")
 HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "alcorpus"}
 
 
+# These generated works carry path|revision|digest. HQ rows use a different
+# order. Keep the two formats explicit so a missing digest cannot pass.
+WITNESS_PREFIXES = (
+    "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-",
+    "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
+    "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
+    "lta-annotated.", "medieval-tei-research.lta-",
+)
+CHECK_LICENCE = HQ | {
+    "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
+    "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
+}
+
+
 def entries():
     source = (SRC / "collections.dart").read_text()
     pins = dict(re.findall(r"const _(\w+) = '([0-9a-f]{40})';", source))
@@ -31,8 +45,7 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if key.startswith(("reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.",
-                               "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-")):
+            if key.startswith(WITNESS_PREFIXES):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
@@ -54,7 +67,8 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name in {"scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a", "vetera_commentaries_b", "vetera_library_a", "vetera_library_b"} else None
+            check_licence = name in CHECK_LICENCE or key.startswith("medieval-tei-research.lta-")
+            yield rev, key, path, extra[0] if extra else None, cells[7] if check_licence else None
 
 
 def audit(cache):

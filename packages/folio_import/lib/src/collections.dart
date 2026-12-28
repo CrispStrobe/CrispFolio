@@ -635,6 +635,9 @@ Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) asyn
   final kind = switch (label) {
     'Historical digital edition; transcription unreviewed' ||
     'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional AI working translation' ||
+    'Provisional AI working translation (partial)' ||
+    // Download tickets from the first release used the shorter labels.
     'Provisional working translation' ||
     'Provisional working translation (partial)' ||
     'Historical translation; transcription unreviewed' ||
