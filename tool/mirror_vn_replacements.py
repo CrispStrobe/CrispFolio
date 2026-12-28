@@ -21,16 +21,86 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def _parse_stdlib_html(raw):
+    from html.parser import HTMLParser
+
+    class _Node:
+        def __init__(self, tag, attrs):
+            self.tag = tag
+            self.attrs = dict(attrs)
+            self.children = []
+            self.parts = []
+
+        def get(self, key, default=None):
+            return self.attrs.get(key, default)
+
+        def text_content(self):
+            return ''.join(p if isinstance(p, str) else p.text_content() for p in self.parts)
+
+        def __len__(self):
+            return len(self.children)
+
+        def __iter__(self):
+            return iter(self.children)
+
+    VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+    class _Parser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.root = _Node('#root', ())
+            self.stack = [self.root]
+
+        def handle_starttag(self, tag, attrs):
+            node = _Node(tag.lower(), attrs)
+            self.stack[-1].children.append(node)
+            self.stack[-1].parts.append(node)
+            if node.tag not in VOID:
+                self.stack.append(node)
+
+        def handle_startendtag(self, tag, attrs):
+            node = _Node(tag.lower(), attrs)
+            self.stack[-1].children.append(node)
+            self.stack[-1].parts.append(node)
+
+        def handle_endtag(self, tag):
+            tag = tag.lower()
+            for i in range(len(self.stack) - 1, 0, -1):
+                if self.stack[i].tag == tag:
+                    del self.stack[i:]
+                    break
+
+        def handle_data(self, data):
+            self.stack[-1].parts.append(data)
+
+    parser = _Parser()
+    parser.feed(raw.decode('utf-8'))
+    parser.close()
+
+    def walk(node):
+        for child in node.children:
+            yield child
+            yield from walk(child)
+
+    nodes = list(walk(parser.root))
+    sources = [' '.join(n.text_content().split()) for n in nodes if n.tag == 'div' and n.get('class') == 'source']
+    parts = [n for n in nodes if n.get('id') == 'body-en']
+    return sources, parts
+
+
 def extract(raw):
     """Only historical English body; omit website UI, Latin and added numbering."""
-    from lxml import html
-    document = html.fromstring(raw, parser=html.HTMLParser(no_network=True, encoding="utf-8"))
-    sources = [' '.join(x.text_content().split()) for x in document.xpath('//div[@class="source"]')]
+    try:
+        from lxml import html
+        document = html.fromstring(raw, parser=html.HTMLParser(no_network=True, encoding="utf-8"))
+        sources = [' '.join(x.text_content().split()) for x in document.xpath('//div[@class="source"]')]
+        parts = document.xpath('//*[@id="body-en"]')
+    except ModuleNotFoundError:
+        sources, parts = _parse_stdlib_html(raw)
     if not any("Thomas Davidson, 'The Soul's Progress in God', Journal of Speculative Philosophy vol. 21 no. 3 (July 1887), pp. 288-325, public domain" in s for s in sources):
         raise ValueError('Historical edition declaration changed')
     if 'Status: not stated · License: Public domain' not in sources:
         raise ValueError('Public domain grant changed')
-    parts = document.xpath('//*[@id="body-en"]')
     if len(parts) != 1:
         raise ValueError('Missing or duplicate English body')
     sections = []

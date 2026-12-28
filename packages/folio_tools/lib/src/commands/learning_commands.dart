@@ -67,8 +67,7 @@ final _learningCommands = <Command>[
               'count': w.count,
               'refs': w.attestations.map((e) => e.ref).toSet().toList(),
               'attestations': [
-                for (final e in w.attestations)
-                  {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
+                for (final e in w.attestations) {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
               ],
               'roots': w.roots.toList(),
             },
@@ -109,9 +108,8 @@ final _learningCommands = <Command>[
     ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
-      final skill =
-          LearningSkill.values.asNameMap()[args['skill']] ??
-          (throw UserError('Unsupported learning skill'));
+      final skill = LearningSkill.values.asNameMap()[args['skill']];
+      if (skill == null) throw UserError('Unsupported learning skill');
       final now = DateTime.now(), limit = args['limit'] as int;
       List<LearningExercise> exercises;
       switch (skill) {
@@ -126,18 +124,15 @@ final _learningCommands = <Command>[
           );
         case LearningSkill.recognition:
         case LearningSkill.production:
-          final vocabularySkill = skill;
           final words = deck.session(
             profile,
             now,
-            skill: vocabularySkill,
+            skill: skill,
             limit: limit,
             newLimit: args['new'] as int,
           );
           exercises = words
-              .map(
-                (w) => LearningExercise.vocabulary(deck, w, vocabularySkill, multipleChoice: true),
-              )
+              .map((w) => LearningExercise.vocabulary(deck, w, skill, multipleChoice: true))
               .toList();
         default:
           throw UserError('Unsupported learning skill');
@@ -182,15 +177,14 @@ final _learningCommands = <Command>[
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       final word = deck.word(args['id'] as String);
       if (word == null) throw UserError('Lexical ID not available in the scope');
-      final skill =
-          LearningSkill.values.asNameMap()[args['skill']] ??
-          (throw UserError('Unsupported learning skill'));
+      final skill = LearningSkill.values.asNameMap()[args['skill']];
       final mode = args['mode'] as String;
       if (mode == 'declare' || mode == 'undeclare') {
         profile.declare(word.key, mode == 'declare');
       } else if (mode == 'enroll') {
         profile.enroll(word.key, DateTime.now());
       } else {
+        if (skill == null) throw UserError('Invalid vocabulary skill');
         final LearningExercise exercise;
         if (skill == LearningSkill.morphology || skill == LearningSkill.diacritics) {
           final context = args['context'] as String?;

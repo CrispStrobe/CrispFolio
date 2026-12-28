@@ -22,7 +22,6 @@ const germanMessages = {
   "Invalid vocabulary ID": "Ungültige Vokabelkennung",
   "Invalid mnemonic": "Ungültige Merkhilfe",
   "Invalid review ID": "Ungültige Wiederholungskennung",
-  "Invalid streak": "Ungültige Trefferserie",
   "Moss reader payload differs from the verified edition":
       "Die Daten des Moss-Lesebuchs weichen von der geprüften Ausgabe ab",
   "Unexpected Moss reading row": "Unerwartete Zeile im Moss-Lesebuch",

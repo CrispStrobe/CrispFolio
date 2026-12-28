@@ -22,7 +22,6 @@ const frenchMessages = {
   "Invalid vocabulary ID": "Identifiant de vocabulaire invalide",
   "Invalid mnemonic": "Aide-mémoire invalide",
   "Invalid review ID": "Identifiant de révision invalide",
-  "Invalid streak": "Série de réussites invalide",
   "Moss reader payload differs from the verified edition":
       "Les données du manuel de Moss diffèrent de l’édition vérifiée",
   "Unexpected Moss reading row": "Ligne inattendue dans le manuel de Moss",

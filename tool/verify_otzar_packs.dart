@@ -16,11 +16,25 @@ Future<void> main(List<String> args) async {
     final collection = collections.singleWhere((c) => c.id == collectionId);
     final path = r['path'] as String;
     const fakeRevision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
-    final work = Work([
-      '$collectionId.${r['id']}', r['language'], '1', r['author_name'],
-      r['title'], r['version'], '$path|$fakeRevision|${r['sha256']}',
-      r['licence'], r['credit'], 'plain', '', '', 'Test', r['scope'], r['source_url'],
-    ].join('\t'));
+    final work = Work(
+      [
+        '$collectionId.${r['id']}',
+        r['language'],
+        '1',
+        r['author_name'],
+        r['title'],
+        r['version'],
+        '$path|$fakeRevision|${r['sha256']}',
+        r['licence'],
+        r['credit'],
+        'plain',
+        '',
+        '',
+        'Test',
+        r['scope'],
+        r['source_url'],
+      ].join('\t'),
+    );
     final entry = collection.entry(work);
     if (entry.info().licence.storeSafe != (r['tier'] == 'A')) {
       throw StateError('store boundary mismatch: ${r['id']}');
@@ -37,7 +51,10 @@ Future<void> main(List<String> args) async {
     if (r['provider'] == 'dicta') {
       final source = jsonDecode(utf8.decode(raw)) as Map;
       final allowed = (source['sourcePageNumbers'] as List).map((n) => '$n').toSet();
-      if (List.generate(pack.refs.length, (i) => pack.refs[i]).any((ref) => !allowed.contains(ref))) {
+      if (List.generate(
+        pack.refs.length,
+        (i) => pack.refs[i],
+      ).any((ref) => !allowed.contains(ref))) {
         throw StateError('OCR page references shifted: ${r['id']}');
       }
     }
