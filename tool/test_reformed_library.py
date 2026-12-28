@@ -51,6 +51,7 @@ class ReformedLibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rl.catalog_record(bad)
 
+    @unittest.skipUnless(__import__('importlib.util').util.find_spec('fitz'), 'pymupdf (fitz) not installed')
     def test_rbo_pdf_rejects_cc_by_nd(self):
         import fitz
 
@@ -62,6 +63,7 @@ class ReformedLibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rl.convert_rbo_pdf(spec, raw)
 
+    @unittest.skipUnless(__import__('importlib.util').util.find_spec('fitz'), 'pymupdf (fitz) not installed')
     def test_biblia_americana_requires_cc_by_sa_imprint(self):
         import fitz
 

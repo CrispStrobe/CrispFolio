@@ -6,7 +6,9 @@ import 'package:folio_import/src/tei.dart';
 
 void main(List<String> args) {
   if (args.length != 2) {
-    stderr.writeln('Usage: dart run packages/folio_import/tool/reformed_library_pack_smoke.dart <registry.json> <output_dir>');
+    stderr.writeln(
+      'Usage: dart run packages/folio_import/tool/reformed_library_pack_smoke.dart <registry.json> <output_dir>',
+    );
     exitCode = 2;
     return;
   }
@@ -46,7 +48,9 @@ void main(List<String> args) {
         ).pack.build(),
       );
       if (pack.passageCount < 1 || pack.tokenCount < 500) {
-        throw FormatException('Suspiciously small pack: ${pack.passageCount}p / ${pack.tokenCount}t');
+        throw FormatException(
+          'Suspiciously small pack: ${pack.passageCount}p / ${pack.tokenCount}t',
+        );
       }
       tokens += pack.tokenCount;
       passages += pack.passageCount;
