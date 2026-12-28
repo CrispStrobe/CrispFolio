@@ -121,4 +121,5 @@ wikisource.snorri-sturluson-heimskringla	en	2087	Snorri Sturluson	Heimskringla	T
 wikisource.arrian-indica	en	46	Arrian	Indica	Ancient India as Described by Megasthenês and Arrian (Calcutta, 1877); tr. John Watson McCrindle	wikisource/arrian-indica.xml
 wikisource.arrian-periplus-ponti-euxini	en	37	Arrian	Periplus Ponti Euxini	Arrian’s Voyage Round the Euxine Sea (Oxford, 1805); tr. William Falconer	wikisource/arrian-periplus-ponti-euxini.xml
 wikisource.dionysius-thrax-ars-grammatica	en	32	Dionysius Thrax	Ars grammatica	The Grammar of Dionysios Thrax (St. Louis, 1874); tr. Thomas Davidson	wikisource/dionysius-thrax-ars-grammatica.xml
+wikisource.megasthenes-fragmenta	en	183	Megasthenes	Fragmenta	Ancient India as Described by Megasthenês and Arrian (Calcutta, 1877); tr. John Watson McCrindle	wikisource/megasthenes-fragmenta.xml
 ''';

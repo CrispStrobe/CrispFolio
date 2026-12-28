@@ -193,6 +193,26 @@ class German(unittest.TestCase):
     def test_letters_set_apart_keep_the_last_one(self):
         self.assertEqual(passages('{{initial|S|ing}}, up to the river {{sp|Kôphe|n,}} by two.', numbers='whole'), passages('Sing, up to the river Kôphen, by two.', numbers='whole'))
 
+    def test_a_fragment_takes_its_text_from_the_page_it_refers_to(self):
+        pages = {'Frag. XX.': '{{c|Of the Indus.}}\n\nSee Arrian.', 'Indica': 'Another matter. The Indus is a great river, he says. The Nile is not.'}
+        replace = [['See Arrian.*?(?=The Indus is)', ''], ['(he says[.]).*', r'\1']]
+        work = {
+            'id': 'x',
+            'author': 'Megasthenes',
+            'title': 'Fragmenta',
+            'source': '',
+            'wikisource': '',
+            'numbers': 'whole',
+            'pages': [['18', 'Frag. XX.', 'Indica']],
+            'per': {'18': {'replace': replace}},
+        }
+        tei, count = wikisource_tei.convert(work, types.SimpleNamespace(text=pages.get))
+        self.assertEqual(count, 1)
+        self.assertRegex(tei, 'n="18">\\s*<head>Of the Indus.</head>\\s*<p>The Indus is a great river, he says.</p>')
+        replace.append(['no such words', ''])
+        with self.assertRaises(AssertionError):
+            wikisource_tei.convert(work, types.SimpleNamespace(text=pages.get))
+
     def test_mistakes_of_the_transcription_are_mended(self):
         local, wikisource_tei.LOCAL = wikisource_tei.LOCAL, None
         self.addCleanup(setattr, wikisource_tei, 'LOCAL', local)

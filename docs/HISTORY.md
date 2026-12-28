@@ -6,7 +6,9 @@ Completed plan items and lanes, newest first.
 
 - **Arrian and Dionysius Thrax in English.** Arrian's *Indica*, chapters 1 to 17, his *Voyage round the Black Sea* and the oldest Greek grammar, from Wikisource, 13,000 words, stand beside the Greek.
   The *Voyage* has no numbers in the print of 1805; each of its 25 chapters begins where the Greek does.
-- **Misprints in the works from Wikisource.** Some 430 mistakes in 63 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
+- **Megasthenes in English.** The fragments of his book on India, translated by McCrindle, stand beside the Greek and Latin of Müller, who counts them otherwise: they were matched by the ancient authors
+  who quote them. Another 23 that only Schwanbeck has follow.
+- **Misprints in the works from Wikisource.** Some 500 mistakes in 64 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
   in Cicero, the “Sing” with which *Hero and Leander* begins. See [Sources](SOURCES.md#ancient-and-medieval-works-in-english-wikisource).
 - **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
   These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.

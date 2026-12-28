@@ -166,9 +166,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Translations of the Church Fathers
 
 - **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
-  for the fragments of Megasthenes in McCrindle's translation, which counts them as Schwanbeck
-  did, not as Müller, and, from 2027, for Procopius. Theophrastus' *On the Senses* is not there; the
-  rest of Arrian's *Indica*, chapters 18 to 43, is only begun, in Vincent's translation. Look for proofread replacements for raw OCR such as
+  for Procopius from 2027. Theophrastus' *On the Senses* is not there; the
+  rest of Arrian's *Indica*, chapters 18 to 43, is only begun, in Vincent's translation.
+  Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; fifty-five are in.

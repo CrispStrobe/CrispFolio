@@ -466,19 +466,24 @@ def corrected(work, s):
 def convert(work, wiki):
     """The TEI of a work, and how many passages it has."""
     tree, seen = {}, []
-    for ref, title in work['pages']:
-        s = wiki.text(title)
+    for ref, *titles in work['pages']:
+        # A fragment may only refer to the page where its text stands.
+        title, s = titles[0], '\n\n'.join(map(wiki.text, titles))
+        own = work.get('per', {}).get(ref, {})
         if 'remove' in work:
             s = re.sub(work['remove'], '', s, flags=re.S)
         for old, new in work.get('replace', []):
             s = re.sub(old, new, s)
+        for old, new in own.get('replace', []):
+            s, n = re.subn(old, new, s, flags=re.S)
+            assert n, (work['id'], ref, old)
         if 'places' in work:
             s = re.sub(work['places'], lambda m: MARK % '.'.join(m.groups()), s)
         at = 0
         for n, words in enumerate(work.get('begins', {}).get(ref, []), 1):
             at = s.index(words, at)
             s, at = s[:at] + MARK % n + s[at:], at + len(MARK % n + words)
-        for n, s in passages({**work, **work.get('per', {}).get(ref, {})}, title, blocks(s)):
+        for n, s in passages({**work, **own}, title, blocks(s)):
             n = work['unit'] + n if n and 'unit' in work else n
             whole = f'{ref}.{n}' if ref and n and (n[0].isdigit() or re.match(r'[pcs]\d', n)) else ref + n
             assert whole not in seen, (work['id'], whole)
