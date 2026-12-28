@@ -4185,6 +4185,16 @@
    "bytes": 2790105,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.66.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_66",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_66/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_66_djvu.xml",
+   "columns": [
+    "66"
+   ],
+   "bytes": 2928918,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   }
  }
 }
