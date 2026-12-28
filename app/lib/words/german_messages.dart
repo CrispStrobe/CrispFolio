@@ -467,7 +467,10 @@ const germanMessages = {
   'comment that does not tell its place in the text':
       'Kommentar, der seine Stelle im Text nicht nennt',
   'Commentaries on the Mishneh Torah': 'Kommentare zur Mischne Tora',
-  'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Migdal Os, Kirjat Sefer, Mischne LaMelech, Scha’ar HaMelech, Or Sameach und andere, neben dem Buch zu lesen',
+  'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Kessef Mischne, Migdal Os, Kirjat Sefer, Mischne LaMelech, Scha’ar HaMelech, Or Sameach und andere, neben dem Buch zu lesen',
+  'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some references to pages of the Talmud are missing in our source.': 'Kessef Mischne stammt aus der hebräischen Wikisource (CC BY-SA). Ein Programm fand die Halacha an den Worten, die jeder Kommentar anführt; in einem Test waren 93 von 100 richtig und 98 höchstens um eine verschoben. Einige Verweise auf Seiten des Talmuds fehlen in unserer Quelle.',
+  'reference that the source lacks': 'Verweis, der in der Quelle fehlt',
+  'category left out': 'Kategorie weggelassen',
   'Sefaria’s copy lacks some sections, such as chapter 8 of Damages to Property. They come from Hebrew Wikisource itself.': 'Der Kopie von Sefaria fehlen einige Abschnitte, etwa Kapitel 8 der Vermögensschäden. Sie stammen aus der hebräischen Wikisource selbst.',
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
