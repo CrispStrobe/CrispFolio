@@ -1,8 +1,11 @@
 name: Publish high-quality Arabic e-texts
 on:
   push:
-    branches: [corpus/high-quality-etexts, corpus/hq-arabic-prose-2, corpus/hq-arabic-classical-3, corpus/hq-arabic-dense-4, corpus/scholarly-tei-1, corpus/dcgas-arabic-15]
+    branches: [corpus/high-quality-etexts, corpus/hq-arabic-prose-2, corpus/hq-arabic-classical-3, corpus/hq-arabic-dense-4, corpus/scholarly-tei-1, corpus/dcgas-arabic-15, corpus/vetera-commentaries-1]
     paths:
+      - tool/vetera_commentaries.json
+      - tool/mirror_vetera_commentaries.py
+      - tool/test_vetera_commentaries.py
       - tool/scholarly_tei_works.json
       - tool/mirror_scholarly_tei.py
       - tool/test_scholarly_tei.py
@@ -43,11 +46,14 @@ jobs:
           python -m unittest discover -s tool -p test_hq_dense.py
           python -m unittest discover -s tool -p test_scholarly_tei.py
           python -m unittest discover -s tool -p test_dcgas_arabic.py
+          python -m unittest discover -s tool -p test_vetera_commentaries.py
       - run: python -m pip install 'huggingface_hub==0.36.0'
       - run: |
           registry=tool/hq_etext_works.json
           if [ "$GITHUB_REF_NAME" = "corpus/hq-arabic-prose-2" ]; then registry=tool/hq_arabic_prose_supplement.json; fi
-          if [ "$GITHUB_REF_NAME" = "corpus/scholarly-tei-1" ]; then
+          if [ "$GITHUB_REF_NAME" = "corpus/vetera-commentaries-1" ]; then
+            python tool/mirror_vetera_commentaries.py --output "$RUNNER_TEMP/vetera-commentaries" --publish
+          elif [ "$GITHUB_REF_NAME" = "corpus/scholarly-tei-1" ]; then
             python tool/mirror_scholarly_tei.py --output "$RUNNER_TEMP/scholarly-tei" --publish
           elif [ "$GITHUB_REF_NAME" = "corpus/hq-arabic-dense-4" ]; then
             python tool/mirror_hq_range.py --cache "$RUNNER_TEMP/hq-cache" --output "$RUNNER_TEMP/hq-etext" --registry tool/hq_arabic_dense_supplement.json --publish

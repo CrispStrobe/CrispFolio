@@ -1,0 +1,82 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
+
+import 'report.dart';
+import 'tokenise.dart';
+
+/// Both language exports carry identical Vetera Novis section identifiers.
+/// Preserve those identifiers irrespective of translated headings or differing
+/// sentence and word counts. The raw TEI retains the editorial structure.
+ImportResult importVeteraCommentary(String source, PackInfo info) {
+  final kind = switch (info.language) {
+    'grc' => 'edition',
+    'en' => 'translation',
+    _ => throw const FormatException('Unsupported commentary language'),
+  };
+  final document = XmlDocument.parse(source);
+  final body = document.rootElement.descendantElements
+      .where((e) => e.localName == 'body')
+      .single;
+  final result = ImportResult(PackBuilder(info));
+  final seen = <String>{};
+  for (final section in body.descendantElements.where(
+    (e) => e.localName == 'div',
+  )) {
+    if (!const {
+      'edition',
+      'translation',
+    }.contains(section.getAttribute('type')))
+      continue;
+    if (section.getAttribute('type') != kind ||
+        section.attributes
+                .where((a) => a.localName == 'lang')
+                .singleOrNull
+                ?.value !=
+            info.language) {
+      throw const FormatException('Wrong commentary witness language');
+    }
+    final parent = section.parentElement;
+    final ref = parent?.attributes
+        .where((a) => a.localName == 'id')
+        .singleOrNull
+        ?.value;
+    if (ref == null ||
+        !RegExp(r'^section-\d+$').hasMatch(ref) ||
+        !seen.add(ref)) {
+      throw const FormatException('Missing or repeated commentary section ID');
+    }
+    final buffer = StringBuffer();
+    void read(XmlNode node) {
+      if (node is XmlText || node is XmlCDATA) {
+        buffer.write(node.value);
+      } else if (node is XmlElement) {
+        final tag = node.localName;
+        // Apparatus remains in the raw TEI, not conflated with reading text.
+        if (tag == 'note') return;
+        if (const {
+          'p',
+          'list',
+          'item',
+          'table',
+          'row',
+          'cell',
+          'lb',
+        }.contains(tag)) {
+          buffer.write(' ');
+        }
+        for (final child in node.children) {
+          read(child);
+        }
+        if (const {'p', 'item', 'cell', 'row'}.contains(tag)) buffer.write(' ');
+      }
+    }
+
+    read(section);
+    final reading = buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (reading.isEmpty)
+      throw const FormatException('Empty commentary section');
+    addPassage(result.pack, ref, reading);
+  }
+  if (seen.isEmpty) throw const FormatException('No commentary sections');
+  return result;
+}
