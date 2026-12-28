@@ -1654,12 +1654,14 @@ const german = {
   'Resume all': 'Alle fortsetzen',
   'Save session': 'Sitzung speichern',
   'Session "{0}" saved': 'Sitzung „{0}“ gespeichert',
+  'Session "{0}" updated': 'Sitzung „{0}“ aktualisiert',
   'Session name': 'Sitzungsname',
   'Sessions': 'Sitzungen',
   'Sessions and downloads': 'Sitzungen und Downloads',
   'Some assets in "{0}" are not on this device any more. Download them now?':
       'Einige Texte aus „{0}“ sind auf diesem Gerät nicht mehr vorhanden. Jetzt herunterladen?',
   'The download queue is empty. Add assets here or open a session with missing texts.': 'Die Download-Warteschlange ist leer. Fügen Sie hier Texte hinzu oder öffnen Sie eine Sitzung mit fehlenden Texten.',
+  'Update active session': 'Aktive Sitzung aktualisieren',
   '{0} active downloads': '{0} aktive Downloads',
   '{0} assets are not installed on this device':
       '{0} Texte sind auf diesem Gerät nicht installiert',

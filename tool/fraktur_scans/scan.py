@@ -329,7 +329,9 @@ def mend(t, spaced=False, sect=False):
 
         def join(m):
             whole, odd = m[1] + m[2], m[1] not in KNOWN or m[2] not in KNOWN
-            return whole if whole in KNOWN and (odd or len(m[2]) == 1) or whole in SEEN and odd else m[0]
+            # `begnadigt er` is two words, though `begnadigter` is one; `Eigen es` is not
+            both = m[1] in SEEN and m[2] in SMALL and m[2] != 'es'
+            return whole if whole in KNOWN and (odd or len(m[2]) == 1) or whole in SEEN and odd and not both else m[0]
 
         t = re.sub(r"\b([A-Za-zÄÖÜäöüß]+) ([a-zäöüß]{1,8})\b(?!\.)", join, t)
 

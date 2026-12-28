@@ -881,7 +881,24 @@ class _DownloadTaskCard extends StatelessWidget {
                     final share = task.megabytes > 0 && bytes > 0
                         ? (bytes / 1e6 / task.megabytes).clamp(0.0, 0.98)
                         : null;
-                    return LinearProgressIndicator(value: share);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        LinearProgressIndicator(value: share),
+                        if (task.status == DownloadStatus.downloading) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            share == null
+                                ? tr('Preparing for reading and search')
+                                : tr('{0} of {1}', [
+                                    decimal(CatalogueEntry.sizeOf(bytes / 1e6)),
+                                    decimal(CatalogueEntry.sizeOf(task.megabytes)),
+                                  ]),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ],
+                    );
                   },
                 ),
               ),
