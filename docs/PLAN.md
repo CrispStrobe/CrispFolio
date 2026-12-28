@@ -147,7 +147,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   have no mark.
 - ***Maggid Mishneh*, Ra'avad and *Lechem Mishneh*** Find editions with a clear licence that are complete. Hebrew Wikisource has only
   some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
-- **More about the texts from Arabic Wikisource** (`tool/arabic_wikisource.py`). Find editions with a clear licence for books 29 to 40 of the *Iḥyāʾ* and books 2, 4 and 5 of the *Canon*. Add the 900 words of Ibn Kathīr that only the single pages have.
+- **More about the texts from Arabic Wikisource** (`tool/arabic_wikisource.py`). Find editions free for all uses for books 29 to 40 of the *Iḥyāʾ* (the whole work is here from OpenITI, not for commercial use), books 2, 4 and 5 of the *Canon*, and *Kitāb al-zahra* with its poems. Add the 900 words of Ibn Kathīr that only the single pages have.
   Name the printed editions behind the texts, where the page numbers or the wording show them.
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
   them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.

@@ -147,9 +147,9 @@ void main() {
   final snapshot = Platform.environment['ALCORPUS_LINK_SNAPSHOT'];
   test('reader pack headings, omitted opening and displaced Isagoge chapter', () {
     final root = File('tool/alcorpus_works.json').existsSync() ? '.' : '../..';
-    final registry = jsonDecode(
-      File('$root/tool/alcorpus_works.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final registry =
+        jsonDecode(File('$root/tool/alcorpus_works.json').readAsStringSync())
+            as Map<String, dynamic>;
     final works = (registry['works'] as List<dynamic>).cast<Map<String, dynamic>>();
     final pair = [
       for (final language in ['ar', 'la'])
