@@ -97,6 +97,29 @@ const _translations = [
 void main() {
   tearDown(() => appLanguage = 'en');
 
+  test('saved Vetera library editions disclose AI and preserve partial coverage', () {
+    String? shown(String edition) => PackInfo(
+      id: 'vetera-library-a.example',
+      title: 'Example',
+      language: 'en',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Vetera Novis',
+      source: 'https://example.org',
+      edition: edition,
+    ).shownEdition;
+
+    expect(shown('Provisional working translation'), 'Provisional AI working translation');
+    for (final label in [
+      'Provisional working translation (partial)',
+      'Provisional AI working translation (partial)',
+    ]) {
+      appLanguage = 'de';
+      expect(shown(label), 'Vorläufige KI-Arbeitsübersetzung (Auszug)');
+      appLanguage = 'fr';
+      expect(shown(label), 'Traduction de travail provisoire par IA (extrait)');
+    }
+  });
+
   test('a quoted title cannot inject a second translation placeholder', () {
     expect(const FolioWords('en').tr('{0} / {1}', ['Book {1}', 'Part']), 'Book {1} / Part');
   });

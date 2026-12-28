@@ -21,7 +21,8 @@ WITNESS_PREFIXES = (
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "lta-annotated.", "medieval-tei-research.lta-",
 )
-CHECK_LICENCE = HQ | {
+DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
+CHECK_LICENCE = HQ | DIGEST_FIRST | {
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
     "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
 }
@@ -50,7 +51,14 @@ def entries():
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
                 extra = [digest]
+            elif name in DIGEST_FIRST:
+                if len(extra) != 2:
+                    raise ValueError(f"missing digest or revision {key}")
+                digest, rev = extra
+                extra = [digest]
             elif name in HQ:
+                if len(extra) > 2:
+                    raise ValueError(f"unexpected source fields {key}")
                 rev = extra[1] if len(extra) == 2 else pins["hqRevision"]
             elif name in {"openmgh", "salamanca"}:
                 rev = pins["medievalCommit"]
@@ -68,6 +76,8 @@ def entries():
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
             check_licence = name in CHECK_LICENCE or key.startswith("medieval-tei-research.lta-")
+            if check_licence and (len(cells) < 8 or not cells[7].strip()):
+                raise ValueError(f"missing licence {key}")
             yield rev, key, path, extra[0] if extra else None, cells[7] if check_licence else None
 
 

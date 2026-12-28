@@ -2,6 +2,19 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Judaica witness language mismatch": "Die Sprache der Judaica-Ausgabe stimmt nicht überein",
+  "Unverified mixed Hebrew/Aramaic edition": "Ungeprüfte Ausgabe in Hebräisch und Aramäisch",
+  "Jewish classics: independently sourced e-texts":
+      "Jüdische Klassiker aus unabhängigen Textquellen",
+  "Historical Hebrew, Midrash, Jewish thought, mysticism and translations":
+      "Historisches Hebräisch, Midrasch, jüdisches Denken, Mystik und Übersetzungen",
+  "Sefaria and the individual contributors named in each edition.":
+      "Sefaria und die in der jeweiligen Ausgabe genannten Mitwirkenden.",
+  "Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.": "Stufe A mit Quellen- und Rechteangaben je Ausgabe. Die Abschnitte der Quelle bleiben erhalten. Vollständigkeit und Zuordnungen wurden nicht unabhängig geprüft.",
+  "Jewish classics: optional restricted e-texts":
+      "Jüdische Klassiker mit Nutzungseinschränkungen (optional)",
+  "Hebrew e-texts with non-commercial or share-alike grants": "Hebräische Texte für nichtkommerzielle Nutzung oder mit Weitergabe unter gleichen Bedingungen",
+  "Tier B only; excluded from store builds. Respect each individual edition licence.": "Nur Stufe B, in App-Store-Versionen ausgeschlossen. Bitte beachten Sie die Lizenz jeder Ausgabe.",
   "Provisional AI working translation (partial)": "Vorläufige KI-Arbeitsübersetzung (Auszug)",
   "Latin Text Archive: annotated medieval editions":
       "Latin Text Archive · Annotierte mittelalterliche Editionen",
