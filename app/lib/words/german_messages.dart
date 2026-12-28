@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Invalid Peters edition pin': 'Ungültiger Versionsverweis auf die Peters-Ausgabe',
+  'Peters edition differs from the verified copy': 'Die Peters-Ausgabe weicht von der geprüften Kopie ab',
   'Invalid embedding batch': 'Das Modell hat ungültige Textvektoren geliefert.',
   'Invalid or stale passage links': 'Ungültige oder veraltete Stellenverknüpfungen',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, Geschichte, Theologie, Lyrik und Prosa von Hindawi, Thaqalayn und Graeco-Arabic Studies',
