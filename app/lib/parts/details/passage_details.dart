@@ -269,9 +269,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                             label: Text(
                               [
                                 trLanguage(edition.language),
-                                if (shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition
-                                    case final label?)
-                                  label,
+                                ?shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition,
                               ].join(' · '),
                             ),
                             onPressed: () async {
