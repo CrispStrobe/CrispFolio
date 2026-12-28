@@ -145,6 +145,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
+- **Gaps in the Mishneh Torah** Sefaria's copy after Hebrew Wikisource lacks *Damages to Property* 8, *Virgin
+  Maiden* 3, most of *Vows* 2 and some single sections. Take these chapters from Hebrew Wikisource itself (CC BY-SA),
+  and compare the rest with it. Ra'avad, *Maggid Mishneh*, *Kessef Mishneh* and *Lechem Mishneh* need an edition with a clear licence.
 - `tool/sefaria_library_works.json` has 508 of the 512 KB that a file may have. Give the next texts
   from Sefaria a list of their own.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on

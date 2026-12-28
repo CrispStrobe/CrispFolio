@@ -1250,6 +1250,7 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
     for w in data['works']:
         if w['collection'] != collection:
             continue
+        w['files'] = {code: {**data.get('usual', {}), **f} for code, f in w['files'].items()}
         # Beside a file without a name, there is only the text that it explains, for the places.
         files = {'': w['files']['']} if '' in w['files'] else w['files']
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
@@ -1433,6 +1434,7 @@ COLLECTIONS = {
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
     'talmud-acharonim': lambda: sefaria_files('talmud-acharonim', 'sefaria_acharonim_works'),
+    'mishneh-torah-commentaries': lambda: sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works'),
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},

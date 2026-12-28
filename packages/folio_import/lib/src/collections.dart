@@ -42,6 +42,7 @@ import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/hebrew_law.g.dart' as law;
 import 'works/mishnah_commentaries.g.dart' as on_mishnah;
+import 'works/mishneh_torah_commentaries.g.dart' as on_maimonides;
 import 'works/talmud_acharonim.g.dart' as later_on_talmud;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
@@ -272,6 +273,7 @@ List<CatalogueEntry> commentariesOn(PackInfo text) {
       if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
       if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-'))
         ('hebrew-law', law.rows),
+      if (base.startsWith('mishneh-torah.')) ('mishneh-torah-commentaries', on_maimonides.rows),
       if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
       if (base.startsWith('sefaria.bavli.')) ...const [
         ('talmud-commentaries', on_talmud.rows),
@@ -2388,6 +2390,18 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: _sefariaTreatises,
+  ),
+  Collection(
+    id: 'mishneh-torah-commentaries',
+    title: 'Commentaries on the Mishneh Torah',
+    about:
+        'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, '
+        'to read beside the book',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _mishnahComments,
   ),
   Collection(
     id: 'mishnah-commentaries',

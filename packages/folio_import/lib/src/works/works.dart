@@ -48,6 +48,7 @@ import 'migne_popes.g.dart' deferred as migne_popes;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
+import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
@@ -244,6 +245,9 @@ Future<String> rowsOf(String collection) async {
     case 'talmud-acharonim':
       await talmud_acharonim.loadLibrary();
       return talmud_acharonim.rows;
+    case 'mishneh-torah-commentaries':
+      await mishneh_torah_commentaries.loadLibrary();
+      return mishneh_torah_commentaries.rows;
     case 'mishneh-torah':
       await mishneh_torah.loadLibrary();
       return mishneh_torah.rows;

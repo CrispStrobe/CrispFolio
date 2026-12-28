@@ -466,6 +466,8 @@ const germanMessages = {
       'Kommentar ohne Zeichen in dem Text, den er erklärt',
   'comment that does not tell its place in the text':
       'Kommentar, der seine Stelle im Text nicht nennt',
+  'Commentaries on the Mishneh Torah': 'Kommentare zur Mischne Tora',
+  'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Migdal Os, Kirjat Sefer, Mischne LaMelech, Scha’ar HaMelech, Or Sameach und andere, neben dem Buch zu lesen',
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
       'Kommentar ohne gefundene Zeile zum vorigen gestellt',

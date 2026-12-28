@@ -555,6 +555,46 @@ void main() {
     );
   });
 
+  test('a comment on the Mishneh Torah has the place that it explains', () async {
+    final all = await worksOf(named('mishneh-torah-commentaries'));
+    var beside = 0;
+    late List<CatalogueEntry> onWomen;
+    for (final w in await worksOf(named('mishneh-torah'))) {
+      final comments = commentariesOn(named('mishneh-torah').entry(w).info());
+      beside += comments.length;
+      if (w.id == 'mishneh-torah.nashim') onWomen = comments;
+    }
+    expect(beside, all.length);
+    final oz = onWomen.singleWhere(
+      (e) => e.info().id == 'mishneh-torah-commentaries.migdal-oz.nashim',
+    );
+    final result = await oz.build(
+      (uri, {range}) async => utf8.encode(
+        jsonEncode({
+          'text': [
+            <Object>[],
+            [
+              <String>[],
+              ['קודם מתן תורה', 'כיון שנתנה תורה'],
+            ],
+          ],
+        }),
+      ),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), [
+      for (final treatise in [
+        'Marriage',
+        'Divorce',
+        'Levirate-Marriage-and-Release',
+        'Virgin-Maiden',
+      ])
+        '$treatise.2.2',
+      'Woman-Suspected-of-Infidelity.2.2',
+    ]);
+    expect(pack.passageText(0), 'קודם מתן תורה\nכיון שנתנה תורה');
+  });
+
   test('a comment on the Shulchan Arukh has the section where its mark stands', () async {
     final law = await worksOf(named('hebrew-law'));
     expect(

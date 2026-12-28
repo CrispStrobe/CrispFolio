@@ -464,6 +464,8 @@ const frenchMessages = {
       'commentaire sans signe dans le texte qu’il explique',
   'comment that does not tell its place in the text':
       'commentaire qui ne dit pas sa place dans le texte',
+  'Commentaries on the Mishneh Torah': 'Commentaires sur le Michné Torah',
+  'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Migdal Oz, Kiryat Sefer, Michné LaMelekh, Chaar HaMelekh, Or Saméah et d’autres, à lire à côté du livre',
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
       'commentaire sans ligne trouvée placé avec le précédent',

@@ -672,8 +672,10 @@ String? _category(PackInfo info) => switch (info.references) {
       'targums' => 'targums',
       'talmud-commentaries' ||
       'talmud-novellae' ||
+      'talmud-acharonim' ||
       'yerushalmi-commentaries' => 'talmud-commentaries',
       'mishneh-torah' ||
+      'mishneh-torah-commentaries' ||
       'mishnah' ||
       'mishnah-commentaries' ||
       'hebrew-law' ||
@@ -719,6 +721,7 @@ Map<String, (String, List<String>)> get _groups => {
     [
       'mishnah-commentaries',
       'mishneh-torah',
+      'mishneh-torah-commentaries',
       'hebrew-law',
       'hebrew-responsa',
       'tosefta',
@@ -731,7 +734,7 @@ Map<String, (String, List<String>)> get _groups => {
   ),
   'talmud-commentaries': (
     tr('Talmud commentaries'),
-    ['talmud-commentaries', 'talmud-novellae', 'yerushalmi-commentaries'],
+    ['talmud-commentaries', 'talmud-novellae', 'talmud-acharonim', 'yerushalmi-commentaries'],
   ),
   'bible-dictionaries': (tr('Bible dictionaries'), []),
   'targums': (tr('Targums'), ['targums']),
