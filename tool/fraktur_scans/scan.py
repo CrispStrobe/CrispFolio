@@ -133,9 +133,8 @@ def norms(v, a, b):
     if not (w and h):
         return None
     W, P = st.median(w), st.median(h)
-    w = []
-    h = []
     # the notes: from the first line with a mark after a gap in the lower half
+    below = []
     for n in range(a, b + 1):
         f = place(v, n)
         if not os.path.exists(f):
@@ -144,8 +143,13 @@ def norms(v, a, b):
         L = trim(L, size)
         i = next((i for i in range(len(L) // 2, len(L)) if L[i]['top'] - L[i - 1]['top'] > 1.6 * P and re.match(r'\W?[1Il]\)', L[i]['t'])), None)
         if i:
-            w += [l['w'] for l in L[i:] if l['right'] - l['left'] > 0.6 * size[0]]
-            h += [y['top'] - x['top'] for x, y in zip(L[i:], L[i + 1 :])]
+            below.append(
+                ([l['w'] for l in L[i:] if l['right'] - l['left'] > 0.6 * size[0]], [y['top'] - x['top'] for x, y in zip(L[i:], L[i + 1 :])])
+            )
+    if below and st.median(sum((h for _, h in below), []) or [0]) > 0.95 * P:
+        # `1)` also begins sections of the text, below their headings
+        below = [(w, h) for w, h in below if h and st.median(h) < 0.95 * P]
+    w, h = (sum(x, []) for x in zip(*below)) if below else ([], [])
     return (W, P, st.median(w), st.median(h)) if len(h) > 30 else (W, P)
 
 
@@ -167,7 +171,7 @@ def norm(t):
 
 
 # `ausdauert` and `Nichtseienden` are words; `ausder` is two
-BEFORE = set('aus auf ein mit nach über unter vor durch nicht bei bis wider hin her ab an um zu'.split())
+BEFORE = set('aus auf ein mit nach über unter vor durch nicht bei bis wider hin her ab an um zu hinweg'.split())
 
 
 def part(w, spaced):
@@ -215,6 +219,19 @@ def bracket(m):
     return m[0] if word else f'[{m[2]}{m[3]}]'
 
 
+def mark(m):
+    """Nothing in place of the mark of a note, but `5)` closes `(Offenb. 20, 5)`."""
+    before = m.string[max(0, m.start() - 160) : m.start()]
+    # a bracket that was opened, if no other mark closes it soon; a quotation mark before it only if it closes a quotation in the brackets
+    after = re.match(r'[^()]{0,100}\)', m.string[m.end() :]) and before[-1:] != '.'
+    if re.fullmatch(r'\s?“?\)', m[0]) and not after and re.search(r'\([^()]*„[^()“]*$' if '“' in m[0] else r'\([^()]*$', before):
+        return m[0].strip()
+    before = before[-60:]
+    place = re.search(r'\([^()]*(?:\d[,.] ?|[A-Za-z]\. ?)$' if re.search(r'\d', m[0]) else r'\([^()]*\d[.,]?$', before)
+    # `(V. 4.)` numbers a verse
+    return m[0] if place and not re.match(r'\(V\. ?\d*\W*$', place[0]) else ''
+
+
 def mend(t, spaced=False, sect=False):
     # a number after the end of a sentence may begin a section
     if sect:
@@ -222,12 +239,16 @@ def mend(t, spaced=False, sect=False):
     # brackets that were read as letters and signs, `lund Vater!` for `[und Vater]`
     t = re.sub(r'(?<![\w\[(„])([l\[])([A-Za-zÄÖÜäöüß]+)((?: [A-Za-zÄÖÜäöüß]+,?){0,6})[!l]?[!\]](?=[ ,;:.“]|$)', bracket, t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
+    # `(somit! verpflichtet` is `[somit] verpflichtet`: an opened bracket that never closes
+    t = re.sub(r'\(([^()\[\]]{2,60}?)!?\]', r'[\1]', t)
+    t = re.sub(r'\(([^()\[\]!]{2,60})!(?= [a-zäöü„])(?![^()\[\]]{0,200}[)\]])', r'[\1]', t)
+    t = re.sub(r'\(0(?=[A-Z])', '(', t)
     # `ꝰ` is a question mark, or after the end of a sentence the mark of a note, and `.?` before that a quotation mark
     t = re.sub(r'\.\?ꝰ[?)]*', '.“', t)
     t = re.sub(r'(?<=[.,;:!?“”])ꝰ[?)]*|ꝰ\?*\)', '', t).replace('ꝰ', '?')
     # marks of the notes: 1) ) ?) “) 2)
-    t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", "", t)
-    t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", "", t)
+    t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", mark, t)
+    t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", mark, t)
     t = re.sub(r'\bPf\. ?(?=\d)', 'Ps. ', t)
     t = re.sub(r'\bff(?=[a-zäöü]{2})', 'f', t)
     t = re.sub(r'^ö (?=\w)', '', t)
@@ -262,6 +283,8 @@ def mend(t, spaced=False, sect=False):
 
     t = re.sub(r"\b([A-Za-zÄÖÜäöüß]{2,}) ([a-zäöüß]{2,})\b", shift, t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: part(m[0], spaced), t)
+    # what was put together or parted may be misread too
+    t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
     return re.sub(r'\s+', ' ', re.sub(r'\s+([.,;:!?])', r'\1', t)).strip()
 
 
@@ -299,6 +322,9 @@ def stream(v, a, b, sect=False, begin=None, plain=False):
         wide = N[0] if N else st.median(l['w'] for l in full)
         for i, l in enumerate(body):
             t = re.sub(r'^ö (?=\w)', '', norm(l['t']))
+            # a stain within a word, `Ehrerbietig¬ RV keit`
+            if out and out[-1][2].endswith('¬') and re.fullmatch(r'[A-Z]{1,2}( [A-Z]{1,2})?\W?', t):
+                continue
             ind = l['left'] - left
             # a stain before the number of a chapter
             if m := re.match(r'[ö„‚·] (?=\d{1,3}\. [A-ZÄÖÜ„])', t):
@@ -312,6 +338,34 @@ def stream(v, a, b, sect=False, begin=None, plain=False):
             if plain or re.match(r'(Gregor|Petrus)\. ?[A-ZÄÖÜ]', t):
                 kind = 'p'
             prev = out[-1] if out else None
+            if i and prev and prev[1] == 'head' and not plain:
+                far = l['top'] - body[i - 1]['top'] > 1.5 * (N[1] if N else 70)
+                # the end of a heading, with a stain beside it
+                if (
+                    kind == 'p'
+                    and not far
+                    and (
+                        prev[2].endswith('¬')
+                        and (ind > 200 or short > 300)
+                        # a line of a numbered heading that is set less wide, or its short last one
+                        or re.match(r'\d+\.', prev[2])
+                        and body[i - 1]['w'] > 1.2 * wide
+                        and (re.match('[a-zäöü]', t) or len(t) < 14 and re.search('[a-zäöü]{3}', t))
+                        and not re.search(r'[.!?]\W{0,2}$', prev[2])
+                        and (l['w'] > 1.1 * wide or len(t) < 30 and (ind > 150 or short > 200))
+                    )
+                ):
+                    kind = 'head'
+                # the first line below a heading, set wide; or in spaced type, but begun as a paragraph, below the short last line of the heading
+                elif (
+                    kind == 'head'
+                    and (short < 40 or t.endswith(':'))
+                    and len(prev[2]) > 12
+                    and re.search(r'[.!?)“]$', prev[2])
+                    and not re.match(r'\W?\d|[IVXLC]+\.', t)
+                    and (far and l['w'] < 1.22 * wide or 80 < ind < 260 and (far or body[i - 1]['left'] - left > 200) and l['w'] < 1.5 * wide)
+                ):
+                    kind = 'p'
             new = (
                 not prev
                 or prev[1] != kind

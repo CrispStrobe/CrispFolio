@@ -38,6 +38,17 @@ class FrakturScans(unittest.TestCase):
     def test_marks_of_notes_are_taken_out(self):
         self.assertEqual(scan.mend('Der Herr war eingedenk,) und hat 2) uns gesegnet.'), 'Der Herr war eingedenk, und hat uns gesegnet.')
 
+    def test_brackets_are_no_marks_of_notes(self):
+        for t in (
+            'Der Tod (Offenb. 20, 5) ist besiegt.',
+            'Er schuf Alles. (Gegen die Manichäer.) Und er sah es.',
+            'Er kam (wie es heißt: „Ich komme.“) und blieb.',
+        ):
+            self.assertEqual(scan.mend(t), t)
+        self.assertEqual(scan.mend('Er sprach (V. 4.) und ging.) Da kam er.'), 'Er sprach (V. 4.) und ging. Da kam er.')
+        self.assertEqual(scan.mend('Er ist (somit! verpflichtet, ihm zu dienen.'), 'Er ist [somit] verpflichtet, ihm zu dienen.')
+        self.assertEqual(scan.mend('Das ist (o Wunder! wie groß) geschehen.'), 'Das ist (o Wunder! wie groß) geschehen.')
+
     def test_a_question_mark_or_the_mark_of_a_note(self):
         self.assertEqual(
             scan.mend('Ist er es nichtꝰ Er sagt: „Ich bin es.?ꝰ Und: „Komm!“ꝰ Er kam.'),
@@ -121,6 +132,24 @@ class FrakturScans(unittest.TestCase):
         )
         self.assertEqual([c[2] for c in C], ['Vom Himmel.', 'Von den Sterndeutern.', 'Die Sonne ist groß.', 'Vom Meere.'])
         self.assertEqual([tei.joined([t for _, t in c[3]])[0][:12] for c in C], ['„Im Anfange ', 'Worin besteh', 'Wegen dieser', 'Es ist weit.'])
+
+    def test_the_last_line_of_a_heading_and_the_first_of_the_text(self):
+        head = lambda top, t, left=100, right=1900, w=38.0: line(top, t, w, left, right)
+        text = [line(1000 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(12)]
+        body = [
+            line(100, 'Vom Symbolum. 17'),
+            head(300, '8. Chriſtus wird im Glanze der Majeſtät zum Ge¬'),
+            head(370, 'richte kommen und nicht nach Menſchenart'),
+            head(440, 'richten.', 800, 1200, 30.0),
+            # in spaced type too, but it begins a paragraph
+            head(600, '„Von dannen er kommen wird zu richten die', 230),
+            *text,
+        ]
+        with mock.patch.object(scan, 'norms', lambda *_: (28.0, 70, 25.0, 60)), mock.patch.object(scan, 'place', lambda *_: __file__):
+            with mock.patch.object(scan, 'page', lambda _: (SIZE, body)):
+                rows = scan.stream('v', 1, 1)[0]
+        self.assertEqual(rows[0][1:], ('head', '8. Christus wird im Glanze der Majestät zum Gerichte kommen und nicht nach Menschenart richten.'))
+        self.assertEqual((rows[1][1], rows[1][2][:11]), ('p', '„Von dannen'))
 
     def test_long_passages_are_divided(self):
         long = ' '.join(['So viel davon.'] * 150)
