@@ -251,6 +251,31 @@ class _WordDetailsState extends State<_WordDetails> {
               style: theme.textTheme.bodySmall,
             ),
           ),
+        if (isJudaeoArabic(info.language))
+          Builder(
+            builder: (context) {
+              final jrbView = judaeoArabicToArabic(shownHeadline);
+              return Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${tr('Arabic script')}: ${jrbView.rendered}',
+                      style: readingStyle(context, 'ar', 20),
+                    ),
+                    if (jrbView.hasAmbiguities)
+                      Text(
+                        '${tr('Ambiguous letters')}: ${jrbView.ambiguities.map((a) => a.summary).join(' · ')}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
         if (LearningKey.at(_pack, word.$2) case final learningKey?)
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

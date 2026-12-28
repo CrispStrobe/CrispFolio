@@ -1864,4 +1864,7 @@ const german = {
   "occurrences": "Vorkommen",
   "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen wählen",
   "Study a collection": "Eine Sammlung lernen",
+  "Arabic script view": "Ansicht in arabischer Schrift",
+  "Arabic script": "Arabische Schrift",
+  "Ambiguous letters": "Mehrdeutige Buchstaben",
 };

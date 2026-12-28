@@ -24,6 +24,7 @@ export 'src/fold.dart';
 export 'src/genealogy.dart';
 export 'src/incunabula.dart';
 export 'src/interlinear.dart';
+export 'src/judaeo_arabic.dart';
 export 'src/lemmatizer.dart';
 export 'src/lexicon.dart';
 export 'src/learning.dart';

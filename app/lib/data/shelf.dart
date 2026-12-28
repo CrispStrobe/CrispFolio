@@ -604,6 +604,7 @@ class Shelf extends ChangeNotifier
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true;
+  bool showJudaeoArabicScript = false;
   final glossEditions = <String>{};
 
   /// Whether words are shown with the points or accents that were added.
@@ -948,6 +949,7 @@ class Shelf extends ChangeNotifier
       bySentence = settings['bySentence'] as bool? ?? true;
       linkAlone = settings['linkAlone'] as bool? ?? true;
       showTransliteration = settings['transliteration'] as bool? ?? true;
+      showJudaeoArabicScript = settings['judaeoArabicScript'] as bool? ?? false;
       glossEditions
         ..clear()
         ..addAll((settings['glossEditions'] as List? ?? const []).whereType<String>());
@@ -1457,6 +1459,7 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
+      'judaeoArabicScript': showJudaeoArabicScript,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
       'mtLimit': scoreLimits.mt,

@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **SCH-02: Reversible Judaeo-Arabic script view and cross-script search aids.** Added `judaeoArabicToArabic`, `arabicToJudaeoArabic`, and `judaeoArabicSearchForms` in `packages/folio_core/lib/src/judaeo_arabic.dart`, preserving source code points, final forms (`ך ם ן ף ץ`), combining marks, and mixed text with exact round-trip reconstruction (`restore() == source`) and explicit ambiguity reporting (`ג ד ט כ/ך צ/ץ ת`, word-final `ה`/`י`, plain `ש`). Wired non-exact cross-script Arabic↔Judaeo-Arabic search into `Query`, added the persisted **Arabic script view** reader option and `WordDetails` Arabic-script/ambiguity disclosure with EN/DE/FR localization, verified by `packages/folio_core/test/judaeo_arabic_test.dart` and `app/test/judaeo_arabic_test.dart`.
+- **Learn workspace & reader overlay widget tests.** Added `app/test/learn_page_test.dart` covering `/learn` route deep links, typed/assisted/multiple-choice review sessions, collection study, reading-readiness ranking, reader mastery overlay (`PassageText` & `InterlinearText` accessible labels), `WordDetails` jump to `LearnPage`, and EN/DE/FR narrow-phone rendering.
 - **Far more Greek words linked with their Latin.** The list of the words that render each other is learned anew, from 144 volumes of the Patrologia Graeca instead of 45, and with the
   rarer renderings. Against links made by hand in the New Testament the app now finds 85.5 % (78.5 % with the old list, 64 % before the small words were linked), and 96 % of its links are right, as before.
   In works that the list was not learned from: Theodoret on Romans 70 % of the words instead of 59, Cosmas 51 instead of 42, Agathias 34 instead of 26.
