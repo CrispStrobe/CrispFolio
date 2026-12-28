@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 ImportResult _judaeoArabicPack() {
-  final builder = PackBuilder(info('kuzari-jrb', 'jrb', 'numbers'));
+  final builder = PackBuilder(info('kuzari-jrb', 'jrb', 'plain'));
   builder
     ..passage('1.1')
     ..token('אלעקל', after: ' ')
