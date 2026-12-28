@@ -295,6 +295,9 @@ class SessionStore extends ChangeNotifier {
         final task = DownloadTask.fromJson(raw);
         if (_hasAsset(task.id) && task.status != DownloadStatus.completed) {
           _queue.add(task.copyWith(status: DownloadStatus.completed, error: null));
+        } else if (task.status == DownloadStatus.queued) {
+          // Nothing starts by itself with the app, so it would wait for ever.
+          _queue.add(task.copyWith(status: DownloadStatus.paused));
         } else {
           _queue.add(task);
         }
@@ -612,8 +615,8 @@ class SessionStore extends ChangeNotifier {
     _removedIds.remove(id);
     if (task.status == DownloadStatus.downloading) {
       _tokens.remove(id)?.cancel();
+      // It starts again when the cancelled one has come to its end.
       _cancelActive(id);
-      _running.remove(id);
     }
     _queue[idx] = task.copyWith(status: DownloadStatus.queued, bytesReceived: 0, error: null);
     await _save();
@@ -752,7 +755,8 @@ class SessionStore extends ChangeNotifier {
     } on CancelledException {
       if (!_disposed && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
-        if (idx >= 0 && _queue[idx].status != DownloadStatus.paused) {
+        // Whoever took the token away has set the state already.
+        if (idx >= 0 && identical(_tokens[id], token)) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.paused, error: null);
           await _save();
         }
@@ -760,13 +764,13 @@ class SessionStore extends ChangeNotifier {
     } catch (e) {
       if (!_disposed && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
-        if (idx >= 0) {
+        if (idx >= 0 && identical(_tokens[id], token)) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.failed, error: '$e');
           await _save();
         }
       }
     } finally {
-      _tokens.remove(id);
+      if (identical(_tokens[id], token)) _tokens.remove(id);
       _running.remove(id);
       _pausedIds.remove(id);
       _removedIds.remove(id);

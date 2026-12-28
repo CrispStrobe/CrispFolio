@@ -158,6 +158,8 @@ void main() {
         store.downloadQueue.firstWhere((t) => t.id == 'text-b').status,
         DownloadStatus.downloading,
       );
+      // The download itself, with a gate of its own, begins a moment later.
+      await Future<void>.delayed(Duration.zero);
       gates['text-b']!.complete();
       await Future<void>.delayed(Duration.zero);
       expect(
@@ -189,6 +191,7 @@ void main() {
       );
 
       // Remove active download text-a and clear completed text-b.
+      await Future<void>.delayed(Duration.zero);
       await store.removeDownload('text-a');
       expect(store.downloadQueue.any((t) => t.id == 'text-a'), isFalse);
       await store.clearCompletedDownloads();
@@ -244,6 +247,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('a download that is paused and started again at once goes on', () async {
+    final installed = <String>{};
+    final gates = <Completer<void>>[];
+    final store = SessionStore(
+      persist: (_) async {},
+      hasAsset: installed.contains,
+      installEntry: (entry, {cancel}) async {
+        final gate = Completer<void>();
+        gates.add(gate);
+        await gate.future;
+        cancel?.throwIfCancelled();
+        installed.add(entry.info().id);
+        return const {};
+      },
+      // A cancelled download takes a while to end.
+      cancelActive: (_) {},
+      maxConcurrent: 1,
+    );
+    addTearDown(store.dispose);
+    await store.enqueue(_fakeEntry('text-a', 'Text A'));
+    await Future<void>.delayed(Duration.zero);
+    await store.pauseDownload('text-a');
+    await store.restartDownload('text-a');
+    await store.restartDownload('text-a');
+    gates.first.complete();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(store.downloadQueue.single.status, DownloadStatus.downloading);
+    expect(gates, hasLength(2));
+    gates.last.complete();
+    await Future<void>.delayed(Duration.zero);
+    expect(store.downloadQueue.single.status, DownloadStatus.completed);
+  });
+
   testWidgets('SessionsPage download queue supports pause, restart, remove, and favorites', (
     tester,
   ) async {
@@ -286,7 +323,7 @@ void main() {
     // Switch to Download queue tab.
     await tester.tap(find.textContaining('Download queue'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.textContaining(targetId), findsOneWidget);
 
