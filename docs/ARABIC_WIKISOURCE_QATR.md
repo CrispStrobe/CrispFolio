@@ -6,7 +6,7 @@ The original page includes the title, author identification and closing colophon
 
 The original wikitext, contributor history, immutable revision, coverage and checksums are recorded by `tool/mirror_wikisource_prose.py`. Use the source as partial-label evaluation/prose reading, not a fully diacritized grammar reference.
 
-Publication staged, awaiting HF readback and reader pin.
+The [single publication workflow](https://github.com/CrispStrobe/CrispFolio/actions/runs/52240813754) passed. The CSV, original wikitext, attribution, licence, audit and manifest entry were independently downloaded and byte-verified at [HF revision 52fef5e](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/52fef5e5ec67f31a401229d82f7cba8b19935eab). The reader pins that revision and the CSV SHA-256.
 
 Other leads checked:
 - *Mukhtaṣar Ḫalīl* and Brill's 1275 AH *Matn Abī Šuǧāʿ* have scan files but the queried Wikisource index pages are missing. Defer rather than generate OCR.
