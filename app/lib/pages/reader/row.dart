@@ -451,6 +451,7 @@ class _RowState extends State<_Row> {
     child: Text(
       title,
       textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      textScaler: widget.rowStyle.textScaler,
       style: widget.rowStyle.titleStyleOf(context, pack, identical(pack, widget.pack)),
     ),
   );
@@ -611,7 +612,11 @@ class _RowState extends State<_Row> {
             children: [
               if (showRef)
                 SelectionContainer.disabled(
-                  child: Text(shownRef(ref, otherPack.info.references), style: rs.otherRefStyle),
+                  child: Text(
+                    shownRef(ref, otherPack.info.references),
+                    style: rs.otherRefStyle,
+                    textScaler: rs.textScaler,
+                  ),
                 ),
               words,
               ?doubt,
@@ -684,6 +689,7 @@ class _RowState extends State<_Row> {
       maxLines: 1,
       overflow: TextOverflow.fade,
       softWrap: false,
+      textScaler: rs.textScaler,
       style: rs.numStyle,
     );
     Widget numberBox = Padding(
