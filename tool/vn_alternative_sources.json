@@ -32,11 +32,14 @@
       "url": "https://bonaventure.wrootpress.com/"
     },
     {
-      "status": "historical-edition-lead",
+      "status": "staged-for-publication",
       "language": "en",
-      "licence": null,
-      "coverage": "Thomas Davidson 1887, The Soul’s Progress in God, pp. 288–325; historical text described as public domain; verify complete print and separate digital additions/export terms",
-      "url": "https://adfonteslibrary.org/work-bonaventure-itinerarium"
+      "licence": "LicenseRef-Public-Domain",
+      "coverage": "Davidson 1887 historical translation body, Prologue and I–VII (69 paragraphs); print OCR agreement 97.5%, excluding website numbers; introduction/printed footnotes not included. Pending HF publication and readback.",
+      "url": "https://adfonteslibrary.org/work-bonaventure-itinerarium",
+      "tier": "A",
+      "registry": "tool/vn_replacements.json",
+      "sha256": "b8e5089488ffddf2d5c40ad272654e7129d2ad797b654a133d8ae7055546027e"
     }
   ],
   "ordinatio:la": [
@@ -93,7 +96,7 @@
       "status": "permission-needed",
       "language": "la",
       "licence": null,
-      "coverage": "Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant.",
+      "coverage": "Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant. Intelex Past Masters catalogue expressly credits reproduction with permission from the creators; downstream grant not established.",
       "url": "https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html"
     },
     {
@@ -102,6 +105,13 @@
       "licence": null,
       "coverage": "1597 print cited by VN; verify scan terms and locate independent licensed HQ text, not the held modern transcription",
       "url": "https://digibug.ugr.es/handle/10481/11562"
+    },
+    {
+      "status": "historical-scan-lead",
+      "language": "la",
+      "licence": null,
+      "coverage": "Lyceum Institute reproduced Vivès print 1861 vols. 25–26 as four freely downloadable PDF volumes; verify scan terms and whether there is independently reusable corrected text.",
+      "url": "https://lyceum.institute/news-and-announcements/2024/03/10/francisco-suarez-disputationes-metaphysicae/"
     }
   ],
   "cursus-theologicus-tomus-ii:la": [
@@ -115,20 +125,85 @@
   ],
   "elementatio-theologica-proclus:grc": [
     {
-      "status": "independent-partial-lane",
+      "status": "independent-hf-partial-verified",
       "language": "grc",
-      "licence": null,
-      "coverage": "Creuzer 1822, 13 selected propositions; separate VN-03/09 lane, wait for its own rights review and HF pin",
-      "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/"
+      "licence": "CC-BY-4.0",
+      "coverage": "13 selected propositions (one partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/",
+      "tier": "A",
+      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "path": "authors/proclus/elementatio-theologica-proclus/creuzer-1822-wroot/grc-tei.xml",
+      "sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7"
     }
   ],
   "proclus-in-platonis-cratylum:en": [
     {
-      "status": "independent-partial-lane",
+      "status": "independent-hf-partial-verified",
       "language": "en",
+      "licence": "LicenseRef-Public-Domain",
+      "coverage": "Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "url": "https://plato-scroll.com/s/taylor-plato-notes-2/",
+      "tier": "A",
+      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "path": "authors/proclus/proclus-in-platonis-cratylum/commentary-editions/en-tei.xml",
+      "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55"
+    }
+  ],
+  "de-fide-catholica:la": [
+    {
+      "status": "permission-needed",
+      "language": "la",
       "licence": null,
-      "coverage": "Taylor 1804 historical extract; separate VN-03/09 lane; not the modern VN composite or a complete translation",
-      "url": "https://plato-scroll.com/s/taylor-plato-notes-2/"
+      "coverage": "Exact Migne PL 210, 305–430 (1855), Corpus Corporum ID 11755, four books and prologue; TEI 347,866 bytes; header names Ph. Roelli 2019 encoding and Jan Ctibor 2023 corrections. Sidecar states noncommercial research use, no licence URL. Official site says its own transcriptions are noncommercial share-alike but third-party material requires separate clearance. Request exact reusable grant and digital-base provenance.",
+      "url": "https://mlat.uzh.ch/browser#/11755",
+      "upstream_mirror_revision": "cf8987c4b5cd2918a959800fa526a94fc0efcf24",
+      "sha256": "d5c63dd1461b85bd317a6f554f3a4cd54197f0828fc9516a2f08a3286c4105e6",
+      "sidecar_sha256": "196798a963191198eea4b072f08c74f0d9e3e6924ee6c7ef57a58f8f8661e725"
+    },
+    {
+      "status": "existing-ocr-volume",
+      "language": "la",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "coverage": "PL 210 already in CrispFolio as whole-volume raw OCR; precise columns 305–430 still need extraction and correction. Not HQ e-text.",
+      "reader_id": "migne-latina.210",
+      "url": "https://archive.org/details/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_210"
+    }
+  ],
+  "expositio-super-elementationem-theologicam-procli:en": [
+    {
+      "status": "excluded-nd",
+      "language": "en",
+      "licence": "CC-BY-NC-ND-4.0",
+      "coverage": "Evan King, 2021 translation of Prologue, Exposition of Title and Preamble, not entire commentary; explicitly ND and therefore excluded from both tiers.",
+      "url": "https://brill.com/display/book/9789004465480/BP000013.pdf"
+    }
+  ],
+  "expositio-super-elementationem-theologicam-procli:la": [
+    {
+      "status": "permission-needed",
+      "language": "la",
+      "licence": null,
+      "coverage": "Modern complete eight-volume critical edition (1974–2020); Meiner publisher catalogue, no general reuse grant. Seek edition permission or independent manuscript transcription.",
+      "url": "https://meiner.de/fmv_de/expositio-super-elementationem-theologicam-procli-propositiones-108a-135-18480"
+    }
+  ],
+  "matthew-of-aquasparta-quaestiones-de-christo:la": [
+    {
+      "status": "historical-scan-lead",
+      "language": "la",
+      "licence": null,
+      "coverage": "Quaracchi historical printed Quaestiones disputatae selectae: Quaestiones de Christo (1914 Google Books catalogue). Verify exact edition contributors, scan terms and corrected e-text; do not treat OCR as HQ.",
+      "url": "https://play.google.com/store/books/details/Cardinal_Matthaeus_de_Aquasparta_Quaestiones_dispu?id=rEc_AQAAMAAJ"
+    }
+  ],
+  "itinerarium-mentis-in-deum:es": [
+    {
+      "status": "permission-needed",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish digital PDF available, no identified historical translator or downstream grant confirmed; do not import merely because Latin work is PD.",
+      "url": "https://www.documentacatholicaomnia.eu/03d/1221-1274%2C_Bonaventura%2C_Itinerarium_Mentis_in_Deum%2C_ES.pdf"
     }
   ]
 }
