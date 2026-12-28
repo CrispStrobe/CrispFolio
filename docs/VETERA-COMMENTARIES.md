@@ -39,3 +39,16 @@ text, then the exact SHA256 is checked. An upstream change fails closed.
 Publication requires the existing HF token and a single free GitHub Actions
 job on the dedicated candidate branch. Pin reader URLs only after byte
 readback of the new payloads, catalogue/manifest/audit and all old reuses.
+
+## Local reader validation
+
+All 40 actual TEI witnesses were built into reader packs (4,639,093 tokens,
+8,046 source-referenced passages). Each Greek/English pair's exact ordered
+4,023 combined section identifiers matches; 10,407 paragraph slots per
+language were verified in the TEI. The reader uses source section identifiers
+rather than the headings or a guessed word/paragraph alignment. Editorial
+notes are retained in the original TEI but excluded from the reading
+passages. The new importer rejects a mismatched language or missing/duplicate
+section identifier. Two Dart regression tests and the full source-to-pack
+smoke test passed. The pin and catalogue entries remain disabled until HF
+publication and independent readback pass.
