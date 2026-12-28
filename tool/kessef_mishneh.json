@@ -1,0 +1,570 @@
+{
+ "madda": {
+  "title": "Book of Knowledge",
+  "treatises": {
+   "Foundations of the Torah": {
+    "row": 56048,
+    "sha256": "9555445419ea472daf547e024acc53793588e27de9ecc4cefd291660cdab1921",
+    "bytes": 45507,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Human Dispositions": {
+    "row": 56049,
+    "sha256": "fccfcddc3b4f121f252b8ceb2ee3cf72726c0ac15a09266124096e37e408b35a",
+    "bytes": 22249,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Human%20Dispositions/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Torah Study": {
+    "row": 56050,
+    "sha256": "62e3bb699da54723d7452fa028314d7e77c0083ef2e0997b53cc2357457cab50",
+    "bytes": 109130,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Torah%20Study/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Foreign Worship and Customs of the Nations": {
+    "row": 56051,
+    "sha256": "9aaf68ab7905fac1ffec5fac61506f0f83abe842c1ded489522be26b1bade3ad",
+    "bytes": 259208,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Foreign%20Worship%20and%20Customs%20of%20the%20Nations/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Repentance": {
+    "row": 56052,
+    "sha256": "3d81354757908b3f4890d0b49ef5a042500e1f5bba50fc639bfc457c54adcb6b",
+    "bytes": 43498,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Madda/Mishneh%20Torah%2C%20Repentance/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "ahavah": {
+  "title": "Book of Love",
+  "treatises": {
+   "Reading the Shema": {
+    "row": 55979,
+    "sha256": "14371477abcc9922d59f409f64748cbeb57357b326ff031e0b66075258a97abe",
+    "bytes": 131640,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Reading%20the%20Shema/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Prayer and the Priestly Blessing": {
+    "row": 55980,
+    "sha256": "5e2ec689f2e7665de3ca14559c2d1dc52fe8090051449337c8ed999225073a96",
+    "bytes": 249004,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Prayer%20and%20the%20Priestly%20Blessing/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Tefillin Mezuzah and the Torah Scroll": {
+    "row": 55981,
+    "sha256": "6669451017699d0a4d3fc457da1e8c534d801a562e2258f1c30b086c45daf7d0",
+    "bytes": 162128,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Tefillin%2C%20Mezuzah%20and%20the%20Torah%20Scroll/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Fringes": {
+    "row": 55982,
+    "sha256": "07a51eec903b79447feb3b59c555720ff2313cab95e45256a314befca56c1e89",
+    "bytes": 83169,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Fringes/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Blessings": {
+    "row": 55983,
+    "sha256": "9992b50ed8380579573c5c97f754b300853979b2aa409afbf24d114d353de921",
+    "bytes": 310659,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Blessings/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Circumcision": {
+    "row": 55984,
+    "sha256": "ebf6647e4b583b5c656609f2941409ec35bd907e15401e81a4715a850f2968e3",
+    "bytes": 78925,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Ahavah/Mishneh%20Torah%2C%20Circumcision/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "zemanim": {
+  "title": "Book of Seasons",
+  "treatises": {
+   "Sabbath": {
+    "row": 55926,
+    "sha256": "10a5879c9dc0ac9fd78cb4fcc62e534449ad308f87974ab0ffcafc6d394cfc0c",
+    "bytes": 187203,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sabbath/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Eruvin": {
+    "row": 55927,
+    "sha256": "c1a5b8d97bcfd4d5732ed93eb9e9e47144ab4f30bc92227ca381322bc8e519d3",
+    "bytes": 22296,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Eruvin/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Rest on the Tenth of Tishrei": {
+    "row": 55928,
+    "sha256": "16aa6672b4231197a5d9ae7722264ef1bd7e81b9985a1edf3385267d807f9dc8",
+    "bytes": 3474,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Rest%20on%20the%20Tenth%20of%20Tishrei/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Rest on a Holiday": {
+    "row": 55929,
+    "sha256": "ff54374a1b525072072634dc3b1db7288fe2cb4b655cd903207a6d31b5f04a80",
+    "bytes": 47653,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Rest%20on%20a%20Holiday/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Leavened and Unleavened Bread": {
+    "row": 55930,
+    "sha256": "707c9d0a5eac9f950da961baaf2461cfc4022cc0795137613b867600c1f8ced1",
+    "bytes": 97430,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Leavened%20and%20Unleavened%20Bread/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Shofar Sukkah and Lulav": {
+    "row": 55931,
+    "sha256": "1c2d4ef8fd132cf4de1b2a76e24d6040cafd94585346c2183759058f83254157",
+    "bytes": 84076,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Shofar%2C%20Sukkah%20and%20Lulav/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Sheqel Dues": {
+    "row": 55932,
+    "sha256": "70953df5d70342046c1a18e4a220f1057153eeb9736644c9504c6e866d9d2b46",
+    "bytes": 42679,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sheqel%20Dues/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Sanctification of the New Month": {
+    "row": 55933,
+    "sha256": "45104ff10130bc8b8d34f1b2c40c5ac29d5a68abf2a1c292d33766daf72cd832",
+    "bytes": 6028,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Sanctification%20of%20the%20New%20Month/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Fasts": {
+    "row": 55934,
+    "sha256": "13e3a3b6114ab742211e2b1d7f8f0a75e2426eb8dc7a3effab0f4fe5c1fc335e",
+    "bytes": 15435,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Fasts/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Scroll of Esther and Hanukkah": {
+    "row": 55935,
+    "sha256": "53503d274bec7293feaef14d0dd259df9b7450add17467a5f14e3be756fc2d2b",
+    "bytes": 19124,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zemanim/Mishneh%20Torah%2C%20Scroll%20of%20Esther%20and%20Hanukkah/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "nashim": {
+  "title": "Book of Women",
+  "treatises": {
+   "Marriage": {
+    "row": 55867,
+    "sha256": "5573f155535ba5612d6cd80904db4694bf0b772ce91ada3995235510d89b680b",
+    "bytes": 180796,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Marriage/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Divorce": {
+    "row": 55866,
+    "sha256": "372c365e09cde5578142a78ffff4399078d38fc9e3583d5e1f194a8d22e6eedb",
+    "bytes": 155796,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Divorce/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Levirate Marriage and Release": {
+    "row": 55863,
+    "sha256": "0216dbb53de2f914c8decd0426fd98ec493b9ffadbeb132e3b1d94bac227564b",
+    "bytes": 24123,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Levirate%20Marriage%20and%20Release/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Virgin Maiden": {
+    "row": 55864,
+    "sha256": "4cb3a56d12a5d05c8a41a71be285f92354ef423f8194fa7e91cee14191cf0e10",
+    "bytes": 36094,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Virgin%20Maiden/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Woman Suspected of Infidelity": {
+    "row": 55865,
+    "sha256": "e93e60635c285fcd28cf909122cbccfb64330bc6c3d69a2104403271bd7b32d4",
+    "bytes": 58692,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nashim/Mishneh%20Torah%2C%20Woman%20Suspected%20of%20Infidelity/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "kedushah": {
+  "title": "Book of Holiness",
+  "treatises": {
+   "Forbidden Intercourse": {
+    "row": 55849,
+    "sha256": "0d197a7fc18347013166e73f07a18601b250d586807f279bd87848e8432620bb",
+    "bytes": 83539,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Forbidden%20Intercourse/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Forbidden Foods": {
+    "row": 55850,
+    "sha256": "9196efb2dfc8a232fb8a98c6a4fcc29bff41c49f80c7a2fa556f582257b73aa4",
+    "bytes": 337458,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Forbidden%20Foods/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Ritual Slaughter": {
+    "row": 55851,
+    "sha256": "0c0f27159aaef17c01c67a48a327a5b2ff999051a228395d2cd026a62ddf5c04",
+    "bytes": 383960,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kedushah/Mishneh%20Torah%2C%20Ritual%20Slaughter/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "haflaah": {
+  "title": "Book of Asseverations",
+  "treatises": {
+   "Oaths": {
+    "row": 55840,
+    "sha256": "455691d9f8885261be9b28a55e867c857e1405d0a83073746c98bc96db0e22a8",
+    "bytes": 147681,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Oaths/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Vows": {
+    "row": 55841,
+    "sha256": "f9415c1fd2f1a42df1b739a11ba8bcc8cc2d56325f78375ba373a6428a07ef1c",
+    "bytes": 264047,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Vows/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Nazariteship": {
+    "row": 55842,
+    "sha256": "e1b116b184e041ff63e08b23830a6f42372efdb0b190ec9eb64e1f9a15e4aa44",
+    "bytes": 163985,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Nazariteship/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Appraisals and Devoted Property": {
+    "row": 55843,
+    "sha256": "86384addc2d61e7f59b3f5895fadba917d6b4050285f605ebd2dc80285d3d962",
+    "bytes": 112453,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Haflaah/Mishneh%20Torah%2C%20Appraisals%20and%20Devoted%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "zeraim": {
+  "title": "Book of Seeds",
+  "treatises": {
+   "Diverse Species": {
+    "row": 55803,
+    "sha256": "dfb6f7e91ed3bb59e8fea02cc3a875a9e5f900b7c1f58e45f75fc835c8207896",
+    "bytes": 158694,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Diverse%20Species/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Gifts to the Poor": {
+    "row": 55804,
+    "sha256": "39a0ebd87daa6b0615d2d5dcc038b27fadc42e8f34b5f0f894f7c496893f82b8",
+    "bytes": 105466,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Gifts%20to%20the%20Poor/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Heave Offerings": {
+    "row": 55805,
+    "sha256": "06139b176d698788225b25c1ac3cdba22eea7f42fa1ccbe9a83eda2d72a0c100",
+    "bytes": 245277,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Heave%20Offerings/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Tithes": {
+    "row": 55806,
+    "sha256": "bf887749e592b63cf0bc1e727567b4683ccb59637bf11f2dcf5fa32e32fdab44",
+    "bytes": 147123,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Tithes/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Second Tithes and Fourth Years Fruit": {
+    "row": 55807,
+    "sha256": "6dc79139a14d217e9dde3462800024aac921d0dc36a0b5aa85a0710bd938fd26",
+    "bytes": 127778,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Second%20Tithes%20and%20Fourth%20Year%27s%20Fruit/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "First Fruits and other Gifts to Priests Outside the Sanctuary": {
+    "row": 55808,
+    "sha256": "1a6895c70dd30f822dedae665e272c15bbf725cc239896395d0942a0ed4a89f0",
+    "bytes": 169020,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20First%20Fruits%20and%20other%20Gifts%20to%20Priests%20Outside%20the%20Sanctuary/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Sabbatical Year and the Jubilee": {
+    "row": 55809,
+    "sha256": "125c36354b61eae9eec9570d101a40320838ac98f597f1f663e6ffd991fdc519",
+    "bytes": 156377,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Zeraim/Mishneh%20Torah%2C%20Sabbatical%20Year%20and%20the%20Jubilee/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "avodah": {
+  "title": "Book of Temple Service",
+  "treatises": {
+   "The Chosen Temple": {
+    "row": 55778,
+    "sha256": "ab7c3af95321907e404bb835b6849646f5df8dcd2d054f4d69c50dbc5d440082",
+    "bytes": 124177,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20The%20Chosen%20Temple/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Vessels of the Sanctuary and Those Who Serve Therein": {
+    "row": 55779,
+    "sha256": "efccd02a27aa3b7cec28daaa044a537fd5f9c51aeb0fdaa2bb4d770b5c323fa8",
+    "bytes": 138394,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Vessels%20of%20the%20Sanctuary%20and%20Those%20Who%20Serve%20Therein/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Admission into the Sanctuary": {
+    "row": 55780,
+    "sha256": "ab73ef8f09bdb1efba17ba634e965890fc9087903bbd4317e9f35a746f7fafb5",
+    "bytes": 179084,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Admission%20into%20the%20Sanctuary/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Things Forbidden on the Altar": {
+    "row": 55781,
+    "sha256": "8c933b56ba59e527f5b27a3363acaea6e0818b8ccd8ad0a33c0995c1462c104a",
+    "bytes": 106252,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Things%20Forbidden%20on%20the%20Altar/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Sacrificial Procedure": {
+    "row": 55782,
+    "sha256": "b8219b09bca279a9c5bd34f4a7faf14c9fa06e6f0075e8981f94043afddadeba",
+    "bytes": 231500,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Sacrificial%20Procedure/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Daily Offerings and Additional Offerings": {
+    "row": 55783,
+    "sha256": "6762fb6b964ff1b364e5a5ce001ddd1f43c19b34e05a4699b1eab7027c39db27",
+    "bytes": 91773,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Daily%20Offerings%20and%20Additional%20Offerings/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Sacrifices Rendered Unfit": {
+    "row": 55787,
+    "sha256": "431a36991e8a061d9a739478da1d07608f6dd6c95691ad8ec7aa0d9ba6dbb352",
+    "bytes": 225111,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Sacrifices%20Rendered%20Unfit/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Service on the Day of Atonement": {
+    "row": 55788,
+    "sha256": "da8837ba540b888e56bd8d98fb2d27a08adfb211373d9bbf5400e86f47518a71",
+    "bytes": 37876,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Service%20on%20the%20Day%20of%20Atonement/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Trespass": {
+    "row": 55789,
+    "sha256": "3412fc530c25e2c37f226f34f54f36f33c95beb8f95c6403f321de0ced3d0717",
+    "bytes": 72828,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Avodah/Mishneh%20Torah%2C%20Trespass/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "korbanot": {
+  "title": "Book of Offerings",
+  "treatises": {
+   "Paschal Offering": {
+    "row": 55760,
+    "sha256": "93dcddaa401280a8f612b7f7b67227ca99766516d9f918f6fc8d8bfea929b642",
+    "bytes": 110231,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Paschal%20Offering/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Festival Offering": {
+    "row": 55761,
+    "sha256": "7442f2538186f29e44dbe62c5fd624843ff54d20d444fbc59c24a228f00da7af",
+    "bytes": 21843,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Festival%20Offering/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Firstlings": {
+    "row": 55762,
+    "sha256": "7d1f986bb7177b52d55fe9abdff8f6bd6abc10b7307d93788fad29fd5a53f75d",
+    "bytes": 49450,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Firstlings/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Offerings for Unintentional Transgressions": {
+    "row": 55763,
+    "sha256": "fd720393bfb80ca721ae3b5eb751054786f9212ce12fee41df3ade43461be8c5",
+    "bytes": 104197,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Offerings%20for%20Unintentional%20Transgressions/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Offerings for Those with Incomplete Atonement": {
+    "row": 55764,
+    "sha256": "cab817a86db0982173bd2c6ae2be8c6f23fbedb7c1725094382d026b69062438",
+    "bytes": 30476,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Offerings%20for%20Those%20with%20Incomplete%20Atonement/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Substitution": {
+    "row": 55765,
+    "sha256": "2d37e181c8f56f9e112a01f7ede8a2b76e6527c4d0cdcefef6299f6c8428e13f",
+    "bytes": 28457,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Korbanot/Mishneh%20Torah%2C%20Substitution/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "taharah": {
+  "title": "Book of Purity",
+  "treatises": {
+   "Defilement by a Corpse": {
+    "row": 55717,
+    "sha256": "bc2349f6fc80a546d6c864724508f2ed99f100dc12911638021df0956ce61a84",
+    "bytes": 289542,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20by%20a%20Corpse/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Red Heifer": {
+    "row": 55718,
+    "sha256": "7cd24cb1a28a9ad9d9637e64567b438ad3ab54225d5c855f0fca618039637a10",
+    "bytes": 155080,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Red%20Heifer/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Defilement by Leprosy": {
+    "row": 55719,
+    "sha256": "cc501a2f68201e5cc462d0d3720a03c4c2825aeeb212de625dedd83a7c213bcd",
+    "bytes": 141378,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20by%20Leprosy/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Those Who Defile Bed or Seat": {
+    "row": 55732,
+    "sha256": "b0333d777186faeeefa986b33825123a5388b556d5411116a46a88fce2c0eda8",
+    "bytes": 99183,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Those%20Who%20Defile%20Bed%20or%20Seat/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Other Sources of Defilement": {
+    "row": 55733,
+    "sha256": "269d8fb0342462be948d56709dc332372dc4565884a0c910f8b47f82ace8965e",
+    "bytes": 176755,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Other%20Sources%20of%20Defilement/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Defilement of Foods": {
+    "row": 55734,
+    "sha256": "b7e8ceeb8b98cf6cd27d03d2b3f813908d4f62e5d0eb984122f471afed37156e",
+    "bytes": 142240,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Defilement%20of%20Foods/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Vessels": {
+    "row": 55735,
+    "sha256": "8e6b4a0ef8736e501742dd9b8dc7f84292712cea516458cbbdc45e445a47118b",
+    "bytes": 126058,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Vessels/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Immersion Pools": {
+    "row": 55736,
+    "sha256": "311d8ab14afcd436778bf427049bd03490bd312b6790df8eac6420ab92fdb438",
+    "bytes": 172688,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Taharah/Mishneh%20Torah%2C%20Immersion%20Pools/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "nezikim": {
+  "title": "Book of Torts",
+  "treatises": {
+   "Damages to Property": {
+    "row": 55712,
+    "sha256": "e67d4edb77ceba4a6450eb69df020084f448c414361fb9705ab95d8b4b2b6fa6",
+    "bytes": 18940,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Damages%20to%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Theft": {
+    "row": 55713,
+    "sha256": "651b1e06814f219d47c459a490b72eaff8754ebda031069a6b42dfb17041207b",
+    "bytes": 16772,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Theft/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Robbery and Lost Property": {
+    "row": 55714,
+    "sha256": "108e2d50d1625d1621b9def0e52f4d24223b05756bd41fcee5b317753b4e1c40",
+    "bytes": 49818,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Robbery%20and%20Lost%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "One Who Injures a Person or Property": {
+    "row": 55715,
+    "sha256": "4ddb83573803b22e85caa866b096ff195d76d357176b5d1361ab8fc1da06d304",
+    "bytes": 8260,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20One%20Who%20Injures%20a%20Person%20or%20Property/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Murderer and the Preservation of Life": {
+    "row": 55716,
+    "sha256": "ca4d41088ffac863768bf76a38a74922d6301eee0d5c7748d8dfcca1a2ef7c40",
+    "bytes": 107890,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Nezikim/Mishneh%20Torah%2C%20Murderer%20and%20the%20Preservation%20of%20Life/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "kinyan": {
+  "title": "Book of Acquisition",
+  "treatises": {
+   "Sales": {
+    "row": 55700,
+    "sha256": "76914d96e63d1e407f9c109f9efef612d833e2bf2f44ba6bb9c7cff4e3d03d65",
+    "bytes": 167167,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Sales/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Ownerless Property and Gifts": {
+    "row": 55702,
+    "sha256": "2a02b7af6b7891360c7d7d03d26e7c44e298d04640363e999b69e5cdf1e277cf",
+    "bytes": 23990,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Ownerless%20Property%20and%20Gifts/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Neighbors": {
+    "row": 55703,
+    "sha256": "f53d41f5dc1b0b3945874b147db7738c1d87a426bbaeaf6126130714b7e874c7",
+    "bytes": 54767,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Neighbors/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Agents and Partners": {
+    "row": 55707,
+    "sha256": "1ad75bc838a5d07a5f3244d9a5f0477587d5e49af8719f67f4dc7029dfc8cfc0",
+    "bytes": 109472,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Agents%20and%20Partners/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Slaves": {
+    "row": 55710,
+    "sha256": "19f5f0167db4483dee8ede91216b16bfceef2e7094bc95002b27d96acaf89929",
+    "bytes": 115089,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Kinyan/Mishneh%20Torah%2C%20Slaves/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "mishpatim": {
+  "title": "Book of Civil Laws",
+  "treatises": {
+   "Hiring": {
+    "row": 55652,
+    "sha256": "e70d077c1d1bfe30848ae2923c47360d9988c001f91f66f771b936517e1f0d95",
+    "bytes": 20313,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Hiring/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Borrowing and Deposit": {
+    "row": 55653,
+    "sha256": "1ed1b8aefddc2ab5ccaea32802dd865bbfd35a1bbdc57e9e87d79b1f389ecd2a",
+    "bytes": 15820,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Borrowing%20and%20Deposit/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Creditor and Debtor": {
+    "row": 55654,
+    "sha256": "58a34ff3c56433c4a1aaf2dacf402e47357ad042a21fe4731bdaf64dc529ae40",
+    "bytes": 58619,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Creditor%20and%20Debtor/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Plaintiff and Defendant": {
+    "row": 55658,
+    "sha256": "ba1d74c0f43d70da8e31b2b62b0b87f63f5e49a0d02f001256a1866155e0af7f",
+    "bytes": 27643,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Plaintiff%20and%20Defendant/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Inheritances": {
+    "row": 55663,
+    "sha256": "85af21044deffa5864be788bf8cd06b24f857a1dade7f3c19055f53a8b81eaa7",
+    "bytes": 8582,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Mishpatim/Mishneh%20Torah%2C%20Inheritances/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ },
+ "shoftim": {
+  "title": "Book of Judges",
+  "treatises": {
+   "The Sanhedrin and the Penalties within Their Jurisdiction": {
+    "row": 55664,
+    "sha256": "2ff6a45653177acd2fc4c634c4b27467f3a9ff6b15e06d481a1df5452960ca49",
+    "bytes": 241661,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20The%20Sanhedrin%20and%20the%20Penalties%20within%20Their%20Jurisdiction/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Testimony": {
+    "row": 55682,
+    "sha256": "f7c810dc7f5e70e9d561934bf27599a5805dc4967121ca001e37ba43ee8c2a2d",
+    "bytes": 248854,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Testimony/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Rebels": {
+    "row": 55686,
+    "sha256": "4c357ac2872743c4209a8db16bfc40d17ba5bcbd800540d7f8855960b3a21079",
+    "bytes": 89159,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Rebels/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Mourning": {
+    "row": 55688,
+    "sha256": "d9ac81d8ee87e1c44b0fb96aab56110bd25ec187fcb938906534ee3930ea2234",
+    "bytes": 141195,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Mourning/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   },
+   "Kings and Wars": {
+    "row": 55691,
+    "sha256": "8f79b10b18a7bcc3f4fd32ba52b9bdd70177675ca549899a79ee58a552ef52c6",
+    "bytes": 115479,
+    "text": "Halakhah/Mishneh%20Torah/Sefer%20Shoftim/Mishneh%20Torah%2C%20Kings%20and%20Wars/Hebrew/Wikisource%20Mishneh%20Torah.json"
+   }
+  }
+ }
+}
