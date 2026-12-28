@@ -1534,6 +1534,39 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   }
 }
 
+/// Heron can report the same box more than once. Keep the highest score
+/// within a class while retaining the original order and IDs of survivors.
+/// Nested regions and conflicting classes remain available for review.
+List<HtrRegion> _distinctLayoutRegions(List<HtrRegion> candidates) {
+  bool duplicate(HtrRegion a, HtrRegion b) {
+    if (a.type != b.type) return false;
+    final x = a.bbox, y = b.bbox;
+    final width = min(x[2], y[2]) - max(x[0], y[0]);
+    final height = min(x[3], y[3]) - max(x[1], y[1]);
+    if (width <= 0 || height <= 0) return false;
+    final overlap = width * height;
+    double area(List<double> box) => (box[2] - box[0]) * (box[3] - box[1]);
+    return overlap >= .85 * (area(x) + area(y) - overlap);
+  }
+
+  final ranked = candidates.indexed.toList()
+    ..sort((a, b) {
+      final byScore = b.$2.score.compareTo(a.$2.score);
+      return byScore != 0 ? byScore : a.$1.compareTo(b.$1);
+    });
+  final kept = <HtrRegion>{};
+  for (final (_, candidate) in ranked) {
+    final box = candidate.bbox;
+    if (!candidate.score.isFinite ||
+        box.any((v) => !v.isFinite) ||
+        box[2] <= box[0] ||
+        box[3] <= box[1])
+      continue;
+    if (!kept.any((r) => duplicate(candidate, r))) kept.add(candidate);
+  }
+  return candidates.where(kept.contains).toList();
+}
+
 final class _LayoutRegion extends Struct {
   @Float()
   external double x1, y1, x2, y2, score;
@@ -1582,7 +1615,7 @@ class _NativeLayout {
       final count = arena<Int>();
       final ptr = _detect(context, file.path.toNativeUtf8(allocator: arena), threshold, count);
       if (ptr == nullptr) return const [];
-      return List.generate(count.value, (i) {
+      final candidates = List.generate(count.value, (i) {
         final r = ptr[i];
         return HtrRegion(
           id: 'layout-$i',
@@ -1592,6 +1625,7 @@ class _NativeLayout {
           score: r.score,
         );
       });
+      return _distinctLayoutRegions(candidates);
     } finally {
       dir.deleteSync(recursive: true);
     }
