@@ -285,6 +285,25 @@ def parted(C):
     return C
 
 
+def hidden(C, last):
+    """Chapters whose number stands within a paragraph, `zu verdammen. 31. Ferner dürfte man`, are taken out of the chapter before."""
+    out = []
+    for i, c in enumerate(C):
+        out.append(c)
+        if not isinstance(c[0], int):
+            continue
+        end = C[i + 1][0] if i + 1 < len(C) else last + 1
+        for want in range(c[0] + 1, end if isinstance(end, int) else 0):
+            n, pg, h, T = out[-1]
+            for j, (k, t) in enumerate(T):
+                m = k == 'p' and re.search(rf'(?<=[.!?“):]) {want}\. ?(?=[„(\[]?[A-ZÄÖÜ])', t)
+                if m:
+                    out[-1] = [n, pg, h, T[:j] + [(k, t[: m.start()])]]
+                    out.append([want, pg, '', [(k, t[m.end() :])] + T[j + 1 :]])
+                    break
+    return out
+
+
 def book(v, b, mark, run):
     """{chapter: (page, heading, [(section, [texts])])} of a book given as {pages, chapters, start}"""
     a, z = b['pages']
@@ -327,6 +346,8 @@ def book(v, b, mark, run):
         ]
     if b.get('chapters'):
         C = chapters(P, b['chapters'], first, mark, limits)
+        if not mark:
+            C = hidden(C, b['chapters'])
     else:
         # Only what stands above the first paragraph is a title. Below it, a line in spaced type begins a section, or it is the address of a letter.
         i = next((i for i, (_, k, _) in enumerate(P) if k == 'p'), 0)
