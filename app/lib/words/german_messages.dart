@@ -336,7 +336,7 @@ const germanMessages = {
   'Persian Classics from Ganjoor': 'Persische Klassiker von Ganjoor',
   'Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of the Birds, the Alchemy of Happiness, Beyhaqi’s history, mystics and philosophers': 'Persische Klassiker, die der Persischen Digitalen Bibliothek fehlen: der ganze Golestan, Chayyam, die Konferenz der Vögel, das Elixier der Glückseligkeit, Beyhaqis Geschichtswerk, Mystiker und Philosophen',
   'Persian Poets in English': 'Persische Dichter auf Englisch',
-  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal': 'Ältere Übersetzungen neben dem persischen Text: das erste Buch von Rumis Masnavi, Khayyams Vierzeiler, Saadis Golestan, Gedichte von Hafis und Iqbal',
+  'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from all six, Khayyam’s quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal': 'Ältere Übersetzungen neben dem persischen Text: Rumis Masnavi, das erste Buch und eine Auswahl aus allen sechs, Khayyams Vierzeiler, Saadis Golestan, Gedichte von Hafis und Iqbal',
   'Church Fathers in English': 'Kirchenväter auf Englisch',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'Von Clemens von Rom bis zu Gregor dem Großen, in den Übersetzungen, die Philip Schaff und andere herausgaben',
   'Early Christian and Jewish Writings in English':

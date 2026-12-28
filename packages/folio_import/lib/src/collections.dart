@@ -654,7 +654,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'afb7cbc7bf2215df2004251803847b307389e806';
+const _persianCommit = 'cb624e6dfd922947418cb42665f689cb37d721cc';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1580,11 +1580,11 @@ final List<Collection> collections = [
     id: 'persian-translations',
     title: 'Persian Poets in English',
     about:
-        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s '
-        'quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal',
+        'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
+        'all six, Khayyam’s quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal',
     licence: 'LicenseRef-Public-Domain',
     credit:
-        'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
+        'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
     source: 'https://www.gutenberg.org',
     notes: const [
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
@@ -1593,6 +1593,8 @@ final List<Collection> collections = [
       'The verses of Hafez are translated freely, a whole ghazal at a time.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
+      'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '
+          'these summaries.',
       'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
     ],
     build: (info, work, fetch) async => importTei(

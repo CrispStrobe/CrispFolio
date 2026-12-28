@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
+  couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english). The typed
+  text was corrected after the book of 1898.
 - **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
   nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
   `speaker=` still asks for the exact name.

@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `afb7cbc7` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511); TEI in `cstr/crispfolio-sources` at `afb7cbc7` | 6 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `cb624e6d` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`); TEI in `cstr/crispfolio-sources` at `cb624e6d` | 7 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -242,15 +242,22 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 
 ### Persian Poets in English
 
-`tool/persian_tei.py` makes TEI of six translations that volunteers transcribed for Project Gutenberg;
+`tool/persian_tei.py` makes TEI of seven translations, six of which volunteers transcribed for Project Gutenberg;
 `tool/persian_translations_works.json` says which couplet renders which Persian one.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823 and 1883, and FitzGerald's poem in its last form from 1879. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
   seemed to fit better. What Redhouse has beyond a Persian couplet stands with the one before; for
   nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
+- **Rumi, *Masnavi*, selections from all six books (Whinfield).** 6,900 verses, two for a Persian couplet, which render 3,289 of the 25,635 couplets;
+  between them he tells in prose what happens (`1.s1`, `1.s2` and so on, 126 pieces). Somebody typed the edition of 1898 for the Internet Archive. We compared every word with
+  a scan of the printed book and restored its spelling of 74 words and, in 185 places,
+  its wording, headings and marks of notes ([list](../tool/whinfield_masnavi.json)). A language model (LaBSE) proposed the couplets, in the order of the text; each of the 181 sections
+  was then looked for on its own in the whole book, and we read all sections that were found elsewhere, had low values or skipped couplets.
+  Of 60 verses drawn at random 59 have the right couplet, one the next. What the Persian text lacks stands with the couplet before; a motto in book 1
+  and the conclusion by Rumi's son in book 6 are `1.w1` and `6.w1`.
 - **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
   on time (19.26 to 19.43) are not in the edition of 1920.
 - **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.

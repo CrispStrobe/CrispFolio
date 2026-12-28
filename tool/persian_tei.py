@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Makes TEI of old English translations of Persian poets, with the numbers of the Persian couplets.
 
-The input is a folder with the HTML files of Project Gutenberg (<number>.html); the works are listed in
-persian_translations_works.json. The translators number their own couplets, if any, and divide the text otherwise
-than the Persian editions; `places` says which couplet of the translation renders which Persian one. It was found
-with a list of words and then read through.
+The input is a folder with the HTML files of Project Gutenberg (<number>.html) and an EPUB of the Internet Archive
+(<name>.epub); the works are listed in persian_translations_works.json. The translators number their own couplets, if
+any, and divide the text otherwise than the Persian editions; `places` says which couplet of the translation renders
+which Persian one. It was found with a list of words or a language model and then read through.
 
     python3 tool/persian_tei.py <folder of HTML files> <folder for the TEI files> [id…]
 """
@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+import zipfile
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -246,7 +247,103 @@ def stanzas(work, page):
     return out
 
 
+def typed(section):
+    """A file of a typed book as lines, one for each heading, paragraph, verse and note, with a letter before it that
+    says what it is. The mark of a note is `[1]`."""
+    out = []
+    section = re.sub(r'<sup>(.*?)</sup>', lambda m: f'[{plain(m[1]).replace("l", "1")}]', section, flags=re.S)
+    for m in re.finditer(r'<h3[^>]*>(.*?)</h3>|<h4[^>]*>(.*?)</h4>|<li[^>]*>(.*?)</li>|<p[^>]*>(.*?)</p>', section, re.S):
+        kind = 'HSNP'[m.lastindex - 1]
+        lines = [v for v in map(plain, re.split(r'<br ?/>', m[m.lastindex])) if v]
+        if kind != 'P':
+            lines = [' '.join(lines)]
+        if lines == ['NOTES:']:
+            continue
+        out += [f'{"V" if len(lines) > 1 else kind} {v}' for v in lines]
+        out += ['-'] if len(lines) > 1 else []
+    return '\n'.join(out) + '\n'
+
+
+def corrected(text, words, places):
+    """[text] with the spelling and the words of the printed book. Each of [places] has to be there once."""
+    # `l. 400` is a line of a poem, and `liv. 1` a verse of the Koran.
+    text = re.sub(r'(?<=, )[I1]\. ?(?=\d)', 'l. ', text)
+    text = re.sub(r'(?<=Koran )([ivxlc]+\. )I\b', r'\g<1>1', text)
+    for word, right in words.items():
+        text = re.sub(rf'\b{word}\b', right, text)
+    for wrong, right in places:
+        assert text.count(wrong) == 1, (wrong, text.count(wrong))
+        text = text.replace(wrong, right)
+    # Quotation marks that were typed the wrong way round, or on the wrong side of a blank.
+    text = re.sub(r'(?<= )’ ?(?=\w)', '‘', text)
+    text = re.sub(r'(?<= )” ?(?=\w)', '“', text)
+    text = re.sub(r'(?<=\S) ”', '”', text).replace('.:\n', '.\n')
+    return re.sub(r'‘(?=[Tt](?:is|was|were|will|wixt|would)\b)|(?<=-)‘(?=[dlr][- ])', '’', text)
+
+
+def selections(work, book):
+    """Passages from several books, and what the translator tells between them. The runs say from which verse on which
+    Persian couplet is rendered: two verses each, unless the next run begins earlier. What is not in the Persian text
+    has a place of its own, `w1`. His summaries are `s1` and so on."""
+    out = []
+    with open(os.path.join(HERE, work['details']), encoding='utf-8') as f:
+        details = json.load(f)
+    for number, part in details['books'].items():
+        section = book.read(f'OEBPS/Text/Section000{number}.xhtml').decode()
+        lines = corrected(typed(section[section.index('</h2>'):]), details['words'], part['corrections']).split('\n')
+        out.append(f'<div type="textpart" subtype="book" n="{number}">\n')
+        open_marks, verse, summaries, last, telling = [], 0, 0, None, False
+        runs = part['places']
+
+        def text(line):
+            for mark in re.findall(r'\[(\d+)\]', line):
+                open_marks.append(int(mark))
+            return re.sub(r' ?\[(\d+)\]', r'⟦\1⟧', escape(line, False))
+
+        def noted(notes):
+            """Puts the notes of a story, which stand at its end, where their marks are."""
+            assert open_marks == list(range(1, len(notes) + 1)), (number, open_marks, notes)
+            for i in range(len(out)):
+                out[i] = re.sub(r'⟦(\d+)⟧', lambda m: f'<note>{escape(notes[int(m[1]) - 1], False)}</note>', out[i])
+            open_marks.clear()
+
+        notes = []
+        for kind, line in ((v[:1], v[2:]) for v in lines):
+            if notes and kind != 'N':
+                noted(notes)
+                notes = []
+            if telling and kind != 'P':
+                out.append('</div>\n')
+                telling = False
+            if kind == 'N':
+                notes.append(line)
+            elif kind in 'HS' and kind:
+                out.append(f'<head>{text(line)}</head>\n')
+                last = None
+            elif kind == 'P':
+                if not telling:
+                    summaries += 1
+                    out.append(f'<div type="textpart" subtype="summary" n="s{summaries}">\n')
+                out.append(f'<p>{text(line)}</p>\n')
+                telling, last = True, None
+            elif kind == 'V':
+                verse += 1
+                i = max(i for i, (_, start) in enumerate(runs) if start <= verse)
+                place, start = runs[i]
+                place = place if isinstance(place, str) else place + (verse - start) // 2
+                if place == last:
+                    out[-1] = out[-1][:-len('</l>\n')] + f' / {text(line)}</l>\n'
+                else:
+                    out.append(f'<l n="{place}">{text(line)}</l>\n')
+                last = place
+        assert not open_marks, (number, open_marks)
+        out.append('</div>\n')
+    return out
+
+
 def header(work):
+    source = (f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
+              else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
@@ -255,8 +352,7 @@ def header(work):
 <publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
 <sourceDesc><bibl>{escape(work['source'])}</bibl></sourceDesc>
 </fileDesc>
-<encodingDesc><p>Made by tool/persian_tei.py of CrispFolio from the text as volunteers transcribed it for Project Gutenberg
-(no. {work['gutenberg']}). The numbers are those of the Persian text of this program, not of the book:
+<encodingDesc><p>Made by tool/persian_tei.py of CrispFolio from the text as {source}. The numbers are those of the Persian text of this program, not of the book:
 what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.</p></encodingDesc>
 </teiHeader>
 <text xml:lang="eng"><body>
@@ -265,7 +361,8 @@ what the translator has beyond the Persian couplet stands with the one before. P
 
 
 def convert(work, page):
-    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas}[work['form']](work, page)
+    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas,
+            'selections': selections}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 
@@ -276,8 +373,12 @@ def main():
     for work in works:
         if only and work['id'] not in only:
             continue
-        with open(os.path.join(folder, f"{work['gutenberg']}.html"), encoding='utf-8') as f:
-            tei = convert(work, f.read())
+        if 'archive' in work:
+            with zipfile.ZipFile(os.path.join(folder, f"{work['archive']}.epub")) as book:
+                tei = convert(work, book)
+        else:
+            with open(os.path.join(folder, f"{work['gutenberg']}.html"), encoding='utf-8') as f:
+                tei = convert(work, f.read())
         ET.fromstring(tei.encode())
         path = os.path.join(target, work['file'])
         os.makedirs(os.path.dirname(path), exist_ok=True)

@@ -1648,6 +1648,7 @@ const textTitles = <String, String>{
   'pg2.clementina-homiliae-xi-xx': 'Homiliae [Sp.]',
   'masnavi-1': 'Masnavi-ye Maʿnavi', // the first of its six books
   'persian-en.rumi-mesnevi-redhouse': 'Masnavi-ye Maʿnavi',
+  'persian-en.rumi-masnavi-whinfield': 'Masnavi-ye Maʿnavi',
   'ocp.apocalypse-ezra-tischendorf': 'Apocalypsis Esdrae',
   'ocp.apocalypse-sedrach-james': 'Apocalypsis Sedrach',
   'ocp.aristeas-thackeray': 'Aristeae epistula ad Philocratem',

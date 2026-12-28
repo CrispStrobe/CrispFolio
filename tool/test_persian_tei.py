@@ -1,5 +1,9 @@
+import json
+import os
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 
 import persian_tei
 
@@ -92,6 +96,28 @@ class PersianTei(unittest.TestCase):
         top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
         self.assertEqual([(d.get('n'), d.find(N + 'head').text, [a.text for a in d.iter(N + 'ab')]) for d in top],
                          [('9', '1', ['aI / b', 'c / d']), ('f2', '2', ['aII / b', 'c / d']), ('2', '3', ['aIII / b', 'c / d'])])
+
+
+    def test_selections_have_the_numbers_of_the_verses_and_the_summaries_between_them(self):
+        page = ('<h2>BOOK I</h2><h3>Story I.<br/>The Lion.</h3><p>He tells<sup>l</sup> of a lion.</p><p>And a hare.</p><h4>Trust.</h4>'
+                '<p>a favor,<br/>b<br/><br/>c<sup>2</sup><br/>d,,<br/>e<br/>f<br/>g<br/>h</p><p>NOTES:</p>'
+                '<ol><li>Koran l. I.</li><li>See the Raz, I. 400.</li></ol><h3>Story II.</h3><p>”Tis x” said ’ y’<br/>z</p>')
+        details = {'words': {'favor': 'favour'}, 'books': {'1': {
+            'places': [[7, 1], [9, 5], ['w1', 7], [3, 9]], 'corrections': [['d,,', 'd,'], ['V ”Tis x', 'V ‘Tis x']]}}}
+        with tempfile.TemporaryDirectory() as folder:
+            with open(os.path.join(folder, 'd.json'), 'w', encoding='utf-8') as f:
+                json.dump(details, f)
+            with zipfile.ZipFile(os.path.join(folder, 'b.epub'), 'w') as book:
+                book.writestr('OEBPS/Text/Section0001.xhtml', page)
+            work = {**WORK, 'form': 'selections', 'archive': 'b', 'details': os.path.join(folder, 'd.json')}
+            with zipfile.ZipFile(os.path.join(folder, 'b.epub')) as book:
+                tei = persian_tei.convert(work, book)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual([(e.tag[len(N):], e.get('n'), ' '.join(''.join(e.itertext()).split())) for e in top], [
+            ('head', None, 'Story I. The Lion.'), ('div', 's1', 'He tellsKoran l. 1. of a lion. And a hare.'), ('head', None, 'Trust.'),
+            ('l', '7', 'a favour, / b'), ('l', '8', 'cSee the Raz, l. 400. / d,'), ('l', '9', 'e / f'), ('l', 'w1', 'g / h'),
+            ('head', None, 'Story II.'), ('l', '3', '’Tis x” said ‘y’ / z')])
+        self.assertEqual([n.text for n in top.iter(N + 'note')], ['Koran l. 1.', 'See the Raz, l. 400.'])
 
 
 if __name__ == '__main__':
