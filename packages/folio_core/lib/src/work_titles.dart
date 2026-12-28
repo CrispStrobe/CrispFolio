@@ -184,6 +184,9 @@ const workTitles = <String, Map<String, List<String>>>{
       'A Plea for the Christians',
     ],
   },
+  'Attar of Nishapur': {
+    'Manteq al-Teyr': ['Bird-Parliament'],
+  },
   'Augustine': {
     'Collatio Cum Maximino Arianorum Episcopum': ['Collatio cum Maximino episcopo Arianorum'],
     'Confessiones': ['Confessions', 'The Confessions'],

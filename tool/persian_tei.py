@@ -453,16 +453,34 @@ def table(work, page):
         yield '</div>\n'
 
 
+def retelling(work, page):
+    """A poem that retells the Persian one freely and in an order of its own, from a table with a verse in each row: the
+    place in the Persian text, the page of the book, the verse and the note on it. A place is a whole section, `7.2`, or
+    some couplets of it, `19.2.38-47`; what is not in the Persian text is `w1`. The verses of a place are one passage."""
+    found = {}
+    last = None
+    for row in page.rstrip('\n').split('\n')[1:]:
+        place, _, verse, note = row.split('\t')
+        assert place == last or place not in found, place
+        found.setdefault(place, []).append(marked(verse, [note] if note else []))
+        last = place
+    for place, lines in found.items():
+        levels = place.split('.')
+        yield from (f'<div type="textpart" subtype="{kind}" n="{n}">\n' for kind, n in zip(('chapter', 'section', 'couplets'), levels))
+        yield '<ab>' + ' /\n'.join(lines) + '</ab>\n' + '</div>\n' * len(levels)
+
+
 def header(work):
     german = work.get('language') == 'de'
     licence = ('<licence target="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</licence>' if 'perseus' in work
                else '<licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence>')
     beyond = ('what the translator has beyond the Persian text has numbers with a w. The poems stand in his order.' if 'perseus' in work
+              else 'he retells it in an order of his own, and what is not in it has numbers with a w.' if work['form'] == 'retelling'
               else 'what the translator has beyond the Persian text has numbers with a w. Preface and footnotes are left out.' if 'table' in work
               else 'what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.')
     source = (f"the Perseus Digital Library has it ({work['perseus']}.xml in PerseusDL/canonical-farsiLit),\n"
               'prepared by Maryam Foradi and Saeed Majidi, with some errors corrected' if 'perseus' in work
-              else f"programs read it from {'two scans' if ',' in work['scans'] else 'a scan'} of the printed book in the Internet Archive\n({work['scans']}), three readings that were compared word by word" if 'table' in work
+              else f"programs read it from {'two scans' if ',' in work['scans'] else 'a scan'} of the printed book in the Internet Archive\n({work['scans']}), {'the texts of two printings' if work['form'] == 'retelling' else 'three readings'} that were compared word by word" if 'table' in work
               else f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
               else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
@@ -483,7 +501,7 @@ def header(work):
 
 def convert(work, page):
     body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas,
-            'selections': selections, 'divan': divan, 'table': table}[work['form']](work, page)
+            'selections': selections, 'divan': divan, 'table': table, 'retelling': retelling}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 

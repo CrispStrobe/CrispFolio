@@ -152,6 +152,16 @@ class PersianTei(unittest.TestCase):
         self.assertIn('from a scan of', persian_tei.header(work))
         self.assertIn('from two scans of', persian_tei.header({**work, 'scans': 's, t'}))
 
+    def test_a_retelling_has_the_verses_of_a_place_in_one_passage(self):
+        page = 'place\tpage\tline\tnote\n7.2\t1\ta\t\n7.2\t1\tb\tA note.\nw1\t2\tc\t\n5.1.3-8\t2\td\t\n'
+        work = {**WORK, 'form': 'retelling', 'table': 't.tsv', 'scans': 'a, b'}
+        tei = persian_tei.convert(work, page)
+        self.assertEqual(places(tei)[0], {'7.2': 'a / bA note.', 'w1': 'c', '5.1.3-8': 'd'})
+        self.assertIn('<ab>a /\nb<note>A note.</note></ab>', tei)
+        self.assertIn('the texts of two printings that were compared', tei)
+        with self.assertRaises(AssertionError):
+            persian_tei.convert(work, page + '7.2\t3\te\t\n')
+
 
 if __name__ == '__main__':
     unittest.main()

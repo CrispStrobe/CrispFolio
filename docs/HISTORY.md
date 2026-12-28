@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
+  retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
+  19.2.40 finds it.
 - **Source checks.** An offline CPU run imported 30 files with 1,526,624
   tokens. All 15,309 matched translation passages led back to the same
   passage through the Persian original. Clarke’s Hafez had 4,158 matches,
