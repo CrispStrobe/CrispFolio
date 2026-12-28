@@ -161,6 +161,8 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right
+  ([table](DESIGN.md#points-and-accents)). The measuring program no longer gets out of step at a mark without a letter, which had cost al-Ġazālī 6 points.
 - ***Shitah Mekubetzet* on Ketubot and Rabbeinu Chananel on Shabbat**, 1.2 million words, among the Hebrew books from Wikisource
   ([how to cite them](SOURCES.md#hebrew-books-from-wikisource)).
 - **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,

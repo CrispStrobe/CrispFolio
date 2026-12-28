@@ -140,8 +140,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Hebrew and Arabic pointing
 
-- **FD-32** Compare sentence-level context with the third Hebrew model on
-  held-out works. Measure errors in choosing between known vocalizations.
+- **FD-32** Measure errors in choosing between known vocalizations. Medieval verse is the weakest kind of Hebrew, with
+  [73 % of the words right](DESIGN.md#points-and-accents), and more context alone does not help it. Look for pointed verse with a clear licence to teach the model.
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
