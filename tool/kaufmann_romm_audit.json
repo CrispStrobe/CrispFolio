@@ -1,0 +1,277 @@
+{
+  "scope": "Same-language lexical evidence only; no reviewed semantic alignment or declared canonical equivalence",
+  "kaufmann_source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+  "counts": {
+    "lexical-same-ref-candidate": 1764,
+    "review-weak-or-tied": 2259,
+    "abstain-source-reference-ambiguous": 45,
+    "abstain-short-or-missing": 1
+  },
+  "by_work": {
+    "mishnah-berakhot": {
+      "lexical-same-ref-candidate": 32,
+      "review-weak-or-tied": 22
+    },
+    "mishnah-peah": {
+      "review-weak-or-tied": 35,
+      "lexical-same-ref-candidate": 31
+    },
+    "mishnah-demai": {
+      "review-weak-or-tied": 23,
+      "lexical-same-ref-candidate": 29,
+      "abstain-source-reference-ambiguous": 1
+    },
+    "mishnah-kilayim": {
+      "review-weak-or-tied": 32,
+      "lexical-same-ref-candidate": 45
+    },
+    "mishnah-sheviit": {
+      "review-weak-or-tied": 60,
+      "lexical-same-ref-candidate": 27
+    },
+    "mishnah-terumot": {
+      "lexical-same-ref-candidate": 52,
+      "review-weak-or-tied": 48
+    },
+    "mishnah-maasrot": {
+      "review-weak-or-tied": 24,
+      "lexical-same-ref-candidate": 16
+    },
+    "mishnah-maaser-sheni": {
+      "review-weak-or-tied": 33,
+      "lexical-same-ref-candidate": 23
+    },
+    "mishnah-challah": {
+      "review-weak-or-tied": 26,
+      "lexical-same-ref-candidate": 11
+    },
+    "mishnah-orlah": {
+      "review-weak-or-tied": 16,
+      "lexical-same-ref-candidate": 18
+    },
+    "mishnah-bikkurim": {
+      "lexical-same-ref-candidate": 13,
+      "review-weak-or-tied": 16,
+      "abstain-source-reference-ambiguous": 8
+    },
+    "mishnah-shabbat": {
+      "lexical-same-ref-candidate": 38,
+      "review-weak-or-tied": 98
+    },
+    "mishnah-eruvin": {
+      "lexical-same-ref-candidate": 38,
+      "review-weak-or-tied": 55,
+      "abstain-source-reference-ambiguous": 1
+    },
+    "mishnah-pesachim": {
+      "lexical-same-ref-candidate": 28,
+      "review-weak-or-tied": 58
+    },
+    "mishnah-shekalim": {
+      "review-weak-or-tied": 39,
+      "lexical-same-ref-candidate": 13
+    },
+    "mishnah-yoma": {
+      "lexical-same-ref-candidate": 22,
+      "review-weak-or-tied": 34
+    },
+    "mishnah-sukkah": {
+      "review-weak-or-tied": 41,
+      "lexical-same-ref-candidate": 8
+    },
+    "mishnah-beitzah": {
+      "review-weak-or-tied": 21,
+      "lexical-same-ref-candidate": 20
+    },
+    "mishnah-rosh-hashanah": {
+      "lexical-same-ref-candidate": 17,
+      "review-weak-or-tied": 16
+    },
+    "mishnah-ta-anit": {
+      "lexical-same-ref-candidate": 19,
+      "review-weak-or-tied": 12
+    },
+    "mishnah-megillah": {
+      "review-weak-or-tied": 19,
+      "lexical-same-ref-candidate": 13
+    },
+    "mishnah-moed-katan": {
+      "review-weak-or-tied": 10,
+      "lexical-same-ref-candidate": 13
+    },
+    "mishnah-chagigah": {
+      "review-weak-or-tied": 15,
+      "lexical-same-ref-candidate": 8
+    },
+    "mishnah-yevamot": {
+      "lexical-same-ref-candidate": 73,
+      "review-weak-or-tied": 53
+    },
+    "mishnah-ketubot": {
+      "lexical-same-ref-candidate": 45,
+      "review-weak-or-tied": 63
+    },
+    "mishnah-nedarim": {
+      "lexical-same-ref-candidate": 40,
+      "review-weak-or-tied": 50
+    },
+    "mishnah-nazir": {
+      "lexical-same-ref-candidate": 33,
+      "review-weak-or-tied": 25,
+      "abstain-source-reference-ambiguous": 1
+    },
+    "mishnah-sotah": {
+      "lexical-same-ref-candidate": 27,
+      "review-weak-or-tied": 36
+    },
+    "mishnah-gittin": {
+      "review-weak-or-tied": 43,
+      "lexical-same-ref-candidate": 29
+    },
+    "mishnah-kiddushin": {
+      "lexical-same-ref-candidate": 22,
+      "review-weak-or-tied": 25
+    },
+    "mishnah-bava-kamma": {
+      "lexical-same-ref-candidate": 28,
+      "review-weak-or-tied": 21,
+      "abstain-source-reference-ambiguous": 27,
+      "abstain-short-or-missing": 1
+    },
+    "mishnah-bava-metzia": {
+      "lexical-same-ref-candidate": 37,
+      "review-weak-or-tied": 61
+    },
+    "mishnah-bava-batra": {
+      "review-weak-or-tied": 47,
+      "lexical-same-ref-candidate": 39
+    },
+    "mishnah-sanhedrin": {
+      "lexical-same-ref-candidate": 30,
+      "review-weak-or-tied": 41
+    },
+    "mishnah-makkot": {
+      "review-weak-or-tied": 13,
+      "lexical-same-ref-candidate": 21
+    },
+    "mishnah-shevuot": {
+      "lexical-same-ref-candidate": 36,
+      "review-weak-or-tied": 25
+    },
+    "mishnah-eduyot": {
+      "lexical-same-ref-candidate": 28,
+      "review-weak-or-tied": 44
+    },
+    "mishnah-avodah-zarah": {
+      "review-weak-or-tied": 32,
+      "abstain-source-reference-ambiguous": 1,
+      "lexical-same-ref-candidate": 15
+    },
+    "mishnah-pirkei-avot": {
+      "lexical-same-ref-candidate": 38,
+      "review-weak-or-tied": 44
+    },
+    "mishnah-horayot": {
+      "lexical-same-ref-candidate": 11,
+      "review-weak-or-tied": 8
+    },
+    "mishnah-zevachim": {
+      "lexical-same-ref-candidate": 71,
+      "abstain-source-reference-ambiguous": 1,
+      "review-weak-or-tied": 29
+    },
+    "mishnah-menachot": {
+      "lexical-same-ref-candidate": 40,
+      "review-weak-or-tied": 46
+    },
+    "mishnah-chullin": {
+      "lexical-same-ref-candidate": 17,
+      "review-weak-or-tied": 52,
+      "abstain-source-reference-ambiguous": 2
+    },
+    "mishnah-bekhorot": {
+      "review-weak-or-tied": 33,
+      "lexical-same-ref-candidate": 38
+    },
+    "mishnah-arakhin": {
+      "review-weak-or-tied": 24,
+      "lexical-same-ref-candidate": 26
+    },
+    "mishnah-temurah": {
+      "lexical-same-ref-candidate": 20,
+      "review-weak-or-tied": 14
+    },
+    "mishnah-keritot": {
+      "lexical-same-ref-candidate": 27,
+      "review-weak-or-tied": 15
+    },
+    "mishnah-meilah": {
+      "lexical-same-ref-candidate": 14,
+      "review-weak-or-tied": 23
+    },
+    "mishnah-tamid": {
+      "lexical-same-ref-candidate": 23,
+      "review-weak-or-tied": 11
+    },
+    "mishnah-middot": {
+      "lexical-same-ref-candidate": 19,
+      "review-weak-or-tied": 14
+    },
+    "mishnah-kinnim": {
+      "review-weak-or-tied": 7,
+      "lexical-same-ref-candidate": 8
+    },
+    "mishnah-kelim": {
+      "review-weak-or-tied": 177,
+      "lexical-same-ref-candidate": 73
+    },
+    "mishnah-oholot": {
+      "review-weak-or-tied": 66,
+      "lexical-same-ref-candidate": 65,
+      "abstain-source-reference-ambiguous": 1
+    },
+    "mishnah-negaim": {
+      "lexical-same-ref-candidate": 58,
+      "review-weak-or-tied": 55
+    },
+    "mishnah-parah": {
+      "lexical-same-ref-candidate": 45,
+      "review-weak-or-tied": 51
+    },
+    "mishnah-tahorot": {
+      "review-weak-or-tied": 49,
+      "lexical-same-ref-candidate": 40
+    },
+    "mishnah-mikvaot": {
+      "review-weak-or-tied": 41,
+      "lexical-same-ref-candidate": 29,
+      "abstain-source-reference-ambiguous": 1
+    },
+    "mishnah-niddah": {
+      "lexical-same-ref-candidate": 23,
+      "review-weak-or-tied": 52
+    },
+    "mishnah-makhshirin": {
+      "review-weak-or-tied": 45,
+      "lexical-same-ref-candidate": 8
+    },
+    "mishnah-zavim": {
+      "lexical-same-ref-candidate": 15,
+      "review-weak-or-tied": 16
+    },
+    "mishnah-tevul-yom": {
+      "review-weak-or-tied": 19,
+      "lexical-same-ref-candidate": 7
+    },
+    "mishnah-yadayim": {
+      "lexical-same-ref-candidate": 7,
+      "review-weak-or-tied": 15
+    },
+    "mishnah-oktzin": {
+      "lexical-same-ref-candidate": 5,
+      "review-weak-or-tied": 21,
+      "abstain-source-reference-ambiguous": 1
+    }
+  },
+  "examples_requiring_review": []
+}
