@@ -12,6 +12,7 @@ import '../data/reading_view.dart';
 import '../data/sessions.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/hits.dart' show isText;
 import '../parts/save_file.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
@@ -62,6 +63,18 @@ Future<_ResolvedAsset> _resolveAsset(Shelf shelf, String id) async {
     // Offline or corpus index unavailable; fall back to the raw asset ID.
   }
   return _ResolvedAsset(id: id, title: id);
+}
+
+bool _readingText(Shelf shelf, String id) {
+  for (final info in shelf.packs) {
+    if (info.id == id) return isText(info);
+  }
+  for (final entry in catalogue.followedBy(hadithEditions)) {
+    final info = entry.info();
+    if (info.id == id) return isText(info);
+  }
+  // An uninstalled text in the extended corpus can still be downloaded.
+  return true;
 }
 
 String _displayAssetTitle(Shelf shelf, String id) {
@@ -499,7 +512,7 @@ class _SessionsTab extends StatelessWidget {
   const _SessionsTab();
 
   Future<void> _createNewSession(BuildContext context) async {
-    final picked = await _pickAsset(context, title: tr('Choose primary asset'));
+    final picked = await _pickAsset(context, title: tr('Choose primary asset'), onlyTexts: true);
     if (picked == null || !context.mounted) return;
     await showSaveSessionDialog(context, primaryId: picked.id, defaultName: picked.title);
   }
@@ -523,7 +536,11 @@ class _SessionsTab extends StatelessWidget {
       excludeIds: session.assetIds.toSet(),
     );
     if (picked == null) return;
-    await shelf.sessions.addAssetToSession(session.id, picked.id);
+    await shelf.sessions.addAssetToSession(
+      session.id,
+      picked.id,
+      parallel: _readingText(shelf, picked.id),
+    );
   }
 
   @override
@@ -561,6 +578,7 @@ class _SessionsTab extends StatelessWidget {
             onToggleFavorite: () => unawaited(store.toggleSessionFavorite(session.id)),
             onAddAsset: () => unawaited(_addAsset(context, session)),
             onRemoveAsset: (id) => unawaited(store.removeAssetFromSession(session.id, id)),
+            onPromoteAsset: (id) => unawaited(store.setPrimaryAsset(session.id, id)),
             onRename: () => unawaited(_renameSession(context, session)),
             onDelete: () => unawaited(store.deleteSession(session.id)),
           ),
@@ -577,6 +595,7 @@ class _SessionCard extends StatelessWidget {
     required this.onToggleFavorite,
     required this.onAddAsset,
     required this.onRemoveAsset,
+    required this.onPromoteAsset,
     required this.onRename,
     required this.onDelete,
   });
@@ -587,6 +606,7 @@ class _SessionCard extends StatelessWidget {
   final VoidCallback onToggleFavorite;
   final VoidCallback onAddAsset;
   final ValueChanged<String> onRemoveAsset;
+  final ValueChanged<String> onPromoteAsset;
   final VoidCallback onRename;
   final VoidCallback onDelete;
 
@@ -596,6 +616,7 @@ class _SessionCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final missing = shelf.sessions.missingAssets(session).toSet();
+    final promotable = session.comparedIds.where((id) => _readingText(shelf, id)).toSet();
     final primaryInfo = shelf.packs.where((p) => p.id == session.primaryId).firstOrNull;
     final refText = session.ref == null
         ? null
@@ -658,14 +679,25 @@ class _SessionCard extends StatelessWidget {
               children: [
                 for (final id in session.assetIds)
                   InputChip(
+                    selected: id == session.primaryId,
+                    showCheckmark: false,
+                    tooltip: id == session.primaryId
+                        ? tr('Primary asset')
+                        : promotable.contains(id)
+                        ? tr('Make primary asset')
+                        : null,
                     avatar: Icon(
                       missing.contains(id) ? Icons.cloud_off_outlined : Icons.check_circle_outline,
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
                     label: Text(_displayAssetTitle(shelf, id)),
+                    onPressed: promotable.contains(id) ? () => onPromoteAsset(id) : null,
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
-                    onDeleted: () => onRemoveAsset(id),
+                    onDeleted:
+                        id == session.primaryId && promotable.isEmpty && session.assetIds.length > 1
+                        ? null
+                        : () => onRemoveAsset(id),
                   ),
               ],
             ),
@@ -1027,7 +1059,9 @@ class _FavoritesTab extends StatelessWidget {
                   PopupMenuButton<String>(
                     tooltip: tr('Add to session'),
                     icon: const Icon(Icons.playlist_add),
-                    onSelected: (sessionId) => unawaited(store.addAssetToSession(sessionId, id)),
+                    onSelected: (sessionId) => unawaited(
+                      store.addAssetToSession(sessionId, id, parallel: _readingText(shelf, id)),
+                    ),
                     itemBuilder: (_) => [
                       for (final s in sessions) PopupMenuItem(value: s.id, child: Text(s.name)),
                     ],
@@ -1051,10 +1085,15 @@ Future<_ResolvedAsset?> _pickAsset(
   required String title,
   Set<String> excludeIds = const {},
   bool onlyDownloadable = false,
+  bool onlyTexts = false,
 }) => showDialog<_ResolvedAsset>(
   context: context,
-  builder: (_) =>
-      _AssetPickerDialog(title: title, excludeIds: excludeIds, onlyDownloadable: onlyDownloadable),
+  builder: (_) => _AssetPickerDialog(
+    title: title,
+    excludeIds: excludeIds,
+    onlyDownloadable: onlyDownloadable,
+    onlyTexts: onlyTexts,
+  ),
 );
 
 class _AssetPickerDialog extends StatefulWidget {
@@ -1062,11 +1101,13 @@ class _AssetPickerDialog extends StatefulWidget {
     required this.title,
     this.excludeIds = const {},
     this.onlyDownloadable = false,
+    this.onlyTexts = false,
   });
 
   final String title;
   final Set<String> excludeIds;
   final bool onlyDownloadable;
+  final bool onlyTexts;
 
   @override
   State<_AssetPickerDialog> createState() => _AssetPickerDialogState();
@@ -1084,7 +1125,7 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
 
     if (!widget.onlyDownloadable) {
       for (final info in shelf.packs) {
-        if (seen.add(info.id)) {
+        if ((!widget.onlyTexts || isText(info)) && seen.add(info.id)) {
           candidates.add(_ResolvedAsset(id: info.id, title: info.shownTitle));
         }
       }
@@ -1093,7 +1134,7 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
       final info = entry.info();
       if (widget.onlyDownloadable && shelf.has(info.id)) continue;
       if ((storeBuild || shelf.forStore) && !info.licence.storeSafe) continue;
-      if (seen.add(info.id)) {
+      if ((!widget.onlyTexts || isText(info)) && seen.add(info.id)) {
         candidates.add(
           _ResolvedAsset(
             id: info.id,

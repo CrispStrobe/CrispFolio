@@ -59,8 +59,22 @@ void main() {
     expect(shelf.sessions.sessionById(s1.id)!.assetIds, ['gnt', 'vulgate', 'lex']);
     expect(shelf.sessions.missingAssets(shelf.sessions.sessionById(s1.id)!), ['lex']);
 
+    // Promote a secondary asset to primary without losing the previous primary.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['gnt']);
+    await shelf.sessions.setPrimaryAsset(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['vulgate']);
+
     // Removing primary promotes the next asset rather than leaving an empty primary.
     await shelf.sessions.removeAssetFromSession(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
+
+    // A companion dictionary cannot take the place of the last reading text.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'lex');
+    await shelf.sessions.removeAssetFromSession(s1.id, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
 
