@@ -54,21 +54,33 @@ Future<SentenceDirections> sentenceDirections(
   void Function(double done)? onProgress,
 }) async {
   final all = pieces.source.length + pieces.translation.length;
-  var done = 0, width = 0;
+  var done = 0, width = 0, dimension = 0;
   Future<Float32List> directions(List<String> pieces) async {
     final rows = <Float32List>[];
     if (pieces.isEmpty) return Float32List(0);
     await for (final row in encoder.encode([for (final p in pieces) forModel(model, p)])) {
-      rows.add(row);
+      if (rows.length >= pieces.length ||
+          row.isEmpty ||
+          row.any((x) => !x.isFinite) ||
+          (rows.isNotEmpty && row.length != rows.first.length)) {
+        throw const FormatException('Invalid embedding batch');
+      }
+      rows.add(Float32List.fromList(row));
       onProgress?.call(++done / all);
     }
+    if (rows.length != pieces.length) throw const FormatException('Invalid embedding batch');
     final average = Float32List(rows.first.length);
     for (final row in rows) {
       for (var i = 0; i < row.length; i++) {
         average[i] += row[i] / rows.length;
       }
     }
-    width = (average.length + 3) ~/ 4 * 4;
+    final nextWidth = (average.length + 3) ~/ 4 * 4;
+    if (dimension != 0 && dimension != average.length) {
+      throw const FormatException('Invalid embedding batch');
+    }
+    dimension = average.length;
+    width = nextWidth;
     final out = Float32List(rows.length * width);
     for (final (r, row) in rows.indexed) {
       final own = Float32List.sublistView(out, r * width, (r + 1) * width);

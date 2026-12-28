@@ -2,7 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "Export estimated chapter comparisons as documents, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
+  "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
   'Nobody offers the text "{0}" for download.':

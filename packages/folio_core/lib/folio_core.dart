@@ -66,6 +66,7 @@ export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/universal.dart';
 export 'src/renderings.dart';
+export 'src/bilingual_concordance.dart';
 export 'src/word_pairs.dart';
 export 'src/word_stem.dart';
 export 'src/word_study.dart';

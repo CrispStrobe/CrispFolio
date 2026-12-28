@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
+import 'package:xml/xml.dart';
 
 const _greekRevision = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
 const _petersRevision = '0282c8ffd368230fd484a3d506320cf0bf39681a';
@@ -152,11 +153,40 @@ void main() {
     expect(csv, contains('chapter-estimate'));
     final plain = utf8.decode(exportText(greek, 'text', beside: [peters], passages: [0]));
     expect(plain, contains('not a verified sentence or word alignment'));
-    for (final format in ['tei', 'tmx']) {
-      expect(
-        () => exportText(greek, format, beside: [peters], passages: [0]),
-        throwsA(isA<UserError>()),
+    expect(
+      () => exportText(greek, 'tmx', beside: [peters], passages: [0]),
+      throwsA(isA<UserError>()),
+    );
+    for (final (a, b) in [(greek, peters), (peters, greek)]) {
+      final tei = XmlDocument.parse(
+        utf8.decode(exportText(a, 'tei', beside: [b], passages: [0, 1])),
       );
+      final documents = tei
+          .findAllElements('text')
+          .where((e) => e.getAttribute('n') != null)
+          .toList();
+      expect(documents.map((e) => e.getAttribute('n')), [a.info.id, b.info.id]);
+      expect(tei.findAllElements('licence').map((e) => e.getAttribute('corresp')), [
+        '#edition0',
+        '#edition1',
+      ]);
+      expect(documents.map((e) => e.getAttribute('xml:id')), ['edition0', 'edition1']);
+
+      for (final (i, edition) in [a, b].indexed) {
+        final refs = documents[i].findAllElements('ab').map((e) => e.getAttribute('n'));
+        expect(
+          refs,
+          everyElement(isIn([for (var p = 0; p < edition.passageCount; p++) edition.refs[p]])),
+        );
+      }
+      final ids = tei.findAllElements('ab').map((e) => e.getAttribute('xml:id')).toSet();
+      expect(tei.findAllElements('linkGrp').single.getAttribute('type'), 'chapter-estimate');
+      for (final link in tei.findAllElements('link')) {
+        expect(
+          link.getAttribute('target')!.split(' ').map((s) => s.substring(1)),
+          everyElement(isIn(ids)),
+        );
+      }
     }
     expect(utf8.decode(exportText(peters, 'tei', passages: [0])), contains('n="1.1.1"'));
   });
@@ -231,6 +261,26 @@ void main() {
         expect(improved / n, greaterThan(.95));
         expect(improved, greaterThan(old));
         _partition(source, target);
+        // Actual edition bytes: check conservative statistical refinement in
+        // one chapter per book. This is coverage, not sentence-level gold.
+        var windows = 0, accepted = 0;
+        for (final anchor in map.source.where((a) => a.key.endsWith('.1'))) {
+          final p = source.passageOf(anchor.token);
+          final window = refinementWindow(source, p, target);
+          if (window == null) continue;
+          windows++;
+          final result = await ParallelRefinement.build(source, target, window);
+          accepted += result.spans.length;
+          for (final span in result.spans) {
+            expect(span.from, greaterThanOrEqualTo(window.from));
+            expect(span.to, lessThanOrEqualTo(window.to));
+            expect(span.start, greaterThanOrEqualTo(window.start));
+            expect(span.end, lessThanOrEqualTo(window.end));
+          }
+        }
+        print(
+          '${source.info.language} -> ${target.info.language}: $windows actual chapter windows; $accepted proposed statistical spans.',
+        );
       }
     },
     skip: greekFile == null || petersFile == null

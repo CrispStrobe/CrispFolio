@@ -257,6 +257,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     provenance. Follow [DIA-01 to DIA-10](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)
     one branch at a time.
 23. **Scholarly reading and comparison**
+    - Independent panes with scroll-end synchronization, bounded sentence
+      refinement, linked-word concordance and comparative TEI are implemented;
+      extend the [Aristotle checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence)
+      to more independent reviewed pairs. Use the existing word confidence,
+      correction, collation and citation features rather than duplicating them.
     - Benchmark the selectable awesome-align and SimAlign methods against gold
       alignments for `grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en` and `hbo-de`.
       Compare the multilingual BERT results with multilingual E5 before

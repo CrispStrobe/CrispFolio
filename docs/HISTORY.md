@@ -24,6 +24,12 @@ Completed plan items and lanes, newest first.
   from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
 - **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
   could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
+- **Independent scholarly reading.** Separate scroll panes with optional
+  scroll-end lock, bounded sentence proposals with digest-guarded local
+  reuse, bilingual concordance from stored word links, and comparative TEI
+  with edition-local references and estimated links. See the
+  [scope and checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).
+
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
