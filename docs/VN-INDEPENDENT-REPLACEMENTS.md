@@ -19,3 +19,9 @@ Independent comparison with the archived print's OCR, with beginning/end delimit
 - John of St Thomas, Cajetan, Molina, Báñez and other translation gaps remain open, not filled by Latin editions or unrelated translations.
 
 See the [complete exclusion register](VN-WITHHELD-EDITIONS.md) and `tool/vn_alternative_sources.json` for current per-language status.
+
+## Publication and reader verification
+
+[Publication job 52399237345](https://github.com/CrispStrobe/CrispFolio/actions/runs/52399237345) succeeded: one witness, 82,776 bytes, [HF d7ac5dda9c08fac56c1ae105b48ce6b37210310e](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d7ac5dda9c08fac56c1ae105b48ce6b37210310e). Independent `tool/vn_replacements_index.py --revision d7ac5dda9c08fac56c1ae105b48ce6b37210310e` verified the exact audit, raw TEI, section counts, author/work/source/variant catalogue and manifest at that revision. Registry and immutable HF pin are matched before reader generation. The dedicated independent-historical-translation collection is only generated when the verified pin is present and validates the payload digest on import. The VN English rights hold remains; the separate Davidson edition is now a genuine independent alternative.
+
+Local reader smoke on the exact TEI: 69 passages, 13,787 tokens, references `0.1` through `7.6`. The targeted Dart test confirms store-safe PD, the correct immutable URL, and rejection of altered bytes; 16 focused Python tests passed. Reproduce the actual-source smoke with `dart run tool/vn_replacement_smoke.dart PATH_TO_PINNED_TEI` from `packages/folio_import`.

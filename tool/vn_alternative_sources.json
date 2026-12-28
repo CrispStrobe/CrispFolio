@@ -32,14 +32,17 @@
       "url": "https://bonaventure.wrootpress.com/"
     },
     {
-      "status": "staged-for-publication",
+      "status": "independent-hf-verified",
       "language": "en",
       "licence": "LicenseRef-Public-Domain",
-      "coverage": "Davidson 1887 historical translation body, Prologue and I–VII (69 paragraphs); print OCR agreement 97.5%, excluding website numbers; introduction/printed footnotes not included. Pending HF publication and readback.",
+      "coverage": "Davidson 1887 historical translation body, Prologue and I–VII (69 paragraphs); print OCR agreement 97.5%, excluding website numbers; introduction/printed footnotes not included. Publisher and independent HF readback verified.",
       "url": "https://adfonteslibrary.org/work-bonaventure-itinerarium",
       "tier": "A",
       "registry": "tool/vn_replacements.json",
-      "sha256": "b8e5089488ffddf2d5c40ad272654e7129d2ad797b654a133d8ae7055546027e"
+      "sha256": "b8e5089488ffddf2d5c40ad272654e7129d2ad797b654a133d8ae7055546027e",
+      "hf_revision": "d7ac5dda9c08fac56c1ae105b48ce6b37210310e",
+      "path": "authors/bonaventure/works/itinerarium-mentis-in-deum/davidson-1887-adfontes/en-tei.xml",
+      "reader_id": "vn-independent-replacements.davidson-1887-adfontes"
     }
   ],
   "ordinatio:la": [

@@ -103,6 +103,7 @@ import 'vetera_library_a.g.dart' deferred as vetera_library_a;
 import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'vn_independent_replacements.g.dart' deferred as vn_independent_replacements;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
@@ -112,6 +113,8 @@ import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 const hasLtaExpansion = true;
 
 const hasAuthorExpansion = true;
+
+const hasVnIndependentReplacements = true;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -137,6 +140,9 @@ Future<String> rowsOf(String collection) async {
     case 'vetera-library-b':
       await vetera_library_b.loadLibrary();
       return vetera_library_b.rows;
+    case 'vn-independent-replacements':
+      await vn_independent_replacements.loadLibrary();
+      return vn_independent_replacements.rows;
     case 'vetera-commentaries-a':
       await vetera_commentaries_a.loadLibrary();
       return vetera_commentaries_a.rows;
