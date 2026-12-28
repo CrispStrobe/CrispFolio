@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Choose editions to study together": "Choisir les éditions à étudier ensemble",
+  "Study a collection": "Étudier une collection",
+  "Edition gloss": "Glose de l’édition",
   "Today’s reading": "Lecture du jour",
   "Copy progress": "Copier la progression",
   "Reading progress copied": "Progression copiée",

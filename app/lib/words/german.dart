@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Choose editions to study together": "Ausgaben zum gemeinsamen Lernen auswählen",
+  "Study a collection": "Mit einer Sammlung lernen",
+  "Edition gloss": "Glosse der Ausgabe",
   "Today’s reading": "Heutige Lektüre",
   "Copy progress": "Fortschritt kopieren",
   "Reading progress copied": "Lesefortschritt kopiert",

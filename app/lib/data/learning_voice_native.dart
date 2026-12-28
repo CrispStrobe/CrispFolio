@@ -10,9 +10,9 @@ String _voiceLanguage(String language) => switch (language.split('-').first) {
 
 Future<List<(String, String)>> localVoices(String language) async {
   try {
-    final voices = await _channel.invokeListMethod<Object?>(
-      'voices', {'language': _voiceLanguage(language)},
-    );
+    final voices = await _channel.invokeListMethod<Object?>('voices', {
+      'language': _voiceLanguage(language),
+    });
     return [
       for (final voice in voices ?? const [])
         if (voice is Map && voice['id'] is String && voice['label'] is String)
@@ -29,8 +29,11 @@ Future<bool> speak(String language, String voice, String word) async {
   if (word.trim().isEmpty) return false;
   try {
     return await _channel.invokeMethod<bool>('speak', {
-      'language': _voiceLanguage(language), 'voice': voice, 'word': word,
-    }) ?? false;
+          'language': _voiceLanguage(language),
+          'voice': voice,
+          'word': word,
+        }) ??
+        false;
   } on PlatformException {
     return false;
   } on MissingPluginException {

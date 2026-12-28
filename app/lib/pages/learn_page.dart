@@ -12,6 +12,7 @@ import '../parts/save_file.dart';
 import '../parts/hits.dart' show isText;
 import '../theme.dart';
 import '../words/words.dart';
+import 'reader_page.dart' show openReader;
 
 /// Local learner workspace. A degree of vocabulary recognition is not
 /// equivalent to comprehension, parsing or translation expertise.
@@ -98,8 +99,9 @@ class _LearnPageState extends State<LearnPage> {
   }
 
   Future<void> _selectCollection(Shelf shelf) async {
-    final selected = <String>{...?_deck?.editions};
     final editions = shelf.items.where((i) => isText(i.info) && i.lemmas).toList();
+    final available = editions.map((item) => item.info.id).toSet();
+    final selected = <String>{...?_deck?.editions}..retainAll(available);
     final ids = await showDialog<List<String>>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -112,7 +114,7 @@ class _LearnPageState extends State<LearnPage> {
               children: [
                 for (final item in editions)
                   CheckboxListTile(
-                    title: Text(item.info.title),
+                    title: Text(item.info.shownTitle),
                     value: selected.contains(item.info.id),
                     onChanged: (v) => update(() {
                       if (v == true) {
@@ -412,6 +414,26 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
+  Future<void> _openExample(
+    Shelf shelf,
+    LearningVocabulary deck,
+    LearningKey key,
+    LearningExample example,
+  ) async {
+    try {
+      final installed = await shelf.open(example.edition);
+      if (!mounted || _deck != deck) return;
+      final anchor = example.anchor(deck, key, installed);
+      if (anchor == null) {
+        _message(tr('Reference not present in the installed edition'));
+        return;
+      }
+      await openReader(context, example.edition, ref: example.ref, word: anchor);
+    } catch (error) {
+      if (mounted) _message(explain(error));
+    }
+  }
+
   Widget _quiz(Shelf shelf, LearningVocabulary deck) {
     final e = _exercise;
     if (e == null) {
@@ -425,6 +447,7 @@ class _LearnPageState extends State<LearnPage> {
             );
     }
     final word = deck.word(e.key.id);
+    final title = deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -432,10 +455,12 @@ class _LearnPageState extends State<LearnPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '${_cursor + 1}/${_queue.length} · ${e.edition} · ${e.ref}',
+              '${_cursor + 1}/${_queue.length} · $title · ${e.ref}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 10),
+            if (e.skill == LearningSkill.recognition || e.skill == LearningSkill.production)
+              Text(tr('Edition gloss'), style: Theme.of(context).textTheme.labelMedium),
             Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
             if (e.skill == LearningSkill.morphology)
               Text(tr('Give the edition’s POS and morphology tags.')),
@@ -444,6 +469,12 @@ class _LearnPageState extends State<LearnPage> {
             const SizedBox(height: 12),
             if (_revealed) ...[
               SelectableText(e.answer, style: Theme.of(context).textTheme.titleLarge),
+              if (e.source case final source?)
+                TextButton.icon(
+                  onPressed: () => unawaited(_openExample(shelf, deck, e.key, source)),
+                  icon: const Icon(Icons.menu_book),
+                  label: Text(tr('Open source occurrence')),
+                ),
               FilledButton(
                 onPressed: _saving ? null : () => _grade(shelf, LearningOutcome.assisted),
                 child: Text(tr('Continue (assisted)')),
@@ -581,7 +612,7 @@ class _LearnPageState extends State<LearnPage> {
                 for (final item in editions)
                   DropdownMenuItem(
                     value: item.info.id,
-                    child: Text(item.info.title, overflow: TextOverflow.ellipsis),
+                    child: Text(item.info.shownTitle, overflow: TextOverflow.ellipsis),
                   ),
               ],
               onChanged: _loading || _saving
@@ -590,15 +621,14 @@ class _LearnPageState extends State<LearnPage> {
                       if (id != null) unawaited(_select(shelf, id));
                     },
             ),
-          if (editions.isNotEmpty)
+          if (editions.any((item) => item.lemmas))
             OutlinedButton(
               onPressed: _loading || _saving ? null : () => unawaited(_selectCollection(shelf)),
               child: Text(tr('Study a collection')),
             ),
           if (_loading) const LinearProgressIndicator(),
           if (deck != null && profile != null) ...[
-            if (deck is LearningCollection)
-              Text('${deck.editions.length} · ${deck.title}'),
+            if (deck is LearningCollection) Text('${deck.editions.length} · ${deck.title}'),
             if (deck is LearningDeck && _passage != null)
               TextButton(
                 onPressed: _saving
@@ -743,7 +773,7 @@ class _LearnPageState extends State<LearnPage> {
                   style: readingStyle(context, w.key.language, 18),
                 ),
                 subtitle: Text(
-                  '${w.count} · ${learningStatusLabel(profile.status(w.key))} · ${w.examples.firstOrNull?.ref ?? ''}',
+                  '${w.count} · ${learningStatusLabel(profile.status(w.key))} · ${w.attestations.firstOrNull?.ref ?? ''}',
                 ),
                 trailing: PopupMenuButton<String>(
                   onSelected: (action) {
@@ -794,7 +824,22 @@ class _LearnPageState extends State<LearnPage> {
                             Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
                           if (deck.family(w).isNotEmpty)
                             Text(deck.family(w).map((a) => a.key.lemma).join(', ')),
-                          for (final e in w.examples) Text('${e.edition} · ${e.ref} · ${e.form} · ${e.gloss}'),
+                          for (final e in w.attestations)
+                            TextButton.icon(
+                              onPressed: () {
+                                Navigator.pop(context);
+                                unawaited(_openExample(shelf, deck, w.key, e));
+                              },
+                              icon: const Icon(Icons.menu_book),
+                              label: Text(
+                                [
+                                  deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition,
+                                  e.ref,
+                                  e.form,
+                                  if (e.gloss.isNotEmpty) e.gloss,
+                                ].join(' · '),
+                              ),
+                            ),
                         ],
                       ),
                     ),
