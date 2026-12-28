@@ -4,6 +4,7 @@ turns the whole page to black and white; here every part of the page has its own
 import concurrent.futures
 import glob
 import gzip
+import http.client
 import io
 import json
 import os
@@ -58,7 +59,7 @@ def read(vol, page, old):
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'corpus-index/1.0'}), timeout=200) as r:
                 im = Image.open(io.BytesIO(r.read())).convert('L')
             break
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             if not wait:
                 return vol, page, str(e)
             time.sleep(wait)

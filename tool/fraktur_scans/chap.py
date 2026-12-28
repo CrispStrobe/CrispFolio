@@ -52,8 +52,8 @@ def readings(tok):
     return out
 
 
-def pick(P, last, wild=True, first=1, text=0.45, limits=None):
-    """[(position in P, number, rest of the text)]; `limits` tells the least and the greatest number that a page may have, and only headings are taken."""
+def pick(P, last, wild=True, first=1, text=0.45, limits=None, tail=1.2):
+    """[(position in P, number, rest of the text)]; `limits` tells the least and the greatest number that a page may have, and only headings are taken. `tail`: what each number costs that is missing at the end."""
     C = []
     for i, (pg, k, t) in enumerate(P):
         if k == 'x':
@@ -99,7 +99,7 @@ def pick(P, last, wild=True, first=1, text=0.45, limits=None):
             if b and (n not in best or b[0] + s > best[n][0]):
                 new[n] = (b[0] + s, (i, n, rest, best[b[1]][1]))
         best.update(new)
-    e = max(best, key=lambda n: best[n][0] - 1.2 * (last - n))
+    e = max(best, key=lambda n: best[n][0] - tail * (last - n))
     out = []
     ch = best[e][1]
     while ch:
