@@ -355,6 +355,40 @@ void main() {
     expect(saved.primaryId, 'gnt');
     expect(saved.ref, 'JHN.1.1');
     expect(saved.favorite, isTrue);
+
+    // Move to another passage and update the active session in place.
+    await tester.pumpWidget(
+      FolioApp(
+        key: const ValueKey('update-active'),
+        shelf: shelf,
+        initialRoute: '/read/gnt/JHN.2.1',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Update active session');
+    expect(shelf.sessions.sessions.length, 1);
+    expect(shelf.sessions.sessionById(saved.id)!.ref, 'JHN.2.1');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('plain-text PassageText fast path resolves tapped words accurately', (tester) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final shelf = await shelfWith([greek()]);
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/gnt/JHN.1.1'));
+    await tester.pumpAndSettle();
+
+    // Tap the first plain-text verse and verify the word detail pane opens.
+    final verse = find.byWidgetPredicate(
+      (w) => w is RichText && w.text.toPlainText().contains('ἀρχῇ'),
+    );
+    expect(verse, findsOneWidget);
+    await tester.tap(verse);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('beginning'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

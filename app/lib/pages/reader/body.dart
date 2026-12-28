@@ -1206,6 +1206,29 @@ class _ReaderState extends State<_Reader> {
       );
     }
 
+    Future<void> updateActiveSession(StudySession active) async {
+      final activeCompared = [for (final p in controller.comparedIn(view)) p.info.id];
+      final range = controller.citedRange;
+      final startRef = range == null
+          ? _pack.refs[controller.current.value]
+          : _pack.refs[range.start];
+      final endRef = range == null ? null : _pack.refs[range.end];
+      await shelf.sessions.saveSession(
+        active.copyWith(
+          primaryId: _info.id,
+          comparedIds: List.unmodifiable(activeCompared),
+          ref: startRef,
+          endRef: endRef,
+          view: view,
+        ),
+      );
+      shelf.notices.say(tr('Session "{0}" updated', [active.name]));
+    }
+
+    final activeSession = shelf.sessions.activeSessionId == null
+        ? null
+        : shelf.sessions.sessionById(shelf.sessions.activeSessionId!);
+
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
     final scanOpen =
@@ -1342,6 +1365,12 @@ class _ReaderState extends State<_Reader> {
       ],
       [
         (Icons.bookmark_add_outlined, tr('Save session'), () => unawaited(saveSession())),
+        if (activeSession != null)
+          (
+            Icons.sync,
+            tr('Update active session'),
+            () => unawaited(updateActiveSession(activeSession)),
+          ),
         (
           Icons.layers_outlined,
           tr('Sessions and downloads'),
@@ -1827,6 +1856,15 @@ class _ReaderState extends State<_Reader> {
 
   Widget _row(int passage, ReadingView view, _RowStyle rowStyle) {
     final controller = _controller!;
+    final baseMarked = controller.marked[passage];
+    final reveal = _tokenReveal;
+    final revealHere =
+        reveal != null && reveal.token >= _pack.start(passage) && reveal.token < _pack.end(passage);
+    final List<Span> marked = baseMarked == null && !revealHere
+        ? const []
+        : !revealHere
+        ? baseMarked!
+        : [...?baseMarked, (start: reveal.token, end: reveal.token + 1)];
     return _Row(
       key: ValueKey(passage),
       rows: _rows,
@@ -1838,13 +1876,8 @@ class _ReaderState extends State<_Reader> {
       view: view,
       beside: view == ReadingView.text ? null : controller.beside,
       extraColumns: view == ReadingView.columns ? controller.extraColumns : const [],
-      marked: [
-        ...?controller.marked[passage],
-        if (_tokenReveal case final reveal?
-            when reveal.token >= _pack.start(passage) && reveal.token < _pack.end(passage))
-          (start: reveal.token, end: reveal.token + 1),
-      ],
-      reveal: _tokenReveal,
+      marked: marked,
+      reveal: reveal,
       inRange: controller.isInCitedRange(passage),
       citations: _citationsFor(passage),
       onCitation: (c) => unawaited(openReader(context, c.targetPackId, ref: c.targetRef)),
