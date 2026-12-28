@@ -2,7 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  "Export estimated chapter comparisons as documents, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, CSV ou JSONL, ou exportez chaque édition séparément.",
+  "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, TEI, CSV ou JSONL, ou exportez chaque édition séparément.",
   'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
   'Nobody offers the text "{0}" for download.':

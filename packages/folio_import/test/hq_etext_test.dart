@@ -19,8 +19,7 @@ void main() {
         expect(worksWith(works, 'Galen'), hasLength(1));
         for (final id in ['25242408', '90909497', '71846303']) {
           final work = works.singleWhere((w) => w.id == 'hq-arabic.$id');
-          expect(work.place.split('|').last,
-              '660d2884fd8702ae64c0862a62ff211a5e475a20');
+          expect(work.place.split('|').last, '660d2884fd8702ae64c0862a62ff211a5e475a20');
         }
       } else {
         expect(worksWith(works, 'Narboni'), hasLength(1));
